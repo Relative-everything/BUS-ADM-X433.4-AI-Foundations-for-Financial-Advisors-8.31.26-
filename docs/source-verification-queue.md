@@ -76,7 +76,7 @@ Each one cites the evidence in the repository that records the confirmation.
 | 29 | `src-synthid` | SynthID | **EMPTY** | 2026-10-11 | 6 | yes | S4 `#s7` · S4 `#sW1`×2 · S4 `#sCR`×3 |
 | 30 | `src-aa` | Artificial Analysis Intelligence Index and cost-per-task figures | **EMPTY** | 2026-08-13 | 5 | yes | S1 `#s10` · S2 `#s5`×3 · S4 `#sWS` |
 | 31 | `src-agent-skills` | Agent Skills | **EMPTY** | 2026-10-27 | 5 | yes | S0.1 `#s6`×2 · S4 `#s7` · S4 `#sWS` · S4 `#sCR` |
-| 32 | `src-arup` | Reporting on the Arup deepfake incident | **EMPTY** | **none** | 5 | no | S4 `#s5`×2 · S4 `#sCR`×3 |
+| 32 | `src-arup` | A deepfake ‘CFO’ tricked British design firm Arup in $25 million fraud | **EMPTY** | **none** | 5 | no | S4 `#s5`×2 · S4 `#sCR`×3 |
 | 33 | `src-morningstar-fired` | Why do investors break up with their financial advisor? | **EMPTY** | 2026-11-29 | 5 | no | S5 `#s7`×2 · S5 `#sE5`×3 |
 | 34 | `src-openai-data` | How your data is used to improve model performance | **EMPTY** | **none** | 5 | yes | case-4 `#next` · S4 `#s3`×3 · S4 `#sCR` |
 | 35 | `src-synthid-text` | SynthID: Tools for watermarking and detecting LLM-generated Text | **EMPTY** | 2026-08-25 | 5 | yes | S4 `#sW1`×2 · S4 `#sW2`×3 |
@@ -232,7 +232,7 @@ Each one cites the evidence in the repository that records the confirmation.
 | `src-synthid` | https://deepmind.google/models/synthid/ |
 | `src-aa` | https://artificialanalysis.ai/models |
 | `src-agent-skills` | https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview |
-| `src-arup` | **[UNVERIFIED, needs source]** — find the canonical page before verifying |
+| `src-arup` | https://fortune.com/europe/2024/05/17/arup-deepfake-fraud-scam-victim-hong-kong-25-million-cfo/ |
 | `src-morningstar-fired` | https://www.morningstar.com/financial-advisors/why-do-investors-break-up-with-their-financial-advisor |
 | `src-openai-data` | https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance |
 | `src-synthid-text` | https://ai.google.dev/responsible/docs/safeguards/synthid |
@@ -260,7 +260,7 @@ Each one cites the evidence in the repository that records the confirmation.
 | `src-openai-provenance` | https://help.openai.com/en/articles/8912793-provenance-signals-content-credentials-synthid-in-openai-generated-content |
 | `src-sec-ai` | https://www.sec.gov/newsroom/press-releases/2024-36 |
 | `src-tools3` | https://support.claude.com/en/articles/11095361-when-should-i-use-web-search-extended-thinking-and-research |
-| `src-vanguard-alpha` | https://corporate.vanguard.com/content/dam/corp/articles/pdf/putting_value_on_your_value_quantifying_vanguard_advisors_alpha.pdf |
+| `src-vanguard-alpha` | **[UNVERIFIED, needs source]** — find the canonical page before verifying |
 | `src-aa-leaderboard` | https://artificialanalysis.ai/leaderboards/models |
 | `src-advisers-204-2` | https://www.ecfr.gov/current/title-17/chapter-II/part-275/section-275.204-2 |
 | `src-advisers-206-4-7` | https://www.ecfr.gov/current/title-17/chapter-II/part-275/section-275.206(4)-7 |
@@ -480,7 +480,7 @@ Opened directly on 2026-09-27. Audit 2026-10-27 (fetched in full): verified with
 
 ### `src-arup`
 
-Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. The FT page is unreachable and ft.com is not indexed for the search tool; the FT's own post of 17 May 2024 says $25mn in 15 transfers to five Hong Kong banks; secondary coverage agrees (HK$200m). The FT headline still needs FT access (GAP). Audit 2026-11-29: still no reachable FT URL (ft.com refuses the build's fetch and the search tool); Fortune's report of 2024-05-17 is the indexed alternative. Replacement is with the instructor (DW row).
+Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. The FT page is unreachable and ft.com is not indexed for the search tool; the FT's own post of 17 May 2024 says $25mn in 15 transfers to five Hong Kong banks; secondary coverage agrees (HK$200m). The FT headline still needs FT access (GAP). Audit 2026-11-29: still no reachable FT URL (ft.com refuses the build's fetch and the search tool); Fortune's report of 2024-05-17 is the indexed alternative. Replacement is with the instructor (DW row). Instructor decision 2026-11-29: recited from the unreachable FT page to Fortune's report of the same date, which the search index shows reporting about $25.6 million (HK$200 million) in 15 transfers, confirmed by Arup; title is the page title as indexed; byline not shown in search results; page not read by this build; confidence stays H on the two-independent-sources rule (Fortune, CNN as syndicated, ENR agree on the figure and the 15 transfers).
 
 ### `src-morningstar-fired`
 
@@ -592,7 +592,7 @@ Audit 2026-10-27 (fetched in full): verified with corrections. Dated June 2, 202
 
 ### `src-vanguard-alpha`
 
-NOT RETRIEVED. vanguard.com and its regional PDF hosts are egress-blocked from this build environment (2026-10-02). The figures in scope are consistent across the reports found (PLANADVISER, Index Fund Advisors, InvestmentNews, Investment Executive, Vanguard Canada's own summary as the search engine returns it), which is why the confidence is M. Vanguard frames the figure as potential value added over time, not an annual guarantee. Re-checked 2026-10-04: vanguard.ca, Vanguard's own host for the infographic, was blocked; a fresh search returned about 3% and 150 basis points unchanged. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. The about 3 percent framing is confirmed on Vanguard's own pages; the 150 bps behavioural-coaching figure is printed in the 2016 US and 2018 Canada editions, while one summary says the 2022 edition frames coaching as 0 to over 200 bps (GAP, see register). Audit 2026-11-14: the link on this record returned Vanguard's 404 page ("This page is currently unavailable") to this build's fetch, although a web search the same day still lists it, so the 2022 PDF could not be read here and the link wants checking in a browser; search results for two copies of the 2022 edition show behavioural coaching as "0 to > 200 bps" (register). Later on 2026-11-14, at the instructor's instruction to keep the page to quantified evidence: the two Session 5 sentences no longer say coaching is about half; they state the about-3% figure, which is confirmed on Vanguard's own pages, and name coaching as a module. Audit 2026-11-29: the link returns Vanguard's "Global Error Page" (HTTP 404 content); no copy of the 2022 US edition was found on a Vanguard host by search. Replacement is with the instructor (DW row).
+NOT RETRIEVED. vanguard.com and its regional PDF hosts are egress-blocked from this build environment (2026-10-02). The figures in scope are consistent across the reports found (PLANADVISER, Index Fund Advisors, InvestmentNews, Investment Executive, Vanguard Canada's own summary as the search engine returns it), which is why the confidence is M. Vanguard frames the figure as potential value added over time, not an annual guarantee. Re-checked 2026-10-04: vanguard.ca, Vanguard's own host for the infographic, was blocked; a fresh search returned about 3% and 150 basis points unchanged. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. The about 3 percent framing is confirmed on Vanguard's own pages; the 150 bps behavioural-coaching figure is printed in the 2016 US and 2018 Canada editions, while one summary says the 2022 edition frames coaching as 0 to over 200 bps (GAP, see register). Audit 2026-11-14: the link on this record returned Vanguard's 404 page ("This page is currently unavailable") to this build's fetch, although a web search the same day still lists it, so the 2022 PDF could not be read here and the link wants checking in a browser; search results for two copies of the 2022 edition show behavioural coaching as "0 to > 200 bps" (register). Later on 2026-11-14, at the instructor's instruction to keep the page to quantified evidence: the two Session 5 sentences no longer say coaching is about half; they state the about-3% figure, which is confirmed on Vanguard's own pages, and name coaching as a module. Audit 2026-11-29: the link returns Vanguard's "Global Error Page" (HTTP 404 content); no copy of the 2022 US edition was found on a Vanguard host by search. Replacement is with the instructor (DW row). Instructor decision 2026-11-29: keep the 2022 citation, remove the dead link, relink when a Vanguard-hosted copy is found (register).
 
 ### `src-aa-leaderboard`
 

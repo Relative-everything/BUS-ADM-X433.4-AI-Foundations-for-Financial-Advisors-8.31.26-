@@ -20,6 +20,25 @@ reader comes for completeness, so here the gap is the point.
 
 ## Works cited
 
+### A deepfake ‘CFO’ tricked British design firm Arup in $25 million fraud
+
+**A deepfake ‘CFO’ tricked British design firm Arup in $25 million fraud**  
+`src-arup` · evidence
+
+| | |
+|---|---|
+| Author | **[UNVERIFIED, needs source]** |
+| Publisher | Fortune |
+| Link | <https://fortune.com/europe/2024/05/17/arup-deepfake-fraud-scam-victim-hong-kong-25-million-cfo/> |
+| Published | 2024-05-17 |
+| Last retrieved | **[UNVERIFIED, needs source]** |
+| Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
+| Confidence | H |
+| **Total references** | **5** |
+| Cited in | S4 `#s5` ×2 · S4 `#sCR` ×3 |
+
+Approximately $25 million across 15 transfers. The one deepfake figure the course endorses putting in front of a client.
+
 ### Advisor360
 
 **2026 Connected Wealth Report**  
@@ -1464,25 +1483,6 @@ In August 2025 stolen OAuth tokens from the Drift AI chatbot's Salesforce integr
 
 Members must make and preserve books and records under FINRA rules, the Exchange Act and its rules, in a format consistent with Exchange Act Rule 17a-4; records with no stated period are kept at least six years; correspondence under Rule 17a-4(b)(4) for three years, the first two in an easily accessible place.
 
-### Financial Times
-
-**Reporting on the Arup deepfake incident**  
-`src-arup` · evidence
-
-| | |
-|---|---|
-| Author | Financial Times |
-| Publisher | Financial Times |
-| Link | **[UNVERIFIED, needs source]** |
-| Published | 2024-05-17 |
-| Last retrieved | **[UNVERIFIED, needs source]** |
-| Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
-| Confidence | H |
-| **Total references** | **5** |
-| Cited in | S4 `#s5` ×2 · S4 `#sCR` ×3 |
-
-Approximately $25 million across 15 transfers. The one deepfake figure the course endorses putting in front of a client.
-
 ### Google
 
 **Prompting guide 101: A quick-start handbook for effective prompts**  
@@ -1872,7 +1872,7 @@ Assigned video segment for Session 4 (watch before class): jailbreaks, prompt in
 |---|---|
 | Author | Kinniry, F. M., Jaconetti, C. M., DiJoseph, M. A., Walker, D. J., & Quinn, M. C. |
 | Publisher | The Vanguard Group, research paper (2022 update) |
-| Link | <https://corporate.vanguard.com/content/dam/corp/articles/pdf/putting_value_on_your_value_quantifying_vanguard_advisors_alpha.pdf> |
+| Link | **[UNVERIFIED, needs source]** |
 | Published | 2022-07 |
 | Last retrieved | **[UNVERIFIED, needs source]** |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
