@@ -148,18 +148,19 @@ for (const rel of LESSONS) {
   say(!closed.open && closed.expanded === 'false' && !closed.docked, `V4  Escape pressed inside the panel closes it and the page takes its width back`);
   say(closed.focusId === 'caseBtn', `V4  focus returns to the control that opened it (landed on "#${closed.focusId}")`);
 
-  /* ---- V5 the entry point only opens; the control at the top closes ----- */
+  /* ---- V5 the entry point is a toggle; a Close control sits at the top --- */
   const again = await page.evaluate(() => {
     const m = document.getElementById('caseModal'), b = document.getElementById('caseBtn');
     b.click(); const wasOpen = m.classList.contains('open');
-    b.click(); const stillOpen = m.classList.contains('open');
+    b.click(); const closedByButton = !m.classList.contains('open');
+    b.click();
     const top = document.getElementById('caseCloseTop');
     const r = top ? top.getBoundingClientRect() : null, mr = m.getBoundingClientRect();
     const nearTop = !!r && r.top - mr.top < 200 && r.width > 0;   /* above the fold of the panel */
     if (top) top.click();
-    return { wasOpen, stillOpen, nearTop, nowOpen: m.classList.contains('open') };
+    return { wasOpen, closedByButton, nearTop, nowOpen: m.classList.contains('open') };
   });
-  say(again.wasOpen && again.stillOpen, `V5  a second press of the entry point leaves the panel open`);
+  say(again.wasOpen && again.closedByButton, `V5  a second press of the entry point closes the panel`);
   say(again.nearTop && !again.nowOpen, `V5  a Close control sits at the top of the panel and closes it`);
 
   /* ---- V6 the Close button still closes it ------------------------------ */
@@ -250,7 +251,8 @@ for (const rel of LESSONS) {
     const g = document.querySelector('[data-case-terms]');
     if (!g) return { has: false, tab: !!tab };
     if (!tab || !panel) return { has: true, ok: false };
-    document.getElementById('caseBtn').click(); tab.click();   /* the button only ever opens */
+    if (!document.getElementById('caseModal').classList.contains('open')) document.getElementById('caseBtn').click();
+    tab.click();
     const r = { has: true, ok: true, inside: panel.contains(g), shown: !!(g.offsetWidth || g.offsetHeight),
                 terms: g.querySelectorAll('dt').length, sel: tab.getAttribute('aria-selected'),
                 factsOff: document.getElementById('casePanelFacts').classList.contains('case-off') };

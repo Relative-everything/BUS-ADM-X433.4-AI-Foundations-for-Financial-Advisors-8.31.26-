@@ -16,6 +16,7 @@ run "validate_lesson session-0.1" python3 "$SK/scripts/validate_lesson.py" sessi
 for d in session-0.1 session-1 session-2 session-3 session-4 session-5; do run "validate_dom $d" node "$SK/scripts/validate_dom.js" $d/index.html; done
 run build-case node scripts/build-case.mjs
 run "inject-case --check" node scripts/inject-case.mjs --check
+run "inject-deliverable --check" node scripts/inject-deliverable.mjs --check
 run "build-cardsort --check" node scripts/build-cardsort.mjs --check
 run "build-appendix --check" node scripts/build-appendix.mjs --check
 run "build-outline --check" node scripts/build-outline.mjs --check

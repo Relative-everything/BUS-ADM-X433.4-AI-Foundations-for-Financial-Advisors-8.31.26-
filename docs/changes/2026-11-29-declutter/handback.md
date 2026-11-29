@@ -1,5 +1,5 @@
-# Handback: lesson declutter, phases 1 and 2 of 3 (heavy text cut; docked case panel)
-Branch: `claude/dreamy-knuth-0hsgrt`. Change: `docs/changes/2026-11-29-declutter/`. Tier: Full. Status: partial (Phases 1 and 2 complete; Phase 3 not started). The Phase 1 report follows; the Phase 2 report is the last section.
+# Handback: lesson declutter (heavy text cut; docked case panel; one-tab pilot on Session 1)
+Branch: `claude/dreamy-knuth-0hsgrt`. Change: `docs/changes/2026-11-29-declutter/`. Tier: Full. Status: partial (Phases 1 and 2 complete; Phase 3 complete for Session 1 only, Sessions 2 to 5 open). The Phase 1 report follows, then Phase 2, then the Phase 3 pilot. **Read "Next session should" at the very end, not the one inside the Phase 1 report.**
 
 ## Summary
 You asked for the repository-describing text off the served pages, a heavy cut of text about page mechanics, and a one-tab teaching layout. Phase 1, the text cut, is done on all 12 served pages: 1,826 words removed (116,403 to 114,577), and the case opener starts 950 to 1,400 px higher in every lesson. The gate reads the same as before the work on all 36 lines. The side panel (Phase 2) and the inline case deliverable (Phase 3) are not built.
@@ -100,3 +100,47 @@ Looked for and did not find: a page script that reads `#caseModal`'s old modal a
 ### Non-blocking
 2. **The Case facts button does not toggle (D-146).** A toggle is the more usual behaviour for a side panel. It needs one line in the generator and a change to `verify-browser.mjs` check 13, which presses every control and then expects the panel open. Say so if you want it.
 3. **Sessions 2 to 5 have no glossary card**, so no Terms tab, though PEDAGOGY 4 asks for one on every session page (DW-221c). Pre-existing; adding the four glossaries is content work for you to direct.
+
+---
+
+# Phase 3 pilot: Session 1 from one tab (2026-11-29)
+
+## Summary
+Session 1 can now be taught without leaving the lesson. After the room commits in the case opener, the reveal shows the finished intake summary, the letter and the advisor's check log as three closed rows, copied from the Case 1 page by a new script. The three prompts to open the case page are gone and the case opener starts at 1,060 px (3,065 px before this work began). The Case facts button is now a toggle. PEDAGOGY is v2.1 with the wording you approved. Sessions 2 to 5 are unchanged in this phase.
+
+## What changed
+- Session 1's reveal panel ends with "The finished deliverable": Document 3A, Document 3B, and "What the advisor checked: 12 statements, 1 flagged". Each opens on a click and shows exactly what the Case 1 page shows, including the synthetic and AI-assisted label, the model and the capture date.
+- Session 1 lost the "Open the case first" note at the top, the "Case 1" button in the top bar and the "Open Case 1" button above the commit. One link to the Case 1 page follows the deliverable.
+- On every page, pressing Case facts a second time closes the panel.
+- `PEDAGOGY.md` 3.12, 5.6, 9.0 item 3 and 9.1 say the session opens on the lesson's case opener; version 2.1; one row in 13.1.
+- A new gate check, `inject-deliverable --check`, fails if Session 1's copy differs from the Case 1 page.
+
+## What to watch for
+- Session 1: rank three facts, pick a prediction, press Commit. Under the room tally you should see the three rows. Open Document 3A with Case facts open beside it: the flagged "15 years" and "13 years" should show their corrections, 14 and 12, as on the Case 1 page.
+- Shift+U opens the reveal panel but not the three rows; each row still needs a click. Say so if you want them open by default.
+- The legend line reads "The summary has two; the letter has none" and the check log's title reads "1 flagged". Both come from the Case 1 page as written: two flagged figures, one flagged statement. Worth a glance for whether the room will read that as a contradiction.
+- The Case 1 page itself is unchanged and still ends with its link into the lesson.
+
+## Verification output
+- `gate.sh`: `gate/after-phase-3-pilot.txt` agrees with `gate/baseline.txt` on all 36 baseline lines and adds `PASS inject-deliverable --check`. `validate_lesson session-1` has 33 failure lines, as at baseline.
+- `node scripts/test-case-viewer.mjs`: 0 failures after the toggle change. `verify-browser.mjs`: 0 failures; its check 13 was changed by one line to read the panel's state before pressing the button (D-148, on your instruction).
+- A real commit was made in headless Chromium on Session 1 (three facts ranked, one prediction, Commit): the reveal opened, the three rows were present, no script error. Screenshots: `shots/p3-*.png`.
+
+## Self-review findings
+Important: none.
+Nits (2 of 2): the link to the Case 1 page under the deliverable takes the browser's default link colour; the three rows do not print while closed.
+Looked for and did not find: an id in the copied deliverable that Session 1 already uses (the script checks and found none); a source chip in the copy that Session 1's source list lacks (`verify-sources` passes); an em dash brought in by the captured text (none; the editorial checks pass unchanged); a change to the Case 1 page (none).
+
+## Flags
+### Blocking
+None.
+
+### Non-blocking
+1. **More instructor wording than phase 1 removed.** My phase 1 scan looked for "Instructor:" and missed third-person lines: "the instructor keys in the Zoom poll counts" (Session 1 twice, Session 5 once), "the instructor reads each option aloud" (Session 1), "The instructor enters the room percentages from the Zoom poll" (Session 2). Session 4 names Zoom 31 times. They are recorded in DW-219(b) and not yet changed. Say whether you want them reworded to plain captions such as "Room tally: counts from the poll".
+2. **Sessions 2 to 5 still use the second tab.** Cases 3 and 4 have more than two documents, and Case 4's commitment is longer on its case page than in the lesson, so each needs a look, not a batch run.
+3. **Carried from earlier phases:** Sessions 2 to 5 have no glossary card (PEDAGOGY 4); the shared sheet still holds the old overlay rules (DW-221).
+
+## Next session should
+1. Read this file and `docs/changes/2026-11-29-declutter/plan.md`, then `scripts/inject-deliverable.mjs`.
+2. After Jared has taught or walked through Session 1: extend the pilot to Sessions 2 to 5 one at a time (DW-219), each with screenshots.
+3. Reword the remaining third-person instructor lines if Jared confirms (DW-219b).

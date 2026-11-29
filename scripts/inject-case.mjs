@@ -321,10 +321,8 @@ export function buildBlock() {
   L.push("    lastFocus=null}");
   L.push("");
   L.push("  if(btn){btn.setAttribute('aria-controls','caseModal');btn.setAttribute('aria-expanded','false');");
-  L.push("    /* The button opens and never closes: pressing it again keeps the panel");
-  L.push("       open and puts focus back in it. Close is the control at the top of");
-  L.push("       the panel, the one at its foot, or Escape from inside. */");
-  L.push("    btn.addEventListener('click',function(){if(isOpen()){var t=m.querySelector('.case-tab.on');if(t&&t.focus)t.focus()}else open()})}");
+  L.push("    /* The button is a toggle: it opens the panel and closes it. */");
+  L.push("    btn.addEventListener('click',function(){if(isOpen())close();else open()})}");
   L.push("  /* caseClose is parsed AFTER this script, so it is bound by delegation");
   L.push("     rather than by id at parse time. */");
   L.push("  m.addEventListener('click',function(e){");

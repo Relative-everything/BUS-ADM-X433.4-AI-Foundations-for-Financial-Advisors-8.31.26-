@@ -114,7 +114,7 @@ python3 scripts/restyle_sweep.py <repo> --assets <repo>/docs/design/meridian/ass
 ```
 
 Then the in-repo battery from the repo root, every one exiting 0 (`NODE_PATH=$(npm root -g)`):
-`build-case`, `inject-case --check`, `build-cardsort --check`, `build-appendix --check`,
+`build-case`, `inject-case --check`, `inject-deliverable --check`, `build-cardsort --check`, `build-appendix --check`,
 `build-outline --check`,
 `build-readings --check`, `build-sources --check`, `build-unsourced --check`,
 `case-inventory --report-check`, `facts/build-facts-md --check`, `verify-case`,
@@ -357,12 +357,24 @@ What the pipeline does with them:
   is built around one commit and one check) and the time-budget table (check 16:
   minutes sit on the eyebrows, no allocation row). They are outside `build-appendix.mjs`
   and outside EDITORIAL A1 to A7 (no core/appendix split), like `session-0.1`.
-- The hub lists them in the "Case files" strip; each lesson's top bar links its case.
+- The hub lists them in the "Case files" strip; each lesson's top bar links its case
+  (Session 1 links it from inside its opener instead, since 2026-11-29).
 
 The lesson's `#sCase` opener and the case page must tell the same story: the same
 facts to rank, the same key, the same verdict rows. When a case page's captured
-output changes, re-read the lesson's opener; nothing checks the two mechanically
-yet (deferred-work row).
+output changes, re-read the lesson's opener.
+
+**The finished deliverable is copied into the opener by `scripts/inject-deliverable.mjs`**
+(PEDAGOGY 5.6 as amended 2026-11-29). It reads the case page's `#deliverable`
+section and writes each `<article class="doc">`, the flag legend and the check log
+between `<!-- DELIVERABLE:BEGIN case-N -->` and `<!-- DELIVERABLE:END -->` inside the
+opener's reveal panel, each document in a closed row, with the few rules a document
+needs that the shared sheet lacks. Never edit between the sentinels: edit the case
+page and run the script; `--check` is in the gate. `PAIRS` in the script lists the
+lessons that carry the region: Session 1 today (the pilot), Sessions 2 to 5 when
+their openers get the sentinels (DW-219). The commitment itself (facts, options,
+key) is still hand-kept in both places, with `docs/next-term/checks.mjs` comparing
+Case 1's two arrays.
 
 ### Reading cards (`docs/next-term/readings.json`, `scripts/build-readings.mjs`)
 
@@ -709,9 +721,9 @@ How the panel behaves, each point asserted by `scripts/test-case-viewer.mjs`
 against the rendered page:
 
 - The entry point is a real button in persistent chrome with `aria-controls` and
-  `aria-expanded`. It opens and never closes: a second press keeps the panel
-  open and returns focus to it (`verify-browser.mjs` presses every control and
-  then expects the panel open).
+  `aria-expanded`. It is a toggle (D-148): `verify-browser.mjs` check 13 reads the
+  panel's state before pressing it, because that check has already pressed every
+  control on the page once.
 - The panel is `role="complementary"` with a label. Nothing on the page is
   `aria-hidden` while it is open and **focus is not trapped**: Tab walks out
   into the page.

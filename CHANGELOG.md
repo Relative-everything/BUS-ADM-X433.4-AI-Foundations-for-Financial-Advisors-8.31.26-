@@ -10,6 +10,26 @@ Format: `## YYYY-MM-DD` with changes grouped by session.
 
 ---
 
+## 2026-11-29 · Session 1 is taught from one tab (declutter, phase 3 pilot)
+
+Records in `docs/changes/2026-11-29-declutter/`; decisions D-148 to D-150; `PEDAGOGY.md` v2.1.
+
+### Session 1
+
+- **The finished summary and letter are inside the case opener.** After the commit, the reveal
+  shows three closed rows: Document 3A, Document 3B and what the advisor checked. They are copied
+  from the Case 1 page by a new script, so the two cannot differ.
+- **The opener no longer sends the room to another tab.** The "Open the case first" note, the
+  "Case 1" button in the top bar and the "Open Case 1" button above the commit are gone. A link to
+  the Case 1 page (how it was built, and the check) follows the deliverable.
+- The case opener starts at 1,060 px (3,065 px before this work began).
+
+### All sessions, the hub and the case pages
+
+- **The Case facts button is a toggle**: press to open, press again to close.
+
+---
+
 ## 2026-11-29 · The case facts open beside the lesson (declutter, phase 2 of 3)
 
 Records in `docs/changes/2026-11-29-declutter/`; decisions D-145 and D-146.
