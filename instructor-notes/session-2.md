@@ -20,6 +20,7 @@ Run sheet for the 2027 term, rebuilt on 2026-10-13 against `session-2/index.html
 Poll map: Poll 1 at `s6b`, Poll 2 at `s9`, Poll 3 at `s10`, Poll 4 at `s12d`. Break, 10 minutes, posted as a clock time, after `s9`; keep it for rest, not for 1:1 tech support. If behind, cut appendix first, then the `s8` starters and checker, the `s10` live run and the `s6b` group report; never `sCase`, `s12d` or the close.
 
 ## Named discussion: predicted split
+- The page no longer prints a predicted split or a line addressed to you (removed 2026-11-29); this section is the only copy. In `sCase`, after the reveal, type how many picked each statement into the boxes under "The room", from the poll or the chat, then draw it.
 - Prediction, not data, written for about eight learners: first vote 5 "time was saved", 3 "the work moved" (about 63%). The savers are the practicing advisors paid on assets, who keep the hours after Poll 4; the movers are the non-practicing students and anyone who watched Case 2 turn on a birth year. At that size name the choice and the names, not a mean.
 - Complication on screen, Phase three: the card "The verification time is not optional and it is not amortised" and the card beside it, "A workflow that saves 20 minutes of drafting and adds 12 minutes of citation checking has saved 8." Add the 52.2% adoption and roughly 3% reliance card (FACTS:adoption-t3-2026, M).
 - Second vote: expect one or two voters to move from saved to moved. A zero delta is a finding; say so and stop.

@@ -98,7 +98,9 @@ for (const rel of LESSONS) {
     const btn = document.getElementById('caseBtn');
     const m = document.getElementById('caseModal');
     if (!btn || !m) return { ok: false, why: 'no caseBtn or caseModal' };
-    btn.click();
+    /* The button is a toggle since 2026-11-29 (D-148), and every control on the page has
+       already been pressed once by this point, so read the state before pressing. */
+    if (!m.classList.contains('open')) btn.click();
     const open = m.classList.contains('open');
     const tf = document.getElementById('caseTabFacts'), ts = document.getElementById('caseTabStruct');
     if (!tf || !ts) return { ok: false, why: 'no case tabs' };

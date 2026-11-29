@@ -10,6 +10,111 @@ Format: `## YYYY-MM-DD` with changes grouped by session.
 
 ---
 
+## 2026-11-29 · Sessions 2 to 5 are taught from one tab; instructor captions reworded
+
+Records in `docs/changes/2026-11-29-declutter/`; decision D-151.
+
+### Sessions 2, 3, 4 and 5
+
+- **The finished deliverable is inside each case opener**, as closed rows under the reveal, copied
+  from the session's case page: the email and citation log (2), the filed task list and email (3),
+  the file, the key, the vendor decision and the timeline (4), the one-pager and the maintenance
+  log (5), each with what the advisor checked.
+- The "Case N" button in the top bar and the "Open Case N" button above the commit are gone. One
+  link to the case page follows the deliverable.
+
+### Sessions 1, 2, 4 and 5
+
+- Seven captions that described what the instructor does now read as plain labels, for example
+  "Room tally for question 2 · counts from the poll".
+
+---
+
+## 2026-11-29 · Session 1 is taught from one tab (declutter, phase 3 pilot)
+
+Records in `docs/changes/2026-11-29-declutter/`; decisions D-148 to D-150; `PEDAGOGY.md` v2.1.
+
+### Session 1
+
+- **The finished summary and letter are inside the case opener.** After the commit, the reveal
+  shows three closed rows: Document 3A, Document 3B and what the advisor checked. They are copied
+  from the Case 1 page by a new script, so the two cannot differ.
+- **The opener no longer sends the room to another tab.** The "Open the case first" note, the
+  "Case 1" button in the top bar and the "Open Case 1" button above the commit are gone. A link to
+  the Case 1 page (how it was built, and the check) follows the deliverable.
+- The case opener starts at 1,060 px (3,065 px before this work began).
+
+### All sessions, the hub and the case pages
+
+- **The Case facts button is a toggle**: press to open, press again to close.
+
+---
+
+## 2026-11-29 · The case facts open beside the lesson (declutter, phase 2 of 3)
+
+Records in `docs/changes/2026-11-29-declutter/`; decisions D-145 and D-146.
+
+### All sessions, the hub and the case pages
+
+- **Case facts is a docked panel, not a dialog.** It opens on the right, under the bar. From
+  1280 px the page makes room for it; on a narrower window it lies over the right edge. Nothing
+  behind it is dimmed or blocked, and the lesson scrolls and works while it is open. The Map tab
+  widens it so the two sheets can be read.
+- **Close is at the top of the panel.** The Case facts button opens it; Close, or Escape pressed
+  inside it, closes it.
+
+### Session 1
+
+- **The glossary is the panel's Terms tab** and no longer sits in the opening scroll. The case
+  opener starts at 1,198 px, from 3,065 px before this work began.
+
+---
+
+## 2026-11-29 · Pages cleared of text about the repository and about their own mechanics (phase 1 of 3)
+
+Branch `claude/dreamy-knuth-0hsgrt`; intent, spec, plan, gate records, word counts and handback in
+`docs/changes/2026-11-29-declutter/`; decisions D-140 to D-144 in `docs/next-term/DECISIONS.md`.
+1,826 words leave the 12 served pages (116,403 to 114,577, scripts and styles excluded). No section
+body, interaction, source, chip or case fact changed. Phases 2 (case facts in a docked side panel)
+and 3 (the finished deliverable inside the lesson's case opener) are register row DW-219.
+
+### All sessions, the hub and the case pages
+
+- **The case dialog no longer describes how it is built.** The paragraph naming `CASE.md` and two
+  scripts is gone from all 12 dialogs; the new-tab copy keeps "Synthetic case, classroom anchor only".
+  Three source lines say "the case file" where they named a file and its parts.
+- **The footer stamp is a date and a link.** "Last updated 2026-11-29. What changed".
+- **Footers are shorter.** The minute table sits in a closed "Minutes by section" row on the six
+  lessons. The sentence about the final project leaves every footer, and the figures-move note joins
+  the synthetic-case paragraph.
+
+### Hub
+
+- The "Bookmark this page" box is one sentence on the core and the appendix. The line about recorded
+  revisions is gone; the stamp already links the changelog.
+
+### Session 1
+
+- The opening loses the two "Two ways through this session" paragraphs, the Shift+U line under the
+  title and the figure-label legend (the footer carries the legend; the top bar labels Shift+U).
+
+### Sessions 1 to 5
+
+- **Appendix contents is one closed row placed after the case opener.** The case opener now starts
+  970 to 1,400 px higher (Session 1: 3,065 to 1,669 px).
+
+### Sessions 2, 3 and 4
+
+- The two predicted-split paragraphs and the two "Instructor:" labels leave the pages. The instructor
+  notes already carried fuller predicted splits and now say they are the only copy.
+
+### Case pages 1 to 4
+
+- Captured outputs show the model and the capture date; the prompt hash is on hover. Case 5 keeps
+  its hashes, because filing the hash is what that case teaches.
+
+---
+
 ## 2026-11-16 · The site restyled to the Meridian design system
 
 Branch `claude/meridian-design-unification-6v4p7m`; plan, ledger and handback in

@@ -1,6 +1,6 @@
 # PEDAGOGY.md
 
-**Version 2.0 · 2026-10-11 · Jared Winkers**
+**Version 2.1 · 2026-11-29 · Jared Winkers**
 Instructional design standard for the lesson artifacts, case pages and course materials of BUS ADM X433.4, *AI Foundations for Financial Advisors* (UC Berkeley Extension), and for any course built on the same method. Read this file in full before building, editing or auditing any lesson file.
 
 Version 2.0 folds in everything learned building the repo (August to October 2026) and teaching the Fall 2026 cohort (five sessions, transcripts of Sessions 1, 2, 4 and 5, two formal audits, the Canvas export, and the post-term debrief). Where v1.0 was a design hypothesis, v2.0 marks which parts survived contact with a live room and which did not.
@@ -104,7 +104,7 @@ Each is stated with its reason, because a principle understood can be applied to
 
 **3.11 Engagement follows commitment and co-construction, not practicality alone.** *New in v2.0.* The Fall 2026 peaks, in learner turns per 10 minutes: class co-writes a prompt (S2, about 15); live skill build with the class choosing options (S1, about 14); a poll whose answer was surprising and checkable, then argument (S4 breach deadline, 8, the only learner-to-learner exchange of the term; S2 advisor fees, about 8); a numeric prediction then reveal (S5). The practical-but-narrated stretches drew near zero: the Cole IDGT walkthrough (S1, 13.5 min), the portability citation chase (S2, then 37 minutes without learner speech), the Cole anonymization walkthrough (S4, 10.8 min). Rule: an applied example is only as engaging as the decision it forces on the learner before the reveal.
 
-**3.12 Case first, with a commitment.** *New in v2.0.* Each session begins on its case page: the finished advisor deliverable is set up as a problem, the learner commits (rank, predict, flag, hotspot) before seeing the finished version, and only then does the session teach how it was built. The case is the value proposition; the lesson is the method. A case shown without a commitment step reverts to the narrated walkthrough of §3.11.
+**3.12 Case first, with a commitment.** *New in v2.0; amended v2.1.* Each session begins on its case opener: the finished advisor deliverable is set up as a problem, the learner commits (rank, predict, flag, hotspot) before seeing the finished version, and only then does the session teach how it was built. The case is the value proposition; the lesson is the method. A case shown without a commitment step reverts to the narrated walkthrough of §3.11.
 
 **3.13 Core is what always runs; the appendix is depth.** *New in v2.0.* Each session splits into a core of about one hour that is always taught and an appendix of optional depth, filtered by an on-page control (foundational, standard, advanced). Gold links in the core point to the appendix material for that moment; every appendix section links back. Anything the session cannot afford to skip (the case opener, the retrieval bridge, the named discussion, the stated objective and closing check) is core by definition.
 
@@ -167,7 +167,7 @@ A single synthetic case runs through every session. It is the highest-leverage c
 
 **5.5 The case is a classroom anchor, never the assignment substrate.** State it wherever the case is introduced. Students build on their own recurring tasks with their own synthetic data; a shared case would make peer handoff artificial (§13.2 R5).
 
-**5.6 Case pages are a separate component (v2.0).** One page per session (`cases/case-N.html`), visually distinct from lesson pages (a case-file identity), with this order: case brief and facts; the learner's commitment; the finished deliverable (labeled synthetic and AI-assisted, with model and capture date); how it was built (prompt, model tier and why, verification steps, one failure caught, human-judgment points); a short check; a "Continue to the lesson" link. Lesson pages keep their session > section scroll format and are not rebuilt to accommodate cases.
+**5.6 Case pages are a separate component (v2.0).** One page per session (`cases/case-N.html`), visually distinct from lesson pages (a case-file identity), with this order: case brief and facts; the learner's commitment; the finished deliverable (labeled synthetic and AI-assisted, with model and capture date); how it was built (prompt, model tier and why, verification steps, one failure caught, human-judgment points); a short check; a "Continue to the lesson" link. Lesson pages keep their session > section scroll format. *Amended v2.1:* each lesson's case opener carries the case page's commitment and, behind its reveal, the finished deliverable, generated from the case page so the two cannot drift. The case page remains the pre-class reading and the fuller record: how it was built, and the check.
 
 **5.7 Renaming versus replacing (v2.0).** A case may keep its family name while every fact changes. When it does, every retired fact, entity and figure joins the purge list so no old fact survives anywhere served. Current state: Cole household v5 (Meg and David Cole, pre-retiree couple, about $2.45M investable, two children, an aging parent); v4 (IDGT sale, about $30M) retired.
 
@@ -234,11 +234,11 @@ The derived-threshold row is the most common silent regression: any answer that 
 
 1. **Verified-facts pass.** Re-check every threshold, statute, vendor capability, price and citation you will say aloud against the session's verified-facts card. Fall 2026 put 17 correctable claims in front of students, several repeated after the Session 1 audit flagged them.
 2. **Polls built in Zoom**, formats tested, students not set as co-hosts.
-3. **Case page and lesson file open in tabs** before the room fills.
+3. **Lesson file open at its case opener** before the room fills (v2.1; the case page is no longer needed on screen).
 
 ### 9.1 Session frame (v2.0)
 
-- **Open the case page at minute zero.** Not the syllabus, not admin. Admin goes in a Canvas announcement. (S2 spent 9.7 minutes on admin and opened the lesson at minute 112.)
+- **Open the lesson's case opener at minute zero** (v2.1). Not the syllabus, not admin. Admin goes in a Canvas announcement. (S2 spent 9.7 minutes on admin and opened the lesson at minute 112.)
 - **State one objective before minute 10** and close with a check at the matching Bloom tier. Neither happened in S1 or S2.
 - **Run core first, appendix by choice.** If behind, cut appendix, never the discussion or the closing check.
 
@@ -376,6 +376,7 @@ Append-only. Never delete an entry; supersede it with a newer dated one.
 | 2026-10-11 | **Assignment template and 80/20 checklist rubrics; single .zip + readme.txt handoff; build transcript moves to Part 2; 8 + 2 + 3 presentation slot; 4 task-based discussions** (§10) | Canvas text caused the recorded breakdowns |
 | 2026-10-11 | **Readings: Wolfram plus at least one per session; about one video per two sessions, watched outside class** | Instructor decision; Laplace unread |
 | 2026-10-11 | **Autonomous runbook execution for multi-phase repo work** (§12.6, §12.8) | Instructor will not paste multiple prompts in succession |
+| 2026-11-29 | **One tab in class: the lesson's case opener carries the finished deliverable, generated from the case page; case facts open in a docked panel; the case page stays as pre-class reading** (§3.12, §5.6, §9.0, §9.1). Amends the 2026-10-11 case-first entry, which stands otherwise | Teaching the case took three surfaces (lesson tab, case tab, a dialog over the lesson), and the lesson already repeated the case page's commitment. Session 1 is the pilot; Sessions 2 to 5 follow on its sign-off |
 
 ### 13.2 Rejected and reversed: do not re-propose
 
@@ -407,6 +408,7 @@ Append-only. Never delete an entry; supersede it with a newer dated one.
 |---|---|---|
 | 1.0 | 2026-08-16 | Initial file: principles, parameters, case standard, verification battery, live protocol, assignment alignment. |
 | 2.0 | 2026-10-11 | Post-term revision from Fall 2026 evidence. Added cross-file precedence (§0); non-negotiables 1.10 to 1.13 and the §1.8 exceptions; audience evidence (§2); principles 3.11 to 3.14 (engagement, case first, core/appendix, coverage); §4 recalibrated (core 60, discussion and bridge in core, polls 4 with varied formats, term cap, presentation slot, fact re-verification, rubric shape); case audience-fit criterion, case pages, rename-versus-replace (§5.3.7, §5.6, §5.7); §9 pre-session pass, session frame, three-second gate evidence, case opener; §10 items 7 to 10; dash policy resolved; §12 surface routing, Claude Code rules, autonomous rule, review loop; register entries through 2026-10-11 and R9 to R17. Section numbers cited by CASE.md (§1.8, §5.3.4, §5.5) preserved. |
+| 2.1 | 2026-11-29 | One-tab teaching: §3.12, §5.6, §9.0 item 3 and §9.1 first bullet reworded so the session opens on the lesson's case opener, which carries the generated deliverable; one §13.1 entry. No section renumbered. |
 
 ---
 

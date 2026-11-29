@@ -2,11 +2,14 @@
 /**
  * test-case-viewer.mjs — the case-facts viewer, exercised in a real browser.
  *
- * verify-browser.mjs already asserts that the dialog opens and that the tabs
+ * verify-browser.mjs already asserts that the panel opens and that the tabs
  * switch. It says nothing about the parts a keyboard reader depends on, and
- * nothing about the second affordance, so those were the parts that were
- * quietly missing: of the six hand-written controllers this replaced, four
- * returned focus and two did not, and none of the six trapped it.
+ * nothing about the second affordance.
+ *
+ * Until 2026-11-29 the viewer was a modal dialog and this file asserted a veil
+ * and a focus trap. It is now a docked panel beside the lesson
+ * (docs/changes/2026-11-29-declutter), so the assertions are the opposite ones:
+ * nothing on the page is hidden, focus can leave, and the page makes room.
  *
  * Every assertion below is measured against the rendered page. Nothing here
  * reads the source and concludes the behaviour from it.
@@ -47,6 +50,9 @@ for (const rel of LESSONS) {
   await page.waitForTimeout(250);
   console.log(`\n--- ${rel} ---`);
 
+  const pre = await page.evaluate(() => ({
+    hiddenBefore: [...document.body.children].filter((e) => e.getAttribute('aria-hidden') === 'true').length }));
+
   /* ---- V1 one entry point, in persistent chrome, reachable by keyboard ---- */
   const entry = await page.evaluate(() => {
     const b = document.getElementById('caseBtn');
@@ -55,7 +61,7 @@ for (const rel of LESSONS) {
     const bar = b.closest('#topbar,[class*="topbar"],[class*="tb"]');
     return { tag: b.tagName, text: b.textContent.trim(), tabIndex: b.tabIndex,
              pos: cs.position, fixedAncestor: !!bar || cs.position === 'fixed',
-             haspopup: b.getAttribute('aria-haspopup'),
+             controls: b.getAttribute('aria-controls'), expanded: b.getAttribute('aria-expanded'),
              count: document.querySelectorAll('#caseBtn').length };
   });
   say(!!entry && entry.count === 1 && entry.tag === 'BUTTON' && entry.tabIndex >= 0,
@@ -63,9 +69,10 @@ for (const rel of LESSONS) {
       JSON.stringify(entry));
   say(!!entry && entry.fixedAncestor,
       `V1  the entry point is persistent chrome, not something to scroll back to (position: ${entry && entry.pos})`);
-  say(!!entry && entry.haspopup === 'dialog', `V1  entry point declares aria-haspopup="dialog"`);
+  say(!!entry && entry.controls === 'caseModal' && entry.expanded === 'false',
+      `V1  entry point names the panel it controls and says it is collapsed (aria-controls, aria-expanded="false")`);
 
-  /* ---- V2 the dialog announces itself, and veils the page behind it ------ */
+  /* ---- V2 the panel announces itself as a region, and veils NOTHING ------ */
   await page.evaluate(() => document.getElementById('caseBtn').focus());
   await page.keyboard.press('Enter');
   await page.waitForTimeout(120);
@@ -76,71 +83,85 @@ for (const rel of LESSONS) {
       open: m.classList.contains('open'),
       role: m.getAttribute('role'), modal: m.getAttribute('aria-modal'),
       label: m.getAttribute('aria-label'),
-      veiled: kids.length > 0 && kids.every((e) => e.getAttribute('aria-hidden') === 'true'),
+      expanded: document.getElementById('caseBtn').getAttribute('aria-expanded'),
+      hiddenNow: [...document.body.children].filter((e) => e.getAttribute('aria-hidden') === 'true').length,
       focusInside: m.contains(document.activeElement),
       focusId: document.activeElement && document.activeElement.id,
     };
   });
-  say(opened.open, `V2  Enter on the entry point opens the dialog`);
-  say(opened.role === 'dialog' && opened.modal === 'true' && !!opened.label,
-      `V2  role="dialog" aria-modal="true" and a label: "${opened.label}"`);
-  say(opened.veiled, `V2  the page behind is aria-hidden while the dialog is open`);
-  say(opened.focusInside, `V2  focus moves into the dialog on open (#${opened.focusId})`);
+  say(opened.open && opened.expanded === 'true', `V2  Enter on the entry point opens the panel and the button says expanded`);
+  say(opened.role === 'complementary' && opened.modal === null && !!opened.label,
+      `V2  role="complementary", no aria-modal, and a label: "${opened.label}"`);
+  say(opened.hiddenNow === pre.hiddenBefore,
+      `V2  opening the panel hides nothing on the page from a screen reader`);
+  say(opened.focusInside, `V2  focus moves into the panel on open (#${opened.focusId})`);
 
-  /* ---- V3 focus is TRAPPED. Tab off the end wraps, it does not escape ---- */
-  const trap = await page.evaluate(() => {
+  /* ---- V3 the page beside the panel stays in use ------------------------- */
+  const geo = await page.evaluate(() => {
+    const m = document.getElementById('caseModal').getBoundingClientRect();
+    const bar = document.getElementById('topbar');
+    const flow = document.querySelector('main,.wrap,section.slide,section');
+    const fr = flow ? flow.getBoundingClientRect() : null;
+    return { left: Math.round(m.left), right: Math.round(m.right), top: Math.round(m.top), vw: innerWidth,
+             barBottom: bar ? Math.round(bar.getBoundingClientRect().bottom) : 0,
+             flowRight: fr ? Math.round(fr.right) : null,
+             docked: document.body.classList.contains('case-docked') };
+  });
+  say(geo.right === geo.vw && geo.left >= geo.vw * 0.5 && geo.top >= geo.barBottom,
+      `V3  the panel is docked on the right, under the bar (left ${geo.left}, top ${geo.top}, viewport ${geo.vw})`);
+  say(geo.docked && (geo.flowRight === null || geo.flowRight <= geo.left + 1),
+      `V3  at 1280px the page makes room: its content ends at ${geo.flowRight}, the panel starts at ${geo.left}`);
+
+  /* Focus is NOT trapped. Tab well past the panel's last stop and focus must
+     be able to leave it for the page. */
+  const stopsN = await page.evaluate(() => {
     const m = document.getElementById('caseModal');
-    const box = m.querySelector('.inner') || m;
-    const stops = [...box.querySelectorAll('a[href],button,input,select,textarea,[tabindex]')]
+    return [...m.querySelectorAll('a[href],button,input,select,textarea,[tabindex]')]
       .filter((e) => !e.disabled && !e.hasAttribute('hidden') &&
-                     e.getAttribute('tabindex') !== '-1' && (e.offsetWidth || e.offsetHeight));
-    return { n: stops.length, lastId: stops.length ? (stops[stops.length - 1].id || stops[stops.length - 1].className) : null,
-             firstId: stops.length ? (stops[0].id || stops[0].className) : null };
+                     e.getAttribute('tabindex') !== '-1' && (e.offsetWidth || e.offsetHeight)).length;
   });
-  say(trap.n >= 2, `V3  ${trap.n} focus stops inside the dialog (first "${trap.firstId}", last "${trap.lastId}")`);
+  say(stopsN >= 2, `V3  ${stopsN} focus stops inside the panel`);
+  let left = false;
+  for (let i = 0; i < stopsN + 6 && !left; i++) {
+    await page.keyboard.press('Tab');
+    left = await page.evaluate(() => !document.getElementById('caseModal').contains(document.activeElement));
+  }
+  const stillOpen = await page.evaluate(() => document.getElementById('caseModal').classList.contains('open'));
+  say(left && stillOpen, `V3  Tab walks out of the panel into the page, and the panel stays open`);
 
-  /* Tab well past the end. Without a trap, focus lands on the page behind. */
-  for (let i = 0; i < trap.n + 4; i++) await page.keyboard.press('Tab');
-  const afterTab = await page.evaluate(() => {
-    const m = document.getElementById('caseModal');
-    return { inside: m.contains(document.activeElement),
-             where: document.activeElement ? (document.activeElement.id || document.activeElement.tagName) : 'none' };
-  });
-  say(afterTab.inside, `V3  Tab past the last stop wraps instead of escaping (landed on "${afterTab.where}")`);
-
-  await page.keyboard.down('Shift');
-  for (let i = 0; i < trap.n + 4; i++) await page.keyboard.press('Tab');
-  await page.keyboard.up('Shift');
-  const afterBack = await page.evaluate(() => {
-    const m = document.getElementById('caseModal');
-    return { inside: m.contains(document.activeElement),
-             where: document.activeElement ? (document.activeElement.id || document.activeElement.tagName) : 'none' };
-  });
-  say(afterBack.inside, `V3  Shift+Tab past the first stop wraps too (landed on "${afterBack.where}")`);
-
-  /* ---- V4 Escape closes it, and focus goes back where it came from ------- */
+  /* ---- V4 Escape closes it from inside, and focus goes back -------------- */
+  await page.keyboard.press('Escape');
+  const escOutside = await page.evaluate(() => document.getElementById('caseModal').classList.contains('open'));
+  say(escOutside, `V4  Escape pressed in the page leaves the panel open`);
+  await page.evaluate(() => { document.getElementById('caseCloseTop').click(); document.getElementById('caseBtn').focus(); });
+  await page.keyboard.press('Enter');
+  await page.waitForTimeout(120);
   await page.keyboard.press('Escape');
   await page.waitForTimeout(120);
   const closed = await page.evaluate(() => {
     const m = document.getElementById('caseModal');
-    const kids = [...document.body.children].filter((e) => e !== m);
     return { open: m.classList.contains('open'),
              focusId: document.activeElement && document.activeElement.id,
-             unveiled: kids.every((e) => e.getAttribute('aria-hidden') !== 'true') };
+             expanded: document.getElementById('caseBtn').getAttribute('aria-expanded'),
+             docked: document.body.classList.contains('case-docked') };
   });
-  say(!closed.open, `V4  Escape closes the dialog`);
+  say(!closed.open && closed.expanded === 'false' && !closed.docked, `V4  Escape pressed inside the panel closes it and the page takes its width back`);
   say(closed.focusId === 'caseBtn', `V4  focus returns to the control that opened it (landed on "#${closed.focusId}")`);
-  say(closed.unveiled, `V4  aria-hidden is lifted from the page on close`);
 
-  /* ---- V5 click-out closes it too --------------------------------------- */
-  const clickOut = await page.evaluate(() => {
-    const m = document.getElementById('caseModal');
-    document.getElementById('caseBtn').click();
-    const wasOpen = m.classList.contains('open');
-    m.dispatchEvent(new MouseEvent('click', { bubbles: true }));   /* the backdrop itself */
-    return { wasOpen, nowOpen: m.classList.contains('open') };
+  /* ---- V5 the entry point is a toggle; a Close control sits at the top --- */
+  const again = await page.evaluate(() => {
+    const m = document.getElementById('caseModal'), b = document.getElementById('caseBtn');
+    b.click(); const wasOpen = m.classList.contains('open');
+    b.click(); const closedByButton = !m.classList.contains('open');
+    b.click();
+    const top = document.getElementById('caseCloseTop');
+    const r = top ? top.getBoundingClientRect() : null, mr = m.getBoundingClientRect();
+    const nearTop = !!r && r.top - mr.top < 200 && r.width > 0;   /* above the fold of the panel */
+    if (top) top.click();
+    return { wasOpen, closedByButton, nearTop, nowOpen: m.classList.contains('open') };
   });
-  say(clickOut.wasOpen && !clickOut.nowOpen, `V5  a click on the backdrop closes it`);
+  say(again.wasOpen && again.closedByButton, `V5  a second press of the entry point closes the panel`);
+  say(again.nearTop && !again.nowOpen, `V5  a Close control sits at the top of the panel and closes it`);
 
   /* ---- V6 the Close button still closes it ------------------------------ */
   const closeBtn = await page.evaluate(() => {
@@ -223,6 +244,24 @@ for (const rel of LESSONS) {
   say(standalone.svgs === 2, `V8  both flowchart sheets survive the copy (${standalone.svgs} SVG)`);
   say(perrors.length === 0, `V8  zero JS errors in the new tab`, perrors.slice(0, 2).join(' | '));
   await popup.close();
+
+  /* ---- V10 the Terms tab: only where the page has a glossary card ------- */
+  const terms = await page.evaluate(() => {
+    const tab = document.getElementById('caseTabTerms'), panel = document.getElementById('casePanelTerms');
+    const g = document.querySelector('[data-case-terms]');
+    if (!g) return { has: false, tab: !!tab };
+    if (!tab || !panel) return { has: true, ok: false };
+    if (!document.getElementById('caseModal').classList.contains('open')) document.getElementById('caseBtn').click();
+    tab.click();
+    const r = { has: true, ok: true, inside: panel.contains(g), shown: !!(g.offsetWidth || g.offsetHeight),
+                terms: g.querySelectorAll('dt').length, sel: tab.getAttribute('aria-selected'),
+                factsOff: document.getElementById('casePanelFacts').classList.contains('case-off') };
+    document.getElementById('caseTabFacts').click(); document.getElementById('caseCloseTop').click();
+    return r;
+  });
+  if (terms.has) say(terms.ok && terms.inside && terms.shown && terms.terms >= 1 && terms.sel === 'true' && terms.factsOff,
+      `V10 the page's glossary card is the Terms tab (${terms.terms} terms, shown when selected)`, JSON.stringify(terms));
+  else say(!terms.tab, `V10 no glossary card on this page, so no Terms tab`);
 
   say(errors.length === 0, `V9  zero JS errors in the lesson across the whole exercise`, errors.slice(0, 3).join(' | '));
   await ctx.close();

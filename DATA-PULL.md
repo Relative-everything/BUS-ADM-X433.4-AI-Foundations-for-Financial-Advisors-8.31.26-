@@ -8,8 +8,8 @@ set rather than a reconciliation between two files that will drift the way the
 appendix index drifted. Every row below is derived from a `moving_target` record
 in `SOURCES.md` and from the chips the corpus actually carries.
 
-**65 of 148 works are moving targets, feeding 350 of
-712 references.**
+**65 of 148 works are moving targets, feeding 363 of
+729 references.**
 
 
 ---
@@ -53,8 +53,8 @@ version string means the version is not tracking the data.
 | Last retrieved | 2026-11-14 |
 | Last verified by the instructor | **EMPTY** |
 | Re-check before | each teaching of Session 5 |
-| References | 61 |
-| Feeds | case-1 `#deliverable` ×3 · case-1 `#built` ×2 · case-2 `#deliverable` ×2 · case-2 `#built` ×2 · case-3 `#deliverable` ×5 · case-3 `#built` ×2 · case-4 `#deliverable` ×4 · case-4 `#built` ×3 · case-5 `#brief` · case-5 `#commit` · case-5 `#deliverable` ×4 · case-5 `#built` ×5 · case-5 `#next` ×2 · S0.1 `#s0` · S1 `#s8` · S1 `#s10` · S2 `#s3` ×2 · S2 `#s5` · S2 `#s8` · S3 `#sOff` · S4 `#sWS` · S4 `#sCR` · S5 `#sCase` ×2 · S5 `#s1` ×3 · S5 `#sE2` ×2 · S5 `#sE6` ×4 · S5 `#sE5` ×4 |
+| References | 72 |
+| Feeds | case-1 `#deliverable` ×3 · case-1 `#built` ×2 · case-2 `#deliverable` ×2 · case-2 `#built` ×2 · case-3 `#deliverable` ×5 · case-3 `#built` ×2 · case-4 `#deliverable` ×4 · case-4 `#built` ×3 · case-5 `#brief` · case-5 `#commit` · case-5 `#deliverable` ×4 · case-5 `#built` ×5 · case-5 `#next` ×2 · S0.1 `#s0` · S1 `#sCase` ×2 · S1 `#s8` · S1 `#s10` · S2 `#sCase` · S2 `#s3` ×2 · S2 `#s5` · S2 `#s8` · S3 `#sCase` ×2 · S3 `#sOff` · S4 `#sCase` ×3 · S4 `#sWS` · S4 `#sCR` · S5 `#sCase` ×5 · S5 `#s1` ×3 · S5 `#sE2` ×2 · S5 `#sE6` ×4 · S5 `#sE5` ×4 |
 
 **Registered retrievals**
 
@@ -676,6 +676,42 @@ version string means the version is not tracking the data.
 | References | 2 |
 | Feeds | S5 `#sLib` ×2 |
 
+### `src-irs-590b` — Publication 590-B, Distributions from Individual Retirement Arrangements (IRAs)
+
+| | |
+|---|---|
+| Figure class | `none` |
+| Index version | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-10-12 |
+| Last verified by the instructor | **EMPTY** |
+| Re-check before | any teaching of session-2 §05 |
+| References | 2 |
+| Feeds | case-2 `#deliverable` · S2 `#sCase` |
+
+**Registered retrievals**
+
+| Pull | Lesson | Retrieved | Index version | Figures it landed in |
+|---|---|---|---|---|
+| IRS-590B-001 | S2 | 2026-10-12 | **[UNVERIFIED, needs source]** | none |
+
+### `src-irs-8606` — Form 8606, Nondeductible IRAs, and its instructions
+
+| | |
+|---|---|
+| Figure class | `none` |
+| Index version | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-10-12 |
+| Last verified by the instructor | **EMPTY** |
+| Re-check before | any teaching of session-2 §05 |
+| References | 2 |
+| Feeds | case-2 `#deliverable` · S2 `#sCase` |
+
+**Registered retrievals**
+
+| Pull | Lesson | Retrieved | Index version | Figures it landed in |
+|---|---|---|---|---|
+| IRS-8606-001 | S2 | 2026-10-12 | **[UNVERIFIED, needs source]** | none |
+
 ### `src-aa-leaderboard` — Language model leaderboard, Intelligence Index
 
 | | |
@@ -879,42 +915,6 @@ version string means the version is not tracking the data.
 | Re-check before | each teaching of Session 5 |
 | References | 1 |
 | Feeds | S5 `#sLib` |
-
-### `src-irs-590b` — Publication 590-B, Distributions from Individual Retirement Arrangements (IRAs)
-
-| | |
-|---|---|
-| Figure class | `none` |
-| Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | 2026-10-12 |
-| Last verified by the instructor | **EMPTY** |
-| Re-check before | any teaching of session-2 §05 |
-| References | 1 |
-| Feeds | case-2 `#deliverable` |
-
-**Registered retrievals**
-
-| Pull | Lesson | Retrieved | Index version | Figures it landed in |
-|---|---|---|---|---|
-| IRS-590B-001 | S2 | 2026-10-12 | **[UNVERIFIED, needs source]** | none |
-
-### `src-irs-8606` — Form 8606, Nondeductible IRAs, and its instructions
-
-| | |
-|---|---|
-| Figure class | `none` |
-| Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | 2026-10-12 |
-| Last verified by the instructor | **EMPTY** |
-| Re-check before | any teaching of session-2 §05 |
-| References | 1 |
-| Feeds | case-2 `#deliverable` |
-
-**Registered retrievals**
-
-| Pull | Lesson | Retrieved | Index version | Figures it landed in |
-|---|---|---|---|---|
-| IRS-8606-001 | S2 | 2026-10-12 | **[UNVERIFIED, needs source]** | none |
 
 ### `src-aa-index` — Intelligence Index methodology
 
