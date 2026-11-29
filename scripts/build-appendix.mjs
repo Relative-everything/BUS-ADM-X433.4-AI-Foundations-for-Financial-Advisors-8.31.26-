@@ -180,7 +180,7 @@ function model(raw) {
 
 /**
  * Reading order: the core in source order, the contents panel immediately after
- * the first core section (which is the section that carries #tierbar), and each
+ * the case opener #sCase (after the first core section where there is none), and each
  * appendix section immediately after the core section its data-insert-after
  * names, tie-broken by tier then by source order.
  */
@@ -208,10 +208,13 @@ function reorder(ms, lesson) {
     });
   }
 
+  /* The case opener comes before the contents row (PEDAGOGY 3.12: case first);
+     a lesson with no #sCase keeps the row after its first core section. */
+  const anchor = (core.find((c) => c.id === 'sCase') || core[0]).id;
   const out = [];
-  core.forEach((c, i) => {
+  core.forEach((c) => {
     out.push(c);
-    if (i === 0) out.push(div);           /* the panel, beside the tier bar */
+    if (c.id === anchor) out.push(div);   /* the panel, one closed row after the case opener */
     for (const a of byAnchor.get(c.id) || []) out.push(a);
   });
   if (out.length !== ms.length) throw new Error(`${lesson}: reorder lost a section`);
@@ -239,15 +242,27 @@ function apxLabel(s, lesson) {
 
 /* ---------------------------------------------------------------- templates */
 
+/* 2026-11-29 (docs/changes/2026-11-29-declutter): the panel is one closed row.
+   The cards and the one sentence EDITORIAL A4 reads are inside the <details>;
+   the eyebrow, with the span.mins A3 sums, is the summary. The rules below are
+   emitted here because the panel has no other page-local CSS of its own. */
 const PANEL = `<!-- APXPANEL:BEGIN generated-by=scripts/build-appendix.mjs -->
 <section class="slide apxdiv" id="apx" data-nav="Appendix contents">
-  <div class="eyebrow"><span>Appendix &middot; {{APX_N}} optional sections</span><span class="mins">{{APX_MIN}} min</span></div>
+  <style>
+  section.apxdiv{padding:14px 0}
+  section.apxdiv summary{cursor:pointer;list-style-position:inside}
+  section.apxdiv summary .eyebrow{display:inline-flex;margin:0;vertical-align:middle}
+  section.apxdiv summary:focus-visible{outline:2px solid var(--on);outline-offset:3px}
+  section.apxdiv details[open] summary{margin-bottom:14px}
+  </style>
+  <details>
+  <summary><div class="eyebrow"><span>Appendix &middot; {{APX_N}} optional sections</span><span class="mins">{{APX_MIN}} min</span></div></summary>
   <h2>Appendix contents</h2>
-  <p class="lede">{{APX_N_WORD}} optional sections, {{APX_MIN}} minutes in all. Each one is placed in the core at the point it belongs, so the depth control above adds depth in place rather than sending you to the back of the file.</p>
-  <p>The {{CORE_N}} sections of the core session run in about {{CORE_MIN}} minutes and are what always gets taught. Nothing in the core depends on anything in the appendix. Each card names the core section its appendix section follows, so what you are skipping and what it would cost are both on this page.</p>
+  <p>The {{CORE_N}} sections of the core session run in about {{CORE_MIN}} minutes. Each card names the core section its appendix section follows.</p>
   <div class="apxgrid">
 {{CARDS}}
   </div>
+  </details>
 </section>
 <!-- APXPANEL:END -->`;
 
