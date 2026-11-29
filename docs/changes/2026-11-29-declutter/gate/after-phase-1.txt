@@ -34,8 +34,3 @@ PASS  verify-stamps
 PASS  test_live_console
 PASS  verify-browser
 PASS  next-term checks
-DIRTY after gate:  M BIBLIOGRAPHY.md
-DIRTY after gate:  M DATA-PULL.md
-DIRTY after gate:  M docs/case-fact-inventory.md
-DIRTY after gate:  M docs/source-verification-queue.md
-DIRTY after gate:  M session-3/index.html
