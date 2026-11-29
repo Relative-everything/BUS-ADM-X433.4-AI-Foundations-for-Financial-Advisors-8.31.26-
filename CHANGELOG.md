@@ -10,6 +10,51 @@ Format: `## YYYY-MM-DD` with changes grouped by session.
 
 ---
 
+## 2026-11-29 · Pages cleared of text about the repository and about their own mechanics (phase 1 of 3)
+
+Branch `claude/dreamy-knuth-0hsgrt`; intent, spec, plan, gate records, word counts and handback in
+`docs/changes/2026-11-29-declutter/`; decisions D-140 to D-144 in `docs/next-term/DECISIONS.md`.
+1,826 words leave the 12 served pages (116,403 to 114,577, scripts and styles excluded). No section
+body, interaction, source, chip or case fact changed. Phases 2 (case facts in a docked side panel)
+and 3 (the finished deliverable inside the lesson's case opener) are register row DW-219.
+
+### All sessions, the hub and the case pages
+
+- **The case dialog no longer describes how it is built.** The paragraph naming `CASE.md` and two
+  scripts is gone from all 12 dialogs; the new-tab copy keeps "Synthetic case, classroom anchor only".
+  Three source lines say "the case file" where they named a file and its parts.
+- **The footer stamp is a date and a link.** "Last updated 2026-11-29. What changed".
+- **Footers are shorter.** The minute table sits in a closed "Minutes by section" row on the six
+  lessons. The sentence about the final project leaves every footer, and the figures-move note joins
+  the synthetic-case paragraph.
+
+### Hub
+
+- The "Bookmark this page" box is one sentence on the core and the appendix. The line about recorded
+  revisions is gone; the stamp already links the changelog.
+
+### Session 1
+
+- The opening loses the two "Two ways through this session" paragraphs, the Shift+U line under the
+  title and the figure-label legend (the footer carries the legend; the top bar labels Shift+U).
+
+### Sessions 1 to 5
+
+- **Appendix contents is one closed row placed after the case opener.** The case opener now starts
+  970 to 1,400 px higher (Session 1: 3,065 to 1,669 px).
+
+### Sessions 2, 3 and 4
+
+- The two predicted-split paragraphs and the two "Instructor:" labels leave the pages. The instructor
+  notes already carried fuller predicted splits and now say they are the only copy.
+
+### Case pages 1 to 4
+
+- Captured outputs show the model and the capture date; the prompt hash is on hover. Case 5 keeps
+  its hashes, because filing the hash is what that case teaches.
+
+---
+
 ## 2026-11-16 · The site restyled to the Meridian design system
 
 Branch `claude/meridian-design-unification-6v4p7m`; plan, ledger and handback in

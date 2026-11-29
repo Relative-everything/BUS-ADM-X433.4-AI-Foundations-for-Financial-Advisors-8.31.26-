@@ -1,5 +1,5 @@
 # Plan: lesson declutter and one-tab teaching
-From: spec.md. Date: 2026-11-29. Tier: Full. Status: accepted (2026-11-29, question tool: "Accept, start Phase 1"; baselines: "Stop and ask each time").
+From: spec.md. Date: 2026-11-29. Tier: Full. Status: Phase 1 implemented, Phases 2 and 3 open (accepted 2026-11-29, question tool: "Accept, start Phase 1"; baselines: "Stop and ask each time").
 
 ## Reads
 - `PEDAGOGY.md` (all): 5.6 and 9.0/9.1 assume a separate case tab; 7 requires the minute table; 4 a glossary card on the page; 1.6 flag, do not resolve.
@@ -47,4 +47,11 @@ None. No test in this plan encodes a sourced figure.
 `docs/changes/2026-11-15-meridian-restyle/gate.sh`-equivalent run with every line PASS or red only on the lines red at baseline; a rendered word-count diff per page; before and after screenshots.
 
 ## Departures from plan
-(none yet)
+Phase 1, all inside the named files unless stated:
+1. Footer disclaimers are merged into one paragraph plus the legend, not rewritten to two fixed lines. Each page's no-advice, AI-assisted and deliberately-wrong wording is kept as written (PEDAGOGY 1.3, 1.5), and Sessions 3, 4 and 5 keep the original figures-move sentence with its dashes, because shortening it moved EDITORIAL A8 and A9 (D-141).
+2. The two predicted-split paragraphs were deleted, not moved: the instructor notes already carried fuller versions (D-142). The two "Instructor:" tally labels were reworded, not removed.
+3. The hub box became one sentence, not nothing (D-143).
+4. The appendix row keeps one sentence in the form EDITORIAL A4 reads (D-144).
+5. Generated reports the plan did not name were regenerated because the gate requires them current: `BIBLIOGRAPHY.md`, `DATA-PULL.md`, `docs/source-verification-queue.md`, `docs/case-fact-inventory.md`. Their content changed by line numbers and by three fewer chip references (the Session 1 legend).
+6. `CASE.md` did not change. `MAINTAINING.md` was not in the Phase 1 list and is now stale on the appendix panel (DW-220).
+7. Step 5 touched Session 1 only: Sessions 2 to 5 had no such paragraphs. The glossary and the "Open the case first" callout stay until Phases 2 and 3.
