@@ -1,5 +1,5 @@
-# Handback: lesson declutter, phase 1 of 3 (heavy text cut)
-Branch: `claude/dreamy-knuth-0hsgrt`. Change: `docs/changes/2026-11-29-declutter/`. Tier: Full. Status: partial (Phase 1 complete; Phases 2 and 3 not started).
+# Handback: lesson declutter, phases 1 and 2 of 3 (heavy text cut; docked case panel)
+Branch: `claude/dreamy-knuth-0hsgrt`. Change: `docs/changes/2026-11-29-declutter/`. Tier: Full. Status: partial (Phases 1 and 2 complete; Phase 3 not started). The Phase 1 report follows; the Phase 2 report is the last section.
 
 ## Summary
 You asked for the repository-describing text off the served pages, a heavy cut of text about page mechanics, and a one-tab teaching layout. Phase 1, the text cut, is done on all 12 served pages: 1,826 words removed (116,403 to 114,577), and the case opener starts 950 to 1,400 px higher in every lesson. The gate reads the same as before the work on all 36 lines. The side panel (Phase 2) and the inline case deliverable (Phase 3) are not built.
@@ -53,6 +53,50 @@ None for Phase 1.
 4. **Stale governance:** `MAINTAINING.md` on the appendix panel (DW-220a); `docs/design/meridian/content-freeze.mjs` now reads red by design (DW-220d).
 
 ## Next session should
-1. Read `docs/changes/2026-11-29-declutter/plan.md` and this file, then `scripts/inject-case.mjs` and `scripts/test-case-viewer.mjs` in full.
-2. Build Phase 2 (DW-219): the docked, non-modal case panel with Facts, Map and Terms tabs, all 12 pages regenerated together, viewer tests rewritten, `MAINTAINING.md` updated including DW-220a.
-3. Draft the PEDAGOGY 5.6 and 9.1 wording and a section 13 entry for Jared's approval before Phase 3 starts.
+1. Read `docs/changes/2026-11-29-declutter/plan.md` and this file, including the Phase 2 section below.
+2. Get Jared's approval of the PEDAGOGY wording in Phase 2 flag 1 before any Phase 3 edit.
+3. Build Phase 3 (DW-219): a generator that puts each case page's finished deliverable behind the reveal of the lesson's `#sCase` opener, Session 1 first, with a `--check` in the gate; then remove the "Case N" top-bar link and Session 1's "Open the case first" callout.
+
+---
+
+# Phase 2: the docked case panel (2026-11-29)
+
+## Summary
+Case facts now opens in a panel docked on the right of all 12 pages, beside the page and not over it. The lesson stays visible and usable while it is open. Session 1's glossary is the panel's Terms tab and is out of the opening scroll, which puts Session 1's case opener at 1,208 px (3,065 px before this work began). The gate reads the same as the baseline on all 36 lines; the viewer's own test file was rewritten and passes 384 assertions.
+
+## What changed
+- Pressing Case facts opens a panel 420 px wide under the top bar. From a 1280 px window the page narrows to make room. On a narrower window, including a 1440 px window zoomed to 130%, the panel lies over the right edge of the page with no dimming.
+- The panel has a Close control at its top. Escape closes it when the keyboard focus is inside it. The Case facts button opens it and does not close it.
+- The Map tab widens the panel to 880 px so the two sheets are readable; Facts and Terms return it to 420 px.
+- Session 1 has a third tab, Terms, holding the twelve-term glossary. The other pages have Facts and Map only.
+- The fact table stacks each label above its text so it reads at 420 px.
+
+## What to watch for
+- Session 1, case opener, panel open: you should be able to rank the three facts while reading the balance sheet beside them. If any exercise looks cramped with the panel open, tell me which one.
+- Zoom to your teaching level. Past about 115% on a 1440 px screen the panel covers the right of the lesson; that is intended, and Close is at the top.
+- Sessions 3 to 5: the floating Shift+U label at the bottom right is under the open panel. The shortcut still works.
+- Press Case facts twice. The panel stays open. If you expected a toggle, see flag 2.
+
+## Verification output
+- `gate.sh`: `gate/after-phase-2.txt` agrees with `gate/baseline.txt` on all 36 lines.
+- `node scripts/test-case-viewer.mjs`: 384 PASS, 0 failure. The old assertions for a veil and a focus trap were replaced by their opposites (D-145), because the panel is no longer a dialog. This is a rewritten test, named in the plan, and not a test edited to let unchanged code pass.
+- Two checks went red during the build and were fixed in the code, not in the checks: `verify-browser` check 13 on five pages (a toggling button; D-146) and the skill's `validate_dom` on Sessions 2, 3 and 5 (the script named an id those pages do not carry; it now finds the glossary by attribute).
+- Screenshots: `shots/p2-*.png` (Session 1 with Facts, Terms and Map at 1440 px; Facts at 130% zoom and at phone width; the hub, Case 1 and Session 4).
+
+## Self-review findings
+Important: none.
+Nits (5 of 6, all DW-221): the shared sheet still carries the overlay rules the panel overrides; the element is still named `#caseModal`; a glossary moved into the panel does not print; Shift+U label under the panel on Sessions 3 to 5; dragging inside an exercise with the panel open was not tested by hand.
+Looked for and did not find: a page script that reads `#caseModal`'s old modal attributes (none; `verify-browser` and the outline script use only the ids and the `open` class, both kept); a network request, storage call or new external dependency (none); a difference between the 12 generated copies (`verify-case` passes: one hash); the new tab picking up the glossary (it is removed from the copy; the new-tab assertions pass unchanged).
+
+## Flags
+### Blocking for Phase 3 only
+1. **PEDAGOGY wording, for your approval.** Phase 3 makes the lesson, not the case page, the thing on screen at minute zero. Proposed text:
+   - 3.12, first sentence: "Each session begins on its case opener" (now: "on its case page").
+   - 5.6, last sentence: "Lesson pages keep their session > section scroll format. Each lesson's case opener carries the case page's commitment and, behind its reveal, the finished deliverable, generated from the case page so the two cannot drift. The case page remains the pre-class reading and the fuller record: how it was built, and the check." (now: "...and are not rebuilt to accommodate cases.")
+   - 9.0 item 3: "Lesson file open at its case opener before the room fills." (now: "Case page and lesson file open in tabs...")
+   - 9.1, first bullet: "Open the lesson's case opener at minute zero." (now: "Open the case page at minute zero.")
+   - 13.1: one dated row recording the change and its reason (three surfaces in class; the lesson already repeated the commitment).
+
+### Non-blocking
+2. **The Case facts button does not toggle (D-146).** A toggle is the more usual behaviour for a side panel. It needs one line in the generator and a change to `verify-browser.mjs` check 13, which presses every control and then expects the panel open. Say so if you want it.
+3. **Sessions 2 to 5 have no glossary card**, so no Terms tab, though PEDAGOGY 4 asks for one on every session page (DW-221c). Pre-existing; adding the four glossaries is content work for you to direct.

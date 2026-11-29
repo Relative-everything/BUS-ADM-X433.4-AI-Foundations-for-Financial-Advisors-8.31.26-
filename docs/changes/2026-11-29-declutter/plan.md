@@ -1,5 +1,5 @@
 # Plan: lesson declutter and one-tab teaching
-From: spec.md. Date: 2026-11-29. Tier: Full. Status: Phase 1 implemented, Phases 2 and 3 open (accepted 2026-11-29, question tool: "Accept, start Phase 1"; baselines: "Stop and ask each time").
+From: spec.md. Date: 2026-11-29. Tier: Full. Status: Phases 1 and 2 implemented, Phase 3 open (accepted 2026-11-29, question tool: "Accept, start Phase 1"; baselines: "Stop and ask each time").
 
 ## Reads
 - `PEDAGOGY.md` (all): 5.6 and 9.0/9.1 assume a separate case tab; 7 requires the minute table; 4 a glossary card on the page; 1.6 flag, do not resolve.
@@ -55,3 +55,8 @@ Phase 1, all inside the named files unless stated:
 5. Generated reports the plan did not name were regenerated because the gate requires them current: `BIBLIOGRAPHY.md`, `DATA-PULL.md`, `docs/source-verification-queue.md`, `docs/case-fact-inventory.md`. Their content changed by line numbers and by three fewer chip references (the Session 1 legend).
 6. `CASE.md` did not change. `MAINTAINING.md` was not in the Phase 1 list and is now stale on the appendix panel (DW-220).
 7. Step 5 touched Session 1 only: Sessions 2 to 5 had no such paragraphs. The glossary and the "Open the case first" callout stay until Phases 2 and 3.
+
+Phase 2:
+8. The Terms tab is built at load from the page's own glossary card (`data-case-terms`), not generated into the case block, because the block is byte-identical in 12 files (D-147). Only Session 1 has a card; one attribute was added to it. The other five lessons' glossary blocks did not change because they do not exist.
+9. The entry button opens and does not toggle, so `verify-browser.mjs`, which the plan does not name, did not change (D-146). A Close control was added at the top of the panel.
+10. The `.case-*` CSS in the 12 pages did not change; the panel's rules are emitted by the generator into the case block. `CHANGELOG.md`, `DECISIONS.md`, `docs/deferred-work.md` and the regenerated `docs/case-fact-inventory.md` changed as records.

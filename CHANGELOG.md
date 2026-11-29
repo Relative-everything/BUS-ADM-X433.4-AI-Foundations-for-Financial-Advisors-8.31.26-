@@ -10,6 +10,26 @@ Format: `## YYYY-MM-DD` with changes grouped by session.
 
 ---
 
+## 2026-11-29 · The case facts open beside the lesson (declutter, phase 2 of 3)
+
+Records in `docs/changes/2026-11-29-declutter/`; decisions D-145 and D-146.
+
+### All sessions, the hub and the case pages
+
+- **Case facts is a docked panel, not a dialog.** It opens on the right, under the bar. From
+  1280 px the page makes room for it; on a narrower window it lies over the right edge. Nothing
+  behind it is dimmed or blocked, and the lesson scrolls and works while it is open. The Map tab
+  widens it so the two sheets can be read.
+- **Close is at the top of the panel.** The Case facts button opens it; Close, or Escape pressed
+  inside it, closes it.
+
+### Session 1
+
+- **The glossary is the panel's Terms tab** and no longer sits in the opening scroll. The case
+  opener starts at 1,198 px, from 3,065 px before this work began.
+
+---
+
 ## 2026-11-29 · Pages cleared of text about the repository and about their own mechanics (phase 1 of 3)
 
 Branch `claude/dreamy-knuth-0hsgrt`; intent, spec, plan, gate records, word counts and handback in
