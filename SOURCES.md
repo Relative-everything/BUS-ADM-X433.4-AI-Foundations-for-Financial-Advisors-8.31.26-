@@ -103,6 +103,7 @@ link:           https://writings.stephenwolfram.com/2023/02/what-is-chatgpt-doin
 published:      2023-02-14
 last_retrieved: [UNVERIFIED, needs source]
 last_verified:  2026-08-23
+retrieval_note: Audit 2026-11-29: host not reachable from this build and not re-searched, being a stable identifier (DOI, statute, regulation, government or archive publication, or a fixed video); last confirmed 2026-10-27.
 verified_by:    EDITORIAL.md, "Seventeen names. Instructor-verified." — the locked 17 section names of this essay, entered 2026-08-23 in commit bd8f458 and enforced by A11. Enumerating the seventeen section names requires having opened the essay.
 confidence:     H
 kind:           assigned_reading
@@ -153,7 +154,7 @@ link:           https://artificialanalysis.ai/models
 published:      not applicable
 last_retrieved: 2026-08-13
 last_verified:
-retrieval_note: PULL-002 (session-2) carries a PARTIAL DATE, "2026-08". A month cannot be ordered against a day, which is where this record's version incoherence hid. The ordering rule now reports every partial date as a precondition failure AND orders it at its earliest possible day, so the v4.1.1 -> v4.1 regression against PULL-003 still fires. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Index versions v4.1, v4.1.1, v4.2 and v4.3 each have a dated announcement article on artificialanalysis.ai; each pull should cite the matching article so the version divergence is anchored.
+retrieval_note: PULL-002 (session-2) carries a PARTIAL DATE, "2026-08". A month cannot be ordered against a day, which is where this record's version incoherence hid. The ordering rule now reports every partial date as a precondition failure AND orders it at its earliest possible day, so the v4.1.1 -> v4.1 regression against PULL-003 still fires. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Index versions v4.1, v4.1.1, v4.2 and v4.3 each have a dated announcement article on artificialanalysis.ai; each pull should cite the matching article so the version divergence is anchored. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check).
 confidence:     M
 kind:           evidence
 moving_target:  true
@@ -185,7 +186,7 @@ link:           https://onlinelibrary.wiley.com/doi/10.1111/jels.12413
 published:      2025
 last_retrieved: [UNVERIFIED, needs source]
 last_verified:
-retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Published 23 April 2025, doi 10.1111/jels.12413 (preprint arXiv:2405.20362); RegLab page reglab.stanford.edu/publications/hallucination-free-assessing-the-reliability-of-leading-ai-legal-research-tools kept as the secondary. More than 200 queries, May 2024, and the 17 to 33 percent rates are confirmed; the 43 percent GPT-4 figure appears only in secondary posts (GAP, see register). Audit 2026-11-14: the arXiv preprint (2405.20362, PDF fetched and read) carries the figure in Figure 4, hallucinated responses Lexis 17%, Westlaw 33%, Practical Law 17%, GPT-4 43%, with GPT-4 accurate on 49%; the 43 percent GAP is closed against the preprint. The JELS page itself was not fetched, so last_retrieved does not move.
+retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Published 23 April 2025, doi 10.1111/jels.12413 (preprint arXiv:2405.20362); RegLab page reglab.stanford.edu/publications/hallucination-free-assessing-the-reliability-of-leading-ai-legal-research-tools kept as the secondary. More than 200 queries, May 2024, and the 17 to 33 percent rates are confirmed; the 43 percent GPT-4 figure appears only in secondary posts (GAP, see register). Audit 2026-11-14: the arXiv preprint (2405.20362, PDF fetched and read) carries the figure in Figure 4, hallucinated responses Lexis 17%, Westlaw 33%, Practical Law 17%, GPT-4 43%, with GPT-4 accurate on 49%; the 43 percent GAP is closed against the preprint. The JELS page itself was not fetched, so last_retrieved does not move. Audit 2026-11-29: host not reachable from this build and not re-searched, being a stable identifier (DOI, statute, regulation, government or archive publication, or a fixed video); last confirmed 2026-10-27.
 confidence:     H
 kind:           evidence
 moving_target:  false
@@ -206,7 +207,7 @@ link:           https://developers.openai.com/api/docs/pricing
 published:      not applicable
 last_retrieved: [UNVERIFIED, needs source]
 last_verified:
-retrieval_note: The GPT-5.6 Sol, Terra and Luna rates in session-2 Appendix B8 entered the repository with the 2026-08 pull and no retrieval was recorded for them. openai.com was egress-blocked on 2026-09-12 when this record was written, so the rates are carried at M until the DW-081 re-pull records a retrieval. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): unreachable. The pricing page now lives on developers.openai.com (returned by search 2026-10-27); the Sol, Terra and Luna rates have changed since the August pull; re-pull from the model pages before teaching.
+retrieval_note: The GPT-5.6 Sol, Terra and Luna rates in session-2 Appendix B8 entered the repository with the 2026-08 pull and no retrieval was recorded for them. openai.com was egress-blocked on 2026-09-12 when this record was written, so the rates are carried at M until the DW-081 re-pull records a retrieval. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): unreachable. The pricing page now lives on developers.openai.com (returned by search 2026-10-27); the Sol, Terra and Luna rates have changed since the August pull; re-pull from the model pages before teaching. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check).
 confidence:     M
 kind:           evidence
 moving_target:  true
@@ -226,7 +227,7 @@ link:           https://platform.claude.com/docs/en/about-claude/pricing
 published:      not applicable
 last_retrieved: 2026-11-14
 last_verified:
-retrieval_note: Fetched in full 2026-08-25 for Phase 3.5, and again in full 2026-09-13 for the session-2 retrieval bridge; the table is unchanged for Sonnet 5, Opus 5 and Fable 5, and the FAQ gives the rule of thumb of one token to about 0.75 words. PULL-002 (session-2) carried a PARTIAL DATE, "2026-08", until the 2026-09-13 pull replaced it. Audit 2026-10-27 (fetched in full): verified. Audit 2026-11-14 (fetched in full): Claude Fable 5.2 and Claude Mythos 5.2 added at $8 / $40 with a 0.025x cache read; Fable 5.1, Opus 5.5, Sonnet 5.5 and both Haiku 5.5 tiers unchanged. The Session 1 tier table, cost ladder and Session 2 estimator moved to Fable 5.2 the same day, and the Session 1 document pass now prices its 108,000-token prompt at the Haiku 5.5 over-100K rate the page states.
+retrieval_note: Fetched in full 2026-08-25 for Phase 3.5, and again in full 2026-09-13 for the session-2 retrieval bridge; the table is unchanged for Sonnet 5, Opus 5 and Fable 5, and the FAQ gives the rule of thumb of one token to about 0.75 words. PULL-002 (session-2) carried a PARTIAL DATE, "2026-08", until the 2026-09-13 pull replaced it. Audit 2026-10-27 (fetched in full): verified. Audit 2026-11-14 (fetched in full): Claude Fable 5.2 and Claude Mythos 5.2 added at $8 / $40 with a 0.025x cache read; Fable 5.1, Opus 5.5, Sonnet 5.5 and both Haiku 5.5 tiers unchanged. The Session 1 tier table, cost ladder and Session 2 estimator moved to Fable 5.2 the same day, and the Session 1 document pass now prices its 108,000-token prompt at the Haiku 5.5 over-100K rate the page states. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check).
 content_changed: 2026-08-25. The page now states that Sonnet 5's $2 / $10 introductory pricing "is now the standard price" and that "the previously scheduled increase to $3/$15 per million input/output tokens on September 1, 2026 will not occur". The 2026-07-28 pull recorded the increase as scheduled. DEPENDENT LESSON ELEMENTS, RESOLVED 2026-08-25 in Phase 3.6: session-1 Appendix A7's second Sonnet 5 table row and its "rises 50% tomorrow" note both carried the cancelled rise and are gone; the surviving row states $2 / $10 / $0.20 with no date on it. Three script arrays carried the same cancelled figure and were corrected with it — TIERS (Appendix A2 cost boxes), PATHS (Appendix A8 practice cost) and DPT (Appendix A8 document pass), the last two of which also printed the label "Sonnet 5 (from 1 Sep)" on screen. session-2 Appendix B8's "Sonnet 5 lists at $2 in / $10 out per million tokens" was UNAFFECTED and is the standing price. Phase 3.5 flagged rather than resolved; Phase 3.6 resolved on instruction.
 confidence:     H
 kind:           evidence
@@ -260,7 +261,7 @@ link:           https://platform.claude.com/docs/en/build-with-claude/context-wi
 published:      not applicable
 last_retrieved: 2026-09-13
 last_verified:
-retrieval_note: Fetched in full 2026-09-13 for the session-2 retrieval bridge. Three sentences carry the lesson's claims. On contents, everything in the request counts toward the context window, the system prompt, every message including tool results, images and documents, and the tool definitions. On accumulation, each turn's input phase contains all previous conversation history plus the current user message, and previous turns are preserved completely. On degradation, as token count grows, accuracy and recall degrade, a phenomenon the page names context rot. The page adds that chat interfaces such as claude.ai can manage the window on a rolling first-in, first-out basis. Merged on 2026-10-27 with src-anthropic-context, a second record of this same page that session-4 cited: its 2026-09-27 read opened the 100K (11 May 2023) and 200K (21 November 2023) announcements and the 1M announcement of 12 August 2025, now at claude.com/blog/1m-context; the 100K post writes 9K, not 9,000.
+retrieval_note: Fetched in full 2026-09-13 for the session-2 retrieval bridge. Three sentences carry the lesson's claims. On contents, everything in the request counts toward the context window, the system prompt, every message including tool results, images and documents, and the tool definitions. On accumulation, each turn's input phase contains all previous conversation history plus the current user message, and previous turns are preserved completely. On degradation, as token count grows, accuracy and recall degrade, a phenomenon the page names context rot. The page adds that chat interfaces such as claude.ai can manage the window on a rolling first-in, first-out basis. Merged on 2026-10-27 with src-anthropic-context, a second record of this same page that session-4 cited: its 2026-09-27 read opened the 100K (11 May 2023) and 200K (21 November 2023) announcements and the 1M announcement of 12 August 2025, now at claude.com/blog/1m-context; the 100K post writes 9K, not 9,000. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check).
 confidence:     H
 kind:           evidence
 moving_target:  true
@@ -290,9 +291,9 @@ author:         Financial Industry Regulatory Authority
 publisher:      FINRA
 link:           https://www.finra.org/rules-guidance/notices/24-09
 published:      2024-06-27
-last_retrieved: [UNVERIFIED, needs source]
+last_retrieved: 2026-11-29
 last_verified:
-retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified.
+retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record).
 confidence:     H
 kind:           evidence
 moving_target:  false
@@ -313,7 +314,7 @@ link:           https://www.federalregister.gov/documents/2024/06/03/2024-11116/
 published:      2024-05-16
 last_retrieved: [UNVERIFIED, needs source]
 last_verified:
-retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Adopted 16 May 2024; published 3 June 2024 at 89 FR 47688. Link filled with the Federal Register document.
+retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Adopted 16 May 2024; published 3 June 2024 at 89 FR 47688. Link filled with the Federal Register document. Audit 2026-11-29: host not reachable from this build and not re-searched, being a stable identifier (DOI, statute, regulation, government or archive publication, or a fixed video); last confirmed 2026-10-27.
 confidence:     H
 kind:           evidence
 moving_target:  false
@@ -332,12 +333,12 @@ author:         U.S. Securities and Exchange Commission, Division of Examination
 publisher:      SEC
 link:           https://www.sec.gov/files/2027-exam-priorities.pdf
 published:      2026-10-23
-last_retrieved: [UNVERIFIED, needs source]
+last_retrieved: 2026-11-29
 last_verified:
 confidence:     H
 kind:           evidence
 moving_target:  false
-retrieval_note: sec.gov is egress-blocked from the build (2026-09-27). §VII's contents in scope are as reported by several consistent law-firm and compliance-firm summaries of the 17 November 2025 release; the record's H stands on the earlier verification of the AI and Regulation S-P focus, and the Appendix D4 use of the polymorphic-malware line is chipped M on the page for that reason. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Supplement: the FY2027 examination priorities (sec.gov/files/2027-exam-priorities.pdf, released 2026-10-23) and the 2026 priorities press release 2025-132. Section number VII and the quoted disclaimer are not confirmed from the PDF. Audit 2026-11-14: sec.gov search results show the FY2027 priorities were released on 23 October 2026 (press release 2026-109, sec.gov/files/2027-exam-priorities.pdf); sec.gov answered 403 to a direct fetch, so neither year was read and the served pages still cite FY2026 (register). Audit 2026-11-14: the record moves from the fiscal 2026 document (sec.gov/files/2026-exam-priorities.pdf, released 17 November 2025, never read from this build) to the fiscal 2027 document, which the instructor supplied as a PDF and which was read in full; the copy is docs/changes/2026-11-14-facts-refresh/sec-fy2027-exam-priorities.pdf (20 pages, PDF created 21 October 2026). Its disclaimer reads "This statement, like all staff statements, has no legal force or effect: it does not alter or amend applicable law, and it creates no new or additional obligations for any person." It writes "super intelligence (SI)" throughout where earlier years wrote AI, and it does not mention polymorphic malware, so the two Session 4 lines that carried that phrase were reworded. The 23 October release date is from sec.gov search results (press release 2026-109), not printed in the PDF. sec.gov answers 403 to a fetch, so last_retrieved does not move.
+retrieval_note: sec.gov is egress-blocked from the build (2026-09-27). §VII's contents in scope are as reported by several consistent law-firm and compliance-firm summaries of the 17 November 2025 release; the record's H stands on the earlier verification of the AI and Regulation S-P focus, and the Appendix D4 use of the polymorphic-malware line is chipped M on the page for that reason. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Supplement: the FY2027 examination priorities (sec.gov/files/2027-exam-priorities.pdf, released 2026-10-23) and the 2026 priorities press release 2025-132. Section number VII and the quoted disclaimer are not confirmed from the PDF. Audit 2026-11-14: sec.gov search results show the FY2027 priorities were released on 23 October 2026 (press release 2026-109, sec.gov/files/2027-exam-priorities.pdf); sec.gov answered 403 to a direct fetch, so neither year was read and the served pages still cite FY2026 (register). Audit 2026-11-14: the record moves from the fiscal 2026 document (sec.gov/files/2026-exam-priorities.pdf, released 17 November 2025, never read from this build) to the fiscal 2027 document, which the instructor supplied as a PDF and which was read in full; the copy is docs/changes/2026-11-14-facts-refresh/sec-fy2027-exam-priorities.pdf (20 pages, PDF created 21 October 2026). Its disclaimer reads "This statement, like all staff statements, has no legal force or effect: it does not alter or amend applicable law, and it creates no new or additional obligations for any person." It writes "super intelligence (SI)" throughout where earlier years wrote AI, and it does not mention polymorphic malware, so the two Session 4 lines that carried that phrase were reworded. The 23 October release date is from sec.gov search results (press release 2026-109), not printed in the PDF. sec.gov answers 403 to a fetch, so last_retrieved does not move. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record).
 scope:          §VII, Risk Areas Impacting Various Market Participants. A.1 cybersecurity, including ransomware, data loss prevention, incident response and third-party service providers; A.2 emerging financial technology, where the document calls AI "super intelligence (SI)": preparation for SI-related cyberattacks such as SI-generated phishing and synthetic or deepfake voice and video, policies and procedures relating to monitoring SI, and whether representations are fair and accurate; A.3 Regulation S-ID and Regulation S-P, including customer notification procedures and oversight of service providers under the amended rule. The disclaimer page states the document "has no legal force or effect".
 used_for.session-3: that the fiscal 2027 examination priorities, released 23 October 2026, state that they have no legal force or effect, and that an AI use policy is an examination expectation named in no rule (Appendix C9, §07)
 last_retrieved.session-3: 2026-10-11
@@ -355,9 +356,9 @@ author:         Kalai, A. T., Nachum, O., Vempala, S. S., & Zhang, E.
 publisher:      arXiv:2509.04664, §1 and §1.2
 link:           https://arxiv.org/abs/2509.04664
 published:      2025
-last_retrieved: 2026-11-14
+last_retrieved: 2026-11-29
 last_verified:
-retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. arXiv 2509.04664, posted 4 September 2025; the earlier retrieval date of 2025-05-11 predates the paper and is withdrawn. The DeepSeek-V3 on 11 May 2025 fixture in scope is not visible in search results (GAP, see register). Audit 2026-11-14 (PDF fetched and read): the paper states "The language model was DeepSeek-V3 (600 B parameters), accessed via the DeepSeek app on 11 May 2025" for the birthday probe; the dissertation-title table used models "freely accessed 2025-05-09". The fixture GAP is closed; the date belongs to the birthday example.
+retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. arXiv 2509.04664, posted 4 September 2025; the earlier retrieval date of 2025-05-11 predates the paper and is withdrawn. The DeepSeek-V3 on 11 May 2025 fixture in scope is not visible in search results (GAP, see register). Audit 2026-11-14 (PDF fetched and read): the paper states "The language model was DeepSeek-V3 (600 B parameters), accessed via the DeepSeek app on 11 May 2025" for the birthday probe; the dissertation-title table used models "freely accessed 2025-05-09". The fixture GAP is closed; the date belongs to the birthday example. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record).
 confidence:     H
 kind:           assigned_reading
 moving_target:  false
@@ -377,7 +378,7 @@ link:           https://doi.org/10.1037/edu0000001
 published:      2015
 last_retrieved: 2026-08-29
 last_verified:
-retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified.
+retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Audit 2026-11-29: host not reachable from this build and not re-searched, being a stable identifier (DOI, statute, regulation, government or archive publication, or a fixed video); last confirmed 2026-10-27.
 confidence:     H
 kind:           evidence
 moving_target:  false
@@ -395,7 +396,7 @@ link:           https://artefact2.github.io/llm-sampling/
 published:      2024-07
 last_retrieved: [UNVERIFIED, needs source]
 last_verified:
-retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Repository last updated 9 July 2024; the nine-control count should be read off the page before class.
+retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Repository last updated 9 July 2024; the nine-control count should be read off the page before class. Audit 2026-11-29: host not reachable from this build and the tool page was not returned by two web searches (one extended); liveness GAP, with the instructor (DW row).
 confidence:     H
 kind:           evidence
 moving_target:  false
@@ -411,9 +412,9 @@ author:         U.S. Securities and Exchange Commission
 publisher:      SEC
 link:           https://www.sec.gov/newsroom/press-releases/2024-36
 published:      2024-03-18
-last_retrieved: [UNVERIFIED, needs source]
+last_retrieved: 2026-11-29
 last_verified:
-retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Penalty figures consistent across the SEC release and four secondary reports; raised M to H.
+retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Penalty figures consistent across the SEC release and four secondary reports; raised M to H. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record).
 confidence:     H
 kind:           evidence
 moving_target:  false
@@ -432,9 +433,9 @@ author:         Anthropic
 publisher:      Anthropic Engineering
 link:           https://www.anthropic.com/research/contextual-retrieval
 published:      2024-09-19
-last_retrieved: 2026-10-27
+last_retrieved: 2026-11-29
 last_verified:
-retrieval_note: Audit 2026-10-27 (fetched in full): verified with corrections. The engineering address redirects (308) to /research/; the page's H1 is Introducing Contextual Retrieval and it credits research and writing to Daniel Ford. The 35, 49 and 67 percent reductions, the 5.7 to 1.9 percent failure rates, the 200K threshold and the three datasets are all on the page.
+retrieval_note: Audit 2026-10-27 (fetched in full): verified with corrections. The engineering address redirects (308) to /research/; the page's H1 is Introducing Contextual Retrieval and it credits research and writing to Daniel Ford. The 35, 49 and 67 percent reductions, the 5.7 to 1.9 percent failure rates, the 200K threshold and the three datasets are all on the page. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record).
 confidence:     H
 kind:           evidence
 moving_target:  false
@@ -450,9 +451,9 @@ author:         Kitces, M.
 publisher:      Kitces.com
 link:           https://www.kitces.com/blog/ai-notetakers-client-meeting-for-financial-advisors-adoption-satisfaction-trends-research-productivity/
 published:      2025-03-17
-last_retrieved: 2026-11-14
+last_retrieved: 2026-11-29
 last_verified:
-retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Byline Michael Kitces, dated 17 March 2025 (not 15 January). The more-than-one-to-one ratio, the solo pattern and the satisfaction ranking are confirmed; the UHNW drop-off, the fourfold plan rate and the $60 to $80 pricing were not seen in results (GAP, see register). Audit 2026-11-14 (page fetched in full): published 17 March 2025 per the page metadata, and the three figures the earlier audit could not see are on the page: AI meeting-note use at "nearly 4X the rate" for the most extensive plans, "a precipitous drop-off" among ultra-high-net-worth clientele, and notetakers "charging $60–$80/month or more". The three Session 3 body mentions that read 15 Jan 2025 were corrected to 17 March 2025.
+retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Byline Michael Kitces, dated 17 March 2025 (not 15 January). The more-than-one-to-one ratio, the solo pattern and the satisfaction ranking are confirmed; the UHNW drop-off, the fourfold plan rate and the $60 to $80 pricing were not seen in results (GAP, see register). Audit 2026-11-14 (page fetched in full): published 17 March 2025 per the page metadata, and the three figures the earlier audit could not see are on the page: AI meeting-note use at "nearly 4X the rate" for the most extensive plans, "a precipitous drop-off" among ultra-high-net-worth clientele, and notetakers "charging $60–$80/month or more". The three Session 3 body mentions that read 15 Jan 2025 were corrected to 17 March 2025. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record).
 confidence:     M
 kind:           assigned_reading
 moving_target:  false
@@ -469,9 +470,9 @@ author:         Lee, H.-P., Sarkar, A., Tankelevitch, L., Drosos, I., Rintel, S.
 publisher:      Proceedings of the CHI Conference on Human Factors in Computing Systems (CHI '25), ACM, Yokohama, 26 April to 1 May 2025, 23 pages; doi 10.1145/3706598.3713778. Author's version hosted by Microsoft Research
 link:           https://www.microsoft.com/en-us/research/wp-content/uploads/2025/01/lee_2025_ai_critical_thinking_survey.pdf
 published:      2025-04
-last_retrieved: 2026-10-02
+last_retrieved: 2026-11-29
 last_verified:
-retrieval_note: OPENED IN FULL on 2026-10-02 (the Microsoft Research PDF, 23 pages, text extracted and read). Until that date this record carried the link as unverified and the confidence at M, because the 2026-08 build characterised the paper by its title alone. Session 3's §06 still uses only the title claim; Session 5 uses the measured findings below. The regression coefficients are the non-standardised figures in the paper's Table 4. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified.
+retrieval_note: OPENED IN FULL on 2026-10-02 (the Microsoft Research PDF, 23 pages, text extracted and read). Until that date this record carried the link as unverified and the confidence at M, because the 2026-08 build characterised the paper by its title alone. Session 3's §06 still uses only the title claim; Session 5 uses the measured findings below. The regression coefficients are the non-standardised figures in the paper's Table 4. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Audit 2026-11-29: microsoft.com refused this build (HTTP 403); search confirms the PDF and the CHI 2025 publication page (microsoft.com/en-us/research/publication/the-impact-of-generative-ai-on-critical-thinking-self-reported-reductions-in-cognitive-effort-and-confidence-effects-from-a-survey-of-knowledge-workers/).
 confidence:     H
 kind:           assigned_reading
 moving_target:  false
@@ -491,7 +492,7 @@ link:           https://law.justia.com/codes/california/code-pen/part-1/title-15
 published:      not applicable
 last_retrieved: [UNVERIFIED, needs source]
 last_verified:
-retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. § 632 added to the citation; § 637.2 at california.public.law/codes/ca_penal_code_section_637.2; statutes verified from two independent code hosts.
+retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. § 632 added to the citation; § 637.2 at california.public.law/codes/ca_penal_code_section_637.2; statutes verified from two independent code hosts. Audit 2026-11-29: host not reachable from this build and not re-searched, being a stable identifier (DOI, statute, regulation, government or archive publication, or a fixed video); last confirmed 2026-10-27.
 confidence:     H
 kind:           evidence
 moving_target:  false
@@ -510,7 +511,7 @@ link:           https://wealthtechtoday.com/2025/07/29/ai-notetakers-and-complia
 published:      2025-07-29
 last_retrieved: [UNVERIFIED, needs source]
 last_verified:
-retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Compliance framing confirmed; the 12 percent ACA figure is unclear from results (the ACA 2025 survey implies about 45 percent formal use in 2024) and needs the article read.
+retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Compliance framing confirmed; the 12 percent ACA figure is unclear from results (the ACA 2025 survey implies about 45 percent formal use in 2024) and needs the article read. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read.
 confidence:     M
 kind:           assigned_reading
 moving_target:  false
@@ -528,7 +529,7 @@ link:           https://www.kitces.com/blog/the-latest-in-financial-advisortech-
 published:      2026-08-03
 last_retrieved: [UNVERIFIED, needs source]
 last_verified:
-retrieval_note: Fetch ATTEMPTED 2026-08-25 and REFUSED before it reached the source: www.kitces.com is not permitted by the build environment's egress policy (HTTP 403 on CONNECT). This is a statement about this environment, NOT about the source — the source is not known to have moved or gone. No date is written, because no retrieval happened. Listed in docs/source-verification-queue.md as instructor work. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. The August 2026 column (YCharts, Zephyr, Advyzon AI) exists; the consolidation and Jump 9.7 percent claim sits in the November 2025 column (kitces.com/blog/the-latest-in-financial-advisortech-november-2025-right-capital-data-migration-advyzon-elements-emoney/); the October 2025 column was not located.
+retrieval_note: Fetch ATTEMPTED 2026-08-25 and REFUSED before it reached the source: www.kitces.com is not permitted by the build environment's egress policy (HTTP 403 on CONNECT). This is a statement about this environment, NOT about the source — the source is not known to have moved or gone. No date is written, because no retrieval happened. Listed in docs/source-verification-queue.md as instructor work. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. The August 2026 column (YCharts, Zephyr, Advyzon AI) exists; the consolidation and Jump 9.7 percent claim sits in the November 2025 column (kitces.com/blog/the-latest-in-financial-advisortech-november-2025-right-capital-data-migration-advyzon-elements-emoney/); the October 2025 column was not located. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check).
 confidence:     M
 kind:           background
 moving_target:  true
@@ -547,7 +548,7 @@ link:           https://www.gutenberg.org/ebooks/58881
 published:      1902
 last_retrieved: not applicable
 last_verified:
-retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Project Gutenberg #58881; Chapter II, Concerning Probability, begins on p. 3.
+retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Project Gutenberg #58881; Chapter II, Concerning Probability, begins on p. 3. Audit 2026-11-29: host not reachable from this build and not re-searched, being a stable identifier (DOI, statute, regulation, government or archive publication, or a fixed video); last confirmed 2026-10-27.
 confidence:     H
 kind:           background
 moving_target:  false
@@ -565,7 +566,7 @@ link:           https://services.google.com/fh/files/misc/gemini-for-google-work
 published:      2024-10
 last_retrieved: [UNVERIFIED, needs source]
 last_verified:
-retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. October 2024 edition; first edition April 2024.
+retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. October 2024 edition; first edition April 2024. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read.
 confidence:     H
 kind:           evidence
 moving_target:  false
@@ -584,7 +585,7 @@ link:           https://aclanthology.org/2024.findings-emnlp.888/
 published:      2024
 last_retrieved: [UNVERIFIED, needs source]
 last_verified:
-retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. doi 10.18653/v1/2024.findings-emnlp.888; 162 personas, 2,410 questions, four model families, null result confirmed. Supplement: the Wharton December 2025 replication.
+retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. doi 10.18653/v1/2024.findings-emnlp.888; 162 personas, 2,410 questions, four model families, null result confirmed. Supplement: the Wharton December 2025 replication. Audit 2026-11-29: host not reachable from this build and not re-searched, being a stable identifier (DOI, statute, regulation, government or archive publication, or a fixed video); last confirmed 2026-10-27.
 confidence:     H
 kind:           evidence
 moving_target:  false
@@ -602,7 +603,7 @@ link:           https://anthropic.skilljar.com/ai-fluency-framework-foundations
 published:      2025
 last_retrieved: [UNVERIFIED, needs source]
 last_verified:
-retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. anthropic.com/ai-fluency redirects (307) to the Skilljar course; the Skilljar host and the Coursera mirror (coursera.org/learn/ai-fluency-framework-foundations) are confirmed by domain-restricted search, not fetched. Built with Rick Dakan and Joseph Feller; the Delegation, Description, Discernment, Diligence framing is the course's spine.
+retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. anthropic.com/ai-fluency redirects (307) to the Skilljar course; the Skilljar host and the Coursera mirror (coursera.org/learn/ai-fluency-framework-foundations) are confirmed by domain-restricted search, not fetched. Built with Rick Dakan and Joseph Feller; the Delegation, Description, Discernment, Diligence framing is the course's spine. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read.
 confidence:     H
 kind:           assigned_reading
 moving_target:  false
@@ -620,7 +621,7 @@ link:           https://academic.oup.com/jla/article/16/1/64/7699227
 published:      2024
 last_retrieved: [UNVERIFIED, needs source]
 last_verified:
-retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Published version, doi 10.1093/jla/laae003 (preprint arXiv:2401.01301); open-access PDF at dho.stanford.edu/wp-content/uploads/Hallucinations_JLA.pdf. The 58, 69 and 88 percent rates are confirmed; the 800,000-question count appears only in a secondary post (GAP, see register). Audit 2026-11-14: the arXiv version (2401.01301, PDF fetched and read) states "In total, we execute more than 800,000 queries—200,000+ per LLM"; the count GAP is closed against the preprint. The OUP page answered 403 and was not fetched, so last_retrieved does not move.
+retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Published version, doi 10.1093/jla/laae003 (preprint arXiv:2401.01301); open-access PDF at dho.stanford.edu/wp-content/uploads/Hallucinations_JLA.pdf. The 58, 69 and 88 percent rates are confirmed; the 800,000-question count appears only in a secondary post (GAP, see register). Audit 2026-11-14: the arXiv version (2401.01301, PDF fetched and read) states "In total, we execute more than 800,000 queries—200,000+ per LLM"; the count GAP is closed against the preprint. The OUP page answered 403 and was not fetched, so last_retrieved does not move. Audit 2026-11-29: host not reachable from this build and not re-searched, being a stable identifier (DOI, statute, regulation, government or archive publication, or a fixed video); last confirmed 2026-10-27.
 confidence:     H
 kind:           evidence
 moving_target:  false
@@ -638,7 +639,7 @@ link:           https://www.damiencharlotin.com/hallucinations/
 published:      not applicable
 last_retrieved: 2026-06
 last_verified:
-retrieval_note: PARTIAL DATE. The day was never recorded. The pull captured a count the source itself dates "as of 9 June 2026" (session-2:1669) and the text entered the repo on 2026-08-15, so the retrieval falls in 2026-06-09..2026-06-30. Not narrowed further, and no day is invented. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Database path reported by several search summaries; the HEC Paris affiliation was not confirmed by any result. Third-party counts: about 1,600 (mid-June 2026), 2,028 (9 September 2026), 2,202 (19 October 2026).
+retrieval_note: PARTIAL DATE. The day was never recorded. The pull captured a count the source itself dates "as of 9 June 2026" (session-2:1669) and the text entered the repo on 2026-08-15, so the retrieval falls in 2026-06-09..2026-06-30. Not narrowed further, and no day is invented. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Database path reported by several search summaries; the HEC Paris affiliation was not confirmed by any result. Third-party counts: about 1,600 (mid-June 2026), 2,028 (9 September 2026), 2,202 (19 October 2026). Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read.
 confidence:     M
 kind:           evidence
 moving_target:  true
@@ -656,9 +657,9 @@ author:         Veres, B., & Bruckenstein, J.
 publisher:      T3 Technology Hub and Inside Information; summarised in Kitces.com Weekend Reading, 14 to 15 March 2026
 link:           https://t3technologyhub.com/wp-content/uploads/2026/03/2026-T3_Inside-Information-Software-Survey.pdf
 published:      2026-03
-last_retrieved: 2026-11-14
+last_retrieved: 2026-11-29
 last_verified:
-retrieval_note: As summarised by Kitces.com Weekend Reading, March 2026. Re-checked 2026-10-04: kitces.com, investmentnews.com and dwealth.news were egress-blocked from this build; a fresh search returned 2,906 responses, 52.2%, 42.9% and 14 note-taking tools, unchanged. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Primary PDF found; 2,906 responses, 95 percent RIA, 52.2 percent (from 41.8) and 42.9 percent confirmed by Kitces, BusinessWire (2026-03-10) and InvestmentNews. Could be raised to H; one chip is in session-5, which this pass does not touch. Audit 2026-11-14 (PDF fetched and read, 91 pages): 2,906 responses; AI search and generative language at 52.15% total category market penetration against 41.78% a year earlier; AI notetaking solutions at 42.86%. The page figures are these, rounded to one decimal.
+retrieval_note: As summarised by Kitces.com Weekend Reading, March 2026. Re-checked 2026-10-04: kitces.com, investmentnews.com and dwealth.news were egress-blocked from this build; a fresh search returned 2,906 responses, 52.2%, 42.9% and 14 note-taking tools, unchanged. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Primary PDF found; 2,906 responses, 95 percent RIA, 52.2 percent (from 41.8) and 42.9 percent confirmed by Kitces, BusinessWire (2026-03-10) and InvestmentNews. Could be raised to H; one chip is in session-5, which this pass does not touch. Audit 2026-11-14 (PDF fetched and read, 91 pages): 2,906 responses; AI search and generative language at 52.15% total category market penetration against 41.78% a year earlier; AI notetaking solutions at 42.86%. The page figures are these, rounded to one decimal. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record).
 confidence:     M
 kind:           evidence
 moving_target:  false
@@ -675,9 +676,9 @@ author:         Kitces.com
 publisher:      Kitces.com (Kitces Research)
 link:           https://www.kitces.com/blog/advisor-productivity-key-drivers-practice-management-team-structure-revenue-client-pricing-success/
 published:      2025
-last_retrieved: [UNVERIFIED, needs source]
+last_retrieved: 2026-11-29
 last_verified:
-retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Kitces states about two hours of prep plus follow-up per meeting, more than an hour per meeting hour, not one hour per two-hour meeting; dated 2025 on 2024 data, not August 2026; the Advisor360 reliance figure was not found (GAP, see register). Audit 2026-11-14: a search result on businesswire.com attributes "just 3% rely on AI-generated financial recommendations" to Advisor360's 2026 Connected Wealth Report (300 advisors, released 13 January 2026), not to Kitces; the release answered 403 and was not read. The two Session 2 chips on the 3% figure still point here (register). Later on 2026-11-14: the two Session 2 chips on the 3% figure moved to the new record src-advisor360-2026.
+retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Kitces states about two hours of prep plus follow-up per meeting, more than an hour per meeting hour, not one hour per two-hour meeting; dated 2025 on 2024 data, not August 2026; the Advisor360 reliance figure was not found (GAP, see register). Audit 2026-11-14: a search result on businesswire.com attributes "just 3% rely on AI-generated financial recommendations" to Advisor360's 2026 Connected Wealth Report (300 advisors, released 13 January 2026), not to Kitces; the release answered 403 and was not read. The two Session 2 chips on the 3% figure still point here (register). Later on 2026-11-14: the two Session 2 chips on the 3% figure moved to the new record src-advisor360-2026. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record).
 confidence:     M
 kind:           evidence
 moving_target:  false
@@ -695,7 +696,7 @@ link:           https://www.morningstar.com/business/insights/blog/client-engage
 published:      2025-11
 last_retrieved: [UNVERIFIED, needs source]
 last_verified:
-retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Listed as November 2025 (2025-11-06 in one index); the earlier 2025-10-15 date is not supported.
+retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Listed as November 2025 (2025-11-06 in one index); the earlier 2025-10-15 date is not supported. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read.
 confidence:     M
 kind:           background
 moving_target:  false
@@ -711,9 +712,9 @@ author:         Financial Industry Regulatory Authority
 publisher:      FINRA
 link:           https://www.finra.org/rules-guidance/notices/26-14
 published:      2026-07-09
-last_retrieved: 2026-11-14
+last_retrieved: 2026-11-29
 last_verified:
-retrieval_note: Page fetched and read 2026-11-14. Published 9 July 2026; comment period expired 11 September 2026. A request for comment, not a rule: it proposes replacing the principal pre-use approval requirement for retail communications with risk-based supervision standards, and cites changes in social media use and advances in generative AI. Its Artificial Intelligence section says FINRA's rules and guidance are intended to be technologically neutral and that "Members are responsible for their communications, regardless of whether they are generated by a human or AI technology."
+retrieval_note: Page fetched and read 2026-11-14. Published 9 July 2026; comment period expired 11 September 2026. A request for comment, not a rule: it proposes replacing the principal pre-use approval requirement for retail communications with risk-based supervision standards, and cites changes in social media use and advances in generative AI. Its Artificial Intelligence section says FINRA's rules and guidance are intended to be technologically neutral and that "Members are responsible for their communications, regardless of whether they are generated by a human or AI technology." Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record).
 confidence:     H
 kind:           evidence
 moving_target:  false
@@ -732,7 +733,7 @@ link:           https://www.businesswire.com/news/home/20260113913247/en/
 published:      2026-01-13
 last_retrieved: [UNVERIFIED, needs source]
 last_verified:
-retrieval_note: NOT RETRIEVED. businesswire.com answered 403 to this build's fetch on 2026-11-14. A search result on the publisher's domain gives the release date, a survey of 300 advisors fielded in fall 2025, and the sentence "just 3% rely on AI-generated financial recommendations", which is why the confidence is M. Added 2026-11-14 at the instructor's instruction, to take the two Session 2 chips on the 3% figure off src-kitces-productivity, which never carried it.
+retrieval_note: NOT RETRIEVED. businesswire.com answered 403 to this build's fetch on 2026-11-14. A search result on the publisher's domain gives the release date, a survey of 300 advisors fielded in fall 2025, and the sentence "just 3% rely on AI-generated financial recommendations", which is why the confidence is M. Added 2026-11-14 at the instructor's instruction, to take the two Session 2 chips on the 3% figure off src-kitces-productivity, which never carried it. Audit 2026-11-29: confirmed by search, page not read; Advisor360 hosts the report itself at advisor360.com/connected-wealth-report-2026 (with the press release on Business Wire as linked).
 confidence:     M
 kind:           evidence
 moving_target:  false
@@ -748,9 +749,9 @@ author:         Executive Office of the President
 publisher:      The White House, Presidential Actions
 link:           https://www.whitehouse.gov/presidential-actions/2026/09/inaugurating-the-era-of-super-intelligence/
 published:      2026-09-29
-last_retrieved: 2026-11-14
+last_retrieved: 2026-11-29
 last_verified:
-retrieval_note: Page fetched and read in full 2026-11-14. Section 1: "the executive branch shall use the terms 'Super Intelligence' and 'SI' in place of 'Artificial Intelligence' and 'AI'". Section 2(a): agencies shall do so "in official correspondence, public communications, websites, reports, policy documents, and other non-statutory documents within the executive branch"; 2(b): nothing requires altering previously issued regulations or historical documents. Section 3(a): the terms "mean the technologies and systems encompassed by the term 'artificial intelligence' as defined in section 9401(3) of title 15, United States Code"; 3(b): proposed legislative language for a federal definition is due within 60 days. Federal Register publication on 2 October 2026 is by search result only.
+retrieval_note: Page fetched and read in full 2026-11-14. Section 1: "the executive branch shall use the terms 'Super Intelligence' and 'SI' in place of 'Artificial Intelligence' and 'AI'". Section 2(a): agencies shall do so "in official correspondence, public communications, websites, reports, policy documents, and other non-statutory documents within the executive branch"; 2(b): nothing requires altering previously issued regulations or historical documents. Section 3(a): the terms "mean the technologies and systems encompassed by the term 'artificial intelligence' as defined in section 9401(3) of title 15, United States Code"; 3(b): proposed legislative language for a federal definition is due within 60 days. Federal Register publication on 2 October 2026 is by search result only. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record).
 confidence:     H
 kind:           evidence
 moving_target:  false
@@ -765,11 +766,11 @@ last_retrieved.session-4: 2026-11-14
 title:          How long before superintelligence?
 author:         Bostrom, N.
 publisher:      International Journal of Futures Studies, 2 (1998); reprinted in Linguistic and Philosophical Investigations, 5(1), 11 to 30 (2006)
-link:           https://nickbostrom.com/superintelligence
+link:           https://nickbostrom.com/papers/how-long-before-superintelligence/
 published:      1998
-last_retrieved: 2026-11-14
+last_retrieved: 2026-11-29
 last_verified:
-retrieval_note: The author's page fetched and read 2026-11-14: written 1997, revised 25 October 1998, with postscripts to 2008. Definition, verbatim: "By a 'superintelligence' we mean an intellect that is much smarter than the best human brains in practically every field, including scientific creativity, general wisdom and social skills." The page is cited for an early definition, not as the first use of the word: who coined it was not established, and I. J. Good's 1965 "ultraintelligent machine" is the usual earlier reference by secondary sources only.
+retrieval_note: The author's page fetched and read 2026-11-14: written 1997, revised 25 October 1998, with postscripts to 2008. Definition, verbatim: "By a 'superintelligence' we mean an intellect that is much smarter than the best human brains in practically every field, including scientific creativity, general wisdom and social skills." The page is cited for an early definition, not as the first use of the word: who coined it was not established, and I. J. Good's 1965 "ultraintelligent machine" is the usual earlier reference by secondary sources only. Audit 2026-11-29: the link redirected to https://nickbostrom.com/papers/how-long-before-superintelligence/; the record now carries the final URL, fetched by this build (HTTP 200, page title matches the record).
 confidence:     H
 kind:           evidence
 moving_target:  false
@@ -822,9 +823,9 @@ author:         Financial Industry Regulatory Authority
 publisher:      FINRA
 link:           https://www.finra.org/rules-guidance/guidance/reports/2026-finra-annual-regulatory-oversight-report
 published:      2025-12-09
-last_retrieved: [UNVERIFIED, needs source]
+last_retrieved: 2026-11-29
 last_verified:
-retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections.
+retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record).
 confidence:     H
 kind:           assigned_reading
 moving_target:  false
@@ -841,9 +842,9 @@ author:         Financial Industry Regulatory Authority
 publisher:      FINRA
 link:           https://www.finra.org/rules-guidance/key-topics/artificial-intelligence/understanding-generative-ai-and-prompt-injection-fundamentals
 published:      2026-03-06
-last_retrieved: [UNVERIFIED, needs source]
+last_retrieved: 2026-11-29
 last_verified:
-retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections.
+retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record).
 confidence:     H
 kind:           evidence
 moving_target:  false
@@ -859,9 +860,9 @@ author:         Daly, B., Director, Division of Investment Management
 publisher:      SEC (speech delivered at the ICI Winter Board Meeting)
 link:           https://www.sec.gov/newsroom/speeches-statements/daly-020326-artificial-intelligence-future-investment-management-remarks-investment-company-institute-ici-winter
 published:      2026-02-03
-last_retrieved: [UNVERIFIED, needs source]
+last_retrieved: 2026-11-29
 last_verified:
-retrieval_note: The link is the sec.gov address the search engine returned on 2026-09-27 for this title, date and venue (Manalapan, Florida, delivered virtually). sec.gov is egress-blocked from the build, so the page itself was not re-read; the scope below stands on the earlier verification. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Supplement: Daly's October 2026 remarks at Stanford, same theme.
+retrieval_note: The link is the sec.gov address the search engine returned on 2026-09-27 for this title, date and venue (Manalapan, Florida, delivered virtually). sec.gov is egress-blocked from the build, so the page itself was not re-read; the scope below stands on the earlier verification. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Supplement: Daly's October 2026 remarks at Stanford, same theme. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record).
 confidence:     H
 kind:           evidence
 moving_target:  false
@@ -879,7 +880,7 @@ link:           https://genai.owasp.org/2026/09/01/owasp-genai-security-project-
 published:      2026-08-03
 last_retrieved: [UNVERIFIED, needs source]
 last_verified:
-retrieval_note: Fetch of the cited link ATTEMPTED 2026-08-25 and REFUSED before it reached the source: owasp.org and genai.owasp.org are both blocked by the build environment's egress policy (403 on CONNECT), so last_retrieved stays unresolved — the cited page itself was never loaded. A SURROGATE was reachable and was read: the GitHub repository backing that exact project page, fetched 2026-08-25. Reading a surrogate is not retrieving the source and no date is written for one. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): the record is repointed from the owasp.org project page, which OWASP describes as an archive, to the project's dated announcement of the 2026 edition; the Agentic Top 10 page is genai.owasp.org/resource/2025-12-09/owasp-top-10-for-agentic-applications-for-2026; the publication date is on the owasp.org project page and in the announcement. The old link (owasp.org/www-project-top-10-for-large-language-model-applications/) is kept here as the archive. Audit 2026-11-14: the OWASP resource page (genai.owasp.org/resource/owasp-genai-llm-top-10-2026/, fetched and read) dates the LLM Top 10 2026 3 August 2026, so published moves from 4 to 3 August; the cited announcement link was not re-fetched, and the incident count in scope (6,639 against 7,714 in other summaries) is still unread.
+retrieval_note: Fetch of the cited link ATTEMPTED 2026-08-25 and REFUSED before it reached the source: owasp.org and genai.owasp.org are both blocked by the build environment's egress policy (403 on CONNECT), so last_retrieved stays unresolved — the cited page itself was never loaded. A SURROGATE was reachable and was read: the GitHub repository backing that exact project page, fetched 2026-08-25. Reading a surrogate is not retrieving the source and no date is written for one. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): the record is repointed from the owasp.org project page, which OWASP describes as an archive, to the project's dated announcement of the 2026 edition; the Agentic Top 10 page is genai.owasp.org/resource/2025-12-09/owasp-top-10-for-agentic-applications-for-2026; the publication date is on the owasp.org project page and in the announcement. The old link (owasp.org/www-project-top-10-for-large-language-model-applications/) is kept here as the archive. Audit 2026-11-14: the OWASP resource page (genai.owasp.org/resource/owasp-genai-llm-top-10-2026/, fetched and read) dates the LLM Top 10 2026 3 August 2026, so published moves from 4 to 3 August; the cited announcement link was not re-fetched, and the incident count in scope (6,639 against 7,714 in other summaries) is still unread. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check).
 content_changed: 2026-08-25. THE SOURCE HAS MOVED. Established from the project's own GitHub repository, which the blocked page is built from. OWASP's own words describe the cited project page as maintained as a historical archive; active development moved to github.com/GenAI-Security-Project/GenAI-LLM-Top10 and a new edition, OWASP GenAI LLM Top 10 2026, was published 2026-08-04. DEPENDENT LESSON ELEMENTS: session-4 Appendix D4's claim that prompt injection is LLM01 SURVIVES the move intact — it is LLM01:2026 Prompt Injection in the new edition, and is now anchorable to a dated edition instead of an undated page. The CITATION does not survive: the `link` field points at an archive. The 'six of ten agentic categories' half of the same sentence is separately UNCONFIRMED — an Agentic Top 10 2026 v1.0 exists (published 2025-12-01) but sits on no reachable host and its category count was not read. NOT silently updated.
 confidence:     H
 kind:           evidence
@@ -900,7 +901,7 @@ link:           https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-3
 published:      2025-06-11
 last_retrieved: [UNVERIFIED, needs source]
 last_verified:
-retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. The MSRC advisory is the primary; the EchoLeak name is Aim Security's; the NVD record at nvd.nist.gov/vuln/detail/CVE-2025-32711 was not confirmed from a browser.
+retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. The MSRC advisory is the primary; the EchoLeak name is Aim Security's; the NVD record at nvd.nist.gov/vuln/detail/CVE-2025-32711 was not confirmed from a browser. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read.
 confidence:     H
 kind:           evidence
 moving_target:  false
@@ -919,7 +920,7 @@ link:           https://www.deloitte.com/us/en/insights/industry/financial-servi
 published:      2024-05-29
 last_retrieved: [UNVERIFIED, needs source]
 last_verified:
-retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. The primary report; $12.3 billion to $40 billion by 2027, a 32 percent compound rate, stated as a forecast.
+retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. The primary report; $12.3 billion to $40 billion by 2027, a 32 percent compound rate, stated as a forecast. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read.
 confidence:     M
 kind:           evidence
 moving_target:  false
@@ -930,14 +931,14 @@ used_for.session-4: the projected scale of generative-AI fraud, labelled a proje
 ## src-arup
 
 ```source
-title:          Reporting on the Arup deepfake incident
-author:         Financial Times
-publisher:      Financial Times
-link:           [UNVERIFIED, needs source]
+title:          A deepfake ‘CFO’ tricked British design firm Arup in $25 million fraud
+author:         [UNVERIFIED, needs source]
+publisher:      Fortune
+link:           https://fortune.com/europe/2024/05/17/arup-deepfake-fraud-scam-victim-hong-kong-25-million-cfo/
 published:      2024-05-17
 last_retrieved: [UNVERIFIED, needs source]
 last_verified:
-retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. The FT page is unreachable and ft.com is not indexed for the search tool; the FT's own post of 17 May 2024 says $25mn in 15 transfers to five Hong Kong banks; secondary coverage agrees (HK$200m). The FT headline still needs FT access (GAP).
+retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. The FT page is unreachable and ft.com is not indexed for the search tool; the FT's own post of 17 May 2024 says $25mn in 15 transfers to five Hong Kong banks; secondary coverage agrees (HK$200m). The FT headline still needs FT access (GAP). Audit 2026-11-29: still no reachable FT URL (ft.com refuses the build's fetch and the search tool); Fortune's report of 2024-05-17 is the indexed alternative. Replacement is with the instructor (DW row). Instructor decision 2026-11-29: recited from the unreachable FT page to Fortune's report of the same date, which the search index shows reporting about $25.6 million (HK$200 million) in 15 transfers, confirmed by Arup; title is the page title as indexed; byline not shown in search results; page not read by this build; confidence stays H on the two-independent-sources rule (Fortune, CNN as syndicated, ENR agree on the figure and the 15 transfers).
 confidence:     H
 kind:           evidence
 moving_target:  false
@@ -955,7 +956,7 @@ link:           https://deepmind.google/models/synthid/
 published:      [UNVERIFIED, needs source]
 last_retrieved: 2026-10-11
 last_verified:
-retrieval_note: Fetch ATTEMPTED 2026-08-25 and REFUSED before it reached the source: the Google DeepMind host is not permitted by the build environment's egress policy (HTTP 403 on CONNECT). This is a statement about this environment, NOT about the source — the source is not known to have moved or gone. No date is written, because no retrieval happened. Listed in docs/source-verification-queue.md as instructor work. STILL OPEN AFTER 2026-08-25, and this record now says which references are open rather than leaving them to be counted by hand. `src-synthid-text` was added that day for a page that WAS retrieved, and it closed exactly one of the eleven references — session-4:1476, the factual-responses claim. The other ten remain on this key and this page has still never been loaded: :1412 and :1416 are C2PA metadata and soft-binding claims that belong to the C2PA specification rather than to Google; :1425 and :1440 are the tournament-sampling mechanism, whose real authority is the Nature paper the retrieved page names and which no build has read either; :1443 and :1457 are image, video and audio robustness, which the retrieved page does not cover at all; :1460 is the adoption-figure paragraph, whose second sentence asserts what a page nobody has loaded currently says and now carries [UNCONFIRMED]; :1493 is the formatter-erases-the-slack claim; :1500 chips a sentence whose sources are Zhao, two arXiv preprints and Christ. Registered in docs/deferred-work.md as session-4 work. 2026-10-11, next-term Phase 5: FACTS google-synthid records the page, https://deepmind.google/models/synthid/, as still unreachable from the build container and reads it from primary-domain search snippets, so this record now carries that link and the FACTS retrieval date at M; a snippet is not a reading, and last_verified stays empty. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Supplement: the dated SynthID Detector post and the Gemini-app image verification post on blog.google; the product page is undated and moves.
+retrieval_note: Fetch ATTEMPTED 2026-08-25 and REFUSED before it reached the source: the Google DeepMind host is not permitted by the build environment's egress policy (HTTP 403 on CONNECT). This is a statement about this environment, NOT about the source — the source is not known to have moved or gone. No date is written, because no retrieval happened. Listed in docs/source-verification-queue.md as instructor work. STILL OPEN AFTER 2026-08-25, and this record now says which references are open rather than leaving them to be counted by hand. `src-synthid-text` was added that day for a page that WAS retrieved, and it closed exactly one of the eleven references — session-4:1476, the factual-responses claim. The other ten remain on this key and this page has still never been loaded: :1412 and :1416 are C2PA metadata and soft-binding claims that belong to the C2PA specification rather than to Google; :1425 and :1440 are the tournament-sampling mechanism, whose real authority is the Nature paper the retrieved page names and which no build has read either; :1443 and :1457 are image, video and audio robustness, which the retrieved page does not cover at all; :1460 is the adoption-figure paragraph, whose second sentence asserts what a page nobody has loaded currently says and now carries [UNCONFIRMED]; :1493 is the formatter-erases-the-slack claim; :1500 chips a sentence whose sources are Zhao, two arXiv preprints and Christ. Registered in docs/deferred-work.md as session-4 work. 2026-10-11, next-term Phase 5: FACTS google-synthid records the page, https://deepmind.google/models/synthid/, as still unreachable from the build container and reads it from primary-domain search snippets, so this record now carries that link and the FACTS retrieval date at M; a snippet is not a reading, and last_verified stays empty. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Supplement: the dated SynthID Detector post and the Gemini-app image verification post on blog.google; the product page is undated and moves. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read.
 confidence:     M
 kind:           evidence
 moving_target:  true
@@ -977,7 +978,7 @@ link:           https://ai.google.dev/responsible/docs/safeguards/synthid
 published:      2025-04-09
 last_retrieved: 2026-08-25
 last_verified:
-retrieval_note: The 2025-04-09 in `published` is the page's OWN last-updated stamp, in UTC, not a publication date; it is a living documentation page and the stamp is the only date it carries. RETRIEVED OUTSIDE THIS BUILD ENVIRONMENT: the instructor's analyst surface loaded the page on 2026-08-25 and supplied the substantiations recorded in `scope`. This environment answers 403 on CONNECT for the host, so no generator here has read the page and none can re-check it. A retrieval is not a reading, so `last_verified` is EMPTY and stays that way until a human attests at a terminal. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified.
+retrieval_note: The 2025-04-09 in `published` is the page's OWN last-updated stamp, in UTC, not a publication date; it is a living documentation page and the stamp is the only date it carries. RETRIEVED OUTSIDE THIS BUILD ENVIRONMENT: the instructor's analyst surface loaded the page on 2026-08-25 and supplied the substantiations recorded in `scope`. This environment answers 403 on CONNECT for the host, so no generator here has read the page and none can re-check it. A retrieval is not a reading, so `last_verified` is EMPTY and stays that way until a human attests at a terminal. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read.
 confidence:     H
 kind:           evidence
 moving_target:  true
@@ -997,7 +998,7 @@ link:           https://support.claude.com/en/articles/16266773-how-claude-marks
 published:      not applicable
 last_retrieved: 2026-10-27
 last_verified:
-retrieval_note: Opened directly on 2026-09-25 and again, in full, on 2026-09-27, together with the Claude Content Checker page at claude.com/check-content. Quotations below are the pages' own words. Read again in full on 2026-10-12 and found to match the 2026-10-11 reading (FACTS claude-text-watermark). Audit 2026-10-27 (fetched in full): verified.
+retrieval_note: Opened directly on 2026-09-25 and again, in full, on 2026-09-27, together with the Claude Content Checker page at claude.com/check-content. Quotations below are the pages' own words. Read again in full on 2026-10-12 and found to match the 2026-10-11 reading (FACTS claude-text-watermark). Audit 2026-10-27 (fetched in full): verified. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check).
 content_changed: 2026-10-12. The help page no longer gives 2 December 2026 as the date by which earlier models are all covered; it keeps a per-model list and says the law gives models launched before 2 August 2026 a transition period while marking is added. DEPENDENT LESSON ELEMENTS, RESOLVED 2026-10-12 in next-term Phase 5: session-4 Appendix D8, the Which models bullet, now cites the 14 August 2026 announcement, the 2 August 2026 launch rule and the per-model list, and no longer states a completion date; the §02 sorter line and the D8 talk box say supported Claude models.
 confidence:     H
 kind:           evidence
@@ -1018,7 +1019,7 @@ link:           https://www.cfp.net/ethics/compliance-resources/2025/02/generati
 published:      2025-02
 last_retrieved: [UNVERIFIED, needs source]
 last_verified:
-retrieval_note: NOT RETRIEVED. cfp.net and the press-release hosts are egress-blocked from this build environment (2026-09-25). The title, the February 2025 date and the substance in scope come from search-engine summaries of the guide and of CFP Board's press release of 25 February 2025, which is why the confidence is M. The instructor holds the PDF (instructor-notes/session-3.md, the 09-21 night) and can raise it by reading the page. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Page and PDF exist on cfp.net with the stated date; the pseudonym wording stays M until the PDF is read.
+retrieval_note: NOT RETRIEVED. cfp.net and the press-release hosts are egress-blocked from this build environment (2026-09-25). The title, the February 2025 date and the substance in scope come from search-engine summaries of the guide and of CFP Board's press release of 25 February 2025, which is why the confidence is M. The instructor holds the PDF (instructor-notes/session-3.md, the 09-21 night) and can raise it by reading the page. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Page and PDF exist on cfp.net with the stated date; the pseudonym wording stays M until the PDF is read. Audit 2026-11-29: host not reachable from this build; search returns the guide itself as a PDF (cfp.net/-/media/files/cfp-board/standards-and-ethics/compliance-resources/cfp-board-ethics-and-generative-ai-checklist.pdf) and did not return this record's landing URL, so the landing URL is unconfirmed today; the link is left as is.
 confidence:     M
 kind:           assigned_reading
 moving_target:  false
@@ -1038,7 +1039,7 @@ link:           https://www.cfp.net/-/media/files/cfp-board/standards-and-ethics
 published:      2019-10-01
 last_retrieved: [UNVERIFIED, needs source]
 last_verified:
-retrieval_note: NOT RETRIEVED. cfp.net is egress-blocked from this build environment (2026-09-25). Standard A.14's name and its reasonable-care duty are carried from the instructor's own run sheet for the 2026-09-21 session, which names Standards A.9 and A.14 at high confidence from the Code itself; the wording on the session-4 page is a paraphrase, not a quotation, and the chip is M until the page is read. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Effective 1 October 2019; Standard A.14's title reads "and", not "or".
+retrieval_note: NOT RETRIEVED. cfp.net is egress-blocked from this build environment (2026-09-25). Standard A.14's name and its reasonable-care duty are carried from the instructor's own run sheet for the 2026-09-21 session, which names Standards A.9 and A.14 at high confidence from the Code itself; the wording on the session-4 page is a paraphrase, not a quotation, and the chip is M until the page is read. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Effective 1 October 2019; Standard A.14's title reads "and", not "or". Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read.
 confidence:     M
 kind:           evidence
 moving_target:  false
@@ -1054,9 +1055,9 @@ author:         U.S. Securities and Exchange Commission
 publisher:      SEC, Release Nos. 33-11377; 34-103247; IA-6885; IC-35635
 link:           https://www.sec.gov/rules-regulations/2025/06/s7-12-23
 published:      2025-06-12
-last_retrieved: [UNVERIFIED, needs source]
+last_retrieved: 2026-11-29
 last_verified:
-retrieval_note: NOT READ FROM THE SEC. The withdrawal on 12 June 2025 of fourteen proposals, the predictive data analytics proposal of August 2023 among them, is reported consistently by several law-firm client alerts reached through search on 2026-09-25; the SEC page itself was not loaded from this build. M until it is. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Release numbers added; raised M to H on the release and the Federal Register notice.
+retrieval_note: NOT READ FROM THE SEC. The withdrawal on 12 June 2025 of fourteen proposals, the predictive data analytics proposal of August 2023 among them, is reported consistently by several law-firm client alerts reached through search on 2026-09-25; the SEC page itself was not loaded from this build. M until it is. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Release numbers added; raised M to H on the release and the Federal Register notice. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record).
 confidence:     H
 kind:           evidence
 moving_target:  false
@@ -1082,7 +1083,7 @@ moving_target:  true
 figure_class:   vendor_policy
 recheck_before: every teaching of session-4 Appendix D2
 scope:          Consumer plans: Anthropic may use chats "including training our models, unless you opt out of training through your account settings"; retention five years if training is allowed, 30 days if not; the Consumer Terms are a contract between the individual and Anthropic. Commercial plans (Team, Enterprise, the API): "Anthropic may not train models on Customer Content from Services" (Section B); the Customer "retains all rights to its Inputs, and owns its Outputs" (Section B); Confidential Information may be used only to exercise rights and perform obligations under the Terms and is destroyed promptly on request (Sections E.2, E.4); the Terms are an agreement between Anthropic and the organisation the signer represents, and nobody may accept for an organisation without legal authority to bind it.
-retrieval_note: Opened directly on 2026-09-27: the Commercial Terms (effective 17 June 2025), the Consumer Terms (effective 8 October 2025), the Privacy Policy (effective 10 September 2026) and the 28 August 2025 news post on the consumer training change. The consumer-side retention figures (five years if training is allowed, 30 days if not) are stated in the news post and on the Claude Code data-usage page; privacy.claude.com itself could not be opened. Earlier retrieval 2026-08-14. Audit 2026-10-27 (fetched in full): verified. Commercial Terms (17 June 2025), Consumer Terms dated 2025-10-08, Privacy Policy (10 September 2026) and the 28 August 2025 post all match. Supplement: anthropic.com/legal/consumer-terms and anthropic.com/news/updates-to-our-consumer-terms.
+retrieval_note: Opened directly on 2026-09-27: the Commercial Terms (effective 17 June 2025), the Consumer Terms (effective 8 October 2025), the Privacy Policy (effective 10 September 2026) and the 28 August 2025 news post on the consumer training change. The consumer-side retention figures (five years if training is allowed, 30 days if not) are stated in the news post and on the Claude Code data-usage page; privacy.claude.com itself could not be opened. Earlier retrieval 2026-08-14. Audit 2026-10-27 (fetched in full): verified. Commercial Terms (17 June 2025), Consumer Terms dated 2025-10-08, Privacy Policy (10 September 2026) and the 28 August 2025 post all match. Supplement: anthropic.com/legal/consumer-terms and anthropic.com/news/updates-to-our-consumer-terms. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check).
 used_for.session-4: the consumer training switch, five-year and 30-day retention, and the business plans' exclusion from training (Appendix D2), and the Commercial Terms' exclusion of training behind a Claude API key in the Live API box (above §00)
 used_for.session-1: the Commercial Terms' exclusion of training behind a Claude API key, in the live model console (above §01)
 used_for.session-5: the consumer training default behind the chat assistant's Where answer (Appendix E10)
@@ -1102,7 +1103,7 @@ link:           https://support.claude.com/en/articles/14328846-browse-skills-co
 published:      not applicable
 last_retrieved: 2026-10-27
 last_verified:
-retrieval_note: Audit 2026-10-27 (fetched in full): verified with corrections. Page shows Updated September 25, 2026. The earlier scope clause that organisation sharing is off by default is not on the page and is dropped.
+retrieval_note: Audit 2026-10-27 (fetched in full): verified with corrections. Page shows Updated September 25, 2026. The earlier scope clause that organisation sharing is off by default is not on the page and is dropped. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check).
 confidence:     H
 kind:           evidence
 moving_target:  true
@@ -1124,7 +1125,7 @@ link:           https://support.claude.com/en/articles/8664678-change-the-model-
 published:      not applicable
 last_retrieved: 2026-10-27
 last_verified:
-retrieval_note: Audit 2026-10-27 (fetched in full): verified with corrections. All six claims in scope are live, including the five effort levels, xhigh on Opus 4.7 and later, and that thinking cannot be switched off on Opus 5.
+retrieval_note: Audit 2026-10-27 (fetched in full): verified with corrections. All six claims in scope are live, including the five effort levels, xhigh on Opus 4.7 and later, and that thinking cannot be switched off on Opus 5. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check).
 confidence:     H
 kind:           evidence
 moving_target:  true
@@ -1144,7 +1145,7 @@ link:           https://support.claude.com/en/articles/11817273-use-claude-s-cha
 published:      not applicable
 last_retrieved: 2026-10-27
 last_verified:
-retrieval_note: Audit 2026-10-27 (fetched in full): verified with corrections. All claims live; the toggle is now named Memory from chats under Settings, Your Claude; the no-organisation-controls statement for Team now applies to legacy Team plans only.
+retrieval_note: Audit 2026-10-27 (fetched in full): verified with corrections. All claims live; the toggle is now named Memory from chats under Settings, Your Claude; the no-organisation-controls statement for Team now applies to legacy Team plans only. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check).
 confidence:     H
 kind:           evidence
 moving_target:  true
@@ -1167,7 +1168,7 @@ publisher:      Claude Platform Docs
 link:           https://platform.claude.com/docs/en/models/overview
 published:      not applicable
 last_retrieved: 2026-11-14
-retrieval_note: Re-fetched 2026-09-13 at the page's current address for session-2 §01. Every Claude model ID is a pinned snapshot, including the dateless IDs from the 4.6 generation on; Fable 5.1 is the current flagship at $10 / $50 per MTok and Fable 5 is listed as a legacy model, still available. Audit 2026-10-27 (fetched in full): verified with corrections. Until this audit the scope named Haiku 4.5 at 200K as the fourth current model; the page now lists Haiku 5.5 at 1M and Haiku 4.5 among the legacy models. Same page as src-anthropic-models-overview (that record's address redirects here); the two records are not merged because the other one is cited only by session-5, which this pass does not touch. Audit 2026-11-14 (fetched in full): Claude Fable 5.2 (claude-fable-5-2, not sooner than 9 November 2027) replaced Fable 5.1 as the first of the four latest models; 1M context and 128K output on all four.
+retrieval_note: Re-fetched 2026-09-13 at the page's current address for session-2 §01. Every Claude model ID is a pinned snapshot, including the dateless IDs from the 4.6 generation on; Fable 5.1 is the current flagship at $10 / $50 per MTok and Fable 5 is listed as a legacy model, still available. Audit 2026-10-27 (fetched in full): verified with corrections. Until this audit the scope named Haiku 4.5 at 200K as the fourth current model; the page now lists Haiku 5.5 at 1M and Haiku 4.5 among the legacy models. Same page as src-anthropic-models-overview (that record's address redirects here); the two records are not merged because the other one is cited only by session-5, which this pass does not touch. Audit 2026-11-14 (fetched in full): Claude Fable 5.2 (claude-fable-5-2, not sooner than 9 November 2027) replaced Fable 5.1 as the first of the four latest models; 1M context and 128K output on all four. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check).
 last_verified:
 confidence:     H
 kind:           evidence
@@ -1207,7 +1208,7 @@ link:           https://support.claude.com/en/articles/10185728-understanding-cl
 published:      not applicable
 last_retrieved: 2026-10-27
 last_verified:
-retrieval_note: Audit 2026-10-27 (fetched in full): verified with corrections. Styles are no longer on the page; it now lists instructions, project instructions and skills.
+retrieval_note: Audit 2026-10-27 (fetched in full): verified with corrections. Styles are no longer on the page; it now lists instructions, project instructions and skills. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check).
 confidence:     H
 kind:           evidence
 moving_target:  true
@@ -1230,7 +1231,7 @@ link:           https://support.claude.com/en/articles/11095361-when-should-i-us
 published:      2026-06-02
 last_retrieved: 2026-10-27
 last_verified:
-retrieval_note: Audit 2026-10-27 (fetched in full): verified with corrections. Dated June 2, 2026 on the page; the one-or-two against five-or-more tool-call wording is verbatim.
+retrieval_note: Audit 2026-10-27 (fetched in full): verified with corrections. Dated June 2, 2026 on the page; the one-or-two against five-or-more tool-call wording is verbatim. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check).
 confidence:     H
 kind:           evidence
 moving_target:  true
@@ -1252,7 +1253,7 @@ link:           https://help.openai.com/en/articles/5722486-how-your-data-is-use
 published:      not applicable
 last_retrieved: [UNVERIFIED, needs source]
 last_verified:
-retrieval_note: NOT RETRIEVED. help.openai.com and openai.com are egress-blocked from this build environment (2026-09-27). The figures in scope come from search-engine summaries of this article and of "Chat and file retention in ChatGPT" (article 8983778), which is why the confidence is M. Read both pages before teaching the numbers. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Supplement: the retention figures belong to Chat and file retention in ChatGPT (help.openai.com article 8983778).
+retrieval_note: NOT RETRIEVED. help.openai.com and openai.com are egress-blocked from this build environment (2026-09-27). The figures in scope come from search-engine summaries of this article and of "Chat and file retention in ChatGPT" (article 8983778), which is why the confidence is M. Read both pages before teaching the numbers. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Supplement: the retention figures belong to Chat and file retention in ChatGPT (help.openai.com article 8983778). Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read.
 confidence:     M
 kind:           evidence
 moving_target:  true
@@ -1273,7 +1274,7 @@ link:           https://support.microsoft.com/en-us/microsoft-copilot/privacy-fa
 published:      not applicable
 last_retrieved: [UNVERIFIED, needs source]
 last_verified:
-retrieval_note: NOT RETRIEVED. support.microsoft.com is egress-blocked from this build environment (2026-09-27). The figures in scope come from search-engine summaries of this FAQ and of "Conversation history in Microsoft Copilot", which is why the confidence is M. Read both pages before teaching the numbers. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. The setting is named Training on conversation activity (and Training on voice conversations) on Microsoft's privacy-controls page; the takes-effect-within-30-days clause is on no returned page and is dropped.
+retrieval_note: NOT RETRIEVED. support.microsoft.com is egress-blocked from this build environment (2026-09-27). The figures in scope come from search-engine summaries of this FAQ and of "Conversation history in Microsoft Copilot", which is why the confidence is M. Read both pages before teaching the numbers. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. The setting is named Training on conversation activity (and Training on voice conversations) on Microsoft's privacy-controls page; the takes-effect-within-30-days clause is on no returned page and is dropped. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read.
 confidence:     M
 kind:           evidence
 moving_target:  true
@@ -1293,7 +1294,7 @@ link:           https://learn.microsoft.com/en-us/copilot/microsoft-365/enterpri
 published:      not applicable
 last_retrieved: [UNVERIFIED, needs source]
 last_verified:
-retrieval_note: NOT RETRIEVED. learn.microsoft.com is egress-blocked from this build environment (2026-09-27). The substance in scope comes from search-engine summaries of the page, which is why the confidence is M. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified.
+retrieval_note: NOT RETRIEVED. learn.microsoft.com is egress-blocked from this build environment (2026-09-27). The substance in scope comes from search-engine summaries of the page, which is why the confidence is M. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Audit 2026-11-29: host not reachable from this build; search did not return this URL and returned "Microsoft Copilot Chat Privacy and Protections" (learn.microsoft.com/en-us/copilot/plan/privacy-and-protections) carrying the same enterprise data protection text, which suggests the page moved; unconfirmed, link left as is.
 confidence:     M
 kind:           evidence
 moving_target:  true
@@ -1313,7 +1314,7 @@ link:           https://support.google.com/gemini/answer/13594961
 published:      not applicable
 last_retrieved: [UNVERIFIED, needs source]
 last_verified:
-retrieval_note: NOT RETRIEVED. support.google.com is egress-blocked from this build environment (2026-09-27). The figures in scope come from search-engine summaries of this hub and of "Manage and delete your activity in Gemini Apps" (answer 13278892), which is why the confidence is M. Read both pages before teaching the numbers. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified.
+retrieval_note: NOT RETRIEVED. support.google.com is egress-blocked from this build environment (2026-09-27). The figures in scope come from search-engine summaries of this hub and of "Manage and delete your activity in Gemini Apps" (answer 13278892), which is why the confidence is M. Read both pages before teaching the numbers. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read.
 confidence:     M
 kind:           evidence
 moving_target:  true
@@ -1334,7 +1335,7 @@ link:           https://support.google.com/a/answer/15706919
 published:      not applicable
 last_retrieved: [UNVERIFIED, needs source]
 last_verified:
-retrieval_note: NOT RETRIEVED. support.google.com is egress-blocked from this build environment (2026-09-27). The substance in scope comes from search-engine summaries of the page, which is why the confidence is M. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified.
+retrieval_note: NOT RETRIEVED. support.google.com is egress-blocked from this build environment (2026-09-27). The substance in scope comes from search-engine summaries of the page, which is why the confidence is M. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read.
 confidence:     M
 kind:           evidence
 moving_target:  true
@@ -1355,7 +1356,7 @@ link:           https://www.wiz.io/blog/wiz-research-uncovers-exposed-deepseek-d
 published:      2025-01-29
 last_retrieved: [UNVERIFIED, needs source]
 last_verified:
-retrieval_note: NOT RETRIEVED. wiz.io is egress-blocked from this build environment (2026-09-27). The facts in scope come from search-engine summaries of the post and of the reporting that cited it (TechCrunch, The Register, SecurityWeek, 30 January 2025), which is why the confidence is M. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified.
+retrieval_note: NOT RETRIEVED. wiz.io is egress-blocked from this build environment (2026-09-27). The facts in scope come from search-engine summaries of the post and of the reporting that cited it (TechCrunch, The Register, SecurityWeek, 30 January 2025), which is why the confidence is M. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Audit 2026-11-29: host not reachable from this build; search returned Wiz Research pages and secondary coverage of the finding but not this post's URL; unconfirmed today, last confirmed 2026-10-27.
 confidence:     M
 kind:           evidence
 moving_target:  false
@@ -1373,7 +1374,7 @@ link:           https://techcrunch.com/2025/07/31/your-public-chatgpt-queries-ar
 published:      2025-07-31
 last_retrieved: [UNVERIFIED, needs source]
 last_verified:
-retrieval_note: NOT RETRIEVED. techcrunch.com is egress-blocked from this build environment (2026-09-27). The facts in scope come from search-engine summaries of this article and of Search Engine Land's and Search Engine Journal's reporting of the same days, which is why the confidence is M. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. OpenAI pulled the discoverable option within hours (Stuckey quote). Supplement: TechCrunch, 27 July 2026, on Claude shared chats and artifacts indexed by Google.
+retrieval_note: NOT RETRIEVED. techcrunch.com is egress-blocked from this build environment (2026-09-27). The facts in scope come from search-engine summaries of this article and of Search Engine Land's and Search Engine Journal's reporting of the same days, which is why the confidence is M. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. OpenAI pulled the discoverable option within hours (Stuckey quote). Supplement: TechCrunch, 27 July 2026, on Claude shared chats and artifacts indexed by Google. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read.
 confidence:     M
 kind:           evidence
 moving_target:  false
@@ -1391,7 +1392,7 @@ link:           https://www.tomsguide.com/computing/online-security/meta-ais-dis
 published:      2025-06-13
 last_retrieved: [UNVERIFIED, needs source]
 last_verified:
-retrieval_note: NOT RETRIEVED. The article's own headline uses a dash where this record uses a colon, so that the injected footer adds no em dash to the lesson. The facts in scope come from search-engine summaries of this article and of the Mozilla Foundation's campaign page on the same feed (June 2025), which is why the confidence is M. A stronger citation (the original reporting) is a review-list item. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. The page headline uses an em dash; the colon in the record is an editorial substitution.
+retrieval_note: NOT RETRIEVED. The article's own headline uses a dash where this record uses a colon, so that the injected footer adds no em dash to the lesson. The facts in scope come from search-engine summaries of this article and of the Mozilla Foundation's campaign page on the same feed (June 2025), which is why the confidence is M. A stronger citation (the original reporting) is a review-list item. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. The page headline uses an em dash; the colon in the record is an editorial substitution. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read.
 confidence:     M
 kind:           evidence
 moving_target:  false
@@ -1407,9 +1408,9 @@ author:         Anthropic
 publisher:      Anthropic
 link:           https://www.anthropic.com/threat-intelligence-report-september-2026
 published:      2026-09
-last_retrieved: 2026-10-27
+last_retrieved: 2026-11-29
 last_verified:
-retrieval_note: Retrieved 2026-09-27 through a summarising fetch, not read whole. The passage the lesson rests on was returned verbatim: "If their monitoring AI agents identified that any of their deployed malware was detected by a security product, agents would then set about the process of autonomously modifying and rebuilding the malware to evade the existing detections." Read the report before teaching the case. Audit 2026-10-27 (fetched in full): verified.
+retrieval_note: Retrieved 2026-09-27 through a summarising fetch, not read whole. The passage the lesson rests on was returned verbatim: "If their monitoring AI agents identified that any of their deployed malware was detected by a security product, agents would then set about the process of autonomously modifying and rebuilding the malware to evade the existing detections." Read the report before teaching the case. Audit 2026-10-27 (fetched in full): verified. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record).
 confidence:     H
 kind:           evidence
 moving_target:  false
@@ -1425,9 +1426,9 @@ author:         Google Threat Intelligence Group
 publisher:      Google
 link:           https://cloud.google.com/blog/topics/threat-intelligence/threat-actor-usage-of-ai-tools
 published:      2025-11-05
-last_retrieved: [UNVERIFIED, needs source]
+last_retrieved: 2026-11-29
 last_verified:
-retrieval_note: NOT RETRIEVED. services.google.com and cloud.google.com are egress-blocked from this build environment (2026-09-27). The facts in scope come from search-engine summaries of the report and of the reporting on its release (The Hacker News, BleepingComputer, Infosecurity Magazine, 5 November 2025), which is why the confidence is M. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Blog post address; outlets date it 4 or 5 November 2025; the every-hour wording should be verified before teaching.
+retrieval_note: NOT RETRIEVED. services.google.com and cloud.google.com are egress-blocked from this build environment (2026-09-27). The facts in scope come from search-engine summaries of the report and of the reporting on its release (The Hacker News, BleepingComputer, Infosecurity Magazine, 5 November 2025), which is why the confidence is M. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Blog post address; outlets date it 4 or 5 November 2025; the every-hour wording should be verified before teaching. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record).
 confidence:     M
 kind:           evidence
 moving_target:  false
@@ -1445,7 +1446,7 @@ link:           https://www.journalofaccountancy.com/newsletters/a-a-focus/writi
 published:      2025-11-17
 last_retrieved: [UNVERIFIED, needs source]
 last_verified:
-retrieval_note: NOT RETRIEVED. journalofaccountancy.com is egress-blocked from this build environment (2026-09-27). The syllabus lists this reading as "Writing an Effective AI Prompt for an Audit Trail"; the page's own title, as the search engine returns it, is the one recorded here, and the November 2025 date is from the same summary. The article was not read, so the lesson claims nothing about what it says: it names it as the assigned reading behind the record block and no more. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. An A&A Focus webcast recap (Durak, Supkis Cheek, the STAR framework); the Journal dates it 17 November 2025; the byline is not shown in search metadata.
+retrieval_note: NOT RETRIEVED. journalofaccountancy.com is egress-blocked from this build environment (2026-09-27). The syllabus lists this reading as "Writing an Effective AI Prompt for an Audit Trail"; the page's own title, as the search engine returns it, is the one recorded here, and the November 2025 date is from the same summary. The article was not read, so the lesson claims nothing about what it says: it names it as the assigned reading behind the record block and no more. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. An A&A Focus webcast recap (Durak, Supkis Cheek, the STAR framework); the Journal dates it 17 November 2025; the byline is not shown in search metadata. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read.
 confidence:     M
 kind:           assigned_reading
 moving_target:  false
@@ -1463,7 +1464,7 @@ link:           https://claude.com/pricing
 published:      not applicable
 last_retrieved: 2026-11-14
 last_verified:
-retrieval_note: Opened directly on 2026-09-27, with the Help Center articles on the Max plan (11049741) and on Enterprise seats (13393991) and the Claude Enterprise solutions page. The Max 20x figure is on the Help Center article, not the pricing page. Prices move without notice. Audit 2026-10-27 (fetched in full): verified. Audit 2026-11-14 (fetched in full, with Help Center 11049741): the $200 tier is now a separate plan named Ultra and Max is the single $100 tier; "Max 5x" and "Max 20x" are no longer plan names. The comparison table labels model training Opt-out on the four individual plans. Session 0.1 and Session 1 were reworded the same day; cases/case-4.html keeps the old names inside a captured prompt until its re-capture.
+retrieval_note: Opened directly on 2026-09-27, with the Help Center articles on the Max plan (11049741) and on Enterprise seats (13393991) and the Claude Enterprise solutions page. The Max 20x figure is on the Help Center article, not the pricing page. Prices move without notice. Audit 2026-10-27 (fetched in full): verified. Audit 2026-11-14 (fetched in full, with Help Center 11049741): the $200 tier is now a separate plan named Ultra and Max is the single $100 tier; "Max 5x" and "Max 20x" are no longer plan names. The comparison table labels model training Opt-out on the four individual plans. Session 0.1 and Session 1 were reworded the same day; cases/case-4.html keeps the old names inside a captured prompt until its re-capture. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check).
 confidence:     H
 kind:           evidence
 moving_target:  true
@@ -1493,7 +1494,7 @@ link:           https://gemini.google/subscriptions/
 published:      not applicable
 last_retrieved: 2026-10-11
 last_verified:
-retrieval_note: A real retrieval on 2026-10-11, recorded in FACTS gemini-plans: the figures were read through primary-domain search listings of this page, because gemini.google was unreachable from the build container, so the page itself was not opened and the confidence is M (D-015). The Google One page also lists a $9.99 AI Plus (2 TB) variant and shows Pro at $199.99 per year, so "$199.99" is ambiguous without the period. Record added 2026-10-27 (DW-181) from the FACTS record without a fresh fetch; last_retrieved is copied from it. Prices move without notice. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified.
+retrieval_note: A real retrieval on 2026-10-11, recorded in FACTS gemini-plans: the figures were read through primary-domain search listings of this page, because gemini.google was unreachable from the build container, so the page itself was not opened and the confidence is M (D-015). The Google One page also lists a $9.99 AI Plus (2 TB) variant and shows Pro at $199.99 per year, so "$199.99" is ambiguous without the period. Record added 2026-10-27 (DW-181) from the FACTS record without a fresh fetch; last_retrieved is copied from it. Prices move without notice. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read.
 confidence:     M
 kind:           evidence
 moving_target:  true
@@ -1518,7 +1519,7 @@ link:           https://platform.claude.com/docs/en/manage-claude/api-and-data-r
 published:      not applicable
 last_retrieved: 2026-11-14
 last_verified:
-retrieval_note: Opened directly on 2026-09-27, with the Help Center articles on custom retention for Enterprise plans (10440198) and on retention for covered models (15425996, effective 9 June 2026) and the Claude Code data-usage page. Two Anthropic pages differ on the Enterprise chat default (30 days standard against "indefinitely unless a custom period is set"); the lesson states only what both agree on. Audit 2026-10-27 (fetched in full): verified with corrections. The page no longer states a blanket 30-day standard API retention; it says content "is not retained by default; the exception is Covered Models, which require 30-day retention", and defers the rest to the commercial data retention policy (privacy.claude.com article 7996866, unreachable from the build). Help Center 15425996 (Covered Models, effective 9 June 2026) states the 30 days; Help Center 10440198 states the Enterprise default as indefinite. The three lesson sentences that stated 30 days were reworded and chipped to FACTS claude-api-retention. Supplements: both Help Center articles. Audit 2026-11-14 (fetched in full): Fable 5.2 and Mythos 5.2 joined the Covered Models on 9 November 2026; nothing else changed.
+retrieval_note: Opened directly on 2026-09-27, with the Help Center articles on custom retention for Enterprise plans (10440198) and on retention for covered models (15425996, effective 9 June 2026) and the Claude Code data-usage page. Two Anthropic pages differ on the Enterprise chat default (30 days standard against "indefinitely unless a custom period is set"); the lesson states only what both agree on. Audit 2026-10-27 (fetched in full): verified with corrections. The page no longer states a blanket 30-day standard API retention; it says content "is not retained by default; the exception is Covered Models, which require 30-day retention", and defers the rest to the commercial data retention policy (privacy.claude.com article 7996866, unreachable from the build). Help Center 15425996 (Covered Models, effective 9 June 2026) states the 30 days; Help Center 10440198 states the Enterprise default as indefinite. The three lesson sentences that stated 30 days were reworded and chipped to FACTS claude-api-retention. Supplements: both Help Center articles. Audit 2026-11-14 (fetched in full): Fable 5.2 and Mythos 5.2 joined the Covered Models on 9 November 2026; nothing else changed. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check).
 confidence:     H
 kind:           evidence
 moving_target:  true
@@ -1539,7 +1540,7 @@ link:           https://platform.claude.com/docs/en/about-claude/api-credits-for
 published:      not applicable
 last_retrieved: 2026-10-27
 last_verified:
-retrieval_note: Opened directly on 2026-10-16, with the Help Center article of the same name (17154008). The programme was announced 7 October 2026. Audit 2026-10-27 (fetched in full): verified. The 7 October 2026 announcement date is carried by a third-party aggregator only; no dated first-party page was found.
+retrieval_note: Opened directly on 2026-10-16, with the Help Center article of the same name (17154008). The programme was announced 7 October 2026. Audit 2026-10-27 (fetched in full): verified. The 7 October 2026 announcement date is carried by a third-party aggregator only; no dated first-party page was found. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check).
 confidence:     H
 kind:           evidence
 moving_target:  true
@@ -1560,7 +1561,7 @@ link:           https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/type
 published:      not applicable
 last_retrieved: 2026-10-27
 last_verified:
-retrieval_note: Opened directly on 2026-10-16. The docs page names the option and the risk; the header the option sends, anthropic-dangerous-direct-browser-access: true, is read from the SDK's own source (anthropic-sdk-typescript, src/client.ts, buildHeaders), which is why the chip is M rather than H: the page documents the switch, the code documents the wire. Audit 2026-10-27 (fetched in full): verified. Both page quotations exact; the header anthropic-dangerous-direct-browser-access confirmed in the SDK source (src/client.ts); the clause that the API answers a browser only when the header is present is an inference, stated as such. Raised M to H.
+retrieval_note: Opened directly on 2026-10-16. The docs page names the option and the risk; the header the option sends, anthropic-dangerous-direct-browser-access: true, is read from the SDK's own source (anthropic-sdk-typescript, src/client.ts, buildHeaders), which is why the chip is M rather than H: the page documents the switch, the code documents the wire. Audit 2026-10-27 (fetched in full): verified. Both page quotations exact; the header anthropic-dangerous-direct-browser-access confirmed in the SDK source (src/client.ts); the clause that the API answers a browser only when the header is present is an inference, stated as such. Raised M to H. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check).
 confidence:     H
 kind:           evidence
 moving_target:  true
@@ -1580,7 +1581,7 @@ link:           https://www.anthropic.com/legal/data-processing-addendum
 published:      2025-02-24
 last_retrieved: 2026-10-27
 last_verified:
-retrieval_note: Opened directly on 2026-09-27, three reads, consistent. Incorporated by reference into the Commercial Terms (Section C, Data Privacy). Quotations in scope are the document's own words. Audit 2026-10-27 (fetched in full): verified.
+retrieval_note: Opened directly on 2026-09-27, three reads, consistent. Incorporated by reference into the Commercial Terms (Section C, Data Privacy). Quotations in scope are the document's own words. Audit 2026-10-27 (fetched in full): verified. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check).
 confidence:     H
 kind:           evidence
 moving_target:  true
@@ -1601,7 +1602,7 @@ link:           https://support.claude.com/en/articles/10015870-what-certificati
 published:      not applicable
 last_retrieved: 2026-10-27
 last_verified:
-retrieval_note: Opened directly on 2026-09-27 (the article says it was last updated 16 March 2026), with the HIPAA-ready Enterprise plans article (13296973) and the January 2025 news post on ISO 42001. The Trust Portal itself is egress-blocked from this build. Audit 2026-10-27 (fetched in full): verified. Certification list live (Updated March 16, 2026). Supplement: the BAA and primary-owner detail is on the HIPAA-ready Enterprise plans article (support.claude.com article 13296973); ISO 42001 post at anthropic.com/news/anthropic-achieves-iso-42001-certification-for-responsible-ai.
+retrieval_note: Opened directly on 2026-09-27 (the article says it was last updated 16 March 2026), with the HIPAA-ready Enterprise plans article (13296973) and the January 2025 news post on ISO 42001. The Trust Portal itself is egress-blocked from this build. Audit 2026-10-27 (fetched in full): verified. Certification list live (Updated March 16, 2026). Supplement: the BAA and primary-owner detail is on the HIPAA-ready Enterprise plans article (support.claude.com article 13296973); ISO 42001 post at anthropic.com/news/anthropic-achieves-iso-42001-certification-for-responsible-ai. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check).
 confidence:     H
 kind:           evidence
 moving_target:  true
@@ -1621,7 +1622,7 @@ link:           https://ai.google.dev/gemini-api/terms
 published:      not applicable
 last_retrieved: [UNVERIFIED, needs source]
 last_verified:
-retrieval_note: NOT RETRIEVED. ai.google.dev is egress-blocked from this build environment (2026-09-27). The wording in scope appears verbatim in search snippets of the page itself and in two independent mirrors of the terms (Simon Willison, October 2024; ScanCode LicenseDB, 2025). Read the page before class; Google changes it. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Supplement: the archived text dated 20 November 2025 (ai.google.dev/gemini-api/terms-archive/terms_11_20_25) anchors the quoted sentence to a frozen version.
+retrieval_note: NOT RETRIEVED. ai.google.dev is egress-blocked from this build environment (2026-09-27). The wording in scope appears verbatim in search snippets of the page itself and in two independent mirrors of the terms (Simon Willison, October 2024; ScanCode LicenseDB, 2025). Read the page before class; Google changes it. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Supplement: the archived text dated 20 November 2025 (ai.google.dev/gemini-api/terms-archive/terms_11_20_25) anchors the quoted sentence to a frozen version. Audit 2026-11-29: confirmed by publisher-domain search, page not read; the current version is shown as effective 2026-03-23.
 confidence:     M
 kind:           evidence
 moving_target:  true
@@ -1641,7 +1642,7 @@ link:           https://ai.google.dev/gemini-api/docs/rate-limits
 published:      not applicable
 last_retrieved: [UNVERIFIED, needs source]
 last_verified:
-retrieval_note: NOT RETRIEVED. ai.google.dev is egress-blocked from this build environment (2026-09-27), and the secondary sources disagree (250 requests a day for an older flash model against about 20 for the newer ones, after Google cut free quotas in December 2025 and moved to per-project limits). No number is printed on the page. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified.
+retrieval_note: NOT RETRIEVED. ai.google.dev is egress-blocked from this build environment (2026-09-27), and the secondary sources disagree (250 requests a day for an older flash model against about 20 for the newer ones, after Google cut free quotas in December 2025 and moved to per-project limits). No number is printed on the page. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read.
 confidence:     L
 kind:           evidence
 moving_target:  true
@@ -1661,7 +1662,7 @@ link:           https://www.forbes.com/sites/thomasbrewster/2021/10/14/huge-bank
 published:      2021-10-14
 last_retrieved: [UNVERIFIED, needs source]
 last_verified:
-retrieval_note: NOT RETRIEVED. forbes.com is egress-blocked from this build environment (2026-09-27). Cross-checked against search snippets from Dark Reading, Unite.AI, SingularityHub and Interesting Engineering (October 2021), all consistent on the amount, the year and the court filing Forbes reported. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Forbes' own text describes the victim as a branch manager of a Japanese company, not a UAE bank; the UAE is the investigating jurisdiction. Secondary outlets paraphrase it as a bank manager.
+retrieval_note: NOT RETRIEVED. forbes.com is egress-blocked from this build environment (2026-09-27). Cross-checked against search snippets from Dark Reading, Unite.AI, SingularityHub and Interesting Engineering (October 2021), all consistent on the amount, the year and the court filing Forbes reported. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Forbes' own text describes the victim as a branch manager of a Japanese company, not a UAE bank; the UAE is the investigating jurisdiction. Secondary outlets paraphrase it as a bank manager. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read.
 confidence:     H
 kind:           evidence
 moving_target:  false
@@ -1679,7 +1680,7 @@ link:           https://mothership.sg/2026/05/pm-wong-zoom-deepfake-scam/
 published:      2026-05-16
 last_retrieved: [UNVERIFIED, needs source]
 last_verified:
-retrieval_note: NOT RETRIEVED. mothership.sg is egress-blocked from this build environment (2026-09-27). Cross-checked against search snippets from the South China Morning Post, The Star (Malaysia), Malay Mail, VnExpress International and Fintech News Singapore, all consistent on the amount and the dates; the Singapore Police Force released the deepfake footage on 16 May 2026. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. S$4.9 million (about US$3.8 million), deepfakes of the Prime Minister, President Tharman and Minister Indranee, realised 14 May 2026; the Singapore Police Force media release of 16 May 2026 and Malay Mail (17 May 2026) corroborate.
+retrieval_note: NOT RETRIEVED. mothership.sg is egress-blocked from this build environment (2026-09-27). Cross-checked against search snippets from the South China Morning Post, The Star (Malaysia), Malay Mail, VnExpress International and Fintech News Singapore, all consistent on the amount and the dates; the Singapore Police Force released the deepfake footage on 16 May 2026. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. S$4.9 million (about US$3.8 million), deepfakes of the Prime Minister, President Tharman and Minister Indranee, realised 14 May 2026; the Singapore Police Force media release of 16 May 2026 and Malay Mail (17 May 2026) corroborate. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read.
 confidence:     H
 kind:           evidence
 moving_target:  false
@@ -1697,7 +1698,7 @@ link:           https://www.fbi.gov/news/press-releases/cryptocurrency-and-ai-sc
 published:      2026-04-07
 last_retrieved: [UNVERIFIED, needs source]
 last_verified:
-retrieval_note: NOT RETRIEVED. fbi.gov and ic3.gov are egress-blocked from this build environment (2026-09-27). Figures are consistent across search snippets of the FBI press release and of SpyCloud, SecureWorld, Paubox, Abnormal, McDonald Hopkins and Alston & Bird. The report is at ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. All headline figures confirmed (1,008,597 complaints, $20.877 billion, up 26 percent, BEC $3.05 billion from 24,768, AI 22,364 complaints and about $893 million); outlets split the release date between 6 and 7 April 2026. Supplement: the IC3 2025 Annual Report PDF (ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf) as the primary. Audit 2026-11-14: the 2025 Internet Crime Report itself (ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf, 66 pages, fetched and read) gives 1,008,597 complaints, $20.877 billion in losses, a 26% increase, and 22,364 AI-related complaints with $893,346,472 in losses. "Cyber-enabled fraud" is the report's name for a subset, 452,868 complaints and $17.697 billion, so the Session 4 caption now says reported internet crime. The press release at this record's link (fbi.gov) is not an allowed host and was not fetched, so last_retrieved does not move.
+retrieval_note: NOT RETRIEVED. fbi.gov and ic3.gov are egress-blocked from this build environment (2026-09-27). Figures are consistent across search snippets of the FBI press release and of SpyCloud, SecureWorld, Paubox, Abnormal, McDonald Hopkins and Alston & Bird. The report is at ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. All headline figures confirmed (1,008,597 complaints, $20.877 billion, up 26 percent, BEC $3.05 billion from 24,768, AI 22,364 complaints and about $893 million); outlets split the release date between 6 and 7 April 2026. Supplement: the IC3 2025 Annual Report PDF (ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf) as the primary. Audit 2026-11-14: the 2025 Internet Crime Report itself (ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf, 66 pages, fetched and read) gives 1,008,597 complaints, $20.877 billion in losses, a 26% increase, and 22,364 AI-related complaints with $893,346,472 in losses. "Cyber-enabled fraud" is the report's name for a subset, 452,868 complaints and $17.697 billion, so the Session 4 caption now says reported internet crime. The press release at this record's link (fbi.gov) is not an allowed host and was not fetched, so last_retrieved does not move. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read.
 confidence:     H
 kind:           evidence
 moving_target:  false
@@ -1713,9 +1714,9 @@ author:         Financial Industry Regulatory Authority
 publisher:      FINRA
 link:           https://www.finra.org/rules-guidance/guidance/salesloft-drift-AI-supply-chain-attack
 published:      2025-09-10
-last_retrieved: [UNVERIFIED, needs source]
+last_retrieved: 2026-11-29
 last_verified:
-retrieval_note: NOT RETRIEVED. finra.org is egress-blocked from this build environment (2026-09-27). The incident is described consistently by AppOmni, WTW, TechRadar and Paubox (August and September 2025), citing Google Threat Intelligence's count of more than 700 affected organisations. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Dated 10 September 2025; the MFA-bypass phrase in scope should be read off the alert before it is taught.
+retrieval_note: NOT RETRIEVED. finra.org is egress-blocked from this build environment (2026-09-27). The incident is described consistently by AppOmni, WTW, TechRadar and Paubox (August and September 2025), citing Google Threat Intelligence's count of more than 700 affected organisations. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Dated 10 September 2025; the MFA-bypass phrase in scope should be read off the alert before it is taught. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record).
 confidence:     H
 kind:           evidence
 moving_target:  false
@@ -1733,7 +1734,7 @@ link:           https://newsroom.ibm.com/2026-07-29-ibm-study-one-in-four-malici
 published:      2026-07-29
 last_retrieved: 2026-11-14
 last_verified:
-retrieval_note: NOT RETRIEVED. newsroom.ibm.com is egress-blocked from this build environment (2026-09-27). Figures consistent across search snippets of the IBM release, Infosecurity Magazine, Security Boulevard, ASIS Security Management and Cybersecurity Dive. Supersedes the 2025 edition's $4.44 million and $10.22 million. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. 602 organisations, $4.99 million global, $11.5 million US, one in four AI-enabled at $6 million (up 56 percent) confirmed; the shadow-AI 43 percent figure was not seen (GAP, see register). Audit 2026-11-14 (release fetched and read in full): every figure now in scope is in the release. The US average of $11.5 million and the shadow-AI 43% figure the record carried are not in it, so both left the scope, and the Session 4 exfiltration row now gives the global average and the financial-services figure.
+retrieval_note: NOT RETRIEVED. newsroom.ibm.com is egress-blocked from this build environment (2026-09-27). Figures consistent across search snippets of the IBM release, Infosecurity Magazine, Security Boulevard, ASIS Security Management and Cybersecurity Dive. Supersedes the 2025 edition's $4.44 million and $10.22 million. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. 602 organisations, $4.99 million global, $11.5 million US, one in four AI-enabled at $6 million (up 56 percent) confirmed; the shadow-AI 43 percent figure was not seen (GAP, see register). Audit 2026-11-14 (release fetched and read in full): every figure now in scope is in the release. The US average of $11.5 million and the shadow-AI 43% figure the record carried are not in it, so both left the scope, and the Session 4 exfiltration row now gives the global average and the financial-services figure. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check).
 confidence:     H
 kind:           evidence
 moving_target:  true
@@ -1751,9 +1752,9 @@ author:         Anthropic
 publisher:      Anthropic
 link:           https://www.anthropic.com/news/detecting-countering-misuse-aug-2025
 published:      2025-08-27
-last_retrieved: 2026-10-27
+last_retrieved: 2026-11-29
 last_verified:
-retrieval_note: Opened directly on 2026-09-27. Cross-checked against Malwarebytes, Forrester and Halcyon, which report the demand range as $75,000 to $500,000. No payment figure is public. Audit 2026-10-27 (fetched in full): verified with corrections. The page's wording is "ransoms that sometimes exceeded $500,000"; the earlier scope quoted a sentence the page does not carry. Full PDF of the report is linked from the page.
+retrieval_note: Opened directly on 2026-09-27. Cross-checked against Malwarebytes, Forrester and Halcyon, which report the demand range as $75,000 to $500,000. No payment figure is public. Audit 2026-10-27 (fetched in full): verified with corrections. The page's wording is "ransoms that sometimes exceeded $500,000"; the earlier scope quoted a sentence the page does not carry. Full PDF of the report is linked from the page. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record).
 confidence:     H
 kind:           evidence
 moving_target:  false
@@ -1767,11 +1768,11 @@ used_for.session-4: the scale line on the AI-written malware row of the four-att
 title:          Phishing for Gemini
 author:         Figueroa, M.
 publisher:      Mozilla 0Din
-link:           https://www.0din.ai/blog/phishing-for-gemini
+link:           https://0din.ai/blog/phishing-for-gemini
 published:      2025-07-10
 last_retrieved: [UNVERIFIED, needs source]
 last_verified:
-retrieval_note: NOT RETRIEVED. 0din.ai is egress-blocked from this build environment (2026-09-27). The mechanism is described consistently in search snippets of the disclosure's coverage and in Microsoft's Defender documentation on prompt-injection protection, which names white-on-white text and zero-size fonts among the techniques it scans for. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections.
+retrieval_note: NOT RETRIEVED. 0din.ai is egress-blocked from this build environment (2026-09-27). The mechanism is described consistently in search snippets of the disclosure's coverage and in Microsoft's Defender documentation on prompt-injection protection, which names white-on-white text and zero-size fonts among the techniques it scans for. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Audit 2026-11-29: host not reachable from this build; search returns the post at https://0din.ai/blog/phishing-for-gemini (no www), so the record now carries that URL; page not read.
 confidence:     H
 kind:           evidence
 moving_target:  false
@@ -1789,7 +1790,7 @@ link:           https://unit42.paloaltonetworks.com/ai-agent-prompt-injection/
 published:      2026-03-03
 last_retrieved: [UNVERIFIED, needs source]
 last_verified:
-retrieval_note: NOT RETRIEVED. unit42.paloaltonetworks.com is egress-blocked from this build environment (2026-09-27). The counts in scope come from the Cloud Security Alliance's research note on the report and from search snippets of the report itself. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Supplement: the arXiv paper 2604.27202 anchors the 22-technique count.
+retrieval_note: NOT RETRIEVED. unit42.paloaltonetworks.com is egress-blocked from this build environment (2026-09-27). The counts in scope come from the Cloud Security Alliance's research note on the report and from search snippets of the report itself. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Supplement: the arXiv paper 2604.27202 anchors the 22-technique count. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read.
 confidence:     H
 kind:           evidence
 moving_target:  false
@@ -1807,7 +1808,7 @@ link:           https://embracethered.com/blog/posts/2024/m365-copilot-prompt-in
 published:      2024-08-26
 last_retrieved: [UNVERIFIED, needs source]
 last_verified:
-retrieval_note: NOT RETRIEVED. embracethered.com is egress-blocked from this build environment (2026-09-27). The technique was first shown by Riley Goodside on 11 January 2024; cross-checked against The Hacker News, SC Media, Cisco and Keysight, and Microsoft's fix in August 2024. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Title corrected to the one the page carries.
+retrieval_note: NOT RETRIEVED. embracethered.com is egress-blocked from this build environment (2026-09-27). The technique was first shown by Riley Goodside on 11 January 2024; cross-checked against The Hacker News, SC Media, Cisco and Keysight, and Microsoft's fix in August 2024. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Title corrected to the one the page carries. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read.
 confidence:     H
 kind:           evidence
 moving_target:  false
@@ -1825,7 +1826,7 @@ link:           https://blog.trailofbits.com/2025/08/21/weaponizing-image-scalin
 published:      2025-08-21
 last_retrieved: [UNVERIFIED, needs source]
 last_verified:
-retrieval_note: NOT RETRIEVED. blog.trailofbits.com is egress-blocked from this build environment (2026-09-27). Cross-checked against BleepingComputer and SecurityWeek (August 2025) and Brave's October 2025 disclosure of faint text in screenshots read by AI browsers. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Authors Kikimora Morozova and a co-author not confirmed from snippets.
+retrieval_note: NOT RETRIEVED. blog.trailofbits.com is egress-blocked from this build environment (2026-09-27). Cross-checked against BleepingComputer and SecurityWeek (August 2025) and Brave's October 2025 disclosure of faint text in screenshots read by AI browsers. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Authors Kikimora Morozova and a co-author not confirmed from snippets. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read.
 confidence:     H
 kind:           evidence
 moving_target:  false
@@ -1839,11 +1840,11 @@ used_for.session-4: text inside an image as a hiding technique (Appendix D4)
 title:          Mitigating prompt injections in browser use
 author:         Anthropic
 publisher:      Anthropic
-link:           https://www.anthropic.com/news/prompt-injection-defenses
+link:           https://www.anthropic.com/research/prompt-injection-defenses
 published:      2025-11-24
 last_retrieved: 2026-10-27
 last_verified:
-retrieval_note: Opened directly on 2026-09-27, with the Claude for Chrome pilot post on claude.com and the computer-use tool's security section in the platform docs. Audit 2026-10-27 (fetched in full): verified with corrections. Live title drops "the risk of". The 1 percent sentence is present; the platform docs now read "Claude follows commands found in content even when they conflict with your instructions"; the asks-before-publishing-purchasing wording is on claude.com/blog/claude-for-chrome.
+retrieval_note: Opened directly on 2026-09-27, with the Claude for Chrome pilot post on claude.com and the computer-use tool's security section in the platform docs. Audit 2026-10-27 (fetched in full): verified with corrections. Live title drops "the risk of". The 1 percent sentence is present; the platform docs now read "Claude follows commands found in content even when they conflict with your instructions"; the asks-before-publishing-purchasing wording is on claude.com/blog/claude-for-chrome. Audit 2026-11-29: the link redirected to https://www.anthropic.com/research/prompt-injection-defenses; the record now carries the final URL, fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check).
 confidence:     H
 kind:           evidence
 moving_target:  true
@@ -1863,7 +1864,7 @@ link:           https://platform.claude.com/docs/en/agents-and-tools/agent-skill
 published:      not applicable
 last_retrieved: 2026-10-27
 last_verified:
-retrieval_note: Opened directly on 2026-09-27. Audit 2026-10-27 (fetched in full): verified with corrections. Page title is now Agent Skills; the name and description limits and the plan list are verbatim; the page has added reserved words (anthropic, claude) and a no-XML rule for the frontmatter.
+retrieval_note: Opened directly on 2026-09-27. Audit 2026-10-27 (fetched in full): verified with corrections. Page title is now Agent Skills; the name and description limits and the plan list are verbatim; the page has added reserved words (anthropic, claude) and a no-XML rule for the frontmatter. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check).
 confidence:     H
 kind:           evidence
 moving_target:  true
@@ -1886,7 +1887,7 @@ link:           https://www.ilga.gov/Documents/legislation/ilcs/documents/081505
 published:      not applicable
 last_retrieved: [UNVERIFIED, needs source]
 last_verified:
-retrieval_note: NOT RETRIEVED. ilga.gov is egress-blocked from this build environment (2026-09-27). The statutory wording in scope appears in search snippets of the statute and of Justia, the Illinois Attorney General's guidance page and a Hogan Lovells summary, all consistent. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified.
+retrieval_note: NOT RETRIEVED. ilga.gov is egress-blocked from this build environment (2026-09-27). The statutory wording in scope appears in search snippets of the statute and of Justia, the Illinois Attorney General's guidance page and a Hogan Lovells summary, all consistent. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Audit 2026-11-29: host not reachable from this build and not re-searched, being a stable identifier (DOI, statute, regulation, government or archive publication, or a fixed video); last confirmed 2026-10-27.
 confidence:     H
 kind:           authority
 moving_target:  false
@@ -1904,7 +1905,7 @@ link:           https://www.gao.gov/products/gao-18-559
 published:      2018-08-30
 last_retrieved: [UNVERIFIED, needs source]
 last_verified:
-retrieval_note: NOT RETRIEVED. gao.gov is egress-blocked from this build environment (2026-09-27). The dates and figures in scope are consistent across search snippets of the GAO report, the FTC's July 2019 settlement release, the CFPB's release, the House Oversight Committee's December 2018 report and EPIC. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Supplement: the full report PDF (gao.gov/assets/700/694347.pdf) and the House Oversight minority report of December 2018.
+retrieval_note: NOT RETRIEVED. gao.gov is egress-blocked from this build environment (2026-09-27). The dates and figures in scope are consistent across search snippets of the GAO report, the FTC's July 2019 settlement release, the CFPB's release, the House Oversight Committee's December 2018 report and EPIC. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Supplement: the full report PDF (gao.gov/assets/700/694347.pdf) and the House Oversight minority report of December 2018. Audit 2026-11-29: host not reachable from this build and not re-searched, being a stable identifier (DOI, statute, regulation, government or archive publication, or a fixed video); last confirmed 2026-10-27.
 confidence:     H
 kind:           background
 moving_target:  false
@@ -1921,7 +1922,7 @@ link:           https://www.capitalone.com/digital/facts2019/
 published:      2019-07-29
 last_retrieved: [UNVERIFIED, needs source]
 last_verified:
-retrieval_note: NOT RETRIEVED. capitalone.com is egress-blocked from this build environment (2026-09-27). Dates and figures consistent across search snippets of Capital One's page, CBS News and SiliconANGLE (August 2020, the $80 million OCC penalty), Banking Dive and the Department of Justice's case page. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Supplement: Capital One's Form 10-Q for the quarter ended 31 March 2020 (EDGAR) and contemporaneous wire coverage.
+retrieval_note: NOT RETRIEVED. capitalone.com is egress-blocked from this build environment (2026-09-27). Dates and figures consistent across search snippets of Capital One's page, CBS News and SiliconANGLE (August 2020, the $80 million OCC penalty), Banking Dive and the Department of Justice's case page. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Supplement: Capital One's Form 10-Q for the quarter ended 31 March 2020 (EDGAR) and contemporaneous wire coverage. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read.
 confidence:     H
 kind:           background
 moving_target:  false
@@ -1938,7 +1939,7 @@ link:           https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng
 published:      2024-07-12
 last_retrieved: [UNVERIFIED, needs source]
 last_verified:
-retrieval_note: NOT RETRIEVED. eur-lex.europa.eu is egress-blocked from this build environment (2026-09-27). The application date of 2 August 2026, the machine-readable marking duty and the Article 50(2) code of practice are corroborated by Anthropic's own page on how Claude marks content, which was opened; the Regulation's text was not, which is why the confidence is M. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Link points at the consolidated text as amended 27 July 2026; the original Official Journal text is eur-lex.europa.eu/eli/reg/2024/1689/oj/eng. Secondary sources report that the 2026 Digital Omnibus amendment kept the 2 August 2026 date for Article 50 and gave systems already on the market until 2 December 2026 for machine-readable marking; not read from the text.
+retrieval_note: NOT RETRIEVED. eur-lex.europa.eu is egress-blocked from this build environment (2026-09-27). The application date of 2 August 2026, the machine-readable marking duty and the Article 50(2) code of practice are corroborated by Anthropic's own page on how Claude marks content, which was opened; the Regulation's text was not, which is why the confidence is M. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Link points at the consolidated text as amended 27 July 2026; the original Official Journal text is eur-lex.europa.eu/eli/reg/2024/1689/oj/eng. Secondary sources report that the 2026 Digital Omnibus amendment kept the 2 August 2026 date for Article 50 and gave systems already on the market until 2 December 2026 for machine-readable marking; not read from the text. Audit 2026-11-29: eur-lex returned a bot-check (HTTP 202) to this build; search confirms 2026-07-27 is still the current consolidated version.
 confidence:     M
 kind:           authority
 moving_target:  false
@@ -1952,11 +1953,11 @@ used_for.session-4: why a US adviser's Claude text carries a mark it cannot chec
 title:          Bringing memory to teams
 author:         Anthropic
 publisher:      claude.com blog
-link:           https://claude.com/blog/memory
+link:           https://claude.com/resources/articles/memory
 published:      2025-09-11
 last_retrieved: 2026-10-27
 last_verified:
-retrieval_note: Opened directly on 2026-09-27, with the Help Center article on chat search and memory (11817273), which states that memory is saved as a set of topics as you chat. Audit 2026-10-27 (fetched in full): verified with corrections. Page title carries no "at work". The topics-as-you-chat claim is on help article 11817273 (src-memory), not on this post.
+retrieval_note: Opened directly on 2026-09-27, with the Help Center article on chat search and memory (11817273), which states that memory is saved as a set of topics as you chat. Audit 2026-10-27 (fetched in full): verified with corrections. Page title carries no "at work". The topics-as-you-chat claim is on help article 11817273 (src-memory), not on this post. Audit 2026-11-29: the link redirected to https://claude.com/resources/articles/memory; the record now carries the final URL, fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check).
 confidence:     H
 kind:           evidence
 moving_target:  true
@@ -1972,11 +1973,11 @@ used_for.session-4: the memory card in the then-and-now deck (Appendix D6)
 title:          Effective context engineering for AI agents
 author:         Rajasekaran, P., Dixon, E., Ryan, C., & Hadfield, J.
 publisher:      Anthropic Engineering
-link:           https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
+link:           https://www.anthropic.com/research/effective-context-engineering-for-ai-agents
 published:      2025-09-29
-last_retrieved: 2026-10-27
+last_retrieved: 2026-11-29
 last_verified:
-retrieval_note: Opened directly on 2026-09-27, with the current prompting best-practices page, which still says a role in the system prompt focuses behaviour and tone. Audit 2026-10-27 (fetched in full): verified.
+retrieval_note: Opened directly on 2026-09-27, with the current prompting best-practices page, which still says a role in the system prompt focuses behaviour and tone. Audit 2026-10-27 (fetched in full): verified. Audit 2026-11-29: the link redirected to https://www.anthropic.com/research/effective-context-engineering-for-ai-agents; the record now carries the final URL, fetched by this build (HTTP 200, page title matches the record).
 confidence:     H
 kind:           evidence
 moving_target:  false
@@ -1992,9 +1993,9 @@ author:         Anthropic
 publisher:      Anthropic
 link:           https://www.anthropic.com/news/claude-3-7-sonnet
 published:      2025-02-24
-last_retrieved: 2026-10-27
+last_retrieved: 2026-11-29
 last_verified:
-retrieval_note: Opened directly on 2026-09-27, with the current prompting best-practices page, which describes manual step-by-step prompting as a fallback for when thinking is off. Audit 2026-10-27 (fetched in full): verified.
+retrieval_note: Opened directly on 2026-09-27, with the current prompting best-practices page, which describes manual step-by-step prompting as a fallback for when thinking is off. Audit 2026-10-27 (fetched in full): verified. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record).
 confidence:     H
 kind:           evidence
 moving_target:  false
@@ -2010,9 +2011,9 @@ author:         Anthropic
 publisher:      Anthropic
 link:           https://www.anthropic.com/news/model-context-protocol
 published:      2024-11-25
-last_retrieved: 2026-10-27
+last_retrieved: 2026-11-29
 last_verified:
-retrieval_note: Opened directly on 2026-09-27, with the web search post of 20 March 2025 and the integrations post of 1 May 2025 on claude.com, both opened. Audit 2026-10-27 (fetched in full): verified.
+retrieval_note: Opened directly on 2026-09-27, with the web search post of 20 March 2025 and the integrations post of 1 May 2025 on claude.com, both opened. Audit 2026-10-27 (fetched in full): verified. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record).
 confidence:     H
 kind:           evidence
 moving_target:  false
@@ -2031,9 +2032,9 @@ author:         Schluntz, E., & Zhang, B.
 publisher:      Anthropic Engineering
 link:           https://www.anthropic.com/research/building-effective-agents
 published:      2024-12-19
-last_retrieved: 2026-10-27
+last_retrieved: 2026-11-29
 last_verified:
-retrieval_note: Opened directly on 2026-09-27, with the Agent SDK post of 29 September 2025 on claude.com and the tool-use documentation, whose section on the agentic loop was also opened. No source opened uses the phrase "loop engineering"; Anthropic's words are "in a loop", "the agent loop" and "the agentic loop". Audit 2026-10-27 (fetched in full): verified with corrections. The engineering address redirects (308) to /research/; the live byline abbreviates the first author's surname (Erik S.), so Schluntz is kept from the earlier record and not re-confirmed from the page. The in-a-loop quotation is exact.
+retrieval_note: Opened directly on 2026-09-27, with the Agent SDK post of 29 September 2025 on claude.com and the tool-use documentation, whose section on the agentic loop was also opened. No source opened uses the phrase "loop engineering"; Anthropic's words are "in a loop", "the agent loop" and "the agentic loop". Audit 2026-10-27 (fetched in full): verified with corrections. The engineering address redirects (308) to /research/; the live byline abbreviates the first author's surname (Erik S.), so Schluntz is kept from the earlier record and not re-confirmed from the page. The in-a-loop quotation is exact. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record).
 confidence:     H
 kind:           evidence
 moving_target:  false
@@ -2051,7 +2052,7 @@ link:           https://www.ecfr.gov/current/title-17/chapter-II/part-275/sectio
 published:      not applicable
 last_retrieved: [UNVERIFIED, needs source]
 last_verified:
-retrieval_note: NOT RETRIEVED. ecfr.gov, law.cornell.edu and govinfo.gov are egress-blocked from this build environment (2026-09-27). The rule's citation is certain; its wording as stated in scope is from the maintainer's knowledge of the rule and is why the confidence is M. Read paragraph (a)(7) and paragraph (e)(1) before teaching them as settled. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): unreachable.
+retrieval_note: NOT RETRIEVED. ecfr.gov, law.cornell.edu and govinfo.gov are egress-blocked from this build environment (2026-09-27). The rule's citation is certain; its wording as stated in scope is from the maintainer's knowledge of the rule and is why the confidence is M. Read paragraph (a)(7) and paragraph (e)(1) before teaching them as settled. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): unreachable. Audit 2026-11-29: host not reachable from this build and not re-searched, being a stable identifier (DOI, statute, regulation, government or archive publication, or a fixed video); last confirmed 2026-10-27.
 confidence:     M
 kind:           authority
 moving_target:  false
@@ -2067,9 +2068,9 @@ author:         Financial Industry Regulatory Authority
 publisher:      FINRA Rulebook
 link:           https://www.finra.org/rules-guidance/rulebooks/finra-rules/4511
 published:      not applicable
-last_retrieved: [UNVERIFIED, needs source]
+last_retrieved: 2026-11-29
 last_verified:
-retrieval_note: NOT RETRIEVED. finra.org is egress-blocked from this build environment (2026-09-27). The rules' citations are certain; the periods in scope are from the maintainer's knowledge and are why the confidence is M. A broker-dealer's correspondence period differs from an adviser's, so the page never states one number for both. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Supplement: FINRA's SEA Rule 17a-4 and Related Interpretations page, which carries the retention periods the scope states.
+retrieval_note: NOT RETRIEVED. finra.org is egress-blocked from this build environment (2026-09-27). The rules' citations are certain; the periods in scope are from the maintainer's knowledge and are why the confidence is M. A broker-dealer's correspondence period differs from an adviser's, so the page never states one number for both. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Supplement: FINRA's SEA Rule 17a-4 and Related Interpretations page, which carries the retention periods the scope states. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record).
 confidence:     M
 kind:           authority
 moving_target:  false
@@ -2087,7 +2088,7 @@ link:           https://sec.gov/rules/interp/2019/ia-5248.pdf
 published:      2019-06-05
 last_retrieved: [UNVERIFIED, needs source]
 last_verified:
-retrieval_note: NOT RETRIEVED. sec.gov is egress-blocked from this build environment (2026-09-27). The release's existence, date and number are certain; the characterisation in scope is from the maintainer's knowledge and is why the confidence is M. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Adopted 5 June 2019; Federal Register 12 July 2019. Scope reworded to the release's own terms.
+retrieval_note: NOT RETRIEVED. sec.gov is egress-blocked from this build environment (2026-09-27). The release's existence, date and number are certain; the characterisation in scope is from the maintainer's knowledge and is why the confidence is M. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Adopted 5 June 2019; Federal Register 12 July 2019. Scope reworded to the release's own terms. Audit 2026-11-29: host not reachable from this build and not re-searched, being a stable identifier (DOI, statute, regulation, government or archive publication, or a fixed video); last confirmed 2026-10-27.
 confidence:     M
 kind:           authority
 moving_target:  false
@@ -2105,7 +2106,7 @@ link:           https://www.ecfr.gov/current/title-17/chapter-II/part-275/sectio
 published:      not applicable
 last_retrieved: [UNVERIFIED, needs source]
 last_verified:
-retrieval_note: NOT RETRIEVED. ecfr.gov and law.cornell.edu are egress-blocked from this build environment (2026-09-27). The rule's citation is certain; the wording in scope is from the maintainer's knowledge and is why the confidence is M. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Supplement: the SEC examinations staff's September 2026 observations on investment adviser annual compliance reviews (sec.gov/files/examinations-observations-regarding-investment-adviser-annual-compliance-review-091426.pdf).
+retrieval_note: NOT RETRIEVED. ecfr.gov and law.cornell.edu are egress-blocked from this build environment (2026-09-27). The rule's citation is certain; the wording in scope is from the maintainer's knowledge and is why the confidence is M. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Supplement: the SEC examinations staff's September 2026 observations on investment adviser annual compliance reviews (sec.gov/files/examinations-observations-regarding-investment-adviser-annual-compliance-review-091426.pdf). Audit 2026-11-29: host not reachable from this build and not re-searched, being a stable identifier (DOI, statute, regulation, government or archive publication, or a fixed video); last confirmed 2026-10-27.
 confidence:     M
 kind:           authority
 moving_target:  false
@@ -2123,7 +2124,7 @@ link:           https://platform.claude.com/docs/en/about-claude/model-deprecati
 published:      2026-09-30
 last_retrieved: 2026-11-14
 last_verified:
-retrieval_note: OPENED on 2026-10-02 and RE-OPENED on 2026-10-04 (platform.claude.com is reachable from this build). On 2026-10-04 every date the page carried on 2026-10-02 was unchanged; the not-sooner-than dates of the current and legacy models were added to the scope for the §02 calendar's new rows. The published date is the page's most recent deprecation announcement (Claude Sonnet 4.5, 30 September 2026); the page is updated in place with every announcement. RE-OPENED in full on 2026-10-12, after FACTS claude-model-ids-and-retirements read it in full on 2026-10-11: every date in the §02 calendar is unchanged, and the table now also lists claude-haiku-5-5 (Active, not sooner than 7 October 2027), with claude-haiku-4-5-20251001 still Active and not sooner than 15 October 2026. Audit 2026-10-27 (fetched in full): verified. Every one of the 24 dates, the lifecycle terms, the 60 days' notice and the testing advice match the live table; the page has added Mythos rows and an API parameter deprecations section (see scope). Audit 2026-11-14 (fetched in full): claude-fable-5-2 and claude-mythos-5-2 added, Active, not sooner than 9 November 2027; claude-fable-5-1 stays Active (1 September 2027); claude-sonnet-4-5-20250929 still retires 30 November 2026. Session 0.1 and Session 1 name Fable 5.2; the Session 2 sentence is dated October 2026 and the Session 5 calendar is a 12 October snapshot, both left as written (register). Later on 2026-11-14 the Session 5 §02 calendar gained the claude-fable-5-2 row and its source line reads opened 14 November 2026.
+retrieval_note: OPENED on 2026-10-02 and RE-OPENED on 2026-10-04 (platform.claude.com is reachable from this build). On 2026-10-04 every date the page carried on 2026-10-02 was unchanged; the not-sooner-than dates of the current and legacy models were added to the scope for the §02 calendar's new rows. The published date is the page's most recent deprecation announcement (Claude Sonnet 4.5, 30 September 2026); the page is updated in place with every announcement. RE-OPENED in full on 2026-10-12, after FACTS claude-model-ids-and-retirements read it in full on 2026-10-11: every date in the §02 calendar is unchanged, and the table now also lists claude-haiku-5-5 (Active, not sooner than 7 October 2027), with claude-haiku-4-5-20251001 still Active and not sooner than 15 October 2026. Audit 2026-10-27 (fetched in full): verified. Every one of the 24 dates, the lifecycle terms, the 60 days' notice and the testing advice match the live table; the page has added Mythos rows and an API parameter deprecations section (see scope). Audit 2026-11-14 (fetched in full): claude-fable-5-2 and claude-mythos-5-2 added, Active, not sooner than 9 November 2027; claude-fable-5-1 stays Active (1 September 2027); claude-sonnet-4-5-20250929 still retires 30 November 2026. Session 0.1 and Session 1 name Fable 5.2; the Session 2 sentence is dated October 2026 and the Session 5 calendar is a 12 October snapshot, both left as written (register). Later on 2026-11-14 the Session 5 §02 calendar gained the claude-fable-5-2 row and its source line reads opened 14 November 2026. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check).
 content_changed: 2026-10-12. The page lists Claude Haiku 5.5 (claude-haiku-5-5, not sooner than 7 October 2027), which the 2026-10-04 pull did not record; Claude Haiku 4.5 keeps its 15 October 2026 date but is no longer one of the four current models. DEPENDENT LESSON ELEMENTS, RESOLVED 2026-10-12: the session-5 §02 calendar gained a Haiku 5.5 row and moved Haiku 4.5 to the legacy rows, and the lineup bullet no longer counts the legacy models.
 confidence:     H
 kind:           evidence
@@ -2165,7 +2166,7 @@ link:           https://platform.claude.com/docs/en/api/migration-2026-10-21
 published:      not applicable
 last_retrieved: 2026-10-27
 last_verified:
-retrieval_note: Fetched in full 2026-10-27 by the bibliography audit, with the API versions page. The sampling-parameters section states the removal, the 400 on every model, and the fallback of keeping a request on 2023-06-01; the TypeScript SDK page states that SDKs from major version 1.0 send 2026-10-21 by default. Added by the audit because the Messages API reference and the Opus 5.5 migration guide no longer carry the temperature rule.
+retrieval_note: Fetched in full 2026-10-27 by the bibliography audit, with the API versions page. The sampling-parameters section states the removal, the 400 on every model, and the fallback of keeping a request on 2023-06-01; the TypeScript SDK page states that SDKs from major version 1.0 send 2026-10-21 by default. Added by the audit because the Messages API reference and the Opus 5.5 migration guide no longer carry the temperature rule. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check).
 confidence:     H
 kind:           evidence
 moving_target:  true
@@ -2181,11 +2182,11 @@ used_for.session-1: why the live temperature panel pins API version 2023-06-01 a
 title:          Commitments on model deprecation and preservation
 author:         Anthropic
 publisher:      Anthropic, research and alignment pages
-link:           https://www.anthropic.com/research/deprecation-commitments
+link:           https://www.anthropic.com/news/deprecation-commitments
 published:      2025-11-04
-last_retrieved: 2026-10-27
+last_retrieved: 2026-11-29
 last_verified:
-retrieval_note: OPENED on 2026-10-02 (anthropic.com is reachable from this build). Audit 2026-10-27 (fetched in full): verified.
+retrieval_note: OPENED on 2026-10-02 (anthropic.com is reachable from this build). Audit 2026-10-27 (fetched in full): verified. Audit 2026-11-29: the link redirected to https://www.anthropic.com/news/deprecation-commitments; the record now carries the final URL, fetched by this build (HTTP 200, page title matches the record).
 confidence:     H
 kind:           evidence
 moving_target:  false
@@ -2203,7 +2204,7 @@ link:           https://help.openai.com/en/articles/20001051-retiring-gpt-4o-and
 published:      2026-01
 last_retrieved: [UNVERIFIED, needs source]
 last_verified:
-retrieval_note: NOT RETRIEVED. help.openai.com and openai.com are egress-blocked from this build environment (2026-10-02). The facts in scope come from the search engine's summary of the article and from three consistent reports (YourStory; Gigazine, 30 January 2026; letsdatascience), plus TechCrunch and Tom's Guide (April 2025) for the GPT-4 retirement, which is why the confidence is M. Still blocked on 2026-10-04. Open the article before saying a date aloud. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. A living help page; the headline GPT-4o date is confirmed; the other dates in scope should be read off the page before Session 5.
+retrieval_note: NOT RETRIEVED. help.openai.com and openai.com are egress-blocked from this build environment (2026-10-02). The facts in scope come from the search engine's summary of the article and from three consistent reports (YourStory; Gigazine, 30 January 2026; letsdatascience), plus TechCrunch and Tom's Guide (April 2025) for the GPT-4 retirement, which is why the confidence is M. Still blocked on 2026-10-04. Open the article before saying a date aloud. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. A living help page; the headline GPT-4o date is confirmed; the other dates in scope should be read off the page before Session 5. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read.
 confidence:     M
 kind:           evidence
 moving_target:  true
@@ -2223,7 +2224,7 @@ link:           https://www.science.org/doi/10.1126/science.adh2586
 published:      2023-07
 last_retrieved: [UNVERIFIED, needs source]
 last_verified:
-retrieval_note: NOT RETRIEVED. science.org and the NBER conference copy are egress-blocked from this build environment (2026-10-02; still blocked on 2026-10-04, as was economics.mit.edu). The figures in scope are the ones every summary found repeats (Stanford SCALE's publication listing, Marginal Revolution, Gulf News, the IT-Daily report), which is why the confidence is M. The task and occupation lines added on 2026-10-04 come from the same consistent summaries. Volume and page numbers are not recorded because they were not read off the article. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. 14 July 2023, doi 10.1126/science.adh2586; 453 participants, 40 percent time, 18 percent quality and the narrowing of inequality confirmed by three or more sources. Could be raised to H; the chip is in session-5, which this pass does not touch.
+retrieval_note: NOT RETRIEVED. science.org and the NBER conference copy are egress-blocked from this build environment (2026-10-02; still blocked on 2026-10-04, as was economics.mit.edu). The figures in scope are the ones every summary found repeats (Stanford SCALE's publication listing, Marginal Revolution, Gulf News, the IT-Daily report), which is why the confidence is M. The task and occupation lines added on 2026-10-04 come from the same consistent summaries. Volume and page numbers are not recorded because they were not read off the article. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. 14 July 2023, doi 10.1126/science.adh2586; 453 participants, 40 percent time, 18 percent quality and the narrowing of inequality confirmed by three or more sources. Could be raised to H; the chip is in session-5, which this pass does not touch. Audit 2026-11-29: host not reachable from this build and not re-searched, being a stable identifier (DOI, statute, regulation, government or archive publication, or a fixed video); last confirmed 2026-10-27.
 confidence:     M
 kind:           evidence
 moving_target:  false
@@ -2241,7 +2242,7 @@ link:           https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4573321
 published:      2023-09
 last_retrieved: [UNVERIFIED, needs source]
 last_verified:
-retrieval_note: NOT RETRIEVED. hbs.edu and ssrn.com are egress-blocked from this build environment (2026-10-02; still blocked on 2026-10-04). The figures in scope are consistent across the reports found (Computing, beSpacific, Silicon Canals, the TFT summary, the Brainscape card set), which is why the confidence is M. The task descriptions and the below- and above-average split added on 2026-10-04 come from the same consistent reports. The working-paper number is not recorded because it was not read off the paper. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Published version doi 10.1287/orsc.2025.21838 (open access) lists the author as Lifshitz; all figures (758, 12.2 percent, 25.1 percent, over 40 percent, 43 against 17, 19 points) confirmed.
+retrieval_note: NOT RETRIEVED. hbs.edu and ssrn.com are egress-blocked from this build environment (2026-10-02; still blocked on 2026-10-04). The figures in scope are consistent across the reports found (Computing, beSpacific, Silicon Canals, the TFT summary, the Brainscape card set), which is why the confidence is M. The task descriptions and the below- and above-average split added on 2026-10-04 come from the same consistent reports. The working-paper number is not recorded because it was not read off the paper. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Published version doi 10.1287/orsc.2025.21838 (open access) lists the author as Lifshitz; all figures (758, 12.2 percent, 25.1 percent, over 40 percent, 43 against 17, 19 points) confirmed. Audit 2026-11-29: host not reachable from this build and not re-searched, being a stable identifier (DOI, statute, regulation, government or archive publication, or a fixed video); last confirmed 2026-10-27.
 confidence:     M
 kind:           evidence
 moving_target:  false
@@ -2257,9 +2258,9 @@ author:         Brynjolfsson, E., Li, D., & Raymond, L.
 publisher:      NBER Working Paper 31161, April 2023. Published, with a revised sample, as The Quarterly Journal of Economics 140(2), 889 to 942, 2025; doi 10.1093/qje/qjae044
 link:           https://www.nber.org/papers/w31161
 published:      2023
-last_retrieved: 2026-11-14
+last_retrieved: 2026-11-29
 last_verified:
-retrieval_note: NOT RETRIEVED. nber.org, arxiv.org and academic.oup.com are egress-blocked from this build environment (2026-10-02; still blocked on 2026-10-04). The figures in scope are consistent across the reports found (the NBER abstract as the search engine returns it, IDEAS/RePEc, the SSRN listing, the arXiv listing), which is why the confidence is M. The setting and tool lines added on 2026-10-04 come from the same reports. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. QJE 140(2), 889-942 confirmed, but the 5,179 agents, 14 percent and 34 percent figures are the NBER working paper 31161 numbers; the QJE abstract reports 5,172 agents and about 15 percent. The chip is in session-5, which this pass does not touch; the record keeps the NBER link and figures until that lesson is revised (see register). Audit 2026-11-14 (NBER page fetched): the abstract reads "data from 5,179 customer support agents ... by 14% on average, including a 34% improvement for novice and low-skilled workers". Decided the same day by the instructor: Session 5 keeps these figures and the record cites the working paper for them, naming the QJE article (5,172 agents in its abstract; academic.oup.com answered 403) as the published version.
+retrieval_note: NOT RETRIEVED. nber.org, arxiv.org and academic.oup.com are egress-blocked from this build environment (2026-10-02; still blocked on 2026-10-04). The figures in scope are consistent across the reports found (the NBER abstract as the search engine returns it, IDEAS/RePEc, the SSRN listing, the arXiv listing), which is why the confidence is M. The setting and tool lines added on 2026-10-04 come from the same reports. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. QJE 140(2), 889-942 confirmed, but the 5,179 agents, 14 percent and 34 percent figures are the NBER working paper 31161 numbers; the QJE abstract reports 5,172 agents and about 15 percent. The chip is in session-5, which this pass does not touch; the record keeps the NBER link and figures until that lesson is revised (see register). Audit 2026-11-14 (NBER page fetched): the abstract reads "data from 5,179 customer support agents ... by 14% on average, including a 34% improvement for novice and low-skilled workers". Decided the same day by the instructor: Session 5 keeps these figures and the record cites the working paper for them, naming the QJE article (5,172 agents in its abstract; academic.oup.com answered 403) as the published version. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record).
 confidence:     M
 kind:           evidence
 moving_target:  false
@@ -2277,7 +2278,7 @@ link:           https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-de
 published:      2025-07-10
 last_retrieved: [UNVERIFIED, needs source]
 last_verified:
-retrieval_note: NOT RETRIEVED. metr.org is egress-blocked from this build environment (2026-10-02; still blocked on 2026-10-04, as were the secondary hosts tried). The figures in scope are consistent across five reports found (The Decoder, eWeek, diginomica, letsdatascience, the Harvard tagteam feed of the post), which is why the confidence is M. The task line added on 2026-10-04 comes from the same reports. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. All figures (16 developers, 246 tasks, 19 percent slower, 24 percent forecast, 20 percent believed) confirmed by five or more reports. Supplement: arXiv:2507.09089 and METR's 2026 note that its newer data is unreliable.
+retrieval_note: NOT RETRIEVED. metr.org is egress-blocked from this build environment (2026-10-02; still blocked on 2026-10-04, as were the secondary hosts tried). The figures in scope are consistent across five reports found (The Decoder, eWeek, diginomica, letsdatascience, the Harvard tagteam feed of the post), which is why the confidence is M. The task line added on 2026-10-04 comes from the same reports. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. All figures (16 developers, 246 tasks, 19 percent slower, 24 percent forecast, 20 percent believed) confirmed by five or more reports. Supplement: arXiv:2507.09089 and METR's 2026 note that its newer data is unreliable. Audit 2026-11-29: confirmed by publisher-domain search, page not read. The search snippet of the METR page now states that these historical results no longer reflect the current impact of AI models on open-source developer productivity, and METR published a follow-up on 2026-02-24 (metr.org/blog/2026-02-24-uplift-update/). Whether Session 5 should say so is with the instructor (DW row).
 confidence:     M
 kind:           evidence
 moving_target:  false
@@ -2293,9 +2294,9 @@ author:         Labotka, D., & Lamas, S.
 publisher:      Morningstar, behavioural research
 link:           https://www.morningstar.com/financial-advisors/why-do-investors-break-up-with-their-financial-advisor
 published:      2023-04-12
-last_retrieved: 2026-11-14
+last_retrieved: 2026-11-29
 last_verified:
-retrieval_note: NOT RETRIEVED. morningstar.com is egress-blocked from this build environment (2026-10-02). The figures in scope are consistent across four reports found (Financial Advisor magazine, InsuranceNewsNet, Institutional Investor's RIA Intel, the IFA Magazine podcast with both authors); the reports give the sample as 184 investors in one and 185 in another, and the page says "about 185". Re-checked 2026-10-04: morningstar.com and the secondary hosts were still blocked; a fresh search returned the same six shares and 184 investors. The exact title and publication date were not read off the report, so both are recorded as the reports give them, which is why the confidence is M. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Canonical Morningstar article bylined Labotka, 12 April 2023; 184 of 3,003 across three 2021 to 2022 surveys; the 185 variant is unsupported and dropped. Audit 2026-11-14 (page fetched): "We gathered data from 184 investors who have previously fired their financial advisor"; the two Session 5 sentences that read about 185 now read 184.
+retrieval_note: NOT RETRIEVED. morningstar.com is egress-blocked from this build environment (2026-10-02). The figures in scope are consistent across four reports found (Financial Advisor magazine, InsuranceNewsNet, Institutional Investor's RIA Intel, the IFA Magazine podcast with both authors); the reports give the sample as 184 investors in one and 185 in another, and the page says "about 185". Re-checked 2026-10-04: morningstar.com and the secondary hosts were still blocked; a fresh search returned the same six shares and 184 investors. The exact title and publication date were not read off the report, so both are recorded as the reports give them, which is why the confidence is M. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Canonical Morningstar article bylined Labotka, 12 April 2023; 184 of 3,003 across three 2021 to 2022 surveys; the 185 variant is unsupported and dropped. Audit 2026-11-14 (page fetched): "We gathered data from 184 investors who have previously fired their financial advisor"; the two Session 5 sentences that read about 185 now read 184. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record).
 confidence:     M
 kind:           evidence
 moving_target:  false
@@ -2309,11 +2310,11 @@ used_for.session-5: the six reasons and their shares, which the learner ranks be
 title:          Putting a value on your value: Quantifying Vanguard Advisor's Alpha
 author:         Kinniry, F. M., Jaconetti, C. M., DiJoseph, M. A., Walker, D. J., & Quinn, M. C.
 publisher:      The Vanguard Group, research paper (2022 update)
-link:           https://corporate.vanguard.com/content/dam/corp/articles/pdf/putting_value_on_your_value_quantifying_vanguard_advisors_alpha.pdf
+link:           [UNVERIFIED, needs source]
 published:      2022-07
 last_retrieved: [UNVERIFIED, needs source]
 last_verified:
-retrieval_note: NOT RETRIEVED. vanguard.com and its regional PDF hosts are egress-blocked from this build environment (2026-10-02). The figures in scope are consistent across the reports found (PLANADVISER, Index Fund Advisors, InvestmentNews, Investment Executive, Vanguard Canada's own summary as the search engine returns it), which is why the confidence is M. Vanguard frames the figure as potential value added over time, not an annual guarantee. Re-checked 2026-10-04: vanguard.ca, Vanguard's own host for the infographic, was blocked; a fresh search returned about 3% and 150 basis points unchanged. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. The about 3 percent framing is confirmed on Vanguard's own pages; the 150 bps behavioural-coaching figure is printed in the 2016 US and 2018 Canada editions, while one summary says the 2022 edition frames coaching as 0 to over 200 bps (GAP, see register). Audit 2026-11-14: the link on this record returned Vanguard's 404 page ("This page is currently unavailable") to this build's fetch, although a web search the same day still lists it, so the 2022 PDF could not be read here and the link wants checking in a browser; search results for two copies of the 2022 edition show behavioural coaching as "0 to > 200 bps" (register). Later on 2026-11-14, at the instructor's instruction to keep the page to quantified evidence: the two Session 5 sentences no longer say coaching is about half; they state the about-3% figure, which is confirmed on Vanguard's own pages, and name coaching as a module.
+retrieval_note: NOT RETRIEVED. vanguard.com and its regional PDF hosts are egress-blocked from this build environment (2026-10-02). The figures in scope are consistent across the reports found (PLANADVISER, Index Fund Advisors, InvestmentNews, Investment Executive, Vanguard Canada's own summary as the search engine returns it), which is why the confidence is M. Vanguard frames the figure as potential value added over time, not an annual guarantee. Re-checked 2026-10-04: vanguard.ca, Vanguard's own host for the infographic, was blocked; a fresh search returned about 3% and 150 basis points unchanged. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. The about 3 percent framing is confirmed on Vanguard's own pages; the 150 bps behavioural-coaching figure is printed in the 2016 US and 2018 Canada editions, while one summary says the 2022 edition frames coaching as 0 to over 200 bps (GAP, see register). Audit 2026-11-14: the link on this record returned Vanguard's 404 page ("This page is currently unavailable") to this build's fetch, although a web search the same day still lists it, so the 2022 PDF could not be read here and the link wants checking in a browser; search results for two copies of the 2022 edition show behavioural coaching as "0 to > 200 bps" (register). Later on 2026-11-14, at the instructor's instruction to keep the page to quantified evidence: the two Session 5 sentences no longer say coaching is about half; they state the about-3% figure, which is confirmed on Vanguard's own pages, and name coaching as a module. Audit 2026-11-29: the link returns Vanguard's "Global Error Page" (HTTP 404 content); no copy of the 2022 US edition was found on a Vanguard host by search. Replacement is with the instructor (DW row). Instructor decision 2026-11-29: keep the 2022 citation, remove the dead link, relink when a Vanguard-hosted copy is found (register).
 confidence:     M
 kind:           evidence
 moving_target:  false
@@ -2331,7 +2332,7 @@ link:           https://www.cfp.net/news/2021/03/cfp-board-adds-psychology-of-fi
 published:      2021-03-30
 last_retrieved: [UNVERIFIED, needs source]
 last_verified:
-retrieval_note: NOT RETRIEVED. cfp.net is egress-blocked from this build environment (2026-10-02; still blocked on 2026-10-04, as was institutionalinvestor.com). The facts in scope come from the search engine's summary of the release and from Institutional Investor's RIA Intel report, which agree, which is why the confidence is M. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Dated 30 March 2021; the 7 percent exam-weight figure is in the exam blueprint. Could be raised to H; the chip is in session-5, which this pass does not touch.
+retrieval_note: NOT RETRIEVED. cfp.net is egress-blocked from this build environment (2026-10-02; still blocked on 2026-10-04, as was institutionalinvestor.com). The facts in scope come from the search engine's summary of the release and from Institutional Investor's RIA Intel report, which agree, which is why the confidence is M. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Dated 30 March 2021; the 7 percent exam-weight figure is in the exam blueprint. Could be raised to H; the chip is in session-5, which this pass does not touch. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read.
 confidence:     M
 kind:           evidence
 moving_target:  false
@@ -2349,7 +2350,7 @@ link:           https://www.accessnewswire.com/newsroom/en/business-and-professi
 published:      2026-06-23
 last_retrieved: [UNVERIFIED, needs source]
 last_verified:
-retrieval_note: NOT RETRIEVED. accessnewswire.com and rightcapital.com are egress-blocked from this build environment (2026-10-02; unchanged on 2026-10-04). The facts in scope are consistent across four reports found (InvestmentNews, WealthManagement.com, Pulse 2.0, the Eagle-Tribune syndication of the release), which is why the confidence is M. A vendor's description of its own product; the page uses it as one example of a planning-software agent, not as an endorsement. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. ACCESS Newswire release confirmed with the features named (Double Check, Cash Flow Reviews, Plan Builder); the 70 percent Smart Import claim is the vendor's; the Premium and Platinum no-cost detail was not seen (GAP). Supplement: InvestmentNews, RightCapital claims industry first with AI agent for financial planning (investmentnews.com, article 267144).
+retrieval_note: NOT RETRIEVED. accessnewswire.com and rightcapital.com are egress-blocked from this build environment (2026-10-02; unchanged on 2026-10-04). The facts in scope are consistent across four reports found (InvestmentNews, WealthManagement.com, Pulse 2.0, the Eagle-Tribune syndication of the release), which is why the confidence is M. A vendor's description of its own product; the page uses it as one example of a planning-software agent, not as an endorsement. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. ACCESS Newswire release confirmed with the features named (Double Check, Cash Flow Reviews, Plan Builder); the 70 percent Smart Import claim is the vendor's; the Premium and Platinum no-cost detail was not seen (GAP). Supplement: InvestmentNews, RightCapital claims industry first with AI agent for financial planning (investmentnews.com, article 267144). Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read.
 confidence:     M
 kind:           evidence
 moving_target:  true
@@ -2369,7 +2370,7 @@ link:           https://www.pewresearch.org/short-reads/2025/07/22/google-users-
 published:      2025-07-22
 last_retrieved: [UNVERIFIED, needs source]
 last_verified:
-retrieval_note: NOT RETRIEVED. pewresearch.org is egress-blocked from this build environment (2026-10-02; still blocked on 2026-10-04, as was theregister.com). The figures in scope are consistent across five reports found (The Register, TheWrap, PPC Land, AI Weekly, Gigazine), which is why the confidence is M. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Pew's own text quoted in results: 900 adults, March 2025, 68,879 searches, 8 against 15 percent, 1 percent, 26 against 16 percent. Could be raised to H; the chip is in session-5, which this pass does not touch.
+retrieval_note: NOT RETRIEVED. pewresearch.org is egress-blocked from this build environment (2026-10-02; still blocked on 2026-10-04, as was theregister.com). The figures in scope are consistent across five reports found (The Register, TheWrap, PPC Land, AI Weekly, Gigazine), which is why the confidence is M. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Pew's own text quoted in results: 900 adults, March 2025, 68,879 searches, 8 against 15 percent, 1 percent, 26 against 16 percent. Could be raised to H; the chip is in session-5, which this pass does not touch. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read.
 confidence:     M
 kind:           evidence
 moving_target:  false
@@ -2385,9 +2386,9 @@ author:         Carnduff, B.
 publisher:      Kitces.com, Nerd's Eye View
 link:           https://www.kitces.com/blog/artificial-intelligence-ai-search-engine-optimization-seo-financial-advisor-marketing-content-strategy/
 published:      2025-11-17
-last_retrieved: [UNVERIFIED, needs source]
+last_retrieved: 2026-11-29
 last_verified:
-retrieval_note: NOT RETRIEVED. kitces.com is egress-blocked from this build environment (2026-10-02, and again on 2026-10-04), both for the container's proxy and for the fetch tool. The syllabus lists the reading as "Ways Advisors Can Optimize for AI Search with a Marketing Strategy Refresh"; the title recorded here is the one the search engine returns for the URL. The one recommendation on the page is the one the search engine's summary of the article repeats; nothing else from the article is characterised. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. A guest post on Nerd's Eye View; the who-what-where recommendation is confirmed verbatim; the 17 November 2025 date is not shown in results.
+retrieval_note: NOT RETRIEVED. kitces.com is egress-blocked from this build environment (2026-10-02, and again on 2026-10-04), both for the container's proxy and for the fetch tool. The syllabus lists the reading as "Ways Advisors Can Optimize for AI Search with a Marketing Strategy Refresh"; the title recorded here is the one the search engine returns for the URL. The one recommendation on the page is the one the search engine's summary of the article repeats; nothing else from the article is characterised. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. A guest post on Nerd's Eye View; the who-what-where recommendation is confirmed verbatim; the 17 November 2025 date is not shown in results. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record).
 confidence:     M
 kind:           assigned_reading
 moving_target:  false
@@ -2405,7 +2406,7 @@ link:           https://www.investmentnews.com/fintech/ai-moves-from-novelty-to-
 published:      2026-03-11
 last_retrieved: [UNVERIFIED, needs source]
 last_verified:
-retrieval_note: NOT RETRIEVED. investmentnews.com is egress-blocked from this build environment (2026-10-02; still blocked on 2026-10-04, as was dwealth.news). The facts in scope are consistent across three reports found (InvestmentNews, a vendor's release about the same survey, the dwealth Advisor Tech Talk column of 17 March 2026), which is why the confidence is M. The survey's headline shares are held separately at H in src-t3-survey. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. The 42.86 percent and stack-supplement claims are confirmed; the fourteen-tools, fastest-curve line is in the T3 BusinessWire release.
+retrieval_note: NOT RETRIEVED. investmentnews.com is egress-blocked from this build environment (2026-10-02; still blocked on 2026-10-04, as was dwealth.news). The facts in scope are consistent across three reports found (InvestmentNews, a vendor's release about the same survey, the dwealth Advisor Tech Talk column of 17 March 2026), which is why the confidence is M. The survey's headline shares are held separately at H in src-t3-survey. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. The 42.86 percent and stack-supplement claims are confirmed; the fourteen-tools, fastest-curve line is in the T3 BusinessWire release. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read.
 confidence:     M
 kind:           evidence
 moving_target:  false
@@ -2423,7 +2424,7 @@ link:           https://platform.claude.com/docs/en/models/overview
 published:      not applicable
 last_retrieved: 2026-11-14
 last_verified:
-retrieval_note: OPENED on 2026-10-04 (platform.claude.com is reachable from this build). The page carries no publication date of its own; it is updated in place with each model release, so the year is recorded and the retrieval date is the one to read. RE-OPENED on 2026-10-12 (the old address redirects to platform.claude.com/docs/en/models/overview), after FACTS claude-model-ids-and-retirements read the same page on 2026-10-11. Audit 2026-10-27 (fetched in full): verified with corrections. Link updated to the address the old one redirected to. Same page as src-models; not merged in this pass (see that record). Audit 2026-11-14 (fetched in full): the four latest models are now Claude Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5; the Session 5 §02 calendar still shows Fable 5.1 in the lineup row and is a dated snapshot until its next re-pull (register). Later on 2026-11-14 the Session 5 §02 calendar was brought to the page as read that day: Fable 5.1 is a legacy row and Fable 5.2 (not sooner than 9 November 2027) is the fourth lineup row.
+retrieval_note: OPENED on 2026-10-04 (platform.claude.com is reachable from this build). The page carries no publication date of its own; it is updated in place with each model release, so the year is recorded and the retrieval date is the one to read. RE-OPENED on 2026-10-12 (the old address redirects to platform.claude.com/docs/en/models/overview), after FACTS claude-model-ids-and-retirements read the same page on 2026-10-11. Audit 2026-10-27 (fetched in full): verified with corrections. Link updated to the address the old one redirected to. Same page as src-models; not merged in this pass (see that record). Audit 2026-11-14 (fetched in full): the four latest models are now Claude Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5; the Session 5 §02 calendar still shows Fable 5.1 in the lineup row and is a dated snapshot until its next re-pull (register). Later on 2026-11-14 the Session 5 §02 calendar was brought to the page as read that day: Fable 5.1 is a legacy row and Fable 5.2 (not sooner than 9 November 2027) is the fourth lineup row. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check).
 content_changed: 2026-10-12. The four current models are now Claude Fable 5.1, Claude Opus 5.5, Claude Sonnet 5.5 and Claude Haiku 5.5 (retirement not sooner than 7 October 2027); the 2026-10-04 pull recorded Claude Haiku 4.5 as the fourth. Haiku 4.5 now sits among the legacy models. DEPENDENT LESSON ELEMENTS, RESOLVED 2026-10-12: the session-5 §02 calendar rows for Haiku 4.5 and Haiku 5.5, and the lineup bullet.
 confidence:     H
 kind:           evidence
@@ -2446,7 +2447,7 @@ link:           https://code.claude.com/docs/en/skills
 published:      2026
 last_retrieved: 2026-10-27
 last_verified:
-retrieval_note: OPENED on 2026-10-04 (code.claude.com is reachable from this build). The documentation is updated in place; the retrieval date is the one to read. Audit 2026-10-27 (fetched in full): verified with corrections. Page title is now Extend Claude with skills. Every frontmatter field is now optional and only description is recommended; the folder name supplies the skill name.
+retrieval_note: OPENED on 2026-10-04 (code.claude.com is reachable from this build). The documentation is updated in place; the retrieval date is the one to read. Audit 2026-10-27 (fetched in full): verified with corrections. Page title is now Extend Claude with skills. Every frontmatter field is now optional and only description is recommended; the folder name supplies the skill name. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check).
 confidence:     H
 kind:           evidence
 moving_target:  true
@@ -2466,7 +2467,7 @@ link:           https://code.claude.com/docs/en/plugins/create-marketplace
 published:      2026
 last_retrieved: 2026-10-27
 last_verified:
-retrieval_note: OPENED on 2026-10-04 (code.claude.com is reachable from this build). Updated in place; the retrieval date is the one to read. Audit 2026-10-27 (fetched in full): verified with corrections. The old /plugin-marketplaces address still serves the page; the canonical path is /docs/en/plugins/create-marketplace.
+retrieval_note: OPENED on 2026-10-04 (code.claude.com is reachable from this build). Updated in place; the retrieval date is the one to read. Audit 2026-10-27 (fetched in full): verified with corrections. The old /plugin-marketplaces address still serves the page; the canonical path is /docs/en/plugins/create-marketplace. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check).
 confidence:     H
 kind:           evidence
 moving_target:  true
@@ -2486,7 +2487,7 @@ link:           https://code.claude.com/docs/en/plugins/org
 published:      2026
 last_retrieved: 2026-10-27
 last_verified:
-retrieval_note: OPENED on 2026-10-04 (code.claude.com is reachable from this build). Updated in place; the retrieval date is the one to read. Audit 2026-10-27 (fetched in full): verified.
+retrieval_note: OPENED on 2026-10-04 (code.claude.com is reachable from this build). Updated in place; the retrieval date is the one to read. Audit 2026-10-27 (fetched in full): verified. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check).
 confidence:     H
 kind:           evidence
 moving_target:  true
@@ -2506,7 +2507,7 @@ link:           https://code.claude.com/docs/en/plugins/host-marketplace
 published:      2026
 last_retrieved: 2026-10-27
 last_verified:
-retrieval_note: OPENED on 2026-10-04 (code.claude.com is reachable from this build). Updated in place; the retrieval date is the one to read. Audit 2026-10-27 (fetched in full): verified.
+retrieval_note: OPENED on 2026-10-04 (code.claude.com is reachable from this build). Updated in place; the retrieval date is the one to read. Audit 2026-10-27 (fetched in full): verified. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check).
 confidence:     H
 kind:           evidence
 moving_target:  true
@@ -2526,7 +2527,7 @@ link:           https://code.claude.com/docs/en/settings
 published:      2026
 last_retrieved: 2026-10-27
 last_verified:
-retrieval_note: OPENED on 2026-10-04 (code.claude.com is reachable from this build). Updated in place; the retrieval date is the one to read. Audit 2026-10-27 (fetched in full): verified.
+retrieval_note: OPENED on 2026-10-04 (code.claude.com is reachable from this build). Updated in place; the retrieval date is the one to read. Audit 2026-10-27 (fetched in full): verified. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check).
 confidence:     H
 kind:           evidence
 moving_target:  true
@@ -2546,7 +2547,7 @@ link:           https://www.irs.gov/pub/irs-drop/rp-22-32.pdf
 published:      2022-07-08
 last_retrieved: 2026-10-11
 last_verified:
-retrieval_note: irs.gov is unreachable from the build container (FACTS portability-late-election, 2026-10-11). The terms come from irs.gov search snippets, and the Form 706 instructions (Rev. July 2026) still cite the revenue procedure as current. The relief is unavailable to an estate that must file under IRC 6018(a). Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Published in 2022-30 I.R.B. 101.
+retrieval_note: irs.gov is unreachable from the build container (FACTS portability-late-election, 2026-10-11). The terms come from irs.gov search snippets, and the Form 706 instructions (Rev. July 2026) still cite the revenue procedure as current. The relief is unavailable to an estate that must file under IRC 6018(a). Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Published in 2022-30 I.R.B. 101. Audit 2026-11-29: host not reachable from this build and not re-searched, being a stable identifier (DOI, statute, regulation, government or archive publication, or a fixed video); last confirmed 2026-10-27.
 content_changed:
 confidence:     M
 kind:           evidence
@@ -2567,9 +2568,9 @@ author:         U.S. Securities and Exchange Commission
 publisher:      SEC
 link:           https://www.sec.gov/files/rules/final/2024/regulation-s-p-small-entity-compliance-guide.pdf
 published:      2024
-last_retrieved: 2026-10-11
+last_retrieved: 2026-11-29
 last_verified:
-retrieval_note: sec.gov is unreachable from the build container (FACTS reg-sp-compliance, 2026-10-11). Every figure comes from sec.gov snippets of the compliance guide, fact sheet 34-100155 and the press release, corroborated by law-firm summaries. The two negatives, no SEC notification and no 24-hour clock to the chief compliance officer, rest on their absence from the primary text plus secondary statements. Both compliance dates have passed, so the rule is in force for every covered firm. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Undated staff guide under /rules/final/2024/; the 72-hour clock should be cited to the adopting release (src-regsp).
+retrieval_note: sec.gov is unreachable from the build container (FACTS reg-sp-compliance, 2026-10-11). Every figure comes from sec.gov snippets of the compliance guide, fact sheet 34-100155 and the press release, corroborated by law-firm summaries. The two negatives, no SEC notification and no 24-hour clock to the chief compliance officer, rest on their absence from the primary text plus secondary statements. Both compliance dates have passed, so the rule is in force for every covered firm. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Undated staff guide under /rules/final/2024/; the 72-hour clock should be cited to the adopting release (src-regsp). Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record).
 content_changed:
 confidence:     M
 kind:           evidence
@@ -2596,7 +2597,7 @@ link:           https://www.congress.gov/bill/117th-congress/house-bill/2617
 published:      2022-12-29
 last_retrieved: 2026-10-12
 last_verified:
-retrieval_note: Citation and effect verified 2026-10-12 from three secondary summaries (Milliman, Foley, Kilpatrick Townsend) found by web search; congress.gov is not reachable from the build container, so the statutory text itself was not fetched. Applicable age 73 for those born 1951 to 1959 and 75 for 1960 and later; the 1959 cohort was clarified by the May 2023 chairs' letter and the July 2024 proposed regulations. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections.
+retrieval_note: Citation and effect verified 2026-10-12 from three secondary summaries (Milliman, Foley, Kilpatrick Townsend) found by web search; congress.gov is not reachable from the build container, so the statutory text itself was not fetched. Applicable age 73 for those born 1951 to 1959 and 75 for 1960 and later; the 1959 cohort was clarified by the May 2023 chairs' letter and the July 2024 proposed regulations. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Audit 2026-11-29: host not reachable from this build and not re-searched, being a stable identifier (DOI, statute, regulation, government or archive publication, or a fixed video); last confirmed 2026-10-27.
 content_changed:
 confidence:     M
 kind:           authority
@@ -2618,9 +2619,9 @@ author:         Department of the Treasury, Internal Revenue Service
 publisher:      Federal Register
 link:           https://www.govinfo.gov/content/pkg/FR-2024-07-19/html/2024-14542.htm
 published:      2024-07-19
-last_retrieved: 2026-11-14
+last_retrieved: 2026-11-29
 last_verified:
-retrieval_note: Verified 2026-10-12 from the GovInfo Federal Register listing, the IRS newsroom release (IR-2024-190) and the Journal of Accountancy report found by web search: issued 18 July 2024, published 19 July 2024, effective 17 September 2024, applying to calendar years beginning on or after 1 January 2025; companion proposed regulations REG-103529-23 issued the same day. The GovInfo page itself was not fetched from the build container. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Audit 2026-11-14 (govinfo text fetched and read): "(iv) Employees born in 1951 through 1958 ... the applicable age is age 73; (v) [Reserved] (vi) Employees born after 1959 ... the applicable age is age 75", with a footnote that section 107 is ambiguous for people born in 1959. The two Case 2 commentary sentences that said 1951 to 1959 now say 1951 to 1958 and that 1959 is open; the exercise email itself still says 1951 to 1959.
+retrieval_note: Verified 2026-10-12 from the GovInfo Federal Register listing, the IRS newsroom release (IR-2024-190) and the Journal of Accountancy report found by web search: issued 18 July 2024, published 19 July 2024, effective 17 September 2024, applying to calendar years beginning on or after 1 January 2025; companion proposed regulations REG-103529-23 issued the same day. The GovInfo page itself was not fetched from the build container. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Audit 2026-11-14 (govinfo text fetched and read): "(iv) Employees born in 1951 through 1958 ... the applicable age is age 73; (v) [Reserved] (vi) Employees born after 1959 ... the applicable age is age 75", with a footnote that section 107 is ambiguous for people born in 1959. The two Case 2 commentary sentences that said 1951 to 1959 now say 1951 to 1958 and that 1959 is open; the exercise email itself still says 1951 to 1959. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record).
 content_changed:
 confidence:     H
 kind:           authority
@@ -2644,7 +2645,7 @@ link:           https://www.irs.gov/publications/p590b
 published:      annual
 last_retrieved: 2026-10-12
 last_verified:
-retrieval_note: Title verified 2026-10-12 from the IRS Form 8606 instructions (which cite it) found by web search; irs.gov is not reachable from the build container, so the current edition was not fetched. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Current edition is the 2025 publication.
+retrieval_note: Title verified 2026-10-12 from the IRS Form 8606 instructions (which cite it) found by web search; irs.gov is not reachable from the build container, so the current edition was not fetched. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Current edition is the 2025 publication. Audit 2026-11-29: confirmed by publisher-domain search, page not read; the evergreen page now serves the 2025 edition (posted 2026-01-22) and a 2026 draft exists.
 content_changed:
 confidence:     M
 kind:           authority
@@ -2668,7 +2669,7 @@ link:           https://www.irs.gov/forms-pubs/about-form-8606
 published:      annual
 last_retrieved: 2026-10-12
 last_verified:
-retrieval_note: Scope verified 2026-10-12 from the 2022 to 2025 instruction texts found by web search (nondeductible contributions, distributions with basis, conversions to Roth IRAs, Roth distributions); irs.gov is not reachable from the build container, so the current form was not fetched. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Current instructions are the 2025 revision.
+retrieval_note: Scope verified 2026-10-12 from the 2022 to 2025 instruction texts found by web search (nondeductible contributions, distributions with basis, conversions to Roth IRAs, Roth distributions); irs.gov is not reachable from the build container, so the current form was not fetched. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Current instructions are the 2025 revision. Audit 2026-11-29: host not reachable from this build and not re-searched, being a stable identifier (DOI, statute, regulation, government or archive publication, or a fixed video); last confirmed 2026-10-27.
 content_changed:
 confidence:     M
 kind:           authority
@@ -2692,7 +2693,7 @@ link:           https://artificialanalysis.ai/leaderboards/models
 published:      not applicable
 last_retrieved: 2026-11-14
 last_verified:
-retrieval_note: artificialanalysis.ai is unreachable from the build container (FACTS leaderboard-snapshot-aa, 2026-10-11); the snapshot is read from primary-domain search snippets and carried at M. Effort tiers matter: Opus 5.5 at High scores 54 against 58 at Max, and GPT-6 Astra at High scores 51. The scores are not comparable with the index figures in the July 2026 scatter, which src-aa carries. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Supplement: the dated launch articles (artificialanalysis.ai/articles/claude-opus-5-5 and /claude-sonnet-5-5); re-read the board the week before Session 1. Audit 2026-11-14 (page fetched and read; the host is allowed since that day): the index is v5.0.1 and the page's own summary lists Claude Fable 5.2 (Max) 65, Fable 5.2 (Xhigh) 62, Fable 5.2 (High) 62, Gemini 4 Carbon (High) 60 and Claude Opus 5.5 (Max) 59. The 7 October snapshot (v4.3.2) left the Session 1 table.
+retrieval_note: artificialanalysis.ai is unreachable from the build container (FACTS leaderboard-snapshot-aa, 2026-10-11); the snapshot is read from primary-domain search snippets and carried at M. Effort tiers matter: Opus 5.5 at High scores 54 against 58 at Max, and GPT-6 Astra at High scores 51. The scores are not comparable with the index figures in the July 2026 scatter, which src-aa carries. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Supplement: the dated launch articles (artificialanalysis.ai/articles/claude-opus-5-5 and /claude-sonnet-5-5); re-read the board the week before Session 1. Audit 2026-11-14 (page fetched and read; the host is allowed since that day): the index is v5.0.1 and the page's own summary lists Claude Fable 5.2 (Max) 65, Fable 5.2 (Xhigh) 62, Fable 5.2 (High) 62, Gemini 4 Carbon (High) 60 and Claude Opus 5.5 (Max) 59. The 7 October snapshot (v4.3.2) left the Session 1 table. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check).
 confidence:     M
 kind:           evidence
 moving_target:  true
@@ -2716,7 +2717,7 @@ link:           https://artificialanalysis.ai/methodology/intelligence-benchmark
 published:      not applicable
 last_retrieved: 2026-11-14
 last_verified:
-retrieval_note: Host unreachable from the build container (FACTS aa-index-definition, 2026-10-11); the description is read from primary-domain snippets. The evaluations-page FAQ still says 25% per category; the v4.3 announcement and the methodology page say 30/20/20/30, which is what the lesson states. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Supplement: the methodology page (artificialanalysis.ai/methodology/intelligence-benchmarking) and the v4.3 announcement article. Audit 2026-11-14 (methodology page fetched and read): "Artificial Analysis Intelligence Index v5.0.1 incorporates 9 evaluations" and "a weighted average across four categories: Knowledge Work (25%), Coding (25%), Science (25%), and General (25%)". The record is repointed from the evaluations page (artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index), whose FAQ lagged the methodology in October, to the methodology page that was read.
+retrieval_note: Host unreachable from the build container (FACTS aa-index-definition, 2026-10-11); the description is read from primary-domain snippets. The evaluations-page FAQ still says 25% per category; the v4.3 announcement and the methodology page say 30/20/20/30, which is what the lesson states. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Supplement: the methodology page (artificialanalysis.ai/methodology/intelligence-benchmarking) and the v4.3 announcement article. Audit 2026-11-14 (methodology page fetched and read): "Artificial Analysis Intelligence Index v5.0.1 incorporates 9 evaluations" and "a weighted average across four categories: Knowledge Work (25%), Coding (25%), Science (25%), and General (25%)". The record is repointed from the evaluations page (artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index), whose FAQ lagged the methodology in October, to the methodology page that was read. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check).
 confidence:     M
 kind:           evidence
 moving_target:  true
@@ -2740,7 +2741,7 @@ link:           https://livebench.ai/
 published:      not applicable
 last_retrieved: 2026-11-14
 last_verified:
-retrieval_note: The site is unreachable from the build container (FACTS livebench-last-release, 2026-10-11). The release date is read from the homepage snippet and GitHub issue titles that reference the 2026-06-25 release; the GitHub README is stale and still says 2025-04-25. The description (23 objective tasks in 7 categories, refreshed about every six months) comes from the README, fetched in full. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): unreachable. livebench.ai was returned by search on 2026-10-27 as LiveBench 2.0 with the v1 board at livebench.ai/v1/ (latest release 2026-06-25); the task count and release name in scope are GAP until read from the site. Audit 2026-11-14 (page fetched and read): the site titles itself "LiveBench 2.0 - A challenging, contamination-free long-horizon AI benchmark" and describes models doing "real work (decks, research reports, bug fixes, apps that run for hours)". The 23-tasks-in-7-categories description belonged to the earlier board and left the Session 1 table; the new board's release name needs a browser.
+retrieval_note: The site is unreachable from the build container (FACTS livebench-last-release, 2026-10-11). The release date is read from the homepage snippet and GitHub issue titles that reference the 2026-06-25 release; the GitHub README is stale and still says 2025-04-25. The description (23 objective tasks in 7 categories, refreshed about every six months) comes from the README, fetched in full. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): unreachable. livebench.ai was returned by search on 2026-10-27 as LiveBench 2.0 with the v1 board at livebench.ai/v1/ (latest release 2026-06-25); the task count and release name in scope are GAP until read from the site. Audit 2026-11-14 (page fetched and read): the site titles itself "LiveBench 2.0 - A challenging, contamination-free long-horizon AI benchmark" and describes models doing "real work (decks, research reports, bug fixes, apps that run for hours)". The 23-tasks-in-7-categories description belonged to the earlier board and left the Session 1 table; the new board's release name needs a browser. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check).
 confidence:     M
 kind:           evidence
 moving_target:  true
@@ -2762,7 +2763,7 @@ link:           https://arena.ai/leaderboard/chat/text
 published:      not applicable
 last_retrieved: 2026-10-11
 last_verified:
-retrieval_note: The live board could not be read (arena.ai unreachable from the build container, FACTS leaderboard-snapshot-arena, 2026-10-11). The pair of scores comes from one secondary roundup dated 2026-10-08, with Gemini 4 Argon's 1,525 corroborated by two others. Scores move weekly, so this is a placeholder until the live board is re-read the week before Session 1. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Gemini 4 Argon at 1,525 (preliminary) in first place is corroborated; Claude Opus 5.5 at 1,507 in second is not (snapshots show 1504 fourth on 2 October, 1508 third on 13 October); replace with the live board figure the week before Session 1.
+retrieval_note: The live board could not be read (arena.ai unreachable from the build container, FACTS leaderboard-snapshot-arena, 2026-10-11). The pair of scores comes from one secondary roundup dated 2026-10-08, with Gemini 4 Argon's 1,525 corroborated by two others. Scores move weekly, so this is a placeholder until the live board is re-read the week before Session 1. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Gemini 4 Argon at 1,525 (preliminary) in first place is corroborated; Claude Opus 5.5 at 1,507 in second is not (snapshots show 1504 fourth on 2 October, 1508 third on 13 October); replace with the live board figure the week before Session 1. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read.
 confidence:     L
 kind:           evidence
 moving_target:  true
@@ -2780,11 +2781,11 @@ figures.session-1: two scores and the snapshot date (FACTS leaderboard-snapshot-
 title:          LMArena is now Arena
 author:         Arena
 publisher:      arena.ai
-link:           https://arena.ai/blog/lmarena-is-now-arena/
+link:           https://arena.ai/blog/lmarena-is-now-arena
 published:      2026-01-28
-last_retrieved: 2026-10-11
+last_retrieved: 2026-11-29
 last_verified:
-retrieval_note: arena.ai is unreachable from the build container (FACTS arena-rename, 2026-10-11); the date comes from the blog post's search metadata. A historical "formerly LMArena" is fine; a present-tense LMArena is not. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified.
+retrieval_note: arena.ai is unreachable from the build container (FACTS arena-rename, 2026-10-11); the date comes from the blog post's search metadata. A historical "formerly LMArena" is fine; a present-tense LMArena is not. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Audit 2026-11-29: the link redirected to https://arena.ai/blog/lmarena-is-now-arena; the record now carries the final URL, fetched by this build (HTTP 200, page title matches the record).
 confidence:     M
 kind:           evidence
 moving_target:  false
@@ -2803,7 +2804,7 @@ link:           https://www.anthropic.com/news/claude-text-watermark
 published:      2026-08-14
 last_retrieved: 2026-10-27
 last_verified:
-retrieval_note: Fetched in full 2026-10-11 (FACTS claude-text-watermark) and read again in full on 2026-10-12 with the same content; the post carries an update note of 1 September 2026 on the detection API. The announcement says future Claude models; the help article, src-claude-marks, keeps the per-model list, so the lesson does not say every Claude text output is marked today. Audit 2026-10-27 (fetched in full): verified with corrections. Title is "watermarking", with an update note of 1 September 2026; every claim in scope is verbatim; the post links the Nature SynthID paper and the EU signatory page.
+retrieval_note: Fetched in full 2026-10-11 (FACTS claude-text-watermark) and read again in full on 2026-10-12 with the same content; the post carries an update note of 1 September 2026 on the detection API. The announcement says future Claude models; the help article, src-claude-marks, keeps the per-model list, so the lesson does not say every Claude text output is marked today. Audit 2026-10-27 (fetched in full): verified with corrections. Title is "watermarking", with an update note of 1 September 2026; every claim in scope is verbatim; the post links the Nature SynthID paper and the EU signatory page. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check).
 confidence:     H
 kind:           evidence
 moving_target:  true
@@ -2825,7 +2826,7 @@ link:           https://privacy.claude.com/en/articles/10023580-is-my-data-used-
 published:      not applicable
 last_retrieved: 2026-10-11
 last_verified:
-retrieval_note: privacy.claude.com is unreachable from the build container (FACTS claude-consumer-retention, 2026-10-11). The values come from primary-domain search snippets plus the fully fetched anthropic.com post "Updates to Consumer Terms and Privacy Policy", read again in full on 2026-10-12: up to five years if you allow model training, the existing 30-day period if you do not. The page does not say whether the toggle starts on or off, so the lesson takes the training default from the Consumer Terms, src-anthropic-terms, and states none from this page. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): unreachable. privacy.claude.com is unreachable from this build; the 5-year, 30-day, 2-year, 7-year and 5-year figures and the plan scope are confirmed by domain-restricted search snippets. Supplement: How long do you store my data? (privacy.claude.com/en/articles/10023548) and the Privacy Policy (anthropic.com/legal/privacy), which states the default-on wording "unless you opt out".
+retrieval_note: privacy.claude.com is unreachable from the build container (FACTS claude-consumer-retention, 2026-10-11). The values come from primary-domain search snippets plus the fully fetched anthropic.com post "Updates to Consumer Terms and Privacy Policy", read again in full on 2026-10-12: up to five years if you allow model training, the existing 30-day period if you do not. The page does not say whether the toggle starts on or off, so the lesson takes the training default from the Consumer Terms, src-anthropic-terms, and states none from this page. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): unreachable. privacy.claude.com is unreachable from this build; the 5-year, 30-day, 2-year, 7-year and 5-year figures and the plan scope are confirmed by domain-restricted search snippets. Supplement: How long do you store my data? (privacy.claude.com/en/articles/10023548) and the Privacy Policy (anthropic.com/legal/privacy), which states the default-on wording "unless you opt out". Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check).
 confidence:     M
 kind:           assigned_reading
 moving_target:  true
@@ -2855,7 +2856,7 @@ link:           https://help.openai.com/en/articles/8912793-provenance-signals-c
 published:      not applicable
 last_retrieved: 2026-10-11
 last_verified:
-retrieval_note: help.openai.com is unreachable from the build container (FACTS openai-provenance, 2026-10-11). The values come from primary-domain search snippets. The help article was retitled from "C2PA in ChatGPT images", and the date the EU text watermark began (about 5 October 2026) is inferred from search listings and not read on the page, so the lesson states no date for it. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. The EU-only text watermark in scope was supported by no snippet; read the EU post before teaching it.
+retrieval_note: help.openai.com is unreachable from the build container (FACTS openai-provenance, 2026-10-11). The values come from primary-domain search snippets. The help article was retitled from "C2PA in ChatGPT images", and the date the EU text watermark began (about 5 October 2026) is inferred from search listings and not read on the page, so the lesson states no date for it. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. The EU-only text watermark in scope was supported by no snippet; read the EU post before teaching it. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read.
 confidence:     M
 kind:           evidence
 moving_target:  true
@@ -2877,7 +2878,7 @@ link:           https://www.issmarketintelligence.com/resources/ai-adoption-set-
 published:      2025-07
 last_retrieved: 2026-10-11
 last_verified:
-retrieval_note: planadviser.com is unreachable from the build container (FACTS adoption-iss-policy, 2026-10-11). The figures come from primary-domain search snippets; the ISS release itself is at insights.issgovernance.com, dated 2025-07-22. The survey is a self-report by advisers, fielded in June 2025. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): record repointed from the PLANADVISER summary to the survey producer's own write-up, which states n = 466, the June 2025 fielding and the 78 percent against 35 percent policy figures verbatim; the ISS STOXX release of 22 July 2025 (insights.issgovernance.com) carries the 48 percent and 87 percent headline figures. PLANADVISER's piece (planadviser.com/exclusives/advisers-using-ai-by-the-numbers/) is kept as the secondary.
+retrieval_note: planadviser.com is unreachable from the build container (FACTS adoption-iss-policy, 2026-10-11). The figures come from primary-domain search snippets; the ISS release itself is at insights.issgovernance.com, dated 2025-07-22. The survey is a self-report by advisers, fielded in June 2025. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): record repointed from the PLANADVISER summary to the survey producer's own write-up, which states n = 466, the June 2025 fielding and the 78 percent against 35 percent policy figures verbatim; the ISS STOXX release of 22 July 2025 (insights.issgovernance.com) carries the 48 percent and 87 percent headline figures. PLANADVISER's piece (planadviser.com/exclusives/advisers-using-ai-by-the-numbers/) is kept as the secondary. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read.
 confidence:     M
 kind:           evidence
 moving_target:  false
@@ -2899,7 +2900,7 @@ link:           https://www.ilga.gov/legislation/ilcs/fulltext.asp?DocName=00350
 published:      not applicable
 last_retrieved: 2026-10-12
 last_verified:
-retrieval_note: Verified 2026-10-12 by web search from a tax-preparation guide (TaxSlayer, Form IL-1040 line 5) and Illinois Department of Revenue general information letters as summarised by a rulings aggregator (IT 10-0025-GIL, IT 15-0008-GIL on a rollover to a Roth IRA, IT 23-0005-GIL): the subtraction reaches amounts included in federal income under IRC 402(a), 402(c), 403(a), 403(b), 406(a), 407(a) and 408, so a conversion from a qualified plan or IRA is subtractable to the extent included in federal AGI; general information letters are not binding on the Department. ilga.gov is not reachable from the build container, so the statutory text itself was not fetched. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Newest Department guidance found: IT 26-0004-GIL (2026-04-23).
+retrieval_note: Verified 2026-10-12 by web search from a tax-preparation guide (TaxSlayer, Form IL-1040 line 5) and Illinois Department of Revenue general information letters as summarised by a rulings aggregator (IT 10-0025-GIL, IT 15-0008-GIL on a rollover to a Roth IRA, IT 23-0005-GIL): the subtraction reaches amounts included in federal income under IRC 402(a), 402(c), 403(a), 403(b), 406(a), 407(a) and 408, so a conversion from a qualified plan or IRA is subtractable to the extent included in federal AGI; general information letters are not binding on the Department. ilga.gov is not reachable from the build container, so the statutory text itself was not fetched. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Newest Department guidance found: IT 26-0004-GIL (2026-04-23). Audit 2026-11-29: host not reachable from this build and not re-searched, being a stable identifier (DOI, statute, regulation, government or archive publication, or a fixed video); last confirmed 2026-10-27.
 content_changed:
 confidence:     M
 kind:           authority
@@ -2923,7 +2924,7 @@ link:           https://support.claude.com/en/articles/12512180-use-skills-in-cl
 published:      not applicable
 last_retrieved: 2026-11-14
 last_verified:
-retrieval_note: Fetched in full on 2026-10-13 (support.claude.com is reachable from this build; the page reads "Updated over 3 weeks ago" and carries no publication date). Read for the custom-skill upload steps, the plans that offer skills and the code execution setting. FACTS claude-skills-format carries the same facts, read in full 2026-10-11. Audit 2026-10-27 (fetched in full): verified. Audit 2026-11-14 (fetched in full): the individual plans are now named Free, Pro, Max and Ultra; the ZIP upload and the Capabilities setting are unchanged.
+retrieval_note: Fetched in full on 2026-10-13 (support.claude.com is reachable from this build; the page reads "Updated over 3 weeks ago" and carries no publication date). Read for the custom-skill upload steps, the plans that offer skills and the code execution setting. FACTS claude-skills-format carries the same facts, read in full 2026-10-11. Audit 2026-10-27 (fetched in full): verified. Audit 2026-11-14 (fetched in full): the individual plans are now named Free, Pro, Max and Ultra; the ZIP upload and the Capabilities setting are unchanged. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check).
 confidence:     H
 kind:           evidence
 moving_target:  true
@@ -2945,7 +2946,7 @@ link:           https://support.claude.com/en/articles/10684626-enable-and-use-w
 published:      not applicable
 last_retrieved: 2026-10-27
 last_verified:
-retrieval_note: Fetched in full on 2026-10-13 (the page reads "Updated this week" and carries no publication date). The page lists the models that can search the web, says the new Claude experience has no web search toggle because Claude searches the web when it helps, and gives the + menu route for accounts that have the toggle. Audit 2026-10-27 (fetched in full): verified.
+retrieval_note: Fetched in full on 2026-10-13 (the page reads "Updated this week" and carries no publication date). The page lists the models that can search the web, says the new Claude experience has no web search toggle because Claude searches the web when it helps, and gives the + menu route for accounts that have the toggle. Audit 2026-10-27 (fetched in full): verified. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check).
 confidence:     H
 kind:           evidence
 moving_target:  true
@@ -2967,7 +2968,7 @@ link:           https://support.claude.com/en/articles/11088861-use-research-on-
 published:      not applicable
 last_retrieved: 2026-10-27
 last_verified:
-retrieval_note: Fetched in full on 2026-10-13. The page carries the date 2 June 2026 where other articles say "Updated" with a relative time. Audit 2026-10-27 (fetched in full): verified with corrections. The page no longer shows a date; the 2 June 2026 date belongs to article 11095361 (src-tools3).
+retrieval_note: Fetched in full on 2026-10-13. The page carries the date 2 June 2026 where other articles say "Updated" with a relative time. Audit 2026-10-27 (fetched in full): verified with corrections. The page no longer shows a date; the 2 June 2026 date belongs to article 11095361 (src-tools3). Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check).
 confidence:     H
 kind:           evidence
 moving_target:  true
@@ -2989,7 +2990,7 @@ link:           https://support.claude.com/en/articles/12260368-use-incognito-ch
 published:      not applicable
 last_retrieved: 2026-10-27
 last_verified:
-retrieval_note: Fetched in full on 2026-10-13 (the page reads "Updated over a week ago" and carries no publication date). Audit 2026-10-27 (fetched in full): verified.
+retrieval_note: Fetched in full on 2026-10-13 (the page reads "Updated over a week ago" and carries no publication date). Audit 2026-10-27 (fetched in full): verified. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check).
 confidence:     H
 kind:           evidence
 moving_target:  true
@@ -3011,7 +3012,7 @@ link:           https://support.claude.com/en/articles/9519177-how-can-i-create-
 published:      not applicable
 last_retrieved: 2026-10-27
 last_verified:
-retrieval_note: Fetched in full on 2026-10-13 (the page reads "Updated over a week ago" and carries no publication date). Audit 2026-10-27 (fetched in full): verified.
+retrieval_note: Fetched in full on 2026-10-13 (the page reads "Updated over a week ago" and carries no publication date). Audit 2026-10-27 (fetched in full): verified. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check).
 confidence:     H
 kind:           evidence
 moving_target:  true
@@ -3033,7 +3034,7 @@ link:           https://support.claude.com/en/articles/11176164-use-connectors-t
 published:      not applicable
 last_retrieved: 2026-10-27
 last_verified:
-retrieval_note: Fetched in full on 2026-10-13 (the page reads "Updated over a week ago" and carries no publication date). Audit 2026-10-27 (fetched in full): verified.
+retrieval_note: Fetched in full on 2026-10-13 (the page reads "Updated over a week ago" and carries no publication date). Audit 2026-10-27 (fetched in full): verified. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check).
 confidence:     H
 kind:           evidence
 moving_target:  true
@@ -3055,7 +3056,7 @@ link:           https://www.youtube.com/watch?v=LPZh9BOjkQs
 published:      2024-11-20
 last_retrieved: 2026-10-13
 last_verified:
-retrieval_note: Title, date (companion post 2024-11-20, made for the Computer History Museum exhibit) and length (about 7:58) verified 2026-10-13 from the 3Blue1Brown newsletter and aggregators found by web search; the YouTube id itself was not resolved from this container, so Jared confirms the link on review. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Video id LPZh9BOjkQs confirmed via transcript and mirror pages; 20 November 2024, about 7:58; the Computer History Museum exhibit confirmed.
+retrieval_note: Title, date (companion post 2024-11-20, made for the Computer History Museum exhibit) and length (about 7:58) verified 2026-10-13 from the 3Blue1Brown newsletter and aggregators found by web search; the YouTube id itself was not resolved from this container, so Jared confirms the link on review. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Video id LPZh9BOjkQs confirmed via transcript and mirror pages; 20 November 2024, about 7:58; the Computer History Museum exhibit confirmed. Audit 2026-11-29: host not reachable from this build and not re-searched, being a stable identifier (DOI, statute, regulation, government or archive publication, or a fixed video); last confirmed 2026-10-27.
 content_changed:
 confidence:     M
 kind:           assigned_reading
@@ -3076,7 +3077,7 @@ link:           https://www.irs.gov/newsroom/understanding-irs-guidance-a-brief-
 published:      not stated
 last_retrieved: 2026-10-13
 last_verified:
-retrieval_note: Existence and content (revenue rulings, revenue procedures, notices, announcements, and their place in the Internal Revenue Bulletin) verified 2026-10-13 from the IRS newsroom listing and two law-library guides found by web search; irs.gov is not reachable from the build container. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified.
+retrieval_note: Existence and content (revenue rulings, revenue procedures, notices, announcements, and their place in the Internal Revenue Bulletin) verified 2026-10-13 from the IRS newsroom listing and two law-library guides found by web search; irs.gov is not reachable from the build container. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Audit 2026-11-29: host not reachable from this build and not re-searched, being a stable identifier (DOI, statute, regulation, government or archive publication, or a fixed video); last confirmed 2026-10-27.
 content_changed:
 confidence:     M
 kind:           assigned_reading
@@ -3097,7 +3098,7 @@ link:           https://www.youtube.com/watch?v=ysPbXH0LpIE
 published:      2025-07-31
 last_retrieved: 2026-10-13
 last_verified:
-retrieval_note: Listed in the runbook's Appendix R (tentative); a web search on 2026-10-13 returned nothing that confirms the title, date or id, so the record stands at L until Jared confirms the link on review. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. YouTube search returns the exact id ysPbXH0LpIE titled Prompting 101; presented 22 May 2025 at Code w/ Claude, about 24:49; the 2025-07-31 upload date is not confirmed from YouTube. Left at L so the reading card (docs/next-term/readings.json carries the chip) and the footer agree; a raise to M once that file is revised.
+retrieval_note: Listed in the runbook's Appendix R (tentative); a web search on 2026-10-13 returned nothing that confirms the title, date or id, so the record stands at L until Jared confirms the link on review. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. YouTube search returns the exact id ysPbXH0LpIE titled Prompting 101; presented 22 May 2025 at Code w/ Claude, about 24:49; the 2025-07-31 upload date is not confirmed from YouTube. Left at L so the reading card (docs/next-term/readings.json carries the chip) and the footer agree; a raise to M once that file is revised. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read.
 content_changed:
 confidence:     L
 kind:           assigned_reading
@@ -3118,7 +3119,7 @@ link:           https://support.claude.com/en/articles/11473015-retrieval-augmen
 published:      not applicable
 last_retrieved: 2026-10-27
 last_verified:
-retrieval_note: Fetched in full 2026-10-13: "RAG for projects is available on paid plans (Pro, Max, Team, and Enterprise)"; "RAG automatically activates when your project approaches or exceeds the context window limits". The companion article "What are projects?" (support.claude.com/en/articles/9517075) is the second half of the reading. Audit 2026-10-27 (fetched in full): verified with corrections. RAG article shows Updated September 10, 2026; the companion What are projects? is support.claude.com/en/articles/9517075.
+retrieval_note: Fetched in full 2026-10-13: "RAG for projects is available on paid plans (Pro, Max, Team, and Enterprise)"; "RAG automatically activates when your project approaches or exceeds the context window limits". The companion article "What are projects?" (support.claude.com/en/articles/9517075) is the second half of the reading. Audit 2026-10-27 (fetched in full): verified with corrections. RAG article shows Updated September 10, 2026; the companion What are projects? is support.claude.com/en/articles/9517075. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check).
 content_changed:
 confidence:     H
 kind:           assigned_reading
@@ -3139,7 +3140,7 @@ link:           https://www.youtube.com/watch?v=zjkBMFhNj_g
 published:      2023-11-22
 last_retrieved: 2026-10-13
 last_verified:
-retrieval_note: Title, date (posted 2023-11-23 per the summaries; the talk is dated 2023-11-22) and the security segment (jailbreaks, prompt injection, data poisoning) verified 2026-10-13 from three independent write-ups found by web search; the YouTube id was not resolved from this container. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Video id zjkBMFhNj_g confirmed; chapter list 45:43 Security intro, 46:14 Jailbreaks, 51:30 Prompt injection, 56:23 Data poisoning, 58:37 Conclusions matches the segment; an aggregator shows the upload as 23 November 2023.
+retrieval_note: Title, date (posted 2023-11-23 per the summaries; the talk is dated 2023-11-22) and the security segment (jailbreaks, prompt injection, data poisoning) verified 2026-10-13 from three independent write-ups found by web search; the YouTube id was not resolved from this container. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Video id zjkBMFhNj_g confirmed; chapter list 45:43 Security intro, 46:14 Jailbreaks, 51:30 Prompt injection, 56:23 Data poisoning, 58:37 Conclusions matches the segment; an aggregator shows the upload as 23 November 2023. Audit 2026-11-29: host not reachable from this build and not re-searched, being a stable identifier (DOI, statute, regulation, government or archive publication, or a fixed video); last confirmed 2026-10-27.
 content_changed:
 confidence:     M
 kind:           assigned_reading

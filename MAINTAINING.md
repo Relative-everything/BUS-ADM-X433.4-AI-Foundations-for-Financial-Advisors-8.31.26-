@@ -746,6 +746,17 @@ against the rendered page:
   A new session's glossary needs only that attribute. (The script finds the card by
   attribute and not by id, because the skill's static check fails any page whose
   script names an id the page does not carry.)
+- **The Sources tab** (2026-11-29, `docs/changes/2026-11-29-sources-tab`). Every
+  page with a source list wraps its footer source block (heading, any legend
+  beside it, and the list around the generated `SOURCES:BEGIN` fence) in
+  `<div data-case-sources>`, and the panel moves that block into a last tab,
+  Sources, at load. The markup stays in the footer of the file, so
+  `inject-sources`, `verify-sources`, A15, the region classifier and the skill
+  validator read it unchanged, and a page with no script shows the list where it
+  was written. The new-tab copy drops it (V8), and `test-case-viewer` V11
+  asserts every `li[id^=src-]` is in the panel and none is left in the footer. A
+  new page gets the tab by carrying the attribute. Sessions 2 and 4 keep one
+  footer sentence pointing at the fabricated citation in the tab (PEDAGOGY 1.5).
 
 The panel's rules are emitted into the span and follow the shared sheet's
 `#caseModal` rules in the cascade. The shared sheet still carries the old

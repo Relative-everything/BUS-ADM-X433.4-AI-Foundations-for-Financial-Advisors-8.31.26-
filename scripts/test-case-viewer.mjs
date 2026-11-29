@@ -231,6 +231,7 @@ for (const rel of LESSONS) {
     hasMeg: /Margaret/.test(document.body.textContent),
     hasSpine: /runs through every session/.test(document.body.textContent),
     chars: document.body.textContent.replace(/\s+/g, ' ').trim().length,
+    srcItems: document.querySelectorAll('li[id^="src-"]').length,
   }));
   const offsite = requests.filter((u) => !/^blob:|^data:|^file:|^about:/.test(u));
   say(/Cole Household/.test(standalone.title), `V8  the new tab is titled "${standalone.title}"`);
@@ -242,6 +243,7 @@ for (const rel of LESSONS) {
   say(standalone.hasMeg && standalone.hasSpine && standalone.chars > 1500,
       `V8  it carries the case: the household, the spine question, ${standalone.chars} characters of text`);
   say(standalone.svgs === 2, `V8  both flowchart sheets survive the copy (${standalone.svgs} SVG)`);
+  say(standalone.srcItems === 0, `V8  the page's source list stays out of the new tab (${standalone.srcItems} entries)`);
   say(perrors.length === 0, `V8  zero JS errors in the new tab`, perrors.slice(0, 2).join(' | '));
   await popup.close();
 
@@ -262,6 +264,31 @@ for (const rel of LESSONS) {
   if (terms.has) say(terms.ok && terms.inside && terms.shown && terms.terms >= 1 && terms.sel === 'true' && terms.factsOff,
       `V10 the page's glossary card is the Terms tab (${terms.terms} terms, shown when selected)`, JSON.stringify(terms));
   else say(!terms.tab, `V10 no glossary card on this page, so no Terms tab`);
+
+  /* ---- V11 the Sources tab: only where the page has a source list ------- */
+  const srcs = await page.evaluate(() => {
+    const tab = document.getElementById('caseTabSources'), panel = document.getElementById('casePanelSources');
+    const g = document.querySelector('[data-case-sources]');
+    const all = document.querySelectorAll('li[id^="src-"]').length;
+    if (!g) return { has: false, tab: !!tab, all };
+    if (!tab || !panel) return { has: true, ok: false };
+    const foot = document.querySelector('footer');
+    if (!document.getElementById('caseModal').classList.contains('open')) document.getElementById('caseBtn').click();
+    tab.click();
+    const r = { has: true, ok: true, inside: panel.contains(g), shown: !!(g.offsetWidth || g.offsetHeight), all,
+                inPanel: panel.querySelectorAll('li[id^="src-"]').length,
+                inFooter: foot ? foot.querySelectorAll('li[id^="src-"]').length : 0,
+                links: panel.querySelectorAll('li[id^="src-"] a[href^="http"]').length,
+                sel: tab.getAttribute('aria-selected'), last: tab === tab.parentNode.lastElementChild,
+                factsOff: document.getElementById('casePanelFacts').classList.contains('case-off'),
+                narrow: !document.getElementById('caseModal').classList.contains('case-wide') };
+    document.getElementById('caseTabFacts').click(); document.getElementById('caseCloseTop').click();
+    return r;
+  });
+  if (srcs.has) say(srcs.ok && srcs.inside && srcs.shown && srcs.inPanel >= 1 && srcs.inPanel === srcs.all && srcs.inFooter === 0
+                    && srcs.sel === 'true' && srcs.last && srcs.factsOff && srcs.narrow,
+      `V11 the page's source list is the Sources tab, the last tab (${srcs.inPanel} of ${srcs.all} entries, ${srcs.links} linked, none left in the footer)`, JSON.stringify(srcs));
+  else say(!srcs.tab && srcs.all === 0, `V11 no source list on this page, so no Sources tab`, JSON.stringify(srcs));
 
   say(errors.length === 0, `V9  zero JS errors in the lesson across the whole exercise`, errors.slice(0, 3).join(' | '));
   await ctx.close();
