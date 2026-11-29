@@ -9,7 +9,7 @@ read off the chips, never typed.
 cited by at least one claim; 7 are listed by a lesson without carrying a
 chip, and the reason each is exempt — or is not — is in the second table.
 
-**67 records carry at least one field this repository could not verify, and
+**55 records carry at least one field this repository could not verify, and
 every one of them is printed below as `[UNVERIFIED, needs source]` rather than omitted.** The
 rendered footer in a lesson omits an unknown field, because a footer in which
 thirty entries shout about a missing publisher helps nobody. This file is where a
@@ -107,7 +107,7 @@ What the context window contains, how turns accumulate, that all of it is counte
 | Publisher | Anthropic Engineering |
 | Link | <https://www.anthropic.com/research/contextual-retrieval> |
 | Published | 2024-09-19 |
-| Last retrieved | 2026-10-27 |
+| Last retrieved | 2026-11-29 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **6** |
@@ -297,7 +297,7 @@ One to two tool calls for web search on a factual query, five or more tool calls
 | Publisher | Anthropic |
 | Link | <https://www.anthropic.com/threat-intelligence-report-september-2026> |
 | Published | 2026-09 |
-| Last retrieved | 2026-10-27 |
+| Last retrieved | 2026-11-29 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **3** |
@@ -430,7 +430,7 @@ SOC 2 Type I and Type II; ISO 27001:2022; ISO/IEC 42001:2023; a HIPAA-ready conf
 | Publisher | Anthropic |
 | Link | <https://www.anthropic.com/news/detecting-countering-misuse-aug-2025> |
 | Published | 2025-08-27 |
-| Last retrieved | 2026-10-27 |
+| Last retrieved | 2026-11-29 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **1** |
@@ -447,7 +447,7 @@ One actor used Claude Code to automate reconnaissance, credential harvesting, in
 |---|---|
 | Author | Anthropic |
 | Publisher | Anthropic |
-| Link | <https://www.anthropic.com/news/prompt-injection-defenses> |
+| Link | <https://www.anthropic.com/research/prompt-injection-defenses> |
 | Published | 2025-11-24 |
 | Last retrieved | 2026-10-27 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
@@ -485,7 +485,7 @@ A skill is a folder with a SKILL.md file: YAML front matter with a required name
 |---|---|
 | Author | Anthropic |
 | Publisher | claude.com blog |
-| Link | <https://claude.com/blog/memory> |
+| Link | <https://claude.com/resources/articles/memory> |
 | Published | 2025-09-11 |
 | Last retrieved | 2026-10-27 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
@@ -506,7 +506,7 @@ Memory came to Team and Enterprise plans on 11 September 2025 and to Pro and Max
 | Publisher | Anthropic |
 | Link | <https://www.anthropic.com/news/claude-3-7-sonnet> |
 | Published | 2025-02-24 |
-| Last retrieved | 2026-10-27 |
+| Last retrieved | 2026-11-29 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **2** |
@@ -525,7 +525,7 @@ Visible, extended step-by-step thinking arrived on 24 February 2025; by 2026 thi
 | Publisher | Anthropic |
 | Link | <https://www.anthropic.com/news/model-context-protocol> |
 | Published | 2024-11-25 |
-| Last retrieved | 2026-10-27 |
+| Last retrieved | 2026-11-29 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **3** |
@@ -580,9 +580,9 @@ Under API version 2026-10-21 the temperature, top_p and top_k request parameters
 |---|---|
 | Author | Anthropic |
 | Publisher | Anthropic, research and alignment pages |
-| Link | <https://www.anthropic.com/research/deprecation-commitments> |
+| Link | <https://www.anthropic.com/news/deprecation-commitments> |
 | Published | 2025-11-04 |
-| Last retrieved | 2026-10-27 |
+| Last retrieved | 2026-11-29 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **1** |
@@ -903,9 +903,9 @@ What Arena measures, human pairwise preference votes converted to a Bradley-Terr
 |---|---|
 | Author | Arena |
 | Publisher | arena.ai |
-| Link | <https://arena.ai/blog/lmarena-is-now-arena/> |
+| Link | <https://arena.ai/blog/lmarena-is-now-arena> |
 | Published | 2026-01-28 |
-| Last retrieved | 2026-10-11 |
+| Last retrieved | 2026-11-29 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
 | **Total references** | **1** |
@@ -1017,9 +1017,9 @@ A randomised trial with 16 experienced open-source developers, each years into t
 |---|---|
 | Author | Bostrom, N. |
 | Publisher | International Journal of Futures Studies, 2 (1998); reprinted in Linguistic and Philosophical Investigations, 5(1), 11 to 30 (2006) |
-| Link | <https://nickbostrom.com/superintelligence> |
+| Link | <https://nickbostrom.com/papers/how-long-before-superintelligence/> |
 | Published | 1998 |
-| Last retrieved | 2026-11-14 |
+| Last retrieved | 2026-11-29 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **2** |
@@ -1076,7 +1076,7 @@ In early 2020 the branch manager of a Japanese company's Hong Kong office author
 | Publisher | NBER Working Paper 31161, April 2023. Published, with a revised sample, as The Quarterly Journal of Economics 140(2), 889 to 942, 2025; doi 10.1093/qje/qjae044 |
 | Link | <https://www.nber.org/papers/w31161> |
 | Published | 2023 |
-| Last retrieved | 2026-11-14 |
+| Last retrieved | 2026-11-29 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
 | **Total references** | **1** |
@@ -1095,7 +1095,7 @@ In early 2020 the branch manager of a Japanese company's Hong Kong office author
 | Publisher | Kitces.com, Nerd's Eye View |
 | Link | <https://www.kitces.com/blog/artificial-intelligence-ai-search-engine-optimization-seo-financial-advisor-marketing-content-strategy/> |
 | Published | 2025-11-17 |
-| Last retrieved | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-11-29 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
 | **Total references** | **2** |
@@ -1228,7 +1228,7 @@ General-purpose models over more than 800,000 verifiable legal questions, 58-88%
 | Publisher | SEC (speech delivered at the ICI Winter Board Meeting) |
 | Link | <https://www.sec.gov/newsroom/speeches-statements/daly-020326-artificial-intelligence-future-investment-management-remarks-investment-company-institute-ici-winter> |
 | Published | 2026-02-03 |
-| Last retrieved | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-11-29 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **3** |
@@ -1266,7 +1266,7 @@ NARROW, AND IT WAS READ TOO WIDELY. The speech states that the core questions re
 | Publisher | Federal Register |
 | Link | <https://www.govinfo.gov/content/pkg/FR-2024-07-19/html/2024-14542.htm> |
 | Published | 2024-07-19 |
-| Last retrieved | 2026-11-14 |
+| Last retrieved | 2026-11-29 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **2** |
@@ -1304,7 +1304,7 @@ Providers of AI systems that generate synthetic audio, image, video or text must
 | Publisher | The White House, Presidential Actions |
 | Link | <https://www.whitehouse.gov/presidential-actions/2026/09/inaugurating-the-era-of-super-intelligence/> |
 | Published | 2026-09-29 |
-| Last retrieved | 2026-11-14 |
+| Last retrieved | 2026-11-29 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **2** |
@@ -1340,7 +1340,7 @@ For 2025: 1,008,597 complaints and $20.877 billion in reported losses, up 26% on
 |---|---|
 | Author | Figueroa, M. |
 | Publisher | Mozilla 0Din |
-| Link | <https://www.0din.ai/blog/phishing-for-gemini> |
+| Link | <https://0din.ai/blog/phishing-for-gemini> |
 | Published | 2025-07-10 |
 | Last retrieved | **[UNVERIFIED, needs source]** |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
@@ -1361,7 +1361,7 @@ An email styled with HTML and CSS to set the font size to zero and the colour to
 | Publisher | FINRA |
 | Link | <https://www.finra.org/rules-guidance/notices/24-09> |
 | Published | 2024-06-27 |
-| Last retrieved | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-11-29 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **8** |
@@ -1380,7 +1380,7 @@ FINRA's position that existing rules reach generative AI and that supervision is
 | Publisher | FINRA |
 | Link | <https://www.finra.org/rules-guidance/notices/26-14> |
 | Published | 2026-07-09 |
-| Last retrieved | 2026-11-14 |
+| Last retrieved | 2026-11-29 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **1** |
@@ -1399,7 +1399,7 @@ FINRA's July 2026 request for comment on modernising Rule 2210. A proposal, crea
 | Publisher | FINRA |
 | Link | <https://www.finra.org/rules-guidance/guidance/reports/2026-finra-annual-regulatory-oversight-report> |
 | Published | 2025-12-09 |
-| Last retrieved | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-11-29 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **9** |
@@ -1418,7 +1418,7 @@ FINRA's first standalone generative-AI section: enterprise-level supervisory pro
 | Publisher | FINRA |
 | Link | <https://www.finra.org/rules-guidance/key-topics/artificial-intelligence/understanding-generative-ai-and-prompt-injection-fundamentals> |
 | Published | 2026-03-06 |
-| Last retrieved | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-11-29 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **4** |
@@ -1437,7 +1437,7 @@ A self-regulatory organisation publishing a standalone primer on an attack techn
 | Publisher | FINRA |
 | Link | <https://www.finra.org/rules-guidance/guidance/salesloft-drift-AI-supply-chain-attack> |
 | Published | 2025-09-10 |
-| Last retrieved | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-11-29 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **1** |
@@ -1456,7 +1456,7 @@ In August 2025 stolen OAuth tokens from the Drift AI chatbot's Salesforce integr
 | Publisher | FINRA Rulebook |
 | Link | <https://www.finra.org/rules-guidance/rulebooks/finra-rules/4511> |
 | Published | *not applicable* |
-| Last retrieved | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-11-29 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
 | **Total references** | **2** |
@@ -1646,7 +1646,7 @@ Tournament sampling in text, perturbation in image and video, and the frequency-
 | Publisher | Google |
 | Link | <https://cloud.google.com/blog/topics/threat-intelligence/threat-actor-usage-of-ai-tools> |
 | Published | 2025-11-05 |
-| Last retrieved | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-11-29 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
 | **Total references** | **2** |
@@ -1836,7 +1836,7 @@ ISS survey, n = 466, fielded June 2025: 48% of U.S. advisors use AI in their wor
 | Publisher | arXiv:2509.04664, §1 and §1.2 |
 | Link | <https://arxiv.org/abs/2509.04664> |
 | Published | 2025 |
-| Last retrieved | 2026-11-14 |
+| Last retrieved | 2026-11-29 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **6** |
@@ -1893,7 +1893,7 @@ Vanguard's framework attributes about 3 percentage points a year of potential ne
 | Publisher | Kitces.com |
 | Link | <https://www.kitces.com/blog/ai-notetakers-client-meeting-for-financial-advisors-adoption-satisfaction-trends-research-productivity/> |
 | Published | 2025-03-17 |
-| Last retrieved | 2026-11-14 |
+| Last retrieved | 2026-11-29 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
 | **Total references** | **8** |
@@ -1912,7 +1912,7 @@ Drawing on Kitces Research on Advisor Productivity, fielded autumn 2024: the gre
 | Publisher | Kitces.com (Kitces Research) |
 | Link | <https://www.kitces.com/blog/advisor-productivity-key-drivers-practice-management-team-structure-revenue-client-pricing-success/> |
 | Published | 2025 |
-| Last retrieved | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-11-29 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
 | **Total references** | **1** |
@@ -1931,7 +1931,7 @@ About two hours of preparation and follow-up per client meeting, more than one h
 | Publisher | Morningstar, behavioural research |
 | Link | <https://www.morningstar.com/financial-advisors/why-do-investors-break-up-with-their-financial-advisor> |
 | Published | 2023-04-12 |
-| Last retrieved | 2026-11-14 |
+| Last retrieved | 2026-11-29 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
 | **Total references** | **5** |
@@ -1969,7 +1969,7 @@ US GenAI-enabled fraud losses projected from $12.3bn (2023) to $40bn (2027). A P
 | Publisher | Proceedings of the CHI Conference on Human Factors in Computing Systems (CHI '25), ACM, Yokohama, 26 April to 1 May 2025, 23 pages; doi 10.1145/3706598.3713778. Author's version hosted by Microsoft Research |
 | Link | <https://www.microsoft.com/en-us/research/wp-content/uploads/2025/01/lee_2025_ai_critical_thinking_survey.pdf> |
 | Published | 2025-04 |
-| Last retrieved | 2026-10-02 |
+| Last retrieved | 2026-11-29 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **7** |
@@ -2271,9 +2271,9 @@ Twenty-two payload techniques observed in real web content, from zero-size fonts
 |---|---|
 | Author | Rajasekaran, P., Dixon, E., Ryan, C., & Hadfield, J. |
 | Publisher | Anthropic Engineering |
-| Link | <https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents> |
+| Link | <https://www.anthropic.com/research/effective-context-engineering-for-ai-agents> |
 | Published | 2025-09-29 |
-| Last retrieved | 2026-10-27 |
+| Last retrieved | 2026-11-29 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **2** |
@@ -2368,7 +2368,7 @@ Assigned video for Session 1 (watch before class): what a large language model i
 | Publisher | Anthropic Engineering |
 | Link | <https://www.anthropic.com/research/building-effective-agents> |
 | Published | 2024-12-19 |
-| Last retrieved | 2026-10-27 |
+| Last retrieved | 2026-11-29 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **3** |
@@ -2482,7 +2482,7 @@ The four obligations of the 2024 amendments: a written incident response program
 | Publisher | SEC |
 | Link | <https://www.sec.gov/newsroom/press-releases/2024-36> |
 | Published | 2024-03-18 |
-| Last retrieved | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-11-29 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **3** |
@@ -2501,7 +2501,7 @@ The two AI-washing settlements and their penalty amounts. Penalty figures are re
 | Publisher | SEC, Release Nos. 33-11377; 34-103247; IA-6885; IC-35635 |
 | Link | <https://www.sec.gov/rules-regulations/2025/06/s7-12-23> |
 | Published | 2025-06-12 |
-| Last retrieved | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-11-29 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **2** |
@@ -2577,7 +2577,7 @@ A registered adviser must adopt and implement written policies and procedures re
 | Publisher | SEC |
 | Link | <https://www.sec.gov/files/rules/final/2024/regulation-s-p-small-entity-compliance-guide.pdf> |
 | Published | 2024 |
-| Last retrieved | 2026-10-11 |
+| Last retrieved | 2026-11-29 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
 | **Total references** | **24** |
@@ -2596,7 +2596,7 @@ The compliance dates of the 2024 amendments, 3 December 2025 for larger entities
 | Publisher | SEC |
 | Link | <https://www.sec.gov/files/2027-exam-priorities.pdf> |
 | Published | 2026-10-23 |
-| Last retrieved | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-11-29 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **15** |
@@ -2634,7 +2634,7 @@ The statutory source of the applicable age for required minimum distributions; n
 | Publisher | T3 Technology Hub and Inside Information; summarised in Kitces.com Weekend Reading, 14 to 15 March 2026 |
 | Link | <https://t3technologyhub.com/wp-content/uploads/2026/03/2026-T3_Inside-Information-Software-Survey.pdf> |
 | Published | 2026-03 |
-| Last retrieved | 2026-11-14 |
+| Last retrieved | 2026-11-29 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
 | **Total references** | **4** |
