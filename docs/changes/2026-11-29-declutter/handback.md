@@ -1,5 +1,5 @@
-# Handback: lesson declutter (heavy text cut; docked case panel; one-tab pilot on Session 1)
-Branch: `claude/dreamy-knuth-0hsgrt`. Change: `docs/changes/2026-11-29-declutter/`. Tier: Full. Status: partial (Phases 1 and 2 complete; Phase 3 complete for Session 1 only, Sessions 2 to 5 open). The Phase 1 report follows, then Phase 2, then the Phase 3 pilot. **Read "Next session should" at the very end, not the one inside the Phase 1 report.**
+# Handback: lesson declutter (heavy text cut; docked case panel; one-tab teaching on Sessions 1 to 5)
+Branch: `claude/dreamy-knuth-0hsgrt`. Change: `docs/changes/2026-11-29-declutter/`. Tier: Full. Status: complete (all three phases, Sessions 1 to 5). The Phase 1 report follows, then Phase 2, the Phase 3 pilot, and Phase 3 on Sessions 2 to 5. **Read "Next session should" at the very end, not the one inside the Phase 1 report.**
 
 ## Summary
 You asked for the repository-describing text off the served pages, a heavy cut of text about page mechanics, and a one-tab teaching layout. Phase 1, the text cut, is done on all 12 served pages: 1,826 words removed (116,403 to 114,577), and the case opener starts 950 to 1,400 px higher in every lesson. The gate reads the same as before the work on all 36 lines. The side panel (Phase 2) and the inline case deliverable (Phase 3) are not built.
@@ -144,3 +144,47 @@ None.
 1. Read this file and `docs/changes/2026-11-29-declutter/plan.md`, then `scripts/inject-deliverable.mjs`.
 2. After Jared has taught or walked through Session 1: extend the pilot to Sessions 2 to 5 one at a time (DW-219), each with screenshots.
 3. Reword the remaining third-person instructor lines if Jared confirms (DW-219b).
+
+---
+
+# Phase 3 on Sessions 2 to 5, and the instructor captions (2026-11-29)
+
+## Summary
+Every lesson is now taught from one tab. Sessions 2 to 5 carry their case's finished deliverable inside the case opener, as Session 1 does, and no lesson sends the room to the case page before the commit. Seven captions that described what the instructor does were reworded to plain labels. The gate reads the same as the baseline on all 36 lines and the new deliverable check passes for all five lessons.
+
+## What changed
+- Session 2's reveal ends with the corrected email, the citation verification log and the advisor's 11-point check.
+- Session 3's shows the filed CRM task list, the sent follow-up email and the 17-statement check. The model's first drafts stay on the Case 3 page.
+- Session 4's shows the de-identified file, the key, the vendor decision, the breach-response timeline and the 14-statement check.
+- Session 5's shows the one-pager, the maintenance log and the 10-statement check.
+- In each of the four, the top-bar "Case N" button and the "Open Case N" button above the commit are gone; one link to the case page follows the deliverable.
+- Captions reworded: "Room tally ... counts from the poll" (Session 1 twice, Sessions 4 and 5), "each option is read aloud" and "Each one is read aloud first" (Session 1), "The room percentages from the poll go in" (Session 2).
+
+## What to watch for
+- In each of Sessions 2 to 5, commit in the case opener and open the first document row with Case facts beside it. It should read as it does on the case page.
+- Session 3: a "turn 4" link in the task list now opens the Case 3 page at that turn, because the turns' anchors exist only there. If you would rather it did nothing, say so.
+- Session 3's legend says "Underlined text on the right". In the lesson there is no left and right. This needs a wording change on the Case 3 page (DW-219a), which I did not make because it is your copy.
+- Session 4's deliverable is long when all five rows are open (about 4,750 px). Closed, it is five lines.
+
+## Verification output
+- `gate.sh`: `gate/after-phase-3-all.txt` agrees with `gate/baseline.txt` on all 36 baseline lines and adds `PASS inject-deliverable --check` (5 lessons current).
+- Skill validator, by design red on every lesson: Sessions 1, 3, 4 and 5 print the same failure lines as at baseline. Session 2 prints six more, all V2 "external request" lines for the six citation links in the copied log; MAINTAINING lists V2 on `<a href>` links as red by design (DW-219f). No other line is new.
+- Each of Sessions 2 to 5 was loaded in headless Chromium with its reveal and all rows opened: no script error; one table 8 px wider than its row (Session 5). Screenshots: `shots/p3-s2..s5-deliverable-rows-open.png` (the dark band in them is the page's fixed top bar caught by the capture, not part of the document).
+
+## Self-review findings
+Important: none.
+Nits (4 of 4): DW-219 a, b, c and d.
+Looked for and did not find: a dead in-page link in any copy (Case 3's 27 turn links now point at the case page, where `#turn-4` exists at run time); an id clash between a copy and its lesson (the script checks each); a new editorial, source, fact or migration failure (all pass); a change to any case page (none).
+
+## Flags
+### Blocking
+None.
+
+### Non-blocking
+1. Instructor wording I left in place and why is DW-219(e). The one you may still want changed is the Session 2 button "Reveal instructor key".
+2. Carried forward: Sessions 2 to 5 have no glossary card (PEDAGOGY 4); the shared sheet still holds the old overlay rules (DW-221).
+
+## Next session should
+1. Read this file's last section and `docs/deferred-work.md` rows DW-219 to DW-221.
+2. Act on Jared's notes from walking the five lessons.
+3. If asked, open a pull request from `claude/dreamy-knuth-0hsgrt`; none exists.

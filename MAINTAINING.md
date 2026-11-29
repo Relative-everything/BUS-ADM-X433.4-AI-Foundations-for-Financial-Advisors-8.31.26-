@@ -357,8 +357,9 @@ What the pipeline does with them:
   is built around one commit and one check) and the time-budget table (check 16:
   minutes sit on the eyebrows, no allocation row). They are outside `build-appendix.mjs`
   and outside EDITORIAL A1 to A7 (no core/appendix split), like `session-0.1`.
-- The hub lists them in the "Case files" strip; each lesson's top bar links its case
-  (Session 1 links it from inside its opener instead, since 2026-11-29).
+- The hub lists them in the "Case files" strip. Each lesson links its case page once,
+  under the deliverable in its opener; the top-bar "Case N" link was removed on
+  2026-11-29 so that nothing sends the room to a second tab.
 
 The lesson's `#sCase` opener and the case page must tell the same story: the same
 facts to rank, the same key, the same verdict rows. When a case page's captured
@@ -371,8 +372,11 @@ between `<!-- DELIVERABLE:BEGIN case-N -->` and `<!-- DELIVERABLE:END -->` insid
 opener's reveal panel, each document in a closed row, with the few rules a document
 needs that the shared sheet lacks. Never edit between the sentinels: edit the case
 page and run the script; `--check` is in the gate. `PAIRS` in the script lists the
-lessons that carry the region: Session 1 today (the pilot), Sessions 2 to 5 when
-their openers get the sentinels (DW-219). The commitment itself (facts, options,
+lessons that carry the region: Sessions 1 to 5. Where a case page shows the model's
+draft beside the filed document (`cf-model`, Case 3), the lesson takes the filed one.
+A link in the copy to a place on the case page is rewritten to point there. The
+copy's `<a href>` citation links add lines to the skill validator's V2, which is
+red by design (see the gate section). The commitment itself (facts, options,
 key) is still hand-kept in both places, with `docs/next-term/checks.mjs` comparing
 Case 1's two arrays.
 

@@ -1,5 +1,5 @@
 # Plan: lesson declutter and one-tab teaching
-From: spec.md. Date: 2026-11-29. Tier: Full. Status: Phases 1 and 2 implemented; Phase 3 implemented for Session 1 (pilot), Sessions 2 to 5 open (accepted 2026-11-29, question tool: "Accept, start Phase 1"; baselines: "Stop and ask each time").
+From: spec.md. Date: 2026-11-29. Tier: Full. Status: implemented, all three phases (accepted 2026-11-29, question tool: "Accept, start Phase 1"; baselines: "Stop and ask each time").
 
 ## Reads
 - `PEDAGOGY.md` (all): 5.6 and 9.0/9.1 assume a separate case tab; 7 requires the minute table; 4 a glossary card on the page; 1.6 flag, do not resolve.
@@ -65,3 +65,4 @@ Phase 3 pilot:
 11. `scripts/verify-browser.mjs` changed by one line so the Case facts button can be a toggle, on Jared's instruction of 2026-11-29 (D-148). The plan did not name it; the instruction did.
 12. The new generator is `scripts/inject-deliverable.mjs`; it is in the gate script of this change folder and in MAINTAINING's gate list. PEDAGOGY 3.12 and 9.0 item 3 were reworded with 5.6 and 9.1, as approved.
 13. Each document sits in a closed row inside the reveal, which the plan did not specify (D-149).
+14. Sessions 2 to 5 followed the pilot in the same session, on Jared's instruction, not after a separate sign-off. Seven third-person instructor captions were reworded on the same instruction (D-151).

@@ -23,9 +23,11 @@
  * belong to the case page. Each document sits in a closed row, so the opener
  * stays one screen until a row is opened.
  *
- * The few rules a document needs that are not in the shared sheet (the paper
- * colours and the `.doc` and `.cf-flag` rules) are read from the case page's
- * own style block and emitted with the copy, scoped to it.
+ * The rules a document needs that are not in the shared sheet (the paper
+ * colours, `.doc`, `.cf-flag` and each case's own table rules) are read from
+ * the case page's own style block and emitted with the copy, scoped to it.
+ * A case page that shows the model's draft beside the filed document
+ * (`cf-model`) contributes the filed document only.
  */
 import { readFileSync, writeFileSync, realpathSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -33,10 +35,8 @@ import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..');
-/* Session 1 is the pilot (D-149). Add a pair when its lesson carries the sentinels. */
-export const PAIRS = [
-  { n: 1, lesson: 'session-1/index.html', casePage: 'cases/case-1.html' },
-];
+/* Session 1 was the pilot (D-149); Sessions 2 to 5 followed on 2026-11-29 (D-151). */
+export const PAIRS = [1, 2, 3, 4, 5].map((n) => ({ n, lesson: `session-${n}/index.html`, casePage: `cases/case-${n}.html` }));
 const END = '<!-- DELIVERABLE:END -->';
 const begin = (n) => `<!-- DELIVERABLE:BEGIN case-${n} -->`;
 const sha = (s) => createHash('sha256').update(s, 'utf8').digest('hex');
@@ -50,32 +50,57 @@ function section(page, rel) {
   return page.slice(a, b);
 }
 
-/** One rule of the case page's own CSS, by its exact selector. */
-function rule(css, selector, rel) {
-  const esc = selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const m = css.match(new RegExp(`(?:^|\\n)${esc}\\{([^{}]*)\\}`));
-  if (!m) throw new Error(`${rel}: its own style block has no rule "${selector}"`);
-  return m[1].replace(/\s+/g, ' ').trim();
+/** The top-level rules of a style sheet, as [selector, declarations]. At-rules are skipped. */
+function rules(css) {
+  const out = [];
+  let i = 0, depth = 0, start = 0, sel = '';
+  css = css.replace(/\/\*[\s\S]*?\*\//g, '');
+  for (; i < css.length; i++) {
+    const c = css[i];
+    if (c === '{') { if (depth === 0) { sel = css.slice(start, i).trim(); start = i + 1; } depth++; }
+    else if (c === '}') { depth--; if (depth === 0) { if (sel && sel[0] !== '@') out.push([sel, css.slice(start, i).replace(/\s+/g, ' ').trim()]); start = i + 1; } }
+  }
+  return out;
+}
+
+/**
+ * The rules the copy needs that the shared sheet does not carry. A case page keeps
+ * them in its own style block. A rule is taken when every class its selector names
+ * is a class the copied markup uses, and it is emitted under `.dlv`, so nothing it
+ * says reaches the rest of the lesson. `:root` (the paper colours) becomes `.dlv`.
+ */
+function scopedCss(own, markup, rel) {
+  const used = new Set([...markup.matchAll(/class="([^"]*)"/g)].flatMap((m) => m[1].split(/\s+/)).filter(Boolean));
+  const out = [];
+  let vars = false;
+  for (const [selList, decl] of rules(own)) {
+    if (selList === ':root') { out.push(`.dlv{${decl}}`); vars = /--paper:/.test(decl) || vars; continue; }
+    const keep = selList.split(',').map((s) => s.trim()).filter((s) => {
+      const classes = [...s.matchAll(/\.([A-Za-z_][\w-]*)/g)].map((m) => m[1]);
+      return classes.length > 0 && classes.every((c) => used.has(c)) && !/^#|\s#/.test(s);
+    });
+    if (keep.length) out.push(`${keep.map((s) => '.dlv ' + s).join(',')}{${decl}}`);
+  }
+  if (!vars) throw new Error(`${rel}: its own style block no longer defines --paper on :root`);
+  return out;
 }
 
 export function blockFor({ n, casePage }) {
   const page = readFileSync(join(REPO, casePage), 'utf8');
   const sec = section(page, casePage);
-  const docs = [...sec.matchAll(/\n  <article class="doc"[\s\S]*?\n  <\/article>/g)].map((m) => m[0].slice(1));
+  /* A case page may show the model's draft beside the filed document (class cf-model).
+     The lesson takes the filed one; the draft stays on the case page. */
+  const docs = [...sec.matchAll(/\n  <article class="doc[ "][\s\S]*?\n  <\/article>/g)].map((m) => m[0].slice(1))
+    .filter((d) => !/^\s*<article class="[^"]*\bcf-model\b/.test(d));
   if (!docs.length) throw new Error(`${casePage}: no <article class="doc"> in #deliverable`);
   const log = sec.match(/\n  <details class="cf-det[^"]*"[^>]*>[\s\S]*?\n  <\/details>/);
   if (!log) throw new Error(`${casePage}: no check log (details.cf-det) in #deliverable`);
   const legend = sec.match(/\n  <p class="cf-legend[^"]*">[\s\S]*?<\/p>/);
 
-  const own = page.slice(page.indexOf('/* STYLE:END */'), page.indexOf('<!-- CASE:BEGIN'));
-  const vars = rule(own, ':root', casePage);
-  if (!/--paper:/.test(vars) || !/--case-accent:/.test(vars)) throw new Error(`${casePage}: :root no longer defines --paper and --case-accent`);
+  const own = page.slice(page.indexOf('/* STYLE:END */'), page.indexOf('<!-- CASE:BEGIN')).replace(/<\/?style[^>]*>/g, '');
+  const copied = docs.join('\n') + log[0] + (legend ? legend[0] : '');
   const css = [
-    `.dlv{${vars}}`,
-    `.dlv .doc{${rule(own, '.doc', casePage)}}`,
-    `.dlv .doc-body li{${rule(own, '.doc-body li', casePage)}}`,
-    `.dlv .cf-flag{${rule(own, '.cf-flag', casePage)}}`,
-    `.dlv .cf-flag::before{${rule(own, '.cf-flag::before', casePage)}}`,
+    ...scopedCss(own, copied, casePage),
     '.dlv{margin:22px 0 0}',
     '.dlv .cf-det{margin:12px 0}',
     '.dlv .cf-det .doc{margin:6px 0 4px}',
@@ -100,7 +125,11 @@ export function blockFor({ n, casePage }) {
   L.push(log[0].slice(1).replace(/<details class="cf-det[^"]*"[^>]*>/, '<details class="cf-det">'));
   L.push(`  <p class="dim" style="font-size:var(--fs-small)">How it was built, and the check: <a href="../${casePage}">the Case ${n} page</a>.</p>`);
   L.push('</div>');
-  const body = L.join('\n');
+  /* A link inside the copy to a place on the case page (Case 3 links each row to
+     its transcript turn) would point at nothing in the lesson, so it is sent to
+     the case page. The target is not checked here: Case 3 builds its turns, and
+     their ids, in the browser. */
+  const body = L.join('\n').replace(/href="#([^"]+)"/g, (m, id) => `href="../${casePage}#${id}"`);
   return `${begin(n)}\n<!-- generated by scripts/inject-deliverable.mjs from ${casePage} #deliverable · sha256 ${sha(body)} · do not edit between the sentinels -->\n${body}\n${END}`;
 }
 

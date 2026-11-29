@@ -10,6 +10,26 @@ Format: `## YYYY-MM-DD` with changes grouped by session.
 
 ---
 
+## 2026-11-29 · Sessions 2 to 5 are taught from one tab; instructor captions reworded
+
+Records in `docs/changes/2026-11-29-declutter/`; decision D-151.
+
+### Sessions 2, 3, 4 and 5
+
+- **The finished deliverable is inside each case opener**, as closed rows under the reveal, copied
+  from the session's case page: the email and citation log (2), the filed task list and email (3),
+  the file, the key, the vendor decision and the timeline (4), the one-pager and the maintenance
+  log (5), each with what the advisor checked.
+- The "Case N" button in the top bar and the "Open Case N" button above the commit are gone. One
+  link to the case page follows the deliverable.
+
+### Sessions 1, 2, 4 and 5
+
+- Seven captions that described what the instructor does now read as plain labels, for example
+  "Room tally for question 2 · counts from the poll".
+
+---
+
 ## 2026-11-29 · Session 1 is taught from one tab (declutter, phase 3 pilot)
 
 Records in `docs/changes/2026-11-29-declutter/`; decisions D-148 to D-150; `PEDAGOGY.md` v2.1.
