@@ -342,9 +342,7 @@ export function buildBlock() {
   L.push("      '.case-panel{display:block}'+");
   L.push("      '</style></head><body><main class=\"case-standalone\">'+");
   L.push("      '<h2 style=\"margin-bottom:6px\">The Cole Household</h2>'+");
-  L.push("      '<p class=\"case-lede\">Synthetic case, classroom anchor only. '+");
-  L.push("      'This tab is a copy of the case block in the lesson you opened it from, '+");
-  L.push("      'and it holds nothing the lesson does not.</p>'+");
+  L.push("      '<p class=\"case-lede\">Synthetic case, classroom anchor only.</p>'+");
   L.push("      copy.innerHTML+'</main></body></html>';");
   L.push("    return URL.createObjectURL(new Blob([doc],{type:'text/html'}))}");
   L.push('');
