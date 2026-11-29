@@ -10,6 +10,30 @@ Format: `## YYYY-MM-DD` with changes grouped by session.
 
 ---
 
+## 2026-11-29 · Sources move to a tab in the side panel; bibliography sweep
+
+Records in `docs/changes/2026-11-29-sources-tab/`; decisions D-152, D-153; register rows DW-222, DW-223.
+
+### Every lesson and case page
+
+- **The source list is now the Sources tab** of the Case facts panel, beside Facts, Map and
+  (Session 1) Terms. It is no longer at the bottom of the page. Sessions 2 and 4 keep one footer
+  sentence saying the Sources tab labels the citation invented for the §05 exercise.
+- **Every source was checked on 2026-11-29.** Seven links now point at their moved or canonical
+  addresses; 32 retrieval dates moved to 29 November where this build fetched the page; every
+  record carries a dated audit line (`docs/changes/2026-11-29-sources-tab/ledger.md`).
+
+### Session 4
+
+- The Arup deepfake loss is cited to Fortune's report of 17 May 2024, with a link, in place of an
+  FT article that could not be reached.
+
+### Session 5
+
+- The Vanguard Advisor's Alpha citation no longer carries a link: Vanguard removed the 2022 PDF.
+
+---
+
 ## 2026-11-29 · Sessions 2 to 5 are taught from one tab; instructor captions reworded
 
 Records in `docs/changes/2026-11-29-declutter/`; decision D-151.

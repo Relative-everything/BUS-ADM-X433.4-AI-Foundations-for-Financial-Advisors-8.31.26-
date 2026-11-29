@@ -38,4 +38,6 @@ Sweep every lesson bibliography so each source is live, current and the best ava
 Gate identical to baseline on every line; V11 passes on 11 pages and reports no tab on the hub; ledger accounts for all 148 records.
 
 ## Departures from plan
-(none yet)
+- `docs/case-fact-inventory.md` regenerated (`case-inventory --report`): a generated measurement of number-like strings in the pages, made stale by the new retrieval dates and panel code. It holds no threshold. Not named in the plan; recorded here.
+- `index.html` (the hub) changed by regeneration of the CASE span only; it has no source list and gets no tab.
+- V8 in `test-case-viewer.mjs` gained one assertion (the source list stays out of the new-tab copy), alongside the planned V11.
