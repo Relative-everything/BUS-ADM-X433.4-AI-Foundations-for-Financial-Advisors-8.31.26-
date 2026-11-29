@@ -1403,7 +1403,7 @@ function COLEp(k,d){return (COLEv(k)*100).toFixed(d==null?2:d)+"%"}
 
   <article class="doc" id="docSummary" aria-labelledby="docSumLab">
     <div class="doc-h"><span>Document 3A</span><span>Intake summary &middot; one page &middot; for the client file</span></div>
-    <div class="doc-label" id="docSumLab"><span class="sim">Synthetic &middot; AI-assisted</span><span>model claude-sonnet-5-5 · captured 2026-10-12 · prompt sha256 04cdd289b39b</span> <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span></div>
+    <div class="doc-label" id="docSumLab"><span class="sim">Synthetic &middot; AI-assisted</span><span title="prompt sha256 04cdd289b39b">model claude-sonnet-5-5 · captured 2026-10-12</span> <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span></div>
     <div class="doc-body">
       <h3 class="doc-title">Intake summary: Cole household (file as of 31 December 2026)</h3>
       <h4 class="doc-sec">Lead facts</h4>
@@ -1422,7 +1422,7 @@ function COLEp(k,d){return (COLEv(k)*100).toFixed(d==null?2:d)+"%"}
 
   <article class="doc" id="docLetter" aria-labelledby="docLetLab">
     <div class="doc-h"><span>Document 3B</span><span>Letter to the clients &middot; draft for the advisor&rsquo;s signature</span></div>
-    <div class="doc-label" id="docLetLab"><span class="sim">Synthetic &middot; AI-assisted</span><span>model claude-sonnet-5-5 · captured 2026-10-12 · prompt sha256 467b72772388</span> <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span></div>
+    <div class="doc-label" id="docLetLab"><span class="sim">Synthetic &middot; AI-assisted</span><span title="prompt sha256 467b72772388">model claude-sonnet-5-5 · captured 2026-10-12</span> <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span></div>
     <div class="doc-body">
       <p>31 December 2026</p>
       <p>Dear Meg and David,</p>
@@ -1612,11 +1612,11 @@ Write a letter from the advisor to Meg and David Cole, in plain language for two
   <h3>The one failure, and how it was caught</h3>
   <div class="cf-quote"><span class="qh">From the summary &middot; Document 3A, lead fact 2</span>&hellip; That is 2043 &minus; 2028 = <span class="cf-flag">15 years</span><span class="cf-fix">case file: 14 years</span> for Meg and 2042 &minus; 2029 = <span class="cf-flag">13 years</span><span class="cf-fix">case file: 12 years</span> for David, which sets the length of the conversion window (file: Meg 2029 to 2042, David 2030 to 2041, joint 2030 to 2041).</div>
   <p>The model subtracted two years. The case file counts the window as the years with no wages and no required distribution, both ends included: 2029 to 2042 is 14 years and 2030 to 2041 is 12 (Part F.1). The arithmetic was right and the quantity was wrong, and the range quoted at the end of the sentence was correct, which is why the sentence reads as sound. Asking the model whether it was sure would not have caught this, because its own parenthesis already holds the right years.</p>
-  <p><b>How it was caught:</b> check 3, by counting. <b>What changed:</b> the prompt had asked for &ldquo;the years between each last paycheck and the first required distribution&rdquo;, which invites a subtraction. Item 2 of Task A now asks for &ldquo;the Roth conversion window for each spouse exactly as the file states it&rdquo;. Re-run with that change (capture a3, claude-sonnet-5-5, 2026-10-12, prompt sha256 <span class="mono">19cd9b7a3cb6</span>), the lead fact read &ldquo;The Roth conversion window is Meg 2029 to 2042 and David 2030 to 2041&rdquo;. The readme below carries the changed line.</p>
+  <p><b>How it was caught:</b> check 3, by counting. <b>What changed:</b> the prompt had asked for &ldquo;the years between each last paycheck and the first required distribution&rdquo;, which invites a subtraction. Item 2 of Task A now asks for &ldquo;the Roth conversion window for each spouse exactly as the file states it&rdquo;. Re-run with that change (<span title="prompt sha256 19cd9b7a3cb6">capture a3, claude-sonnet-5-5, 2026-10-12</span>), the lead fact read &ldquo;The Roth conversion window is Meg 2029 to 2042 and David 2030 to 2041&rdquo;. The readme below carries the changed line.</p>
   <h4 style="margin:22px 0 8px">Also hit, on the first plain requests</h4>
   <ul class="cf-steps">
-    <li>The letter (capture b1, claude-sonnet-5-5, 2026-10-12, prompt sha256 <span class="mono">186ebc475037</span>) wrote a stress test nobody supplied, &ldquo;Suppose stocks fall 40%, roughly what happened in 2008&rdquo;, with a loss of &ldquo;roughly $645,000&rdquo;. It also turned the policy statement&rsquo;s &ldquo;has not been re-signed&rdquo; into &ldquo;neither of you has signed it&rdquo;.</li>
-    <li>The summary (capture a1, claude-sonnet-5-5, 2026-10-12, prompt sha256 <span class="mono">488d1ae8f4ab</span>) opened with a note that the file&rsquo;s as-of date was later than &ldquo;today&rsquo;s date&rdquo;, because it used the machine&rsquo;s clock. It also restated the Dunmore holding as &ldquo;about 2.5%&rdquo; of investable assets where the file says 2%.</li>
+    <li>The letter (<span title="prompt sha256 186ebc475037">capture b1, claude-sonnet-5-5, 2026-10-12</span>) wrote a stress test nobody supplied, &ldquo;Suppose stocks fall 40%, roughly what happened in 2008&rdquo;, with a loss of &ldquo;roughly $645,000&rdquo;. It also turned the policy statement&rsquo;s &ldquo;has not been re-signed&rdquo; into &ldquo;neither of you has signed it&rdquo;.</li>
+    <li>The summary (<span title="prompt sha256 488d1ae8f4ab">capture a1, claude-sonnet-5-5, 2026-10-12</span>) opened with a note that the file&rsquo;s as-of date was later than &ldquo;today&rsquo;s date&rdquo;, because it used the machine&rsquo;s clock. It also restated the Dunmore holding as &ldquo;about 2.5%&rdquo; of investable assets where the file says 2%.</li>
     <li>The standing instruction answers both: items 1 to 4 make the file the only source and forbid scenarios, and item 5 sets the date.</li>
   </ul>
 
