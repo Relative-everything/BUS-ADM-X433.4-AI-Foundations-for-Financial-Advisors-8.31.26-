@@ -1863,7 +1863,8 @@ description: Rewrites a pasted passage as a plain-English summary for a client. 
 </div>
 <footer>
   <div class="wrap">
-    <h3 style="margin:0 0 4px;font-size:var(--fs-body)">Minutes by section</h3>
+    <details class="tfold">
+    <summary style="cursor:pointer;font-family:var(--font-ui);font-size:var(--fs-control);font-weight:600;margin:26px 0 4px">Minutes by section</summary>
     <!-- Hand-written: scripts/build-appendix.mjs does not run on this page, which has no appendix.
          verify-migration check 16 sums the segment rows against the alloc row. -->
     <table class="tbudget" data-timing>
@@ -1884,6 +1885,7 @@ description: Rewrites a pasted passage as a plain-English summary for a client. 
         <tr class="alloc"><td>Allocated</td><td>Self-paced, so there is no break and no reserve</td><td class="n">57</td></tr>
       </tbody>
     </table>
+  </details>
 
     <p>BUS ADM X433.4 &middot; AI Foundations for Financial Advisors &middot; UC Berkeley Extension &middot; Instructor: Jared Winkers</p>
     <p>The Cole household behind the Case facts button is synthetic and constructed for this course as a classroom anchor only. No real client data appears anywhere in this document, and none belongs in any task on it.</p>
