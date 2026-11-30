@@ -103,4 +103,15 @@ Restore any Fall-era file content; renumber register rows; move the 08-16 entry;
 
 ## Departures from plan
 
-None yet.
+All inside named files, each needed to complete a named step.
+
+- Step 1: the merge commit's message was amended before any push, to say the Fall aid is
+  "headed Monday 2026-09-28" rather than "as taught", which this session cannot verify.
+- Step 2: the changelog heading names the builder change too ("; the changelog builder gains a
+  check"), and the entry gained a Tooling section in the Phase 2 commit, so the two phases share
+  one dated entry.
+- Step 4: the builder's docstring usage lines now show `--check` and the no-skill behaviour.
+- Step 8: `gate.sh` (the 2026-11-29 copy) does not run the two new checks, so `gate/after.txt`
+  appends their two lines. No gate script was edited.
+
+Status at handback: complete for phases 1 and 2.
