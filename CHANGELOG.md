@@ -10,6 +10,34 @@ Format: `## YYYY-MM-DD` with changes grouped by session.
 
 ---
 
+## 2026-11-30 · Repository cleanup: stranded branch commits recorded
+
+Records in `docs/changes/2026-11-30-repo-cleanup/`; decision D-154. No lesson, case or hub page
+changes.
+
+### Repository
+
+- **Twelve commits on seven branches are now part of the history.** They were made after their
+  pull requests merged, or on branches that never had one. A record-only merge keeps all twelve
+  without changing any file, because newer work replaced each of them: the 2027 teaching aids, the
+  register audited on 2026-10-27, and regenerated profiles. The merge commit lists each one.
+- **The Fall 2026 Session 4 teaching aid**, headed "Monday 2026-09-28", is at commit `02bf9e2`.
+  The file in `instructor-notes/` is the 2027 version.
+
+### Corrections to earlier entries
+
+The file's rule keeps old entries as written, so three corrections are recorded here.
+
+- **PR #22 has no entry.** It merged as `98e9686` on 2026-09-10 and added
+  `audit/SESSION-2-CONTENT-AUDIT-2026-09-09.md`, the Session 2 page audited against its own claims.
+  Its drafted entry, commit `74691c1`, was made after the merge and is in the history only.
+- **The 2026-09-18 entry** says PR #31 merged on 2026-09-19. It merged as `1c7c1e0` on 2026-09-18;
+  PR #32, which carried that entry, merged on 2026-09-19.
+- **The 2026-08-16 entry is above the 2026-08-17 entry**, out of the newest-first order. Both are
+  left where they are.
+
+---
+
 ## 2026-11-29 · Sources move to a tab in the side panel; bibliography sweep
 
 Records in `docs/changes/2026-11-29-sources-tab/`; decisions D-152, D-153; register rows DW-222, DW-223.
