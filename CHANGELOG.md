@@ -10,10 +10,10 @@ Format: `## YYYY-MM-DD` with changes grouped by session.
 
 ---
 
-## 2026-11-30 · Repository cleanup: stranded branch commits recorded
+## 2026-11-30 · Repository cleanup: stranded branch commits recorded; the changelog builder gains a check
 
-Records in `docs/changes/2026-11-30-repo-cleanup/`; decision D-154. No lesson, case or hub page
-changes.
+Records in `docs/changes/2026-11-30-repo-cleanup/`; decisions D-154, D-155. No lesson, case or
+hub page changes.
 
 ### Repository
 
@@ -23,6 +23,14 @@ changes.
   register audited on 2026-10-27, and regenerated profiles. The merge commit lists each one.
 - **The Fall 2026 Session 4 teaching aid**, headed "Monday 2026-09-28", is at commit `02bf9e2`.
   The file in `instructor-notes/` is the 2027 version.
+
+### Tooling
+
+- **`scripts/build-changelog.py --check`** now checks the served page against `CHANGELOG.md` and
+  writes nothing. Before, it ignored the flag and rewrote the page.
+- **Without the lesson-builder skill**, the builder keeps the page's existing styles instead of
+  writing a page with none, and stops without writing when there are none to keep (D-155).
+  `scripts/test-build-changelog.py` covers both.
 
 ### Corrections to earlier entries
 
