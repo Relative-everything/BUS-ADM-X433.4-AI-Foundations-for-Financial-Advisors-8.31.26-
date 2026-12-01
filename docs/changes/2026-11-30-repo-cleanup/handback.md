@@ -1,5 +1,5 @@
 # Handback: repository cleanup, phases 1 and 2
-Branch: `claude/loving-tesla-ylzht1`. Change: `docs/changes/2026-11-30-repo-cleanup/`. Tier: Lite. Status: complete (phases 1 and 2). Phase 3, the changelog split, is Full tier and not started.
+Branch: `claude/loving-tesla-ylzht1`. Change: `docs/changes/2026-11-30-repo-cleanup/`. Tier: Lite. Status: complete. Phase 3, a student-facing changelog, was declined by the instructor on 2026-12-01 (D-156): the changelog stays a repository record.
 
 ## Summary
 You asked to recover the 12 commits stranded on 7 branches and to fix the changelog builder. A cherry-pick dry run conflicted on 10 of 12, and picking them would have overwritten the 2027 Session 4 aid and duplicated register IDs. So the commits were recorded in the history by a record-only merge that changes no file, and the branches can now be deleted with nothing lost. `scripts/build-changelog.py` gained a real `--check`, and it no longer empties the page's styles when the skill is missing. A new four-case test, committed failing before the fix, now passes. The full gate matches its baseline line for line, plus the two new checks passing.
@@ -58,6 +58,6 @@ None.
 2. **Pre-existing, out of scope:** with the skill present, the builder writes an empty style block and then runs the sweep. If the sweep fails, the page is left empty and only a warning is printed. Unchanged by this work.
 
 ## Next session should
-1. Read this file and `plan.md`, then draft Phase 3's `intent.md` and `spec.md` in a new folder `docs/changes/2026-11-30-changelog-split/` for the student-facing changelog. Accepted direction: one student line per entry; the full record stays in `CHANGELOG.md` on GitHub. Stop for review before any edit.
-2. When copying `gate.sh` into that folder, add `python3 scripts/test-build-changelog.py` and `python3 scripts/build-changelog.py --check`.
-3. Confirm this branch merged with a merge commit by checking that `git rev-list --count origin/main..origin/claude/sharp-pascal-iqg3yi` prints 0.
+1. Confirm the merge kept the record: `git rev-list --count origin/main..origin/claude/sharp-pascal-iqg3yi` prints 0. If it prints 3, the branch was squash-merged and the record-only merge must be redone.
+2. When copying `gate.sh` into a new change folder, add `python3 scripts/test-build-changelog.py` and `python3 scripts/build-changelog.py --check`.
+3. Do not re-propose a student-facing changelog split; D-156 declined it.
