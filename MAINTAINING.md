@@ -163,8 +163,10 @@ to something that is not a file, or `LESSON_BUILDER_SKILL` is set to a root with
 no `scripts/restyle_sweep.py` under it, whether or not a later candidate stands
 in; when nothing resolves it exits 1, naming every path it tried and both
 variables. `scripts/build-changelog.py` prints no warning for a variable; when
-nothing resolves it still writes its page and warns that the page's style fence
-is empty. Synced skills have lived under a uuid-prefixed directory
+nothing resolves it writes its page with the committed page's style fence carried
+over unchanged, and exits 2 without writing when that fence is empty (D-155). Its
+`--check` compares the page to `CHANGELOG.md`, writes nothing, needs no skill, and
+is tested by `scripts/test-build-changelog.py`. Synced skills have lived under a uuid-prefixed directory
 on some hosts, which is what the variables are for:
 
 ```bash

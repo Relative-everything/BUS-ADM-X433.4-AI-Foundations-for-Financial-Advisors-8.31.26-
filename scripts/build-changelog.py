@@ -3,8 +3,12 @@
 styled page rather than raw markdown. No dependencies, no build step: run it
 whenever CHANGELOG.md changes, then commit both files.
 
-    python3 scripts/build-changelog.py
-    python3 <skill>/scripts/restyle_sweep.py . --assets docs/design/meridian/assets   # refill the style fence
+    python3 scripts/build-changelog.py           # write the page, then sweep its style fence
+    python3 scripts/build-changelog.py --check   # exit 1 if the page is stale; writes nothing
+
+Without the skill, a write carries the committed page's style fence over, and
+refuses (exit 2) when there is none to carry. scripts/test-build-changelog.py
+tests all of this.
 
 Handles the subset of markdown the changelog actually uses: h1/h2/h3, hr,
 bullet lists, tables, bold, inline code, and links.
@@ -199,29 +203,72 @@ def find_sweep():
     return None
 
 
+FENCE_OPEN = "/* STYLE:BEGIN managed-by=restyle_sweep.py */\n"
+FENCE_CLOSE = "/* STYLE:END */"
+FENCE_RE = re.compile(re.escape(FENCE_OPEN) + r"(.*?)" + re.escape(FENCE_CLOSE), re.S)
+
+
+def committed_fence():
+    """The STYLE fence content of the page as it stands on disk, or "" if none."""
+    if not OUT.exists():
+        return ""
+    m = FENCE_RE.search(OUT.read_text(encoding="utf-8"))
+    return m.group(1) if m else ""
+
+
+def page_with_fence(fence):
+    """The page CHANGELOG.md renders to, with the given STYLE fence content."""
+    body = TEMPLATE.replace("__BODY__", render(SRC.read_text(encoding="utf-8")))
+    return body.replace(FENCE_OPEN + FENCE_CLOSE, FENCE_OPEN + fence + FENCE_CLOSE, 1)
+
+
+def check():
+    """--check: does the served page match CHANGELOG.md? Writes nothing, never sweeps.
+
+    The fence is taken from the committed page, so this checks the body against
+    its source with or without the skill; verify-style.mjs checks the fence.
+    Exit 0 on a match, 1 on a difference.
+    """
+    want = page_with_fence(committed_fence())
+    have = OUT.read_text(encoding="utf-8") if OUT.exists() else ""
+    if have == want:
+        print(f"OK    {OUT.relative_to(ROOT)} matches {SRC.name}")
+        return 0
+    print(f"STALE {OUT.relative_to(ROOT)} does not match {SRC.name}; run python3 scripts/build-changelog.py")
+    return 1
+
+
 def main():
     if not SRC.exists():
         sys.exit(f"missing {SRC}")
+    if "--check" in sys.argv[1:]:
+        sys.exit(check())
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(TEMPLATE.replace("__BODY__", render(SRC.read_text(encoding="utf-8"))),
-                   encoding="utf-8")
-    print(f"wrote {OUT.relative_to(ROOT)} from {SRC.name}")
 
-    # The template writes an EMPTY managed fence, which only restyle_sweep.py can
-    # fill. Regenerating without sweeping leaves the fence stale and turns
-    # verify-style.mjs red on a page whose source is perfectly correct — a
-    # two-step nobody was enforcing. Run it here so the second step cannot be
-    # forgotten, and say so loudly when the skill is not installed to run it.
+    # The template carries an EMPTY managed fence, which only restyle_sweep.py can
+    # fill. Regenerating without sweeping would leave the fence stale and turn
+    # verify-style.mjs red on a page whose source is perfectly correct. With the
+    # skill, write and sweep. Without it, carry the committed page's fence over
+    # (D-062, D-155) rather than write an empty one, and refuse when there is no
+    # fence content to carry.
     sweep = find_sweep()
     if sweep is None:
-        print("WARNING  the style fence in the page just written is EMPTY.")
-        print("         restyle_sweep.py was not found, so it could not be filled.")
-        print("         Install the interactive-lesson-builder skill, or set")
-        print("         RESTYLE_SWEEP (the path of restyle_sweep.py) or")
-        print("         LESSON_BUILDER_SKILL (the skill root), then run:")
-        print(f"           python3 <skill>/scripts/restyle_sweep.py {ROOT} --assets {ASSETS}")
-        print("         verify-style.mjs will fail until you do.")
+        kept = committed_fence()
+        if not kept.strip():
+            print(f"ERROR  restyle_sweep.py was not found and {OUT.relative_to(ROOT)} has no style")
+            print("       fence to carry over, so nothing was written. Install the")
+            print("       interactive-lesson-builder skill, or set RESTYLE_SWEEP (the path of")
+            print("       restyle_sweep.py) or LESSON_BUILDER_SKILL (the skill root), and rerun.")
+            sys.exit(2)
+        OUT.write_text(page_with_fence(kept), encoding="utf-8")
+        print(f"wrote {OUT.relative_to(ROOT)} from {SRC.name}")
+        print("NOTE   restyle_sweep.py was not found, so the style fence was carried over")
+        print("       from the committed page unchanged. It is current unless the style sheets")
+        print("       in docs/design/meridian/assets changed; verify-style.mjs checks that.")
         return
+
+    OUT.write_text(page_with_fence(""), encoding="utf-8")
+    print(f"wrote {OUT.relative_to(ROOT)} from {SRC.name}")
     # The style sheets the sweep inlines are the REPOSITORY's copy, not the skill's
     # (D-120, the Meridian restyle): the restyle lands here first and the skill is
     # brought into line afterwards. scripts/verify-style.mjs passes the same
