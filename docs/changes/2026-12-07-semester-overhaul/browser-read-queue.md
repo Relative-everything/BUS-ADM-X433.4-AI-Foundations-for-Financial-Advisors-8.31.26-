@@ -12,7 +12,9 @@ far is written down.
 
 1. Work one item at a time. Open the page in the browser and read it; do not answer
    from search snippets or from memory.
-2. For each item write a result under "Results" at the foot of this file, in this shape:
+2. For each item write a result line in a separate file beside this one,
+   `browser-read-results.md`, on the reading chat's own branch (this file is not edited, so
+   the two chats never touch the same file), in this shape:
    `id | date read | final URL after redirects | CONFIRMED / CORRECT THE RECORD / CORRECT THE PAGE / NOT FOUND / STILL UNREADABLE | the exact sentence or figure quoted from the page | what should change, if anything`.
 3. Quote the source's own words for every figure. A figure that is only in an image or
    chart is recorded as "in figure N, not in text".
@@ -136,4 +138,5 @@ form, and are tracked in the overhaul's progress file.
 
 ## Results
 
-(Append one line per item, in the shape given at the top.)
+Results go in `browser-read-results.md` beside this file, one line per item, in the shape
+given at the top. Suggested order: Part C, then Part A, then Part B.
