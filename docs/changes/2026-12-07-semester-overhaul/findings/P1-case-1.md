@@ -84,7 +84,7 @@ Case pages carry no `data-tier`; all six sections are core.
 | `check` | Which Check Catches the Wrong Window? | core | `t-check`: pick 1 of 4 | commit-first-mcq | yes | yes (names C and why, after a wrong pick) | Active |
 | `next` | On to Session 1 | core | none | none | n/a | n/a | Passive |
 
-**Sections with zero commit-then-reveal tasks: `brief`, `deliverable`, `built`, `next`.** `built` is the longest section (6 minutes, about 2,900 words with the readme) and is pure reading; the failure it describes is shown before the learner is asked to find it (the flags are already drawn in section 3). The page has 2 `data-task` roots in 25 minutes.
+**Sections with zero commit-then-reveal tasks: `brief`, `deliverable`, `built`, `next`.** `built` is the longest section (6 minutes allotted; the readme alone is 1,686 words and the intake pack 975, by script) and is pure reading; the failure it describes is shown before the learner is asked to find it (the flags are already drawn in section 3). The page has 2 `data-task` roots in 25 minutes.
 
 ## Not checked
 
