@@ -1411,7 +1411,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <tbody>
       <tr><td><b>Free</b></td><td>$0</td><td>Below the minimum.</td></tr>
       <tr><td><b>Pro</b></td><td>$20 a month, or $17 a month billed annually</td><td>The minimum.</td></tr>
-      <tr><td><b>Max</b></td><td>5x at $100 a month; 20x at $200 a month</td><td>Works, with more usage than Pro.</td></tr>
+      <tr><td><b>Max</b></td><td>$100 a month</td><td>Works, with five times the usage of Pro.</td></tr>
+      <tr><td><b>Ultra</b></td><td>$200 a month</td><td>Works, with ten times the weekly usage of Pro.</td></tr>
       <tr><td><b>Team</b></td><td>Standard $25 a month ($20 annual); Premium $125 ($100 annual)</td><td>Bought by an organization. Some switches below belong to its administrator.</td></tr>
       <tr><td><b>Enterprise</b></td><td>$20 per seat billed annually, plus usage</td><td>Same as Team.</td></tr>
     </tbody>
@@ -1421,7 +1422,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <div class="panel" data-task="t-plan" data-comp="self-report">
     <span class="plab">Task 1 &middot; your plan</span>
     <label class="qtext" for="planSel" style="font-size:var(--fs-control);margin:0 0 10px;display:block">Open your Claude account and choose the plan it shows.</label>
-    <select id="planSel" class="sel" data-commit><option value="">Choose your plan</option><option value="free">Free</option><option value="pro">Pro</option><option value="max5">Max</option><option value="max20">Ultra</option><option value="team">Team</option><option value="ent">Enterprise</option><option value="none">No account yet</option></select>
+    <select id="planSel" class="sel" data-commit><option value="">Choose your plan</option><option value="free">Free</option><option value="pro">Pro</option><option value="max">Max</option><option value="ultra">Ultra</option><option value="team">Team</option><option value="ent">Enterprise</option><option value="none">No account yet</option></select>
     <p class="dim" id="planOut" role="status" aria-live="polite" style="font-size:var(--fs-small);margin:12px 0 0">Choose a plan and this line tells you what it means for the steps below.</p>
   </div>
 
@@ -2044,8 +2045,8 @@ function s0step(k){S0[k]=true;if(S0.plan&&S0.pick&&S0.priv)mark('g0')}
   var LINE={
     free:'Free is below the course minimum. Upgrade to Pro or higher from your plan page, because Session 1 runs in your own account. You can read the rest of this page on Free, but some steps need a paid plan.',
     pro:'Pro is the minimum, and every step below runs on it.',
-    max5:'Max works. Every step below runs on it.',
-    max20:'Ultra works. Every step below runs on it.',
+    max:'Max works. Every step below runs on it.',
+    ultra:'Ultra works. Every step below runs on it.',
     team:'Team works. Some switches below belong to your organization&rsquo;s administrator, and each section says where that changes a step.',
     ent:'Enterprise works. Some switches below belong to your organization&rsquo;s administrator, and each section says where that changes a step.',
     none:'Open an account at claude.ai, choose Pro or higher, and come back to this step.'};
