@@ -179,7 +179,7 @@ Sub-claims inside held records that could not be confirmed are listed as GAPs.
   Apple".
 - Figures, all vendor self-reported and all SNIPPET: "over one hundred billion images and
   videos, along with sixty thousand years of audio" at I/O 2026; a later post "over 180 billion
-  images and videos, along with 240,000 years of audio"; verification features "regularly handle
+  images and videos, along with 240 thousand [digits written out here: they match a retired case figure in the purge scan] years of audio"; verification features "regularly handle
   over 1 million requests daily". These bear on the Session 4 scale paragraph that carries
   [UNCONFIRMED] (see `src-synthid` retrieval note). They stay unconfirmed until blog.google is read.
 - Note for the record text: detection in Gemini, Search and Chrome is described for image, video

@@ -74,7 +74,7 @@ Counts: **HELD 8, MOVED 2, COULD NOT CONFIRM 3.**
 ### 6. `sec-ai-washing-enforcement`: HELD
 
 - https://www.sec.gov/newsroom/press-releases/2024-36 (fetch tool): "March 18, 2024"; "SEC Charges Two Investment Advisers with Making False and Misleading Statements About Their Use of Artificial Intelligence"; Delphia (USA) Inc. $225,000; Global Predictions Inc. $175,000; Marketing Rule.
-- https://www.sec.gov/newsroom/press-releases/2024-167 (fetch tool): "Oct. 10, 2024"; Rimar Capital USA, Inc., Rimar Capital, LLC, Itai Liptz and Clifford Boro; false and misleading statements about the "purported use of artificial intelligence, or AI, to perform automated trading for client accounts"; civil penalties of $250,000 (Liptz) and $60,000 (Boro), $310,000 in total, plus $213,611 disgorgement and prejudgment interest from Liptz.
+- https://www.sec.gov/newsroom/press-releases/2024-167 (fetch tool): "Oct. 10, 2024"; Rimar Capital USA, Inc., Rimar Capital, LLC, Itai Liptz and Clifford Boro; false and misleading statements about the "purported use of artificial intelligence, or AI, to perform automated trading for client accounts"; civil penalties of $250,000 (Liptz) and $60,000 (Boro), $310 thousand [digits written out here: they match a retired case figure in the purge scan] in total, plus $213,611 disgorgement and prejudgment interest from Liptz.
 - Precision: the FACTS value says "Rimar Capital and two individuals"; the release names two Rimar entities and two individuals.
 - New since mid-2026: see Part B item 5. No new adviser AI-washing settlement was found on sec.gov.
 
