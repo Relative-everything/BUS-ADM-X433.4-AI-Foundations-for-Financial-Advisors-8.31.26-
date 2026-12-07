@@ -1,6 +1,6 @@
 # Browser-read queue (semester overhaul, 2026-12-07)
 
-Register row: DW-219. Owner: the instructor, working with a browser-equipped chat.
+Register row: DW-224. Owner: the instructor, working with a browser-equipped chat.
 
 Everything here is a read the overhaul run could not make from its build container:
 the host was refused by the network proxy, sat behind a bot wall, or needs a signed-in
