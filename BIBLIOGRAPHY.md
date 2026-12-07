@@ -5,8 +5,8 @@ the next run overwrites it.** To change an entry, change `SOURCES.md`. To change
 a reference count, change where the corpus cites the source — the counts here are
 read off the chips, never typed.
 
-**169 works, 729 references across 11 lessons.** 142 are
-cited by at least one claim; 27 are listed by a lesson without carrying a
+**170 works, 731 references across 11 lessons.** 142 are
+cited by at least one claim; 28 are listed by a lesson without carrying a
 chip, and the reason each is exempt — or is not — is in the second table.
 
 **52 records carry at least one field this repository could not verify, and
@@ -208,7 +208,7 @@ Consumer plans: Anthropic may use chats "including training our models, unless y
 | **Total references** | **1** |
 | Cited in | S0.1 `#s5` |
 
-The Customize sidebar and its three tabs, install and enable semantics, and directory-installed skills being view-only.
+The sidebar entry ("Click \"Customize\" or \"Plugins\" in the left sidebar") and its three tabs (Skills, Connectors, Plugins), install and enable semantics, "Click \"Connect\" on any service to start the authentication flow", and directory-installed skills being view-only.
 
 ### Anthropic
 
@@ -240,13 +240,13 @@ The five effort levels, which models carry the effort selector, extended thinkin
 | Publisher | support.claude.com article 11817273 |
 | Link | <https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context> |
 | Published | *not applicable* |
-| Last retrieved | 2026-10-27 |
+| Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **10** |
 | Cited in | S0.1 `#s1` · S0.1 `#s7` · S0.1 `#s8` ×6 · S2 `#s3` · S4 `#sCR` |
 
-The two live memory experiences and where each puts its toggles, real-time entry writing against a 24-hour synthesis, incognito chats on Enterprise and Team being included in standard data exports and following organisation retention, Owners retaining access for at least 30 days, Team plans having no organisation-level memory controls, the Enterprise org toggle and what disabling it deletes, past-chat search being paid-plans-only and appearing as tool calls, project-scoped search, Enterprise CMEK blocking past-chat search, pause against reset semantics, and deletion of a conversation not deleting the memory generated from it. Upgraded from M to H by the verified evidence annex, section A. Read again in full on 2026-10-13 for the setup page: the new memory experience (Settings > Memory) is the one the article leads with, memory is on by default for Free, Pro and Max, and the per-chat Memory switch sits in the + menu.
+Memory "is on by default for Free, Pro, Max, and Ultra plans on the web, Claude Desktop, and Claude Mobile". "On Team and Enterprise plans, owners control whether memory is available. In most organizations created on or after October 31, 2026 (Pacific Time), memory starts on for each member unless they've turned it off before with the same account. In older organizations, it's off for each member until they turn it on." "Owners and Primary Owners can turn memory on or off for the organization in Organization settings > Capabilities. This organization-wide setting is on by default."; "Turning off memory at the organization level doesn't delete existing memory entries." Where it is managed: "Settings > Your Claude (or Settings > Memory in the older Settings layout)"; the legacy experience is under "Settings > Your Claude (or Settings > Capabilities in the older Settings layout)". "Claude saves memory as a set of individual topics as you chat, rather than summarizing conversations after they end"; in the legacy experience the synthesis "is updated every 24 hours". Everything remembered is listed under Topics, each readable, editable and deletable. Project memory: "Each project has its own memory. While working in a project, Claude uses the project's memory alongside your memory from chats outside of projects, but not memory from other projects"; to keep it fully separate, turn off "Use account memory". One chat without memory: the "+" menu, "Memory" off, before the first message; "Unlike an incognito chat, the chat stays in your chat history". Never saved, even on request: government ID numbers, criminal history, financial account numbers, immigration status. "When a conversation is deleted, including under a retention period, memory entries generated from it aren't removed, but you can delete individual memories while memory is on." Pause keeps existing memory and stops using and adding to it; Reset "Permanently deletes all memories including project memories". On Enterprise and Team, incognito chats are included in standard data exports and follow the organization's retention policies (retained for at least 30 days). Past-chat search is on the paid plans (Pro, Max, Ultra, Team, Enterprise), appears as tool calls, is limited to the project inside a project, and is unavailable where an Enterprise organization uses customer-managed encryption keys. Upgraded from M to H by the verified evidence annex, section A; read in full again 2026-10-13 and 2026-12-08.
 
 ### Anthropic
 
@@ -338,8 +338,8 @@ Anthropic's fourth threat-intelligence report, covering misuse disrupted between
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **14** |
-| Cited in | case-1 `#built` · case-4 `#built` · case-4 `#next` · S0.1 `#s0` ×3 · S1 `#s10` · S1 `#s11` · S1 `#s14b` · S4 `#(footer)` · S4 `#s3` ×3 · S4 `#sCR` |
+| **Total references** | **15** |
+| Cited in | case-1 `#built` · case-4 `#built` · case-4 `#next` · S0.1 `#s0` ×4 · S1 `#s10` · S1 `#s11` · S1 `#s14b` · S4 `#(footer)` · S4 `#s3` ×3 · S4 `#sCR` |
 
 Free $0. Pro $20 a month billed monthly, $17 a month on annual billing. Max $100 a month for five times Pro usage; Ultra $200 a month with no five-hour limit and ten times Pro weekly usage. Team: standard seat $25 a month or $20 annual, premium seat $125 or $100, teams of 2 to 150, with SSO, admin controls, enterprise search and no model training on content by default. Enterprise: $20 a seat a month billed annually plus usage at API rates, minimum 20 seats, adding SSO/SAML and domain capture, role-based access, SCIM, audit logs, a compliance API, custom data retention and a HIPAA-ready offering. API per million tokens, October 2026: from $0.10 in and $0.50 out for the smallest model, for prompts up to 100K tokens, to $10 in and $50 out for the largest (FACTS claude-api-price-haiku-5-5 and claude-api-price-fable-5-1).
 
@@ -756,8 +756,8 @@ Future Claude models generate text that contains a statistical watermark, announ
 | Last retrieved | 2026-10-11 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
-| **Total references** | **11** |
-| Cited in | case-1 `#built` · case-4 `#next` · S0.1 `#s0` ×3 · S0.1 `#s11` · S4 `#s3` ×2 · S4 `#sCR` ×2 · S5 `#s0` |
+| **Total references** | **12** |
+| Cited in | case-1 `#built` · case-4 `#next` · S0.1 `#s0` ×4 · S0.1 `#s11` · S4 `#s3` ×2 · S4 `#sCR` ×2 · S5 `#s0` |
 
 With the model training setting ("Help improve Claude") on, de-identified data may be kept up to five years in training pipelines; with it off, a deleted conversation is removed from back-end storage within 30 days. Exceptions the page names: flagged content up to 2 years, safety classifier scores up to 7 years, and thumbs-up or thumbs-down feedback, which keeps the whole conversation up to 5 years. Applies to Free, Pro and Max accounts, not to Team, Enterprise or the API.
 
@@ -778,7 +778,7 @@ With the model training setting ("Help improve Claude") on, de-identified data m
 | **Total references** | **4** |
 | Cited in | S0.1 `#s6` ×4 |
 
-How a custom skill is added in Claude (package the skill folder as a ZIP file, then Customize > Skills, the + button, + Create skill, Upload a skill), that skills are available on Free, Pro, Max, Team and Enterprise plans, and that they need code execution and file creation: Settings > Capabilities on Free, Pro and Max, and an organization policy under Organization settings > Plugins & skills on Team and Enterprise.
+How a custom skill is added in Claude (package the skill folder as a ZIP file, then Customize > Skills, the + button, + Create skill, Upload a skill), that skills are available on Free, Pro, Max, Ultra, Team and Enterprise plans, and that they need code execution and file creation: Settings > Capabilities on Free, Pro, Max and Ultra, where the setting is "Code execution and file creation (called Create and edit files in the updated Settings layout)", and an organization policy under Organization settings > Plugins & skills on Team and Enterprise.
 
 ### Anthropic
 
@@ -816,7 +816,7 @@ Web search is available on the current Claude models; on the new Claude experien
 | **Total references** | **3** |
 | Cited in | S0.1 `#s4` ×3 |
 
-Research is available on the paid plans (Pro, Max, Team, Enterprise) on the web, Claude Desktop and Claude Mobile; it is switched on from the + menu and runs only with web search turned on; it is subject to the same usage limits as standard conversations but can use them up faster.
+Research is available on the paid plans (Pro, Max, Ultra, Team, Enterprise) on the web, Claude Desktop and Claude Mobile; it is switched on from the + menu and runs only with web search turned on; it is subject to the same usage limits as standard conversations but can use them up faster. With connectors: "During research, Claude can use tools from your connectors automatically, without asking for approval each time."; on Claude Mobile "Claude only searches the web and doesn't use your connectors. You won't see an error or other sign that your connectors were skipped."
 
 ### Anthropic
 
@@ -2737,10 +2737,11 @@ source that does not belong in that lesson's footer.
 | `src-anthropic-prompting-newest` | evidence |  | **NO — finding** |
 | `src-anthropic-chrome-permissions` | evidence |  | **NO — finding** |
 | `src-anthropic-chrome-safely` | evidence |  | **NO — finding** |
-| `src-anthropic-cowork-safely` | evidence |  | **NO — finding** |
+| `src-anthropic-cowork-safely` | evidence | S0.1 | **NO — finding** |
 | `src-anthropic-skills-best-practices` | evidence |  | **NO — finding** |
 | `src-agent-skills-aaif` | evidence |  | **NO — finding** |
-| `src-claude-plugins-page` | evidence |  | **NO — finding** |
+| `src-claude-plugins-page` | evidence | S0.1 | **NO — finding** |
+| `src-claude-projects-what` | evidence | S0.1 | **NO — finding** |
 | `src-claude-personal-finance` | evidence |  | **NO — finding** |
 | `src-capitalone` | background |  | yes, by kind |
 | `src-colorado-sb26-189` | authority |  | yes, by kind |
@@ -2758,3 +2759,11 @@ source that does not belong in that lesson's footer.
 | `src-rao-2026` | evidence |  | **NO — finding** |
 | `src-kitces-notetaker-risks` | evidence |  | **NO — finding** |
 | `src-equifax` | background |  | yes, by kind |
+
+**Cited elsewhere, listed without a chip here.** The corpus-wide count
+above hides these, because the source is genuinely used — just not in the
+lesson whose footer names it.
+
+| Source | Listed by | Cited in |
+|---|---|---|
+| `src-effort` | S0.1 | S4 |

@@ -8,8 +8,8 @@ set rather than a reconciliation between two files that will drift the way the
 appendix index drifted. Every row below is derived from a `moving_target` record
 in `SOURCES.md` and from the chips the corpus actually carries.
 
-**77 of 169 works are moving targets, feeding 363 of
-729 references.**
+**78 of 170 works are moving targets, feeding 365 of
+731 references.**
 
 
 ---
@@ -64,7 +64,7 @@ version string means the version is not tracking the data.
 | ANTHROPIC-DEPRECATIONS-002 | S2 | 2026-10-11 | **[UNVERIFIED, needs source]** | model names Fable 5.1, Opus 5.5, Sonnet 5.5 and Haiku 5.5, and the id claude-sonnet-5-5 (FACTS claude-model-ids-and-retirements, read in full 2026-10-11) |
 | ANTHROPIC-DEPRECATIONS-003 | S5 | 2026-11-14 | **[UNVERIFIED, needs source]** | the retirement and not-sooner-than date of every row on the §02 calendar, Haiku 5.5 (7 October 2027) added and Haiku 4.5 (15 October 2026) moved to the legacy rows; Sonnet 4.5 deprecated 30 September 2026 and retiring 30 November 2026 with Sonnet 5.5 as the replacement; at least 60 days of notice (FACTS claude-model-ids-and-retirements, read in full 2026-10-11 and again 2026-10-12) |
 | ANTHROPIC-DEPRECATIONS-004 | S1 | 2026-11-14 | **[UNVERIFIED, needs source]** | model names Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5 (FACTS claude-model-ids-and-retirements, read in full 2026-11-14) |
-| ANTHROPIC-DEPRECATIONS-005 | S0.1 | 2026-11-14 | **[UNVERIFIED, needs source]** | model names Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5 (FACTS claude-model-ids-and-retirements, read in full 2026-11-14) |
+| ANTHROPIC-DEPRECATIONS-005 | S0.1 | 2026-12-07 | **[UNVERIFIED, needs source]** | model names Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5 (FACTS claude-model-ids-and-retirements, read in full 2026-11-14) |
 
 ### `src-pricing` — Pricing
 
@@ -125,8 +125,8 @@ version string means the version is not tracking the data.
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** |
 | Re-check before | every teaching of session-4 Appendix D2 |
-| References | 14 |
-| Feeds | case-1 `#built` · case-4 `#built` · case-4 `#next` · S0.1 `#s0` ×3 · S1 `#s10` · S1 `#s11` · S1 `#s14b` · S4 `#(footer)` · S4 `#s3` ×3 · S4 `#sCR` |
+| References | 15 |
+| Feeds | case-1 `#built` · case-4 `#built` · case-4 `#next` · S0.1 `#s0` ×4 · S1 `#s10` · S1 `#s11` · S1 `#s14b` · S4 `#(footer)` · S4 `#s3` ×3 · S4 `#sCR` |
 
 **Registered retrievals**
 
@@ -134,7 +134,7 @@ version string means the version is not tracking the data.
 |---|---|---|---|---|
 | CLAUDE-PRICING-001 | S4 | 2026-10-11 | **[UNVERIFIED, needs source]** | Pro $20 a month or $17 a month on annual billing; Team and Enterprise from $20 a seat a month billed annually (FACTS claude-plans, read in full 2026-10-11) |
 | CLAUDE-PRICING-002 | S1 | 2026-11-14 | **[UNVERIFIED, needs source]** | Pro $20 per month billed monthly; Max $100 and Ultra $200 (FACTS claude-plans, read in full 2026-11-14) |
-| CLAUDE-PRICING-003 | S0.1 | 2026-11-14 | **[UNVERIFIED, needs source]** | Free $0; Pro $20 a month or $17 a month billed annually; Max $100 and Ultra $200; Team Standard $25 ($20 annual) and Premium $125 ($100 annual); Enterprise $20 per seat billed annually plus usage; Free includes Sonnet and Haiku, Pro adds Opus with Fable through usage credits, Max, Ultra and Team Premium include Fable (FACTS claude-plans, read in full 2026-10-11) |
+| CLAUDE-PRICING-003 | S0.1 | 2026-12-07 | **[UNVERIFIED, needs source]** | Free $0; Pro $20 a month or $17 a month billed annually; Max $100 and Ultra $200; Team Standard $25 ($20 annual) and Premium $125 ($100 annual); Enterprise $20 per seat billed annually plus usage; Free includes Sonnet and Haiku, Pro adds Opus with Fable through usage credits, Max, Ultra and Team Premium include Fable (FACTS claude-plans, page HTML read 2026-12-07) |
 
 ### `src-models` — Models overview
 
@@ -152,11 +152,11 @@ version string means the version is not tracking the data.
 
 | Pull | Lesson | Retrieved | Index version | Figures it landed in |
 |---|---|---|---|---|
-| MODELS-001 | S0.1 | 2026-10-11 | **[UNVERIFIED, needs source]** | 1M tokens of context on the current Claude models (FACTS claude-context-window, read in full 2026-10-11) |
-| MODELS-002 | S2 | 2026-10-11 | **[UNVERIFIED, needs source]** | 1M tokens of context on the current Claude models, and 1M tokens as roughly 555,000 English words on the current tokenizer (FACTS claude-context-window, read in full 2026-10-11) |
-| MODELS-003 | S3 | 2026-10-11 | **[UNVERIFIED, needs source]** | 1M tokens of context on the current Claude models (FACTS claude-context-window, read in full 2026-10-11) |
-| MODELS-004 | S1 | 2026-10-11 | **[UNVERIFIED, needs source]** | context window of 1M tokens on Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5 (FACTS claude-context-window, read in full 2026-10-11) |
-| MODELS-005 | S4 | 2026-10-11 | **[UNVERIFIED, needs source]** | 1M tokens of context on the current Claude models, about 555,000 words (FACTS claude-context-window, read in full 2026-10-11) |
+| MODELS-001 | S2 | 2026-10-11 | **[UNVERIFIED, needs source]** | 1M tokens of context on the current Claude models, and 1M tokens as roughly 555,000 English words on the current tokenizer (FACTS claude-context-window, read in full 2026-10-11) |
+| MODELS-002 | S3 | 2026-10-11 | **[UNVERIFIED, needs source]** | 1M tokens of context on the current Claude models (FACTS claude-context-window, read in full 2026-10-11) |
+| MODELS-003 | S1 | 2026-10-11 | **[UNVERIFIED, needs source]** | context window of 1M tokens on Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5 (FACTS claude-context-window, read in full 2026-10-11) |
+| MODELS-004 | S4 | 2026-10-11 | **[UNVERIFIED, needs source]** | 1M tokens of context on the current Claude models, about 555,000 words (FACTS claude-context-window, read in full 2026-10-11) |
+| MODELS-005 | S0.1 | 2026-12-07 | **[UNVERIFIED, needs source]** | 1M tokens of context on the current Claude models (FACTS claude-context-window, read in full 2026-10-11) |
 
 ### `src-anthropic-dpa` — Data Processing Addendum
 
@@ -169,6 +169,26 @@ version string means the version is not tracking the data.
 | Re-check before | every teaching of session-4 Appendix D3 |
 | References | 12 |
 | Feeds | case-4 `#built` · case-4 `#next` · S4 `#s3` ×2 · S4 `#s4` ×2 · S4 `#sCR` ×6 |
+
+### `src-claude-privacy-training` — Is my data used for model training?
+
+| | |
+|---|---|
+| Figure class | `vendor_policy` |
+| Index version | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-10-11 |
+| Last verified by the instructor | **EMPTY** |
+| Re-check before | every teaching of session-4 Appendix D2 |
+| References | 12 |
+| Feeds | case-1 `#built` · case-4 `#next` · S0.1 `#s0` ×4 · S0.1 `#s11` · S4 `#s3` ×2 · S4 `#sCR` ×2 · S5 `#s0` |
+
+**Registered retrievals**
+
+| Pull | Lesson | Retrieved | Index version | Figures it landed in |
+|---|---|---|---|---|
+| CLAUDE-PRIVACY-TRAINING-001 | S4 | 2026-10-11 | **[UNVERIFIED, needs source]** | the five-year and 30-day retention (FACTS claude-consumer-retention, from primary-domain snippets read 2026-10-11) |
+| CLAUDE-PRIVACY-TRAINING-002 | S5 | 2026-10-11 | **[UNVERIFIED, needs source]** | up to five years with the training setting on, 30 days with it off (FACTS claude-consumer-retention, from primary-domain snippets read 2026-10-11); no default stated |
+| CLAUDE-PRIVACY-TRAINING-003 | S0.1 | 2026-12-08 | **[UNVERIFIED, needs source]** | up to five years with the setting on, within 30 days with it off, exceptions of two, seven and five years (FACTS claude-consumer-retention, from primary-domain snippets read 2026-10-11); no default stated |
 
 ### `src-context-windows` — Context windows
 
@@ -189,27 +209,7 @@ version string means the version is not tracking the data.
 | CONTEXT-WINDOWS-001 | S3 | 2026-10-11 | **[UNVERIFIED, needs source]** | none typed; the bullet paraphrases the page's first sentence (FACTS context-window-definition, read in full 2026-10-11) |
 | CONTEXT-WINDOWS-002 | S2 | 2026-10-11 | **[UNVERIFIED, needs source]** | the 1M-token ceiling; the keys paraphrase the page's first sentence and its sentences on contents, accumulation and degradation (FACTS context-window-definition, read in full 2026-10-11) |
 | CONTEXT-WINDOWS-003 | S1 | 2026-10-11 | **[UNVERIFIED, needs source]** | none typed; the definition paraphrases the page's first sentence (FACTS context-window-definition, read in full 2026-10-11) |
-| CONTEXT-WINDOWS-004 | S0.1 | 2026-10-11 | **[UNVERIFIED, needs source]** | none typed; the definition paraphrases the page's first sentence (FACTS context-window-definition, read in full 2026-10-11) |
-
-### `src-claude-privacy-training` — Is my data used for model training?
-
-| | |
-|---|---|
-| Figure class | `vendor_policy` |
-| Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | 2026-10-11 |
-| Last verified by the instructor | **EMPTY** |
-| Re-check before | every teaching of session-4 Appendix D2 |
-| References | 11 |
-| Feeds | case-1 `#built` · case-4 `#next` · S0.1 `#s0` ×3 · S0.1 `#s11` · S4 `#s3` ×2 · S4 `#sCR` ×2 · S5 `#s0` |
-
-**Registered retrievals**
-
-| Pull | Lesson | Retrieved | Index version | Figures it landed in |
-|---|---|---|---|---|
-| CLAUDE-PRIVACY-TRAINING-001 | S4 | 2026-10-11 | **[UNVERIFIED, needs source]** | the five-year and 30-day retention (FACTS claude-consumer-retention, from primary-domain snippets read 2026-10-11) |
-| CLAUDE-PRIVACY-TRAINING-002 | S5 | 2026-10-11 | **[UNVERIFIED, needs source]** | up to five years with the training setting on, 30 days with it off (FACTS claude-consumer-retention, from primary-domain snippets read 2026-10-11); no default stated |
-| CLAUDE-PRIVACY-TRAINING-003 | S0.1 | 2026-10-11 | **[UNVERIFIED, needs source]** | up to five years with the setting on, within 30 days with it off, exceptions of two, seven and five years (FACTS claude-consumer-retention, from primary-domain snippets read 2026-10-11); no default stated |
+| CONTEXT-WINDOWS-004 | S0.1 | 2026-12-07 | **[UNVERIFIED, needs source]** | none typed; the definition paraphrases the page's first sentence (FACTS context-window-definition, read in full 2026-10-11) |
 
 ### `src-memory` — Use Claude's chat search and memory to build on previous context
 
@@ -217,7 +217,7 @@ version string means the version is not tracking the data.
 |---|---|
 | Figure class | `vendor_policy` |
 | Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | 2026-10-27 |
+| Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** |
 | Re-check before | every teaching of session-0.1 |
 | References | 10 |
@@ -227,7 +227,7 @@ version string means the version is not tracking the data.
 
 | Pull | Lesson | Retrieved | Index version | Figures it landed in |
 |---|---|---|---|---|
-| MEMORY-001 | S0.1 | 2026-10-13 | **[UNVERIFIED, needs source]** | memory on by default for Free, Pro and Max and off for each member on Team and Enterprise until they turn it on; never saved: government ID numbers, criminal history, financial account numbers, immigration status; deleting a chat does not delete the memory made from it (read in full 2026-10-13) |
+| MEMORY-001 | S0.1 | 2026-12-08 | **[UNVERIFIED, needs source]** | memory on by default for Free, Pro, Max and Ultra; on Team and Enterprise most organizations created on or after 31 October 2026 start with it on for each member and older ones with it off until the member turns it on; managed under Settings > Your Claude (Settings > Memory in the older layout); never saved: government ID numbers, criminal history, financial account numbers, immigration status; deleting a chat does not delete the memory made from it (read in full 2026-12-08, findings/P5-batch-4.md) |
 
 ### `src-personalization` — Understanding Claude's personalization features
 
@@ -293,7 +293,7 @@ version string means the version is not tracking the data.
 
 | Pull | Lesson | Retrieved | Index version | Figures it landed in |
 |---|---|---|---|---|
-| CLAUDE-CONNECTORS-001 | S0.1 | 2026-10-13 | **[UNVERIFIED, needs source]** | none typed |
+| CLAUDE-CONNECTORS-001 | S0.1 | 2026-12-08 | **[UNVERIFIED, needs source]** | none typed |
 
 ### `src-aa` — Artificial Analysis Intelligence Index and cost-per-task figures
 
@@ -355,7 +355,7 @@ version string means the version is not tracking the data.
 
 | Pull | Lesson | Retrieved | Index version | Figures it landed in |
 |---|---|---|---|---|
-| AGENT-SKILLS-001 | S0.1 | 2026-10-13 | **[UNVERIFIED, needs source]** | name: lowercase letters, numbers and hyphens, 64 characters at most; description: what the skill does and when to use it (read in full 2026-10-13) |
+| AGENT-SKILLS-001 | S0.1 | 2026-12-08 | **[UNVERIFIED, needs source]** | name: lowercase letters, numbers and hyphens, 64 characters at most; description: what the skill does and when to use it (read in full 2026-10-13) |
 
 ### `src-gemini-privacy` — Gemini Apps Privacy Hub
 
@@ -445,7 +445,7 @@ version string means the version is not tracking the data.
 
 | Pull | Lesson | Retrieved | Index version | Figures it landed in |
 |---|---|---|---|---|
-| CLAUDE-SKILLS-USE-001 | S0.1 | 2026-10-13 | **[UNVERIFIED, needs source]** | none typed; the upload steps and the plan list restate the page (FACTS claude-skills-format, read in full 2026-10-11 and again 2026-10-13) |
+| CLAUDE-SKILLS-USE-001 | S0.1 | 2026-12-07 | **[UNVERIFIED, needs source]** | none typed; the upload steps and the plan list restate the page (FACTS claude-skills-format, read in full 2026-10-11 and again 2026-10-13) |
 
 ### `src-claude-incognito` — Use incognito chats
 
@@ -463,7 +463,7 @@ version string means the version is not tracking the data.
 
 | Pull | Lesson | Retrieved | Index version | Figures it landed in |
 |---|---|---|---|---|
-| CLAUDE-INCOGNITO-001 | S0.1 | 2026-10-13 | **[UNVERIFIED, needs source]** | 30 days default retention (read in full 2026-10-13) |
+| CLAUDE-INCOGNITO-001 | S0.1 | 2026-12-08 | **[UNVERIFIED, needs source]** | 30 days default retention (read in full 2026-10-13) |
 
 ### `src-tools3` — When should I use web search, extended thinking, and research?
 
@@ -481,7 +481,7 @@ version string means the version is not tracking the data.
 
 | Pull | Lesson | Retrieved | Index version | Figures it landed in |
 |---|---|---|---|---|
-| TOOLS3-001 | S0.1 | 2026-10-13 | **[UNVERIFIED, needs source]** | web search for plain factual queries that take one or two tool calls; research for five or more tool calls over one to three minutes (the page is dated 2 June 2026, read in full 2026-10-13) |
+| TOOLS3-001 | S0.1 | 2026-12-08 | **[UNVERIFIED, needs source]** | web search for plain factual queries that take one or two tool calls; research for five or more tool calls over one to three minutes (the page is dated 2 June 2026, read in full 2026-10-13) |
 
 ### `src-ms-copilot` — Privacy FAQ for Microsoft Copilot
 
@@ -553,7 +553,7 @@ version string means the version is not tracking the data.
 
 | Pull | Lesson | Retrieved | Index version | Figures it landed in |
 |---|---|---|---|---|
-| CLAUDE-RESEARCH-001 | S0.1 | 2026-10-13 | **[UNVERIFIED, needs source]** | none typed |
+| CLAUDE-RESEARCH-001 | S0.1 | 2026-12-08 | **[UNVERIFIED, needs source]** | none typed |
 
 ### `src-claude-projects` — How can I create and manage projects?
 
@@ -596,6 +596,12 @@ version string means the version is not tracking the data.
 | Re-check before | every teaching of session-0.1 |
 | References | 2 |
 | Feeds | S4 `#sWS` · S4 `#sCR` |
+
+**Registered retrievals**
+
+| Pull | Lesson | Retrieved | Index version | Figures it landed in |
+|---|---|---|---|---|
+| EFFORT-001 | S0.1 | 2026-12-08 | **[UNVERIFIED, needs source]** | three settings in the model menu; no level is named on the page (FACTS claude-effort-menu; read in full 2026-12-08, findings/P5-batch-3.md) |
 
 ### `src-ms-copilot-edp` — Enterprise data protection in Microsoft 365 Copilot and Microsoft 365 Copilot Chat
 
@@ -812,7 +818,7 @@ version string means the version is not tracking the data.
 
 | Pull | Lesson | Retrieved | Index version | Figures it landed in |
 |---|---|---|---|---|
-| DIRECTORY-001 | S0.1 | 2026-10-13 | **[UNVERIFIED, needs source]** | Customize in the left sidebar with Skills, Connectors and Plugins tabs; Connect on a service starts the authentication flow (read in full 2026-10-13) |
+| DIRECTORY-001 | S0.1 | 2026-12-08 | **[UNVERIFIED, needs source]** | the sidebar entry reads Customize or Plugins; tabs Skills, Connectors and Plugins; Connect on a service starts the authentication flow (read in full 2026-12-08, findings/P5-batch-2.md) |
 
 ### `src-anthropic-browser-access` — TypeScript SDK
 
@@ -956,7 +962,7 @@ version string means the version is not tracking the data.
 
 | Pull | Lesson | Retrieved | Index version | Figures it landed in |
 |---|---|---|---|---|
-| CLAUDE-WEB-SEARCH-001 | S0.1 | 2026-10-13 | **[UNVERIFIED, needs source]** | none typed |
+| CLAUDE-WEB-SEARCH-001 | S0.1 | 2026-12-08 | **[UNVERIFIED, needs source]** | none typed |
 
 ### `src-3b1b-llm` — Large Language Models explained briefly (video, about 8 minutes)
 
@@ -1159,6 +1165,18 @@ version string means the version is not tracking the data.
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** |
 | Re-check before | every teaching of Session 0.1 sections 05 and 06 |
+| References | 0 |
+| Feeds | *nothing on the page* |
+
+### `src-claude-projects-what` — What are projects?
+
+| | |
+|---|---|
+| Figure class | `vendor_policy` |
+| Index version | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-07 |
+| Last verified by the instructor | **EMPTY** |
+| Re-check before | every teaching of Session 0.1 section 02 |
 | References | 0 |
 | Feeds | *nothing on the page* |
 

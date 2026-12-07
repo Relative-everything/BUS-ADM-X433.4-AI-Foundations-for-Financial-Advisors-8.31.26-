@@ -261,7 +261,7 @@ link:           https://platform.claude.com/docs/en/build-with-claude/context-wi
 published:      not applicable
 last_retrieved: 2026-12-07
 last_verified:
-retrieval_note: Fetched in full 2026-09-13 for the session-2 retrieval bridge. Three sentences carry the lesson's claims. On contents, everything in the request counts toward the context window, the system prompt, every message including tool results, images and documents, and the tool definitions. On accumulation, each turn's input phase contains all previous conversation history plus the current user message, and previous turns are preserved completely. On degradation, as token count grows, accuracy and recall degrade, a phenomenon the page names context rot. The page adds that chat interfaces such as claude.ai can manage the window on a rolling first-in, first-out basis. Merged on 2026-10-27 with src-anthropic-context, a second record of this same page that session-4 cited: its 2026-09-27 read opened the 100K (11 May 2023) and 200K (21 November 2023) announcements and the 1M announcement of 12 August 2025, now at claude.com/blog/1m-context; the 100K post writes 9K, not 9,000. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-07: (semester overhaul, Phase 2 research) page read in full; the definition is unchanged and the page now names context rot (FACTS context-window-definition).
+retrieval_note: Fetched in full 2026-09-13 for the session-2 retrieval bridge. Three sentences carry the lesson's claims. On contents, everything in the request counts toward the context window, the system prompt, every message including tool results, images and documents, and the tool definitions. On accumulation, each turn's input phase contains all previous conversation history plus the current user message, and previous turns are preserved completely. On degradation, as token count grows, accuracy and recall degrade, a phenomenon the page names context rot. The page adds that chat interfaces such as claude.ai can manage the window on a rolling first-in, first-out basis. Merged on 2026-10-27 with src-anthropic-context, a second record of this same page that session-4 cited: its 2026-09-27 read opened the 100K (11 May 2023) and 200K (21 November 2023) announcements and the 1M announcement of 12 August 2025, now at claude.com/blog/1m-context; the 100K post writes 9K, not 9,000. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-07: (semester overhaul, Phase 2 research) page read in full; the definition is unchanged and the page now names context rot (FACTS context-window-definition). Audit 2026-12-08: (semester overhaul, pass B, Session 0.1 rebuild) last_retrieved.session-0.1 moved to 2026-12-07: page read in full 2026-12-07 (findings/P2-anthropic.md A17); the Session 0.1 definition is unchanged.
 confidence:     H
 kind:           evidence
 moving_target:  true
@@ -278,7 +278,7 @@ figures.session-2: the 1M-token ceiling; the keys paraphrase the page's first se
 last_retrieved.session-1: 2026-10-11
 figures.session-1: none typed; the definition paraphrases the page's first sentence (FACTS context-window-definition, read in full 2026-10-11)
 used_for.session-0.1: the definition of the context window, all the text the model can reference when generating a response, the response itself included, in section 01 and on the vocabulary card
-last_retrieved.session-0.1: 2026-10-11
+last_retrieved.session-0.1: 2026-12-07
 figures.session-0.1: none typed; the definition paraphrases the page's first sentence (FACTS context-window-definition, read in full 2026-10-11)
 used_for.session-4: the context-window card and the context-rot card in the then-and-now deck (Appendix D6)
 ```
@@ -1104,16 +1104,16 @@ link:           https://support.claude.com/en/articles/14328846-browse-skills-co
 published:      not applicable
 last_retrieved: 2026-10-27
 last_verified:
-retrieval_note: Audit 2026-10-27 (fetched in full): verified with corrections. Page shows Updated September 25, 2026. The earlier scope clause that organisation sharing is off by default is not on the page and is dropped. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-07: (semester overhaul, Phase 2 research) this record's page was not re-read. The changelog entry "One Plugins page in Claude" (20 November 2026, record src-claude-plugins-page) says one Plugins page replaces the separate Skills, Connectors and Plugins tabs and "Customize in the sidebar becomes Plugins", which makes the Session 0.1 click path wrong on personal plans.
+retrieval_note: Audit 2026-10-27 (fetched in full): verified with corrections. Page shows Updated September 25, 2026. The earlier scope clause that organisation sharing is off by default is not on the page and is dropped. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-07: (semester overhaul, Phase 2 research) this record's page was not re-read. The changelog entry "One Plugins page in Claude" (20 November 2026, record src-claude-plugins-page) says one Plugins page replaces the separate Skills, Connectors and Plugins tabs and "Customize in the sidebar becomes Plugins", which makes the Session 0.1 click path wrong on personal plans. Audit 2026-12-08: (semester overhaul, pass B, Session 0.1 rebuild) page read in full by the source re-read (findings/P5-batch-2.md): confirmed, with one drift: "Click \"Customize\" or \"Plugins\" in the left sidebar." Session 0.1 now names both labels.
 confidence:     H
 kind:           evidence
 moving_target:  true
 figure_class:   vendor_policy
 recheck_before: every teaching of session-0.1
-scope:          The Customize sidebar and its three tabs, install and enable semantics, and directory-installed skills being view-only.
-used_for.session-0.1: where the connectors catalog sits: Customize in the left sidebar, then the Connectors tab (section 05)
-last_retrieved.session-0.1: 2026-10-13
-figures.session-0.1: Customize in the left sidebar with Skills, Connectors and Plugins tabs; Connect on a service starts the authentication flow (read in full 2026-10-13)
+scope:          The sidebar entry ("Click \"Customize\" or \"Plugins\" in the left sidebar") and its three tabs (Skills, Connectors, Plugins), install and enable semantics, "Click \"Connect\" on any service to start the authentication flow", and directory-installed skills being view-only.
+used_for.session-0.1: where the connectors catalog sits: Plugins or Customize in the left sidebar, then connectors (section 05)
+last_retrieved.session-0.1: 2026-12-08
+figures.session-0.1: the sidebar entry reads Customize or Plugins; tabs Skills, Connectors and Plugins; Connect on a service starts the authentication flow (read in full 2026-12-08, findings/P5-batch-2.md)
 ```
 
 ## src-effort
@@ -1126,7 +1126,7 @@ link:           https://support.claude.com/en/articles/8664678-change-the-model-
 published:      not applicable
 last_retrieved: 2026-10-27
 last_verified:
-retrieval_note: Audit 2026-10-27 (fetched in full): verified with corrections. All six claims in scope are live, including the five effort levels, xhigh on Opus 4.7 and later, and that thinking cannot be switched off on Opus 5. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-07: (semester overhaul, Phase 2 research) article read in full, and its markdown again by the registry pass: five levels (Low, Medium, High, Extra high, Max); "Low and Medium work well for routine tasks and stretch your usage further"; "High offers the best overall balance of quality and speed"; thinking cannot be turned off on six named models (FACTS claude-effort-menu). last_retrieved is not advanced because the pages that cite this record have not been checked against the new text.
+retrieval_note: Audit 2026-10-27 (fetched in full): verified with corrections. All six claims in scope are live, including the five effort levels, xhigh on Opus 4.7 and later, and that thinking cannot be switched off on Opus 5. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-07: (semester overhaul, Phase 2 research) article read in full, and its markdown again by the registry pass: five levels (Low, Medium, High, Extra high, Max); "Low and Medium work well for routine tasks and stretch your usage further"; "High offers the best overall balance of quality and speed"; thinking cannot be turned off on six named models (FACTS claude-effort-menu). last_retrieved is not advanced because the pages that cite this record have not been checked against the new text. Audit 2026-12-08: (semester overhaul, pass B, Session 0.1 rebuild) article read in full by the source re-read (findings/P5-batch-3.md): confirmed. Session 0.1 section 01 now names effort as a control in the model menu, from "The model menu next to the send button controls three settings: which Claude model you're chatting with, how much effort it puts into each response, and whether it uses thinking." and "Higher effort means more thorough responses, but they take longer and use more tokens, so you'll reach your usage limits faster." (both quoted in FACTS claude-effort-menu and findings/P2-practice-shifts.md F14).
 confidence:     H
 kind:           evidence
 moving_target:  true
@@ -1134,6 +1134,9 @@ figure_class:   vendor_policy
 recheck_before: every teaching of session-0.1
 scope:          The five effort levels, which models carry the effort selector, extended thinking not being disableable in Claude on Opus 5, xhigh requiring Opus 4.7 or newer, the rule that a change applies starting with Claude's next response, and admin role gating of models and effort levels.
 used_for.session-4: effort as the setting you change on current models (Appendix D6)
+used_for.session-0.1: that the model menu sets three things (the model, the effort and thinking) and that higher effort is more thorough, slower and uses limits faster (section 01 and the vocabulary card)
+last_retrieved.session-0.1: 2026-12-08
+figures.session-0.1: three settings in the model menu; no level is named on the page (FACTS claude-effort-menu; read in full 2026-12-08, findings/P5-batch-3.md)
 ```
 
 ## src-memory
@@ -1144,18 +1147,18 @@ author:         Anthropic
 publisher:      support.claude.com article 11817273
 link:           https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context
 published:      not applicable
-last_retrieved: 2026-10-27
+last_retrieved: 2026-12-08
 last_verified:
-retrieval_note: Audit 2026-10-27 (fetched in full): verified with corrections. All claims live; the toggle is now named Memory from chats under Settings, Your Claude; the no-organisation-controls statement for Team now applies to legacy Team plans only. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-07: (semester overhaul, Phase 2 research) article read as page HTML. MOVED: memory is "on by default for Free, Pro, Max, and Ultra plans", and on Team and Enterprise "In most organizations created on or after October 31, 2026 (Pacific Time), memory starts on for each member"; project chats also use account memory. last_retrieved is not advanced because Session 0.1 still states the earlier default.
+retrieval_note: Audit 2026-10-27 (fetched in full): verified with corrections. All claims live; the toggle is now named Memory from chats under Settings, Your Claude; the no-organisation-controls statement for Team now applies to legacy Team plans only. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-07: (semester overhaul, Phase 2 research) article read as page HTML. MOVED: memory is "on by default for Free, Pro, Max, and Ultra plans", and on Team and Enterprise "In most organizations created on or after October 31, 2026 (Pacific Time), memory starts on for each member"; project chats also use account memory. last_retrieved is not advanced because Session 0.1 still states the earlier default. Audit 2026-12-08: (semester overhaul, pass B, Session 0.1 rebuild) article read in full by the source re-read (findings/P5-batch-4.md); the article has been rewritten since October. Scope, plan list and figures corrected from its quotations: Ultra added; the Team and Enterprise default now turns on the organization's creation date (31 October 2026, Pacific Time); the settings path is "Settings > Your Claude (or Settings > Memory in the older Settings layout)"; "Owners and Primary Owners can turn memory on or off for the organization in Organization settings > Capabilities" on Team and Enterprise alike, and "Turning off memory at the organization level doesn't delete existing memory entries", which contradicts two items of the earlier scope (Team plans having no organisation-level controls; what disabling deletes); project memory is used alongside account memory unless "Use account memory" is turned off. Session 0.1 sections 01, 07, 08, 10 and 11 were rebuilt against these quotations the same day, so last_retrieved moves.
 confidence:     H
 kind:           evidence
 moving_target:  true
 figure_class:   vendor_policy
 recheck_before: every teaching of session-0.1
-scope:          The two live memory experiences and where each puts its toggles, real-time entry writing against a 24-hour synthesis, incognito chats on Enterprise and Team being included in standard data exports and following organisation retention, Owners retaining access for at least 30 days, Team plans having no organisation-level memory controls, the Enterprise org toggle and what disabling it deletes, past-chat search being paid-plans-only and appearing as tool calls, project-scoped search, Enterprise CMEK blocking past-chat search, pause against reset semantics, and deletion of a conversation not deleting the memory generated from it. Upgraded from M to H by the verified evidence annex, section A. Read again in full on 2026-10-13 for the setup page: the new memory experience (Settings > Memory) is the one the article leads with, memory is on by default for Free, Pro and Max, and the per-chat Memory switch sits in the + menu.
-used_for.session-0.1: what memory saves and who controls it by plan, what is never saved, the Memory switch in the + menu for one chat, and what an incognito chat leaves out of history and memory (sections 07 and 08)
-last_retrieved.session-0.1: 2026-10-13
-figures.session-0.1: memory on by default for Free, Pro and Max and off for each member on Team and Enterprise until they turn it on; never saved: government ID numbers, criminal history, financial account numbers, immigration status; deleting a chat does not delete the memory made from it (read in full 2026-10-13)
+scope:          Memory "is on by default for Free, Pro, Max, and Ultra plans on the web, Claude Desktop, and Claude Mobile". "On Team and Enterprise plans, owners control whether memory is available. In most organizations created on or after October 31, 2026 (Pacific Time), memory starts on for each member unless they've turned it off before with the same account. In older organizations, it's off for each member until they turn it on." "Owners and Primary Owners can turn memory on or off for the organization in Organization settings > Capabilities. This organization-wide setting is on by default."; "Turning off memory at the organization level doesn't delete existing memory entries." Where it is managed: "Settings > Your Claude (or Settings > Memory in the older Settings layout)"; the legacy experience is under "Settings > Your Claude (or Settings > Capabilities in the older Settings layout)". "Claude saves memory as a set of individual topics as you chat, rather than summarizing conversations after they end"; in the legacy experience the synthesis "is updated every 24 hours". Everything remembered is listed under Topics, each readable, editable and deletable. Project memory: "Each project has its own memory. While working in a project, Claude uses the project's memory alongside your memory from chats outside of projects, but not memory from other projects"; to keep it fully separate, turn off "Use account memory". One chat without memory: the "+" menu, "Memory" off, before the first message; "Unlike an incognito chat, the chat stays in your chat history". Never saved, even on request: government ID numbers, criminal history, financial account numbers, immigration status. "When a conversation is deleted, including under a retention period, memory entries generated from it aren't removed, but you can delete individual memories while memory is on." Pause keeps existing memory and stops using and adding to it; Reset "Permanently deletes all memories including project memories". On Enterprise and Team, incognito chats are included in standard data exports and follow the organization's retention policies (retained for at least 30 days). Past-chat search is on the paid plans (Pro, Max, Ultra, Team, Enterprise), appears as tool calls, is limited to the project inside a project, and is unavailable where an Enterprise organization uses customer-managed encryption keys. Upgraded from M to H by the verified evidence annex, section A; read in full again 2026-10-13 and 2026-12-08.
+used_for.session-0.1: what memory saves and where it is managed, who controls it by plan, how a project's memory sits beside account memory, what is never saved, the Memory switch in the + menu for one chat, that deleting a chat leaves its memory entries, and what an incognito chat leaves out of history and memory (sections 01, 07, 08, 10 and 11)
+last_retrieved.session-0.1: 2026-12-08
+figures.session-0.1: memory on by default for Free, Pro, Max and Ultra; on Team and Enterprise most organizations created on or after 31 October 2026 start with it on for each member and older ones with it off until the member turns it on; managed under Settings > Your Claude (Settings > Memory in the older layout); never saved: government ID numbers, criminal history, financial account numbers, immigration status; deleting a chat does not delete the memory made from it (read in full 2026-12-08, findings/P5-batch-4.md)
 used_for.session-2: Appendix B4, memory as a source of run-to-run difference
 used_for.session-4: the memory flip card in the then-and-now deck: memory saved as a set of topics as you chat, on by default on consumer plans (Appendix D6)
 ```
@@ -1169,7 +1172,7 @@ publisher:      Claude Platform Docs
 link:           https://platform.claude.com/docs/en/models/overview
 published:      not applicable
 last_retrieved: 2026-12-07
-retrieval_note: Re-fetched 2026-09-13 at the page's current address for session-2 §01. Every Claude model ID is a pinned snapshot, including the dateless IDs from the 4.6 generation on; Fable 5.1 is the current flagship at $10 / $50 per MTok and Fable 5 is listed as a legacy model, still available. Audit 2026-10-27 (fetched in full): verified with corrections. Until this audit the scope named Haiku 4.5 at 200K as the fourth current model; the page now lists Haiku 5.5 at 1M and Haiku 4.5 among the legacy models. Same page as src-anthropic-models-overview (that record's address redirects here); the two records are not merged because the other one is cited only by session-5, which this pass does not touch. Audit 2026-11-14 (fetched in full): Claude Fable 5.2 (claude-fable-5-2, not sooner than 9 November 2027) replaced Fable 5.1 as the first of the four latest models; 1M context and 128K output on all four. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-07: (semester overhaul, Phase 2 research) models overview read in full; 1M context and 128K output unchanged for the four current models (FACTS claude-context-window).
+retrieval_note: Re-fetched 2026-09-13 at the page's current address for session-2 §01. Every Claude model ID is a pinned snapshot, including the dateless IDs from the 4.6 generation on; Fable 5.1 is the current flagship at $10 / $50 per MTok and Fable 5 is listed as a legacy model, still available. Audit 2026-10-27 (fetched in full): verified with corrections. Until this audit the scope named Haiku 4.5 at 200K as the fourth current model; the page now lists Haiku 5.5 at 1M and Haiku 4.5 among the legacy models. Same page as src-anthropic-models-overview (that record's address redirects here); the two records are not merged because the other one is cited only by session-5, which this pass does not touch. Audit 2026-11-14 (fetched in full): Claude Fable 5.2 (claude-fable-5-2, not sooner than 9 November 2027) replaced Fable 5.1 as the first of the four latest models; 1M context and 128K output on all four. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-07: (semester overhaul, Phase 2 research) models overview read in full; 1M context and 128K output unchanged for the four current models (FACTS claude-context-window). Audit 2026-12-08: (semester overhaul, pass B, Session 0.1 rebuild) last_retrieved.session-0.1 moved to 2026-12-07: models overview read in full 2026-12-07 (findings/P2-anthropic.md A8); 1M context unchanged.
 last_verified:
 confidence:     H
 kind:           evidence
@@ -1178,7 +1181,7 @@ figure_class:   vendor_policy
 recheck_before: every teaching of session-0.1
 scope:          The four current models (Claude Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5), each with a 1M context window; which models carry adaptive against extended thinking, and effort defaults; that every model ID is a pinned snapshot; about 555,000 words to the million tokens. The comparison table also carries each model's price per MTok and a reliable knowledge cutoff of June 2026; neither figure is quoted from this record in any lesson.
 used_for.session-0.1: the 1M-token context window of the current Claude models (section 01)
-last_retrieved.session-0.1: 2026-10-11
+last_retrieved.session-0.1: 2026-12-07
 figures.session-0.1: 1M tokens of context on the current Claude models (FACTS claude-context-window, read in full 2026-10-11)
 used_for.session-2: §00, the 1M-token window and the size of a token in the retrieval bridge; Appendix B4, the pinned-snapshot statement behind the version item in the run-to-run list
 last_retrieved.session-2: 2026-10-11
@@ -1232,7 +1235,7 @@ link:           https://support.claude.com/en/articles/11095361-when-should-i-us
 published:      2026-06-02
 last_retrieved: 2026-10-27
 last_verified:
-retrieval_note: Audit 2026-10-27 (fetched in full): verified with corrections. Dated June 2, 2026 on the page; the one-or-two against five-or-more tool-call wording is verbatim. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check).
+retrieval_note: Audit 2026-10-27 (fetched in full): verified with corrections. Dated June 2, 2026 on the page; the one-or-two against five-or-more tool-call wording is verbatim. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-08: (semester overhaul, pass B, Session 0.1 rebuild) last_retrieved.session-0.1 moved to 2026-12-08: article read in full 2026-12-08 (findings/P5-batch-2.md): confirmed; the step-count bands in Session 0.1 section 04 are its figures.
 confidence:     H
 kind:           evidence
 moving_target:  true
@@ -1240,7 +1243,7 @@ figure_class:   vendor_policy
 recheck_before: every teaching of session-0.1
 scope:          One to two tool calls for web search on a factual query, five or more tool calls over one to three minutes for research, and the combined behaviour of the two.
 used_for.session-0.1: when web search suits a question and when research does: one or two tool calls against five or more over one to three minutes (section 04)
-last_retrieved.session-0.1: 2026-10-13
+last_retrieved.session-0.1: 2026-12-08
 figures.session-0.1: web search for plain factual queries that take one or two tool calls; research for five or more tool calls over one to three minutes (the page is dated 2 June 2026, read in full 2026-10-13)
 ```
 
@@ -1465,7 +1468,7 @@ link:           https://claude.com/pricing
 published:      not applicable
 last_retrieved: 2026-12-07
 last_verified:
-retrieval_note: Opened directly on 2026-09-27, with the Help Center articles on the Max plan (11049741) and on Enterprise seats (13393991) and the Claude Enterprise solutions page. The Max 20x figure is on the Help Center article, not the pricing page. Prices move without notice. Audit 2026-10-27 (fetched in full): verified. Audit 2026-11-14 (fetched in full, with Help Center 11049741): the $200 tier is now a separate plan named Ultra and Max is the single $100 tier; "Max 5x" and "Max 20x" are no longer plan names. The comparison table labels model training Opt-out on the four individual plans. Session 0.1 and Session 1 were reworded the same day; cases/case-4.html keeps the old names inside a captured prompt until its re-capture. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-07: (semester overhaul, Phase 2 research) claude.com/pricing page HTML read; plan prices unchanged (FACTS claude-plans). The per-lesson pulls keep their dates.
+retrieval_note: Opened directly on 2026-09-27, with the Help Center articles on the Max plan (11049741) and on Enterprise seats (13393991) and the Claude Enterprise solutions page. The Max 20x figure is on the Help Center article, not the pricing page. Prices move without notice. Audit 2026-10-27 (fetched in full): verified. Audit 2026-11-14 (fetched in full, with Help Center 11049741): the $200 tier is now a separate plan named Ultra and Max is the single $100 tier; "Max 5x" and "Max 20x" are no longer plan names. The comparison table labels model training Opt-out on the four individual plans. Session 0.1 and Session 1 were reworded the same day; cases/case-4.html keeps the old names inside a captured prompt until its re-capture. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-07: (semester overhaul, Phase 2 research) claude.com/pricing page HTML read; plan prices unchanged (FACTS claude-plans). The per-lesson pulls keep their dates. Audit 2026-12-08: (semester overhaul, pass B, Session 0.1 rebuild) last_retrieved.session-0.1 moved to 2026-12-07: claude.com/pricing page HTML read 2026-12-07 (findings/P2-anthropic.md A10); the Session 0.1 plan table, model list and training label were checked against its quotations.
 confidence:     H
 kind:           evidence
 moving_target:  true
@@ -1480,9 +1483,9 @@ last_retrieved.session-4: 2026-10-11
 figures.session-4: Pro $20 a month or $17 a month on annual billing; Team and Enterprise from $20 a seat a month billed annually (FACTS claude-plans, read in full 2026-10-11)
 used_for.case-1: the Pro plan price named in the workflow readme
 used_for.case-4: the Claude plan prices in the vendor table of the reveal (Free, Pro, Max, Team, Enterprise) and the Team Standard seat price behind the vendor paragraph
-used_for.session-0.1: the plan prices (Free, Pro, Max, Team, Enterprise), Pro as the course minimum, and which models each plan includes (section 00)
-last_retrieved.session-0.1: 2026-11-14
-figures.session-0.1: Free $0; Pro $20 a month or $17 a month billed annually; Max $100 and Ultra $200; Team Standard $25 ($20 annual) and Premium $125 ($100 annual); Enterprise $20 per seat billed annually plus usage; Free includes Sonnet and Haiku, Pro adds Opus with Fable through usage credits, Max, Ultra and Team Premium include Fable (FACTS claude-plans, read in full 2026-10-11)
+used_for.session-0.1: the plan prices (Free, Pro, Max, Ultra, Team, Enterprise), Pro as the course minimum, which models each plan includes, and the training label on the individual plans (section 00)
+last_retrieved.session-0.1: 2026-12-07
+figures.session-0.1: Free $0; Pro $20 a month or $17 a month billed annually; Max $100 and Ultra $200; Team Standard $25 ($20 annual) and Premium $125 ($100 annual); Enterprise $20 per seat billed annually plus usage; Free includes Sonnet and Haiku, Pro adds Opus with Fable through usage credits, Max, Ultra and Team Premium include Fable (FACTS claude-plans, page HTML read 2026-12-07)
 ```
 
 ## src-gemini-plans
@@ -1865,7 +1868,7 @@ link:           https://platform.claude.com/docs/en/agents-and-tools/agent-skill
 published:      not applicable
 last_retrieved: 2026-10-27
 last_verified:
-retrieval_note: Opened directly on 2026-09-27. Audit 2026-10-27 (fetched in full): verified with corrections. Page title is now Agent Skills; the name and description limits and the plan list are verbatim; the page has added reserved words (anthropic, claude) and a no-XML rule for the frontmatter. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check).
+retrieval_note: Opened directly on 2026-09-27. Audit 2026-10-27 (fetched in full): verified with corrections. Page title is now Agent Skills; the name and description limits and the plan list are verbatim; the page has added reserved words (anthropic, claude) and a no-XML rule for the frontmatter. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-08: (semester overhaul, pass B, Session 0.1 rebuild) last_retrieved.session-0.1 moved to 2026-12-08: page read in full 2026-12-08 (findings/P5-batch-2.md); the Session 0.1 defect hunt was keyed to its name and description rules.
 confidence:     H
 kind:           evidence
 moving_target:  true
@@ -1874,7 +1877,7 @@ recheck_before: every teaching of session-4 §05
 scope:          A skill is a folder with a SKILL.md file: YAML front matter with a required name (at most 64 characters, lowercase letters, numbers and hyphens) and a required description (non-empty, at most 1,024 characters, saying what the skill does and when to use it), then the instructions in markdown. Custom skills upload in the Claude app's settings on Pro, Max, Team and Enterprise plans.
 used_for.session-4: the skill form of the record block (§05) and of the inbox fixes (Appendix D4)
 used_for.session-0.1: the shape of a skill folder, a required SKILL.md that opens with a name and a description, behind the sample skill (section 06)
-last_retrieved.session-0.1: 2026-10-13
+last_retrieved.session-0.1: 2026-12-08
 figures.session-0.1: name: lowercase letters, numbers and hyphens, 64 characters at most; description: what the skill does and when to use it (read in full 2026-10-13)
 ```
 
@@ -2014,14 +2017,14 @@ link:           https://www.anthropic.com/news/model-context-protocol
 published:      2024-11-25
 last_retrieved: 2026-11-29
 last_verified:
-retrieval_note: Opened directly on 2026-09-27, with the web search post of 20 March 2025 and the integrations post of 1 May 2025 on claude.com, both opened. Audit 2026-10-27 (fetched in full): verified. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record).
+retrieval_note: Opened directly on 2026-09-27, with the web search post of 20 March 2025 and the integrations post of 1 May 2025 on claude.com, both opened. Audit 2026-10-27 (fetched in full): verified. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Audit 2026-12-08: (semester overhaul, pass B, Session 0.1 rebuild) last_retrieved.session-0.1 moved to 2026-12-08: post read in full 2026-12-08 (findings/P5-batch-3.md): confirmed.
 confidence:     H
 kind:           evidence
 moving_target:  false
 scope:          A standard for connecting assistants to the systems where data lives (November 2024); web search with direct citations in Claude (March 2025); integrations and advanced research across internal and external sources (May 2025): grounding built in rather than a retrieval pipeline you build.
 used_for.session-4: the grounding card in the then-and-now deck (Appendix D6)
 used_for.session-0.1: that MCP is the Model Context Protocol, an open standard for connecting AI assistants to the systems where data lives (section 05)
-last_retrieved.session-0.1: 2026-10-13
+last_retrieved.session-0.1: 2026-12-08
 figures.session-0.1: the name Model Context Protocol and its description as an open standard (FACTS mcp-name; the post read in full 2026-10-13)
 ```
 
@@ -2125,7 +2128,7 @@ link:           https://platform.claude.com/docs/en/about-claude/model-deprecati
 published:      2026-09-30
 last_retrieved: 2026-11-14
 last_verified:
-retrieval_note: OPENED on 2026-10-02 and RE-OPENED on 2026-10-04 (platform.claude.com is reachable from this build). On 2026-10-04 every date the page carried on 2026-10-02 was unchanged; the not-sooner-than dates of the current and legacy models were added to the scope for the §02 calendar's new rows. The published date is the page's most recent deprecation announcement (Claude Sonnet 4.5, 30 September 2026); the page is updated in place with every announcement. RE-OPENED in full on 2026-10-12, after FACTS claude-model-ids-and-retirements read it in full on 2026-10-11: every date in the §02 calendar is unchanged, and the table now also lists claude-haiku-5-5 (Active, not sooner than 7 October 2027), with claude-haiku-4-5-20251001 still Active and not sooner than 15 October 2026. Audit 2026-10-27 (fetched in full): verified. Every one of the 24 dates, the lifecycle terms, the 60 days' notice and the testing advice match the live table; the page has added Mythos rows and an API parameter deprecations section (see scope). Audit 2026-11-14 (fetched in full): claude-fable-5-2 and claude-mythos-5-2 added, Active, not sooner than 9 November 2027; claude-fable-5-1 stays Active (1 September 2027); claude-sonnet-4-5-20250929 still retires 30 November 2026. Session 0.1 and Session 1 name Fable 5.2; the Session 2 sentence is dated October 2026 and the Session 5 calendar is a 12 October snapshot, both left as written (register). Later on 2026-11-14 the Session 5 §02 calendar gained the claude-fable-5-2 row and its source line reads opened 14 November 2026. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-07: (semester overhaul, Phase 2 research) page read in full. MOVED: claude-sonnet-4-5-20250929 is Retired (30 November 2026) and claude-opus-4-5-20251101 is Deprecated (23 November 2026, retiring 22 January 2027); FACTS claude-model-ids-and-retirements and claude-opus-4-5-retirement. last_retrieved is not advanced because Session 5 and Case 5 still state the retirement as upcoming. The registry pass read the page's markdown the same day: 25 rows in the lifecycle table (FACTS claude-model-lifecycle-table-2026-12) and "For publicly released models, Anthropic gives at least 60 days' notice before retirement."; the API parameter table removes temperature, top_p and top_k in API version 2026-10-21 (FACTS claude-sampling-params-removed).
+retrieval_note: OPENED on 2026-10-02 and RE-OPENED on 2026-10-04 (platform.claude.com is reachable from this build). On 2026-10-04 every date the page carried on 2026-10-02 was unchanged; the not-sooner-than dates of the current and legacy models were added to the scope for the §02 calendar's new rows. The published date is the page's most recent deprecation announcement (Claude Sonnet 4.5, 30 September 2026); the page is updated in place with every announcement. RE-OPENED in full on 2026-10-12, after FACTS claude-model-ids-and-retirements read it in full on 2026-10-11: every date in the §02 calendar is unchanged, and the table now also lists claude-haiku-5-5 (Active, not sooner than 7 October 2027), with claude-haiku-4-5-20251001 still Active and not sooner than 15 October 2026. Audit 2026-10-27 (fetched in full): verified. Every one of the 24 dates, the lifecycle terms, the 60 days' notice and the testing advice match the live table; the page has added Mythos rows and an API parameter deprecations section (see scope). Audit 2026-11-14 (fetched in full): claude-fable-5-2 and claude-mythos-5-2 added, Active, not sooner than 9 November 2027; claude-fable-5-1 stays Active (1 September 2027); claude-sonnet-4-5-20250929 still retires 30 November 2026. Session 0.1 and Session 1 name Fable 5.2; the Session 2 sentence is dated October 2026 and the Session 5 calendar is a 12 October snapshot, both left as written (register). Later on 2026-11-14 the Session 5 §02 calendar gained the claude-fable-5-2 row and its source line reads opened 14 November 2026. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-07: (semester overhaul, Phase 2 research) page read in full. MOVED: claude-sonnet-4-5-20250929 is Retired (30 November 2026) and claude-opus-4-5-20251101 is Deprecated (23 November 2026, retiring 22 January 2027); FACTS claude-model-ids-and-retirements and claude-opus-4-5-retirement. last_retrieved is not advanced because Session 5 and Case 5 still state the retirement as upcoming. The registry pass read the page's markdown the same day: 25 rows in the lifecycle table (FACTS claude-model-lifecycle-table-2026-12) and "For publicly released models, Anthropic gives at least 60 days' notice before retirement."; the API parameter table removes temperature, top_p and top_k in API version 2026-10-21 (FACTS claude-sampling-params-removed). Audit 2026-12-08: (semester overhaul, pass B, Session 0.1 rebuild) last_retrieved.session-0.1 moved to 2026-12-07: deprecations page read in full 2026-12-07 (findings/P2-anthropic.md A9); Session 0.1 uses the four current model names only.
 content_changed: 2026-10-12. The page lists Claude Haiku 5.5 (claude-haiku-5-5, not sooner than 7 October 2027), which the 2026-10-04 pull did not record; Claude Haiku 4.5 keeps its 15 October 2026 date but is no longer one of the four current models. DEPENDENT LESSON ELEMENTS, RESOLVED 2026-10-12: the session-5 §02 calendar gained a Haiku 5.5 row and moved Haiku 4.5 to the legacy rows, and the lineup bullet no longer counts the legacy models.
 confidence:     H
 kind:           evidence
@@ -2151,7 +2154,7 @@ used_for.case-2: that claude-sonnet-5-5 is a current model id with an earliest r
 used_for.case-4: that claude-sonnet-5-5 is a current model id with an earliest retirement date of 2027-09-28, behind the model label on the note, the vendor paragraph and the timeline, and the re-run note
 used_for.case-5: that claude-sonnet-4-5-20250929 was deprecated on 30 September 2026 and is listed to retire on 30 November 2026, that Anthropic names claude-sonnet-5-5 as its replacement, the earliest retirement dates of claude-haiku-5-5, claude-sonnet-5-5 and claude-opus-5-5 in the tier table, and the sentence that requests to retired models will fail
 used_for.session-0.1: the names of the four current Claude models, in the model-picker check (section 00)
-last_retrieved.session-0.1: 2026-11-14
+last_retrieved.session-0.1: 2026-12-07
 figures.session-0.1: model names Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5 (FACTS claude-model-ids-and-retirements, read in full 2026-11-14)
 used_for.session-2: Appendix B4's list of what can differ between two runs and the third consequence card: temperature removed from the API, from the API parameter deprecations table
 used_for.session-4: temperature removed from the API, on the then-and-now deck and its flip card (Appendix D6)
@@ -2827,7 +2830,7 @@ link:           https://privacy.claude.com/en/articles/10023580-is-my-data-used-
 published:      not applicable
 last_retrieved: 2026-10-11
 last_verified:
-retrieval_note: privacy.claude.com is unreachable from the build container (FACTS claude-consumer-retention, 2026-10-11). The values come from primary-domain search snippets plus the fully fetched anthropic.com post "Updates to Consumer Terms and Privacy Policy", read again in full on 2026-10-12: up to five years if you allow model training, the existing 30-day period if you do not. The page does not say whether the toggle starts on or off, so the lesson takes the training default from the Consumer Terms, src-anthropic-terms, and states none from this page. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): unreachable. privacy.claude.com is unreachable from this build; the 5-year, 30-day, 2-year, 7-year and 5-year figures and the plan scope are confirmed by domain-restricted search snippets. Supplement: How long do you store my data? (privacy.claude.com/en/articles/10023548) and the Privacy Policy (anthropic.com/legal/privacy), which states the default-on wording "unless you opt out". Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-07: (semester overhaul, Phase 2 research) article read in full (dated March 16, 2026), with the retention article 10023548 (dated July 1, 2026), where the five-year and 30-day sentences are (FACTS claude-consumer-retention, now H). last_retrieved is not advanced here only because the reading card and five inline chips show this record at M; raising it is a page-pass decision.
+retrieval_note: privacy.claude.com is unreachable from the build container (FACTS claude-consumer-retention, 2026-10-11). The values come from primary-domain search snippets plus the fully fetched anthropic.com post "Updates to Consumer Terms and Privacy Policy", read again in full on 2026-10-12: up to five years if you allow model training, the existing 30-day period if you do not. The page does not say whether the toggle starts on or off, so the lesson takes the training default from the Consumer Terms, src-anthropic-terms, and states none from this page. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): unreachable. privacy.claude.com is unreachable from this build; the 5-year, 30-day, 2-year, 7-year and 5-year figures and the plan scope are confirmed by domain-restricted search snippets. Supplement: How long do you store my data? (privacy.claude.com/en/articles/10023548) and the Privacy Policy (anthropic.com/legal/privacy), which states the default-on wording "unless you opt out". Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-07: (semester overhaul, Phase 2 research) article read in full (dated March 16, 2026), with the retention article 10023548 (dated July 1, 2026), where the five-year and 30-day sentences are (FACTS claude-consumer-retention, now H). last_retrieved is not advanced here only because the reading card and five inline chips show this record at M; raising it is a page-pass decision. Audit 2026-12-08: (semester overhaul, pass B, Session 0.1 rebuild) last_retrieved.session-0.1 moved to 2026-12-08: article 10023580 and the retention article 10023548 read in full 2026-12-08 (findings/P5-batch-2.md). The retention figures are on 10023548, and the 30-day deletion is stated there for any deleted conversation, not only with the setting off; Session 0.1 was reworded to that. The record itself (link, confidence, scope) is left for the accuracy pass.
 confidence:     M
 kind:           assigned_reading
 moving_target:  true
@@ -2843,7 +2846,7 @@ figures.session-5: up to five years with the training setting on, 30 days with i
 used_for.case-1: how long a personal plan keeps conversations under the training setting, beside the readme's data-handling note
 used_for.case-4: how long a personal Claude plan keeps conversations under the training setting, in the vendor table of the reveal and behind the vendor paragraph
 used_for.session-0.1: what the Help improve Claude setting means on a personal plan: up to five years with it on, 30 days with it off, and the three named exceptions (section 00); also the Session 1 assigned reading on the reading card
-last_retrieved.session-0.1: 2026-10-11
+last_retrieved.session-0.1: 2026-12-08
 figures.session-0.1: up to five years with the setting on, within 30 days with it off, exceptions of two, seven and five years (FACTS claude-consumer-retention, from primary-domain snippets read 2026-10-11); no default stated
 ```
 
@@ -2925,15 +2928,15 @@ link:           https://support.claude.com/en/articles/12512180-use-skills-in-cl
 published:      not applicable
 last_retrieved: 2026-12-07
 last_verified:
-retrieval_note: Fetched in full on 2026-10-13 (support.claude.com is reachable from this build; the page reads "Updated over 3 weeks ago" and carries no publication date). Read for the custom-skill upload steps, the plans that offer skills and the code execution setting. FACTS claude-skills-format carries the same facts, read in full 2026-10-11. Audit 2026-10-27 (fetched in full): verified. Audit 2026-11-14 (fetched in full): the individual plans are now named Free, Pro, Max and Ultra; the ZIP upload and the Capabilities setting are unchanged. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-07: (semester overhaul, Phase 2 research) support article read as page HTML; plan list and settings unchanged; the consumer toggle has a second label, "Create and edit files" (FACTS claude-skills-format).
+retrieval_note: Fetched in full on 2026-10-13 (support.claude.com is reachable from this build; the page reads "Updated over 3 weeks ago" and carries no publication date). Read for the custom-skill upload steps, the plans that offer skills and the code execution setting. FACTS claude-skills-format carries the same facts, read in full 2026-10-11. Audit 2026-10-27 (fetched in full): verified. Audit 2026-11-14 (fetched in full): the individual plans are now named Free, Pro, Max and Ultra; the ZIP upload and the Capabilities setting are unchanged. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-07: (semester overhaul, Phase 2 research) support article read as page HTML; plan list and settings unchanged; the consumer toggle has a second label, "Create and edit files" (FACTS claude-skills-format). Audit 2026-12-08: (semester overhaul, pass B, Session 0.1 rebuild) last_retrieved.session-0.1 moved to 2026-12-07: article read as page HTML 2026-12-07 (findings/P2-anthropic.md A11); Session 0.1 section 06 now lists Ultra and both labels of the setting.
 confidence:     H
 kind:           evidence
 moving_target:  true
 figure_class:   vendor_policy
 recheck_before: the start of each term
-scope:          How a custom skill is added in Claude (package the skill folder as a ZIP file, then Customize > Skills, the + button, + Create skill, Upload a skill), that skills are available on Free, Pro, Max, Team and Enterprise plans, and that they need code execution and file creation: Settings > Capabilities on Free, Pro and Max, and an organization policy under Organization settings > Plugins & skills on Team and Enterprise.
+scope:          How a custom skill is added in Claude (package the skill folder as a ZIP file, then Customize > Skills, the + button, + Create skill, Upload a skill), that skills are available on Free, Pro, Max, Ultra, Team and Enterprise plans, and that they need code execution and file creation: Settings > Capabilities on Free, Pro, Max and Ultra, where the setting is "Code execution and file creation (called Create and edit files in the updated Settings layout)", and an organization policy under Organization settings > Plugins & skills on Team and Enterprise.
 used_for.session-0.1: how a custom skill is added (a ZIP of the skill folder), the plans that offer skills, and the code execution setting they need (section 06)
-last_retrieved.session-0.1: 2026-10-13
+last_retrieved.session-0.1: 2026-12-07
 figures.session-0.1: none typed; the upload steps and the plan list restate the page (FACTS claude-skills-format, read in full 2026-10-11 and again 2026-10-13)
 ```
 
@@ -2947,7 +2950,7 @@ link:           https://support.claude.com/en/articles/10684626-enable-and-use-w
 published:      not applicable
 last_retrieved: 2026-10-27
 last_verified:
-retrieval_note: Fetched in full on 2026-10-13 (the page reads "Updated this week" and carries no publication date). The page lists the models that can search the web, says the new Claude experience has no web search toggle because Claude searches the web when it helps, and gives the + menu route for accounts that have the toggle. Audit 2026-10-27 (fetched in full): verified. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check).
+retrieval_note: Fetched in full on 2026-10-13 (the page reads "Updated this week" and carries no publication date). The page lists the models that can search the web, says the new Claude experience has no web search toggle because Claude searches the web when it helps, and gives the + menu route for accounts that have the toggle. Audit 2026-10-27 (fetched in full): verified. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-08: (semester overhaul, pass B, Session 0.1 rebuild) last_retrieved.session-0.1 moved to 2026-12-08: article read in full 2026-12-08 (findings/P5-batch-2.md): confirmed.
 confidence:     H
 kind:           evidence
 moving_target:  true
@@ -2955,7 +2958,7 @@ figure_class:   vendor_policy
 recheck_before: the start of each term
 scope:          Web search is available on the current Claude models; on the new Claude experience there is no web search toggle and Claude searches the web when it helps; elsewhere it is switched on from the + menu; every response that uses it carries citations; on Team and Enterprise an owner enables it for the workspace first.
 used_for.session-0.1: where the web search switch is, that the newer layout has none, and that responses carry citations (section 04)
-last_retrieved.session-0.1: 2026-10-13
+last_retrieved.session-0.1: 2026-12-08
 figures.session-0.1: none typed
 ```
 
@@ -2969,15 +2972,15 @@ link:           https://support.claude.com/en/articles/11088861-use-research-on-
 published:      not applicable
 last_retrieved: 2026-10-27
 last_verified:
-retrieval_note: Fetched in full on 2026-10-13. The page carries the date 2 June 2026 where other articles say "Updated" with a relative time. Audit 2026-10-27 (fetched in full): verified with corrections. The page no longer shows a date; the 2 June 2026 date belongs to article 11095361 (src-tools3). Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-07: (semester overhaul, Phase 2 research) article read in full: "During research, Claude can use tools from your connectors automatically, without asking for approval each time."; on mobile "Claude only searches the web and doesn't use your connectors. You won't see an error or other sign that your connectors were skipped."; "Research runs on Claude Opus 5.5 and falls back to Claude Opus 4.8 when needed." last_retrieved is not advanced because Session 0.1 has not been checked against these lines.
+retrieval_note: Fetched in full on 2026-10-13. The page carries the date 2 June 2026 where other articles say "Updated" with a relative time. Audit 2026-10-27 (fetched in full): verified with corrections. The page no longer shows a date; the 2 June 2026 date belongs to article 11095361 (src-tools3). Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-07: (semester overhaul, Phase 2 research) article read in full: "During research, Claude can use tools from your connectors automatically, without asking for approval each time."; on mobile "Claude only searches the web and doesn't use your connectors. You won't see an error or other sign that your connectors were skipped."; "Research runs on Claude Opus 5.5 and falls back to Claude Opus 4.8 when needed." last_retrieved is not advanced because Session 0.1 has not been checked against these lines. Audit 2026-12-08: (semester overhaul, pass B, Session 0.1 rebuild) article read in full by the source re-read (findings/P5-batch-3.md): confirmed, and the plan list now names Ultra. Scope extended with the two connector sentences quoted in the 2026-12-07 audit above, which Session 0.1 section 04 now carries.
 confidence:     H
 kind:           evidence
 moving_target:  true
 figure_class:   vendor_policy
 recheck_before: the start of each term
-scope:          Research is available on the paid plans (Pro, Max, Team, Enterprise) on the web, Claude Desktop and Claude Mobile; it is switched on from the + menu and runs only with web search turned on; it is subject to the same usage limits as standard conversations but can use them up faster.
-used_for.session-0.1: that research needs a paid plan, where it is switched on, and that it can use up usage limits faster (section 04)
-last_retrieved.session-0.1: 2026-10-13
+scope:          Research is available on the paid plans (Pro, Max, Ultra, Team, Enterprise) on the web, Claude Desktop and Claude Mobile; it is switched on from the + menu and runs only with web search turned on; it is subject to the same usage limits as standard conversations but can use them up faster. With connectors: "During research, Claude can use tools from your connectors automatically, without asking for approval each time."; on Claude Mobile "Claude only searches the web and doesn't use your connectors. You won't see an error or other sign that your connectors were skipped."
+used_for.session-0.1: that research needs a paid plan, where it is switched on, that it can use up usage limits faster, and that it uses connector tools without asking each time (section 04)
+last_retrieved.session-0.1: 2026-12-08
 figures.session-0.1: none typed
 ```
 
@@ -2991,7 +2994,7 @@ link:           https://support.claude.com/en/articles/12260368-use-incognito-ch
 published:      not applicable
 last_retrieved: 2026-10-27
 last_verified:
-retrieval_note: Fetched in full on 2026-10-13 (the page reads "Updated over a week ago" and carries no publication date). Audit 2026-10-27 (fetched in full): verified. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check).
+retrieval_note: Fetched in full on 2026-10-13 (the page reads "Updated over a week ago" and carries no publication date). Audit 2026-10-27 (fetched in full): verified. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-08: (semester overhaul, pass B, Session 0.1 rebuild) last_retrieved.session-0.1 moved to 2026-12-08: article read in full 2026-12-08 (findings/P5-batch-4.md): confirmed.
 confidence:     H
 kind:           evidence
 moving_target:  true
@@ -2999,7 +3002,7 @@ figure_class:   vendor_policy
 recheck_before: the start of each term
 scope:          Incognito chats are temporary conversations not saved to chat history or to memory, available on all plans, opened from the ghost icon outside a project, and not used for training; they are retained for 30 days by default, or longer under an organization's custom retention setting; on Team and Enterprise plans they are included in organizational data exports available to owners.
 used_for.session-0.1: what an incognito chat leaves out, that it is retained for 30 days by default, where it opens, and that Team and Enterprise exports include it (section 07)
-last_retrieved.session-0.1: 2026-10-13
+last_retrieved.session-0.1: 2026-12-08
 figures.session-0.1: 30 days default retention (read in full 2026-10-13)
 ```
 
@@ -3035,7 +3038,7 @@ link:           https://support.claude.com/en/articles/11176164-use-connectors-t
 published:      not applicable
 last_retrieved: 2026-10-27
 last_verified:
-retrieval_note: Fetched in full on 2026-10-13 (the page reads "Updated over a week ago" and carries no publication date). Audit 2026-10-27 (fetched in full): verified. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check).
+retrieval_note: Fetched in full on 2026-10-13 (the page reads "Updated over a week ago" and carries no publication date). Audit 2026-10-27 (fetched in full): verified. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-08: (semester overhaul, pass B, Session 0.1 rebuild) last_retrieved.session-0.1 moved to 2026-12-08: article read in full 2026-12-08 (findings/P5-batch-2.md): confirmed; the Session 0.1 reach map was keyed to its quotations.
 confidence:     H
 kind:           evidence
 moving_target:  true
@@ -3043,7 +3046,7 @@ figure_class:   vendor_policy
 recheck_before: the start of each term
 scope:          Connectors let Claude access a user's apps and services, retrieve data and take actions in them; Claude inherits each person's permissions from the connected service; connecting grants Claude permission to access and potentially modify data in the service; on Team and Enterprise plans an owner must enable a connector for the organization first.
 used_for.session-0.1: what a connector is, that Claude inherits the user's permissions in the service, the warning that connecting can change data, and the owner step on Team and Enterprise (section 05)
-last_retrieved.session-0.1: 2026-10-13
+last_retrieved.session-0.1: 2026-12-08
 figures.session-0.1: none typed
 ```
 
@@ -3383,13 +3386,14 @@ link:           https://support.claude.com/en/articles/13364135-use-claude-cowor
 published:      not applicable
 last_retrieved: 2026-12-07
 last_verified:
-retrieval_note: Added 2026-12-07 at the request of the interaction designs, from the semester overhaul's Phase 2 research. The practice-shifts research read the first half in full (F45, F48) and the Anthropic research read the page HTML (B3). The registry pass fetched the page the same day and found the quoted lines. No page cites this record yet.
+retrieval_note: Added 2026-12-07 at the request of the interaction designs, from the semester overhaul's Phase 2 research. The practice-shifts research read the first half in full (F45, F48) and the Anthropic research read the page HTML (B3). The registry pass fetched the page the same day and found the quoted lines. Audit 2026-12-08: (semester overhaul, pass B, Session 0.1 rebuild) cited by Session 0.1 section 05 for the reason behind "look, do not connect".
 confidence:     H
 kind:           evidence
 moving_target:  true
 figure_class:   vendor_policy
 recheck_before: every teaching of Session 4 and of Session 0.1 section 05
 scope:          The vendor's definition of when prompt injection can succeed: "two things must be true at the same time: Claude can read information outside your trusted boundary, and can perform actions that could compromise the user."; "Avoid granting access to local files with sensitive information, like financial documents."; "Connector tools you've set to \"Always allow\" aren't screened, unless the connector marks the tool as destructive."
+used_for.session-0.1: why no work system is connected: an assistant that can read text from outside and also act can be steered by that text (section 05)
 ```
 
 ## src-finra-agents-2026
@@ -3506,13 +3510,34 @@ link:           https://claude.com/changelog/plugins-page
 published:      2026-11-20
 last_retrieved: 2026-12-07
 last_verified:
-retrieval_note: Added 2026-12-07 at the request of the interaction designs, from the semester overhaul's Phase 2 research. Read in full (P2-practice-shifts F28). The registry pass fetched the entry the same day and confirmed the title and date. No page cites this record yet.
+retrieval_note: Added 2026-12-07 at the request of the interaction designs, from the semester overhaul's Phase 2 research. Read in full (P2-practice-shifts F28). The registry pass fetched the entry the same day and confirmed the title and date. Audit 2026-12-08: (semester overhaul, pass B, Session 0.1 rebuild) cited by Session 0.1 sections 05, 06 and 10 for the two labels of the sidebar entry.
 confidence:     H
 kind:           evidence
 moving_target:  true
 figure_class:   vendor product documentation
 recheck_before: every teaching of Session 0.1 sections 05 and 06
 scope:          The click path changed: "One Plugins page now replaces the separate Skills, Connectors, and Plugins tabs, and Customize in the sidebar becomes Plugins." Free, Pro, Max and Ultra from 20 November 2026; Team from 30 November 2026; Enterprise to follow. A learner on a plan not yet moved still sees the old tabs.
+used_for.session-0.1: that the sidebar entry is Plugins on accounts already moved and Customize on accounts not yet moved, so the page names both (sections 05, 06 and 10)
+```
+
+## src-claude-projects-what
+
+```source
+title:          What are projects?
+author:         Anthropic
+publisher:      Claude Help Center, support.claude.com article 9517075
+link:           https://support.claude.com/en/articles/9517075-what-are-projects
+published:      not applicable
+last_retrieved: 2026-12-07
+last_verified:
+retrieval_note: Added 2026-12-07 by the Session 0.1 rebuild (semester overhaul, pass B), at the request of its interaction design. Quoted in findings/P2-anthropic.md B12 (page HTML read 2026-12-07) and fetched again by this pass the same day (HTTP 200, title "What are projects? | Claude Help Center", "Updated over a week ago"), where the two quoted sentences were found.
+confidence:     H
+kind:           evidence
+moving_target:  true
+figure_class:   vendor_policy
+recheck_before: every teaching of Session 0.1 section 02
+scope:          "Note: A new version of projects is now available in beta, rolling out in stages. We've started moving existing projects for some Pro, Max, and Ultra users to the new version."; "In the new version, a project is one conversation". Still stated for the classic version: "Projects are available to all users, including those with free Claude accounts. Free users can create a maximum of five projects."
+used_for.session-0.1: that some accounts are being moved to a new version of projects, so a Projects screen may not match the steps (section 02)
 ```
 
 ## src-claude-personal-finance

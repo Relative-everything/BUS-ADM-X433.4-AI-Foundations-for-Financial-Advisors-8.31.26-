@@ -23,11 +23,11 @@ occurrence does not follow fails the check. Everything else can.
 |---|---:|---:|---:|
 | `INJECTED` | 2737 | 2044 | 693 |
 | `PINNED` | 8 | 8 | 0 |
-| `UNGUARDED` | 361 | 190 | 171 |
-| **TOTAL** | **3106** | **2242** | **864** |
+| `UNGUARDED` | 362 | 191 | 171 |
+| **TOTAL** | **3107** | **2243** | **864** |
 
 **The number the unification rule moves is the quantitative `UNGUARDED` count:
-`190`.** A qualitative reference — "Meg", "CPC", "Illinois" — is already
+`191`.** A qualitative reference — "Meg", "CPC", "Illinois" — is already
 the target state under the rule *every quantitative case fact appears once,
 injected from `CASE.md`; every other reference to it is qualitative*, so a
 qualitative reference is not drift surface and removing one would be a loss.
@@ -36,7 +36,7 @@ qualitative reference is not drift surface and removing one would be a loss.
 
 | File | Total | Quantitative |
 |---|---:|---:|
-| `session-1/index.html` | 123 | 85 |
+| `session-1/index.html` | 124 | 86 |
 | `session-2/index.html` | 50 | 22 |
 | `session-3/index.html` | 75 | 10 |
 | `session-4/index.html` | 61 | 27 |
@@ -51,9 +51,10 @@ qualitative reference is not drift surface and removing one would be a loss.
 | `R7` | footer source entry | 4 | 0 |
 | `R3` | attribute value | 3 | 0 |
 | `R4` | CSS | 3 | 3 |
+| `R5` | HTML or JS comment | 1 | 1 |
 | `R8` | source note | 1 | 1 |
 
-**`R2` carries 20 of the 190 quantitative unguarded references, 10.5%** — answer
+**`R2` carries 20 of the 191 quantitative unguarded references, 10.5%** — answer
 keys, chart data arrays and JS feedback strings. They are inside `<script>`, so
 they are outside the injected span and outside the pins, and a student reads
 every one of them.
@@ -63,7 +64,7 @@ every one of them.
 | Class | Count |
 |---|---:|
 | `name` | 171 |
-| `money` | 82 |
+| `money` | 83 |
 | `date` | 42 |
 | `age` | 37 |
 | `pct` | 17 |
@@ -109,6 +110,7 @@ every one of them.
 | `megRiskScore` | 3 |
 | `davidRiskScore` | 3 |
 | `davidRollover` | 3 |
+| `megSs62` | 3 |
 | `ruthName` | 3 |
 | `mortgagePayment` | 3 |
 | `ruthMonthlyFee` | 2 |
@@ -134,7 +136,6 @@ every one of them.
 | `davidW2` | 2 |
 | `totalOutflow` | 2 |
 | `mortgageAnnual` | 2 |
-| `megSs62` | 2 |
 | `megSsFra` | 2 |
 | `davidSs62` | 2 |
 | `davidSsFra` | 2 |
@@ -178,14 +179,14 @@ with the text around it, so the undercount can be judged rather than trusted.
 | Declined for | Count |
 |---|---:|
 | `ryanAge` | 480 |
-| `megRetireAge` | 147 |
+| `megRetireAge` | 148 |
 | `davidRetireAge` | 98 |
 | `davidRiskScore` | 66 |
 | `riskGap` | 65 |
 | `emmaAge` | 62 |
 | `tomAge` | 49 |
-| `megAge` | 40 |
-| `marriedYears` | 35 |
+| `megAge` | 39 |
+| `marriedYears` | 36 |
 | `megRiskScore` | 31 |
 | `davidNewsMonth` | 23 |
 | `megSs62` | 16 |
@@ -202,8 +203,8 @@ with the text around it, so the undercount can be judged rather than trusted.
 | `rmdExciseCorrected` | 6 |
 | `megApplicableAge` | 6 |
 | `davidAge` | 5 |
-| `ruthAge` | 4 |
 | `tomShort` | 3 |
+| `ruthAge` | 3 |
 | `ryanShort` | 2 |
 | `ipsDate` | 2 |
 | `allocFixed` | 2 |
