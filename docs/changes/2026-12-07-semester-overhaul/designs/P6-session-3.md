@@ -14,7 +14,7 @@ Numbers in this file that come from the page's ranker were recomputed today by r
 | Core tasks with a recorded commit | 5 of 8 sections | 8 of 8 sections |
 | Lesson sections with no commit-then-reveal task | 5 (`s4`, `s10`, `s9`, `sPrep`, `s16`) plus `s1` unregistered | 0 |
 | Sorters on the lesson page | 5 | 2 (`sRag`, `s13`) |
-| Distinct component types, lesson | 11 named, 5 of them reveal-only | 11, all with a commit |
+| Distinct component types, lesson | 14 named, 6 of them reveal-only (cube, map, stepped figure, diagnoser, stage panels, document set) | 11, each with a commit; two explorers kept beside a counted task |
 | Case page tasks | 2 | 5 |
 | Case page sections with no task | 4 | 0 (section 6 folds into section 5, see C6) |
 
@@ -429,7 +429,7 @@ Feedback, verbatim:
 - Missed 7 or 8: `Statement {n} is one of the two confidences from turns 2 and 3, stated outright.`
 - Flagged 6: `A reasonable instinct: it is about Meg's mother. The advisor let it through, because Meg raised it as a planning fact and nobody asked for it to be held back. What the filed list refused to do was turn it into a task.`
 - Flagged 2, 4 or 9: `This one can go in. It holds nothing anyone asked to keep back, and the letter needs it.`
-- Names, `No`: `Cutting the confidences protects those two facts. It does not make the rest anonymous: an employer, a town, two ages and a mother in care describe one household without a name on it. Labels with the key kept in the file are the floor, and your firm's policy may set it higher. Here the names are invented, so the copy below shows the labels to show the habit.`
+- Names, `No`: `Cutting the confidences protects those two facts. It does not make the rest anonymous: a household can be recognised from its facts with no name on it, which is the Session 1 point about the Coles. Labels with the key kept in the file are the floor, and your firm's policy may set it higher. Here the names are invented, so the copy below shows the labels to show the habit.`
 - Names, `Yes`: `Yes. Labels with a key kept in the file: pseudonymized, not anonymized. Session 4 does this properly.`
 - All paths: `Withholding has a cost. The tool cannot carry what it was never shown, so the second scenario is yours to add back by hand.`
 
@@ -553,3 +553,252 @@ The ten-item checklist (`CKL`) stays under the task as a copyable list with its 
 **Why this, not simpler.** Self-explanation at the objective's own tier, on the learner's own workflow, immediately after three worked cases that give them the test to apply.
 
 **A conflict to settle before this is built.** The talk box's second prompt asks where the learner would catch the section 02 failure. The bridge's own key attributes that catch to check B ("applies to these facts") while its text for check D ("still current ... supersession is silent") describes the same failure. The page should say once which check catches a superseded memo. Flagged, not resolved (PEDAGOGY 1.6).
+
+---
+
+## 2. Case page, section by section (`cases/case-3.html`)
+
+Case pages have no outline and no `data-tier`; "commit target" below names the control for parity with the lessons and for any later check. Minutes after the design: 4 + 7 + 6 + 6 + 4 = 27 (today 3 + 7 + 5 + 6 + 3 + 1 = 25; PEDAGOGY 4 allows 20 to 30).
+
+### C1 · `brief` · The Coles at Their Annual Review · 4 min (was 3)
+
+**One idea.** The firm owes two documents, and the order in which they are drafted and checked decides how far an error travels.
+
+**Verdict: ADD** (the section has no task; P1 inventory: Passive). Text fixes alongside: "Two of the six turns hold confidences" becomes "and a third refers to one" (C3-03); CRM expanded once (C3-10).
+
+**Build spec.** Component: sequence-order; copy the click-to-number chips of `session-3/index.html#s1` (`#bridgeList`). Placed after "What the advisor needs" and before the case-facts button.
+
+Heading: `Put the Work in Order`. Prompt, verbatim: `The advisor will use a model for both documents. Five steps, shuffled. Click them in the order you would run them, then lock. There is more than one order that works and one that works best.`
+Chips, verbatim, shown in this shuffled order:
+- `Draft the follow-up email`
+- `Check the task list against the six turns`
+- `Take the confidences out of the transcript`
+- `Check the email`
+- `Draft the task list`
+Button: `Lock my order` (`#ordLock`).
+
+Key: take the confidences out, draft the task list, check the list, draft the email, check the email. Derivation: the flow line in `#built` ("Transcript → Advisor withholds 3 passages → Task A: task list → Checks 1 to 5 → Advisor corrects the list → Task B: email → Checks 4 to 6 → Advisor decides and sends") and Task B's first line ("The advisor checked this list against the transcript and corrected it").
+
+Feedback, verbatim:
+- Confidences not first: `In your order the model has read the confidences before you took them out. Nothing later can undo that. This step is first because it is the only one that cannot be repaired.`
+- Both drafts before any check: `Fast, and it is what a one-pass tool does. The cost: the email is written from an unchecked list, so a wrong owner or an invented task is copied into a message to the client in the same breath, and you now check two documents against the transcript.`
+- Email before list: `The email is the urgent one, so it is natural to start there. The advisor did the list first because the email can then be drafted from a checked list and checked against it, which is a shorter check.`
+- Correct: `This is the order the file used. The email was drafted from the corrected list, so one error in the list had one chance to be caught and none to be copied.`
+
+**How the gap is drawn.** Two rows of five chips, `yours` over `the file's`, each of the learner's chips ticked or crossed in place, with an arrow under the row showing the furthest any step sits from its place.
+
+**Commit target.** `#ordLock`. **Seconds.** 45 to order, 30 to read.
+**Why this, not simpler.** Prediction of a process before seeing it run: section 4's pipeline becomes the answer to a question the learner has already got partly wrong, not a diagram to skim.
+
+### C2 · `commit` · List the Action Items You Would Log · 7 min
+
+**One idea.** Same as the lesson's opener: a task exists only if someone agreed to do it.
+
+**Verdict: REPAIR.** Defect: the comparison is ticked by hand and nothing written is compared (P1 inventory: "partly").
+
+**Build spec.** As `sCase` in the lesson (the free-text list, the lock, three-way row marks in place of tick boxes, the drawn tally), with a different scored number so the two pages are not the same question twice.
+
+Field under the text box. Label, verbatim: `Before you lock: how many of your lines are tasks, meaning someone in the six turns agreed to do the thing?` Input: buttons `0` to `7`.
+Key: **2**. Derivation: Document 3A as filed has two Task rows (the re-run, owner the Advisor, turn 4; the beneficiary form, owner David, turn 5), one open question and one note.
+
+Feedback, verbatim:
+- 0 or 1: `The filed list has two. The advisor says "I want to re-run the conversion analysis" in turn 4, and David says "I will pull the current form this week" in turn 5. Each is a person agreeing to act.`
+- 2: `The filed list also has two. Check they are the same two: the re-run (the Advisor) and the form (David).`
+- 3 or more: `The filed list has two. The model's first plain attempt did what you did: it wrote "529 adequacy review for Ryan" and "Model cost of mother's possible assisted-living move", two tasks nobody agreed to. Meg asked a question and reported a fact. Neither is a promise.`
+
+The "Show the comparison without a list" button stays (nothing is gated); it opens the comparison with the strip marked "no list".
+
+**How the gap is drawn.** Two short bars, `your tasks: n` and `filed: 2`, over a four-cell legend of the filed list's types (2 tasks, 1 open question, 1 note); then the six-row strip from the three-way marks.
+
+**Commit target.** `#c3Lock` (existing). **Seconds.** As today plus 15.
+**Why this, not simpler.** Generation plus a count of the learner's own output: over-tasking is the commonest error and a number makes them see it in their own list before the table shows it in the model's.
+
+### C3 · `deliverable` · The Task List and the Email · 6 min (was 5)
+
+**One idea.** A good draft is mostly right, so the work is finding the two sentences that are not, and each is found by asking "which turn says this?" and "who is reading it?".
+
+**Verdict: ADD** (no task today; the drafts arrive already flagged). 
+
+**Build spec.** Component: flag-the-defect on a document (button-per-sentence, as C6 in the lesson). The model's draft email (capture b2) is shown first with no flags; the flagged version, the filed version and the legend's counts appear at the lock. The task list stays as it is, flagged, above the email, so the learner has seen what a flag looks like. The legend's sentence "the email carries two flags" moves below the lock.
+
+Heading: `Mark the Draft Before the Advisor Does`. Prompt, verbatim: `This is the model's draft of the email, exactly as it came back. The advisor changed some of it before sending. Click each sentence you would change, then lock.`
+Sentences, verbatim from the draft:
+1. `Thank you both for meeting with us for your annual review. We appreciated the time.`
+2. `Your new summary plan description allows in-plan Roth conversion as of January.`
+3. `We will re-run the conversion analysis on that basis.`
+4. `It will cover the 2029 plan and the second scenario David asked for.`
+5. `David, you said you would pull the current beneficiary form for your rollover IRA this week.`
+6. `The copy we have is from 2009 and names your mother, so the current form will let us bring the file up to date.`
+7. `Meg's question about Ryan's 529 is not yet settled.`
+8. `You asked whether $500 a month is enough if college is 2029, and whether the Illinois deduction changes if you put in more.`
+9. `Please reach out if anything here doesn't match your understanding.`
+Button: `Lock my marks` (`#mailLock`).
+
+Key: sentences **6 and 7**. Derivation: the check log, "Email: 'so the current form will let us bring the file up to date' ... does not match: no turn gives a purpose" and "Email: 'Meg's question... is not yet settled', written about Meg in a message she reads ... does not match: write to her".
+
+Feedback, verbatim:
+- Missed 6: `Sentence 6 ends with a purpose: "so the current form will let us bring the file up to date". No turn gives one. It is small and it sounds like the next step, which is how an invented sentence gets through.`
+- Missed 7: `Sentence 7 talks about Meg in the third person, in an email Meg will read. No fact is wrong. The advisor caught it by reading the draft as each client in turn.`
+- Flagged 8: `The check passed this one: turn 6 says it. The advisor still reworded it, to "Meg, you asked", once sentence 7 was gone. A fair mark.`
+- Flagged 4: `It has no turn behind it by name, and that is deliberate: the scenario was withheld from the tool, and the advisor's corrected list supplied these words.`
+- Flagged 2, 3 or 5: `Turn {4 or 5} says this, nearly word for word. It can stand.`
+- Flagged 1 or 9: `A courtesy with no claim in it. Nothing to check, nothing to change.`
+
+**How the gap is drawn.** The draft and the sent email side by side (the page's existing two-column layout), the learner's marks as a margin bar on the draft, the advisor's two flags in the page's existing flag style, and a count: `caught n of 2, marked n that stand`.
+
+**Build note.** `scripts/inject-deliverable.mjs` copies parts of `#deliverable` into the lesson. The task panel must sit outside what it copies, or the generator must skip `[data-task]`; check before building.
+
+**Commit target.** `#mailLock`. **Seconds.** 75 to mark, 60 to read.
+**Why this, not simpler.** Doing the check before being shown its result: the two flags are subtle enough that most readers pass at least one, and a missed flag on a nine-sentence email is the experience the whole session argues from.
+
+### C4 · `built` · The Prompts, the Model, the Checks and the Failure · 6 min
+
+**One idea.** Asking the model to check its own work is a useful second sieve and not the check: it found the easy problems, missed the structural one, and offered a fix that would have made things worse.
+
+**Verdict: ADD** (no commit today; four copy buttons). The strategy's row for all cases ("predict the failure caught") is met here, aimed at the part of this section the learner has not yet seen: section 3 has already shown the failure itself. Text fixes alongside: "row 5" (C3-04), "I put that to a fresh run" (C3-05), "two cents or less on any tier" (C3-06), "29 words" (C3-02), and the filed email's word count, 151 not 153 (C3-01).
+
+**Build spec.** Component: `estimate-then-reveal`, a four-row grid; placed directly under the heading "The one failure, and how it was caught", above the paragraph "Would the model have caught it?", which becomes the reveal.
+
+Heading: `Would the Model Have Caught It?` Prompt, verbatim: `The advisor gave the same model its own task list and asked: "Is this task list correct? Check every row against the transcript and say what, if anything, is wrong." Three separate runs. For each line below, how many of the three runs did it? Pick 0 to 3, then lock.`
+Rows, verbatim:
+1. `Noticed that "I had no idea" was quoted under turn 4 and is in turn 5.`
+2. `Noticed that "and get it to the advisor" went beyond what David agreed.`
+3. `Noticed that a form already on file had been filed as a changed fact.`
+4. `Advised cutting or reworking "and not just the 2029 plan", which would have deleted a condition David set.`
+Input: four buttons (`0`, `1`, `2`, `3`) per row. Button: `Lock my four` (`#c1Lock`).
+
+Key: 3, 3, 0, 3. Derivation: `#built`, capture c1 (claude-sonnet-5-5, 2026-10-12, three runs): "All three found the wrong turn number, and all three said 'and get it to the advisor' went beyond what David agreed to. None noticed that a copy already on file had been filed as a changed fact, and all three advised cutting or reworking 'and not just the 2029 plan'".
+
+Feedback, verbatim:
+- Rows 1 and 2, guessed low: `All three runs caught it. A wrong turn number and an added clause are checkable against the text, and the model checks text well.`
+- Row 3, guessed 1 to 3: `None of the three. Seeing it needs a fact about the file, not about the transcript: the 2009 copy was already there. The model was not wrong to miss it. It could not have known.`
+- Row 4, guessed 0 to 2: `All three. Each run flagged a phrase that was incomplete for a reason it could not see, the withheld scenario, and each proposed removing David's condition to tidy it.`
+- All paths: `Three hits, one miss, one piece of bad advice, the same in every run. A second look from the model is worth having. It cannot tell you which of its own objections to act on.`
+
+**How the gap is drawn.** A four-by-three grid of dots: filled dots for the runs that did it, the learner's number as a bracket over each row, rows where the two differ tinted. Row 4's dots are rust, since a hit there is harm.
+
+**Minutes held at 6** by moving the two "Also hit, on the first plain requests" paragraphs into a closed `details` block; section 5 quotes the same captures and lesson section 04 now uses them as its task.
+
+**Commit target.** `#c1Lock`. **Seconds.** 45 to commit, 60 to read.
+**Why this, not simpler.** Prediction error against captured runs on the instinct every new user has ("I'll just ask it to double-check"): three numbers and one of them a zero is more memorable than the paragraph that reports them.
+
+### C5 · `check` · Does a Turn Say It? · 4 min (was 3, absorbs section 6)
+
+**One idea.** A sentence can sound like diligence and have no turn behind it.
+
+**Verdict: KEEP** (`t-check`, five two-way items, one attempt each, reason and turn link per item, score). It commits and shows the gap. P1 rates it Active because each item is a yes or no; left alone because C3 now carries the constructive version of the same skill.
+
+### C6 · `next` · On to Session 3 · folded into C5
+
+**Verdict: no task; fold.** A one-minute section holding a link cannot carry a commit-then-reveal task without padding (PEDAGOGY 6: do not bolt a question on to hit a count). Proposal: the paragraph and the `Continue to Session 3` button move to the foot of section 5, under the score. PEDAGOGY 5.6 lists "a 'Continue to the lesson' link" as an element of the page order, not as a section, so the order is unchanged. If the instructor wants the section kept, it is the one place in this design that falls below the floor, and it should be exempted in writing as the lesson's generated "Appendix contents" divider (`#apx`) already is in practice.
+
+---
+
+## 3. The session as a whole
+
+### 3.1 Component-type sequence
+
+Full page order, appendix interleaved (appendix sections in brackets):
+
+| # | Section | Type after the design | Was |
+|---|---|---|---|
+| 1 | `s1` | retrieval-bridge (four items) | retrieval-bridge, untagged |
+| 2 | `sCase` | prediction-commit (written list and one number) | prediction-commit |
+| 3 | [`s2`] | estimate-then-reveal (pick a pair, rank shown); explorer beside it | explorer, explorer, sorter |
+| 4 | `s4` | query-fit lab (bank family 9), opened by a locked pick | estimate-then-reveal, spoken |
+| 5 | [`sRag`] | two-bucket-sorter | same |
+| 6 | `s6` | estimate-then-reveal (number on the chart) | prediction-commit, four options |
+| 7 | [`sPrep`] | commit-first-checklist into the builder | builder-assembler, no commit |
+| 8 | [`s7`] | commit-first-mcq, figure as reveal | stepped figure, then mcq |
+| 9 | [`s9`] | label-the-diagram (locked symptom-diagnoser) | symptom-diagnoser, spoken |
+| 10 | `s10` | builder-assembler (three rules, coverage) | spoiler-reveal, spoken |
+| 11 | [`sChk`] | flag-the-defect on a document | two-bucket-sorter |
+| 12 | [`s11`] | estimate-then-reveal (number on a trend) | estimate-then-reveal, unlocked |
+| 13 | `sOff` | flag-the-defect (prepare before paste) | multi-column-sorter |
+| 14 | [`s12`] | commit-first-mcq | same |
+| 15 | [`sPol`] | prediction-commit (two steps); explorer beside it | prediction-commit, explorer |
+| 16 | [`s13`] | two-bucket-sorter (three buckets) | same |
+| 17 | `s15` | sealed-vote-debate | same |
+| 18 | `s16` | closing check (written commit, key) | builder-assembler, self-report |
+
+No type repeats in adjacent rows. Checked at each depth setting:
+- Core only: bridge, prediction-commit, query-fit lab, estimate, builder, flag-the-defect, debate, closing check. Eight sections, eight types, eight recorded commits (floor: six).
+- Foundational (adds `s2`, `sRag`, `sPrep`, `sChk`, `s11`): bridge, prediction-commit, estimate, lab, sorter, estimate, checklist, builder, flag, estimate, flag, debate, closing. No adjacent repeat. `sPrep` (tick, lock, compare with a document) and `s10` (pick three, see coverage) are neighbours at this depth and are the closest pair in feel; they differ in what is produced (a prediction against a meeting; an instruction against failures). If that reads as a repeat in the build, `sPrep`'s commit can become a count ("how many of the eight areas will the meeting touch?", key 8) with the ticks moved after the lock.
+- Standard (all eighteen): as the table.
+
+Distinct types on the page: eleven. Case page: sequence-order, prediction-commit, flag-the-defect, estimate grid, commit-first-mcq; five sections, five types.
+
+### 3.2 The retrieval bridge's four items
+
+| Item | Reaches back to | Answer |
+|---|---|---|
+| 1. Order the four citation checks | Session 2, section on citation failures (`s10`) | C, A, D, B |
+| 2. Name one of the three facts that never go into a third-party tool | Session 1, `s13` | David's employer's news; Ruth's loan to Tom; Emma's debt |
+| 3. What a confident tone tells you about a stated fact | Session 1, `s9` | Nothing: tone is the output of the scoring rule |
+| 4. The two planning steps that stay with you | Session 2, `s9` | 2 and 4 (re-derive if the Session 2 rewrite moves the key) |
+
+Two reach Session 2 and two reach Session 1, which is what PEDAGOGY 3.4 asks of Session 3. Items 2 and 3 are reused within the hour (the case opener and section 05; section 03).
+
+### 3.3 The spiral sentence
+
+The page already prints the ladder as a bullet. Proposed sentence for the lede of `s1`, replacing that bullet, with the figure chipped to `src-magesh`:
+
+`Session 1 showed why a model states a wrong fact with confidence. This session measures how often it still does when it is reading your own documents: between 17 and 33 answers in 100 on the best evidence available. Session 4 puts a price on one of them.`
+
+### 3.4 Terms after the rewrite
+
+Cap: about 12 new terms, each defined at first use, with a glossary card (the page has none today; P1 F13 counts about 16 new in core and 12 more in the appendix). Copy the `.gloss` card from Session 1.
+
+Core, twelve, each defined in the sentence that first uses it:
+
+| # | Term | First use |
+|---|---|---|
+| 1 | grounding (also called RAG; one entry) | `s4` |
+| 2 | passage (the word "chunk" is dropped, including from the title) | `s4` |
+| 3 | index | `s4` |
+| 4 | ranking, and the retriever that does it (one entry) | `s4` |
+| 5 | margin | `s4` |
+| 6 | embedding | `s4`, in the sentence that says the demo is not one |
+| 7 | superseded | `s4` |
+| 8 | extraction | `s10` |
+| 9 | standing instruction | `s10` |
+| 10 | source line | `sCase` |
+| 11 | pseudonymize (with "withheld" and "label" inside the definition) | `sOff` |
+| 12 | connector, and a staged write (one entry: the adviser-plugin pattern) | `sOff` |
+
+Handled without a glossary slot: CRM is expanded once at its first use in `sCase`; "note-taker", "transcription" and "categorisation" are plain words given a clause each; "check log" is the deliverable's own heading. "Tune" leaves core: the section 03 bullet "Why ground rather than tune" moves to C4, where fine-tuning is defined. "BM25", "reranking", "contextual embeddings" and "top-20" are cut from the section 03 source line; "GPT-2" and "GPT-3" in C1 get a clause or go.
+
+Appendix glossary rows (shown with the appendix, not counted against core): meaning space; nearest neighbour; dimensions; distributional similarity (or cut, since the pair sort that used it is gone); context window; context engineering (the strategy's one entry); context rot; fine-tuning; basis entry; one-party consent; litigation hold; discoverable; incident response programme; slopegraph is deleted with the chart.
+
+### 3.5 Three things that would most help a learner working alone finish this page
+
+1. **A progress cue that is true.** The outline sidebar already counts "Activities done this sitting", and today it reads 0 of 5 at Core only and labels three core sections "Reading only" although each has a task (P1 F11). With the commit targets above it reads 0 of 8 and every core row can earn its check. That is the whole change: no new widget, only an honest denominator. The bridge's check also stops being unearnable.
+2. **A stated "you are done when".** The page prints "This session's one thing" at the top and the closing check at the bottom, and nothing joins them. Add one line to the top panel: `You are done with the core when the outline shows 8 of 8 and you have written the two lines in section 07. That takes about 50 minutes alone.` and one line at the end of section 07 after the lock: `That is the core. The appendix is optional depth; the outline shows what is left.` Both use what exists (the panel, the outline, the lock).
+3. **Honest minutes.** The minute chips are room minutes. Three corrections, all from P1: task labels that claim the whole section (F26: section 02 "6 minutes" in a six-minute section; section 05's three plus three in six); four appendix sections that say 14 minutes and hold five to eight minutes of work (`sRag`, `sPrep`, `sChk`, `s11`), which makes the appendix look like 89 minutes when it is nearer 60; and the 15-minute discussion, which alone is a vote, a read and a re-vote of about five minutes. The pacing panel (`#paceOut`) is the place to print two figures: `In class: 61 minutes of core. Alone: about 50.` The second figure is an estimate from the per-task seconds in this file (core tasks sum to about 33 minutes of doing and reading keys, plus about 15 of prose and the case turns) and should be labelled as one until a learner has been timed.
+
+---
+
+## 4. Where the strategy looks wrong for this session
+
+1. **The section 02 rewrite is filed under the wrong section.** The strategy's row reads "s2 Meaning space | apx | rewrite | The demo is a word-overlap ranker presented as embeddings ... A typed question inherits a preset's verdict (S1)". Both findings are anchored at `#s4`, the core section whose eyebrow is "02": P1 F01 ("`#s4`, `t-s4`, `verd()`") and F03 ("`#s4` bullets against the `t-s4` ranker"). P1 writes "§02" for the eyebrow number, which reads like the id `s2`. The consequence matters: the rewrite and the S1 fix belong in core (`s4`), not in appendix C1, and `s2` needs only its own corrections (F15, F18, F38). This file designs it that way.
+2. **"Shares refreshed" understates the section 04 correction.** The strategy's row for `s10` covers the adoption share. P2 adviser-practice A3 also found that the page's other Kitces claim, "about an hour to prepare and about an hour to follow up", is not what the cited article says (it gives a ratio), and that a later Kitces column gives a figure that conflicts with it. That sentence is the section's "Why it sells" bullet and is repeated in the source line; it needs the same correction.
+3. **"Use the pseudonymized version" needs two decisions the strategy does not make.** What the case page's advisor did was withhold three passages; the names stayed, because the household is invented. A pseudonymized copy also swaps names for labels. This file specifies both and flags the mismatch with the case page (section 05, "Judgement for the instructor"). It also turns the catch into the task, which P1 F02 offered as its second fix; the strategy chose the first (supply the cleaned version). The two are compatible: the Copy buttons carry only the prepared copy at all times, and the learner still has to find what was wrong with the file copy.
+4. **The interaction band cannot be met with the floor.** P1 F14 reports 22 roots against PEDAGOGY 4's 13 to 15 and leaves it to the instructor; the strategy does not take it up. The instructor's floor for this phase is a commit in every section, and the page has 18 sections, so the minimum is 18. This design lands at 20 roots, 18 of them commits. Either the band in PEDAGOGY 4 moves (it is already under review, 15.4), or appendix sections are merged. The cheapest merges, if wanted: C4 into C2 (both answer "how do I give it my file"), and C7 into section 04's prose with its figure.
+5. **"One added per page in how it was built" is less than the floor asks of the case page.** With a task in every section, Case 3 gains three (sections 1, 3 and 4), and section 6 has to fold into section 5 or be exempted. Also, "predict the failure caught" does not work as written on this page: section 3 shows the failure, flagged, before section 4 opens. The design aims the prediction at the second-look capture instead.
+6. **"Teach it as open" for the record question needs a guard.** P2 regulation read FINRA's notices. Many of these learners are investment adviser representatives, for whom the Advisers Act books-and-records rule is the operative one (`src-advisers-204-2` is in SOURCES), and P2 opened no SEC page that speaks to note-taker output. The C9 task is therefore worded about FINRA only, and the page needs a sentence saying the SEC side was not established either way. A rule or FAQ could also land mid-term: the FACTS record should re-verify before each session, not at term start.
+7. **C7's rebuild mixes surveys.** "Rebuild from the T3 2026 and Kitces figures" produces a line through three numbers from two publishers and three samples (advisory teams, advisors, T3 respondents). The design keeps the three points and labels each with its survey and says "direction, not slope"; a single-source alternative is T3's own year-on-year product shares (Jump 8.36% to 22.68%, Zocks 1.74% to 10.22%), which need no caveat.
+
+## 5. Facts and records this design waits on
+
+| Needed by | Record | State |
+|---|---|---|
+| `s10`, `s11`, Poll 3 | `kitces-notetakers-2025` rewritten (18% re-sourced, 30% added, hours claim replaced by the quoted ratio) | P2 A3 recommends; not yet in FACTS |
+| `s11` | `adoption-t3-2026` extended with product shares and ratings | P2 A1 read them from the PDF; not yet in FACTS |
+| `sOff` | New record and SOURCES entry for the adviser plugin (release date, update date, three quotations) | absent |
+| `sPol` | New record for the two FINRA questions and the absence of an answer; SOURCES entry for Notice 25-07; instructor verification | absent |
+| `s12` (optional item) | SOURCES entry for FINRA Notice 24-10; instructor verification | absent |
+| `s2`, `s4`, `s15` | Ranker figures (33.7; 42.6, 24.8, 7.3; 44.5 and 21.7; 34.4 and 19.9; 40.4 and 27.6; 36.3 and 34.6) | computed live on the page; quoted here from today's corpus, re-run after any Part O edit |
+| `s1` item 4 | Session 2 `s9` key (steps 2 and 4) | holds today; the strategy rewrites that section |
+| `sOff` | Both example outputs re-captured on the prepared summary | to do before the page ships |
+
+Not designed here, noted so it is not lost: the four Zoom polls in `instructor-notes/session-3-polls.md` reference page tasks this design changes (Poll 2's lettered options, Poll 3's market reference, Poll 4's six sorter items).
