@@ -3854,7 +3854,7 @@ function lmOnConnect(){
 
 })();
 </script>
-<!-- OUTLINE:BEGIN v1 generated-by=scripts/build-outline.mjs -->
+<!-- OUTLINE:BEGIN v2 generated-by=scripts/build-outline.mjs -->
 <script>
 /* outline.js
    Builds the outline sidebar and the earned checks. Commits only: a task is earned when a control
@@ -3867,9 +3867,14 @@ function lmOnConnect(){
      [data-commit] on a control         activating it earns its task
      [data-commit-in="selector"]        on a container, for controls a page script builds later:
                                         activating a descendant that matches the selector earns the task
-     data-commit-needs="selector"       beside either: the commit counts only when a field matching
+     data-commit-needs="selector"       beside either: the commit counts only when every field matching
                                         the selector, in the nearest enclosing block that has one, holds
-                                        text (a lock-and-reveal on an empty box is a reveal)
+                                        text (a lock-and-reveal on an empty box is a reveal). All of them,
+                                        not any one of them: v2, 2026-12-07
+     data-empty                         set and cleared by the page's own script on a commit control (or on
+                                        its data-commit-in holder) while the answer it would record is still
+                                        empty or incomplete and is not held in text fields: ticks, toggles,
+                                        cells of a grid. A commit made while it is present does not count
    Only events the learner makes count: a click made by a page script is ignored.
    A task is the nearest [data-task] ancestor of the marked element, or the element itself. Buttons
    and other controls commit on click; text fields, selects and checkboxes commit on input or change.
@@ -3896,7 +3901,7 @@ tog.addEventListener('click',function(){var o=out.classList.toggle('open');tog.s
 document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
 function filled(ctl,root,sel){
   for(var a=ctl.parentElement;a;a=a.parentElement){var f=a.querySelectorAll(sel);
-    if(f.length){for(var i=0;i<f.length;i++)if((f[i].value||'').replace(/\s+/g,''))return true;return false}
+    if(f.length){for(var i=0;i<f.length;i++)if(!(f[i].value||'').replace(/\s+/g,''))return false;return true}
     if(a===root)break}
   return false}
 function hit(s,e){
@@ -3909,6 +3914,7 @@ function hit(s,e){
     if(!ctl||!holder.contains(ctl))return;root=taskOf(holder);needs=holder.getAttribute('data-commit-needs')}
   var field=/^(INPUT|TEXTAREA|SELECT)$/.test(ctl.tagName)&&!/^(button|submit|reset)$/.test(ctl.type||'');
   if(field?e.type==='click':e.type!=='click')return;
+  if(ctl.hasAttribute('data-empty')||(holder&&holder.hasAttribute('data-empty')))return;
   if(needs&&!filled(ctl,root,needs))return;
   if(done[s.id].indexOf(root)<0){done[s.id].push(root);paint()}}
 secs.forEach(function(s){
@@ -3935,16 +3941,17 @@ function paint(){var tot=0,dn=0;
       em.textContent=d+'/'+n;ck.setAttribute('aria-label',d>=n?'Done':d+' of '+n+' done')}});
   var el=document.getElementById('olAct');if(el)el.textContent='Activities done this sitting: '+dn+' of '+tot}
 function spy(){var c=secs[0];secs.forEach(function(s){if(shown(s)&&s.getBoundingClientRect().top<=140)c=s});
-  var total=0,elapsed=0,before=true;
-  secs.forEach(function(s){if(s===c)before=false;if(apx(s))return;var m=mins(s);total+=m;if(before)elapsed+=m});
+  var total=0,elapsed=0,before=true,hasApx=false;
+  secs.forEach(function(s){if(s===c)before=false;if(apx(s)){hasApx=true;return}var m=mins(s);total+=m;if(before)elapsed+=m});
   var mn=document.getElementById('olMin'),br=document.getElementById('olBar');
-  if(mn)mn.textContent=elapsed+' of '+total+' core min';if(br)br.style.setProperty('--pct',(total?Math.round(100*elapsed/total):0)+'%');
+  /* a page with no appendix has no core to count against: it says what is left, this section included */
+  if(mn)mn.textContent=hasApx?elapsed+' of '+total+' core min':'About '+(total-elapsed)+' min left';if(br)br.style.setProperty('--pct',(total?Math.round(100*elapsed/total):0)+'%');
   if(c!==cur){if(cur&&rows[cur.id])rows[cur.id].removeAttribute('aria-current');cur=c;if(rows[c.id])rows[c.id].setAttribute('aria-current','true')}}
 var tick=false;window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(function(){tick=false;spy()})}},{passive:true});
 var tier=document.getElementById('tierbar');if(tier)tier.addEventListener('click',function(){setTimeout(build,60)});
 build();
 })();
 </script>
-<!-- OUTLINE:END v1 -->
+<!-- OUTLINE:END v2 -->
 </body>
 </html>

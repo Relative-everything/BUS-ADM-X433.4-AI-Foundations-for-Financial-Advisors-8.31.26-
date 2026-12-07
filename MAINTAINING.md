@@ -577,14 +577,30 @@ NODE_PATH=$(npm root -g) node docs/design/meridian/test-outline.mjs   # the beha
 
 | What | Where it comes from | Where it lands |
 |---|---|---|
-| The script | `docs/design/meridian/assets/outline.js` | `<!-- OUTLINE:BEGIN v1 ... -->` to `<!-- OUTLINE:END v1 -->`, just before the page's own `</body>` (before `</html>` in `session-5`, which never closes its body), byte-identical in all six |
+| The script | `docs/design/meridian/assets/outline.js` | `<!-- OUTLINE:BEGIN v2 ... -->` to `<!-- OUTLINE:END v2 -->`, just before the page's own `</body>` (before `</html>` in `session-5`, which never closes its body), byte-identical in all six |
 | The commit markers | `docs/design/meridian/outline-commits.json`, one entry per `data-task` | `data-commit` on a control that is in the markup; `data-commit-in="<selector>"` on the task root when a page script builds the control; `data-commit-needs` beside either |
 | The bar | nothing | an empty `<div id="topbar" data-outline-bar></div>` first in `<body>` on sessions 3 to 5, which float their controls and had no bar; `outline.js` writes the page's `<title>` into it |
 
 Rules for changing it:
 
 - **Never edit the region or a marker in a lesson.** Edit `outline.js` or the map
-  and run the generator. Bump `v1` in both markers when the markup contract changes.
+  and run the generator. Bump the version in both markers when the markup contract
+  changes; the generator replaces a region of any earlier version. It is `v2` since
+  2026-12-07 (below).
+- **`data-commit-needs` means every matched field, not any one of them** (v2). The
+  commit counts only when all the fields the selector matches, in the nearest block
+  around the control that holds one, carry text. So a task with two answer boxes and
+  one lock (Session 2's readme lines, the Session 0.1 baseline guess) earns its check
+  when both are written. To keep a later, optional field out of the test, put the
+  commit's own fields and its button in one wrapper.
+- **`data-empty` is the page script's way to say "nothing to commit yet"** (v2), for
+  an answer that is not text: ticks, toggles, the cells of a grid. The page's script
+  sets the attribute on the commit control while the answer is empty or incomplete
+  and removes it when it is not; `outline.js` gives no credit for a commit made while
+  it is present. The generator neither stamps nor strips it. A control that is
+  `disabled` until the answer is complete needs neither attribute.
+- **The meter** reads "N of M core min" on a lesson with an appendix and "About N min
+  left" on a page with none (`session-0.1`), where N counts the section on screen.
 - **A check is earned by a commit, never by a reveal.** The map names the lock,
   commit or check button where a task has one, the options where choosing is the
   commit, the bucket in a sorter, and `null` for a sandbox, an explorer or a copy

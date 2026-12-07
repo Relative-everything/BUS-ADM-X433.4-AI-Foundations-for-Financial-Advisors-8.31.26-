@@ -1,6 +1,39 @@
 # P5 batch 2: source re-read (2026-12-08)
 
-In progress. Sections are appended as each record is read; the summary table is written last.
+Read 2026-12-08, batch 2 of the Phase 5 source re-read: 28 records. Read-only; no repository file other than this one was changed.
+
+Counts: CONFIRMED 6 · CORRECT THE RECORD 13 (of which 7 also CORRECT THE PAGE) · CORRECT THE PAGE only 1 · UNREADABLE 8. Three of the 13 (src-magesh, src-fbi-ic3-2025, src-secure2-107) had an unreadable record link and were checked against the authors' preprint, the report PDF and the GPO statute text instead.
+
+| Key | Verdict | Confidence earned | Note |
+|---|---|---|---|
+| src-magesh | CORRECT THE RECORD + PAGE (journal link UNREADABLE; read arXiv v1) | M today (H only if the journal article was read earlier) | 17/33/43%, 202 queries, misgrounded all match preprint; "tested May 2024" true only of Westlaw (others 22 Mar to 22 Apr 2024) |
+| src-sampling | UNREADABLE | not re-earned (page chip already M) | github.io blocked; repo page confirms author and purpose only; "nine controls", 2024-07 unverified |
+| src-laplace | UNREADABLE | not re-earned | gutenberg.org blocked; no chips, no measured claim |
+| src-dahl-fictions | CORRECT THE RECORD | H for 58–88%; M for 69% | Four models tested (PaLM 2 omitted from record); "69%" not in article text, only Figure 6 image |
+| src-eo-14434 | CONFIRMED | H | Sec. 2(a), 3(a), 3(b) quoted; "legislative definition due" is really proposed language due to the President |
+| src-daly | CORRECT THE RECORD + PAGE | H once wording follows the speech | Speech says "liability questions", "How would we supervise it?", "request for engagement"; not "responsibility", not "comment" |
+| src-synthid | CORRECT THE RECORD + PAGE | M | Page supports images/video/audio/Gemini text and detection only; no pixels, screenshot, tournament sampling, Imagen |
+| src-directory | CONFIRMED | H | Sidebar entry now "Customize" or "Plugins" |
+| src-tools3 | CONFIRMED | H | Dated June 2, 2026; "(each search or page read is one)" is the page's gloss |
+| src-gemini-privacy | CORRECT THE RECORD + PAGE | H for corrected figures; M not earned for 72 hours | Updated 2 Dec 2026: setting is "Gemini History"; off-state "around 2 months", not 72 hours |
+| src-meta-feed | UNREADABLE | not re-earned | tomsguide.com blocked |
+| src-anthropic-api-credits | CORRECT THE RECORD | H | Title now "...Max, Ultra, and Team plans"; $200 tier is Ultra; first quotation reworded on the page |
+| src-gemini-api-terms | UNREADABLE + CORRECT THE RECORD (link) | not re-earned | 301 to aistudio.google.com/docs/terms, host blocked |
+| src-fbi-ic3-2025 | CORRECT THE RECORD + PAGE (press release UNREADABLE; read report PDF) | H for figures | All five figures match the report; "undercount" / "a floor" not found in the report |
+| src-unit42-ipi | UNREADABLE | not re-earned | unit42.paloaltonetworks.com blocked |
+| src-agent-skills | CORRECT THE RECORD (minor) | H | Limits match; plans now "Pro, Max, Ultra, Team, and Enterprise ... with code execution enabled" |
+| src-anthropic-thinking | CORRECT THE RECORD + PAGE | H for the date only | Feb 24, 2025 visible thinking confirmed; "fallback when thinking is off" not on the page |
+| src-finra-4511 | CORRECT THE RECORD (minor) | H (both texts read) | 4511(a)-(c) quoted; three-year figure is 17 CFR 240.17a-4(b)(4), read on govinfo; add that link |
+| src-api-migration-2026-10-21 | CORRECT THE RECORD | H | 400 on temperature/top_p/top_k confirmed; "SDKs from major version 1.0" wrong (Python 2.0.0, Java 3.0.0, C# 13.0.0 ...) |
+| src-dellacqua | UNREADABLE | not re-earned | ssrn.com and hbs.edu blocked; session-5:3640 says more than the record |
+| src-pew-ai-summaries | UNREADABLE | not re-earned | pewresearch.org blocked |
+| src-claude-code-marketplace | CONFIRMED | H | `published: 2026` not on page |
+| src-secure2-107 | CORRECT THE RECORD (minor; congress.gov UNREADABLE, read GPO text) | H | Sec. 107(c) quoted in full; two chips do rest a cohort claim on it; session-2 and case-2 state the cohort differently |
+| src-aa-leaderboard | CORRECT THE PAGE | M (live) | Snapshot 65/62/60/59 matches today; "Opus 5.5 54 at High against 58 at Max" does not (52/59) |
+| src-claude-privacy-training | CORRECT THE RECORD + PAGE | M as recorded; H with both articles | 5-year, 30-day, 2- and 7-year figures are on article 10023548, not 10023580; no "Ultra", no default on either |
+| src-claude-web-search | CONFIRMED | H | All four scope points quoted |
+| src-claude-connectors | CONFIRMED | H | All four scope points quoted |
+| src-karpathy-intro | UNREADABLE | not re-earned | youtube.com blocked |
 
 Method note. Pages were fetched on 2026-12-08 from this container with curl through the agent proxy (HTTP status and final URL recorded per record) and the returned HTML was read as text; where curl was refused, WebFetch was tried. Quotations below are copied from the fetched page text. Nothing is from memory.
 
@@ -167,3 +200,141 @@ Method note. Pages were fetched on 2026-12-08 from this container with curl thro
   - :2068 "one is a weighted composite of ten evaluations": NOT FOUND ON this page (the leaderboard page does not give the count); the row above says "9 evaluations" on another key. The two served numbers disagree with each other.
 - Verdict: CORRECT THE PAGE (see list); record itself is sound apart from the title. Confidence M is right for a live leaderboard (H for today's reading, which will move).
 
+## src-magesh
+
+- Record link https://onlinelibrary.wiley.com/doi/10.1111/jels.12413: UNREADABLE from here (curl: proxy refuses the host; WebFetch: "getaddrinfo ENOTFOUND onlinelibrary.wiley.com", twice). The journal line (Journal of Empirical Legal Studies 22(2), 216-242, 2025) could not be checked against the publisher.
+- Alternative read: the authors' arXiv preprint, https://arxiv.org/abs/2405.20362 (abstract page via WebFetch; PDF arXiv:2405.20362v1, 30 May 2024, downloaded and read as text). Title "Hallucination-Free? Assessing the Reliability of Leading AI Legal Research Tools"; authors Varun Magesh, Faiz Surani, Matthew Dahl, Mirac Suzgun, Christopher D. Manning, Daniel E. Ho — match. The arXiv page lists no journal reference. **Everything below is from the preprint v1, not the published article; the published figures may differ and were not read.**
+- Rates: abstract: "we find that the AI research tools made by LexisNexis (Lexis+ AI) and Thomson Reuters (Westlaw AI-Assisted Research and Ask Practical Law AI) each hallucinate between 17% and 33% of the time." §6.1: "Over 1 in 6 of our queries caused Lexis+ AI and Ask Practical Law AI to respond with misleading or false information. And Westlaw hallucinated substantially more—one-third of its responses contained a hallucination." Figure 4 labels: 17%, 17%, 33%, 43% (GPT-4). "these systems are less prone to hallucination than GPT-4".
+- Queries: "we manually construct a preregistered dataset of over 200 legal queries"; "the sample size of 202 queries". Hand-scored: "we relied on our expert domain knowledge in law to hand-score each model response".
+- Unsupported citations: "A response is misgrounded if key factual propositions are cited but misinterpret the source or reference an inapplicable source." / "A response is considered hallucinated if it is either incorrect or misgrounded. In other words, if a model makes a false statement or falsely asserts that a source supports a statement, that constitutes a hallucination."
+- Test dates: "The dataset was preregistered on March 22, 2024 and all queries on Lexis+ AI, Ask Practical Law AI, and GPT-4 were run between March 22 and April 22, 2024. Queries on Westlaw's AI-AR system were run between May 23–27, 2024." **The record's and the pages' "tools tested May 2024" is right only for Westlaw AI-Assisted Research; Lexis+ AI and GPT-4 were run 22 March to 22 April 2024.**
+- Vendors' claims overstated: "We demonstrate that the providers' claims are overstated."
+- Chips:
+  - session-3:1751 "Lexis+ AI above 17%, Westlaw AI-Assisted Research about 33%, GPT-4 43%, tested May 2024" and session-3:2953 "tools tested May 2024": the date outruns the source for two of the three rows (see above). The numbers match the preprint.
+  - session-2:2199 "Purpose-built legal research products from LexisNexis and Thomson Reuters, marketed as retrieval-grounded, hallucinated on 17 to 33 percent of the same kind of question": "the same kind of question" as the Dahl study is the page's bridge; the two studies used different query sets (Dahl: generated queries about federal cases; Magesh: 202 hand-built research queries). The session-3 caption already says "cross-study comparison is illustrative"; the session-2 sentence does not.
+  - session-2:2207 "Figures reflect model and tool versions available in 2023–2024": consistent with the dates read.
+  - session-3:1746, session-4:4548 "unsupported answers on 17% to 33% of questions, against 43% with no documents": in the source the rate is "incorrect or misgrounded", so "unsupported answers" understates it slightly (it also counts plainly wrong answers); the 43% is GPT-4. Acceptable.
+  - session-3:2175 and session-5:3249: supported by the misgrounded definition.
+- Verdict: UNREADABLE for the record's own link; claims CONFIRMED against the authors' preprint with one correction: CORRECT THE RECORD and CORRECT THE PAGE on "tested May 2024" (see list). To verify the journal version: a browser on Wiley, or the article PDF from the instructor; onlinelibrary.wiley.com must be allowed in the session's network settings. Confidence: H is not earned today for the journal article as cited (not read); the preprint read supports M-to-H for the figures. Keep H only if the earlier audit read the published article in full.
+
+## src-dahl-fictions
+
+- Fetch: curl 403 (Cloudflare "Just a moment..."); WebFetch read https://academic.oup.com/jla/article/16/1/64/7699227 (first 100,000 of 186,088 characters, then the remainder searched). Quotations are those WebFetch returned.
+- Bibliographic: "Large Legal Fictions: Profiling Legal Hallucinations in Large Language Models"; Matthew Dahl, Varun Magesh, Mirac Suzgun, Daniel E Ho; "Journal of Legal Analysis, Volume 16, Issue 1, 2024, Pages 64–93"; "Published: 26 June 2024". Matches.
+- 58–88%: "LLMs hallucinate between 58% (ChatGPT 4) and 88% (Llama 2) of the time" ("when asked a direct, verifiable question about a randomly selected federal court case"). Abstract: "Using OpenAI's ChatGPT 4 and other public models, we show that LLMs hallucinate at least 58% of the time".
+- **"GPT-3.5 69%": NOT FOUND ON PAGE in text.** No "69%" occurs in the article text read; the per-model pooled rates are in Figure 6 (an image: "Hallucination rates by LLM, all reference-based tasks pooled."), which could not be read. The only "0.69x" strings are unrelated table cells.
+- "more than 800,000 verifiable legal questions": the page says "In total, we execute more than 800,000 queries—200,000+ per LLM". "Verifiable" is the paper's word for the question type, not attached to the 800,000 count; minor.
+- Models: "four popular LLMs: OpenAI's ChatGPT 4, OpenAI's ChatGPT 3.5, Google's PaLM 2, and Meta's Llama 2". The record's "Those three model names are a HISTORICAL FIXTURE" omits PaLM 2: the study tested four models, and the paper's names are "ChatGPT 4" and "ChatGPT 3.5".
+- Chips: session-2:2199 "General-purpose models tested on verifiable legal questions hallucinated on between 58 and 88 percent of them" — supported. session-2:2207 source line "GPT-4 58%, GPT-3.5 69%, Llama 2 88%" — 58 and 88 supported in text; 69 not verifiable from text.
+- Verdict: CORRECT THE RECORD (four models, not three; the 69% figure needs a locator, "Figure 6", and a human look at the figure, or should be dropped from scope and from the session-2 source line). Confidence H earned for 58–88%; the 69% is M until the figure is read.
+
+## src-daly
+
+- Fetch: curl 403 ("SEC.gov | Request Rate Threshold Exceeded"); WebFetch read the page three times. Quotations are those WebFetch returned (short consecutive excerpts).
+- Bibliographic: "Artificial Intelligence and the Future of Investment Management"; Brian Daly, Director, Division of Investment Management; Feb. 3, 2026; ICI Winter Board Meeting. Matches. Disclaimer on the page: remarks "do not necessarily reflect the views of the Commission, the Commissioners, or other members of the staff."
+- The open questions, in the speech's words, about a hypothetical "fund- or adviser-provided AI agent" that answers investors' questions: "Yes, there are liability questions." / "But there are also liability questions for the AI systems used by surgeons, law firms, and logistics firms moving critical goods around the world." / "These are not insurmountable challenges." / "Yes, there are also regulatory questions: Would the model be considered marketing?" / "Would it require registration as an investment adviser?" / "How would we supervise it?" / "These are real questions."
+- Elsewhere: "We hear that the greatest impediment to a more widespread adoption of AI is liability concerns." / "Many advisers are afraid that using AI creates exposure if (when) there are losses." / "But liability concerns should not be insurmountable obstacles."
+- "asks for comment": NOT FOUND. The speech says "So this is a request for engagement." and "please reach out"; the word "comment" does not occur in the remarks in that sense, and no comment period is opened.
+- "who is responsible when output is wrong": the words "responsible", "responsibility", "error" and "hallucinat-" do not occur in the speech (per the fetch). The speech speaks of "liability questions" and of "exposure if (when) there are losses".
+- "how it is supervised": the speech's question is "How would we supervise it?", "we" being the regulator and "it" the AI agent; it is not a statement about a firm's supervision of AI output.
+- Says nothing about watermarking, SynthID or token counts: confirmed (not mentioned). "Benchmarks" occurs once, as a sample investor question.
+- Chips (session-4:4040): "Some questions are open: in February 2026 the SEC's Director of Investment Management called responsibility and supervision for wrong AI output unsettled." This outruns the speech in three ways: "responsibility ... for wrong AI output" stands in for "liability questions"; "supervision" in the speech is the regulator asking how it would supervise an AI agent; and "unsettled" is the page's word where the speech says "These are real questions" and "not insurmountable challenges". The chip is H.
+- Verdict: CORRECT THE RECORD (scope: "liability questions" not "who is responsible when output is wrong"; "request for engagement" not "asks for comment"; the supervision question is the regulator's) and CORRECT THE PAGE (see list). Confidence H earned (primary read), once the wording follows the speech.
+
+## src-fbi-ic3-2025
+
+- Record link (fbi.gov press release): UNREADABLE. curl HTTP 403 (Cloudflare challenge), WebFetch "HTTP 403 Forbidden". The headline, the 7 April 2026 date and anything the release says in prose could not be checked.
+- Alternative read, the report itself: https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf (HTTP 200 via WebFetch, 3.2 MB PDF, text extracted and read). Title on the cover: "2025 IC3 ANNUAL REPORT", Federal Bureau of Investigation.
+- "2025 complaint highlights: 1,008,597 complaints; $20.877 billion in losses; 26% increase in losses from 2024; $20,699 Average Loss." — matches (the 26% is the increase in losses).
+- BEC: complaints table "BEC 24,768"; losses "BEC $3,046,598,558" — matches "$3.05 billion from 24,768 complaints".
+- AI: "Artificial Intelligence (AI) Used in Cybercrime ... 22,364 Complaints ... $893,346,472 Losses"; "In 2025, IC3 received more than 22,000 complaints reporting AI-related information. Adjusted losses of these complaints exceed $893 million."
+- "the report's first AI section": not stated in those words; the three-year comparison tables mark the row "* Crime Type or Descriptor was not captured in these years." Partial support only.
+- "which the FBI calls an undercount because victims must recognise AI to report it": NOT FOUND in the report text (no "undercount", "underreport", or equivalent in the AI section). It may be in the press release, which could not be read.
+- Chips: session-4:4489 "FBI, 2025: reported internet crime cost $20.9 billion; 22,364 complaints named AI" — supported. session-4:9133 "The FBI counted $893 million in AI-named losses in 2025, a floor [H measured]" — the figure is supported ("exceed $893 million"); "a floor" rests on the undercount statement that was not found in the report.
+- Verdict: figures CONFIRMED against the report; the record's own link UNREADABLE; one claim ("undercount", and the page's "a floor") NOT FOUND and needs the press release read in a browser, or should be re-sourced. Suggest adding the report PDF as the link for the figures. Confidence H earned for the five figures (primary report read); the undercount characterisation is unverified.
+
+## src-secure2-107
+
+- Record link (congress.gov bill page): UNREADABLE: curl 403 (Cloudflare), WebFetch "HTTP 403 Forbidden".
+- Alternative read, the enrolled statute at the Government Publishing Office: https://www.govinfo.gov/content/pkg/PLAW-117publ328/html/PLAW-117publ328.htm (HTTP 200, 5.9 MB, read as text). "[117th Congress Public Law 328]", "Public Law 117-328", 136 Stat. 4459. Division T is headed "DIVISION T--SECURE 2.0 ACT OF 2022". The record's date 2022-12-29 was not located in the text read (not searched for).
+- Primary text: "SEC. 107. INCREASE IN AGE FOR REQUIRED BEGINNING DATE FOR MANDATORY DISTRIBUTIONS. (a) In General.--Section 401(a)(9)(C)(i)(I) is amended by striking "age 72" and inserting "the applicable age". ... (c) Applicable Age.--Section 401(a)(9)(C) is amended by adding at the end the following new clause: "(v) Applicable age.-- (I) In the case of an individual who attains age 72 after December 31, 2022, and age 73 before January 1, 2033, the applicable age is 73. (II) In the case of an individual who attains age 74 after December 31, 2032, the applicable age is 75." ... (e) Effective Date.--The amendments made by this section shall apply to distributions required to be made after December 31, 2022, with respect to individuals who attain age 72 after such date."
+- Chips: session-2:1697/1698 and cases/case-2.html:1483/1484 name the section as a citation and give "www.congress.gov/bill/117th-congress/house-bill/2617"; the section exists and is on point. session-2:3704: "Age 73 is the applicable age for people born from 1951 to 1959; for anyone born in 1960 or later it is 75" and cases/case-2.html:1790: "born from 1951 to 1958 (the final regulations leave 1959 open); for anyone born in 1960 or later it is 75". The statute gives attained ages and dates, not birth years; both readings are derivations. The two pages state the 73 cohort differently (1951–1959 against 1951–1958); read literally, a person born in 1959 satisfies clause (I) (72 after 2022, 73 before 2033) and also clause (II) (74 after 2032), which is the overlap case-2 flags. Not an overstatement of the statute, but the two served sentences should agree; case-2's is the more careful.
+- The record says the key evidences "no page claim" (`figure_class: none`), yet session-2:3704 and case-2:1790 put an M chip to this key on the cohort sentence. The claim is supported by the text quoted above.
+- Verdict: record's link UNREADABLE; the statute CONFIRMED from govinfo. CORRECT THE RECORD (small): add the govinfo link so the cited text is readable, and note that two chips do rest a claim on it. With the primary text read in full, H is earned (record carries M).
+
+## src-gemini-api-terms
+
+- Fetch: https://ai.google.dev/gemini-api/terms now answers **301 Moved Permanently to https://aistudio.google.com/docs/terms**. The target is UNREADABLE from here: curl refused by the proxy, WebFetch "getaddrinfo ENOTFOUND aistudio.google.com". One alternative on the publisher's domain, ai.google.dev/gemini-api/docs/pricing, also redirects (301) to aistudio.google.com/docs/pricing.
+- Nothing in the record's scope (the two quotations, the unpaid/paid distinction) could be checked today.
+- Chip session-4:3728: "Google's terms for the free tier let it use what you submit to improve its products, and let human reviewers read it." Unverified today; it is a paraphrase of the two quotations the record carries.
+- Verdict: UNREADABLE, plus CORRECT THE RECORD for the link (note the redirect; final URL https://aistudio.google.com/docs/terms). To verify: a browser, or aistudio.google.com allowed in the session's network settings. Confidence M stands only on the earlier read; not re-earned today.
+
+## src-sampling
+
+- Record link https://artefact2.github.io/llm-sampling/: UNREADABLE (curl refused by proxy; WebFetch "getaddrinfo ENOTFOUND artefact2.github.io").
+- Alternative read: the repository page https://github.com/artefact2/llm-sampling (WebFetch, 200): owner Artefact2; description "A very simple interactive demo to understand the common LLM samplers."; Apache-2.0; gh-pages branch, 14 commits. The README names no sampler and the page shows no date. So "nine sampler controls" and "2024-07" are NOT VERIFIED.
+- Chip session-1:1990: "Algorithms follow the sampler definitions published in artefact2's LLM sampling visualiser (artefact2.github.io/llm-sampling), reimplemented here against an illustrative distribution. Worth running live — it uses recorded distributions from real models." [chip reads M on the page; the record carries H]. "recorded distributions from real models" and the count of nine could not be checked. That sentence also contains an em dash (EDITORIAL D1 is about new ones; noted only).
+- Verdict: UNREADABLE (existence and authorship confirmed from the repository page only). To verify: a browser on the page; artefact2.github.io allowed in network settings. Confidence: H not re-earned; the served chip already says M, and M is the honest level until the page is opened.
+
+## src-laplace
+
+- Record link https://www.gutenberg.org/ebooks/58881: UNREADABLE (curl refused; WebFetch "getaddrinfo ENOTFOUND www.gutenberg.org"; mirror gutenberg.pglaf.org likewise).
+- No chips on served pages; session-2's reference list carries the entry ("no measured claim rests on it").
+- Verdict: UNREADABLE. To verify: a browser (the ebook page gives title, translators Truscott and Emory, and the 1902 Wiley edition). Confidence H is not re-earned today; nothing measured depends on it.
+
+## src-dellacqua
+
+- Record link https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4573321: UNREADABLE (curl refused; WebFetch "getaddrinfo ENOTFOUND papers.ssrn.com"). Alternative https://www.hbs.edu/faculty/Pages/item.aspx?num=64700: "getaddrinfo ENOTFOUND www.hbs.edu". The Organization Science version was not attempted (no DOI in the record).
+- Nothing checked: 758 consultants, 7%, 18 tasks, 12.2%, 25.1%, more than 40%, 43% / 17%, 19 percentage points, and "published in Organization Science, 11 March 2026".
+- Chips to check when readable: session-5:3640 "The same consultants who gained 25% inside the model's reach were 19 points worse outside it, and could not tell which side they were on." Two things to test against the paper: whether the inside and outside tasks were done by the same consultants or by separate randomised groups, and whether the paper says participants "could not tell which side they were on". The record's scope does not carry either claim, so this sentence says more than the record does.
+- Verdict: UNREADABLE. To verify: the paper PDF from the instructor, or papers.ssrn.com / hbs.edu / pubsonline.informs.org allowed. Confidence M stands as recorded (not read in full); not re-earned.
+
+## src-pew-ai-summaries
+
+- Record link: UNREADABLE (curl refused; WebFetch "getaddrinfo ENOTFOUND www.pewresearch.org"). No alternative host tried: the short read lives only on that domain.
+- Nothing checked: 68,879 searches, 900 adults, March 2025, 8% against 15%, 1%, 26% against 16%.
+- Chips: session-5:3737 names the source only; the tool card in Appendix E10 carries the 8% and 15%.
+- Verdict: UNREADABLE. To verify: a browser; www.pewresearch.org allowed. Confidence M not re-earned.
+
+## src-unit42-ipi
+
+- Record link: UNREADABLE (curl refused; WebFetch "getaddrinfo ENOTFOUND unit42.paloaltonetworks.com").
+- Nothing checked: the title, 3 March 2026, "twenty-two payload techniques", zero-size fonts, off-screen text, runtime-assembled payloads, authority-override framing.
+- Chip session-4:8614: "In 2026 Unit 42 counted 22 payload techniques in the wild, from zero-size fonts to off-screen text." [H] Unverified today.
+- Verdict: UNREADABLE. To verify: a browser; unit42.paloaltonetworks.com allowed. Confidence H not re-earned today.
+
+## src-meta-feed
+
+- Record link: UNREADABLE (curl refused; WebFetch "getaddrinfo ENOTFOUND www.tomsguide.com").
+- Nothing checked: headline, author Bouman, 13 June 2025, the Share button, the kinds of private material, the lack of warning.
+- Chip session-4:7617: "Meta AI app, June 2025: a Share button posted private chats to a public feed, and many people had not realised their chats were public." Unverified today.
+- Verdict: UNREADABLE. To verify: a browser; www.tomsguide.com allowed. Confidence M not re-earned.
+
+## src-karpathy-intro
+
+- Record link: UNREADABLE (curl refused; WebFetch "getaddrinfo ENOTFOUND www.youtube.com"). The record's own notes say the page has never been fetched from a build container.
+- Nothing checked: title, upload date 2023-11-22, the 45:43 to 58:37 segment and its chapters.
+- Chip session-3:2213 (reading card): "[1hr Talk] Intro to Large Language Models, the segment 45:43 to 58:37 only. Karpathy, A., 2023-11-22. About 13 min". 58:37 minus 45:43 is 12 min 54 s, so "about 13 min" is arithmetic-consistent. The record's own audit note says an aggregator shows the upload as 23 November 2023, one day off the `published` date; unresolved.
+- Verdict: UNREADABLE. To verify: a browser on the video page (title, date, chapter list). Confidence M not re-earned.
+
+## Hosts that must be allowed (or opened in a browser) to finish this batch
+
+onlinelibrary.wiley.com, artefact2.github.io, www.gutenberg.org, papers.ssrn.com (or www.hbs.edu), www.pewresearch.org, unit42.paloaltonetworks.com, www.tomsguide.com, www.youtube.com, aistudio.google.com. Cloudflare-blocked for automated clients and needing a browser: www.fbi.gov, www.congress.gov (both covered here by ic3.gov and govinfo.gov).
+
+## CORRECT THE PAGE items
+
+1. session-4/index.html:7599 (plan calendar, Gemini off-state) `lab:'72 HOURS',say:'Kept 72 hours; not used to train.'` and :4202 "or 72 hours once Gemini's switch is off": Google's page (updated 2 Dec 2026) says "Even if Gemini History is turned off, future chats will still be saved for around 2 months".
+2. cases/case-4.html:2065 "Gemini Apps Activity starts on and auto-deletes after 18 months; with it off, chats are kept up to 72 hours": source supports the 18-month default auto-delete under "Gemini History"; "around 2 months" with it off; does not state that it starts on.
+3. session-4/index.html:4200 and :7596 "Keep Activity" as the name of Gemini's switch: the source now calls it "Gemini History" (the History setting).
+4. session-4/index.html:4040 "the SEC's Director of Investment Management called responsibility and supervision for wrong AI output unsettled": the speech says "Yes, there are liability questions" and "regulatory questions: Would the model be considered marketing? Would it require registration as an investment adviser? How would we supervise it? These are real questions."
+5. session-4/index.html (Appendix D8 image simulator, chip src-synthid) "Still there: a screenshot copies the pixels, and the mark is in the pixels": the SynthID page lists only "cropping, adding filters, changing frame rates, or lossy compression"; no screenshot, no "pixels".
+6. session-4/index.html (Appendix D8 source line and simulator) "a change to the pixels of an image that the eye cannot see ... the way Google's SynthID marks an image": the page supports "an invisible digital watermark" that "doesn't change the image or video quality"; "pixels" is not the source's.
+7. session-4/index.html (Appendix D6 deck, chip src-anthropic-thinking) "Manual step-by-step prompting is a fallback for when thinking is off.": not in the February 2025 post; only "extended, step-by-step thinking that is made visible to the user" on 24 Feb 2025 is.
+8. session-1/index.html:2068 "Claude Opus 5.5 scores 54 at High against 58 at Max.": today's leaderboard (index v5.0.2) gives 52 (51.79) at High and 59 (59.12) at Max; the sentence is undated and disagrees with the 59 in the snapshot row above it.
+9. session-1/index.html:2068 "one is a weighted composite of ten evaluations" against :2063 "a weighted average of 9 evaluations": the two served counts disagree; the leaderboard page gives neither.
+10. session-4/index.html:7920 "30 days if training is off, five years if it is on.": Anthropic's page says a conversation the person deletes is "Deleted from our back-end storage systems within 30 days" and de-identified data may be kept "up to 5 years in our model training pipelines"; it does not say undeleted chats are kept only 30 days.
+11. session-3/index.html:1751 and :2953 "tested May 2024" (Magesh): the preprint says Lexis+ AI, Ask Practical Law AI and GPT-4 "were run between March 22 and April 22, 2024"; only Westlaw AI-AR "between May 23–27, 2024".
+12. session-2/index.html:2199 "hallucinated on 17 to 33 percent of the same kind of question": the two studies used different query sets; the source supports "17% to 33%" on its own 202 legal research queries.
+13. session-4/index.html:9133 "$893 million in AI-named losses in 2025, a floor": the report supports "exceed $893 million"; the undercount reading was not found in the report (press release unread).
+14. session-2/index.html:3704 "born from 1951 to 1959" against cases/case-2.html:1790 "born from 1951 to 1958 (the final regulations leave 1959 open)": the statute supports case-2's caution; the two should agree.
+15. session-0.1/index.html:1447 (chips to other keys, found while reading this source) "Free, Pro, Max and Ultra accounts carry a setting called Help improve Claude" and "it is on unless you turn it off", followed at :1461 by "This page does not say which way your account starts": neither privacy article read names Ultra or a default, and the passage contradicts itself.

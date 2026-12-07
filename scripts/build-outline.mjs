@@ -9,19 +9,23 @@
  *
  * 1. THE REGION. docs/design/meridian/assets/outline.js is inlined into each lesson as
  *
- *        <!-- OUTLINE:BEGIN v1 generated-by=scripts/build-outline.mjs -->
+ *        <!-- OUTLINE:BEGIN v2 generated-by=scripts/build-outline.mjs -->
  *        <script> ... </script>
- *        <!-- OUTLINE:END v1 -->
+ *        <!-- OUTLINE:END v2 -->
  *
  *    just before </body>, byte-identical in all six lessons (session-0.1 and sessions 1 to 5). The hub
  *    and the case pages carry no outline. Bump the version in both markers when outline.js changes its
- *    markup contract. The script holds state in variables only: no storage, no request, no gating.
+ *    markup contract (v2, 2026-12-07: data-commit-needs asks for every matched field, and a control
+ *    carrying data-empty does not earn). A region of any earlier version is replaced. The script holds state in variables only: no storage, no request, no gating.
  *
  * 2. THE COMMIT MARKERS. docs/design/meridian/outline-commits.json says, task by task, which control
  *    records a learner's own answer. For each task this script stamps
  *        data-commit                      on a control named by id that exists in the page's markup
  *        data-commit-in="<selector>"      on the [data-task] root, for controls a page script builds
- *        data-commit-needs="<selector>"   beside either, when an empty answer box must not count
+ *        data-commit-needs="<selector>"   beside either, when an empty answer box must not count: every
+ *                                         field the selector matches must hold text
+ *    data-empty is not stamped here: a page's own script sets and clears it on a commit control whose
+ *    answer is ticks or toggles, and the generator leaves it alone.
  *    It only ever ADDS these three attributes, and removes ones the map no longer asks for. A task the
  *    map does not name, or a control it names that the page does not have, is an error, so the map
  *    cannot drift from the pages.
@@ -35,7 +39,8 @@ const REPO = join(dirname(fileURLToPath(import.meta.url)), '..');
 const CHECK = process.argv.includes('--check');
 const JS = readFileSync(join(REPO, 'docs/design/meridian/assets/outline.js'), 'utf8').trim();
 const MAP = JSON.parse(readFileSync(join(REPO, 'docs/design/meridian/outline-commits.json'), 'utf8'));
-const BEGIN = '<!-- OUTLINE:BEGIN v1 generated-by=scripts/build-outline.mjs -->', END = '<!-- OUTLINE:END v1 -->';
+const BEGIN = '<!-- OUTLINE:BEGIN v2 generated-by=scripts/build-outline.mjs -->', END = '<!-- OUTLINE:END v2 -->';
+const ANY_REGION = /\n?<!-- OUTLINE:BEGIN v\d+ generated-by=scripts\/build-outline\.mjs -->[\s\S]*?<!-- OUTLINE:END v\d+ -->/;
 if (/localStorage|sessionStorage|indexedDB|document\.cookie|fetch\(|XMLHttpRequest/.test(JS)) { console.error('FAIL  outline.js names a storage or network API'); process.exit(1); }
 const BAR = '<div id="topbar" data-outline-bar></div>';
 const REGION = BEGIN + '\n<script>\n' + JS + '\n</script>\n' + END;
@@ -47,8 +52,7 @@ let fail = 0, stale = 0; const hashes = new Set();
 for (const p of LESSONS) {
   const file = join(REPO, p), was = readFileSync(file, 'utf8'); let html = was;
   /* 1. strip every marker and the region, so the run is idempotent */
-  const a0 = html.indexOf(BEGIN), b0 = html.indexOf(END);
-  if (a0 >= 0 && b0 > a0) html = html.slice(0, a0).replace(/\n$/, '') + html.slice(b0 + END.length);
+  html = html.replace(ANY_REGION, '');
   html = html.replace(BAR + '\n', '');
   /* markers live only on opening tags outside scripts, styles and comments */
   const guard = []; html.replace(/<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>|<!--[\s\S]*?-->/gi, (m, i) => { guard.push([i, i + m.length]); return m; });
