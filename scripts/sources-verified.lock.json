@@ -1,7 +1,7 @@
 {
   "note": "NOTARISED. Every last_verified date in SOURCES.md, frozen. build-sources.mjs recomputes this digest on every parse and refuses to build if a date moved. Only scripts/attest-verified.mjs writes this file, and only at an interactive terminal. Do not hand-edit: a hand edit here and a matching hand edit in SOURCES.md is the one thing this pair cannot catch, and it is a lie about a human having read a source.",
   "updated_by": "--sync (records with an empty last_verified only)",
-  "digest": "4541597f30f19d854fc9355bdcff7f118050b4c6de828ce678ca990f64c157e4",
+  "digest": "d0d07b28479175082dca01c5d56155bbacee3fa7c91228948dcabc8d8101bcae",
   "entries": {
     "src-0din-gemini": {
       "last_verified": "",
@@ -43,6 +43,10 @@
       "last_verified": "",
       "verified_by": ""
     },
+    "src-agent-skills-aaif": {
+      "last_verified": "",
+      "verified_by": ""
+    },
     "src-anthropic-agents": {
       "last_verified": "",
       "verified_by": ""
@@ -60,6 +64,18 @@
       "verified_by": ""
     },
     "src-anthropic-certs": {
+      "last_verified": "",
+      "verified_by": ""
+    },
+    "src-anthropic-chrome-permissions": {
+      "last_verified": "",
+      "verified_by": ""
+    },
+    "src-anthropic-chrome-safely": {
+      "last_verified": "",
+      "verified_by": ""
+    },
+    "src-anthropic-cowork-safely": {
       "last_verified": "",
       "verified_by": ""
     },
@@ -99,11 +115,23 @@
       "last_verified": "",
       "verified_by": ""
     },
+    "src-anthropic-prompting": {
+      "last_verified": "",
+      "verified_by": ""
+    },
     "src-anthropic-prompting-101": {
       "last_verified": "",
       "verified_by": ""
     },
+    "src-anthropic-prompting-newest": {
+      "last_verified": "",
+      "verified_by": ""
+    },
     "src-anthropic-retention": {
+      "last_verified": "",
+      "verified_by": ""
+    },
+    "src-anthropic-skills-best-practices": {
       "last_verified": "",
       "verified_by": ""
     },
@@ -219,6 +247,14 @@
       "last_verified": "",
       "verified_by": ""
     },
+    "src-claude-personal-finance": {
+      "last_verified": "",
+      "verified_by": ""
+    },
+    "src-claude-plugins-page": {
+      "last_verified": "",
+      "verified_by": ""
+    },
     "src-claude-pricing": {
       "last_verified": "",
       "verified_by": ""
@@ -248,6 +284,10 @@
       "verified_by": ""
     },
     "src-claude-web-search": {
+      "last_verified": "",
+      "verified_by": ""
+    },
+    "src-colorado-sb26-189": {
       "last_verified": "",
       "verified_by": ""
     },
@@ -308,6 +348,10 @@
       "verified_by": ""
     },
     "src-finra-4511": {
+      "last_verified": "",
+      "verified_by": ""
+    },
+    "src-finra-agents-2026": {
       "last_verified": "",
       "verified_by": ""
     },
@@ -487,6 +531,10 @@
       "last_verified": "",
       "verified_by": ""
     },
+    "src-onweller-2026": {
+      "last_verified": "",
+      "verified_by": ""
+    },
     "src-openai-data": {
       "last_verified": "",
       "verified_by": ""
@@ -499,7 +547,15 @@
       "last_verified": "",
       "verified_by": ""
     },
+    "src-openai-model-guide-gpt6": {
+      "last_verified": "",
+      "verified_by": ""
+    },
     "src-openai-pricing": {
+      "last_verified": "",
+      "verified_by": ""
+    },
+    "src-openai-prompt-guidance": {
       "last_verified": "",
       "verified_by": ""
     },
@@ -524,6 +580,10 @@
       "verified_by": ""
     },
     "src-pricing": {
+      "last_verified": "",
+      "verified_by": ""
+    },
+    "src-rao-2026": {
       "last_verified": "",
       "verified_by": ""
     },

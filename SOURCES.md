@@ -1104,7 +1104,7 @@ link:           https://support.claude.com/en/articles/14328846-browse-skills-co
 published:      not applicable
 last_retrieved: 2026-10-27
 last_verified:
-retrieval_note: Audit 2026-10-27 (fetched in full): verified with corrections. Page shows Updated September 25, 2026. The earlier scope clause that organisation sharing is off by default is not on the page and is dropped. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check).
+retrieval_note: Audit 2026-10-27 (fetched in full): verified with corrections. Page shows Updated September 25, 2026. The earlier scope clause that organisation sharing is off by default is not on the page and is dropped. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-07: (semester overhaul, Phase 2 research) this record's page was not re-read. The changelog entry "One Plugins page in Claude" (20 November 2026, record src-claude-plugins-page) says one Plugins page replaces the separate Skills, Connectors and Plugins tabs and "Customize in the sidebar becomes Plugins", which makes the Session 0.1 click path wrong on personal plans.
 confidence:     H
 kind:           evidence
 moving_target:  true
@@ -1126,7 +1126,7 @@ link:           https://support.claude.com/en/articles/8664678-change-the-model-
 published:      not applicable
 last_retrieved: 2026-10-27
 last_verified:
-retrieval_note: Audit 2026-10-27 (fetched in full): verified with corrections. All six claims in scope are live, including the five effort levels, xhigh on Opus 4.7 and later, and that thinking cannot be switched off on Opus 5. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check).
+retrieval_note: Audit 2026-10-27 (fetched in full): verified with corrections. All six claims in scope are live, including the five effort levels, xhigh on Opus 4.7 and later, and that thinking cannot be switched off on Opus 5. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-07: (semester overhaul, Phase 2 research) article read in full, and its markdown again by the registry pass: five levels (Low, Medium, High, Extra high, Max); "Low and Medium work well for routine tasks and stretch your usage further"; "High offers the best overall balance of quality and speed"; thinking cannot be turned off on six named models (FACTS claude-effort-menu). last_retrieved is not advanced because the pages that cite this record have not been checked against the new text.
 confidence:     H
 kind:           evidence
 moving_target:  true
@@ -2125,7 +2125,7 @@ link:           https://platform.claude.com/docs/en/about-claude/model-deprecati
 published:      2026-09-30
 last_retrieved: 2026-11-14
 last_verified:
-retrieval_note: OPENED on 2026-10-02 and RE-OPENED on 2026-10-04 (platform.claude.com is reachable from this build). On 2026-10-04 every date the page carried on 2026-10-02 was unchanged; the not-sooner-than dates of the current and legacy models were added to the scope for the §02 calendar's new rows. The published date is the page's most recent deprecation announcement (Claude Sonnet 4.5, 30 September 2026); the page is updated in place with every announcement. RE-OPENED in full on 2026-10-12, after FACTS claude-model-ids-and-retirements read it in full on 2026-10-11: every date in the §02 calendar is unchanged, and the table now also lists claude-haiku-5-5 (Active, not sooner than 7 October 2027), with claude-haiku-4-5-20251001 still Active and not sooner than 15 October 2026. Audit 2026-10-27 (fetched in full): verified. Every one of the 24 dates, the lifecycle terms, the 60 days' notice and the testing advice match the live table; the page has added Mythos rows and an API parameter deprecations section (see scope). Audit 2026-11-14 (fetched in full): claude-fable-5-2 and claude-mythos-5-2 added, Active, not sooner than 9 November 2027; claude-fable-5-1 stays Active (1 September 2027); claude-sonnet-4-5-20250929 still retires 30 November 2026. Session 0.1 and Session 1 name Fable 5.2; the Session 2 sentence is dated October 2026 and the Session 5 calendar is a 12 October snapshot, both left as written (register). Later on 2026-11-14 the Session 5 §02 calendar gained the claude-fable-5-2 row and its source line reads opened 14 November 2026. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-07: (semester overhaul, Phase 2 research) page read in full. MOVED: claude-sonnet-4-5-20250929 is Retired (30 November 2026) and claude-opus-4-5-20251101 is Deprecated (23 November 2026, retiring 22 January 2027); FACTS claude-model-ids-and-retirements and claude-opus-4-5-retirement. last_retrieved is not advanced because Session 5 and Case 5 still state the retirement as upcoming.
+retrieval_note: OPENED on 2026-10-02 and RE-OPENED on 2026-10-04 (platform.claude.com is reachable from this build). On 2026-10-04 every date the page carried on 2026-10-02 was unchanged; the not-sooner-than dates of the current and legacy models were added to the scope for the §02 calendar's new rows. The published date is the page's most recent deprecation announcement (Claude Sonnet 4.5, 30 September 2026); the page is updated in place with every announcement. RE-OPENED in full on 2026-10-12, after FACTS claude-model-ids-and-retirements read it in full on 2026-10-11: every date in the §02 calendar is unchanged, and the table now also lists claude-haiku-5-5 (Active, not sooner than 7 October 2027), with claude-haiku-4-5-20251001 still Active and not sooner than 15 October 2026. Audit 2026-10-27 (fetched in full): verified. Every one of the 24 dates, the lifecycle terms, the 60 days' notice and the testing advice match the live table; the page has added Mythos rows and an API parameter deprecations section (see scope). Audit 2026-11-14 (fetched in full): claude-fable-5-2 and claude-mythos-5-2 added, Active, not sooner than 9 November 2027; claude-fable-5-1 stays Active (1 September 2027); claude-sonnet-4-5-20250929 still retires 30 November 2026. Session 0.1 and Session 1 name Fable 5.2; the Session 2 sentence is dated October 2026 and the Session 5 calendar is a 12 October snapshot, both left as written (register). Later on 2026-11-14 the Session 5 §02 calendar gained the claude-fable-5-2 row and its source line reads opened 14 November 2026. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-07: (semester overhaul, Phase 2 research) page read in full. MOVED: claude-sonnet-4-5-20250929 is Retired (30 November 2026) and claude-opus-4-5-20251101 is Deprecated (23 November 2026, retiring 22 January 2027); FACTS claude-model-ids-and-retirements and claude-opus-4-5-retirement. last_retrieved is not advanced because Session 5 and Case 5 still state the retirement as upcoming. The registry pass read the page's markdown the same day: 25 rows in the lifecycle table (FACTS claude-model-lifecycle-table-2026-12) and "For publicly released models, Anthropic gives at least 60 days' notice before retirement."; the API parameter table removes temperature, top_p and top_k in API version 2026-10-21 (FACTS claude-sampling-params-removed).
 content_changed: 2026-10-12. The page lists Claude Haiku 5.5 (claude-haiku-5-5, not sooner than 7 October 2027), which the 2026-10-04 pull did not record; Claude Haiku 4.5 keeps its 15 October 2026 date but is no longer one of the four current models. DEPENDENT LESSON ELEMENTS, RESOLVED 2026-10-12: the session-5 §02 calendar gained a Haiku 5.5 row and moved Haiku 4.5 to the legacy rows, and the lineup bullet no longer counts the legacy models.
 confidence:     H
 kind:           evidence
@@ -2969,7 +2969,7 @@ link:           https://support.claude.com/en/articles/11088861-use-research-on-
 published:      not applicable
 last_retrieved: 2026-10-27
 last_verified:
-retrieval_note: Fetched in full on 2026-10-13. The page carries the date 2 June 2026 where other articles say "Updated" with a relative time. Audit 2026-10-27 (fetched in full): verified with corrections. The page no longer shows a date; the 2 June 2026 date belongs to article 11095361 (src-tools3). Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check).
+retrieval_note: Fetched in full on 2026-10-13. The page carries the date 2 June 2026 where other articles say "Updated" with a relative time. Audit 2026-10-27 (fetched in full): verified with corrections. The page no longer shows a date; the 2 June 2026 date belongs to article 11095361 (src-tools3). Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-07: (semester overhaul, Phase 2 research) article read in full: "During research, Claude can use tools from your connectors automatically, without asking for approval each time."; on mobile "Claude only searches the web and doesn't use your connectors. You won't see an error or other sign that your connectors were skipped."; "Research runs on Claude Opus 5.5 and falls back to Claude Opus 4.8 when needed." last_retrieved is not advanced because Session 0.1 has not been checked against these lines.
 confidence:     H
 kind:           evidence
 moving_target:  true
@@ -3013,7 +3013,7 @@ link:           https://support.claude.com/en/articles/9519177-how-can-i-create-
 published:      not applicable
 last_retrieved: 2026-10-27
 last_verified:
-retrieval_note: Fetched in full on 2026-10-13 (the page reads "Updated over a week ago" and carries no publication date). Audit 2026-10-27 (fetched in full): verified. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check).
+retrieval_note: Fetched in full on 2026-10-13 (the page reads "Updated over a week ago" and carries no publication date). Audit 2026-10-27 (fetched in full): verified. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-07: (semester overhaul, Phase 2 research) article read as page HTML: "A new version of projects is now available in beta, rolling out in stages ... In the new version, a project is one conversation"; still stated for the classic version: "Free users can create a maximum of five projects." A learner's Projects screen may differ. last_retrieved is not advanced because Session 0.1 has not been checked against the new text.
 confidence:     H
 kind:           evidence
 moving_target:  true
@@ -3259,4 +3259,277 @@ confidence:     M
 kind:           evidence
 moving_target:  false
 scope:          "The 2024 Kitces Research on Advisor Productivity found that around 18% of advisory teams use some type of AI meeting notes tool." Also an Oasis Group test of six adviser notetakers, reported second hand: key data points captured with about 85% to 96% accuracy and action items 62% to 87%.
+```
+
+## src-anthropic-prompting
+
+```source
+title:          Prompting best practices
+author:         Anthropic
+publisher:      Claude Platform Docs
+link:           https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
+published:      not applicable
+last_retrieved: 2026-12-07
+last_verified:
+retrieval_note: Added 2026-12-07 at the request of the interaction designs, from the semester overhaul's Phase 2 research. Read in full (P2-practice-shifts F1, F5 to F7, F24; P2-anthropic B7). The registry pass fetched the page the same day and found the quoted lines. No page cites this record yet.
+confidence:     H
+kind:           evidence
+moving_target:  true
+figure_class:   vendor_policy
+recheck_before: every teaching of Session 2 sections 01 and the delegation section
+scope:          Anthropic's general prompting guide. Used for: soften emphasis written for older models; explain why instead of bare commands; a one-sentence role sets focus and tone; examples steer format, tone and structure; and the system-prompt block "Payments, account numbers, and financial records" ("Never initiate, send or release a payment, withdrawal or transfer of money yourself ... Prepare the payment request and leave the release to a person"; "The block guides Claude and doesn't enforce anything, so have a person approve each call to any tool that can move money.").
+```
+
+## src-anthropic-prompting-newest
+
+```source
+title:          Prompting Claude Fable 5.2
+author:         Anthropic
+publisher:      Claude Platform Docs
+link:           https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2
+published:      not applicable
+last_retrieved: 2026-12-07
+last_verified:
+retrieval_note: Added 2026-12-07 at the request of the interaction designs, from the semester overhaul's Phase 2 research. Read in full (P2-practice-shifts F2 to F4, F12, F15, F25, F43). The registry pass fetched the page the same day and found the quoted lines. No page cites this record yet.
+confidence:     H
+kind:           evidence
+moving_target:  true
+figure_class:   vendor product documentation
+recheck_before: every teaching of Session 2; the page is replaced when a newer model ships
+scope:          The vendor's prompting page for its newest model; the title and link change with each release, so name the model on a page only through a FACTS chip. Used for: prefer general instructions over prescriptive steps; an instruction containing "never" is treated as absolute; stale cautions build up through memory and instruction files; most of the capability gain arrives by high effort; write the final report "for an intelligent but low-context reader"; approve specifically ("Yes, run the migration on the staging database") instead of "continue".
+```
+
+## src-openai-prompt-guidance
+
+```source
+title:          Using GPT-6.2
+author:         OpenAI
+publisher:      OpenAI API docs
+link:           https://developers.openai.com/api/docs/guides/prompt-guidance
+published:      not applicable
+last_retrieved: 2026-12-07
+last_verified:
+retrieval_note: Added 2026-12-07 at the request of the interaction designs, from the semester overhaul's Phase 2 research. Read in full as raw markdown (P2-practice-shifts F8, F9, F12, F17). The registry pass fetched the page the same day and found the quoted lines. The page title is "Using GPT-6.2"; the findings call it the prompt-guidance page after its URL. No page cites this record yet.
+confidence:     H
+kind:           evidence
+moving_target:  true
+figure_class:   vendor product documentation
+recheck_before: every teaching of Session 2; the page is replaced when a newer model ships
+scope:          OpenAI's guide for its newest API models (GPT-6.2 Astra and Sol). Used for: "specify the outcome the model should complete and which decisions need the user's input"; revisit "be concise"; "Treat your final answer as the user's first look at your work"; and the unsupported sampling parameters (FACTS openai-sampling-params-unsupported). The longer GPT-5.6 guide (developers.openai.com/api/docs/guides/prompt-guidance-gpt-5p6, also read in full) carries "Describe the destination rather than prescribing every step" and "Avoid unnecessary absolute rules"; the current page does not repeat those lines.
+```
+
+## src-openai-model-guide-gpt6
+
+```source
+title:          A model guide for the GPT-6 family
+author:         OpenAI
+publisher:      OpenAI
+link:           https://openai.com/index/practical-guide-building-gpt-6/
+published:      2026-10-02
+last_retrieved: 2026-12-07
+last_verified:
+retrieval_note: Added 2026-12-07 at the request of the interaction designs, from the semester overhaul's Phase 2 research. Read in full (P2-practice-shifts F10). The registry pass fetched the page the same day and confirmed the title and the 2 October 2026 date; the Session 2 design calls it "the 2 October 2026 practical guide" after its URL and folds it into src-openai-prompt-guidance, but it is a separate document and has this record. No page cites this record yet.
+confidence:     H
+kind:           evidence
+moving_target:  false
+scope:          OpenAI's plain-language guide. Used for the four parts of a clear assignment ("the result you want, who it's for, the relevant context and constraints, and what counts as done") and for decision boundaries ("State which actions can proceed independently and which require approval, replacing blanket \"always ask\" rules with clear boundaries.").
+```
+
+## src-anthropic-chrome-permissions
+
+```source
+title:          Claude in Chrome permissions guide
+author:         Anthropic
+publisher:      Claude Help Center, support.claude.com article 12902446
+link:           https://support.claude.com/en/articles/12902446-claude-in-chrome-permissions-guide
+published:      not applicable
+last_retrieved: 2026-12-07
+last_verified:
+retrieval_note: Added 2026-12-07 at the request of the interaction designs, from the semester overhaul's Phase 2 research. Read in full (P2-practice-shifts F23). The registry pass fetched the page the same day and found the quoted lines. No page cites this record yet.
+confidence:     H
+kind:           evidence
+moving_target:  true
+figure_class:   vendor_policy
+recheck_before: every teaching of Session 4 and of the Session 2 delegation section
+scope:          The approval modes and what each checks: "Manually approve (Manual), formerly \"Ask before acting.\""; "Skip all approvals (Skip), formerly \"Act without asking.\" Claude doesn't pause to ask and nothing checks its actions automatically."; "no defense is perfect and no mode replaces your judgment." Mode names have changed once already (FACTS claude-approval-modes). The Session 2 design asks for this page as src-anthropic-permissions; this is that record.
+```
+
+## src-anthropic-chrome-safely
+
+```source
+title:          Use Claude in Chrome safely
+author:         Anthropic
+publisher:      Claude Help Center, support.claude.com article 12902428
+link:           https://support.claude.com/en/articles/12902428-use-claude-in-chrome-safely
+published:      not applicable
+last_retrieved: 2026-12-07
+last_verified:
+retrieval_note: Added 2026-12-07 at the request of the interaction designs, from the semester overhaul's Phase 2 research. Read in full (P2-practice-shifts F23, F46, F47). The registry pass fetched the page the same day and found the quoted lines. No page cites this record yet.
+confidence:     H
+kind:           evidence
+moving_target:  true
+figure_class:   vendor_policy
+recheck_before: every teaching of Session 4
+scope:          The vendor's own account of browser-agent risk: "You remain responsible for all browser actions taken by Claude performed on your behalf."; it advises against use for "Managing financial accounts or investments"; Claude is prohibited from "Engaging in stock trading or investment transactions"; "Important: The risk is not zero."; attack success "less than 0.08% against our internal testing" (the vendor's internal figure, not an independent one); whatever is visible in a tab can be captured in screenshots.
+```
+
+## src-anthropic-cowork-safely
+
+```source
+title:          Use Claude Cowork safely
+author:         Anthropic
+publisher:      Claude Help Center, support.claude.com article 13364135
+link:           https://support.claude.com/en/articles/13364135-use-claude-cowork-safely
+published:      not applicable
+last_retrieved: 2026-12-07
+last_verified:
+retrieval_note: Added 2026-12-07 at the request of the interaction designs, from the semester overhaul's Phase 2 research. The practice-shifts research read the first half in full (F45, F48) and the Anthropic research read the page HTML (B3). The registry pass fetched the page the same day and found the quoted lines. No page cites this record yet.
+confidence:     H
+kind:           evidence
+moving_target:  true
+figure_class:   vendor_policy
+recheck_before: every teaching of Session 4 and of Session 0.1 section 05
+scope:          The vendor's definition of when prompt injection can succeed: "two things must be true at the same time: Claude can read information outside your trusted boundary, and can perform actions that could compromise the user."; "Avoid granting access to local files with sensitive information, like financial documents."; "Connector tools you've set to \"Always allow\" aren't screened, unless the connector marks the tool as destructive."
+```
+
+## src-finra-agents-2026
+
+```source
+title:          Emerging trend in GenAI: Observations on AI agents
+author:         Financial Industry Regulatory Authority
+publisher:      FINRA
+link:           https://www.finra.org/media-center/blog/observations-on-ai-agents
+published:      2026-01-27
+last_retrieved: 2026-12-07
+last_verified:
+retrieval_note: Added 2026-12-07 at the request of the interaction designs, from the semester overhaul's Phase 2 research. Read in full (P2-practice-shifts F26). The registry pass fetched the page the same day and confirmed the title and the 27 January 2026 date. No page cites this record yet.
+confidence:     H
+kind:           evidence
+moving_target:  false
+scope:          FINRA's named risks for AI agents: "Autonomy: AI agents acting autonomously without human validation and approval. Scope and Authority: Agents may act beyond the user's actual or intended scope and authority. Auditability and Transparency: Complicated, multi-step agent reasoning tasks can make outcomes difficult to trace or explain". FINRA regulates broker-dealers, so for an RIA-only adviser this is a practice reference. The 2027 oversight report (src-finra2027) is the later statement.
+```
+
+## src-onweller-2026
+
+```source
+title:          Cited but not verified: Parsing and evaluating source attribution in LLM deep research agents
+author:         Onweller, H., Lumer, E., Huber, A., Ramchandani, P., Subbiah, V. K., & Feld, C.
+publisher:      arXiv preprint 2605.06635
+link:           https://arxiv.org/abs/2605.06635
+published:      2026-05-07
+last_retrieved: 2026-12-07
+last_verified:
+retrieval_note: Added 2026-12-07 at the request of the interaction designs, from the semester overhaul's Phase 2 research. Abstract page read, body not read (P2-practice-shifts F39). The registry pass fetched the abstract page the same day and took the title, the six authors and the submission date from its metadata. No page cites this record yet.
+confidence:     M
+kind:           evidence
+moving_target:  false
+scope:          Preprint, abstract only: "even the strongest frontier models maintain link validity above 94% and relevance above 80%, yet achieve only 39-77% factual accuracy"; accuracy falls as tool calls rise from 2 to 150. Not peer reviewed; an LLM-as-judge method; the models tested are earlier than the December 2026 flagships. Label it a preprint wherever it is cited.
+```
+
+## src-rao-2026
+
+```source
+title:          Detecting and correcting reference hallucinations in commercial LLMs and deep research agents
+author:         Rao, D., Wong, E., & Callison-Burch, C.
+publisher:      arXiv preprint 2604.03173
+link:           https://arxiv.org/abs/2604.03173
+published:      2026-04-03
+last_retrieved: 2026-12-07
+last_verified:
+retrieval_note: Added 2026-12-07 at the request of the interaction designs, from the semester overhaul's Phase 2 research. Abstract page read, body not read (P2-practice-shifts F39). The registry pass fetched the abstract page the same day and took the title, the three authors and the submission date from its metadata. No page cites this record yet.
+confidence:     M
+kind:           evidence
+moving_target:  false
+scope:          Preprint, abstract only: "3-13% of citation URLs are hallucinated"; deep research agents "generate substantially more citations per query than search-augmented LLMs but hallucinate URLs at higher rates." Not peer reviewed; the models tested are earlier than the December 2026 flagships. Label it a preprint wherever it is cited.
+```
+
+## src-colorado-sb26-189
+
+```source
+title:          Senate Bill 26-189, Automated Decision-Making Technology (Session Laws of Colorado 2026, chapter 131)
+author:         Colorado General Assembly
+publisher:      Colorado General Assembly
+link:           https://leg.colorado.gov/bills/sb26-189
+published:      2026-05-14
+last_retrieved: 2026-12-07
+last_verified:
+retrieval_note: Added 2026-12-07 at the request of the interaction designs, from the semester overhaul's Phase 2 research. The bill page and the 17-page session-law PDF linked from it (leg.colorado.gov/laws/session-laws/SB26-189/131/download) were read in full (P2-regulation, record 7). The registry pass fetched the bill page the same day and confirmed its title. No page cites this record yet.
+confidence:     H
+kind:           authority
+moving_target:  false
+scope:          The signed act. Section 5: the act takes effect 1 January 2027, except the rulemaking subsections and housekeeping sections, which took effect on passage; it applies to consequential decisions made on or after 1 January 2027. The bill page's "Effective Date 05/14/2026" is the date of the on-passage sections, not of the duties. Quotation in FACTS colorado-sb26-189. Whether the act reaches an adviser's use is a legal characterization the instructor verifies (PEDAGOGY 1.3).
+```
+
+## src-anthropic-skills-best-practices
+
+```source
+title:          Skill authoring best practices
+author:         Anthropic
+publisher:      Claude Platform Docs
+link:           https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices
+published:      not applicable
+last_retrieved: 2026-12-07
+last_verified:
+retrieval_note: Added 2026-12-07 at the request of the interaction designs, from the semester overhaul's Phase 2 research. Sections read, not the whole page, so M (P2-practice-shifts F42). The registry pass fetched the page the same day and found the quoted lines. No page cites this record yet.
+confidence:     M
+kind:           evidence
+moving_target:  true
+figure_class:   vendor product documentation
+recheck_before: every teaching of Session 5 and of the Session 0.1 skill exercise
+scope:          How the vendor says to build and test a skill: "Create evaluations BEFORE writing extensive documentation."; build three scenarios, run them, compare against a baseline, refine; "Test your Skill with all the models you plan to use it with."
+```
+
+## src-agent-skills-aaif
+
+```source
+title:          Donating Agent Skills to the Agentic AI Foundation
+author:         Anthropic
+publisher:      Anthropic
+link:           https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation
+published:      2026-10-22
+last_retrieved: 2026-12-07
+last_verified:
+retrieval_note: Added 2026-12-07 at the request of the interaction designs, from the semester overhaul's Phase 2 research. Page HTML read (P2-anthropic B10); the changelog entry of the same date read in full (P2-practice-shifts F29). The registry pass fetched the post the same day and confirmed the title, the date and two quoted sentences. No page cites this record yet.
+confidence:     H
+kind:           evidence
+moving_target:  false
+scope:          Agent Skills became an open standard under the Linux Foundation's Agentic AI Foundation, the same home as MCP; the post's definition of a skill and its count of adopting platforms are quoted in FACTS agent-skills-standard.
+```
+
+## src-claude-plugins-page
+
+```source
+title:          One Plugins page in Claude
+author:         Anthropic
+publisher:      claude.com changelog
+link:           https://claude.com/changelog/plugins-page
+published:      2026-11-20
+last_retrieved: 2026-12-07
+last_verified:
+retrieval_note: Added 2026-12-07 at the request of the interaction designs, from the semester overhaul's Phase 2 research. Read in full (P2-practice-shifts F28). The registry pass fetched the entry the same day and confirmed the title and date. No page cites this record yet.
+confidence:     H
+kind:           evidence
+moving_target:  true
+figure_class:   vendor product documentation
+recheck_before: every teaching of Session 0.1 sections 05 and 06
+scope:          The click path changed: "One Plugins page now replaces the separate Skills, Connectors, and Plugins tabs, and Customize in the sidebar becomes Plugins." Free, Pro, Max and Ultra from 20 November 2026; Team from 30 November 2026; Enterprise to follow. A learner on a plan not yet moved still sees the old tabs.
+```
+
+## src-claude-personal-finance
+
+```source
+title:          Use Personal Finance in Claude
+author:         Anthropic
+publisher:      Claude Help Center, support.claude.com article 18185620
+link:           https://support.claude.com/en/articles/18185620-use-personal-finance-with-claude
+published:      not applicable
+last_retrieved: 2026-12-07
+last_verified:
+retrieval_note: Added 2026-12-07 at the request of the interaction designs, from the semester overhaul's Phase 2 research. Page HTML read (P2-anthropic B9). The registry pass fetched the page the same day and found the quoted lines. No page cites this record yet.
+confidence:     H
+kind:           evidence
+moving_target:  true
+figure_class:   vendor_policy
+recheck_before: every teaching of the Session 3 and Session 5 sections that name it
+scope:          A consumer feature, in beta on Pro, Max and Ultra in the US only, that links a person's bank, card, loan and investment accounts read-only through Plaid. It is not on Team or Enterprise, so it is what a client may bring to a meeting, not an adviser tool. Quotations in FACTS claude-personal-finance.
 ```

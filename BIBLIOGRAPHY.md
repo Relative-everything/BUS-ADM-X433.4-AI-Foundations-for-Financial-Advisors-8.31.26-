@@ -5,8 +5,8 @@ the next run overwrites it.** To change an entry, change `SOURCES.md`. To change
 a reference count, change where the corpus cites the source — the counts here are
 read off the chips, never typed.
 
-**154 works, 729 references across 11 lessons.** 142 are
-cited by at least one claim; 12 are listed by a lesson without carrying a
+**169 works, 729 references across 11 lessons.** 142 are
+cited by at least one claim; 27 are listed by a lesson without carrying a
 chip, and the reason each is exempt — or is not — is in the second table.
 
 **52 records carry at least one field this repository could not verify, and
@@ -2733,13 +2733,28 @@ source that does not belong in that lesson's footer.
 |---|---|---|---|
 | `src-anthropic-aup` | evidence |  | **NO — finding** |
 | `src-claude-financial-advisors` | evidence |  | **NO — finding** |
+| `src-anthropic-prompting` | evidence |  | **NO — finding** |
+| `src-anthropic-prompting-newest` | evidence |  | **NO — finding** |
+| `src-anthropic-chrome-permissions` | evidence |  | **NO — finding** |
+| `src-anthropic-chrome-safely` | evidence |  | **NO — finding** |
+| `src-anthropic-cowork-safely` | evidence |  | **NO — finding** |
+| `src-anthropic-skills-best-practices` | evidence |  | **NO — finding** |
+| `src-agent-skills-aaif` | evidence |  | **NO — finding** |
+| `src-claude-plugins-page` | evidence |  | **NO — finding** |
+| `src-claude-personal-finance` | evidence |  | **NO — finding** |
 | `src-capitalone` | background |  | yes, by kind |
+| `src-colorado-sb26-189` | authority |  | yes, by kind |
 | `src-finra2027` | evidence |  | **NO — finding** |
+| `src-finra-agents-2026` | evidence |  | **NO — finding** |
 | `src-hallowell` | fabricated | S4 | yes, by kind |
 | `src-kitces-advisortech` | background |  | yes, by kind |
 | `src-kessler` | fabricated | S2 | yes, by kind |
 | `src-morningstar` | background | S2 | yes, by kind |
 | `src-laplace` | background | S2 | yes, by kind |
+| `src-onweller-2026` | evidence |  | **NO — finding** |
 | `src-openai-deprecations` | evidence |  | **NO — finding** |
+| `src-openai-prompt-guidance` | evidence |  | **NO — finding** |
+| `src-openai-model-guide-gpt6` | evidence |  | **NO — finding** |
+| `src-rao-2026` | evidence |  | **NO — finding** |
 | `src-kitces-notetaker-risks` | evidence |  | **NO — finding** |
 | `src-equifax` | background |  | yes, by kind |

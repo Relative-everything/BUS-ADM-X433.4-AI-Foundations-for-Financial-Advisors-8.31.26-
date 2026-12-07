@@ -8,7 +8,7 @@ set rather than a reconciliation between two files that will drift the way the
 appendix index drifted. Every row below is derived from a `moving_target` record
 in `SOURCES.md` and from the chips the corpus actually carries.
 
-**68 of 154 works are moving targets, feeding 363 of
+**77 of 169 works are moving targets, feeding 363 of
 729 references.**
 
 
@@ -1063,6 +1063,114 @@ version string means the version is not tracking the data.
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** |
 | Re-check before | every teaching of Session 5 section 00 |
+| References | 0 |
+| Feeds | *nothing on the page* |
+
+### `src-anthropic-prompting` — Prompting best practices
+
+| | |
+|---|---|
+| Figure class | `vendor_policy` |
+| Index version | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-07 |
+| Last verified by the instructor | **EMPTY** |
+| Re-check before | every teaching of Session 2 sections 01 and the delegation section |
+| References | 0 |
+| Feeds | *nothing on the page* |
+
+### `src-anthropic-prompting-newest` — Prompting Claude Fable 5.2
+
+| | |
+|---|---|
+| Figure class | `vendor product documentation` |
+| Index version | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-07 |
+| Last verified by the instructor | **EMPTY** |
+| Re-check before | every teaching of Session 2; the page is replaced when a newer model ships |
+| References | 0 |
+| Feeds | *nothing on the page* |
+
+### `src-openai-prompt-guidance` — Using GPT-6.2
+
+| | |
+|---|---|
+| Figure class | `vendor product documentation` |
+| Index version | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-07 |
+| Last verified by the instructor | **EMPTY** |
+| Re-check before | every teaching of Session 2; the page is replaced when a newer model ships |
+| References | 0 |
+| Feeds | *nothing on the page* |
+
+### `src-anthropic-chrome-permissions` — Claude in Chrome permissions guide
+
+| | |
+|---|---|
+| Figure class | `vendor_policy` |
+| Index version | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-07 |
+| Last verified by the instructor | **EMPTY** |
+| Re-check before | every teaching of Session 4 and of the Session 2 delegation section |
+| References | 0 |
+| Feeds | *nothing on the page* |
+
+### `src-anthropic-chrome-safely` — Use Claude in Chrome safely
+
+| | |
+|---|---|
+| Figure class | `vendor_policy` |
+| Index version | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-07 |
+| Last verified by the instructor | **EMPTY** |
+| Re-check before | every teaching of Session 4 |
+| References | 0 |
+| Feeds | *nothing on the page* |
+
+### `src-anthropic-cowork-safely` — Use Claude Cowork safely
+
+| | |
+|---|---|
+| Figure class | `vendor_policy` |
+| Index version | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-07 |
+| Last verified by the instructor | **EMPTY** |
+| Re-check before | every teaching of Session 4 and of Session 0.1 section 05 |
+| References | 0 |
+| Feeds | *nothing on the page* |
+
+### `src-anthropic-skills-best-practices` — Skill authoring best practices
+
+| | |
+|---|---|
+| Figure class | `vendor product documentation` |
+| Index version | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-07 |
+| Last verified by the instructor | **EMPTY** |
+| Re-check before | every teaching of Session 5 and of the Session 0.1 skill exercise |
+| References | 0 |
+| Feeds | *nothing on the page* |
+
+### `src-claude-plugins-page` — One Plugins page in Claude
+
+| | |
+|---|---|
+| Figure class | `vendor product documentation` |
+| Index version | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-07 |
+| Last verified by the instructor | **EMPTY** |
+| Re-check before | every teaching of Session 0.1 sections 05 and 06 |
+| References | 0 |
+| Feeds | *nothing on the page* |
+
+### `src-claude-personal-finance` — Use Personal Finance in Claude
+
+| | |
+|---|---|
+| Figure class | `vendor_policy` |
+| Index version | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-07 |
+| Last verified by the instructor | **EMPTY** |
+| Re-check before | every teaching of the Session 3 and Session 5 sections that name it |
 | References | 0 |
 | Feeds | *nothing on the page* |
 
