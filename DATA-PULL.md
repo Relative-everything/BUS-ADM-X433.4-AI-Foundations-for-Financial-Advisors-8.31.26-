@@ -8,7 +8,7 @@ set rather than a reconciliation between two files that will drift the way the
 appendix index drifted. Every row below is derived from a `moving_target` record
 in `SOURCES.md` and from the chips the corpus actually carries.
 
-**65 of 148 works are moving targets, feeding 363 of
+**68 of 154 works are moving targets, feeding 363 of
 729 references.**
 
 
@@ -30,7 +30,7 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 reading convention, not a date, and no day is invented.
 
 - src-aa: session-2 retrieved "2026-08" — a month, not a day; ordered at 2026-08-01 for the rule below
-- src-charlotin: last_retrieved "2026-06" — a month, not a day
+- src-charlotin: session-2 retrieved "2026-06" — a month, not a day; ordered at 2026-06-01 for the rule below
 
 
 **VIOLATED.** This is report §3.7's G3, stated
@@ -72,7 +72,7 @@ version string means the version is not tracking the data.
 |---|---|
 | Figure class | `price` |
 | Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | 2026-11-14 |
+| Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** |
 | Re-check before | every teaching of session-1 Appendix A2, Appendix A7 and Appendix A8 |
 | References | 41 |
@@ -110,7 +110,7 @@ version string means the version is not tracking the data.
 |---|---|
 | Figure class | `vendor_policy` |
 | Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | 2026-10-27 |
+| Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** |
 | Re-check before | every teaching of session-4 Appendices D8 and D9 |
 | References | 18 |
@@ -122,7 +122,7 @@ version string means the version is not tracking the data.
 |---|---|
 | Figure class | `vendor_pricing` |
 | Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | 2026-11-14 |
+| Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** |
 | Re-check before | every teaching of session-4 Appendix D2 |
 | References | 14 |
@@ -142,7 +142,7 @@ version string means the version is not tracking the data.
 |---|---|
 | Figure class | `vendor_policy` |
 | Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | 2026-11-14 |
+| Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** |
 | Re-check before | every teaching of session-0.1 |
 | References | 12 |
@@ -176,7 +176,7 @@ version string means the version is not tracking the data.
 |---|---|
 | Figure class | `vendor_policy` |
 | Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | 2026-09-13 |
+| Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** |
 | Re-check before | every teaching of session-2 s0, the retrieval bridge (unnumbered) |
 | References | 11 |
@@ -253,7 +253,7 @@ version string means the version is not tracking the data.
 |---|---|
 | Figure class | `vendor_policy` |
 | Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | 2026-11-14 |
+| Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** |
 | Re-check before | every teaching of session-4 Appendix D2 |
 | References | 8 |
@@ -375,7 +375,7 @@ version string means the version is not tracking the data.
 |---|---|
 | Figure class | `vendor model lineup` |
 | Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | 2026-11-14 |
+| Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** |
 | Re-check before | each teaching of Session 5 |
 | References | 4 |
@@ -417,7 +417,7 @@ version string means the version is not tracking the data.
 |---|---|
 | Figure class | `vendor_policy` |
 | Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | 2026-10-27 |
+| Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** |
 | Re-check before | every teaching of session-4 Appendices D8 and D9 |
 | References | 4 |
@@ -435,7 +435,7 @@ version string means the version is not tracking the data.
 |---|---|
 | Figure class | `vendor_policy` |
 | Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | 2026-11-14 |
+| Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** |
 | Re-check before | the start of each term |
 | References | 4 |
@@ -579,7 +579,7 @@ version string means the version is not tracking the data.
 |---|---|
 | Figure class | `leaderboard_position` |
 | Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** |
 | Re-check before | session-4 Appendix D4 cites this record (three chips); the link points at the 2025 archive and the 2026 edition's URL is confirmed from a browser (term-start checklist item 11) |
 | References | 2 |
@@ -615,7 +615,7 @@ version string means the version is not tracking the data.
 |---|---|
 | Figure class | `vendor_pricing` |
 | Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | 2026-10-11 |
+| Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** |
 | Re-check before | every teaching of session-1 Appendix A7 and case-4 |
 | References | 2 |
@@ -625,8 +625,8 @@ version string means the version is not tracking the data.
 
 | Pull | Lesson | Retrieved | Index version | Figures it landed in |
 |---|---|---|---|---|
-| GEMINI-PLANS-001 | S1 | 2026-10-11 | **[UNVERIFIED, needs source]** | Google AI Plus $4.99; Google AI Pro $19.99; Google AI Ultra $99.99 (5x) or $199.99 (20x) a month (FACTS gemini-plans, primary-domain snippets read 2026-10-11) |
-| GEMINI-PLANS-002 | case-4 | 2026-10-11 | **[UNVERIFIED, needs source]** | Google AI Plus $4.99; Google AI Pro $19.99; Google AI Ultra $99.99 (5x) or $199.99 (20x) a month (FACTS gemini-plans, primary-domain snippets read 2026-10-11) |
+| GEMINI-PLANS-001 | S1 | 2026-12-07 | **[UNVERIFIED, needs source]** | Google AI Plus $4.99; Google AI Pro $19.99; Google AI Ultra $99.99 (5x) or $199.99 (20x) a month (FACTS gemini-plans, primary-domain snippets read 2026-10-11) |
+| GEMINI-PLANS-002 | case-4 | 2026-12-07 | **[UNVERIFIED, needs source]** | Google AI Plus $4.99; Google AI Pro $19.99; Google AI Ultra $99.99 (5x) or $199.99 (20x) a month (FACTS gemini-plans, primary-domain snippets read 2026-10-11) |
 
 ### `src-anthropic-api-credits` — API credits for Max and Team plans
 
@@ -784,11 +784,17 @@ version string means the version is not tracking the data.
 |---|---|
 | Figure class | `cumulative_counter` |
 | Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | 2026-06 **· PARTIAL, month only** |
+| Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** |
 | Re-check before | every teaching of session-2 §05 |
 | References | 1 |
 | Feeds | S2 `#s10` |
+
+**Registered retrievals**
+
+| Pull | Lesson | Retrieved | Index version | Figures it landed in |
+|---|---|---|---|---|
+| CHARLOTIN-001 | S2 | 2026-06 | **[UNVERIFIED, needs source]** | the cumulative count the page states as of 9 June 2026; the database showed 2,417 cases on 2026-12-07 |
 
 ### `src-directory` — Browse skills, connectors, and plugins in one directory
 
@@ -850,7 +856,7 @@ version string means the version is not tracking the data.
 |---|---|
 | Figure class | `survey` |
 | Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | 2026-11-14 |
+| Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** |
 | Re-check before | every teaching of session-4 Appendix D4 |
 | References | 1 |
@@ -994,7 +1000,7 @@ version string means the version is not tracking the data.
 |---|---|
 | Figure class | `none` |
 | Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | 2026-10-27 |
+| Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** |
 | Re-check before | the week before the session that assigns it |
 | References | 1 |
@@ -1018,9 +1024,45 @@ version string means the version is not tracking the data.
 |---|---|
 | Figure class | `cumulative_counter` |
 | Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** |
 | Re-check before | every teaching of session-3 Appendix C7 |
+| References | 0 |
+| Feeds | *nothing on the page* |
+
+### `src-anthropic-aup` — Usage Policy
+
+| | |
+|---|---|
+| Figure class | `vendor_policy` |
+| Index version | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-07 |
+| Last verified by the instructor | **EMPTY** |
+| Re-check before | every teaching of the Session 1 disclosure discussion and Session 4 section 01 |
+| References | 0 |
+| Feeds | *nothing on the page* |
+
+### `src-claude-financial-advisors` — Claude for Financial Advisors
+
+| | |
+|---|---|
+| Figure class | `vendor_policy` |
+| Index version | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-07 |
+| Last verified by the instructor | **EMPTY** |
+| Re-check before | every teaching of the Session 3 and Session 5 sections that name the plugin |
+| References | 0 |
+| Feeds | *nothing on the page* |
+
+### `src-openai-deprecations` — Deprecations
+
+| | |
+|---|---|
+| Figure class | `regulatory_date` |
+| Index version | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-07 |
+| Last verified by the instructor | **EMPTY** |
+| Re-check before | every teaching of Session 5 section 00 |
 | References | 0 |
 | Feeds | *nothing on the page* |
 

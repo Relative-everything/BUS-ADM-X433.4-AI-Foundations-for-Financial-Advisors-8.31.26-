@@ -1,7 +1,7 @@
 {
   "note": "NOTARISED. Every last_verified date in SOURCES.md, frozen. build-sources.mjs recomputes this digest on every parse and refuses to build if a date moved. Only scripts/attest-verified.mjs writes this file, and only at an interactive terminal. Do not hand-edit: a hand edit here and a matching hand edit in SOURCES.md is the one thing this pair cannot catch, and it is a lie about a human having read a source.",
   "updated_by": "--sync (records with an empty last_verified only)",
-  "digest": "80decac850fabc90afd9839a02322e63699f24677cb1439a756a09ef6afb8652",
+  "digest": "4541597f30f19d854fc9355bdcff7f118050b4c6de828ce678ca990f64c157e4",
   "entries": {
     "src-0din-gemini": {
       "last_verified": "",
@@ -48,6 +48,10 @@
       "verified_by": ""
     },
     "src-anthropic-api-credits": {
+      "last_verified": "",
+      "verified_by": ""
+    },
+    "src-anthropic-aup": {
       "last_verified": "",
       "verified_by": ""
     },
@@ -199,6 +203,10 @@
       "last_verified": "",
       "verified_by": ""
     },
+    "src-claude-financial-advisors": {
+      "last_verified": "",
+      "verified_by": ""
+    },
     "src-claude-incognito": {
       "last_verified": "",
       "verified_by": ""
@@ -311,6 +319,10 @@
       "last_verified": "",
       "verified_by": ""
     },
+    "src-finra2027": {
+      "last_verified": "",
+      "verified_by": ""
+    },
     "src-finra2409": {
       "last_verified": "",
       "verified_by": ""
@@ -411,6 +423,10 @@
       "last_verified": "",
       "verified_by": ""
     },
+    "src-kitces-notetaker-risks": {
+      "last_verified": "",
+      "verified_by": ""
+    },
     "src-kitces-notetakers": {
       "last_verified": "",
       "verified_by": ""
@@ -472,6 +488,14 @@
       "verified_by": ""
     },
     "src-openai-data": {
+      "last_verified": "",
+      "verified_by": ""
+    },
+    "src-openai-deprecations": {
+      "last_verified": "",
+      "verified_by": ""
+    },
+    "src-openai-hallucinate-post": {
       "last_verified": "",
       "verified_by": ""
     },

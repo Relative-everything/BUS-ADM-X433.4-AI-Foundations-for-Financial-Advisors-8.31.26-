@@ -29,7 +29,7 @@
    "date": "2025-09-05",
    "url": "https://openai.com/index/why-language-models-hallucinate/",
    "minutes": 10,
-   "source_key": "src-kalai",
+   "source_key": "src-openai-hallucinate-post",
    "status": "tentative",
    "watch_before_class": false,
    "optional": false,
@@ -47,7 +47,7 @@
    "status": "tentative",
    "watch_before_class": false,
    "optional": false,
-   "confidence": "H"
+   "confidence": "M"
   },
   {
    "session": 1,
@@ -103,7 +103,7 @@
    "status": "tentative",
    "watch_before_class": false,
    "optional": false,
-   "confidence": "M"
+   "confidence": "H"
   },
   {
    "session": 2,
@@ -190,7 +190,7 @@
    "status": "tentative",
    "watch_before_class": false,
    "optional": false,
-   "confidence": "M"
+   "confidence": "H"
   },
   {
    "session": 4,

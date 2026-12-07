@@ -5,11 +5,11 @@ the next run overwrites it.** To change an entry, change `SOURCES.md`. To change
 a reference count, change where the corpus cites the source — the counts here are
 read off the chips, never typed.
 
-**148 works, 729 references across 11 lessons.** 141 are
-cited by at least one claim; 7 are listed by a lesson without carrying a
+**154 works, 729 references across 11 lessons.** 142 are
+cited by at least one claim; 12 are listed by a lesson without carrying a
 chip, and the reason each is exempt — or is not — is in the second table.
 
-**55 records carry at least one field this repository could not verify, and
+**52 records carry at least one field this repository could not verify, and
 every one of them is printed below as `[UNVERIFIED, needs source]` rather than omitted.** The
 rendered footer in a lesson omits an unknown field, because a footer in which
 thirty entries shout about a missing publisher helps nobody. This file is where a
@@ -88,7 +88,7 @@ In the 2026 survey, AI note-taking appeared as a tracked category for the first 
 | Publisher | Claude Platform Docs |
 | Link | <https://platform.claude.com/docs/en/about-claude/pricing> |
 | Published | *not applicable* |
-| Last retrieved | 2026-11-14 |
+| Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **41** |
@@ -107,7 +107,7 @@ Per-token input and output rates by model, cache-hit and batch discounts.
 | Publisher | Claude Platform Docs |
 | Link | <https://platform.claude.com/docs/en/build-with-claude/context-windows> |
 | Published | *not applicable* |
-| Last retrieved | 2026-09-13 |
+| Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **11** |
@@ -164,7 +164,7 @@ The Delegation, Description, Discernment, Diligence framing. Assigned reading; n
 | Publisher | Claude Help Center, support.claude.com article 16266773 |
 | Link | <https://support.claude.com/en/articles/16266773-how-claude-marks-ai-generated-content> |
 | Published | *not applicable* |
-| Last retrieved | 2026-10-27 |
+| Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **18** |
@@ -259,7 +259,7 @@ The two live memory experiences and where each puts its toggles, real-time entry
 | Publisher | Claude Platform Docs |
 | Link | <https://platform.claude.com/docs/en/models/overview> |
 | Published | *not applicable* |
-| Last retrieved | 2026-11-14 |
+| Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **12** |
@@ -335,7 +335,7 @@ Anthropic's fourth threat-intelligence report, covering misuse disrupted between
 | Publisher | claude.com |
 | Link | <https://claude.com/pricing> |
 | Published | *not applicable* |
-| Last retrieved | 2026-11-14 |
+| Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **14** |
@@ -354,7 +354,7 @@ Free $0. Pro $20 a month billed monthly, $17 a month on annual billing. Max $100
 | Publisher | Claude Platform Docs |
 | Link | <https://platform.claude.com/docs/en/manage-claude/api-and-data-retention> |
 | Published | *not applicable* |
-| Last retrieved | 2026-11-14 |
+| Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **8** |
@@ -620,7 +620,7 @@ Anthropic commits to preserving the weights of all publicly released models, and
 | Publisher | Claude Platform Docs |
 | Link | <https://platform.claude.com/docs/en/models/overview> |
 | Published | *not applicable* |
-| Last retrieved | 2026-11-14 |
+| Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **4** |
@@ -734,7 +734,7 @@ Managed settings sit above every other level (command line, project, shared proj
 | Publisher | Anthropic, anthropic.com/news |
 | Link | <https://www.anthropic.com/news/claude-text-watermark> |
 | Published | 2026-08-14 |
-| Last retrieved | 2026-10-27 |
+| Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **4** |
@@ -772,7 +772,7 @@ With the model training setting ("Help improve Claude") on, de-identified data m
 | Publisher | Claude Help Center, article 12512180 |
 | Link | <https://support.claude.com/en/articles/12512180-use-skills-in-claude> |
 | Published | *not applicable* |
-| Last retrieved | 2026-11-14 |
+| Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **4** |
@@ -924,7 +924,7 @@ What Arena measures, human pairwise preference votes converted to a Bradley-Terr
 | Publisher | arena.ai |
 | Link | <https://arena.ai/blog/lmarena-is-now-arena> |
 | Published | 2026-01-28 |
-| Last retrieved | 2026-11-29 |
+| Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
 | **Total references** | **1** |
@@ -1095,7 +1095,7 @@ In early 2020 the branch manager of a Japanese company's Hong Kong office author
 | Publisher | NBER Working Paper 31161, April 2023. Published, with a revised sample, as The Quarterly Journal of Economics 140(2), 889 to 942, 2025; doi 10.1093/qje/qjae044 |
 | Link | <https://www.nber.org/papers/w31161> |
 | Published | 2023 |
-| Last retrieved | 2026-11-29 |
+| Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
 | **Total references** | **1** |
@@ -1132,8 +1132,8 @@ The assigned reading for Session 5 on how prospects now find advisers through AI
 | Author | CFP Board |
 | Publisher | Certified Financial Planner Board of Standards, Inc. |
 | Link | <https://www.cfp.net/ethics/compliance-resources/2025/02/generative-ai-ethics-guide> |
-| Published | 2025-02 |
-| Last retrieved | **[UNVERIFIED, needs source]** |
+| Published | 2025-02-25 |
+| Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
 | **Total references** | **7** |
@@ -1190,7 +1190,7 @@ The 2021 practice analysis added Psychology of Financial Planning as the eighth 
 | Publisher | Damien Charlotin |
 | Link | <https://www.damiencharlotin.com/hallucinations/> |
 | Published | *not applicable* |
-| Last retrieved | 2026-06 |
+| Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
 | **Total references** | **1** |
@@ -1209,7 +1209,7 @@ A running count of court cases in which fabricated citations were filed. Cumulat
 | Publisher | support.claude.com |
 | Link | <https://support.claude.com/en/articles/11473015-retrieval-augmented-generation-rag-for-projects> |
 | Published | *not applicable* |
-| Last retrieved | 2026-10-27 |
+| Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **1** |
@@ -1304,13 +1304,13 @@ The 2024 final regulations on required minimum distributions, Treas. Reg. §§ 1
 | Publisher | Official Journal of the European Union, EUR-Lex |
 | Link | <https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng> |
 | Published | 2024-07-12 |
-| Last retrieved | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
-| Confidence | M |
+| Confidence | H |
 | **Total references** | **2** |
 | Cited in | S4 `#sW1` ×2 |
 
-Providers of AI systems that generate synthetic audio, image, video or text must ensure the output is marked in a machine-readable format and detectable as artificially generated; deployers of deepfakes must disclose them; the obligations apply from 2 August 2026 and bind providers placing systems on the EU market and deployers in the EU.
+Providers of AI systems that generate synthetic audio, image, video or text must ensure the output is marked in a machine-readable format and detectable as artificially generated; deployers of deepfakes must disclose them; the obligations apply from 2 August 2026, with providers of systems already on the market before that date given until 2 December 2026 to comply with Article 50(2) (Article 111(4), added by Regulation (EU) 2026/1744), and bind providers placing systems on the EU market and deployers in the EU.
 
 ### Executive Office of the President
 
@@ -1380,7 +1380,7 @@ An email styled with HTML and CSS to set the font size to zero and the colour to
 | Publisher | FINRA |
 | Link | <https://www.finra.org/rules-guidance/notices/24-09> |
 | Published | 2024-06-27 |
-| Last retrieved | 2026-11-29 |
+| Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **8** |
@@ -1399,7 +1399,7 @@ FINRA's position that existing rules reach generative AI and that supervision is
 | Publisher | FINRA |
 | Link | <https://www.finra.org/rules-guidance/notices/26-14> |
 | Published | 2026-07-09 |
-| Last retrieved | 2026-11-29 |
+| Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **1** |
@@ -1570,7 +1570,7 @@ For Workspace accounts with Gemini, prompts, generated content and Workspace dat
 | Publisher | gemini.google |
 | Link | <https://gemini.google/subscriptions/> |
 | Published | *not applicable* |
-| Last retrieved | 2026-10-11 |
+| Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
 | **Total references** | **2** |
@@ -1665,7 +1665,7 @@ PROMPTFLUX, a VBScript dropper that called the Gemini API to request obfuscated 
 | Publisher | IBM Newsroom |
 | Link | <https://newsroom.ibm.com/2026-07-29-ibm-study-one-in-four-malicious-breaches-are-ai-enabled,-costing-companies-6-million-on-average> |
 | Published | 2026-07-29 |
-| Last retrieved | 2026-11-14 |
+| Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **1** |
@@ -1722,7 +1722,7 @@ The Illinois provision behind CASE.md E.3's treatment of a Roth conversion as fe
 | Publisher | Internal Revenue Bulletin |
 | Link | <https://www.irs.gov/pub/irs-drop/rp-22-32.pdf> |
 | Published | 2022-07-08 |
-| Last retrieved | 2026-10-11 |
+| Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
 | **Total references** | **1** |
@@ -1835,12 +1835,12 @@ ISS survey, n = 466, fielded June 2025: 48% of U.S. advisors use AI in their wor
 | Author | Kalai, A. T., Nachum, O., Vempala, S. S., & Zhang, E. |
 | Publisher | arXiv:2509.04664, §1 and §1.2 |
 | Link | <https://arxiv.org/abs/2509.04664> |
-| Published | 2025 |
-| Last retrieved | 2026-11-29 |
+| Published | 2025-09-04 |
+| Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **6** |
-| Cited in | S0.1 `#s11` · S1 `#s9` · S5 `#sE3` ×2 · S5 `#s3` ×2 |
+| **Total references** | **5** |
+| Cited in | S1 `#s9` · S5 `#sE3` ×2 · S5 `#s3` ×2 |
 
 Why a model guesses rather than abstains, and the two scoring rules. The model tested was DeepSeek-V3 on 11 May 2025 — a historical fixture; the finding is about that model on that date.
 
@@ -1893,7 +1893,7 @@ Vanguard's framework attributes about 3 percentage points a year of potential ne
 | Publisher | Kitces.com |
 | Link | <https://www.kitces.com/blog/ai-notetakers-client-meeting-for-financial-advisors-adoption-satisfaction-trends-research-productivity/> |
 | Published | 2025-03-17 |
-| Last retrieved | 2026-11-29 |
+| Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
 | **Total references** | **8** |
@@ -1931,7 +1931,7 @@ About two hours of preparation and follow-up per client meeting, more than one h
 | Publisher | Morningstar, behavioural research |
 | Link | <https://www.morningstar.com/financial-advisors/why-do-investors-break-up-with-their-financial-advisor> |
 | Published | 2023-04-12 |
-| Last retrieved | 2026-11-29 |
+| Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
 | **Total references** | **5** |
@@ -1969,7 +1969,7 @@ US GenAI-enabled fraud losses projected from $12.3bn (2023) to $40bn (2027). A P
 | Publisher | Proceedings of the CHI Conference on Human Factors in Computing Systems (CHI '25), ACM, Yokohama, 26 April to 1 May 2025, 23 pages; doi 10.1145/3706598.3713778. Author's version hosted by Microsoft Research |
 | Link | <https://www.microsoft.com/en-us/research/wp-content/uploads/2025/01/lee_2025_ai_critical_thinking_survey.pdf> |
 | Published | 2025-04 |
-| Last retrieved | 2026-11-29 |
+| Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **7** |
@@ -2205,6 +2205,25 @@ GPT-4 was removed from ChatGPT on 30 April 2025, replaced as the default by GPT-
 
 Images from ChatGPT, Codex and the API carry C2PA content credentials and a Google SynthID invisible watermark; text watermarking is EU-only for ChatGPT and Codex and opt-in, off by default, for the API.
 
+### OpenAI
+
+**Why language models hallucinate**  
+`src-openai-hallucinate-post` · assigned_reading
+
+| | |
+|---|---|
+| Author | OpenAI |
+| Publisher | OpenAI; a summary of Kalai, Nachum, Vempala and Zhang, arXiv:2509.04664 |
+| Link | <https://openai.com/index/why-language-models-hallucinate/> |
+| Published | 2025-09-05 |
+| Last retrieved | **[UNVERIFIED, needs source]** |
+| Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
+| Confidence | M |
+| **Total references** | **1** |
+| Cited in | S0.1 `#s11` |
+
+OpenAI's short account of why training and evaluation reward guessing over acknowledging uncertainty. The assigned ten-minute reading; the paper behind it is src-kalai.
+
 ### OWASP GenAI Security Project
 
 **OWASP GenAI LLM Top 10 2026 and OWASP Top 10 for Agentic Applications 2026**  
@@ -2216,13 +2235,13 @@ Images from ChatGPT, Codex and the API carry C2PA content credentials and a Goog
 | Publisher | OWASP GenAI Security Project, genai.owasp.org |
 | Link | <https://genai.owasp.org/2026/09/01/owasp-genai-security-project-unveils-2026-top-10-for-llm-applications-new-agent-control-standard-and-sponsors-as-community-tops-30000-members/> |
 | Published | 2026-08-03 |
-| Last retrieved | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **2** |
 | Cited in | S4 `#sCR` ×2 |
 
-The LLM01 ranking for prompt injection in the 2026 edition of the LLM Top 10 (published 4 August 2026, with about a quarter of the ranking weight from 6,639 recorded incidents) and the mapping into the agentic categories of the Top 10 for Agentic Applications for 2026 (published 9 December 2025). The ranking is revised between editions, so the position is a moving target even though the finding is not.
+The LLM01 ranking for prompt injection in the 2026 edition of the LLM Top 10 (resource page dated 3 August 2026, announced in a release dated 2 September 2026; the incident count behind the ranking is unconfirmed) and the mapping into the agentic categories of the Top 10 for Agentic Applications for 2026 (published 9 December 2025). The ranking is revised between editions, so the position is a moving target even though the finding is not.
 
 ### Palo Alto Networks Unit 42
 
@@ -2482,7 +2501,7 @@ The four obligations of the 2024 amendments: a written incident response program
 | Publisher | SEC |
 | Link | <https://www.sec.gov/newsroom/press-releases/2024-36> |
 | Published | 2024-03-18 |
-| Last retrieved | 2026-11-29 |
+| Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **3** |
@@ -2501,7 +2520,7 @@ The two AI-washing settlements and their penalty amounts. Penalty figures are re
 | Publisher | SEC, Release Nos. 33-11377; 34-103247; IA-6885; IC-35635 |
 | Link | <https://www.sec.gov/rules-regulations/2025/06/s7-12-23> |
 | Published | 2025-06-12 |
-| Last retrieved | 2026-11-29 |
+| Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **2** |
@@ -2577,7 +2596,7 @@ A registered adviser must adopt and implement written policies and procedures re
 | Publisher | SEC |
 | Link | <https://www.sec.gov/files/rules/final/2024/regulation-s-p-small-entity-compliance-guide.pdf> |
 | Published | 2024 |
-| Last retrieved | 2026-11-29 |
+| Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
 | **Total references** | **24** |
@@ -2596,7 +2615,7 @@ The compliance dates of the 2024 amendments, 3 December 2025 for larger entities
 | Publisher | SEC |
 | Link | <https://www.sec.gov/files/2027-exam-priorities.pdf> |
 | Published | 2026-10-23 |
-| Last retrieved | 2026-11-29 |
+| Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **15** |
@@ -2634,7 +2653,7 @@ The statutory source of the applicable age for required minimum distributions; n
 | Publisher | T3 Technology Hub and Inside Information; summarised in Kitces.com Weekend Reading, 14 to 15 March 2026 |
 | Link | <https://t3technologyhub.com/wp-content/uploads/2026/03/2026-T3_Inside-Information-Software-Survey.pdf> |
 | Published | 2026-03 |
-| Last retrieved | 2026-11-29 |
+| Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
 | **Total references** | **4** |
@@ -2653,7 +2672,7 @@ n = 2,906 advisors, 95% at fee-only RIA or dually registered firms. 52.2% using 
 | Publisher | Stephen Wolfram Writings |
 | Link | <https://writings.stephenwolfram.com/2023/02/what-is-chatgpt-doing-and-why-does-it-work/> |
 | Published | 2023-02-14 |
-| Last retrieved | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **2026-08-23** |
 | Confidence | H |
 | **Total references** | **25** |
@@ -2712,10 +2731,15 @@ source that does not belong in that lesson's footer.
 
 | Source | Kind | Listed by | Exempt? |
 |---|---|---|---|
+| `src-anthropic-aup` | evidence |  | **NO — finding** |
+| `src-claude-financial-advisors` | evidence |  | **NO — finding** |
 | `src-capitalone` | background |  | yes, by kind |
+| `src-finra2027` | evidence |  | **NO — finding** |
 | `src-hallowell` | fabricated | S4 | yes, by kind |
 | `src-kitces-advisortech` | background |  | yes, by kind |
 | `src-kessler` | fabricated | S2 | yes, by kind |
 | `src-morningstar` | background | S2 | yes, by kind |
 | `src-laplace` | background | S2 | yes, by kind |
+| `src-openai-deprecations` | evidence |  | **NO — finding** |
+| `src-kitces-notetaker-risks` | evidence |  | **NO — finding** |
 | `src-equifax` | background |  | yes, by kind |
