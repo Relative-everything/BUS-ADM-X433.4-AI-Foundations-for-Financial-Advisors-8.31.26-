@@ -1998,9 +1998,11 @@ document.addEventListener('keydown',function(e){
   /* DW-064. No key bound here fires while a typing surface has focus. The guard
      used to sit below the Shift+U block, so it protected the arrow keys and never
      the override: a capital U typed into a text box revealed every withheld panel.
-     It is first now, and it tests contenteditable as well. */
+     It is first now, and it tests contenteditable as well. A menu counts as a
+     typing surface since 2026-12-07: with a SELECT focused the arrow keys change
+     its value and must not step sections, and a capital U must not reveal. */
   var ae=document.activeElement,tg=(ae&&ae.tagName)||'';
-  if(tg==='TEXTAREA'||tg==='INPUT'||(ae&&ae.isContentEditable))return;
+  if(tg==='TEXTAREA'||tg==='INPUT'||tg==='SELECT'||(ae&&ae.isContentEditable))return;
   if(e.shiftKey&&(e.key==='U'||e.key==='u')){
     all('[data-gate]').forEach(function(c){mark(c.dataset.gate)});
     all('.hidden').forEach(function(x){x.classList.remove('hidden')});
