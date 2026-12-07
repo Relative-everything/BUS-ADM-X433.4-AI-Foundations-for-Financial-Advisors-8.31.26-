@@ -12,3 +12,4 @@ Next step: read `findings/`, write `strategy.md` (Phase 3), ask the checkpoint q
 
 | What | Where | Commit |
 |---|---|---|
+| FACTS refresh from the Phase 2 findings: 34 records re-dated to 2026-12-07 on a page read, 13 raised to H, 12 values rewritten (model retirements, OpenAI rates and family, provenance, index definition, AA snapshot, LiveBench release, FINRA 24-09, Reg S-P wording, Colorado, CFP guide, EU Article 50, Kitces attribution); 9 new records (Opus 4.5 retirement, OpenAI lineup and deprecations, FINRA 2027 report, usage policy, Claude for Financial Advisors, two December chart records, T3 notetaker shares); `applies_to` gaps closed; four primaries read directly once their hosts were allowed (EU Official Journal via the Publications Office, CFP Board, Rev. Proc. 2022-32, Gemini plans). No retired string registered: every old value still sits on a page or note. | `facts/FACTS.json`, `facts/FACTS.md` | see log: "Pass A: facts registry" |
