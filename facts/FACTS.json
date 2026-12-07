@@ -1166,5 +1166,166 @@
   "reverify_before": "term-start",
   "retired_values": [],
   "notes": "Created 2026-10-27 from session-4/index.html (the EU bullet in Appendix D8 and the §02 sorter item) and SOURCES.md src-eu-ai-act without a fresh fetch. eur-lex.europa.eu was egress-blocked on 2026-09-27, when the source record was written: the 2 August 2026 date and the marking duty were corroborated from Anthropic's page on how Claude marks content, not read in the Regulation, so M. The instructor rule key (instructor-notes/session-4-rule-key.md item 9) also says tools already on the market by 2 Dec 2026, a figure no source record states and src-claude-marks content_changed records as withdrawn from the Claude help page: not carried here. DW-176. Read at the source 2026-12-07 by the registry pass, so M becomes H. EUR-Lex still answers a script challenge (HTTP 202, empty body), but the Publications Office serves the same Official Journal text: publications.europa.eu/resource/celex/32024R1689 and /celex/32026R1744, requested as HTML in English, both read. Regulation 2024/1689, Official Journal 12.7.2024, Article 113: \"This Regulation shall enter into force on the twentieth day following that of its publication ... It shall apply from 2 August 2026.\" Article 50(2): \"Providers of AI systems, including general-purpose AI systems, generating synthetic audio, image, video or text content, shall ensure that the outputs of the AI system are marked in a machine-readable format and detectable as artificially generated or manipulated.\" Regulation (EU) 2026/1744 of 8 July 2026 (the Digital Omnibus on AI), Official Journal 24.7.2026, in force \"on the third day following that of its publication\", point (39)(b) of its amendments to Regulation 2024/1689 adds to Article 111: \"4. Providers of AI systems, including general-purpose AI systems, generating synthetic audio, image, video or text content, that have been placed on the market before 2 August 2026 shall take the necessary steps in order to comply with Article 50(2) by 2 December 2026.\" Its recital 38 calls this \"a transitional period of four months\". It also replaces Article 50(7) (codes of practice) and moves the high-risk dates in Article 113 (Annex III to 2 December 2027, Annex I to 2 August 2028); it does not move the general 2 August 2026 date. The transition ended on 2 December 2026, so the marking duty now covers systems placed on the market before and after 2 August 2026 alike. The instructor rule key's \"2 Dec 2026\" figure, which the note above says no source stated, is this Article 111(4). \"Not a US adviser\" is the course's reading of who a provider is, not a quotation; Article 2 (territorial scope) was not read. Resolves the EU half of DW-207."
+ },
+ {
+  "id": "aa-effort-variants-2026-12",
+  "statement": "Artificial Analysis Intelligence Index v5.0.2: score and cost per index task for one model at different effort settings, December 2026 pull",
+  "value": "Claude Fable 5.2: Max 64.8 at $26.54; Xhigh 62.2 at $14.83; High 61.9 at $9.08; Medium 56.3 at $3.80; Low 53.9 at $3.10. Claude Opus 5.5: Xhigh 57.5 at $6.05; High 51.8 at $3.46; Medium 48.3 at $2.45. GPT-6.2 Astra: Xhigh 61.8 at $2.52; High 60.3 at $2.07",
+  "unit": "Intelligence Index v5.0.2 score; USD per index task",
+  "applies_to": [
+   "session-1"
+  ],
+  "source_url": "https://artificialanalysis.ai/leaderboards/models",
+  "source_title": "Artificial Analysis models leaderboard, Intelligence Index v5.0.2 (per-variant records)",
+  "retrieved": "2026-12-07",
+  "confidence": "M",
+  "volatility": "high",
+  "reverify_before": "each-session",
+  "retired_values": [],
+  "notes": "Created 2026-12-07 at the request of the Session 1 interaction design, from the \"Lower-effort variants\" table in P2-benchmarks (page read 2026-12-07). M, not H: the research agent took these from the page's embedded per-variant records, which the default view does not render, so a reader at a browser may have to switch the view to see them; the Max row for Fable 5.2 (65, shown to one decimal as 64.8, at $26.54) is a rendered table row and is also in aa-frontier-scatter-2026-12. The findings list the Opus 5.5 Max row as 59 at $10.04 and the Astra Max row as 62 at $4.00 (rendered rows, same record). Re-read with the scatter record; the two move together."
+ },
+ {
+  "id": "claude-effort-menu",
+  "statement": "Claude apps: what the model menu sets, the effort levels, and where the vendor says the gain is",
+  "value": "\"The model menu next to the send button controls three settings: which Claude model you're chatting with, how much effort it puts into each response, and whether it uses thinking.\" Five levels: Low, Medium, High, Extra high, Max. \"Low and Medium work well for routine tasks and stretch your usage further.\" \"High offers the best overall balance of quality and speed.\" \"Thinking cannot be turned off in Claude when using Claude Fable 5.2, Claude Haiku 5.5, Claude Sonnet 5.5, Claude Opus 5.5, Claude Fable 5.1, or Claude Opus 5.\"",
+  "unit": "",
+  "applies_to": [
+   "session-0.1",
+   "session-1"
+  ],
+  "source_url": "https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings",
+  "source_title": "Change the model, effort, and thinking settings (Claude Help Center)",
+  "retrieved": "2026-12-07",
+  "confidence": "H",
+  "volatility": "high",
+  "reverify_before": "term-start",
+  "retired_values": [],
+  "notes": "Created 2026-12-07 at the request of the Session 1 interaction design, from P2-practice-shifts F14 and F15 (article read in full); the registry pass re-read the article's markdown the same day and found each quoted sentence (the source sets the level names in bold). Also on the article: \"Higher effort means more thorough responses, but they take longer and use more tokens, so you'll reach your usage limits faster.\"; \"Each model has a recommended effort level, marked as \\\"Default\\\" in the menu\"; Extra high \"is designed for long-running coding and agentic tasks ... Available on Opus 4.7 and newer models\"; the effort selector is offered for \"Claude Fable 5.2, Haiku 5.5, Sonnet 5.5, Opus 5.5, Fable 5.1, Opus 5, Sonnet 5, Fable 5, Opus 4.7, Opus 4.6, and Sonnet 4.6\". From the developer page \"Prompting Claude Fable 5.2\" (platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2, read in full by the research, SOURCES src-anthropic-prompting-newest): \"You get most of the capability gain when using `high` effort ... Above `high`, gains are uneven and task-dependent.\"; \"`medium` suits interactive coding, chat, and everyday knowledge work.\" The model list in the last quoted sentence changes with each release: print it only through this record. SOURCES: src-effort."
+ },
+ {
+  "id": "claude-sampling-params-removed",
+  "statement": "Claude API: temperature, top_p and top_k are removed",
+  "value": "\"`temperature`, `top_p`, `top_k` | Removed in API version `2026-10-21` | Returns a 400 error. Earlier API versions return it when set to a non-default value on Claude 4.7 and later models and Claude Mythos Preview. | Omit and use prompting to guide model behavior.\"",
+  "unit": "",
+  "applies_to": [
+   "session-1",
+   "session-4"
+  ],
+  "source_url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+  "source_title": "Model deprecations: API parameter deprecations (Claude Platform Docs)",
+  "retrieved": "2026-12-07",
+  "confidence": "H",
+  "volatility": "medium",
+  "reverify_before": "term-start",
+  "retired_values": [],
+  "notes": "Created 2026-12-07 at the request of the Session 1 interaction design, from P2-anthropic B6 (page read in full); the registry pass re-read the page's markdown the same day and found the table row (link markup removed in the quotation). Migration page (platform.claude.com/docs/en/api/migration-2026-10-21, sampling section read): \"Without these parameters, a request samples with their defaults, including a `temperature` of 1.0 ... On models that accept other values, such as Claude Sonnet 4.6, a request that lowered `temperature` for more consistent output loses that effect. No other setting replaces it.\" Not tested: whether the Session 1 live console, which sends a temperature on API version 2023-06-01, now receives a 400; that depends on the model it calls and needs a run with a key. Temperature as a concept is unaffected; what is retired is the implication that a user of a current Claude model can lower it. SOURCES: src-anthropic-deprecations."
+ },
+ {
+  "id": "openai-sampling-params-unsupported",
+  "statement": "OpenAI API: sampling parameters are not accepted on the GPT-6.2 models",
+  "value": "\"Unsupported parameters: When migrating Chat Completions requests, omit `temperature`, `top_p`, `logprobs`, and `top_logprobs`.\"",
+  "unit": "",
+  "applies_to": [
+   "session-1"
+  ],
+  "source_url": "https://developers.openai.com/api/docs/guides/prompt-guidance",
+  "source_title": "Using GPT-6.2 (OpenAI API docs, migration quickstart)",
+  "retrieved": "2026-12-07",
+  "confidence": "H",
+  "volatility": "high",
+  "reverify_before": "term-start",
+  "retired_values": [],
+  "notes": "Created 2026-12-07 at the request of the Session 1 interaction design, from P2-practice-shifts F17 (guide read in full as raw markdown); the registry pass re-read the markdown the same day and found the sentence. The page is titled \"Using GPT-6.2\" and covers GPT-6.2 Astra and GPT-6.2 Sol; nothing here is claimed about older OpenAI models, which the findings did not check. SOURCES: src-openai-prompt-guidance."
+ },
+ {
+  "id": "claude-model-lifecycle-table-2026-12",
+  "statement": "Anthropic model deprecations page: every row of the lifecycle table as read on 7 December 2026, and the notice period",
+  "value": "Row format: id, state, deprecated, retired or not sooner than. claude-fable-5-2, Active, n/a, not sooner than 2027-11-09; claude-mythos-5-2, Active, n/a, 2027-11-09; claude-fable-5-1, Active, n/a, 2027-09-01; claude-mythos-5-1, Active, n/a, 2027-09-01; claude-fable-5, Active, n/a, 2027-06-09; claude-mythos-5, Active, n/a, 2027-06-09; claude-mythos-preview, Deprecated, 2026-06-09, to be announced; claude-opus-5-5, Active, n/a, 2027-09-22; claude-opus-5, Active, n/a, 2027-07-24; claude-opus-4-8, Active, n/a, 2027-05-28; claude-opus-4-7, Active, n/a, 2027-04-16; claude-opus-4-6, Active, n/a, 2027-02-05; claude-opus-4-5-20251101, Deprecated, 2026-11-23, retires 2027-01-22; claude-opus-4-1-20250805, Retired, 2026-06-05, 2026-08-05; claude-opus-4-20250514, Retired, 2026-04-14, 2026-06-15; claude-sonnet-5-5, Active, n/a, 2027-09-28; claude-sonnet-5, Active, n/a, 2027-06-30; claude-sonnet-4-6, Active, n/a, 2027-02-17; claude-sonnet-4-5-20250929, Retired, 2026-09-30, 2026-11-30; claude-sonnet-4-20250514, Retired, 2026-04-14, 2026-06-15; claude-3-7-sonnet-20250219, Retired, 2025-10-28, 2026-02-19; claude-haiku-5-5, Active, n/a, 2027-10-07; claude-haiku-4-5-20251001, Active, n/a, 2026-10-15; claude-3-5-haiku-20241022, Retired, 2025-12-19, 2026-02-19; claude-3-haiku-20240307, Retired, 2026-02-19, 2026-04-20. Notice: \"For publicly released models, Anthropic gives at least 60 days' notice before retirement.\"",
+  "unit": "ISO dates; for an Active row the date is the page's \"Not sooner than\" date",
+  "applies_to": [
+   "session-5"
+  ],
+  "source_url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+  "source_title": "Model deprecations (Claude Platform Docs)",
+  "retrieved": "2026-12-07",
+  "confidence": "H",
+  "volatility": "high",
+  "reverify_before": "each-session",
+  "retired_values": [],
+  "notes": "Created 2026-12-07 at the request of the Session 5 interaction design, which asked for claude-model-ids-and-retirements to be restructured as rows. That record is left as it is because it is chipped on eleven served pages and quoted in the instructor notes and scripts/recapture.mjs; this record holds the table beside it, and the two are re-read together. Source: P2-anthropic section A, record 9 (page read in full), and the registry pass's own read of the page's markdown the same day, from which the 25 rows above were copied one for one (dates converted to ISO; the page writes \"November 9, 2027\"). The notice sentence is not quoted in the findings; it was read by the registry pass on the page (the source uses a curly apostrophe). Page statements on the two rows that moved: \"This model was retired on Anthropic-operated platforms on November 30, 2026. It is available as a deprecated model on Amazon Bedrock (`bedrock-runtime`).\" (Sonnet 4.5) and \"On November 23, 2026, Anthropic notified developers using Claude Opus 4.5 of its upcoming retirement on the Claude API.\" with \"This retirement includes `claude-opus-4-5`, the same model's ID without a date.\" claude-haiku-4-5-20251001 is still Active past its not-sooner-than date. The consumer picker is a separate calendar: \"Claude Sonnet 4.6 leaves the model selector on Free, Pro, Max, and Ultra plans on December 8.\" (claude.com/changelog, entry dated Nov 24, 2026, read by the research). An AS_OF constant for the Session 5 page should be this record's retrieved date. SOURCES: src-anthropic-deprecations."
+ },
+ {
+  "id": "claude-personal-finance",
+  "statement": "Personal Finance in Claude: what a client can link, on which plans, and what it cannot do",
+  "value": "\"Personal Finance lets you link your bank, credit card, loan, and investment accounts to Claude\"; \"This feature is in beta on Pro, Max, and Ultra plans in the US only\"; \"it isn't available on Free, Team, or Enterprise plans.\"; \"Personal Finance can only read your accounts. It can't move, manage, or invest your money.\"; \"Up to 24 months of transactions\"",
+  "unit": "",
+  "applies_to": [
+   "session-3",
+   "session-4",
+   "session-5"
+  ],
+  "source_url": "https://support.claude.com/en/articles/18185620-use-personal-finance-with-claude",
+  "source_title": "Use Personal Finance in Claude (Claude Help Center)",
+  "retrieved": "2026-12-07",
+  "confidence": "H",
+  "volatility": "high",
+  "reverify_before": "term-start",
+  "retired_values": [],
+  "notes": "Created 2026-12-07 at the request of the Session 5 interaction design (its \"client-linked-finance-tools, one record per vendor\"), from P2-anthropic B9 (page HTML read); the registry pass re-read the article's markdown the same day and found the quoted sentences. Also on the page: \"Claude uses Plaid\"; for investment accounts \"each holding's name, quantity, price, value, and cost\"; \"When you chat with Claude in the Personal Finance hub, those conversations aren't used to train our models. For anything you share with Claude outside the hub, your privacy settings apply.\"; \"Once Claude has used your linked accounts in Personal Finance in a chat, it's designed not to save anything from that chat to memory or search that chat later.\" The article carries no launch date; the changelog entry the practice-shifts research read dates the beta 5 November 2026. This is a consumer feature, so it bears on what a client brings to a meeting, not on an adviser's own tools. NO RECORD exists for the OpenAI counterpart (\"Finances in ChatGPT\"): help.openai.com article 20001222 was not opened by the research (search summaries only), so nothing about it may be printed from this registry. SOURCES: src-claude-personal-finance."
+ },
+ {
+  "id": "agent-skills-standard",
+  "statement": "Agent Skills: an open standard, and who governs it",
+  "value": "Anthropic donated Agent Skills to the Agentic AI Foundation on 2026-10-22: \"the open standard that gives AI agents specialized knowledge and workflows\"; \"More than 70 agent platforms, including ChatGPT, Cursor, GitHub Copilot, and VS Code, have integrated Agent Skills since we published the standard in December 2025.\"; \"A skill is a folder containing a SKILL.md file that teaches an agent a specific task or domain, along with any scripts or reference material it needs.\"",
+  "unit": "",
+  "applies_to": [
+   "session-0.1",
+   "session-5"
+  ],
+  "source_url": "https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation",
+  "source_title": "Donating Agent Skills to the Agentic AI Foundation (Anthropic news, 2026-10-22)",
+  "retrieved": "2026-12-07",
+  "confidence": "H",
+  "volatility": "medium",
+  "reverify_before": "term-start",
+  "retired_values": [],
+  "notes": "Created 2026-12-07 at the request of the Session 5 interaction design, from P2-anthropic B10 (page HTML read) and P2-practice-shifts F29 (the claude.com changelog entry of the same date, read in full: \"A skill you write for one agent isn't tied to one vendor.\"). The registry pass fetched the news post the same day and confirmed its title and date. The \"more than 70\" count is the vendor's and will move. The foundation is the Linux Foundation's, the same home as MCP (FACTS mcp-name). On writing a skill, from Anthropic's \"Skill authoring best practices\" (sections read by the research, SOURCES src-anthropic-skills-best-practices): \"Create evaluations BEFORE writing extensive documentation.\"; \"Test your Skill with all the models you plan to use it with.\" From OpenAI's developer blog (read in full by the research; publication date not captured): \"skill descriptions should be as short as possible while making it clear when the model should use them\". SOURCES: src-agent-skills-aaif."
+ },
+ {
+  "id": "claude-memory",
+  "statement": "Claude memory: default by plan, what deleting a chat does, and what is never saved",
+  "value": "\"Memory is on by default for Free, Pro, Max, and Ultra plans\"; \"On Team and Enterprise plans, owners control whether memory is available. In most organizations created on or after October 31, 2026 (Pacific Time), memory starts on for each member unless they've turned it off before with the same account. In older organizations, it's off for each member until they turn it on.\"; \"When a conversation is deleted, including under a retention period, memory entries generated from it aren't removed, but you can delete individual memories while memory is on.\"; \"Some information is never saved to memory, even if you ask. This includes government ID numbers, criminal history, financial account numbers, and immigration status.\"",
+  "unit": "",
+  "applies_to": [
+   "session-0.1",
+   "session-4",
+   "session-5"
+  ],
+  "source_url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
+  "source_title": "Use Claude's chat search and memory to build on previous context (Claude Help Center)",
+  "retrieved": "2026-12-07",
+  "confidence": "H",
+  "volatility": "high",
+  "reverify_before": "term-start",
+  "retired_values": [],
+  "notes": "Created 2026-12-07 at the request of the Session 5 interaction design, from P2-anthropic B4 (page HTML read). Not re-read by the registry pass. Also quoted there: \"By default, Claude does not store topics related to personal or sensitive subject matter, like your health, race, ethnicity, religious beliefs, politics\"; \"Each project has its own memory. While working in a project, Claude uses the project's memory alongside your memory from chats outside of projects\"; per-chat switch: \"open a new chat, click the \\\"+\\\" menu, and turn off \\\"Memory.\\\"\". From the changelog (P2-practice-shifts F33, entries read in full): since 10 July 2026 memory is \"a set of separate entries, each filed under a category, instead of one summary written once a day\", reviewed in \"Settings > Your Claude\"; since 25 August 2026 \"What Claude remembers in chat now comes with you into Cowork\". The two sources word the Team and Enterprise default differently (the August changelog entry says memory \"is off for individual users until they turn it on\"; the help article, the later text, splits by organization creation date); the help article governs. Session 0.1 section 08 still states the earlier default (Free, Pro and Max; off for each Team member) and calls project memory separate: page still carries the old value. SOURCES: src-memory."
+ },
+ {
+  "id": "claude-approval-modes",
+  "statement": "Claude agent permission modes: the names, the defaults, and the vendor's own caution",
+  "value": "Claude in Chrome: \"Manually approve (Manual), formerly \\\"Ask before acting.\\\" Claude pauses and asks for approval before each action.\"; \"Skip all approvals (Skip), formerly \\\"Act without asking.\\\" Claude doesn't pause to ask and nothing checks its actions automatically.\" Unified Claude: \"Auto (rolling out as the default on Pro, Max, Ultra, and Team plans): Claude keeps working without stopping to ask about each step, and automated safety checks run before it takes most actions.\"; \"Manual (default on Enterprise plans, except in the Cowork side panel in Chrome): Claude asks before it takes actions\". Caution: \"no defense is perfect and no mode replaces your judgment.\"",
+  "unit": "",
+  "applies_to": [
+   "session-2",
+   "session-4"
+  ],
+  "source_url": "https://support.claude.com/en/articles/12902446-claude-in-chrome-permissions-guide",
+  "source_title": "Claude in Chrome permissions guide; Claude Cowork and chat are one Claude (Claude Help Center)",
+  "retrieved": "2026-12-07",
+  "confidence": "H",
+  "volatility": "high",
+  "reverify_before": "each-session",
+  "retired_values": [],
+  "notes": "Created 2026-12-07 at the request of the Session 4 interaction design (\"one record for the vendor's approval-mode names if the page prints them\"), from P2-practice-shifts F23 (permissions guide read in full) and P2-anthropic B3 (article 16761823, page HTML read). The registry pass re-read the permissions guide's markdown the same day and found the Manual, Skip and caution wording (the source sets the mode names in bold and uses a dash where the findings put parentheses); it did not re-read article 16761823, so the Auto and Manual default sentences rest on the research. Full caution sentence: \"For work with real consequences (money, messages sent as you, important files) stay close and review what Claude does or consider switching back to \\\"Manually approve.\\\"\" Related, from \"Use Claude Cowork safely\" (article 13364135): \"Connector tools you've set to \\\"Always allow\\\" aren't screened, unless the connector marks the tool as destructive.\" The names have already changed once (the \"formerly\" labels) and the rollout is staged by plan, so a learner's screen may differ: teach the distinction with generic labels and print vendor names only through this record. SOURCES: src-anthropic-chrome-permissions, src-anthropic-cowork-safely."
  }
 ]
