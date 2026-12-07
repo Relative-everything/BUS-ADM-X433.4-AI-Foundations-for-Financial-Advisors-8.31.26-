@@ -7,3 +7,8 @@
 | 2026-12-07 | 0 | `verify-browser` 0 failures. Skill `validate_lesson.py` on Sessions 1 to 4: only V2 (footer links) and V6 (count band) lines, both red by design per MAINTAINING. |
 
 Next step: read `findings/`, write `strategy.md` (Phase 3), ask the checkpoint question.
+
+## Pass A: facts and sources registry
+
+| What | Where | Commit |
+|---|---|---|
