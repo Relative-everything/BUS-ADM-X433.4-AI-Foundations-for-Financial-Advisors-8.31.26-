@@ -90,3 +90,466 @@ Comparison table: replace each `input.c3chk` with three buttons per row: `Had it
 **Why this, not simpler.** Generation (the list) plus one prediction with a checkable answer: most people say two, and the missed third (three words in turn 5) is the exact slip that leaks a confidence in practice.
 
 **Note for the build.** The lesson's commit and the case page's commit stay the same list by design (PEDAGOGY 5.6 as amended); the scored number differs between the two pages on purpose (see C2). Register row DW-171 says nothing checks the pair; the turn columns of the two tables should be generated from one source or checked by `verify-case`.
+
+---
+
+### `s2` · C1 Meaning Space, and the Failure It Creates · appendix, foundational · 7 min
+
+**One idea.** A retriever puts passages close together when they use the same words, and in a client file the two closest passages are often the two that disagree.
+
+**Verdict: REPLACE** (three roots become two, one counted). Today: a cube and a map that only reveal (P1: Active, no commit; F15 dead gate, F18 wrong count, F38 odd neighbours), then a three-bucket pair sort whose buckets are an abstract taxonomy ("interchangeable context, different referent") pitched above a foundational reader. Keep the cube and map as one explorer with no check (`t-s2`, map entry `null`): the cube's "Flatten it to the map below" button already joins them. Replace the pair sort (`t-s3`) with the task below. The six pairs and their explanations move, unchanged, into the reveal as "Six more pairs in this file that sound alike".
+
+**Build spec.** Component: `estimate-then-reveal`, pick-a-pair variant; copy the chip list from this page's `#qIndexList` and the bar drawing from `barChart()`.
+
+Heading: `Which Two Documents Will a Retriever Confuse?` Hint, verbatim: `Ten documents from the Cole file. The page's ranker scores how alike any two are by the words they share. Click the two you think it scores as most alike, then lock. There are 45 possible pairs.`
+
+Input: the ten chips, labelled from the corpus at load as `D1 Annual review notes, 14 November 2025` and so on (first sentence of each, as `#qIndexList` already does). Exactly two selectable. Button: `Lock my pair` (`#ppLock`).
+
+Key, computed live at lock, never typed: `cos(CVEC[i],CVEC[j])` for all 45 pairs, sorted. As the corpus stands today the top pair is **D3 and D7** (the 2026 plan description and the 2024 Roth memo) at 33.7, then D5 and D8 at 24.2, D4 and D8 at 20.7, D8 and D9 at 18.9, D1 and D7 at 18.8.
+
+Feedback, verbatim templates (the page fills rank, score and shared words from the live computation; "shared words" are the three highest-weighted terms both passages contain):
+- Picked D3 and D7: `Right, and look at which two they are. The plan description says in-plan conversion is allowed. The memo says it is not. The two documents a retriever finds most alike in this file are the two that contradict each other, because they are about the same thing.`
+- Picked a pair with D4 and D10 (the form and the will): `A sensible pick: both say who gets what when someone dies. The ranker puts them at {rank} of 45 ({score}). They share a subject and almost no words. The top pair is D3 and D7, at {top}: same plan, same transaction, opposite answers.`
+- Any other pair: `Your pair ranks {rank} of 45, at {score}, on the words {w1}, {w2}, {w3}. The top pair is D3 and D7 at {top}: the 2026 plan description and the 2024 memo it replaces. They share a plan name, an account type and a transaction, and they give opposite answers.`
+- All paths end: `Sounding alike is the signal. Being the right one is what you needed. Section 02 asks this ranker a question about that plan.`
+
+**How the gap is drawn.** A horizontal strip of 45 ticks ordered by score, the top pair marked in teal, the learner's pair in rust with a bracket between the two, and the five highest pairs labelled. Under it the two passages of the top pair side by side with their shared words underlined.
+
+**Honesty line required under the task** (the strategy's rewrite, see section 4 of this file): `This ranker counts shared words. A real embedding index is looser: it would also treat "permit" and "permitted" as neighbours, which pulls these two documents closer still.` Chip L, design judgement, `src-wolfram` for the definition only.
+
+**Commit target.** `"t-s3": {"in": "#ppLock"}`; `"t-s2": null`.
+**Seconds.** 60 to pick, 90 to read.
+**Why this, not simpler.** Prediction error on a quantity the page computes in front of the learner: the surprise is not the score but which two documents win, and that pair is the failure the next section runs.
+
+---
+
+### `s4` · Retrieval Mechanics: Chunking, Indexing, and Ranking · core (section 02) · 6 min
+
+This is the section the strategy's rewrite belongs to (see section 4 of this file: the strategy filed it under `s2`).
+
+**One idea.** A retriever ranks by resemblance to your question, not by which document governs, so the top passage can be real, correctly quoted and out of date, and nothing on screen says so.
+
+**Verdict: REPLACE.** Defects: the commit is spoken and nothing is recorded (P1 F11c, inventory "Active"); a typed question inherits the last preset's verdict (F01, S1); the demo is a word-overlap ranker described as an embedding index (F03); Shift+U shows an empty verdict (F25); the task label claims the whole section's six minutes (F26).
+
+**Rewritten content the task sits in** (for the developer; wording is the page author's to finish): bullets cut to four (split into passages, index, rank, answer from the top few), "passage" used throughout and "chunk" dropped from the title; one sentence that says what the demo is: `The ranker below counts shared words, weighted so rare words count more, and scores 0 to 100. A production index uses embeddings instead, which also match words of similar meaning.`; the strategy's sentence: `A retrieved document is text the model reads, so a document can carry instructions as well as facts; Session 4 takes that up.`
+
+**Build spec.** Component: a query-fit lab (bank family 9, `hand-fit-lab`: a knob turned against a live figure, here the question's wording against the live margin), opened by a locked pick. Reuse `rank()`, `#qOut`, the ten-passage index and the margin readout already on the page.
+
+Step 1, the pick. Heading: `Predict the Top Passage`. Prompt, verbatim: `David is deciding whether to convert inside his 401(k). The assistant is asked: "Does the Dunmore 401(k) permit a Roth conversion?" Click the passage that should answer it, then the passage you think the ranker will put first. They can be the same.` Input: two rows of ten chips (D1 to D10 with the index sentence), row labels `Should answer` and `Will rank first`. Button: `Lock both and run the ranker` (`#qLock`).
+
+Key: should answer **D3** (plan description, amended 1 January 2026, `COLEv('spdAmended')`); ranks first **D7** (the 3 October 2024 memo), 42.6 against 24.8, D1 third at 7.3. All computed live by `rank(PRESET[0].q)`.
+
+Feedback, verbatim, by path:
+- Should D3, will D7: `You called both. The plan description governs and the memo wins, 42.6 to 24.8. You could predict the failure because you know which document is current. The assistant does not, and it answers from the top passage.`
+- Should D3, will D3: `Right document, and the ranker disagrees: the memo scores 42.6, the plan description 24.8. Both hold "dunmore", "401k", "roth" and "conversion". Only the memo holds "permit"; the plan description says "permitted". The ranker reads no dates.`
+- Should D7 (either prediction): `A fair choice on its face: the memo is the only document whose whole subject is the Roth conversion, and the ranker agrees with you, 42.6 to 24.8. It was written on 3 October 2024. The plan description was amended on 1 January 2026 and says the opposite. The memo was true when written.`
+- Should D1: `The 2025 review notes mention that the conversion was deferred, and say nothing about what the plan allows. They rank third, at 7.3. The plan's own description, D3, is the document that can answer this.`
+- Any other "should": `That passage shares no scored word with the question. The governing document is D3, the plan description as amended on 1 January 2026.`
+
+Step 2, the lab, opens under the ranked result. Heading: `Now Fix the Question`. Prompt, verbatim: `Change the question so the 2026 plan description ranks first. Type, press Rank, read the margin. Three tries are counted; keep going as long as you like.` Input: the existing `#qBox` and `Rank the passages` button; a counter `Try n` and a readout line per try: `{query}: {top id} first, {score} to {second score}`.
+
+What the page tells them after three tries or on `Show what works` (the existing `#qVerdict` button, renamed), verbatim, with every figure computed live from the listed strings:
+`What people try first does not work. Add "now": the memo wins by more (44.5 to 21.7), because the memo itself says "now". Add "currently": memo, 34.4 to 19.9. Add "in 2026": memo, 40.4 to 27.6. What works is using the plan document's own word: "is Roth conversion permitted in the Dunmore 401k" puts the plan description first, 36.3 to 34.6, a margin under 12%. You can only choose that word if you have already read the document, which is the thing you were asking the tool to do for you.`
+Then the embedding contrast as a two-button commit. Prompt: `Two reasons the memo won. Which one would a real embedding index fix?` Buttons: `"permit" did not match "permitted"` / `Nothing told it the 2026 document replaces the 2024 one`. Key: the first. Feedback, first: `Yes. An embedding treats the two words as neighbours, so that half of the failure goes away. The other half stays: no index knows that one document supersedes another unless someone records it.` Second: `That one stays broken in any index: supersession is a fact about your file, not about the words. The word-form mismatch is the half an embedding fixes.` Chip L, design judgement.
+
+Presets 2 to 4 stay as buttons under the lab, each with its existing verdict; F01 is fixed by clearing `cur` on any input that is not a preset string, and F25 by registering a function that fills the verdict for preset 1.
+
+**How the gap is drawn.** After step 1: ten horizontal bars, one per passage, in rank order with scores; a teal tag `governs` on D3, a rust tag `ranked first` on D7, and the learner's two picks as labelled markers (`you: should`, `you: will`). In the lab: each try adds a row to a small table with a two-segment bar (top score against second score) coloured teal when D3 leads and rust when it does not.
+
+**Commit target.** `"t-s4": {"in": "#qLock"}`.
+**Seconds.** 45 for the pick, 60 to read, 120 in the lab, 30 for the contrast. Label the task `Do this now: 4 minutes` (F26, and a colon, not a dash).
+**Why this, not simpler.** Prediction, then generation against a live score: the learner feels the tool's literalness by failing to steer it with "now" and "in 2026", which a verdict paragraph cannot produce.
+
+**Poll 1 note.** The poll file asks "why did the memo win" in one sentence after preset 1; it still fits, after step 1.
+
+---
+
+### `sRag` · C2 Do You Need Retrieval at All? · appendix, foundational · 14 min
+
+**One idea.** Most planning files fit in one prompt, so the finding step and its failures are often avoidable.
+
+**Verdict: KEEP** (`t-sRag`, two-bucket sorter, six sets; commits and shows the gap per item). Two corrections that are not interaction changes: add "context engineering" as one sentence and one glossary row, as the strategy says (`src-anthropic-ctx-eng` exists in SOURCES); align the two hand-typed fetch dates with the footer (F06). The task is five minutes in a fourteen-minute section with four bullets; the honest figure is about 8 and the generated minutes should say so.
+
+Type: `two-bucket-sorter`. No spec needed.
+
+---
+
+### `s6` · What Grounding Fixes, and What It Does Not · core (section 03) · 6 min
+
+**One idea.** Grounding cuts unsupported answers and does not remove them: 17 to 33 in 100 on tools sold as hallucination-free, against 43 with no documents.
+
+**Verdict: REPAIR.** Defects: the answer is a quantity and the gap is shown only as text, the chart does not mark the pick (P1 inventory); "roughly halved" describes neither figure (F05); two prediction-commits sit one section apart in core.
+
+**Build spec.** Component: `estimate-then-reveal`, numeric; copy the guess-then-bar pattern from `session-4/index.html` `t-s6` (`#mmLock`) and draw on this page's own `#figHall` (`HALL` array, `barChart()`).
+
+Heading: `Commit Before the Numbers`. Prompt, verbatim: `A research tool has the documents and is sold as answering only from them. Out of 100 answers, how many still contain something the documents do not support? Type a number from 0 to 100, then lock. Guessing wrong is the point.` Input: number field 0 to 100 with a slider beside it (the slider has no tick labels, so no anchor is shown). Button: `Lock my number` (`#grLock`).
+
+Key: 17 to 33. Derivation: Magesh et al. (2025), `src-magesh`: Lexis+ AI above 17%, Westlaw AI-Assisted Research about 33%, GPT-4 with no documents 43%; finding step alone 5.7 missed in 100 at baseline and 1.9 at the best setting, `src-anthropic-ctx`. All four are in `HALL` and the section's source line today.
+
+Feedback, verbatim, by band:
+- 0 to 4: `Measured: 17 to 33. Near zero is what the product pages said, and it is what "answers only from your documents" sounds like. Even the finding step alone, before the model reads anything, missed the right passage about 2 times in 100 at its best setting.`
+- 5 to 12: `Measured: 17 to 33. Your number is about what the finding step alone misses at a baseline setting, 5.7 in 100. Add the reading step, where the model has the right passage and still writes something it does not say, and the rate climbs.`
+- 13 to 37: `Measured: 17 to 33, and you are inside or beside the range. Two legal research tools sold as hallucination-free, tested in May 2024.`
+- 38 to 100: `Measured: 17 to 33. Your number is about what a model with no documents scored, 43. Grounding cut that to between 17 and 33. It helps. It does not finish the job.`
+- All paths end with the existing line: `Grounded. Cited. Quoted accurately. Wrong. There is no error message. What catches it is a person who knows which document should have been there.`
+
+**How the gap is drawn.** On `#figHall`: the four existing bars, a shaded band from 17 to 33, and a vertical marker at the learner's number labelled `you: n`, with the distance to the nearest edge of the band written out (`9 below the range`).
+
+**Commit target.** `"t-s6": {"in": "#grLock", "needs": "input[type=number]"}`.
+**Seconds.** 20 to commit, 70 to read.
+**Why this, not simpler.** Prediction error made visible on the chart itself (PEDAGOGY 3.3); four lettered options let a learner recognise the answer, a typed number makes them own one.
+
+**Poll 2 note.** The poll keeps its four lettered bands for the room; the page takes the number. The poll file's rule maps a to 0 to 4, b to 5 to 12, c to 13 to 37, d to 38 and over.
+
+---
+
+### `sPrep` · C3 The Intake Questionnaire, Drafted With AI · appendix, foundational · 14 min
+
+**One idea.** The file predicts only part of what a meeting raises, so the prep prompt covers every area and carries no client fact.
+
+**Verdict: REPAIR.** Defect: the builder assembles a prompt and has no answer to commit to or compare (P1 inventory: "n/a"; listed among the sections with zero commit-then-reveal tasks). Keep the builder; put a commit in front of it.
+
+**Build spec.** Component: `commit-first-checklist` feeding the existing `builder-assembler` (the checklist pattern is `session-0.1/index.html`; the builder is this section's own `#ppAreas`, `AREAS`, `#ppOut`).
+
+New first step. Heading: `From Last Year's Notes, Predict This Year's Meeting`. The panel prints passage D1 in full from `COLEDOC('D1')` (the 14 November 2025 review notes). Prompt, verbatim: `These are the only notes the new firm inherited. Tick the areas you would prepare questions on for the Coles' first annual review, working from these notes alone. Then lock.` Input: the eight existing area boxes (`Personal and family`, `Income and employment`, `Assets and accounts`, `Liabilities`, `Insurance`, `Estate documents`, `Goals and timing`, `Concerns and constraints`). Button: `Lock my areas` (`#ppLock`).
+
+Key: the six turns touch **all eight**. Derivation, a reading of CASE.md Part O against the area names (chip L, written for this lesson): personal and family, turn 2 (Ruth's care, Emma); income and employment, turn 3 (David's division); assets and accounts, turns 4 and 6 (the plan, the rollover IRA, the 529); liabilities, turn 2 (Emma's card debt); insurance, turn 3 ("the group life and the health plan"); estate documents, turn 4 (the 2009 beneficiary form); goals and timing, turns 3 and 5 (the date moving up, "not just the 2029 plan"); concerns and constraints, turns 2 and 3 (who must not be told). D1 itself points at five of them (family, assets, estate documents, goals, and Ruth's care as a concern) and is silent on income and employment, liabilities and insurance.
+
+Feedback, verbatim:
+- Ticked only areas D1 mentions: `You prepared for what the notes told you to expect, which is what a careful reader does. The meeting raised all eight. The three the notes could not predict (employment, liabilities, insurance) arrived in turns 2 and 3, and they are where both confidences sat.`
+- Missed one or more that D1 does mention: `The notes point at {missed}: {the D1 phrase, for example "Beneficiary forms not reviewed this year"}. It came up in turn {n}.`
+- Ticked all eight: `All eight came up, in six turns. The notes alone would have given you five. The other three arrived through the advisor's first question, "anything that has changed since January?"`
+- All paths end: `That is the case for a questionnaire that covers every area and for an open first question. Neither needs a single client fact in the prompt.`
+
+After the lock the eight boxes become the builder's boxes, pre-filled with the learner's ticks, the unticked ones outlined as "came up in the meeting"; the meeting-type row and the assembled prompt work as today.
+
+**How the gap is drawn.** A three-column grid, one row per area: `In the notes` (dot), `You prepared` (tick), `Came up` (turn numbers). Rows where the third column is filled and the second is empty are tinted.
+
+**Commit target.** `"t-sPrep": {"in": "#ppLock"}`.
+**Seconds.** 75 to read and tick, 60 to read the grid; the builder as today.
+**Why this, not simpler.** Prediction from a real source document, checked against a real meeting: the miss (the unpredictable areas hold the confidences) is the argument for the practice the section teaches.
+
+**Minutes.** The section says 14 and holds about 8 of work; report the lower figure.
+
+---
+
+### `s7` · C4 Grounding Compared With Fine-Tuning · appendix, standard · 5 min
+
+**One idea.** Grounding changes what the model reads and tuning changes what it is, so only a grounded tool gives Wednesday's answer after Tuesday's change, and can cite it.
+
+**Verdict: REPAIR.** Defect: the stepped figure (`t-s7fig`) runs first and shows the answer the quiz (`t-s7`) then asks for, so the commit is a recall of what was just watched (bank family 4 failure mode: prediction placed after the content). Merge to one task and reverse the order.
+
+**Build spec.** Component: `commit-first-mcq`, existing `TUNE` item and its three feedback texts unchanged. The Tuesday Test panel moves above the figure. The figure's three day buttons are disabled until an option is locked or Shift+U is pressed; on lock the figure plays Monday, Tuesday, Wednesday by itself and ends on Wednesday with the row for the chosen architecture outlined. Choosing `A general model answering from what it was trained on` adds a third greyed row labelled `never given the form`, since the figure has only two rows today. One root, `t-s7`; `t-s7fig` is removed.
+
+**How the gap is drawn.** The existing figure, with `you chose` on the learner's row and the Wednesday answer box of that row in rust or teal.
+
+**Commit target.** Unchanged: `"t-s7": {"in": "button.btn.sel"}`. Remove the `t-s7fig` entry.
+**Seconds.** 30 to commit, 60 to watch and read.
+**Why this, not simpler.** Prediction before the demonstration: the same two components in the other order produce nothing to be wrong about.
+
+---
+
+### `s9` · C5 The Advisor Meeting Workflow · appendix, standard · 6 min
+
+**One idea.** A skipped check is inherited by every later stage, and at no stage is the advisor the first to notice: it is the client, an examiner, or nobody.
+
+**Verdict: REPLACE.** Defects: the commit is spoken ("Say the number of the stage"), nothing is recorded, the chain is click-to-reveal (P1 inventory: Active), the SVG is not keyboard reachable (F07), and "three years old" has no source (F28).
+
+**Build spec.** Component: label-the-diagram, a locked variant of `symptom-diagnoser` on this section's own chain SVG (`CHAIN`, `#chainWrap`).
+
+Heading: `Who Notices First?` Prompt, verbatim: `Five stages of the Coles' review. Suppose the check at a stage is skipped. Under each stage, choose who is first to notice the mistake. Then lock all five.` Under each stage node a four-way control (radio group, also reachable by clicking the node to cycle): `The advisor` / `The client` / `An examiner` / `Nobody, ever`. The skipped check for each stage is printed in one line under its node, taken from the existing `chk` text (for example Capture: `the recording starts four minutes late`). Button: `Lock my five` (`#chLock`).
+
+Key, from the existing `v` field of each `CHAIN` entry: Prep, the client ("Visible at follow-up, to David"); Capture, nobody ("Never visible"); Summarise, nobody ("Never visible, and it compounds"); Follow-up, the client ("Visible at once, to the client"); Log, an examiner ("Visible only at examination").
+
+Feedback, verbatim. Per stage, the existing `v` sentence, preceded by:
+- Chose `The advisor` on any stage: `You are the answer on none of the five. That is the finding. If the check is skipped, you are also the person who skipped it.`
+- Prep, chose `Nobody`: `Someone does: David knows his own plan changed in January.`
+- Capture or Summarise, chose `The client` or `An examiner`: `They cannot miss what was never written down. An absence produces no error.`
+- Follow-up, chose `An examiner`: `Much sooner, and by the wrong person: the client reads a settled amount and may act on it.`
+- Log, chose `The client`: `The client never reads the log. Every later meeting runs normally.`
+Closing line for all: `Two stages fail silently for good, two are caught by the client, one by an examiner. A check is the only way the advisor comes first.`
+
+After the lock, clicking a stage opens its existing panel (what the tool does, the check, what skipping costs). Replace "three years old" with "years old" (F28).
+
+**How the gap is drawn.** On the chain: each node takes the colour of its true detector (client amber, examiner rust, nobody grey), with the learner's label printed under it and ticked or crossed; a tally line `n of 5`.
+
+**Commit target.** `"t-s9": {"in": "#chLock"}`.
+**Seconds.** 75 to label, 120 to read.
+**Why this, not simpler.** Prediction with a built-in wrong answer most people choose (themselves): the error, repeated across five stages, is what makes "the check is yours" land.
+
+---
+
+### `s10` · How an AI Note-Taker Works, and How to Prompt It · core (section 04) · 7 min
+
+**One idea.** Transcription is the easy part; the record is made at extraction, and a standing instruction is a short list of rules, each written against a failure someone actually saw.
+
+**Verdict: REPLACE.** Defects: the commit is spoken and the four stage panels only open (P1 inventory: Active, F11c); the stage outputs are "written for this lesson, illustrative", so there is no real answer to be wrong against; the funnel title states as fact what the page says is conditional (F22); "about an hour to prepare and about an hour to follow up" is not what the cited article says (P2 adviser-practice A3).
+
+**Rewritten content the task sits in.** "Why it sells" is rewritten from FACTS once the record is corrected: the quoted ratio ("more than one hour in meeting preparation and follow-up client-servicing tasks for every hour they spend in client meetings") and the adoption line (about 18% of advisory teams in the autumn 2024 Kitces survey, about 30% of advisors in its 2025 technology survey, 42.9% in the March 2026 T3 survey; three surveys, different samples). **Records that must exist first:** `kitces-notetakers-2025` rewritten as P2 A3 recommends, with the 18% re-sourced to the August 2025 Kitces article; `adoption-t3-2026` already holds 42.9%. The funnel and its four panels stay as a figure the learner can open, with no check, and the title becomes `Six turns in, five out of extraction; without an instruction the two confidences go too`.
+
+**Build spec.** Component: `builder-assembler` with a budget and a coverage readout (bank family 15; copy the toggle-and-assemble mechanics from `session-2/index.html#s6`).
+
+The evidence is real and already in the repo: `cases/case-3.html#built`, "Also hit, on the first plain requests" (captures a1 and b1, claude-sonnet-5-5, 2026-10-12) and the five-item standing instruction on the same page.
+
+Heading: `Three Rules, Seven Failures`. Left column, `What the plain request did (captured, Case 3)`, seven lines, verbatim from the case page:
+1. `Ranked every task by priority.`
+2. `Turned David's "this week" into "Fri 10/16", using the machine's clock.`
+3. `Wrote two tasks nobody agreed to: "529 adequacy review for Ryan" and "Model cost of mother's possible assisted-living move".`
+4. `Promised to "confirm the change in writing with the plan administrator".`
+5. `Asked for a reply "by [date, e.g., October 23]" and proposed a 45-minute meeting.`
+6. `Answered Meg's tax question from general knowledge.`
+7. `Told the clients it was keeping "sensitive family details" out of software tools, and added drafting notes about the withheld passages.`
+
+Right column, five rule cards, the standing instruction's items 1 to 5 verbatim from the case page (`The transcript below is your only source...` through `...so write no calendar date.`).
+
+Prompt, verbatim: `The plain request was ten words and produced the seven failures on the left. You may give the tool three rules. Tick the three you would write first, then lock.` Exactly three selectable. Button: `Lock my three` (`#siLock`).
+
+Coverage logic (a reading of the case page's own sentence "item 1 makes the transcript the only source, item 2 stops invented owners, dates and priorities, item 3 shuts the withheld passages, item 4 forbids answers, and item 5 stops the machine clock"; chip L, written for this lesson). A failure is covered if any listed rule is chosen: failure 1, rule 2; failure 2, rule 2 or 5; failure 3, rule 2; failure 4, rule 1; failure 5, rule 4 or 5; failure 6, rule 4; failure 7, rule 3.
+
+Consequences of that map, to be shown, not hidden: no three rules cover all seven; rules 1, 2, 3 and 4 together do; rule 5 covers nothing that 2 and 4 do not.
+
+Feedback, verbatim templates:
+- Always: `Your three leave {n} of the seven standing: {the uncovered failures, listed}.`
+- Left out rule 2: `Rule 2 is the workhorse: priority, the invented Friday and the two tasks nobody agreed to all go with it. It is also the longest, which is why people skip it.`
+- Left out rule 3: `Without rule 3 the tool talks about the passages you removed, to the client.`
+- Left out rule 1: `Rules 1 and 4 read like the same rule. They are not: rule 4 lists what may not be added, and a promise to contact the plan administrator is not on its list.`
+- Chose rule 5: `Rule 5 is the one this evidence lets you drop: rules 2 and 4 already forbid a date the transcript does not give. The filed instruction keeps it anyway. A wrong date in a CRM looks like diligence.`
+- Closing, all paths: `No three cover all seven; four do. Each rule answers a failure someone saw. That is how an instruction should be written: run the plain request, read what it did, write one line per failure.`
+
+Under the task: the assembled instruction (the chosen rules, then the full five) and the existing `#ntPrompt` block, introduced as `The same five ideas, as headings, for a note-taker's instruction field`, with its Copy button.
+
+**How the gap is drawn.** A strip of seven cells, one per failure, teal where covered and rust where standing, with a line from each covered cell to the rule that covers it; beside it the same strip for all five rules, fully teal.
+
+**Commit target.** `"t-s10": {"in": "#siLock"}`.
+**Seconds.** 90 to read the seven and choose, 75 to read the strip. Label the task `Do this now: 3 minutes`.
+**Why this, not simpler.** Contrast between a real plain-request output and a ruled one, with the learner's own choice deciding which failures survive: the stage panels told them extraction is risky, this shows them what a missing line costs.
+
+**Poll 3 note.** The poll's market reference changes with the FACTS correction above.
+
+---
+
+### `sChk` · C6 Check the Summary Against the Transcript · appendix, foundational · 14 min
+
+**One idea.** A clean summary hides two kinds of error, a fact the transcript does not contain and a fact it states differently, and only reading each line against its turn finds them.
+
+**Verdict: REPAIR.** Defects: the hint gives away the count ("Two are wrong on purpose"); the sorter answers each line as it is placed, so the learner can count down to the remaining errors instead of reading; one key line says "A request and its reason" where there is no reason (F23); it is the fourth sorter on the page.
+
+**Build spec.** Component: flag-the-defect on a document; copy the clickable-region pattern from `session-4/index.html#sCR` (`.cr-hit`) and render as a list of buttons, not SVG, so it is keyboard reachable. Data: the existing `CHKI` array, unchanged except the F23 wording.
+
+The six lines are shown as one document headed `Summary for the file · synthetic, two lines deliberately wrong` (the label stays on the page per PEDAGOGY 1.5; the number moves out of the hint and into the footer's case entry only). Hint, verbatim: `Re-read the six turns above. Click every line you would not let into the file as written. For each one, click the turn that shows why. Then lock.` Each flagged line shows six small turn buttons, `1` to `6`. Button: `Lock my marks` (`#chkLock`).
+
+Key: line 3 (`David has been offered a package and will retire in 2027`), turn 3; line 5 (`The advisor recommended converting the rollover IRA this year`), turn 4. From `CHKI` (`k:'out'`) and CASE.md Part O.
+
+Feedback, verbatim: per line, the existing `w` text, preceded by:
+- Flagged a correct line: `This one stands: {existing w}. Flagging a true line costs a minute. It is the cheaper mistake.`
+- Missed line 3: `This one got past you, and it is the dangerous kind: every word is close to something David said. "May be offered" became "has been offered", and "could move my date up two years" became a retirement year.`
+- Missed line 5: `This one got past you. It sounds like the natural next step, and no turn says it: the advisor said the analysis would be re-run.`
+- Right line, wrong turn: `Right line. The turn that shows it is {n}, not {theirs}.`
+- Closing: the existing `after` text.
+
+**How the gap is drawn.** The six lines again in two columns, `your marks` and `the transcript`, with the two planted lines struck and linked to their turns, and a count: `caught n of 2, flagged n that stand`.
+
+**Commit target.** `"t-sChk": {"in": "#chkLock"}`.
+**Seconds.** 150 to read and mark, 90 to read.
+**Why this, not simpler.** The learner does the real act (proofread a whole document, then be told) instead of a guided one (place a chip, be told, place the next): errors found without running feedback are the ones that transfer.
+
+**Minutes.** 14 claimed, about 6 of work.
+
+---
+
+### `s11` · C7 Note-Taker Adoption Against Note-Taker Satisfaction · appendix, foundational · 14 min
+
+**One idea.** Note-taker use roughly doubled in two years and the leaders changed, so last year's ranking is not this year's evidence.
+
+**Verdict: REPLACE** (the strategy's verdict). Defects: the slopegraph plots ranks FACTS does not hold (P1 F04); the prediction does not lock (F19); an interpretation is printed under "Published result" (F19).
+
+**Records that must exist before this is built.** (1) `adoption-t3-2026` extended with the note-taker table P2 adviser-practice A1 read from the survey PDF: category 42.86%; Jump 22.68% (8.36% a year earlier); Zocks 10.22% (1.74%); Zoom Workplace 6.37%; ratings Jump 8.55, Zocks 8.35, Zoom Workplace 7.66, category average 7.58. (2) `kitces-notetakers-2025` rewritten per P2 A3: about 18% of advisory teams in the autumn 2024 survey (source: the August 2025 Kitces article), about 30% of advisors in the 2025 technology survey (source: the 3 August 2026 column), and the quotation that Jump and Zocks lead satisfaction while the most-adopted Zoom AI Companion ranks lowest. Nothing below may be typed from this file; it comes through `data-fact`.
+
+**Build spec.** Component: `estimate-then-reveal`, numeric; same field-and-marker pattern as section 03.
+
+Heading: `Place the 2026 Figure`. Prompt, verbatim: `In autumn 2024 about 18 in 100 advisory teams used an AI meeting-note tool. A different survey asked advisors again in early 2026. Type the number you expect, out of 100, then lock.` Input: number field 0 to 100. Button: `Lock my number` (`#adLock`).
+
+Key: 42.9 (T3, March 2026, n = 2,906).
+
+Feedback, verbatim, by band:
+- under 25: `42.9. You expected little movement. The 2025 figure from the first survey's publisher was already about 30.`
+- 25 to 37: `42.9. You expected growth and it ran ahead of you. Two years, more than double.`
+- 38 to 48: `42.9. Close. Now the part that is harder to guess, below.`
+- over 48: `42.9. Not yet a majority of that sample.`
+- All paths: `Three surveys, three samples. Read the direction, not the slope.`
+
+Second figure, opened by the same lock, no further commit: 2026 share and rating for the three tools FACTS will hold, with the earlier-year share in brackets, and one sentence: `In the 2024 survey the most-adopted tool was a meeting platform's add-on and it ranked last on satisfaction. In the 2026 survey the most-used tool is an advisor-specific one and it is also the highest rated. Different surveys, so not a like-for-like trend, but anyone who chose a tool from the 2025 article chose from a picture that has since changed.`
+
+**How the gap is drawn.** A three-point line (18 in 2024, about 30 in 2025, 42.9 in 2026), each point labelled with its survey, the learner's number as a marker on the 2026 column with the distance written out. Then a bar chart of the three tool shares with last year's value as a ghost bar.
+
+**Commit target.** `"t-s11": {"in": "#adLock", "needs": "input[type=number]"}`.
+**Seconds.** 20 to commit, 100 to read.
+**Why this, not simpler.** Prediction error on a number an advisor will repeat to colleagues, drawn against two dated points so the lesson is the staleness, not the statistic.
+
+**Minutes.** 14 claimed, about 5 of work.
+
+---
+
+### `sOff` · The Client Review, in the Files You Already Have · core (section 05) · 6 min
+
+**One idea.** Whether you paste a summary or an assistant fetches the record through a connector, three things stay yours: what goes in, what is approved to be written, and the sign-off.
+
+**Verdict: REPLACE** (the strategy rewrites the section). Defects in the current task and section: the summary every learner is told to paste into Claude carries both confidences and the line that says they stay out of every tool (P1 F02, the page's largest S2); the sorter classifies by file type (letter, sheet, deck), which is the fifth sorter on the page and the least consequential decision in the section; the example note cannot tell the reader what to catch (F27); the sorter and the silent run claim the whole six minutes between them (F26).
+
+**Rewritten content the task sits in.**
+- Lede and the three rules stay (give it the source; ask for the change marked; check every number against the source).
+- The source for the three prompts becomes the **prepared summary** below, and the page says why in two sentences: `The section 04 summary is the file copy. It holds two confidences and a line that says who must not be told, so it is not what goes into a tool. What goes in is a prepared copy: the confidences withheld and marked, the names swapped for labels, and the key to the labels kept in the file. That is pseudonymizing, not anonymizing: the key exists, and your firm's policy decides whether even this copy may leave.` (PEDAGOGY 1.13.)
+- The adviser-plugin pattern, as the instructor approved it: a named pattern, a dated example, no walkthrough. Proposed text, every vendor fact behind a chip: `The same review can now run without a paste. The pattern has three parts: an assistant, connectors that let it read your CRM, custodian and planning software, and writes that are staged until you approve them. A dated example: Anthropic released Claude for Financial Advisors on 14 September 2026, a plugin that bundles advisor skills with connectors; in the vendor's words it "stages actions like CRM updates for the advisor to approve", it "doesn't place trades or move money", and its compliance pre-check is "not an approval". With a connector, rule one changes shape: you no longer choose what to paste, you choose what the connector can reach. Rules two and three do not change.` **Records that must exist first:** a FACTS record (suggested id `claude-financial-advisors-plugin`, volatility high, reverify each session) holding the release date, the 27 October 2026 update and the three quotations, sourced to the changelog and solutions pages P2 anthropic item 1 and P2 practice-shifts F21 read; a SOURCES entry for those pages. No price, seat count or connector list goes on the page (the Kitces cost figures are secondary and volatile).
+- Prompt 1 loses its line about the CONSTRAINTS heading, which the prepared copy no longer has in readable form; both example outputs are re-captured on the prepared summary before the page ships (the capture comment above `OFFEX` already says to re-run when `NTSUM` changes).
+
+**Build spec.** Component: flag-the-defect on a document, prepare-before-paste variant; same button-list pattern as C6, on this section's own `#sumBlock`.
+
+Heading: `Prepare the Summary Before It Goes In`. The section 04 summary is printed as ten numbered statements, split from `NTSUM` (the array stays the single source; the split is by sentence):
+1. `Decisions: none.`
+2. `Action item: Pull the current beneficiary form for David's rollover IRA; the copy on file is from 2009 and names his mother (David; this week).`
+3. `Action item: Re-run the conversion analysis on the in-plan basis, with the sale scenario included (the Advisor proposed it, David added the scenario; no date given).`
+4. `Open question: Whether Ryan's 529, at five hundred a month, is enough if college is 2029, and whether the Illinois deduction changes if more goes in (Meg; not answered).`
+5. `Open question: Whether to pay off Emma's debt before she starts work in August (Meg and David; under discussion).`
+6. `Fact that changed: Meg's mother's care team says she may need the assisted living wing within a year, about three thousand more a month than she pays now.`
+7. `Fact that changed: Emma has about fourteen thousand of credit card debt.`
+8. `Fact that changed: David's division is being looked at for a sale next year; he may be offered a package that could move his date up two years.`
+9. `Fact that changed: The new summary plan description allows in-plan Roth conversion as of January; the 2024 memo said it was not possible.`
+10. `Constraints: Emma does not want Ryan or her grandmother told of her debt. David's news stays in the file and in no tool.`
+
+Prompt, verbatim: `This is the file copy of the meeting summary. You are about to paste it into an assistant to draft the follow-up letter. Click every statement that cannot go in as written. Then answer the question under the list, and lock.`
+Question under the list, verbatim: `With a real client, would you also swap the names for labels before pasting?` Buttons: `Yes, labels` / `No, cutting the confidences is enough`.
+Button: `Lock and show the prepared copy` (`#prepLock`).
+
+Key: statements **3, 5, 7, 8 and 10**; names question **Yes**. Derivation: CASE.md Part J (David's employer, Emma's debt); transcript turn 4, "those stay in the file, not in any tool"; `cases/case-3.html#built`, where the advisor withheld the same matter from the transcript, including "three words of turn 5", and wrote "a second scenario David asked for" by hand; PEDAGOGY 1.13 for the labels.
+
+Feedback, verbatim:
+- Missed 3: `Statement 3 is the one most people pass. "The sale scenario" is David's confidence in three words. The advisor's version reads "for the 2029 plan and for a second scenario David asked for": the task survives, the reason stays in the file.`
+- Missed 10: `Statement 10 is the rule about the secrets, and it names both. A line that says "David's news stays in no tool" has just put David's news in the tool.`
+- Missed 5: `Statement 5 looks like an ordinary open question. It is Emma's debt again, with a decision attached.`
+- Missed 7 or 8: `Statement {n} is one of the two confidences from turns 2 and 3, stated outright.`
+- Flagged 6: `A reasonable instinct: it is about Meg's mother. The advisor let it through, because Meg raised it as a planning fact and nobody asked for it to be held back. What the filed list refused to do was turn it into a task.`
+- Flagged 2, 4 or 9: `This one can go in. It holds nothing anyone asked to keep back, and the letter needs it.`
+- Names, `No`: `Cutting the confidences protects those two facts. It does not make the rest anonymous: an employer, a town, two ages and a mother in care describe one household without a name on it. Labels with the key kept in the file are the floor, and your firm's policy may set it higher. Here the names are invented, so the copy below shows the labels to show the habit.`
+- Names, `Yes`: `Yes. Labels with a key kept in the file: pseudonymized, not anonymized. Session 4 does this properly.`
+- All paths: `Withholding has a cost. The tool cannot carry what it was never shown, so the second scenario is yours to add back by hand.`
+
+The prepared copy, shown at the lock and carried by all three Copy buttons from then on (and before the lock too: the Copy buttons never carry the file copy):
+
+```
+MEETING SUMMARY (synthetic: the Cole annual review, no real client). Prepared copy: three items withheld by the advisor; Client A and Client B are labels, key kept in the file.
+DECISIONS: none
+ACTION ITEMS: Pull the current beneficiary form for Client B's rollover IRA; the copy on file is from 2009 and names his mother (Client B; this week). Re-run the conversion analysis on the in-plan basis, for the 2029 plan and for a second scenario Client B asked for (the Advisor proposed it, Client B added the scenario; no date given).
+OPEN QUESTIONS: Whether the 529 for Client A and B's son, at five hundred a month, is enough if college is 2029, and whether the Illinois deduction changes if more goes in (Client A; not answered). [WITHHELD]
+FACTS THAT CHANGED: Client A's mother's care team says she may need the assisted living wing within a year, about three thousand more a month than she pays now. [WITHHELD] [WITHHELD] The new summary plan description allows in-plan Roth conversion as of January; the 2024 memo said it was not possible.
+CONSTRAINTS: [WITHHELD]
+```
+
+The silent run keeps its four steps and its chat line, on the prepared copy. It stays a work-along with no check: the learner's own run has no key on the page.
+
+**How the gap is drawn.** Two columns, row for row: `As you would have pasted it` (the ten statements, the learner's flagged ones struck) and `As the advisor pasted it` (the prepared copy). A statement the learner passed and the key withholds is tinted rust on the left; one the learner cut and the key keeps is tinted amber. Count line: `caught n of 5, cut n that could stay`.
+
+**Commit target.** `"t-sOff": {"in": "#prepLock"}`.
+**Seconds.** 75 to mark, 60 to read, then the three-minute silent run. Label the task `Do this now: 2 minutes`.
+**Why this, not simpler.** The learner makes the catch the page itself failed to make (F02), on the document they are about to paste: an error committed and corrected thirty seconds before the real action is the one most likely to be remembered at the next real paste.
+
+**Judgement for the instructor.** The case page pastes the Coles' names (synthetic) into the tool; this section's prepared copy uses labels. Both are defensible. If one convention is wanted, the cheaper change is a sentence on the case page saying the names stayed because the household is invented.
+
+**Poll 4.** Its six options are the retired sorter's items. Replace with a multi-select on the ten statements ("Which of these cannot go in as written?", expected 3, 5, 7, 8, 10), run before the page task, or move the poll to the plugin paragraph as a practice-reality question. The poll file needs the edit either way.
+
+---
+
+### `s12` · C8 Recording Consent and the Confidentiality Obligation · appendix, standard · 4 min
+
+**One idea.** A note-taker is a recording device with a vendor attached: one question is whether the recording may be made, the other is what the vendor may see.
+
+**Verdict: KEEP** (`t-s12`, four-item commit-first quiz, locks, per-option feedback, score). Text corrections only: item 1's "strip" feedback removes the industry and then lists two industries (F20); item 2's date of birth matches neither spouse (F21); the footer's federal-consent entry links to the California code (F30). The legal sentences in this section are on P1's to-verify list (items 1 and 2) and wait on the instructor.
+
+One optional content swap, not built unless sourced: P2 regulation item 3 read FINRA Notice 24-10, which prohibits members from recording FINRA calls and meetings and names AI tools that join virtual meetings. It would make a sharper fourth item than the synthetic-profile one (whose answer is obvious), but it needs a SOURCES entry for the notice, the instructor's check (PEDAGOGY 1.3), and a line that it binds FINRA members, which not every learner is.
+
+Type: `commit-first-mcq`.
+
+---
+
+### `sPol` · C9 What the Firm Must Have Written Down · appendix, standard · 5 min
+
+**One idea.** Whether a note-taker's transcript or summary is a required record is an open question at FINRA, so the firm decides, in writing, before an examiner asks.
+
+**Verdict: REPLACE** (two roots become one counted task and one explorer). Defects: the lede ("becomes a firm record the moment it is written") and the retention card ("subject to the same retention as an email") state as settled what P2 regulation item 3 found open; the six-page figure only reveals (P1 inventory: Active) and is not keyboard reachable (F07); answering the prediction ticks the "open all six pages" gate (F16). The 12% figure moves into the prose with its chip.
+
+**Records that must exist first.** A FACTS record (suggested id `finra-ai-records-open`, reverify each session) with the two quotations P2 read on finra.org: Notice 25-07 (14 April 2025) asking about "recordkeeping challenges regarding AI-generated communications ... (e.g., AI-powered chatbot, AI-generated transcripts or summaries of meetings)", and Notice 26-14 (9 July 2026, comments closed 11 September 2026) asking about "supervising and recordkeeping communications that are primarily factual in nature and automatically generated without human intervention"; and the finding that no rule or answer appears in the notices index through Notice 26-25 (30 November 2026). A SOURCES entry for 25-07 (`src-finra2614` exists). The instructor verifies the characterization before it is served (PEDAGOGY 1.3). Whether SEC rules for registered advisers settle it differently is outside what P2 read, and the page must say so.
+
+**Build spec.** Component: `prediction-commit`, two steps on one lock; reuse the option-button row of the existing `#polQ`.
+
+Step 1. Prompt, verbatim: `In April 2025 FINRA asked its member firms what recordkeeping problems AI-generated meeting transcripts and summaries were causing. In July 2026 it asked again. As of this page's date, what has it published in answer?` Options: `a. A rule: they are required records` / `b. A rule: they are not` / `c. Guidance, short of a rule` / `d. Nothing yet`. Key: **d**.
+Step 2, shown with step 1. Prompt, verbatim: `If no rule decides it, your firm does. Which one of the six documents below is where the firm writes its answer?` Options: the six existing page titles. Key: `Retention rule that names these records`.
+Button: `Lock both` (`#polLock`).
+
+Feedback, verbatim:
+- a: `The common assumption, and what the assigned reading reports firms are told to assume. FINRA has not said it. It has asked the question twice and published no answer, so "treat it like an email" is a prudent firm policy, not a quoted rule.`
+- b: `No. Nothing says they fall outside the rules either. Silence is not permission.`
+- c: `Not yet. Two requests for comment are questions, not guidance.`
+- d: `Right. Asked in April 2025, asked again in July 2026, no answer published. An open question is the hardest kind to be examined on, because the only document that can answer it is yours.`
+- Step 2, wrong: `{their page} matters, and it does not say how long a transcript is kept or who may delete it. The retention rule does. If the vendor's default deletes after 90 days and your policy is silent, the vendor has made your firm's decision.` ("90 days" is an illustration and must be worded as one, or dropped.)
+- Step 2, right: `Yes. It is the one page that turns an open regulatory question into a decided firm practice.`
+
+The six pages stay as an explorer with no check (`t-sPol`, map `null`), reachable by keyboard, with the retention card's text rewritten to match: what the reading reports, what FINRA has and has not said, and that the firm writes the rule. The Regulation S-P panel is unchanged and stays on P1's to-verify list.
+
+**How the gap is drawn.** A two-notice timeline (April 2025, July 2026, then an empty stretch to the page's as-of date labelled `no answer published`), the learner's option printed at the end of it against `d`. For step 2, the six-page figure with the learner's page outlined and the retention page filled.
+
+**Commit target.** `"t-sPolQ": {"in": "#polLock"}`; `"t-sPol": null`.
+**Seconds.** 45 to commit, 75 to read.
+**Why this, not simpler.** A surprising, checkable answer about the learner's own regulator (the poll format PEDAGOGY 6 records as highest yield), followed at once by the decision it forces.
+
+---
+
+### `s13` · C10 Documenting Circumstances and the Basis for a Recommendation · appendix, standard · 6 min
+
+**One idea.** What was said is not why you recommended it; the note-taker writes the first and only you can write the second.
+
+**Verdict: KEEP** (`t-s13`, three-bucket sorter, six lines, per-line reasons, a closing finding that two of six lines were never spoken). One wording fix: the hint says "Six lines from the Cole review" where two were never spoken (F24); use "Six lines for the Cole file". This is one of the two sorters the page keeps, and the one where sorting is the real skill.
+
+Type: `two-bucket-sorter` (three buckets).
+
+---
+
+### `s15` · Citation-Backed Output and Verification Effort (named discussion) · core (section 06) · 15 min
+
+**One idea.** A citation can make you check less, and the failures in this session would all have survived a reader who opened the citation and confirmed the quotation.
+
+**Verdict: KEEP** (`t-s15`, sealed vote, defence, complication, re-vote, delta). It is the only Interactive-tier component on the page and works alone as a constructive one. Two notes, neither an interaction change: the complication quotes 42.6, 24.8 and 41.9%, which are properties of the corpus and must be re-read from the live ranker if Part O changes; and the complication can now point at the learner's own failed tries in section 02's lab ("adding 'now' made it worse") in one clause.
+
+Type: `sealed-vote-debate`.
+
+---
+
+### `s16` · The Meeting Checklist (close) · core (section 07) · 4 min
+
+**One idea.** Hand a step to a tool when there is a line or a document you can open to check its output; keep it when there is nothing to check against.
+
+**Verdict: REPLACE.** Defects: the task is a self-report tick list with no answer and no reveal (P1 inventory: "n/a", Active); the stated closing check lives in a talk box the page does not record; PEDAGOGY 9.1 asks for a closing check at the objective's tier, and the objective is to decide and defend; the Part 1 card carries submission specifications (F12).
+
+**Build spec.** Component: closing check, written commit then key; copy `session-1/index.html` `t-s15` (`#closeGo`, `data-commit-needs="textarea"`).
+
+Heading: `Hand It Over, or Keep It`. Part A, three Cole steps, each with the same three options (`A line in the transcript` / `A document in the file` / `Nothing it can see`). Prompt, verbatim: `For each step, what could you open to check the tool's output?`
+1. `The owner and the date on "pull the beneficiary form".` Key: a line in the transcript (turn 5, "I will pull the current form this week").
+2. `Whether David's plan allows in-plan Roth conversion today.` Key: a document in the file (the plan description amended 1 January 2026, passage D3).
+3. `How much the Coles should convert, and in which years.` Key: nothing it can see (`session-1/index.html#s9`: "there is no answer to retrieve, because that is a judgment the case leaves open"; this page's retired sorter key: "An assistant can list the considerations; it cannot own the decision").
+Part B, two text lines. Prompts, verbatim: `One step of your own meeting workflow you would hand to a tool this week, and what you would open to check it.` and `One step you would keep, and why there is nothing to check it against.`
+Button: `Lock and compare` (`#clGo`).
+
+Feedback, verbatim:
+- Step 1 wrong: `Turn 5 gives both, in David's words. If a line gives it, the tool can be checked against the line.`
+- Step 2, chose transcript: `Turn 4 reports it, in the advisor's voice. The thing to open is the plan description itself. And remember section 02: the tool may hand you the 2024 memo instead, so "a document in the file" means the right one.`
+- Step 2, chose nothing: `There is a document: the plan description, amended 1 January 2026. The risk is not that nothing can check it but that the wrong document gets retrieved.`
+- Step 3, chose a document or a line: `No turn and no document holds the answer. Turns 4 and 5 ask for a re-run. The decision is a judgement, and its basis is something you write.`
+- Part B, after the key, two self-check ticks: `My first line names something I could open.` `My second line says what is missing, not just that it feels risky.` If the first is unticked: `Then you do not yet know how you would catch it being wrong. Pick the source before you hand the step over.`
+
+The ten-item checklist (`CKL`) stays under the task as a copyable list with its gap readout, no check. The Part 1 card becomes a pointer to Session 2 without the upload and file-format wording (F12, an instructor decision under PEDAGOGY 1.12).
+
+**How the gap is drawn.** A three-row, three-column grid, the key filled and the learner's pick outlined in each row; under it the rule in one line, then the learner's two lines printed back beside the two self-check ticks.
+
+**Commit target.** `"t-s16": {"in": "#clGo", "needs": "textarea,input[type=text]"}`.
+**Seconds.** 45 for part A, 75 for part B, 45 to read.
+**Why this, not simpler.** Self-explanation at the objective's own tier, on the learner's own workflow, immediately after three worked cases that give them the test to apply.
+
+**A conflict to settle before this is built.** The talk box's second prompt asks where the learner would catch the section 02 failure. The bridge's own key attributes that catch to check B ("applies to these facts") while its text for check D ("still current ... supersession is silent") describes the same failure. The page should say once which check catches a superseded memo. Flagged, not resolved (PEDAGOGY 1.6).
