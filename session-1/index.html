@@ -956,6 +956,34 @@ a.btn{text-decoration:none;display:inline-block}
 .apxterms{font-size:var(--fs-small);color:var(--muted);border-left:3px solid var(--line);padding:2px 0 2px 12px;margin:0 0 16px}
 .apxterms b{color:var(--ink);font-family:var(--font-ui);font-size:var(--fs-label)}
 .backl{font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600}
+.fsc{position:relative;height:300px;margin:18px 14px 34px 40px;border-left:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);background:var(--surface)}
+.fsc .fg{position:absolute;left:0;right:0;height:0;border-top:1px solid var(--line)}
+.fsc .fyl{position:absolute;left:-38px;width:32px;text-align:right;font-family:var(--font-code);font-size:11px;color:var(--muted);transform:translateY(-50%)}
+.fsc .fxl{position:absolute;top:calc(100% + 6px);font-family:var(--font-code);font-size:11px;color:var(--muted);transform:translateX(-50%);white-space:nowrap}
+.fsc .fpt{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:2px solid var(--ink);background:var(--surface);color:var(--ink);font-family:var(--font-ui);font-size:13px;font-weight:700;line-height:1;padding:0;cursor:pointer;z-index:2}
+.fsc .fpt[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
+.fsc .fpt.fr{background:var(--on);border-color:var(--on);color:var(--on-primary)}
+.fsc .fpt.dom{background:var(--surface);border:2px dashed var(--warn);color:var(--warn)}
+.fsc .fpt.out{opacity:.3}
+.fsc .fpt.cur{outline:3px solid var(--gold);outline-offset:2px}
+.fsc .fseg{position:absolute;height:0;border-top:2px dashed var(--on);transform-origin:0 0;z-index:1}
+.fsc .fseg.arr{border-top:2px solid var(--warn)}
+.fsc .fbud{position:absolute;top:0;bottom:0;right:0;background:var(--off-bg);opacity:.7;border-left:2px dashed var(--warn)}
+.fleg{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:4px 18px;font-size:var(--fs-small)}
+.fleg li{display:flex;gap:8px;align-items:baseline;line-height:1.4}
+.fleg b{font-family:var(--font-ui);min-width:1.4em}
+.fleg .fm{font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600}
+#tierQuiz .qbtns .btn{text-transform:none;letter-spacing:0;text-align:left;line-height:1.35}
+#tierQuiz .qbtns button.keyed{opacity:1;outline:2px dashed var(--on);outline-offset:2px}
+#tierQuiz .qbtns button.keyed::after{content:" \2713"}
+.qfb.cost{display:block;background:var(--gold-bg);color:var(--ink)}
+.egrid{border-collapse:collapse;margin:10px 0 0;font-size:var(--fs-small);width:100%;max-width:520px}
+.egrid th,.egrid td{border:1px solid var(--line);padding:6px 8px;text-align:center;vertical-align:middle}
+.egrid th{font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;color:var(--muted)}
+.egrid .ek,.egrid .ey{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;font-family:var(--font-ui);font-size:12px;font-weight:700;margin:1px}
+.egrid .ek{background:var(--on);color:var(--on-primary);border:2px solid var(--on)}
+.egrid .ey{background:var(--surface);color:var(--ink);border:2px dashed var(--ink)}
+.fax{font-family:var(--font-ui);font-size:var(--fs-label);color:var(--muted);margin:0}
 /* ===== CORE / APPENDIX ARCHITECTURE ===== */
 a.apxcard .ac{font-family:var(--font-ui);font-size:var(--fs-label);color:var(--gold);font-weight:600}
 a.apxcard b{display:block;font-family:var(--font-display);font-size:var(--fs-control);font-weight:600;letter-spacing:-.015em;margin-top:4px;line-height:1.2}
@@ -1734,7 +1762,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <a class="apxcard" href="#s8"><span class="ac">A6 &middot; 16 min &middot; after &sect;02</span><b>The Nine Controls Between the Model and Your Answer</b></a>
     <a class="apxcard" href="#s10"><span class="ac">A7 &middot; 6 min &middot; after &sect;03</span><b>Tiers, Leaderboards, and the Other Assistants</b></a>
     <a class="apxcard" href="#s11"><span class="ac">A8 &middot; 7 min &middot; after &sect;03</span><b>What a Practice Pays in a Year</b></a>
-    <a class="apxcard" href="#s12"><span class="ac">A9 &middot; 6 min &middot; after &sect;03</span><b>Assigning a Tier to Six Tasks From This Case</b></a>
+    <a class="apxcard" href="#s12"><span class="ac">A9 &middot; 6 min &middot; after &sect;03</span><b>Assigning a Tier and an Effort Level to Six Tasks From This Case</b></a>
     <a class="apxcard" href="#s14"><span class="ac">A10 &middot; 9 min &middot; after &sect;04</span><b>Existing FINRA Rules as Applied to AI</b></a>
   </div>
   </details>
@@ -2228,38 +2256,47 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  </div>
 </section>
 
-<section class="slide apx" id="s10" data-nav="A7 · Tiers and leaderboards" data-insert-after="s9" data-tier="standard" data-task="t-s10" data-comp="click-map-explorer">
+<section class="slide apx" id="s10" data-nav="A7 · Tiers and leaderboards" data-insert-after="s9" data-tier="standard">
   <!-- APXSTUB:BEGIN --><div class="apxstub"><b>A7 &middot; Tiers, Leaderboards, and the Other Assistants</b><span>6 min &middot; standard &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
  <div class="body">
   <div class="eyebrow"><span>Appendix A7 &middot; Capability against price</span><span class="mins">6 min</span></div>
   <h2>Tiers, Leaderboards, and the Other Assistants</h2>
 
-  <div class="chartbox">
-    <span class="plab">Artificial Analysis Intelligence Index against cost per index task, July 2026 pull</span>
-    <svg class="ch" id="frontCh" viewBox="0 0 700 380" role="img" aria-label="Intelligence index against cost per task"></svg>
-    <div style="margin-top:18px">
-      <div class="slab"><span>Maximum you will pay per task</span><b id="budgLab">$3.00</b></div>
-      <input type="range" id="budget" min="0" max="100" value="100" step="1" aria-label="Budget per task">
-      <div class="ticks"><span>$0.15</span><span>$0.40</span><span>$1.00</span><span>$3.00</span></div>
+  <p class="apxterms"><b>Six terms for this section</b> &middot; <b>Intelligence Index</b>: one score for a model, built from nine tests by a firm that is not a model vendor. <b>Dominated</b>: beaten by another model on score and on cost at once. <b>Frontier</b>: the models nothing dominates. <b>Bradley-Terry score</b>: a rating worked out from head-to-head votes. <b>Prompt caching</b>: a lower price for input the model has just read. <b>Batch API</b>: a lower price for work that can wait.</p>
+
+  <div class="chartbox" data-task="t-s10" data-comp="click-map-explorer">
+    <span class="plab">Flag first <span class="tsecs">about 75 seconds</span></span>
+    <p style="margin-top:0">Eight models, December 2026. Up is a higher score on the Artificial Analysis Intelligence Index; right is a higher cost per task. A model is dominated when another model is both higher and cheaper. Select every dominated model, then lock. (Each point is a button; Tab moves between them.)</p>
+    <p class="fax">Intelligence Index, 30 to 68 (up) against cost per index task in US dollars, log scale (right)</p>
+    <div class="fsc" id="frontCh" role="group" aria-label="Eight models plotted by Intelligence Index score against cost per task"></div>
+    <ol class="fleg" id="frontLeg"></ol>
+    <div class="row"><button type="button" class="btn" id="frontLock" data-commit>Lock my flags</button><span class="dim mono" style="font-size:var(--fs-label)">flagged: <b id="frontN">0</b></span></div>
+    <div class="readout" id="frontFb" role="status" aria-live="polite"><span class="nil">Flag none, one or several. &ldquo;None&rdquo; is a legal answer.</span></div>
+    <div class="hidden" id="frontAfter">
+      <div style="margin-top:18px">
+        <div class="slab"><span>Maximum you will pay per task</span><b id="budgLab">$30.00</b></div>
+        <input type="range" id="budget" min="0" max="100" value="100" step="1" aria-label="Budget per task">
+        <div class="ticks" id="budgTicks"></div>
+      </div>
+      <div class="readout" id="frontOut"></div>
+      <p>The dashed line joins the models no other model beats on score and cost at once. Going from $26.54 to $4.00 per task costs three index points; going to $1.01 costs eight. Whether eight points matters depends on whether you are drafting Meg's meeting agenda or reading the 2024 Roth conversion memo against the 2026 plan.</p>
     </div>
-    <div class="readout" id="frontOut"></div>
   </div>
 
-  <p>The dashed line connects models no other model beats on capability and price at once. Going from $2.75 to $1.04 per task costs one index point; going to $0.31 costs six. Whether six points matters depends on whether you are drafting Meg's meeting agenda or reading the 2024 Roth conversion memo against the 2026 plan.</p>
   <p class="pull">Paying for the top of the leaderboard is a decision, not a default.</p>
 
-  <p class="dim" style="font-size:var(--fs-small)">The scatter is a pull from 17 and 24 July 2026, with the model names as the board listed them then. Index scores from different versions of the index are not comparable, and the current version is v5.0.1, so do not read a July score against a score in the table below.</p>
+  <p class="dim" style="font-size:var(--fs-small)">The chart is the Artificial Analysis leaderboard at index version 5.0.2, each model at the reasoning setting in brackets. Cost per task is the board&rsquo;s weighted average cost per Intelligence Index task. Index scores from different versions of the index are not comparable. <span class="conf m" data-src="src-aa-leaderboard" data-fact="aa-frontier-scatter-2026-12">M</span></p>
 
   <h3>Three leaderboards, and what each one measures</h3>
   <table class="dt tight">
     <thead><tr><th>Leaderboard</th><th>What it measures</th><th>Latest snapshot read</th></tr></thead>
     <tbody>
-      <tr><td>Artificial Analysis Intelligence Index</td><td>Version 5.0.1: a weighted average of 9 evaluations in four categories (Knowledge Work, Coding, Science and General, 25% each), scaled 0 to 100 <span class="conf m" data-src="src-aa-index" data-fact="aa-index-definition">M</span></td><td>14 November 2026: Claude Fable 5.2 (Max) 65, Claude Fable 5.2 (High) 62, Gemini 4 Carbon (High) 60, Claude Opus 5.5 (Max) 59 <span class="conf m" data-src="src-aa-leaderboard" data-fact="leaderboard-snapshot-aa">M</span></td></tr>
-      <tr><td>LiveBench</td><td>LiveBench 2.0: a contamination-limited benchmark of long-horizon work (decks, research reports, bug fixes, apps that run for hours), graded on what the model hands back <span class="conf m" data-src="src-livebench" data-fact="aa-index-definition">M</span></td><td>Relaunched as LiveBench 2.0 by 14 November 2026; LiveBench-2026-06-25 was the last question release read on the earlier board <span class="conf m" data-src="src-livebench" data-fact="livebench-last-release">M</span></td></tr>
-      <tr><td>Arena (formerly LMArena) <span class="conf m" data-src="src-arena-rename" data-fact="arena-rename">M</span></td><td>Human pairwise preference votes converted to a Bradley-Terry (Elo-style) score <span class="conf m" data-src="src-arena-board" data-fact="aa-index-definition">M</span></td><td>Snapshot dated 8 October 2026, from a secondary roundup: Gemini 4 Argon 1,525 (preliminary) first, Claude Opus 5.5 1,507 second <span class="conf l" data-src="src-arena-board" data-fact="leaderboard-snapshot-arena">L</span></td></tr>
+      <tr><td>Artificial Analysis Intelligence Index</td><td>Version 5.0.2: a weighted average of 9 evaluations in four categories (Knowledge Work, Coding, Science and General, 25% each) <span class="conf m" data-src="src-aa-index" data-fact="aa-index-definition">M</span></td><td>First: Claude Fable 5.2 (Max) 65. Then GPT-6.2 Astra (Max) 62, Gemini 4 Neon (Xhigh) 62, Gemini 4 Carbon (High) 60, Claude Opus 5.5 (Max) 59 <span class="conf m" data-src="src-aa-leaderboard" data-fact="leaderboard-snapshot-aa">M</span></td></tr>
+      <tr><td>LiveBench</td><td>LiveBench 2.0: a contamination-limited benchmark of long-horizon work (decks, research reports, bug fixes, apps that run for hours), graded on what the model hands back <span class="conf h" data-src="src-livebench" data-fact="aa-index-definition">H</span></td><td>Release 2026-11-06, the third LiveBench 2.0 release. First: Gemini 4 Neon 87.4. Then Claude Fable 5.2 (xhigh) 84.9 and GPT-6.2 Astra 84.9 <span class="conf h" data-src="src-livebench" data-fact="livebench-last-release">H</span></td></tr>
+      <tr><td>Arena (formerly LMArena) <span class="conf h" data-src="src-arena-rename" data-fact="arena-rename">H</span></td><td>Human pairwise preference votes converted to a Bradley-Terry (Elo-style) score <span class="conf h" data-src="src-arena-board" data-fact="aa-index-definition">H</span></td><td>Board dated 22 November 2026. First: Gemini 4 Carbon (High) 1,527. Then Gemini 4 Argon (High) 1,520; Claude Opus 5.5 (High) is fifth at 1,507 and Claude Fable 5.2 (Max) eighth at 1,502 <span class="conf h" data-src="src-arena-board" data-fact="leaderboard-snapshot-arena">H</span></td></tr>
     </tbody>
   </table>
-  <p class="dim" style="font-size:var(--fs-small)">They measure different things, so they can rank the same models differently: one scores objective task results, one scores human preference, one is a weighted composite of ten evaluations. The effort setting moves a score too: Claude Opus 5.5 scores 54 at High against 58 at Max. <span class="conf m" data-src="src-aa-leaderboard" data-fact="leaderboard-snapshot-aa">M</span></p>
+  <p class="dim" style="font-size:var(--fs-small)">Three boards, three different first places. They measure different things: one is a weighted composite of nine evaluations, one grades long pieces of finished work, one counts human preference votes. The model that tops the first is eighth on the third. The effort setting moves a score too: on the same index version Claude Opus 5.5 scores 52 at High against 59 at Max. <span class="conf m" data-src="src-aa-leaderboard" data-fact="leaderboard-snapshot-aa aa-effort-variants-2026-12">M</span> Google lists Gemini 4 Argon, second on the Arena board, as deprecated, with requests routed to Gemini 4 Carbon from 15 December 2026. <span class="conf h" data-src="src-gemini-models" data-fact="gemini-4-model-ids">H</span></p>
 
   <table class="dt tight">
     <thead><tr><th>Claude tier</th><th>Input / MTok</th><th>Output / MTok</th><th>Cache read</th></tr></thead>
@@ -2279,19 +2316,20 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <thead><tr><th>Assistant</th><th>What this page holds on file</th></tr></thead>
       <tbody>
         <tr><td>Claude</td><td>Free $0; Pro $20 a month, or $17 a month billed annually; Max $100; Ultra $200. <span class="conf h" data-src="src-claude-pricing" data-fact="claude-plans">H</span></td></tr>
-        <tr><td>ChatGPT</td><td>The GPT-6 family (Astra, Sol, Luna) and GPT-6.1 Sol. Free $0, Go $8 in the US, Plus $20, Pro from $100 a month. Consumer content may be used for training unless you turn off &ldquo;Improve the model for everyone&rdquo;; Business, Enterprise, Edu and the API are not used for training by default. <span class="conf m" data-fact="openai-models-and-plans openai-consumer-training-default">M</span></td></tr>
-        <tr><td>Gemini</td><td>Google AI Plus $4.99, Google AI Pro $19.99, Google AI Ultra $99.99 (5x) or $199.99 (20x) a month. <span class="conf m" data-src="src-gemini-plans" data-fact="gemini-plans">M</span></td></tr>
+        <tr><td>ChatGPT</td><td>Free $0, Go $8, Plus $20, Pro from $100 a month. The developer pages name GPT-6.2 Astra, GPT-6.2 Sol, GPT-6.1 Terra and GPT-6 Luna. Consumer content may be used for training unless you turn off &ldquo;Improve the model for everyone&rdquo;; Business, Enterprise, Edu and the API are not used for training by default. <span class="conf h" data-src="src-chatgpt-pricing" data-fact="openai-models-and-plans">H</span> <span class="conf m" data-src="src-openai-data" data-fact="openai-consumer-training-default">M</span></td></tr>
+        <tr><td>Gemini</td><td>Google AI Plus $4.99, Google AI Pro $19.99, Google AI Ultra $99.99 (5x) or $199.99 (20x) a month. <span class="conf h" data-src="src-gemini-plans" data-fact="gemini-plans">H</span></td></tr>
         <tr><td>Copilot</td><td>No plan or price figure on file.</td></tr>
         <tr><td>Perplexity</td><td>No plan or price figure on file.</td></tr>
         <tr><td>Grok</td><td>No plan or price figure on file.</td></tr>
       </tbody>
     </table>
     <p>Where this page holds no figure it states none. Read each vendor&rsquo;s own pricing page and its data-use terms before you rely on either.</p>
-    <span class="src">ChatGPT and Gemini figures were read on 11 October 2026 through search listings of the vendors&rsquo; own pages, not from the pages themselves, which is why they carry M. Per-plan model assignments are provisional, so none are stated.</span>
+    <span class="src">ChatGPT and Gemini plan prices were read on the vendors&rsquo; own pricing pages; the read dates are in the source list. Which model each plan serves is not stated here.</span>
   </div>
 
-  <div class="check" data-gate="g10"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Set the budget below $1.00 and identify the best model still available.</div></div>
-  <span class="src"><b>Artificial Analysis</b>, scatter data pulled 17 and 24 July 2026. <span class="conf m" data-src="src-aa" data-fact="aa-frontier-scatter-2026-07">M</span> &middot; In that pull Opus 5 and GPT-5.6 Terra were omitted: cost per index task unpublished, not estimated. &middot; Prices: <b>Anthropic Claude Platform Docs</b>, 11 October 2026. First-party. <span class="conf h" data-src="src-pricing" data-fact="claude-api-price-haiku-5-5 claude-api-price-sonnet-5-5 claude-api-price-opus-5-5 claude-api-price-fable-5-1 claude-output-input-ratio claude-cache-and-batch-pricing">H</span> &middot; Model names: <b>Anthropic Claude Platform Docs, Model deprecations</b>, 11 October 2026. First-party. <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span> &middot; The leaderboard figures were read through search listings of each leaderboard&rsquo;s own site, not from the live boards, and the Arena pair comes from one secondary roundup, which is why it carries the lowest label.</span>
+  <div class="check" data-gate="g10"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Flag the dominated models and lock. Then set the budget below $1.00 and name the best model still available.</div></div>
+  <span class="src"><b>Artificial Analysis</b>, leaderboard at index version 5.0.2. <span class="conf m" data-src="src-aa-leaderboard" data-fact="aa-frontier-scatter-2026-12">M</span> &middot; Which points are dominated is worked out on this page from the eight rows. &middot; Prices: <b>Anthropic Claude Platform Docs</b>, first-party. <span class="conf h" data-src="src-pricing" data-fact="claude-api-price-haiku-5-5 claude-api-price-sonnet-5-5 claude-api-price-opus-5-5 claude-api-price-fable-5-2 claude-output-input-ratio claude-cache-and-batch-pricing">H</span> &middot; Model names: <b>Anthropic Claude Platform Docs, Model deprecations</b>, first-party. <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span> &middot; The read date of each board and page is in the source list.</span>
+  <p class="backl">Back to the core: <a class="inl" href="#s9">section 03, the same question asked three times</a> &middot; <a class="inl" href="#s14b">section 05, where you choose a model</a></p>
  </div>
 </section>
 
@@ -2301,7 +2339,16 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <div class="eyebrow"><span>Appendix A8 &middot; Your firm</span><span class="mins">7 min</span></div>
   <h2>What a Practice Pays in a Year</h2>
 
-  <div class="panel" data-task="t-s11" data-comp="parameter-sandbox">
+  <div class="panel" data-task="t-s11" data-comp="estimate-then-reveal">
+    <span class="plab">Estimate first <span class="tsecs">about 40 seconds</span></span>
+    <p style="margin-top:0">Five advisors. Each holds eight client meetings a week, 46 weeks a year, and every meeting is summarised by the Opus tier, paid by the token. What does the firm pay for the year? Set your estimate, then lock.</p>
+    <div class="rngrow"><input type="range" class="rng" id="estP" min="0" max="100" step="1" value="50" aria-label="Your estimate of the yearly cost, from 50 to 50,000 dollars"><output id="estPv" class="rngv">?</output></div>
+    <div class="row"><button type="button" class="btn" id="estLock" disabled data-commit>Lock</button></div>
+    <div class="readout" id="estFb" role="status" aria-live="polite"><span class="nil">Move the bar to your figure, then lock. Most estimates here are wrong in the same direction.</span></div>
+  </div>
+
+  <div class="panel hidden" id="estAfter">
+    <span class="plab">To explore &middot; change the firm</span>
     <div class="sgrid">
       <div>
         <div class="slab"><span>Advisors</span><b id="advLab">5</b></div>
@@ -2310,8 +2357,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       </div>
       <div>
         <div class="slab"><span>Meetings per advisor per week</span><b id="mtgLab">8</b></div>
-        <input type="range" id="mtg" min="2" max="26" value="8" step="1" aria-label="Meetings per week">
-        <div class="ticks"><span>2</span><span>26</span></div>
+        <input type="range" id="mtg" min="2" max="40" value="8" step="1" aria-label="Meetings per week">
+        <div class="ticks"><span>2</span><span>40</span></div>
       </div>
     </div>
     <div class="costbars" id="costBars"></div>
@@ -2336,19 +2383,25 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   <p>At the defaults, metered Opus costs less than half of five Pro subscriptions. That is not an argument for the API. The subscription buys the interface, the file handling and the projects, and removes the need to build anything. Most of this room should be on subscriptions. Knowing why is the point. Claude Pro is $20 a month billed monthly or $17 a month billed annually; Max is $100 a month and Ultra is $200 a month.</p>
 
-  <div class="check" data-gate="g11"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Find a volume where metered Opus 5.5 exceeds the same number of Pro subscriptions, then price the Cole document pass at all four tiers.</div></div>
-  <span class="src">Rates: <b>Anthropic Claude Platform Docs</b>, 14 November 2026. <span class="conf h" data-src="src-pricing" data-fact="claude-api-price-haiku-5-5 claude-api-price-sonnet-5-5 claude-api-price-opus-5-5 claude-api-price-fable-5-2">H</span> &middot; Annual figures derived. <span class="conf h" data-src="src-pricing">H</span> &middot; Tokens per meeting is an instructor-set assumption, not measured data. <span class="conf m" data-src="src-pricing">M</span> &middot; Subscription prices: <b>Anthropic, Plans and pricing</b>, 14 November 2026. First-party. <span class="conf h" data-src="src-claude-pricing" data-fact="claude-plans">H</span></span>
+  <div class="check" data-gate="g11"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Lock an estimate, then price the Cole document pass at all four tiers. Metered Opus passes the same number of Pro seats at 26 meetings a week each.</div></div>
+  <span class="src">Rates: <b>Anthropic Claude Platform Docs</b>, first-party. <span class="conf h" data-src="src-pricing" data-fact="claude-api-price-haiku-5-5 claude-api-price-sonnet-5-5 claude-api-price-opus-5-5 claude-api-price-fable-5-2">H</span> &middot; Annual figures derived. <span class="conf h" data-src="src-pricing">H</span> &middot; Tokens per meeting is an instructor-set assumption, not measured data. <span class="conf m" data-src="src-pricing">M</span> &middot; Subscription prices: <b>Anthropic, Plans and pricing</b>, first-party. <span class="conf h" data-src="src-claude-pricing" data-fact="claude-plans">H</span> &middot; The read dates are in the source list.</span>
+  <p class="backl">Back to the core: <a class="inl" href="#s9">section 03, the same question asked three times</a> &middot; <a class="inl" href="#s14b">section 05, your own account</a></p>
  </div>
 </section>
 
 <section class="slide apx" id="s12" data-nav="A9 · Tier choice" data-insert-after="s9" data-tier="standard">
-  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>A9 &middot; Assigning a Tier to Six Tasks From This Case</b><span>6 min &middot; standard &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
+  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>A9 &middot; Assigning a Tier and an Effort Level to Six Tasks From This Case</b><span>6 min &middot; standard &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
  <div class="body">
   <div class="eyebrow"><span>Appendix A9 &middot; Judgment</span><span class="mins">6 min</span></div>
-  <h2>Assigning a Tier to Six Tasks From This Case</h2>
-  <p class="big">There is no single right answer. There is a defensible answer and an indefensible one, and the difference is whether you can say why.</p>
+  <h2>Assigning a Tier and an Effort Level to Six Tasks From This Case</h2>
+  <p class="big">Six tasks from the Cole file. For each, choose how you would order the work. There is a keyed answer and a reason; a different answer is not marked wrong, it is priced.</p>
+  <p class="apxterms"><b>One term for this section</b> &middot; <b>IRMAA</b>: the income-related adjustment that raises a Medicare premium when income two years earlier was above a set level.</p>
+  <p class="dim" style="font-size:var(--fs-small)">On effort, the vendor&rsquo;s own guidance: <q>Low and Medium work well for routine tasks and stretch your usage further.</q> <q>High offers the best overall balance of quality and speed.</q> <span class="conf h" data-src="src-effort" data-fact="claude-effort-menu">H</span></p>
   <div class="panel quiz" id="tierQuiz" data-task="t-s12" data-comp="commit-first-mcq" data-commit-in="button.btn.sel"></div>
+  <div class="readout" id="tierGrid" role="status" aria-live="polite"><span class="nil">The grid of your six choices against the key draws here after the sixth answer.</span></div>
   <div class="check" data-gate="g12"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Answer all six, then name the one task here you would not delegate at any tier.</div></div>
+  <span class="src">Effort guidance: <b>Anthropic</b>, the Help Center article on the model menu and the developer guide to prompting the newest model. <span class="conf h" data-src="src-effort" data-fact="claude-effort-menu">H</span> <span class="conf h" data-src="src-anthropic-prompting-newest" data-fact="claude-effort-menu">H</span> &middot; Cost and score at High and at Max: Artificial Analysis, index version 5.0.2. <span class="conf m" data-src="src-aa-leaderboard" data-fact="aa-effort-variants-2026-12">M</span> &middot; The key is this page&rsquo;s own judgment, with its reason beside each task.</span>
+  <p class="backl">Back to the core: <a class="inl" href="#s9">section 03, the same question asked three times</a> &middot; <a class="inl" href="#s14b">section 05, where the model and the effort are set</a></p>
  </div>
 </section>
 
@@ -2414,15 +2467,25 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   <p>On 18 March 2024 the SEC settled against two advisers over AI claims: <b>Delphia (USA) Inc.</b>, $225,000, for saying it used client data with machine learning when it had collected the data and never used it that way; and <b>Global Predictions, Inc.</b>, $175,000, for advertising "expert AI driven forecasts" without substantiation. Both censured and ordered to cease and desist, under Advisers Act &sect;206(2), &sect;206(4) and Rules 206(4)-1 and 206(4)-7. Neither case was about a wrong answer. Both were about what the firm said it was doing.</p>
 
+  <p>FINRA&rsquo;s 2027 oversight report, published 7 December 2026, says that <q>Twenty-five percent of firms reported using GenAI solutions, double the number from a year earlier.</q> It covers AI agents and names their risks: <q>unexplained decisions, scope creep (an agent gradually expanding its actions beyond its originally defined parameters), data misuse, compounding hallucination errors and regulatory noncompliance</q>. FINRA regulates broker-dealers, so for an adviser at an RIA the report is a reference for practice. <span class="conf h" data-src="src-finra2027" data-fact="finra-2027-oversight-report">H</span></p>
+
   <h3>Six Failure Symptoms and Their Likely Causes</h3>
-  <div class="panel" data-task="t-s14" data-comp="symptom-diagnoser" data-commit-in="button.btn.sel">
-    <div class="row" id="diagBtns"></div>
-    <div class="readout" id="diagOut"><span class="nil">Select a symptom.</span></div>
-    <div class="slab" style="margin-top:12px"><span>Reviewed</span><b id="diagScore">0 / 6</b></div>
+  <div class="panel" data-task="t-s14" data-comp="symptom-diagnoser" data-commit-in="#diagMechBtns button">
+    <span class="plab">Name the cause first <span class="tsecs">about 2 and a half minutes</span></span>
+    <p style="margin-top:0">Six things that go wrong. For each, name the cause before you read it. Pick a symptom, then pick the mechanism from this session that explains it.</p>
+    <div class="row" id="diagBtns" role="group" aria-label="Six symptoms"></div>
+    <div id="diagMech" class="hidden">
+      <span class="plab" style="margin-top:14px" id="diagMechLab">Which mechanism explains it?</span>
+      <div id="diagMechBtns" role="group" aria-label="Five mechanisms"></div>
+    </div>
+    <div class="readout" id="diagOut" role="status" aria-live="polite"><span class="nil">Select a symptom. Its cause stays closed until you have named one.</span></div>
+    <table class="yk" id="diagStrip" aria-label="Your cause against the page's cause, one row for each symptom"></table>
+    <div class="slab" style="margin-top:12px"><span>Progress</span><b id="diagScore">0 of 6 diagnosed</b></div>
   </div>
 
-  <div class="check" data-gate="g14"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Open at least four symptoms and match each to the section of this session that explains it.</div></div>
-  <span class="src"><b>FINRA Regulatory Notice 24-09</b>, 27 June 2024, first-party. <span class="conf h" data-src="src-finra2409">H</span> &middot; The notice is still published with no rescission, and FINRA&rsquo;s 2026 Annual Regulatory Oversight Report, released 9 December 2025, carries a Generative AI section. <span class="conf m" data-src="src-finra2409" data-fact="finra-24-09-status">M</span> &middot; SEC proceedings announced 18 March 2024, reported consistently across Mayer Brown, Crowell &amp; Moring, White &amp; Case and Cleary. <span class="conf m" data-src="src-sec-ai" data-fact="sec-ai-washing-enforcement">M</span> &middot; One secondary source reports Delphia at $250,000; the SEC's own announcement and the majority report $225,000.</span>
+  <div class="check" data-gate="g14"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Diagnose at least four symptoms: name the mechanism, then read the cause and the control.</div></div>
+  <span class="src"><b>FINRA Regulatory Notice 24-09</b>, 27 June 2024, first-party. <span class="conf h" data-src="src-finra2409">H</span> &middot; The notice is still published with no rescission, and FINRA&rsquo;s 2027 Annual Regulatory Oversight Report, published 7 December 2026, lists it among the resources of its AI topic. <span class="conf h" data-src="src-finra2027" data-fact="finra-24-09-status">H</span> &middot; SEC proceedings announced 18 March 2024, reported consistently across Mayer Brown, Crowell &amp; Moring, White &amp; Case and Cleary. <span class="conf m" data-src="src-sec-ai" data-fact="sec-ai-washing-enforcement">M</span> &middot; One secondary source reports Delphia at $250,000; the SEC's own announcement and the majority report $225,000.</span>
+  <p class="backl">Back to the core: <a class="inl" href="#s13">section 04, what may never be entered into a third-party tool</a> &middot; <a class="inl" href="#s14c">section 06, disclosure of AI use</a></p>
  </div>
 </section>
 
@@ -2563,8 +2626,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <ul class="readlist">
     <li><b>Reading</b> · <a href="https://writings.stephenwolfram.com/2023/02/what-is-chatgpt-doing-and-why-does-it-work/">What Is ChatGPT Doing … and Why Does It Work? Sections: The Training of ChatGPT; Beyond Basic Training</a>. Wolfram, S., 2023-02-14. About 15 min. <span class="conf h" data-src="src-wolfram">H</span></li>
     <li><b>Reading</b> · <a href="https://www.irs.gov/newsroom/understanding-irs-guidance-a-brief-primer">Understanding IRS guidance: a brief primer</a>. Internal Revenue Service. About 5 min. <span class="conf m" data-src="src-irs-guidance-primer">M</span></li>
-    <li><b>Reading</b> · <a href="https://anthropic.skilljar.com/ai-fluency-framework-foundations">AI Fluency: Framework and Foundations, the Delegation and Description modules (free registration)</a>. Anthropic, 2025. About 20 min. <span class="conf h" data-src="src-anthropic-fluency">H</span></li>
-    <li><b>Video</b> · <a href="https://www.youtube.com/watch?v=ysPbXH0LpIE">Prompting 101 (Code w/ Claude)</a>. Anthropic, 2025-07-31. About 25 min (watch before class; optional). <span class="conf l" data-src="src-anthropic-prompting-101">L</span></li>
+    <li><b>Reading</b> · <a href="https://academy.claude.com/courses/ai-fluency-framework-foundations">AI Fluency: Framework and Foundations, the Delegation and Description modules (free registration)</a>. Dakan, R., Feller, J., and Anthropic, 2025. About 20 min. <span class="conf h" data-src="src-anthropic-fluency">H</span></li>
+    <li><b>Video</b> · <a href="https://www.youtube.com/watch?v=ysPbXH0LpIE">Prompting 101 (Code w/ Claude)</a>. Anthropic, 2025-07-31. About 25 min (watch before class; optional). <span class="conf h" data-src="src-anthropic-prompting-101">H</span></li>
   </ul>
 </div>
 <!-- READINGS:END -->
@@ -2594,7 +2657,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <tr class="apxrow"><td>Appendix A6 &middot; Lab</td><td>The Nine Controls Between the Model and Your Answer</td><td class="n">16</td></tr>
       <tr class="apxrow"><td>Appendix A7 &middot; Capability against price</td><td>Tiers, Leaderboards, and the Other Assistants</td><td class="n">6</td></tr>
       <tr class="apxrow"><td>Appendix A8 &middot; Your firm</td><td>What a Practice Pays in a Year</td><td class="n">7</td></tr>
-      <tr class="apxrow"><td>Appendix A9 &middot; Judgment</td><td>Assigning a Tier to Six Tasks From This Case</td><td class="n">6</td></tr>
+      <tr class="apxrow"><td>Appendix A9 &middot; Judgment</td><td>Assigning a Tier and an Effort Level to Six Tasks From This Case</td><td class="n">6</td></tr>
       <tr class="apxrow"><td>Appendix A10 &middot; Regulation</td><td>Existing FINRA Rules as Applied to AI</td><td class="n">9</td></tr>
       <tr class="nosum"><td>Break</td><td>Posted as a clock time, not a duration</td><td class="n">15</td></tr>
       <tr class="nosum"><td>Reserve</td><td>Transitions and overrun, inside the 180-minute block</td><td class="n">15</td></tr>
@@ -2610,10 +2673,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <h3 style="margin:22px 0 4px;font-size:var(--fs-body)">Sources cited in this session</h3>
   <ol class="srcs">
 <!-- SOURCES:BEGIN v1 -->
-<!-- generated by scripts/inject-sources.mjs from SOURCES.md — sha256 dd81992348312dc04941701d18091ecc6fee3ce14d3b18ef5bacef7396212391 -->
+<!-- generated by scripts/inject-sources.mjs from SOURCES.md — sha256 3f81b98a6385f3454beefbc3ef9e18c83044b1faed3f10d8b2e374d5b4be5446 -->
       <li id="src-pricing">Anthropic. <em>Pricing</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/about-claude/pricing">platform.claude.com/docs/en/about-claude/pricing</a> Retrieved 2026, November 14. Other sessions cite other retrievals of this page. Used for: per-token rates for the four current Claude models, the five-to-one output-to-input price ratio, cache and batch discounts, and the Cole document-pass arithmetic. <span class="conf h" data-src="src-pricing">H</span></li>
       <li id="src-context-windows">Anthropic. <em>Context windows</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">platform.claude.com</a> Retrieved 2026, October 11. Other sessions cite other retrievals of this page. Used for: the definition of the context window, all the text the model can reference when generating a response, the response itself included, which is not the box you type in (Appendix A2). <span class="conf h" data-src="src-context-windows">H</span></li>
-      <li id="src-anthropic-fluency">Anthropic. (2025). <em>AI Fluency: Framework &amp; Foundations</em>. Anthropic Academy. <a href="https://anthropic.skilljar.com/ai-fluency-framework-foundations">anthropic.skilljar.com/ai-fluency-framework-foundations</a> Used for: the Session 2 reading card (the assigned reading on the reading card). <span class="conf h" data-src="src-anthropic-fluency">H</span></li>
       <li id="src-anthropic-terms">Anthropic. <em>Consumer Terms of Service, Commercial Terms of Service and Privacy Policy</em>. Anthropic, anthropic.com/legal. <a href="https://www.anthropic.com/legal/commercial-terms">anthropic.com/legal/commercial-terms</a> Retrieved 2026, October 27. Used for: the Commercial Terms' exclusion of training behind a Claude API key, in the live model console (above §01). <span class="conf h" data-src="src-anthropic-terms">H</span></li>
       <li id="src-effort">Anthropic. <em>Change the model, effort, and thinking settings</em>. support.claude.com article 8664678. <a href="https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings">support.claude.com</a> Retrieved 2026, October 27. Used for: that the model menu sets the model, the effort and thinking, that each model has a recommended level marked as the default, and that higher effort is more thorough, slower and uses limits faster (section 05, step 1b, and the glossary card). <span class="conf h" data-src="src-effort">H</span></li>
       <li id="src-memory">Anthropic. <em>Use Claude's chat search and memory to build on previous context</em>. support.claude.com article 11817273. <a href="https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context">support.claude.com</a> Retrieved 2026, December 8. Used for: the opening recall, item 1: that a new chat starts empty apart from what custom instructions and memory add. <span class="conf h" data-src="src-memory">H</span></li>
@@ -2621,27 +2683,32 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <li id="src-personalization">Anthropic. <em>Understanding Claude's personalization features</em>. support.claude.com article 10185728. <a href="https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features">support.claude.com</a> Retrieved 2026, October 27. Used for: the opening recall, item 2: that custom instructions saved in Settings apply to every conversation on the account. <span class="conf h" data-src="src-personalization">H</span></li>
       <li id="src-claude-pricing">Anthropic. <em>Plans and pricing</em>. claude.com. <a href="https://claude.com/pricing">claude.com/pricing</a> Retrieved 2026, November 14. Other sessions cite other retrievals of this page. Used for: the Pro and Max subscription prices set against metered API cost in the practice-cost comparison (Appendix A8). <span class="conf h" data-src="src-claude-pricing">H</span></li>
       <li id="src-anthropic-retention">Anthropic. <em>API and data retention</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/manage-claude/api-and-data-retention">platform.claude.com</a> Retrieved 2026, December 7. Used for: the API retention behind a Claude key, in the live model console (above §01). <span class="conf h" data-src="src-anthropic-retention">H</span></li>
-      <li id="src-anthropic-api-credits">Anthropic. <em>API credits for Max and Team plans</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/about-claude/api-credits-for-subscribers">platform.claude.com</a> Retrieved 2026, October 27. Used for: a key issued from the course workspace draws on a class balance that stops when spent, with nothing charged to the student, in the live model console (above §01). <span class="conf h" data-src="src-anthropic-api-credits">H</span></li>
+      <li id="src-anthropic-api-credits">Anthropic. <em>API credits for Max, Ultra, and Team plans</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/about-claude/api-credits-for-subscribers">platform.claude.com</a> Retrieved 2026, December 8. Used for: a key issued from the course workspace draws on a class balance that stops when spent, with nothing charged to the student, in the live model console (above §01). <span class="conf h" data-src="src-anthropic-api-credits">H</span></li>
       <li id="src-anthropic-deprecations">Anthropic. (2026, September 30). <em>Model deprecations</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/about-claude/model-deprecations">platform.claude.com/docs/en/about-claude/model-deprecations</a> Retrieved 2026, November 14. Other sessions cite other retrievals of this page. Used for: the names of the four current Claude models in the tier table (Appendix A7); and that Claude models from Opus 4.7 on reject a temperature setting, so the live temperature panel runs on an older Claude model when a Claude key is connected (Appendix A6). <span class="conf h" data-src="src-anthropic-deprecations">H</span></li>
-      <li id="src-api-migration-2026-10-21">Anthropic. <em>Migrating to API version 2026-10-21</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/api/migration-2026-10-21">platform.claude.com/docs/en/api/migration-2026-10-21</a> Retrieved 2026, October 27. Used for: why the live temperature panel pins API version 2023-06-01 as well as a 4.6-or-earlier model (Appendix A6). <span class="conf h" data-src="src-api-migration-2026-10-21">H</span></li>
+      <li id="src-api-migration-2026-10-21">Anthropic. <em>Migrating to API version 2026-10-21</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/api/migration-2026-10-21">platform.claude.com/docs/en/api/migration-2026-10-21</a> Retrieved 2026, December 8. Used for: why the live temperature panel pins API version 2023-06-01 as well as a 4.6-or-earlier model (Appendix A6). <span class="conf h" data-src="src-api-migration-2026-10-21">H</span></li>
       <li id="src-claude-incognito">Anthropic. <em>Use incognito chats</em>. Claude Help Center, article 12260368. <a href="https://support.claude.com/en/articles/12260368-use-incognito-chats">support.claude.com/en/articles/12260368-use-incognito-chats</a> Retrieved 2026, October 27. Used for: the opening recall, item 4: that an incognito chat is kept out of history and memory and is still retained for 30 days by default. <span class="conf h" data-src="src-claude-incognito">H</span></li>
       <li id="src-claude-connectors">Anthropic. <em>Use connectors to extend Claude's capabilities</em>. Claude Help Center, article 11176164. <a href="https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities">support.claude.com</a> Retrieved 2026, October 27. Used for: the opening recall, item 3: that a connector reaches what the user's own login can reach and may be able to change it. <span class="conf h" data-src="src-claude-connectors">H</span></li>
       <li id="src-anthropic-aup">Anthropic. (2026, November 12). <em>Usage Policy</em>. Anthropic. <a href="https://www.anthropic.com/legal/aup">anthropic.com/legal/aup</a> Retrieved 2026, December 7. Used for: the two quotations in the section 06 complication: the finance entry in the high-risk uses, and the duty to tell the person who receives the advice that AI was used; and that a qualified person reviews such an output before it is delivered as advice. <span class="conf h" data-src="src-anthropic-aup">H</span></li>
-      <li id="src-anthropic-prompting-101">Anthropic (Moran, H., &amp; Ryan, C.). (2025, July 31). <em>Prompting 101, Code w/ Claude (video, about 25 minutes)</em>. YouTube. <a href="https://www.youtube.com/watch?v=ysPbXH0LpIE">youtube.com/watch?v=ysPbXH0LpIE</a> Retrieved 2026, October 13. Used for: the Session 2 reading card (the optional video on the reading card). <span class="conf l" data-src="src-anthropic-prompting-101">L</span></li>
-      <li id="src-arena-board">Arena. <em>Text leaderboard</em>. arena.ai. <a href="https://arena.ai/leaderboard/chat/text">arena.ai/leaderboard/chat/text</a> Retrieved 2026, October 11. Used for: what Arena measures and the first two places on its text leaderboard, Gemini 4 Argon 1,525 (preliminary) and Claude Opus 5.5 1,507, snapshot dated 8 October 2026 (Appendix A7). <span class="conf l" data-src="src-arena-board">L</span></li>
-      <li id="src-arena-rename">Arena. (2026, January 28). <em>LMArena is now Arena</em>. arena.ai. <a href="https://arena.ai/blog/lmarena-is-now-arena">arena.ai/blog/lmarena-is-now-arena</a> Retrieved 2026, December 7. Used for: the name Arena, with one parenthetical "formerly LMArena" at first mention (Appendix A7). <span class="conf m" data-src="src-arena-rename">M</span></li>
-      <li id="src-sampling">artefact2. (2024, July). <em>LLM sampling visualiser</em>. GitHub Pages. <a href="https://artefact2.github.io/llm-sampling/">artefact2.github.io/llm-sampling</a> Used for: the nine sampler controls reimplemented in Appendix A6. <span class="conf h" data-src="src-sampling">H</span></li>
-      <li id="src-aa">Artificial Analysis. <em>Artificial Analysis Intelligence Index and cost-per-task figures</em>. Artificial Analysis. <a href="https://artificialanalysis.ai/models">artificialanalysis.ai/models</a> Retrieved 2026, July 28. Other sessions cite other retrievals of this page. Used for: the capability-against-price frontier and the tier comparison. <span class="conf m" data-src="src-aa">M</span></li>
-      <li id="src-aa-leaderboard">Artificial Analysis. <em>Language model leaderboard, Intelligence Index</em>. Artificial Analysis. <a href="https://artificialanalysis.ai/leaderboards/models">artificialanalysis.ai/leaderboards/models</a> Retrieved 2026, November 14. Used for: the current Intelligence Index snapshot beside the July scatter (Appendix A7): Claude Fable 5.2 (Max) 65, Claude Fable 5.2 (High) 62, Gemini 4 Carbon (High) 60, Claude Opus 5.5 (Max) 59, 14 November 2026. <span class="conf m" data-src="src-aa-leaderboard">M</span></li>
-      <li id="src-aa-index">Artificial Analysis. <em>Intelligence Index methodology</em>. Artificial Analysis. <a href="https://artificialanalysis.ai/methodology/intelligence-benchmarking">artificialanalysis.ai/methodology/intelligence-benchmarking</a> Retrieved 2026, November 14. Used for: what the Intelligence Index measures, version 5.0.1 (Appendix A7). <span class="conf m" data-src="src-aa-index">M</span></li>
-      <li id="src-finra2409">Financial Industry Regulatory Authority. (2024, June 27). <em>Regulatory Notice 24-09</em>. FINRA. <a href="https://www.finra.org/rules-guidance/notices/24-09">finra.org/rules-guidance/notices/24-09</a> Retrieved 2026, December 7. Used for: the position that existing rules apply to generative AI and that supervision is not suspended by the technology, and that the notice is still published with no rescission, beside FINRA's 2026 Annual Regulatory Oversight Report and its Generative AI section. <span class="conf h" data-src="src-finra2409">H</span></li>
+      <li id="src-anthropic-prompting-newest">Anthropic. <em>Prompting Claude Fable 5.2</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2">platform.claude.com</a> Retrieved 2026, December 7. Used for: that most of the capability gain comes at High effort and that above High the gain is uneven, behind the Max option in Appendix A9. <span class="conf h" data-src="src-anthropic-prompting-newest">H</span></li>
+      <li id="src-anthropic-prompting-101">Anthropic (Moran, H., &amp; Ryan, C.). (2025, July 31). <em>Prompting 101, Code w/ Claude (video, about 25 minutes)</em>. YouTube. <a href="https://www.youtube.com/watch?v=ysPbXH0LpIE">youtube.com/watch?v=ysPbXH0LpIE</a> Retrieved 2026, December 8. Used for: the Session 2 reading card (the optional video on the reading card). <span class="conf h" data-src="src-anthropic-prompting-101">H</span></li>
+      <li id="src-arena-board">Arena. <em>Text leaderboard</em>. arena.ai. <a href="https://arena.ai/leaderboard/chat/text">arena.ai/leaderboard/chat/text</a> Retrieved 2026, December 8. Used for: what Arena measures and four places on its text leaderboard dated 22 November 2026: Gemini 4 Carbon (High) 1,527 first, Gemini 4 Argon (High) 1,520 second, Claude Opus 5.5 (High) 1,507 fifth, Claude Fable 5.2 (Max) 1,502 eighth (Appendix A7). <span class="conf h" data-src="src-arena-board">H</span></li>
+      <li id="src-arena-rename">Arena. (2026, January 28). <em>LMArena is now Arena</em>. arena.ai. <a href="https://arena.ai/blog/lmarena-is-now-arena">arena.ai/blog/lmarena-is-now-arena</a> Retrieved 2026, December 7. Used for: the name Arena, with one parenthetical "formerly LMArena" at first mention (Appendix A7). <span class="conf h" data-src="src-arena-rename">H</span></li>
+      <li id="src-sampling">artefact2. (2024, July). <em>LLM sampling visualiser</em>. GitHub Pages. <a href="https://artefact2.github.io/llm-sampling/">artefact2.github.io/llm-sampling</a> Retrieved 2026, December 8. Used for: the nine sampler controls reimplemented in Appendix A6. <span class="conf h" data-src="src-sampling">H</span></li>
+      <li id="src-aa-leaderboard">Artificial Analysis. <em>Language model leaderboard, Intelligence Index</em>. Artificial Analysis. <a href="https://artificialanalysis.ai/leaderboards/models">artificialanalysis.ai/leaderboards/models</a> Retrieved 2026, December 8. Used for: the Appendix A7 chart (eight models, score against cost per index task, index v5.0.2), the snapshot row of the leaderboard table, the Opus 5.5 High against Max pair, and the High against Max cost of the top model in Appendix A9. <span class="conf m" data-src="src-aa-leaderboard">M</span></li>
+      <li id="src-aa-index">Artificial Analysis. <em>Intelligence Index methodology</em>. Artificial Analysis. <a href="https://artificialanalysis.ai/methodology/intelligence-benchmarking">artificialanalysis.ai/methodology/intelligence-benchmarking</a> Retrieved 2026, December 8. Used for: what the Intelligence Index measures, version 5.0.2 (Appendix A7). <span class="conf m" data-src="src-aa-index">M</span></li>
+      <li id="src-anthropic-fluency">Dakan, R., Feller, J., &amp; Anthropic. (2025). <em>AI Fluency: Framework and foundations</em>. Anthropic Academy. <a href="https://academy.claude.com/courses/ai-fluency-framework-foundations">academy.claude.com/courses/ai-fluency-framework-foundations</a> Retrieved 2026, December 8. Used for: the Session 2 reading card (the assigned reading on the reading card). <span class="conf h" data-src="src-anthropic-fluency">H</span></li>
+      <li id="src-finra2409">Financial Industry Regulatory Authority. (2024, June 27). <em>Regulatory Notice 24-09</em>. FINRA. <a href="https://www.finra.org/rules-guidance/notices/24-09">finra.org/rules-guidance/notices/24-09</a> Retrieved 2026, December 7. Used for: the position that existing rules apply to generative AI and that supervision is not suspended by the technology, and that the notice is still published with no rescission (Appendix A10 and the section 06 complication). <span class="conf h" data-src="src-finra2409">H</span></li>
+      <li id="src-finra2027">Financial Industry Regulatory Authority. (2026, December 7). <em>2027 FINRA Annual Regulatory Oversight Report: Artificial Intelligence, continuing and emerging trends</em>. FINRA. <a href="https://www.finra.org/rules-guidance/guidance/reports/2027-finra-annual-regulatory-oversight-report/ai">finra.org</a> Retrieved 2026, December 7. Used for: the 25 percent adoption sentence, the agent risk list and the two hallucination practices quoted in Appendix A10, and that the report lists Notice 24-09 as a current resource. <span class="conf h" data-src="src-finra2027">H</span></li>
       <li id="src-gemini-plans">Google. <em>Gemini subscriptions</em>. gemini.google. <a href="https://gemini.google/subscriptions/">gemini.google/subscriptions</a> Retrieved 2026, December 7. Used for: the Gemini row of the other-assistants table, set beside Claude (Appendix A7). <span class="conf m" data-src="src-gemini-plans">M</span></li>
-      <li id="src-irs-guidance-primer">Internal Revenue Service. (not stated). <em>Understanding IRS guidance: a brief primer</em>. IRS newsroom. <a href="https://www.irs.gov/newsroom/understanding-irs-guidance-a-brief-primer">irs.gov</a> Retrieved 2026, October 13. Used for: the Session 2 reading card (the assigned reading on the reading card). <span class="conf m" data-src="src-irs-guidance-primer">M</span></li>
+      <li id="src-gemini-models">Google. <em>Gemini models</em>. Google AI for Developers. <a href="https://ai.google.dev/gemini-api/docs/models">ai.google.dev/gemini-api/docs/models</a> Retrieved 2026, December 8. Used for: that Gemini 4 Argon, second on the Arena board, is deprecated from 15 December 2026 (Appendix A7). <span class="conf h" data-src="src-gemini-models">H</span></li>
+      <li id="src-irs-guidance-primer">Internal Revenue Service. (not stated). <em>Understanding IRS guidance: a brief primer</em>. IRS newsroom. <a href="https://www.irs.gov/newsroom/understanding-irs-guidance-a-brief-primer">irs.gov</a> Retrieved 2026, December 8. Used for: the Session 2 reading card (the assigned reading on the reading card). <span class="conf m" data-src="src-irs-guidance-primer">M</span></li>
       <li id="src-kalai">Kalai, A. T., Nachum, O., Vempala, S. S., &amp; Zhang, E. (2025, September 4). <em>Why language models hallucinate</em>. arXiv:2509.04664, §1 and §1.2. <a href="https://arxiv.org/abs/2509.04664">arxiv.org/abs/2509.04664</a> Retrieved 2026, December 7. Used for: why a model guesses rather than abstains, and the two scoring rules. <span class="conf h" data-src="src-kalai">H</span></li>
-      <li id="src-livebench">LiveBench. <em>LiveBench leaderboard and question releases</em>. livebench.ai. <a href="https://livebench.ai/">livebench.ai</a> Retrieved 2026, November 14. Used for: what LiveBench 2.0 measures, and LiveBench-2026-06-25 as the last question release read on the earlier board (Appendix A7). <span class="conf m" data-src="src-livebench">M</span></li>
+      <li id="src-livebench">LiveBench. <em>LiveBench leaderboard and question releases</em>. livebench.ai. <a href="https://livebench.ai/">livebench.ai</a> Retrieved 2026, December 8. Used for: what LiveBench 2.0 measures, and the top three of its 2026-11-06 release: Gemini 4 Neon 87.4, Claude Fable 5.2 (xhigh) 84.9, GPT-6.2 Astra 84.9 (Appendix A7). <span class="conf h" data-src="src-livebench">H</span></li>
       <li id="src-case"><em>The Cole household</em>. Constructed for this course as a classroom anchor, BUS ADM X433.4. Used for: every worked example in this session and the next three. Entirely synthetic. Every figure, document and family fact is invented, including the 2011 wills, the 2009 beneficiary form, the 2024 Roth conversion memorandum and the meeting transcript. Not based on any client, living or dead. <span class="conf l" data-src="src-case">L</span></li>
+      <li id="src-openai-data">OpenAI. <em>How your data is used to improve model performance</em>. OpenAI Help Center, article 5722486. <a href="https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance">help.openai.com</a> Used for: that ChatGPT consumer content may be used for training unless the setting is turned off, in the other-assistants table (Appendix A7). <span class="conf m" data-src="src-openai-data">M</span></li>
+      <li id="src-chatgpt-pricing">OpenAI. <em>ChatGPT pricing</em>. chatgpt.com. <a href="https://chatgpt.com/pricing/">chatgpt.com/pricing</a> Retrieved 2026, December 8. Used for: the ChatGPT plan prices in the other-assistants table (Appendix A7). <span class="conf h" data-src="src-chatgpt-pricing">H</span></li>
       <li id="src-openai-prompt-guidance">OpenAI. <em>Using GPT-6.2</em>. OpenAI API docs. <a href="https://developers.openai.com/api/docs/guides/prompt-guidance">developers.openai.com/api/docs/guides/prompt-guidance</a> Retrieved 2026, December 7. Used for: that the current OpenAI reasoning models do not take a temperature setting (section 02). <span class="conf h" data-src="src-openai-prompt-guidance">H</span></li>
-      <li id="src-rohrer">Rohrer, D., Dedrick, R. F., &amp; Stershic, S. (2015). <em>Interleaved practice improves mathematics learning</em>. Journal of Educational Psychology, 107(3), 900–908. <a href="https://doi.org/10.1037/edu0000001">doi.org/10.1037/edu0000001</a> Retrieved 2026, August 29. Used for: the interleaved deck order of the section 04 card sort. <span class="conf h" data-src="src-rohrer">H</span></li>
+      <li id="src-rohrer">Rohrer, D., Dedrick, R. F., &amp; Stershic, S. (2015). <em>Interleaved practice improves mathematics learning</em>. Journal of Educational Psychology, 107(3), 900–908. <a href="https://doi.org/10.1037/edu0000001">doi.org/10.1037/edu0000001</a> Retrieved 2026, December 8. Used for: the interleaved deck order of the section 04 card sort. <span class="conf h" data-src="src-rohrer">H</span></li>
       <li id="src-sec-ai">U.S. Securities and Exchange Commission. (2024, March 18). <em>Enforcement actions against Delphia (USA) Inc. and Global Predictions, Inc.</em> SEC. <a href="https://www.sec.gov/newsroom/press-releases/2024-36">sec.gov/newsroom/press-releases/2024-36</a> Retrieved 2026, December 7. Used for: the AI-washing settlements and their penalty amounts. <span class="conf h" data-src="src-sec-ai">H</span></li>
       <li id="src-wolfram">Wolfram, S. (2023, February 14). <em>What is ChatGPT doing … and why does it work?</em> Stephen Wolfram Writings. <a href="https://writings.stephenwolfram.com/2023/02/what-is-chatgpt-doing-and-why-does-it-work/">writings.stephenwolfram.com</a> Retrieved 2026, December 7. Used for: next-token prediction, the temperature passage, tokens and the GPT-2 token values, embeddings and vector lengths, the parenthesis-counting limit, and the brain-scale comparison; also the assigned reading sections on the reading card. <span class="conf h" data-src="src-wolfram">H</span></li>
 <!-- SOURCES:END -->
@@ -4005,50 +4072,87 @@ all('[data-sc]').forEach(function(b){b.onclick=function(){
     rs.onclick=function(){$('rmdKey').classList.remove('hidden');rs.setAttribute('aria-expanded','true');rs.disabled=true}}
   scDraw('binary')})();
 
-/* ===== 09 FRONTIER ===== */
+/* ===== 09 FRONTIER =====
+   Eight rows of FACTS aa-frontier-scatter-2026-12 (Artificial Analysis, index v5.0.2).
+   c is cost per index task in USD, i the index score. Nothing here is typed from memory:
+   re-read the record before changing a row, and let dominance be computed, not typed. */
 var MODELS=[
- {n:'GPT-5.6 Luna (max)',c:.21,i:51,f:1},{n:'Muse Spark 1.1 (xhigh)',c:.26,i:51,f:0},
- {n:'Grok 4.5 (high)',c:.31,i:54,f:1},{n:'GLM-5.2 (max)',c:.32,i:51,f:0},
- {n:'Kimi K3',c:.94,i:57,f:1},{n:'GPT-5.6 Sol (max)',c:1.04,i:59,f:1},
- {n:'Claude Opus 4.8 (max)',c:1.80,i:56,f:0,a:1},{n:'Claude Fable 5 (max)',c:2.75,i:60,f:1,a:1}];
-var FL2=58,FR=24,FT=26,FB=58,fpw=700-FL2-FR,fph=380-FT-FB,flo=Math.log(.15),fhi=Math.log(3.5);
-function fx(v){return FL2+(Math.log(v)-flo)/(fhi-flo)*fpw}
-function fy(v){return FT+(62-v)/14*fph}
-function drawFront(b){
-  var s='<rect x="'+FL2+'" y="'+FT+'" width="'+fpw+'" height="'+fph+'" fill="#fff"/>';
-  [48,51,54,57,60].forEach(function(v){s+='<line class="grid" x1="'+FL2+'" y1="'+fy(v)+'" x2="'+(FL2+fpw)+'" y2="'+fy(v)+'"/><text x="'+(FL2-9)+'" y="'+(fy(v)+4)+'" text-anchor="end">'+v+'</text>'});
-  [.2,.5,1,2,3].forEach(function(v){s+='<text x="'+fx(v)+'" y="'+(FT+fph+18)+'" text-anchor="middle">$'+v.toFixed(2)+'</text>'});
-  var fr=MODELS.filter(function(m){return m.f}).sort(function(a,b){return a.c-b.c}),poly='';
-  fr.forEach(function(m,i){poly+=(i?' L':'M')+fx(m.c)+' '+fy(m.i)});
-  s+='<path class="deadzone" d="'+poly+' L '+fx(fr[fr.length-1].c)+' '+FT+' L '+FL2+' '+FT+' Z"/>';
-  s+='<path class="front-line" d="'+poly+'"/>';
-  s+='<text x="'+(FL2+14)+'" y="'+(FT+22)+'" style="fill:var(--warn)">no model exists in this region</text>';
-  if(b<3.5){s+='<rect x="'+fx(b)+'" y="'+FT+'" width="'+(FL2+fpw-fx(b))+'" height="'+fph+'" fill="#16211F" opacity=".07"/>';
-    s+='<line x1="'+fx(b)+'" y1="'+FT+'" x2="'+fx(b)+'" y2="'+(FT+fph)+'" stroke="var(--warn)" stroke-width="2" stroke-dasharray="4 3"/>'}
-  MODELS.forEach(function(m,i){var out=m.c>b,an=m.c>1.5?'end':'start',dx=m.c>1.5?-13:13;
-    s+='<g class="pt'+(m.f?' front':'')+(m.a?' anth':'')+(out?' dead':'')+'" data-m="'+i+'"><circle cx="'+fx(m.c)+'" cy="'+fy(m.i)+'" r="7"/>'+
-       '<text x="'+(fx(m.c)+dx)+'" y="'+(fy(m.i)+4)+'" text-anchor="'+an+'">'+m.n+'</text></g>'});
-  s+='<text class="axl" x="'+(FL2+fpw/2)+'" y="'+(FT+fph+44)+'" text-anchor="middle">Cost per index task, USD \u2014 log scale</text>';
-  s+='<text class="axl" x="'+(-(FT+fph/2))+'" y="15" text-anchor="middle" transform="rotate(-90)">Intelligence Index</text>';
-  $('frontCh').innerHTML=s;
-  all('.pt',$('frontCh')).forEach(function(g){g.onclick=function(){
-    all('.pt',$('frontCh')).forEach(function(x){x.classList.toggle('sel',x===g)});
-    var m=MODELS[+g.dataset.m],top=MODELS[MODELS.length-1],gap=top.i-m.i;
+ {n:'Muse Ember (max)',c:0.14,i:36},{n:'Claude Haiku 5.5 (max)',c:0.41,i:37},
+ {n:'GPT-6.1 Terra (max)',c:0.96,i:51},{n:'GPT-6.2 Sol (max)',c:1.01,i:57},
+ {n:'Gemini 4 Hydrogen (xhigh)',c:3.16,i:54},{n:'GPT-6.2 Astra (max)',c:4.00,i:62},
+ {n:'Claude Opus 5.5 (max)',c:10.04,i:59},{n:'Claude Fable 5.2 (max)',c:26.54,i:65}];
+MODELS.forEach(function(m){m.by=MODELS.filter(function(o){return o!==m&&o.i>m.i&&o.c<m.c}).sort(function(a,b){return a.c-b.c})[0]||null});
+var flo=Math.log(0.10),fhi=Math.log(30),FRONTLOCK=false,FRONTCUR=-1,FRONTB=30;
+function usd(v){return '$'+v.toFixed(2)}
+function fxp(v){return (Math.log(v)-flo)/(fhi-flo)*100}
+function fyp(v){return (68-v)/38*100}
+function drawFront(){
+  var h='';
+  [30,40,50,60].forEach(function(v){h+='<span class="fg" style="top:'+fyp(v)+'%"></span><span class="fyl" style="top:'+fyp(v)+'%">'+v+'</span>'});
+  [0.1,1,10,30].forEach(function(v){h+='<span class="fxl" style="left:'+fxp(v)+'%">$'+(v<1?v.toFixed(2):v)+'</span>'});
+  if(FRONTLOCK&&FRONTB<30)h+='<span class="fbud" style="left:'+fxp(FRONTB)+'%"></span>';
+  MODELS.forEach(function(m,i){
+    var cls='fpt'+(FRONTLOCK?(m.by?' dom':' fr'):'')+(FRONTLOCK&&m.c>FRONTB?' out':'')+(i===FRONTCUR?' cur':'');
+    h+='<button type="button" class="'+cls+'" data-m="'+i+'" style="left:'+fxp(m.c).toFixed(2)+'%;top:'+fyp(m.i).toFixed(2)+'%" aria-pressed="'+(m.flag?'true':'false')+'" aria-label="'+(i+1)+', '+m.n+', index '+m.i+', '+usd(m.c)+' per task'+(FRONTLOCK?(m.by?', dominated by '+m.by.n:', on the frontier'):'')+'">'+(i+1)+'</button>'});
+  var box=$('frontCh');box.innerHTML=h;
+  if(FRONTLOCK){var W=box.clientWidth,H=box.clientHeight;
+    var seg=function(a,b,c){var x1=fxp(a.c)/100*W,y1=fyp(a.i)/100*H,x2=fxp(b.c)/100*W,y2=fyp(b.i)/100*H,e=document.createElement('span');
+      e.className='fseg'+(c?' '+c:'');e.style.left=x1+'px';e.style.top=y1+'px';e.style.width=Math.hypot(x2-x1,y2-y1)+'px';
+      e.style.transform='rotate('+Math.atan2(y2-y1,x2-x1)+'rad)';box.appendChild(e)};
+    var fr=MODELS.filter(function(m){return !m.by});
+    for(var k=1;k<fr.length;k++)seg(fr[k-1],fr[k]);
+    MODELS.forEach(function(m){if(m.by)seg(m,m.by,'arr')})}
+  $('frontLeg').innerHTML=MODELS.map(function(m,i){
+    var mk='';
+    if(FRONTLOCK){if(m.by)mk=m.flag?'<span class="fm" style="color:var(--on)">✓ hit: dominated</span>':'<span class="fm" style="color:var(--warn)">≠ missed: dominated</span>';
+      else mk=m.flag?'<span class="fm" style="color:var(--warn)">≠ flagged, not dominated</span>':'<span class="fm" style="color:var(--muted)">not dominated</span>'}
+    else if(m.flag)mk='<span class="fm">flagged</span>';
+    return '<li><b>'+(i+1)+'</b><span>'+m.n+': '+m.i+' at '+usd(m.c)+' '+mk+'</span></li>'}).join('');
+  all('.fpt',box).forEach(function(b){b.onclick=function(){var i=+b.dataset.m,m=MODELS[i];
+    if(!FRONTLOCK){m.flag=!m.flag;$('frontN').textContent=MODELS.filter(function(x){return x.flag}).length;drawFront();var nb=box.querySelector('[data-m="'+i+'"]');if(nb)nb.focus();return}
+    FRONTCUR=i;drawFront();var top=MODELS[MODELS.length-1],gap=top.i-m.i;
     $('frontOut').className='readout on';
-    $('frontOut').innerHTML='<span class="cz">'+m.n+'</span>Index '+m.i+' at '+money(m.c)+' per task. '+
-      (m.f?'On the efficient frontier.':'Not on the frontier \u2014 another model delivers at least this score for less.')+
-      ' Against '+top.n+': '+gap+' point'+(gap===1?'':'s')+' lower at '+Math.round(m.c/top.c*100)+'% of the cost.'}})}
+    $('frontOut').innerHTML='<span class="cz">'+m.n+'</span>Index '+m.i+' at '+usd(m.c)+' per task. '+
+      (m.by?'Dominated: '+m.by.n+' scores '+m.by.i+' at '+usd(m.by.c)+'.':'On the frontier: nothing cheaper scores as high.')+
+      (m===top?' It is the top of this chart, so there is nothing above it to compare with.':' Against '+top.n+': '+gap+' point'+(gap===1?'':'s')+' lower at '+Math.round(m.c/top.c*100)+'% of the cost.');
+    var nb2=box.querySelector('[data-m="'+i+'"]');if(nb2)nb2.focus()}})}
 function budgUpd(){
-  var b=Math.exp(flo+(+$('budget').value/100)*(fhi-flo));
-  $('budgLab').textContent=money(b);drawFront(b);
-  var aff=MODELS.filter(function(m){return m.c<=b});
-  if(!aff.length){$('frontOut').className='readout bad';$('frontOut').innerHTML='<span class="cz">Nothing available</span>No measured model runs at this budget.';return}
+  if(!FRONTLOCK)return;
+  FRONTB=Math.exp(flo+(+$('budget').value/100)*(fhi-flo));if(+$('budget').value>=100)FRONTB=30;
+  $('budgLab').textContent=usd(FRONTB);FRONTCUR=-1;drawFront();
+  var aff=MODELS.filter(function(m){return m.c<=FRONTB});
+  if(!aff.length){$('frontOut').className='readout bad';$('frontOut').innerHTML='<span class="cz">Nothing available</span>None of the eight runs at this budget.';return}
   var best=aff.reduce(function(a,m){return m.i>a.i?m:a}),top=MODELS[MODELS.length-1];
   $('frontOut').className='readout on';
-  $('frontOut').innerHTML='<span class="cz">Best available at '+money(b)+' per task</span><b>'+best.n+'</b> \u2014 index '+best.i+' at '+money(best.c)+
-    '. '+(top.i-best.i)+' point'+(top.i-best.i===1?'':'s')+' below the top for '+Math.round(best.c/top.c*100)+'% of the cost. '+aff.length+' of '+MODELS.length+' models fit.';
-  if(b<1.0)mark('g10')}
-$('budget').addEventListener('input',budgUpd);budgUpd();
+  $('frontOut').innerHTML='<span class="cz">Best available at '+usd(FRONTB)+' per task</span><b>'+best.n+'</b>: index '+best.i+' at '+usd(best.c)+'. '+
+    (best===top?'That is the top of the chart.':(top.i-best.i)+' point'+(top.i-best.i===1?'':'s')+' below the top for '+Math.round(best.c/top.c*100)+'% of the cost.')+' '+aff.length+' of '+MODELS.length+' models fit.';
+  if(FRONTB<1.0)mark('g10')}
+(function(){
+  $('budgTicks').innerHTML=[0,1,2,3].map(function(k){return '<span>'+usd(Math.exp(flo+k/3*(fhi-flo)))+'</span>'}).join('');
+  var MISS={'Gemini 4 Hydrogen (xhigh)':'54 at $3.16. GPT-6.2 Sol scores 57 at $1.01: three points more for a third of the cost.',
+            'Claude Opus 5.5 (max)':'59 at $10.04. GPT-6.2 Astra scores 62 at $4.00. The vendor this course is taught on has a dominated point on this chart; a brand is not a measure.'};
+  var FALSE={'Claude Fable 5.2 (max)':'It is the most expensive point by far, which is why you flagged it. Nothing scores higher, so nothing dominates it. Whether three more points are worth $26.54 against $4.00 is the decision this chart exists to put in front of you.',
+             'GPT-6.1 Terra (max)':'51 at $0.96. Sol scores 57 but costs $1.01, five cents more, so Terra is not beaten on both. Set the budget line at $1.00 and it is the best you can buy.',
+             'Claude Haiku 5.5 (max)':'37 at $0.41. The only cheaper model scores 36.',
+             'Muse Ember (max)':'The cheapest point cannot be dominated: nothing is cheaper.',
+             'GPT-6.2 Sol (max)':'On the line. Nothing cheaper scores as high.',
+             'GPT-6.2 Astra (max)':'On the line. Nothing cheaper scores as high.'};
+  function open(made){
+    FRONTLOCK=true;$('frontLock').disabled=true;$('frontAfter').classList.remove('hidden');
+    var dom=MODELS.filter(function(m){return m.by}),n=MODELS.filter(function(m){return m.flag}).length,
+        k=dom.filter(function(m){return m.flag}).length,j=n-k,t;
+    if(!made)t='<span class="cz">Two are dominated</span>'+dom.map(function(m){return '<b>'+m.n+'</b>: '+MISS[m.n]}).join('<br>');
+    else{t='<span class="cz">You flagged '+n+'. Two are dominated</span>You caught '+k+' of 2 and flagged '+j+' that '+(j===1?'sits':'sit')+' on the line.';
+      MODELS.forEach(function(m){if(m.by&&!m.flag)t+='<div class="fx"><b>Missed, '+m.n+'.</b> '+MISS[m.n]+'</div>';
+        if(!m.by&&m.flag)t+='<div class="fx"><b>Flagged, '+m.n+'.</b> '+FALSE[m.n]+'</div>'})}
+    $('frontFb').className='readout '+(made&&(k<2||j>0)?'bad':'on');$('frontFb').innerHTML=t;
+    budgUpd()}
+  $('frontLock').onclick=function(){if(!FRONTLOCK)open(true)};
+  onRevealAll(function(){if(!FRONTLOCK)open(false)});
+  window.addEventListener('resize',function(){if(FRONTLOCK)drawFront()});
+  drawFront();
+})();
+$('budget').addEventListener('input',budgUpd);
 
 /* ===== 10 PRACTICE COST ===== */
 var PATHS=[{n:'Haiku 5.5',i:0.10,o:0.50,k:'api'},{n:'Sonnet 5.5',i:2,o:10,k:'api'},
@@ -4064,8 +4168,34 @@ function costUpd(){
   var opus=rows[2].v,pro=rows[4].v;
   $('assumeBox').innerHTML='<b>Stated assumption.</b> '+m+' meetings per advisor per week \u00d7 46 weeks = '+fmt(mt)+' per advisor per year, at 27,000 input and 5,000 output tokens each, output priced at five times input and Haiku 5.5 at its up-to-100K-token rate. No prompt caching assumed \u2014 a cache read costs 0.1x base input at most (0.05x on Opus 5.5 and Sonnet 5.5, 0.025x on Fable 5.2), so a firm reusing templates pays materially less. <span class="conf h" data-src="src-pricing" data-fact="claude-output-input-ratio claude-cache-and-batch-pricing">H</span>'+
     (opus>pro?' <b style="color:var(--warn)">Metered Opus 5.5 now exceeds the subscription \u2014 it took '+m+' meetings per advisor per week, roughly '+Math.round(m/5)+' a working day.</b>':'');
-  if(opus>pro)mark('g11')}
+}
 $('adv').addEventListener('input',costUpd);$('mtg').addEventListener('input',costUpd);costUpd();
+/* A8 estimate. Key: 5 advisors x 8 meetings x 46 weeks = 1,840 meetings, each 27,000 input
+   and 5,000 output tokens at the Opus rate in PATHS. Computed, not typed. */
+var G11={est:0,dp:0};
+(function(){
+  var P=$('estP'),lo=Math.log(50),hi=Math.log(50000),moved=false,locked=false;
+  var op=PATHS[2],mt=5*8*46,KEY=mt*(27000*op.i+5000*op.o)/1e6,PRO=PATHS[4].sub*12*5,MAX=PATHS[5].sub*12*5;
+  function val(){var v=Math.exp(lo+(+P.value/100)*(hi-lo));return v<1000?Math.round(v/10)*10:Math.round(v/100)*100}
+  P.addEventListener('input',function(){moved=true;$('estPv').textContent='$'+fmt(val());$('estLock').disabled=false});
+  function open(made){
+    locked=true;P.disabled=true;$('estLock').disabled=true;$('estAfter').classList.remove('hidden');
+    var g=val(),r=g/KEY,k='$'+Math.round(KEY),per=Math.round(KEY/mt*100),t;
+    if(!made)t='<span class="cz">The figure is '+k+'</span>'+fmt(mt)+' meetings a year at about '+per+' cents each.';
+    else{t='<span class="cz">You said $'+fmt(g)+'. The figure is '+k+'</span>';
+      if(r>=0.5&&r<=2)t+='Close. Few people are.';
+      else if(r>10)t+='Far too high, and you have company. '+fmt(mt)+' meetings a year at about '+per+' cents each is '+k+'.';
+      else if(r>2)t+='High, like most estimates. People price the unknown by the subscription they know, $20 a seat a month, and assume metered must cost more. Here it is '+k+' against $'+fmt(PRO)+'.';
+      else t+='Lower than the figure, which is rare. '+k+': about '+per+' cents a meeting.';
+      if(r>2)t+=' Your estimate is '+Math.round(r)+' times the figure.';
+      if(r<0.5)t+=' The figure is '+Math.round(1/r)+' times your estimate.'}
+    t+=gapTrack({min:50,max:50000,log:1,you:made?g:null,key:KEY,youL:made?'you $'+fmt(g):'',keyL:'metered Opus '+k,lines:[PRO,MAX],aria:'Your estimate against the computed yearly cost, log scale from 50 to 50,000 dollars'})+
+      '<p class="dim" style="font-size:var(--fs-label);margin:0">Log scale, $50 to $50,000. The two thin lines are five Pro seats, $'+fmt(PRO)+' a year, and five Max seats, $'+fmt(MAX)+'.</p>'+
+      '<div class="fx">This is not an argument for the API. The subscription buys the interface, the file handling and the projects.</div>';
+    $('estFb').className='readout '+(made&&(r<0.5||r>2)?'bad':'on');$('estFb').innerHTML=t;G11.est=1;if(G11.dp)mark('g11')}
+  $('estLock').onclick=function(){if(!locked&&moved)open(true)};
+  onRevealAll(function(){if(!locked)open(false)});
+})();
 
 /* ===== 11 TIER QUIZ ===== */
 /* The taxable brokerage account is the index funds plus the Dunmore position:
@@ -4073,7 +4203,7 @@ $('adv').addEventListener('input',costUpd);$('mtg').addEventListener('input',cos
 var BROK=COLE.brokerageFunds+COLE.esppValue;
 var TQ=[
  {d:'Investment Planning',t:'From the brokerage export, compute the concentration of the Dunmore stock: '+fmt(COLE.esppShares)+' shares at $'+COLE.esppPrice+' against the $'+fmt(BROK)+' taxable account.',a:0,
-  f:['Correct. One computation, zero judgment: '+fmt(COLE.esppShares)+' shares at $'+COLE.esppPrice+' is $'+fmt(COLE.esppValue)+', which is '+COLE.esppPct+'% of $'+fmt(BROK)+', checkable at a glance, and either the tool got that or it did not.','This works and you are paying twenty to a hundred times what the task needs. There is no judgment in the computation: '+fmt(COLE.esppShares)+' shares at $'+COLE.esppPrice+' is $'+fmt(COLE.esppValue)+', which is '+COLE.esppPct+'% of $'+fmt(BROK)+', and you can verify it with a calculator.']},
+  f:['Correct. One computation, zero judgment: '+fmt(COLE.esppShares)+' shares at $'+COLE.esppPrice+' is $'+fmt(COLE.esppValue)+', which is '+COLE.esppPct+'% of $'+fmt(BROK)+', checkable at a glance, and either the tool got that or it did not.','This works and you are paying twenty to eighty times what the task needs. There is no judgment in the computation: '+fmt(COLE.esppShares)+' shares at $'+COLE.esppPrice+' is $'+fmt(COLE.esppValue)+', which is '+COLE.esppPct+'% of $'+fmt(BROK)+', and you can verify it with a calculator.']},
  {d:'General Principles',t:'Draft the confirmation email and agenda for next week\u2019s meeting with Meg and David.',a:1,
   f:['Correct. Templated is not the same as low-stakes: the draft goes out under your name, you answer for every factual detail in it, and the error a cheaper tier misses costs more than the tier saves.','Templated is not the same as low-stakes. The draft goes out under your name, you answer for every factual detail in it, and the error a cheaper tier misses costs more than the tier saves; a mid-tier draft you read before sending is the match.']},
  {d:'Psychology of Financial Planning',t:'Summarise a 90-minute meeting in which Meg said, for the first time, that her mother\u2019s care team expects Ruth to need assisted living within a year, and David pushed back on what it would do to stopping at '+COLE.davidRetireAge+'.',a:1,
@@ -4084,20 +4214,54 @@ var TQ=[
   f:['Correct on tier, and verify every figure. The tier bounds and premiums are published annual numbers, an arbitrary fact with one right answer and many plausible wrong ones, and the model has seen several years of them in near-identical sentences.','Top tier, and it will still hand you a threshold in a confident sentence. The bounds publish every year; the model has seen years of them in near-identical language with no signal about which is current.']},
  {d:'Estate Planning',t:'Reconcile the '+COLE.memoDate+' Roth conversion memo, which says the Dunmore plan does not permit in-plan conversion, against the summary plan description amended '+COLE.spdAmended+', and list every provision of the two documents that conflicts.',a:2,
   f:['Correct on tier \u2014 and the tier is not what protects you here. An exact reconciliation across a long document is the shape these models are least reliable at, at any price: the comparison is approximated from local pattern and the approximation decays with length. Extract the provisions with the tool, then compare them yourself. Note also that the memo predates the plan amendment, so an answer grounded on the memo alone is fully sourced and materially wrong.','This is a reconciliation across a long document, the exact shape these models are least reliable at. Any tier, and you do the comparison by hand.']}];
-var TLABEL=['Haiku-class','Sonnet-class','Opus / Fable-class'];
+/* Four options on every task. The tier half of the key is TQ[].a (small, mid, top); the
+   effort half follows FACTS claude-effort-menu. Option D, Max, is keyed for no task. */
+var TLABEL=['A · Small tier, low effort','B · Mid tier, default effort','C · Top tier, High effort','D · Top tier, Max effort'];
+var TPOS=[[0,0],[1,1],[2,2],[2,3]];   /* [tier column, effort row] for options A to D */
 (function(){
-  var host=$('tierQuiz'),done=0;
+  var host=$('tierQuiz'),done=0,pick=[];
+  var DTXT='Defensible only after you have seen High fail on this exact task. Above High the vendor calls the gain uneven; on the December index the top model costs $26.54 a task at Max against $9.08 at High, for 65 points against 62. You also reach your usage limit sooner.';
+  var UNDER23='The smallest tier suits reformatting text you already trust. This goes out under your name, or records a disagreement between spouses; the error a cheaper tier misses costs more than the tier saves.';
   host.innerHTML=TQ.map(function(q,i){
-    return '<div class="qitem" data-i="'+i+'"><span class="dom a">'+q.d+'</span><span class="qtext" style="margin-top:8px">'+q.t+'</span><div class="row qbtns">'+
-      TLABEL.map(function(l,j){return '<button class="btn sel mini" data-j="'+j+'">'+l+'</button>'}).join('')+'</div><div class="qfb"></div></div>'}).join('')+
+    return '<div class="qitem" data-i="'+i+'"><span class="dom a">'+q.d+'</span><span class="qtext" style="margin-top:8px"><b>'+(i+1)+'.</b> '+q.t+'</span><div class="row qbtns">'+
+      TLABEL.map(function(l,j){return '<button type="button" class="btn sel mini" data-j="'+j+'">'+l+'</button>'}).join('')+'</div><div class="qfb" role="status"></div></div>'}).join('')+
     '<span class="score" id="tqScore"></span>';
-  all('.qitem',host).forEach(function(it){var q=TQ[+it.dataset.i];
+  function fbFor(i,j){var q=TQ[i];
+    if(j===q.a)return q.f[0];
+    if(j===3)return DTXT;
+    if(j>q.a)return q.f[1];
+    if(i===1||i===2)return UNDER23;
+    return q.f[1]+(i===5?' And no setting rescues this one: extract with the tool, compare by hand.':'')}
+  function grid(made){
+    var E=['Max','High','Default','Low'],T=['Small tier','Mid tier','Top tier'],h='<table class="egrid"><thead><tr><th>Effort</th>'+T.map(function(t){return '<th>'+t+'</th>'}).join('')+'</tr></thead><tbody>';
+    for(var r=3;r>=0;r--){h+='<tr><th>'+E[3-r]+'</th>';
+      for(var c=0;c<3;c++){var cell='';
+        TQ.forEach(function(q,i){var kp=TPOS[q.a];if(kp[0]===c&&kp[1]===r)cell+='<span class="ek" title="Key, task '+(i+1)+'">'+(i+1)+'</span>'});
+        if(made)TQ.forEach(function(q,i){var yp=TPOS[pick[i]];if(pick[i]!==q.a&&yp[0]===c&&yp[1]===r)cell+='<span class="ey" title="Your choice, task '+(i+1)+'">'+(i+1)+'</span>'});
+        h+='<td>'+cell+'</td>'}
+      h+='</tr>'}
+    h+='</tbody></table>';
+    var nmax=0,above=0,below=0;
+    if(made)TQ.forEach(function(q,i){if(pick[i]===3)nmax++;if(pick[i]>q.a)above++;if(pick[i]<q.a)below++});
+    $('tierGrid').className='readout on';
+    $('tierGrid').innerHTML='<span class="cz">'+(made?'Your six choices against the key':'The key')+'</span>'+
+      (made?'You chose Max '+nmax+' time'+(nmax===1?'':'s')+'. The key never does. You bought above the key on '+above+' task'+(above===1?'':'s')+' and below it on '+below+'.':'One task small and low, two mid at the default, three top tier at High. Max is the answer to none of them.')+h+
+      '<p class="dim" style="font-size:var(--fs-label);margin:8px 0 0">Filled circle: the key for that task number. Dashed circle: your choice, shown only where it differs from the key.</p>'}
+  all('.qitem',host).forEach(function(it){var i=+it.dataset.i,q=TQ[i];
     all('.qbtns button',it).forEach(function(b){b.onclick=function(){
       if(it.classList.contains('done'))return;
-      var ok=+b.dataset.j===q.a;b.classList.add('picked');it.classList.add('done');
-      var fb=it.querySelector('.qfb');fb.className='qfb '+(ok?'right':'wrong');fb.textContent=ok?q.f[0]:q.f[1];
+      var j=+b.dataset.j,ok=j===q.a;pick[i]=j;b.classList.add('picked');it.classList.add('done');
+      all('.qbtns button',it).forEach(function(x){x.disabled=true;if(+x.dataset.j===q.a)x.classList.add('keyed')});
+      var fb=it.querySelector('.qfb');fb.className='qfb '+(ok?'right':'cost');
+      fb.innerHTML='<b>'+(ok?'✓ Matches the key.':'≠ Not the key: here is what it costs.')+'</b> '+fbFor(i,j);
       done++;$('tqScore').textContent=done+' of '+TQ.length+' answered';
-      if(done>=TQ.length)mark('g12')}})})})();
+      if(done>=TQ.length){grid(true);mark('g12')}}})});
+  onRevealAll(function(){if(done<TQ.length){
+    all('.qitem',host).forEach(function(it){if(it.classList.contains('done'))return;var q=TQ[+it.dataset.i];it.classList.add('done');
+      all('.qbtns button',it).forEach(function(x){x.disabled=true;if(+x.dataset.j===q.a)x.classList.add('keyed')});
+      var fb=it.querySelector('.qfb');fb.className='qfb right';fb.innerHTML='<b>The key: '+TLABEL[q.a]+'.</b> '+q.f[0]});
+    grid(false)}});
+})();
 
 /* ===== 12 CARD SORT ===== */
 /* Deck and key live between the CARDSORT sentinels, generated by
@@ -4179,16 +4343,52 @@ var DG=[
  {s:'It reconciled two documents and missed a conflict',c:'An exact reconciliation across a long document. There is no loop in the machine, so it cannot hold a running comparison \u2014 it approximates one from local pattern and the approximation decays with length. The 2024 Roth memo against the 2026 plan amendment is exactly this shape.',f:'Never delegate an exact reconciliation. Extract the provisions with the tool, then compare them yourself or in a spreadsheet.'},
  {s:'It summarised a tense meeting as if everyone agreed',c:'Fluency bias. Coherent narrative is what the objective rewards, and disagreement makes a summary less coherent, so it is smoothed away \u2014 which is how David\u2019s reaction to the cost of Ruth\u2019s care disappears from a meeting note.',f:'Ask for points of disagreement and unresolved items as a separate output. Never accept a single-narrative summary of a multi-party meeting.'},
  {s:'The bill was far higher than the pricing page implied',c:'Cost is per-token price times tokens consumed, and output tokens cost five times input tokens on every listed Claude model. <span class="conf h" data-src="src-pricing" data-fact="claude-output-input-ratio">H</span> Verbose output, reasoning tokens and long context all move the second number. A tokenizer change moves it too.',f:'Measure tokens on your actual workload. Enable prompt caching where a system prompt repeats \u2014 a cache read costs 0.1x base input at most. <span class="conf h" data-src="src-pricing" data-fact="claude-cache-and-batch-pricing">H</span>'}];
+/* A10 commit variant. DGK[i] is the mechanism each DG[i].c text names; re-derive it if a
+   cause text changes. The two FINRA 2027 quotations are in FACTS finra-2027-oversight-report
+   and findings/P2-regulation.md; they sit beside the fix text of rows 0 and 2. */
+var DGM=['It draws from a ranked list, so two runs can differ (section 02)',
+         'Nothing is looked up, and a confident guess scores best (section 03)',
+         'It cannot count or compare across a long text; it approximates (A4)',
+         'It was trained to produce a coherent story',
+         'Price is per token, and output costs five times input (A2, A7)'];
+var DGK=[1,0,1,2,3,4];
+var DGFINRA=' FINRA’s 2027 report lists two practices for this: “Testing Accuracy Regularly” (“developing a set of questions where the firm knows the correct answers and periodically testing how the AI responds”) and “Grounding Responses in Verified Sources” (“although it does not eliminate the risk and requires careful implementation and ongoing validation”). <span class="conf h" data-src="src-finra2027" data-fact="finra-2027-oversight-report">H</span>';
 (function(){
-  var seen={};
-  $('diagBtns').innerHTML=DG.map(function(d,i){return '<button class="btn sel mini" data-d="'+i+'">'+d.s+'</button>'}).join('');
+  var got={},cur=-1,revealed=false;
+  $('diagBtns').innerHTML=DG.map(function(d,i){return '<button type="button" class="btn sel mini" data-d="'+i+'" aria-pressed="false">'+d.s+'</button>'}).join('');
+  $('diagMechBtns').innerHTML='<div class="pkrow">'+DGM.map(function(m,j){return '<button type="button" class="btn sel mini" data-g="'+j+'">'+m+'</button>'}).join('')+'</div>';
+  function wrongPrefix(i,j){
+    if(j===0&&(i===0||i===2))return 'Sampling is why two runs differ. It is not why either is wrong: the model would give a plausible citation at any setting, because it has nothing to look it up in. ';
+    if(j===1&&i===3)return 'Both documents were in front of it, so this is not recall. It is the comparison that failed. ';
+    if((j===3&&i===3)||(j===2&&i===4))return 'Close cousins. A missed conflict between documents is a failed comparison; a smoothed-over argument between people is a preference for a tidy narrative. ';
+    return 'Not this one. Read the cause, then find the section it names. '}
+  function strip(){
+    var n=0,ok=0,h='<thead><tr><th>Symptom</th><th>Your cause</th><th>The page’s cause</th></tr></thead><tbody>';
+    DG.forEach(function(d,i){var g=got[i];
+      if(g==null&&!revealed){h+='<tr><td>'+(i+1)+'. '+d.s+'</td><td class="dim">not yet</td><td class="dim">closed</td></tr>';return}
+      if(g!=null){n++;if(g===DGK[i])ok++}
+      h+='<tr><td>'+(i+1)+'. '+d.s+'</td><td data-h="Your cause">'+(g==null?'—':DGM[g])+'</td><td data-h="The page’s cause">'+DGM[DGK[i]]+(g==null?'':(g===DGK[i]?' <span class="mk2 ok">✓ match</span>':' <span class="mk2 no">≠ differs</span>'))+'</td></tr>'});
+    $('diagStrip').innerHTML=h+'</tbody>';
+    $('diagScore').textContent='matched '+ok+' of 6 · '+n+' of 6 diagnosed';
+    if(n>=4)mark('g14')}
+  function show(i){var d=DG[i],g=got[i],ok=g===DGK[i];
+    $('diagOut').className='readout '+(g!=null&&!ok?'bad':'on');
+    $('diagOut').innerHTML='<span class="cz">'+(g==null?'The page’s cause: ':(ok?'✓ Match: ':'≠ You said: '+DGM[g]+'. The page says: '))+(g==null||!ok?DGM[DGK[i]]:DGM[g])+'</span>'+(g!=null&&!ok?wrongPrefix(i,g):'')+d.c+'<div class="fx">'+d.f+((i===0||i===2)?DGFINRA:'')+'</div>'}
   all('button',$('diagBtns')).forEach(function(b){b.onclick=function(){
-    all('button',$('diagBtns')).forEach(function(x){x.classList.toggle('act',x===b)});
-    var d=DG[+b.dataset.d];seen[b.dataset.d]=1;
-    $('diagOut').className='readout on';
-    $('diagOut').innerHTML='<span class="cz">Likely cause</span>'+d.c+'<div class="fx">'+d.f+'</div>';
-    var n=Object.keys(seen).length;$('diagScore').textContent=n+' / 6';
-    if(n>=4)mark('g14')}})})();
+    cur=+b.dataset.d;
+    all('button',$('diagBtns')).forEach(function(x){var on=x===b;x.classList.toggle('act',on);x.setAttribute('aria-pressed',on?'true':'false')});
+    if(got[cur]!=null||revealed){$('diagMech').classList.add('hidden');show(cur);return}
+    $('diagMech').classList.remove('hidden');$('diagMechLab').textContent='“'+DG[cur].s+'”: which mechanism explains it?';
+    $('diagOut').className='readout';$('diagOut').innerHTML='<span class="nil">Pick a mechanism. The cause opens when you have.</span>'}});
+  all('button',$('diagMechBtns')).forEach(function(b){b.onclick=function(){
+    if(cur<0||got[cur]!=null||revealed)return;
+    got[cur]=+b.dataset.g;$('diagMech').classList.add('hidden');
+    var sb=$('diagBtns').querySelector('[data-d="'+cur+'"]');if(sb)sb.classList.add('keyed');
+    show(cur);strip()}});
+  onRevealAll(function(){revealed=true;$('diagMech').classList.add('hidden');strip();
+    $('diagOut').className='readout on';$('diagOut').innerHTML='<span class="nil">The table shows the page’s cause for each symptom. Select a symptom to read it in full.</span>'});
+  strip();
+})();
 
 
 /* ===== 10b COLE DOCUMENT PASS ===== */
@@ -4215,7 +4415,7 @@ function dpDraw(k){
   $('dpOut').innerHTML='<span class="cz">'+t[0]+'</span>Reading the plan description, the 2024 memo, the 2009 beneficiary form and the residency agreement together and writing an issues memo costs <b>$'+tot.toFixed(2)+'</b> on this tier'+
     (k===0?'. That is the floor. At 108,000 input tokens this prompt is over 100K, so Haiku 5.5 bills it at its higher rate, $0.50 in and $2.50 out per million tokens.':' \u2014 '+(tot/cheapest).toFixed(1)+'\u00d7 the cheapest tier, and still under two dollars.')+
     ' With prompt caching the input side drops to 0.1x base input or less on every pass after the first (0.05x on Opus 5.5 and Sonnet 5.5, 0.025x on Fable 5.2), because those four documents do not change between questions. <span class="conf h" data-src="src-pricing" data-fact="claude-cache-and-batch-pricing">H</span>';
-  dpSeen[k]=1;if(Object.keys(dpSeen).length>=4)mark('g11');
+  dpSeen[k]=1;if(Object.keys(dpSeen).length>=4){G11.dp=1;if(G11.est)mark('g11')}
 }
 all('[data-dp]').forEach(function(b){b.onclick=function(){
   all('[data-dp]').forEach(function(x){x.classList.toggle('act',x===b)});dpDraw(+b.dataset.dp)}});
