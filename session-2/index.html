@@ -1580,7 +1580,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <button class="btn ghost mini" id="bridgeReveal">Reveal all four</button>
     <span class="mono dim" style="font-size:var(--fs-label)" id="bridgeCount"></span>
   </div>
-  <div class="csrc" style="margin-top:14px">Item 1, the price ratio and the three rates, and the billing clause of item 3: <b>Anthropic, Claude Platform Docs, Pricing</b>, retrieved 14 November 2026 <span class="conf h" data-src="src-pricing" data-fact="claude-output-input-ratio claude-api-price-sonnet-5-5 claude-api-price-opus-5-5 claude-api-price-fable-5-2">H</span>. Item 1&rsquo;s size of a token and item 2&rsquo;s size of the window: <b>Anthropic, Claude Platform Docs, Models overview</b>, retrieved 11 October 2026 <span class="conf h" data-src="src-models" data-fact="claude-context-window">H</span>. Items 2 and 3: <b>Anthropic, Claude Platform Docs, Context windows</b>, retrieved 11 October 2026; the window is all the text the model can reference when generating a response, the response itself included, and it is not the box you type in; each turn&rsquo;s input is all previous conversation history plus the current message, the system prompt, every message including tool results, images and documents, and the tool definitions all count, and as the token count grows accuracy and recall degrade, which the page calls context rot <span class="conf h" data-src="src-context-windows" data-fact="context-window-definition">H</span>. The turn count in item 3 is the instructor&rsquo;s working rule from Session 1, not a published threshold. Item 4&rsquo;s mechanism, that each word is chosen as a probable continuation of the words before it: <b>Wolfram, S. (2023)</b>, &ldquo;It&rsquo;s Just Adding One Word at a Time&rdquo; <span class="conf h" data-src="src-wolfram">H</span>. The three-rung ladder is the course&rsquo;s own.</div>
+  <div class="csrc" style="margin-top:14px">Item 1, the price ratio and the three rates, and the billing clause of item 3: <b>Anthropic, Claude Platform Docs, Pricing</b> <span class="conf h" data-src="src-pricing" data-fact="claude-output-input-ratio claude-api-price-sonnet-5-5 claude-api-price-opus-5-5 claude-api-price-fable-5-2">H</span>. Item 1&rsquo;s size of a token and item 2&rsquo;s size of the window: <b>Anthropic, Claude Platform Docs, Models overview</b>, retrieved 11 October 2026 <span class="conf h" data-src="src-models" data-fact="claude-context-window">H</span>. Items 2 and 3: <b>Anthropic, Claude Platform Docs, Context windows</b>, retrieved 11 October 2026; the window is all the text the model can reference when generating a response, the response itself included, and it is not the box you type in; each turn&rsquo;s input is all previous conversation history plus the current message, the system prompt, every message including tool results, images and documents, and the tool definitions all count, and as the token count grows accuracy and recall degrade, which the page calls context rot <span class="conf h" data-src="src-context-windows" data-fact="context-window-definition">H</span>. The turn count in item 3 is the instructor&rsquo;s working rule from Session 1, not a published threshold. Item 4&rsquo;s mechanism, that each word is chosen as a probable continuation of the words before it: <b>Wolfram, S. (2023)</b>, &ldquo;It&rsquo;s Just Adding One Word at a Time&rdquo; <span class="conf h" data-src="src-wolfram">H</span>. The three-rung ladder is the course&rsquo;s own.</div>
 
 </section>
 
@@ -1927,7 +1927,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   <div class="doit">
     <span class="plab">Room call, 3 minutes</span>
-    <p>Take F1. For each element in turn, P, T, C and F, the room chooses the level in the chat, one answer each: absent, gestured at, specified, or specified and checkable. Press what the room says and read the prompt it builds. Stop when you can say what the model will have to guess.</p>
+    <p>Take F1. For each element in turn, P, T, C and F, choose the level: absent, gestured at, specified, or specified and checkable. Press your choice and read the prompt it builds. Stop when you can say what the model will have to guess.</p>
   </div>
 
   <p>Then rewrite the weakest of your own three templates in the editor below, or start from one of these. <strong>The rewrite, not the original, is what carries forward</strong> into your Part 1 template library.</p>
@@ -2005,7 +2005,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         <li><b>The machine.</b> Batching and hardware effects the vendor does not expose can decide which of two near-equal words wins.</li>
         <li><b>The clock.</b> The system prompt usually carries the date, and an hour can cross midnight.</li>
       </ul>
-      <div class="csrc">Sources: <b>Anthropic, Model deprecations</b>, the API parameter deprecations table, retrieved 27 October 2026 <span class="conf h" data-src="src-anthropic-deprecations">H</span>; <b>Context windows</b> <span class="conf h" data-src="src-context-windows">H</span>; <b>Models overview</b>, pinned snapshots, retrieved 13 September 2026 <span class="conf h" data-src="src-models">H</span>; <b>Claude help centre</b> on personalisation and memory <span class="conf h" data-src="src-personalization">H</span> <span class="conf h" data-src="src-memory">H</span>. The machine and the clock are stated as mechanisms, not measured.</div>
+      <div class="csrc">Sources: <b>Anthropic, Model deprecations</b>, the API parameter deprecations table <span class="conf h" data-src="src-anthropic-deprecations">H</span>; <b>Context windows</b> <span class="conf h" data-src="src-context-windows">H</span>; <b>Models overview</b>, pinned snapshots <span class="conf h" data-src="src-models">H</span>; <b>Claude help centre</b> on personalisation and memory <span class="conf h" data-src="src-personalization">H</span> <span class="conf h" data-src="src-memory">H</span>. The read date of each page is in the source list. The machine and the clock are stated as mechanisms, not measured.</div>
     </div>
   </div>
 
@@ -2362,7 +2362,7 @@ The task is: [paste your task here]<button data-copy="cbWrap">Copy</button></div
   <p class="dim" style="font-size:var(--fs-control)">Several of these are designed to be mis-sorted. Read the whole prompt before choosing.</p>
 
   <div class="panel" id="quiz" data-task="t-s7" data-comp="commit-first-mcq" data-commit-in="button.btn.sel"></div>
-  <div class="csrc">Item 5 and its key: <b>Rev. Proc. 2022-32 (IRB 2022-30)</b>, the late portability election on a complete Form 706 filed on or before the fifth anniversary of death for an estate not required to file under IRC 6018(a) <span class="conf m" data-src="src-rp-2022-32" data-fact="portability-late-election">M</span>.</div>
+  <div class="csrc">Item 6 and its key: <b>Rev. Proc. 2022-32 (IRB 2022-30)</b>, the late portability election on a complete Form 706 filed on or before the fifth anniversary of death for an estate not required to file under IRC 6018(a) <span class="conf m" data-src="src-rp-2022-32" data-fact="portability-late-election">M</span>.</div>
 
   <div class="check" data-gate="g6"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Triage every prompt in the set and read the feedback on the ones you got wrong.</div></div>
 
@@ -2385,7 +2385,7 @@ The task is: [paste your task here]<button data-copy="cbWrap">Copy</button></div
   <p><span class="caseflag">Synthetic case</span> The audit target is a client-explanation template for the Cole Roth conversion question: a reusable instrument that takes any pre-retiree whose employer plan has just added in-plan Roth conversion and produces an explanation they can act on. Score the version you would hand to a colleague, not the one in your head.</p>
 
   <h3>Part one &mdash; self-audit</h3>
-  <p>Every criterion is binary and observable from the template text itself. This course&rsquo;s own threshold, not a published one: a template that scores below 5 of the 8 will not survive a handoff.</p>
+  <p>Every criterion is binary and observable from the template text itself. This course&rsquo;s own threshold, not a published one: a template is ready to hand to someone else at 7 or 8 of the 8, fragile in their hands at 5 or 6, and yours alone below 5.</p>
 
   <div class="panel" data-task="t-s11" data-comp="work-along-gate" data-commit-in=".rb">
     <div class="row" style="margin-bottom:16px">
@@ -2398,7 +2398,7 @@ The task is: [paste your task here]<button data-copy="cbWrap">Copy</button></div
   </div>
 
   <h3>Part two &mdash; live audit</h3>
-  <p>The instructor audits one prompt in front of the room: a prepared one, or one of yours if you offer it. Score along on the four criteria below as the audit runs. The reading at the end is the room&rsquo;s verdict, not the author&rsquo;s.</p>
+  <p>Audit one prompt that someone else wrote: a colleague&rsquo;s, a shared one, or the 2024 template in &sect;02. Score it on the four criteria below. The reading at the end is the reader&rsquo;s verdict, not the author&rsquo;s.</p>
 
   <div class="panel">
     <span class="plab">Live audit score &mdash; 0 to 3 on each</span>
@@ -2406,7 +2406,7 @@ The task is: [paste your task here]<button data-copy="cbWrap">Copy</button></div
     <div class="out" id="peerOut" style="margin-top:18px"></div>
   </div>
 
-  <div class="check" data-gate="g9"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Self-audit one template against the rubric, then score the live audit as it runs.</div></div>
+  <div class="check" data-gate="g9"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Audit one template of your own against the eight criteria, then score a prompt someone else wrote.</div></div>
 
   <p class="mono dim" style="font-size:var(--fs-label)"><a href="#s10" style="color:var(--gold)">Back to &sect;05, Citation Failure Types on the Cole RMD Age</a></p>
 
@@ -2450,7 +2450,7 @@ The task is: [paste your task here]<button data-copy="cbWrap">Copy</button></div
   </div>
 
   <h3>Phase four: re-vote, 2 minutes</h3>
-  <p>Vote again. Both distributions display together. The room percentages from the poll go in; the delta appears without comment.</p>
+  <p>Vote again. Both votes display together. Working with others? Enter the share who said &ldquo;time was saved&rdquo; on each vote; the change appears without comment.</p>
   <div class="panel">
     <div class="vote" id="dVote2">
       <button data-v="saved"><strong>Time was saved</strong></button>
@@ -2458,7 +2458,7 @@ The task is: [paste your task here]<button data-copy="cbWrap">Copy</button></div
     </div>
     <div class="out" id="dVote2Out"></div>
     <div class="row" style="margin:6px 0 16px">
-      <span class="mono dim" style="font-size:var(--fs-label)">Room percentage voting &ldquo;time was saved&rdquo;, from the poll</span>
+      <span class="mono dim" style="font-size:var(--fs-label)">Working with others: the share voting &ldquo;time was saved&rdquo;</span>
       <input type="text" id="rm1" value="" placeholder="vote 1 %" aria-label="Vote 1, percentage voting time was saved" inputmode="numeric" style="width:96px">
       <input type="text" id="rm2" value="" placeholder="vote 2 %" aria-label="Vote 2, percentage voting time was saved" inputmode="numeric" style="width:96px">
       <button class="btn ghost mini" id="rmGo">Render both distributions</button>
@@ -2476,11 +2476,11 @@ The task is: [paste your task here]<button data-copy="cbWrap">Copy</button></div
 <section class="slide" id="s12" data-nav="Final project">
   <div class="eyebrow"><span>07 &middot; Assignment</span><span class="mins">3 min</span></div>
   <h2>Final Project Part 1 and Your Baseline</h2>
-  <p class="big">Part 1 is a scalable AI-enabled workflow for a recurring task in your own practice. The baseline it is measured against cannot be reconstructed once you have used a tool on the task, so you timed it by hand on the setup page's worksheet before Session 1 (Homework 1). If you have not, time it before you build anything.</p>
+  <p class="big">Part 1 is a scalable AI-enabled workflow for a recurring task in your own practice. The baseline it is measured against cannot be reconstructed once you have used a tool on the task, so it is timed by hand, on the setup page&rsquo;s worksheet, before any tool touches the task. If you have not timed yours, time it before you build anything.</p>
 
   <div class="panel" data-task="t-s12" data-comp="timed-ritual" data-commit-in="input[type=text]">
     <span class="plab">Your baseline: write it down now</span>
-    <p style="margin-top:0;font-size:var(--fs-control)">Name the recurring task your workflow will address and the minutes it takes you today, unassisted, as recorded on your worksheet. Keep it honest; you will be comparing against it in Session 5 and an inflated baseline is visible to a reader.</p>
+    <p style="margin-top:0;font-size:var(--fs-control)">Name the recurring task your workflow will address and the minutes it takes you today, unassisted, as recorded on your worksheet. Keep it honest: the finished workflow is compared against it, and an inflated baseline is visible to a reader.</p>
     <div class="ctrls" style="grid-template-columns:1fr">
       <div><label class="plab" for="taskName">The recurring task</label><input type="text" id="taskName" placeholder="e.g. Preparing a pre-meeting brief from a new prospect's statements"></div>
     </div>
@@ -2519,14 +2519,20 @@ The task is: [paste your task here]<button data-copy="cbWrap">Copy</button></div
 
   <div class="panel">
     <span class="plab">The Part 1 handoff package</span>
-    <p style="margin-top:0;font-size:var(--fs-control)">Upload to the course site: one .zip file, the Part 1 handoff package. It holds readme.txt, the workflow/ folder, the samples/ folder and selfcheck.txt. The readme.txt is plain text with twelve headings, in this order: TASK; WHO RUNS IT; TOOL, PLAN, MODEL, EFFORT SETTING; SETUP STEPS (numbered); INPUTS (the format, and where the sample inputs are); HOW TO RUN (the exact starter prompt); EXPECTED OUTPUT; VERIFICATION STEPS; WHERE A HUMAN MUST DECIDE; TWO FAILURE MODES YOU HIT; BASELINE VS AI TIME (baseline from Homework 1); DATA-HANDLING NOTE (the fields to remove or pseudonymize before real use). The workflow/ folder holds the skill .zip, or the prompt files and project instructions as .txt, plus any supporting files. The samples/ folder holds synthetic inputs for at least two different clients, and the output each one produced. The selfcheck.txt is your own cold run: a fresh chat or project with memory off, following only readme.txt, both samples run, every link opened, and the result of each check. The build transcript is not in this package; it goes with Part 2.</p>
-    <div id="checklist" data-task="t-s12b" data-comp="work-along-gate" data-commit-in=".ck"></div>
+    <p style="margin-top:0;font-size:var(--fs-control)">The Part 1 handoff package is one .zip file. It holds readme.txt, the workflow/ folder, the samples/ folder and selfcheck.txt. The readme.txt is plain text with twelve headings, in this order: TASK; WHO RUNS IT; TOOL, PLAN, MODEL, EFFORT SETTING; SETUP STEPS (numbered); INPUTS (the format, and where the sample inputs are); HOW TO RUN (the exact starter prompt); EXPECTED OUTPUT; VERIFICATION STEPS; WHERE A HUMAN MUST DECIDE; TWO FAILURE MODES YOU HIT; BASELINE VS AI TIME (baseline from your worksheet); DATA-HANDLING NOTE (the fields to remove or pseudonymize before real use). The workflow/ folder holds the skill .zip, or the prompt files and project instructions as .txt, plus any supporting files. The samples/ folder holds synthetic inputs for at least two different clients, and the output each one produced. The selfcheck.txt is your own cold run: a fresh chat or project with memory off, following only readme.txt, both samples run, every link opened, and the result of each check. The build transcript is not in this package; it goes with Part 2.</p>
+    <div id="checklist"></div>
     <div class="out" id="checkOut" style="margin-top:18px"></div>
   </div>
 
   <p class="dim" style="font-size:var(--fs-control)">A worked example, with its own readme.txt, is on <a href="../cases/case-1.html" style="color:var(--on)">the Case 1 page</a>.</p>
 
-  <div class="talk"><span class="th">Closing check &middot; in chat, one line each, against this session&rsquo;s one sentence</span>Name one step in the workflow you built in this session where a plausible answer would pass for the true one, and the check that catches it before a client sees it.</div>
+  <div class="panel" id="ccPanel" data-task="t-s12b" data-comp="prediction-commit">
+    <span class="plab">Closing check &middot; one line, against this session&rsquo;s one sentence</span>
+    <label for="ccIn" style="display:block;margin:0 0 8px">Name one step in a workflow of yours where a plausible answer would pass for the true one, and the check that catches it before a client sees it.</label>
+    <input type="text" id="ccIn" autocomplete="off" style="width:100%;font:inherit;font-size:var(--fs-control);padding:9px 11px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--card);color:var(--ink)">
+    <div class="row" style="margin-top:12px"><button type="button" class="btn" id="ccLock" disabled data-commit>Lock and compare</button><button type="button" class="btn ghost mini" id="ccSkip">Show the worked line without writing</button></div>
+    <div class="out" id="ccOut" style="margin-top:14px;white-space:normal" aria-live="polite">Write your line, then lock. A worked line from the Case 2 email opens beside yours.</div>
+  </div>
 
   <div class="cards">
 <!-- READINGS:BEGIN s3 -->
@@ -2743,9 +2749,9 @@ function lap(){
   var w=$('cbWorld').checked,m=$('cbModel').checked;
   $('tgWorld').classList.toggle('on',w);$('tgModel').classList.toggle('on',m);
   var h='';
-  if(!w&&!m){h='<span class="nil">Turn one on. Then turn on both and look at what does not line up.</span>'}
+  if(!w&&!m){h='Turn one on. Then turn on both and look at what does not line up.'}
   else{
-    if(w)h+='THE QUESTION\n  Does this decedent\u2019s residence permit a full basis\n  adjustment on the jointly held brokerage account?\n\n  Answer set: { yes, no }\n  Cardinality: 1. There is one correct answer.\n  It does not change when you ask again.\n';
+    if(w)h+='THE QUESTION  (illustrative, not from the Cole file)\n  Does this decedent\u2019s residence permit a full basis\n  adjustment on the jointly held brokerage account?\n\n  Answer set: { yes, no }\n  Cardinality: 1. There is one correct answer.\n  It does not change when you ask again.\n';
     if(w&&m)h+='\n';
     if(m)h+='THE MODEL\u2019S OUTPUT  (illustrative answer set, constructed for this page)\n  \u00b7 \u201cYes, under \u00a71014(b)(6)\u201d          p \u2248 0.52\n  \u00b7 \u201cOnly the decedent\u2019s half\u201d        p \u2248 0.31\n  \u00b7 \u201cDepends on titling; see \u00a72040\u201d  p \u2248 0.11\n  \u00b7 four further continuations       p \u2248 0.06\n\n  Cardinality: many. The distribution is over\n  plausible sentences, not over states of the world.\n';
     if(w&&m)h+='\nWHERE THEY MEET\n  Nowhere. The 0.52 is not a 52% chance the answer\n  is yes. It is a statement about the training corpus.\n  Only opening \u00a71014 moves you from one panel to the other.';
@@ -3076,11 +3082,11 @@ var QZ=[
   f:{A:'Source, length, required content and a prohibition are all present.',
      B:'Every element is checkable against a single named document. That is verifiability.',
      C:'Correct. The prohibition on outside numbers is what converts this from specified to verifiable.'}},
- {p:'Research whether my client can still elect portability for a spouse who died in 2021, and cite the governing authority.',a:'B',
+ {p:'Research whether my client can still elect portability for a spouse who died a few years ago, and cite the governing authority.',a:'B',
   f:{A:'It is specific about the question and demands a citation, so it is not underspecified in the ordinary sense.',
-     B:'Correct. It names no facts that determine the answer: the exact date of death, the estate\u2019s size, whether a return was filed, whether the estate was under the filing threshold. A missed election is not always permanently lost. Rev. Proc. 2022-32 lets an estate that was not required to file elect portability late, on a complete Form 706 filed on or before the fifth anniversary of death, and a death in 2021 reaches that anniversary during 2026, so for any session held after 2026 the simplified route has closed and relief runs only through a private letter ruling. The prompt also sets no verification standard for the citation it demands. A citation you did not require to be current is not a check.',
+     B:'Correct. It names no facts that determine the answer: the exact date of death, the estate\u2019s size, whether a return was filed, whether the estate was under the filing threshold. A missed election is not always permanently lost. Rev. Proc. 2022-32 lets an estate that was not required to file elect portability late, on a complete Form 706 filed on or before the fifth anniversary of death, so the date of death decides whether that simplified route is still open. The prompt also sets no verification standard for the citation it demands. A citation you did not require to be current is not a check.',
      C:'A demand for a citation is not a verification procedure. \u00a705 covers the four checks a citation still has to pass.'}},
- {p:'Give me the 2026 gift tax annual exclusion and the lifetime exclusion amount, with citations.',a:'B',
+ {p:'Give me this year\u2019s gift tax annual exclusion and the lifetime exclusion amount, with citations.',a:'B',
   f:{A:'It is perfectly specific. That is what makes it dangerous.',
      B:'Correct, and this is the hardest item. It looks like the most verifiable prompt on the list. Both figures are indexed annually, both may post-date the training data, and the prompt gives the model no source to read. It will answer confidently from memory. Specified is not the same as grounded.',
      C:'It would be verifiable only if it named the source document the model must read. Requesting a citation after the fact does not do that.'}}
@@ -3335,7 +3341,7 @@ var RUB={
   }
   function score(){
     var n=Object.keys(state[cur]||{}).filter(function(k){return state[cur][k]}).length;
-    var v=n>=7?'Handoff-ready. A classmate could run this without asking you a question.'
+    var v=n>=7?'Handoff-ready. Someone else could run this without asking you a question.'
         :n>=5?'Usable by you, fragile in someone else\u2019s hands. The missing items are exactly what they will email you about.'
         :'Not a template yet. It is a note to yourself that happens to be addressed to a model.';
     $('rubricOut').textContent='SCORE  '+n+' / 8\n\n'+v+'\n\nScalability in this course means it works for the next twenty clients and someone else can run it without you in the room.';
@@ -3374,10 +3380,10 @@ var PEER=[
     var ks=Object.keys(vals);
     if(ks.length<4){$('peerOut').textContent='Score all four to see the reading.';$('peerOut').classList.remove('has');return}
     var t=ks.reduce(function(a,k){return a+vals[k]},0);
-    var band=t>=10?'Handoff-ready. Tell the author which single criterion is still missing.'
+    var band=t===12?'Handoff-ready, with nothing missing on these four criteria.':t>=10?'Handoff-ready. Name the single criterion that is still short.'
       :t>=7?'Workable with one fix. Name it precisely \u2014 \u201cadd a line bounding the source\u201d beats \u201cit needs more detail.\u201d'
       :t>=4?'The author can run it and nobody else can. That is the exact failure Part 2 of the final project is designed to expose.'
-      :'It did not survive contact with a second person. Better to find that out now than in Session 5.';
+      :'It did not survive contact with a second person. Better to find that out now than after it is in use.';
     $('peerOut').textContent='TOTAL  '+t+' / 12\n\n'+band+'\n\nIf it did not work in a second person\u2019s hands, that is information about the template.';
     $('peerOut').classList.add('has');
   }
@@ -3386,6 +3392,7 @@ var PEER=[
 
 /* ================= 12 · BASELINE + CHECKLIST ================= */
 function base(){
+  var bad=['baseMin','baseFreq','baseRate'].filter(function(id){var v=$(id).value.trim();return v===''||isNaN(parseFloat(v))});
   var t=$('taskName').value.trim(),m=parseFloat($('baseMin').value)||0,f=parseFloat($('baseFreq').value)||0,r=parseFloat($('baseRate').value)||0;
   var hrs=m*f/60,cost=hrs*r;
   var o='SESSION 2 BASELINE RECORD\n\n';
@@ -3394,7 +3401,8 @@ function base(){
   o+='Frequency:         '+f+' per month\n';
   o+='Monthly hours:     '+hrs.toFixed(1)+'\n';
   o+='Annual hours:      '+(hrs*12).toFixed(0)+'\n';
-  o+='Annual cost at $'+r+'/hr: $'+(cost*12).toFixed(0)+'\n\n';
+  o+='Annual cost at $'+r+'/hr: $'+Math.round(cost*12).toLocaleString('en-US')+'\n\n';
+  if(bad.length)o+='NOTE: a box that should hold a number does not, so it counts as 0 above.\n\n';
   o+='BREAK-EVEN NOTE\n';
   o+='An illustrative 40% time reduction, an assumption and not a measurement, would recover '+(hrs*12*0.4).toFixed(0)+' hours a year.\n';
   o+='Subtract the verification time you measured in \u00a705 before\n';
@@ -3425,12 +3433,28 @@ var CHK=[
     $('checklist').innerHTML=h;
     $('checklist').querySelectorAll('.ck').forEach(function(b){b.onclick=function(){var i=b.getAttribute('data-i');st[i]=!st[i];render()}});
     var n=Object.keys(st).filter(function(k){return st[k]}).length;
-    $('checkOut').textContent='DONE  '+n+' / '+CHK.length+'\n\nAll of it goes in the one .zip. A classmate runs it in Part 2 with nothing but these files.';
+    $('checkOut').textContent='DONE  '+n+' / '+CHK.length+'\n\nAll of it goes in the one .zip. Someone else runs it in Part 2 with nothing but these files.';
     $('checkOut').classList.toggle('has',n===CHK.length);
   }
   render();
 })();
 
+
+/* ================= 12b · CLOSING CHECK: lock, then compare (prediction-commit) ================= */
+(function(){
+  var inp=$('ccIn'),lk=$('ccLock'),sk=$('ccSkip'),out=$('ccOut');if(!inp)return;
+  var locked=false;
+  inp.addEventListener('input',function(){lk.disabled=locked||!inp.value.trim()});
+  function reveal(mine){
+    locked=true;inp.readOnly=true;lk.disabled=true;sk.disabled=true;
+    out.className='out has';out.innerHTML='';
+    if(mine){var y=document.createElement('p');y.style.margin='0 0 8px';y.innerHTML='<b>Yours:</b> ';y.appendChild(document.createTextNode(inp.value.trim()));out.appendChild(y)}
+    var k=document.createElement('p');k.style.margin='0';
+    k.innerHTML='<b>From the Case 2 email:</b> the plain sentence under statement B. Its authority line matched the pack word for word, so it read as checked, and it said &ldquo;for both of you&rdquo; about a feature of David&rsquo;s plan only. The check that caught it: reading each added sentence against the pack and the case file, not only the citations.';
+    out.appendChild(k);
+    if(mine){var d=document.createElement('div');d.style.marginTop='10px';d.innerHTML='Tick what yours has. <label style="display:block;margin-top:6px"><input type="checkbox"> Mine names the step where the plausible answer appears</label><label style="display:block;margin-top:4px"><input type="checkbox"> Mine names a check that opens something other than the answer itself</label>';out.appendChild(d)}}
+  lk.onclick=function(){if(!locked&&inp.value.trim())reveal(true)};
+  sk.onclick=function(){if(!locked)reveal(false)}})();
 
 /* ================= 12c · README LINES: commit, then compare =================
    The boxes freeze (readOnly) before the model lines show, the same order as the
@@ -3749,7 +3773,7 @@ var BSQ=[
         box.querySelectorAll('button').forEach(function(x){x.disabled=true});
         var v=b.getAttribute('data-v');
         if(which===1){v1=v;$(outId).textContent='Locked. The distribution stays hidden until after the re-vote. Nothing you hear in the next eleven minutes can change this vote, which is the point of locking it.';}
-        else{v2=v;$(outId).textContent=v===v1?'Locked. You held your position under the complication. That is a finding, not a failure \u2014 report it as one.':'Locked. You moved. The instructor will ask which specific fact moved you, so have it ready.';}
+        else{v2=v;$(outId).textContent=v===v1?'Locked. You held your position under the complication. That is a finding, not a failure \u2014 report it as one.':'Locked. You moved. Name the specific fact that moved you.';}
         $(outId).classList.add('has');
       };
     });
@@ -3769,7 +3793,7 @@ var BSQ=[
 
   $('rmGo').onclick=function(){
     var a=parseFloat($('rm1').value),b=parseFloat($('rm2').value);
-    if(isNaN(a)||isNaN(b)){$('dDelta').textContent='Enter both room percentages \u2014 the share voting \u201ctime was saved\u201d on vote 1 and on vote 2.';$('dDelta').classList.add('has');return}
+    if(isNaN(a)||isNaN(b)){$('dDelta').textContent='Enter both percentages: the share voting \u201ctime was saved\u201d on vote 1 and on vote 2.';$('dDelta').classList.add('has');return}
     a=Math.max(0,Math.min(100,a));b=Math.max(0,Math.min(100,b));
     var rows=[
      ['Vote 1 \u00b7 saved',a,'var(--plot4)'],['Vote 1 \u00b7 moved',100-a,'var(--off)'],

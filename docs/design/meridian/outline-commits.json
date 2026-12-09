@@ -20,7 +20,7 @@
   "t-s3": {"in": "button"}, "t-s4": null, "t-sZ": {"in": "button.btn.sel"}, "t-s8": {"in": "#bsLock"}, "t-s9": {"in": "#sortKey"}, "t-sDel": {"in": "#dbGo"},
   "t-s5": {"in": "#rkLock"}, "t-s10p": {"in": "#s10pLock"}, "t-s10c": {"in": "button.btn.sel"}, "t-s7": {"in": "button.btn.sel"},
   "t-s11": {"in": ".rb"}, "t-s12d": {"in": "button"}, "t-s12": {"in": "input[type=text]"},
-  "t-s12c": {"in": "#rmLock", "needs": "textarea"}, "t-s12b": {"in": ".ck"}
+  "t-s12c": {"in": "#rmLock", "needs": "textarea"}, "t-s12b": {"in": "#ccLock"}
  },
  "session-3/index.html": {
   "t-s1": null, "t-sCase": {"in": "#c3Lock", "needs": "textarea"}, "t-s2cube": null, "t-s2": null, "t-s3": {"in": ".lbox"},
