@@ -483,7 +483,7 @@ author:         State of California; United States Congress
 publisher:      Statutory text
 link:           https://www.govinfo.gov/link/uscode/18/2511?link-type=html
 published:      not applicable
-last_retrieved: [UNVERIFIED, needs source]
+last_retrieved: 2026-12-07
 last_verified:
 retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. § 632 added to the citation; § 637.2 at california.public.law/codes/ca_penal_code_section_637.2; statutes verified from two independent code hosts. Audit 2026-11-29: host not reachable from this build and not re-searched, being a stable identifier (DOI, statute, regulation, government or archive publication, or a fixed video); last confirmed 2026-10-27. Audit 2026-12-08 (semester overhaul, Chrome read, browser-read-results A20 and B33): both California sections read on the official code site, leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PEN&sectionNum=632. and sectionNum=637.2.: section 632(a) "without the consent of all parties to a confidential communication", and 632(c) limits "confidential communication" to one where no party may reasonably expect to be overheard or recorded; 637.2(a)(1) "Five thousand dollars ($5,000) per violation." The federal paragraph, 18 U.S.C. 2511(2)(d), was read on govinfo by the 2026-12-07 citation check (https://www.govinfo.gov/link/uscode/18/2511?link-type=html): one-party consent, unless the recording is made "for the purpose of committing any criminal or tortious act". The link field now points at the federal text because the federal floor is the one claim the pages make.
 confidence:     H

@@ -129,3 +129,49 @@ Open items
 10. `src-secure2-107` confidence letter (M, P5 says H).
 11. Poll 3 was rewritten for a four-item triage; it has not been run.
 12. C2-16: Case 2 has no Shift+U, an empty `#ptrack` and a `#rail` that never shows (note only, as Case 1).
+
+## Pass E: Session 3 and Case 3 (head 2bac507; gate green except `test-editorial-regions` T7, red by ratchet: classifier 1/0 against baseline 3/3)
+
+Judgment calls
+1. Captures are kept verbatim. The three `sOff` example outputs (claude-sonnet-5-5, 2026-10-12) were run on the file copy of the summary and on the earlier wording of prompt 1; the page now pastes a prepared copy that withholds four statements. The difference is labelled on each example and made the learner's catch ("what would not be there on today's paste"). They were not re-run (no key in the build), so the same item is also listed open.
+2. Case 3 draft email: the nine sentences of the mark-the-draft task are read from the captured draft in the page at load, not typed a second time. The flagged draft and the email as sent are hidden on screen until the lock or the show button; print is unaffected. The check log is closed by default because it names the two flags.
+3. Case 3 keeps six sections (`checks.mjs` requires them); `next` has a one-line lock-and-compare as Case 2 does. Minutes 4 + 7 + 6 + 6 + 3 + 1 = 27, and the header says 27.
+4. The Case 3 comparison uses three-way marks in place of tick boxes on both pages; `checks.mjs` reads either markup. Turn column aligned (row 3 "4, 5") (C3-07). The lesson's row 5 still names the withheld scenario; the case page does not before its reveal.
+5. Bridge item 4 is keyed to steps 2, 4 and 6, as Session 2 now keys its sort (the design said 2 and 4). The check that catches the superseded memo is named as Session 2's third, still current (D), in the bridge and in the `s15` complication.
+6. `s4`: the design's explanation that the plan description says "permitted" was corrected against Part O. Document D3 grants the conversion with "may convert"; "permitted" is in its sentences on loans and after-tax contributions. The notes and Poll 1 say the same.
+7. `s6` feedback uses the primary wording: tested between March and May 2024; "relevant passages missing from the 20 retrieved"; the 43 is chipped M as read from a figure.
+8. Shift+U and each show-without-answering button open a rebuilt task's key for good and earn no outline check. Sorters and quizzes gained a show button too (it marks no gate).
+9. C1: the six pairs of the old sort are kept, unchanged, in a closed block of the reveal; the map moved "successor agent" and "guardian" to the estate cluster (F38); the benefit-at-62 and benefit-at-67 pair is not marked as confusable. The model names GPT-2 and GPT-3 are cut from the text ("the two models he describes").
+10. C4: the day buttons under the week figure are inactive until a pick or the show button; the figure plays once on the pick.
+11. C5: one-line "skipped" texts per stage are shortened from the existing check texts; key from the existing `v` sentences.
+12. C6: the page no longer prints how many lines are wrong before the lock ("some lines deliberately wrong"); the design kept "two" in the document heading while removing it from the hint.
+13. C7: "Two years, more than double" in the design became "Between a 2024 survey and a 2026 one, more than double". "Highest rated" is limited to "of the three tools whose ratings are held here". Ratings are called "average user rating" with no scale, as FACTS asks.
+14. C8: the optional FINRA Notice 24-10 item was not built (it needs a SOURCES record and the instructor's check). The quiz's date of birth is now David's, read from the case figures (F21).
+15. C9: the design's "90 days" illustration is dropped. Three explorer cards were reworded to what browser read B02 quotes from the reading: "a transcript of a deliberation is discoverable" and "a privilege waiver" are gone because no quoted text supports them.
+16. Design feedback lines kept verbatim except where a record disagreed (items 6, 13, 15).
+17. Case 3 C3-02: the count "29 words" could not be reproduced under any stated rule, so the sentence now says "every word" and gives no count.
+18. Appendix minutes are now the work each section holds: 60, down from 89.
+19. Instructor files: `session-3.md` and `session-3-polls.md` are rewritten to the page; Poll 4 is replaced by a multi-select on the ten statements (key 3, 5, 7, 8, 10). The teaching-aid text is updated but its PDF and `.htm` were not re-exported.
+20. Not changed, by scope: the readings fence (F31), the Session 2 anchor offset (F32), the shared case-flowchart source (C3-09), the assignment card's "Three cited sources minimum" (F12 second half), the count of interactions (F14).
+
+Legal, tax and regulatory sentences changed (for instructor review)
+- C8, federal consent. Was: "Federal law lets one party record". Now quotes 18 U.S.C. 2511(2)(d) as the 2026-12-07 citation check read it on govinfo: "It shall not be unlawful under this chapter for a person not acting under color of law to intercept a wire, oral, or electronic communication where such person is a party to the communication or where one of the parties to the communication has given prior consent to such interception unless such communication is intercepted for the purpose of committing any criminal or tortious act in violation of the Constitution or laws of the United States or of any State."
+- C8, state consent. Was: "Some states require every party's consent, and published counts disagree." Now names California only, from browser read A20 of Penal Code 632(a): "A person who, intentionally and without the consent of all parties to a confidential communication, uses an electronic amplifying or recording device to eavesdrop upon or record the confidential communication ..."; and 632(c), which excludes communications where parties "may reasonably expect that the communication may be overheard or recorded". The page gives no count of such states.
+- C9, record status. Was: "A note-taker's summary becomes a firm record the moment it is written" and, on the retention card, "a transcript is subject to the same retention as an email, and a hold reaches it too". Now: an open question at FINRA, with both questions quoted. Notice 25-07: "What are members' recordkeeping challenges regarding AI-generated communications and how do these challenges vary based on the type of AI-generated communication (e.g., AI-powered chatbot, AI-generated transcripts or summaries of meetings)?" Notice 26-14: "supervising and recordkeeping communications that are primarily factual in nature and automatically generated without human intervention". The reading's own line is quoted as the reading's: "every AI-generated note becomes part of your official client record".
+- C9, Regulation S-P. Customer notice now in the rule's words, 17 CFR 248.30(a)(4)(iii): "as soon as practicable, but not later than 30 days, after becoming aware that unauthorized access to or use of customer information has occurred or is reasonably likely to have occurred". The 72 hours is now what 248.30(a)(5)(i) says: the firm's policies and procedures must be "reasonably designed to ensure service providers" notify it "as soon as possible, but no later than 72 hours after becoming aware of a breach in security". It was stated before as a direct duty on the vendor.
+- C9, SEC side: no sentence written. The page carries `[UNVERIFIED, needs source]` with a register row.
+- Not changed and still on P1's to-verify list: "The same regulation requires the privacy notice"; the Rule 206(4)-7 and examination-priorities sentence; the tax sentences inside corpus documents D3, D4, D7 and D8 (case text).
+
+Open items
+1. C9: does SEC Rule 204-2 under the Advisers Act (17 CFR 275.204-2), or any SEC staff statement, say whether an AI note-taker's transcript or summary of a client meeting is a record a registered investment adviser must keep, and for how long?
+2. C9: is it still true on the teaching date that FINRA has published nothing answering Notices 25-07 and 26-14 (index read through Notice 26-25, 30 November 2026), and do you accept "open question" as the characterisation?
+3. Captures: re-run the three `sOff` examples on the prepared copy and the current prompt 1, and the Case 3 captures (C3-11), at the week-before check; relabel model and date.
+4. Break: 10 minutes (the old run sheet and teaching aid) or 15 (the page's minutes table)? (F34)
+5. Assignment card: does "Three cited sources minimum, at least one scholarly" stay on a served page, or move to the course site? (F12)
+6. Readings fence prints "watch before class" and a status of "tentative": change the readings source for every lesson, or leave? (F31)
+7. Interaction count is above the 13 to 15 band (F14): keep, or name sections to cut?
+8. C8: build the FINRA Notice 24-10 item in place of the fourth quiz item? It needs a SOURCES record and your read of the notice.
+9. Teaching aid: re-export `session-3-teaching-aid.pdf` and `.htm` from the updated text.
+10. T3 2027 survey (about March 2027) will change the C7 key and Poll 3's market line.
+11. C1: mark "benefit at 62 / benefit at 67" as a fifth confusable pair on the map, or leave it unmarked?
+12. `src-wiretap` `last_retrieved` moved from the gap marker to 2026-12-07, the date P5 batch 4 read the federal text on govinfo (the record's link); `last_verified` is still empty for a human to write.

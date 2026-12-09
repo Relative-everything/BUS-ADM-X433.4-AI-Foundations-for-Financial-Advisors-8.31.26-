@@ -9,7 +9,7 @@ read off the chips, never typed.
 cited by at least one claim; 16 are listed by a lesson without carrying a
 chip, and the reason each is exempt — or is not — is in the second table.
 
-**49 records carry at least one field this repository could not verify, and
+**48 records carry at least one field this repository could not verify, and
 every one of them is printed below as `[UNVERIFIED, needs source]` rather than omitted.** The
 rendered footer in a lesson omits an unknown field, because a footer in which
 thirty entries shout about a missing publisher helps nobody. This file is where a
@@ -2672,7 +2672,7 @@ Agents "are typically just LLMs using tools based on environmental feedback in a
 | Publisher | Statutory text |
 | Link | <https://www.govinfo.gov/link/uscode/18/2511?link-type=html> |
 | Published | *not applicable* |
-| Last retrieved | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **3** |
