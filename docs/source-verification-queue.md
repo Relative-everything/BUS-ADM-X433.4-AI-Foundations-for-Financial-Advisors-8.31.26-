@@ -4,7 +4,7 @@
 the next run overwrites it.**
 
 This is the instructor's work list, in the order the work is worth doing. A
-source **105 claims rest on** is worth verifying before one that carries
+source **106 claims rest on** is worth verifying before one that carries
 none, so the ordering is **reference count, descending**.
 
 ## The two dates, and why only one of them is yours
@@ -27,7 +27,7 @@ never-fabricate rule exists to prevent.
 | `last_verified` **EMPTY** | **170** |
 | `last_verified` populated | 1 |
 | `last_verified` *not applicable* (synthetic or fabricated) | 3 |
-| References standing behind an EMPTY `last_verified` | **705** of 840 |
+| References standing behind an EMPTY `last_verified` | **716** of 852 |
 | Moving targets | 82 |
 | Lock | notarised, digest `44f57a496211058e` |
 
@@ -45,7 +45,7 @@ Each one cites the evidence in the repository that records the confirmation.
 
 | # | Key | Title | `last_verified` | `last_retrieved` | Refs | Moving | Depends on it |
 |---|---|---|---|---|---|---|---|
-| 1 | `src-case` | The Cole household | *n/a* | *n/a* | 105 | no | case-1 `#brief` · case-1 `#commit` · case-1 `#deliverable` · case-1 `#built` · case-2 `#brief`×2 · case-2 `#commit` · case-2 `#deliverable`×2 · case-2 `#built` · case-3 `#brief` · case-3 `#commit` · case-3 `#deliverable` · case-3 `#built` · case-4 `#brief` · case-4 `#commit` · case-4 `#deliverable` · case-4 `#built` · case-4 `#next` · case-5 `#brief` · case-5 `#commit` · case-5 `#deliverable`×2 · case-5 `#built` · case-5 `#next` · S1 `#sCase` · S1 `#s9` · S2 `#s0`×3 · S2 `#sCase`×2 · S2 `#s6b` · S2 `#sZ` · S2 `#s9` · S2 `#sDel` · S3 `#sCase` · S3 `#s2` · S3 `#s4`×2 · S3 `#sRag` · S3 `#s6` · S3 `#sPrep`×2 · S3 `#s7`×2 · S3 `#s9` · S3 `#s10`×2 · S3 `#sChk` · S3 `#sOff`×2 · S3 `#s12` · S3 `#s13` · S3 `#s16` · S4 `#s0` · S4 `#sCase`×2 · S4 `#s1`×2 · S4 `#sAnon`×2 · S4 `#s3` · S4 `#s4` · S4 `#sRSP`×2 · S4 `#s7` · S4 `#s5` · S4 `#s6` · S4 `#sWS` · S4 `#sAud` · S4 `#sW1` · S4 `#sW2` · S4 `#sD` · S4 `#s9` · S4 `#sCR`×4 · S5 `#s0` · S5 `#sCase` · S5 `#s1`×3 · S5 `#sE3` · S5 `#sE4`×2 · S5 `#sE2`×2 · S5 `#sE6`×2 · S5 `#s2`×3 · S5 `#s3`×2 · S5 `#s4` · S5 `#sE1` · S5 `#s5` · S5 `#s7` · S5 `#s6` · S5 `#sLib`×2 · S5 `#sE5`×2 |
+| 1 | `src-case` | The Cole household | *n/a* | *n/a* | 106 | no | case-1 `#brief` · case-1 `#commit` · case-1 `#deliverable` · case-1 `#built` · case-2 `#brief`×2 · case-2 `#commit` · case-2 `#deliverable`×2 · case-2 `#built` · case-3 `#brief` · case-3 `#commit` · case-3 `#deliverable` · case-3 `#built` · case-4 `#brief` · case-4 `#commit` · case-4 `#deliverable` · case-4 `#built` · case-4 `#next` · case-5 `#brief` · case-5 `#commit` · case-5 `#deliverable`×2 · case-5 `#built` · case-5 `#next` · S1 `#sCase` · S1 `#s9` · S2 `#s0`×3 · S2 `#sCase`×2 · S2 `#s6b` · S2 `#sZ` · S2 `#s9` · S2 `#sDel` · S3 `#sCase` · S3 `#s2` · S3 `#s4`×2 · S3 `#sRag` · S3 `#s6` · S3 `#sPrep`×2 · S3 `#s7`×2 · S3 `#s9` · S3 `#s10`×2 · S3 `#sChk` · S3 `#sOff`×2 · S3 `#s12` · S3 `#s13` · S3 `#s16` · S4 `#s0` · S4 `#sCase`×2 · S4 `#s1`×2 · S4 `#sAnon`×2 · S4 `#s3` · S4 `#s4` · S4 `#sRSP`×2 · S4 `#s7` · S4 `#s6` · S4 `#sWS` · S4 `#sAud` · S4 `#sW1` · S4 `#sW2` · S4 `#s5`×2 · S4 `#sDF` · S4 `#sD` · S4 `#s9` · S4 `#sCR`×3 · S5 `#s0` · S5 `#sCase` · S5 `#s1`×3 · S5 `#sE3` · S5 `#sE4`×2 · S5 `#sE2`×2 · S5 `#sE6`×2 · S5 `#s2`×3 · S5 `#s3`×2 · S5 `#s4` · S5 `#sE1` · S5 `#s5` · S5 `#s7` · S5 `#s6` · S5 `#sLib`×2 · S5 `#sE5`×2 |
 | 2 | `src-anthropic-deprecations` | Model deprecations | **EMPTY** | 2026-11-14 | 76 | yes | case-1 `#deliverable`×3 · case-1 `#built`×2 · case-2 `#deliverable`×2 · case-2 `#built`×2 · case-3 `#deliverable`×5 · case-3 `#built`×2 · case-4 `#deliverable`×4 · case-4 `#built`×3 · case-5 `#brief` · case-5 `#commit` · case-5 `#deliverable`×4 · case-5 `#built`×5 · case-5 `#next`×2 · S0.1 `#s0` · S1 `#s1` · S1 `#sCase`×2 · S1 `#s2` · S1 `#s8`×3 · S1 `#s10` · S2 `#sCase` · S2 `#s3`×3 · S2 `#s8` · S3 `#sCase`×2 · S3 `#sOff` · S4 `#sCase`×3 · S4 `#sWS` · S4 `#sCR` · S5 `#sCase`×5 · S5 `#s1`×3 · S5 `#sE2`×2 · S5 `#sE6`×4 · S5 `#sE5`×4 |
 | 3 | `src-pricing` | Pricing | **EMPTY** | 2026-12-07 | 39 | yes | case-1 `#built`×5 · case-2 `#built`×4 · case-3 `#built`×4 · case-4 `#built`×4 · case-5 `#built`×4 · S1 `#s5`×2 · S1 `#s10`×2 · S1 `#s11`×3 · S1 `#s15`×4 · S2 `#s0` · S2 `#s5` · S4 `#s3` · S4 `#sCR`×4 |
 | 4 | `src-wolfram` | What is ChatGPT doing … and why does it work? | **2026-08-23** | 2026-12-07 | 30 | no | S0.1 `#s11` · S1 `#s2` · S1 `#s3`×3 · S1 `#s5` · S1 `#s4` · S1 `#s15` · S2 `#s0` · S2 `#s1`×2 · S2 `#s2`×2 · S2 `#s3`×2 · S2 `#s4` · S2 `#s12`×2 · S3 `#s2`×4 · S3 `#s7`×2 · S3 `#s16` · S4 `#sWS` · S4 `#s9` · S4 `#sCR` · S5 `#sE3`×2 |
@@ -54,14 +54,14 @@ Each one cites the evidence in the repository that records the confirmation.
 | 7 | `src-claude-marks` | How Claude marks AI-generated content | **EMPTY** | 2026-12-07 | 17 | yes | S4 `#sW1`×5 · S4 `#sW2`×6 · S4 `#sCR`×6 |
 | 8 | `src-claude-pricing` | Plans and pricing | **EMPTY** | 2026-12-07 | 17 | yes | case-1 `#built` · case-4 `#built` · case-4 `#next` · S0.1 `#s0`×6 · S1 `#s10` · S1 `#s11` · S1 `#s14b` · S4 `#(footer)` · S4 `#s3`×3 · S4 `#sCR` |
 | 9 | `src-context-windows` | Context windows | **EMPTY** | 2026-12-07 | 15 | yes | S0.1 `#s1`×3 · S0.1 `#s10` · S1 `#s1`×2 · S1 `#s5`×3 · S2 `#s0` · S2 `#s3` · S3 `#sRag`×2 · S4 `#sWS` · S4 `#sCR` |
-| 10 | `src-secpri` | Examination priorities: Fiscal year 2027, §VII | **EMPTY** | 2026-12-07 | 15 | no | S3 `#sPol` · S3 `#s16` · S4 `#s1`×3 · S4 `#s7` · S4 `#s5` · S4 `#sAud`×2 · S4 `#s9`×2 · S4 `#sCR`×4 |
+| 10 | `src-secpri` | Examination priorities: Fiscal year 2027, §VII | **EMPTY** | 2026-12-07 | 15 | no | S3 `#sPol` · S3 `#s16` · S4 `#s1`×3 · S4 `#s7` · S4 `#sAud`×2 · S4 `#sDF` · S4 `#s9`×2 · S4 `#sCR`×4 |
 | 11 | `src-magesh` | Hallucination-free? Assessing the reliability of leading AI legal research tools | **EMPTY** | **none** | 14 | no | S2 `#s10`×2 · S3 `#s1` · S3 `#s6`×3 · S3 `#s15` · S3 `#s16`×2 · S4 `#s6`×3 · S4 `#sCR` · S5 `#sE3` |
 | 12 | `src-anthropic-dpa` | Data Processing Addendum | **EMPTY** | 2026-10-27 | 13 | yes | case-4 `#built` · case-4 `#next` · S4 `#s3`×2 · S4 `#s4`×2 · S4 `#sCR`×7 |
 | 13 | `src-claude-privacy-training` | Is my data used for model training? | **EMPTY** | 2026-12-08 | 13 | yes | case-1 `#built` · case-4 `#next` · S0.1 `#s0`×2 · S0.1 `#s8` · S0.1 `#s11`×2 · S4 `#s3`×2 · S4 `#sCR`×3 · S5 `#s0` |
 | 14 | `src-models` | Models overview | **EMPTY** | 2026-12-07 | 12 | yes | case-1 `#built` · case-2 `#built` · case-3 `#built` · case-4 `#built` · case-5 `#built` · S0.1 `#s1` · S1 `#s5` · S2 `#s0` · S2 `#s3` · S3 `#sRag`×2 · S4 `#sCR` |
 | 15 | `src-td10001` | Required Minimum Distributions, T.D. 10001, 89 FR 58886 (final regulations under IRC § 401(a)(9)) | **EMPTY** | 2026-11-29 | 12 | no | case-2 `#brief` · case-2 `#deliverable`×3 · case-2 `#built`×2 · case-2 `#next` · S2 `#sCase`×3 · S2 `#s12`×2 |
-| 16 | `src-memory` | Use Claude's chat search and memory to build on previous context | **EMPTY** | 2026-12-08 | 11 | yes | S0.1 `#s1` · S0.1 `#s7` · S0.1 `#s8`×5 · S0.1 `#s11` · S1 `#s1` · S2 `#s3` · S4 `#sCR` |
-| 17 | `src-finra2027` | 2027 FINRA Annual Regulatory Oversight Report: Artificial Intelligence, continuing and emerging trends | **EMPTY** | 2026-12-07 | 9 | no | S1 `#s14`×2 · S1 `#s15` · S4 `#s1` · S4 `#s7`×2 · S4 `#sAud`×2 · S4 `#sCR` |
+| 16 | `src-finra2027` | 2027 FINRA Annual Regulatory Oversight Report: Artificial Intelligence, continuing and emerging trends | **EMPTY** | 2026-12-07 | 11 | no | S1 `#s14`×2 · S1 `#s15` · S4 `#s1` · S4 `#s7`×2 · S4 `#sAud`×2 · S4 `#s5`×2 · S4 `#sCR` |
+| 17 | `src-memory` | Use Claude's chat search and memory to build on previous context | **EMPTY** | 2026-12-08 | 11 | yes | S0.1 `#s1` · S0.1 `#s7` · S0.1 `#s8`×5 · S0.1 `#s11` · S1 `#s1` · S2 `#s3` · S4 `#sCR` |
 | 18 | `src-anthropic-retention` | API and data retention | **EMPTY** | 2026-12-07 | 8 | yes | S1 `#(footer)` · S4 `#(footer)` · S4 `#s3`×2 · S4 `#s4` · S4 `#sCR`×3 |
 | 19 | `src-claude-incognito` | Use incognito chats | **EMPTY** | 2026-10-27 | 8 | yes | S0.1 `#s7`×5 · S0.1 `#s8`×2 · S1 `#s1` |
 | 20 | `src-effort` | Change the model, effort, and thinking settings | **EMPTY** | 2026-10-27 | 8 | yes | S0.1 `#s1` · S0.1 `#s10` · S1 `#s1` · S1 `#s12`×2 · S1 `#s14b` · S4 `#sWS` · S4 `#sCR` |
@@ -74,14 +74,14 @@ Each one cites the evidence in the repository that records the confirmation.
 | 27 | `src-agent-skills` | Agent Skills | **EMPTY** | 2026-10-27 | 7 | yes | S0.1 `#s6`×4 · S4 `#s7` · S4 `#sWS` · S4 `#sCR` |
 | 28 | `src-anthropic-ctx` | Introducing Contextual Retrieval | **EMPTY** | 2026-11-29 | 7 | no | S3 `#sRag`×2 · S3 `#s6`×3 · S3 `#s7` · S3 `#s16` |
 | 29 | `src-cfp-genai` | Generative AI Ethics Guide: A Checklist for Upholding the Code and Standards | **EMPTY** | 2026-12-07 | 7 | no | case-4 `#built` · case-4 `#next` · S3 `#s16` · S4 `#s1`×2 · S4 `#sAnon`×2 |
-| 30 | `src-cve` | CVE-2025-32711 (EchoLeak, CVSS 9.3) | **EMPTY** | **none** | 7 | no | S4 `#s3` · S4 `#s5`×2 · S4 `#sCR`×3 · S5 `#sE3` |
+| 30 | `src-cve` | CVE-2025-32711 (EchoLeak, CVSS 9.3) | **EMPTY** | 2026-12-08 | 7 | no | S4 `#s3` · S4 `#sDF`×2 · S4 `#sCR`×3 · S5 `#sE3` |
 | 31 | `src-lee-cognitive` | The impact of generative AI on critical thinking: Self-reported reductions in cognitive effort and confidence effects from a survey of knowledge workers | **EMPTY** | 2026-12-07 | 7 | no | S3 `#s15` · S4 `#s9` · S5 `#s5`×3 · S5 `#sE5`×2 |
 | 32 | `src-secure2-107` | SECURE 2.0 Act of 2022, section 107 (increase in age for required beginning date) | **EMPTY** | 2026-10-12 | 7 | no | case-2 `#brief` · case-2 `#deliverable`×3 · S2 `#sCase`×3 |
 | 33 | `src-anthropic-prompting` | Prompting best practices | **EMPTY** | 2026-12-07 | 6 | yes | S2 `#s9` · S2 `#s12`×5 |
 | 34 | `src-openai-data` | How your data is used to improve model performance | **EMPTY** | **none** | 6 | yes | case-4 `#next` · S1 `#s10` · S4 `#s3`×3 · S4 `#sCR` |
 | 35 | `src-synthid` | SynthID | **EMPTY** | 2026-10-11 | 6 | yes | S4 `#sW1`×3 · S4 `#sCR`×3 |
-| 36 | `src-anthropic-prompting-newest` | Prompting Claude Fable 5.2 | **EMPTY** | 2026-12-07 | 5 | yes | S1 `#s12` · S2 `#sDel` · S2 `#s12`×3 |
-| 37 | `src-arup` | A deepfake ‘CFO’ tricked British design firm Arup in $25 million fraud | **EMPTY** | **none** | 5 | no | S4 `#s5`×2 · S4 `#sCR`×3 |
+| 36 | `src-anthropic-cowork-safely` | Use Claude Cowork safely | **EMPTY** | 2026-12-07 | 5 | yes | S0.1 `#s5` · S4 `#s5`×3 · S4 `#sCR` |
+| 37 | `src-anthropic-prompting-newest` | Prompting Claude Fable 5.2 | **EMPTY** | 2026-12-07 | 5 | yes | S1 `#s12` · S2 `#sDel` · S2 `#s12`×3 |
 | 38 | `src-claude-projects` | How can I create and manage projects? | **EMPTY** | 2026-10-27 | 5 | yes | S0.1 `#s1` · S0.1 `#s2`×3 · S0.1 `#s11` |
 | 39 | `src-il-retirement-subtraction` | Illinois Income Tax Act, 35 ILCS 5/203(a)(2)(F): the subtraction for federally taxed retirement income | **EMPTY** | 2026-10-12 | 5 | no | case-2 `#brief` · case-2 `#deliverable` · case-2 `#next` · S2 `#sCase` · S2 `#s12` |
 | 40 | `src-kalai` | Why language models hallucinate | **EMPTY** | 2026-12-07 | 5 | no | S1 `#s9` · S5 `#sE3`×2 · S5 `#s3`×2 |
@@ -89,135 +89,135 @@ Each one cites the evidence in the repository that records the confirmation.
 | 42 | `src-synthid-text` | SynthID: Tools for watermarking and detecting LLM-generated Text | **EMPTY** | 2026-08-25 | 5 | yes | S4 `#sW1`×2 · S4 `#sW2`×3 |
 | 43 | `src-anthropic-ctx-eng` | Effective context engineering for AI agents | **EMPTY** | 2026-11-29 | 4 | no | S3 `#sRag`×2 · S4 `#sWS` · S4 `#sCR` |
 | 44 | `src-anthropic-models-overview` | Models overview | **EMPTY** | 2026-12-07 | 4 | yes | S5 `#s1`×3 · S5 `#sE5` |
-| 45 | `src-claude-code-settings` | Settings files and precedence | **EMPTY** | 2026-10-27 | 4 | yes | S5 `#s1`×2 · S5 `#sLib`×2 |
-| 46 | `src-claude-code-skills` | Extend Claude with skills | **EMPTY** | 2026-10-27 | 4 | yes | S5 `#s1`×2 · S5 `#sLib`×2 |
-| 47 | `src-claude-connectors` | Use connectors to extend Claude's capabilities | **EMPTY** | 2026-10-27 | 4 | yes | S0.1 `#s5`×2 · S0.1 `#s11` · S1 `#s1` |
-| 48 | `src-claude-watermark` | How Claude's text watermarking works | **EMPTY** | 2026-12-07 | 4 | yes | S4 `#sW1`×4 |
-| 49 | `src-finra-inj` | Understanding Generative AI and Prompt Injection Fundamentals | **EMPTY** | 2026-11-29 | 4 | no | S4 `#s5`×2 · S4 `#sCR`×2 |
-| 50 | `src-finra2026` | 2026 FINRA Annual Regulatory Oversight Report | **EMPTY** | 2026-11-29 | 4 | no | S3 `#s16` · S4 `#s7`×2 · S4 `#sCR` |
-| 51 | `src-gemini-privacy` | Gemini Apps Privacy Hub | **EMPTY** | **none** | 4 | yes | case-4 `#next` · S4 `#s3`×2 · S4 `#sCR` |
-| 52 | `src-google-ptcf` | Prompting guide 101: A quick-start handbook for effective prompts | **EMPTY** | **none** | 4 | no | S2 `#s0` · S2 `#s6` · S5 `#s2`×2 |
-| 53 | `src-kitces-notetaker-risks` | The risks of AI meeting notetakers: Evaluating accuracy | **EMPTY** | 2026-12-07 | 4 | no | S3 `#s10`×2 · S3 `#s11`×2 |
-| 54 | `src-advisers-fiduciary` | Commission Interpretation Regarding Standard of Conduct for Investment Advisers, Release IA-5248 | **EMPTY** | **none** | 3 | no | S4 `#s7`×2 · S4 `#sCR` |
-| 55 | `src-advisor360-2026` | 2026 Connected Wealth Report | **EMPTY** | **none** | 3 | no | S2 `#s9` · S2 `#s12d` · S2 `#s12` |
-| 56 | `src-anthropic-agents` | Building effective agents | **EMPTY** | 2026-11-29 | 3 | no | S4 `#sWS` · S4 `#sCR`×2 |
-| 57 | `src-anthropic-aup` | Usage Policy | **EMPTY** | 2026-12-07 | 3 | yes | S1 `#s14c` · S4 `#s1` · S4 `#sCR` |
-| 58 | `src-anthropic-mcp` | Introducing the Model Context Protocol | **EMPTY** | 2026-11-29 | 3 | no | S0.1 `#s5` · S4 `#sWS` · S4 `#sCR` |
-| 59 | `src-anthropic-threat` | Detecting and countering misuse of AI: September 2026 | **EMPTY** | 2026-11-29 | 3 | no | S4 `#s5` · S4 `#sCR`×2 |
-| 60 | `src-cfp-psychology` | CFP Board adds Psychology of Financial Planning to exam requirements | **EMPTY** | **none** | 3 | no | S5 `#s7`×2 · S5 `#sE5` |
-| 61 | `src-claude-code-org` | Manage Claude Code plugins for your organization | **EMPTY** | 2026-10-27 | 3 | yes | S5 `#sLib`×3 |
-| 62 | `src-claude-research` | Use research on Claude | **EMPTY** | 2026-10-27 | 3 | yes | S0.1 `#s4`×3 |
-| 63 | `src-claude-skills-use` | Use skills in Claude | **EMPTY** | 2026-12-07 | 3 | yes | S0.1 `#s6`×3 |
-| 64 | `src-daly` | Artificial Intelligence and the Future of Investment Management | **EMPTY** | 2026-11-29 | 3 | no | S4 `#s1`×2 · S4 `#s9` |
-| 65 | `src-dellacqua` | Navigating the jagged technological frontier: Field experimental evidence of the effects of AI on knowledge worker productivity and quality | **EMPTY** | **none** | 3 | no | S5 `#s5`×2 · S5 `#sE5` |
-| 66 | `src-finra2614` | Regulatory Notice 26-14: FINRA requests comment on proposed changes to modernize Rule 2210 (Communications with the Public) | **EMPTY** | 2026-12-07 | 3 | no | S3 `#sPol`×2 · S4 `#s1` |
-| 67 | `src-gemini-workspace` | Generative AI in Google Workspace Privacy Hub | **EMPTY** | **none** | 3 | yes | case-4 `#next` · S4 `#s3`×2 |
-| 68 | `src-irs-590b` | Publication 590-B, Distributions from Individual Retirement Arrangements (IRAs) | **EMPTY** | 2026-10-12 | 3 | yes | case-2 `#brief` · case-2 `#deliverable` · S2 `#sCase` |
-| 69 | `src-iskowitz` | AI notetakers and compliance in wealth management: What firms need to know | **EMPTY** | **none** | 3 | no | S3 `#s12` · S3 `#sPol`×2 |
-| 70 | `src-kitces-advisortech` | The Latest in Financial AdvisorTech, AdvisorTech columns, August 2026 and November 2025 | **EMPTY** | 2026-12-07 | 3 | yes | S3 `#s10` · S3 `#s11`×2 |
-| 71 | `src-ms-copilot` | Privacy FAQ for Microsoft Copilot | **EMPTY** | **none** | 3 | yes | S4 `#s3`×2 · S4 `#sCR` |
-| 72 | `src-openai-provenance` | Provenance signals in content processed by OpenAI tools | **EMPTY** | 2026-12-08 | 3 | yes | S4 `#sW1`×3 |
-| 73 | `src-sec-ai` | Enforcement actions against Delphia (USA) Inc. and Global Predictions, Inc. | **EMPTY** | 2026-12-07 | 3 | no | S1 `#s14` · S4 `#s1`×2 |
-| 74 | `src-vanguard-alpha` | Putting a value on your value: Quantifying Vanguard Advisor's Alpha | **EMPTY** | **none** | 3 | no | S5 `#s7` · S5 `#sE5`×2 |
-| 75 | `src-wiretap` | Cal. Penal Code §§ 632 and 637.2(a)(1), (c); 18 U.S.C. § 2511(2)(d) | **EMPTY** | 2026-12-07 | 3 | no | S3 `#s12`×3 |
-| 76 | `src-zheng-persona` | When "A Helpful Assistant" Is Not Really Helpful: Personas in System Prompts Do Not Improve Performances of Large Language Models | **EMPTY** | **none** | 3 | no | S2 `#s6` · S2 `#s12`×2 |
-| 77 | `src-advisers-204-2` | Books and records to be maintained by investment advisers, 17 CFR 275.204-2 | **EMPTY** | **none** | 2 | no | S4 `#s7` · S4 `#sCR` |
-| 78 | `src-advisers-206-4-7` | Compliance procedures and practices, 17 CFR 275.206(4)-7 | **EMPTY** | **none** | 2 | no | S4 `#s7` · S4 `#sCR` |
-| 79 | `src-anthropic-api-credits` | API credits for Max, Ultra, and Team plans | **EMPTY** | 2026-12-08 | 2 | yes | S1 `#(footer)` · S4 `#(footer)` |
-| 80 | `src-anthropic-certs` | What certifications has Anthropic obtained? | **EMPTY** | 2026-10-27 | 2 | yes | S4 `#s3` · S4 `#sCR` |
-| 81 | `src-anthropic-thinking` | Claude 3.7 Sonnet and Claude Code | **EMPTY** | 2026-11-29 | 2 | no | S4 `#sWS` · S4 `#sCR` |
-| 82 | `src-arena-board` | Text leaderboard | **EMPTY** | 2026-12-08 | 2 | yes | S1 `#s10`×2 |
-| 83 | `src-cfp-code` | Code of Ethics and Standards of Conduct | **EMPTY** | **none** | 2 | no | S4 `#s4`×2 |
-| 84 | `src-chatgpt-index` | Your public ChatGPT queries are getting indexed by Google and other search engines | **EMPTY** | **none** | 2 | no | S4 `#s3` · S4 `#sCR` |
-| 85 | `src-claude-code-marketplace` | Create a marketplace | **EMPTY** | 2026-10-27 | 2 | yes | S5 `#sLib`×2 |
-| 86 | `src-claude-financial-advisors` | Claude for Financial Advisors | **EMPTY** | 2026-12-07 | 2 | yes | S2 `#s12` · S3 `#sOff` |
-| 87 | `src-claude-memory` | Bringing memory to teams | **EMPTY** | 2026-10-27 | 2 | yes | S4 `#sWS` · S4 `#sCR` |
-| 88 | `src-claude-plugins-page` | One Plugins page in Claude | **EMPTY** | 2026-12-07 | 2 | yes | S0.1 `#s5` · S0.1 `#s6` |
-| 89 | `src-colorado-sb26-189` | Senate Bill 26-189, Automated Decision-Making Technology (Session Laws of Colorado 2026, chapter 131) | **EMPTY** | 2026-12-07 | 2 | no | S4 `#s1` · S4 `#sCR` |
-| 90 | `src-dahl-fictions` | Large Legal Fictions: Profiling Legal Hallucinations in Large Language Models | **EMPTY** | **none** | 2 | no | S2 `#s10`×2 |
-| 91 | `src-deepseek` | Wiz Research uncovers exposed DeepSeek database leaking sensitive information, including chat history | **EMPTY** | **none** | 2 | no | S4 `#s3` · S4 `#sCR` |
-| 92 | `src-eo-14434` | Executive Order 14434: Inaugurating the Era of Super Intelligence | **EMPTY** | 2026-11-29 | 2 | no | S4 `#s1`×2 |
-| 93 | `src-eu-ai-act` | Regulation (EU) 2024/1689 (the Artificial Intelligence Act), Article 50, transparency obligations | **EMPTY** | 2026-12-07 | 2 | no | S4 `#sW1`×2 |
-| 94 | `src-fbi-ic3-2025` | Cryptocurrency and AI scams bilk Americans of billions: 2025 Internet Crime Report | **EMPTY** | **none** | 2 | no | S4 `#s5` · S4 `#sCR` |
-| 95 | `src-finra-4511` | FINRA Rule 4511, General Requirements, and Exchange Act Rule 17a-4 | **EMPTY** | 2026-11-29 | 2 | no | S4 `#s7` · S4 `#sCR` |
-| 96 | `src-finra2507` | Regulatory Notice 25-07 (request for comment, 14 April 2025) | **EMPTY** | 2026-12-07 | 2 | yes | S3 `#sPol`×2 |
-| 97 | `src-gemini-plans` | Gemini subscriptions | **EMPTY** | 2026-12-07 | 2 | yes | case-4 `#next` · S1 `#s10` |
-| 98 | `src-gtig-ai` | GTIG AI Threat Tracker: Advances in threat actor usage of AI tools | **EMPTY** | 2026-11-29 | 2 | no | S4 `#s5` · S4 `#sCR` |
-| 99 | `src-irs-8606` | Form 8606, Nondeductible IRAs, and its instructions | **EMPTY** | 2026-10-12 | 2 | yes | case-2 `#deliverable` · S2 `#sCase` |
-| 100 | `src-iss-ai-policy` | AI Adoption Set to Rise Amongst Advisors | **EMPTY** | 2026-10-11 | 2 | no | S4 `#s9`×2 |
-| 101 | `src-joa-prompt` | Writing an effective AI prompt for an audit | **EMPTY** | **none** | 2 | no | S4 `#s7`×2 |
-| 102 | `src-kitces-aisearch` | Ways advisors can optimize for AI search (AI SEO) | **EMPTY** | 2026-11-29 | 2 | no | S5 `#s6`×2 |
-| 103 | `src-livebench` | LiveBench leaderboard and question releases | **EMPTY** | 2026-12-08 | 2 | yes | S1 `#s10`×2 |
-| 104 | `src-meta-feed` | Meta AI's discover feed is full of revealing personal info: here's how to protect your privacy | **EMPTY** | **none** | 2 | no | S4 `#s3` · S4 `#sCR` |
-| 105 | `src-metr-2025` | Measuring the impact of early-2025 AI on experienced open-source developer productivity | **EMPTY** | **none** | 2 | no | S5 `#s5`×2 |
-| 106 | `src-ms-copilot-edp` | Enterprise data protection in Microsoft 365 Copilot and Microsoft 365 Copilot Chat | **EMPTY** | **none** | 2 | yes | S4 `#s3`×2 |
-| 107 | `src-onweller-2026` | Cited but not verified: Parsing and evaluating source attribution in LLM deep research agents | **EMPTY** | 2026-12-07 | 2 | no | S2 `#s10` · S2 `#s12` |
-| 108 | `src-openai-model-guide-gpt6` | A model guide for the GPT-6 family | **EMPTY** | 2026-12-07 | 2 | no | S2 `#s6b` · S2 `#sDel` |
-| 109 | `src-openai-prompt-guidance` | Using GPT-6.2 | **EMPTY** | 2026-12-07 | 2 | yes | S1 `#s2` · S1 `#s8` |
-| 110 | `src-owasp` | OWASP GenAI LLM Top 10 2026 and OWASP Top 10 for Agentic Applications 2026 | **EMPTY** | 2026-12-07 | 2 | yes | S4 `#sCR`×2 |
-| 111 | `src-sec-withdraw` | Withdrawal of proposed regulatory actions, including Conflicts of Interest Associated with the Use of Predictive Data Analytics (S7-12-23) | **EMPTY** | 2026-12-07 | 2 | no | S4 `#s1`×2 |
-| 112 | `src-0din-gemini` | Phishing for Gemini | **EMPTY** | **none** | 1 | no | S4 `#sCR` |
-| 113 | `src-3b1b-llm` | Large Language Models explained briefly (video, about 8 minutes) | **EMPTY** | 2026-10-13 | 1 | yes | S0.1 `#s11` |
-| 114 | `src-aa` | Artificial Analysis Intelligence Index and cost-per-task figures | **EMPTY** | 2026-08-13 | 1 | yes | S4 `#sWS` |
-| 115 | `src-aa-index` | Intelligence Index methodology | **EMPTY** | 2026-12-08 | 1 | yes | S1 `#s10` |
-| 116 | `src-anthropic-browser-access` | TypeScript SDK | **EMPTY** | 2026-10-27 | 1 | yes | S4 `#(footer)` |
-| 117 | `src-anthropic-chrome-safely` | Use Claude in Chrome safely | **EMPTY** | 2026-12-07 | 1 | yes | S2 `#s9` |
-| 118 | `src-anthropic-cowork-safely` | Use Claude Cowork safely | **EMPTY** | 2026-12-07 | 1 | yes | S0.1 `#s5` |
-| 119 | `src-anthropic-deprecation-commitments` | Commitments on model deprecation and preservation | **EMPTY** | 2026-11-29 | 1 | no | S5 `#s1` |
-| 120 | `src-anthropic-fluency` | AI Fluency: Framework and foundations | **EMPTY** | 2026-12-08 | 1 | no | S1 `#s15` |
-| 121 | `src-anthropic-injection` | Mitigating prompt injections in browser use | **EMPTY** | 2026-10-27 | 1 | yes | S4 `#sCR` |
-| 122 | `src-anthropic-prompting-101` | Prompting 101, Code w/ Claude (video, about 25 minutes) | **EMPTY** | 2026-12-08 | 1 | yes | S1 `#s15` |
-| 123 | `src-anthropic-threat-aug25` | Detecting and countering misuse of AI: August 2025 | **EMPTY** | 2026-11-29 | 1 | no | S4 `#sCR` |
-| 124 | `src-api-migration-2026-10-21` | Migrating to API version 2026-10-21 | **EMPTY** | 2026-12-08 | 1 | yes | S1 `#s8` |
-| 125 | `src-arena-rename` | LMArena is now Arena | **EMPTY** | 2026-12-07 | 1 | no | S1 `#s10` |
-| 126 | `src-ascii-smuggling` | Microsoft Copilot: From Prompt Injection to Exfiltration of Personal Information | **EMPTY** | **none** | 1 | no | S4 `#sCR` |
-| 127 | `src-brynjolfsson` | Generative AI at work | **EMPTY** | 2026-12-07 | 1 | no | S5 `#s5` |
-| 128 | `src-charlotin` | AI Hallucination Cases database | **EMPTY** | 2026-12-07 | 1 | yes | S2 `#s10` |
-| 129 | `src-chatgpt-pricing` | ChatGPT pricing | **EMPTY** | 2026-12-08 | 1 | yes | S1 `#s10` |
-| 130 | `src-claude-code-host` | Host and maintain a marketplace | **EMPTY** | 2026-10-27 | 1 | yes | S5 `#sLib` |
-| 131 | `src-claude-projects-rag` | Retrieval augmented generation (RAG) for projects; What are projects? | **EMPTY** | 2026-12-07 | 1 | yes | S2 `#s12` |
-| 132 | `src-claude-projects-what` | What are projects? | **EMPTY** | 2026-12-07 | 1 | yes | S0.1 `#s2` |
-| 133 | `src-claude-web-search` | Enable and use web search | **EMPTY** | 2026-10-27 | 1 | yes | S0.1 `#s4` |
-| 134 | `src-colorado-ag-ai` | Artificial Intelligence (the Colorado Attorney General's page on Senate Bill 26-189 and its rules) | **EMPTY** | 2026-12-08 | 1 | yes | S4 `#sCR` |
-| 135 | `src-deloitte` | Generative AI is expected to magnify the risk of deepfakes and other fraud in banking | **EMPTY** | **none** | 1 | no | S4 `#sCR` |
-| 136 | `src-directory` | Browse skills, connectors, and plugins in one directory | **EMPTY** | 2026-10-27 | 1 | yes | S0.1 `#s5` |
-| 137 | `src-drift` | Cybersecurity Alert: Salesloft Drift AI Supply Chain Attack | **EMPTY** | 2026-11-29 | 1 | no | S4 `#sCR` |
-| 138 | `src-gemini-api-terms` | Gemini API Additional Terms of Service | **EMPTY** | **none** | 1 | yes | S4 `#(footer)` |
-| 139 | `src-gemini-models` | Gemini models | **EMPTY** | 2026-12-08 | 1 | yes | S1 `#s10` |
-| 140 | `src-gemini-ratelimits` | Rate limits | **EMPTY** | **none** | 1 | yes | S4 `#(footer)` |
-| 141 | `src-ibm-breach-2026` | IBM study: one in four malicious breaches are AI-enabled, costing companies $6 million on average | **EMPTY** | 2026-12-07 | 1 | yes | S4 `#sCR` |
-| 142 | `src-il-pipa` | Personal Information Protection Act, 815 ILCS 530/10 | **EMPTY** | **none** | 1 | no | case-4 `#built` |
-| 143 | `src-investmentnews-t3-2026` | AI moves from novelty to backbone as advisors reshape their fintech stacks | **EMPTY** | **none** | 1 | no | S5 `#s6` |
-| 144 | `src-irs-guidance-primer` | Understanding IRS guidance: a brief primer | **EMPTY** | 2026-12-08 | 1 | yes | S1 `#s15` |
-| 145 | `src-karpathy-intro` | [1hr Talk] Intro to Large Language Models, the segment 45:43 to 58:37 (video) | **EMPTY** | 2026-10-13 | 1 | yes | S3 `#s16` |
-| 146 | `src-noy-zhang` | Experimental evidence on the productivity effects of generative artificial intelligence | **EMPTY** | **none** | 1 | no | S5 `#s5` |
-| 147 | `src-openai-hallucinate-post` | Why language models hallucinate | **EMPTY** | 2026-12-08 | 1 | no | S0.1 `#s11` |
-| 148 | `src-openai-retire-4o` | Retiring GPT-4o and other ChatGPT models | **EMPTY** | **none** | 1 | yes | S5 `#s1` |
-| 149 | `src-pew-ai-summaries` | Google users are less likely to click on links when an AI summary appears in the results | **EMPTY** | **none** | 1 | no | S5 `#s6` |
-| 150 | `src-rightcapital-iris` | RightCapital launches Iris, the first planning-focused AI agent designed to transform the financial planning process | **EMPTY** | **none** | 1 | yes | S5 `#s6` |
-| 151 | `src-rohrer` | Interleaved practice improves mathematics learning | **EMPTY** | 2026-12-08 | 1 | no | S1 `#s13` |
-| 152 | `src-rp-2022-32` | Late portability elections under Rev. Proc. 2022-32 (IRB 2022-30) | **EMPTY** | 2026-12-07 | 1 | no | S2 `#s7` |
-| 153 | `src-sampling` | LLM sampling visualiser | **EMPTY** | 2026-12-08 | 1 | no | S1 `#s8` |
-| 154 | `src-sg-deepfake-2026` | Fake Zoom call with PM Wong: police release deepfake footage of scam that caused victim to hand over S$4.9 million | **EMPTY** | **none** | 1 | no | S4 `#sCR` |
-| 155 | `src-tools3` | When should I use web search, extended thinking, and research? | **EMPTY** | 2026-10-27 | 1 | yes | S0.1 `#s4` |
-| 156 | `src-trailofbits-image` | Weaponizing image scaling against production AI systems | **EMPTY** | **none** | 1 | no | S4 `#sCR` |
-| 157 | `src-uae-voice` | Fraudsters cloned company director's voice in $35 million heist, police find | **EMPTY** | **none** | 1 | no | S4 `#sCR` |
-| 158 | `src-unit42-ipi` | Fooling AI agents: web-based indirect prompt injection observed in the wild | **EMPTY** | **none** | 1 | no | S4 `#sCR` |
+| 45 | `src-anthropic-threat` | Detecting and countering misuse of AI: September 2026 | **EMPTY** | 2026-11-29 | 4 | no | S4 `#sDF` · S4 `#sCR`×3 |
+| 46 | `src-arup` | A deepfake ‘CFO’ tricked British design firm Arup in $25 million fraud | **EMPTY** | 2026-12-08 | 4 | no | S4 `#sDF`×2 · S4 `#sCR`×2 |
+| 47 | `src-claude-code-settings` | Settings files and precedence | **EMPTY** | 2026-10-27 | 4 | yes | S5 `#s1`×2 · S5 `#sLib`×2 |
+| 48 | `src-claude-code-skills` | Extend Claude with skills | **EMPTY** | 2026-10-27 | 4 | yes | S5 `#s1`×2 · S5 `#sLib`×2 |
+| 49 | `src-claude-connectors` | Use connectors to extend Claude's capabilities | **EMPTY** | 2026-10-27 | 4 | yes | S0.1 `#s5`×2 · S0.1 `#s11` · S1 `#s1` |
+| 50 | `src-claude-watermark` | How Claude's text watermarking works | **EMPTY** | 2026-12-07 | 4 | yes | S4 `#sW1`×4 |
+| 51 | `src-finra-inj` | Understanding Generative AI and Prompt Injection Fundamentals | **EMPTY** | 2026-11-29 | 4 | no | S4 `#s5`×2 · S4 `#sDF` · S4 `#sCR` |
+| 52 | `src-finra2026` | 2026 FINRA Annual Regulatory Oversight Report | **EMPTY** | 2026-11-29 | 4 | no | S3 `#s16` · S4 `#s7`×2 · S4 `#sCR` |
+| 53 | `src-gemini-privacy` | Gemini Apps Privacy Hub | **EMPTY** | **none** | 4 | yes | case-4 `#next` · S4 `#s3`×2 · S4 `#sCR` |
+| 54 | `src-google-ptcf` | Prompting guide 101: A quick-start handbook for effective prompts | **EMPTY** | **none** | 4 | no | S2 `#s0` · S2 `#s6` · S5 `#s2`×2 |
+| 55 | `src-kitces-notetaker-risks` | The risks of AI meeting notetakers: Evaluating accuracy | **EMPTY** | 2026-12-07 | 4 | no | S3 `#s10`×2 · S3 `#s11`×2 |
+| 56 | `src-advisers-fiduciary` | Commission Interpretation Regarding Standard of Conduct for Investment Advisers, Release IA-5248 | **EMPTY** | **none** | 3 | no | S4 `#s7`×2 · S4 `#sCR` |
+| 57 | `src-advisor360-2026` | 2026 Connected Wealth Report | **EMPTY** | **none** | 3 | no | S2 `#s9` · S2 `#s12d` · S2 `#s12` |
+| 58 | `src-anthropic-agents` | Building effective agents | **EMPTY** | 2026-11-29 | 3 | no | S4 `#sWS` · S4 `#sCR`×2 |
+| 59 | `src-anthropic-aup` | Usage Policy | **EMPTY** | 2026-12-07 | 3 | yes | S1 `#s14c` · S4 `#s1` · S4 `#sCR` |
+| 60 | `src-anthropic-chrome-safely` | Use Claude in Chrome safely | **EMPTY** | 2026-12-07 | 3 | yes | S2 `#s9` · S4 `#s5`×2 |
+| 61 | `src-anthropic-mcp` | Introducing the Model Context Protocol | **EMPTY** | 2026-11-29 | 3 | no | S0.1 `#s5` · S4 `#sWS` · S4 `#sCR` |
+| 62 | `src-cfp-psychology` | CFP Board adds Psychology of Financial Planning to exam requirements | **EMPTY** | **none** | 3 | no | S5 `#s7`×2 · S5 `#sE5` |
+| 63 | `src-claude-code-org` | Manage Claude Code plugins for your organization | **EMPTY** | 2026-10-27 | 3 | yes | S5 `#sLib`×3 |
+| 64 | `src-claude-research` | Use research on Claude | **EMPTY** | 2026-10-27 | 3 | yes | S0.1 `#s4`×3 |
+| 65 | `src-claude-skills-use` | Use skills in Claude | **EMPTY** | 2026-12-07 | 3 | yes | S0.1 `#s6`×3 |
+| 66 | `src-daly` | Artificial Intelligence and the Future of Investment Management | **EMPTY** | 2026-11-29 | 3 | no | S4 `#s1`×2 · S4 `#s9` |
+| 67 | `src-dellacqua` | Navigating the jagged technological frontier: Field experimental evidence of the effects of AI on knowledge worker productivity and quality | **EMPTY** | **none** | 3 | no | S5 `#s5`×2 · S5 `#sE5` |
+| 68 | `src-fbi-ic3-2025` | Cryptocurrency and AI scams bilk Americans of billions: 2025 Internet Crime Report | **EMPTY** | 2026-12-08 | 3 | no | S4 `#sDF`×2 · S4 `#sCR` |
+| 69 | `src-finra2614` | Regulatory Notice 26-14: FINRA requests comment on proposed changes to modernize Rule 2210 (Communications with the Public) | **EMPTY** | 2026-12-07 | 3 | no | S3 `#sPol`×2 · S4 `#s1` |
+| 70 | `src-gemini-workspace` | Generative AI in Google Workspace Privacy Hub | **EMPTY** | **none** | 3 | yes | case-4 `#next` · S4 `#s3`×2 |
+| 71 | `src-irs-590b` | Publication 590-B, Distributions from Individual Retirement Arrangements (IRAs) | **EMPTY** | 2026-10-12 | 3 | yes | case-2 `#brief` · case-2 `#deliverable` · S2 `#sCase` |
+| 72 | `src-iskowitz` | AI notetakers and compliance in wealth management: What firms need to know | **EMPTY** | **none** | 3 | no | S3 `#s12` · S3 `#sPol`×2 |
+| 73 | `src-kitces-advisortech` | The Latest in Financial AdvisorTech, AdvisorTech columns, August 2026 and November 2025 | **EMPTY** | 2026-12-07 | 3 | yes | S3 `#s10` · S3 `#s11`×2 |
+| 74 | `src-ms-copilot` | Privacy FAQ for Microsoft Copilot | **EMPTY** | **none** | 3 | yes | S4 `#s3`×2 · S4 `#sCR` |
+| 75 | `src-openai-provenance` | Provenance signals in content processed by OpenAI tools | **EMPTY** | 2026-12-08 | 3 | yes | S4 `#sW1`×3 |
+| 76 | `src-sec-ai` | Enforcement actions against Delphia (USA) Inc. and Global Predictions, Inc. | **EMPTY** | 2026-12-07 | 3 | no | S1 `#s14` · S4 `#s1`×2 |
+| 77 | `src-vanguard-alpha` | Putting a value on your value: Quantifying Vanguard Advisor's Alpha | **EMPTY** | **none** | 3 | no | S5 `#s7` · S5 `#sE5`×2 |
+| 78 | `src-wiretap` | Cal. Penal Code §§ 632 and 637.2(a)(1), (c); 18 U.S.C. § 2511(2)(d) | **EMPTY** | 2026-12-07 | 3 | no | S3 `#s12`×3 |
+| 79 | `src-zheng-persona` | When "A Helpful Assistant" Is Not Really Helpful: Personas in System Prompts Do Not Improve Performances of Large Language Models | **EMPTY** | **none** | 3 | no | S2 `#s6` · S2 `#s12`×2 |
+| 80 | `src-advisers-204-2` | Books and records to be maintained by investment advisers, 17 CFR 275.204-2 | **EMPTY** | **none** | 2 | no | S4 `#s7` · S4 `#sCR` |
+| 81 | `src-advisers-206-4-7` | Compliance procedures and practices, 17 CFR 275.206(4)-7 | **EMPTY** | **none** | 2 | no | S4 `#s7` · S4 `#sCR` |
+| 82 | `src-anthropic-api-credits` | API credits for Max, Ultra, and Team plans | **EMPTY** | 2026-12-08 | 2 | yes | S1 `#(footer)` · S4 `#(footer)` |
+| 83 | `src-anthropic-certs` | What certifications has Anthropic obtained? | **EMPTY** | 2026-10-27 | 2 | yes | S4 `#s3` · S4 `#sCR` |
+| 84 | `src-anthropic-chrome-permissions` | Claude in Chrome permissions guide | **EMPTY** | 2026-12-07 | 2 | yes | S4 `#s5`×2 |
+| 85 | `src-anthropic-thinking` | Claude 3.7 Sonnet and Claude Code | **EMPTY** | 2026-11-29 | 2 | no | S4 `#sWS` · S4 `#sCR` |
+| 86 | `src-arena-board` | Text leaderboard | **EMPTY** | 2026-12-08 | 2 | yes | S1 `#s10`×2 |
+| 87 | `src-cfp-code` | Code of Ethics and Standards of Conduct | **EMPTY** | **none** | 2 | no | S4 `#s4`×2 |
+| 88 | `src-chatgpt-index` | Your public ChatGPT queries are getting indexed by Google and other search engines | **EMPTY** | **none** | 2 | no | S4 `#s3` · S4 `#sCR` |
+| 89 | `src-claude-code-marketplace` | Create a marketplace | **EMPTY** | 2026-10-27 | 2 | yes | S5 `#sLib`×2 |
+| 90 | `src-claude-financial-advisors` | Claude for Financial Advisors | **EMPTY** | 2026-12-07 | 2 | yes | S2 `#s12` · S3 `#sOff` |
+| 91 | `src-claude-memory` | Bringing memory to teams | **EMPTY** | 2026-10-27 | 2 | yes | S4 `#sWS` · S4 `#sCR` |
+| 92 | `src-claude-plugins-page` | One Plugins page in Claude | **EMPTY** | 2026-12-07 | 2 | yes | S0.1 `#s5` · S0.1 `#s6` |
+| 93 | `src-colorado-sb26-189` | Senate Bill 26-189, Automated Decision-Making Technology (Session Laws of Colorado 2026, chapter 131) | **EMPTY** | 2026-12-07 | 2 | no | S4 `#s1` · S4 `#sCR` |
+| 94 | `src-dahl-fictions` | Large Legal Fictions: Profiling Legal Hallucinations in Large Language Models | **EMPTY** | **none** | 2 | no | S2 `#s10`×2 |
+| 95 | `src-deepseek` | Wiz Research uncovers exposed DeepSeek database leaking sensitive information, including chat history | **EMPTY** | **none** | 2 | no | S4 `#s3` · S4 `#sCR` |
+| 96 | `src-eo-14434` | Executive Order 14434: Inaugurating the Era of Super Intelligence | **EMPTY** | 2026-11-29 | 2 | no | S4 `#s1`×2 |
+| 97 | `src-eu-ai-act` | Regulation (EU) 2024/1689 (the Artificial Intelligence Act), Article 50, transparency obligations | **EMPTY** | 2026-12-07 | 2 | no | S4 `#sW1`×2 |
+| 98 | `src-finra-4511` | FINRA Rule 4511, General Requirements, and Exchange Act Rule 17a-4 | **EMPTY** | 2026-11-29 | 2 | no | S4 `#s7` · S4 `#sCR` |
+| 99 | `src-finra2507` | Regulatory Notice 25-07 (request for comment, 14 April 2025) | **EMPTY** | 2026-12-07 | 2 | yes | S3 `#sPol`×2 |
+| 100 | `src-gemini-plans` | Gemini subscriptions | **EMPTY** | 2026-12-07 | 2 | yes | case-4 `#next` · S1 `#s10` |
+| 101 | `src-gtig-ai` | GTIG AI Threat Tracker: Advances in threat actor usage of AI tools | **EMPTY** | 2026-11-29 | 2 | no | S4 `#sDF` · S4 `#sCR` |
+| 102 | `src-irs-8606` | Form 8606, Nondeductible IRAs, and its instructions | **EMPTY** | 2026-10-12 | 2 | yes | case-2 `#deliverable` · S2 `#sCase` |
+| 103 | `src-iss-ai-policy` | AI Adoption Set to Rise Amongst Advisors | **EMPTY** | 2026-10-11 | 2 | no | S4 `#s9`×2 |
+| 104 | `src-joa-prompt` | Writing an effective AI prompt for an audit | **EMPTY** | **none** | 2 | no | S4 `#s7`×2 |
+| 105 | `src-kitces-aisearch` | Ways advisors can optimize for AI search (AI SEO) | **EMPTY** | 2026-11-29 | 2 | no | S5 `#s6`×2 |
+| 106 | `src-livebench` | LiveBench leaderboard and question releases | **EMPTY** | 2026-12-08 | 2 | yes | S1 `#s10`×2 |
+| 107 | `src-meta-feed` | Meta AI's discover feed is full of revealing personal info: here's how to protect your privacy | **EMPTY** | **none** | 2 | no | S4 `#s3` · S4 `#sCR` |
+| 108 | `src-metr-2025` | Measuring the impact of early-2025 AI on experienced open-source developer productivity | **EMPTY** | **none** | 2 | no | S5 `#s5`×2 |
+| 109 | `src-ms-copilot-edp` | Enterprise data protection in Microsoft 365 Copilot and Microsoft 365 Copilot Chat | **EMPTY** | **none** | 2 | yes | S4 `#s3`×2 |
+| 110 | `src-onweller-2026` | Cited but not verified: Parsing and evaluating source attribution in LLM deep research agents | **EMPTY** | 2026-12-07 | 2 | no | S2 `#s10` · S2 `#s12` |
+| 111 | `src-openai-model-guide-gpt6` | A model guide for the GPT-6 family | **EMPTY** | 2026-12-07 | 2 | no | S2 `#s6b` · S2 `#sDel` |
+| 112 | `src-openai-prompt-guidance` | Using GPT-6.2 | **EMPTY** | 2026-12-07 | 2 | yes | S1 `#s2` · S1 `#s8` |
+| 113 | `src-sec-withdraw` | Withdrawal of proposed regulatory actions, including Conflicts of Interest Associated with the Use of Predictive Data Analytics (S7-12-23) | **EMPTY** | 2026-12-07 | 2 | no | S4 `#s1`×2 |
+| 114 | `src-sg-deepfake-2026` | Fake Zoom call with PM Wong: police release deepfake footage of scam that caused victim to hand over S$4.9 million | **EMPTY** | 2026-12-08 | 2 | no | S4 `#sDF` · S4 `#sCR` |
+| 115 | `src-uae-voice` | Fraudsters cloned company director's voice in $35 million heist, police find | **EMPTY** | 2026-12-08 | 2 | no | S4 `#sDF` · S4 `#sCR` |
+| 116 | `src-0din-gemini` | Phishing for Gemini | **EMPTY** | 2026-12-08 | 1 | no | S4 `#sCR` |
+| 117 | `src-3b1b-llm` | Large Language Models explained briefly (video, about 8 minutes) | **EMPTY** | 2026-10-13 | 1 | yes | S0.1 `#s11` |
+| 118 | `src-aa` | Artificial Analysis Intelligence Index and cost-per-task figures | **EMPTY** | 2026-08-13 | 1 | yes | S4 `#sWS` |
+| 119 | `src-aa-index` | Intelligence Index methodology | **EMPTY** | 2026-12-08 | 1 | yes | S1 `#s10` |
+| 120 | `src-anthropic-browser-access` | TypeScript SDK | **EMPTY** | 2026-10-27 | 1 | yes | S4 `#(footer)` |
+| 121 | `src-anthropic-deprecation-commitments` | Commitments on model deprecation and preservation | **EMPTY** | 2026-11-29 | 1 | no | S5 `#s1` |
+| 122 | `src-anthropic-fluency` | AI Fluency: Framework and foundations | **EMPTY** | 2026-12-08 | 1 | no | S1 `#s15` |
+| 123 | `src-anthropic-injection` | Mitigating prompt injections in browser use | **EMPTY** | 2026-10-27 | 1 | yes | S4 `#s5` |
+| 124 | `src-anthropic-prompting-101` | Prompting 101, Code w/ Claude (video, about 25 minutes) | **EMPTY** | 2026-12-08 | 1 | yes | S1 `#s15` |
+| 125 | `src-anthropic-threat-aug25` | Detecting and countering misuse of AI: August 2025 | **EMPTY** | 2026-11-29 | 1 | no | S4 `#sCR` |
+| 126 | `src-api-migration-2026-10-21` | Migrating to API version 2026-10-21 | **EMPTY** | 2026-12-08 | 1 | yes | S1 `#s8` |
+| 127 | `src-arena-rename` | LMArena is now Arena | **EMPTY** | 2026-12-07 | 1 | no | S1 `#s10` |
+| 128 | `src-ascii-smuggling` | Microsoft Copilot: From Prompt Injection to Exfiltration of Personal Information | **EMPTY** | 2026-12-08 | 1 | no | S4 `#sCR` |
+| 129 | `src-brynjolfsson` | Generative AI at work | **EMPTY** | 2026-12-07 | 1 | no | S5 `#s5` |
+| 130 | `src-charlotin` | AI Hallucination Cases database | **EMPTY** | 2026-12-07 | 1 | yes | S2 `#s10` |
+| 131 | `src-chatgpt-pricing` | ChatGPT pricing | **EMPTY** | 2026-12-08 | 1 | yes | S1 `#s10` |
+| 132 | `src-claude-code-host` | Host and maintain a marketplace | **EMPTY** | 2026-10-27 | 1 | yes | S5 `#sLib` |
+| 133 | `src-claude-projects-rag` | Retrieval augmented generation (RAG) for projects; What are projects? | **EMPTY** | 2026-12-07 | 1 | yes | S2 `#s12` |
+| 134 | `src-claude-projects-what` | What are projects? | **EMPTY** | 2026-12-07 | 1 | yes | S0.1 `#s2` |
+| 135 | `src-claude-web-search` | Enable and use web search | **EMPTY** | 2026-10-27 | 1 | yes | S0.1 `#s4` |
+| 136 | `src-colorado-ag-ai` | Artificial Intelligence (the Colorado Attorney General's page on Senate Bill 26-189 and its rules) | **EMPTY** | 2026-12-08 | 1 | yes | S4 `#sCR` |
+| 137 | `src-deloitte` | Generative AI is expected to magnify the risk of deepfakes and other fraud in banking | **EMPTY** | 2026-12-08 | 1 | no | S4 `#sCR` |
+| 138 | `src-directory` | Browse skills, connectors, and plugins in one directory | **EMPTY** | 2026-10-27 | 1 | yes | S0.1 `#s5` |
+| 139 | `src-drift` | Cybersecurity Alert: Salesloft Drift AI Supply Chain Attack | **EMPTY** | 2026-11-29 | 1 | no | S4 `#sCR` |
+| 140 | `src-gemini-api-terms` | Gemini API Additional Terms of Service | **EMPTY** | **none** | 1 | yes | S4 `#(footer)` |
+| 141 | `src-gemini-models` | Gemini models | **EMPTY** | 2026-12-08 | 1 | yes | S1 `#s10` |
+| 142 | `src-gemini-ratelimits` | Rate limits | **EMPTY** | **none** | 1 | yes | S4 `#(footer)` |
+| 143 | `src-ibm-breach-2026` | IBM study: one in four malicious breaches are AI-enabled, costing companies $6 million on average | **EMPTY** | 2026-12-07 | 1 | yes | S4 `#sCR` |
+| 144 | `src-il-pipa` | Personal Information Protection Act, 815 ILCS 530/10 | **EMPTY** | **none** | 1 | no | case-4 `#built` |
+| 145 | `src-investmentnews-t3-2026` | AI moves from novelty to backbone as advisors reshape their fintech stacks | **EMPTY** | **none** | 1 | no | S5 `#s6` |
+| 146 | `src-irs-guidance-primer` | Understanding IRS guidance: a brief primer | **EMPTY** | 2026-12-08 | 1 | yes | S1 `#s15` |
+| 147 | `src-karpathy-intro` | [1hr Talk] Intro to Large Language Models, the segment 45:43 to 58:37 (video) | **EMPTY** | 2026-10-13 | 1 | yes | S3 `#s16` |
+| 148 | `src-noy-zhang` | Experimental evidence on the productivity effects of generative artificial intelligence | **EMPTY** | **none** | 1 | no | S5 `#s5` |
+| 149 | `src-openai-hallucinate-post` | Why language models hallucinate | **EMPTY** | 2026-12-08 | 1 | no | S0.1 `#s11` |
+| 150 | `src-openai-retire-4o` | Retiring GPT-4o and other ChatGPT models | **EMPTY** | **none** | 1 | yes | S5 `#s1` |
+| 151 | `src-pew-ai-summaries` | Google users are less likely to click on links when an AI summary appears in the results | **EMPTY** | **none** | 1 | no | S5 `#s6` |
+| 152 | `src-rightcapital-iris` | RightCapital launches Iris, the first planning-focused AI agent designed to transform the financial planning process | **EMPTY** | **none** | 1 | yes | S5 `#s6` |
+| 153 | `src-rohrer` | Interleaved practice improves mathematics learning | **EMPTY** | 2026-12-08 | 1 | no | S1 `#s13` |
+| 154 | `src-rp-2022-32` | Late portability elections under Rev. Proc. 2022-32 (IRB 2022-30) | **EMPTY** | 2026-12-07 | 1 | no | S2 `#s7` |
+| 155 | `src-sampling` | LLM sampling visualiser | **EMPTY** | 2026-12-08 | 1 | no | S1 `#s8` |
+| 156 | `src-tools3` | When should I use web search, extended thinking, and research? | **EMPTY** | 2026-10-27 | 1 | yes | S0.1 `#s4` |
+| 157 | `src-trailofbits-image` | Weaponizing image scaling against production AI systems | **EMPTY** | 2026-12-08 | 1 | no | S4 `#sCR` |
+| 158 | `src-unit42-ipi` | Fooling AI agents: web-based indirect prompt injection observed in the wild | **EMPTY** | 2026-12-08 | 1 | no | S4 `#sCR` |
 | 159 | `src-agent-skills-aaif` | Donating Agent Skills to the Agentic AI Foundation | **EMPTY** | 2026-12-07 | 0 | no | *listed by no lesson, cited by none* |
-| 160 | `src-anthropic-chrome-permissions` | Claude in Chrome permissions guide | **EMPTY** | 2026-12-07 | 0 | yes | *listed by no lesson, cited by none* |
-| 161 | `src-anthropic-skills-best-practices` | Skill authoring best practices | **EMPTY** | 2026-12-07 | 0 | yes | *listed by no lesson, cited by none* |
-| 162 | `src-bostrom-superintelligence` | How long before superintelligence? | **EMPTY** | 2026-11-29 | 0 | no | *listed by S4, cited by none* |
-| 163 | `src-capitalone` | Information on the Capital One Cyber Incident | **EMPTY** | **none** | 0 | no | *listed by no lesson, cited by none* |
-| 164 | `src-claude-personal-finance` | Use Personal Finance in Claude | **EMPTY** | 2026-12-07 | 0 | yes | *listed by no lesson, cited by none* |
-| 165 | `src-equifax` | Data protection: actions taken by Equifax and federal agencies in response to the 2017 breach (GAO-18-559) | **EMPTY** | **none** | 0 | no | *listed by no lesson, cited by none* |
-| 166 | `src-finra-agents-2026` | Emerging trend in GenAI: Observations on AI agents | **EMPTY** | 2026-12-07 | 0 | no | *listed by no lesson, cited by none* |
-| 167 | `src-hallowell` | Hallowell v. Commissioner, T.C. Memo. 2023-217 | *n/a* | *n/a* | 0 | no | *listed by S4, cited by none* |
-| 168 | `src-kessler` | Kessler v. Commissioner, 152 T.C. 88 (2019) | *n/a* | *n/a* | 0 | no | *listed by S2, cited by none* |
-| 169 | `src-kitces-productivity` | Kitces Research on Advisor Productivity (fourth edition, 2024 survey data) | **EMPTY** | 2026-11-29 | 0 | no | *listed by no lesson, cited by none* |
-| 170 | `src-laplace` | A philosophical essay on probabilities | **EMPTY** | *n/a* | 0 | no | *listed by S2, cited by none* |
-| 171 | `src-morningstar` | AI for advisors: Enhancing client conversations | **EMPTY** | **none** | 0 | no | *listed by S2, cited by none* |
-| 172 | `src-openai-deprecations` | Deprecations | **EMPTY** | 2026-12-07 | 0 | yes | *listed by no lesson, cited by none* |
-| 173 | `src-openai-pricing` | API pricing | **EMPTY** | **none** | 0 | yes | *listed by no lesson, cited by none* |
+| 160 | `src-anthropic-skills-best-practices` | Skill authoring best practices | **EMPTY** | 2026-12-07 | 0 | yes | *listed by no lesson, cited by none* |
+| 161 | `src-bostrom-superintelligence` | How long before superintelligence? | **EMPTY** | 2026-11-29 | 0 | no | *listed by no lesson, cited by none* |
+| 162 | `src-capitalone` | Information on the Capital One Cyber Incident | **EMPTY** | **none** | 0 | no | *listed by no lesson, cited by none* |
+| 163 | `src-claude-personal-finance` | Use Personal Finance in Claude | **EMPTY** | 2026-12-07 | 0 | yes | *listed by no lesson, cited by none* |
+| 164 | `src-equifax` | Data protection: actions taken by Equifax and federal agencies in response to the 2017 breach (GAO-18-559) | **EMPTY** | **none** | 0 | no | *listed by no lesson, cited by none* |
+| 165 | `src-finra-agents-2026` | Emerging trend in GenAI: Observations on AI agents | **EMPTY** | 2026-12-07 | 0 | no | *listed by no lesson, cited by none* |
+| 166 | `src-hallowell` | Hallowell v. Commissioner, T.C. Memo. 2023-217 | *n/a* | *n/a* | 0 | no | *listed by S4, cited by none* |
+| 167 | `src-kessler` | Kessler v. Commissioner, 152 T.C. 88 (2019) | *n/a* | *n/a* | 0 | no | *listed by S2, cited by none* |
+| 168 | `src-kitces-productivity` | Kitces Research on Advisor Productivity (fourth edition, 2024 survey data) | **EMPTY** | 2026-11-29 | 0 | no | *listed by no lesson, cited by none* |
+| 169 | `src-laplace` | A philosophical essay on probabilities | **EMPTY** | *n/a* | 0 | no | *listed by S2, cited by none* |
+| 170 | `src-morningstar` | AI for advisors: Enhancing client conversations | **EMPTY** | **none** | 0 | no | *listed by S2, cited by none* |
+| 171 | `src-openai-deprecations` | Deprecations | **EMPTY** | 2026-12-07 | 0 | yes | *listed by no lesson, cited by none* |
+| 172 | `src-openai-pricing` | API pricing | **EMPTY** | **none** | 0 | yes | *listed by no lesson, cited by none* |
+| 173 | `src-owasp` | OWASP GenAI LLM Top 10 2026 and OWASP Top 10 for Agentic Applications 2026 | **EMPTY** | 2026-12-07 | 0 | yes | *listed by no lesson, cited by none* |
 | 174 | `src-rao-2026` | Detecting and correcting reference hallucinations in commercial LLMs and deep research agents | **EMPTY** | 2026-12-07 | 0 | no | *listed by no lesson, cited by none* |
 
 
@@ -242,8 +242,8 @@ Each one cites the evidence in the repository that records the confirmation.
 | `src-claude-privacy-training` | https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training |
 | `src-models` | https://platform.claude.com/docs/en/models/overview |
 | `src-td10001` | https://www.govinfo.gov/content/pkg/FR-2024-07-19/html/2024-14542.htm |
-| `src-memory` | https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context |
 | `src-finra2027` | https://www.finra.org/rules-guidance/guidance/reports/2027-finra-annual-regulatory-oversight-report/ai |
+| `src-memory` | https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context |
 | `src-anthropic-retention` | https://platform.claude.com/docs/en/manage-claude/api-and-data-retention |
 | `src-claude-incognito` | https://support.claude.com/en/articles/12260368-use-incognito-chats |
 | `src-effort` | https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings |
@@ -262,8 +262,8 @@ Each one cites the evidence in the repository that records the confirmation.
 | `src-anthropic-prompting` | https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices |
 | `src-openai-data` | https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance |
 | `src-synthid` | https://deepmind.google/models/synthid/ |
+| `src-anthropic-cowork-safely` | https://support.claude.com/en/articles/13364135-use-claude-cowork-safely |
 | `src-anthropic-prompting-newest` | https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2 |
-| `src-arup` | https://fortune.com/europe/2024/05/17/arup-deepfake-fraud-scam-victim-hong-kong-25-million-cfo/ |
 | `src-claude-projects` | https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects |
 | `src-il-retirement-subtraction` | https://www.ilga.gov/Documents/legislation/ilcs/documents/003500050K203.htm |
 | `src-kalai` | https://arxiv.org/abs/2509.04664 |
@@ -271,6 +271,8 @@ Each one cites the evidence in the repository that records the confirmation.
 | `src-synthid-text` | https://ai.google.dev/responsible/docs/safeguards/synthid |
 | `src-anthropic-ctx-eng` | https://www.anthropic.com/research/effective-context-engineering-for-ai-agents |
 | `src-anthropic-models-overview` | https://platform.claude.com/docs/en/models/overview |
+| `src-anthropic-threat` | https://www.anthropic.com/threat-intelligence-report-september-2026 |
+| `src-arup` | https://fortune.com/europe/2024/05/17/arup-deepfake-fraud-scam-victim-hong-kong-25-million-cfo/ |
 | `src-claude-code-settings` | https://code.claude.com/docs/en/settings |
 | `src-claude-code-skills` | https://code.claude.com/docs/en/skills |
 | `src-claude-connectors` | https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities |
@@ -284,14 +286,15 @@ Each one cites the evidence in the repository that records the confirmation.
 | `src-advisor360-2026` | https://www.businesswire.com/news/home/20260113913247/en/ |
 | `src-anthropic-agents` | https://www.anthropic.com/research/building-effective-agents |
 | `src-anthropic-aup` | https://www.anthropic.com/legal/aup |
+| `src-anthropic-chrome-safely` | https://support.claude.com/en/articles/12902428-use-claude-in-chrome-safely |
 | `src-anthropic-mcp` | https://www.anthropic.com/news/model-context-protocol |
-| `src-anthropic-threat` | https://www.anthropic.com/threat-intelligence-report-september-2026 |
 | `src-cfp-psychology` | https://www.cfp.net/news/2021/03/cfp-board-adds-psychology-of-financial-planning-to-exam-requirements |
 | `src-claude-code-org` | https://code.claude.com/docs/en/plugins/org |
 | `src-claude-research` | https://support.claude.com/en/articles/11088861-use-research-on-claude |
 | `src-claude-skills-use` | https://support.claude.com/en/articles/12512180-use-skills-in-claude |
 | `src-daly` | https://www.sec.gov/newsroom/speeches-statements/daly-020326-artificial-intelligence-future-investment-management-remarks-investment-company-institute-ici-winter |
 | `src-dellacqua` | https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4573321 |
+| `src-fbi-ic3-2025` | https://www.fbi.gov/news/press-releases/cryptocurrency-and-ai-scams-bilk-americans-of-billions |
 | `src-finra2614` | https://www.finra.org/rules-guidance/notices/26-14 |
 | `src-gemini-workspace` | https://support.google.com/a/answer/15706919 |
 | `src-irs-590b` | https://www.irs.gov/publications/p590b |
@@ -307,6 +310,7 @@ Each one cites the evidence in the repository that records the confirmation.
 | `src-advisers-206-4-7` | https://www.ecfr.gov/current/title-17/chapter-II/part-275/section-275.206(4)-7 |
 | `src-anthropic-api-credits` | https://platform.claude.com/docs/en/about-claude/api-credits-for-subscribers |
 | `src-anthropic-certs` | https://support.claude.com/en/articles/10015870-what-certifications-has-anthropic-obtained |
+| `src-anthropic-chrome-permissions` | https://support.claude.com/en/articles/12902446-claude-in-chrome-permissions-guide |
 | `src-anthropic-thinking` | https://www.anthropic.com/news/claude-3-7-sonnet |
 | `src-arena-board` | https://arena.ai/leaderboard/chat/text |
 | `src-cfp-code` | https://www.cfp.net/-/media/files/cfp-board/standards-and-ethics/cfp-code-and-standards.pdf |
@@ -320,7 +324,6 @@ Each one cites the evidence in the repository that records the confirmation.
 | `src-deepseek` | https://www.wiz.io/blog/wiz-research-uncovers-exposed-deepseek-database-leak |
 | `src-eo-14434` | https://www.whitehouse.gov/presidential-actions/2026/09/inaugurating-the-era-of-super-intelligence/ |
 | `src-eu-ai-act` | https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng |
-| `src-fbi-ic3-2025` | https://www.fbi.gov/news/press-releases/cryptocurrency-and-ai-scams-bilk-americans-of-billions |
 | `src-finra-4511` | https://www.finra.org/rules-guidance/rulebooks/finra-rules/4511 |
 | `src-finra2507` | https://www.finra.org/rules-guidance/notices/25-07 |
 | `src-gemini-plans` | https://gemini.google/subscriptions/ |
@@ -336,15 +339,14 @@ Each one cites the evidence in the repository that records the confirmation.
 | `src-onweller-2026` | https://arxiv.org/abs/2605.06635 |
 | `src-openai-model-guide-gpt6` | https://openai.com/index/practical-guide-building-gpt-6/ |
 | `src-openai-prompt-guidance` | https://developers.openai.com/api/docs/guides/prompt-guidance |
-| `src-owasp` | https://genai.owasp.org/2026/09/01/owasp-genai-security-project-unveils-2026-top-10-for-llm-applications-new-agent-control-standard-and-sponsors-as-community-tops-30000-members/ |
 | `src-sec-withdraw` | https://www.sec.gov/rules-regulations/2025/06/s7-12-23 |
+| `src-sg-deepfake-2026` | https://mothership.sg/2026/05/pm-wong-zoom-deepfake-scam/ |
+| `src-uae-voice` | https://www.forbes.com/sites/thomasbrewster/2021/10/14/huge-bank-fraud-uses-deep-fake-voice-tech-to-steal-millions/ |
 | `src-0din-gemini` | https://0din.ai/blog/phishing-for-gemini |
 | `src-3b1b-llm` | https://www.youtube.com/watch?v=LPZh9BOjkQs |
 | `src-aa` | https://artificialanalysis.ai/models |
 | `src-aa-index` | https://artificialanalysis.ai/methodology/intelligence-benchmarking |
 | `src-anthropic-browser-access` | https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/typescript |
-| `src-anthropic-chrome-safely` | https://support.claude.com/en/articles/12902428-use-claude-in-chrome-safely |
-| `src-anthropic-cowork-safely` | https://support.claude.com/en/articles/13364135-use-claude-cowork-safely |
 | `src-anthropic-deprecation-commitments` | https://www.anthropic.com/news/deprecation-commitments |
 | `src-anthropic-fluency` | https://academy.claude.com/courses/ai-fluency-framework-foundations |
 | `src-anthropic-injection` | https://www.anthropic.com/research/prompt-injection-defenses |
@@ -380,13 +382,10 @@ Each one cites the evidence in the repository that records the confirmation.
 | `src-rohrer` | https://doi.org/10.1037/edu0000001 |
 | `src-rp-2022-32` | https://www.irs.gov/pub/irs-drop/rp-22-32.pdf |
 | `src-sampling` | https://artefact2.github.io/llm-sampling/ |
-| `src-sg-deepfake-2026` | https://mothership.sg/2026/05/pm-wong-zoom-deepfake-scam/ |
 | `src-tools3` | https://support.claude.com/en/articles/11095361-when-should-i-use-web-search-extended-thinking-and-research |
 | `src-trailofbits-image` | https://blog.trailofbits.com/2025/08/21/weaponizing-image-scaling-against-production-ai-systems/ |
-| `src-uae-voice` | https://www.forbes.com/sites/thomasbrewster/2021/10/14/huge-bank-fraud-uses-deep-fake-voice-tech-to-steal-millions/ |
 | `src-unit42-ipi` | https://unit42.paloaltonetworks.com/ai-agent-prompt-injection/ |
 | `src-agent-skills-aaif` | https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation |
-| `src-anthropic-chrome-permissions` | https://support.claude.com/en/articles/12902446-claude-in-chrome-permissions-guide |
 | `src-anthropic-skills-best-practices` | https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices |
 | `src-bostrom-superintelligence` | https://nickbostrom.com/papers/how-long-before-superintelligence/ |
 | `src-capitalone` | https://www.capitalone.com/digital/facts2019/ |
@@ -400,6 +399,7 @@ Each one cites the evidence in the repository that records the confirmation.
 | `src-morningstar` | https://www.morningstar.com/business/insights/blog/financial-advisor-ai-conversations |
 | `src-openai-deprecations` | https://developers.openai.com/api/docs/deprecations |
 | `src-openai-pricing` | https://developers.openai.com/api/docs/pricing |
+| `src-owasp` | https://genai.owasp.org/2026/09/01/owasp-genai-security-project-unveils-2026-top-10-for-llm-applications-new-agent-control-standard-and-sponsors-as-community-tops-30000-members/ |
 | `src-rao-2026` | https://arxiv.org/abs/2604.03173 |
 
 
@@ -466,13 +466,13 @@ Re-fetched 2026-09-13 at the page's current address for session-2 §01. Every Cl
 
 Verified 2026-10-12 from the GovInfo Federal Register listing, the IRS newsroom release (IR-2024-190) and the Journal of Accountancy report found by web search: issued 18 July 2024, published 19 July 2024, effective 17 September 2024, applying to calendar years beginning on or after 1 January 2025; companion proposed regulations REG-103529-23 issued the same day. The GovInfo page itself was not fetched from the build container. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Audit 2026-11-14 (govinfo text fetched and read): "(iv) Employees born in 1951 through 1958 ... the applicable age is age 73; (v) [Reserved] (vi) Employees born after 1959 ... the applicable age is age 75", with a footnote that section 107 is ambiguous for people born in 1959. The two Case 2 commentary sentences that said 1951 to 1959 now say 1951 to 1958 and that 1959 is open; the exercise email itself still says 1951 to 1959. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record).
 
-### `src-memory`
-
-Audit 2026-10-27 (fetched in full): verified with corrections. All claims live; the toggle is now named Memory from chats under Settings, Your Claude; the no-organisation-controls statement for Team now applies to legacy Team plans only. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-07: (semester overhaul, Phase 2 research) article read as page HTML. MOVED: memory is "on by default for Free, Pro, Max, and Ultra plans", and on Team and Enterprise "In most organizations created on or after October 31, 2026 (Pacific Time), memory starts on for each member"; project chats also use account memory. last_retrieved is not advanced because Session 0.1 still states the earlier default. Audit 2026-12-08: (semester overhaul, pass B, Session 0.1 rebuild) article read in full by the source re-read (findings/P5-batch-4.md); the article has been rewritten since October. Scope, plan list and figures corrected from its quotations: Ultra added; the Team and Enterprise default now turns on the organization's creation date (31 October 2026, Pacific Time); the settings path is "Settings > Your Claude (or Settings > Memory in the older Settings layout)"; "Owners and Primary Owners can turn memory on or off for the organization in Organization settings > Capabilities" on Team and Enterprise alike, and "Turning off memory at the organization level doesn't delete existing memory entries", which contradicts two items of the earlier scope (Team plans having no organisation-level controls; what disabling deletes); project memory is used alongside account memory unless "Use account memory" is turned off. Session 0.1 sections 01, 07, 08, 10 and 11 were rebuilt against these quotations the same day, so last_retrieved moves.
-
 ### `src-finra2027`
 
 Added 2026-12-07 from the semester overhaul's Phase 2 research (the AI topic and the news release read in full). It supersedes src-finra2026 as the current edition. Quotations in FACTS finra-2027-oversight-report. Session 1 Appendix A10 cites it from 2026-12-09; the Session 4 reading card still points at the 2026 report.
+
+### `src-memory`
+
+Audit 2026-10-27 (fetched in full): verified with corrections. All claims live; the toggle is now named Memory from chats under Settings, Your Claude; the no-organisation-controls statement for Team now applies to legacy Team plans only. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-07: (semester overhaul, Phase 2 research) article read as page HTML. MOVED: memory is "on by default for Free, Pro, Max, and Ultra plans", and on Team and Enterprise "In most organizations created on or after October 31, 2026 (Pacific Time), memory starts on for each member"; project chats also use account memory. last_retrieved is not advanced because Session 0.1 still states the earlier default. Audit 2026-12-08: (semester overhaul, pass B, Session 0.1 rebuild) article read in full by the source re-read (findings/P5-batch-4.md); the article has been rewritten since October. Scope, plan list and figures corrected from its quotations: Ultra added; the Team and Enterprise default now turns on the organization's creation date (31 October 2026, Pacific Time); the settings path is "Settings > Your Claude (or Settings > Memory in the older Settings layout)"; "Owners and Primary Owners can turn memory on or off for the organization in Organization settings > Capabilities" on Team and Enterprise alike, and "Turning off memory at the organization level doesn't delete existing memory entries", which contradicts two items of the earlier scope (Team plans having no organisation-level controls; what disabling deletes); project memory is used alongside account memory unless "Use account memory" is turned off. Session 0.1 sections 01, 07, 08, 10 and 11 were rebuilt against these quotations the same day, so last_retrieved moves.
 
 ### `src-anthropic-retention`
 
@@ -524,7 +524,7 @@ NOT RETRIEVED. cfp.net and the press-release hosts are egress-blocked from this 
 
 ### `src-cve`
 
-Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. The MSRC advisory is the primary; the EchoLeak name is Aim Security's; the NVD record at nvd.nist.gov/vuln/detail/CVE-2025-32711 was not confirmed from a browser. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read.
+Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. The MSRC advisory is the primary; the EchoLeak name is Aim Security's; the NVD record at nvd.nist.gov/vuln/detail/CVE-2025-32711 was not confirmed from a browser. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read. Audit 2026-12-08 (browser read B27): MSRC page read; identifier, score, release date and no-user-interaction confirmed. Scope rewritten to the page's words.
 
 ### `src-lee-cognitive`
 
@@ -546,13 +546,13 @@ NOT RETRIEVED. help.openai.com and openai.com are egress-blocked from this build
 
 Fetch ATTEMPTED 2026-08-25 and REFUSED before it reached the source: the Google DeepMind host is not permitted by the build environment's egress policy (HTTP 403 on CONNECT). This is a statement about this environment, NOT about the source — the source is not known to have moved or gone. No date is written, because no retrieval happened. Listed in docs/source-verification-queue.md as instructor work. STILL OPEN AFTER 2026-08-25, and this record now says which references are open rather than leaving them to be counted by hand. `src-synthid-text` was added that day for a page that WAS retrieved, and it closed exactly one of the eleven references — session-4:1476, the factual-responses claim. The other ten remain on this key and this page has still never been loaded: :1412 and :1416 are C2PA metadata and soft-binding claims that belong to the C2PA specification rather than to Google; :1425 and :1440 are the tournament-sampling mechanism, whose real authority is the Nature paper the retrieved page names and which no build has read either; :1443 and :1457 are image, video and audio robustness, which the retrieved page does not cover at all; :1460 is the adoption-figure paragraph, whose second sentence asserts what a page nobody has loaded currently says and now carries [UNCONFIRMED]; :1493 is the formatter-erases-the-slack claim; :1500 chips a sentence whose sources are Zhao, two arXiv preprints and Christ. Registered in docs/deferred-work.md as session-4 work. 2026-10-11, next-term Phase 5: FACTS google-synthid records the page, https://deepmind.google/models/synthid/, as still unreachable from the build container and reads it from primary-domain search snippets, so this record now carries that link and the FACTS retrieval date at M; a snippet is not a reading, and last_verified stays empty. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Supplement: the dated SynthID Detector post and the Gemini-app image verification post on blog.google; the product page is undated and moves. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read.
 
+### `src-anthropic-cowork-safely`
+
+Added 2026-12-07 at the request of the interaction designs, from the semester overhaul's Phase 2 research. The practice-shifts research read the first half in full (F45, F48) and the Anthropic research read the page HTML (B3). The registry pass fetched the page the same day and found the quoted lines. Audit 2026-12-08: (semester overhaul, pass B, Session 0.1 rebuild) cited by Session 0.1 section 05 for the reason behind "look, do not connect".
+
 ### `src-anthropic-prompting-newest`
 
 Added 2026-12-07 at the request of the interaction designs, from the semester overhaul's Phase 2 research. Read in full (P2-practice-shifts F2 to F4, F12, F15, F25, F43). The registry pass fetched the page the same day and found the quoted lines. No page cites this record yet.
-
-### `src-arup`
-
-Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. The FT page is unreachable and ft.com is not indexed for the search tool; the FT's own post of 17 May 2024 says $25mn in 15 transfers to five Hong Kong banks; secondary coverage agrees (HK$200m). The FT headline still needs FT access (GAP). Audit 2026-11-29: still no reachable FT URL (ft.com refuses the build's fetch and the search tool); Fortune's report of 2024-05-17 is the indexed alternative. Replacement is with the instructor (DW row). Instructor decision 2026-11-29: recited from the unreachable FT page to Fortune's report of the same date, which the search index shows reporting about $25.6 million (HK$200 million) in 15 transfers, confirmed by Arup; title is the page title as indexed; byline not shown in search results; page not read by this build; confidence stays H on the two-independent-sources rule (Fortune, CNN as syndicated, ENR agree on the figure and the 15 transfers). Audit 2026-12-07: (semester overhaul, Phase 2 research) not re-read by the research (fortune.com not attempted). Phase 1 (Session 4, F06) found the in-text source line names the Financial Times while this record is Fortune, and two figures ($25 million, $25.6 million) under one chip; both are page fixes.
 
 ### `src-claude-projects`
 
@@ -581,6 +581,14 @@ Opened directly on 2026-09-27, with the current prompting best-practices page, w
 ### `src-anthropic-models-overview`
 
 OPENED on 2026-10-04 (platform.claude.com is reachable from this build). The page carries no publication date of its own; it is updated in place with each model release, so the year is recorded and the retrieval date is the one to read. RE-OPENED on 2026-10-12 (the old address redirects to platform.claude.com/docs/en/models/overview), after FACTS claude-model-ids-and-retirements read the same page on 2026-10-11. Audit 2026-10-27 (fetched in full): verified with corrections. Link updated to the address the old one redirected to. Same page as src-models; not merged in this pass (see that record). Audit 2026-11-14 (fetched in full): the four latest models are now Claude Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5; the Session 5 §02 calendar still shows Fable 5.1 in the lineup row and is a dated snapshot until its next re-pull (register). Later on 2026-11-14 the Session 5 §02 calendar was brought to the page as read that day: Fable 5.1 is a legacy row and Fable 5.2 (not sooner than 9 November 2027) is the fourth lineup row. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-07: (semester overhaul, Phase 2 research) models overview read in full; the four current ids and their not-sooner-than dates are unchanged (FACTS claude-model-ids-and-retirements).
+
+### `src-anthropic-threat`
+
+Retrieved 2026-09-27 through a summarising fetch, not read whole. The passage the lesson rests on was returned verbatim: "If their monitoring AI agents identified that any of their deployed malware was detected by a security product, agents would then set about the process of autonomously modifying and rebuilding the malware to evade the existing detections." Read the report before teaching the case. Audit 2026-10-27 (fetched in full): verified. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Audit 2026-12-08 (semester overhaul, Phase 5 batch 3): the $1.5 to 2.5 million figure belongs to an earlier data-theft intrusion, not to the prompt injection; Pass F rewrote the Session 4 sentence to say so.
+
+### `src-arup`
+
+Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. The FT page is unreachable and ft.com is not indexed for the search tool; the FT's own post of 17 May 2024 says $25mn in 15 transfers to five Hong Kong banks; secondary coverage agrees (HK$200m). The FT headline still needs FT access (GAP). Audit 2026-11-29: still no reachable FT URL (ft.com refuses the build's fetch and the search tool); Fortune's report of 2024-05-17 is the indexed alternative. Replacement is with the instructor (DW row). Instructor decision 2026-11-29: recited from the unreachable FT page to Fortune's report of the same date, which the search index shows reporting about $25.6 million (HK$200 million) in 15 transfers, confirmed by Arup; title is the page title as indexed; byline not shown in search results; page not read by this build; confidence stays H on the two-independent-sources rule (Fortune, CNN as syndicated, ENR agree on the figure and the 15 transfers). Audit 2026-12-07: (semester overhaul, Phase 2 research) not re-read by the research (fortune.com not attempted). Phase 1 (Session 4, F06) found the in-text source line names the Financial Times while this record is Fortune, and two figures ($25 million, $25.6 million) under one chip; both are page fixes. Audit 2026-12-08 (browser read B05): article read; byline Prarthana Prakash, 17 May 2024; Fortune relays CNN Business. Pass F gives one figure on the page, $25.6 million (HK$200 million), and names Fortune in the source line.
 
 ### `src-claude-code-settings`
 
@@ -634,13 +642,13 @@ Opened directly on 2026-09-27, with the Agent SDK post of 29 September 2025 on c
 
 Added 2026-12-07 from the semester overhaul's Phase 2 research (page HTML read; the finance bullet and the two controls were read, not every line). The published date is the policy's stated effective date. Announcement: anthropic.com/news/2026-usage-policy-update. Quotations in FACTS anthropic-usage-policy-2026-11-12. Session 1 section 06 cites it from 2026-12-09.
 
+### `src-anthropic-chrome-safely`
+
+Added 2026-12-07 at the request of the interaction designs, from the semester overhaul's Phase 2 research. Read in full (P2-practice-shifts F23, F46, F47). The registry pass fetched the page the same day and found the quoted lines. No page cites this record yet.
+
 ### `src-anthropic-mcp`
 
 Opened directly on 2026-09-27, with the web search post of 20 March 2025 and the integrations post of 1 May 2025 on claude.com, both opened. Audit 2026-10-27 (fetched in full): verified. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Audit 2026-12-08: (semester overhaul, pass B, Session 0.1 rebuild) last_retrieved.session-0.1 moved to 2026-12-08: post read in full 2026-12-08 (findings/P5-batch-3.md): confirmed.
-
-### `src-anthropic-threat`
-
-Retrieved 2026-09-27 through a summarising fetch, not read whole. The passage the lesson rests on was returned verbatim: "If their monitoring AI agents identified that any of their deployed malware was detected by a security product, agents would then set about the process of autonomously modifying and rebuilding the malware to evade the existing detections." Read the report before teaching the case. Audit 2026-10-27 (fetched in full): verified. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record).
 
 ### `src-cfp-psychology`
 
@@ -665,6 +673,10 @@ The link is the sec.gov address the search engine returned on 2026-09-27 for thi
 ### `src-dellacqua`
 
 NOT RETRIEVED. hbs.edu and ssrn.com are egress-blocked from this build environment (2026-10-02; still blocked on 2026-10-04). The figures in scope are consistent across the reports found (Computing, beSpacific, Silicon Canals, the TFT summary, the Brainscape card set), which is why the confidence is M. The task descriptions and the below- and above-average split added on 2026-10-04 come from the same consistent reports. The working-paper number is not recorded because it was not read off the paper. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Published version doi 10.1287/orsc.2025.21838 (open access) lists the author as Lifshitz; all figures (758, 12.2 percent, 25.1 percent, over 40 percent, 43 against 17, 19 points) confirmed. Audit 2026-11-29: host not reachable from this build and not re-searched, being a stable identifier (DOI, statute, regulation, government or archive publication, or a fixed video); last confirmed 2026-10-27.
+
+### `src-fbi-ic3-2025`
+
+NOT RETRIEVED. fbi.gov and ic3.gov are egress-blocked from this build environment (2026-09-27). Figures are consistent across search snippets of the FBI press release and of SpyCloud, SecureWorld, Paubox, Abnormal, McDonald Hopkins and Alston & Bird. The report is at ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. All headline figures confirmed (1,008,597 complaints, $20.877 billion, up 26 percent, BEC $3.05 billion from 24,768, AI 22,364 complaints and about $893 million); outlets split the release date between 6 and 7 April 2026. Supplement: the IC3 2025 Annual Report PDF (ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf) as the primary. Audit 2026-11-14: the 2025 Internet Crime Report itself (ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf, 66 pages, fetched and read) gives 1,008,597 complaints, $20.877 billion in losses, a 26% increase, and 22,364 AI-related complaints with $893,346,472 in losses. "Cyber-enabled fraud" is the report's name for a subset, 452,868 complaints and $17.697 billion, so the Session 4 caption now says reported internet crime. The press release at this record's link (fbi.gov) is not an allowed host and was not fetched, so last_retrieved does not move. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read. Audit 2026-12-07: (semester overhaul, Phase 2 research) the report itself is readable at https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf (read): 1,008,597 complaints, $20.877 billion in losses, "AI Related 22,364" complaints and "$893,346,472". The fbi.gov link of this record is still unreachable; ic3.gov is the verifiable host. Audit 2026-12-08 (browser read A24; report PDF read in Phase 5 batch 2): figures confirmed; release dated April 6, 2026. "Undercount" and "a floor" are in neither text and left the scope and the page.
 
 ### `src-finra2614`
 
@@ -726,6 +738,10 @@ Opened directly on 2026-10-16, with the Help Center article of the same name (17
 
 Opened directly on 2026-09-27 (the article says it was last updated 16 March 2026), with the HIPAA-ready Enterprise plans article (13296973) and the January 2025 news post on ISO 42001. The Trust Portal itself is egress-blocked from this build. Audit 2026-10-27 (fetched in full): verified. Certification list live (Updated March 16, 2026). Supplement: the BAA and primary-owner detail is on the HIPAA-ready Enterprise plans article (support.claude.com article 13296973); ISO 42001 post at anthropic.com/news/anthropic-achieves-iso-42001-certification-for-responsible-ai. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check).
 
+### `src-anthropic-chrome-permissions`
+
+Added 2026-12-07 at the request of the interaction designs, from the semester overhaul's Phase 2 research. Read in full (P2-practice-shifts F23). The registry pass fetched the page the same day and found the quoted lines. No page cites this record yet.
+
 ### `src-anthropic-thinking`
 
 Opened directly on 2026-09-27, with the current prompting best-practices page, which describes manual step-by-step prompting as a fallback for when thinking is off. Audit 2026-10-27 (fetched in full): verified. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record).
@@ -777,10 +793,6 @@ Page fetched and read in full 2026-11-14. Section 1: "the executive branch shall
 ### `src-eu-ai-act`
 
 NOT RETRIEVED. eur-lex.europa.eu is egress-blocked from this build environment (2026-09-27). The application date of 2 August 2026, the machine-readable marking duty and the Article 50(2) code of practice are corroborated by Anthropic's own page on how Claude marks content, which was opened; the Regulation's text was not, which is why the confidence is M. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Link points at the consolidated text as amended 27 July 2026; the original Official Journal text is eur-lex.europa.eu/eli/reg/2024/1689/oj/eng. Secondary sources report that the 2026 Digital Omnibus amendment kept the 2 August 2026 date for Article 50 and gave systems already on the market until 2 December 2026 for machine-readable marking; not read from the text. Audit 2026-11-29: eur-lex returned a bot-check (HTTP 202) to this build; search confirms 2026-07-27 is still the current consolidated version. Audit 2026-12-07: the Official Journal text was read by the registry pass from the Publications Office (publications.europa.eu/resource/celex/32024R1689 and /celex/32026R1744, HTML, English); EUR-Lex itself still answers a script challenge, so the link is unchanged and this date records the read of the same text on the other host. Article 113: "It shall apply from 2 August 2026." Article 50(2) as scoped. Regulation (EU) 2026/1744 (OJ 24.7.2026) adds Article 111(4): providers of systems "placed on the market before 2 August 2026 shall take the necessary steps in order to comply with Article 50(2) by 2 December 2026." M becomes H (FACTS eu-ai-act-article-50).
-
-### `src-fbi-ic3-2025`
-
-NOT RETRIEVED. fbi.gov and ic3.gov are egress-blocked from this build environment (2026-09-27). Figures are consistent across search snippets of the FBI press release and of SpyCloud, SecureWorld, Paubox, Abnormal, McDonald Hopkins and Alston & Bird. The report is at ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. All headline figures confirmed (1,008,597 complaints, $20.877 billion, up 26 percent, BEC $3.05 billion from 24,768, AI 22,364 complaints and about $893 million); outlets split the release date between 6 and 7 April 2026. Supplement: the IC3 2025 Annual Report PDF (ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf) as the primary. Audit 2026-11-14: the 2025 Internet Crime Report itself (ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf, 66 pages, fetched and read) gives 1,008,597 complaints, $20.877 billion in losses, a 26% increase, and 22,364 AI-related complaints with $893,346,472 in losses. "Cyber-enabled fraud" is the report's name for a subset, 452,868 complaints and $17.697 billion, so the Session 4 caption now says reported internet crime. The press release at this record's link (fbi.gov) is not an allowed host and was not fetched, so last_retrieved does not move. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read. Audit 2026-12-07: (semester overhaul, Phase 2 research) the report itself is readable at https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf (read): 1,008,597 complaints, $20.877 billion in losses, "AI Related 22,364" complaints and "$893,346,472". The fbi.gov link of this record is still unreachable; ic3.gov is the verifiable host.
 
 ### `src-finra-4511`
 
@@ -842,17 +854,21 @@ Added 2026-12-07 at the request of the interaction designs, from the semester ov
 
 Added 2026-12-07 at the request of the interaction designs, from the semester overhaul's Phase 2 research. Read in full as raw markdown (P2-practice-shifts F8, F9, F12, F17). The registry pass fetched the page the same day and found the quoted lines. The page title is "Using GPT-6.2"; the findings call it the prompt-guidance page after its URL. No page cites this record yet.
 
-### `src-owasp`
-
-Fetch of the cited link ATTEMPTED 2026-08-25 and REFUSED before it reached the source: owasp.org and genai.owasp.org are both blocked by the build environment's egress policy (403 on CONNECT), so last_retrieved stays unresolved — the cited page itself was never loaded. A SURROGATE was reachable and was read: the GitHub repository backing that exact project page, fetched 2026-08-25. Reading a surrogate is not retrieving the source and no date is written for one. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): the record is repointed from the owasp.org project page, which OWASP describes as an archive, to the project's dated announcement of the 2026 edition; the Agentic Top 10 page is genai.owasp.org/resource/2025-12-09/owasp-top-10-for-agentic-applications-for-2026; the publication date is on the owasp.org project page and in the announcement. The old link (owasp.org/www-project-top-10-for-large-language-model-applications/) is kept here as the archive. Audit 2026-11-14: the OWASP resource page (genai.owasp.org/resource/owasp-genai-llm-top-10-2026/, fetched and read) dates the LLM Top 10 2026 3 August 2026, so published moves from 4 to 3 August; the cited announcement link was not re-fetched, and the incident count in scope (6,639 against 7,714 in other summaries) is still unread. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-07: (semester overhaul, Phase 2 research) the announcement at the record link was read (dated "Sept. 2, 2026", posted September 1, 2026), with the resource page (dated "August 3, 2026") and the 2026 list: LLM01:2026 Prompt Injection is still first; Excessive Agency is third; "Hidden Context Exposure" replaces "System Prompt Leakage". The three pages say only "thousands of real-world AI security incidents": the 6,639 count and the quarter-weight are on none of them and stay unconfirmed (presumably in the PDF, not opened). Scope corrected from 4 to 3 August 2026 to agree with the published field.
-
 ### `src-sec-withdraw`
 
 NOT READ FROM THE SEC. The withdrawal on 12 June 2025 of fourteen proposals, the predictive data analytics proposal of August 2023 among them, is reported consistently by several law-firm client alerts reached through search on 2026-09-25; the SEC page itself was not loaded from this build. M until it is. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Release numbers added; raised M to H on the release and the Federal Register notice. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Audit 2026-12-07: (semester overhaul, Phase 2 research) the S7-12-23 page read through the fetch tool; release numbers and the 12 June 2025 date held (FACTS sec-pda-withdrawal).
 
+### `src-sg-deepfake-2026`
+
+NOT RETRIEVED. mothership.sg is egress-blocked from this build environment (2026-09-27). Cross-checked against search snippets from the South China Morning Post, The Star (Malaysia), Malay Mail, VnExpress International and Fintech News Singapore, all consistent on the amount and the dates; the Singapore Police Force released the deepfake footage on 16 May 2026. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. S$4.9 million (about US$3.8 million), deepfakes of the Prime Minister, President Tharman and Minister Indranee, realised 14 May 2026; the Singapore Police Force media release of 16 May 2026 and Malay Mail (17 May 2026) corroborate. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read. Audit 2026-12-08 (browser read B08): article read; byline Russell Ang, 17 May 2026. The US dollar conversion, the corporate account and the 14 May date are not on the page and left the scope; Session 4 shows the Singapore dollar figure only.
+
+### `src-uae-voice`
+
+NOT RETRIEVED. forbes.com is egress-blocked from this build environment (2026-09-27). Cross-checked against search snippets from Dark Reading, Unite.AI, SingularityHub and Interesting Engineering (October 2021), all consistent on the amount, the year and the court filing Forbes reported. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Forbes' own text describes the victim as a branch manager of a Japanese company, not a UAE bank; the UAE is the investigating jurisdiction. Secondary outlets paraphrase it as a bank manager. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read. Audit 2026-12-08 (browser read B38): article read in full; the figure is "as much as $35 million", so the page now says "up to".
+
 ### `src-0din-gemini`
 
-NOT RETRIEVED. 0din.ai is egress-blocked from this build environment (2026-09-27). The mechanism is described consistently in search snippets of the disclosure's coverage and in Microsoft's Defender documentation on prompt-injection protection, which names white-on-white text and zero-size fonts among the techniques it scans for. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Audit 2026-11-29: host not reachable from this build; search returns the post at https://0din.ai/blog/phishing-for-gemini (no www), so the record now carries that URL; page not read.
+NOT RETRIEVED. 0din.ai is egress-blocked from this build environment (2026-09-27). The mechanism is described consistently in search snippets of the disclosure's coverage and in Microsoft's Defender documentation on prompt-injection protection, which names white-on-white text and zero-size fonts among the techniques it scans for. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Audit 2026-11-29: host not reachable from this build; search returns the post at https://0din.ai/blog/phishing-for-gemini (no www), so the record now carries that URL; page not read. Audit 2026-12-08 (browser read B09): page read; the Session 4 use moved to core section 05 in Pass F.
 
 ### `src-3b1b-llm`
 
@@ -869,14 +885,6 @@ Host unreachable from the build container (FACTS aa-index-definition, 2026-10-11
 ### `src-anthropic-browser-access`
 
 Opened directly on 2026-10-16. The docs page names the option and the risk; the header the option sends, anthropic-dangerous-direct-browser-access: true, is read from the SDK's own source (anthropic-sdk-typescript, src/client.ts, buildHeaders), which is why the chip is M rather than H: the page documents the switch, the code documents the wire. Audit 2026-10-27 (fetched in full): verified. Both page quotations exact; the header anthropic-dangerous-direct-browser-access confirmed in the SDK source (src/client.ts); the clause that the API answers a browser only when the header is present is an inference, stated as such. Raised M to H. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check).
-
-### `src-anthropic-chrome-safely`
-
-Added 2026-12-07 at the request of the interaction designs, from the semester overhaul's Phase 2 research. Read in full (P2-practice-shifts F23, F46, F47). The registry pass fetched the page the same day and found the quoted lines. No page cites this record yet.
-
-### `src-anthropic-cowork-safely`
-
-Added 2026-12-07 at the request of the interaction designs, from the semester overhaul's Phase 2 research. The practice-shifts research read the first half in full (F45, F48) and the Anthropic research read the page HTML (B3). The registry pass fetched the page the same day and found the quoted lines. Audit 2026-12-08: (semester overhaul, pass B, Session 0.1 rebuild) cited by Session 0.1 section 05 for the reason behind "look, do not connect".
 
 ### `src-anthropic-deprecation-commitments`
 
@@ -908,7 +916,7 @@ arena.ai is unreachable from the build container (FACTS arena-rename, 2026-10-11
 
 ### `src-ascii-smuggling`
 
-NOT RETRIEVED. embracethered.com is egress-blocked from this build environment (2026-09-27). The technique was first shown by Riley Goodside on 11 January 2024; cross-checked against The Hacker News, SC Media, Cisco and Keysight, and Microsoft's fix in August 2024. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Title corrected to the one the page carries. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read.
+NOT RETRIEVED. embracethered.com is egress-blocked from this build environment (2026-09-27). The technique was first shown by Riley Goodside on 11 January 2024; cross-checked against The Hacker News, SC Media, Cisco and Keysight, and Microsoft's fix in August 2024. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Title corrected to the one the page carries. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read. Audit 2026-12-08 (browser read B30): page read; the Session 4 use moved to core section 05 in Pass F.
 
 ### `src-brynjolfsson`
 
@@ -944,7 +952,7 @@ Added 2026-12-09 by the Session 4 page pass. Read in a browser on 2026-12-08 (br
 
 ### `src-deloitte`
 
-Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. The primary report; $12.3 billion to $40 billion by 2027, a 32 percent compound rate, stated as a forecast. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read.
+Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. The primary report; $12.3 billion to $40 billion by 2027, a 32 percent compound rate, stated as a forecast. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read. Audit 2026-12-08 (browser read B36): page read; the $40 billion sentence quoted on the page is verbatim.
 
 ### `src-directory`
 
@@ -1018,33 +1026,21 @@ irs.gov is unreachable from the build container (FACTS portability-late-election
 
 Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Repository last updated 9 July 2024; the nine-control count should be read off the page before class. Audit 2026-11-29: host not reachable from this build and the tool page was not returned by two web searches (one extended); liveness GAP, with the instructor (DW row). Read 2026-12-08 in a browser (docs/changes/2026-12-07-semester-overhaul/browser-read-results.md, B16): nine controls with help markers (Temperature, Dynamic temperature, Smoothing factor, Top K, Top P, Min P, Top A, Tail Free Z, Typical P). The 2024-07 date is not shown on the page.
 
-### `src-sg-deepfake-2026`
-
-NOT RETRIEVED. mothership.sg is egress-blocked from this build environment (2026-09-27). Cross-checked against search snippets from the South China Morning Post, The Star (Malaysia), Malay Mail, VnExpress International and Fintech News Singapore, all consistent on the amount and the dates; the Singapore Police Force released the deepfake footage on 16 May 2026. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. S$4.9 million (about US$3.8 million), deepfakes of the Prime Minister, President Tharman and Minister Indranee, realised 14 May 2026; the Singapore Police Force media release of 16 May 2026 and Malay Mail (17 May 2026) corroborate. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read.
-
 ### `src-tools3`
 
 Audit 2026-10-27 (fetched in full): verified with corrections. Dated June 2, 2026 on the page; the one-or-two against five-or-more tool-call wording is verbatim. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-08: (semester overhaul, pass B, Session 0.1 rebuild) last_retrieved.session-0.1 moved to 2026-12-08: article read in full 2026-12-08 (findings/P5-batch-2.md): confirmed; the step-count bands in Session 0.1 section 04 are its figures.
 
 ### `src-trailofbits-image`
 
-NOT RETRIEVED. blog.trailofbits.com is egress-blocked from this build environment (2026-09-27). Cross-checked against BleepingComputer and SecurityWeek (August 2025) and Brave's October 2025 disclosure of faint text in screenshots read by AI browsers. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Authors Kikimora Morozova and a co-author not confirmed from snippets. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read.
-
-### `src-uae-voice`
-
-NOT RETRIEVED. forbes.com is egress-blocked from this build environment (2026-09-27). Cross-checked against search snippets from Dark Reading, Unite.AI, SingularityHub and Interesting Engineering (October 2021), all consistent on the amount, the year and the court filing Forbes reported. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Forbes' own text describes the victim as a branch manager of a Japanese company, not a UAE bank; the UAE is the investigating jurisdiction. Secondary outlets paraphrase it as a bank manager. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read.
+NOT RETRIEVED. blog.trailofbits.com is egress-blocked from this build environment (2026-09-27). Cross-checked against BleepingComputer and SecurityWeek (August 2025) and Brave's October 2025 disclosure of faint text in screenshots read by AI browsers. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Authors Kikimora Morozova and a co-author not confirmed from snippets. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read. Audit 2026-12-08 (browser read B39): page read; the Session 4 use moved to core section 05 in Pass F.
 
 ### `src-unit42-ipi`
 
-NOT RETRIEVED. unit42.paloaltonetworks.com is egress-blocked from this build environment (2026-09-27). The counts in scope come from the Cloud Security Alliance's research note on the report and from search snippets of the report itself. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Supplement: the arXiv paper 2604.27202 anchors the 22-technique count. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read.
+NOT RETRIEVED. unit42.paloaltonetworks.com is egress-blocked from this build environment (2026-09-27). The counts in scope come from the Cloud Security Alliance's research note on the report and from search snippets of the report itself. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Supplement: the arXiv paper 2604.27202 anchors the 22-technique count. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read. Audit 2026-12-08 (browser read B21): page read; the Session 4 use moved to core section 05 in Pass F.
 
 ### `src-agent-skills-aaif`
 
 Added 2026-12-07 at the request of the interaction designs, from the semester overhaul's Phase 2 research. Page HTML read (P2-anthropic B10); the changelog entry of the same date read in full (P2-practice-shifts F29). The registry pass fetched the post the same day and confirmed the title, the date and two quoted sentences. No page cites this record yet.
-
-### `src-anthropic-chrome-permissions`
-
-Added 2026-12-07 at the request of the interaction designs, from the semester overhaul's Phase 2 research. Read in full (P2-practice-shifts F23). The registry pass fetched the page the same day and found the quoted lines. No page cites this record yet.
 
 ### `src-anthropic-skills-best-practices`
 
@@ -1052,7 +1048,7 @@ Added 2026-12-07 at the request of the interaction designs, from the semester ov
 
 ### `src-bostrom-superintelligence`
 
-The author's page fetched and read 2026-11-14: written 1997, revised 25 October 1998, with postscripts to 2008. Definition, verbatim: "By a 'superintelligence' we mean an intellect that is much smarter than the best human brains in practically every field, including scientific creativity, general wisdom and social skills." The page is cited for an early definition, not as the first use of the word: who coined it was not established, and I. J. Good's 1965 "ultraintelligent machine" is the usual earlier reference by secondary sources only. Audit 2026-11-29: the link redirected to https://nickbostrom.com/papers/how-long-before-superintelligence/; the record now carries the final URL, fetched by this build (HTTP 200, page title matches the record).
+The author's page fetched and read 2026-11-14: written 1997, revised 25 October 1998, with postscripts to 2008. Definition, verbatim: "By a 'superintelligence' we mean an intellect that is much smarter than the best human brains in practically every field, including scientific creativity, general wisdom and social skills." The page is cited for an early definition, not as the first use of the word: who coined it was not established, and I. J. Good's 1965 "ultraintelligent machine" is the usual earlier reference by secondary sources only. Audit 2026-11-29: the link redirected to https://nickbostrom.com/papers/how-long-before-superintelligence/; the record now carries the final URL, fetched by this build (HTTP 200, page title matches the record). Pass F (2026-12-09): no served page cites this record now; the Session 4 note on the SEC's "super intelligence (SI)" wording no longer names Bostrom.
 
 ### `src-capitalone`
 
@@ -1090,6 +1086,10 @@ Added 2026-12-07 from the semester overhaul's Phase 2 research (page read in ful
 
 The GPT-5.6 Sol, Terra and Luna rates in session-2 Appendix B8 entered the repository with the 2026-08 pull and no retrieval was recorded for them. openai.com was egress-blocked on 2026-09-12 when this record was written, so the rates are carried at M until the DW-081 re-pull records a retrieval. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): unreachable. The pricing page now lives on developers.openai.com (returned by search 2026-10-27); the Sol, Terra and Luna rates have changed since the August pull; re-pull from the model pages before teaching. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-07: (semester overhaul, Phase 2 research) pricing page read in full. MOVED: GPT-5.6 Sol $5 / $30, Terra $2 / $12, Luna $0.20 / $1.20, now behind the All models toggle; the flagship rows are GPT-6.2 Astra $8 / $40, GPT-6.2 Sol $2 / $10, GPT-6.1 Terra $1 / $5 and GPT-6 Luna $0.10 / $0.50 (FACTS openai-api-rates-gpt-5-6 and openai-api-lineup-and-rates). last_retrieved is not written because Session 2 still carries the August rates. Audit 2026-12-09 (overhaul Pass D): the GPT-5.6 rates left Session 2 with the Appendix B8 rebuild; the OpenAI token prices now shown there are the ones Artificial Analysis records beside each row (FACTS aa-cost-frontier-2026-12).
 
+### `src-owasp`
+
+Fetch of the cited link ATTEMPTED 2026-08-25 and REFUSED before it reached the source: owasp.org and genai.owasp.org are both blocked by the build environment's egress policy (403 on CONNECT), so last_retrieved stays unresolved — the cited page itself was never loaded. A SURROGATE was reachable and was read: the GitHub repository backing that exact project page, fetched 2026-08-25. Reading a surrogate is not retrieving the source and no date is written for one. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): the record is repointed from the owasp.org project page, which OWASP describes as an archive, to the project's dated announcement of the 2026 edition; the Agentic Top 10 page is genai.owasp.org/resource/2025-12-09/owasp-top-10-for-agentic-applications-for-2026; the publication date is on the owasp.org project page and in the announcement. The old link (owasp.org/www-project-top-10-for-large-language-model-applications/) is kept here as the archive. Audit 2026-11-14: the OWASP resource page (genai.owasp.org/resource/owasp-genai-llm-top-10-2026/, fetched and read) dates the LLM Top 10 2026 3 August 2026, so published moves from 4 to 3 August; the cited announcement link was not re-fetched, and the incident count in scope (6,639 against 7,714 in other summaries) is still unread. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-07: (semester overhaul, Phase 2 research) the announcement at the record link was read (dated "Sept. 2, 2026", posted September 1, 2026), with the resource page (dated "August 3, 2026") and the 2026 list: LLM01:2026 Prompt Injection is still first; Excessive Agency is third; "Hidden Context Exposure" replaces "System Prompt Leakage". The three pages say only "thousands of real-world AI security incidents": the 6,639 count and the quarter-weight are on none of them and stay unconfirmed (presumably in the PDF, not opened). Scope corrected from 4 to 3 August 2026 to agree with the published field. Pass F (2026-12-09): no served page cites this record now. The Session 4 inbox task was rebuilt on the vendor pages and FINRA, and the OWASP chips left with the old fix buttons; the record stays for the term-start read of the 2026 edition.
+
 ### `src-rao-2026`
 
 Added 2026-12-07 at the request of the interaction designs, from the semester overhaul's Phase 2 research. Abstract page read, body not read (P2-practice-shifts F39). The registry pass fetched the abstract page the same day and took the title, the three authors and the submission date from its metadata. No page cites this record yet.
@@ -1120,7 +1120,7 @@ entry names the delta and every lesson element that depends on it.
 
 2026-10-12. The four current models are now Claude Fable 5.1, Claude Opus 5.5, Claude Sonnet 5.5 and Claude Haiku 5.5 (retirement not sooner than 7 October 2027); the 2026-10-04 pull recorded Claude Haiku 4.5 as the fourth. Haiku 4.5 now sits among the legacy models. DEPENDENT LESSON ELEMENTS, RESOLVED 2026-10-12: the session-5 §02 calendar rows for Haiku 4.5 and Haiku 5.5, and the lineup bullet.
 
-### `src-owasp` — 2 reference(s)
+### `src-owasp` — 0 reference(s)
 
 2026-08-25. THE SOURCE HAS MOVED. Established from the project's own GitHub repository, which the blocked page is built from. OWASP's own words describe the cited project page as maintained as a historical archive; active development moved to github.com/GenAI-Security-Project/GenAI-LLM-Top10 and a new edition, OWASP GenAI LLM Top 10 2026, was published 2026-08-04. DEPENDENT LESSON ELEMENTS: session-4 Appendix D4's claim that prompt injection is LLM01 SURVIVES the move intact — it is LLM01:2026 Prompt Injection in the new edition, and is now anchorable to a dated edition instead of an undated page. The CITATION does not survive: the `link` field points at an archive. The 'six of ten agentic categories' half of the same sentence is separately UNCONFIRMED — an Agentic Top 10 2026 v1.0 exists (published 2025-12-01) but sits on no reachable host and its category count was not read. NOT silently updated.
 
@@ -1140,4 +1140,4 @@ retrieval happened.
 |---|---|---|
 | `src-synthid` | 6 | deepmind.google |
 | `src-kitces-advisortech` | 3 | www.kitces.com |
-| `src-owasp` | 2 | genai.owasp.org |
+| `src-owasp` | 0 | genai.owasp.org |

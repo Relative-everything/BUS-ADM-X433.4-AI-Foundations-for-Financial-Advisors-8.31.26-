@@ -5,11 +5,11 @@ the next run overwrites it.** To change an entry, change `SOURCES.md`. To change
 a reference count, change where the corpus cites the source — the counts here are
 read off the chips, never typed.
 
-**174 works, 840 references across 11 lessons.** 158 are
+**174 works, 852 references across 11 lessons.** 158 are
 cited by at least one claim; 16 are listed by a lesson without carrying a
 chip, and the reason each is exempt — or is not — is in the second table.
 
-**49 records carry at least one field this repository could not verify, and
+**39 records carry at least one field this repository could not verify, and
 every one of them is printed below as `[UNVERIFIED, needs source]` rather than omitted.** The
 rendered footer in a lesson omits an unknown field, because a footer in which
 thirty entries shout about a missing publisher helps nobody. This file is where a
@@ -19,25 +19,6 @@ reader comes for completeness, so here the gap is the point.
 ---
 
 ## Works cited
-
-### A deepfake ‘CFO’ tricked British design firm Arup in $25 million fraud
-
-**A deepfake ‘CFO’ tricked British design firm Arup in $25 million fraud**  
-`src-arup` · evidence
-
-| | |
-|---|---|
-| Author | **[UNVERIFIED, needs source]** |
-| Publisher | Fortune |
-| Link | <https://fortune.com/europe/2024/05/17/arup-deepfake-fraud-scam-victim-hong-kong-25-million-cfo/> |
-| Published | 2024-05-17 |
-| Last retrieved | **[UNVERIFIED, needs source]** |
-| Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
-| Confidence | H |
-| **Total references** | **5** |
-| Cited in | S4 `#s5` ×2 · S4 `#sCR` ×3 |
-
-Approximately $25 million across 15 transfers. The one deepfake figure the course endorses putting in front of a client.
 
 ### Advisor360
 
@@ -76,6 +57,25 @@ Advisor360's survey of 300 financial advisors, fielded in fall 2025 and released
 | Cited in | S5 `#s6` |
 
 In the 2026 survey, AI note-taking appeared as a tracked category for the first time, with 14 solutions, and the survey's co-producer called its adoption curve one of the fastest tracked; the survey also found that AI tools had not displaced the established providers in CRM, planning and portfolio software, so advisers were using AI as a supplement to their stack.
+
+### Ang, R.
+
+**Fake Zoom call with PM Wong: police release deepfake footage of scam that caused victim to hand over S$4.9 million**  
+`src-sg-deepfake-2026` · evidence
+
+| | |
+|---|---|
+| Author | Ang, R. |
+| Publisher | Mothership.sg |
+| Link | <https://mothership.sg/2026/05/pm-wong-zoom-deepfake-scam/> |
+| Published | 2026-05-17 |
+| Last retrieved | 2026-12-08 |
+| Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
+| Confidence | H |
+| **Total references** | **2** |
+| Cited in | S4 `#sDF` · S4 `#sCR` |
+
+"One victim transferred at least S$4.9 million after falling for the scam"; the fake call "featured deepfake versions of PM Wong, President Tharman Shanmugaratnam, Minister Indranee Rajah, and representatives from the Monetary Authority of Singapore (MAS)". The police news release is dated 16 May 2026. The article gives no US dollar figure, no account type and no date of discovery.
 
 ### Anthropic
 
@@ -300,8 +300,8 @@ One to two tool calls for web search on a factual query, five or more tool calls
 | Last retrieved | 2026-11-29 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **3** |
-| Cited in | S4 `#s5` · S4 `#sCR` ×2 |
+| **Total references** | **4** |
+| Cited in | S4 `#sDF` · S4 `#sCR` ×3 |
 
 Anthropic's fourth threat-intelligence report, covering misuse disrupted between December 2025 and August 2026 across seven harm areas. The case the lesson uses (GTG-20006, assessed as a Russian espionage actor) had AI agents watch security products for detections of its deployed malware and rebuild the malware until it evaded them. The lesson names no group and quotes no tradecraft beyond that sentence.
 
@@ -453,7 +453,7 @@ One actor used Claude Code to automate reconnaissance, credential harvesting, in
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **1** |
-| Cited in | S4 `#sCR` |
+| Cited in | S4 `#s5` |
 
 "A 1% attack success rate, while a significant improvement, still represents meaningful risk"; the platform docs warn that "Claude will follow commands found in content even when they conflict with your instructions"; Claude for Chrome "asks users before taking high-risk actions like publishing, purchasing, or sharing personal data".
 
@@ -934,6 +934,25 @@ The vendor's prompting page for its newest model; the title and link change with
 
 ### Anthropic
 
+**Claude in Chrome permissions guide**  
+`src-anthropic-chrome-permissions` · evidence · **moving target**
+
+| | |
+|---|---|
+| Author | Anthropic |
+| Publisher | Claude Help Center, support.claude.com article 12902446 |
+| Link | <https://support.claude.com/en/articles/12902446-claude-in-chrome-permissions-guide> |
+| Published | *not applicable* |
+| Last retrieved | 2026-12-07 |
+| Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
+| Confidence | H |
+| **Total references** | **2** |
+| Cited in | S4 `#s5` ×2 |
+
+The approval modes and what each checks: "Manually approve (Manual), formerly \"Ask before acting.\""; "Skip all approvals (Skip), formerly \"Act without asking.\" Claude doesn't pause to ask and nothing checks its actions automatically."; "no defense is perfect and no mode replaces your judgment." Mode names have changed once already (FACTS claude-approval-modes). The Session 2 design asks for this page as src-anthropic-permissions; this is that record.
+
+### Anthropic
+
 **Use Claude in Chrome safely**  
 `src-anthropic-chrome-safely` · evidence · **moving target**
 
@@ -946,8 +965,8 @@ The vendor's prompting page for its newest model; the title and link change with
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **1** |
-| Cited in | S2 `#s9` |
+| **Total references** | **3** |
+| Cited in | S2 `#s9` · S4 `#s5` ×2 |
 
 The vendor's own account of browser-agent risk: "You remain responsible for all browser actions taken by Claude performed on your behalf."; it advises against use for "Managing financial accounts or investments"; Claude is prohibited from "Engaging in stock trading or investment transactions"; "Important: The risk is not zero."; attack success "less than 0.08% against our internal testing" (the vendor's internal figure, not an independent one); whatever is visible in a tab can be captured in screenshots.
 
@@ -965,8 +984,8 @@ The vendor's own account of browser-agent risk: "You remain responsible for all 
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **1** |
-| Cited in | S0.1 `#s5` |
+| **Total references** | **5** |
+| Cited in | S0.1 `#s5` · S4 `#s5` ×3 · S4 `#sCR` |
 
 The vendor's definition of when prompt injection can succeed: "two things must be true at the same time: Claude can read information outside your trusted boundary, and can perform actions that could compromise the user."; "Avoid granting access to local files with sensitive information, like financial documents."; "Connector tools you've set to \"Always allow\" aren't screened, unless the connector marks the tool as destructive."
 
@@ -1190,13 +1209,13 @@ The Meta AI app's Discover feed showed conversations people had shared with a Sh
 | Publisher | Forbes |
 | Link | <https://www.forbes.com/sites/thomasbrewster/2021/10/14/huge-bank-fraud-uses-deep-fake-voice-tech-to-steal-millions/> |
 | Published | 2021-10-14 |
-| Last retrieved | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **1** |
-| Cited in | S4 `#sCR` |
+| **Total references** | **2** |
+| Cited in | S4 `#sDF` · S4 `#sCR` |
 
-In early 2020 the branch manager of a Japanese company's Hong Kong office authorised transfers of $35 million after a phone call from a cloned voice of a company director he knew, backed by forged emails about an acquisition; UAE investigators sought help through a US court filing in 2021.
+In early 2020 a branch manager of a Japanese company in Hong Kong received a call from a voice he recognised as the director of his parent business; criminals had "cloned the voice of a company director in the U.A.E. to steal as much as $35 million", backed by emails from the director and a hired lawyer about an acquisition; the figure is an upper bound from a court document in which the UAE sought US investigators' help.
 
 ### Brynjolfsson, E., Li, D., & Raymond, L.
 
@@ -1512,14 +1531,14 @@ The order that tells executive departments and agencies to write Super Intellige
 | Author | Federal Bureau of Investigation |
 | Publisher | FBI, Internet Crime Complaint Center |
 | Link | <https://www.fbi.gov/news/press-releases/cryptocurrency-and-ai-scams-bilk-americans-of-billions> |
-| Published | 2026-04-07 |
-| Last retrieved | **[UNVERIFIED, needs source]** |
+| Published | 2026-04-06 |
+| Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **2** |
-| Cited in | S4 `#s5` · S4 `#sCR` |
+| **Total references** | **3** |
+| Cited in | S4 `#sDF` ×2 · S4 `#sCR` |
 
-For 2025: 1,008,597 complaints and $20.877 billion in reported losses, up 26% on 2024; business email compromise $3.05 billion from 24,768 complaints; the report's first AI section counts 22,364 complaints that named AI, about $893 million, which the FBI calls an undercount because victims must recognise AI to report it.
+For 2025: 1,008,597 complaints and $20.877 billion in reported losses (the release says "nearly $21 billion"); business email compromise $3.05 billion from 24,768 complaints; the AI section "accounts for 22,364 complaints, costing Americans nearly $893 million." Neither the release nor the report calls the AI figure an undercount or a floor.
 
 ### Figueroa, M.
 
@@ -1532,7 +1551,7 @@ For 2025: 1,008,597 complaints and $20.877 billion in reported losses, up 26% on
 | Publisher | Mozilla 0Din |
 | Link | <https://0din.ai/blog/phishing-for-gemini> |
 | Published | 2025-07-10 |
-| Last retrieved | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **1** |
@@ -1631,7 +1650,7 @@ FINRA's first standalone generative-AI section: things firms "may want to consid
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **4** |
-| Cited in | S4 `#s5` ×2 · S4 `#sCR` ×2 |
+| Cited in | S4 `#s5` ×2 · S4 `#sDF` · S4 `#sCR` |
 
 A self-regulatory organisation publishing a standalone primer on an attack technique, which is the evidence for the claim that prompt injection has left the research literature.
 
@@ -1687,8 +1706,8 @@ Members must make and preserve books and records under FINRA rules, the Exchange
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **9** |
-| Cited in | S1 `#s14` ×2 · S1 `#s15` · S4 `#s1` · S4 `#s7` ×2 · S4 `#sAud` ×2 · S4 `#sCR` |
+| **Total references** | **11** |
+| Cited in | S1 `#s14` ×2 · S1 `#s15` · S4 `#s1` · S4 `#s7` ×2 · S4 `#sAud` ×2 · S4 `#s5` ×2 · S4 `#sCR` |
 
 The AI topic of FINRA's 2027 report: a quarter of member firms report using generative AI; effective practices for privacy, hallucination, vendor AI and AI agents; Notice 24-09 listed as a current resource. FINRA regulates broker-dealers, so for an RIA-only adviser this is a practice reference.
 
@@ -1878,7 +1897,7 @@ Tournament sampling in text, perturbation in image and video, and the frequency-
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
 | **Total references** | **2** |
-| Cited in | S4 `#s5` · S4 `#sCR` |
+| Cited in | S4 `#sDF` · S4 `#sCR` |
 
 PROMPTFLUX, a VBScript dropper that called the Gemini API to request obfuscated rewrites of its own source code, described as experimental and not yet able to do real damage; PROMPTSTEAL, which generated commands through a hosted model; and the report's statement that, for the first time, malware families used large language models during execution. Google disabled the associated API access.
 
@@ -2178,7 +2197,7 @@ Three Morningstar surveys in 2021 and 2022, 3,003 responses, of which 184 invest
 | Publisher | Deloitte Insights, Deloitte Center for Financial Services |
 | Link | <https://www.deloitte.com/us/en/insights/industry/financial-services/deepfake-banking-fraud-risk-on-the-rise.html> |
 | Published | 2024-05-29 |
-| Last retrieved | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
 | **Total references** | **1** |
@@ -2292,32 +2311,13 @@ Signed in with a work or school account, prompts and responses fall under enterp
 | Publisher | Microsoft Security Update Guide |
 | Link | <https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-32711> |
 | Published | 2025-06-11 |
-| Last retrieved | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **7** |
-| Cited in | S4 `#s3` · S4 `#s5` ×2 · S4 `#sCR` ×3 · S5 `#sE3` |
+| Cited in | S4 `#s3` · S4 `#sDF` ×2 · S4 `#sCR` ×3 · S5 `#sE3` |
 
-Identifier, score and mechanism of EchoLeak, verified against the public record: one crafted email could make Microsoft 365 Copilot send internal data out with no click. Kind was background until 2026-09-25, when the Appendix D4 bullet stating that mechanism was found resting on it unchipped (A20); it is now the chip on that claim. CurXecute (CVE-2025-54135) left the title with the rebuild that took it off the page.
-
-### Mothership
-
-**Fake Zoom call with PM Wong: police release deepfake footage of scam that caused victim to hand over S$4.9 million**  
-`src-sg-deepfake-2026` · evidence
-
-| | |
-|---|---|
-| Author | Mothership |
-| Publisher | Mothership.sg |
-| Link | <https://mothership.sg/2026/05/pm-wong-zoom-deepfake-scam/> |
-| Published | 2026-05-16 |
-| Last retrieved | **[UNVERIFIED, needs source]** |
-| Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
-| Confidence | H |
-| **Total references** | **1** |
-| Cited in | S4 `#sCR` |
-
-In May 2026 a Singapore businessman transferred S$4.9 million, about US$3.8 million, to a scammer-controlled corporate account after a Zoom call with deepfakes of the Prime Minister, the President and a minister; he realised on 14 May 2026. Nothing stopped it.
+Microsoft's record: "Ai command injection in M365 Copilot allows an unauthorized attacker to disclose information over a network"; CVSS 9.3; no user interaction; "This vulnerability has already been fully mitigated by Microsoft"; listed as not publicly disclosed and not exploited; acknowledgement to Aim Labs. The name EchoLeak and the one-email mechanism are not on this page; they come from the researchers' write-up, which no build has read.
 
 ### Nagli, G. (Wiz Research)
 
@@ -2509,25 +2509,6 @@ OpenAI's guide for its newest API models (GPT-6.2 Astra and Sol). Used for: "spe
 
 OpenAI's plain-language guide. Used for the four parts of a clear assignment ("the result you want, who it's for, the relevant context and constraints, and what counts as done") and for decision boundaries ("State which actions can proceed independently and which require approval, replacing blanket \"always ask\" rules with clear boundaries.").
 
-### OWASP GenAI Security Project
-
-**OWASP GenAI LLM Top 10 2026 and OWASP Top 10 for Agentic Applications 2026**  
-`src-owasp` · evidence · **moving target**
-
-| | |
-|---|---|
-| Author | OWASP GenAI Security Project |
-| Publisher | OWASP GenAI Security Project, genai.owasp.org |
-| Link | <https://genai.owasp.org/2026/09/01/owasp-genai-security-project-unveils-2026-top-10-for-llm-applications-new-agent-control-standard-and-sponsors-as-community-tops-30000-members/> |
-| Published | 2026-08-03 |
-| Last retrieved | 2026-12-07 |
-| Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
-| Confidence | H |
-| **Total references** | **2** |
-| Cited in | S4 `#sCR` ×2 |
-
-The LLM01 ranking for prompt injection in the 2026 edition of the LLM Top 10 (resource page dated 3 August 2026, announced in a release dated 2 September 2026; the incident count behind the ranking is unconfirmed) and the mapping into the agentic categories of the Top 10 for Agentic Applications for 2026 (published 9 December 2025). The ranking is revised between editions, so the position is a moving target even though the finding is not.
-
 ### Palo Alto Networks Unit 42
 
 **Fooling AI agents: web-based indirect prompt injection observed in the wild**  
@@ -2539,13 +2520,13 @@ The LLM01 ranking for prompt injection in the 2026 edition of the LLM Top 10 (re
 | Publisher | Palo Alto Networks |
 | Link | <https://unit42.paloaltonetworks.com/ai-agent-prompt-injection/> |
 | Published | 2026-03-03 |
-| Last retrieved | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **1** |
 | Cited in | S4 `#sCR` |
 
-Twenty-two payload techniques observed in real web content, from zero-size fonts and off-screen text to encoded payloads that assemble themselves at runtime; most framed as an authority override of the assistant's instructions.
+"Our research identified 22 distinct techniques attackers used in the wild to put together payloads"; delivery "often concealed through techniques like zero-sizing, CSS suppression, obfuscation". Off-screen text, payloads that assemble at runtime and the authority-override framing were not located in the passages read on 2026-12-08 and are not used on a page.
 
 ### Pew Research Center
 
@@ -2565,6 +2546,25 @@ Twenty-two payload techniques observed in real web content, from zero-size fonts
 | Cited in | S5 `#s6` |
 
 68,879 Google searches by 900 US adults in March 2025, from a panel that shared its browsing data. Users clicked a traditional result on 8% of visits when an AI summary appeared and 15% when it did not; a link inside the summary itself was clicked on 1% of such visits; users ended their session on 26% of pages with a summary against 16% without.
+
+### Prakash, P.
+
+**A deepfake ‘CFO’ tricked British design firm Arup in $25 million fraud**  
+`src-arup` · evidence
+
+| | |
+|---|---|
+| Author | Prakash, P. |
+| Publisher | Fortune |
+| Link | <https://fortune.com/europe/2024/05/17/arup-deepfake-fraud-scam-victim-hong-kong-25-million-cfo/> |
+| Published | 2024-05-17 |
+| Last retrieved | 2026-12-08 |
+| Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
+| Confidence | H |
+| **Total references** | **4** |
+| Cited in | S4 `#sDF` ×2 · S4 `#sCR` ×2 |
+
+Fortune, relaying CNN Business: an employee in Arup's Hong Kong office joined a video call "with deepfakes of Arup's CFO and other staff members" and "later transferred $25.6 million (200 million Hong Kong dollars) to the fraudsters over 15 transactions." The headline rounds to $25 million. The one deepfake figure the course endorses putting in front of a client.
 
 ### Rajasekaran, P., Dixon, E., Ryan, C., & Hadfield, J.
 
@@ -2596,7 +2596,7 @@ Twenty-two payload techniques observed in real web content, from zero-size fonts
 | Publisher | Embrace The Red |
 | Link | <https://embracethered.com/blog/posts/2024/m365-copilot-prompt-injection-tool-invocation-and-data-exfil-using-ascii-smuggling/> |
 | Published | 2024-08-26 |
-| Last retrieved | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **1** |
@@ -2732,8 +2732,8 @@ Conversations shared from ChatGPT with the "make this chat discoverable" box tic
 | Last retrieved | *not applicable* |
 | Last verified by the instructor | *not applicable* |
 | Confidence | L |
-| **Total references** | **105** |
-| Cited in | case-1 `#brief` · case-1 `#commit` · case-1 `#deliverable` · case-1 `#built` · case-2 `#brief` ×2 · case-2 `#commit` · case-2 `#deliverable` ×2 · case-2 `#built` · case-3 `#brief` · case-3 `#commit` · case-3 `#deliverable` · case-3 `#built` · case-4 `#brief` · case-4 `#commit` · case-4 `#deliverable` · case-4 `#built` · case-4 `#next` · case-5 `#brief` · case-5 `#commit` · case-5 `#deliverable` ×2 · case-5 `#built` · case-5 `#next` · S1 `#sCase` · S1 `#s9` · S2 `#s0` ×3 · S2 `#sCase` ×2 · S2 `#s6b` · S2 `#sZ` · S2 `#s9` · S2 `#sDel` · S3 `#sCase` · S3 `#s2` · S3 `#s4` ×2 · S3 `#sRag` · S3 `#s6` · S3 `#sPrep` ×2 · S3 `#s7` ×2 · S3 `#s9` · S3 `#s10` ×2 · S3 `#sChk` · S3 `#sOff` ×2 · S3 `#s12` · S3 `#s13` · S3 `#s16` · S4 `#s0` · S4 `#sCase` ×2 · S4 `#s1` ×2 · S4 `#sAnon` ×2 · S4 `#s3` · S4 `#s4` · S4 `#sRSP` ×2 · S4 `#s7` · S4 `#s5` · S4 `#s6` · S4 `#sWS` · S4 `#sAud` · S4 `#sW1` · S4 `#sW2` · S4 `#sD` · S4 `#s9` · S4 `#sCR` ×4 · S5 `#s0` · S5 `#sCase` · S5 `#s1` ×3 · S5 `#sE3` · S5 `#sE4` ×2 · S5 `#sE2` ×2 · S5 `#sE6` ×2 · S5 `#s2` ×3 · S5 `#s3` ×2 · S5 `#s4` · S5 `#sE1` · S5 `#s5` · S5 `#s7` · S5 `#s6` · S5 `#sLib` ×2 · S5 `#sE5` ×2 |
+| **Total references** | **106** |
+| Cited in | case-1 `#brief` · case-1 `#commit` · case-1 `#deliverable` · case-1 `#built` · case-2 `#brief` ×2 · case-2 `#commit` · case-2 `#deliverable` ×2 · case-2 `#built` · case-3 `#brief` · case-3 `#commit` · case-3 `#deliverable` · case-3 `#built` · case-4 `#brief` · case-4 `#commit` · case-4 `#deliverable` · case-4 `#built` · case-4 `#next` · case-5 `#brief` · case-5 `#commit` · case-5 `#deliverable` ×2 · case-5 `#built` · case-5 `#next` · S1 `#sCase` · S1 `#s9` · S2 `#s0` ×3 · S2 `#sCase` ×2 · S2 `#s6b` · S2 `#sZ` · S2 `#s9` · S2 `#sDel` · S3 `#sCase` · S3 `#s2` · S3 `#s4` ×2 · S3 `#sRag` · S3 `#s6` · S3 `#sPrep` ×2 · S3 `#s7` ×2 · S3 `#s9` · S3 `#s10` ×2 · S3 `#sChk` · S3 `#sOff` ×2 · S3 `#s12` · S3 `#s13` · S3 `#s16` · S4 `#s0` · S4 `#sCase` ×2 · S4 `#s1` ×2 · S4 `#sAnon` ×2 · S4 `#s3` · S4 `#s4` · S4 `#sRSP` ×2 · S4 `#s7` · S4 `#s6` · S4 `#sWS` · S4 `#sAud` · S4 `#sW1` · S4 `#sW2` · S4 `#s5` ×2 · S4 `#sDF` · S4 `#sD` · S4 `#s9` · S4 `#sCR` ×3 · S5 `#s0` · S5 `#sCase` · S5 `#s1` ×3 · S5 `#sE3` · S5 `#sE4` ×2 · S5 `#sE2` ×2 · S5 `#sE6` ×2 · S5 `#s2` ×3 · S5 `#s3` ×2 · S5 `#s4` · S5 `#sE1` · S5 `#s5` · S5 `#s7` · S5 `#s6` · S5 `#sLib` ×2 · S5 `#sE5` ×2 |
 
 Entirely synthetic. Every figure, document and family fact is invented, including the 2011 wills, the 2009 beneficiary form and the 2024 Roth conversion memorandum. Not based on any client, living or dead.
 
@@ -2767,7 +2767,7 @@ Entirely synthetic. Every figure, document and family fact is invented, includin
 | Publisher | Trail of Bits blog |
 | Link | <https://blog.trailofbits.com/2025/08/21/weaponizing-image-scaling-against-production-ai-systems/> |
 | Published | 2025-08-21 |
-| Last retrieved | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **1** |
@@ -2923,7 +2923,7 @@ The compliance dates of the 2024 amendments, 3 December 2025 for larger entities
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **15** |
-| Cited in | S3 `#sPol` · S3 `#s16` · S4 `#s1` ×3 · S4 `#s7` · S4 `#s5` · S4 `#sAud` ×2 · S4 `#s9` ×2 · S4 `#sCR` ×4 |
+| Cited in | S3 `#sPol` · S3 `#s16` · S4 `#s1` ×3 · S4 `#s7` · S4 `#sAud` ×2 · S4 `#sDF` · S4 `#s9` ×2 · S4 `#sCR` ×4 |
 
 §VII, Risk Areas Impacting Various Market Participants. A.1 cybersecurity, including ransomware, data loss prevention, incident response and third-party service providers; A.2 emerging financial technology, where the document calls AI "super intelligence (SI)": preparation for SI-related cyberattacks such as SI-generated phishing and synthetic or deepfake voice and video, policies and procedures relating to monitoring SI, and whether representations are fair and accurate; A.3 Regulation S-ID and Regulation S-P, including customer notification procedures and oversight of service providers under the amended rule. The disclaimer page states the document "has no legal force or effect".
 
@@ -3035,11 +3035,10 @@ source that does not belong in that lesson's footer.
 
 | Source | Kind | Listed by | Exempt? |
 |---|---|---|---|
-| `src-anthropic-chrome-permissions` | evidence |  | **NO — finding** |
 | `src-anthropic-skills-best-practices` | evidence |  | **NO — finding** |
 | `src-agent-skills-aaif` | evidence |  | **NO — finding** |
 | `src-claude-personal-finance` | evidence |  | **NO — finding** |
-| `src-bostrom-superintelligence` | evidence | S4 | **NO — finding** |
+| `src-bostrom-superintelligence` | evidence |  | **NO — finding** |
 | `src-capitalone` | background |  | yes, by kind |
 | `src-finra-agents-2026` | evidence |  | **NO — finding** |
 | `src-hallowell` | fabricated | S4 | yes, by kind |
@@ -3049,5 +3048,6 @@ source that does not belong in that lesson's footer.
 | `src-laplace` | background | S2 | yes, by kind |
 | `src-openai-pricing` | evidence |  | **NO — finding** |
 | `src-openai-deprecations` | evidence |  | **NO — finding** |
+| `src-owasp` | evidence |  | **NO — finding** |
 | `src-rao-2026` | evidence |  | **NO — finding** |
 | `src-equifax` | background |  | yes, by kind |

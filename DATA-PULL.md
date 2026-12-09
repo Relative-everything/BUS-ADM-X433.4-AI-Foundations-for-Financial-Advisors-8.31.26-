@@ -8,8 +8,8 @@ set rather than a reconciliation between two files that will drift the way the
 appendix index drifted. Every row below is derived from a `moving_target` record
 in `SOURCES.md` and from the chips the corpus actually carries.
 
-**82 of 174 works are moving targets, feeding 417 of
-840 references.**
+**82 of 174 works are moving targets, feeding 423 of
+852 references.**
 
 
 ---
@@ -419,6 +419,24 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 |---|---|---|---|---|
 | ANTHROPIC-PROMPTING-NEWEST-001 | S2 | 2026-12-07 | **[UNVERIFIED, needs source]** | — |
 
+### `src-anthropic-cowork-safely` — Use Claude Cowork safely
+
+| | |
+|---|---|
+| Figure class | `vendor_policy` |
+| Index version | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-07 |
+| Last verified by the instructor | **EMPTY** |
+| Re-check before | every teaching of Session 4 and of Session 0.1 section 05 |
+| References | 5 |
+| Feeds | S0.1 `#s5` · S4 `#s5` ×3 · S4 `#sCR` |
+
+**Registered retrievals**
+
+| Pull | Lesson | Retrieved | Index version | Figures it landed in |
+|---|---|---|---|---|
+| ANTHROPIC-COWORK-SAFELY-001 | S4 | 2026-12-07 | **[UNVERIFIED, needs source]** | — |
+
 ### `src-gemini-privacy` — Gemini Apps Privacy Hub
 
 | | |
@@ -647,6 +665,25 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 |---|---|---|---|---|
 | ANTHROPIC-AUP-001 | S4 | 2026-12-07 | **[UNVERIFIED, needs source]** | — |
 
+### `src-anthropic-chrome-safely` — Use Claude in Chrome safely
+
+| | |
+|---|---|
+| Figure class | `vendor_policy` |
+| Index version | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-07 |
+| Last verified by the instructor | **EMPTY** |
+| Re-check before | every teaching of Session 4 |
+| References | 3 |
+| Feeds | S2 `#s9` · S4 `#s5` ×2 |
+
+**Registered retrievals**
+
+| Pull | Lesson | Retrieved | Index version | Figures it landed in |
+|---|---|---|---|---|
+| ANTHROPIC-CHROME-SAFELY-001 | S2 | 2026-12-07 | **[UNVERIFIED, needs source]** | — |
+| ANTHROPIC-CHROME-SAFELY-002 | S4 | 2026-12-07 | **[UNVERIFIED, needs source]** | — |
+
 ### `src-finra2507` — Regulatory Notice 25-07 (request for comment, 14 April 2025)
 
 | | |
@@ -664,18 +701,6 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | Pull | Lesson | Retrieved | Index version | Figures it landed in |
 |---|---|---|---|---|
 | FINRA2507-001 | S3 | 2026-12-07 | **[UNVERIFIED, needs source]** | — |
-
-### `src-owasp` — OWASP GenAI LLM Top 10 2026 and OWASP Top 10 for Agentic Applications 2026
-
-| | |
-|---|---|
-| Figure class | `leaderboard_position` |
-| Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | 2026-12-07 |
-| Last verified by the instructor | **EMPTY** |
-| Re-check before | session-4 Appendix D4 cites this record (three chips); the link points at the 2025 archive and the 2026 edition's URL is confirmed from a browser (term-start checklist item 11) |
-| References | 2 |
-| Feeds | S4 `#sCR` ×2 |
 
 ### `src-ms-copilot-edp` — Enterprise data protection in Microsoft 365 Copilot and Microsoft 365 Copilot Chat
 
@@ -841,6 +866,24 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | References | 2 |
 | Feeds | S1 `#s2` · S1 `#s8` |
 
+### `src-anthropic-chrome-permissions` — Claude in Chrome permissions guide
+
+| | |
+|---|---|
+| Figure class | `vendor_policy` |
+| Index version | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-07 |
+| Last verified by the instructor | **EMPTY** |
+| Re-check before | every teaching of Session 4 and of the Session 2 delegation section |
+| References | 2 |
+| Feeds | S4 `#s5` ×2 |
+
+**Registered retrievals**
+
+| Pull | Lesson | Retrieved | Index version | Figures it landed in |
+|---|---|---|---|---|
+| ANTHROPIC-CHROME-PERMISSIONS-001 | S4 | 2026-12-07 | **[UNVERIFIED, needs source]** | — |
+
 ### `src-claude-plugins-page` — One Plugins page in Claude
 
 | | |
@@ -983,7 +1026,7 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | Last verified by the instructor | **EMPTY** |
 | Re-check before | every teaching of session-4 Appendix D4 |
 | References | 1 |
-| Feeds | S4 `#sCR` |
+| Feeds | S4 `#s5` |
 
 ### `src-api-migration-2026-10-21` — Migrating to API version 2026-10-21
 
@@ -1165,36 +1208,6 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 |---|---|---|---|---|
 | GEMINI-MODELS-001 | S1 | 2026-12-08 | **[UNVERIFIED, needs source]** | the deprecation date and the routing to Gemini 4 Carbon (FACTS gemini-4-model-ids; read in a browser 2026-12-08) |
 
-### `src-anthropic-chrome-safely` — Use Claude in Chrome safely
-
-| | |
-|---|---|
-| Figure class | `vendor_policy` |
-| Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | 2026-12-07 |
-| Last verified by the instructor | **EMPTY** |
-| Re-check before | every teaching of Session 4 |
-| References | 1 |
-| Feeds | S2 `#s9` |
-
-**Registered retrievals**
-
-| Pull | Lesson | Retrieved | Index version | Figures it landed in |
-|---|---|---|---|---|
-| ANTHROPIC-CHROME-SAFELY-001 | S2 | 2026-12-07 | **[UNVERIFIED, needs source]** | — |
-
-### `src-anthropic-cowork-safely` — Use Claude Cowork safely
-
-| | |
-|---|---|
-| Figure class | `vendor_policy` |
-| Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | 2026-12-07 |
-| Last verified by the instructor | **EMPTY** |
-| Re-check before | every teaching of Session 4 and of Session 0.1 section 05 |
-| References | 1 |
-| Feeds | S0.1 `#s5` |
-
 ### `src-colorado-ag-ai` — Artificial Intelligence (the Colorado Attorney General's page on Senate Bill 26-189 and its rules)
 
 | | |
@@ -1237,6 +1250,18 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | References | 0 |
 | Feeds | *nothing on the page* |
 
+### `src-owasp` — OWASP GenAI LLM Top 10 2026 and OWASP Top 10 for Agentic Applications 2026
+
+| | |
+|---|---|
+| Figure class | `leaderboard_position` |
+| Index version | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-07 |
+| Last verified by the instructor | **EMPTY** |
+| Re-check before | session-4 Appendix D4 cites this record (three chips); the link points at the 2025 archive and the 2026 edition's URL is confirmed from a browser (term-start checklist item 11) |
+| References | 0 |
+| Feeds | *nothing on the page* |
+
 ### `src-openai-deprecations` — Deprecations
 
 | | |
@@ -1246,18 +1271,6 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** |
 | Re-check before | every teaching of Session 5 section 00 |
-| References | 0 |
-| Feeds | *nothing on the page* |
-
-### `src-anthropic-chrome-permissions` — Claude in Chrome permissions guide
-
-| | |
-|---|---|
-| Figure class | `vendor_policy` |
-| Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | 2026-12-07 |
-| Last verified by the instructor | **EMPTY** |
-| Re-check before | every teaching of Session 4 and of the Session 2 delegation section |
 | References | 0 |
 | Feeds | *nothing on the page* |
 

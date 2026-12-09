@@ -797,13 +797,11 @@ link:           https://nickbostrom.com/papers/how-long-before-superintelligence
 published:      1998
 last_retrieved: 2026-11-29
 last_verified:
-retrieval_note: The author's page fetched and read 2026-11-14: written 1997, revised 25 October 1998, with postscripts to 2008. Definition, verbatim: "By a 'superintelligence' we mean an intellect that is much smarter than the best human brains in practically every field, including scientific creativity, general wisdom and social skills." The page is cited for an early definition, not as the first use of the word: who coined it was not established, and I. J. Good's 1965 "ultraintelligent machine" is the usual earlier reference by secondary sources only. Audit 2026-11-29: the link redirected to https://nickbostrom.com/papers/how-long-before-superintelligence/; the record now carries the final URL, fetched by this build (HTTP 200, page title matches the record).
+retrieval_note: The author's page fetched and read 2026-11-14: written 1997, revised 25 October 1998, with postscripts to 2008. Definition, verbatim: "By a 'superintelligence' we mean an intellect that is much smarter than the best human brains in practically every field, including scientific creativity, general wisdom and social skills." The page is cited for an early definition, not as the first use of the word: who coined it was not established, and I. J. Good's 1965 "ultraintelligent machine" is the usual earlier reference by secondary sources only. Audit 2026-11-29: the link redirected to https://nickbostrom.com/papers/how-long-before-superintelligence/; the record now carries the final URL, fetched by this build (HTTP 200, page title matches the record). Pass F (2026-12-09): no served page cites this record now; the Session 4 note on the SEC's "super intelligence (SI)" wording no longer names Bostrom.
 confidence:     H
 kind:           evidence
 moving_target:  false
 scope:          An early and much-cited definition of superintelligence as an intellect far beyond the best human minds in practically every field. Cited for what the word meant before a federal order adopted it as a name for AI.
-used_for.session-4: the 1998 definition of superintelligence, set against the federal usage (§02)
-last_retrieved.session-4: 2026-11-14
 ```
 
 ## src-kessler
@@ -876,7 +874,7 @@ confidence:     H
 kind:           evidence
 moving_target:  false
 scope:          A self-regulatory organisation publishing a standalone primer on an attack technique, which is the evidence for the claim that prompt injection has left the research literature.
-used_for.session-4: FINRA's March 2026 primer on prompt injection (Appendix D4)
+used_for.session-4: the sentence that a generative AI system "cannot reliably distinguish between legitimate operational instructions and these hidden malicious commands" (section 05); the March 2026 resource (Appendix D4)
 ```
 
 ## src-daly
@@ -907,7 +905,7 @@ link:           https://genai.owasp.org/2026/09/01/owasp-genai-security-project-
 published:      2026-08-03
 last_retrieved: 2026-12-07
 last_verified:
-retrieval_note: Fetch of the cited link ATTEMPTED 2026-08-25 and REFUSED before it reached the source: owasp.org and genai.owasp.org are both blocked by the build environment's egress policy (403 on CONNECT), so last_retrieved stays unresolved — the cited page itself was never loaded. A SURROGATE was reachable and was read: the GitHub repository backing that exact project page, fetched 2026-08-25. Reading a surrogate is not retrieving the source and no date is written for one. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): the record is repointed from the owasp.org project page, which OWASP describes as an archive, to the project's dated announcement of the 2026 edition; the Agentic Top 10 page is genai.owasp.org/resource/2025-12-09/owasp-top-10-for-agentic-applications-for-2026; the publication date is on the owasp.org project page and in the announcement. The old link (owasp.org/www-project-top-10-for-large-language-model-applications/) is kept here as the archive. Audit 2026-11-14: the OWASP resource page (genai.owasp.org/resource/owasp-genai-llm-top-10-2026/, fetched and read) dates the LLM Top 10 2026 3 August 2026, so published moves from 4 to 3 August; the cited announcement link was not re-fetched, and the incident count in scope (6,639 against 7,714 in other summaries) is still unread. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-07: (semester overhaul, Phase 2 research) the announcement at the record link was read (dated "Sept. 2, 2026", posted September 1, 2026), with the resource page (dated "August 3, 2026") and the 2026 list: LLM01:2026 Prompt Injection is still first; Excessive Agency is third; "Hidden Context Exposure" replaces "System Prompt Leakage". The three pages say only "thousands of real-world AI security incidents": the 6,639 count and the quarter-weight are on none of them and stay unconfirmed (presumably in the PDF, not opened). Scope corrected from 4 to 3 August 2026 to agree with the published field.
+retrieval_note: Fetch of the cited link ATTEMPTED 2026-08-25 and REFUSED before it reached the source: owasp.org and genai.owasp.org are both blocked by the build environment's egress policy (403 on CONNECT), so last_retrieved stays unresolved — the cited page itself was never loaded. A SURROGATE was reachable and was read: the GitHub repository backing that exact project page, fetched 2026-08-25. Reading a surrogate is not retrieving the source and no date is written for one. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): the record is repointed from the owasp.org project page, which OWASP describes as an archive, to the project's dated announcement of the 2026 edition; the Agentic Top 10 page is genai.owasp.org/resource/2025-12-09/owasp-top-10-for-agentic-applications-for-2026; the publication date is on the owasp.org project page and in the announcement. The old link (owasp.org/www-project-top-10-for-large-language-model-applications/) is kept here as the archive. Audit 2026-11-14: the OWASP resource page (genai.owasp.org/resource/owasp-genai-llm-top-10-2026/, fetched and read) dates the LLM Top 10 2026 3 August 2026, so published moves from 4 to 3 August; the cited announcement link was not re-fetched, and the incident count in scope (6,639 against 7,714 in other summaries) is still unread. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-07: (semester overhaul, Phase 2 research) the announcement at the record link was read (dated "Sept. 2, 2026", posted September 1, 2026), with the resource page (dated "August 3, 2026") and the 2026 list: LLM01:2026 Prompt Injection is still first; Excessive Agency is third; "Hidden Context Exposure" replaces "System Prompt Leakage". The three pages say only "thousands of real-world AI security incidents": the 6,639 count and the quarter-weight are on none of them and stay unconfirmed (presumably in the PDF, not opened). Scope corrected from 4 to 3 August 2026 to agree with the published field. Pass F (2026-12-09): no served page cites this record now. The Session 4 inbox task was rebuilt on the vendor pages and FINRA, and the OWASP chips left with the old fix buttons; the record stays for the term-start read of the 2026 edition.
 content_changed: 2026-08-25. THE SOURCE HAS MOVED. Established from the project's own GitHub repository, which the blocked page is built from. OWASP's own words describe the cited project page as maintained as a historical archive; active development moved to github.com/GenAI-Security-Project/GenAI-LLM-Top10 and a new edition, OWASP GenAI LLM Top 10 2026, was published 2026-08-04. DEPENDENT LESSON ELEMENTS: session-4 Appendix D4's claim that prompt injection is LLM01 SURVIVES the move intact — it is LLM01:2026 Prompt Injection in the new edition, and is now anchorable to a dated edition instead of an undated page. The CITATION does not survive: the `link` field points at an archive. The 'six of ten agentic categories' half of the same sentence is separately UNCONFIRMED — an Agentic Top 10 2026 v1.0 exists (published 2025-12-01) but sits on no reachable host and its category count was not read. NOT silently updated.
 confidence:     H
 kind:           evidence
@@ -915,7 +913,6 @@ moving_target:  true
 figure_class:   leaderboard_position
 recheck_before: session-4 Appendix D4 cites this record (three chips); the link points at the 2025 archive and the 2026 edition's URL is confirmed from a browser (term-start checklist item 11)
 scope:          The LLM01 ranking for prompt injection in the 2026 edition of the LLM Top 10 (resource page dated 3 August 2026, announced in a release dated 2 September 2026; the incident count behind the ranking is unconfirmed) and the mapping into the agentic categories of the Top 10 for Agentic Applications for 2026 (published 9 December 2025). The ranking is revised between editions, so the position is a moving target even though the finding is not.
-used_for.session-4: least privilege and human approval for high-risk actions as the fixes that hold against prompt injection (Appendix D4)
 ```
 
 ## src-cve
@@ -926,14 +923,14 @@ author:         Microsoft Security Response Center
 publisher:      Microsoft Security Update Guide
 link:           https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-32711
 published:      2025-06-11
-last_retrieved: [UNVERIFIED, needs source]
+last_retrieved: 2026-12-08
 last_verified:
-retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. The MSRC advisory is the primary; the EchoLeak name is Aim Security's; the NVD record at nvd.nist.gov/vuln/detail/CVE-2025-32711 was not confirmed from a browser. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read.
+retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. The MSRC advisory is the primary; the EchoLeak name is Aim Security's; the NVD record at nvd.nist.gov/vuln/detail/CVE-2025-32711 was not confirmed from a browser. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read. Audit 2026-12-08 (browser read B27): MSRC page read; identifier, score, release date and no-user-interaction confirmed. Scope rewritten to the page's words.
 confidence:     H
 kind:           evidence
 moving_target:  false
-scope:          Identifier, score and mechanism of EchoLeak, verified against the public record: one crafted email could make Microsoft 365 Copilot send internal data out with no click. Kind was background until 2026-09-25, when the Appendix D4 bullet stating that mechanism was found resting on it unchipped (A20); it is now the chip on that claim. CurXecute (CVE-2025-54135) left the title with the rebuild that took it off the page.
-used_for.session-4: the public vulnerability record for EchoLeak (Appendix D4)
+scope: Microsoft's record: "Ai command injection in M365 Copilot allows an unauthorized attacker to disclose information over a network"; CVSS 9.3; no user interaction; "This vulnerability has already been fully mitigated by Microsoft"; listed as not publicly disclosed and not exploited; acknowledgement to Aim Labs. The name EchoLeak and the one-email mechanism are not on this page; they come from the researchers' write-up, which no build has read.
+used_for.session-4: the public vulnerability record for CVE-2025-32711, quoted without the name EchoLeak (Appendix D4)
 used_for.session-5: the did-what-the-text-said failure type, EchoLeak (Appendix E3)
 ```
 
@@ -945,32 +942,32 @@ author:         Lalchand, S., Srinivas, V., Maggiore, B., & Henderson, J.
 publisher:      Deloitte Insights, Deloitte Center for Financial Services
 link:           https://www.deloitte.com/us/en/insights/industry/financial-services/deepfake-banking-fraud-risk-on-the-rise.html
 published:      2024-05-29
-last_retrieved: [UNVERIFIED, needs source]
+last_retrieved: 2026-12-08
 last_verified:
-retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. The primary report; $12.3 billion to $40 billion by 2027, a 32 percent compound rate, stated as a forecast. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read.
+retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. The primary report; $12.3 billion to $40 billion by 2027, a 32 percent compound rate, stated as a forecast. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read. Audit 2026-12-08 (browser read B36): page read; the $40 billion sentence quoted on the page is verbatim.
 confidence:     M
 kind:           evidence
 moving_target:  false
 scope:          US GenAI-enabled fraud losses projected from $12.3bn (2023) to $40bn (2027). A PROJECTION, NOT A MEASUREMENT, and the page says so.
-used_for.session-4: the projected scale of generative-AI fraud, labelled a projection on the four-attack board (Appendix D4)
+used_for.session-4: the projected scale of generative-AI fraud, quoted and labelled a 2024 projection for 2027 on the four-attack board (Appendix D4)
 ```
 
 ## src-arup
 
 ```source
 title:          A deepfake ‘CFO’ tricked British design firm Arup in $25 million fraud
-author:         [UNVERIFIED, needs source]
+author: Prakash, P.
 publisher:      Fortune
 link:           https://fortune.com/europe/2024/05/17/arup-deepfake-fraud-scam-victim-hong-kong-25-million-cfo/
 published:      2024-05-17
-last_retrieved: [UNVERIFIED, needs source]
+last_retrieved: 2026-12-08
 last_verified:
-retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. The FT page is unreachable and ft.com is not indexed for the search tool; the FT's own post of 17 May 2024 says $25mn in 15 transfers to five Hong Kong banks; secondary coverage agrees (HK$200m). The FT headline still needs FT access (GAP). Audit 2026-11-29: still no reachable FT URL (ft.com refuses the build's fetch and the search tool); Fortune's report of 2024-05-17 is the indexed alternative. Replacement is with the instructor (DW row). Instructor decision 2026-11-29: recited from the unreachable FT page to Fortune's report of the same date, which the search index shows reporting about $25.6 million (HK$200 million) in 15 transfers, confirmed by Arup; title is the page title as indexed; byline not shown in search results; page not read by this build; confidence stays H on the two-independent-sources rule (Fortune, CNN as syndicated, ENR agree on the figure and the 15 transfers). Audit 2026-12-07: (semester overhaul, Phase 2 research) not re-read by the research (fortune.com not attempted). Phase 1 (Session 4, F06) found the in-text source line names the Financial Times while this record is Fortune, and two figures ($25 million, $25.6 million) under one chip; both are page fixes.
+retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. The FT page is unreachable and ft.com is not indexed for the search tool; the FT's own post of 17 May 2024 says $25mn in 15 transfers to five Hong Kong banks; secondary coverage agrees (HK$200m). The FT headline still needs FT access (GAP). Audit 2026-11-29: still no reachable FT URL (ft.com refuses the build's fetch and the search tool); Fortune's report of 2024-05-17 is the indexed alternative. Replacement is with the instructor (DW row). Instructor decision 2026-11-29: recited from the unreachable FT page to Fortune's report of the same date, which the search index shows reporting about $25.6 million (HK$200 million) in 15 transfers, confirmed by Arup; title is the page title as indexed; byline not shown in search results; page not read by this build; confidence stays H on the two-independent-sources rule (Fortune, CNN as syndicated, ENR agree on the figure and the 15 transfers). Audit 2026-12-07: (semester overhaul, Phase 2 research) not re-read by the research (fortune.com not attempted). Phase 1 (Session 4, F06) found the in-text source line names the Financial Times while this record is Fortune, and two figures ($25 million, $25.6 million) under one chip; both are page fixes. Audit 2026-12-08 (browser read B05): article read; byline Prarthana Prakash, 17 May 2024; Fortune relays CNN Business. Pass F gives one figure on the page, $25.6 million (HK$200 million), and names Fortune in the source line.
 confidence:     H
 kind:           evidence
 moving_target:  false
-scope:          Approximately $25 million across 15 transfers. The one deepfake figure the course endorses putting in front of a client.
-used_for.session-4: the Arup deepfake video-call loss (Appendix D4)
+scope: Fortune, relaying CNN Business: an employee in Arup's Hong Kong office joined a video call "with deepfakes of Arup's CFO and other staff members" and "later transferred $25.6 million (200 million Hong Kong dollars) to the fraudsters over 15 transactions." The headline rounds to $25 million. The one deepfake figure the course endorses putting in front of a client.
+used_for.session-4: the Arup deepfake video-call loss, $25.6 million (HK$200 million) over 15 transactions (Appendix D4)
 ```
 
 ## src-synthid
@@ -1444,12 +1441,12 @@ link:           https://www.anthropic.com/threat-intelligence-report-september-2
 published:      2026-09
 last_retrieved: 2026-11-29
 last_verified:
-retrieval_note: Retrieved 2026-09-27 through a summarising fetch, not read whole. The passage the lesson rests on was returned verbatim: "If their monitoring AI agents identified that any of their deployed malware was detected by a security product, agents would then set about the process of autonomously modifying and rebuilding the malware to evade the existing detections." Read the report before teaching the case. Audit 2026-10-27 (fetched in full): verified. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record).
+retrieval_note: Retrieved 2026-09-27 through a summarising fetch, not read whole. The passage the lesson rests on was returned verbatim: "If their monitoring AI agents identified that any of their deployed malware was detected by a security product, agents would then set about the process of autonomously modifying and rebuilding the malware to evade the existing detections." Read the report before teaching the case. Audit 2026-10-27 (fetched in full): verified. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Audit 2026-12-08 (semester overhaul, Phase 5 batch 3): the $1.5 to 2.5 million figure belongs to an earlier data-theft intrusion, not to the prompt injection; Pass F rewrote the Session 4 sentence to say so.
 confidence:     H
 kind:           evidence
 moving_target:  false
 scope:          Anthropic's fourth threat-intelligence report, covering misuse disrupted between December 2025 and August 2026 across seven harm areas. The case the lesson uses (GTG-20006, assessed as a Russian espionage actor) had AI agents watch security products for detections of its deployed malware and rebuild the malware until it evaded them. The lesson names no group and quotes no tradecraft beyond that sentence.
-used_for.session-4: an espionage group's agents watching security tools for detections of their malware and rebuilding it until undetected (Appendix D4)
+used_for.session-4: an espionage group's agents watching security tools for detections of their malware and rebuilding it until undetected; and a financially motivated group that injected instructions into an AI vendor's evaluation sandbox, having earlier sought between $1.5 and 2.5 million for data from a separate intrusion (Appendix D4)
 ```
 
 ## src-gtig-ai
@@ -1694,32 +1691,32 @@ author:         Brewster, T.
 publisher:      Forbes
 link:           https://www.forbes.com/sites/thomasbrewster/2021/10/14/huge-bank-fraud-uses-deep-fake-voice-tech-to-steal-millions/
 published:      2021-10-14
-last_retrieved: [UNVERIFIED, needs source]
+last_retrieved: 2026-12-08
 last_verified:
-retrieval_note: NOT RETRIEVED. forbes.com is egress-blocked from this build environment (2026-09-27). Cross-checked against search snippets from Dark Reading, Unite.AI, SingularityHub and Interesting Engineering (October 2021), all consistent on the amount, the year and the court filing Forbes reported. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Forbes' own text describes the victim as a branch manager of a Japanese company, not a UAE bank; the UAE is the investigating jurisdiction. Secondary outlets paraphrase it as a bank manager. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read.
+retrieval_note: NOT RETRIEVED. forbes.com is egress-blocked from this build environment (2026-09-27). Cross-checked against search snippets from Dark Reading, Unite.AI, SingularityHub and Interesting Engineering (October 2021), all consistent on the amount, the year and the court filing Forbes reported. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Forbes' own text describes the victim as a branch manager of a Japanese company, not a UAE bank; the UAE is the investigating jurisdiction. Secondary outlets paraphrase it as a bank manager. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read. Audit 2026-12-08 (browser read B38): article read in full; the figure is "as much as $35 million", so the page now says "up to".
 confidence:     H
 kind:           evidence
 moving_target:  false
-scope:          In early 2020 the branch manager of a Japanese company's Hong Kong office authorised transfers of $35 million after a phone call from a cloned voice of a company director he knew, backed by forged emails about an acquisition; UAE investigators sought help through a US court filing in 2021.
-used_for.session-4: the second bar on the bill: a voice alone, $35 million (Appendix D4)
+scope: In early 2020 a branch manager of a Japanese company in Hong Kong received a call from a voice he recognised as the director of his parent business; criminals had "cloned the voice of a company director in the U.A.E. to steal as much as $35 million", backed by emails from the director and a hired lawyer about an acquisition; the figure is an upper bound from a court document in which the UAE sought US investigators' help.
+used_for.session-4: the second bar on the bill: a voice alone, up to $35 million (Appendix D4)
 ```
 
 ## src-sg-deepfake-2026
 
 ```source
 title:          Fake Zoom call with PM Wong: police release deepfake footage of scam that caused victim to hand over S$4.9 million
-author:         Mothership
+author: Ang, R.
 publisher:      Mothership.sg
 link:           https://mothership.sg/2026/05/pm-wong-zoom-deepfake-scam/
-published:      2026-05-16
-last_retrieved: [UNVERIFIED, needs source]
+published: 2026-05-17
+last_retrieved: 2026-12-08
 last_verified:
-retrieval_note: NOT RETRIEVED. mothership.sg is egress-blocked from this build environment (2026-09-27). Cross-checked against search snippets from the South China Morning Post, The Star (Malaysia), Malay Mail, VnExpress International and Fintech News Singapore, all consistent on the amount and the dates; the Singapore Police Force released the deepfake footage on 16 May 2026. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. S$4.9 million (about US$3.8 million), deepfakes of the Prime Minister, President Tharman and Minister Indranee, realised 14 May 2026; the Singapore Police Force media release of 16 May 2026 and Malay Mail (17 May 2026) corroborate. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read.
+retrieval_note: NOT RETRIEVED. mothership.sg is egress-blocked from this build environment (2026-09-27). Cross-checked against search snippets from the South China Morning Post, The Star (Malaysia), Malay Mail, VnExpress International and Fintech News Singapore, all consistent on the amount and the dates; the Singapore Police Force released the deepfake footage on 16 May 2026. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. S$4.9 million (about US$3.8 million), deepfakes of the Prime Minister, President Tharman and Minister Indranee, realised 14 May 2026; the Singapore Police Force media release of 16 May 2026 and Malay Mail (17 May 2026) corroborate. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read. Audit 2026-12-08 (browser read B08): article read; byline Russell Ang, 17 May 2026. The US dollar conversion, the corporate account and the 14 May date are not on the page and left the scope; Session 4 shows the Singapore dollar figure only.
 confidence:     H
 kind:           evidence
 moving_target:  false
-scope:          In May 2026 a Singapore businessman transferred S$4.9 million, about US$3.8 million, to a scammer-controlled corporate account after a Zoom call with deepfakes of the Prime Minister, the President and a minister; he realised on 14 May 2026. Nothing stopped it.
-used_for.session-4: the third bar on the bill: a private individual, a video call with officials (Appendix D4)
+scope: "One victim transferred at least S$4.9 million after falling for the scam"; the fake call "featured deepfake versions of PM Wong, President Tharman Shanmugaratnam, Minister Indranee Rajah, and representatives from the Monetary Authority of Singapore (MAS)". The police news release is dated 16 May 2026. The article gives no US dollar figure, no account type and no date of discovery.
+used_for.session-4: the third case on the bill: a video call with deepfaked officials, at least S$4.9 million, shown in Singapore dollars and not drawn on the US dollar scale (Appendix D4)
 ```
 
 ## src-fbi-ic3-2025
@@ -1729,14 +1726,14 @@ title:          Cryptocurrency and AI scams bilk Americans of billions: 2025 Int
 author:         Federal Bureau of Investigation
 publisher:      FBI, Internet Crime Complaint Center
 link:           https://www.fbi.gov/news/press-releases/cryptocurrency-and-ai-scams-bilk-americans-of-billions
-published:      2026-04-07
-last_retrieved: [UNVERIFIED, needs source]
+published: 2026-04-06
+last_retrieved: 2026-12-08
 last_verified:
-retrieval_note: NOT RETRIEVED. fbi.gov and ic3.gov are egress-blocked from this build environment (2026-09-27). Figures are consistent across search snippets of the FBI press release and of SpyCloud, SecureWorld, Paubox, Abnormal, McDonald Hopkins and Alston & Bird. The report is at ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. All headline figures confirmed (1,008,597 complaints, $20.877 billion, up 26 percent, BEC $3.05 billion from 24,768, AI 22,364 complaints and about $893 million); outlets split the release date between 6 and 7 April 2026. Supplement: the IC3 2025 Annual Report PDF (ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf) as the primary. Audit 2026-11-14: the 2025 Internet Crime Report itself (ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf, 66 pages, fetched and read) gives 1,008,597 complaints, $20.877 billion in losses, a 26% increase, and 22,364 AI-related complaints with $893,346,472 in losses. "Cyber-enabled fraud" is the report's name for a subset, 452,868 complaints and $17.697 billion, so the Session 4 caption now says reported internet crime. The press release at this record's link (fbi.gov) is not an allowed host and was not fetched, so last_retrieved does not move. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read. Audit 2026-12-07: (semester overhaul, Phase 2 research) the report itself is readable at https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf (read): 1,008,597 complaints, $20.877 billion in losses, "AI Related 22,364" complaints and "$893,346,472". The fbi.gov link of this record is still unreachable; ic3.gov is the verifiable host.
+retrieval_note: NOT RETRIEVED. fbi.gov and ic3.gov are egress-blocked from this build environment (2026-09-27). Figures are consistent across search snippets of the FBI press release and of SpyCloud, SecureWorld, Paubox, Abnormal, McDonald Hopkins and Alston & Bird. The report is at ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. All headline figures confirmed (1,008,597 complaints, $20.877 billion, up 26 percent, BEC $3.05 billion from 24,768, AI 22,364 complaints and about $893 million); outlets split the release date between 6 and 7 April 2026. Supplement: the IC3 2025 Annual Report PDF (ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf) as the primary. Audit 2026-11-14: the 2025 Internet Crime Report itself (ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf, 66 pages, fetched and read) gives 1,008,597 complaints, $20.877 billion in losses, a 26% increase, and 22,364 AI-related complaints with $893,346,472 in losses. "Cyber-enabled fraud" is the report's name for a subset, 452,868 complaints and $17.697 billion, so the Session 4 caption now says reported internet crime. The press release at this record's link (fbi.gov) is not an allowed host and was not fetched, so last_retrieved does not move. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read. Audit 2026-12-07: (semester overhaul, Phase 2 research) the report itself is readable at https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf (read): 1,008,597 complaints, $20.877 billion in losses, "AI Related 22,364" complaints and "$893,346,472". The fbi.gov link of this record is still unreachable; ic3.gov is the verifiable host. Audit 2026-12-08 (browser read A24; report PDF read in Phase 5 batch 2): figures confirmed; release dated April 6, 2026. "Undercount" and "a floor" are in neither text and left the scope and the page.
 confidence:     H
 kind:           evidence
 moving_target:  false
-scope:          For 2025: 1,008,597 complaints and $20.877 billion in reported losses, up 26% on 2024; business email compromise $3.05 billion from 24,768 complaints; the report's first AI section counts 22,364 complaints that named AI, about $893 million, which the FBI calls an undercount because victims must recognise AI to report it.
+scope: For 2025: 1,008,597 complaints and $20.877 billion in reported losses (the release says "nearly $21 billion"); business email compromise $3.05 billion from 24,768 complaints; the AI section "accounts for 22,364 complaints, costing Americans nearly $893 million." Neither the release nor the report calls the AI figure an undercount or a floor.
 used_for.session-4: the bill's caption and the deepfake row's scale line (Appendix D4)
 ```
 
@@ -1804,14 +1801,14 @@ author:         Figueroa, M.
 publisher:      Mozilla 0Din
 link:           https://0din.ai/blog/phishing-for-gemini
 published:      2025-07-10
-last_retrieved: [UNVERIFIED, needs source]
+last_retrieved: 2026-12-08
 last_verified:
-retrieval_note: NOT RETRIEVED. 0din.ai is egress-blocked from this build environment (2026-09-27). The mechanism is described consistently in search snippets of the disclosure's coverage and in Microsoft's Defender documentation on prompt-injection protection, which names white-on-white text and zero-size fonts among the techniques it scans for. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Audit 2026-11-29: host not reachable from this build; search returns the post at https://0din.ai/blog/phishing-for-gemini (no www), so the record now carries that URL; page not read.
+retrieval_note: NOT RETRIEVED. 0din.ai is egress-blocked from this build environment (2026-09-27). The mechanism is described consistently in search snippets of the disclosure's coverage and in Microsoft's Defender documentation on prompt-injection protection, which names white-on-white text and zero-size fonts among the techniques it scans for. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Audit 2026-11-29: host not reachable from this build; search returns the post at https://0din.ai/blog/phishing-for-gemini (no www), so the record now carries that URL; page not read. Audit 2026-12-08 (browser read B09): page read; the Session 4 use moved to core section 05 in Pass F.
 confidence:     H
 kind:           evidence
 moving_target:  false
 scope:          An email styled with HTML and CSS to set the font size to zero and the colour to white carried an instruction that Gemini for Workspace followed when the recipient asked it to summarise the email.
-used_for.session-4: white text and zero-size fonts as hiding techniques (Appendix D4)
+used_for.session-4: white text and zero-size fonts as hiding techniques (section 05)
 ```
 
 ## src-unit42-ipi
@@ -1822,14 +1819,14 @@ author:         Palo Alto Networks Unit 42
 publisher:      Palo Alto Networks
 link:           https://unit42.paloaltonetworks.com/ai-agent-prompt-injection/
 published:      2026-03-03
-last_retrieved: [UNVERIFIED, needs source]
+last_retrieved: 2026-12-08
 last_verified:
-retrieval_note: NOT RETRIEVED. unit42.paloaltonetworks.com is egress-blocked from this build environment (2026-09-27). The counts in scope come from the Cloud Security Alliance's research note on the report and from search snippets of the report itself. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Supplement: the arXiv paper 2604.27202 anchors the 22-technique count. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read.
+retrieval_note: NOT RETRIEVED. unit42.paloaltonetworks.com is egress-blocked from this build environment (2026-09-27). The counts in scope come from the Cloud Security Alliance's research note on the report and from search snippets of the report itself. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Supplement: the arXiv paper 2604.27202 anchors the 22-technique count. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read. Audit 2026-12-08 (browser read B21): page read; the Session 4 use moved to core section 05 in Pass F.
 confidence:     H
 kind:           evidence
 moving_target:  false
-scope:          Twenty-two payload techniques observed in real web content, from zero-size fonts and off-screen text to encoded payloads that assemble themselves at runtime; most framed as an authority override of the assistant's instructions.
-used_for.session-4: hidden HTML, off-screen and zero-size text seen in the wild (Appendix D4)
+scope: "Our research identified 22 distinct techniques attackers used in the wild to put together payloads"; delivery "often concealed through techniques like zero-sizing, CSS suppression, obfuscation". Off-screen text, payloads that assemble at runtime and the authority-override framing were not located in the passages read on 2026-12-08 and are not used on a page.
+used_for.session-4: 22 techniques seen in the wild, with zero-sizing among the concealment methods (section 05)
 ```
 
 ## src-ascii-smuggling
@@ -1840,14 +1837,14 @@ author:         Rehberger, J.
 publisher:      Embrace The Red
 link:           https://embracethered.com/blog/posts/2024/m365-copilot-prompt-injection-tool-invocation-and-data-exfil-using-ascii-smuggling/
 published:      2024-08-26
-last_retrieved: [UNVERIFIED, needs source]
+last_retrieved: 2026-12-08
 last_verified:
-retrieval_note: NOT RETRIEVED. embracethered.com is egress-blocked from this build environment (2026-09-27). The technique was first shown by Riley Goodside on 11 January 2024; cross-checked against The Hacker News, SC Media, Cisco and Keysight, and Microsoft's fix in August 2024. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Title corrected to the one the page carries. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read.
+retrieval_note: NOT RETRIEVED. embracethered.com is egress-blocked from this build environment (2026-09-27). The technique was first shown by Riley Goodside on 11 January 2024; cross-checked against The Hacker News, SC Media, Cisco and Keysight, and Microsoft's fix in August 2024. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Title corrected to the one the page carries. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read. Audit 2026-12-08 (browser read B30): page read; the Session 4 use moved to core section 05 in Pass F.
 confidence:     H
 kind:           evidence
 moving_target:  false
 scope:          Unicode tag characters carry letters the screen never draws, so an instruction can sit inside ordinary-looking text invisibly; used to make Microsoft 365 Copilot exfiltrate email content until Microsoft fixed it.
-used_for.session-4: invisible characters as a hiding technique (Appendix D4)
+used_for.session-4: invisible characters as a hiding technique (section 05)
 ```
 
 ## src-trailofbits-image
@@ -1858,14 +1855,14 @@ author:         Trail of Bits
 publisher:      Trail of Bits blog
 link:           https://blog.trailofbits.com/2025/08/21/weaponizing-image-scaling-against-production-ai-systems/
 published:      2025-08-21
-last_retrieved: [UNVERIFIED, needs source]
+last_retrieved: 2026-12-08
 last_verified:
-retrieval_note: NOT RETRIEVED. blog.trailofbits.com is egress-blocked from this build environment (2026-09-27). Cross-checked against BleepingComputer and SecurityWeek (August 2025) and Brave's October 2025 disclosure of faint text in screenshots read by AI browsers. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Authors Kikimora Morozova and a co-author not confirmed from snippets. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read.
+retrieval_note: NOT RETRIEVED. blog.trailofbits.com is egress-blocked from this build environment (2026-09-27). Cross-checked against BleepingComputer and SecurityWeek (August 2025) and Brave's October 2025 disclosure of faint text in screenshots read by AI browsers. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Authors Kikimora Morozova and a co-author not confirmed from snippets. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read. Audit 2026-12-08 (browser read B39): page read; the Session 4 use moved to core section 05 in Pass F.
 confidence:     H
 kind:           evidence
 moving_target:  false
 scope:          Images that look benign at full size reveal an instruction once the AI platform downscales them, so a multimodal model reads text the human never saw; the authors recommend explicit confirmation for sensitive tool actions when embedded text is detected.
-used_for.session-4: text inside an image as a hiding technique (Appendix D4)
+used_for.session-4: text inside an image as a hiding technique, quoted (section 05)
 ```
 
 ## src-anthropic-injection
@@ -1885,7 +1882,7 @@ moving_target:  true
 figure_class:   vendor_policy
 recheck_before: every teaching of session-4 Appendix D4
 scope:          "A 1% attack success rate, while a significant improvement, still represents meaningful risk"; the platform docs warn that "Claude will follow commands found in content even when they conflict with your instructions"; Claude for Chrome "asks users before taking high-risk actions like publishing, purchasing, or sharing personal data".
-used_for.session-4: why a warning is not a lock and an approval step is (Appendix D4)
+used_for.session-4: the quoted sentence that the browser assistant asks before high-risk actions (section 05)
 ```
 
 ## src-agent-skills
@@ -3313,7 +3310,7 @@ kind:           evidence
 moving_target:  false
 scope:          The AI topic of FINRA's 2027 report: a quarter of member firms report using generative AI; effective practices for privacy, hallucination, vendor AI and AI agents; Notice 24-09 listed as a current resource. FINRA regulates broker-dealers, so for an RIA-only adviser this is a practice reference.
 used_for.session-1: the 25 percent adoption sentence, the agent risk list and the two hallucination practices quoted in Appendix A10, and that the report lists Notice 24-09 as a current resource
-used_for.session-4: the sentence that FINRA rules apply to AI as to any other technology, and that FINRA is assessing whether further rulemaking or guidance is required (section 02); the effective practices for AI agents (sections 04 and 05)
+used_for.session-4: the sentence that FINRA rules apply to AI as to any other technology, and that FINRA is assessing whether further rulemaking or guidance is required (section 02); "Maintaining Detailed Activity Records" (section 04 and Appendix D7); the three effective practices for AI agents quoted in section 05
 last_retrieved.session-4: 2026-12-07
 ```
 
@@ -3453,6 +3450,8 @@ moving_target:  true
 figure_class:   vendor_policy
 recheck_before: every teaching of Session 4 and of the Session 2 delegation section
 scope:          The approval modes and what each checks: "Manually approve (Manual), formerly \"Ask before acting.\""; "Skip all approvals (Skip), formerly \"Act without asking.\" Claude doesn't pause to ask and nothing checks its actions automatically."; "no defense is perfect and no mode replaces your judgment." Mode names have changed once already (FACTS claude-approval-modes). The Session 2 design asks for this page as src-anthropic-permissions; this is that record.
+used_for.session-4: "no defense is perfect and no mode replaces your judgment" and the advice to stay close for work with real consequences, quoted (section 05)
+last_retrieved.session-4: 2026-12-07
 ```
 
 ## src-anthropic-chrome-safely
@@ -3474,6 +3473,8 @@ recheck_before: every teaching of Session 4
 scope:          The vendor's own account of browser-agent risk: "You remain responsible for all browser actions taken by Claude performed on your behalf."; it advises against use for "Managing financial accounts or investments"; Claude is prohibited from "Engaging in stock trading or investment transactions"; "Important: The risk is not zero."; attack success "less than 0.08% against our internal testing" (the vendor's internal figure, not an independent one); whatever is visible in a tab can be captured in screenshots.
 used_for.session-2: the vendor's advice against using its browser tool for managing financial accounts or investments (section 03)
 last_retrieved.session-2: 2026-12-07
+used_for.session-4: "The risk is not zero" and the vendor's own "less than 0.08%" internal test figure, both quoted (section 05)
+last_retrieved.session-4: 2026-12-07
 ```
 
 ## src-anthropic-cowork-safely
@@ -3494,6 +3495,8 @@ figure_class:   vendor_policy
 recheck_before: every teaching of Session 4 and of Session 0.1 section 05
 scope:          The vendor's definition of when prompt injection can succeed: "two things must be true at the same time: Claude can read information outside your trusted boundary, and can perform actions that could compromise the user."; "Avoid granting access to local files with sensitive information, like financial documents."; "Connector tools you've set to \"Always allow\" aren't screened, unless the connector marks the tool as destructive."
 used_for.session-0.1: why no work system is connected: an assistant that can read text from outside and also act can be steered by that text (section 05)
+used_for.session-4: the two-condition rule for prompt injection and the "Always allow" sentence, both quoted (section 05)
+last_retrieved.session-4: 2026-12-07
 ```
 
 ## src-finra-agents-2026
