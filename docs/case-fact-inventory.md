@@ -23,11 +23,11 @@ occurrence does not follow fails the check. Everything else can.
 |---|---:|---:|---:|
 | `INJECTED` | 2737 | 2044 | 693 |
 | `PINNED` | 8 | 8 | 0 |
-| `UNGUARDED` | 370 | 193 | 177 |
-| **TOTAL** | **3115** | **2245** | **870** |
+| `UNGUARDED` | 376 | 195 | 181 |
+| **TOTAL** | **3121** | **2247** | **874** |
 
 **The number the unification rule moves is the quantitative `UNGUARDED` count:
-`193`.** A qualitative reference — "Meg", "CPC", "Illinois" — is already
+`195`.** A qualitative reference — "Meg", "CPC", "Illinois" — is already
 the target state under the rule *every quantitative case fact appears once,
 injected from `CASE.md`; every other reference to it is qualitative*, so a
 qualitative reference is not drift surface and removing one would be a loss.
@@ -38,7 +38,7 @@ qualitative reference is not drift surface and removing one would be a loss.
 |---|---:|---:|
 | `session-0.1/index.html` | 1 | 0 |
 | `session-1/index.html` | 127 | 88 |
-| `session-2/index.html` | 54 | 22 |
+| `session-2/index.html` | 60 | 24 |
 | `session-3/index.html` | 75 | 10 |
 | `session-4/index.html` | 61 | 27 |
 | `session-5/index.html` | 52 | 46 |
@@ -47,14 +47,14 @@ qualitative reference is not drift surface and removing one would be a loss.
 
 | Region | | Total | Quantitative |
 |---|---|---:|---:|
-| `R1` | body prose | 247 | 166 |
-| `R2` | script string literal | 109 | 20 |
+| `R1` | body prose | 249 | 168 |
+| `R2` | script string literal | 113 | 20 |
 | `R4` | CSS | 5 | 5 |
 | `R7` | footer source entry | 5 | 1 |
 | `R3` | attribute value | 3 | 0 |
 | `R8` | source note | 1 | 1 |
 
-**`R2` carries 20 of the 193 quantitative unguarded references, 10.4%** — answer
+**`R2` carries 20 of the 195 quantitative unguarded references, 10.3%** — answer
 keys, chart data arrays and JS feedback strings. They are inside `<script>`, so
 they are outside the injected span and outside the pins, and a student reads
 every one of them.
@@ -63,9 +63,9 @@ every one of them.
 
 | Class | Count |
 |---|---:|
-| `name` | 177 |
+| `name` | 181 |
 | `money` | 84 |
-| `date` | 42 |
+| `date` | 44 |
 | `age` | 36 |
 | `pct` | 17 |
 | `count` | 14 |
@@ -75,12 +75,12 @@ every one of them.
 | Fact | Count |
 |---|---:|
 | `domicile` | 30 |
-| `emmaShort` | 28 |
+| `emmaShort` | 30 |
 | `ryanShort` | 22 |
 | `ruthShort` | 20 |
 | `davidEmployerShort` | 16 |
+| `spdAmended` | 15 |
 | `davidName` | 13 |
-| `spdAmended` | 13 |
 | `megShort` | 12 |
 | `investable` | 12 |
 | `megApplicableAge` | 12 |
@@ -104,6 +104,7 @@ every one of them.
 | `memoDate` | 4 |
 | `megLossTolerance` | 4 |
 | `davidLossTolerance` | 4 |
+| `tomShort` | 4 |
 | `asOfDate` | 3 |
 | `davidAge` | 3 |
 | `marriedDate` | 3 |
@@ -127,7 +128,6 @@ every one of them.
 | `priorAdviser` | 2 |
 | `marriedYears` | 2 |
 | `megEmployer` | 2 |
-| `tomShort` | 2 |
 | `ruthLoanToTom` | 2 |
 | `meg403b` | 2 |
 | `david401kPre` | 2 |
@@ -173,7 +173,7 @@ a round percentage — carries a context test, and a match that fails it is
 dropped. **The bias is deliberate and one-directional: this undercounts rather
 than inventing drift surface.**
 
-**1263 occurrence(s) declined.** `node scripts/case-inventory.mjs --misses` lists every one
+**1265 occurrence(s) declined.** `node scripts/case-inventory.mjs --misses` lists every one
 with the text around it, so the undercount can be judged rather than trusted.
 
 | Declined for | Count |
@@ -205,12 +205,12 @@ with the text around it, so the undercount can be judged rather than trusted.
 | `ipsEquity` | 7 |
 | `ruthAge` | 4 |
 | `megLossTolerance` | 3 |
+| `ruthShort` | 3 |
 | `tomShort` | 3 |
 | `ryanShort` | 2 |
 | `ipsDate` | 2 |
 | `allocFixed` | 2 |
 | `rothPct` | 2 |
-| `ruthShort` | 1 |
 | `marginalRate` | 1 |
 
 ## Money figures in case context that `CASE.md` does not carry

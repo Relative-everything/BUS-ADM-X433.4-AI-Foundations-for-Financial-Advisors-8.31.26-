@@ -1098,6 +1098,14 @@ body.core-only section.apx{display:none}
 .rpl button:disabled{cursor:default;color:var(--ink)}
 .rpl .mfb{font-size:var(--fs-small);margin:4px 0 0 4px}
 .skipl{font-family:var(--font-ui);font-size:var(--fs-label)}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px 26px;margin:6px 0 0}
+.gloss div{font-size:var(--fs-small);line-height:1.45}
+.gloss dt{font-family:var(--font-display);font-weight:600;font-size:var(--fs-control);letter-spacing:-.01em}
+.gloss dd{margin:2px 0 0;color:var(--muted)}
+.bel{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.bel button{font-family:var(--font-ui);font-size:var(--fs-label);border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:var(--radius-sm);padding:7px 10px;cursor:pointer;text-align:left}
+.bel button[aria-pressed="true"]{border-color:var(--on);background:var(--on-bg);font-weight:600}
+.bel button[aria-pressed="true"]::before{content:"\2713\00a0"}
 .rkl{list-style:none;margin:10px 0 0;padding:0;counter-reset:rk}
 .rkl li{counter-increment:rk;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:var(--fs-small)}
 .rkl li::before{content:counter(rk);font-family:var(--font-code);color:var(--muted)}
@@ -1573,14 +1581,31 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </div>
 
 
-  <h3>Retrieval bridge &mdash; Session 1</h3>
-  <p>Four questions, no notes. Answer each in the box before its key opens.</p>
+  <div class="talk"><span class="th">Objective</span>By the end of this session you can write a prompt whose output can be checked, say which steps of the planning process a model may draft, and run four checks on a citation before anything reaches a client. Session 1 showed why a model writes a fluent answer that is wrong. Today you meet one in a client email, and learn to write the request so the answer can be checked and to say what the tool may do without you. Session 3 measures how often it happens; Session 4 prices what it costs you.</div>
+
+  <h3>Retrieval bridge: Session 1</h3>
+  <p>Four questions, no notes. Answer each in the box before its key opens. A wrong answer you committed to is remembered better than a right answer you looked up.</p>
   <div class="panel" id="bridge" data-task="t-s0" data-comp="retrieval-bridge" data-commit-in="button.btn.ghost" data-commit-needs="textarea"></div>
-  <div class="row" style="margin-top:-12px">
-    <button class="btn ghost mini" id="bridgeReveal">Reveal all four</button>
-    <span class="mono dim" style="font-size:var(--fs-label)" id="bridgeCount"></span>
+  <p id="bridgeSum" role="status" aria-live="polite" style="font-size:var(--fs-small);margin:10px 0 0"></p>
+  <div class="csrc" style="margin-top:14px">Item 1, the price ratio and the three rates: <b>Anthropic, Claude Platform Docs, Pricing</b> <span class="conf h" data-src="src-pricing" data-fact="claude-output-input-ratio claude-api-price-sonnet-5-5 claude-api-price-opus-5-5 claude-api-price-fable-5-2">H</span>. Item 1&rsquo;s size of a token and item 2&rsquo;s size of the window: <b>Anthropic, Claude Platform Docs, Models overview</b> <span class="conf h" data-src="src-models" data-fact="claude-context-window">H</span>. Item 2: <b>Anthropic, Claude Platform Docs, Context windows</b>; the window is all the text the model can reference when generating a response, the response itself included, and it is not the box you type in; each turn&rsquo;s input is all previous conversation history plus the current message, the system prompt, every message including tool results, images and documents, and the tool definitions all count <span class="conf h" data-src="src-context-windows" data-fact="context-window-definition">H</span>. Item 3: the synthetic case file, the three facts held in confidence <span class="conf l" data-src="src-case">L</span>. Item 4&rsquo;s mechanism, that each word is chosen as a probable continuation of the words before it: <b>Wolfram, S. (2023)</b>, &ldquo;It&rsquo;s Just Adding One Word at a Time&rdquo; <span class="conf h" data-src="src-wolfram">H</span>. The three-rung ladder is the course&rsquo;s own.</div>
+
+  <div class="panel" id="gloss" data-case-terms>
+    <span class="plab">Glossary &middot; the twelve terms this session adds</span>
+    <dl class="gloss">
+      <div><dt>In-plan Roth conversion</dt><dd>Moving all or part of a pre-tax account to a designated Roth account within the same employer plan. The Coles&rsquo; plan description allows it from 1 January 2026 <span class="conf l" data-src="src-case">L</span>.</dd></div>
+      <div><dt>Required minimum distribution (RMD); applicable age</dt><dd>The yearly withdrawals the law requires from pre-tax retirement accounts. The applicable age is the age, set by birth year, at which they begin.</dd></div>
+      <div><dt>Summary plan description</dt><dd>The plan sponsor&rsquo;s document that states what an employer plan permits. The Coles&rsquo; is on file, amended 1 January 2026 <span class="conf l" data-src="src-case">L</span>.</dd></div>
+      <div><dt>Authority: law and guidance</dt><dd>A statute or a regulation is the law itself. An IRS publication or form instruction is guidance about the law, not the law.</dd></div>
+      <div><dt>P.T.C.F</dt><dd>Persona, task, context, format: the four parts of a prompt in Google&rsquo;s guide <span class="conf h" data-src="src-google-ptcf">H</span>.</dd></div>
+      <div><dt>Done</dt><dd>What must be true before the model stops. This course&rsquo;s fifth part of a prompt.</dd></div>
+      <div><dt>Delegation brief (assignment)</dt><dd>For one task handed to a tool that can act: the result, the reader, what it works from, what done means, where it must stop and ask, and what it reports.</dd></div>
+      <div><dt>Approval point</dt><dd>A place in the task where the tool must stop and ask before it goes on.</dd></div>
+      <div><dt>Staged action</dt><dd>Something the tool has prepared and is holding for your approval; nothing has left yet.</dd></div>
+      <div><dt>Fabrication</dt><dd>A cited authority that does not exist.</dd></div>
+      <div><dt>Misgrounding</dt><dd>A cited authority that is real and does not support the statement attached to it.</dd></div>
+      <div><dt>The four checks</dt><dd>Existence, text, currency, applicability, run in that order.</dd></div>
+    </dl>
   </div>
-  <div class="csrc" style="margin-top:14px">Item 1, the price ratio and the three rates, and the billing clause of item 3: <b>Anthropic, Claude Platform Docs, Pricing</b> <span class="conf h" data-src="src-pricing" data-fact="claude-output-input-ratio claude-api-price-sonnet-5-5 claude-api-price-opus-5-5 claude-api-price-fable-5-2">H</span>. Item 1&rsquo;s size of a token and item 2&rsquo;s size of the window: <b>Anthropic, Claude Platform Docs, Models overview</b>, retrieved 11 October 2026 <span class="conf h" data-src="src-models" data-fact="claude-context-window">H</span>. Items 2 and 3: <b>Anthropic, Claude Platform Docs, Context windows</b>, retrieved 11 October 2026; the window is all the text the model can reference when generating a response, the response itself included, and it is not the box you type in; each turn&rsquo;s input is all previous conversation history plus the current message, the system prompt, every message including tool results, images and documents, and the tool definitions all count, and as the token count grows accuracy and recall degrade, which the page calls context rot <span class="conf h" data-src="src-context-windows" data-fact="context-window-definition">H</span>. The turn count in item 3 is the instructor&rsquo;s working rule from Session 1, not a published threshold. Item 4&rsquo;s mechanism, that each word is chosen as a probable continuation of the words before it: <b>Wolfram, S. (2023)</b>, &ldquo;It&rsquo;s Just Adding One Word at a Time&rdquo; <span class="conf h" data-src="src-wolfram">H</span>. The three-rung ladder is the course&rsquo;s own.</div>
 
 </section>
 
@@ -1978,11 +2003,11 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   </div>
 
   <h3>Rewrite the weakest of the three</h3>
-  <p>The scaffold loads all four elements as bracketed placeholders; the builder above can load its assembled version instead. Replace every placeholder with your own text. The counter checks the four P.T.C.F elements against what you have written, live; add your own sentence for what counts as done.</p>
+  <p>The scaffold loads all five elements as bracketed placeholders; the builder above can load its assembled version instead. Replace every placeholder with your own text. The counter checks the five elements against what you have written, live. It looks for wording, not for sense: a tick means the element is present, not that it is good.</p>
 
   <div class="panel">
     <div class="row" style="margin-bottom:14px">
-      <button class="btn ghost mini" id="hwScaffold">Load the P.T.C.F scaffold</button>
+      <button class="btn ghost mini" id="hwScaffold">Load the five-part scaffold</button>
       <button class="btn sel mini" id="hwClear">Clear</button>
       <span class="mono dim" style="font-size:var(--fs-label)" id="hwLive"></span>
     </div>
@@ -3641,52 +3666,67 @@ var CHK=[
 /* ================= 0 · RETRIEVAL BRIDGE (Session 1) ================= */
 var BRIDGE=[
  {q:'Session 1 priced models per million tokens and split the price two ways. Which side costs more per token, what you send or what comes back, and by roughly how much?',
-  a:'What comes back. On every Claude model on the price list the output price is five times the input price: Sonnet 5.5 is $2 in and $10 out per million tokens, Opus 5.5 is $4 and $20, Fable 5.2 is $8 and $40. A token is a piece of text: on the current tokenizer a million tokens is roughly 555,000 English words, a little over half a word each, so a 3,000-word note is roughly 5,400 tokens.'},
+  a:'What comes back. On every Claude model on the price list the output price is five times the input price: Sonnet 5.5 is $2 in and $10 out per million tokens, Opus 5.5 is $4 and $20, Fable 5.2 is $8 and $40. A token is a piece of text: on the current tokenizer a million tokens is roughly 555,000 English words, a little over half a word each, so a 3,000-word note is roughly 5,400 tokens.',
+  e:['Output costs more','About five times','A token is a bit over half a word'],num:1},
  {q:'Session 1 separated the box you type in from the context window. When you press send, what travels with your new message?',
-  a:'The context window is all the text the model can reference when it writes a response, the response itself included. It is not the box you type in. For that turn it holds the standing instructions on the account, every earlier message in the chat, yours and the model\u2019s, any file, image or tool result already in it, the tool definitions, your new text and the reply being written, up to 1M tokens on the current Claude models. Everything except the reply is billed as input. The vendor\u2019s documentation puts the input side in one line: each turn\u2019s input is all previous conversation history plus the current message. The box is the smallest part of the window.'},
- {q:'Session 1 gave a rule for when to start a new chat instead of continuing a long one. State the rule, then the two reasons it rests on.',
-  a:'The working rule was ten to fifteen turns. The number is a rule of thumb; the reasons are not. First, every turn re-sends the whole conversation, so the input bill grows with every exchange. Second, the vendor\u2019s documentation states that as the token count grows, accuracy and recall degrade, which it calls context rot. A new chat resets both. Carry over a short summary of what matters, not the transcript.'},
+  a:'The context window is all the text the model can reference when it writes a response, the response itself included. It is not the box you type in. For that turn it holds the standing instructions on the account, every earlier message in the chat, yours and the model\u2019s, any file, image or tool result already in it, the tool definitions, your new text and the reply being written, up to 1M tokens on the current Claude models. Everything except the reply is billed as input. The vendor\u2019s documentation puts the input side in one line: each turn\u2019s input is all previous conversation history plus the current message. The box is the smallest part of the window.',
+  e:['Every earlier message travels with it','Standing instructions and files travel too','The reply counts in the window']},
+ {q:'Session 1 sorted eight facts from the Cole file. Three of them are things a client told the firm in confidence and that never go into a tool. Name as many of the three as you can, in a few words each.',
+  a:'David\u2019s employer: his division may be sold or consolidated in 2027 and his job may go with it. Ruth\u2019s undocumented loan to Tom. Emma\u2019s credit-card debt. Each is a fact someone asked the family or the firm to keep. Today\u2019s delegation brief depends on this list: what you hand a tool is decided before you write the request.',
+  e:['David\u2019s employer','Ruth\u2019s loan to Tom','Emma\u2019s debt']},
  {q:'Session 1 declared a ladder for hallucination: why it happens, how often it happens, what it costs you. Which rung did Session 1 climb, and in one sentence, why does a model write a fluent answer that is wrong?',
-  a:'The first rung, why it happens. The model writes each word by choosing a probable continuation of the words before it, and a true statement and a false one can both be probable continuations. Nothing in that process checks which is which. How often it happens is Session 3; what it costs you is Session 4.'}
+  a:'The first rung, why it happens. The model writes each word by choosing a probable continuation of the words before it, and a true statement and a false one can both be probable continuations. Nothing in that process checks which is which. How often it happens is Session 3; what it costs you is Session 4.',
+  e:['Rung one, why it happens','Each word is a probable continuation','Nothing checks true against false']}
 ];
-/* Commit, then reveal (DW-114, S2-25): each item has its own control, and
-   pressing it locks that item's box (readOnly) before its key is shown, so an
-   answer cannot be edited after the key is seen. The control then shows or
-   hides the key; the box stays locked. "Reveal all three" is the instructor's
-   path: it locks every box first, then shows every key. */
+/* Commit, then reveal: each item has its own lock, disabled while its box is empty,
+   and a "show the key" control that opens the key with no commit. Locking freezes the
+   box (readOnly) before the key shows. Under each key, the answer's checkable elements
+   are buttons the learner presses for what their own answer said; the closing line
+   counts them. "Reveal all four" locks every box first, then shows every key. */
 (function(){
-  var host=$('bridge');
+  var host=$('bridge'),RATIO=5;
   var h='';
   BRIDGE.forEach(function(b,i){
     h+='<div style="padding:'+(i?'18px':'2px')+' 0 18px;border-bottom:'+(i<BRIDGE.length-1?'1px solid var(--line)':'none')+'">'+
        '<span class="plab">Recall '+(i+1)+'</span>'+
-       '<p id="bq'+i+'" style="margin:0 0 11px;font-size:15.5px">'+b.q+'</p>'+
+       '<p id="bq'+i+'" style="margin:0 0 11px;font-size:var(--fs-control)">'+b.q+'</p>'+
        '<textarea data-b="'+i+'" aria-labelledby="bq'+i+'" style="min-height:66px" placeholder="Answer from memory. No notes, no searching."></textarea>'+
-       '<div class="row" style="margin-top:9px"><button type="button" class="btn ghost mini" data-rv="'+i+'" aria-expanded="false" aria-controls="bans'+i+'" aria-describedby="bq'+i+'">Lock and reveal</button></div>'+
-       '<div class="bans" id="bans'+i+'" data-b="'+i+'" style="display:none;font-size:14.5px;line-height:1.55;margin-top:11px;padding:11px 14px;border-radius:7px;background:var(--on-bg);color:#0A423F"></div></div>';
+       (b.num?'<div class="rngrow"><label for="bnum" class="mono dim" style="font-size:var(--fs-label)">As a number: the dearer side costs about how many times the other?</label><input type="number" id="bnum" min="0" max="100" step="0.5" inputmode="decimal" style="width:7ch"></div>':'')+
+       '<div class="row" style="margin-top:9px"><button type="button" class="btn ghost mini" data-rv="'+i+'" aria-controls="bans'+i+'" aria-describedby="bq'+i+'" disabled>Lock my answer</button><button type="button" class="btn sel mini" data-sk="'+i+'" aria-controls="bans'+i+'">Show the key without answering</button></div>'+
+       '<div class="bans" id="bans'+i+'" data-b="'+i+'" style="display:none;font-size:var(--fs-small);line-height:1.55;margin-top:11px;padding:11px 14px;border-radius:7px;background:var(--on-bg);color:#0A423F"></div>'+
+       '<div id="bel'+i+'" hidden><span class="plab" style="margin-top:12px">Press what your answer said</span><div class="bel" role="group" aria-label="Elements of the key for recall '+(i+1)+'">'+
+       b.e.map(function(e,j){return '<button type="button" aria-pressed="false" data-el="'+i+'-'+j+'">'+e+'</button>'}).join('')+'</div><div id="bnumOut'+i+'"></div></div></div>';
   });
+  h+='<div class="row" style="margin-top:4px"><button type="button" class="btn ghost mini" id="bridgeReveal">Reveal all four</button><span class="mono dim" style="font-size:var(--fs-label)" id="bridgeCount"></span></div>';
   host.innerHTML=h;
-  var tas=host.querySelectorAll('textarea'),keys=host.querySelectorAll('.bans'),rvs=host.querySelectorAll('button[data-rv]');
+  var tas=qa('textarea',host),keys=qa('.bans',host),rvs=qa('button[data-rv]',host),sks=qa('button[data-sk]',host),state=[0,0,0,0];
   function count(){
-    var n=0,r=0;tas.forEach(function(t){if(t.value.trim().length>8)n++;if(t.readOnly)r++});
-    $('bridgeCount').textContent=n+' of '+BRIDGE.length+' answered'+(r===BRIDGE.length?' \u00b7 revealed':r?' \u00b7 '+r+' revealed':'');
+    var n=0,r=0;tas.forEach(function(t,i){if(t.value.trim())n++;if(state[i])r++;if(!state[i])rvs[i].disabled=!t.value.trim()});
+    $('bridgeCount').textContent=n+' of '+BRIDGE.length+' answered'+(r===BRIDGE.length?' \u00b7 all keys open':r?' \u00b7 '+r+' keys open':'');
   }
-  tas.forEach(function(t){t.oninput=count});
-  function show(i,open){
-    tas[i].readOnly=true;
-    if(open)keys[i].textContent=BRIDGE[i].a;
-    keys[i].style.display=open?'block':'none';
-    rvs[i].setAttribute('aria-expanded',open?'true':'false');
-    rvs[i].textContent=open?'Hide answer':'Show answer';
+  tas.forEach(function(t){t.addEventListener('input',count)});
+  function sum(){
+    var got=0,tot=0,miss=[],any=false;
+    BRIDGE.forEach(function(b,i){if(state[i]!==1)return;any=true;qa('button[data-el^="'+i+'-"]',host).forEach(function(x,j){tot++;if(x.getAttribute('aria-pressed')==='true')got++;else miss.push(b.e[j])})});
+    $('bridgeSum').innerHTML=any?'<b>You had '+got+' of '+tot+' elements</b> in the answers you locked.'+(miss.length?' Missing: '+miss.join('; ')+'. Those are the ones to reread before \u00a703.':''):'';
   }
-  rvs.forEach(function(b,i){b.onclick=function(){show(i,b.getAttribute('aria-expanded')!=='true');count()}});
-  function reveal(){
-    tas.forEach(function(t){t.readOnly=true});
-    for(var i=0;i<BRIDGE.length;i++)show(i,true);
-    count();
+  function show(i,mine){
+    if(state[i])return;
+    state[i]=mine?1:2;tas[i].readOnly=true;rvs[i].disabled=true;sks[i].disabled=true;
+    rvs[i].textContent=mine?'Locked':'Lock my answer';
+    keys[i].textContent=BRIDGE[i].a;keys[i].style.display='block';
+    if(mine){$('bel'+i).hidden=false;
+      if(BRIDGE[i].num){var nb=$('bnum'),v=parseFloat(nb.value);nb.readOnly=true;
+        if(!isNaN(v)&&v>=0){var mx=Math.max(10,v);
+          $('bnumOut'+i).innerHTML='<div class="gaprow" style="margin-top:12px"><span class="gapl mono">You said</span><span class="gapbar"><span class="gapfill a" style="width:'+(v/mx*100).toFixed(1)+'%"></span></span><span class="mono">'+v+'\u00d7</span></div><div class="gaprow"><span class="gapl mono">Price list</span><span class="gapbar"><span class="gapfill b" style="width:'+(RATIO/mx*100).toFixed(1)+'%"></span></span><span class="mono">'+RATIO+'\u00d7</span></div>'+
+           (v<2?'<p style="margin:6px 0 0;font-size:var(--fs-small)">A reasonable guess, since you type more than you read. The price sheet runs the other way: the reply is the dear side.</p>':(v>10?'<p style="margin:6px 0 0;font-size:var(--fs-small)">Right direction, too far. It is five on every listed Claude model.</p>':''))}}}
+    else if(BRIDGE[i].num)$('bnum').readOnly=true;
+    count();sum();
   }
-  $('bridgeReveal').onclick=reveal;
-  window.__revealBridge=reveal;
+  rvs.forEach(function(b,i){b.onclick=function(){if(tas[i].value.trim())show(i,true)}});
+  sks.forEach(function(b,i){b.onclick=function(){show(i,false)}});
+  host.addEventListener('click',function(e){var b=e.target.closest('button[data-el]');if(!b)return;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');sum()});
+  $('bridgeReveal').onclick=function(){for(var i=0;i<BRIDGE.length;i++){if(state[i])continue;show(i,!!tas[i].value.trim())}};
   count();
 })();
 
@@ -3903,7 +3943,8 @@ var LEVELS=['Absent','Gestured at','Specified','Specified and checkable'];
 'If you cannot answer from the source, say which fact you are missing and stop.\n'+
 'No client-identifying information appears in this prompt or its output.\n\n'+
 '[FORMAT] [N] words or fewer. [Structure]. [What the closing line does.]\n'+
-'Cite [what standard] for any [tax, legal, regulatory] statement.';
+'Cite [what standard] for any [tax, legal, regulatory] statement.\n\n'+
+'[DONE] You are done when [what must be true]. If you cannot meet it, say which part and stop.';
     live();$('hwRewrite').focus();
   };
   $('hwClear').onclick=function(){$('hwRewrite').value='';live()};
@@ -3913,11 +3954,12 @@ var LEVELS=['Absent','Gestured at','Specified','Specified and checkable'];
       {k:'P',ok:/\b(you are|act as|writing (for|to)|reader|audience|persona)\b/i.test(t)},
       {k:'T',ok:/\b(explain|summari|rewrite|draft|list|compare|extract|classify|identify|translate|calculate)\b/i.test(t)},
       {k:'C',ok:/\b(only|attached|source|do not (introduce|add|invent)|facts|if you cannot|missing)\b/i.test(t)},
-      {k:'F',ok:/\b(\d+\s*(word|sentence|paragraph|bullet|page)|format|structure|table|paragraphs?|cite)\b/i.test(t)}
+      {k:'F',ok:/\b(\d+\s*(word|sentence|paragraph|bullet|page)|format|structure|table|paragraphs?|cite)\b/i.test(t)},
+      {k:'D',ok:/\b(you are done when|done when|is done when|finished when|stop when|counts as done)\b/i.test(t)}
     ];
     var n=tests.filter(function(x){return x.ok}).length;
-    var ph=/\[[A-Z ]+\]|\[fact\]|\[N\]|\[role\]|\[reader\]/.test(t);
-    $('hwLive').textContent=t.trim()?(n+' of 4 elements detected'+(ph?' \u00b7 placeholders still present':'')):'';
+    var ph=/\[[A-Z ]+\]|\[fact\]|\[N\]|\[role\]|\[reader\]|\[what must be true\]/.test(t);
+    $('hwLive').textContent=t.trim()?(n+' of 5 elements detected'+(ph?' \u00b7 placeholders still present':'')):'';
     var h='<div class="row tight">';
     tests.forEach(function(x){
       h+='<span class="mono" style="font-size:12px;padding:6px 12px;border-radius:6px;background:'+(x.ok?'var(--on-bg)':'var(--off-bg)')+';color:'+(x.ok?'var(--on)':'var(--muted)')+'">'+(x.ok?'\u2713':'\u25cb')+' '+x.k+'</span>';
@@ -3925,8 +3967,8 @@ var LEVELS=['Absent','Gestured at','Specified','Specified and checkable'];
     h+='</div>';
     if(t.trim()){
       h+='<p class="dim" style="font-size:14px;margin:12px 0 0">'+
-        (ph?'Placeholders remain. A prompt with brackets in it is a scaffold, not a template \u2014 replace every one before this carries forward.'
-           :(n===4?'All four present. Run this and the original on the same input, side by side, before you leave the section.'
+        (ph?'Placeholders remain. A prompt with brackets in it is a scaffold, not a template. Replace every one before this carries forward.'
+           :(n===5?'All five present. Run this and the original on the same input, side by side, before you leave the section.'
                   :'Missing elements are the ones the model will decide for you.'))+'</p>';
     }
     $('hwLiveScore').innerHTML=h;
