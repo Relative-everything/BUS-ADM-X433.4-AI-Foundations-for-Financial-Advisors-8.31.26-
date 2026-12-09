@@ -3822,7 +3822,8 @@ $('parenReset').onclick=function(){pseq=[];parenDraw()};parenDraw();
 /* A4 prediction. Key 15: the Wolfram quotation on this page. */
 (function(){
   var moved=false,locked=false,P=$('parenP');
-  P.addEventListener('input',function(){moved=true;$('parenPv').textContent=P.value+'%';$('parenLock').disabled=false});
+  var touch=function(){if(locked)return;moved=true;$('parenPv').textContent=P.value+'%';$('parenLock').disabled=false};
+  P.addEventListener('input',touch);P.addEventListener('keydown',function(e){if(/^(Arrow|Home|End|Page)/.test(e.key))touch()});P.addEventListener('pointerup',touch);
   $('parenCole').innerHTML='The Case 1 summary wrote \u201c'+COLE.megFirstDistYear+' \u2212 '+COLE.megRetireYear+' = '+(COLE.megFirstDistYear-COLE.megRetireYear)+' years\u201d for a window the file gives as '+COLE.megWindowStart+' to '+COLE.megWindowEnd+'. Count that range yourself, both ends included, before you read on.';
   function open(made){
     locked=true;P.disabled=true;$('parenLock').disabled=true;$('parenAfter').classList.remove('hidden');
@@ -4504,7 +4505,7 @@ function acctPlan(){var e=$('acPlanNote');if(e)e.textContent=ACPLAN[S1PLAN]||''}
       parts.push('1b. EFFORT\n'+ACEFF[A.effort].l+'. Write the level you used in your own notes.')}
     if(A.project>=0){var p=ACCT.project[A.project];n++;
       parts.push('2. PROJECT\n'+p.act+'\nProject instructions: '+p.instr)}
-    if(good().length>=3){n++;
+    if(keys.length>=3){n++;
       parts.push('3. CUSTOM INSTRUCTIONS (they apply to new conversations)\n'+keys.map(function(o){
         return o.bad&&locked?'[removed: client detail never goes in a standing instruction]':o.v}).join('\n\n'))}
     if(A.skill>=0){var s=ACCT.skill[A.skill];n++;
