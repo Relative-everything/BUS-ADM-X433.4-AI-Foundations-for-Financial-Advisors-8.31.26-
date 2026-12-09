@@ -1921,18 +1921,28 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <section class="slide" id="s6b" data-nav="Build a prompt">
   <div class="eyebrow"><span>02 &middot; Workshop</span><span class="mins">9 min</span></div>
   <h2>Building Prompts Against P.T.C.F</h2>
-  <p class="big">Three starter prompts, each built up one element at a time from absent to specified and checkable. Watch what each step adds.</p>
+  <p class="big">A prompt is four things the model would otherwise guess, plus a statement of what counts as done. Start by marking up an old template; then build three starter prompts one element at a time.</p>
+
+  <div data-task="t-s6b" data-comp="click-document-set">
+  <div class="panel" id="tplPanel">
+    <span class="plab">Mark it up before you read on</span>
+    <p style="margin:0 0 6px"><span class="caseflag">Synthetic case</span> <span class="sim">Exercise material: a template written badly on purpose</span></p>
+    <p style="margin:0 0 6px">This is a prompt template an advisor has used since 2024 for emails like the one to Meg and David. Press every line you would cut or rewrite before using it on a current model. Leave the lines you would keep. Then lock.</p>
+    <ol class="rpl" id="tplList"></ol>
+    <div class="row"><button type="button" class="btn" id="tplLock" data-commit>Lock my marks</button><button type="button" class="btn ghost mini" id="tplSkip">Show the key without marking</button></div>
+    <div class="out" id="tplOut" style="margin-top:14px;white-space:normal" aria-live="polite">Press the lines you would cut or rewrite, or none. The key opens when you lock.</div>
+  </div>
 
   <div class="rnote"><span class="rh">Frame, Appendix B3</span>The four-toggle P.T.C.F frame this workshop writes against, and the evidence on persona, is in <a href="#s6" style="color:var(--gold)">B3 &middot; Persona, Task, Context, Format</a>.</div>
 
   <div class="doit">
-    <span class="plab">Room call, 3 minutes</span>
-    <p>Take F1. For each element in turn, P, T, C and F, choose the level: absent, gestured at, specified, or specified and checkable. Press your choice and read the prompt it builds. Stop when you can say what the model will have to guess.</p>
+    <span class="plab">Then build, 3 minutes</span>
+    <p>Take F1. Set each of the five rows to the level you think the 2024 template reached, then raise one row at a time and read what the model no longer has to guess. With a group, the group calls each level.</p>
   </div>
 
   <p>Then rewrite the weakest of your own three templates in the editor below, or start from one of these. <strong>The rewrite, not the original, is what carries forward</strong> into your Part 1 template library.</p>
 
-  <div class="panel" id="fixtures" data-task="t-s6b" data-comp="builder-assembler">
+  <div class="panel" id="fixtures">
     <div class="row" style="margin-bottom:12px">
       <button class="btn sel mini act" data-fx="0">F1 &middot; Client email</button>
       <button class="btn sel mini" data-fx="1">F2 &middot; Meeting notes</button>
@@ -1952,10 +1962,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <span class="mono dim" style="font-size:var(--fs-label)" id="hwWhich"></span>
     </div>
     <p style="font-size:var(--fs-small);margin:12px 0 0">To run it: paste the input and the prompt into your own tool, score the output against the facts in the Case facts panel, and write down what the model assumed that the input never said.</p>
+    <p style="font-size:var(--fs-small);margin:8px 0 0">P.T.C.F is the name of Google&rsquo;s frame. The fifth row, Done, is this course&rsquo;s addition; it follows OpenAI&rsquo;s description of a clear assignment, which ends with &ldquo;what counts as done&rdquo; <span class="conf h" data-src="src-openai-model-guide-gpt6">H</span>.</p>
+  </div>
   </div>
 
   <h3>Rewrite the weakest of the three</h3>
-  <p>The scaffold loads all four elements as bracketed placeholders; the builder above can load its assembled version instead. Replace every placeholder with your own text. The counter checks the four elements against what you have written, live.</p>
+  <p>The scaffold loads all four elements as bracketed placeholders; the builder above can load its assembled version instead. Replace every placeholder with your own text. The counter checks the four P.T.C.F elements against what you have written, live; add your own sentence for what counts as done.</p>
 
   <div class="panel">
     <div class="row" style="margin-bottom:14px">
@@ -1977,7 +1989,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <p>One sentence: which element was hardest to get to specified and checkable, and what you had assumed the model already knew.</p>
   </div>
 
-  <div class="check" data-gate="g5"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Take each of the three prompts to specified and checkable, then rewrite the weakest of your own in the editor.</div></div>
+  <div class="check" data-gate="g5"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Mark up the old template, take each of the three prompts to specified and checkable, then rewrite the weakest of your own in the editor.</div></div>
 
 </section>
 
@@ -3547,6 +3559,34 @@ var BRIDGE=[
   $('stanceOut').textContent='Vote before scrolling. It locks on the first click and cannot be changed.';
 })();
 
+/* ================= 6b · OLD TEMPLATE: press the lines to cut or rewrite, lock, then the key ================= */
+(function(){
+  var rl=$('tplList');if(!rl)return;
+  var TPL=[
+   {l:'You are a world-class CFP professional with twenty years of experience and a reputation for clarity.',k:1,kw:'cut or rewrite',w:'A costume, not a specification. Rewrite it as one sentence that names the writer and the reader: “You are Meg’s advisor, writing to Meg and David, who follow plain English.” The vendor’s guide says a single sentence of role sets focus and tone <span class="conf h" data-src="src-anthropic-prompting">H</span>; the persona study in Appendix B3 found no reliable effect on accuracy <span class="conf m" data-src="src-zheng-persona">M</span>.'},
+   {l:'CRITICAL: You MUST use ONLY the plan excerpt pasted below.',k:1,kw:'cut or rewrite',w:'Keep the boundary, drop the volume. “Use only the plan excerpt below” does the same work. The vendor’s guide says to soften language written to get an older model’s attention <span class="conf h" data-src="src-anthropic-prompting">H</span>.'},
+   {l:'If a fact the reader would expect is not in the excerpt, write MISSING and name it.',k:0,kw:'keep',w:'This tells the model what to do when it would otherwise guess. It is the line that makes the output checkable.'},
+   {l:'NEVER write more than 150 words.',k:1,kw:'cut or rewrite',w:'A length is not a safety rule. The vendor says its newest model treats an instruction containing “never” as absolute <span class="conf h" data-src="src-anthropic-prompting-newest">H</span>, so say what you want: “About 150 words.”',m:'You kept it because a word limit is useful, and it is. The trouble is the word “never” doing a job that “about” does better.'},
+   {l:'Never include anything the clients told the firm in confidence.',k:0,kw:'keep',w:'This one is a rule with no exceptions, so an absolute is the right tool for it.',x:'You cut it because lines 2 and 4 taught you to distrust capitals and nevers. This is the one place an absolute belongs.'},
+   {l:'Think step by step and show all of your reasoning before you answer.',k:1,kw:'cut',w:'Written for models that did not reason unless told to. The vendor now says to remove instructions that ask the model to write out its reasoning, and that some models may decline them <span class="conf h" data-src="src-anthropic-prompting-newest">H</span>.'},
+   {l:'The readers are two clients who are not tax specialists and will act on this without calling me first.',k:0,kw:'keep',w:'It names the reader and gives the reason. The vendor’s guide says the reason behind an instruction gives the model more to work from than the bare command <span class="conf h" data-src="src-anthropic-prompting">H</span>.'},
+   {l:'Be thorough, be concise, and double-check your work twice.',k:1,kw:'cut or rewrite',w:'Three adjectives. The vendor’s guide says to reduce instructions that pushed an older model to be more thorough <span class="conf h" data-src="src-anthropic-prompting">H</span>, and “concise” is not a number. Replace all three with what counts as done.'}
+  ];
+  var lock=false;
+  TPL.forEach(function(x,i){var li=document.createElement('li');li.innerHTML='<button type="button" aria-pressed="false" data-t="'+i+'"><span></span></button><div class="mfb"></div>';li.querySelector('span').textContent=x.l;rl.appendChild(li)});
+  rl.addEventListener('click',function(e){var b=e.target.closest('button[data-t]');if(!b||lock)return;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true')});
+  function key(mine){
+    lock=true;$('tplLock').disabled=true;$('tplSkip').disabled=true;var n=0;
+    qa('button[data-t]',rl).forEach(function(b,i){var x=TPL[i],on=b.getAttribute('aria-pressed')==='true',ok=(on?1:0)===x.k;b.disabled=true;if(ok)n++;
+      if(x.k)b.classList.add('keyed');
+      b.parentNode.lastChild.innerHTML=(mine?'<b>'+(ok?'✓':'✗')+' You: '+(on?'cut or rewrite':'keep')+'.</b> ':'')+'<b>Key: '+x.kw+'.</b> '+x.w+(mine&&!ok?' '+(on?(x.x||''):(x.m||'')):'')});
+    var o=$('tplOut');o.className='out has';
+    o.innerHTML='<p style="margin:0 0 8px"><b>'+(mine?'You matched '+n+' of 8. ':'')+'Keep lines 3, 5 and 7; cut or rewrite the rest.</b> A dashed outline marks a line the key changes.</p><p style="margin:0">Nothing in the eight lines says what counts as done. That is the fifth element, and it is the last row of the builder below.</p>';
+    if(mine&&typeof mark==='function')mark('g5')}
+  $('tplLock').onclick=function(){if(!lock)key(true)};
+  $('tplSkip').onclick=function(){if(!lock)key(false)};
+})();
+
 /* ================= 6b · P.T.C.F BUILDER ================= */
 /* [NEW] 2026-09-13, family 15 builder-assembler. Three premade prompts, four
    elements, four levels each; the assembled prompt redraws as levels change.
@@ -3556,7 +3596,8 @@ var ELEM=[
  {k:'P',n:'Persona',d:'Who the model writes as, and for whom'},
  {k:'T',n:'Task',d:'One unambiguous operation'},
  {k:'C',n:'Context',d:'Facts available and the boundary on sources'},
- {k:'F',n:'Format',d:'Shape, length and structure of the output'}
+ {k:'F',n:'Format',d:'Shape, length and structure of the output'},
+ {k:'D',n:'Done',d:'What must be true before the model stops'}
 ];
 var LEVELS=['Absent','Gestured at','Specified','Specified and checkable'];
 (function(){
@@ -3570,7 +3611,8 @@ var LEVELS=['Absent','Gestured at','Specified','Specified and checkable'];
      P:['','Sound professional.','You are Meg\u2019s advisor, writing to Meg, who understands her plan but not the conversion arithmetic.','You are Meg\u2019s advisor writing to Meg, a nurse manager who follows plain English and has not seen conversion arithmetic before. Assume nothing she was not told in the draft.'],
      T:['','Make this email better.','Rewrite this draft email so it says what the draft says, in order, without adding advice.','Rewrite this draft email keeping every figure and every recommendation the draft contains, adding none. List any claim you dropped.'],
      C:['','Here is the email.','Use only the facts in the draft. If the draft leaves a figure out, say so rather than estimating it.','Use only the facts in the draft below. Do not introduce any figure, date or authority the draft does not contain. If a fact the reader would expect is missing, write MISSING and name it. No client-identifying detail beyond the first name in the draft.'],
-     F:['','Keep it short.','Under 150 words, three short paragraphs, one question at the end.','Under 150 words. Three paragraphs: what a conversion does, what it costs in tax this year, what we decide next. End with one yes-or-no question. Return the word count on the last line.']
+     F:['','Keep it short.','Under 150 words, three short paragraphs, one question at the end.','Under 150 words. Three paragraphs: what a conversion does, what it costs in tax this year, what we decide next. End with one yes-or-no question. Return the word count on the last line.'],
+     D:['','Make sure it is good.','You are done when every figure in the draft appears in the rewrite and nothing has been added.','You are done when (1) every figure and recommendation in the draft appears in the rewrite, (2) nothing has been added, (3) the word count is on the last line. If you cannot meet one of these, say which and stop.']
     }},
    {n:'F2 \u00b7 Meeting notes',
     lab:'The input: the meeting excerpt from the case file, as three untidy lines',
@@ -3579,7 +3621,8 @@ var LEVELS=['Absent','Gestured at','Specified','Specified and checkable'];
      P:['','Be a good advisor.','You are the advisor who attended, writing the file note a colleague will read.','You are the advisor who attended, writing for a colleague who was not present and will act on the note without asking you anything.'],
      T:['','Clean these up.','Turn these three lines into a case note: what was said, what was decided, what is open.','Turn these three lines into a case note with three labelled parts, said, decided and open, and attribute every statement to the speaker named in the lines.'],
      C:['','Notes attached.','Use only what the three lines say. Do not infer decisions that were not stated.','Use only the three lines below. Do not infer a decision, a figure or a reason that is not stated; list the inferences you were tempted to make as QUESTIONS for the next meeting. No names beyond those in the lines.'],
-     F:['','A short note.','Under 200 words, three headed sections, bullets under each.','Under 200 words. Headings: Said, Decided, Open. Bullets only, each one sentence, each with the speaker in brackets. No bullet without a speaker.']
+     F:['','A short note.','Under 200 words, three headed sections, bullets under each.','Under 200 words. Headings: Said, Decided, Open. Bullets only, each one sentence, each with the speaker in brackets. No bullet without a speaker.'],
+     D:['','Check it over.','You are done when every line of the notes appears under Said, Decided or Open.','You are done when (1) every line of the notes appears under exactly one heading, (2) every bullet names its speaker, (3) the QUESTIONS list holds each inference you did not make. If a line fits no heading, list it under Open and say why.']
     }},
    {n:'F3 \u00b7 Plan summary',
     lab:'The input: the 2024 Roth conversion memorandum and the 2026 plan description from the case file',
@@ -3588,10 +3631,11 @@ var LEVELS=['Absent','Gestured at','Specified','Specified and checkable'];
      P:['','Explain it simply.','You are the planner writing for David, who is not a tax specialist.','You are the planner writing for David, who will read this once and needs to know what the memo said, what the plan now says and what is still open.'],
      T:['','Summarise this.','Summarise the memo\u2019s recommendation and the plan description side by side: the recommendation, the stated reason, the plan feature, the conflict.','Summarise the memo and the plan description in four labelled parts, recommendation, reason, plan feature and conflict, and end with the one statement the two documents disagree on.'],
      C:['','See the memo.','Use only the memo and the plan excerpt. Do not add authorities or figures from elsewhere.','Use only the memo and the plan excerpt below. Every figure you state must appear in them, quoted as written. Where the two documents disagree, say so in one sentence rather than reconciling them. No client-identifying detail beyond what appears in the text.'],
-     F:['','One page.','Under 300 words, four short sections with headings, no jargon left undefined.','Under 300 words. Four headed sections in the order recommendation, reason, plan feature, conflict. Define every technical term at first use in brackets. Close with one sentence beginning The two documents disagree on.']
+     F:['','One page.','Under 300 words, four short sections with headings, no jargon left undefined.','Under 300 words. Four headed sections in the order recommendation, reason, plan feature, conflict. Define every technical term at first use in brackets. Close with one sentence beginning The two documents disagree on.'],
+     D:['','Make it accurate.','You are done when all four parts are present and every figure is quoted from the two documents.','You are done when (1) all four headed parts are present, (2) every figure appears in the memo or the plan excerpt exactly as written, (3) the last sentence begins \u2018The two documents disagree on\u2019. List any figure you wanted to use and could not find.']
     }}
   ];
-  var cur=0,lv=[{P:1,T:1,C:1,F:1},{P:1,T:1,C:1,F:1},{P:1,T:1,C:1,F:1}];
+  var cur=0,lv=[{P:1,T:1,C:1,F:1,D:0},{P:1,T:1,C:1,F:1,D:0},{P:1,T:1,C:1,F:1,D:0}];
   function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
   function tiles(){
     var h='';
@@ -3617,11 +3661,12 @@ var LEVELS=['Absent','Gestured at','Specified','Specified and checkable'];
       var v=lv[cur][e.k],t=f.v[e.k][v];
       h+='<span class="pel l'+v+(t?'':' absent')+'" data-k="'+e.k+'"><span class="pk">'+e.n+' \u00b7 '+LEVELS[v].toLowerCase()+'</span>'+(t?esc(t):'no '+e.n.toLowerCase()+' given')+'</span>';
       if(v<2)low.push(e.n.toLowerCase());
-      if(e.k!=='P'&&v>=2)acc++;
+      if(e.k!=='P'&&e.k!=='D'&&v>=2)acc++;
     });
     $('fxPrompt').innerHTML=h;
     var o='';
-    if(acc===3&&lv[cur].P>=2)o='All four at specified or better. The three elements that carry accuracy (task, context, format) are pinned down; the model has little left to decide. This is the version to load into the editor.';
+    if(acc===3&&lv[cur].D<2)o='Task, context and format are pinned down, and nothing yet says what counts as done. Raise the last row: without it the model decides for itself when to stop.';
+    else if(acc===3&&lv[cur].P>=2)o='All five at specified or better. The three elements that carry accuracy (task, context, format) are pinned down and the stopping point is written; the model has little left to decide. This is the version to load into the editor.';
     else if(acc===3)o='Task, context and format are pinned down; persona is '+LEVELS[lv[cur].P].toLowerCase()+'. Persona sets the register, not the correctness, so this prompt is already usable.';
     else o='Still weak: '+low.join(', ')+'. Whatever you leave at absent or gestured at, the model decides for you.';
     $('hwVerdict').textContent=o;$('hwVerdict').classList.toggle('has',acc===3);
