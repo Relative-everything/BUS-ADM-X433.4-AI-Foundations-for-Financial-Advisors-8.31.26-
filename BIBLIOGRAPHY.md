@@ -5,8 +5,8 @@ the next run overwrites it.** To change an entry, change `SOURCES.md`. To change
 a reference count, change where the corpus cites the source — the counts here are
 read off the chips, never typed.
 
-**173 works, 825 references across 11 lessons.** 156 are
-cited by at least one claim; 17 are listed by a lesson without carrying a
+**173 works, 831 references across 11 lessons.** 157 are
+cited by at least one claim; 16 are listed by a lesson without carrying a
 chip, and the reason each is exempt — or is not — is in the second table.
 
 **49 records carry at least one field this repository could not verify, and
@@ -1554,10 +1554,29 @@ FINRA's position that existing rules reach generative AI and that supervision is
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **1** |
-| Cited in | S4 `#s1` |
+| **Total references** | **3** |
+| Cited in | S3 `#sPol` ×2 · S4 `#s1` |
 
 FINRA's July 2026 request for comment on modernising Rule 2210. A proposal, creating no obligation; it restates that members are responsible for their communications whether a human or AI generated them.
+
+### Financial Industry Regulatory Authority
+
+**Regulatory Notice 25-07 (request for comment, 14 April 2025)**  
+`src-finra2507` · evidence · **moving target**
+
+| | |
+|---|---|
+| Author | Financial Industry Regulatory Authority |
+| Publisher | FINRA |
+| Link | <https://www.finra.org/rules-guidance/notices/25-07> |
+| Published | 2025-04-14 |
+| Last retrieved | 2026-12-07 |
+| Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
+| Confidence | H |
+| **Total references** | **2** |
+| Cited in | S3 `#sPol` ×2 |
+
+FINRA's April 2025 request for comment, which asks members about recordkeeping for AI-generated communications and names AI-generated transcripts and summaries of meetings. A question, not an answer: FINRA had published no rule or guidance settling it in its notices index through Notice 26-25 (30 November 2026).
 
 ### Financial Industry Regulatory Authority
 
@@ -2010,8 +2029,8 @@ Assigned reading for Session 2: the kinds of IRS guidance and what authority eac
 | Last retrieved | **[UNVERIFIED, needs source]** |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
-| **Total references** | **2** |
-| Cited in | S3 `#sPol` · S3 `#s16` |
+| **Total references** | **3** |
+| Cited in | S3 `#s12` · S3 `#sPol` ×2 |
 
 The compliance framing around note-takers: that an AI summary is a firm record however it is stored, the three things examiners are reported to ask for (written AI-use policies, review of output before it becomes the record, vendor risk assessment), the human-review and edit-trail practices, the retention and high-stakes-meeting rules, and the ACA Group 2024 figure of 12%. A trade publication relaying the SEC and FINRA positions rather than quoting rule text, which is why the chip is M and why session-3 quotes no rule text from it.
 
@@ -2656,8 +2675,8 @@ Agents "are typically just LLMs using tools based on environmental feedback in a
 | Last retrieved | **[UNVERIFIED, needs source]** |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **2** |
-| Cited in | S3 `#s12` ×2 |
+| **Total references** | **3** |
+| Cited in | S3 `#s12` ×3 |
 
 The two-party consent exposure behind the recording-consent section: the California private right of action and the federal wiretap statute.
 
@@ -3003,7 +3022,6 @@ source that does not belong in that lesson's footer.
 | `src-claude-personal-finance` | evidence |  | **NO — finding** |
 | `src-capitalone` | background |  | yes, by kind |
 | `src-colorado-sb26-189` | authority |  | yes, by kind |
-| `src-finra2507` | evidence | S3 | **NO — finding** |
 | `src-finra-agents-2026` | evidence |  | **NO — finding** |
 | `src-hallowell` | fabricated | S4 | yes, by kind |
 | `src-kessler` | fabricated | S2 | yes, by kind |
@@ -3014,11 +3032,3 @@ source that does not belong in that lesson's footer.
 | `src-openai-deprecations` | evidence |  | **NO — finding** |
 | `src-rao-2026` | evidence |  | **NO — finding** |
 | `src-equifax` | background |  | yes, by kind |
-
-**Cited elsewhere, listed without a chip here.** The corpus-wide count
-above hides these, because the source is genuinely used — just not in the
-lesson whose footer names it.
-
-| Source | Listed by | Cited in |
-|---|---|---|
-| `src-finra2614` | S3 | S4 |

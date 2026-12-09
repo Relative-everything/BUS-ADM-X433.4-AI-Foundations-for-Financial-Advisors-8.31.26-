@@ -8,8 +8,8 @@ set rather than a reconciliation between two files that will drift the way the
 appendix index drifted. Every row below is derived from a `moving_target` record
 in `SOURCES.md` and from the chips the corpus actually carries.
 
-**81 of 173 works are moving targets, feeding 411 of
-825 references.**
+**81 of 173 works are moving targets, feeding 413 of
+831 references.**
 
 
 ---
@@ -629,6 +629,24 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 |---|---|---|---|---|
 | CLAUDE-RESEARCH-001 | S0.1 | 2026-12-08 | **[UNVERIFIED, needs source]** | none typed |
 
+### `src-finra2507` — Regulatory Notice 25-07 (request for comment, 14 April 2025)
+
+| | |
+|---|---|
+| Figure class | `regulatory_date` |
+| Index version | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-07 |
+| Last verified by the instructor | **EMPTY** |
+| Re-check before | every teaching of session-3 Appendix C9 |
+| References | 2 |
+| Feeds | S3 `#sPol` ×2 |
+
+**Registered retrievals**
+
+| Pull | Lesson | Retrieved | Index version | Figures it landed in |
+|---|---|---|---|---|
+| FINRA2507-001 | S3 | 2026-12-07 | **[UNVERIFIED, needs source]** | — |
+
 ### `src-owasp` — OWASP GenAI LLM Top 10 2026 and OWASP Top 10 for Agentic Applications 2026
 
 | | |
@@ -1194,24 +1212,6 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | Re-check before | every teaching of session-2 Appendix B8 |
 | References | 0 |
 | Feeds | *nothing on the page* |
-
-### `src-finra2507` — Regulatory Notice 25-07 (request for comment, 14 April 2025)
-
-| | |
-|---|---|
-| Figure class | `regulatory_date` |
-| Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | 2026-12-07 |
-| Last verified by the instructor | **EMPTY** |
-| Re-check before | every teaching of session-3 Appendix C9 |
-| References | 0 |
-| Feeds | *nothing on the page* |
-
-**Registered retrievals**
-
-| Pull | Lesson | Retrieved | Index version | Figures it landed in |
-|---|---|---|---|---|
-| FINRA2507-001 | S3 | 2026-12-07 | **[UNVERIFIED, needs source]** | — |
 
 ### `src-openai-deprecations` — Deprecations
 
