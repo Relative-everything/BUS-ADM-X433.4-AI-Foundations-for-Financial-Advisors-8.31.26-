@@ -852,12 +852,12 @@ link:           https://www.finra.org/rules-guidance/guidance/reports/2026-finra
 published:      2025-12-09
 last_retrieved: 2026-11-29
 last_verified:
-retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Audit 2026-12-07: (semester overhaul, Phase 2 research) page read. SUPERSEDED as the current edition: FINRA published the 2027 report on 7 December 2026 (record src-finra2027). This record stays because Sessions 1, 3 and 4 and the Session 4 reading card still cite the 2026 report.
+retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Audit 2026-12-07: (semester overhaul, Phase 2 research) page read. SUPERSEDED as the current edition: FINRA published the 2027 report on 7 December 2026 (record src-finra2027). This record stays because Sessions 1, 3 and 4 and the Session 4 reading card still cite the 2026 report. Audit 2026-12-08 (semester overhaul, Phase 5 batch 4): read in full. The page states no expectation and does not use the word "transact"; scope and the Session 4 use line rewritten to its own words, and Pass F moved the Session 4 agent-record sentences to src-finra2027.
 confidence:     H
 kind:           assigned_reading
 moving_target:  false
-scope:          FINRA's first standalone generative-AI section: enterprise-level supervisory processes, controls for hallucinations, bias, cybersecurity and threat-actor use, ongoing human monitoring, and novel oversight for agents that can act or transact.
-used_for.session-4: generative AI's section in the 2026 report (§02); supervision, with added oversight and logging for AI agents that act or transact (§05)
+scope:          FINRA's first standalone generative-AI section: things firms "may want to consider" (enterprise-level supervisory processes; testing for accuracy and bias; cybersecurity and threat-actor use; monitoring that "may include storing prompt and output logs") and, for AI agents that take action, things firms "may wish to consider" (including "how to track agent actions and decisions"). The report says it creates no new legal or regulatory requirement.
+used_for.session-4: the monitoring sentence quoted beside slot 2 of the record, "may include storing prompt and output logs for accountability and troubleshooting; tracking which model version was used and when" (section 04); the assigned reading on the reading card
 used_for.session-3: the Session 4 reading card (the assigned reading on the reading card)
 ```
 
@@ -2123,12 +2123,12 @@ link:           https://sec.gov/rules/interp/2019/ia-5248.pdf
 published:      2019-06-05
 last_retrieved: [UNVERIFIED, needs source]
 last_verified:
-retrieval_note: NOT RETRIEVED. sec.gov is egress-blocked from this build environment (2026-09-27). The release's existence, date and number are certain; the characterisation in scope is from the maintainer's knowledge and is why the confidence is M. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Adopted 5 June 2019; Federal Register 12 July 2019. Scope reworded to the release's own terms. Audit 2026-11-29: host not reachable from this build and not re-searched, being a stable identifier (DOI, statute, regulation, government or archive publication, or a fixed video); last confirmed 2026-10-27.
+retrieval_note: NOT RETRIEVED. sec.gov is egress-blocked from this build environment (2026-09-27). The release's existence, date and number are certain; the characterisation in scope is from the maintainer's knowledge and is why the confidence is M. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Adopted 5 June 2019; Federal Register 12 July 2019. Scope reworded to the release's own terms. Audit 2026-11-29: host not reachable from this build and not re-searched, being a stable identifier (DOI, statute, regulation, government or archive publication, or a fixed video); last confirmed 2026-10-27. Audit 2026-12-08 (semester overhaul, Phase 5 batch 3): sec.gov still refused; the same release read in full in the Federal Register at govinfo (84 FR 33669). "A reasonable basis the adviser can show" is not its wording; the two Session 4 sentences now quote the release.
 confidence:     M
 kind:           authority
 moving_target:  false
 scope:          The fiduciary duty of care under the Advisers Act includes a duty to provide advice that is in the client's best interest, resting on a reasonable inquiry into the client and a reasonable belief that the advice is in the client's best interest, which is why the source behind an AI-assisted answer belongs in the file.
-used_for.session-4: the duty behind the source-quoted slot of the record (§05)
+used_for.session-4: the sentence quoted beside slot 3 of the record, "An investment adviser must have a reasonable belief that the advice it provides is in the best interest of the client based on the client's objectives" (section 04); the step from that belief to keeping the quoted source is labelled on the page as the lesson's inference
 ```
 
 ## src-advisers-206-4-7
@@ -2886,23 +2886,23 @@ figures.session-0.1: up to five years with the setting on, within 30 days with i
 ## src-openai-provenance
 
 ```source
-title:          Provenance signals (Content Credentials & SynthID) in OpenAI-generated content
+title:          Provenance signals in content processed by OpenAI tools
 author:         OpenAI
 publisher:      OpenAI Help Center, article 8912793
-link:           https://help.openai.com/en/articles/8912793-provenance-signals-content-credentials-synthid-in-openai-generated-content
+link:           https://help.openai.com/en/articles/8912793-provenance-signals-in-content-processed-by-openai-tools
 published:      not applicable
-last_retrieved: 2026-10-11
+last_retrieved: 2026-12-08
 last_verified:
-retrieval_note: help.openai.com is unreachable from the build container (FACTS openai-provenance, 2026-10-11). The values come from primary-domain search snippets. The help article was retitled from "C2PA in ChatGPT images", and the date the EU text watermark began (about 5 October 2026) is inferred from search listings and not read on the page, so the lesson states no date for it. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. The EU-only text watermark in scope was supported by no snippet; read the EU post before teaching it. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read.
+retrieval_note: help.openai.com is unreachable from the build container (FACTS openai-provenance, 2026-10-11). The values come from primary-domain search snippets. The help article was retitled from "C2PA in ChatGPT images", and the date the EU text watermark began (about 5 October 2026) is inferred from search listings and not read on the page, so the lesson states no date for it. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. The EU-only text watermark in scope was supported by no snippet; read the EU post before teaching it. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read. Audit 2026-12-08 (semester overhaul, Phase 5 batch 3): the article read in full for the first time (HTTP 200 after a redirect to the retitled slug). Title, link and scope corrected to the page: the article does not name Codex, and "off by default" is not its wording. Pass F removed Codex from the two Session 4 sentences.
 confidence:     M
 kind:           evidence
 moving_target:  true
 figure_class:   vendor_policy
 recheck_before: every teaching of session-4 Appendices D8 and D9
-scope:          Images from ChatGPT, Codex and the API carry C2PA content credentials and a Google SynthID invisible watermark; text watermarking is EU-only for ChatGPT and Codex and opt-in, off by default, for the API.
-used_for.session-4: what OpenAI marks: C2PA credentials and SynthID in images, and the EU-only text watermark (Appendix D8)
-last_retrieved.session-4: 2026-10-11
-figures.session-4: the image marks and the EU-only text watermark (FACTS openai-provenance, from primary-domain snippets read 2026-10-11)
+scope:          "Images generated with ChatGPT or the OpenAI API include both signals" (Content Credentials and SynthID watermarks); "In the EU, ChatGPT-generated text includes an invisible change to the randomness used in the model's word choices to comply with the EU AI Act"; "API customers globally can turn on text watermarks". The article does not name Codex.
+used_for.session-4: what OpenAI marks: C2PA credentials and SynthID in images, the EU-only text watermark for ChatGPT, and the API switch (Appendix D8)
+last_retrieved.session-4: 2026-12-08
+figures.session-4: the image marks and the EU-only text watermark, read on the article 2026-12-08 (semester overhaul, Phase 5 batch 3)
 ```
 
 ## src-iss-ai-policy

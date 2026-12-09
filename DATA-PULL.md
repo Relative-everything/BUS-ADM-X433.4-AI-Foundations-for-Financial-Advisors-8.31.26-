@@ -9,7 +9,7 @@ appendix index drifted. Every row below is derived from a `moving_target` record
 in `SOURCES.md` and from the chips the corpus actually carries.
 
 **82 of 174 works are moving targets, feeding 417 of
-837 references.**
+840 references.**
 
 
 ---
@@ -333,7 +333,7 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | Last verified by the instructor | **EMPTY** |
 | Re-check before | every teaching of session-4 Appendices D8 and D9 |
 | References | 6 |
-| Feeds | S4 `#s7` · S4 `#sW1` ×2 · S4 `#sCR` ×3 |
+| Feeds | S4 `#sW1` ×3 · S4 `#sCR` ×3 |
 
 **Registered retrievals**
 
@@ -483,7 +483,7 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | Last verified by the instructor | **EMPTY** |
 | Re-check before | every teaching of session-4 Appendices D8 and D9 |
 | References | 4 |
-| Feeds | S4 `#s7` · S4 `#sW1` ×3 |
+| Feeds | S4 `#sW1` ×4 |
 
 **Registered retrievals**
 
@@ -575,23 +575,23 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 |---|---|---|---|---|
 | IRS-590B-001 | S2 | 2026-10-12 | **[UNVERIFIED, needs source]** | none |
 
-### `src-openai-provenance` — Provenance signals (Content Credentials & SynthID) in OpenAI-generated content
+### `src-openai-provenance` — Provenance signals in content processed by OpenAI tools
 
 | | |
 |---|---|
 | Figure class | `vendor_policy` |
 | Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | 2026-10-11 |
+| Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** |
 | Re-check before | every teaching of session-4 Appendices D8 and D9 |
 | References | 3 |
-| Feeds | S4 `#s7` · S4 `#sW1` ×2 |
+| Feeds | S4 `#sW1` ×3 |
 
 **Registered retrievals**
 
 | Pull | Lesson | Retrieved | Index version | Figures it landed in |
 |---|---|---|---|---|
-| OPENAI-PROVENANCE-001 | S4 | 2026-10-11 | **[UNVERIFIED, needs source]** | the image marks and the EU-only text watermark (FACTS openai-provenance, from primary-domain snippets read 2026-10-11) |
+| OPENAI-PROVENANCE-001 | S4 | 2026-12-08 | **[UNVERIFIED, needs source]** | the image marks and the EU-only text watermark, read on the article 2026-12-08 (semester overhaul, Phase 5 batch 3) |
 
 ### `src-claude-skills-use` — Use skills in Claude
 

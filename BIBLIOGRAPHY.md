@@ -5,7 +5,7 @@ the next run overwrites it.** To change an entry, change `SOURCES.md`. To change
 a reference count, change where the corpus cites the source — the counts here are
 read off the chips, never typed.
 
-**174 works, 837 references across 11 lessons.** 158 are
+**174 works, 840 references across 11 lessons.** 158 are
 cited by at least one claim; 16 are listed by a lesson without carrying a
 chip, and the reason each is exempt — or is not — is in the second table.
 
@@ -719,7 +719,7 @@ Managed settings sit above every other level (command line, project, shared proj
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **4** |
-| Cited in | S4 `#s7` · S4 `#sW1` ×3 |
+| Cited in | S4 `#sW1` ×4 |
 
 Future Claude models generate text that contains a statistical watermark, announced 14 August 2026 and adopted to comply with the EU AI Act. Nothing is added to the text and there are no hidden characters. Watermarking carries no identifying information and cannot be traced to a specific person, organization or chat. Claude's method is a version of the SynthID-Text approach Google DeepMind published in Nature in 2024. When Claude produces a file of a supported type (such as .png, .jpg or .svg) it attaches a C2PA content credential in the file's metadata, which also carries no identifying information.
 
@@ -1611,10 +1611,10 @@ FINRA's April 2025 request for comment, which asks members about recordkeeping f
 | Last retrieved | 2026-11-29 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **7** |
-| Cited in | S3 `#s16` · S4 `#s7` ×3 · S4 `#sAud` ×2 · S4 `#sCR` |
+| **Total references** | **4** |
+| Cited in | S3 `#s16` · S4 `#s7` ×2 · S4 `#sCR` |
 
-FINRA's first standalone generative-AI section: enterprise-level supervisory processes, controls for hallucinations, bias, cybersecurity and threat-actor use, ongoing human monitoring, and novel oversight for agents that can act or transact.
+FINRA's first standalone generative-AI section: things firms "may want to consider" (enterprise-level supervisory processes; testing for accuracy and bias; cybersecurity and threat-actor use; monitoring that "may include storing prompt and output logs") and, for AI agents that take action, things firms "may wish to consider" (including "how to track agent actions and decisions"). The report says it creates no new legal or regulatory requirement.
 
 ### Financial Industry Regulatory Authority
 
@@ -1687,8 +1687,8 @@ Members must make and preserve books and records under FINRA rules, the Exchange
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **5** |
-| Cited in | S1 `#s14` ×2 · S1 `#s15` · S4 `#s1` · S4 `#sCR` |
+| **Total references** | **9** |
+| Cited in | S1 `#s14` ×2 · S1 `#s15` · S4 `#s1` · S4 `#s7` ×2 · S4 `#sAud` ×2 · S4 `#sCR` |
 
 The AI topic of FINRA's 2027 report: a quarter of member firms report using generative AI; effective practices for privacy, hallucination, vendor AI and AI agents; Notice 24-09 listed as a current resource. FINRA regulates broker-dealers, so for an RIA-only adviser this is a practice reference.
 
@@ -1859,7 +1859,7 @@ The Gemini 4 model names and ids, and the deprecation of Gemini 4 Argon effectiv
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
 | **Total references** | **6** |
-| Cited in | S4 `#s7` · S4 `#sW1` ×2 · S4 `#sCR` ×3 |
+| Cited in | S4 `#sW1` ×3 · S4 `#sCR` ×3 |
 
 Tournament sampling in text, perturbation in image and video, and the frequency-domain approach in audio. Imperceptible watermarks in AI-generated images (Imagen), video (Veo), audio (Lyria, NotebookLM) and Gemini text, with detection in Gemini, Search and Chrome. Adoption is a vendor decision and changes; the mechanism does not.
 
@@ -2416,22 +2416,22 @@ GPT-4 was removed from ChatGPT on 30 April 2025, replaced as the default by GPT-
 
 ### OpenAI
 
-**Provenance signals (Content Credentials & SynthID) in OpenAI-generated content**  
+**Provenance signals in content processed by OpenAI tools**  
 `src-openai-provenance` · evidence · **moving target**
 
 | | |
 |---|---|
 | Author | OpenAI |
 | Publisher | OpenAI Help Center, article 8912793 |
-| Link | <https://help.openai.com/en/articles/8912793-provenance-signals-content-credentials-synthid-in-openai-generated-content> |
+| Link | <https://help.openai.com/en/articles/8912793-provenance-signals-in-content-processed-by-openai-tools> |
 | Published | *not applicable* |
-| Last retrieved | 2026-10-11 |
+| Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
 | **Total references** | **3** |
-| Cited in | S4 `#s7` · S4 `#sW1` ×2 |
+| Cited in | S4 `#sW1` ×3 |
 
-Images from ChatGPT, Codex and the API carry C2PA content credentials and a Google SynthID invisible watermark; text watermarking is EU-only for ChatGPT and Codex and opt-in, off by default, for the API.
+"Images generated with ChatGPT or the OpenAI API include both signals" (Content Credentials and SynthID watermarks); "In the EU, ChatGPT-generated text includes an invisible change to the randomness used in the model's word choices to comply with the EU AI Act"; "API customers globally can turn on text watermarks". The article does not name Codex.
 
 ### OpenAI
 
@@ -2732,8 +2732,8 @@ Conversations shared from ChatGPT with the "make this chat discoverable" box tic
 | Last retrieved | *not applicable* |
 | Last verified by the instructor | *not applicable* |
 | Confidence | L |
-| **Total references** | **104** |
-| Cited in | case-1 `#brief` · case-1 `#commit` · case-1 `#deliverable` · case-1 `#built` · case-2 `#brief` ×2 · case-2 `#commit` · case-2 `#deliverable` ×2 · case-2 `#built` · case-3 `#brief` · case-3 `#commit` · case-3 `#deliverable` · case-3 `#built` · case-4 `#brief` · case-4 `#commit` · case-4 `#deliverable` · case-4 `#built` · case-4 `#next` · case-5 `#brief` · case-5 `#commit` · case-5 `#deliverable` ×2 · case-5 `#built` · case-5 `#next` · S1 `#sCase` · S1 `#s9` · S2 `#s0` ×3 · S2 `#sCase` ×2 · S2 `#s6b` · S2 `#sZ` · S2 `#s9` · S2 `#sDel` · S3 `#sCase` · S3 `#s2` · S3 `#s4` ×2 · S3 `#sRag` · S3 `#s6` · S3 `#sPrep` ×2 · S3 `#s7` ×2 · S3 `#s9` · S3 `#s10` ×2 · S3 `#sChk` · S3 `#sOff` ×2 · S3 `#s12` · S3 `#s13` · S3 `#s16` · S4 `#s0` · S4 `#sCase` ×2 · S4 `#s1` ×2 · S4 `#sAnon` ×2 · S4 `#s3` · S4 `#s4` · S4 `#sRSP` · S4 `#s7` · S4 `#s5` · S4 `#s6` · S4 `#sWS` · S4 `#sAud` · S4 `#sW1` · S4 `#sW2` · S4 `#sD` · S4 `#s9` · S4 `#sCR` ×4 · S5 `#s0` · S5 `#sCase` · S5 `#s1` ×3 · S5 `#sE3` · S5 `#sE4` ×2 · S5 `#sE2` ×2 · S5 `#sE6` ×2 · S5 `#s2` ×3 · S5 `#s3` ×2 · S5 `#s4` · S5 `#sE1` · S5 `#s5` · S5 `#s7` · S5 `#s6` · S5 `#sLib` ×2 · S5 `#sE5` ×2 |
+| **Total references** | **105** |
+| Cited in | case-1 `#brief` · case-1 `#commit` · case-1 `#deliverable` · case-1 `#built` · case-2 `#brief` ×2 · case-2 `#commit` · case-2 `#deliverable` ×2 · case-2 `#built` · case-3 `#brief` · case-3 `#commit` · case-3 `#deliverable` · case-3 `#built` · case-4 `#brief` · case-4 `#commit` · case-4 `#deliverable` · case-4 `#built` · case-4 `#next` · case-5 `#brief` · case-5 `#commit` · case-5 `#deliverable` ×2 · case-5 `#built` · case-5 `#next` · S1 `#sCase` · S1 `#s9` · S2 `#s0` ×3 · S2 `#sCase` ×2 · S2 `#s6b` · S2 `#sZ` · S2 `#s9` · S2 `#sDel` · S3 `#sCase` · S3 `#s2` · S3 `#s4` ×2 · S3 `#sRag` · S3 `#s6` · S3 `#sPrep` ×2 · S3 `#s7` ×2 · S3 `#s9` · S3 `#s10` ×2 · S3 `#sChk` · S3 `#sOff` ×2 · S3 `#s12` · S3 `#s13` · S3 `#s16` · S4 `#s0` · S4 `#sCase` ×2 · S4 `#s1` ×2 · S4 `#sAnon` ×2 · S4 `#s3` · S4 `#s4` · S4 `#sRSP` ×2 · S4 `#s7` · S4 `#s5` · S4 `#s6` · S4 `#sWS` · S4 `#sAud` · S4 `#sW1` · S4 `#sW2` · S4 `#sD` · S4 `#s9` · S4 `#sCR` ×4 · S5 `#s0` · S5 `#sCase` · S5 `#s1` ×3 · S5 `#sE3` · S5 `#sE4` ×2 · S5 `#sE2` ×2 · S5 `#sE6` ×2 · S5 `#s2` ×3 · S5 `#s3` ×2 · S5 `#s4` · S5 `#sE1` · S5 `#s5` · S5 `#s7` · S5 `#s6` · S5 `#sLib` ×2 · S5 `#sE5` ×2 |
 
 Entirely synthetic. Every figure, document and family fact is invented, including the 2011 wills, the 2009 beneficiary form and the 2024 Roth conversion memorandum. Not based on any client, living or dead.
 
@@ -2865,8 +2865,8 @@ Paragraph (a)(7): originals of written communications received and copies of tho
 | Last retrieved | **[UNVERIFIED, needs source]** |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
-| **Total references** | **2** |
-| Cited in | S4 `#s7` · S4 `#sCR` |
+| **Total references** | **3** |
+| Cited in | S4 `#s7` ×2 · S4 `#sCR` |
 
 The fiduciary duty of care under the Advisers Act includes a duty to provide advice that is in the client's best interest, resting on a reasonable inquiry into the client and a reasonable belief that the advice is in the client's best interest, which is why the source behind an AI-assisted answer belongs in the file.
 
@@ -2904,7 +2904,7 @@ A registered adviser must adopt and implement written policies and procedures re
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
 | **Total references** | **26** |
-| Cited in | case-4 `#deliverable` ×2 · case-4 `#built` ×2 · case-4 `#next` · S3 `#sPol` ×2 · S4 `#sCase` · S4 `#s1` · S4 `#s4` ×3 · S4 `#sRSP` ×6 · S4 `#s9` · S4 `#sCR` ×7 |
+| Cited in | case-4 `#deliverable` ×2 · case-4 `#built` ×2 · case-4 `#next` · S3 `#sPol` ×2 · S4 `#sCase` · S4 `#s1` · S4 `#s4` ×3 · S4 `#sRSP` ×7 · S4 `#s9` · S4 `#sCR` ×6 |
 
 The compliance dates of the 2024 amendments, 3 December 2025 for larger entities and 3 June 2026 for smaller entities; the written incident response program; customer notice as soon as practicable and no later than 30 days after the firm becomes aware of unauthorized access to or use of customer information; and the 72-hour notice a service provider owes the firm.
 

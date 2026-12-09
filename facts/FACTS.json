@@ -417,7 +417,7 @@
  {
   "id": "openai-provenance",
   "statement": "How OpenAI marks generated images, audio, PDFs and text, and how to check",
-  "value": "Read on the developer guide: C2PA Content Credentials on images and PDFs (\"Signed metadata with issuer and AI-use details\") and SynthID on images and audio (\"A watermark embedded directly in supported media\"); a Content Provenance API and a web checker at openai.com/verify, where \"not_detected\" does not rule out OpenAI origin and the tool \"isn't a general-purpose AI detector\". From snippets only: text watermarking is EU-only for ChatGPT and Codex and opt-in (off by default) for the API",
+  "value": "Read on the developer guide: C2PA Content Credentials on images and PDFs (\"Signed metadata with issuer and AI-use details\") and SynthID on images and audio (\"A watermark embedded directly in supported media\"); a Content Provenance API and a web checker at openai.com/verify, where \"not_detected\" does not rule out OpenAI origin and the tool \"isn't a general-purpose AI detector\". Read on help article 8912793 on 2026-12-08: \"In the EU, ChatGPT-generated text includes an invisible change to the randomness used in the model's word choices to comply with the EU AI Act. API customers globally can turn on text watermarks to text outputs, from their project or organization settings.\" The article does not name Codex",
   "unit": "",
   "applies_to": [
    "session-1",
