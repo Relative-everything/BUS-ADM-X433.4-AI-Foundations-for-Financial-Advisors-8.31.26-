@@ -22,12 +22,12 @@ occurrence does not follow fails the check. Everything else can.
 | | Total | Quantitative | Qualitative |
 |---|---:|---:|---:|
 | `INJECTED` | 2737 | 2044 | 693 |
-| `PINNED` | 8 | 8 | 0 |
-| `UNGUARDED` | 396 | 198 | 198 |
-| **TOTAL** | **3141** | **2250** | **891** |
+| `PINNED` | 7 | 7 | 0 |
+| `UNGUARDED` | 393 | 197 | 196 |
+| **TOTAL** | **3137** | **2248** | **889** |
 
 **The number the unification rule moves is the quantitative `UNGUARDED` count:
-`198`.** A qualitative reference — "Meg", "CPC", "Illinois" — is already
+`197`.** A qualitative reference — "Meg", "CPC", "Illinois" — is already
 the target state under the rule *every quantitative case fact appears once,
 injected from `CASE.md`; every other reference to it is qualitative*, so a
 qualitative reference is not drift surface and removing one would be a loss.
@@ -40,21 +40,21 @@ qualitative reference is not drift surface and removing one would be a loss.
 | `session-1/index.html` | 127 | 88 |
 | `session-2/index.html` | 60 | 24 |
 | `session-3/index.html` | 95 | 13 |
-| `session-4/index.html` | 61 | 27 |
+| `session-4/index.html` | 58 | 26 |
 | `session-5/index.html` | 52 | 46 |
 
 ## `UNGUARDED`, by region
 
 | Region | | Total | Quantitative |
 |---|---|---:|---:|
-| `R1` | body prose | 251 | 169 |
+| `R1` | body prose | 248 | 168 |
 | `R2` | script string literal | 130 | 22 |
 | `R4` | CSS | 5 | 5 |
 | `R7` | footer source entry | 5 | 1 |
 | `R3` | attribute value | 4 | 0 |
 | `R8` | source note | 1 | 1 |
 
-**`R2` carries 22 of the 198 quantitative unguarded references, 11.1%** — answer
+**`R2` carries 22 of the 197 quantitative unguarded references, 11.2%** — answer
 keys, chart data arrays and JS feedback strings. They are inside `<script>`, so
 they are outside the injected span and outside the pins, and a student reads
 every one of them.
@@ -63,8 +63,8 @@ every one of them.
 
 | Class | Count |
 |---|---:|
-| `name` | 198 |
-| `money` | 84 |
+| `name` | 196 |
+| `money` | 83 |
 | `date` | 45 |
 | `age` | 38 |
 | `pct` | 17 |
@@ -74,7 +74,7 @@ every one of them.
 
 | Fact | Count |
 |---|---:|
-| `emmaShort` | 38 |
+| `emmaShort` | 37 |
 | `domicile` | 30 |
 | `ryanShort` | 24 |
 | `ruthShort` | 22 |
@@ -97,7 +97,6 @@ every one of them.
 | `mortgageMaturity` | 5 |
 | `memoDate` | 5 |
 | `david401kRoth` | 5 |
-| `tomShort` | 5 |
 | `ruthTown` | 5 |
 | `wages` | 4 |
 | `mortgage` | 4 |
@@ -105,6 +104,7 @@ every one of them.
 | `rolloverFormDate` | 4 |
 | `megLossTolerance` | 4 |
 | `davidLossTolerance` | 4 |
+| `tomShort` | 4 |
 | `asOfDate` | 3 |
 | `davidAge` | 3 |
 | `marriedDate` | 3 |
@@ -129,7 +129,6 @@ every one of them.
 | `pcPremiums` | 2 |
 | `priorAdviser` | 2 |
 | `megEmployer` | 2 |
-| `ruthLoanToTom` | 2 |
 | `meg403b` | 2 |
 | `david401kPre` | 2 |
 | `megW2` | 2 |
@@ -146,6 +145,7 @@ every one of them.
 | `esppPct` | 1 |
 | `brokerage` | 1 |
 | `emmaDebt` | 1 |
+| `ruthLoanToTom` | 1 |
 | `ruthCommunity` | 1 |
 | `megDob` | 1 |
 | `davidDob` | 1 |
@@ -173,13 +173,13 @@ a round percentage — carries a context test, and a match that fails it is
 dropped. **The bias is deliberate and one-directional: this undercounts rather
 than inventing drift surface.**
 
-**1315 occurrence(s) declined.** `node scripts/case-inventory.mjs --misses` lists every one
+**1312 occurrence(s) declined.** `node scripts/case-inventory.mjs --misses` lists every one
 with the text around it, so the undercount can be judged rather than trusted.
 
 | Declined for | Count |
 |---|---:|
 | `ryanAge` | 496 |
-| `megRetireAge` | 156 |
+| `megRetireAge` | 153 |
 | `davidRetireAge` | 103 |
 | `davidRiskScore` | 82 |
 | `riskGap` | 68 |
@@ -187,8 +187,8 @@ with the text around it, so the undercount can be judged rather than trusted.
 | `tomAge` | 48 |
 | `megAge` | 38 |
 | `marriedYears` | 37 |
-| `megRiskScore` | 34 |
-| `davidNewsMonth` | 22 |
+| `megRiskScore` | 31 |
+| `davidNewsMonth` | 26 |
 | `earlyReduction` | 19 |
 | `megSs62` | 16 |
 | `delayedCredit` | 15 |
@@ -203,8 +203,8 @@ with the text around it, so the undercount can be judged rather than trusted.
 | `rmdExciseCorrected` | 7 |
 | `davidAge` | 7 |
 | `ipsEquity` | 7 |
-| `ruthAge` | 5 |
 | `ruthShort` | 4 |
+| `ruthAge` | 4 |
 | `megLossTolerance` | 3 |
 | `ryanShort` | 3 |
 | `tomShort` | 3 |

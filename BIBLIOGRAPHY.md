@@ -5,11 +5,11 @@ the next run overwrites it.** To change an entry, change `SOURCES.md`. To change
 a reference count, change where the corpus cites the source — the counts here are
 read off the chips, never typed.
 
-**173 works, 833 references across 11 lessons.** 157 are
+**174 works, 837 references across 11 lessons.** 158 are
 cited by at least one claim; 16 are listed by a lesson without carrying a
 chip, and the reason each is exempt — or is not — is in the second table.
 
-**48 records carry at least one field this repository could not verify, and
+**49 records carry at least one field this repository could not verify, and
 every one of them is printed below as `[UNVERIFIED, needs source]` rather than omitted.** The
 rendered footer in a lesson omits an unknown field, because a footer in which
 thirty entries shout about a missing publisher helps nobody. This file is where a
@@ -148,8 +148,8 @@ Top-20-chunk retrieval failure rates — baseline 5.7%, contextual embeddings 3.
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **18** |
-| Cited in | S4 `#s1` · S4 `#sW1` ×5 · S4 `#sW2` ×6 · S4 `#sCR` ×6 |
+| **Total references** | **17** |
+| Cited in | S4 `#sW1` ×5 · S4 `#sW2` ×6 · S4 `#sCR` ×6 |
 
 Claude models launched in the EU on or after 2 August 2026 mark generated text with an imperceptible watermark at launch, the law gives models launched earlier a transition period and Anthropic is adding marking to them, the page keeps a per-model list of which models and which surfaces mark text, and marking applies "to output from supported models wherever Claude is offered, worldwide". Files Claude makes of a supported type (such as PNG, JPG and SVG) carry signed Content Credentials following the C2PA standard. Text watermark detection is in private preview, "available to eligible organizations as required under EU law (such as regulators, law enforcement, media, fact-checkers, independent researchers, educational organizations, and EU civil society groups)" and to enterprises with their own Article 50 obligations, through a registration form. A detected mark "tells you that the content may have been processed by Claude" and does not confirm full provenance; "Lack of a detected mark doesn't mean the content wasn't AI-generated or processed": heavy editing, paraphrase, translation, very short passages, or metadata stripped "through format conversion, re-saving, screenshots, or other means". The free Claude Content Checker checks a file, in the browser, for a Claude-issued credential; "The tool does not check text." Anthropic signed the EU AI Act Article 50(2) Code of Practice on Transparency of AI-Generated Content. That the mark carries no account or user identifier is stated in the announcement, src-claude-watermark, which is the record to cite for it.
 
@@ -870,8 +870,8 @@ Connectors let Claude access a user's apps and services, retrieve data and take 
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **1** |
-| Cited in | S1 `#s14c` |
+| **Total references** | **3** |
+| Cited in | S1 `#s14c` · S4 `#s1` · S4 `#sCR` |
 
 The High-risk Use Case Requirements as rewritten for 12 November 2026: finance is named (personalized recommendations on specific investment products, individual tax advice, return preparation), with two duties, review by a qualified person before the output is delivered as advice and disclosure that AI was used. A vendor contract term, not a regulation.
 
@@ -1160,25 +1160,6 @@ What the Intelligence Index measures: a weighted average of 9 evaluations in fou
 
 A randomised trial with 16 experienced open-source developers, each years into the repository they worked on, on 246 real tasks from those repositories (bug fixes, features, refactors), each task randomly assigned to AI allowed or not (mainly Cursor Pro with Claude 3.5 and 3.7 Sonnet, early 2025). With AI the tasks took 19% longer. Before the study the developers expected to be 24% faster; afterwards they believed they had been about 20% faster. The perception gap, not the coding, is what the page teaches.
 
-### Bostrom, N.
-
-**How long before superintelligence?**  
-`src-bostrom-superintelligence` · evidence
-
-| | |
-|---|---|
-| Author | Bostrom, N. |
-| Publisher | International Journal of Futures Studies, 2 (1998); reprinted in Linguistic and Philosophical Investigations, 5(1), 11 to 30 (2006) |
-| Link | <https://nickbostrom.com/papers/how-long-before-superintelligence/> |
-| Published | 1998 |
-| Last retrieved | 2026-11-29 |
-| Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
-| Confidence | H |
-| **Total references** | **2** |
-| Cited in | S4 `#s1` ×2 |
-
-An early and much-cited definition of superintelligence as an intellect far beyond the best human minds in practically every field. Cited for what the word meant before a federal order adopted it as a name for AI.
-
 ### Bouman, A.
 
 **Meta AI's discover feed is full of revealing personal info: here's how to protect your privacy**  
@@ -1270,7 +1251,7 @@ The assigned reading for Session 5 on how prospects now find advisers through AI
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
 | **Total references** | **7** |
-| Cited in | case-4 `#built` · case-4 `#next` · S3 `#s16` · S4 `#s2` ×2 · S4 `#sAnon` ×2 |
+| Cited in | case-4 `#built` · case-4 `#next` · S3 `#s16` · S4 `#s1` ×2 · S4 `#sAnon` ×2 |
 
 A checklist for CFP professionals using generative AI: safeguard confidentiality, including using pseudonyms and anonymisation to remove confidential information before uploading; verify the accuracy of output; confirm the platform stores output in compliance with recordkeeping rules; confirm the vendor commits to notice of data breaches; and keep professional judgment with the professional.
 
@@ -1350,6 +1331,44 @@ A running count of court cases in which fabricated citations were filed. Cumulat
 
 Assigned reading for Session 3: how project knowledge is retrieved once it exceeds the context window, the product behind the retrieval sections.
 
+### Colorado Department of Law, Office of the Attorney General
+
+**Artificial Intelligence (the Colorado Attorney General's page on Senate Bill 26-189 and its rules)**  
+`src-colorado-ag-ai` · evidence · **moving target**
+
+| | |
+|---|---|
+| Author | Colorado Department of Law, Office of the Attorney General |
+| Publisher | Colorado Attorney General |
+| Link | <https://coag.gov/ai/> |
+| Published | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-08 |
+| Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
+| Confidence | H |
+| **Total references** | **1** |
+| Cited in | S4 `#sCR` |
+
+The attorney general's own summary of the act and of where its rules stand: "Senate Bill 26-189 was signed into law May 2026 and repeals and reenacts those provisions with new requirements regarding the use of automated decision-making technology in consequential decisions."; "This new law and its provisions go into effect January 1, 2027."; it "creates certain requirements for both developers of ADMT that is used to materially influence a consequential decision and deployers who use ADMT."; "On November 19, 2026, the Department adopted the ADMT & Chatbot Safety Act Rules"; the rules "will become final twenty days after publication" following an Attorney General Opinion, so as read they were adopted and not yet final. The page does not say whether an investment adviser's use of a tool makes it a deployer.
+
+### Colorado General Assembly
+
+**Senate Bill 26-189, Automated Decision-Making Technology (Session Laws of Colorado 2026, chapter 131)**  
+`src-colorado-sb26-189` · authority
+
+| | |
+|---|---|
+| Author | Colorado General Assembly |
+| Publisher | Colorado General Assembly |
+| Link | <https://leg.colorado.gov/bills/sb26-189> |
+| Published | 2026-05-14 |
+| Last retrieved | 2026-12-07 |
+| Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
+| Confidence | H |
+| **Total references** | **2** |
+| Cited in | S4 `#s1` · S4 `#sCR` |
+
+The signed act. Section 5: the act takes effect 1 January 2027, except the rulemaking subsections and housekeeping sections, which took effect on passage; it applies to consequential decisions made on or after 1 January 2027. The bill page's "Effective Date 05/14/2026" is the date of the on-passage sections, not of the duties. Quotation in FACTS colorado-sb26-189. Whether the act reaches an adviser's use is a legal characterization the instructor verifies (PEDAGOGY 1.3).
+
 ### Dahl, M., Magesh, V., Suzgun, M., & Ho, D. E.
 
 **Large Legal Fictions: Profiling Legal Hallucinations in Large Language Models**  
@@ -1405,7 +1424,7 @@ The Delegation, Description, Discernment, Diligence framing. Assigned reading; n
 | **Total references** | **3** |
 | Cited in | S4 `#s1` ×2 · S4 `#s9` |
 
-NARROW, AND IT WAS READ TOO WIDELY. The speech states that the core questions remain open — whether an AI tool is marketing, advice or something requiring registration; who is responsible when output is wrong; how it is supervised — and asks for comment rather than announcing an answer. It says NOTHING about watermarking, SynthID, benchmark scores or model token counts, and it was chipped to four such claims before Phase 3 Part 1.
+NARROW. Speaking of a hypothetical "fund- or adviser-provided AI agent" that answers investors' questions, the Director says "Yes, there are liability questions." and "Yes, there are also regulatory questions: Would the model be considered marketing?" "Would it require registration as an investment adviser?" "How would we supervise it?" "These are real questions." He also says "These are not insurmountable challenges." and calls the speech "a request for engagement"; no comment period is opened. The supervision question is the regulator's ("we"), not a statement about a firm's supervision. The words "responsible" and "responsibility" do not occur. It says NOTHING about watermarking, SynthID, benchmark scores or model token counts. Scope corrected 2026-12-09 from findings/P5-batch-2.md (page read 2026-12-07).
 
 ### Dell'Acqua, F., McFowland III, E., Mollick, E., Lifshitz-Assaf, H., Kellogg, K., Rajendran, S., Krayer, L., Candelon, F., & Lakhani, K.
 
@@ -1536,7 +1555,7 @@ An email styled with HTML and CSS to set the font size to zero and the colour to
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **8** |
-| Cited in | S1 `#s14` · S1 `#s14c` · S4 `#s1` ×3 · S4 `#s7` · S4 `#s9` · S4 `#sCR` |
+| Cited in | S1 `#s14` · S1 `#s14c` · S4 `#s1` ×2 · S4 `#s7` · S4 `#s9` · S4 `#sCR` ×2 |
 
 FINRA's position that existing rules reach generative AI and that supervision is not suspended by the technology. Creates no new obligations.
 
@@ -1592,8 +1611,8 @@ FINRA's April 2025 request for comment, which asks members about recordkeeping f
 | Last retrieved | 2026-11-29 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **9** |
-| Cited in | S3 `#s16` · S4 `#s1` ×2 · S4 `#s7` ×3 · S4 `#sAud` ×2 · S4 `#sCR` |
+| **Total references** | **7** |
+| Cited in | S3 `#s16` · S4 `#s7` ×3 · S4 `#sAud` ×2 · S4 `#sCR` |
 
 FINRA's first standalone generative-AI section: enterprise-level supervisory processes, controls for hallucinations, bias, cybersecurity and threat-actor use, ongoing human monitoring, and novel oversight for agents that can act or transact.
 
@@ -1668,8 +1687,8 @@ Members must make and preserve books and records under FINRA rules, the Exchange
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **3** |
-| Cited in | S1 `#s14` ×2 · S1 `#s15` |
+| **Total references** | **5** |
+| Cited in | S1 `#s14` ×2 · S1 `#s15` · S4 `#s1` · S4 `#sCR` |
 
 The AI topic of FINRA's 2027 report: a quarter of member firms report using generative AI; effective practices for privacy, hallucination, vendor AI and AI agents; Notice 24-09 listed as a current resource. FINRA regulates broker-dealers, so for an RIA-only adviser this is a practice reference.
 
@@ -2714,7 +2733,7 @@ Conversations shared from ChatGPT with the "make this chat discoverable" box tic
 | Last verified by the instructor | *not applicable* |
 | Confidence | L |
 | **Total references** | **104** |
-| Cited in | case-1 `#brief` · case-1 `#commit` · case-1 `#deliverable` · case-1 `#built` · case-2 `#brief` ×2 · case-2 `#commit` · case-2 `#deliverable` ×2 · case-2 `#built` · case-3 `#brief` · case-3 `#commit` · case-3 `#deliverable` · case-3 `#built` · case-4 `#brief` · case-4 `#commit` · case-4 `#deliverable` · case-4 `#built` · case-4 `#next` · case-5 `#brief` · case-5 `#commit` · case-5 `#deliverable` ×2 · case-5 `#built` · case-5 `#next` · S1 `#sCase` · S1 `#s9` · S2 `#s0` ×3 · S2 `#sCase` ×2 · S2 `#s6b` · S2 `#sZ` · S2 `#s9` · S2 `#sDel` · S3 `#sCase` · S3 `#s2` · S3 `#s4` ×2 · S3 `#sRag` · S3 `#s6` · S3 `#sPrep` ×2 · S3 `#s7` ×2 · S3 `#s9` · S3 `#s10` ×2 · S3 `#sChk` · S3 `#sOff` ×2 · S3 `#s12` · S3 `#s13` · S3 `#s16` · S4 `#s0` · S4 `#sCase` ×2 · S4 `#s2` ×3 · S4 `#sAnon` · S4 `#s3` · S4 `#s4` · S4 `#sRSP` · S4 `#s7` · S4 `#s5` · S4 `#s6` · S4 `#sWS` · S4 `#sAud` · S4 `#sW1` · S4 `#sW2` · S4 `#sD` · S4 `#s9` · S4 `#sCR` ×4 · S5 `#s0` · S5 `#sCase` · S5 `#s1` ×3 · S5 `#sE3` · S5 `#sE4` ×2 · S5 `#sE2` ×2 · S5 `#sE6` ×2 · S5 `#s2` ×3 · S5 `#s3` ×2 · S5 `#s4` · S5 `#sE1` · S5 `#s5` · S5 `#s7` · S5 `#s6` · S5 `#sLib` ×2 · S5 `#sE5` ×2 |
+| Cited in | case-1 `#brief` · case-1 `#commit` · case-1 `#deliverable` · case-1 `#built` · case-2 `#brief` ×2 · case-2 `#commit` · case-2 `#deliverable` ×2 · case-2 `#built` · case-3 `#brief` · case-3 `#commit` · case-3 `#deliverable` · case-3 `#built` · case-4 `#brief` · case-4 `#commit` · case-4 `#deliverable` · case-4 `#built` · case-4 `#next` · case-5 `#brief` · case-5 `#commit` · case-5 `#deliverable` ×2 · case-5 `#built` · case-5 `#next` · S1 `#sCase` · S1 `#s9` · S2 `#s0` ×3 · S2 `#sCase` ×2 · S2 `#s6b` · S2 `#sZ` · S2 `#s9` · S2 `#sDel` · S3 `#sCase` · S3 `#s2` · S3 `#s4` ×2 · S3 `#sRag` · S3 `#s6` · S3 `#sPrep` ×2 · S3 `#s7` ×2 · S3 `#s9` · S3 `#s10` ×2 · S3 `#sChk` · S3 `#sOff` ×2 · S3 `#s12` · S3 `#s13` · S3 `#s16` · S4 `#s0` · S4 `#sCase` ×2 · S4 `#s1` ×2 · S4 `#sAnon` ×2 · S4 `#s3` · S4 `#s4` · S4 `#sRSP` · S4 `#s7` · S4 `#s5` · S4 `#s6` · S4 `#sWS` · S4 `#sAud` · S4 `#sW1` · S4 `#sW2` · S4 `#sD` · S4 `#s9` · S4 `#sCR` ×4 · S5 `#s0` · S5 `#sCase` · S5 `#s1` ×3 · S5 `#sE3` · S5 `#sE4` ×2 · S5 `#sE2` ×2 · S5 `#sE6` ×2 · S5 `#s2` ×3 · S5 `#s3` ×2 · S5 `#s4` · S5 `#sE1` · S5 `#s5` · S5 `#s7` · S5 `#s6` · S5 `#sLib` ×2 · S5 `#sE5` ×2 |
 
 Entirely synthetic. Every figure, document and family fact is invented, including the 2011 wills, the 2009 beneficiary form and the 2024 Roth conversion memorandum. Not based on any client, living or dead.
 
@@ -2771,7 +2790,7 @@ Images that look benign at full size reveal an instruction once the AI platform 
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **8** |
-| Cited in | S3 `#sPol` · S4 `#s2` ×3 · S4 `#s9` · S4 `#sCR` ×2 · S5 `#s6` |
+| Cited in | S3 `#sPol` · S4 `#s1` ×3 · S4 `#s9` · S4 `#sCR` ×2 · S5 `#s6` |
 
 The four obligations of the 2024 amendments: a written incident response program; customer notification no later than 30 days after the firm becomes aware; service provider oversight, including the service provider's notice to the firm within 72 hours of becoming aware of a breach; and recordkeeping. The definition and scope limits of nonpublic personal information at 17 CFR 248.3, including the fact that an individual is a customer and information disclosed in a manner indicating the individual is a customer. The compliance dates 3 December 2025 and 3 June 2026.
 
@@ -2884,8 +2903,8 @@ A registered adviser must adopt and implement written policies and procedures re
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
-| **Total references** | **24** |
-| Cited in | case-4 `#deliverable` ×2 · case-4 `#built` ×2 · case-4 `#next` · S3 `#sPol` ×2 · S4 `#sCase` · S4 `#s4` ×3 · S4 `#sRSP` ×6 · S4 `#s9` · S4 `#sCR` ×6 |
+| **Total references** | **26** |
+| Cited in | case-4 `#deliverable` ×2 · case-4 `#built` ×2 · case-4 `#next` · S3 `#sPol` ×2 · S4 `#sCase` · S4 `#s1` · S4 `#s4` ×3 · S4 `#sRSP` ×6 · S4 `#s9` · S4 `#sCR` ×7 |
 
 The compliance dates of the 2024 amendments, 3 December 2025 for larger entities and 3 June 2026 for smaller entities; the written incident response program; customer notice as soon as practicable and no later than 30 days after the firm becomes aware of unauthorized access to or use of customer information; and the 72-hour notice a service provider owes the firm.
 
@@ -2904,7 +2923,7 @@ The compliance dates of the 2024 amendments, 3 December 2025 for larger entities
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **15** |
-| Cited in | S3 `#sPol` · S3 `#s16` · S4 `#s1` ×4 · S4 `#s7` · S4 `#s5` · S4 `#sAud` ×2 · S4 `#s9` ×2 · S4 `#sCR` ×3 |
+| Cited in | S3 `#sPol` · S3 `#s16` · S4 `#s1` ×3 · S4 `#s7` · S4 `#s5` · S4 `#sAud` ×2 · S4 `#s9` ×2 · S4 `#sCR` ×4 |
 
 §VII, Risk Areas Impacting Various Market Participants. A.1 cybersecurity, including ransomware, data loss prevention, incident response and third-party service providers; A.2 emerging financial technology, where the document calls AI "super intelligence (SI)": preparation for SI-related cyberattacks such as SI-generated phishing and synthetic or deepfake voice and video, policies and procedures relating to monitoring SI, and whether representations are fair and accurate; A.3 Regulation S-ID and Regulation S-P, including customer notification procedures and oversight of service providers under the amended rule. The disclaimer page states the document "has no legal force or effect".
 
@@ -3020,8 +3039,8 @@ source that does not belong in that lesson's footer.
 | `src-anthropic-skills-best-practices` | evidence |  | **NO — finding** |
 | `src-agent-skills-aaif` | evidence |  | **NO — finding** |
 | `src-claude-personal-finance` | evidence |  | **NO — finding** |
+| `src-bostrom-superintelligence` | evidence | S4 | **NO — finding** |
 | `src-capitalone` | background |  | yes, by kind |
-| `src-colorado-sb26-189` | authority |  | yes, by kind |
 | `src-finra-agents-2026` | evidence |  | **NO — finding** |
 | `src-hallowell` | fabricated | S4 | yes, by kind |
 | `src-kessler` | fabricated | S2 | yes, by kind |

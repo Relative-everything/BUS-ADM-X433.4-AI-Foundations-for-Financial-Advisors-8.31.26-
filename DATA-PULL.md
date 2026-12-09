@@ -8,8 +8,8 @@ set rather than a reconciliation between two files that will drift the way the
 appendix index drifted. Every row below is derived from a `moving_target` record
 in `SOURCES.md` and from the chips the corpus actually carries.
 
-**81 of 173 works are moving targets, feeding 415 of
-833 references.**
+**82 of 174 works are moving targets, feeding 417 of
+837 references.**
 
 
 ---
@@ -104,8 +104,8 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** |
 | Re-check before | every teaching of session-4 Appendices D8 and D9 |
-| References | 18 |
-| Feeds | S4 `#s1` · S4 `#sW1` ×5 · S4 `#sW2` ×6 · S4 `#sCR` ×6 |
+| References | 17 |
+| Feeds | S4 `#sW1` ×5 · S4 `#sW2` ×6 · S4 `#sCR` ×6 |
 
 ### `src-claude-pricing` — Plans and pricing
 
@@ -629,6 +629,24 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 |---|---|---|---|---|
 | CLAUDE-RESEARCH-001 | S0.1 | 2026-12-08 | **[UNVERIFIED, needs source]** | none typed |
 
+### `src-anthropic-aup` — Usage Policy
+
+| | |
+|---|---|
+| Figure class | `vendor_policy` |
+| Index version | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-07 |
+| Last verified by the instructor | **EMPTY** |
+| Re-check before | every teaching of the Session 1 disclosure discussion and Session 4 section 01 |
+| References | 3 |
+| Feeds | S1 `#s14c` · S4 `#s1` · S4 `#sCR` |
+
+**Registered retrievals**
+
+| Pull | Lesson | Retrieved | Index version | Figures it landed in |
+|---|---|---|---|---|
+| ANTHROPIC-AUP-001 | S4 | 2026-12-07 | **[UNVERIFIED, needs source]** | — |
+
 ### `src-finra2507` — Regulatory Notice 25-07 (request for comment, 14 April 2025)
 
 | | |
@@ -1111,18 +1129,6 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | References | 1 |
 | Feeds | S3 `#s16` |
 
-### `src-anthropic-aup` — Usage Policy
-
-| | |
-|---|---|
-| Figure class | `vendor_policy` |
-| Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | 2026-12-07 |
-| Last verified by the instructor | **EMPTY** |
-| Re-check before | every teaching of the Session 1 disclosure discussion and Session 4 section 01 |
-| References | 1 |
-| Feeds | S1 `#s14c` |
-
 ### `src-chatgpt-pricing` — ChatGPT pricing
 
 | | |
@@ -1188,6 +1194,24 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | Re-check before | every teaching of Session 4 and of Session 0.1 section 05 |
 | References | 1 |
 | Feeds | S0.1 `#s5` |
+
+### `src-colorado-ag-ai` — Artificial Intelligence (the Colorado Attorney General's page on Senate Bill 26-189 and its rules)
+
+| | |
+|---|---|
+| Figure class | `regulator_page` |
+| Index version | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-08 |
+| Last verified by the instructor | **EMPTY** |
+| Re-check before | every teaching of Session 4 |
+| References | 1 |
+| Feeds | S4 `#sCR` |
+
+**Registered retrievals**
+
+| Pull | Lesson | Retrieved | Index version | Figures it landed in |
+|---|---|---|---|---|
+| COLORADO-AG-AI-001 | S4 | 2026-12-08 | **[UNVERIFIED, needs source]** | — |
 
 ### `src-claude-projects-what` — What are projects?
 

@@ -30,8 +30,8 @@
   "t-s13": {"in": ".lbox"}, "t-s15": {"in": "button.btn.sel"}, "t-s16": {"in": "#clGo", "needs": "input[type=text]"}
  },
  "session-4/index.html": {
-  "t-s0": {"in": "button.btn.sel"}, "t-sCase": {"in": "#c4Commit"}, "t-s1": {"in": "button.btn.sel.mini,.lbox"},
-  "t-s2": {"in": "#redGuessY,#redGuessN"}, "t-sAnon": {"in": "#anonStampS,#anonStampX"}, "t-s3": null,
+  "t-s0": {"in": "button.btn.sel"}, "t-sCase": {"in": "#c4Commit"}, "t-s1": {"in": "#s1Lock"},
+  "t-sAnon": {"in": "#anonStampS,#anonStampX"}, "t-s3": null,
   "t-s4": {"in": ".s4-ay,.s4-an,.s4-au"}, "t-sRSP": {"in": "input[type=text]"}, "t-s7": {"in": ".lbox"},
   "t-s5": {"in": "button.btn.sel.mini"}, "t-s6": {"in": "#mmLock"}, "t-sWS": {"in": "button.btn.sel.mini"},
   "t-sAud": {"in": ".s9opt"}, "t-sW1": null, "t-sW2": {"in": ".lbox"}, "t-sD": {"in": ".sdv"}, "t-s9": {"in": ".s9opt"},

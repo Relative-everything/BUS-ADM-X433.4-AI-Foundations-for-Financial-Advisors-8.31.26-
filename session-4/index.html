@@ -1114,201 +1114,116 @@ body:not(.reveal) #ovr{display:none}
 @media (prefers-reduced-motion: reduce){#s0 .s0-tok,#s0 .s0-fade,#s0 .s0-bld,#s0 .s0-pill rect{transition:none}}
 /* ===== s1 ===== */
 /* guess box (session-2 Three Cups lock) */
-#s1 .s1guess{background:var(--gold-bg);border:1.5px solid var(--gold);border-radius:var(--radius-md);padding:12px 14px;margin:10px 0 14px}
-#s1 .s1guess .plab{color:var(--gold);font-size:var(--fs-label);margin-bottom:0}
-#s1 .s1q{font-size:var(--fs-control);margin:4px 0 8px;max-width:none;line-height:1.4}
-#s1 #s1Guess{gap:8px}
-#s1 #s1Guess .btn{min-width:44px;font-size:var(--fs-label)}
-#s1 #s1Guess .btn:not(:disabled):not(.act){background:var(--card);color:var(--ink);border-color:var(--gold);cursor:pointer}
-#s1 #s1Guess .btn:not(:disabled):not(.act):hover{background:var(--gold-bg)}
-#s1 #s1Guess .btn:disabled:not(.act){opacity:.5}
-#s1 #s1Guess .btn.act{background:var(--ink);border-color:var(--ink);color:var(--on-primary)}
-#s1 #s1GuessNote{font-family:var(--font-code);font-size:var(--fs-label);color:var(--muted);display:block;margin-top:6px}
 
 /* sorter layout */
-#s1 .s1sort{align-items:start;grid-template-areas:"list boxes" "list right";grid-template-rows:auto 1fr;row-gap:10px}
-#s1 #ruleList{grid-area:list}
-#s1 #ruleBoxes{grid-area:boxes}
-#s1 .s1right{grid-area:right}
 /* an unjudged pick is ink; teal waits for the verdict */
-#s1 .chip.act{border-color:var(--ink);background:var(--off-bg)}
-#s1 .s1right{display:flex;flex-direction:column;gap:10px;min-width:0}
-#s1 .s1right .mpanel{margin-top:0}
-#s1 .chip.done{opacity:1;color:var(--muted);cursor:default}
-#s1 .chip.done:hover{border-color:var(--line)}
-#s1 .s1tag{font-family:var(--font-code);font-size:var(--fs-label);margin-left:6px;white-space:nowrap;color:var(--muted)}
-#s1 .s1tag.s1ok{color:var(--on)}
-#s1 .s1tag.s1bad{color:var(--warn)}
 
 /* lane headers: gap is 6/360 of the width, so each header sits over its SVG column */
-#s1 #ruleBoxes{display:grid;grid-template-columns:repeat(3,1fr);gap:1.667%;scroll-margin-top:56px;max-width:460px;margin:0 auto;width:100%}
-#s1 #ruleBoxes .bslot{position:relative}
-#s1 #ruleBoxes .placed{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;margin:0;padding:0}
-#s1 .lbox{opacity:1;padding:9px 6px 8px;text-align:center;border-radius:var(--radius-md);height:100%;display:flex;flex-direction:column;align-items:center;gap:3px}
-#s1 .s1lt,#s1 .s1ld{text-wrap:balance}
-#s1 .s1lt{font-family:var(--font-display);font-size:var(--fs-small);line-height:1.2;font-weight:600}
-#s1 .s1ld{font-family:var(--font-reading);font-size:var(--fs-label);line-height:1.3;color:var(--muted)}
-#s1 .s1lo{display:none;font-family:var(--font-ui);font-size:var(--fs-label);color:var(--gold);font-weight:600}
-#s1 .lbox.s1ready{border-color:var(--ink)}
-#s1 .lbox.s1ready .nb{background:var(--ink);border-color:var(--ink);color:var(--on-primary)}
-#s1 .lbox.s1open{border-color:var(--gold);background:var(--gold-bg)}
-#s1 .lbox.s1open .nb{background:var(--gold);border-color:var(--gold);color:var(--on-primary)}
-#s1 .lbox.s1open .s1lo{display:block}
 
 /* figure */
-#s1 .s1fig{max-width:460px;margin:0 auto;width:100%}
-#s1 .s1svg{width:100%;height:auto;display:block}
-#s1 .s1hide{display:none}
-#s1 .s1wm{font-family:var(--font-display);font-weight:700;font-size:44px;fill:var(--line);pointer-events:none}
-#s1 .s1col{fill:var(--off-bg);fill-opacity:.55;stroke:none;transition:fill .2s}
-#s1 .s1col.s1ready{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:4 3;cursor:pointer}
-#s1 .s1col.s1armed{fill:var(--gold-bg);fill-opacity:1;stroke:var(--gold);stroke-width:2;stroke-dasharray:4 3}
-#s1 .s1body{transition:transform .35s cubic-bezier(.3,.7,.4,1.1)}
-#s1 .s1face,#s1 .s1face2{stroke:var(--muted);stroke-width:1.5}
-#s1 .s1old .s1face,#s1 .s1old .s1face2{fill:var(--on-bg)}
-#s1 .s1gd .s1face{fill:var(--card);stroke-dasharray:5 3}
-#s1 .s1ai .s1face{fill:var(--off-bg);stroke-width:3}
-#s1 .s1ok .s1face,#s1 .s1ok .s1face2{stroke:var(--on)}
-#s1 .s1bad .s1face,#s1 .s1bad .s1face2{stroke:var(--warn)}
-#s1 .s1rev .s1face,#s1 .s1rev .s1face2{stroke:var(--muted)}
-#s1 .s1t1,#s1 .s1t1c{font-family:var(--font-code);font-weight:600;font-size:12.5px;fill:var(--ink)}
-#s1 .s1t2{font-family:var(--font-code);font-size:12.5px;fill:var(--muted)}
-#s1 .s1gly{font-family:var(--font-code);font-weight:700;font-size:13px;fill:var(--muted)}
-#s1 .s1ok .s1t2,#s1 .s1ok .s1gly{fill:var(--on)}
-#s1 .s1bad .s1t2,#s1 .s1bad .s1gly{fill:var(--warn)}
-#s1 .s1strike{stroke:var(--ink);stroke-width:1.5}
-#s1 .s1face2,#s1 .s1t1c{display:none}
-#s1 .s1one .s1t1,#s1 .s1one .s1t2,#s1 .s1one .s1gly,#s1 .s1one .s1strike{display:none}
-#s1 .s1one .s1t1c{display:inline}
-#s1 .s1std .s1face2,#s1 .s1std .s1t1,#s1 .s1std .s1t2,#s1 .s1std .s1gly{display:inline}
-#s1 .s1std .s1face,#s1 .s1std .s1t1c{display:none}
-#s1 .s1gface{fill:none;stroke:var(--off);stroke-width:1.5;stroke-dasharray:4 3;opacity:0;transition:opacity .25s}
-#s1 .s1gface.s1fell{opacity:1;transition-delay:.3s}
-#s1 .s1floor{stroke:var(--ink);stroke-width:2}
-#s1 .s1gt,#s1 .s1bt,#s1 .s1cov{paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round;font-family:var(--font-code)}
-#s1 .s1gt{font-weight:600;font-size:12.5px;fill:var(--gold)}
-#s1 .s1band{fill:var(--gold-bg);opacity:.8}
-#s1 .s1gline{stroke:var(--gold);stroke-width:2;stroke-dasharray:4 3}
-#s1 .s1bt{font-weight:700;font-size:13px;fill:var(--gold)}
-#s1 .s1cov{font-weight:600;font-size:12.5px;fill:var(--on)}
-#s1 .s1n{font-family:var(--font-code);font-weight:700;font-size:14px;fill:var(--ink)}
-#s1 .s1nc{font-family:var(--font-code);font-size:12.5px;fill:var(--muted)}
-#s1 .s1cons{font-family:var(--font-code);font-size:12.5px;fill:var(--ink)}
 
 /* the trapdoor button */
-#s1 .s1act{justify-content:center;align-items:center;gap:6px 12px}
-#s1 .s1why{font-family:var(--font-code);font-size:var(--fs-label);color:var(--muted)}
-#s1 #s1Binds.s1try{box-shadow:0 0 0 4px var(--gold-bg);border-color:var(--gold);color:var(--gold)}
-#s1 #s1Binds.s1try:hover{background:var(--gold-bg)}
 
-@media (prefers-reduced-motion: reduce){#s1 .s1body,#s1 .s1gface{transition:none}}
 /* one column: lanes, then the items, then the stacks. The lanes stay pinned while the items scroll past;
    their card background spans the full list width so no item shows beside them. */
 @media (max-width:880px){
- #s1 .s1sort{grid-template-areas:"boxes" "list" "right";grid-template-rows:auto;row-gap:14px}
- #s1 #ruleBoxes{position:sticky;top:0;z-index:3;background:var(--card);max-width:none;box-sizing:border-box;padding:8px max(0px,calc((100% - 460px) / 2));box-shadow:0 8px 8px -8px rgba(0,0,0,.18)}
 }
 @media (max-width:480px){
  #s1 .panel{padding:16px 10px}
- #s1 .s1fig,#s1 #ruleBoxes{max-width:none;margin:0 -4px;width:auto}
- #s1 .chip{font-size:var(--fs-small);padding:10px 12px}
- #s1 .s1guess{padding:12px 10px}
- #s1 #s1Guess{gap:6px;flex-wrap:nowrap}
- #s1 #s1Guess .btn{flex:1 1 0;min-width:0;padding:8px 0}
 }
 /* ===== s2 ===== */
 /* ===== s2 · hide her in the crowd ===== */
-#s2 .s2guess{margin:4px 0 12px;padding:10px 12px;background:var(--gold-bg);border:1.5px solid var(--gold);border-radius:var(--radius-md)}
-#s2 .s2gq{display:block;font-family:var(--font-code);font-size:var(--fs-label);line-height:1.55;color:var(--ink);margin:0 0 8px}
-#s2 .s2guess .row{display:flex;flex-wrap:wrap;gap:8px;margin:0}
-#s2 .s2guess .btn{text-align:left}
-#s2 .s2guess .btn.sel{background:var(--card);color:var(--ink);border-color:var(--gold)}
-#s2 .s2guess .btn.sel.act{background:var(--on);color:var(--on-primary);border-color:var(--on)}
-#s2 .s2guess .btn.sel.act.miss{background:var(--warn);border-color:var(--warn)}
-#s2 .s2guess .btn.sel.truth{background:var(--on-bg);color:var(--on);border:1.5px dashed var(--on)}
-#s2 .s2guess .btn[disabled]{opacity:.55;cursor:default}
-#s2 .s2guess .btn.act[disabled],#s2 .s2guess .btn.truth[disabled]{opacity:1}
-#s2 .s2gm{font-weight:700}
-#s2 .btn:focus-visible{outline:2.5px solid var(--on);outline-offset:2px}
+:is(#s1,#sAnon) .s2guess{margin:4px 0 12px;padding:10px 12px;background:var(--gold-bg);border:1.5px solid var(--gold);border-radius:var(--radius-md)}
+:is(#s1,#sAnon) .s2gq{display:block;font-family:var(--font-code);font-size:var(--fs-label);line-height:1.55;color:var(--ink);margin:0 0 8px}
+:is(#s1,#sAnon) .s2guess .row{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+:is(#s1,#sAnon) .s2guess .btn{text-align:left}
+:is(#s1,#sAnon) .s2guess .btn.sel{background:var(--card);color:var(--ink);border-color:var(--gold)}
+:is(#s1,#sAnon) .s2guess .btn.sel.act{background:var(--on);color:var(--on-primary);border-color:var(--on)}
+:is(#s1,#sAnon) .s2guess .btn.sel.act.miss{background:var(--warn);border-color:var(--warn)}
+:is(#s1,#sAnon) .s2guess .btn.sel.truth{background:var(--on-bg);color:var(--on);border:1.5px dashed var(--on)}
+:is(#s1,#sAnon) .s2guess .btn[disabled]{opacity:.55;cursor:default}
+:is(#s1,#sAnon) .s2guess .btn.act[disabled],:is(#s1,#sAnon) .s2guess .btn.truth[disabled]{opacity:1}
+:is(#s1,#sAnon) .s2gm{font-weight:700}
+:is(#s1,#sAnon) .btn:focus-visible{outline:2.5px solid var(--on);outline-offset:2px}
 
-#s2 .s2lay{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:4px}
-@media (min-width:720px){#s2 .s2lay{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
-#s2 .s2fig svg{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--radius-md)}
-#s2 .s2cap{margin:0 0 6px;line-height:16px;min-height:26px}
-#s2 .s2doc .plab{margin:0 0 6px;padding:5px 0;line-height:16px;min-height:26px;box-sizing:border-box}
-#s2 .s2row{margin-top:12px}
+:is(#s1,#sAnon) .s2lay{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:4px}
+@media (min-width:720px){:is(#s1,#sAnon) .s2lay{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+:is(#s1,#sAnon) .s2fig svg{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--radius-md)}
+:is(#s1,#sAnon) .s2cap{margin:0 0 6px;line-height:16px;min-height:26px}
+:is(#s1,#sAnon) .s2doc .plab{margin:0 0 6px;padding:5px 0;line-height:16px;min-height:26px;box-sizing:border-box}
+:is(#s1,#sAnon) .s2row{margin-top:12px}
 
 /* the prompt card: the text itself is the display */
-#s2 .redact{font-family:var(--font-reading);font-size:var(--fs-control);line-height:2.05;background:var(--card);border:1px solid var(--line);border-radius:var(--radius-md);padding:12px 14px}
-#s2 .redact .seg{position:relative;overflow:hidden;text-align:left;padding:1px 3px;line-height:1.5;border-radius:var(--radius-sm)}
-#s2 .redact .seg .sn{font-family:var(--font-code);font-size:var(--fs-label);color:var(--muted);vertical-align:.45em;margin-right:2px}
-#s2 .redact .seg.rep .sn{color:var(--on-bg)}
-#s2 .redact .seg.kept::after{content:" \2713";color:var(--gold);font-weight:700}
-#s2 .redact .seg:focus-visible{outline:2.5px solid var(--on);outline-offset:2px}
-#s2 .redact .seg.wipe::before{content:"";position:absolute;left:0;top:0;bottom:0;width:100%;background:var(--ink);transform-origin:left center;animation:s2wipe .34s ease-out forwards;pointer-events:none}
+:is(#s1,#sAnon) .redact{font-family:var(--font-reading);font-size:var(--fs-control);line-height:2.05;background:var(--card);border:1px solid var(--line);border-radius:var(--radius-md);padding:12px 14px}
+:is(#s1,#sAnon) .redact .seg{position:relative;overflow:hidden;text-align:left;padding:1px 3px;line-height:1.5;border-radius:var(--radius-sm)}
+:is(#s1,#sAnon) .redact .seg .sn{font-family:var(--font-code);font-size:var(--fs-label);color:var(--muted);vertical-align:.45em;margin-right:2px}
+:is(#s1,#sAnon) .redact .seg.rep .sn{color:var(--on-bg)}
+:is(#s1,#sAnon) .redact .seg.kept::after{content:" \2713";color:var(--gold);font-weight:700}
+:is(#s1,#sAnon) .redact .seg:focus-visible{outline:2.5px solid var(--on);outline-offset:2px}
+:is(#s1,#sAnon) .redact .seg.wipe::before{content:"";position:absolute;left:0;top:0;bottom:0;width:100%;background:var(--ink);transform-origin:left center;animation:s2wipe .34s ease-out forwards;pointer-events:none}
 @keyframes s2wipe{0%{transform:scaleX(0);opacity:1}55%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
-@media (max-width:719px){#s2 .redact{font-size:var(--fs-control);line-height:1.95}}
+@media (max-width:719px){:is(#s1,#sAnon) .redact{font-size:var(--fs-control);line-height:1.95}}
 
 /* the figure */
-#s2 .s2t{font-family:var(--font-display);font-size:15px;font-weight:600;fill:var(--ink)}
-#s2 .s2hc{font-family:var(--font-ui);font-size:14px;font-weight:700;}
-#s2 .s2key{font-family:var(--font-code);font-size:14px;fill:var(--muted)}
-#s2 .s2k{font-family:var(--font-ui);font-size:14px;fill:var(--muted);font-weight:600}
-#s2 .s2v{font-family:var(--font-code);font-size:14px;font-weight:600}
-#s2 .s2h{font-family:var(--font-code);font-size:14px;fill:var(--muted)}
-#s2 .s2c{font-family:var(--font-code);font-size:14px;fill:var(--ink)}
-#s2 .s2hc.hot,#s2 .s2v.hot{fill:var(--warn)}
-#s2 .s2hc.cool,#s2 .s2v.cool{fill:var(--on)}
-#s2 .s2grid{stroke:var(--line);stroke-width:1}
-#s2 .s2mk{fill:var(--warn);transition:opacity .3s}
-#s2 .s2mk.off{opacity:0}
-#s2 .s2band{transform-box:fill-box;transform-origin:center;transition:transform .45s ease,opacity .45s,fill .45s}
-#s2 .s2band.hot{fill:var(--warn);opacity:.16}
-#s2 .s2band.cool{fill:var(--on);opacity:.06}
-#s2 .s2d{fill:var(--off-bg);stroke:var(--off);stroke-width:1;transition:fill .3s,stroke .3s}
-#s2 .s2d.lit{fill:var(--warn);stroke:var(--warn)}
-#s2 svg.lv3 .s2d.lit{fill:var(--on);stroke:var(--on)}
-#s2 .s2ring{fill:none;stroke:var(--warn);stroke-width:2;stroke-dasharray:4 3;transform-box:fill-box;transform-origin:center;transition:opacity .3s}
-#s2 .s2ring.off{opacity:0}
-#s2 .s2ring.pulse{animation:s2pulse .7s ease-out}
+:is(#s1,#sAnon) .s2t{font-family:var(--font-display);font-size:15px;font-weight:600;fill:var(--ink)}
+:is(#s1,#sAnon) .s2hc{font-family:var(--font-ui);font-size:14px;font-weight:700;}
+:is(#s1,#sAnon) .s2key{font-family:var(--font-code);font-size:14px;fill:var(--muted)}
+:is(#s1,#sAnon) .s2k{font-family:var(--font-ui);font-size:14px;fill:var(--muted);font-weight:600}
+:is(#s1,#sAnon) .s2v{font-family:var(--font-code);font-size:14px;font-weight:600}
+:is(#s1,#sAnon) .s2h{font-family:var(--font-code);font-size:14px;fill:var(--muted)}
+:is(#s1,#sAnon) .s2c{font-family:var(--font-code);font-size:14px;fill:var(--ink)}
+:is(#s1,#sAnon) .s2hc.hot,:is(#s1,#sAnon) .s2v.hot{fill:var(--warn)}
+:is(#s1,#sAnon) .s2hc.cool,:is(#s1,#sAnon) .s2v.cool{fill:var(--on)}
+:is(#s1,#sAnon) .s2grid{stroke:var(--line);stroke-width:1}
+:is(#s1,#sAnon) .s2mk{fill:var(--warn);transition:opacity .3s}
+:is(#s1,#sAnon) .s2mk.off{opacity:0}
+:is(#s1,#sAnon) .s2band{transform-box:fill-box;transform-origin:center;transition:transform .45s ease,opacity .45s,fill .45s}
+:is(#s1,#sAnon) .s2band.hot{fill:var(--warn);opacity:.16}
+:is(#s1,#sAnon) .s2band.cool{fill:var(--on);opacity:.06}
+:is(#s1,#sAnon) .s2d{fill:var(--off-bg);stroke:var(--off);stroke-width:1;transition:fill .3s,stroke .3s}
+:is(#s1,#sAnon) .s2d.lit{fill:var(--warn);stroke:var(--warn)}
+:is(#s1,#sAnon) svg.lv3 .s2d.lit{fill:var(--on);stroke:var(--on)}
+:is(#s1,#sAnon) .s2ring{fill:none;stroke:var(--warn);stroke-width:2;stroke-dasharray:4 3;transform-box:fill-box;transform-origin:center;transition:opacity .3s}
+:is(#s1,#sAnon) .s2ring.off{opacity:0}
+:is(#s1,#sAnon) .s2ring.pulse{animation:s2pulse .7s ease-out}
 @keyframes s2pulse{0%{transform:scale(1)}40%{transform:scale(1.6)}100%{transform:scale(1)}}
-#s2 .s2call{font-family:var(--font-code);font-size:14px;font-weight:600;fill:var(--warn);paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round;transition:opacity .3s}
-#s2 .s2call.off,#s2 .s2cbg.off{opacity:0}
-#s2 .s2cbg{fill:var(--card);opacity:.9;stroke:var(--warn);stroke-width:1;stroke-opacity:.35;transition:opacity .3s}
-#s2 .s2stk{transform-box:fill-box;transition:opacity .3s,transform .3s}
-#s2 .s2stk.off{opacity:0;transform:translateY(-6px)}
-#s2 .s2sr{fill:var(--card);stroke:var(--warn);stroke-width:1.5}
-#s2 .s2st{font-family:var(--font-code);font-size:14px;font-weight:600;fill:var(--warn)}
-#s2 .s2lead{stroke:var(--warn);stroke-width:1.2;stroke-dasharray:3 2}
+:is(#s1,#sAnon) .s2call{font-family:var(--font-code);font-size:14px;font-weight:600;fill:var(--warn);paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round;transition:opacity .3s}
+:is(#s1,#sAnon) .s2call.off,:is(#s1,#sAnon) .s2cbg.off{opacity:0}
+:is(#s1,#sAnon) .s2cbg{fill:var(--card);opacity:.9;stroke:var(--warn);stroke-width:1;stroke-opacity:.35;transition:opacity .3s}
+:is(#s1,#sAnon) .s2stk{transform-box:fill-box;transition:opacity .3s,transform .3s}
+:is(#s1,#sAnon) .s2stk.off{opacity:0;transform:translateY(-6px)}
+:is(#s1,#sAnon) .s2sr{fill:var(--card);stroke:var(--warn);stroke-width:1.5}
+:is(#s1,#sAnon) .s2st{font-family:var(--font-code);font-size:14px;font-weight:600;fill:var(--warn)}
+:is(#s1,#sAnon) .s2lead{stroke:var(--warn);stroke-width:1.2;stroke-dasharray:3 2}
 
 /* the meter under the prompt */
-#s2 .lvl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
-#s2 .lvl span{text-align:center;padding:6px 2px;font-size:var(--fs-label)}
-#s2 .lvl span.on::before{content:"\25B2";display:inline-block;margin-right:4px}
-@media (max-width:560px){#s2 .lvl span{text-transform:none;letter-spacing:0;padding:5px 3px;font-size:var(--fs-label)} #s2 .lvl span.on::before{display:block;margin:0;font-size:var(--fs-label);line-height:1.1}}
-#s2 .s2lt,#s2 .s2fit,#s2 .s2note{display:block}
-#s2 .s2note{margin-top:8px}
+:is(#s1,#sAnon) .lvl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+:is(#s1,#sAnon) .lvl span{text-align:center;padding:6px 2px;font-size:var(--fs-label)}
+:is(#s1,#sAnon) .lvl span.on::before{content:"\25B2";display:inline-block;margin-right:4px}
+@media (max-width:560px){:is(#s1,#sAnon) .lvl span{text-transform:none;letter-spacing:0;padding:5px 3px;font-size:var(--fs-label)} :is(#s1,#sAnon) .lvl span.on::before{display:block;margin:0;font-size:var(--fs-label);line-height:1.1}}
+:is(#s1,#sAnon) .s2lt,:is(#s1,#sAnon) .s2fit,:is(#s1,#sAnon) .s2note{display:block}
+:is(#s1,#sAnon) .s2note{margin-top:8px}
 
 @media (prefers-reduced-motion: reduce){
-  #s2 .s2band,#s2 .s2d,#s2 .s2stk,#s2 .s2ring,#s2 .s2call,#s2 .s2cbg,#s2 .s2mk{transition:none}
-  #s2 .s2ring.pulse,#s2 .redact .seg.wipe::before{animation:none}
+  :is(#s1,#sAnon) .s2band,:is(#s1,#sAnon) .s2d,:is(#s1,#sAnon) .s2stk,:is(#s1,#sAnon) .s2ring,:is(#s1,#sAnon) .s2call,:is(#s1,#sAnon) .s2cbg,:is(#s1,#sAnon) .s2mk{transition:none}
+  :is(#s1,#sAnon) .s2ring.pulse,:is(#s1,#sAnon) .redact .seg.wipe::before{animation:none}
 }
 
 /* beat 2, the harder ones: eight sieves, one per phrase to change, and a big label */
-#s2 .s2guess .btn.sel.pick{background:var(--gold-bg);color:var(--ink);border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
-#s2 .s2guess .btn.pick[disabled]{opacity:1}
-#s2 .s2big{font-family:var(--font-display);font-size:40px;font-weight:700;fill:var(--ink);letter-spacing:-.01em}
-#s2 .s2big.hot{fill:var(--warn)}
-#s2 .s2big.cool{fill:var(--on)}
-#s2 .s2pop{transform-box:fill-box;transform-origin:center}
-#s2 .s2fun{transform-box:fill-box;transform-origin:center;transition:opacity .45s ease,transform .45s ease}
-#s2 .s2fun.off{opacity:.12;transform:translateY(8px) scale(.8)}
-#s2 .s2fb{fill:var(--warn);fill-opacity:.85;stroke:var(--warn);stroke-width:1;stroke-linejoin:round}
-#s2 .s2fr{fill:var(--warn-bg);stroke:var(--warn);stroke-width:1}
-#s2 .s2fn{font-family:var(--font-code);font-size:11px;fill:var(--muted);transition:opacity .3s}
-#s2 .s2fn.off{text-decoration:line-through;opacity:.55}
-#s2 .s2fcap{margin:6px 0 0;font-size:var(--fs-label);color:var(--muted);line-height:1.45}
-@media (prefers-reduced-motion: reduce){#s2 .s2fun,#s2 .s2fn{transition:none}}
+:is(#s1,#sAnon) .s2guess .btn.sel.pick{background:var(--gold-bg);color:var(--ink);border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+:is(#s1,#sAnon) .s2guess .btn.pick[disabled]{opacity:1}
+:is(#s1,#sAnon) .s2big{font-family:var(--font-display);font-size:40px;font-weight:700;fill:var(--ink);letter-spacing:-.01em}
+:is(#s1,#sAnon) .s2big.hot{fill:var(--warn)}
+:is(#s1,#sAnon) .s2big.cool{fill:var(--on)}
+:is(#s1,#sAnon) .s2pop{transform-box:fill-box;transform-origin:center}
+:is(#s1,#sAnon) .s2fun{transform-box:fill-box;transform-origin:center;transition:opacity .45s ease,transform .45s ease}
+:is(#s1,#sAnon) .s2fun.off{opacity:.12;transform:translateY(8px) scale(.8)}
+:is(#s1,#sAnon) .s2fb{fill:var(--warn);fill-opacity:.85;stroke:var(--warn);stroke-width:1;stroke-linejoin:round}
+:is(#s1,#sAnon) .s2fr{fill:var(--warn-bg);stroke:var(--warn);stroke-width:1}
+:is(#s1,#sAnon) .s2fn{font-family:var(--font-code);font-size:11px;fill:var(--muted);transition:opacity .3s}
+:is(#s1,#sAnon) .s2fn.off{text-decoration:line-through;opacity:.55}
+:is(#s1,#sAnon) .s2fcap{margin:6px 0 0;font-size:var(--fs-label);color:var(--muted);line-height:1.45}
+@media (prefers-reduced-motion: reduce){:is(#s1,#sAnon) .s2fun,:is(#s1,#sAnon) .s2fn{transition:none}}
 /* ===== sRSP ===== */
 /* ================= §04 · the thirty-day clock and the two clocks ================= */
 #sRSP .rspsim{margin:4px 0 0}
@@ -3197,7 +3112,6 @@ footer ol.srcs li.fab b{color:var(--warn)}
 .slide .mpanel:has(> .nil) > .hd{display:none}
 /* P7. A control that cannot be used yet is not shown yet: each appears when
    the step before it is done, so a fresh section shows one next action. */
-#s1 .s1act:has(#s1Binds:disabled){display:none}
 #s5:not(.s5ran) .s5xr,#s5:not(.s5ran) .s5fixes{display:none}
 #s6 #mmCtl:not(.on),#s6 #mmCheck:not(.live){display:none}
 #s7 #recCite:disabled,#s7 #recAsk:disabled{display:none}
@@ -3243,6 +3157,26 @@ a.btn{text-decoration:none;display:inline-block}
 #s7 .wmcard li{margin:5px 0;font-size:var(--fs-small);line-height:1.5}
 #s7 .wmcard a{color:var(--gold);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 /* ===== commit-then-reveal kit (semester overhaul, Pass E; carried to Session 4 in Pass F): pick buttons, strips, bars, a scale ===== */
+/* s1 (Pass F): six quoted cards, three lanes */
+#s1 .s1guess{background:var(--gold-bg);border:1.5px solid var(--gold);border-radius:var(--radius-md);padding:12px 14px;margin:10px 0 14px}
+#s1 .s1guess .plab{color:var(--gold);font-size:var(--fs-label);margin-bottom:0}
+#s1 .s1q{font-size:var(--fs-control);margin:4px 0 8px;max-width:none;line-height:1.4}
+#s1 .s1cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:9px;margin:10px 0}
+#s1 .s1card{display:block;width:100%;text-align:left;font-family:var(--font-reading);font-size:var(--fs-small);line-height:1.5;font-weight:400;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:var(--radius-md);padding:10px 12px;cursor:pointer;min-width:0;overflow-wrap:anywhere}
+#s1 .s1card b{display:block;font-family:var(--font-ui);font-size:var(--fs-label);color:var(--muted);margin:0 0 4px}
+#s1 .s1card:focus-visible,#s1 .s1lane:focus-visible{outline:2.5px solid var(--on);outline-offset:2px}
+#s1 .s1card[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink);background:var(--off-bg)}
+#s1 .s1card:disabled{cursor:default;opacity:1}
+#s1 .s1card.done{border-style:dashed;color:var(--muted)}
+#s1 .s1lanes{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:10px 0}
+#s1 .s1slot{min-width:0}
+#s1 .s1lane{display:block;width:100%;min-height:44px;text-align:left;font-family:var(--font-ui);font-size:var(--fs-small);font-weight:600;line-height:1.35;background:var(--card);color:var(--ink);border:1.5px solid var(--ink);border-radius:var(--radius-md);padding:9px 11px;cursor:pointer}
+#s1 .s1lane:disabled{border-color:var(--line);color:var(--muted);cursor:default}
+#s1 .s1slot ul{list-style:none;margin:6px 0 0;padding:0}
+#s1 .s1slot li{font-size:var(--fs-small);line-height:1.45;border-left:3px solid var(--on);padding:4px 0 4px 9px;margin:0 0 6px}
+#s1 .s1slot li.flag{border-left-color:var(--warn)}
+#s1 .s1slot li span{display:block;color:var(--muted)}
+@media(max-width:720px){#s1 .s1lanes{grid-template-columns:1fr}}
 .pkrow{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
 .pkrow.col{flex-direction:column;align-items:stretch}
 .pk{font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;min-width:44px;min-height:40px;padding:7px 12px;border:1.5px solid var(--line);border-radius:var(--radius-sm);background:var(--card);color:var(--ink);cursor:pointer;line-height:1.35;text-align:left}
@@ -4075,11 +4009,11 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <details>
   <summary><div class="eyebrow"><span>Appendix &middot; 10 optional sections</span><span class="mins">90 min</span></div></summary>
   <h2>Appendix contents</h2>
-  <p>The 8 sections of the core session run in about 60 minutes. Each card names the core section its appendix section follows.</p>
+  <p>The 7 sections of the core session run in about 56 minutes. Each card names the core section its appendix section follows.</p>
   <div class="apxgrid">
-    <a class="apxcard" href="#sAnon"><span class="ac">D1 &middot; 12 min &middot; after &sect;03</span><b>Replace Details, Don't Just Delete Them</b></a>
-    <a class="apxcard" href="#s3"><span class="ac">D2 &middot; 6 min &middot; after &sect;03</span><b>Where Your Prompt Goes</b></a>
-    <a class="apxcard" href="#s4"><span class="ac">D3 &middot; 5 min &middot; after &sect;03</span><b>Six Locks Before Client Data Goes In</b></a>
+    <a class="apxcard" href="#sAnon"><span class="ac">D1 &middot; 12 min &middot; after &sect;02</span><b>Replace Details, Don't Just Delete Them</b></a>
+    <a class="apxcard" href="#s3"><span class="ac">D2 &middot; 6 min &middot; after &sect;02</span><b>Where Your Prompt Goes</b></a>
+    <a class="apxcard" href="#s4"><span class="ac">D3 &middot; 5 min &middot; after &sect;02</span><b>Six Locks Before Client Data Goes In</b></a>
     <a class="apxcard" href="#s5"><span class="ac">D4 &middot; 6 min &middot; after &sect;05</span><b>Attacks: Hidden Instructions and Fake Clients</b></a>
     <a class="apxcard" href="#s6"><span class="ac">D5 &middot; 5 min &middot; after &sect;05</span><b>What Checking Costs</b></a>
     <a class="apxcard" href="#sWS"><span class="ac">D6 &middot; 13 min &middot; after &sect;05</span><b>When a Source Goes Stale</b></a>
@@ -4092,68 +4026,36 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </section>
 <!-- APXPANEL:END -->
 
-<section class="slide" id="s1" data-nav="The rules">
-  <div class="eyebrow"><span>02 &middot; The rules that apply</span><span class="mins">5 min</span></div>
-  <h2>Which AI Rules Bind You?</h2>
+<section class="slide" id="s1" data-nav="Rules and client data">
+  <div class="eyebrow"><span>02 &middot; The rules and the data they protect</span><span class="mins">6 min</span></div>
+  <h2>The Rules That Bind You and the Client Data They Protect</h2>
 
-  <p class="big">Guess, then sort nine items: what actually binds you?</p>
+  <p class="big">Six texts get cited to advisers about AI. Read what each says about itself, then turn to what all of them protect: anything in a prompt that points to the client.</p>
 
-  <div class="panel" data-task="t-s1" data-comp="multi-column-sorter" data-commit-in="button.btn.sel.mini,.lbox">
+  <div data-task="t-s1" data-comp="multi-column-sorter">
+  <div class="panel">
     <span class="do">Do this now: 3 minutes</span>
-    <h4>Rule, Old Duty, or Guidance?</h4>
+    <h4>Six Texts: What Does Each Say About Itself?</h4>
     <div class="s1guess">
       <span class="plab">Guess first</span>
-      <p class="s1q">How many of these nine were written for AI and bind you?</p>
-      <div class="row" id="s1Guess" role="group" aria-label="Your guess">
-        <button class="btn sel mini" type="button" data-g="0" aria-pressed="false" aria-label="Guess 0">0</button>
-        <button class="btn sel mini" type="button" data-g="1" aria-pressed="false" aria-label="Guess 1">1</button>
-        <button class="btn sel mini" type="button" data-g="2" aria-pressed="false" aria-label="Guess 2">2</button>
-        <button class="btn sel mini" type="button" data-g="3" aria-pressed="false" aria-label="Guess 3">3</button>
-        <button class="btn sel mini" type="button" data-g="4" aria-pressed="false" aria-label="Guess 4">4</button>
-        <button class="btn sel mini" type="button" data-g="5" aria-pressed="false" aria-label="Guess 5 or more">5+</button>
-      </div>
-      <span id="s1GuessNote" aria-live="polite">Pick one. It locks.</span>
+      <p class="s1q">Six texts an adviser hears cited about AI are below. In how many is the SEC or FINRA setting a new requirement for AI?</p>
+      <div class="pkrow" id="s1Guess" role="group" aria-label="Your guess, 0 to 6"></div>
+      <div class="row"><button type="button" class="btn" id="s1Lock" data-commit>Lock my guess</button><button type="button" class="btn ghost mini" id="s1Show">Show the lanes without guessing</button><span id="s1GuessNote" class="mono dim" role="status" aria-live="polite" style="font-size:var(--fs-label)">Pick a number, then lock it. A wrong guess is the useful one.</span></div>
     </div>
-    <p class="hint">Click an item, then its lane.</p>
-    <div class="sorter s1sort">
-      <div id="ruleBoxes" class="boxes"></div>
-      <div id="ruleList" class="chiplist"></div>
-      <div class="s1right">
-        <div id="ruleFig" class="s1fig"></div>
-        <div class="row s1act"><button class="btn ghost" id="s1Binds" type="button" disabled aria-describedby="s1BindsWhy">What binds you?</button><span id="s1BindsWhy" class="s1why">Opens when all nine are placed.</span></div>
-        <div id="ruleOut" class="mpanel" aria-live="polite"><span class="hd">Progress</span><span class="nil">Guess first, then click an item and its lane.</span></div>
-      </div>
-    </div>
+    <p class="hint">Then read what each text says in its own words. Click a card, then its lane.</p>
+    <div id="ruleList" class="s1cards"></div>
+    <div id="ruleBoxes" class="s1lanes"></div>
+    <div id="ruleOut" class="mpanel" aria-live="polite"><span class="hd">Progress</span><span class="nil">Lock a guess first. The lanes open after it.</span></div>
     <div id="ruleKey" class="mpanel keyhide" style="display:none"></div>
   </div>
 
-  <ul class="pts">
-    <li><b>FINRA agrees:</b> its rules are technology neutral, and its AI notice, Regulatory Notice 24-09, adds no requirement <span class="conf h" data-src="src-finra2409">H</span>. The notice is still published, with no rescission <span class="conf m" data-src="src-finra2409" data-fact="finra-24-09-status">M</span>.</li>
-    <li><b>Regulators are looking:</b> FINRA's 2026 report <span class="conf h" data-src="src-finra2026">H</span> and the SEC's fiscal 2027 priorities <span class="conf h" data-src="src-secpri">H</span> name AI. The priorities say of themselves that they have &ldquo;no legal force or effect&rdquo;: the rules behind them are what bind you <span class="conf m" data-src="src-secpri" data-fact="sec-exam-priorities-status">M</span>. The SEC fined two advisers $225,000 and $175,000 for claiming AI they did not use, under the Marketing Rule <span class="conf m" data-src="src-sec-ai" data-fact="sec-ai-washing-enforcement">M</span>.</li>
-    <li><b>The one AI proposal is gone:</b> the SEC withdrew its 2023 predictive data analytics proposal on 12 June 2025, so it binds nobody <span class="conf m" data-src="src-sec-withdraw" data-fact="sec-pda-withdrawal">M</span>.</li>
-    <li><b>Some questions are open:</b> in February 2026 the SEC's Director of Investment Management called responsibility and supervision for wrong AI output unsettled <span class="conf h" data-src="src-daly">H</span>.</li>
-    <li><b>A note on a name:</b> the SEC's fiscal 2027 priorities write &ldquo;super intelligence (SI)&rdquo; where earlier years wrote AI <span class="conf h" data-src="src-secpri">H</span>. Executive Order 14434, signed 29 September 2026, tells executive departments and agencies to use &ldquo;Super Intelligence&rdquo; and &ldquo;SI&rdquo; in place of &ldquo;Artificial Intelligence&rdquo; and &ldquo;AI&rdquo; in non-statutory documents, and defines the new term as the technologies the statute already calls artificial intelligence <span class="conf h" data-src="src-eo-14434">H</span>. The word is older and once meant something narrower: in 1998 the philosopher Nick Bostrom defined a superintelligence as &ldquo;an intellect that is much smarter than the best human brains in practically every field&rdquo; <span class="conf h" data-src="src-bostrom-superintelligence">H</span>. In a federal document, then, SI is another name for AI and not a claim about what the tools can do. This course says AI.</li>
-  </ul>
-
-  <p class="src">FINRA (2024), Regulatory Notice 24-09 <span class="conf h" data-src="src-finra2409">H</span>. FINRA (2025), 2026 Annual Regulatory Oversight Report <span class="conf h" data-src="src-finra2026">H</span>. FINRA (2026), Regulatory Notice 26-14, a request for comment on Rule 2210: members answer for their communications whether a human or AI wrote them <span class="conf h" data-src="src-finra2614">H</span>. SEC Division of Examinations (2026), Fiscal Year 2027 Examination Priorities <span class="conf h" data-src="src-secpri">H</span>. Executive Order 14434 (2026), Inaugurating the Era of Super Intelligence <span class="conf h" data-src="src-eo-14434">H</span>. Bostrom (1998), How long before superintelligence? <span class="conf h" data-src="src-bostrom-superintelligence">H</span>. SEC (2024), settled actions against Delphia and Global Predictions <span class="conf m" data-src="src-sec-ai" data-fact="sec-ai-washing-enforcement">M</span>. Daly (2026), remarks to the ICI Winter Board Meeting <span class="conf h" data-src="src-daly">H</span>. SEC (2025), withdrawal of the predictive data analytics proposal <span class="conf m" data-src="src-sec-withdraw" data-fact="sec-pda-withdrawal">M</span>. Anthropic (2026), how Claude marks AI-generated content <span class="conf m" data-src="src-claude-marks">M</span>.</p>
-
-  <div class="check" data-gate="g2"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Place all nine on their stacks.</div></div>
-
-</section>
-
-<section class="slide" id="s2" data-nav="Client data">
-  <div class="eyebrow"><span>03 &middot; Debrief: client data</span><span class="mins">5 min</span></div>
-  <h2>What Counts as Client Data</h2>
-
-  <p class="big">On the case page you marked every field in the Coles&rsquo; file that counts as client data. Debrief it against one prompt: before pasting, ask whether a phrase shows who the client is, or that she is your client. Regulation S-P calls that nonpublic personal information, NPI.</p>
-
-  <div class="panel" data-task="t-s2" data-comp="builder-assembler">
-    <span class="do">Do this now: 3 minutes</span>
-    <h4>Debrief Your Hotspot: Hide Her in the Crowd</h4>
-    <p class="hint">Which fields did you miss on the case page? Guess, then click each phrase that points to her until the meter reads No. A confidence is not replaced: click the whole sentence and it comes out.</p>
+  <div class="panel">
+    <span class="do">Then this: 2 minutes</span>
+    <h4>Hide Her in the Crowd</h4>
+    <p class="hint">All six texts attach to the same thing: what in a prompt points to the client. Guess, then click each phrase that points to her until the meter reads No. A confidence is not replaced: click the whole sentence and it comes out.</p>
     <div class="s2guess" role="group" aria-label="Your guess">
       <span class="s2gq">Remove only her name and employer. Can someone still find her?</span>
-      <div class="row"><button type="button" class="btn sel mini" id="redGuessY" aria-pressed="false" data-commit>A &middot; Yes, likely still one person<span class="s2gm"></span></button><button type="button" class="btn sel mini" id="redGuessN" aria-pressed="false" data-commit>B &middot; No, she is hidden<span class="s2gm"></span></button></div>
+      <div class="row"><button type="button" class="btn sel mini" id="redGuessY" aria-pressed="false">A &middot; Yes, likely still one person<span class="s2gm"></span></button><button type="button" class="btn sel mini" id="redGuessN" aria-pressed="false">B &middot; No, she is hidden<span class="s2gm"></span></button></div>
     </div>
     <div class="s2lay">
       <div class="s2doc"><span class="plab">Prompt D: the Coles&rsquo; file in one prompt</span><div id="redText" class="redact"></div></div>
@@ -4163,9 +4065,35 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div class="row s2row"><button class="btn" id="redCopy" type="button">Copy the clean prompt</button><button class="btn ghost mini" id="redMiss" type="button">Show what is left</button><button class="btn ghost mini" id="redReset" type="button">Start again</button><span id="redMsg" class="dim cmsg" aria-live="polite"></span></div>
     <div id="redKey" class="mpanel keyhide" style="display:none"></div>
   </div>
+  </div>
+
+  <ul class="pts">
+    <li><b>What the regulators say of their own texts.</b> The SEC&rsquo;s fiscal 2027 examination priorities say of themselves that they have &ldquo;no legal force or effect&rdquo; <span class="conf h" data-src="src-secpri" data-fact="sec-exam-priorities-status">H</span>. FINRA&rsquo;s Regulatory Notice 24-09 &ldquo;does not create new legal or regulatory requirements or new interpretations of existing requirements&rdquo; and is still published, with no rescission <span class="conf h" data-src="src-finra2409" data-fact="finra-24-09-status">H</span>. FINRA regulates broker-dealers; for an adviser at a firm that is only a registered investment adviser, its texts are a reference for practice.</li>
+    <li><b>The one AI proposal is gone:</b> the SEC withdrew its 2023 predictive data analytics proposal on 12 June 2025 <span class="conf m" data-src="src-sec-withdraw" data-fact="sec-pda-withdrawal">M</span>. The SEC fined two advisers $225,000 and $175,000 for claiming AI they did not use, under the Marketing Rule <span class="conf m" data-src="src-sec-ai" data-fact="sec-ai-washing-enforcement">M</span>.</li>
+    <li><b>Some questions are asked and not answered.</b> In February 2026 the SEC&rsquo;s Director of Investment Management, speaking of an AI agent a fund or adviser might offer investors, said: &ldquo;Yes, there are liability questions.&rdquo; He went on: &ldquo;Yes, there are also regulatory questions: Would the model be considered marketing?&rdquo; &ldquo;Would it require registration as an investment adviser?&rdquo; &ldquo;How would we supervise it?&rdquo; &ldquo;These are real questions.&rdquo; <span class="conf h" data-src="src-daly">H</span></li>
+    <li><b>What all six attach to.</b> Regulation S-P protects nonpublic personal information, NPI, and its definition reaches &ldquo;the fact that an individual is or has been one of your customers&rdquo; <span class="conf h" data-src="src-regsp">H</span>. So it covers what identifies her, not only her name <span class="conf m" data-src="src-regsp">M, applied</span>: a name anyone can look up, like her employer&rsquo;s, shows she is your client once it sits in a prompt about her. The CFP Board&rsquo;s guide says pseudonyms for names, and confidential details stripped before upload <span class="conf m" data-src="src-cfp-genai" data-fact="cfp-genai-guide">M</span>.</li>
+    <li><b>A confidence is a different problem from a name.</b> In Prompt D the two that appear, David&rsquo;s division and Emma&rsquo;s debt, are not replaced but removed as whole sentences, because a confidence never enters a tool, with or without the names (case file, Part J) <span class="conf l" data-src="src-case">L</span>.</li>
+    <li><b>A note on a name:</b> the SEC&rsquo;s fiscal 2027 priorities write &ldquo;super intelligence (SI)&rdquo; where earlier years wrote AI <span class="conf h" data-src="src-secpri">H</span>. Executive Order 14434, signed 29 September 2026, tells executive departments and agencies to use &ldquo;Super Intelligence&rdquo; and &ldquo;SI&rdquo; in place of &ldquo;Artificial Intelligence&rdquo; and &ldquo;AI&rdquo; in non-statutory documents, and defines the new term as the technologies the statute already calls artificial intelligence <span class="conf h" data-src="src-eo-14434">H</span>. In a federal document, then, SI is another name for AI and not a claim about what the tools can do. This course says AI.</li>
+  </ul>
+  <p class="deeper">Go deeper: <a href="#sAnon">Appendix D1</a>, the harder phrases with no name left in them; <a href="#s3">D2</a>, where a prompt goes; <a href="#s4">D3</a>, six locks before client data goes in.</p>
+
+  <p class="src">SEC Division of Examinations (2026), Fiscal Year 2027 Examination Priorities <span class="conf h" data-src="src-secpri">H</span>. FINRA (2024), Regulatory Notice 24-09 <span class="conf h" data-src="src-finra2409">H</span>. FINRA (2026), 2027 Annual Regulatory Oversight Report, the AI topic <span class="conf h" data-src="src-finra2027" data-fact="finra-2027-oversight-report">H</span>. SEC, Regulation S-P, 17 CFR 248.30 and 248.3 <span class="conf h" data-src="src-regsp">H</span>, with the small entity compliance guide <span class="conf m" data-src="src-regsp-guide" data-fact="reg-sp-compliance">M</span>. Colorado Senate Bill 26-189 (Session Laws 2026, chapter 131) <span class="conf h" data-src="src-colorado-sb26-189" data-fact="colorado-sb26-189">H</span>. Anthropic (2026), Usage Policy, effective 12 November 2026 <span class="conf h" data-src="src-anthropic-aup" data-fact="anthropic-usage-policy-2026-11-12">H</span>. FINRA (2026), Regulatory Notice 26-14, a request for comment on Rule 2210: &ldquo;Members are responsible for their communications, regardless of whether they are generated by a human or AI technology.&rdquo; <span class="conf h" data-src="src-finra2614">H</span> Executive Order 14434 (2026) <span class="conf h" data-src="src-eo-14434">H</span>. SEC (2024), settled actions against Delphia and Global Predictions <span class="conf m" data-src="src-sec-ai" data-fact="sec-ai-washing-enforcement">M</span>. Daly (2026), remarks to the ICI Winter Board Meeting <span class="conf h" data-src="src-daly">H</span>. SEC (2025), withdrawal of the predictive data analytics proposal <span class="conf m" data-src="src-sec-withdraw" data-fact="sec-pda-withdrawal">M</span>. CFP Board (2025), Generative AI Ethics Guide <span class="conf m" data-src="src-cfp-genai" data-fact="cfp-genai-guide">M</span>. Prompt D and the crowd are constructed for this lesson <span class="conf l" data-src="src-case">L</span>.</p>
+
+  <div class="check" data-gate="g2"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Lock a guess, then place all six cards.</div></div>
+  <div class="check" data-gate="g3"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Get the meter to No (9 of 9), then copy the clean prompt.</div></div>
+
+</section>
+
+<section class="slide apx" id="sAnon" data-nav="D1 &middot; Replace, don't delete" data-insert-after="s1" data-tier="foundational">
+  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>D1 &middot; Replace Details, Don't Just Delete Them</b><span>12 min &middot; foundational &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
+  <div class="eyebrow"><span>Appendix D1 &middot; De-identifying</span><span class="mins">12 min</span></div>
+  <h2>Replace Details, Don't Just Delete Them</h2>
+
+  <p class="backl"><a href="#s1">Back to section 02, the rules and client data</a></p>
+  <p class="big">A replacement has two jobs: hide who the client is, and keep what the model needs. Deleting does only the first.</p>
 
   <div class="panel">
-    <span class="do">Then this: 2 minutes</span>
+    <span class="do">Do this first: 2 minutes</span>
     <h4>The Harder Ones: No Names Left</h4>
     <p class="hint">Her name and employer are already gone from this case note. Guess how many phrases still point to her or are a confidence, then click each one.</p>
     <div class="s2guess" role="group" aria-label="Your guess">
@@ -4177,31 +4105,11 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <div class="s2fig"><div id="redFig2"></div><p class="s2fcap">People who fit: the counts are illustrative <span class="conf l" data-src="src-case">L</span></p></div>
     </div>
     <div id="redOut2" class="mpanel" aria-live="polite"></div>
-    <div class="row s2row"><button class="btn" id="redCopy2" type="button">Copy the clean note</button><button class="btn ghost mini" id="redReset2" type="button">Start again</button><span id="redMsg2" class="dim cmsg" aria-live="polite"></span></div>
+    <div class="row s2row"><button class="btn" id="redCopy2" type="button">Copy the clean note</button><button class="btn ghost mini" id="redShow2" type="button">Show every phrase without guessing</button><button class="btn ghost mini" id="redReset2" type="button">Start again</button><span id="redMsg2" class="dim cmsg" aria-live="polite"></span></div>
   </div>
 
-  <ul class="pts">
-    <li><b>What the hotspot hunted.</b> Three confidences, none of them a name: David&rsquo;s division is being evaluated for sale or consolidation in 2027, Meg&rsquo;s mother lent her brother Tom $25,000 and asked Meg not to raise it, and Emma carries about $14,000 of card debt <span class="conf l" data-src="src-case">L</span>. With every name gone, the jobs, the town and the family still point to one household. A confidence is a different problem from a name: in Prompt D the two that appear, David&rsquo;s division and Emma&rsquo;s debt, are not replaced but removed as whole sentences, because a confidence never enters a tool, with or without the names (Part J). The question they motivated stays.</li>
-    <li><b>Names are the easy part.</b> You met the next one in Session 3: a hospital role plus a husband&rsquo;s job points to one household with no name. Facts that are not names add up: a daughter&rsquo;s graduation year, an age plus a family shape. Regulation S-P covers what identifies her, not only her name <span class="conf m" data-src="src-regsp">M, applied</span>.</li>
-    <li><b>Being your client counts on its own.</b> A name anyone can look up, like her employer&rsquo;s, shows she is your client once it sits in a prompt about her <span class="conf h" data-src="src-regsp">H</span>.</li>
-    <li><b>The CFP Board's advice.</b> Pseudonyms for names; strip identifying details before you upload <span class="conf m" data-src="src-cfp-genai" data-fact="cfp-genai-guide">M</span>.</li>
-  </ul>
-
-  <p class="src">SEC, Regulation S-P, 17 CFR &sect;&nbsp;248.3: nonpublic personal information, and the information it treats as identifying a client <span class="conf h" data-src="src-regsp">H</span>. CFP Board (2025), Generative AI Ethics Guide <span class="conf m" data-src="src-cfp-genai" data-fact="cfp-genai-guide">M</span>. Prompt D and the crowd are constructed for this lesson <span class="conf l" data-src="src-case">L</span>.</p>
-
-  <div class="check" data-gate="g3"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Get the meter to No, then copy the clean prompt.</div></div>
-
-</section>
-
-<section class="slide apx" id="sAnon" data-nav="D1 &middot; Replace, don't delete" data-insert-after="s2" data-tier="foundational">
-  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>D1 &middot; Replace Details, Don't Just Delete Them</b><span>12 min &middot; foundational &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
-  <div class="eyebrow"><span>Appendix D1 &middot; De-identifying</span><span class="mins">12 min</span></div>
-  <h2>Replace Details, Don't Just Delete Them</h2>
-
-  <p class="big">A replacement has two jobs: hide who the client is, and keep what the model needs. Deleting does only the first.</p>
-
   <div class="panel" data-task="t-sAnon" data-comp="two-bucket-sorter">
-    <span class="do">Do this now: 8 minutes</span>
+    <span class="do">Then this: 8 minutes</span>
     <h4>Disguise, Replace or Delete?</h4>
     <p class="hint">Click notches 1 to 4, then stamp each card.</p>
     <div class="anStage">
@@ -4244,7 +4152,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <div class="check" data-gate="ga6"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Stamp all eight cards.</div></div>
 </section>
 
-<section class="slide apx" id="s3" data-nav="D2 &middot; The contract" data-insert-after="s2" data-tier="standard">
+<section class="slide apx" id="s3" data-nav="D2 &middot; The contract" data-insert-after="s1" data-tier="standard">
   <!-- APXSTUB:BEGIN --><div class="apxstub"><b>D2 &middot; Where Your Prompt Goes</b><span>6 min &middot; standard &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
   <div class="eyebrow"><span>Appendix D2 &middot; The contract</span><span class="mins">6 min</span></div>
   <h2>Where Your Prompt Goes</h2>
@@ -4303,7 +4211,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 </section>
 
-<section class="slide apx" id="s4" data-nav="D3 &middot; Vetting a tool" data-insert-after="s2" data-tier="standard">
+<section class="slide apx" id="s4" data-nav="D3 &middot; Vetting a tool" data-insert-after="s1" data-tier="standard">
   <!-- APXSTUB:BEGIN --><div class="apxstub"><b>D3 &middot; Six Locks Before Client Data Goes In</b><span>5 min &middot; standard &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
   <div class="eyebrow"><span>Appendix D3 &middot; Vendor oversight</span><span class="mins">5 min</span></div>
   <h2>Six Locks Before Client Data Goes In</h2>
@@ -5093,8 +5001,7 @@ DECISION: (the person fills in, after reading: what they
     <tbody>
       <tr><td>BUS ADM X433.4 &middot; Session 4</td><td>Compliance, Security and Responsible Use</td><td class="n">7</td></tr>
       <tr><td>01 &middot; Case 4: De-identified file, vendor decision, breach timeline</td><td>The Client File, De-Identified, and the Breach Clock</td><td class="n">10</td></tr>
-      <tr><td>02 &middot; The rules that apply</td><td>Which AI Rules Bind You?</td><td class="n">5</td></tr>
-      <tr><td>03 &middot; Debrief: client data</td><td>What Counts as Client Data</td><td class="n">5</td></tr>
+      <tr><td>02 &middot; The rules and the data they protect</td><td>The Rules That Bind You and the Client Data They Protect</td><td class="n">6</td></tr>
       <tr><td>04 &middot; The 30-day clock</td><td>The Thirty-Day Clock and the 72-Hour Clock</td><td class="n">8</td></tr>
       <tr><td>05 &middot; The record</td><td>The Record an Examiner Can Re-Check</td><td class="n">5</td></tr>
       <tr><td>06 &middot; Discussion</td><td>Discussion: Does the Record Cost More Than the Tool Saves?</td><td class="n">15</td></tr>
@@ -5111,7 +5018,7 @@ DECISION: (the person fills in, after reading: what they
       <tr class="apxrow"><td>Appendix D10 &middot; The handoff test</td><td>The Handoff Test</td><td class="n">10</td></tr>
       <tr class="nosum"><td>Break</td><td>Posted as a clock time, not a duration</td><td class="n">15</td></tr>
       <tr class="nosum"><td>Reserve</td><td>Transitions and overrun, inside the 180-minute block</td><td class="n">15</td></tr>
-      <tr class="alloc"><td>Allocated</td><td>Core 60 + appendix 90; the core alone runs 60 minutes, and fits the hour</td><td class="n">150</td></tr>
+      <tr class="alloc"><td>Allocated</td><td>Core 56 + appendix 90; the core alone runs 56 minutes, and fits the hour</td><td class="n">146</td></tr>
     </tbody>
 <!-- APXBUDGET:END -->
   </table>
@@ -5122,7 +5029,7 @@ DECISION: (the person fills in, after reading: what they
     <p style="max-width:74ch;font-size:var(--fs-small)">Every external figure carries a confidence label. <strong>H</strong>: checked directly against the named source. <strong>M</strong>: reported by a secondary source, derived from a stated relationship, or taken from a summary of a page that could not be opened directly. <strong>L</strong>: an illustration constructed for this lesson, not a published figure.</p>
     <ol class="srcs">
 <!-- SOURCES:BEGIN v1 -->
-<!-- generated by scripts/inject-sources.mjs from SOURCES.md — sha256 b0aff4292d60971993cab27a660895b9b950e83d52e8051b45d0202b1f8a9209 -->
+<!-- generated by scripts/inject-sources.mjs from SOURCES.md — sha256 3f1b25b1b9cb2c590ea8f5714780149466a672250b3f21bf8f60d9851cb3d2fa -->
       <li id="src-arup">(2024, May 17). <em>A deepfake ‘CFO’ tricked British design firm Arup in $25 million fraud</em>. Fortune. <a href="https://fortune.com/europe/2024/05/17/arup-deepfake-fraud-scam-victim-hong-kong-25-million-cfo/">fortune.com</a> Used for: the Arup deepfake video-call loss (Appendix D4). <span class="conf h" data-src="src-arup">H</span></li>
       <li id="src-joa-prompt">(2025, November 17). <em>Writing an effective AI prompt for an audit</em>. Journal of Accountancy, A&amp;A Focus newsletter (AICPA). <a href="https://www.journalofaccountancy.com/newsletters/a-a-focus/writing-an-effective-ai-prompt-for-an-audit/">journalofaccountancy.com</a> Used for: the assigned reading behind the record block (§05). <span class="conf m" data-src="src-joa-prompt">M</span></li>
       <li id="src-pricing">Anthropic. <em>Pricing</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/about-claude/pricing">platform.claude.com/docs/en/about-claude/pricing</a> Retrieved 2026, October 11. Other sessions cite other retrievals of this page. Used for: the per-million-token API price of the smallest Claude model, $0.10 in and $0.50 out for a prompt up to 100K tokens, on the firm tag of the ladder (Appendix D2) and in the cost line under the live API box. <span class="conf h" data-src="src-pricing">H</span></li>
@@ -5148,13 +5055,16 @@ DECISION: (the person fills in, after reading: what they
       <li id="src-anthropic-deprecations">Anthropic. (2026, September 30). <em>Model deprecations</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/about-claude/model-deprecations">platform.claude.com/docs/en/about-claude/model-deprecations</a> Retrieved 2026, November 14. Other sessions cite other retrievals of this page. Used for: temperature removed from the API, on the then-and-now deck and its flip card (Appendix D6). <span class="conf h" data-src="src-anthropic-deprecations">H</span></li>
       <li id="src-claude-watermark">Anthropic. (2026, August 14). <em>How Claude's text watermarking works</em>. Anthropic, anthropic.com/news. <a href="https://www.anthropic.com/news/claude-text-watermark">anthropic.com/news/claude-text-watermark</a> Retrieved 2026, October 11. Used for: that Claude's text watermark is statistical, adds no hidden characters and does not identify users, and that supported files carry a content credential with no identifying information (Appendices D8 and D9). <span class="conf h" data-src="src-claude-watermark">H</span></li>
       <li id="src-claude-privacy-training">Anthropic. <em>Is my data used for model training?</em> Anthropic Privacy Center, article 10023580. <a href="https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training">privacy.claude.com</a> Retrieved 2026, October 11. Other sessions cite other retrievals of this page. Used for: how long a personal Claude plan keeps chats: up to five years with the training setting on, 30 days with it off (Appendix D2). <span class="conf m" data-src="src-claude-privacy-training">M</span></li>
+      <li id="src-anthropic-aup">Anthropic. (2026, November 12). <em>Usage Policy</em>. Anthropic. <a href="https://www.anthropic.com/legal/aup">anthropic.com/legal/aup</a> Retrieved 2026, December 7. Used for: the two duties quoted on card 6 and the finance definition under it (section 02). <span class="conf h" data-src="src-anthropic-aup">H</span></li>
       <li id="src-aa">Artificial Analysis. <em>Artificial Analysis Intelligence Index and cost-per-task figures</em>. Artificial Analysis. <a href="https://artificialanalysis.ai/models">artificialanalysis.ai/models</a> Retrieved 2026, August 13. Used for: benchmarks now reporting tokens and turns per task (Appendix D6). <span class="conf m" data-src="src-aa">M</span></li>
       <li id="src-bostrom-superintelligence">Bostrom, N. (1998). <em>How long before superintelligence?</em> International Journal of Futures Studies, 2 (1998); reprinted in Linguistic and Philosophical Investigations, 5(1), 11 to 30 (2006). <a href="https://nickbostrom.com/papers/how-long-before-superintelligence/">nickbostrom.com/papers/how-long-before-superintelligence</a> Retrieved 2026, November 14. Used for: the 1998 definition of superintelligence, set against the federal usage (§02). <span class="conf h" data-src="src-bostrom-superintelligence">H</span></li>
       <li id="src-meta-feed">Bouman, A. (2025, June 13). <em>Meta AI's discover feed is full of revealing personal info: here's how to protect your privacy</em>. Tom's Guide. <a href="https://www.tomsguide.com/computing/online-security/meta-ais-discover-feed-is-full-of-revealing-personal-info-heres-how-to-protect-your-privacy">tomsguide.com</a> Used for: the Meta AI app's Share button posting private chats to a public feed (Appendix D2). <span class="conf m" data-src="src-meta-feed">M</span></li>
       <li id="src-uae-voice">Brewster, T. (2021, October 14). <em>Fraudsters cloned company director's voice in $35 million heist, police find</em>. Forbes. <a href="https://www.forbes.com/sites/thomasbrewster/2021/10/14/huge-bank-fraud-uses-deep-fake-voice-tech-to-steal-millions/">forbes.com</a> Used for: the second bar on the bill: a voice alone, $35 million (Appendix D4). <span class="conf h" data-src="src-uae-voice">H</span></li>
       <li id="src-cfp-genai">CFP Board. (2025, February 25). <em>Generative AI Ethics Guide: A Checklist for Upholding the Code and Standards</em>. Certified Financial Planner Board of Standards, Inc. <a href="https://www.cfp.net/ethics/compliance-resources/2025/02/generative-ai-ethics-guide">cfp.net</a> Retrieved 2026, December 7. Used for: using pseudonyms and removing identifying details before upload (§03, Appendix D1). <span class="conf m" data-src="src-cfp-genai">M</span></li>
       <li id="src-cfp-code">CFP Board. (2019, October 1). <em>Code of Ethics and Standards of Conduct</em>. Certified Financial Planner Board of Standards, Inc. <a href="https://www.cfp.net/-/media/files/cfp-board/standards-and-ethics/cfp-code-and-standards.pdf">cfp.net</a> Used for: Standard A.14, reasonable care in selecting and using technology (Appendix D3). <span class="conf m" data-src="src-cfp-code">M</span></li>
-      <li id="src-daly">Daly, B., Director, Division of Investment Management. (2026, February 3). <em>Artificial Intelligence and the Future of Investment Management</em>. SEC (speech delivered at the ICI Winter Board Meeting). <a href="https://www.sec.gov/newsroom/speeches-statements/daly-020326-artificial-intelligence-future-investment-management-remarks-investment-company-institute-ici-winter">sec.gov</a> Retrieved 2026, November 29. Used for: the open questions on responsibility and supervision for AI output (§02). <span class="conf h" data-src="src-daly">H</span></li>
+      <li id="src-colorado-ag-ai">Colorado Department of Law, Office of the Attorney General. <em>Artificial Intelligence (the Colorado Attorney General's page on Senate Bill 26-189 and its rules)</em>. Colorado Attorney General. <a href="https://coag.gov/ai/">coag.gov/ai</a> Retrieved 2026, December 8. Used for: the attorney general's summary of whom the act places requirements on, and that the rules adopted on 19 November 2026 were not yet final (section 02). <span class="conf h" data-src="src-colorado-ag-ai">H</span></li>
+      <li id="src-colorado-sb26-189" data-nochip="authority">Colorado General Assembly. (2026, May 14). <em>Senate Bill 26-189, Automated Decision-Making Technology (Session Laws of Colorado 2026, chapter 131)</em>. Colorado General Assembly. <a href="https://leg.colorado.gov/bills/sb26-189">leg.colorado.gov/bills/sb26-189</a> Retrieved 2026, December 7. Used for: the title and effective-date clause quoted on card 5, and "a financial or lending service" among consequential decisions (section 02).</li>
+      <li id="src-daly">Daly, B., Director, Division of Investment Management. (2026, February 3). <em>Artificial Intelligence and the Future of Investment Management</em>. SEC (speech delivered at the ICI Winter Board Meeting). <a href="https://www.sec.gov/newsroom/speeches-statements/daly-020326-artificial-intelligence-future-investment-management-remarks-investment-company-institute-ici-winter">sec.gov</a> Retrieved 2026, November 29. Used for: the liability and regulatory questions the Director lists, quoted (section 02). <span class="conf h" data-src="src-daly">H</span></li>
       <li id="src-eu-ai-act" data-nochip="authority">European Parliament and Council. (2024, July 12). <em>Regulation (EU) 2024/1689 (the Artificial Intelligence Act), Article 50, transparency obligations</em>. Official Journal of the European Union, EUR-Lex. <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng">eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng</a> Retrieved 2026, December 7. Used for: why a US adviser's Claude text carries a mark it cannot check (§02 sorter, Appendix D8).</li>
       <li id="src-eo-14434">Executive Office of the President. (2026, September 29). <em>Executive Order 14434: Inaugurating the Era of Super Intelligence</em>. The White House, Presidential Actions. <a href="https://www.whitehouse.gov/presidential-actions/2026/09/inaugurating-the-era-of-super-intelligence/">whitehouse.gov</a> Retrieved 2026, November 14. Used for: why the SEC's fiscal 2027 examination priorities say super intelligence (SI), and that the term is defined as the same technologies (§02). <span class="conf h" data-src="src-eo-14434">H</span></li>
       <li id="src-fbi-ic3-2025">Federal Bureau of Investigation. (2026, April 7). <em>Cryptocurrency and AI scams bilk Americans of billions: 2025 Internet Crime Report</em>. FBI, Internet Crime Complaint Center. <a href="https://www.fbi.gov/news/press-releases/cryptocurrency-and-ai-scams-bilk-americans-of-billions">fbi.gov</a> Used for: the bill's caption and the deepfake row's scale line (Appendix D4). <span class="conf h" data-src="src-fbi-ic3-2025">H</span></li>
@@ -5165,6 +5075,7 @@ DECISION: (the person fills in, after reading: what they
       <li id="src-finra-inj">Financial Industry Regulatory Authority. (2026, March 6). <em>Understanding Generative AI and Prompt Injection Fundamentals</em>. FINRA. <a href="https://www.finra.org/rules-guidance/key-topics/artificial-intelligence/understanding-generative-ai-and-prompt-injection-fundamentals">finra.org</a> Retrieved 2026, November 29. Used for: FINRA's March 2026 primer on prompt injection (Appendix D4). <span class="conf h" data-src="src-finra-inj">H</span></li>
       <li id="src-drift">Financial Industry Regulatory Authority. (2025, September 10). <em>Cybersecurity Alert: Salesloft Drift AI Supply Chain Attack</em>. FINRA. <a href="https://www.finra.org/rules-guidance/guidance/salesloft-drift-AI-supply-chain-attack">finra.org</a> Retrieved 2026, November 29. Used for: the connector breach on the exfiltration row of the four-attack board (Appendix D4). <span class="conf h" data-src="src-drift">H</span></li>
       <li id="src-finra-4511" data-nochip="authority">Financial Industry Regulatory Authority. <em>FINRA Rule 4511, General Requirements, and Exchange Act Rule 17a-4</em>. FINRA Rulebook. <a href="https://www.finra.org/rules-guidance/rulebooks/finra-rules/4511">finra.org</a> Retrieved 2026, November 29. Used for: the broker-dealer counterpart of the books-and-records rule (§05).</li>
+      <li id="src-finra2027">Financial Industry Regulatory Authority. (2026, December 7). <em>2027 FINRA Annual Regulatory Oversight Report: Artificial Intelligence, continuing and emerging trends</em>. FINRA. <a href="https://www.finra.org/rules-guidance/guidance/reports/2027-finra-annual-regulatory-oversight-report/ai">finra.org</a> Retrieved 2026, December 7. Used for: the sentence that FINRA rules apply to AI as to any other technology, and that FINRA is assessing whether further rulemaking or guidance is required (section 02); the effective practices for AI agents (sections 04 and 05). <span class="conf h" data-src="src-finra2027">H</span></li>
       <li id="src-synthid-text">Google. (2025, April 9). <em>SynthID: Tools for watermarking and detecting LLM-generated Text</em>. Google (Responsible Generative AI Toolkit). <a href="https://ai.google.dev/responsible/docs/safeguards/synthid">ai.google.dev/responsible/docs/safeguards/synthid</a> Retrieved 2026, August 25. Used for: watermarks working less well on factual answers, and the three results a detector can return (Appendix D9); the published scheme behind the knockout figure (Appendix D8). <span class="conf h" data-src="src-synthid-text">H</span></li>
       <li id="src-gemini-privacy">Google. <em>Gemini Apps Privacy Hub</em>. Gemini Apps Help, answer 13594961. <a href="https://support.google.com/gemini/answer/13594961">support.google.com/gemini/answer/13594961</a> Used for: Gemini's Keep Activity default, the 18-month auto-delete, human review and the three-year keep of reviewed chats, and 72 hours with the switch off (Appendix D2). <span class="conf m" data-src="src-gemini-privacy">M</span></li>
       <li id="src-gemini-workspace">Google. <em>Generative AI in Google Workspace Privacy Hub</em>. Google Workspace Help, answer 15706919. <a href="https://support.google.com/a/answer/15706919">support.google.com/a/answer/15706919</a> Used for: Workspace prompts not used to train models and not reviewed by humans (Appendix D2). <span class="conf m" data-src="src-gemini-workspace">M</span></li>
@@ -5828,7 +5739,7 @@ if(!host||!out||!zb||!dg)return;
 
 var STOPS=[
  {w:'In',q:'What may go in?',ex:'can a client’s name (the rust line) go in the prompt?',core:['gcase','g3'],
-  links:[['sCase','§01 Case 4','gcase'],['s2','§03 Client data','g3']],apx:[['sAnon','D1','ga6']]},
+  links:[['sCase','§01 Case 4','gcase'],['s1','§02 Rules and client data','g3']],apx:[['sAnon','D1','ga6']]},
  {w:'Where',q:'Where does it go?',ex:'does a copy (the dashed card) stay on their server, and for how long?',core:['ga5'],
   links:[['sRSP','§04 The 30-day clock','ga5']],apx:[['s3','D2','g4'],['s4','D3','g5']]},
  {w:'Check',q:'How do you check what comes out?',ex:'who checks the answer before the client sees it?',core:['g8'],
@@ -6203,392 +6114,89 @@ paint();
 /* ----- section s1 ----- */
 try{
 (function(){
-/* ================= s1 · which AI rules bind you: three stacks and a trapdoor =================
-   Guess lock: session-2 Three Cups (L2198-2206). Stacks that grow one block per click:
-   session-1 skyline (parenDraw L2772-2798). Dashed threshold labelled in the figure:
-   session-1 wallDraw (L2587-2610). Options that fail fall away and leave an outline:
-   session-1 drawFront (L2945-2968). Figure clicks call the real buttons: session-3 funnel
-   (L2887-2895). Sorter markup, key and REVEALS: shared mkSorter (session-3 L1934).
-   [NEW]: paint mode, the trapdoor (restack to true lanes, staggered clipped sink) and the
-   "covers AI work" tower. The SVG is built once and updated in place. */
+/* ================= s1 · six quoted texts, three lanes (Pass F; replaces the nine-item stacks) =================
+   One locked guess (0 to 6), then a sort of six cards, each a quotation with its source printed on it.
+   The lane of every card is read off the card's own words. Per-lane feedback is written for each wrong
+   placement. The reveal draws the guess against the count on a 0-to-6 strip. Nothing is stored. */
+var C_SEC='<span class="conf h" data-src="src-secpri" data-fact="sec-exam-priorities-status">H</span>';
+var C_2409='<span class="conf h" data-src="src-finra2409" data-fact="finra-24-09-status">H</span>';
+var C_F27='<span class="conf h" data-src="src-finra2027" data-fact="finra-2027-oversight-report">H</span>';
+var C_RSP='<span class="conf m" data-src="src-regsp-guide" data-fact="reg-sp-compliance">M</span>';
+var C_CO='<span class="conf h" data-src="src-colorado-sb26-189" data-fact="colorado-sb26-189">H</span>';
+var C_COAG='<span class="conf h" data-src="src-colorado-ag-ai">H</span>';
+var C_AUP='<span class="conf h" data-src="src-anthropic-aup" data-fact="anthropic-usage-policy-2026-11-12">H</span>';
+var LANES=['Says it adds no new requirement: existing rules apply','A regulation or a statute, with its own force and date','A term of a vendor’s contract'];
 var RULES=[
- {t:'Regulation S-P: protect client information, and tell clients as soon as practicable, and no later than 30 days after becoming aware of a breach',k:'old',
-  w:'A privacy rule, amended in 2024, whose text never mentions AI. Pasting client data into an AI tool is a disclosure like any other.',
-  s:'1 Reg S-P',h:'client data',c:'Reg S-P'},
- {t:'The fiduciary duty of care under the Investment Advisers Act of 1940',k:'old',
-  w:'The duty attaches to the advice, not to the tool that drafted it.',
-  s:'2 1940 Act',h:'your advice',c:'1940 Act'},
- {t:'FINRA Rule 3110: supervise the business your people do',k:'old',
-  w:'Work your staff do with AI is still their work, and supervision reaches it.',
-  s:'3 Rule 3110',h:'staff’s AI',c:'3110'},
- {t:'FINRA Rule 2210: communications with the public',k:'old',
-  w:'A client email the AI drafted is a firm communication. Review, approval and archiving apply unchanged.',
-  s:'4 Rule 2210',h:'AI emails',c:'2210'},
- {t:'Books-and-records rules: keep what supports a recommendation',k:'old',
-  w:'A prompt and an output that support advice are records, under the same rules as any other file.',
-  s:'5 Records',h:'AI prompts',c:'Records'},
- {t:'FINRA Regulatory Notice 24-09, on generative AI',k:'guide',
-  w:'It creates no new requirement. It says the existing rules apply.',
-  s:'6 FINRA 24-09',h:'no new rule',c:'24-09'},
- {t:'The SEC’s fiscal 2027 exam priorities, which cover AI',k:'guide',
-  w:'A list of what examiners will test. It says it has “no legal force or effect”; the rules behind it are what bind you, and it tells you which of those duties will be checked.',
-  s:'7 SEC exams',h:'no new duty',c:'Exams'},
- {t:'The SEC’s 2023 proposal on predictive data analytics',k:'guide',
-  w:'The one proposal that would have named the technology. The SEC withdrew it in June 2025, so it binds nobody.',
-  s:'8 Proposal',h:'withdrawn',c:'Proposal'},
- {t:'The EU AI Act: AI-made text and images must carry a machine-readable mark',k:'ai',
-  w:'Binding EU law that names AI. It binds the vendor selling in Europe, not a US adviser. It is why supported Claude models mark their text: Appendix D8.',
-  s:'9 EU AI Act',h:'EU law',c:'EU Act'}
+ {s:'SEC Division of Examinations, fiscal 2027 priorities',c:C_SEC,k:0,
+  t:'“This statement, like all staff statements, has no legal force or effect: it does not alter or amend applicable law, and it creates no new or additional obligations for any person.”',
+  fb:{1:'Not here. It comes from the SEC and it names AI, so it reads like a rule. Its own words: “no legal force or effect”. It tells you which existing duties examiners will test.',2:'Not here. A regulator wrote this, not a vendor.'}},
+ {s:'FINRA Regulatory Notice 24-09 (2024)',c:C_2409,k:0,
+  t:'“This Notice does not create new legal or regulatory requirements or new interpretations of existing requirements”',
+  fb:{1:'Not here. It is FINRA writing about AI, which sounds like a new rule. Read the card again: it says the existing rules apply, and that it creates none.',2:'Not here. A regulator wrote this, not a vendor.'}},
+ {s:'FINRA, 2027 Annual Regulatory Oversight Report (7 December 2026)',c:C_F27,k:0,
+  t:'“FINRA rules are intended to be technologically neutral and to function dynamically with evolutions in technology and members’ processes. They apply when firms use AI just as they would with any other technology.”',
+  fb:{1:'Not here. It is FINRA writing about AI, which sounds like a new rule. Read the card again: it says the existing rules apply, and that it creates none.',2:'Not here. A regulator wrote this, not a vendor.'}},
+ {s:'SEC, Regulation S-P, 17 CFR 248.30(a)(4)(iii)',c:C_RSP,k:1,
+  t:'“A covered institution must provide the notice as soon as practicable, but not later than 30 days, after becoming aware that unauthorized access to or use of customer information has occurred or is reasonably likely to have occurred”',
+  fb:{0:'Not here. It is an old duty in spirit, and the sentence never mentions AI. But it is the rule itself, amended in 2024, and it says “must” and “30 days”.',2:'Not here. This is the SEC’s rule. A contract can promise more; it cannot replace this.'}},
+ {s:'Colorado Senate Bill 26-189, “Concerning the use of automated decision-making technology in consequential decisions”, section 5',c:C_CO,k:1,
+  t:'“this act takes effect January 1, 2027.” “This act applies to consequential decisions made on or after January 1, 2027.”',
+  fb:{0:'Not here. This one is a statute with a date: “takes effect January 1, 2027”.',2:'Not here. A legislature passed it; nobody clicks to accept it.'}},
+ {s:'Anthropic Usage Policy, effective 12 November 2026, on a “High-risk AI Recommendation” in finance',c:C_AUP,k:2,
+  t:'“A qualified person must meaningfully review a High-risk AI Recommendation, with the authority to change or modify it, before it is delivered as advice” and the person who receives it “must be clearly told that AI was used to produce it.”',
+  fb:{0:'Not here. It reads like regulation: “must”, “qualified person”, “clearly told”. It is the vendor’s usage policy, the rules for permitted use that come with the account.',1:'Not here. It reads like regulation: “must”, “qualified person”, “clearly told”. It is the vendor’s usage policy, the rules for permitted use that come with the account.'}}
 ];
-var RBUCK=[
- {k:'ai',t:'A rule written for AI',d:'Names AI. Binds someone.'},
- {k:'old',t:'A duty you already have',d:'Binds you. Written before AI.'},
- {k:'guide',t:'Guidance or a proposal',d:'Binds nobody.'}
-];
-var L=$('ruleList'),BX=$('ruleBoxes'),O=$('ruleOut'),K=$('ruleKey'),FIG=$('ruleFig'),
-    GB=$('s1Guess'),GN=$('s1GuessNote'),BIND=$('s1Binds'),BWHY=$('s1BindsWhy');
-if(!L||!BX||!O||!FIG)return;
-
-var FLOOR=258,GUNIT=38,N=RULES.length;
-function colX(c){return c*122}
-function P(n){return n<=6?38:228/n}
-function r2(v){return Math.round(v*100)/100}
-function laneOf(k){for(var j=0;j<RBUCK.length;j++)if(RBUCK[j].k===k)return j;return 0}
-function lower(j){return RBUCK[j].t.charAt(0).toLowerCase()+RBUCK[j].t.slice(1)}
-function short(i){return RULES[i].s.replace(/^\d+\s/,'')}
-function gtxt(g){return g>=5?'5+':String(g)}
-
-var sel=-1,armed=-1,placed={},order=[[],[],[]],seq=[],score=0,guess=null,guessClosed=false,filt=false,rev={},
-    lastMsg='',wasOpen=false;
-function cnt(){return seq.length}
-
-/* ---------- chips ---------- */
-var chips=[];
-RULES.forEach(function(p,i){
- var b=document.createElement('button');b.type='button';b.className='chip';b.setAttribute('aria-pressed','false');
- b.textContent=(i+1)+'. '+p.t;
- b.onclick=function(){chipClick(i)};
- L.appendChild(b);chips.push(b);
-});
-
-/* ---------- lane headers (real buttons; their lists are the screen-reader record) ---------- */
-var lanes=[],uls=[];
-RBUCK.forEach(function(k,j){
- var slot=document.createElement('div');slot.className='bslot';
- var b=document.createElement('button');b.type='button';b.className='lbox';b.setAttribute('aria-pressed','false');
- b.innerHTML='<span class="nb s1ln">'+(j+1)+'</span><span class="s1lt">'+esc(k.t)+'</span><span class="s1ld">'+esc(k.d)+'</span><span class="s1lo">▼ open</span>';
- b.onclick=function(){laneClick(j)};
- var ul=document.createElement('ul');ul.className='placed';ul.setAttribute('data-k',k.k);
- slot.appendChild(b);slot.appendChild(ul);BX.appendChild(slot);
- lanes.push(b);uls.push(ul);
-});
-
-/* ---------- the figure ---------- */
-var svg=svgRoot(FIG,360,330,'','s1svg');
-var cols=[];
-[0,1,2].forEach(function(c){
- var r=sv('rect',{x:colX(c),y:26,width:116,height:232,rx:8,'class':'s1col'},svg);
- r.addEventListener('click',function(){if(sel>=0&&cnt()<N)lanes[c].click()});
- cols.push(r);
-});
-var wms=[0,1,2].map(function(c){var w=svt(svg,colX(c)+58,158,String(c+1),'s1wm','middle');w.setAttribute('aria-hidden','true');return w});
-var defs=sv('defs',null,svg),cp=sv('clipPath',{id:'s1stkClip'},defs);
-sv('rect',{x:0,y:0,width:360,height:FLOOR},cp);
-var stk=sv('g',{'clip-path':'url(#s1stkClip)'},svg);
-var ghostG=sv('g',{'class':'s1ghosts'},stk);
-var blk=[];
-RULES.forEach(function(p,i){
- var gh=sv('rect',{x:0,y:0,width:110,height:35,rx:5,'class':'s1gface'},ghostG);
- var g=sv('g',{'class':'s1blk s1hide','data-i':i},stk);
- var body=sv('g',{'class':'s1body'},g);
- var face=sv('rect',{x:0,y:0,width:110,height:35,rx:5,'class':'s1face'},body);
- var face2=sv('rect',{x:0,y:0,width:110,height:35,rx:5,'class':'s1face2'},body);
- var t1=svt(body,6,16,p.s,'s1t1');
- var t1c=svt(body,6,22,p.c,'s1t1c');
- var t2=svt(body,6,31,p.h,'s1t2');
- var gly=svt(body,104,31,'·','s1gly','end');
- if(i===7)sv('line',{x1:21,y1:11.5,x2:81,y2:11.5,'class':'s1strike'},body);
- blk.push({g:g,body:body,face:face,face2:face2,gh:gh,t1:t1,t1c:t1c,t2:t2,gly:gly,yb:FLOOR-38,x:3});
-});
-sv('line',{x1:0,y1:FLOOR,x2:360,y2:FLOOR,'class':'s1floor'},svg);
-var gt=svt(svg,6,17,'your guess: 0','s1gt s1hide');
-var trap=sv('g',{'class':'s1trap s1hide'},svg);
-var band=sv('rect',{x:2,y:FLOOR-38,width:112,height:38,'class':'s1band'},trap);
-var gline=sv('line',{x1:2,y1:FLOOR-38,x2:114,y2:FLOOR-38,'class':'s1gline'},trap);
-var bt=svt(trap,58,FLOOR-10,'gap 1','s1bt','middle');
-var cov=svt(trap,180,60,'covers AI work','s1cov','middle');
-var cn=[],cc=[];
-[0,1,2].forEach(function(c){
- cn.push(svt(svg,colX(c)+58,280,'0 items','s1n','middle'));
- cc.push(svt(svg,colX(c)+58,296,'placed','s1nc','middle'));
-});
-var cons=svt(svg,180,322,'','s1cons','middle');
-
-function tog(el,c,on){if(el&&el.classList)el.classList.toggle(c,!!on)}
-
-function blockPaint(i){
- var B=blk[i],j=placed[i],tj=laneOf(RULES[i].k),ok=(j===tj),rv=!!rev[i];
- var g=B.g,k=RULES[i].k;
- tog(g,'s1old',k==='old');tog(g,'s1gd',k==='guide');tog(g,'s1ai',k==='ai');
- /* in the binds view a tile says whether it binds you; placement scoring stays on the list */
- var judged=!rv&&!filt;
- tog(g,'s1ok',judged&&ok);tog(g,'s1bad',judged&&!ok);tog(g,'s1rev',rv&&!filt);
- var gl=filt?(k==='old'?'✓':'·'):(rv?'·':(ok?'✓':'✗'));
- B.gly.textContent=gl;
- B.t1c.textContent=gl+' '+(i+1)+' '+RULES[i].c;
- B.t2.textContent=(!rv&&!ok&&!filt)?'goes in '+(tj+1):RULES[i].h;
+var L=$('ruleList'),B=$('ruleBoxes'),O=$('ruleOut'),K=$('ruleKey'),GL=$('s1Lock'),GS=$('s1Show'),GN=$('s1GuessNote');
+if(!L||!B||!O||!K||!GL)return;
+var sel=-1,placed={},first={},open=false,guess=-1,shownOnly=false,uls=[],cards=[],lanes=[];
+var GP=mkPick($('s1Guess'),['0','1','2','3','4','5','6'],{change:function(){setEmpty(GL,GP.one()<0)}});
+setEmpty(GL,true);
+function nPlaced(){return Object.keys(placed).length}
+function prog(msg){O.className='mpanel'+(nPlaced()?' has':'');
+  O.innerHTML='<span class="hd">Progress</span>'+nPlaced()+' of 6 placed.'+(msg?'<br>'+msg:(sel>=0?'<br><span class="good">Selected: card '+(sel+1)+'. Now click its lane.</span>':(open&&nPlaced()<6?'<br>Click a card, then its lane.':'')))}
+RULES.forEach(function(r,i){var b=document.createElement('button');b.type='button';b.className='s1card';b.setAttribute('aria-pressed','false');
+  b.innerHTML='<b>'+(i+1)+' · '+esc(r.s)+'</b>'+esc(r.t);
+  b.onclick=function(){if(!open||placed[i]!==undefined)return;sel=i;cards.forEach(function(c,j){c.setAttribute('aria-pressed',j===i?'true':'false')});prog()};
+  L.appendChild(b);cards.push(b)});
+LANES.forEach(function(n,j){var d=document.createElement('div');d.className='s1slot';
+  var b=document.createElement('button');b.type='button';b.className='s1lane lbox';b.disabled=true;b.textContent=(j+1)+' · '+n;
+  var ul=document.createElement('ul');ul.setAttribute('aria-label','Placed in lane '+(j+1));
+  b.onclick=function(){if(!open||sel<0)return;put(sel,j,true)};
+  d.appendChild(b);d.appendChild(ul);B.appendChild(d);lanes.push(b);uls.push(ul)});
+function put(i,j,byHand){
+  var r=RULES[i],ok=r.k===j;
+  if(byHand&&first[i]===undefined)first[i]=j;
+  if(!ok){prog('<span class="flag">✗ Card '+(i+1)+', lane '+(j+1)+'.</span> '+esc(r.fb[j])+' Try another lane.');return}
+  placed[i]=j;cards[i].classList.add('done');cards[i].disabled=true;cards[i].setAttribute('aria-pressed','false');sel=-1;
+  var li=document.createElement('li');var miss=byHand&&first[i]!==j;if(miss)li.className='flag';
+  li.innerHTML='<b>'+(byHand?(miss?'✗ then ✓ ':'✓ '):'')+'Card '+(i+1)+'</b> '+esc(r.s)+' '+r.c+(miss?'<span>Your first lane was '+(first[i]+1)+'.</span>':'');
+  uls[j].appendChild(li);
+  prog(byHand?'<span class="good">✓ Card '+(i+1)+' is in lane '+(j+1)+'.</span>':'');
+  if(nPlaced()===6)finish(byHand);
 }
-function layoutLane(j){
- var a=order[j],n=a.length,p=P(n),h=p-3,one=h<30;
- a.forEach(function(i,k){
-  var B=blk[i],yb=FLOOR-(k+1)*p,tr='translate('+(colX(j)+3)+','+r2(yb)+')';
-  B.yb=yb;B.x=colX(j)+3;
-  B.g.setAttribute('transform',tr);B.gh.setAttribute('transform',tr);
-  B.face.setAttribute('height',r2(h));B.gh.setAttribute('height',r2(h));
-  B.t1c.setAttribute('y',r2(h/2+4.5));
-  tog(B.g,'s1one',one);
- });
+function finish(byHand){
+  var right=0;RULES.forEach(function(r,i){if(first[i]===r.k)right++});
+  var cells=[];for(var n=0;n<=6;n++){var c=(n===0?'k':'')+(guess===n?' y':'')+(guess===n&&n!==0?' w':'');cells.push({t:String(n),s:(n===0?'actual':'')+(guess===n?(n===0?', yours':'yours'):''),c:c})}
+  var h='<span class="hd">Your guess against the count</span>'+strip(cells);
+  h+=guess<0?'No guess was locked. <b>The count is 0 of these six.</b> ':(guess===0?'You guessed 0: <b>right.</b> ':'You guessed '+guess+': <b>'+guess+' too many.</b> It is the natural guess: three of the six come from the SEC or FINRA and are about AI. ');
+  h+='Cards 1, 2 and 3 are the SEC and FINRA writing about AI, and each says in its own words that it adds nothing. Card 4 is an SEC rule, and its sentence is about customer information; it names no AI. Card 5 is a state statute and card 6 a vendor’s terms. This is a count of these six texts, not of every rule: the same FINRA report says FINRA “is assessing whether further rulemaking or guidance is required” '+C_F27+'.';
+  if(byHand)h+='<br><br><span class="hd">Your sort</span>'+right+' of 6 placed in the right lane on the first try. A first lane that missed is marked ✗ under the lane where the card now sits.';
+  h+='<br><br><span class="hd">Under the lanes</span>';
+  h+='<b>Lane 1</b> points back to duties you already have: the fiduciary duty of care, supervision, communications with the public, books and records, and Regulation S-P.<br><br>';
+  h+='<b>Card 5.</b> Among consequential decisions the act lists “a financial or lending service” '+C_CO+'. The Colorado attorney general’s page says the law “creates certain requirements for both developers of ADMT that is used to materially influence a consequential decision and deployers who use ADMT” (ADMT is automated decision-making technology), and that rules adopted on 19 November 2026 were not yet final when that page was read on 8 December 2026 '+C_COAG+'. Whether an adviser’s use of a tool is covered is a legal question this page does not answer.<br><br>';
+  h+='<b>Card 6.</b> The policy defines the finance case as “a personalized recommendation to buy, sell, hold, or allocate among specific investment products” and advising an individual on their own taxes. It places outside the requirement “Explaining or helping an individual understand advice, a diagnosis, or a decision that a qualified person has already given them” '+C_AUP+'. The only sentences here that say “must” about AI are in a contract and a state statute, not in an SEC or FINRA text.';
+  K.className='mpanel has keyhide';K.innerHTML=h;K.style.display='block';
+  if(byHand&&typeof mark==='function')mark('g2');
 }
-function dropIn(i){
- var b=blk[i].body;
- b.style.transitionDelay='0ms';
- b.style.transition='none';
- b.style.transform='translateY('+r2(26-blk[i].yb)+'px)';
- try{b.getBoundingClientRect()}catch(e){}
- b.style.transition='';
- b.style.transform='';
-}
-function laneItems(j){
- var a=order[j];
- if(!a.length)return 'nothing';
- var s=a.slice().sort(function(x,y){return x-y}).map(function(i){return i+1});
- if(s.length===1)return 'item '+s[0];
- return 'items '+s.slice(0,-1).join(', ')+' and '+s[s.length-1];
-}
-function figText(){
- var n=cnt();
- [0,1,2].forEach(function(c){
-  tog(wms[c],'s1hide',filt||order[c].length>=3);
-  var v=filt?(c===1?5:0):order[c].length;
-  cn[c].textContent=v+(v===1?' item':' items');
-  cc[c].textContent=filt?'bind you':'placed';
- });
- cons.textContent=filt?'All four naming AI fell. Five stand.':
-  (n===0?'':(n<N?'Placed '+n+' of 9.':'All nine placed. Press What binds you?'));
- var lab='Three stacks, one per lane. Lane 1, a rule written for AI, holds '+laneItems(0)+
-  '; lane 2, a duty you already have, holds '+laneItems(1)+'; lane 3, guidance or a proposal, holds '+laneItems(2)+'.';
- if(guess!==null)lab+=' Your guess: '+(guess>=5?'5 or more':guess)+'.';
- if(filt)lab+=' Showing what binds you: 0, 5 and 0 still standing; the four items that name AI fell.';
- svg.setAttribute('aria-label',lab);
-}
-function trapPaint(){
- tog(trap,'s1hide',!filt);
- var g=guess;
- tog(band,'s1hide',!(g!==null&&g>=1));tog(gline,'s1hide',!(g!==null&&g>=1));tog(bt,'s1hide',g===null);
- if(g!==null){
-  if(g>=1){
-   var yG=FLOOR-g*GUNIT;
-   band.setAttribute('y',yG);band.setAttribute('height',FLOOR-yG);
-   gline.setAttribute('y1',yG);gline.setAttribute('y2',yG);
-   bt.setAttribute('y',r2((yG+FLOOR)/2+4));bt.textContent='gap '+gtxt(g);
-  }else{bt.setAttribute('y',FLOOR-10);bt.textContent='✓ spot on'}
- }
-}
-function applyFilter(){
- var rank=0,m=0,fk=[0,0,0];
- if(!filt)[0,1,2].forEach(layoutLane);
- seq.forEach(function(i){
-  var B=blk[i],b=B.body,fell=filt&&RULES[i].k!=='old';
-  if(fell){
-   var gj=placed[i];
-   B.gh.setAttribute('transform','translate('+(colX(gj)+3)+','+(FLOOR-(++fk[gj])*38)+')');
-   B.gh.setAttribute('height',35);
-  }
-  tog(B.g,'s1fell',fell);tog(B.gh,'s1fell',fell);
-  tog(B.g,'s1std',filt&&!fell);
-  if(fell){
-   b.style.transitionDelay=reduced()?'0ms':(rank++*70)+'ms';
-   b.style.transform='translateY('+r2(FLOOR-B.yb+2)+'px)';
-  }else if(filt){
-   var dx=colX(1)-colX(placed[i]),dy=(FLOOR-(m+1)*38)-B.yb;m++;
-   b.style.transitionDelay='0ms';
-   b.style.transform='translate('+r2(dx)+'px,'+r2(dy)+'px)';
-  }else{
-   b.style.transitionDelay='0ms';
-   b.style.transform='';
-  }
-  blockPaint(i);
- });
- trapPaint();figText();
-}
-
-/* ---------- controls state ---------- */
-function paintControls(){
- chips.forEach(function(c,i){var on=(i===sel);tog(c,'act',on);c.setAttribute('aria-pressed',on?'true':'false')});
- lanes.forEach(function(b,j){
-  tog(b,'s1ready',sel>=0);tog(b,'s1open',armed===j);b.setAttribute('aria-pressed',armed===j?'true':'false');
- });
- cols.forEach(function(r,j){tog(r,'s1ready',sel>=0);tog(r,'s1armed',armed===j)});
-}
-function readout(){
- var n=cnt(),h;
- if(filt){
-  O.className='mpanel has';
-  O.innerHTML='<span class="hd">What binds you</span><b>All four items that name AI fell:</b> guidance binds nobody, and the EU law is not a US rule. '+
-   '<b>The five duties you already had still stand</b>, and each already reaches your AI work.'+
-   (guess!==null?' You guessed '+(guess>=5?'5 or more':guess)+'. Actual: 0.'+(guess===0?' Spot on.':''):'')+
-   '<br><br>No US securities rule was written for AI. The duty you are looking for has existed since 1940.';
-  return;
- }
- h='<span class="hd">Progress</span>';
- var nr=Object.keys(rev).length,tally=nr?(n-nr)+' placed by you · '+score+' right · '+nr+' shown on their true stacks.':n+' of 9 placed · '+score+' right.';
- if(n===N&&wasOpen){h+=tally+' All nine are back on their stacks.'}
- else if(lastMsg&&sel<0){
-  h+=lastMsg+'<br>'+n+' of 9 placed · '+score+' right.';
-  if(armed>=0)h+=' <span class="good">Lane '+(armed+1)+' is still open.</span>';
- }
- else if(sel>=0){
-  h+=n+' of 9 placed.<br><span class="good">Selected: '+(sel+1)+'. '+esc(RULES[sel].t)+'</span><br>Now click its lane: 1, 2 or 3.';
- }
- else if(armed>=0){
-  h+=n+' of 9 placed.<br><span class="good">Lane '+(armed+1)+' is open.</span> Click every item that belongs in it. Click lane '+(armed+1)+' again to close it.';
- }
- else if(n===0){
-  h+='<span class="nil">'+(guess!==null?'Now click an item, then its lane.':'Guess first, then click an item and its lane.')+'</span>';
- }
- else{
-  h+=tally;
- }
- O.className='mpanel'+(n?' has':'');
- O.innerHTML=h;
-}
-function showKey(){
- if(!K)return;
- if(cnt()<N&&!document.body.classList.contains('reveal'))return;
- var h='<span class="hd">Answer key</span>';
- RULES.forEach(function(p,i){
-  var tj=laneOf(p.k),got=placed[i],g;
-  if(got===undefined||rev[i])g='· ';
-  else g=(got===tj)?'<span class="good">✓</span> ':'<span class="flag">✗</span> ';
-  h+=g+(i+1)+' · '+esc(short(i))+' → '+(tj+1)+'. <span class="kw">'+esc(p.w)+'</span><br>';
- });
- h+='<br><span class="hd">Score</span>'+score+' of 9.';
- K.className='mpanel has keyhide';K.innerHTML=h;K.style.display='block';
-}
-function openBinds(){
- if(!BIND)return;
- BIND.disabled=false;tog(BIND,'s1try',true);BIND.removeAttribute('aria-describedby');
- if(BWHY)BWHY.style.display='none';
-}
-function allPlaced(){
- armed=-1;paintControls();
- if(typeof mark==='function')mark('g2');
- openBinds();
-}
-
-/* ---------- placing ---------- */
-function focusNext(i){
- for(var k=1;k<=chips.length;k++){var c=chips[(i+k)%chips.length];if(c&&!c.disabled){try{c.focus({preventScroll:true})}catch(e){}return}}
- if(BIND&&!BIND.disabled)try{BIND.focus({preventScroll:true})}catch(e){}
-}
-function chipDone(i,tag){
- var c=chips[i];
- try{c.classList.add('done')}catch(e){}
- c.disabled=true;c.classList.remove('act');c.setAttribute('aria-pressed','false');
- var s=document.createElement('span');s.className=tag[0];s.textContent=tag[1];c.appendChild(s);
-}
-function place(i,j){
- if(placed[i]!==undefined)return;
- var hadFocus=document.activeElement===chips[i];
- var tj=laneOf(RULES[i].k),ok=(j===tj),p=RULES[i];
- placed[i]=j;if(ok)score++;order[j].push(i);seq.push(i);
- chipDone(i,ok?['s1tag s1ok','✓ in '+(j+1)]:['s1tag s1bad','✗ in '+(j+1)+', goes in '+(tj+1)]);
- sel=-1;
- var li=document.createElement('li');li.className=ok?'good':'flag';
- li.innerHTML='<b>'+(ok?'✓':'✗')+'</b>'+(i+1)+'. '+esc(p.t)+(ok?'':'<span>Goes in '+(tj+1)+'.</span>');
- uls[j].appendChild(li);
- blockPaint(i);tog(blk[i].g,'s1hide',false);
- layoutLane(j);
- dropIn(i);
- lastMsg=ok?'<span class="good">✓ '+(i+1)+' · '+esc(short(i))+': '+esc(lower(j))+'.</span>':
-  '<span class="flag">✗ '+(i+1)+' · '+esc(short(i))+' goes in '+(tj+1)+': '+esc(lower(tj))+'.</span>';
- paintControls();figText();
- if(cnt()===N)allPlaced();
- readout();
- if(hadFocus)focusNext(i);
-}
-function chipClick(i){
- if(placed[i]!==undefined)return;
- if(armed>=0){place(i,armed);return}
- sel=(sel===i)?-1:i;
- lastMsg='';
- paintControls();readout();
-}
-function laneClick(j){
- if(cnt()===N){readout();return}
- if(sel>=0){place(sel,j);return}
- armed=(armed===j)?-1:j;
- lastMsg='';
- paintControls();readout();
-}
-
-/* ---------- the guess ---------- */
-var gbtns=GB?[].slice.call(GB.querySelectorAll('button')):[];
-gbtns.forEach(function(b){
- b.onclick=function(){
-  if(guess!==null||guessClosed)return;
-  var g=parseInt(b.getAttribute('data-g'),10);if(!(g>=0))return;
-  guess=g;
-  gbtns.forEach(function(x){
-   var me=(x===b);tog(x,'act',me);x.setAttribute('aria-pressed',me?'true':'false');if(!me)x.disabled=true;
-  });
-  if(GN)GN.textContent='Locked at '+gtxt(g)+'. It shows above stack 1.';
-  gt.textContent='your guess: '+gtxt(g);tog(gt,'s1hide',false);
-  trapPaint();figText();readout();
- };
-});
-
-/* ---------- the trapdoor ---------- */
-function closeGuess(){
- if(guess===null&&!guessClosed){
-  guessClosed=true;
-  gbtns.forEach(function(x){x.disabled=true});
-  if(GN)GN.textContent='No guess locked. Actual: 0.';
- }
-}
-if(BIND)BIND.onclick=function(){
- if(cnt()<N)return;
- closeGuess();
- filt=!filt;if(!filt)wasOpen=true;
- showKey();
- BIND.textContent=filt?'Show all nine again':'What binds you?';
- for(var bi=0;bi<N;bi++)if(placed[bi]!==undefined||rev[bi])blockPaint(bi);
- applyFilter();readout();
-};
-
-/* ---------- Shift+U: every unplaced item to its true lane ---------- */
-REVEALS.push(function(){
- if(!document.body.classList.contains('reveal'))return;
- var touched={};
- RULES.forEach(function(p,i){
-  if(placed[i]!==undefined)return;
-  var tj=laneOf(p.k);
-  placed[i]=tj;rev[i]=1;order[tj].push(i);seq.push(i);touched[tj]=1;
-  chipDone(i,['s1tag','· shown in '+(tj+1)]);
-  var li=document.createElement('li');li.className='rev';
-  li.innerHTML='<b>·</b>'+(i+1)+'. '+esc(p.t);
-  uls[tj].appendChild(li);
-  blockPaint(i);tog(blk[i].g,'s1hide',false);
- });
- [0,1,2].forEach(function(j){if(touched[j])layoutLane(j)});
- sel=-1;armed=-1;lastMsg='';paintControls();
- showKey();openBinds();
- if(typeof mark==='function')mark('g2');
- if(!filt){closeGuess();filt=true;if(BIND)BIND.textContent='Show all nine again';applyFilter()}
- figText();readout();
-});
-
-paintControls();figText();
+function unlock(){open=true;lanes.forEach(function(b){b.disabled=false});GL.disabled=true;if(GS)GS.disabled=true;GP.freeze()}
+GL.addEventListener('click',function(){if(open)return;
+  if(GP.one()<0){GN.textContent='Pick a number first, or use the other button to see the lanes without guessing.';return}
+  guess=GP.one();unlock();GN.textContent='Locked: '+guess+'. Now sort the six cards. The count is drawn against your guess when the last one lands.';prog()});
+function showAll(){if(shownOnly)return;shownOnly=true;if(!open){unlock();GN.textContent='Lanes shown without a locked guess.'}
+  RULES.forEach(function(r,i){if(placed[i]===undefined)put(i,r.k,false)})}
+if(GS)GS.addEventListener('click',showAll);
+REVEALS.push(showAll);
+prog();
 })();
 }catch(err){try{console.warn("section s1 failed:",err&&err.message)}catch(_){}}
 /* ----- section s2 ----- */
@@ -6657,6 +6265,9 @@ try{
     if(left('daughter'))return [2,'Possibly. A daughter named Emma narrows it fast.'];
     if(left('husband')&&(left('role')||left('town')))return [2,'Possibly. The husband’s job plus the role or town leaves a handful.'];
     if(left('sale')||left('debt'))return [2,'Possibly. A confidence is still in the prompt. It never enters a tool, with or without the names.'];
+    /* Pass F (F01): the meter reads No only at 9 of 9. Her age, her employer and her husband's job and employer each still narrow the field. */
+    var still=[];if(left('age'))still.push('her exact age');if(left('employer'))still.push('her employer’s name');if(left('husband'))still.push('her husband’s job and employer');
+    if(still.length)return [2,'Not yet. Still in: '+still.join(', ')+'. A name anyone can look up, like an employer’s, shows she is your client once it sits in a prompt about her.'];
     return [3,'No. Nothing left points to her, and no confidence is left in. The question survives; the person does not.'];
   }
   function text(){return redJoin(RED,function(k){return rep[k]})}
@@ -6754,7 +6365,7 @@ try{
   function missHTML(){
     var h='<span class="hd">What is left, and why it matters</span>',any=false;
     RED.forEach(function(s){if(s.k&&!rep[s.k]){any=true;h+='<span class="flag">✗</span> '+esc(s.t)+'<br><span class="kw">'+esc(s.w)+(s.rm?'':' Replace with: ['+esc(s.r)+']')+'</span><br><br>'}});
-    if(!any)h+='<span class="good">Every identifying phrase is replaced and both confidences are out.</span> Age and her husband’s job alone would not find her; hiding them costs the advice nothing.';
+    if(!any)h+='<span class="good">Every identifying phrase is replaced and both confidences are out.</span> Hiding her age and her husband’s job costs the advice nothing.';
     return h;
   }
   function showMiss(){if(!key)return;key.className='mpanel has keyhide';key.innerHTML=missHTML();key.style.display='block'}
@@ -6796,7 +6407,9 @@ try{
     h+='</div><span class="s2lt">'+esc(lv[1])+'</span><span class="kw s2fit">Who fits: '+b+' · '+nRep()+' of '+TOT+' replaced or removed</span>'+(note?'<span class="s2note">'+note+'</span>':'');
     out.className='mpanel'+(L===3?' has':'');out.innerHTML=h;
     if(key&&key.style.display==='block')key.innerHTML=missHTML();
-    if(L===3&&typeof mark==='function')mark('g3');
+    var cb=$('redCopy');if(cb){var lf=[];RED.forEach(function(s){if(s.k&&!rep[s.k])lf.push(s.f||s.t)});
+      cb.textContent=L===3?'Copy the clean prompt':nRep()+' of '+TOT+': '+lf.length+' still point'+(lf.length===1?'s':'')+' to her';
+      cb.setAttribute('aria-disabled',L===3?'false':'true')}
     prevLv=L;
   }
   function snap(){return {L:level()[0],n:count()}}
@@ -6850,8 +6463,8 @@ try{
   if($('redMiss'))$('redMiss').onclick=showMiss;
   if($('redCopy'))$('redCopy').onclick=function(){
     var L=level()[0];
-    if(L<3){$('redMsg').textContent='Not yet: the meter still reads '+['Yes','Probably','Possibly'][L]+'.';return}
-    copyText(text(),$('redMsg'));
+    if(L<3){var lf2=[];RED.forEach(function(s){if(s.k&&!rep[s.k])lf2.push(s.f||s.t)});$('redMsg').textContent='Not yet. Still in the prompt: '+lf2.join('; ')+'.';return}
+    copyText(text(),$('redMsg'));if(typeof mark==='function')mark('g3');
   };
   if($('redReset'))$('redReset').onclick=function(){
     rep={};kept={};
@@ -6859,6 +6472,8 @@ try{
       clearTimeout(b._wt);b.classList.remove('wipe');b.classList.remove('kept');
       if(b._s.k)paint(b,false);else b.setAttribute('aria-label',b._n+'. '+b._s.t);
     });
+    /* F18: the reset unlocks the guess, as the second beat's reset does */
+    guess='';[gY,gN].forEach(function(g){if(!g)return;g.disabled=false;g.classList.remove('act');g.classList.remove('miss');g.classList.remove('truth');g.setAttribute('aria-pressed','false');var m=g.querySelector('.s2gm');if(m)m.textContent=''});
     line='Back to the original prompt.';note='';
     if($('redMsg'))$('redMsg').textContent='';
     draw(false);
@@ -7049,10 +6664,12 @@ try{
     if($('redMsg2'))$('redMsg2').textContent='';
     draw(false);
   };
-  REVEALS.push(function(){
+  function showAll2(){
     segs.forEach(function(b){if(b._s.k){rep[b._s.k]=true;paint(b,false)}});
     note='';draw(false);
-  });
+  }
+  REVEALS.push(showAll2);
+  if($('redShow2'))$('redShow2').onclick=showAll2;
   draw(false);
 })();
 }catch(err){try{console.warn("section s2 failed:",err&&err.message)}catch(_){}}
@@ -12030,7 +11647,7 @@ function mark(id){
 }
 
 /* APXCORE:BEGIN generated-by=scripts/build-appendix.mjs */
-window.__coreMins=60;
+window.__coreMins=56;
 /* APXCORE:END */
 
 /* ===== appendix depth control: tier filter + core-only mode ===== */

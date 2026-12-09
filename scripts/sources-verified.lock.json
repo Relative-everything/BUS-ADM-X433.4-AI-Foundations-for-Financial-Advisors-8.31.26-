@@ -1,7 +1,7 @@
 {
   "note": "NOTARISED. Every last_verified date in SOURCES.md, frozen. build-sources.mjs recomputes this digest on every parse and refuses to build if a date moved. Only scripts/attest-verified.mjs writes this file, and only at an interactive terminal. Do not hand-edit: a hand edit here and a matching hand edit in SOURCES.md is the one thing this pair cannot catch, and it is a lie about a human having read a source.",
   "updated_by": "--sync (records with an empty last_verified only)",
-  "digest": "eabe2ec230ff5ebef198d112dbf8d0de7653f04a24d4af5f6464274f2cc79d09",
+  "digest": "44f57a496211058e9740ba9429a950e2588b71e46ef9803ec6bf34abb98eaf50",
   "entries": {
     "src-0din-gemini": {
       "last_verified": "",
@@ -292,6 +292,10 @@
       "verified_by": ""
     },
     "src-claude-web-search": {
+      "last_verified": "",
+      "verified_by": ""
+    },
+    "src-colorado-ag-ai": {
       "last_verified": "",
       "verified_by": ""
     },

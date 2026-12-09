@@ -893,8 +893,8 @@ retrieval_note: The link is the sec.gov address the search engine returned on 20
 confidence:     H
 kind:           evidence
 moving_target:  false
-scope:          NARROW, AND IT WAS READ TOO WIDELY. The speech states that the core questions remain open — whether an AI tool is marketing, advice or something requiring registration; who is responsible when output is wrong; how it is supervised — and asks for comment rather than announcing an answer. It says NOTHING about watermarking, SynthID, benchmark scores or model token counts, and it was chipped to four such claims before Phase 3 Part 1.
-used_for.session-4: the open questions on responsibility and supervision for AI output (§02)
+scope:          NARROW. Speaking of a hypothetical "fund- or adviser-provided AI agent" that answers investors' questions, the Director says "Yes, there are liability questions." and "Yes, there are also regulatory questions: Would the model be considered marketing?" "Would it require registration as an investment adviser?" "How would we supervise it?" "These are real questions." He also says "These are not insurmountable challenges." and calls the speech "a request for engagement"; no comment period is opened. The supervision question is the regulator's ("we"), not a statement about a firm's supervision. The words "responsible" and "responsibility" do not occur. It says NOTHING about watermarking, SynthID, benchmark scores or model token counts. Scope corrected 2026-12-09 from findings/P5-batch-2.md (page read 2026-12-07).
+used_for.session-4: the liability and regulatory questions the Director lists, quoted (section 02)
 ```
 
 ## src-owasp
@@ -3226,6 +3226,8 @@ figure_class:   vendor_policy
 recheck_before: every teaching of the Session 1 disclosure discussion and Session 4 section 01
 scope:          The High-risk Use Case Requirements as rewritten for 12 November 2026: finance is named (personalized recommendations on specific investment products, individual tax advice, return preparation), with two duties, review by a qualified person before the output is delivered as advice and disclosure that AI was used. A vendor contract term, not a regulation.
 used_for.session-1: the two quotations in the section 06 complication: the finance entry in the high-risk uses, and the duty to tell the person who receives the advice that AI was used; and that a qualified person reviews such an output before it is delivered as advice
+used_for.session-4: the two duties quoted on card 6 and the finance definition under it (section 02)
+last_retrieved.session-4: 2026-12-07
 ```
 
 ## src-claude-financial-advisors
@@ -3311,6 +3313,8 @@ kind:           evidence
 moving_target:  false
 scope:          The AI topic of FINRA's 2027 report: a quarter of member firms report using generative AI; effective practices for privacy, hallucination, vendor AI and AI agents; Notice 24-09 listed as a current resource. FINRA regulates broker-dealers, so for an RIA-only adviser this is a practice reference.
 used_for.session-1: the 25 percent adoption sentence, the agent risk list and the two hallucination practices quoted in Appendix A10, and that the report lists Notice 24-09 as a current resource
+used_for.session-4: the sentence that FINRA rules apply to AI as to any other technology, and that FINRA is assessing whether further rulemaking or guidance is required (section 02); the effective practices for AI agents (sections 04 and 05)
+last_retrieved.session-4: 2026-12-07
 ```
 
 ## src-openai-deprecations
@@ -3560,6 +3564,29 @@ confidence:     H
 kind:           authority
 moving_target:  false
 scope:          The signed act. Section 5: the act takes effect 1 January 2027, except the rulemaking subsections and housekeeping sections, which took effect on passage; it applies to consequential decisions made on or after 1 January 2027. The bill page's "Effective Date 05/14/2026" is the date of the on-passage sections, not of the duties. Quotation in FACTS colorado-sb26-189. Whether the act reaches an adviser's use is a legal characterization the instructor verifies (PEDAGOGY 1.3).
+used_for.session-4: the title and effective-date clause quoted on card 5, and "a financial or lending service" among consequential decisions (section 02)
+last_retrieved.session-4: 2026-12-07
+```
+
+## src-colorado-ag-ai
+
+```source
+title:          Artificial Intelligence (the Colorado Attorney General's page on Senate Bill 26-189 and its rules)
+author:         Colorado Department of Law, Office of the Attorney General
+publisher:      Colorado Attorney General
+link:           https://coag.gov/ai/
+published:
+last_retrieved: 2026-12-08
+last_verified:
+retrieval_note: Added 2026-12-09 by the Session 4 page pass. Read in a browser on 2026-12-08 (browser-read-results.md, line A17); the build container cannot reach coag.gov. The adopted rules (a docx linked from the page) were not opened.
+confidence:     H
+kind:           evidence
+moving_target:  true
+figure_class:   regulator_page
+recheck_before: every teaching of Session 4
+scope:          The attorney general's own summary of the act and of where its rules stand: "Senate Bill 26-189 was signed into law May 2026 and repeals and reenacts those provisions with new requirements regarding the use of automated decision-making technology in consequential decisions."; "This new law and its provisions go into effect January 1, 2027."; it "creates certain requirements for both developers of ADMT that is used to materially influence a consequential decision and deployers who use ADMT."; "On November 19, 2026, the Department adopted the ADMT & Chatbot Safety Act Rules"; the rules "will become final twenty days after publication" following an Attorney General Opinion, so as read they were adopted and not yet final. The page does not say whether an investment adviser's use of a tool makes it a deployer.
+used_for.session-4: the attorney general's summary of whom the act places requirements on, and that the rules adopted on 19 November 2026 were not yet final (section 02)
+last_retrieved.session-4: 2026-12-08
 ```
 
 ## src-anthropic-skills-best-practices
