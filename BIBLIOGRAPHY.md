@@ -5,7 +5,7 @@ the next run overwrites it.** To change an entry, change `SOURCES.md`. To change
 a reference count, change where the corpus cites the source — the counts here are
 read off the chips, never typed.
 
-**173 works, 831 references across 11 lessons.** 157 are
+**173 works, 833 references across 11 lessons.** 157 are
 cited by at least one claim; 16 are listed by a lesson without carrying a
 chip, and the reason each is exempt — or is not — is in the second table.
 
@@ -395,8 +395,8 @@ Browser use of the SDK is "disabled by default to avoid exposing your secret API
 | Last retrieved | 2026-10-27 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **12** |
-| Cited in | case-4 `#built` · case-4 `#next` · S4 `#s3` ×2 · S4 `#s4` ×2 · S4 `#sCR` ×6 |
+| **Total references** | **13** |
+| Cited in | case-4 `#built` · case-4 `#next` · S4 `#s3` ×2 · S4 `#s4` ×2 · S4 `#sCR` ×7 |
 
 Section G.1: "Anthropic will notify Customer in writing without undue delay, but in any event within 48 hours, after becoming aware of any Security Breach." Section H.1: within thirty days of termination or expiration, on request, return a copy of all Customer Data or provide self-service functionality to do the same, and delete all copies. Section F.1: "Upon Customer's written request, and subject to the confidentiality obligations set forth in the Agreement, Anthropic will provide Customer with such audit reports or certificates applicable to the Services (e.g., SOC 2 report), to the extent available". Section C.3: reasonable prior notice of a new subprocessor and fifteen days to object. Section B.2: processing only to provide or maintain the Services and on the Customer's documented instructions.
 
@@ -737,8 +737,8 @@ Future Claude models generate text that contains a statistical watermark, announ
 | Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
-| **Total references** | **12** |
-| Cited in | case-1 `#built` · case-4 `#next` · S0.1 `#s0` ×2 · S0.1 `#s8` · S0.1 `#s11` ×2 · S4 `#s3` ×2 · S4 `#sCR` ×2 · S5 `#s0` |
+| **Total references** | **13** |
+| Cited in | case-1 `#built` · case-4 `#next` · S0.1 `#s0` ×2 · S0.1 `#s8` · S0.1 `#s11` ×2 · S4 `#s3` ×2 · S4 `#sCR` ×3 · S5 `#s0` |
 
 With the model training setting ("Help improve Claude") on, de-identified data may be kept up to five years in training pipelines; with it off, a deleted conversation is removed from back-end storage within 30 days. Exceptions the page names: flagged content up to 2 years, safety classifier scores up to 7 years, and thumbs-up or thumbs-down feedback, which keeps the whole conversation up to 5 years. Applies to Free, Pro and Max accounts, not to Team, Enterprise or the API.
 

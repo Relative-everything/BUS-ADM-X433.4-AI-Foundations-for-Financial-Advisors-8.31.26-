@@ -3242,6 +3242,97 @@ a.btn{text-decoration:none;display:inline-block}
 #s7 .wmcard ul{margin:8px 0 0;padding-left:20px}
 #s7 .wmcard li{margin:5px 0;font-size:var(--fs-small);line-height:1.5}
 #s7 .wmcard a{color:var(--gold);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+/* ===== commit-then-reveal kit (semester overhaul, Pass E; carried to Session 4 in Pass F): pick buttons, strips, bars, a scale ===== */
+.pkrow{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
+.pkrow.col{flex-direction:column;align-items:stretch}
+.pk{font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;min-width:44px;min-height:40px;padding:7px 12px;border:1.5px solid var(--line);border-radius:var(--radius-sm);background:var(--card);color:var(--ink);cursor:pointer;line-height:1.35;text-align:left}
+.pk:hover{border-color:var(--off)}
+.pk:focus-visible{outline:2.5px solid var(--on);outline-offset:2px}
+.pk[aria-pressed=true]{border-color:var(--on);background:var(--on-bg);color:var(--on);box-shadow:inset 0 0 0 1px var(--on)}
+.pk[aria-pressed=true]::before{content:"\25CF\00a0"}
+.pk:disabled{cursor:default;opacity:1}
+.pk.wait:disabled{opacity:.5}
+.pk.key{outline:2px dashed var(--on);outline-offset:2px}
+.pk.key::after{content:"\00a0\2713"}
+.pk.miss{border-color:var(--warn);color:var(--warn)}
+.pk.miss::after{content:"\00a0\2717"}
+.bq{margin:16px 0 0;padding:14px 0 0;border-top:1px solid var(--line)}
+.bq:first-of-type{border-top:none;padding-top:0}
+.bqq{display:block;font-size:var(--fs-control);line-height:1.5;margin:0 0 8px;max-width:70ch}
+.fbk{font-size:var(--fs-small);line-height:1.55;margin:10px 0 0;max-width:74ch}
+.fbk:empty{display:none}
+.fbk p{margin:8px 0 0;max-width:74ch;font-size:var(--fs-small)}
+.striplab{font-family:var(--font-ui);font-size:var(--fs-label);color:var(--muted);font-weight:600;margin:10px 0 3px;display:block}
+.strip{display:flex;gap:4px;margin:0 0 6px;flex-wrap:wrap}
+.strip .cell{flex:1 1 0;min-width:40px;text-align:center;font-family:var(--font-code);font-size:var(--fs-label);padding:6px 4px;border:1.5px solid var(--line);border-radius:var(--radius-sm);background:var(--card);line-height:1.3}
+.strip .cell small{display:block;font-family:var(--font-ui);font-size:.86em;color:inherit;font-weight:600}
+.strip .cell.k{background:var(--on-bg);border-color:var(--on);color:var(--on);font-weight:600}
+.strip .cell.y{box-shadow:0 0 0 2px var(--ink)}
+.strip .cell.w{border-color:var(--warn);border-style:dashed;color:var(--warn)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 0}
+.two>div{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-md);padding:11px 13px;font-size:var(--fs-small);line-height:1.5;min-width:0;overflow-wrap:anywhere}
+.two>div.k{border-color:var(--on)}
+.two .tl2{display:block;font-family:var(--font-ui);font-size:var(--fs-label);color:var(--muted);font-weight:600;margin:0 0 4px}
+@media(max-width:640px){.two{grid-template-columns:1fr}}
+.selfck{display:flex;gap:9px;align-items:flex-start;font-size:var(--fs-small);line-height:1.45;margin:8px 0 0;cursor:pointer;max-width:74ch}
+.selfck input{width:20px;height:20px;accent-color:var(--on);flex:none;margin:1px 0 0}
+.shown{display:block}
+.scrollx{overflow-x:auto;margin:14px 0}
+.scrollx>svg,.scrollx>figure,.scrollx>.wide{min-width:640px}
+.ticks{display:flex;align-items:flex-end;gap:2px;height:64px;margin:0 0 6px;border-bottom:1px solid var(--line)}
+.ticks i{flex:1 1 0;min-width:2px;background:var(--chart-context);border-radius:2px 2px 0 0}
+.ticks i.k{background:var(--primary)}.ticks i.y{background:var(--warn);outline:2px solid var(--warn);outline-offset:1px}.ticks i.k.y{background:var(--primary)}
+.ckgrid label.came{border-style:dashed;border-color:var(--warn)}
+.g3{margin:12px 0 0;font-family:var(--font-ui);font-size:var(--fs-small)}
+.g3r{display:grid;grid-template-columns:minmax(0,2.2fr) 1fr 1fr 1fr;gap:8px;padding:7px 8px;border-top:1px solid var(--line);align-items:start;line-height:1.35}
+.g3r.hd3{border-top:none;font-size:var(--fs-label);font-weight:600;color:var(--muted)}
+.g3r.gap{background:var(--warn-bg)}
+.g3r small{display:block;color:var(--muted);font-size:var(--fs-label)}
+@media(max-width:640px){.g3r{grid-template-columns:minmax(0,1.5fr) 1fr 1fr 1fr;gap:5px;padding:7px 4px}}
+.backl{font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;margin:0 0 10px}
+.backl a{color:var(--gold)}
+.deeper{font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;margin:16px 0 0;color:var(--muted)}
+.deeper a{color:var(--gold)}
+body.core-only .deeper,body.core-only .apxonly{display:none}
+dl.gloss{margin:8px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px 22px}
+dl.gloss div{min-width:0}
+dl.gloss dt{font-family:var(--font-display);font-weight:600;font-size:var(--fs-control)}
+dl.gloss dd{margin:2px 0 0;font-size:var(--fs-small);line-height:1.5;color:var(--muted)}
+.hbplot{position:relative;margin:8px 0 0;padding:20px 0 26px}
+.hbov{position:absolute;left:0;right:62px;top:0;bottom:0;pointer-events:none}
+.hbband{position:absolute;top:0;bottom:22px;background:var(--on-bg);border-left:1.5px dashed var(--on);border-right:1.5px dashed var(--on);z-index:0}
+.hbband span{position:absolute;top:0;left:5px;font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;color:var(--on);white-space:nowrap}
+.hbyou{position:absolute;top:16px;bottom:22px;width:0;border-left:3px solid var(--ink);z-index:2}
+.hbyou span{position:absolute;bottom:-22px;left:0;transform:translateX(-50%);font-family:var(--font-ui);font-size:var(--fs-label);font-weight:700;color:var(--ink);white-space:nowrap;background:var(--surface);padding:0 4px}
+.hbyou.lo span{transform:none}.hbyou.hi span{transform:translateX(-100%)}
+.hbrow{display:grid;grid-template-columns:minmax(0,1fr) 54px;gap:2px 8px;align-items:center;margin:0 0 9px;position:relative;z-index:1}
+.hbrow .hbl{grid-column:1/-1;font-family:var(--font-ui);font-size:var(--fs-small);line-height:1.4}
+.hbrow .hbt{height:16px;border-bottom:1px solid var(--line)}
+.hbrow .hbt i{display:block;height:100%;min-width:2px;background:var(--chart-context);border-radius:0 var(--radius-sm) var(--radius-sm) 0}
+.hbrow .hbt i.s{background:var(--primary)}.hbrow .hbt i.w{background:var(--warn)}
+.hbrow .hbv{font-family:var(--font-ui);font-size:var(--fs-small);font-weight:600;font-variant-numeric:tabular-nums}
+.tg2{display:inline-block;font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;border:1.5px solid var(--ink);border-radius:var(--radius-sm);padding:0 6px;margin:0 0 0 6px;white-space:nowrap;line-height:1.5}
+.tg2.k{color:var(--on);border-color:var(--on)}.tg2.w{color:var(--warn);border-color:var(--warn)}.tg2.y{border-style:dashed}
+.tryrow{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:4px 10px;align-items:center;font-size:var(--fs-small);line-height:1.45;padding:7px 0;border-top:1px solid var(--line)}
+.tryrow .seg{display:flex;height:14px;border-radius:var(--radius-sm);overflow:hidden;border:1px solid var(--line)}
+.tryrow .seg i{display:block;height:100%}
+.tryrow .seg i.a{background:var(--warn)}.tryrow.ok .seg i.a{background:var(--on)}
+.tryrow .seg i.b{background:var(--off-bg);border-left:2px solid var(--card)}
+@media(max-width:640px){.tryrow{grid-template-columns:1fr}}
+.numrow{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:0 0 4px}
+.numrow input[type=number]{width:110px}
+.numrow input[type=range]{flex:1 1 180px;min-width:140px}
+.prow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 8px}
+.prow>div{border:1px solid var(--line);border-radius:var(--radius-md);padding:9px 12px;font-size:var(--fs-small);line-height:1.5;background:var(--card);min-width:0;overflow-wrap:anywhere}
+.prow>div.hit{border-color:var(--on)}.prow>div.hit .st{text-decoration:line-through}
+.prow>div.miss{border-color:var(--warn);background:var(--warn-bg)}
+.prow>div.over{border-color:var(--gold);background:var(--gold-bg)}
+.prow .tl2{display:block;font-family:var(--font-ui);font-size:var(--fs-label);color:var(--muted);font-weight:600;margin:0 0 3px}
+.prow.head>div{border:none;background:none;padding:0 12px;font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;color:var(--muted)}
+@media(max-width:640px){.prow{grid-template-columns:1fr}.prow.head{display:none}}
+.stmt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;font-family:var(--font-reading);font-size:var(--fs-control);line-height:1.5;font-weight:400;margin:0 0 6px}
+.stmt b{font-family:var(--font-code);flex:none}
+.stmt[aria-pressed=true]::before{content:"\2691\00a0";flex:none}
 </style></head>
 <body>
 <div id="topbar" data-outline-bar></div>
@@ -3777,7 +3868,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <section class="slide" id="s0" data-nav="Bridge + frame">
   <div class="eyebrow"><span>BUS ADM X433.4 &middot; Session 4</span><span class="mins">7 min</span></div>
   <h1>Compliance, Security and Responsible Use</h1>
-  <p class="lede">No US securities rule was written for AI. The rules you already follow apply to it, and you answer for what it produces.</p>
+  <p class="lede">Four stops around the model: what goes in, where it goes, how you check it, what you keep.</p>
   <div class="panel pace"><div id="paceOut"></div>
   <div id="tierbar">
     <span class="tl">Appendix depth</span>
@@ -3789,11 +3880,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </div>
 
   <div class="panel" data-task="t-s0" data-comp="retrieval-bridge" data-commit-in="button.btn.sel">
-    <span class="do">Retrieval bridge: 4 minutes</span>
+    <span class="do">Retrieval bridge: 3 minutes</span>
     <h4>Sessions 2 and 3 Recall: Four Questions</h4>
-    <p class="hint">No notes. Say a letter for each, then click it. The answer locks.</p>
+    <p class="hint">No notes. Say a letter for each, then click it. The answer locks. A wrong letter is useful here: it shows which idea to carry into today.</p>
     <div class="quiz" id="bridgeQuiz" style="margin:0;border:none;padding:0"></div>
     <span class="score" id="bridgeScore" aria-live="polite"></span>
+    <div class="row" style="margin-top:10px"><button type="button" class="btn ghost mini" id="bridgeShow">Show the answers without answering</button></div>
   </div>
 
   <div class="panel s0-frame">
@@ -3829,6 +3921,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <p class="src">The four-stop picture and the Coles are constructed for this course <span class="conf l" data-src="src-case">L</span>.</p>
 
   <div class="check" data-gate="g1"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Answer all four recall questions.</div></div>
+  <p class="hint" style="margin:10px 0 0">The outline lists every section with its minutes. A section earns its check when you commit an answer in it, and the core is finished when the outline shows eight checks. Core only, beside Appendix depth above, hides the appendix; every appendix section links back to the core section it supports.</p>
 
 </section>
 
@@ -3844,15 +3937,16 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div class="vote" id="c4Q1" role="group" aria-label="Question 1. Can the file still point to one household? Pick one."></div>
     <h4 style="margin:18px 0 8px">2. Same AI model, a personal plan or a business plan. What does the business plan add?</h4>
     <div class="vote" id="c4Q2" role="group" aria-label="Question 2. What does the business plan add? Pick one."></div>
-    <h4 style="margin:18px 0 8px">3. A vendor your firm contracts with leaks the file. How long does the vendor have to tell your firm?</h4>
-    <div class="vote" id="c4Q3" role="group" aria-label="Question 3. How long does the vendor have to tell your firm? Pick one."></div>
-    <div class="row" style="margin-top:12px"><button type="button" class="btn" id="c4Commit" disabled data-commit>Commit all three answers</button><span class="mono dim" id="c4Msg" role="status" aria-live="polite" style="font-size:var(--fs-label)">Pick one answer to each question.</span></div>
+    <h4 style="margin:18px 0 8px">3. A vendor your firm contracts with has a breach that reaches your file. Regulation S-P says your firm&rsquo;s policies must be designed so the vendor tells the firm within how long? Type a number and pick the unit.</h4>
+    <div class="numrow" id="c4Q3"><input type="number" id="c4N" min="1" max="999" step="1" inputmode="numeric" aria-label="Question 3. Your number, 1 to 999"><div class="pkrow" id="c4Unit" role="group" aria-label="Question 3. The unit for your number" style="margin:0"></div></div>
+    <div class="row" style="margin-top:12px"><button type="button" class="btn" id="c4Commit" disabled data-commit>Commit all three answers</button><button type="button" class="btn ghost mini" id="c4Show">Show the reveal without answering</button><span class="mono dim" id="c4Msg" role="status" aria-live="polite" style="font-size:var(--fs-label)">Answer all three questions.</span></div>
   </div>
 
   <div class="panel hidden" id="c4Reveal" tabindex="-1">
     <span class="plab">The reveal</span>
     <div class="readout" id="c4Out"><span class="nil">Commit all three answers first.</span></div>
-    <span class="plab" style="margin-top:18px">Room tally &middot; counts from the poll</span>
+    <span class="plab" style="margin-top:18px">In class: counts from the poll</span>
+    <p class="hint" style="margin:0 0 8px">Working alone, pass these boxes.</p>
     <div id="c4Tally"></div>
 <!-- DELIVERABLE:BEGIN case-4 -->
 <!-- generated by scripts/inject-deliverable.mjs from cases/case-4.html #deliverable · sha256 fdea258a00037566ecca246543eab96e797b4d41ea4ff5e6f7803a45139bf5e8 · do not edit between the sentinels -->
@@ -5503,6 +5597,45 @@ function copyText(txt,msg){
  }catch(e){fallback()}
 }
 
+/* ===== commit-then-reveal kit (semester overhaul, Pass E; carried to Session 4 in Pass F). Every rebuilt task
+   records an answer on a lock button and only then draws the key; a second
+   button opens the same key with no answer and earns no outline check; Shift+U
+   opens it through REVEALS. data-empty tells the outline that a lock press on
+   an empty answer is not a commit. State is in variables; nothing is stored. ===== */
+function setEmpty(btn,e){if(!btn)return;if(e)btn.setAttribute('data-empty','');else btn.removeAttribute('data-empty')}
+function mkPick(host,labels,opt){
+ opt=opt||{};var on=[],frozen=false,btns=[];
+ function paint(){btns.forEach(function(b,i){b.setAttribute('aria-pressed',on.indexOf(i)>=0?'true':'false')})}
+ var api={get:function(){return on.slice().sort(function(a,b){return a-b})},one:function(){return on.length?on[0]:-1},
+  clear:function(){on=[];paint()},
+  freeze:function(key,used){frozen=true;btns.forEach(function(b,i){b.disabled=true;
+    if(key){var k=key.indexOf(i)>=0,y=used!==false&&on.indexOf(i)>=0;if(k)b.classList.add('key');else if(y)b.classList.add('miss')}})},
+  btns:btns};
+ labels.forEach(function(t,i){var b=document.createElement('button');b.type='button';b.className='pk';b.setAttribute('aria-pressed','false');
+  b.innerHTML=t;
+  b.onclick=function(){if(frozen)return;var p=on.indexOf(i);
+   if(p>=0)on.splice(p,1);else{if(!opt.multi)on=[];else if(opt.max&&on.length>=opt.max){if(opt.full)opt.full();return}on.push(i)}
+   paint();if(opt.change)opt.change(api)};
+  host.appendChild(b);btns.push(b)});
+ return api;
+}
+/* cells: [{t:'2',s:'key',c:'k y'}]; k = the key (filled, labelled), y = yours (ringed, labelled), w = yours and not the key */
+function strip(cells){return '<div class="strip">'+cells.map(function(c){return '<span class="cell'+(c.c?' '+c.c:'')+'">'+c.t+(c.s?'<small>'+c.s+'</small>':'')+'</span>'}).join('')+'</div>'}
+function wireLock(cfg){
+ var done=false;
+ function upd(){if(!done)setEmpty(cfg.lock,cfg.empty())}
+ function go(ans){if(done)return;done=true;cfg.lock.disabled=true;if(cfg.show)cfg.show.disabled=true;
+  if(cfg.msg)cfg.msg.textContent=ans?'Locked. Your answer cannot change now.':'Key shown without a locked answer.';
+  cfg.reveal(ans);if(ans&&cfg.gate&&typeof mark==='function')mark(cfg.gate)}
+ cfg.lock.addEventListener('click',function(){if(done)return;
+  if(cfg.empty()){if(cfg.msg)cfg.msg.textContent=cfg.emptyMsg||'Give an answer first, or use the other button to see the key without one.';return}
+  go(true)});
+ if(cfg.show)cfg.show.addEventListener('click',function(){go(false)});
+ REVEALS.push(function(){go(false)});
+ upd();
+ return {upd:upd,done:function(){return done}};
+}
+
 /* ===== Session 4 figure kit. SVG nodes are built once and then updated in
    place, so CSS transitions actually play (the session-3 meaning-map pattern;
    Session 2's innerHTML rebuilds are why its lifts never animate). Nothing here
@@ -5645,28 +5778,36 @@ try{
    L2106-2118. [NEW] the unscaled label layer, the stop glyphs, the dashed copy, the s4gate ticks. */
 (function(){
 var BRIDGE=[
- {q:'1. An AI note-taker works in four stages. In which order?',
-  opts:[{k:'x',t:'Extraction, transcription, follow-up, categorisation'},{k:'r',t:'Transcription, extraction, categorisation, follow-up'},{k:'y',t:'Transcription, categorisation, extraction, follow-up'}],a:'r',
-  fb:{x:'Not quite: (b). Nothing can be extracted before there is text, so transcription comes first.',
-      r:'Right: transcribe, extract, sort, draft. An early mistake flows into every later stage.',
-      y:'Close: (b). Facts must be pulled out before they can be sorted.'}},
- {q:'2. A grounded tool answers from your file and quotes the passage it used. The quote is real. Is the answer right?',
+ {q:'1. From Session 3: a grounded tool answers from your file and quotes the passage it used. The quote is real. Is the answer right?',
   opts:[{k:'y',t:'Yes: a real quote means a right answer'},{k:'n',t:'No: grounded tools always misquote'},{k:'r',t:'Not necessarily: the nearest passage can be the wrong one'}],a:'r',
   fb:{y:'Not quite: (c). A real quote can still be the wrong one: Session 3’s 2024 memo said the Dunmore plan does not allow an in-plan Roth conversion, and the 2026 plan description says it does.',
       n:'Not quite: (c). Too strong. The quieter failure is a real passage, quoted correctly, that is not the one the question needed.',
       r:'Right: it quotes the passage that sounds closest, which may not answer the question.'}},
- {q:'3. David’s plan description is re-issued on Tuesday. On Wednesday you ask whether the plan allows an in-plan Roth conversion. Which setup gives the new answer?',
-  opts:[{k:'r',t:'A grounded tool reading the current file'},{k:'t',t:'A model fine-tuned on last month’s file'},{k:'b',t:'Both, equally'}],a:'r',
-  fb:{r:'Right: grounding reads the current file, so it sees Tuesday’s plan description.',
-      t:'Not quite: (a). The model was tuned before Tuesday, so it gives last month’s answer, fluently.',
-      b:'Not quite: (a). Tuning bakes facts in at a point in time; grounding reads the file as it is now.'}},
- {q:'4. From Session 2: an AI citation passes a search. The section exists and the number is formatted correctly. Is that enough to send it to a client?',
-  opts:[{k:'y',t:'Yes: a real citation is a verified one'},{k:'c',t:'Yes, if the model says it is sure'},{k:'r',t:'No: open it, read the operative language, and check it is still current'}],a:'r',
-  fb:{y:'Not quite: (c). Existence is the floor of verification, never the ceiling. A real section can still say something other than the sentence it is cited for.',
-      c:'Not quite: (c). A model’s confidence is not a check. Open the source.',
-      r:'Right: existence, then text, then currency. §05 asks the same of the record: the operative sentence quoted word for word.'}}
+ {q:'2. From Session 2: an AI citation passes a search. The section exists and the number is formatted correctly. Is that enough to send it to a client?',
+  opts:[{k:'r',t:'No: open it, read the operative language, and check it is still current'},{k:'y',t:'Yes: a real citation is a verified one'},{k:'c',t:'Yes, if the model says it is sure'}],a:'r',
+  fb:{y:'Not quite: (a). Existence is the floor of verification, never the ceiling. A real section can still say something other than the sentence it is cited for.',
+      c:'Not quite: (a). A model’s confidence is not a check. Open the source.',
+      r:'Right: existence, then text, then currency. Section 04 asks the same of the record: the operative sentence quoted word for word.'}},
+ {q:'3. From Session 3: David’s plan description is re-issued on Tuesday. On Wednesday you ask whether the plan allows an in-plan Roth conversion. Which setup gives the new answer?',
+  opts:[{k:'t',t:'A model fine-tuned on last month’s file'},{k:'r',t:'A grounded tool reading the current file'},{k:'b',t:'Both, equally'}],a:'r',
+  fb:{r:'Right: grounding reads the current file, so it sees Tuesday’s plan description. It reads whatever is in that file, which is the opening section 05 uses today.',
+      t:'Not quite: (b). The model was tuned before Tuesday, so it gives last month’s answer, fluently.',
+      b:'Not quite: (b). Tuning bakes facts in at a point in time; grounding reads the file as it is now.'}},
+ {q:'4. From Session 2: you drew the delegation line for a tool that can act. Which step waits for your approval?',
+  opts:[{k:'a',t:'Reading the client’s file'},{k:'b',t:'Drafting the email to the client'},{k:'r',t:'Sending the email to the client'}],a:'r',
+  fb:{a:'Not quite: (c). Reading changes nothing outside the tool. Whether it may read at all is a data question, and section 02 asks it.',
+      b:'Not quite: (c). A draft sits in front of you and goes nowhere. The line falls where something leaves under your name.',
+      r:'Right. Reading and drafting can be undone by closing the window. Sending cannot.'}}
 ];
 mkQuiz($('bridgeQuiz'),BRIDGE,$('bridgeScore'),'g1');
+(function(){var sb=$('bridgeShow');if(!sb)return;
+ function showAll(){[].slice.call(document.querySelectorAll('#bridgeQuiz .qitem')).forEach(function(q,i){
+   if(q.classList.contains('done')||!BRIDGE[i])return;q.classList.add('done');q.setAttribute('data-s0','1');
+   [].slice.call(q.querySelectorAll('.qbtns button')).forEach(function(x){x.setAttribute('aria-disabled','true');
+     if(x.getAttribute('data-k')===BRIDGE[i].a){x.classList.add('key');x.appendChild(document.createTextNode(' ✓'))}});
+   var fb=q.querySelector('.qfb');fb.className='qfb';fb.textContent='Shown without an answer. '+BRIDGE[i].fb[BRIDGE[i].a]});
+  sb.disabled=true;$('bridgeScore').textContent='Answers shown.'}
+ sb.onclick=showAll;REVEALS.push(showAll)})();
 /* after the answer locks: a wrong pick turns rust with a cross, and the right option is shown with a tick */
 [].slice.call(document.querySelectorAll('#bridgeQuiz .qitem')).forEach(function(q,i){
  if(!BRIDGE[i])return;
@@ -5948,26 +6089,34 @@ try{
    the case file does not draw. The pattern is session-1's case opener (vote buttons, one commit
    button, a hidden reveal panel, a keyed-in room tally), with unique ids. */
 var q1=$('c4Q1'),q2=$('c4Q2'),q3=$('c4Q3'),go=$('c4Commit'),msg=$('c4Msg'),rv=$('c4Reveal'),out=$('c4Out'),tl=$('c4Tally');
-if(!q1||!q2||!q3||!go||!msg||!rv||!out||!tl)return;
+if(!q1||!q2||!q3||!go||!msg||!rv||!out||!tl||!$('c4N'))return;
 var CHM='<span class="conf m" data-src="src-regsp-guide" data-fact="reg-sp-compliance">M</span>';
 var CHH='<span class="conf h" data-src="src-anthropic-terms">H</span>';
+var CHF='<span class="conf m" data-src="src-claude-privacy-training" data-fact="claude-consumer-retention">M</span>';
 var CHL='<span class="conf l" data-src="src-case">L</span>';
+var CHD='<span class="conf h" data-src="src-anthropic-dpa">H</span>';
+var nIn=$('c4N'),SH=$('c4Show');
 var Q=[
- {host:q1,name:'Can the file still point to one household?',truth:'B',
-  opts:[{k:'A',t:'No. With the names gone, nobody can tell who it is.'},
-        {k:'B',t:'Yes. The jobs, the town, the marriage and the family still add up to one household.'},
-        {k:'C',t:'Only if the three confidences stay in the file.'}],
+ {host:q1,name:'Can the file still point to one household?',truth:'C',
+  opts:[{k:'A',t:'Only if the three confidences stay in the file.'},
+        {k:'B',t:'No. With the names gone, nobody can tell who it is.'},
+        {k:'C',t:'Yes. The jobs, the town, the marriage and the family still add up to one household.'}],
+  fb:{A:'It is a fair instinct: the confidences are the most private lines in the file. But they leave for their own reason, because they were told in confidence. Take them out and the jobs, the town and the family still point to one household. ',
+      B:'Most people equate identity with a name. '},
   why:function(){return 'The combination carries no name and still points to one household: a nurse manager at a hospital system in the '+esc(COLEv('residenceTown'))+' area and a senior mechanical engineer at a manufacturer, married '+esc(COLEn('marriedYears'))+' years, with a daughter graduating in 2027 and a mother in a '+esc(COLEv('ruthTown'))+' senior community '+CHL+'. So the finished file is pseudonymized, not anonymized: codes replace the identifiers, and the key that turns them back stays in the firm’s own files.'}},
  {host:q2,name:'What does the business plan add?',truth:'B',
   opts:[{k:'A',t:'A smarter model.'},
         {k:'B',t:'A contract: your firm signs, training is excluded, and retention is in writing.'},
         {k:'C',t:'A guarantee that nothing can leak.'}],
-  why:function(){return 'The plan buys the contract, not the model. At Claude, a business plan is terms your firm signs, with training excluded and retention set in writing; a personal plan is a click, with training governed by a switch the user sets '+CHH+'. The same split holds at the other three big vendors (Appendix D2). A contract also makes the vendor your firm’s service provider, which is why question 3 has an answer.'}},
- {host:q3,name:'How long does the vendor have to tell your firm?',truth:'B',
-  opts:[{k:'A',t:'24 hours.'},{k:'B',t:'72 hours.'},{k:'C',t:'30 days.'}],
-  why:function(){return 'Regulation S-P requires a service provider to notify the firm within 72 hours of becoming aware of a breach. The firm then owes each affected client notice no later than 30 days after the firm becomes aware '+CHM+'. The rule sets no 24-hour clock for telling a chief compliance officer: that window is your firm’s own choice '+CHM+'.'}}
+  fb:{A:'The model is the same on both plans. ',C:'No contract promises that; a contract says who answers when something does leak. '},
+  why:function(){return 'The plan buys the contract, not the model. At Claude, a business plan is terms your firm signs, with training excluded and retention set in writing '+CHH+'; a personal plan is a click, and its chats may be used for training unless you opt out '+CHF+'. The same split holds at the other three big vendors (Appendix D2). A signed contract is also where a firm puts what it requires of a vendor, which is why question 3 has an answer.'}}
 ];
-var ans=[null,null,null],locked=false;
+var R72='&ldquo;Provide notification to the covered institution as soon as possible, but no later than 72 hours after becoming aware that a breach in security has occurred resulting in unauthorized access to a customer information system maintained by the service provider.&rdquo;';
+var R30='&ldquo;as soon as practicable, but not later than 30 days, after becoming aware that unauthorized access to or use of customer information has occurred or is reasonably likely to have occurred&rdquo;';
+var ans=[null,null],locked=false,UN=null;
+function hours(){var v=Math.floor(parseFloat(nIn.value));if(!(v>=1&&v<=999)||!UN||UN.one()<0)return null;return UN.one()===0?v:v*24}
+function said(){var v=Math.floor(parseFloat(nIn.value));return v+' '+(UN.one()===0?(v===1?'hour':'hours'):(v===1?'day':'days'))}
+UN=mkPick($('c4Unit'),['hours','days'],{change:function(){paint()}});
 Q.forEach(function(q,qi){
   q.host.innerHTML=q.opts.map(function(o){
     return '<button type="button" class="vopt" data-k="'+o.k+'" aria-pressed="false"><span class="vk">'+o.k+'</span><span>'+esc(o.t)+'</span></button>'}).join('');
@@ -5975,48 +6124,79 @@ Q.forEach(function(q,qi){
     var b=e.target.closest?e.target.closest('button[data-k]'):null;if(!b||locked)return;
     ans[qi]=b.getAttribute('data-k');paint()});
 });
+nIn.addEventListener('input',function(){paint()});
+function count(){var n=0;ans.forEach(function(a){if(a)n++});if(hours()!==null)n++;return n}
 function paint(){
   Q.forEach(function(q,qi){
     all('button[data-k]',q.host).forEach(function(b){var on=b.getAttribute('data-k')===ans[qi];
       b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')})});
-  var n=0;ans.forEach(function(a){if(a)n++});
+  var n=count();
   go.disabled=locked||n<3;
-  msg.textContent=locked?'Committed. The reveal is open below.':(n===3?'Ready. Commit all three answers.':n+' of 3 answered. Pick one answer to each question.');
+  if(!locked)msg.textContent=n===3?'Ready. Commit all three answers.':n+' of 3 answered. Questions 1 and 2 take one pick each; question 3 takes a number from 1 to 999 and a unit.';
 }
-/* the room: counts keyed in from the Zoom poll, drawn as bars; the true answer keeps its colour */
+/* the room: counts keyed in from the poll, drawn as bars of counts (never shares, which can round to 101) */
+var TQ=[{o:['A','B','C'],k:'C'},{o:['A','B','C'],k:'B'},{o:['Under 72 hours','72 hours','Over 72 hours'],k:'72 hours'}];
 function tally(){
-  Q.forEach(function(q,qi){
-    var c={},s=0;q.opts.forEach(function(o){
-      var el=tl.querySelector('[data-ct="'+qi+o.k+'"]');c[o.k]=Math.max(0,Math.floor(parseFloat(el&&el.value)||0));s+=c[o.k]});
+  TQ.forEach(function(q,qi){
+    var c=[],mx=0;q.o.forEach(function(o,j){
+      var el=tl.querySelector('[data-ct="'+qi+'-'+j+'"]');c[j]=Math.max(0,Math.floor(parseFloat(el&&el.value)||0));if(c[j]>mx)mx=c[j]});
     var bars=$('c4Bars'+qi);if(!bars)return;
-    bars.innerHTML=s?q.opts.map(function(o){var p=c[o.k]/s*100;
-      return '<div class="drow'+(o.k===q.truth?' keep':'')+'"><span>'+o.k+(o.k===q.truth?' (the answer)':'')+'</span><span class="dbar"><span style="width:'+p.toFixed(1)+'%"></span></span><span class="pv">'+p.toFixed(0)+'%</span></div>'}).join(''):'';
+    bars.innerHTML=mx?q.o.map(function(o,j){
+      return '<div class="drow'+(o===q.k?' keep':'')+'"><span>'+esc(o)+(o===q.k?' (the answer)':'')+'</span><span class="dbar"><span style="width:'+(c[j]/mx*100).toFixed(1)+'%"></span></span><span class="pv">'+c[j]+'</span></div>'}).join(''):'';
   });
 }
-tl.innerHTML=Q.map(function(q,qi){
-  return '<div class="c4tq"><span class="tl">Question '+(qi+1)+'</span><div class="row">'+q.opts.map(function(o){
-    return '<label class="mono dim" style="font-size:12px">'+o.k+' <input type="text" inputmode="numeric" data-ct="'+qi+o.k+'" placeholder="0" aria-label="Poll count for question '+(qi+1)+', option '+o.k+'"></label>'}).join('')+'</div><div class="dist" id="c4Bars'+qi+'"></div></div>'}).join('');
+tl.innerHTML=TQ.map(function(q,qi){
+  return '<div class="c4tq"><span class="tl">Question '+(qi+1)+'</span><div class="row">'+q.o.map(function(o,j){
+    return '<label class="mono dim" style="font-size:12px">'+esc(o)+' <input type="text" inputmode="numeric" data-ct="'+qi+'-'+j+'" placeholder="0" aria-label="Poll count for question '+(qi+1)+', '+esc(o)+'"></label>'}).join('')+'</div><div class="dist" id="c4Bars'+qi+'"></div></div>'}).join('');
 all('input[data-ct]',tl).forEach(function(i){i.addEventListener('input',tally)});
+/* the gap for question 3: four bars on one log scale, 1 hour to 60 days */
+function lw(h){return Math.max(2,Math.min(100,Math.log(h)/Math.log(1440)*100)).toFixed(1)}
+function hb(label,h,val,cls){return '<div class="hbrow"><span class="hbl">'+label+'</span><span class="hbt"><i'+(cls?' class="'+cls+'"':'')+' style="width:'+lw(h)+'%"></i></span><span class="hbv">'+val+'</span></div>'}
+function q3gap(committed){
+  var h=committed?hours():null,t='';
+  if(h!==null){
+    var d=h-72,dist=d===0?'on the rule’s figure':(Math.abs(d)<72?Math.abs(d)+' hours ':(Math.round(Math.abs(d)/24*10)/10)+' days ')+(d<0?'short of it':'past it');
+    t+='Your answer, '+esc(said())+': <b>'+(h===72?'right.':'not this time.')+'</b> ';
+    if(h===24)t+='A plain request for this timeline made the same move: the model set an insurer’s “24–72 hours” beside the rule (capture c1 on the case page). The quoted text gives one figure for the vendor, 72 hours. ';
+    else if(h<72)t+='Tighter than the rule’s outer limit, and a firm may contract for it: Document 4C notes the 48 hours in one vendor’s addendum. The rule’s own figure is 72. ';
+    else if(h===720)t+='That is the other clock, the firm’s own, to clients. Two parties, two clocks. ';
+    else if(h>72)t+='The quoted text says “no later than 72 hours”. ';
+    t+='<div style="margin:10px 0 4px">'+hb('Yours: '+esc(said())+', '+dist,h,esc(said()),h===72?'s':'w')+
+      hb('One vendor’s addendum (Document 4C)',48,'48 hours','')+hb('The rule: vendor to firm',72,'72 hours','s')+hb('The rule: firm to clients',720,'30 days','s')+
+      '<span class="striplab">One scale for all four bars, 1 hour to 60 days, each step a multiple.</span></div>';
+  }else{
+    t+='<div style="margin:10px 0 4px">'+hb('One vendor’s addendum (Document 4C)',48,'48 hours','')+hb('The rule: vendor to firm',72,'72 hours','s')+hb('The rule: firm to clients',720,'30 days','s')+'</div>';
+  }
+  t+='<b>The answer is 72 hours.</b> The rule’s words, 17 CFR 248.30(a)(5)(i): '+R72+' '+CHM+' The sentence sits in what your firm’s policies and procedures &ldquo;must be reasonably designed to ensure&rdquo; of its service providers (the rule’s term; this lesson treats an AI vendor under contract as one). The firm then has its own clock to clients: '+R30+' '+CHM+'. The rule sets no 24-hour clock for telling a chief compliance officer (CCO): that window is your firm’s own choice '+CHM+'. One vendor’s Data Processing Addendum, the contract annex on how it handles data, promises written notice within 48 hours '+CHD+'.';
+  return t;
+}
 function reveal(committed){
   var h='';
   Q.forEach(function(q,qi){
     h+='<span class="cz">'+(qi+1)+'. '+esc(q.name)+'</span>';
-    if(committed)h+='Your answer, '+esc(ans[qi])+': <b>'+(ans[qi]===q.truth?'right.':'not this time.')+'</b> ';
+    if(committed)h+='Your answer, '+esc(ans[qi])+': <b>'+(ans[qi]===q.truth?'right.':'not this time.')+'</b> '+(ans[qi]!==q.truth&&q.fb[ans[qi]]?esc(q.fb[ans[qi]]):'');
     h+='<b>The answer is '+q.truth+'.</b> '+q.why();
   });
+  h+='<span class="cz">3. How long for the vendor to tell the firm?</span>'+q3gap(committed);
   h+='<div class="fx">'+(committed?'Open the Case 4 page and compare its finished file, its vendor paragraph and its timeline with these three answers.':'The Case 4 page holds the finished file, the vendor paragraph and the timeline.')+'</div>';
   out.className='readout on';out.innerHTML=h;
   rv.classList.remove('hidden');
   tally();
 }
+function shut(committed){
+  locked=true;nIn.disabled=true;UN.freeze();if(SH)SH.disabled=true;go.disabled=true;
+  msg.textContent=committed?'Committed. The reveal is open below.':'Reveal shown without a committed answer.';
+  reveal(committed);paint();
+}
 go.onclick=function(){
-  if(locked)return;var n=0;ans.forEach(function(a){if(a)n++});if(n<3)return;
-  locked=true;reveal(true);paint();
+  if(locked||count()<3)return;
+  shut(true);
   if(typeof mark==='function')mark('gcase');
   if(rv.scrollIntoView)rv.scrollIntoView({behavior:reduced()?'auto':'smooth',block:'start'});
   try{rv.focus({preventScroll:true})}catch(e){}
 };
-REVEALS.push(function(){if(!locked)reveal(false)});
+if(SH)SH.onclick=function(){if(!locked)shut(false)};
+REVEALS.push(function(){if(!locked)shut(false)});
 paint();
 })();
 }catch(err){try{console.warn("section sCase failed:",err&&err.message)}catch(_){}}
