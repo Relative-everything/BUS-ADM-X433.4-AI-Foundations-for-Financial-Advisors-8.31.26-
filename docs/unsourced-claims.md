@@ -30,15 +30,17 @@ script fails a marker in an undeclared form itself, since A16 never sees it.
 
 | | |
 |---|---|
-| Marked claims | **1** |
+| Marked claims | **3** |
 | `[UNCONFIRMED]` | **0** |
 | `[NEEDS SOURCE]` | 0 |
-| `[UNVERIFIED, needs source]` | 1 |
+| `[UNVERIFIED, needs source]` | 3 |
+| weight `answer` | 1: An answer key or the correctness of an exercise depends on it. A student is marked right or wrong by it. |
+| weight `exercise` | 1: A work-along gate or an interaction is built on it. The room does something because of it. |
 | weight `aside` | 1: A passing remark. Nothing else on the page leans on it. |
 | Markers that are not claims | 0 |
-| **A16's population** | **1**: the markers in `session-0.1`, `session-1`, `session-2`, `session-3`, `session-4`, `session-5`, the count A16 prints |
+| **A16's population** | **3**: the markers in `session-0.1`, `session-1`, `session-2`, `session-3`, `session-4`, `session-5`, the count A16 prints |
 | `index.html` | 0: read here, not by A16 |
-| **All markers read** | **1**: 1 marked claim(s) and 0 marker(s) that are not claims |
+| **All markers read** | **3**: 3 marked claim(s) and 0 marker(s) that are not claims |
 
 ## The order
 
@@ -50,11 +52,45 @@ the corpus on every run.
 
 ---
 
+## weight `answer`
+
+*An answer key or the correctness of an exercise depends on it. A student is marked right or wrong by it.*
+
+### 1. `session-2/index.html:3816` · script · **[UNVERIFIED, needs source]**
+
+> <b>B</b> matches the case file and the plan description, and nobody has read its two sections against their text, so it is unverified, not shown wrong and not shown right: [UNVERIFIED, needs source].
+
+| | |
+|---|---|
+| File and line | `session-2/index.html:3816` |
+| Section | *not derivable: a script literal renders wherever the code puts it* |
+| Region | R2: script string literal |
+| Marker | **[UNVERIFIED, needs source]** |
+| What would resolve it | Do IRC sections 408A(d)(3) and 402A(c)(4) state that an in-plan Roth conversion is taxable in the year of conversion and cannot be undone, or is another provision the authority? Read both sections and record the text. |
+| Candidate source | *none* |
+
+## weight `exercise`
+
+*A work-along gate or an interaction is built on it. The room does something because of it.*
+
+### 2. `session-2/index.html:1740` · `#sCase` · **[UNVERIFIED, needs source]**
+
+> Neither section has been read against its text: [UNVERIFIED, needs source].
+
+| | |
+|---|---|
+| File and line | `session-2/index.html:1740` |
+| Section | `#sCase` (`core`) |
+| Region | R1: body prose |
+| Marker | **[UNVERIFIED, needs source]** |
+| What would resolve it | Do IRC sections 408A(d)(3) and 402A(c)(4) state that an in-plan Roth conversion is taxable in the year of conversion and cannot be undone, or is another provision the authority? Read both sections and record the text. |
+| Candidate source | *none* |
+
 ## weight `aside`
 
 *A passing remark. Nothing else on the page leans on it.*
 
-### 1. `session-0.1/index.html:1618` · `#s0` · **[UNVERIFIED, needs source]**
+### 3. `session-0.1/index.html:1618` · `#s0` · **[UNVERIFIED, needs source]**
 
 > H What a usage credit is, and whether it is bought, is not in this course&rsquo;s records: [UNVERIFIED, needs source].
 
