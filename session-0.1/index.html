@@ -1038,7 +1038,7 @@ ol.ladder li.ans{border-left-color:var(--on)}
 
 /* the memory grid */
 table.tgrid{min-width:520px}
-table.tgrid th[scope=row]{text-align:left;font-weight:600;font-size:var(--fs-small);padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:top;max-width:230px}
+table.tgrid th[scope=row]{text-align:left;text-transform:none;letter-spacing:0;font-family:inherit;color:var(--ink);font-weight:600;font-size:var(--fs-small);padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:top;max-width:230px}
 table.tgrid td{vertical-align:top}
 table.tgrid tr.fixedrow td,table.tgrid tr.fixedrow th{background:var(--off-bg);padding-left:8px}
 
@@ -2349,7 +2349,7 @@ description: Rewrites a pasted passage as a plain-English summary for a client. 
     </div>
     <p style="font-size:var(--fs-label)"><b>Check every price, plan feature and setting against your own screen.</b> The plan, price, model and data-setting facts on this page were read on <span data-fact-date="claude-plans">7 December 2026</span>, and the menu steps were read in the Claude Help Center on 7 and 8 December 2026. Menus move, and your screen wins.</p>
 
-    <p class="stamp">Last updated 2026-12-07. <a href="../changelog/">What changed</a></p>
+    <p class="stamp">Last updated 2026-12-09. <a href="../changelog/">What changed</a></p>
   </div>
 </footer>
 <script>
@@ -2672,7 +2672,7 @@ var pickRedo=null;
       if(key&&m)found++;if(!key&&m)wrong++;
       d.querySelector('.dline').disabled=true;
       mk.className='cmark'+(any?((key===m)?' ok':' no'):'');
-      mk.textContent=!any?(key?'A fault.':'Sound.'):key?(m?'✓ Found.':'✗ Missed: this line is a fault.'):(m?'✗ Flagged in error.':'✓ Sound, and you left it.');
+      mk.textContent=!any?(key?'A fault.':''):key?(m?'✓ Found.':'✗ Missed: this line is a fault.'):(m?'✗ Flagged in error.':'✓ Sound, and you left it.');
       show(d.querySelector('.dres'),true)});
     checked=true;go.disabled=true;
     $('skScore').textContent=any?'You found '+found+' of 4 and flagged '+plural(wrong,'sound line')+'.':'Key shown. No line was marked.';
