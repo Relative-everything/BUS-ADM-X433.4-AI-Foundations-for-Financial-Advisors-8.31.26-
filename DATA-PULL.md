@@ -8,8 +8,8 @@ set rather than a reconciliation between two files that will drift the way the
 appendix index drifted. Every row below is derived from a `moving_target` record
 in `SOURCES.md` and from the chips the corpus actually carries.
 
-**78 of 170 works are moving targets, feeding 375 of
-741 references.**
+**81 of 173 works are moving targets, feeding 407 of
+802 references.**
 
 
 ---
@@ -25,19 +25,10 @@ Only the first can order two pulls of the same work.
 **Precondition — every registered retrieval carries a full date.** A month
 cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 
-**PRECONDITION FAILS, 2 times.** Each partial date below is ordered at its
-**earliest possible day** so the rule underneath it still runs. That is a
-reading convention, not a date, and no day is invented.
-
-- src-aa: session-2 retrieved "2026-08" — a month, not a day; ordered at 2026-08-01 for the rule below
-- src-charlotin: session-2 retrieved "2026-06" — a month, not a day; ordered at 2026-06-01 for the rule below
+**Precondition holds.** Every registered retrieval carries a full date.
 
 
-**VIOLATED.** This is report §3.7's G3, stated
-as an assertion instead of a note. A later retrieval carrying an earlier
-version string means the version is not tracking the data.
-
-- src-aa: session-2 pulled 2026-08 (partial; earliest 2026-08-01) at v4.1.1, session-4 pulled later on 2026-08-13 at v4.1 — version went DOWN
+**Holds across every registered retrieval.**
 
 
 ---
@@ -53,8 +44,8 @@ version string means the version is not tracking the data.
 | Last retrieved | 2026-11-14 |
 | Last verified by the instructor | **EMPTY** |
 | Re-check before | each teaching of Session 5 |
-| References | 72 |
-| Feeds | case-1 `#deliverable` ×3 · case-1 `#built` ×2 · case-2 `#deliverable` ×2 · case-2 `#built` ×2 · case-3 `#deliverable` ×5 · case-3 `#built` ×2 · case-4 `#deliverable` ×4 · case-4 `#built` ×3 · case-5 `#brief` · case-5 `#commit` · case-5 `#deliverable` ×4 · case-5 `#built` ×5 · case-5 `#next` ×2 · S0.1 `#s0` · S1 `#sCase` ×2 · S1 `#s8` · S1 `#s10` · S2 `#sCase` · S2 `#s3` ×2 · S2 `#s5` · S2 `#s8` · S3 `#sCase` ×2 · S3 `#sOff` · S4 `#sCase` ×3 · S4 `#sWS` · S4 `#sCR` · S5 `#sCase` ×5 · S5 `#s1` ×3 · S5 `#sE2` ×2 · S5 `#sE6` ×4 · S5 `#sE5` ×4 |
+| References | 76 |
+| Feeds | case-1 `#deliverable` ×3 · case-1 `#built` ×2 · case-2 `#deliverable` ×2 · case-2 `#built` ×2 · case-3 `#deliverable` ×5 · case-3 `#built` ×2 · case-4 `#deliverable` ×4 · case-4 `#built` ×3 · case-5 `#brief` · case-5 `#commit` · case-5 `#deliverable` ×4 · case-5 `#built` ×5 · case-5 `#next` ×2 · S0.1 `#s0` · S1 `#s1` · S1 `#sCase` ×2 · S1 `#s2` · S1 `#s8` ×3 · S1 `#s10` · S2 `#sCase` · S2 `#s3` ×3 · S2 `#s8` · S3 `#sCase` ×2 · S3 `#sOff` · S4 `#sCase` ×3 · S4 `#sWS` · S4 `#sCR` · S5 `#sCase` ×5 · S5 `#s1` ×3 · S5 `#sE2` ×2 · S5 `#sE6` ×4 · S5 `#sE5` ×4 |
 
 **Registered retrievals**
 
@@ -75,8 +66,8 @@ version string means the version is not tracking the data.
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** |
 | Re-check before | every teaching of session-1 Appendix A2, Appendix A7 and Appendix A8 |
-| References | 41 |
-| Feeds | case-1 `#built` ×5 · case-2 `#built` ×4 · case-3 `#built` ×4 · case-4 `#built` ×4 · case-5 `#built` ×4 · S1 `#s5` ×2 · S1 `#s10` ×2 · S1 `#s11` ×3 · S1 `#s15` ×4 · S2 `#s0` · S2 `#s5` ×3 · S4 `#s3` · S4 `#sCR` ×4 |
+| References | 39 |
+| Feeds | case-1 `#built` ×5 · case-2 `#built` ×4 · case-3 `#built` ×4 · case-4 `#built` ×4 · case-5 `#built` ×4 · S1 `#s5` ×2 · S1 `#s10` ×2 · S1 `#s11` ×3 · S1 `#s15` ×4 · S2 `#s0` · S2 `#s5` · S4 `#s3` · S4 `#sCR` ×4 |
 
 **Registered retrievals**
 
@@ -145,8 +136,8 @@ version string means the version is not tracking the data.
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** |
 | Re-check before | every teaching of session-2 s0, the retrieval bridge (unnumbered) |
-| References | 13 |
-| Feeds | S0.1 `#s1` ×3 · S0.1 `#s10` · S1 `#s1` · S1 `#s5` ×2 · S2 `#s0` · S2 `#s3` · S3 `#sRag` ×2 · S4 `#sWS` · S4 `#sCR` |
+| References | 15 |
+| Feeds | S0.1 `#s1` ×3 · S0.1 `#s10` · S1 `#s1` ×2 · S1 `#s5` ×3 · S2 `#s0` · S2 `#s3` · S3 `#sRag` ×2 · S4 `#sWS` · S4 `#sCR` |
 
 **Registered retrievals**
 
@@ -197,7 +188,7 @@ version string means the version is not tracking the data.
 |---|---|
 | Figure class | `vendor_policy` |
 | Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | 2026-10-11 |
+| Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** |
 | Re-check before | every teaching of session-4 Appendix D2 |
 | References | 12 |
@@ -220,14 +211,50 @@ version string means the version is not tracking the data.
 | Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** |
 | Re-check before | every teaching of session-0.1 |
-| References | 10 |
-| Feeds | S0.1 `#s1` · S0.1 `#s7` · S0.1 `#s8` ×5 · S0.1 `#s11` · S2 `#s3` · S4 `#sCR` |
+| References | 11 |
+| Feeds | S0.1 `#s1` · S0.1 `#s7` · S0.1 `#s8` ×5 · S0.1 `#s11` · S1 `#s1` · S2 `#s3` · S4 `#sCR` |
 
 **Registered retrievals**
 
 | Pull | Lesson | Retrieved | Index version | Figures it landed in |
 |---|---|---|---|---|
 | MEMORY-001 | S0.1 | 2026-12-08 | **[UNVERIFIED, needs source]** | memory on by default for Free, Pro, Max and Ultra; on Team and Enterprise most organizations created on or after 31 October 2026 start with it on for each member and older ones with it off until the member turns it on; managed under Settings > Your Claude (Settings > Memory in the older layout); never saved: government ID numbers, criminal history, financial account numbers, immigration status; deleting a chat does not delete the memory made from it (read in full 2026-12-08, findings/P5-batch-4.md) |
+
+### `src-effort` — Change the model, effort, and thinking settings
+
+| | |
+|---|---|
+| Figure class | `vendor_policy` |
+| Index version | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-10-27 |
+| Last verified by the instructor | **EMPTY** |
+| Re-check before | every teaching of session-0.1 |
+| References | 8 |
+| Feeds | S0.1 `#s1` · S0.1 `#s10` · S1 `#s1` · S1 `#s12` ×2 · S1 `#s14b` · S4 `#sWS` · S4 `#sCR` |
+
+**Registered retrievals**
+
+| Pull | Lesson | Retrieved | Index version | Figures it landed in |
+|---|---|---|---|---|
+| EFFORT-001 | S0.1 | 2026-12-08 | **[UNVERIFIED, needs source]** | three settings in the model menu; no level is named on the page (FACTS claude-effort-menu; read in full 2026-12-08, findings/P5-batch-3.md) |
+
+### `src-personalization` — Understanding Claude's personalization features
+
+| | |
+|---|---|
+| Figure class | `vendor_policy` |
+| Index version | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-10-27 |
+| Last verified by the instructor | **EMPTY** |
+| Re-check before | every teaching of session-0.1 |
+| References | 8 |
+| Feeds | S0.1 `#s1` ×2 · S0.1 `#s2` ×2 · S0.1 `#s3` · S0.1 `#s11` · S1 `#s1` · S2 `#s3` |
+
+**Registered retrievals**
+
+| Pull | Lesson | Retrieved | Index version | Figures it landed in |
+|---|---|---|---|---|
+| PERSONALIZATION-001 | S0.1 | 2026-10-13 | **[UNVERIFIED, needs source]** | Instructions for Claude apply to all of a user's conversations; project instructions apply only to chats in that project; Free accounts can create five projects (read in full 2026-10-13) |
 
 ### `src-anthropic-retention` — API and data retention
 
@@ -241,7 +268,7 @@ version string means the version is not tracking the data.
 | References | 8 |
 | Feeds | S1 `#(footer)` · S4 `#(footer)` · S4 `#s3` ×2 · S4 `#s4` · S4 `#sCR` ×3 |
 
-### `src-personalization` — Understanding Claude's personalization features
+### `src-claude-incognito` — Use incognito chats
 
 | | |
 |---|---|
@@ -249,15 +276,15 @@ version string means the version is not tracking the data.
 | Index version | **[UNVERIFIED, needs source]** |
 | Last retrieved | 2026-10-27 |
 | Last verified by the instructor | **EMPTY** |
-| Re-check before | every teaching of session-0.1 |
-| References | 7 |
-| Feeds | S0.1 `#s1` ×2 · S0.1 `#s2` ×2 · S0.1 `#s3` · S0.1 `#s11` · S2 `#s3` |
+| Re-check before | the start of each term |
+| References | 8 |
+| Feeds | S0.1 `#s7` ×5 · S0.1 `#s8` ×2 · S1 `#s1` |
 
 **Registered retrievals**
 
 | Pull | Lesson | Retrieved | Index version | Figures it landed in |
 |---|---|---|---|---|
-| PERSONALIZATION-001 | S0.1 | 2026-10-13 | **[UNVERIFIED, needs source]** | Instructions for Claude apply to all of a user's conversations; project instructions apply only to chats in that project; Free accounts can create five projects (read in full 2026-10-13) |
+| CLAUDE-INCOGNITO-001 | S0.1 | 2026-12-08 | **[UNVERIFIED, needs source]** | 30 days default retention (read in full 2026-10-13) |
 
 ### `src-agent-skills` — Agent Skills
 
@@ -277,23 +304,24 @@ version string means the version is not tracking the data.
 |---|---|---|---|---|
 | AGENT-SKILLS-001 | S0.1 | 2026-12-08 | **[UNVERIFIED, needs source]** | name: lowercase letters, numbers and hyphens, 64 characters at most; description: what the skill does and when to use it (read in full 2026-10-13) |
 
-### `src-claude-incognito` — Use incognito chats
+### `src-aa-leaderboard` — Language model leaderboard, Intelligence Index
 
 | | |
 |---|---|
-| Figure class | `vendor_policy` |
-| Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | 2026-10-27 |
+| Figure class | `benchmark_index` |
+| Index version | v5.0.1 |
+| Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** |
-| Re-check before | the start of each term |
+| Re-check before | every teaching of session-1 Appendix A7 |
 | References | 7 |
-| Feeds | S0.1 `#s7` ×5 · S0.1 `#s8` ×2 |
+| Feeds | S1 `#s10` ×4 · S1 `#s12` · S2 `#s5` ×2 |
 
 **Registered retrievals**
 
 | Pull | Lesson | Retrieved | Index version | Figures it landed in |
 |---|---|---|---|---|
-| CLAUDE-INCOGNITO-001 | S0.1 | 2026-12-08 | **[UNVERIFIED, needs source]** | 30 days default retention (read in full 2026-10-13) |
+| AA-LEADERBOARD-001 | S2 | 2026-12-07 | **[UNVERIFIED, needs source]** | — |
+| AA-LEADERBOARD-002 | S1 | 2026-12-08 | v5.0.1 | four index scores with their effort settings, 2026-11-14 (FACTS leaderboard-snapshot-aa) |
 
 ### `src-synthid` — SynthID
 
@@ -313,25 +341,35 @@ version string means the version is not tracking the data.
 |---|---|---|---|---|
 | SYNTHID-001 | S4 | 2026-10-11 | **[UNVERIFIED, needs source]** | what SynthID embeds in images, video, audio and Gemini text (FACTS google-synthid, from primary-domain snippets read 2026-10-11) |
 
-### `src-aa` — Artificial Analysis Intelligence Index and cost-per-task figures
+### `src-openai-data` — How your data is used to improve model performance
 
 | | |
 |---|---|
-| Figure class | `benchmark_index` |
-| Index version | divergent, see the three pulls below |
-| Last retrieved | 2026-08-13 |
+| Figure class | `vendor_policy` |
+| Index version | **[UNVERIFIED, needs source]** |
+| Last retrieved | **[UNVERIFIED, needs source]** |
 | Last verified by the instructor | **EMPTY** |
-| Re-check before | every teaching of session-1 Appendix A7, session-2 Appendix B8 and session-4 Appendix D6 |
-| References | 5 |
-| Feeds | S1 `#s10` · S2 `#s5` ×3 · S4 `#sWS` |
+| Re-check before | every teaching of session-4 Appendix D2 |
+| References | 6 |
+| Feeds | case-4 `#next` · S1 `#s10` · S4 `#s3` ×3 · S4 `#sCR` |
+
+### `src-anthropic-prompting` — Prompting best practices
+
+| | |
+|---|---|
+| Figure class | `vendor_policy` |
+| Index version | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-07 |
+| Last verified by the instructor | **EMPTY** |
+| Re-check before | every teaching of Session 2 sections 01 and the delegation section |
+| References | 6 |
+| Feeds | S2 `#s9` · S2 `#s12` ×5 |
 
 **Registered retrievals**
 
 | Pull | Lesson | Retrieved | Index version | Figures it landed in |
 |---|---|---|---|---|
-| AA-001 | S1 | 2026-07-28 | **[UNVERIFIED, needs source]** | index scores and cost per index task for the frontier chart; the body dates the pull 17 and 24 July and the footer dates it 28 July |
-| AA-002 | S2 | 2026-08 | v4.1.1 | index scores and per-task costs for Opus 5, Fable 5, Sol, Opus 4.8 and Sonnet 5; IDENTICAL to the session-1 pull under a later version string |
-| AA-003 | S4 | 2026-08-13 | v4.1 | none typed since 2026-09-25; the frontier and divergence charts left the page with the rebuild |
+| ANTHROPIC-PROMPTING-001 | S2 | 2026-12-07 | **[UNVERIFIED, needs source]** | — |
 
 ### `src-synthid-text` — SynthID: Tools for watermarking and detecting LLM-generated Text
 
@@ -344,18 +382,6 @@ version string means the version is not tracking the data.
 | Re-check before | every teaching of session-4 Appendices D8 and D9 |
 | References | 5 |
 | Feeds | S4 `#sW1` ×2 · S4 `#sW2` ×3 |
-
-### `src-openai-data` — How your data is used to improve model performance
-
-| | |
-|---|---|
-| Figure class | `vendor_policy` |
-| Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | **[UNVERIFIED, needs source]** |
-| Last verified by the instructor | **EMPTY** |
-| Re-check before | every teaching of session-4 Appendix D2 |
-| References | 5 |
-| Feeds | case-4 `#next` · S4 `#s3` ×3 · S4 `#sCR` |
 
 ### `src-claude-projects` — How can I create and manage projects?
 
@@ -375,23 +401,23 @@ version string means the version is not tracking the data.
 |---|---|---|---|---|
 | CLAUDE-PROJECTS-001 | S0.1 | 2026-10-13 | **[UNVERIFIED, needs source]** | five projects on Free (read in full 2026-10-13) |
 
-### `src-effort` — Change the model, effort, and thinking settings
+### `src-anthropic-prompting-newest` — Prompting Claude Fable 5.2
 
 | | |
 |---|---|
-| Figure class | `vendor_policy` |
+| Figure class | `vendor product documentation` |
 | Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | 2026-10-27 |
+| Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** |
-| Re-check before | every teaching of session-0.1 |
-| References | 4 |
-| Feeds | S0.1 `#s1` · S0.1 `#s10` · S4 `#sWS` · S4 `#sCR` |
+| Re-check before | every teaching of Session 2; the page is replaced when a newer model ships |
+| References | 5 |
+| Feeds | S1 `#s12` · S2 `#sDel` · S2 `#s12` ×3 |
 
 **Registered retrievals**
 
 | Pull | Lesson | Retrieved | Index version | Figures it landed in |
 |---|---|---|---|---|
-| EFFORT-001 | S0.1 | 2026-12-08 | **[UNVERIFIED, needs source]** | three settings in the model menu; no level is named on the page (FACTS claude-effort-menu; read in full 2026-12-08, findings/P5-batch-3.md) |
+| ANTHROPIC-PROMPTING-NEWEST-001 | S2 | 2026-12-07 | **[UNVERIFIED, needs source]** | — |
 
 ### `src-gemini-privacy` — Gemini Apps Privacy Hub
 
@@ -465,6 +491,24 @@ version string means the version is not tracking the data.
 |---|---|---|---|---|
 | CLAUDE-WATERMARK-001 | S4 | 2026-10-11 | **[UNVERIFIED, needs source]** | the 14 August 2026 announcement date and the statement that the mark identifies no user (FACTS claude-text-watermark, read in full 2026-10-11) |
 
+### `src-claude-connectors` — Use connectors to extend Claude's capabilities
+
+| | |
+|---|---|
+| Figure class | `vendor_policy` |
+| Index version | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-10-27 |
+| Last verified by the instructor | **EMPTY** |
+| Re-check before | the start of each term |
+| References | 4 |
+| Feeds | S0.1 `#s5` ×2 · S0.1 `#s11` · S1 `#s1` |
+
+**Registered retrievals**
+
+| Pull | Lesson | Retrieved | Index version | Figures it landed in |
+|---|---|---|---|---|
+| CLAUDE-CONNECTORS-001 | S0.1 | 2026-12-08 | **[UNVERIFIED, needs source]** | none typed |
+
 ### `src-ms-copilot` — Privacy FAQ for Microsoft Copilot
 
 | | |
@@ -500,6 +544,24 @@ version string means the version is not tracking the data.
 | Re-check before | each teaching of Session 5 |
 | References | 3 |
 | Feeds | S5 `#sLib` ×3 |
+
+### `src-irs-590b` — Publication 590-B, Distributions from Individual Retirement Arrangements (IRAs)
+
+| | |
+|---|---|
+| Figure class | `none` |
+| Index version | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-10-12 |
+| Last verified by the instructor | **EMPTY** |
+| Re-check before | any teaching of session-2 §05 |
+| References | 3 |
+| Feeds | case-2 `#brief` · case-2 `#deliverable` · S2 `#sCase` |
+
+**Registered retrievals**
+
+| Pull | Lesson | Retrieved | Index version | Figures it landed in |
+|---|---|---|---|---|
+| IRS-590B-001 | S2 | 2026-10-12 | **[UNVERIFIED, needs source]** | none |
 
 ### `src-openai-provenance` — Provenance signals (Content Credentials & SynthID) in OpenAI-generated content
 
@@ -555,24 +617,6 @@ version string means the version is not tracking the data.
 |---|---|---|---|---|
 | CLAUDE-RESEARCH-001 | S0.1 | 2026-12-08 | **[UNVERIFIED, needs source]** | none typed |
 
-### `src-claude-connectors` — Use connectors to extend Claude's capabilities
-
-| | |
-|---|---|
-| Figure class | `vendor_policy` |
-| Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | 2026-10-27 |
-| Last verified by the instructor | **EMPTY** |
-| Re-check before | the start of each term |
-| References | 3 |
-| Feeds | S0.1 `#s5` ×2 · S0.1 `#s11` |
-
-**Registered retrievals**
-
-| Pull | Lesson | Retrieved | Index version | Figures it landed in |
-|---|---|---|---|---|
-| CLAUDE-CONNECTORS-001 | S0.1 | 2026-12-08 | **[UNVERIFIED, needs source]** | none typed |
-
 ### `src-owasp` — OWASP GenAI LLM Top 10 2026 and OWASP Top 10 for Agentic Applications 2026
 
 | | |
@@ -616,13 +660,13 @@ version string means the version is not tracking the data.
 | GEMINI-PLANS-001 | S1 | 2026-12-07 | **[UNVERIFIED, needs source]** | Google AI Plus $4.99; Google AI Pro $19.99; Google AI Ultra $99.99 (5x) or $199.99 (20x) a month (FACTS gemini-plans, primary-domain snippets read 2026-10-11) |
 | GEMINI-PLANS-002 | case-4 | 2026-12-07 | **[UNVERIFIED, needs source]** | Google AI Plus $4.99; Google AI Pro $19.99; Google AI Ultra $99.99 (5x) or $199.99 (20x) a month (FACTS gemini-plans, primary-domain snippets read 2026-10-11) |
 
-### `src-anthropic-api-credits` — API credits for Max and Team plans
+### `src-anthropic-api-credits` — API credits for Max, Ultra, and Team plans
 
 | | |
 |---|---|
 | Figure class | `vendor_policy` |
 | Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | 2026-10-27 |
+| Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** |
 | Re-check before | every teaching of session-1 and session-4 |
 | References | 2 |
@@ -664,24 +708,6 @@ version string means the version is not tracking the data.
 | References | 2 |
 | Feeds | S5 `#sLib` ×2 |
 
-### `src-irs-590b` — Publication 590-B, Distributions from Individual Retirement Arrangements (IRAs)
-
-| | |
-|---|---|
-| Figure class | `none` |
-| Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | 2026-10-12 |
-| Last verified by the instructor | **EMPTY** |
-| Re-check before | any teaching of session-2 §05 |
-| References | 2 |
-| Feeds | case-2 `#deliverable` · S2 `#sCase` |
-
-**Registered retrievals**
-
-| Pull | Lesson | Retrieved | Index version | Figures it landed in |
-|---|---|---|---|---|
-| IRS-590B-001 | S2 | 2026-10-12 | **[UNVERIFIED, needs source]** | none |
-
 ### `src-irs-8606` — Form 8606, Nondeductible IRAs, and its instructions
 
 | | |
@@ -698,25 +724,7 @@ version string means the version is not tracking the data.
 
 | Pull | Lesson | Retrieved | Index version | Figures it landed in |
 |---|---|---|---|---|
-| IRS-8606-001 | S2 | 2026-10-12 | **[UNVERIFIED, needs source]** | none |
-
-### `src-aa-leaderboard` — Language model leaderboard, Intelligence Index
-
-| | |
-|---|---|
-| Figure class | `benchmark_index` |
-| Index version | v5.0.1 |
-| Last retrieved | 2026-11-14 |
-| Last verified by the instructor | **EMPTY** |
-| Re-check before | every teaching of session-1 Appendix A7 |
-| References | 2 |
-| Feeds | S1 `#s10` ×2 |
-
-**Registered retrievals**
-
-| Pull | Lesson | Retrieved | Index version | Figures it landed in |
-|---|---|---|---|---|
-| AA-LEADERBOARD-001 | S1 | 2026-11-14 | v5.0.1 | four index scores with their effort settings, 2026-11-14 (FACTS leaderboard-snapshot-aa) |
+| IRS-8606-001 | S2 | 2026-12-08 | **[UNVERIFIED, needs source]** | none |
 
 ### `src-livebench` — LiveBench leaderboard and question releases
 
@@ -724,7 +732,7 @@ version string means the version is not tracking the data.
 |---|---|
 | Figure class | `benchmark_index` |
 | Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | 2026-11-14 |
+| Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** |
 | Re-check before | every teaching of session-1 Appendix A7 |
 | References | 2 |
@@ -734,7 +742,7 @@ version string means the version is not tracking the data.
 
 | Pull | Lesson | Retrieved | Index version | Figures it landed in |
 |---|---|---|---|---|
-| LIVEBENCH-001 | S1 | 2026-11-14 | **[UNVERIFIED, needs source]** | LiveBench 2.0, long-horizon work graded on what the model hands back; last release read on the earlier board LiveBench-2026-06-25 (FACTS aa-index-definition and livebench-last-release) |
+| LIVEBENCH-001 | S1 | 2026-12-08 | **[UNVERIFIED, needs source]** | LiveBench 2.0, long-horizon work graded on what the model hands back; last release read on the earlier board LiveBench-2026-06-25 (FACTS aa-index-definition and livebench-last-release) |
 
 ### `src-arena-board` — Text leaderboard
 
@@ -742,7 +750,7 @@ version string means the version is not tracking the data.
 |---|---|
 | Figure class | `leaderboard_position` |
 | Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | 2026-10-11 |
+| Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** |
 | Re-check before | every teaching of session-1 Appendix A7 |
 | References | 2 |
@@ -752,7 +760,19 @@ version string means the version is not tracking the data.
 
 | Pull | Lesson | Retrieved | Index version | Figures it landed in |
 |---|---|---|---|---|
-| ARENA-BOARD-001 | S1 | 2026-10-11 | **[UNVERIFIED, needs source]** | two scores and the snapshot date (FACTS leaderboard-snapshot-arena); the measure description is FACTS aa-index-definition |
+| ARENA-BOARD-001 | S1 | 2026-12-08 | **[UNVERIFIED, needs source]** | four scores and the board date (FACTS leaderboard-snapshot-arena, board read in a browser 2026-12-08); the measure description is FACTS aa-index-definition, confirmed on the methodology page the same day |
+
+### `src-openai-prompt-guidance` — Using GPT-6.2
+
+| | |
+|---|---|
+| Figure class | `vendor product documentation` |
+| Index version | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-07 |
+| Last verified by the instructor | **EMPTY** |
+| Re-check before | every teaching of Session 2; the page is replaced when a newer model ships |
+| References | 2 |
+| Feeds | S1 `#s2` · S1 `#s8` |
 
 ### `src-claude-plugins-page` — One Plugins page in Claude
 
@@ -766,17 +786,23 @@ version string means the version is not tracking the data.
 | References | 2 |
 | Feeds | S0.1 `#s5` · S0.1 `#s6` |
 
-### `src-openai-pricing` — API pricing
+### `src-aa` — Artificial Analysis Intelligence Index and cost-per-task figures
 
 | | |
 |---|---|
-| Figure class | `price` |
-| Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | **[UNVERIFIED, needs source]** |
+| Figure class | `benchmark_index` |
+| Index version | divergent, see the three pulls below |
+| Last retrieved | 2026-08-13 |
 | Last verified by the instructor | **EMPTY** |
-| Re-check before | every teaching of session-2 Appendix B8 |
+| Re-check before | every teaching of session-1 Appendix A7, session-2 Appendix B8 and session-4 Appendix D6 |
 | References | 1 |
-| Feeds | S2 `#s5` |
+| Feeds | S4 `#sWS` |
+
+**Registered retrievals**
+
+| Pull | Lesson | Retrieved | Index version | Figures it landed in |
+|---|---|---|---|---|
+| AA-001 | S4 | 2026-08-13 | v4.1 | none typed since 2026-09-25; the frontier and divergence charts left the page with the rebuild |
 
 ### `src-charlotin` — AI Hallucination Cases database
 
@@ -794,7 +820,7 @@ version string means the version is not tracking the data.
 
 | Pull | Lesson | Retrieved | Index version | Figures it landed in |
 |---|---|---|---|---|
-| CHARLOTIN-001 | S2 | 2026-06 | **[UNVERIFIED, needs source]** | the cumulative count the page states as of 9 June 2026; the database showed 2,417 cases on 2026-12-07 |
+| CHARLOTIN-001 | S2 | 2026-12-07 | **[UNVERIFIED, needs source]** | the cumulative count the page states as of 9 June 2026; the database showed 2,417 cases on 2026-12-07 |
 
 ### `src-directory` — Browse skills, connectors, and plugins in one directory
 
@@ -898,7 +924,7 @@ version string means the version is not tracking the data.
 |---|---|
 | Figure class | `vendor_policy` |
 | Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | 2026-10-27 |
+| Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** |
 | Re-check before | every teaching of session-1 Appendix A6 |
 | References | 1 |
@@ -946,7 +972,7 @@ version string means the version is not tracking the data.
 |---|---|
 | Figure class | `benchmark_index` |
 | Index version | v5.0.1 |
-| Last retrieved | 2026-11-14 |
+| Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** |
 | Re-check before | every teaching of session-1 Appendix A7 |
 | References | 1 |
@@ -956,7 +982,7 @@ version string means the version is not tracking the data.
 
 | Pull | Lesson | Retrieved | Index version | Figures it landed in |
 |---|---|---|---|---|
-| AA-INDEX-001 | S1 | 2026-11-14 | v5.0.1 | 9 evaluations; Knowledge Work, Coding, Science and General at 25% each; scale 0 to 100 (FACTS aa-index-definition) |
+| AA-INDEX-001 | S1 | 2026-12-08 | v5.0.1 | 9 evaluations; Knowledge Work, Coding, Science and General at 25% each; scale 0 to 100 (FACTS aa-index-definition) |
 
 ### `src-claude-web-search` — Enable and use web search
 
@@ -994,7 +1020,7 @@ version string means the version is not tracking the data.
 |---|---|
 | Figure class | `none` |
 | Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | 2026-10-13 |
+| Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** |
 | Re-check before | the week before the session that assigns it |
 | References | 1 |
@@ -1006,7 +1032,7 @@ version string means the version is not tracking the data.
 |---|---|
 | Figure class | `none` |
 | Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | 2026-10-13 |
+| Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** |
 | Re-check before | the week before the session that assigns it |
 | References | 1 |
@@ -1036,6 +1062,91 @@ version string means the version is not tracking the data.
 | References | 1 |
 | Feeds | S3 `#s16` |
 
+### `src-anthropic-aup` — Usage Policy
+
+| | |
+|---|---|
+| Figure class | `vendor_policy` |
+| Index version | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-07 |
+| Last verified by the instructor | **EMPTY** |
+| Re-check before | every teaching of the Session 1 disclosure discussion and Session 4 section 01 |
+| References | 1 |
+| Feeds | S1 `#s14c` |
+
+### `src-claude-financial-advisors` — Claude for Financial Advisors
+
+| | |
+|---|---|
+| Figure class | `vendor_policy` |
+| Index version | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-07 |
+| Last verified by the instructor | **EMPTY** |
+| Re-check before | every teaching of the Session 3 and Session 5 sections that name the plugin |
+| References | 1 |
+| Feeds | S2 `#s12` |
+
+**Registered retrievals**
+
+| Pull | Lesson | Retrieved | Index version | Figures it landed in |
+|---|---|---|---|---|
+| CLAUDE-FINANCIAL-ADVISORS-001 | S2 | 2026-12-07 | **[UNVERIFIED, needs source]** | — |
+| CLAUDE-FINANCIAL-ADVISORS-002 | S3 | 2026-12-07 | **[UNVERIFIED, needs source]** | — |
+
+### `src-chatgpt-pricing` — ChatGPT pricing
+
+| | |
+|---|---|
+| Figure class | `price` |
+| Index version | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-08 |
+| Last verified by the instructor | **EMPTY** |
+| Re-check before | every teaching of session-1 Appendix A7 |
+| References | 1 |
+| Feeds | S1 `#s10` |
+
+**Registered retrievals**
+
+| Pull | Lesson | Retrieved | Index version | Figures it landed in |
+|---|---|---|---|---|
+| CHATGPT-PRICING-001 | S1 | 2026-12-08 | **[UNVERIFIED, needs source]** | Free $0, Go $8, Plus $20, Pro from $100 a month (FACTS openai-models-and-plans; read in a browser 2026-12-08) |
+
+### `src-gemini-models` — Gemini models
+
+| | |
+|---|---|
+| Figure class | `vendor_policy` |
+| Index version | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-08 |
+| Last verified by the instructor | **EMPTY** |
+| Re-check before | every teaching of session-1 Appendix A7 |
+| References | 1 |
+| Feeds | S1 `#s10` |
+
+**Registered retrievals**
+
+| Pull | Lesson | Retrieved | Index version | Figures it landed in |
+|---|---|---|---|---|
+| GEMINI-MODELS-001 | S1 | 2026-12-08 | **[UNVERIFIED, needs source]** | the deprecation date and the routing to Gemini 4 Carbon (FACTS gemini-4-model-ids; read in a browser 2026-12-08) |
+
+### `src-anthropic-chrome-safely` — Use Claude in Chrome safely
+
+| | |
+|---|---|
+| Figure class | `vendor_policy` |
+| Index version | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-07 |
+| Last verified by the instructor | **EMPTY** |
+| Re-check before | every teaching of Session 4 |
+| References | 1 |
+| Feeds | S2 `#s9` |
+
+**Registered retrievals**
+
+| Pull | Lesson | Retrieved | Index version | Figures it landed in |
+|---|---|---|---|---|
+| ANTHROPIC-CHROME-SAFELY-001 | S2 | 2026-12-07 | **[UNVERIFIED, needs source]** | — |
+
 ### `src-anthropic-cowork-safely` — Use Claude Cowork safely
 
 | | |
@@ -1060,6 +1171,18 @@ version string means the version is not tracking the data.
 | References | 1 |
 | Feeds | S0.1 `#s2` |
 
+### `src-openai-pricing` — API pricing
+
+| | |
+|---|---|
+| Figure class | `price` |
+| Index version | **[UNVERIFIED, needs source]** |
+| Last retrieved | **[UNVERIFIED, needs source]** |
+| Last verified by the instructor | **EMPTY** |
+| Re-check before | every teaching of session-2 Appendix B8 |
+| References | 0 |
+| Feeds | *nothing on the page* |
+
 ### `src-kitces-advisortech` — The Latest in Financial AdvisorTech, AdvisorTech columns, August 2026 and November 2025
 
 | | |
@@ -1072,29 +1195,23 @@ version string means the version is not tracking the data.
 | References | 0 |
 | Feeds | *nothing on the page* |
 
-### `src-anthropic-aup` — Usage Policy
+### `src-finra2507` — Regulatory Notice 25-07 (request for comment, 14 April 2025)
 
 | | |
 |---|---|
-| Figure class | `vendor_policy` |
+| Figure class | `regulatory_date` |
 | Index version | **[UNVERIFIED, needs source]** |
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** |
-| Re-check before | every teaching of the Session 1 disclosure discussion and Session 4 section 01 |
+| Re-check before | every teaching of session-3 Appendix C9 |
 | References | 0 |
 | Feeds | *nothing on the page* |
 
-### `src-claude-financial-advisors` — Claude for Financial Advisors
+**Registered retrievals**
 
-| | |
-|---|---|
-| Figure class | `vendor_policy` |
-| Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | 2026-12-07 |
-| Last verified by the instructor | **EMPTY** |
-| Re-check before | every teaching of the Session 3 and Session 5 sections that name the plugin |
-| References | 0 |
-| Feeds | *nothing on the page* |
+| Pull | Lesson | Retrieved | Index version | Figures it landed in |
+|---|---|---|---|---|
+| FINRA2507-001 | S3 | 2026-12-07 | **[UNVERIFIED, needs source]** | — |
 
 ### `src-openai-deprecations` — Deprecations
 
@@ -1108,42 +1225,6 @@ version string means the version is not tracking the data.
 | References | 0 |
 | Feeds | *nothing on the page* |
 
-### `src-anthropic-prompting` — Prompting best practices
-
-| | |
-|---|---|
-| Figure class | `vendor_policy` |
-| Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | 2026-12-07 |
-| Last verified by the instructor | **EMPTY** |
-| Re-check before | every teaching of Session 2 sections 01 and the delegation section |
-| References | 0 |
-| Feeds | *nothing on the page* |
-
-### `src-anthropic-prompting-newest` — Prompting Claude Fable 5.2
-
-| | |
-|---|---|
-| Figure class | `vendor product documentation` |
-| Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | 2026-12-07 |
-| Last verified by the instructor | **EMPTY** |
-| Re-check before | every teaching of Session 2; the page is replaced when a newer model ships |
-| References | 0 |
-| Feeds | *nothing on the page* |
-
-### `src-openai-prompt-guidance` — Using GPT-6.2
-
-| | |
-|---|---|
-| Figure class | `vendor product documentation` |
-| Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | 2026-12-07 |
-| Last verified by the instructor | **EMPTY** |
-| Re-check before | every teaching of Session 2; the page is replaced when a newer model ships |
-| References | 0 |
-| Feeds | *nothing on the page* |
-
 ### `src-anthropic-chrome-permissions` — Claude in Chrome permissions guide
 
 | | |
@@ -1153,18 +1234,6 @@ version string means the version is not tracking the data.
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** |
 | Re-check before | every teaching of Session 4 and of the Session 2 delegation section |
-| References | 0 |
-| Feeds | *nothing on the page* |
-
-### `src-anthropic-chrome-safely` — Use Claude in Chrome safely
-
-| | |
-|---|---|
-| Figure class | `vendor_policy` |
-| Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | 2026-12-07 |
-| Last verified by the instructor | **EMPTY** |
-| Re-check before | every teaching of Session 4 |
 | References | 0 |
 | Feeds | *nothing on the page* |
 
@@ -1205,7 +1274,7 @@ is not used for either of these.
 
 | Source | The fixture |
 |---|---|
-| `src-magesh` | Over 200 preregistered legal queries, expert hand-scored, against Lexis+ AI, Westlaw AI-Assisted Research and GPT-4. Tools tested May 2024 — a historical fixture. The measured rates belong to the tools as they were on that date and must never be "updated". |
+| `src-magesh` | Over 200 preregistered legal queries, expert hand-scored, against Lexis+ AI, Westlaw AI-Assisted Research and GPT-4. Lexis+ AI, Ask Practical Law AI and GPT-4 were run between 22 March and 22 April 2024 and Westlaw AI-Assisted Research between 23 and 27 May 2024: a historical fixture. The measured rates belong to the tools as they were on that date and must never be "updated". |
 | `src-kalai` | Why a model guesses rather than abstains, and the two scoring rules. The model tested was DeepSeek-V3 on 11 May 2025 — a historical fixture; the finding is about that model on that date. |
 | `src-dahl-fictions` | General-purpose models over more than 800,000 verifiable legal questions, 58-88% hallucination; GPT-4 58%, GPT-3.5 69%, Llama 2 88%. Those three model names are a HISTORICAL FIXTURE: the finding is about those models and updating them to current names would falsify it. |
 
@@ -1222,8 +1291,8 @@ wrong when they go stale.
 | Lesson | Distinct model names in prose | Occurrences |
 |---|---|---|
 | S0.1 | `Fable 5`, `Opus 5`, `Sonnet 5` | 3 |
-| S1 | `Fable 5`, `GPT-5.6`, `Kimi K3`, `Luna`, `Opus 4.7`, `Opus 4.8`, `Opus 5`, `Sol`, `Sonnet 5`, `Terra` | 60 |
-| S2 | `Fable 5`, `GPT-5.6`, `Luna`, `Opus 4.8`, `Opus 5`, `Sol`, `Sonnet 5`, `Terra` | 52 |
+| S1 | `Fable 5`, `Luna`, `Opus 4.7`, `Opus 5`, `Sol`, `Sonnet 5`, `Terra` | 61 |
+| S2 | `Fable 5`, `Opus 5`, `Sol`, `Sonnet 5`, `Terra` | 19 |
 | S3 | — | 0 |
 | S4 | `Fable 5`, `Opus 4.7`, `Opus 5`, `Sonnet 5` | 7 |
 | S5 | `Fable 5`, `Haiku 4.5`, `Opus 4.7`, `Opus 4.8`, `Opus 5`, `Sonnet 5` | 33 |
@@ -1233,7 +1302,7 @@ wrong when they go stale.
 | case-4 | `Opus 5`, `Sonnet 5` | 7 |
 | case-5 | `Opus 5`, `Sonnet 5` | 7 |
 
-**193 occurrences across 11 lessons.** This count is read off
+**161 occurrences across 11 lessons.** This count is read off
 the corpus on every run, so it cannot go stale the way a typed one would.
 
 

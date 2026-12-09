@@ -103,7 +103,7 @@ link:           https://writings.stephenwolfram.com/2023/02/what-is-chatgpt-doin
 published:      2023-02-14
 last_retrieved: 2026-12-07
 last_verified:  2026-08-23
-retrieval_note: Audit 2026-11-29: host not reachable from this build and not re-searched, being a stable identifier (DOI, statute, regulation, government or archive publication, or a fixed video); last confirmed 2026-10-27. Audit 2026-12-07: the essay page answered a plain fetch by the registry pass once the host was allowed (HTTP 200): title, "February 14, 2023" and the section list ("It's Just Adding One Word at a Time" onward) match the record.
+retrieval_note: Audit 2026-11-29: host not reachable from this build and not re-searched, being a stable identifier (DOI, statute, regulation, government or archive publication, or a fixed video); last confirmed 2026-10-27. Audit 2026-12-07: the essay page answered a plain fetch by the registry pass once the host was allowed (HTTP 200): title, "February 14, 2023" and the section list ("It's Just Adding One Word at a Time" onward) match the record. Audit 2026-12-08 (semester overhaul, Chrome read, browser-read-results A23): the essay text was compared against the pages' quotations; Session 3 Appendix C4 misquoted one sentence, which reads "It can "integrate" it only if it's basically riding in a fairly simple way on top of the framework it already has." The page now carries that wording.
 verified_by:    EDITORIAL.md, "Seventeen names. Instructor-verified." — the locked 17 section names of this essay, entered 2026-08-23 in commit bd8f458 and enforced by A11. Enumerating the seventeen section names requires having opened the essay.
 confidence:     H
 kind:           assigned_reading
@@ -115,6 +115,7 @@ used_for.session-3: assigned reading; "The Concept of Embeddings" and "Meaning S
 used_for.session-4: the temperature passage in "It's Just Adding One Word at a Time" and the one-pass, no-loops description of the model (Appendix D6); also the assigned reading section on the reading card
 used_for.session-5: the temperature passage in "It's Just Adding One Word at a Time", behind the sampled-differently failure type (Appendix E3); also the assigned reading sections on the reading card
 used_for.session-0.1: the Session 1 reading card (the assigned sections)
+last_retrieved.session-3: 2026-12-08
 ```
 
 ## src-case
@@ -178,16 +179,17 @@ link:           https://onlinelibrary.wiley.com/doi/10.1111/jels.12413
 published:      2025
 last_retrieved: [UNVERIFIED, needs source]
 last_verified:
-retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Published 23 April 2025, doi 10.1111/jels.12413 (preprint arXiv:2405.20362); RegLab page reglab.stanford.edu/publications/hallucination-free-assessing-the-reliability-of-leading-ai-legal-research-tools kept as the secondary. More than 200 queries, May 2024, and the 17 to 33 percent rates are confirmed; the 43 percent GPT-4 figure appears only in secondary posts (GAP, see register). Audit 2026-11-14: the arXiv preprint (2405.20362, PDF fetched and read) carries the figure in Figure 4, hallucinated responses Lexis 17%, Westlaw 33%, Practical Law 17%, GPT-4 43%, with GPT-4 accurate on 49%; the 43 percent GAP is closed against the preprint. The JELS page itself was not fetched, so last_retrieved does not move. Audit 2026-11-29: host not reachable from this build and not re-searched, being a stable identifier (DOI, statute, regulation, government or archive publication, or a fixed video); last confirmed 2026-10-27. Audit 2026-12-07: (semester overhaul, Phase 2 research) the arXiv version (2405.20362) was read: "each hallucinate between 17% and 33% of the time"; the journal page at the record link was not opened. Audit 2026-12-08 (browser read A25): the journal page was read. "Volume22, Issue2 June 2025 Pages 216-242"; the tools "each hallucinate between 17% and 33% of the time"; "the sample size of 202 queries"; queries on Lexis+ AI, Ask Practical Law AI and GPT-4 "were run between March 22 and April 22, 2024", on Westlaw AI-AR "between May 23–27, 2024". The 43% GPT-4 figure is in a figure, not the text. So "tested May 2024" is true of Westlaw only; Session 2 now says March to May 2024.
+retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Published 23 April 2025, doi 10.1111/jels.12413 (preprint arXiv:2405.20362); RegLab page reglab.stanford.edu/publications/hallucination-free-assessing-the-reliability-of-leading-ai-legal-research-tools kept as the secondary. More than 200 queries, May 2024, and the 17 to 33 percent rates are confirmed; the 43 percent GPT-4 figure appears only in secondary posts (GAP, see register). Audit 2026-11-14: the arXiv preprint (2405.20362, PDF fetched and read) carries the figure in Figure 4, hallucinated responses Lexis 17%, Westlaw 33%, Practical Law 17%, GPT-4 43%, with GPT-4 accurate on 49%; the 43 percent GAP is closed against the preprint. The JELS page itself was not fetched, so last_retrieved does not move. Audit 2026-11-29: host not reachable from this build and not re-searched, being a stable identifier (DOI, statute, regulation, government or archive publication, or a fixed video); last confirmed 2026-10-27. Audit 2026-12-07: (semester overhaul, Phase 2 research) the arXiv version (2405.20362) was read: "each hallucinate between 17% and 33% of the time"; the journal page at the record link was not opened. Audit 2026-12-08 (browser read A25): the journal page was read. "Volume22, Issue2 June 2025 Pages 216-242"; the tools "each hallucinate between 17% and 33% of the time"; "the sample size of 202 queries"; queries on Lexis+ AI, Ask Practical Law AI and GPT-4 "were run between March 22 and April 22, 2024", on Westlaw AI-AR "between May 23–27, 2024". The 43% GPT-4 figure is in a figure, not the text. So "tested May 2024" is true of Westlaw only; Session 2 now says March to May 2024. Audit 2026-12-08 (semester overhaul, Chrome read of the journal article, browser-read-results A25 and B15): issue line "Volume22, Issue2 June 2025 Pages 216-242"; "each hallucinate between 17% and 33% of the time"; "the sample size of 202 queries"; Lexis+ AI, Ask Practical Law AI and GPT-4 "were run between March 22 and April 22, 2024" and "Queries on Westlaw's AI-AR system were run between May 23–27, 2024", so "tested May 2024" was true of Westlaw only and Session 3 now says March to May 2024. The 43% GPT-4 rate is in a figure and not in the article text; the page says so.
 confidence:     H
 kind:           evidence
 moving_target:  false
-scope:          Over 200 preregistered legal queries, expert hand-scored, against Lexis+ AI, Westlaw AI-Assisted Research and GPT-4. Tools tested May 2024 — a historical fixture. The measured rates belong to the tools as they were on that date and must never be "updated".
+scope:          Over 200 preregistered legal queries, expert hand-scored, against Lexis+ AI, Westlaw AI-Assisted Research and GPT-4. Lexis+ AI, Ask Practical Law AI and GPT-4 were run between 22 March and 22 April 2024 and Westlaw AI-Assisted Research between 23 and 27 May 2024: a historical fixture. The measured rates belong to the tools as they were on that date and must never be "updated".
 used_for.session-2: the 17% to 33% hallucination range for legal research products on 202 queries run in March to May 2024 (section 05)
-used_for.session-3: the >17% / ~33% / 43% rates, the claim that tools made statements unsupported by the sources they cited, and the cross-study comparability caveat
+used_for.session-3: the 17% to 33% range for the grounded legal tools and the 43% GPT-4 rate read from the article's figure, each counting answers that were incorrect or that cited a source which did not support them (section 04 and Appendix C2), and the claim that the tools made statements their cited sources did not support (section 06)
 used_for.session-4: the 17%, 33% and 43% per-question error rates behind the 100-memo simulation (Appendix D5)
 used_for.session-5: the wrong-passage and unsupported-citation failure types (Appendix E3)
 last_retrieved.session-2: 2026-12-08
+last_retrieved.session-3: 2026-12-08
 ```
 
 ## src-openai-pricing
@@ -449,7 +451,7 @@ confidence:     M
 kind:           assigned_reading
 moving_target:  false
 scope:          Drawing on Kitces Research on Advisor Productivity, fielded autumn 2024: the greater-than-1:1 prep-and-follow-up ratio, the solo-versus-team adoption pattern, the UHNW drop-off, and the roughly fourfold rate for most-extensive against most-targeted plans.
-used_for.session-3: the prep-and-follow-up ratio (§04), the whole-cycle tooling (Appendix C5), and the adoption-against-satisfaction ranking with the $60 to $80 pricing (Appendix C7)
+used_for.session-3: the prep-and-follow-up ratio in the author's words (section 04), the whole-cycle tooling (Appendix C5), and the adoption-against-satisfaction observation with the $60 to $80 pricing (Appendix C7)
 used_for.session-2: the Session 3 reading card (the assigned reading on the reading card)
 ```
 
@@ -479,35 +481,37 @@ used_for.session-4: the Session 5 reading card (the assigned reading on the read
 title:          Cal. Penal Code §§ 632 and 637.2(a)(1), (c); 18 U.S.C. § 2511(2)(d)
 author:         State of California; United States Congress
 publisher:      Statutory text
-link:           https://law.justia.com/codes/california/code-pen/part-1/title-15/chapter-1-5/section-632
+link:           https://www.govinfo.gov/link/uscode/18/2511?link-type=html
 published:      not applicable
 last_retrieved: [UNVERIFIED, needs source]
 last_verified:
-retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. § 632 added to the citation; § 637.2 at california.public.law/codes/ca_penal_code_section_637.2; statutes verified from two independent code hosts. Audit 2026-11-29: host not reachable from this build and not re-searched, being a stable identifier (DOI, statute, regulation, government or archive publication, or a fixed video); last confirmed 2026-10-27.
+retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. § 632 added to the citation; § 637.2 at california.public.law/codes/ca_penal_code_section_637.2; statutes verified from two independent code hosts. Audit 2026-11-29: host not reachable from this build and not re-searched, being a stable identifier (DOI, statute, regulation, government or archive publication, or a fixed video); last confirmed 2026-10-27. Audit 2026-12-08 (semester overhaul, Chrome read, browser-read-results A20 and B33): both California sections read on the official code site, leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PEN&sectionNum=632. and sectionNum=637.2.: section 632(a) "without the consent of all parties to a confidential communication", and 632(c) limits "confidential communication" to one where no party may reasonably expect to be overheard or recorded; 637.2(a)(1) "Five thousand dollars ($5,000) per violation." The federal paragraph, 18 U.S.C. 2511(2)(d), was read on govinfo by the 2026-12-07 citation check (https://www.govinfo.gov/link/uscode/18/2511?link-type=html): one-party consent, unless the recording is made "for the purpose of committing any criminal or tortious act". The link field now points at the federal text because the federal floor is the one claim the pages make.
 confidence:     H
 kind:           evidence
 moving_target:  false
 figure_class:   regulatory_date
 scope:          The two-party consent exposure behind the recording-consent section: the California private right of action and the federal wiretap statute.
-used_for.session-3: the federal one-party consent floor in Appendix C8
+used_for.session-3: the federal one-party consent floor, and its exception for a recording made for a criminal or tortious purpose, in Appendix C8
+last_retrieved.session-3: 2026-12-07
 ```
 
 ## src-iskowitz
 
 ```source
 title:          AI notetakers and compliance in wealth management: What firms need to know
-author:         Iskowitz, C.
+author:         Iskowitz, Craig
 publisher:      WealthTech Today
 link:           https://wealthtechtoday.com/2025/07/29/ai-notetakers-and-compliance-in-wealth-management-what-firms-need-to-know/
 published:      2025-07-29
 last_retrieved: [UNVERIFIED, needs source]
 last_verified:
-retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Compliance framing confirmed; the 12 percent ACA figure is unclear from results (the ACA 2025 survey implies about 45 percent formal use in 2024) and needs the article read. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read.
+retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Compliance framing confirmed; the 12 percent ACA figure is unclear from results (the ACA 2025 survey implies about 45 percent formal use in 2024) and needs the article read. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read. Audit 2026-12-08 (semester overhaul, Chrome read, browser-read-results B02): article read in full. Byline "Craig Iskowitz", "July 29, 2025". On the page: "every AI-generated note becomes part of your official client record"; examiners "are expected to ask for" written policies, model oversight controls and vendor risk assessments; and "According to the 2024 ACA Group survey, only 12% of financial services firms using AI have implemented any formal risk management framework." The record status and the examiner list are the author's reading of the regulators, not rule text, so M stands and Session 3 Appendix C9 now teaches the record question as open (FACTS finra-ai-records-open).
 confidence:     M
 kind:           assigned_reading
 moving_target:  false
 scope:          The compliance framing around note-takers: that an AI summary is a firm record however it is stored, the three things examiners are reported to ask for (written AI-use policies, review of output before it becomes the record, vendor risk assessment), the human-review and edit-trail practices, the retention and high-stakes-meeting rules, and the ACA Group 2024 figure of 12%. A trade publication relaying the SEC and FINRA positions rather than quoting rule text, which is why the chip is M and why session-3 quotes no rule text from it.
-used_for.session-3: the six documents in Appendix C9, the 12% figure behind its prediction commit, and the compliance framing in Appendix C8
+used_for.session-3: the six documents in Appendix C9 as one trade writer's list of what examiners are expected to ask for, the ACA Group 12% figure in its prose, and the practice framing in Appendix C8
+last_retrieved.session-3: 2026-12-08
 ```
 
 ## src-kitces-advisortech
@@ -526,7 +530,8 @@ kind:           background
 moving_target:  true
 figure_class:   cumulative_counter
 recheck_before: every teaching of session-3 Appendix C7
-scope:          Note-taker adoption shares and category consolidation. Named for the reader; no page claim currently rests on it.
+scope:          Note-taker adoption shares and category consolidation.
+used_for.session-3: the roughly 30% note-taker adoption share reported for 2025 (section 04 and Appendix C7)
 ```
 
 ## src-laplace
@@ -655,13 +660,15 @@ link:           https://t3technologyhub.com/wp-content/uploads/2026/03/2026-T3_I
 published:      2026-03
 last_retrieved: 2026-12-07
 last_verified:
-retrieval_note: As summarised by Kitces.com Weekend Reading, March 2026. Re-checked 2026-10-04: kitces.com, investmentnews.com and dwealth.news were egress-blocked from this build; a fresh search returned 2,906 responses, 52.2%, 42.9% and 14 note-taking tools, unchanged. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Primary PDF found; 2,906 responses, 95 percent RIA, 52.2 percent (from 41.8) and 42.9 percent confirmed by Kitces, BusinessWire (2026-03-10) and InvestmentNews. Could be raised to H; one chip is in session-5, which this pass does not touch. Audit 2026-11-14 (PDF fetched and read, 91 pages): 2,906 responses; AI search and generative language at 52.15% total category market penetration against 41.78% a year earlier; AI notetaking solutions at 42.86%. The page figures are these, rounded to one decimal. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Audit 2026-12-07: (semester overhaul, Phase 2 research) PDF downloaded and text-extracted, the second full read: 2,906 responses, 52.15% against 41.78%, AI notetaking 42.86% (FACTS adoption-t3-2026, now H; per-tool shares in FACTS t3-2026-notetaker-shares). The record could be raised to H; left at M here because the inline chips on Sessions 2 and 5 are M and page markup is a later pass.
+retrieval_note: As summarised by Kitces.com Weekend Reading, March 2026. Re-checked 2026-10-04: kitces.com, investmentnews.com and dwealth.news were egress-blocked from this build; a fresh search returned 2,906 responses, 52.2%, 42.9% and 14 note-taking tools, unchanged. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Primary PDF found; 2,906 responses, 95 percent RIA, 52.2 percent (from 41.8) and 42.9 percent confirmed by Kitces, BusinessWire (2026-03-10) and InvestmentNews. Could be raised to H; one chip is in session-5, which this pass does not touch. Audit 2026-11-14 (PDF fetched and read, 91 pages): 2,906 responses; AI search and generative language at 52.15% total category market penetration against 41.78% a year earlier; AI notetaking solutions at 42.86%. The page figures are these, rounded to one decimal. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Audit 2026-12-07: (semester overhaul, Phase 2 research) PDF downloaded and text-extracted, the second full read: 2,906 responses, 52.15% against 41.78%, AI notetaking 42.86% (FACTS adoption-t3-2026, now H; per-tool shares in FACTS t3-2026-notetaker-shares). The record could be raised to H; left at M here because the inline chips on Sessions 2 and 5 are M and page markup is a later pass. Audit 2026-12-08 (semester overhaul, Chrome read of the PDF, browser-read-results A11): printed page 61 table "AI Notetaking Solutions" read on screen, "Total Category Market Penetration 42.86%", "Category Average Rating: 7.58"; fielded "November and December, 2025, January and the first half of February, 2026"; the methodology says "any rating of 7.00 or above represents user satisfaction" and never states a maximum, so pages say "average user rating", not "out of 10".
 confidence:     M
 kind:           evidence
 moving_target:  false
 scope:          n = 2,906 advisors, 95% at fee-only RIA or dually registered firms. 52.2% using AI search and generative language, 42.9% using AI notetaking.
 used_for.session-2: the adoption shares in the §03 adoption-gap discussion
 used_for.session-5: the 42.9% note-taking and 52.2% AI-search adoption shares among 2,906 advisors (Appendix E10)
+used_for.session-3: the 42.9% note-taking share among 2,906 advisers and the 2026 shares and average user ratings of the named note-takers (Appendix C7); the report never states the top of its rating scale
+last_retrieved.session-3: 2026-12-08
 ```
 
 ## src-kitces-productivity
@@ -717,6 +724,29 @@ moving_target:  false
 scope:          FINRA's July 2026 request for comment on modernising Rule 2210. A proposal, creating no obligation; it restates that members are responsible for their communications whether a human or AI generated them.
 used_for.session-4: that members answer for their communications whether a human or AI wrote them, named beside Notice 24-09 on the §02 source line
 last_retrieved.session-4: 2026-11-14
+used_for.session-3: the second of FINRA's two open questions about records of automatically generated communications (Appendix C9)
+last_retrieved.session-3: 2026-12-07
+```
+
+## src-finra2507
+
+```source
+title:          Regulatory Notice 25-07 (request for comment, 14 April 2025)
+author:         Financial Industry Regulatory Authority
+publisher:      FINRA
+link:           https://www.finra.org/rules-guidance/notices/25-07
+published:      2025-04-14
+last_retrieved: 2026-12-07
+last_verified:
+retrieval_note: Added 2026-12-08 by the semester overhaul (Pass E) from the Phase 2 regulation research, which read the notice on finra.org on 2026-12-07 (findings/P2-regulation.md item 3). Dated 14 April 2025. A request for comment, creating no obligation. It asks: "What are members' recordkeeping challenges regarding AI-generated communications and how do these challenges vary based on the type of AI-generated communication (e.g., AI-powered chatbot, AI-generated transcripts or summaries of meetings)?" and says these technologies have "raised novel questions about their ability to comply with the applicable SEC and FINRA recordkeeping rules and whether such rules need to be updated." The research file did not record the notice's full title, so the title field is a description; the number, date, link and quotations are as read.
+confidence:     H
+kind:           evidence
+moving_target:  true
+figure_class:   regulatory_date
+recheck_before: every teaching of session-3 Appendix C9
+scope:          FINRA's April 2025 request for comment, which asks members about recordkeeping for AI-generated communications and names AI-generated transcripts and summaries of meetings. A question, not an answer: FINRA had published no rule or guidance settling it in its notices index through Notice 26-25 (30 November 2026).
+used_for.session-3: the first of FINRA's two open questions about records of AI-generated transcripts and summaries (Appendix C9)
+last_retrieved.session-3: 2026-12-07
 ```
 
 ## src-advisor360-2026
@@ -1987,6 +2017,7 @@ kind:           evidence
 moving_target:  false
 scope:          "Context engineering refers to the set of strategies for curating and maintaining the optimal set of tokens (information) during LLM inference": what the model sees, its tools, its notes and what it retrieves, rather than the wording of one prompt.
 used_for.session-4: the prompt-engineering card in the then-and-now deck (Appendix D6)
+used_for.session-3: the definition of context engineering beside the retrieval pipeline (Appendix C2 and the glossary)
 ```
 
 ## src-anthropic-thinking
@@ -3207,7 +3238,7 @@ link:           https://claude.com/resources/articles/claude-for-financial-advis
 published:      2026-09-14
 last_retrieved: 2026-12-07
 last_verified:
-retrieval_note: Added 2026-12-07 from the semester overhaul's Phase 2 research (the article, claude.com/solutions/financial-advisors and the changelog entry read as page HTML). The article carries an update dated 27 October 2026. The solutions page is marketing: quote its FAQ, not its testimonials. Quotations in FACTS claude-for-financial-advisors. No page cites this record yet.
+retrieval_note: Added 2026-12-07 from the semester overhaul's Phase 2 research (the article, claude.com/solutions/financial-advisors and the changelog entry read as page HTML). The article carries an update dated 27 October 2026. The solutions page is marketing: quote its FAQ, not its testimonials. Quotations in FACTS claude-for-financial-advisors.
 confidence:     H
 kind:           evidence
 moving_target:  true
@@ -3216,6 +3247,8 @@ recheck_before: every teaching of the Session 3 and Session 5 sections that name
 scope:          What the plugin is in the vendor's words: a bundle of connectors and workflow skills installed from the plugin directory, not a model or an app; it drafts and holds notes, emails and CRM updates for approval, places no trades and gives no investment advice. The connector list changes.
 used_for.session-2: that the adviser plugin drafts notes, emails and record updates and holds them for approval (section 03 key and section 04)
 last_retrieved.session-2: 2026-12-07
+used_for.session-3: the named pattern in section 05: a vendor plugin that does meeting preparation and follow-up, drafts and holds notes, emails and record updates until the adviser approves them, and is neither a new model nor a separate app
+last_retrieved.session-3: 2026-12-07
 ```
 
 ## src-chatgpt-pricing
@@ -3309,11 +3342,12 @@ link:           https://www.kitces.com/blog/artificial-intelligence-ai-meeting-n
 published:      2025-08-27
 last_retrieved: 2026-12-07
 last_verified:
-retrieval_note: Added 2026-12-07 from the semester overhaul's Phase 2 research and read again by the registry pass the same day (page metadata: published 2025-08-27, modified 2025-10-20). The byline was not recorded. This is where the 18% figure is stated in text. No page cites this record yet.
+retrieval_note: Added 2026-12-07 from the semester overhaul's Phase 2 research and read again by the registry pass the same day (page metadata: published 2025-08-27, modified 2025-10-20). The byline was not recorded. This is where the 18% figure is stated in text.
 confidence:     M
 kind:           evidence
 moving_target:  false
 scope:          "The 2024 Kitces Research on Advisor Productivity found that around 18% of advisory teams use some type of AI meeting notes tool." Also an Oasis Group test of six adviser notetakers, reported second hand: key data points captured with about 85% to 96% accuracy and action items 62% to 87%.
+used_for.session-3: the 18% share of advisory teams using an AI meeting-notes tool in the 2024 Kitces study (section 04 and Appendix C7)
 ```
 
 ## src-anthropic-prompting

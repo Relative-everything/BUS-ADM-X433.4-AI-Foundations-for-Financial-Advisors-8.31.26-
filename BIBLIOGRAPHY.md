@@ -5,11 +5,11 @@ the next run overwrites it.** To change an entry, change `SOURCES.md`. To change
 a reference count, change where the corpus cites the source — the counts here are
 read off the chips, never typed.
 
-**170 works, 741 references across 11 lessons.** 145 are
-cited by at least one claim; 25 are listed by a lesson without carrying a
+**173 works, 802 references across 11 lessons.** 154 are
+cited by at least one claim; 19 are listed by a lesson without carrying a
 chip, and the reason each is exempt — or is not — is in the second table.
 
-**52 records carry at least one field this repository could not verify, and
+**49 records carry at least one field this repository could not verify, and
 every one of them is printed below as `[UNVERIFIED, needs source]` rather than omitted.** The
 rendered footer in a lesson omits an unknown field, because a footer in which
 thirty entries shout about a missing publisher helps nobody. This file is where a
@@ -53,8 +53,8 @@ Approximately $25 million across 15 transfers. The one deepfake figure the cours
 | Last retrieved | **[UNVERIFIED, needs source]** |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
-| **Total references** | **2** |
-| Cited in | S2 `#s9` · S2 `#s12d` |
+| **Total references** | **3** |
+| Cited in | S2 `#s9` · S2 `#s12d` · S2 `#s12` |
 
 Advisor360's survey of 300 financial advisors, fielded in fall 2025 and released 13 January 2026: 3% rely on AI-generated financial recommendations. A vendor survey; the figure is directional.
 
@@ -91,8 +91,8 @@ In the 2026 survey, AI note-taking appeared as a tracked category for the first 
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **41** |
-| Cited in | case-1 `#built` ×5 · case-2 `#built` ×4 · case-3 `#built` ×4 · case-4 `#built` ×4 · case-5 `#built` ×4 · S1 `#s5` ×2 · S1 `#s10` ×2 · S1 `#s11` ×3 · S1 `#s15` ×4 · S2 `#s0` · S2 `#s5` ×3 · S4 `#s3` · S4 `#sCR` ×4 |
+| **Total references** | **39** |
+| Cited in | case-1 `#built` ×5 · case-2 `#built` ×4 · case-3 `#built` ×4 · case-4 `#built` ×4 · case-5 `#built` ×4 · S1 `#s5` ×2 · S1 `#s10` ×2 · S1 `#s11` ×3 · S1 `#s15` ×4 · S2 `#s0` · S2 `#s5` · S4 `#s3` · S4 `#sCR` ×4 |
 
 Per-token input and output rates by model, cache-hit and batch discounts.
 
@@ -110,8 +110,8 @@ Per-token input and output rates by model, cache-hit and batch discounts.
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **13** |
-| Cited in | S0.1 `#s1` ×3 · S0.1 `#s10` · S1 `#s1` · S1 `#s5` ×2 · S2 `#s0` · S2 `#s3` · S3 `#sRag` ×2 · S4 `#sWS` · S4 `#sCR` |
+| **Total references** | **15** |
+| Cited in | S0.1 `#s1` ×3 · S0.1 `#s10` · S1 `#s1` ×2 · S1 `#s5` ×3 · S2 `#s0` · S2 `#s3` · S3 `#sRag` ×2 · S4 `#sWS` · S4 `#sCR` |
 
 What the context window contains, how turns accumulate, that all of it is counted as input, and the vendor's statement that accuracy and recall degrade as the token count grows. The page gives the direction of the degradation and no threshold, turn count or rate. Also the history the page and its announcement posts give: 9K tokens in March 2023, 100K in May 2023, 200K in November 2023, one million by default on current models, about 555,000 words; and the sentence "As token count grows, accuracy and recall degrade, a phenomenon known as context rot."
 
@@ -133,25 +133,6 @@ What the context window contains, how turns accumulate, that all of it is counte
 | Cited in | S3 `#sRag` · S3 `#s6` ×3 · S3 `#s7` · S3 `#s16` |
 
 Top-20-chunk retrieval failure rates — baseline 5.7%, contextual embeddings 3.7%, plus contextual BM25 2.9%, plus reranking 1.9% — and the stated ~200,000-token threshold below which the whole corpus beats retrieval. Vendor-reported benchmarks on codebases, fiction and research papers, not advisory documents.
-
-### Anthropic
-
-**AI Fluency: Framework & Foundations**  
-`src-anthropic-fluency` · assigned_reading
-
-| | |
-|---|---|
-| Author | Anthropic |
-| Publisher | Anthropic Academy |
-| Link | <https://anthropic.skilljar.com/ai-fluency-framework-foundations> |
-| Published | 2025 |
-| Last retrieved | **[UNVERIFIED, needs source]** |
-| Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
-| Confidence | H |
-| **Total references** | **1** |
-| Cited in | S1 `#s15` |
-
-The Delegation, Description, Discernment, Diligence framing. Assigned reading; no page claim rests on it.
 
 ### Anthropic
 
@@ -224,8 +205,8 @@ The sidebar entry ("Click \"Customize\" or \"Plugins\" in the left sidebar") and
 | Last retrieved | 2026-10-27 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **4** |
-| Cited in | S0.1 `#s1` · S0.1 `#s10` · S4 `#sWS` · S4 `#sCR` |
+| **Total references** | **8** |
+| Cited in | S0.1 `#s1` · S0.1 `#s10` · S1 `#s1` · S1 `#s12` ×2 · S1 `#s14b` · S4 `#sWS` · S4 `#sCR` |
 
 The five effort levels, which models carry the effort selector, extended thinking not being disableable in Claude on Opus 5, xhigh requiring Opus 4.7 or newer, the rule that a change applies starting with Claude's next response, and admin role gating of models and effort levels.
 
@@ -243,8 +224,8 @@ The five effort levels, which models carry the effort selector, extended thinkin
 | Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **10** |
-| Cited in | S0.1 `#s1` · S0.1 `#s7` · S0.1 `#s8` ×5 · S0.1 `#s11` · S2 `#s3` · S4 `#sCR` |
+| **Total references** | **11** |
+| Cited in | S0.1 `#s1` · S0.1 `#s7` · S0.1 `#s8` ×5 · S0.1 `#s11` · S1 `#s1` · S2 `#s3` · S4 `#sCR` |
 
 Memory "is on by default for Free, Pro, Max, and Ultra plans on the web, Claude Desktop, and Claude Mobile". "On Team and Enterprise plans, owners control whether memory is available. In most organizations created on or after October 31, 2026 (Pacific Time), memory starts on for each member unless they've turned it off before with the same account. In older organizations, it's off for each member until they turn it on." "Owners and Primary Owners can turn memory on or off for the organization in Organization settings > Capabilities. This organization-wide setting is on by default."; "Turning off memory at the organization level doesn't delete existing memory entries." Where it is managed: "Settings > Your Claude (or Settings > Memory in the older Settings layout)"; the legacy experience is under "Settings > Your Claude (or Settings > Capabilities in the older Settings layout)". "Claude saves memory as a set of individual topics as you chat, rather than summarizing conversations after they end"; in the legacy experience the synthesis "is updated every 24 hours". Everything remembered is listed under Topics, each readable, editable and deletable. Project memory: "Each project has its own memory. While working in a project, Claude uses the project's memory alongside your memory from chats outside of projects, but not memory from other projects"; to keep it fully separate, turn off "Use account memory". One chat without memory: the "+" menu, "Memory" off, before the first message; "Unlike an incognito chat, the chat stays in your chat history". Never saved, even on request: government ID numbers, criminal history, financial account numbers, immigration status. "When a conversation is deleted, including under a retention period, memory entries generated from it aren't removed, but you can delete individual memories while memory is on." Pause keeps existing memory and stops using and adding to it; Reset "Permanently deletes all memories including project memories". On Enterprise and Team, incognito chats are included in standard data exports and follow the organization's retention policies (retained for at least 30 days). Past-chat search is on the paid plans (Pro, Max, Ultra, Team, Enterprise), appears as tool calls, is limited to the project inside a project, and is unavailable where an Enterprise organization uses customer-managed encryption keys. Upgraded from M to H by the verified evidence annex, section A; read in full again 2026-10-13 and 2026-12-08.
 
@@ -281,8 +262,8 @@ The four current models (Claude Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5), 
 | Last retrieved | 2026-10-27 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **7** |
-| Cited in | S0.1 `#s1` ×2 · S0.1 `#s2` ×2 · S0.1 `#s3` · S0.1 `#s11` · S2 `#s3` |
+| **Total references** | **8** |
+| Cited in | S0.1 `#s1` ×2 · S0.1 `#s2` ×2 · S0.1 `#s3` · S0.1 `#s11` · S1 `#s1` · S2 `#s3` |
 
 Profile instructions applying account-wide, project instructions, skills as a separate mechanism, and five projects on the free plan.
 
@@ -364,7 +345,7 @@ Conversation content sent through the API is not retained by default; the except
 
 ### Anthropic
 
-**API credits for Max and Team plans**  
+**API credits for Max, Ultra, and Team plans**  
 `src-anthropic-api-credits` · evidence · **moving target**
 
 | | |
@@ -373,13 +354,13 @@ Conversation content sent through the API is not retained by default; the except
 | Publisher | Claude Platform Docs |
 | Link | <https://platform.claude.com/docs/en/about-claude/api-credits-for-subscribers> |
 | Published | *not applicable* |
-| Last retrieved | 2026-10-27 |
+| Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **2** |
 | Cited in | S1 `#(footer)` · S4 `#(footer)` |
 
-Max 5x plans carry $100 USD a month of Claude API credit, Max 20x $200, Team plans a pooled balance capped at $500; the credit is claimed by linking one Claude Console organisation to the plan, arrives each billing cycle and does not roll over. "Every API key and workspace in the linked organization draws from the same balance. To cap spending on a project, give it its own workspace and set that workspace's spend limit." "If the organization has no credits left, API requests stop until your next monthly API credits arrive. Usage is never charged to your Claude plan." The credits cover the Claude API, Managed Agents, the Agent SDK and the playground, and not Claude Code or the Claude apps.
+Max plans carry $100 USD a month of Claude API credit, Ultra $200, Team plans a pooled balance capped at $500; the credit is claimed by linking one Claude Console organisation to the plan, arrives each billing cycle and does not roll over. "All usage of the covered products in the linked organization draws from the same balance. To cap spending on a project, give it its own workspace and set that workspace's spend limit." "If the organization has no credits left, API requests stop until your next monthly API credits arrive. Usage is never charged to your Claude plan." The credits cover the Claude API, Managed Agents, the Agent SDK and the playground, and not Claude Code or the Claude apps.
 
 ### Anthropic
 
@@ -566,8 +547,8 @@ A standard for connecting assistants to the systems where data lives (November 2
 | Last retrieved | 2026-11-14 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **72** |
-| Cited in | case-1 `#deliverable` ×3 · case-1 `#built` ×2 · case-2 `#deliverable` ×2 · case-2 `#built` ×2 · case-3 `#deliverable` ×5 · case-3 `#built` ×2 · case-4 `#deliverable` ×4 · case-4 `#built` ×3 · case-5 `#brief` · case-5 `#commit` · case-5 `#deliverable` ×4 · case-5 `#built` ×5 · case-5 `#next` ×2 · S0.1 `#s0` · S1 `#sCase` ×2 · S1 `#s8` · S1 `#s10` · S2 `#sCase` · S2 `#s3` ×2 · S2 `#s5` · S2 `#s8` · S3 `#sCase` ×2 · S3 `#sOff` · S4 `#sCase` ×3 · S4 `#sWS` · S4 `#sCR` · S5 `#sCase` ×5 · S5 `#s1` ×3 · S5 `#sE2` ×2 · S5 `#sE6` ×4 · S5 `#sE5` ×4 |
+| **Total references** | **76** |
+| Cited in | case-1 `#deliverable` ×3 · case-1 `#built` ×2 · case-2 `#deliverable` ×2 · case-2 `#built` ×2 · case-3 `#deliverable` ×5 · case-3 `#built` ×2 · case-4 `#deliverable` ×4 · case-4 `#built` ×3 · case-5 `#brief` · case-5 `#commit` · case-5 `#deliverable` ×4 · case-5 `#built` ×5 · case-5 `#next` ×2 · S0.1 `#s0` · S1 `#s1` · S1 `#sCase` ×2 · S1 `#s2` · S1 `#s8` ×3 · S1 `#s10` · S2 `#sCase` · S2 `#s3` ×3 · S2 `#s8` · S3 `#sCase` ×2 · S3 `#sOff` · S4 `#sCase` ×3 · S4 `#sWS` · S4 `#sCR` · S5 `#sCase` ×5 · S5 `#s1` ×3 · S5 `#sE2` ×2 · S5 `#sE6` ×4 · S5 `#sE5` ×4 |
 
 Anthropic's lifecycle terms (active, legacy, deprecated, retired); that deprecated models get a recommended replacement and a retirement date; that requests to retired models fail; at least 60 days' notice before a publicly released model is retired; the advice to test applications against the replacement well before the retirement date; and the dated table of retirements the §02 calendar draws: Claude 2, 2.1 and Sonnet 3 retired 21 July 2025; Sonnet 3.5 models 28 October 2025; Opus 3 5 January 2026; Sonnet 3.7 and Haiku 3.5 19 February 2026; Haiku 3 20 April 2026; Sonnet 4 and Opus 4 15 June 2026; Opus 4.1 5 August 2026; Sonnet 4.5 deprecated 30 September 2026 with retirement on 30 November 2026 and Sonnet 5.5 as the replacement; current and legacy models carry a not-sooner-than date: Haiku 4.5 15 October 2026, Opus 4.5 24 November 2026, Opus 4.6 5 February 2027, Sonnet 4.6 17 February 2027, Opus 4.7 16 April 2027, Opus 4.8 28 May 2027, Fable 5 9 June 2027, Sonnet 5 30 June 2027, Opus 5 24 July 2027, Fable 5.1 1 September 2027, Opus 5.5 22 September 2027, Sonnet 5.5 28 September 2027, Haiku 5.5 7 October 2027. Dates are for Anthropic-operated platforms; partner platforms set their own. Since the 2026-10-21 API version the page also carries an API parameter deprecations table: temperature, top_p and top_k are removed in API version 2026-10-21, and a request that sends any of them returns a 400 error on every model; earlier API versions return a 400 when one is set to a non-default value on Claude 4.7 and later models; the recommended replacement is to omit them and guide the model by prompting.
 
@@ -582,13 +563,13 @@ Anthropic's lifecycle terms (active, legacy, deprecated, retired); that deprecat
 | Publisher | Claude Platform Docs |
 | Link | <https://platform.claude.com/docs/en/api/migration-2026-10-21> |
 | Published | *not applicable* |
-| Last retrieved | 2026-10-27 |
+| Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **1** |
 | Cited in | S1 `#s8` |
 
-Under API version 2026-10-21 the temperature, top_p and top_k request parameters are removed and a request that sends any of them returns a 400 error on every model; a request that relies on a non-default value must either stop sending the parameter or stay on API version 2023-06-01, where Claude 4.6 and earlier models still accept it. SDKs from major version 1.0 send 2026-10-21 by default, so a console that varies temperature has to name the earlier version itself.
+Under API version 2026-10-21 the temperature, top_p and top_k request parameters are removed and a request that sends any of them returns a 400 error on every model; a request that relies on a non-default value must either stop sending the parameter or stay on API version 2023-06-01, where Claude 4.6 and earlier models still accept it. The first SDK major versions to send 2026-10-21 by default differ by language (TypeScript and PHP 1.0.0; Python, Go, Ruby and the CLI 2.0.0; Java 3.0.0; C# 13.0.0), so a console that varies temperature has to name the earlier version itself.
 
 ### Anthropic
 
@@ -753,7 +734,7 @@ Future Claude models generate text that contains a statistical watermark, announ
 | Publisher | Anthropic Privacy Center, article 10023580 |
 | Link | <https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training> |
 | Published | *not applicable* |
-| Last retrieved | 2026-10-11 |
+| Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
 | **Total references** | **12** |
@@ -832,8 +813,8 @@ Research is available on the paid plans (Pro, Max, Ultra, Team, Enterprise) on t
 | Last retrieved | 2026-10-27 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **7** |
-| Cited in | S0.1 `#s7` ×5 · S0.1 `#s8` ×2 |
+| **Total references** | **8** |
+| Cited in | S0.1 `#s7` ×5 · S0.1 `#s8` ×2 · S1 `#s1` |
 
 Incognito chats are temporary conversations not saved to chat history or to memory, available on all plans, opened from the ghost icon outside a project, and not used for training; they are retained for 30 days by default, or longer under an organization's custom retention setting; on Team and Enterprise plans they are included in organizational data exports available to owners.
 
@@ -870,10 +851,105 @@ Projects are available to all users including Free, which can create five; a pro
 | Last retrieved | 2026-10-27 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **3** |
-| Cited in | S0.1 `#s5` ×2 · S0.1 `#s11` |
+| **Total references** | **4** |
+| Cited in | S0.1 `#s5` ×2 · S0.1 `#s11` · S1 `#s1` |
 
 Connectors let Claude access a user's apps and services, retrieve data and take actions in them; Claude inherits each person's permissions from the connected service; connecting grants Claude permission to access and potentially modify data in the service; on Team and Enterprise plans an owner must enable a connector for the organization first.
+
+### Anthropic
+
+**Usage Policy**  
+`src-anthropic-aup` · evidence · **moving target**
+
+| | |
+|---|---|
+| Author | Anthropic |
+| Publisher | Anthropic |
+| Link | <https://www.anthropic.com/legal/aup> |
+| Published | 2026-11-12 |
+| Last retrieved | 2026-12-07 |
+| Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
+| Confidence | H |
+| **Total references** | **1** |
+| Cited in | S1 `#s14c` |
+
+The High-risk Use Case Requirements as rewritten for 12 November 2026: finance is named (personalized recommendations on specific investment products, individual tax advice, return preparation), with two duties, review by a qualified person before the output is delivered as advice and disclosure that AI was used. A vendor contract term, not a regulation.
+
+### Anthropic
+
+**Claude for Financial Advisors**  
+`src-claude-financial-advisors` · evidence · **moving target**
+
+| | |
+|---|---|
+| Author | Anthropic |
+| Publisher | claude.com |
+| Link | <https://claude.com/resources/articles/claude-for-financial-advisors> |
+| Published | 2026-09-14 |
+| Last retrieved | 2026-12-07 |
+| Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
+| Confidence | H |
+| **Total references** | **1** |
+| Cited in | S2 `#s12` |
+
+What the plugin is in the vendor's words: a bundle of connectors and workflow skills installed from the plugin directory, not a model or an app; it drafts and holds notes, emails and CRM updates for approval, places no trades and gives no investment advice. The connector list changes.
+
+### Anthropic
+
+**Prompting best practices**  
+`src-anthropic-prompting` · evidence · **moving target**
+
+| | |
+|---|---|
+| Author | Anthropic |
+| Publisher | Claude Platform Docs |
+| Link | <https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices> |
+| Published | *not applicable* |
+| Last retrieved | 2026-12-07 |
+| Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
+| Confidence | H |
+| **Total references** | **6** |
+| Cited in | S2 `#s9` · S2 `#s12` ×5 |
+
+Anthropic's general prompting guide. Used for: soften emphasis written for older models; explain why instead of bare commands; a one-sentence role sets focus and tone; examples steer format, tone and structure; and the system-prompt block "Payments, account numbers, and financial records" ("Never initiate, send or release a payment, withdrawal or transfer of money yourself ... Prepare the payment request and leave the release to a person"; "The block guides Claude and doesn't enforce anything, so have a person approve each call to any tool that can move money.").
+
+### Anthropic
+
+**Prompting Claude Fable 5.2**  
+`src-anthropic-prompting-newest` · evidence · **moving target**
+
+| | |
+|---|---|
+| Author | Anthropic |
+| Publisher | Claude Platform Docs |
+| Link | <https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2> |
+| Published | *not applicable* |
+| Last retrieved | 2026-12-07 |
+| Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
+| Confidence | H |
+| **Total references** | **5** |
+| Cited in | S1 `#s12` · S2 `#sDel` · S2 `#s12` ×3 |
+
+The vendor's prompting page for its newest model; the title and link change with each release, so name the model on a page only through a FACTS chip. Used for: prefer general instructions over prescriptive steps; an instruction containing "never" is treated as absolute; stale cautions build up through memory and instruction files; most of the capability gain arrives by high effort; write the final report "for an intelligent but low-context reader"; approve specifically ("Yes, run the migration on the staging database") instead of "continue".
+
+### Anthropic
+
+**Use Claude in Chrome safely**  
+`src-anthropic-chrome-safely` · evidence · **moving target**
+
+| | |
+|---|---|
+| Author | Anthropic |
+| Publisher | Claude Help Center, support.claude.com article 12902428 |
+| Link | <https://support.claude.com/en/articles/12902428-use-claude-in-chrome-safely> |
+| Published | *not applicable* |
+| Last retrieved | 2026-12-07 |
+| Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
+| Confidence | H |
+| **Total references** | **1** |
+| Cited in | S2 `#s9` |
+
+The vendor's own account of browser-agent risk: "You remain responsible for all browser actions taken by Claude performed on your behalf."; it advises against use for "Managing financial accounts or investments"; Claude is prohibited from "Engaging in stock trading or investment transactions"; "Important: The risk is not zero."; attack success "less than 0.08% against our internal testing" (the vendor's internal figure, not an independent one); whatever is visible in a tab can be captured in screenshots.
 
 ### Anthropic
 
@@ -943,9 +1019,9 @@ The click path changed: "One Plugins page now replaces the separate Skills, Conn
 | Publisher | YouTube |
 | Link | <https://www.youtube.com/watch?v=ysPbXH0LpIE> |
 | Published | 2025-07-31 |
-| Last retrieved | 2026-10-13 |
+| Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
-| Confidence | L |
+| Confidence | H |
 | **Total references** | **1** |
 | Cited in | S1 `#s15` |
 
@@ -962,13 +1038,13 @@ Assigned optional video for Session 2 (watch before class): prompt structure as 
 | Publisher | arena.ai |
 | Link | <https://arena.ai/leaderboard/chat/text> |
 | Published | *not applicable* |
-| Last retrieved | 2026-10-11 |
+| Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
-| Confidence | L |
+| Confidence | H |
 | **Total references** | **2** |
 | Cited in | S1 `#s10` ×2 |
 
-What Arena measures, human pairwise preference votes converted to a Bradley-Terry (Elo-style) score, and the first two places on its text leaderboard in a secondary snapshot dated 8 October 2026.
+What Arena measures, human pairwise preference votes converted to a Bradley-Terry (Elo-style) score, and the top of its text leaderboard as dated 22 November 2026.
 
 ### Arena
 
@@ -983,7 +1059,7 @@ What Arena measures, human pairwise preference votes converted to a Bradley-Terr
 | Published | 2026-01-28 |
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
-| Confidence | M |
+| Confidence | H |
 | **Total references** | **1** |
 | Cited in | S1 `#s10` |
 
@@ -1000,7 +1076,7 @@ The leaderboard formerly called LMArena, and before that Chatbot Arena, has been
 | Publisher | GitHub Pages |
 | Link | <https://artefact2.github.io/llm-sampling/> |
 | Published | 2024-07 |
-| Last retrieved | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **1** |
@@ -1022,8 +1098,8 @@ The nine sampler controls and their interaction. Behaviour reimplemented in Appe
 | Last retrieved | 2026-08-13 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
-| **Total references** | **5** |
-| Cited in | S1 `#s10` · S2 `#s5` ×3 · S4 `#sWS` |
+| **Total references** | **1** |
+| Cited in | S4 `#sWS` |
 
 A live leaderboard of capability index scores and cost per index task. Every figure drawn from it is a moving target and none of them is stable between terms.
 
@@ -1038,11 +1114,11 @@ A live leaderboard of capability index scores and cost per index task. Every fig
 | Publisher | Artificial Analysis |
 | Link | <https://artificialanalysis.ai/leaderboards/models> |
 | Published | *not applicable* |
-| Last retrieved | 2026-11-14 |
+| Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
-| **Total references** | **2** |
-| Cited in | S1 `#s10` ×2 |
+| **Total references** | **7** |
+| Cited in | S1 `#s10` ×4 · S1 `#s12` · S2 `#s5` ×2 |
 
 The current Intelligence Index scores of the leading models at a stated effort setting. A live leaderboard: every figure drawn from it is a moving target.
 
@@ -1057,13 +1133,13 @@ The current Intelligence Index scores of the leading models at a stated effort s
 | Publisher | Artificial Analysis |
 | Link | <https://artificialanalysis.ai/methodology/intelligence-benchmarking> |
 | Published | *not applicable* |
-| Last retrieved | 2026-11-14 |
+| Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
 | **Total references** | **1** |
 | Cited in | S1 `#s10` |
 
-What the Intelligence Index measures: a weighted average of 9 evaluations in four categories, scaled 0 to 100, at version 5.0.1.
+What the Intelligence Index measures: a weighted average of 9 evaluations in four categories, scaled 0 to 100, at version 5.0.2.
 
 ### Becker, J., Rush, N., Barnes, E., & Rein, D. (METR)
 
@@ -1293,6 +1369,25 @@ Assigned reading for Session 3: how project knowledge is retrieved once it excee
 
 General-purpose models over more than 800,000 verifiable legal questions, 58-88% hallucination; GPT-4 58%, GPT-3.5 69%, Llama 2 88%. Those three model names are a HISTORICAL FIXTURE: the finding is about those models and updating them to current names would falsify it.
 
+### Dakan, R., Feller, J., & Anthropic
+
+**AI Fluency: Framework and foundations**  
+`src-anthropic-fluency` · assigned_reading
+
+| | |
+|---|---|
+| Author | Dakan, R., Feller, J., & Anthropic |
+| Publisher | Anthropic Academy |
+| Link | <https://academy.claude.com/courses/ai-fluency-framework-foundations> |
+| Published | 2025 |
+| Last retrieved | 2026-12-08 |
+| Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
+| Confidence | H |
+| **Total references** | **1** |
+| Cited in | S1 `#s15` |
+
+The Delegation, Description, Discernment, Diligence framing. Assigned reading; no page claim rests on it.
+
 ### Daly, B., Director, Division of Investment Management
 
 **Artificial Intelligence and the Future of Investment Management**  
@@ -1345,8 +1440,8 @@ NARROW, AND IT WAS READ TOO WIDELY. The speech states that the core questions re
 | Last retrieved | 2026-11-29 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **2** |
-| Cited in | case-2 `#deliverable` · S2 `#sCase` |
+| **Total references** | **12** |
+| Cited in | case-2 `#brief` · case-2 `#deliverable` ×3 · case-2 `#built` ×2 · case-2 `#next` · S2 `#sCase` ×3 · S2 `#s12` ×2 |
 
 The 2024 final regulations on required minimum distributions, Treas. Reg. §§ 1.401(a)(9)-1 to -9; named as a citation inside the session-2 citation-triage items.
 
@@ -1441,7 +1536,7 @@ An email styled with HTML and CSS to set the font size to zero and the colour to
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **8** |
-| Cited in | S1 `#s14` ×2 · S4 `#s1` ×3 · S4 `#s7` · S4 `#s9` · S4 `#sCR` |
+| Cited in | S1 `#s14` · S1 `#s14c` · S4 `#s1` ×3 · S4 `#s7` · S4 `#s9` · S4 `#sCR` |
 
 FINRA's position that existing rules reach generative AI and that supervision is not suspended by the technology. Creates no new obligations.
 
@@ -1540,6 +1635,25 @@ In August 2025 stolen OAuth tokens from the Drift AI chatbot's Salesforce integr
 
 Members must make and preserve books and records under FINRA rules, the Exchange Act and its rules, in a format consistent with Exchange Act Rule 17a-4; records with no stated period are kept at least six years; correspondence under Rule 17a-4(b)(4) for three years, the first two in an easily accessible place.
 
+### Financial Industry Regulatory Authority
+
+**2027 FINRA Annual Regulatory Oversight Report: Artificial Intelligence, continuing and emerging trends**  
+`src-finra2027` · evidence
+
+| | |
+|---|---|
+| Author | Financial Industry Regulatory Authority |
+| Publisher | FINRA |
+| Link | <https://www.finra.org/rules-guidance/guidance/reports/2027-finra-annual-regulatory-oversight-report/ai> |
+| Published | 2026-12-07 |
+| Last retrieved | 2026-12-07 |
+| Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
+| Confidence | H |
+| **Total references** | **3** |
+| Cited in | S1 `#s14` ×2 · S1 `#s15` |
+
+The AI topic of FINRA's 2027 report: a quarter of member firms report using generative AI; effective practices for privacy, hallucination, vendor AI and AI agents; Notice 24-09 listed as a current resource. FINRA regulates broker-dealers, so for an RIA-only adviser this is a practice reference.
+
 ### Google
 
 **Prompting guide 101: A quick-start handbook for effective prompts**  
@@ -1549,13 +1663,13 @@ Members must make and preserve books and records under FINRA rules, the Exchange
 |---|---|
 | Author | Google |
 | Publisher | Google |
-| Link | <https://services.google.com/fh/files/misc/gemini-for-google-workspace-prompting-guide-101.pdf> |
+| Link | <https://web.archive.org/web/20260120054653/https://services.google.com/fh/files/misc/gemini-for-google-workspace-prompting-guide-101.pdf> |
 | Published | 2024-10 |
 | Last retrieved | **[UNVERIFIED, needs source]** |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **3** |
-| Cited in | S2 `#s6` · S5 `#s2` ×2 |
+| **Total references** | **4** |
+| Cited in | S2 `#s0` · S2 `#s6` · S5 `#s2` ×2 |
 
 The Persona-Task-Context-Format framework that session-2 Appendix B3 teaches and §02 scores against.
 
@@ -1673,6 +1787,25 @@ On the unpaid services (Google AI Studio and the free API quota), Google uses su
 
 The free tier's request limits are small, were cut in December 2025, and are now set per project; the only reliable figure is the one in your own AI Studio console.
 
+### Google
+
+**Gemini models**  
+`src-gemini-models` · evidence · **moving target**
+
+| | |
+|---|---|
+| Author | Google |
+| Publisher | Google AI for Developers |
+| Link | <https://ai.google.dev/gemini-api/docs/models> |
+| Published | *not applicable* |
+| Last retrieved | 2026-12-08 |
+| Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
+| Confidence | H |
+| **Total references** | **1** |
+| Cited in | S1 `#s10` |
+
+The Gemini 4 model names and ids, and the deprecation of Gemini 4 Argon effective 15 December 2026.
+
 ### Google DeepMind
 
 **SynthID**  
@@ -1758,13 +1891,13 @@ Notice to affected Illinois residents "in the most expedient time possible and w
 |---|---|
 | Author | Illinois General Assembly |
 | Publisher | Illinois Compiled Statutes |
-| Link | <https://www.ilga.gov/legislation/ilcs/fulltext.asp?DocName=003500050K203> |
+| Link | <https://www.ilga.gov/Documents/legislation/ilcs/documents/003500050K203.htm> |
 | Published | *not applicable* |
 | Last retrieved | 2026-10-12 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
-| **Total references** | **2** |
-| Cited in | case-2 `#deliverable` · S2 `#sCase` |
+| **Total references** | **5** |
+| Cited in | case-2 `#brief` · case-2 `#deliverable` · case-2 `#next` · S2 `#sCase` · S2 `#s12` |
 
 The Illinois provision behind CASE.md E.3's treatment of a Roth conversion as federally taxed and subtracted on the Illinois return; named as a citation inside the session-2 citation-triage items and the case-2 verification log, evidencing no page claim of its own.
 
@@ -1801,8 +1934,8 @@ The simplified method for a late portability election: an estate not required to
 | Last retrieved | 2026-10-12 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
-| **Total references** | **2** |
-| Cited in | case-2 `#deliverable` · S2 `#sCase` |
+| **Total references** | **3** |
+| Cited in | case-2 `#brief` · case-2 `#deliverable` · S2 `#sCase` |
 
 The IRS publication on IRA distributions, including required minimum distributions and Roth IRA distribution rules; named as a citation inside the session-2 citation-triage items.
 
@@ -1836,7 +1969,7 @@ The form on which a Roth conversion and any IRA basis are reported; named as a c
 | Publisher | IRS newsroom |
 | Link | <https://www.irs.gov/newsroom/understanding-irs-guidance-a-brief-primer> |
 | Published | not stated |
-| Last retrieved | 2026-10-13 |
+| Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
 | **Total references** | **1** |
@@ -1844,14 +1977,14 @@ The form on which a Roth conversion and any IRA basis are reported; named as a c
 
 Assigned reading for Session 2: the kinds of IRS guidance and what authority each carries, the frame for the citation-verification work.
 
-### Iskowitz, C.
+### Iskowitz, Craig
 
 **AI notetakers and compliance in wealth management: What firms need to know**  
 `src-iskowitz` · assigned_reading
 
 | | |
 |---|---|
-| Author | Iskowitz, C. |
+| Author | Iskowitz, Craig |
 | Publisher | WealthTech Today |
 | Link | <https://wealthtechtoday.com/2025/07/29/ai-notetakers-and-compliance-in-wealth-management-what-firms-need-to-know/> |
 | Published | 2025-07-29 |
@@ -1958,25 +2091,6 @@ Vanguard's framework attributes about 3 percentage points a year of potential ne
 
 Drawing on Kitces Research on Advisor Productivity, fielded autumn 2024: the greater-than-1:1 prep-and-follow-up ratio, the solo-versus-team adoption pattern, the UHNW drop-off, and the roughly fourfold rate for most-extensive against most-targeted plans.
 
-### Kitces.com
-
-**Kitces Research on Advisor Productivity (fourth edition, 2024 survey data)**  
-`src-kitces-productivity` · evidence
-
-| | |
-|---|---|
-| Author | Kitces.com |
-| Publisher | Kitces.com (Kitces Research) |
-| Link | <https://www.kitces.com/blog/advisor-productivity-key-drivers-practice-management-team-structure-revenue-client-pricing-success/> |
-| Published | 2025 |
-| Last retrieved | 2026-11-29 |
-| Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
-| Confidence | M |
-| **Total references** | **1** |
-| Cited in | S2 `#s12` |
-
-About two hours of preparation and follow-up per client meeting, more than one hour per meeting hour.
-
 ### Labotka, D., & Lamas, S.
 
 **Why do investors break up with their financial advisor?**  
@@ -2045,13 +2159,13 @@ A survey of 319 knowledge workers who shared 936 first-hand examples of using a 
 | Publisher | livebench.ai |
 | Link | <https://livebench.ai/> |
 | Published | *not applicable* |
-| Last retrieved | 2026-11-14 |
+| Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
-| Confidence | M |
+| Confidence | H |
 | **Total references** | **2** |
 | Cited in | S1 `#s10` ×2 |
 
-What LiveBench measures. Since its relaunch as LiveBench 2.0 the page is a script application and gave no release name to a plain fetch.
+What LiveBench 2.0 measures, its release dates, and the top of the 2026-11-06 release as the board renders it.
 
 ### Magesh, V., Surani, F., Dahl, M., Suzgun, M., Manning, C. D., & Ho, D. E.
 
@@ -2067,10 +2181,10 @@ What LiveBench measures. Since its relaunch as LiveBench 2.0 the page is a scrip
 | Last retrieved | **[UNVERIFIED, needs source]** |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **13** |
-| Cited in | S2 `#s10` ×3 · S3 `#s6` ×2 · S3 `#s15` · S3 `#s16` ×2 · S4 `#s6` ×3 · S4 `#sCR` · S5 `#sE3` |
+| **Total references** | **12** |
+| Cited in | S2 `#s10` ×2 · S3 `#s6` ×2 · S3 `#s15` · S3 `#s16` ×2 · S4 `#s6` ×3 · S4 `#sCR` · S5 `#sE3` |
 
-Over 200 preregistered legal queries, expert hand-scored, against Lexis+ AI, Westlaw AI-Assisted Research and GPT-4. Tools tested May 2024 — a historical fixture. The measured rates belong to the tools as they were on that date and must never be "updated".
+Over 200 preregistered legal queries, expert hand-scored, against Lexis+ AI, Westlaw AI-Assisted Research and GPT-4. Lexis+ AI, Ask Practical Law AI and GPT-4 were run between 22 March and 22 April 2024 and Westlaw AI-Assisted Research between 23 and 27 May 2024: a historical fixture. The measured rates belong to the tools as they were on that date and must never be "updated".
 
 ### Microsoft
 
@@ -2186,24 +2300,24 @@ A publicly reachable ClickHouse database belonging to DeepSeek held over a milli
 
 453 college-educated professionals (marketers, grant writers, consultants, data analysts, human-resource professionals, managers) given two occupation-specific, incentivised, mid-level professional writing tasks (a press release, a short report, an analysis plan, a delicate email), half randomly given access to ChatGPT for the second. Average time fell about 40% and output quality, graded blind by professionals in the same occupations, rose about 18%; the gap between weaker and stronger writers narrowed. A writing-task trial, not a planning one; stated as such on the page.
 
-### OpenAI
+### Onweller, H., Lumer, E., Huber, A., Ramchandani, P., Subbiah, V. K., & Feld, C.
 
-**API pricing**  
-`src-openai-pricing` · evidence · **moving target**
+**Cited but not verified: Parsing and evaluating source attribution in LLM deep research agents**  
+`src-onweller-2026` · evidence
 
 | | |
 |---|---|
-| Author | OpenAI |
-| Publisher | OpenAI Platform |
-| Link | <https://developers.openai.com/api/docs/pricing> |
-| Published | *not applicable* |
-| Last retrieved | **[UNVERIFIED, needs source]** |
+| Author | Onweller, H., Lumer, E., Huber, A., Ramchandani, P., Subbiah, V. K., & Feld, C. |
+| Publisher | arXiv preprint 2605.06635 |
+| Link | <https://arxiv.org/abs/2605.06635> |
+| Published | 2026-05-07 |
+| Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
-| **Total references** | **1** |
-| Cited in | S2 `#s5` |
+| **Total references** | **2** |
+| Cited in | S2 `#s10` · S2 `#s12` |
 
-Per-token input and output rates for the GPT-5.6 Sol, Terra and Luna tiers, as carried in session-2's MODELS array.
+Preprint, abstract only: "even the strongest frontier models maintain link validity above 94% and relevance above 80%, yet achieve only 39-77% factual accuracy"; accuracy falls as tool calls rise from 2 to 150. Not peer reviewed; an LLM-as-judge method; the models tested are earlier than the December 2026 flagships. Label it a preprint wherever it is cited.
 
 ### OpenAI
 
@@ -2219,8 +2333,8 @@ Per-token input and output rates for the GPT-5.6 Sol, Terra and Luna tiers, as c
 | Last retrieved | **[UNVERIFIED, needs source]** |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
-| **Total references** | **5** |
-| Cited in | case-4 `#next` · S4 `#s3` ×3 · S4 `#sCR` |
+| **Total references** | **6** |
+| Cited in | case-4 `#next` · S1 `#s10` · S4 `#s3` ×3 · S4 `#sCR` |
 
 On the Free, Plus and Pro plans the "Improve the model for everyone" setting is on by default and can be switched off under Data controls. ChatGPT Business (formerly Team), Enterprise, Edu, ChatGPT for Healthcare and the API are not used for training by default. Chats stay in the account until deleted; a deleted chat is removed from OpenAI's systems within 30 days; temporary chats are kept up to 30 days and not used for training. Every one of these is a term the vendor can change without notice.
 
@@ -2273,13 +2387,70 @@ Images from ChatGPT, Codex and the API carry C2PA content credentials and a Goog
 | Publisher | OpenAI; a summary of Kalai, Nachum, Vempala and Zhang, arXiv:2509.04664 |
 | Link | <https://openai.com/index/why-language-models-hallucinate/> |
 | Published | 2025-09-05 |
-| Last retrieved | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
-| Confidence | M |
+| Confidence | H |
 | **Total references** | **1** |
 | Cited in | S0.1 `#s11` |
 
 OpenAI's short account of why training and evaluation reward guessing over acknowledging uncertainty. The assigned ten-minute reading; the paper behind it is src-kalai.
+
+### OpenAI
+
+**ChatGPT pricing**  
+`src-chatgpt-pricing` · evidence · **moving target**
+
+| | |
+|---|---|
+| Author | OpenAI |
+| Publisher | chatgpt.com |
+| Link | <https://chatgpt.com/pricing/> |
+| Published | *not applicable* |
+| Last retrieved | 2026-12-08 |
+| Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
+| Confidence | H |
+| **Total references** | **1** |
+| Cited in | S1 `#s10` |
+
+ChatGPT individual plan prices (Free, Go, Plus, Pro) and the Business seat prices, as the pricing page rendered them on 8 December 2026.
+
+### OpenAI
+
+**Using GPT-6.2**  
+`src-openai-prompt-guidance` · evidence · **moving target**
+
+| | |
+|---|---|
+| Author | OpenAI |
+| Publisher | OpenAI API docs |
+| Link | <https://developers.openai.com/api/docs/guides/prompt-guidance> |
+| Published | *not applicable* |
+| Last retrieved | 2026-12-07 |
+| Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
+| Confidence | H |
+| **Total references** | **2** |
+| Cited in | S1 `#s2` · S1 `#s8` |
+
+OpenAI's guide for its newest API models (GPT-6.2 Astra and Sol). Used for: "specify the outcome the model should complete and which decisions need the user's input"; revisit "be concise"; "Treat your final answer as the user's first look at your work"; and the unsupported sampling parameters (FACTS openai-sampling-params-unsupported). The longer GPT-5.6 guide (developers.openai.com/api/docs/guides/prompt-guidance-gpt-5p6, also read in full) carries "Describe the destination rather than prescribing every step" and "Avoid unnecessary absolute rules"; the current page does not repeat those lines.
+
+### OpenAI
+
+**A model guide for the GPT-6 family**  
+`src-openai-model-guide-gpt6` · evidence
+
+| | |
+|---|---|
+| Author | OpenAI |
+| Publisher | OpenAI |
+| Link | <https://openai.com/index/practical-guide-building-gpt-6/> |
+| Published | 2026-10-02 |
+| Last retrieved | 2026-12-07 |
+| Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
+| Confidence | H |
+| **Total references** | **2** |
+| Cited in | S2 `#s6b` · S2 `#sDel` |
+
+OpenAI's plain-language guide. Used for the four parts of a clear assignment ("the result you want, who it's for, the relevant context and constraints, and what counts as done") and for decision boundaries ("State which actions can proceed independently and which require approval, replacing blanket \"always ask\" rules with clear boundaries.").
 
 ### OWASP GenAI Security Project
 
@@ -2406,7 +2577,7 @@ A planning-software agent that reads the client's plan data inside the software,
 | Publisher | Journal of Educational Psychology, 107(3), 900–908 |
 | Link | <https://doi.org/10.1037/edu0000001> |
 | Published | 2015 |
-| Last retrieved | 2026-08-29 |
+| Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **1** |
@@ -2461,7 +2632,7 @@ Agents "are typically just LLMs using tools based on environmental feedback in a
 |---|---|
 | Author | State of California; United States Congress |
 | Publisher | Statutory text |
-| Link | <https://law.justia.com/codes/california/code-pen/part-1/title-15/chapter-1-5/section-632> |
+| Link | <https://www.govinfo.gov/link/uscode/18/2511?link-type=html> |
 | Published | *not applicable* |
 | Last retrieved | **[UNVERIFIED, needs source]** |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
@@ -2504,10 +2675,10 @@ Conversations shared from ChatGPT with the "make this chat discoverable" box tic
 | Last retrieved | *not applicable* |
 | Last verified by the instructor | *not applicable* |
 | Confidence | L |
-| **Total references** | **95** |
-| Cited in | case-1 `#brief` · case-1 `#commit` · case-1 `#deliverable` · case-1 `#built` · case-2 `#brief` · case-2 `#commit` · case-2 `#deliverable` ×2 · case-2 `#built` · case-3 `#brief` · case-3 `#commit` · case-3 `#deliverable` · case-3 `#built` · case-4 `#brief` · case-4 `#commit` · case-4 `#deliverable` · case-4 `#built` · case-4 `#next` · case-5 `#brief` · case-5 `#commit` · case-5 `#deliverable` ×2 · case-5 `#built` · case-5 `#next` · S1 `#sCase` · S2 `#sCase` ×2 · S2 `#s6b` · S2 `#sZ` · S2 `#sDel` · S3 `#sCase` · S3 `#s2` · S3 `#s4` · S3 `#sRag` · S3 `#s6` ×2 · S3 `#sPrep` · S3 `#s7` · S3 `#s9` · S3 `#s10` · S3 `#sChk` · S3 `#sOff` ×2 · S3 `#s12` · S3 `#s13` · S3 `#s16` · S4 `#s0` · S4 `#sCase` ×2 · S4 `#s2` ×3 · S4 `#sAnon` · S4 `#s3` · S4 `#s4` · S4 `#sRSP` · S4 `#s7` · S4 `#s5` · S4 `#s6` · S4 `#sWS` · S4 `#sAud` · S4 `#sW1` · S4 `#sW2` · S4 `#sD` · S4 `#s9` · S4 `#sCR` ×4 · S5 `#s0` · S5 `#sCase` · S5 `#s1` ×3 · S5 `#sE3` · S5 `#sE4` ×2 · S5 `#sE2` ×2 · S5 `#sE6` ×2 · S5 `#s2` ×3 · S5 `#s3` ×2 · S5 `#s4` · S5 `#sE1` · S5 `#s5` · S5 `#s7` · S5 `#s6` · S5 `#sLib` ×2 · S5 `#sE5` ×2 |
+| **Total references** | **101** |
+| Cited in | case-1 `#brief` · case-1 `#commit` · case-1 `#deliverable` · case-1 `#built` · case-2 `#brief` ×2 · case-2 `#commit` · case-2 `#deliverable` ×2 · case-2 `#built` · case-3 `#brief` · case-3 `#commit` · case-3 `#deliverable` · case-3 `#built` · case-4 `#brief` · case-4 `#commit` · case-4 `#deliverable` · case-4 `#built` · case-4 `#next` · case-5 `#brief` · case-5 `#commit` · case-5 `#deliverable` ×2 · case-5 `#built` · case-5 `#next` · S1 `#sCase` · S1 `#s9` · S2 `#s0` ×3 · S2 `#sCase` ×2 · S2 `#s6b` · S2 `#sZ` · S2 `#s9` · S2 `#sDel` · S3 `#sCase` · S3 `#s2` · S3 `#s4` · S3 `#sRag` · S3 `#s6` ×2 · S3 `#sPrep` · S3 `#s7` · S3 `#s9` · S3 `#s10` · S3 `#sChk` · S3 `#sOff` ×2 · S3 `#s12` · S3 `#s13` · S3 `#s16` · S4 `#s0` · S4 `#sCase` ×2 · S4 `#s2` ×3 · S4 `#sAnon` · S4 `#s3` · S4 `#s4` · S4 `#sRSP` · S4 `#s7` · S4 `#s5` · S4 `#s6` · S4 `#sWS` · S4 `#sAud` · S4 `#sW1` · S4 `#sW2` · S4 `#sD` · S4 `#s9` · S4 `#sCR` ×4 · S5 `#s0` · S5 `#sCase` · S5 `#s1` ×3 · S5 `#sE3` · S5 `#sE4` ×2 · S5 `#sE2` ×2 · S5 `#sE6` ×2 · S5 `#s2` ×3 · S5 `#s3` ×2 · S5 `#s4` · S5 `#sE1` · S5 `#s5` · S5 `#s7` · S5 `#s6` · S5 `#sLib` ×2 · S5 `#sE5` ×2 |
 
-Entirely synthetic. Every figure, document and family fact is invented, including the 2011 wills, the 2009 beneficiary form, the 2024 Roth conversion memorandum and the meeting transcript. Not based on any client, living or dead.
+Entirely synthetic. Every figure, document and family fact is invented, including the 2011 wills, the 2009 beneficiary form and the 2024 Roth conversion memorandum. Not based on any client, living or dead.
 
 ### Trail of Bits
 
@@ -2689,13 +2860,13 @@ The compliance dates of the 2024 amendments, 3 December 2025 for larger entities
 |---|---|
 | Author | United States Congress |
 | Publisher | Division T of the Consolidated Appropriations Act, 2023, Pub. L. 117-328 |
-| Link | <https://www.congress.gov/bill/117th-congress/house-bill/2617> |
+| Link | <https://www.govinfo.gov/content/pkg/PLAW-117publ328/html/PLAW-117publ328.htm> |
 | Published | 2022-12-29 |
 | Last retrieved | 2026-10-12 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
-| **Total references** | **8** |
-| Cited in | case-2 `#deliverable` ×3 · case-2 `#next` · S2 `#sCase` ×3 · S2 `#s12` |
+| **Total references** | **7** |
+| Cited in | case-2 `#brief` · case-2 `#deliverable` ×3 · S2 `#sCase` ×3 |
 
 The statutory source of the applicable age for required minimum distributions; named as a citation inside the session-2 citation-triage items, evidencing no page claim.
 
@@ -2732,8 +2903,8 @@ n = 2,906 advisors, 95% at fee-only RIA or dually registered firms. 52.2% using 
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **2026-08-23** |
 | Confidence | H |
-| **Total references** | **25** |
-| Cited in | S0.1 `#s11` · S1 `#s2` · S1 `#s3` ×2 · S1 `#s5` · S1 `#s4` · S1 `#s15` · S2 `#s0` · S2 `#s1` ×2 · S2 `#s2` ×2 · S2 `#s3` ×2 · S2 `#s4` · S2 `#s12` · S3 `#s2` ×2 · S3 `#s7` · S3 `#s16` · S4 `#sWS` · S4 `#s9` · S4 `#sCR` · S5 `#sE3` ×2 |
+| **Total references** | **27** |
+| Cited in | S0.1 `#s11` · S1 `#s2` · S1 `#s3` ×3 · S1 `#s5` · S1 `#s4` · S1 `#s15` · S2 `#s0` · S2 `#s1` ×2 · S2 `#s2` ×2 · S2 `#s3` ×2 · S2 `#s4` · S2 `#s12` ×2 · S3 `#s2` ×2 · S3 `#s7` · S3 `#s16` · S4 `#sWS` · S4 `#s9` · S4 `#sCR` · S5 `#sE3` ×2 |
 
 The mechanism of next-token prediction, the temperature passage, tokenisation and the GPT-2 token values, embeddings and vector lengths, the parenthesis-counting limit, and the brain-scale comparison. A February 2023 essay describing a 2020-era model; three of its structural claims are stale and session-4 Appendix D6 is about exactly that.
 
@@ -2770,8 +2941,8 @@ The assigned reading for §05, from the Journal of Accountancy's A&A Focus serie
 | Last retrieved | **[UNVERIFIED, needs source]** |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **1** |
-| Cited in | S2 `#s6` |
+| **Total references** | **3** |
+| Cited in | S2 `#s6` · S2 `#s12` ×2 |
 
 The study design and its null result: adding a persona to a system prompt did not improve measured performance.
 
@@ -2788,28 +2959,33 @@ source that does not belong in that lesson's footer.
 
 | Source | Kind | Listed by | Exempt? |
 |---|---|---|---|
-| `src-anthropic-aup` | evidence |  | **NO — finding** |
-| `src-claude-financial-advisors` | evidence |  | **NO — finding** |
-| `src-anthropic-prompting` | evidence |  | **NO — finding** |
-| `src-anthropic-prompting-newest` | evidence |  | **NO — finding** |
 | `src-anthropic-chrome-permissions` | evidence |  | **NO — finding** |
-| `src-anthropic-chrome-safely` | evidence |  | **NO — finding** |
 | `src-anthropic-skills-best-practices` | evidence |  | **NO — finding** |
 | `src-agent-skills-aaif` | evidence |  | **NO — finding** |
 | `src-claude-personal-finance` | evidence |  | **NO — finding** |
 | `src-capitalone` | background |  | yes, by kind |
 | `src-colorado-sb26-189` | authority |  | yes, by kind |
-| `src-finra2027` | evidence |  | **NO — finding** |
+| `src-finra2507` | evidence | S3 | **NO — finding** |
 | `src-finra-agents-2026` | evidence |  | **NO — finding** |
 | `src-hallowell` | fabricated | S4 | yes, by kind |
-| `src-kitces-advisortech` | background |  | yes, by kind |
+| `src-kitces-advisortech` | background | S3 | yes, by kind |
 | `src-kessler` | fabricated | S2 | yes, by kind |
+| `src-kitces-productivity` | evidence |  | **NO — finding** |
 | `src-morningstar` | background | S2 | yes, by kind |
 | `src-laplace` | background | S2 | yes, by kind |
-| `src-onweller-2026` | evidence |  | **NO — finding** |
+| `src-openai-pricing` | evidence |  | **NO — finding** |
 | `src-openai-deprecations` | evidence |  | **NO — finding** |
-| `src-openai-prompt-guidance` | evidence |  | **NO — finding** |
-| `src-openai-model-guide-gpt6` | evidence |  | **NO — finding** |
 | `src-rao-2026` | evidence |  | **NO — finding** |
-| `src-kitces-notetaker-risks` | evidence |  | **NO — finding** |
+| `src-kitces-notetaker-risks` | evidence | S3 | **NO — finding** |
 | `src-equifax` | background |  | yes, by kind |
+
+**Cited elsewhere, listed without a chip here.** The corpus-wide count
+above hides these, because the source is genuinely used — just not in the
+lesson whose footer names it.
+
+| Source | Listed by | Cited in |
+|---|---|---|
+| `src-t3-survey` | S3 | S2, S5 |
+| `src-finra2614` | S3 | S4 |
+| `src-anthropic-ctx-eng` | S3 | S4 |
+| `src-claude-financial-advisors` | S3 | S2 |

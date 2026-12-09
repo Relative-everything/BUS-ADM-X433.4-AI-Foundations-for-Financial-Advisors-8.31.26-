@@ -705,6 +705,23 @@
   "notes": "The runbook seed carried 34-103244, which is an unrelated NYSE notice; the correct Exchange Act release is 34-103247. The Commission \"does not intend to issue final rules with respect to these proposals\". Re-read 2026-12-07 (P2-regulation, sec.gov page through the fetch tool, which returns short quotations): release numbers \"33-11377, 34-103247, IA-6885, IC-35635\", issued June 12, 2025, Federal Register 17 June 2025 (document 2025-11110), \"The Commission does not intend to issue final rules with respect to these proposals.\" The count of 13 other proposals was not re-checked. No AI or predictive-analytics proposal appears among SEC press-release headlines from 27 May to 4 December 2026 (headlines only)."
  },
  {
+  "id": "finra-ai-records-open",
+  "statement": "FINRA has asked twice whether and how records of AI-generated meeting transcripts and summaries should be kept, and has published no answer",
+  "value": "Notice 25-07 (2025-04-14) and Notice 26-14 (2026-07-09, comments closed 2026-09-11) both ask about recordkeeping for AI-generated or automatically generated communications; no rule or guidance answering either appears in FINRA's notices index through Notice 26-25 (2026-11-30)",
+  "unit": "",
+  "applies_to": [
+   "session-3"
+  ],
+  "source_url": "https://www.finra.org/rules-guidance/notices/25-07",
+  "source_title": "FINRA Regulatory Notices 25-07 and 26-14; FINRA notices index for 2026",
+  "retrieved": "2026-12-07",
+  "confidence": "H",
+  "volatility": "high",
+  "reverify_before": "each-session",
+  "retired_values": [],
+  "notes": "Added 2026-12-08 (Pass E) from findings/P2-regulation.md item 3, all pages read on finra.org on 2026-12-07. Notice 25-07 asks: \"What are members' recordkeeping challenges regarding AI-generated communications and how do these challenges vary based on the type of AI-generated communication (e.g., AI-powered chatbot, AI-generated transcripts or summaries of meetings)?\" and says these technologies have \"raised novel questions about their ability to comply with the applicable SEC and FINRA recordkeeping rules and whether such rules need to be updated.\" Notice 26-14 asks about \"supervising and recordkeeping communications that are primarily factual in nature and automatically generated without human intervention\". Also read: Notice 24-10 (2024-07-30), the policy \"Prohibiting Members From Recording FINRA Calls and Meetings\", which names AI tools that \"integrate with virtual meeting applications to record audio and video\". FINRA writes for broker-dealers. No FINRA or SEC page opened in that run states whether an AI note-taker's transcript or summary is a required record, and nothing was read on how SEC Rule 204-2 treats one for a registered adviser: that side is not established here. The instructor confirms this characterisation before the section is taught."
+ },
+ {
   "id": "ai-policy-requirement",
   "statement": "No rule names an \"AI use policy\"; existing rules and examination expectations apply",
   "value": "No SEC or FINRA rule requires a document called an AI use policy; Advisers Act Rule 206(4)-7 compliance policies, Regulation S-P and Rule 204-2 recordkeeping govern AI use, and the FY2027 examination priorities say examiners will review policies and procedures relating to monitoring AI and whether representations are fair and accurate",
