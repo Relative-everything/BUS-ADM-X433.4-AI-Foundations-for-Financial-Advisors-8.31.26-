@@ -9,7 +9,7 @@ appendix index drifted. Every row below is derived from a `moving_target` record
 in `SOURCES.md` and from the chips the corpus actually carries.
 
 **81 of 173 works are moving targets, feeding 409 of
-816 references.**
+818 references.**
 
 
 ---

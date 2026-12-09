@@ -24,8 +24,8 @@
  },
  "session-3/index.html": {
   "t-s1": {"in": "#brLock"}, "t-sCase": {"in": "#c3Lock", "needs": "textarea"}, "t-s2": null, "t-s3": {"in": "#pairLock"},
-  "t-s4": {"in": "#qLock"}, "t-sRag": {"in": ".lbox"}, "t-s6": {"in": "#grLock", "needs": "input[type=number]"}, "t-sPrep": {"in": "#ppLock"}, "t-s7fig": null,
-  "t-s7": {"in": "button.btn.sel"}, "t-s9": null, "t-s10": {"in": "#siLock"}, "t-sChk": {"in": ".lbox"}, "t-s11": {"in": "button.btn.sel"},
+  "t-s4": {"in": "#qLock"}, "t-sRag": {"in": ".lbox"}, "t-s6": {"in": "#grLock", "needs": "input[type=number]"}, "t-sPrep": {"in": "#ppLock"},
+  "t-s7": {"in": "button.btn.sel"}, "t-s9": {"in": "#chLock"}, "t-s10": {"in": "#siLock"}, "t-sChk": {"in": ".lbox"}, "t-s11": {"in": "button.btn.sel"},
   "t-sOff": {"in": "#prepLock"}, "t-s12": {"in": "button.btn.sel"}, "t-sPolQ": {"in": "button.btn.ghost"}, "t-sPol": null,
   "t-s13": {"in": ".lbox"}, "t-s15": {"in": "button.btn.sel"}, "t-s16": {"in": "#clGo", "needs": "input[type=text]"}
  },

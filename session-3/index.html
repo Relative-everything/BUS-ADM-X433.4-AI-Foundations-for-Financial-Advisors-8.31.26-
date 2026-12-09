@@ -950,6 +950,7 @@ table.c3tab b.flag{color:var(--warn)}
 .pk[aria-pressed=true]{border-color:var(--on);background:var(--on-bg);color:var(--on);box-shadow:inset 0 0 0 1px var(--on)}
 .pk[aria-pressed=true]::before{content:"\25CF\00a0"}
 .pk:disabled{cursor:default;opacity:1}
+.pk.wait:disabled{opacity:.5}
 .pk.key{outline:2px dashed var(--on);outline-offset:2px}
 .pk.key::after{content:"\00a0\2713"}
 .pk.miss{border-color:var(--warn);color:var(--warn)}
@@ -1972,36 +1973,34 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <!-- APXSTUB:BEGIN --><div class="apxstub"><b>C4 &middot; Grounding Compared With Fine-Tuning</b><span>5 min &middot; standard &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
   <div class="eyebrow"><span>Appendix C4 &middot; Two ways to teach it your file</span><span class="mins">5 min</span></div>
   <h2>Grounding Compared With Fine-Tuning</h2>
+  <p class="backl"><a href="#s6">Back to the core section this follows: what grounding fixes</a></p>
 
-  <p class="big">Grounding changes what the model reads. Fine-tuning changes what the model is. For a planning practice, grounding wins, because your facts change and need citing.</p>
-
-  <ul class="pts">
-    <li><b>Wolfram's version.</b> Tell the model something once, in the prompt, and it will use it. Your house style might be worth tuning. Your facts are not.</li>
-  </ul>
-
-  <div class="panel" data-task="t-s7fig" data-comp="stepped-comparison">
-    <span class="do">Watch this: 1 minute</span>
-    <h4>The Beneficiary Form Is Replaced on Tuesday</h4>
-    <p class="hint">Same question on Wednesday, two architectures. Step through the week.</p>
-    <p style="margin:0 0 8px"><span class="sim">A hypothetical week; the replacement beneficiary form is not in the Cole file (the form on file is dated 11 May 2009)</span></p>
-    <div id="tunWrap"></div>
-    <div class="row" style="margin-top:10px">
-      <button class="btn sel mini" id="tunD0" type="button">Monday</button>
-      <button class="btn sel mini" id="tunD1" type="button">Tuesday</button>
-      <button class="btn sel mini" id="tunD2" type="button">Wednesday</button>
-    </div>
-  </div>
+  <p class="big">Grounding changes what the model reads. Fine-tuning, further training of a model on your own examples, changes what the model is.</p>
 
   <div class="panel" data-task="t-s7" data-comp="commit-first-mcq" data-commit-in="button.btn.sel">
-    <span class="do">Do this now: 2 minutes</span>
+    <span class="do">Do this now: 3 minutes</span>
     <h4>The Tuesday Test</h4>
-    <p class="hint">Pick one. The choice locks and the feedback is written for the option you chose.</p>
+    <p class="hint">Pick one before you see the week drawn. The choice locks, the feedback is written for the option you chose, and the figure under it then plays Monday to Wednesday.</p>
     <div class="quiz panel" id="tuneWrap" style="margin:0;border:none;padding:0"></div>
+    <h4 style="margin-top:22px">The Beneficiary Form Is Replaced on Tuesday</h4>
+    <p style="margin:0 0 8px"><span class="sim">A hypothetical week; the replacement beneficiary form is not in the Cole file (the form on file is dated 11 May 2009)</span></p>
+    <div class="scrollx"><div id="tunWrap" class="wide"></div></div>
+    <div class="pkrow" role="group" aria-label="Day shown in the figure">
+      <button class="pk wait" id="tunD0" type="button" aria-pressed="false" disabled>Monday</button>
+      <button class="pk wait" id="tunD1" type="button" aria-pressed="false" disabled>Tuesday</button>
+      <button class="pk wait" id="tunD2" type="button" aria-pressed="false" disabled>Wednesday</button>
+    </div>
+    <p class="fbk" id="tunMsg" aria-live="polite">The day buttons work once you have picked, or used the button that shows the answer without a pick.</p>
   </div>
 
-  <p class="src">Wolfram (2023), "Beyond Basic Training": the tell-it-once observation and the "riding on top of the framework it already has" limit <span class="conf h" data-src="src-wolfram">H</span>. Anthropic (19 Sep 2024): under roughly 200,000 tokens, about 500 pages, put the whole corpus in the prompt <span class="conf h" data-src="src-anthropic-ctx">H</span>. The comparison is a design judgement for this lesson <span class="conf l" data-src="src-case">L</span>.</p>
+  <div class="check" data-gate="g6"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Answer, then read the feedback on your option and step through the week.</div></div>
 
-  <div class="check" data-gate="g6"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Answer, then read the feedback on your option.</div></div>
+  <ul class="pts">
+    <li><b>Wolfram&rsquo;s version.</b> Tell the model something once, in the prompt, and it will use it. The limit, in his words: &ldquo;It can &lsquo;integrate&rsquo; it only if it&rsquo;s basically riding in a fairly simple way on top of the framework it already has.&rdquo; <span class="conf h" data-src="src-wolfram">H</span></li>
+    <li><b>Why ground rather than tune.</b> For a planning practice the facts change and each one needs a page to point at. A grounded tool reads the replaced document the next time it is asked and can cite it. A tuned model carries the old fact until it is retrained and has no document to cite. Your house style might be worth tuning. Your facts are not. <span class="conf l" data-src="src-case">L, design judgement</span></li>
+  </ul>
+
+  <p class="src">Wolfram (2023), &ldquo;Beyond Basic Training&rdquo;: the tell-it-once observation and the quoted limit <span class="conf h" data-src="src-wolfram">H</span>. Anthropic (19 Sep 2024): under roughly 200,000 tokens, about 500 pages, put the whole corpus in the prompt <span class="conf h" data-src="src-anthropic-ctx">H</span>. The comparison is a design judgement for this lesson <span class="conf l" data-src="src-case">L</span>.</p>
 
 </section>
 
@@ -2009,8 +2008,26 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <!-- APXSTUB:BEGIN --><div class="apxstub"><b>C5 &middot; The Advisor Meeting Workflow: Prep, Capture, Summarise, Follow-Up, Log</b><span>6 min &middot; standard &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
   <div class="eyebrow"><span>Appendix C5 &middot; The workflow</span><span class="mins">6 min</span></div>
   <h2>The Advisor Meeting Workflow: Prep, Capture, Summarise, Follow-Up, Log</h2>
+  <p class="backl"><a href="#s6">Back to the core section this follows: what grounding fixes</a></p>
 
-  <p class="big">Five stages as a chain: a mistake at any stage is inherited by every stage after it, and the log is what an examiner reads.</p>
+  <p class="big">Five stages as a chain. A skipped check is inherited by every later stage, and the question is who finds out first.</p>
+
+  <div class="panel" data-task="t-s9" data-comp="symptom-diagnoser">
+    <span class="do">Do this now: 4 minutes</span>
+    <h4>Who Notices First?</h4>
+    <p class="hint">Five stages of the Coles&rsquo; review. Suppose the check at a stage is skipped. Under each stage, choose who is first to notice the mistake. Then lock all five.</p>
+    <div id="chRows"></div>
+    <div class="row" style="margin-top:10px">
+      <button class="btn" id="chLock" type="button" data-commit>Lock my five</button>
+      <button class="btn ghost" id="chShow" type="button">Show who notices without answering</button>
+    </div>
+    <p class="fbk" id="chMsg" aria-live="polite"></p>
+    <div id="chTally" class="fbk" aria-live="polite"></div>
+    <div class="scrollx"><div id="chainWrap" class="wide"></div></div>
+    <div id="chainOut" class="mpanel" aria-live="polite"><span class="hd">The stage</span><span class="nil">After you lock, choose a stage on the chain: what the tool does, the check before it moves on, what skipping costs.</span></div>
+  </div>
+
+  <div class="check" data-gate="g7"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Lock your five, then open every stage. Which check do you already do?</div></div>
 
   <ul class="pts">
     <li><b>Prep.</b> A grounded assistant reads the file and drafts the agenda.</li>
@@ -2024,17 +2041,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   <p>Which of the seven planning steps a tool may not take: <a href="../session-2/index.html#s9">Session 2, the seven-step section</a>.</p>
 
-  <div class="panel" data-task="t-s9" data-comp="symptom-diagnoser">
-    <span class="do">Do this now: 4 minutes</span>
-    <h4>Click a Stage in Meg and David's Annual Review</h4>
-    <p class="hint">Say the number of the stage whose skipped check is first seen at an examination. Then click each stage: what the tool does, the check before it moves on, what skipping costs.</p>
-    <div id="chainWrap"></div>
-    <div id="chainOut" class="mpanel"><span class="hd">The stage</span><span class="nil">Click a stage.</span></div>
-  </div>
-
-  <p class="src">The five stages are the Session 3 syllabus sequence. Kitces (17 March 2025) documents advisor tools spanning the cycle: summary, CRM capture, tasks, recap, next agenda <span class="conf m" data-src="src-kitces-notetakers">M</span>. The failures are synthetic <span class="conf l" data-src="src-case">L</span>.</p>
-
-  <div class="check" data-gate="g7"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Click every stage. Which check do you already do?</div></div>
+  <p class="src">The five stages are the Session 3 syllabus sequence. Kitces (17 March 2025) documents advisor tools spanning the cycle: summary, CRM capture, tasks, recap, next agenda <span class="conf m" data-src="src-kitces-notetakers">M</span>. The failures, and who notices each, are synthetic <span class="conf l" data-src="src-case">L</span>.</p>
 
 </section>
 
@@ -2589,7 +2596,7 @@ function mkSorter(cfg){
 /* ===== shared quiz (family 3): options lock on the first pick; feedback is
    written per option. Harvest anchor: this page's §08 three-way quiz at
    765dff3, generalised so each item carries its own options. ===== */
-function mkQuiz(host,items,scoreEl,gate){
+function mkQuiz(host,items,scoreEl,gate,cb){
  var done=0,right=0;
  items.forEach(function(it){
   var d=document.createElement('div');d.className='qitem';
@@ -2605,6 +2612,7 @@ function mkQuiz(host,items,scoreEl,gate){
     d.classList.add('done');done++;if(ok)right++;
     if(scoreEl)scoreEl.textContent=done+' of '+items.length+' answered \u00b7 '+right+' correct';
     if(done===items.length&&gate&&typeof mark==='function')mark(gate);
+    if(cb)cb(k,it);
    }});
   host.appendChild(d);
  });
@@ -2614,7 +2622,7 @@ function mkQuiz(host,items,scoreEl,gate){
    var it=items[i],fb=d.querySelector('.qfb'),lab='';it.opts.forEach(function(o,j){if(o.k===it.a)lab='('+String.fromCharCode(97+j)+') '+o.t});
    fb.className='qfb';fb.innerHTML='<b>Answer: '+esc(lab)+'</b><br>'+esc(it.fb[it.a]);d.classList.add('done');
    [].slice.call(d.querySelectorAll('.qbtns button')).forEach(function(b){b.disabled=true})});
-  sh.disabled=true}
+  sh.disabled=true;if(cb)cb(null,null)}
  var sh=document.createElement('button');sh.type='button';sh.className='btn ghost';sh.textContent=items.length>1?'Show the answers without choosing':'Show the answer without choosing';
  sh.style.marginTop='10px';sh.onclick=showAll;host.appendChild(sh);REVEALS.push(showAll);
 }
@@ -3434,42 +3442,48 @@ var TUNE=[
       ft:'No. The old name stays inside the model until it is retrained, which is a project, not an edit. And when it answers, it cannot cite the document the name came from, because the name is no longer in a document.',
       gen:'No. It was never given the form at all, old or new. Anything it says about the beneficiary is a guess dressed as an answer, and the only way to find out is after it reaches David.'}}
 ];
-mkQuiz($('tuneWrap'),TUNE,null,'g6');
 
 /* ================= 9. Workflow chain ================= */
 var CHAIN=[
  {s:'Prep',ai:'Reads the Cole file and drafts the agenda: what changed since last year, what is still open, what to ask.',
-  chk:'Read the draft against the file. In §02 the retriever put the 2024 memo first for a question about David’s plan, and that memo is superseded by the 2026 plan description.',
+  sk:'The draft agenda is not read against the file.',
+  chk:'Read the draft against the file. In section 02 the retriever put the 2024 memo first for a question about David’s plan, and that memo is superseded by the 2026 plan description.',
   skip:['Capture: you open the review on the wrong plan assumption, and it is now in the transcript in your voice.',
         'Follow-up: the recap email repeats it to Meg and David.',
         'Log: the record carries a plan rule that was true in 2024.'],
   v:'Visible at follow-up, to David, who knows his own plan changed in January. Your client is the detector.'},
  {s:'Capture',ai:'Records and transcribes the meeting. Nothing else.',
+  sk:'The recording starts four minutes late.',
   chk:'Consent is given and the recording is running before anyone says anything that matters. Start it four minutes late in the Cole review and Meg’s two items, her mother’s care and Emma’s debt, are never captured.',
   skip:['Summarise: whatever was said before the recording started is not in the transcript, and an absence produces no error.',
         'Follow-up: the recap looks complete and clean.',
         'Log: the file shows a review in which nothing changed.'],
   v:'Never visible. Nothing in the chain compares what was said to what was captured.'},
  {s:'Summarise',ai:'Pulls decisions, action items and open questions out of the transcript.',
+  sk:'The summary is not read against the transcript.',
   chk:'Read the summary against the transcript before it goes anywhere. A tool that files David’s “I will pull the current form this week” as an aside drops the beneficiary-form action item.',
   skip:['Follow-up: the form never reaches the client’s task list.',
         'Log: no task is created and nobody owns the beneficiary form.',
         'Next prep: the next agenda is built from the log, so the request is gone for good.'],
   v:'Never visible, and it compounds: each cycle rebuilds prep from the thinner log.'},
  {s:'Follow-up',ai:'Drafts the recap email and the task list from the summary.',
+  sk:'An amount the meeting left open goes out stated as decided.',
   chk:'Every fact in the recap is stated the way it was said: asserted, decided, or still open. A draft that states a conversion amount as decided, when the meeting only agreed to re-run the numbers, has turned an open item into advice.',
   skip:['Client: David reads a settled amount and may ask his plan administrator to process it.',
         'Log: the email is filed as the record of what was advised.'],
   v:'Visible at once, to the client, who may act on it before you notice. The wrong detector.'},
  {s:'Log',ai:'Writes the note into the CRM.',
+  sk:'The note records what was done and not why.',
   chk:'The note says why, not only what: which alternatives you considered and why this one. A note that records “re-run the analysis” and nothing about the '+COLEm('memoConversion')+' conversion the 2024 memo advised, which was considered and set aside, has no basis in it.',
   skip:['Nothing breaks. Every later meeting runs normally.',
-        'Examination: the file shows a recommendation with no documented basis, and the reasoning is three years old.'],
+        'Examination: the file shows a recommendation with no documented basis, and the reasoning is years old.'],
   v:'Visible only at examination, when the reasoning cannot be rebuilt.'}
 ];
 (function(){
- var W=$('chainWrap'),O=$('chainOut'),seen={},cur=-1;
- var VW=720,VH=214,R=25,Y=74,X0=62,GAP=146;
+ var W=$('chainWrap'),O=$('chainOut'),seen={},cur=-1,shown=false;
+ var VW=720,VH=234,R=25,Y=74,X0=62,GAP=146;
+ var WHO=['The advisor','The client','An examiner','Nobody, ever'],KEY=[1,3,3,1,2];
+ var DCOL={1:['#8A6A12','#F7F0DC'],2:['#9A4B22','#F6EAE2'],3:['#6F7B78','#EEEFEC']};
  function cx(i){return X0+i*GAP}
  function draw(){
   var s='<svg viewBox="0 0 '+VW+' '+VH+'" role="img" aria-label="The five stages of the advisor meeting workflow drawn as a chain: prep, capture, summarise, follow-up, log, with the log feeding the next meeting’s prep. Selecting a stage marks it and every stage after it, because a mistake at one stage is inherited by all of them.">';
@@ -3482,31 +3496,35 @@ var CHAIN=[
   }
   /* the log feeds the next meeting's prep */
   var lx=cx(CHAIN.length-1),px=cx(0);
-  var LY=Y+R+34;
+  var LY=Y+R+52;
   s+='<path d="M'+lx+' '+LY+' C '+lx+' '+(LY+34)+', '+px+' '+(LY+34)+', '+px+' '+LY+'" fill="none" stroke="#D8DAD4" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#chArr)"/>';
   s+='<text x="'+((lx+px)/2)+'" y="'+(LY+30)+'" class="chartlab" text-anchor="middle">the log is the next meeting’s prep</text>';
   CHAIN.forEach(function(c,i){
    var bad=(cur>=0&&i>=cur), isCur=(i===cur), op=seen[i]?1:0.92;
    var fill=bad?'#F6EAE2':(seen[i]?'#E2EDEB':'#FFFFFF');
    var stroke=bad?'#9A4B22':'#0E5A55';
-   s+='<g class="chn" data-i="'+i+'" style="cursor:pointer" opacity="'+op+'">';
+   if(shown){stroke=DCOL[KEY[i]][0];fill=DCOL[KEY[i]][1]}
+   s+='<g class="chn" data-i="'+i+'"'+(shown?' style="cursor:pointer" tabindex="0" role="button" aria-label="Stage '+(i+1)+', '+esc(c.s)+'. First to notice: '+esc(WHO[KEY[i]])+'. Open this stage."':'')+' opacity="'+op+'">';
    if(isCur)s+='<circle cx="'+cx(i)+'" cy="'+Y+'" r="'+(R+5)+'" fill="none" stroke="#9A4B22" stroke-width="1.4" stroke-dasharray="3 3"/>';
    s+='<circle cx="'+cx(i)+'" cy="'+Y+'" r="'+R+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+(isCur?3:2)+'"/>';
    s+='<text x="'+cx(i)+'" y="'+(Y+6)+'" text-anchor="middle" class="chartval" style="font-size:17px" fill="'+stroke+'">'+(i+1)+'</text>';
    s+='<text x="'+cx(i)+'" y="'+(Y+R+20)+'" text-anchor="middle" class="chartval" style="font-size:13px" fill="'+stroke+'">'+esc(c.s)+'</text>';
+   if(shown)s+='<text x="'+cx(i)+'" y="'+(Y+R+37)+'" text-anchor="middle" class="chartlab" style="font-size:11px" fill="'+stroke+'">'+esc(WHO[KEY[i]].replace(', ever','').toLowerCase())+'</text>';
    s+='</g>';
   });
   s+='<text x="'+(VW-6)+'" y="26" text-anchor="end" class="chartlab" fill="#6F7B78">what an examiner reads</text>';
   s+='<line x1="'+cx(CHAIN.length-1)+'" y1="32" x2="'+cx(CHAIN.length-1)+'" y2="'+(Y-R-5)+'" stroke="#D8DAD4" stroke-width="1"/>';
   if(cur>=0)s+='<text x="8" y="'+(VH-8)+'" class="chartlab" fill="#9A4B22">a mistake at '+esc(CHAIN[cur].s)+' is inherited by '+(CHAIN.length-1-cur)+' later stage'+((CHAIN.length-1-cur)===1?'':'s')+'</text>';
-  else s+='<text x="8" y="'+(VH-8)+'" class="chartlab">click a stage</text>';
+  else s+='<text x="8" y="'+(VH-8)+'" class="chartlab">'+(shown?'choose a stage; the label under each is who notices first':'lock your five to open the stages')+'</text>';
   s+='</svg>';
   W.innerHTML=s;
   [].slice.call(W.querySelectorAll('.chn')).forEach(function(g){
    g.addEventListener('click',function(){pick(parseInt(g.dataset.i,10))});
+   g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(parseInt(g.dataset.i,10));var n=W.querySelectorAll('.chn')[parseInt(g.dataset.i,10)];if(n&&n.focus)n.focus()}});
   });
  }
  function pick(i){
+  if(!shown)return;
   var c=CHAIN[i];seen[i]=1;cur=i;draw();
   var s='<span class="hd">'+esc(c.s)+': what the tool does</span>'+esc(c.ai)+'<br><br>'+
     '<span class="hd">What you check before it moves on</span><span class="good">'+esc(c.chk)+'</span><br><br>'+
@@ -3517,6 +3535,29 @@ var CHAIN=[
   if(Object.keys(seen).length===CHAIN.length&&typeof mark==='function')mark('g7');
  }
  draw();
+ /* the commit: who notices first, five stages, locked together */
+ var RW=$('chRows'),PK=[],lk;
+ CHAIN.forEach(function(c,i){var d=document.createElement('div');d.className='bq';
+  d.innerHTML='<p class="bqq"><b>'+(i+1)+'. '+esc(c.s)+'.</b> Skipped: '+esc(c.sk.charAt(0).toLowerCase()+c.sk.slice(1))+'</p><div class="pkrow" role="group" aria-label="Who notices first at '+esc(c.s)+'"></div><div class="fbk" id="chF'+i+'"></div>';
+  RW.appendChild(d);PK.push(mkPick(d.querySelector('.pkrow'),WHO,{change:function(){lk.upd()}}))});
+ function pre(i,g){
+  if(g===0)return 'You are the answer on none of the five. That is the finding. If the check is skipped, you are also the person who skipped it. ';
+  if(i===0&&g===3)return 'Someone does: David knows his own plan changed in January. ';
+  if((i===1||i===2)&&(g===1||g===2))return 'They cannot miss what was never written down. An absence produces no error. ';
+  if(i===3&&g===2)return 'Much sooner, and by the wrong person: the client reads a settled amount and may act on it. ';
+  if(i===4&&g===1)return 'The client never reads the log. Every later meeting runs normally. ';
+  return '';}
+ function reveal(ans){
+  var n=0;
+  CHAIN.forEach(function(c,i){var g=ans?PK[i].one():-1,ok=g===KEY[i];if(ok)n++;
+   PK[i].freeze([KEY[i]],!!ans);
+   $('chF'+i).innerHTML=(ans?(ok?'<span class="good">\u2713 Yes.</span> ':'<span class="flag">\u2717 '+esc(pre(i,g))+'</span>'):'')+esc(c.v)});
+  $('chTally').innerHTML=(ans?'<b>'+n+' of 5.</b> ':'')+'Two stages fail silently for good, two are caught by the client, one by an examiner. A check is the only way the advisor comes first.';
+  shown=true;draw();
+  O.innerHTML='<span class="hd">The stage</span><span class="nil">Choose a stage on the chain: what the tool does, the check before it moves on, what skipping costs.</span>';
+ }
+ lk=wireLock({lock:$('chLock'),show:$('chShow'),msg:$('chMsg'),empty:function(){return PK.some(function(p){return p.one()<0})},
+  emptyMsg:'Choose one for each of the five stages first, or use the other button to see who notices without answering.',reveal:reveal});
 })();
 
 /* ================= 9c. The intake questionnaire: a prep prompt built from areas ================= */
@@ -3581,14 +3622,15 @@ var CHAIN=[
    replacement of the beneficiary form is the only input that changes. */
 (function(){
  var W=$('tunWrap'); if(!W) return;
- var day=0,VW=720,VH=286;
+ var day=0,VW=720,VH=286,chosen=null,open=false;
  var DAYS=['Monday','Tuesday','Wednesday'];
  function doc(d){return d<1?'2009 form':'new form'}
- function ansG(d){return d<2?'—':'The new name, with the passage.'}
- function ansT(d){return d<2?'—':'The 2009 name: '+COLEv('dorothyName')+'.'}
+ function ansG(d){return d<2?'not asked yet':'The new name, with the passage.'}
+ function ansT(d){return d<2?'not asked yet':'The 2009 name: '+COLEv('dorothyName')+'.'}
  function box(x,y,w,h,fill,stroke,sw){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="4" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+(sw||1.4)+'"/>'}
  function draw(){
-  var s='<svg viewBox="0 0 '+VW+' '+VH+'" role="img" aria-label="The same question asked on Wednesday of a grounded assistant and a fine-tuned one, after the beneficiary form is replaced on Tuesday. The grounded assistant reads a document tray and answers from the new form with a citation. The fine-tuned model has the documents inside it and still answers with the 2009 name, with nothing to cite.">';
+  var H=chosen==='gen'?VH+84:VH;
+  var s='<svg viewBox="0 0 '+VW+' '+H+'" role="img" aria-label="The same question asked on Wednesday of a grounded assistant and a fine-tuned one, after the beneficiary form is replaced on Tuesday. The grounded assistant reads a document tray and answers from the new form with a citation. The fine-tuned model has the documents inside it and still answers with the 2009 name, with nothing to cite.">';
   /* the week */
   DAYS.forEach(function(d,i){
    var x=150+i*180, on=(i===day);
@@ -3628,17 +3670,41 @@ var CHAIN=[
   s+='<text x="480" y="'+(yB+27)+'" class="chartlab" style="font-size:9px">Wednesday’s answer</text>';
   s+='<text x="480" y="'+(yB+44)+'" class="chartval" style="font-size:11px" fill="'+(day>=2?'#9A4B22':'#B9BDB9')+'">'+ansT(day)+'</text>';
   if(day>=2)s+='<text x="590" y="'+(yB+76)+'" text-anchor="middle" class="chartlab" style="font-size:9.5px" fill="#9A4B22">confident, stale, and nothing to cite</text>';
+  /* row C, only when the learner chose the general model: it was never given the form */
+  if(chosen==='gen'){var yC=yB+98;
+   s+='<line x1="0" y1="'+(yC-14)+'" x2="'+VW+'" y2="'+(yC-14)+'" stroke="#E7E8E4" stroke-width="1"/>';
+   s+='<text x="8" y="'+(yC+14)+'" class="chartval" style="font-size:12px" fill="#6F7B78">GENERAL MODEL</text>';
+   s+='<text x="8" y="'+(yC+30)+'" class="chartlab" style="font-size:9.5px">never given the form</text>';
+   s+=box(330,yC+6,96,52,'#F4F4F1','#B9BDB9');
+   s+='<text x="378" y="'+(yC+36)+'" text-anchor="middle" class="chartval" style="font-size:12px" fill="#6F7B78">model</text>';
+   s+='<line x1="428" y1="'+(yC+32)+'" x2="462" y2="'+(yC+32)+'" stroke="#B9BDB9" stroke-width="2" marker-end="url(#tunA)"/>';
+   s+=box(470,yC+6,240,52,day>=2?'#F6EAE2':'#FFFFFF',day>=2?'#9A4B22':'#E7E8E4');
+   s+='<text x="480" y="'+(yC+27)+'" class="chartlab" style="font-size:9px">Wednesday’s answer</text>';
+   s+='<text x="480" y="'+(yC+44)+'" class="chartval" style="font-size:11px" fill="'+(day>=2?'#9A4B22':'#B9BDB9')+'">'+(day<2?'not asked yet':'A guess. It has no form.')+'</text>';}
+  /* the learner's row */
+  if(chosen){var yY=chosen==='gr'?yA:chosen==='ft'?yB:yB+98, okc=chosen==='gr';
+   s+='<rect x="2" y="'+(yY-8)+'" width="'+(VW-4)+'" height="'+(chosen==='gr'?112:84)+'" rx="6" fill="none" stroke="'+(okc?'#0E5A55':'#9A4B22')+'" stroke-width="2" stroke-dasharray="6 4"/>';
+   s+='<text x="8" y="'+(yY+48)+'" class="chartval" style="font-size:11px" fill="'+(okc?'#0E5A55':'#9A4B22')+'">'+(okc?'✓':'✗')+' you chose</text>';}
   s+='<defs><marker id="tunA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#B9BDB9"/></marker>'+
      '<marker id="tunG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0E5A55"/></marker></defs>';
   s+='</svg>';
   W.innerHTML=s;
  }
  function set(d){day=d;draw();
-  [0,1,2].forEach(function(i){var b=$('tunD'+i);if(b)b.classList.toggle('act',i===d)});
-  if(d===2&&typeof mark==='function')mark('g6');
+  [0,1,2].forEach(function(i){var b=$('tunD'+i);if(b)b.setAttribute('aria-pressed',i===d?'true':'false')});
  }
  [0,1,2].forEach(function(i){var b=$('tunD'+i);if(b)b.addEventListener('click',function(){set(i)})});
  set(0);
+ /* the commit comes first: the figure opens when an option is locked, or when the answer is shown without one */
+ function openFig(k){
+  if(open)return;open=true;chosen=k;
+  [0,1,2].forEach(function(i){var b=$('tunD'+i);if(b){b.disabled=false;b.classList.remove('wait')}});
+  var M=$('tunMsg');if(M)M.textContent=k?'The week plays once. Use the day buttons to step through it again.':'Use the day buttons to step through the week.';
+  var still=false;try{still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+  if(still){set(2);return}
+  set(0);setTimeout(function(){set(1)},900);setTimeout(function(){set(2)},1800);
+ }
+ mkQuiz($('tuneWrap'),TUNE,null,'g6',function(k){openFig(k)});
 })();
 
 /* ================= 9b. The meeting excerpt ================= */
