@@ -1564,15 +1564,16 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 
   <div class="panel" id="gloss" data-case-terms>
-    <span class="plab">Glossary &middot; the twelve terms this session uses</span>
+    <span class="plab">Glossary &middot; the thirteen terms this session uses</span>
     <dl class="gloss">
       <div><dt>Token</dt><dd>A word or word fragment: the unit a model reads and writes.</dd></div>
       <div><dt>Next-token prediction</dt><dd>The model's one operation: score every possible next token, given the text so far.</dd></div>
       <div><dt>Probability distribution</dt><dd>The list of candidate next tokens, each with a chance attached.</dd></div>
-      <div><dt>Sampling</dt><dd>The step that picks one token from that list.</dd></div>
-      <div><dt>Temperature</dt><dd>The setting that decides how often sampling picks below the top-ranked candidate.</dd></div>
+      <div><dt>Sampling</dt><dd>The step that picks one token from that list. The part that does it is the sampler.</dd></div>
+      <div><dt>Temperature</dt><dd>The setting that decides how often sampling picks below the top-ranked candidate. Current flagship models no longer let you set it. <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-sampling-params-removed">H</span></dd></div>
       <div><dt>Hallucination</dt><dd>A fluent, confident statement that is false.</dd></div>
-      <div><dt>Model tier</dt><dd>A size and price level within one vendor's models, such as Haiku 5.5 or Opus 5.5.</dd></div>
+      <div><dt>Model tier</dt><dd>A size and price level within one vendor's models, such as a small tier or a top tier.</dd></div>
+      <div><dt>Effort</dt><dd>How much work the model puts into a reply, set by you in the model menu. Higher takes longer and uses your limit faster. <span class="conf h" data-src="src-effort" data-fact="claude-effort-menu">H</span></dd></div>
       <div><dt>Context window</dt><dd>All the text the model can reference when it writes a response, the response included. <span class="conf h" data-src="src-context-windows" data-fact="context-window-definition">H</span></dd></div>
       <div><dt>Project</dt><dd>A Claude workspace with its own instructions, applied only to the conversations inside it.</dd></div>
       <div><dt>Custom instructions</dt><dd>Standing text that shapes every new conversation on your account.</dd></div>
@@ -1805,7 +1806,31 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <h2>N-gram Counting and Its Limits</h2>
   <p class="big">Everything below is computed live from the corpus in the box &mdash; counts from the words in front of you, not figures quoted from anywhere. The corpus is discovery-meeting language from the case.</p>
 
-  <div class="panel" data-task="t-s3" data-comp="parameter-sandbox">
+  <p class="apxterms"><b>Two terms for this section</b> &middot; <b>N-gram</b>: a run of n words, or n letters, in a row. <b>Corpus</b>: the body of text the counts are taken from.</p>
+
+  <div class="panel" data-task="t-s3" data-comp="estimate-then-reveal">
+    <span class="plab">Estimate first <span class="tsecs">about 45 seconds</span></span>
+    <p style="margin-top:0">Take 40,000 common English words. A two-word sequence can be any of 40,000 &times; 40,000 pairs. Wolfram counts the text available to learn from at a few hundred billion words on the web and another hundred billion in books. <span class="conf h" data-src="src-wolfram">H</span> At what sequence length do the possible sequences first outnumber all of that text? Pick a length, then lock.</p>
+    <div id="wallPick" role="group" aria-label="Sequence length in words"></div>
+    <div class="row"><button type="button" class="btn" id="wallLock" disabled>Lock my guess</button></div>
+    <div class="readout" id="wallFb" role="status" aria-live="polite"><span class="nil">A wrong guess here is the useful one. Most people guess too long.</span></div>
+  </div>
+
+  <div class="hidden" id="wallReveal">
+  <h3>Possible Sequences Against Available Text</h3>
+  <div class="wolf"><span class="wh">From the assigned reading &mdash; his figures, section "Where Do the Probabilities Come From?"</span>"In a crawl of the web there might be <b>a few hundred billion</b> words; in books that have been digitized there might be <b>another hundred billion</b> words. But with <b>40,000</b> common words, even the number of possible 2-grams is already <b>1.6 billion</b>&hellip; the number of possible 3-grams is <b>60 trillion</b>. So there's no way we can estimate the probabilities even for all of these from text that's out there. And by the time we get to 'essay fragments' of <b>20 words</b>, the number of possibilities is larger than the number of particles in the universe, so in a sense they could never all be written down."</div>
+
+  <div class="panel">
+    <div class="slab"><span>Sequence length, n words</span><b id="nLab">2</b></div>
+    <input type="range" id="nSlide" min="1" max="8" value="2" step="1" aria-label="Sequence length in words">
+    <div class="ticks"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+    <svg class="ch" id="wallCh" viewBox="0 0 700 220" style="margin-top:16px" role="img" aria-label="Possible sequences of one to eight words against the text Wolfram counts. The bars pass the line at three words."></svg>
+    <div class="readout" id="wallOut"></div>
+  </div>
+  </div>
+
+  <div class="panel">
+    <span class="plab">To explore &middot; not part of the task</span>
     <label class="plab" for="corpus">Corpus (edit freely &mdash; every statistic recomputes)</label>
     <textarea id="corpus" style="min-height:104px"></textarea>
     <div class="stats" style="margin-top:12px">
@@ -1834,19 +1859,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div class="sampler" id="wgOut" style="margin-top:12px;font-size:var(--fs-small);line-height:1.75"><span class="dim">Pick a mode.</span></div>
   </div>
 
-  <h3>Possible Sequences Against Available Text</h3>
-  <div class="wolf"><span class="wh">From the assigned reading &mdash; his figures, section "Where Do the Probabilities Come From?"</span>"In a crawl of the web there might be <b>a few hundred billion</b> words; in books that have been digitized there might be <b>another hundred billion</b> words. But with <b>40,000</b> common words, even the number of possible 2-grams is already <b>1.6 billion</b>&hellip; the number of possible 3-grams is <b>60 trillion</b>. So there's no way we can estimate the probabilities even for all of these from text that's out there. And by the time we get to 'essay fragments' of <b>20 words</b>, the number of possibilities is larger than the number of particles in the universe, so in a sense they could never all be written down."</div>
-
-  <div class="panel">
-    <div class="slab"><span>Sequence length, n words</span><b id="nLab">2</b></div>
-    <input type="range" id="nSlide" min="1" max="8" value="2" step="1">
-    <div class="ticks"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
-    <svg class="ch" id="wallCh" viewBox="0 0 700 220" style="margin-top:16px" role="img" aria-label="Possible n-grams against available text"></svg>
-    <div class="readout" id="wallOut"></div>
-  </div>
-
-  <div class="check" data-gate="g3"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Generate letters at order 4, run the word-pair mode, then set the slider to the smallest n where possibilities exceed all text ever written.</div></div>
-  <span class="src">All quoted figures: Wolfram (2023). <span class="conf h" data-src="src-wolfram">H</span> &middot; Chart arithmetic is 40,000<sup>n</sup> against a 400 billion word corpus. <span class="conf h" data-src="src-wolfram">H</span></span>
+  <div class="check" data-gate="g3"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Lock a guess, read the chart against it, then generate letters at order 4 and run the word-pair mode.</div></div>
+  <span class="src">All quoted figures: Wolfram (2023). <span class="conf h" data-src="src-wolfram">H</span> &middot; Chart arithmetic is 40,000<sup>n</sup> against the text Wolfram counts, about 400 billion words: his few hundred billion on the web and another hundred billion in books, added here. <span class="conf m" data-src="src-wolfram">M</span></span>
+  <p class="backl">Back to the core: <a class="inl" href="#s2">section 02, candidate rankings and the selection step</a></p>
  </div>
 </section>
 
@@ -1858,8 +1873,23 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   <div class="wolf"><span class="wh">From the assigned reading, sections "The Concept of Embeddings" and "Inside ChatGPT"</span>The Concept of Embeddings: "<b>'the'</b> might be <b>914</b>, and <b>' cat'</b> (with a space before it) might be <b>3542</b>. (And these are the actual numbers used by GPT-2.)" &middot; Inside ChatGPT: "about <b>50,000</b> values that turn into probabilities for different possible next tokens&hellip; only about <b>3000</b> of the tokens are whole words, and the rest are fragments."</div>
 
-  <div class="panel" data-task="t-s5" data-comp="work-along-gate">
-    <label class="plab" for="tokIn">Paste something you would actually send &mdash; a client note, a paragraph of a will</label>
+  <p class="apxterms"><b>Four terms for this section</b> &middot; <b>Tokenizer</b>: the step that cuts text into tokens. <b>System prompt</b>: standing text sent ahead of your message on every request. <b>Extended thinking</b>: working the model writes before its reply. <b>Tool definitions</b>: the descriptions of any tools the model has been given.</p>
+
+  <div class="panel" data-task="t-s5" data-comp="two-bucket-sorter">
+    <span class="plab">Sort first <span class="tsecs">about 90 seconds</span></span>
+    <p style="margin-top:0">You are in one chat about the Cole file. Sort each card: is it inside the context window for the reply being written now, or outside it?</p>
+    <div id="cwCards"></div>
+    <div class="row"><button type="button" class="btn" id="cwLock" disabled>Lock my sort and check it</button><span class="dim mono" style="font-size:var(--fs-label)">placed: <b id="cwN">0</b> of 8</span></div>
+    <div class="readout" id="cwFb" role="status" aria-live="polite"><span class="nil">Place all eight, then lock. Three of these are placed wrongly by most people.</span></div>
+    <div class="hidden" id="cwMeter">
+      <span class="plab" style="margin-top:16px">How much of the window the Cole documents use</span>
+      <div class="hbar" style="grid-template-columns:1fr"><span>All four documents</span><span class="hb"><span style="width:10.8%"></span></span><span class="hv">108,000 of 1,000,000 tokens</span></div>
+      <p class="dim" style="font-size:var(--fs-small);margin:6px 0 0">All four Cole documents, about 60,000 words: 10.8% of the window, $0.43 to read once on the Opus tier. Cost is not the constraint. Your duty of care is the constraint.</p>
+    </div>
+  </div>
+
+  <div class="panel">
+    <label class="plab" for="tokIn">To explore &mdash; paste any text of your own that holds no client detail: an article paragraph, a template clause</label>
     <textarea id="tokIn">Nothing in the file shows that the 2024 conversion memo was reviewed after the January 2026 plan amendment, and the conversion it recommended was never made.</textarea>
     <div class="tokstrip" id="tokStrip"></div>
     <div class="stats">
@@ -1869,13 +1899,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     </div>
     <span class="plab" style="margin-top:16px">Cost to read this once, per Claude tier</span>
     <div class="costgrid" id="tokCost"></div>
-    <p style="margin-bottom:0"><span class="sim">Approximation: real tokenisation is model-specific</span></p>
+    <p style="margin-bottom:0"><span class="sim">Approximation: real tokenisation is model-specific</span> <span class="dim" style="font-size:var(--fs-small)">This rough counter runs low. The table below uses about 1.8 tokens per word, which is closer to the current tokenizer.</span></p>
   </div>
 
   <table class="dt tight">
     <thead><tr><th>Document from this case</th><th>Approx. tokens</th><th>Into Opus 5.5, input only</th></tr></thead>
     <tbody>
-      <tr><td>Discovery meeting notes (3,000 words)</td><td class="n">~5,400</td><td class="n">$0.02</td></tr>
+      <tr><td>Intake meeting notes (3,000 words)</td><td class="n">~5,400</td><td class="n">$0.02</td></tr>
       <tr><td>2011 wills and powers of attorney (about 12,000 words)</td><td class="n">~21,600</td><td class="n">$0.09</td></tr>
       <tr><td>Plan description, 2024 Roth memo, 2009 beneficiary form and residency agreement (about 60,000 words)</td><td class="n">~108,000</td><td class="n">$0.43</td></tr>
       <tr><td>A full 1M-token context window, for scale</td><td class="n">1,000,000</td><td class="n">$4.00</td></tr>
@@ -1884,8 +1914,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <p>Filling a 1M-token context window with input costs four dollars on Opus 5.5. Cost is not the constraint. Your duty of care is the constraint, and &sect;04 is where it starts.</p>
   <p>The <b>context window</b> is all the text the model can reference when it generates a response, the response itself included: the system prompt, every message and document in the request, the tool definitions, and the output, extended thinking included. It is not the box you type in. On the current Claude models it holds up to 1M tokens. <span class="conf h" data-src="src-context-windows" data-fact="context-window-definition">H</span> <span class="conf h" data-src="src-models" data-fact="claude-context-window">H</span></p>
 
-  <div class="check" data-gate="g5"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Replace the sample with your own writing, at least 40 tokens.</div></div>
-  <span class="src">Prices: <b>Anthropic, Claude Platform Docs &mdash; Pricing</b>, retrieved 11 October 2026. First-party. <span class="conf h" data-src="src-pricing" data-fact="claude-api-price-opus-5-5">H</span> &middot; Token IDs and vocabulary figures: Wolfram (2023). <span class="conf h" data-src="src-wolfram">H</span> &middot; Word-to-token rows derived at about 1.8 tokens per word, the rate of roughly 555,000 English words per million tokens on the current tokenizer, from instructor-set word counts for the synthetic documents. <span class="conf h" data-src="src-context-windows" data-fact="claude-context-window">H</span> <span class="conf h" data-src="src-pricing" data-fact="claude-tokenizer-4-7">H</span></span>
+  <div class="check" data-gate="g5"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Sort the eight cards, lock, and read the meter.</div></div>
+  <span class="src">Prices: <b>Anthropic, Claude Platform Docs &mdash; Pricing</b>, first-party; the read date is in the source list. <span class="conf h" data-src="src-pricing" data-fact="claude-api-price-opus-5-5">H</span> &middot; Token IDs and vocabulary figures: Wolfram (2023). <span class="conf h" data-src="src-wolfram">H</span> &middot; Word-to-token rows derived at about 1.8 tokens per word, the rate of roughly 555,000 English words per million tokens on the current tokenizer, from instructor-set word counts for the synthetic documents. <span class="conf h" data-src="src-context-windows" data-fact="claude-context-window">H</span> <span class="conf h" data-src="src-pricing" data-fact="claude-tokenizer-4-7">H</span> &middot; In the sort, &ldquo;your standing instructions&rdquo; stands for what the definition calls the system prompt. <span class="conf m" data-src="src-context-windows" data-fact="context-window-definition">M</span></span>
+  <p class="backl">Back to the core: <a class="inl" href="#s2">section 02, candidate rankings</a> &middot; <a class="inl" href="#s14b">section 05, your own account</a></p>
  </div>
 
 
@@ -3334,7 +3365,7 @@ function build(){
   $('cBig').textContent=fmt(Object.keys(BG[1]||{}).reduce(function(a,k){return a+Object.keys(BG[1][k]).length},0))}
 function pick(m){var tot=0,k;for(k in m)tot+=m[k];var r=Math.random()*tot;for(k in m){r-=m[k];if(r<=0)return k}return k}
 var G3={ng:0,wg:0,wall:0};
-function checkG3(){if(G3.ng&&G3.wg&&G3.wall)mark('g3')}
+function checkG3(){if(G3.wall)mark('g3')}
 function ngGen(n){
   var out='';
   if(n===1){for(var i=0;i<400;i++)out+=pick(LS)}
@@ -3369,7 +3400,10 @@ function wallDraw(){
     s+='<line class="grid" x1="'+L+'" y1="'+y+'" x2="'+(L+pw)+'" y2="'+y+'"/><text x="'+(L-8)+'" y="'+(y+4)+'" text-anchor="end">10^'+g+'</text>'}
   var ty=T+ph-(Math.log10(TEXTWORDS)/maxLog)*ph;
   s+='<line x1="'+L+'" y1="'+ty+'" x2="'+(L+pw)+'" y2="'+ty+'" stroke="var(--warn)" stroke-width="2" stroke-dasharray="5 4"/>';
-  s+='<text x="'+(L+pw-4)+'" y="'+(ty-7)+'" text-anchor="end" style="fill:var(--warn)">all text ever written \u2014 about 400 billion words</text>';
+  s+='<text x="'+(L+pw-4)+'" y="'+(ty-7)+'" text-anchor="end" style="fill:var(--warn)">the text Wolfram counts, about 400 billion words</text>';
+  if(WALLG){var gx=L+((WALLG-.5)/8)*pw,wx=L+((3-.5)/8)*pw;
+    s+='<text x="'+gx+'" y="'+(T+ph-(WALLG*Math.log10(VOCAB)/maxLog)*ph-6)+'" text-anchor="middle" style="fill:var(--ink);font-weight:700">'+(WALLG===3?'your guess, the wall':'your guess')+'</text>';
+    if(WALLG!==3)s+='<text x="'+wx+'" y="'+(T+ph-(3*Math.log10(VOCAB)/maxLog)*ph-6)+'" text-anchor="middle" style="fill:var(--warn);font-weight:700">the wall</text>'}
   for(var k=1;k<=8;k++){var lg=k*Math.log10(VOCAB),x=L+((k-.5)/8)*pw,bw=pw/8*.6,h=(lg/maxLog)*ph,over=lg>Math.log10(TEXTWORDS);
     s+='<rect x="'+(x-bw/2)+'" y="'+(T+ph-h)+'" width="'+bw+'" height="'+h+'" rx="3" fill="'+(k===n?(over?'var(--warn)':'var(--on)'):'var(--off-bg)')+'"/>';
     s+='<text x="'+x+'" y="'+(T+ph+17)+'" text-anchor="middle"'+(k===n?' style="fill:var(--ink)"':'')+'>'+k+'</text>'}
@@ -3378,12 +3412,34 @@ function wallDraw(){
   var lg=n*Math.log10(VOCAB),txt;
   if(n===1)txt='<span class="cz">40,000 possible single words</span>Easily counted.';
   else if(n===2)txt='<span class="cz">1.6 billion possible pairs</span>Wolfram\u2019s figure exactly. Still countable against a few hundred billion words \u2014 most pairs never occur, and the ones that do occur often enough to estimate.';
-  else if(n===3)txt='<span class="cz">60 trillion possible triples</span>Wolfram\u2019s figure. 150 times more possible sequences than words of text in existence. Most of the table is empty and you cannot distinguish "never happens" from "never observed".';
-  else txt='<span class="cz">10<sup>'+lg.toFixed(0)+'</sup> possible sequences</span>'+(lg-Math.log10(TEXTWORDS)).toFixed(0)+' orders of magnitude beyond all text ever written. Counting is finished as a strategy.';
+  else if(n===3)txt='<span class="cz">60 trillion possible triples</span>Wolfram\u2019s figure. 150 times more possible sequences than words in the text he counts. Most of the table is empty and you cannot distinguish "never happens" from "never observed".';
+  else txt='<span class="cz">10<sup>'+lg.toFixed(0)+'</sup> possible sequences</span>'+(lg-Math.log10(TEXTWORDS)).toFixed(0)+' orders of magnitude beyond the text he counts. Counting is finished as a strategy.';
   $('wallOut').className='readout '+(lg>Math.log10(TEXTWORDS)?'bad':'on');
   $('wallOut').innerHTML=txt;
-  if(n===3){G3.wall=1;checkG3()}}
+}
+var WALLG=0;
 $('nSlide').addEventListener('input',wallDraw);wallDraw();
+/* A1 estimate. Key 3: 40,000 squared is 1.6 billion, under about 400 billion words;
+   40,000 cubed is Wolfram's 60 trillion, over it. Re-derive if VOCAB or TEXTWORDS change. */
+(function(){
+  var pr=pickRow($('wallPick'),['2 words','3 words','4 words','5 words','6 words','7 words','8 words'],function(){$('wallLock').disabled=false});
+  var locked=false;
+  function open(g){
+    locked=true;pr.lock(1);$('wallLock').disabled=true;$('wallReveal').classList.remove('hidden');
+    if(g){WALLG=g;$('nSlide').value=g}
+    wallDraw();
+    var t;
+    if(!g)t='<span class="cz">The wall is at 3 words</span>Three words already allow about 60 trillion sequences, roughly 150 times the text there is.';
+    else if(g===2)t='<span class="cz">You said 2. The wall is at 3</span>Pairs can still be counted: 1.6 billion possible pairs against about 400 billion words of text. It is the next word that breaks it.';
+    else if(g===3)t='<span class="cz">You said 3. The wall is at 3</span>Right, and earlier than most people expect.';
+    else if(g<=5)t='<span class="cz">You said '+g+'. The wall is at 3</span>Sooner than that. Three words already allow about 60 trillion sequences, roughly 150 times the text there is. Most people guess higher because sentences feel short.';
+    else t='<span class="cz">You said '+g+'. The wall is at 3</span>Much sooner. By three words the possible sequences outnumber the text by about 150 to 1. By twenty, Wolfram\u2019s \u201cessay fragment\u201d, there are more than particles in the universe.';
+    if(g>3)t+='<div class="fx">Your guess sits about 10<sup>'+Math.round((g-3)*Math.log10(VOCAB))+'</sup> times past the wall: each extra word multiplies the count by 40,000.</div>';
+    $('wallFb').className='readout '+(g===3?'on':'bad');if(!g)$('wallFb').className='readout on';
+    $('wallFb').innerHTML=t;G3.wall=1;checkG3()}
+  $('wallLock').onclick=function(){if(locked||pr.get()==null)return;open(pr.get()+2)};
+  onRevealAll(function(){if(!locked)open(0)});
+})();
 
 /* ===== 03 MODEL FIT + SCALE ===== */
 var G4={fit:0,guess:0};
@@ -3489,8 +3545,36 @@ function tok(){
   $('tokRatio').textContent=w?(ts.length/w).toFixed(2):'\u2014';
   $('tokCost').innerHTML=TIERS.map(function(x){var c=ts.length/1e6*x[1];
     return '<div class="cbox"><span class="cn">'+x[0]+'</span><span class="cv">'+(c<0.0001?'&lt;$0.0001':'$'+c.toFixed(4))+'</span></div>'}).join('');
-  if(ts.length>=40&&t.trim()!==tokOrig)mark('g5')}
+}
 $('tokIn').addEventListener('input',tok);tok();
+/* A2 sort. Keys follow FACTS context-window-definition: the request (system prompt,
+   every message and document) and the output, thinking included, are inside; anything
+   not sent is outside. k: 0 inside, 1 outside. */
+(function(){
+  var CW=[
+   {t:'The 12,000 words of wills and powers of attorney you attached to this chat',k:0,w:'An attached document is in the request. It is the largest thing in this window.'},
+   {t:'Your standing instructions',k:0,w:'You typed them last month, not today, so they feel outside. They are sent with every request, which is why section 05 keeps client detail out of them.'},
+   {t:'A chat from last week that you did not paste in',k:1,w:'A new chat is a fresh window. Memory may carry a summary across; the chat itself does not come.'},
+   {t:'Every earlier message in this same chat',k:0,w:'The whole conversation is resent each turn. That is why a long chat fills up.'},
+   {t:'The plan description in the firm\u2019s document system, not attached',k:1,w:'The model reaches only what is sent. A document it has not been given is a document it will guess about.'},
+   {t:'The reply the model is writing right now',k:0,w:'Most people leave this out. The window holds the output as well as the input, so a long answer uses the same space your documents do.'},
+   {t:'The 2009 beneficiary form, which you described from memory but did not upload',k:1,w:'Your description is inside. The form is not. Whatever you misremembered is now the model\u2019s fact.'},
+   {t:'The thinking the model does before it replies',k:0,w:'It is invisible to you, and it still counts. The definition includes the output \u201cincluding extended thinking\u201d.'}];
+  var B=['Inside the window','Outside it'],rows=[],locked=false;
+  $('cwCards').innerHTML=CW.map(function(c,i){return '<p class="pklab" style="color:var(--ink);font-weight:500">'+c.t+'</p><div id="cw'+i+'" role="group" aria-label="'+c.t.replace(/"/g,'')+'"></div><div class="dim" id="cwf'+i+'" style="font-size:var(--fs-small);margin:4px 0 0"></div>'}).join('');
+  CW.forEach(function(c,i){rows[i]=pickRow($('cw'+i),B,function(){
+    var n=rows.filter(function(r){return r.get()!=null}).length;$('cwN').textContent=n;$('cwLock').disabled=n<8})});
+  function open(made){
+    locked=true;$('cwLock').disabled=true;var ok=0;
+    CW.forEach(function(c,i){var v=rows[i].get();rows[i].lock(c.k);
+      var good=v===c.k;if(good)ok++;
+      $('cwf'+i).innerHTML=!made?'Key: '+B[c.k].toLowerCase()+'.':(good?'<b style="color:var(--on)">\u2713 You: '+B[v].toLowerCase()+'. Key: the same.</b>':'<b style="color:var(--warn)">\u2260 You: '+B[v].toLowerCase()+'. Key: '+B[c.k].toLowerCase()+'.</b> '+c.w)});
+    $('cwFb').className='readout on';
+    $('cwFb').innerHTML=made?'<span class="cz">'+ok+' of 8 match the key</span>'+(ok===8?'All eight. The window is the whole request and the whole reply, and nothing that was not sent.':'Each card you placed differently has its reason beside it. The rule under all eight: the window is everything sent with the request plus the reply, and nothing that was not sent.'):'<span class="cz">The key</span>Five inside, three outside. The window is everything sent with the request plus the reply, and nothing that was not sent.';
+    $('cwMeter').classList.remove('hidden');mark('g5')}
+  $('cwLock').onclick=function(){if(!locked&&!$('cwLock').disabled)open(true)};
+  onRevealAll(function(){if(!locked)open(false)});
+})();
 
 /* ===== 05 EMBEDDINGS ===== */
 var EMB=[
