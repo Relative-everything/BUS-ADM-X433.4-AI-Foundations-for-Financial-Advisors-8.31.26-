@@ -5,8 +5,8 @@ the next run overwrites it.** To change an entry, change `SOURCES.md`. To change
 a reference count, change where the corpus cites the source — the counts here are
 read off the chips, never typed.
 
-**170 works, 731 references across 11 lessons.** 142 are
-cited by at least one claim; 28 are listed by a lesson without carrying a
+**170 works, 741 references across 11 lessons.** 145 are
+cited by at least one claim; 25 are listed by a lesson without carrying a
 chip, and the reason each is exempt — or is not — is in the second table.
 
 **52 records carry at least one field this repository could not verify, and
@@ -110,8 +110,8 @@ Per-token input and output rates by model, cache-hit and batch discounts.
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **11** |
-| Cited in | S0.1 `#s1` · S0.1 `#s10` · S1 `#s1` · S1 `#s5` ×2 · S2 `#s0` · S2 `#s3` · S3 `#sRag` ×2 · S4 `#sWS` · S4 `#sCR` |
+| **Total references** | **13** |
+| Cited in | S0.1 `#s1` ×3 · S0.1 `#s10` · S1 `#s1` · S1 `#s5` ×2 · S2 `#s0` · S2 `#s3` · S3 `#sRag` ×2 · S4 `#sWS` · S4 `#sCR` |
 
 What the context window contains, how turns accumulate, that all of it is counted as input, and the vendor's statement that accuracy and recall degrade as the token count grows. The page gives the direction of the degradation and no threshold, turn count or rate. Also the history the page and its announcement posts give: 9K tokens in March 2023, 100K in May 2023, 200K in November 2023, one million by default on current models, about 555,000 words; and the sentence "As token count grows, accuracy and recall degrade, a phenomenon known as context rot."
 
@@ -224,8 +224,8 @@ The sidebar entry ("Click \"Customize\" or \"Plugins\" in the left sidebar") and
 | Last retrieved | 2026-10-27 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **2** |
-| Cited in | S4 `#sWS` · S4 `#sCR` |
+| **Total references** | **4** |
+| Cited in | S0.1 `#s1` · S0.1 `#s10` · S4 `#sWS` · S4 `#sCR` |
 
 The five effort levels, which models carry the effort selector, extended thinking not being disableable in Claude on Opus 5, xhigh requiring Opus 4.7 or newer, the rule that a change applies starting with Claude's next response, and admin role gating of models and effort levels.
 
@@ -244,7 +244,7 @@ The five effort levels, which models carry the effort selector, extended thinkin
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **10** |
-| Cited in | S0.1 `#s1` · S0.1 `#s7` · S0.1 `#s8` ×6 · S2 `#s3` · S4 `#sCR` |
+| Cited in | S0.1 `#s1` · S0.1 `#s7` · S0.1 `#s8` ×5 · S0.1 `#s11` · S2 `#s3` · S4 `#sCR` |
 
 Memory "is on by default for Free, Pro, Max, and Ultra plans on the web, Claude Desktop, and Claude Mobile". "On Team and Enterprise plans, owners control whether memory is available. In most organizations created on or after October 31, 2026 (Pacific Time), memory starts on for each member unless they've turned it off before with the same account. In older organizations, it's off for each member until they turn it on." "Owners and Primary Owners can turn memory on or off for the organization in Organization settings > Capabilities. This organization-wide setting is on by default."; "Turning off memory at the organization level doesn't delete existing memory entries." Where it is managed: "Settings > Your Claude (or Settings > Memory in the older Settings layout)"; the legacy experience is under "Settings > Your Claude (or Settings > Capabilities in the older Settings layout)". "Claude saves memory as a set of individual topics as you chat, rather than summarizing conversations after they end"; in the legacy experience the synthesis "is updated every 24 hours". Everything remembered is listed under Topics, each readable, editable and deletable. Project memory: "Each project has its own memory. While working in a project, Claude uses the project's memory alongside your memory from chats outside of projects, but not memory from other projects"; to keep it fully separate, turn off "Use account memory". One chat without memory: the "+" menu, "Memory" off, before the first message; "Unlike an incognito chat, the chat stays in your chat history". Never saved, even on request: government ID numbers, criminal history, financial account numbers, immigration status. "When a conversation is deleted, including under a retention period, memory entries generated from it aren't removed, but you can delete individual memories while memory is on." Pause keeps existing memory and stops using and adding to it; Reset "Permanently deletes all memories including project memories". On Enterprise and Team, incognito chats are included in standard data exports and follow the organization's retention policies (retained for at least 30 days). Past-chat search is on the paid plans (Pro, Max, Ultra, Team, Enterprise), appears as tool calls, is limited to the project inside a project, and is unavailable where an Enterprise organization uses customer-managed encryption keys. Upgraded from M to H by the verified evidence annex, section A; read in full again 2026-10-13 and 2026-12-08.
 
@@ -281,8 +281,8 @@ The four current models (Claude Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5), 
 | Last retrieved | 2026-10-27 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **8** |
-| Cited in | S0.1 `#s2` ×3 · S0.1 `#s3` ×4 · S2 `#s3` |
+| **Total references** | **7** |
+| Cited in | S0.1 `#s1` ×2 · S0.1 `#s2` ×2 · S0.1 `#s3` · S0.1 `#s11` · S2 `#s3` |
 
 Profile instructions applying account-wide, project instructions, skills as a separate mechanism, and five projects on the free plan.
 
@@ -300,8 +300,8 @@ Profile instructions applying account-wide, project instructions, skills as a se
 | Last retrieved | 2026-10-27 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **3** |
-| Cited in | S0.1 `#s4` ×3 |
+| **Total references** | **1** |
+| Cited in | S0.1 `#s4` |
 
 One to two tool calls for web search on a factual query, five or more tool calls over one to three minutes for research, and the combined behaviour of the two.
 
@@ -338,8 +338,8 @@ Anthropic's fourth threat-intelligence report, covering misuse disrupted between
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **15** |
-| Cited in | case-1 `#built` · case-4 `#built` · case-4 `#next` · S0.1 `#s0` ×4 · S1 `#s10` · S1 `#s11` · S1 `#s14b` · S4 `#(footer)` · S4 `#s3` ×3 · S4 `#sCR` |
+| **Total references** | **17** |
+| Cited in | case-1 `#built` · case-4 `#built` · case-4 `#next` · S0.1 `#s0` ×6 · S1 `#s10` · S1 `#s11` · S1 `#s14b` · S4 `#(footer)` · S4 `#s3` ×3 · S4 `#sCR` |
 
 Free $0. Pro $20 a month billed monthly, $17 a month on annual billing. Max $100 a month for five times Pro usage; Ultra $200 a month with no five-hour limit and ten times Pro weekly usage. Team: standard seat $25 a month or $20 annual, premium seat $125 or $100, teams of 2 to 150, with SSO, admin controls, enterprise search and no model training on content by default. Enterprise: $20 a seat a month billed annually plus usage at API rates, minimum 20 seats, adding SSO/SAML and domain capture, role-based access, SCIM, audit logs, a compliance API, custom data retention and a HIPAA-ready offering. API per million tokens, October 2026: from $0.10 in and $0.50 out for the smallest model, for prompts up to 100K tokens, to $10 in and $50 out for the largest (FACTS claude-api-price-haiku-5-5 and claude-api-price-fable-5-1).
 
@@ -490,8 +490,8 @@ One actor used Claude Code to automate reconnaissance, credential harvesting, in
 | Last retrieved | 2026-10-27 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **5** |
-| Cited in | S0.1 `#s6` ×2 · S4 `#s7` · S4 `#sWS` · S4 `#sCR` |
+| **Total references** | **7** |
+| Cited in | S0.1 `#s6` ×4 · S4 `#s7` · S4 `#sWS` · S4 `#sCR` |
 
 A skill is a folder with a SKILL.md file: YAML front matter with a required name (at most 64 characters, lowercase letters, numbers and hyphens) and a required description (non-empty, at most 1,024 characters, saying what the skill does and when to use it), then the instructions in markdown. Custom skills upload in the Claude app's settings on Pro, Max, Team and Enterprise plans.
 
@@ -757,7 +757,7 @@ Future Claude models generate text that contains a statistical watermark, announ
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
 | **Total references** | **12** |
-| Cited in | case-1 `#built` · case-4 `#next` · S0.1 `#s0` ×4 · S0.1 `#s11` · S4 `#s3` ×2 · S4 `#sCR` ×2 · S5 `#s0` |
+| Cited in | case-1 `#built` · case-4 `#next` · S0.1 `#s0` ×2 · S0.1 `#s8` · S0.1 `#s11` ×2 · S4 `#s3` ×2 · S4 `#sCR` ×2 · S5 `#s0` |
 
 With the model training setting ("Help improve Claude") on, de-identified data may be kept up to five years in training pipelines; with it off, a deleted conversation is removed from back-end storage within 30 days. Exceptions the page names: flagged content up to 2 years, safety classifier scores up to 7 years, and thumbs-up or thumbs-down feedback, which keeps the whole conversation up to 5 years. Applies to Free, Pro and Max accounts, not to Team, Enterprise or the API.
 
@@ -775,8 +775,8 @@ With the model training setting ("Help improve Claude") on, de-identified data m
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **4** |
-| Cited in | S0.1 `#s6` ×4 |
+| **Total references** | **3** |
+| Cited in | S0.1 `#s6` ×3 |
 
 How a custom skill is added in Claude (package the skill folder as a ZIP file, then Customize > Skills, the + button, + Create skill, Upload a skill), that skills are available on Free, Pro, Max, Ultra, Team and Enterprise plans, and that they need code execution and file creation: Settings > Capabilities on Free, Pro, Max and Ultra, where the setting is "Code execution and file creation (called Create and edit files in the updated Settings layout)", and an organization policy under Organization settings > Plugins & skills on Team and Enterprise.
 
@@ -832,8 +832,8 @@ Research is available on the paid plans (Pro, Max, Ultra, Team, Enterprise) on t
 | Last retrieved | 2026-10-27 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **4** |
-| Cited in | S0.1 `#s7` ×4 |
+| **Total references** | **7** |
+| Cited in | S0.1 `#s7` ×5 · S0.1 `#s8` ×2 |
 
 Incognito chats are temporary conversations not saved to chat history or to memory, available on all plans, opened from the ghost icon outside a project, and not used for training; they are retained for 30 days by default, or longer under an organization's custom retention setting; on Team and Enterprise plans they are included in organizational data exports available to owners.
 
@@ -851,8 +851,8 @@ Incognito chats are temporary conversations not saved to chat history or to memo
 | Last retrieved | 2026-10-27 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **3** |
-| Cited in | S0.1 `#s2` ×3 |
+| **Total references** | **5** |
+| Cited in | S0.1 `#s1` · S0.1 `#s2` ×3 · S0.1 `#s11` |
 
 Projects are available to all users including Free, which can create five; a project is created from the Projects page with + New Project; Claude does not see a project's name or description; Set project instructions saves instructions that Claude uses for all the chats within the project; context is not shared across chats in a project unless it is added to project knowledge.
 
@@ -870,10 +870,67 @@ Projects are available to all users including Free, which can create five; a pro
 | Last retrieved | 2026-10-27 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **6** |
-| Cited in | S0.1 `#s5` ×6 |
+| **Total references** | **3** |
+| Cited in | S0.1 `#s5` ×2 · S0.1 `#s11` |
 
 Connectors let Claude access a user's apps and services, retrieve data and take actions in them; Claude inherits each person's permissions from the connected service; connecting grants Claude permission to access and potentially modify data in the service; on Team and Enterprise plans an owner must enable a connector for the organization first.
+
+### Anthropic
+
+**Use Claude Cowork safely**  
+`src-anthropic-cowork-safely` · evidence · **moving target**
+
+| | |
+|---|---|
+| Author | Anthropic |
+| Publisher | Claude Help Center, support.claude.com article 13364135 |
+| Link | <https://support.claude.com/en/articles/13364135-use-claude-cowork-safely> |
+| Published | *not applicable* |
+| Last retrieved | 2026-12-07 |
+| Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
+| Confidence | H |
+| **Total references** | **1** |
+| Cited in | S0.1 `#s5` |
+
+The vendor's definition of when prompt injection can succeed: "two things must be true at the same time: Claude can read information outside your trusted boundary, and can perform actions that could compromise the user."; "Avoid granting access to local files with sensitive information, like financial documents."; "Connector tools you've set to \"Always allow\" aren't screened, unless the connector marks the tool as destructive."
+
+### Anthropic
+
+**One Plugins page in Claude**  
+`src-claude-plugins-page` · evidence · **moving target**
+
+| | |
+|---|---|
+| Author | Anthropic |
+| Publisher | claude.com changelog |
+| Link | <https://claude.com/changelog/plugins-page> |
+| Published | 2026-11-20 |
+| Last retrieved | 2026-12-07 |
+| Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
+| Confidence | H |
+| **Total references** | **2** |
+| Cited in | S0.1 `#s5` · S0.1 `#s6` |
+
+The click path changed: "One Plugins page now replaces the separate Skills, Connectors, and Plugins tabs, and Customize in the sidebar becomes Plugins." Free, Pro, Max and Ultra from 20 November 2026; Team from 30 November 2026; Enterprise to follow. A learner on a plan not yet moved still sees the old tabs.
+
+### Anthropic
+
+**What are projects?**  
+`src-claude-projects-what` · evidence · **moving target**
+
+| | |
+|---|---|
+| Author | Anthropic |
+| Publisher | Claude Help Center, support.claude.com article 9517075 |
+| Link | <https://support.claude.com/en/articles/9517075-what-are-projects> |
+| Published | *not applicable* |
+| Last retrieved | 2026-12-07 |
+| Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
+| Confidence | H |
+| **Total references** | **1** |
+| Cited in | S0.1 `#s2` |
+
+"Note: A new version of projects is now available in beta, rolling out in stages. We've started moving existing projects for some Pro, Max, and Ultra users to the new version."; "In the new version, a project is one conversation". Still stated for the classic version: "Projects are available to all users, including those with free Claude accounts. Free users can create a maximum of five projects."
 
 ### Anthropic (Moran, H., & Ryan, C.)
 
@@ -2737,11 +2794,8 @@ source that does not belong in that lesson's footer.
 | `src-anthropic-prompting-newest` | evidence |  | **NO — finding** |
 | `src-anthropic-chrome-permissions` | evidence |  | **NO — finding** |
 | `src-anthropic-chrome-safely` | evidence |  | **NO — finding** |
-| `src-anthropic-cowork-safely` | evidence | S0.1 | **NO — finding** |
 | `src-anthropic-skills-best-practices` | evidence |  | **NO — finding** |
 | `src-agent-skills-aaif` | evidence |  | **NO — finding** |
-| `src-claude-plugins-page` | evidence | S0.1 | **NO — finding** |
-| `src-claude-projects-what` | evidence | S0.1 | **NO — finding** |
 | `src-claude-personal-finance` | evidence |  | **NO — finding** |
 | `src-capitalone` | background |  | yes, by kind |
 | `src-colorado-sb26-189` | authority |  | yes, by kind |
@@ -2759,11 +2813,3 @@ source that does not belong in that lesson's footer.
 | `src-rao-2026` | evidence |  | **NO — finding** |
 | `src-kitces-notetaker-risks` | evidence |  | **NO — finding** |
 | `src-equifax` | background |  | yes, by kind |
-
-**Cited elsewhere, listed without a chip here.** The corpus-wide count
-above hides these, because the source is genuinely used — just not in the
-lesson whose footer names it.
-
-| Source | Listed by | Cited in |
-|---|---|---|
-| `src-effort` | S0.1 | S4 |

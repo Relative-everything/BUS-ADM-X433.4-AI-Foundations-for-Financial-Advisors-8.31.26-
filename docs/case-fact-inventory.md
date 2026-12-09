@@ -23,8 +23,8 @@ occurrence does not follow fails the check. Everything else can.
 |---|---:|---:|---:|
 | `INJECTED` | 2737 | 2044 | 693 |
 | `PINNED` | 8 | 8 | 0 |
-| `UNGUARDED` | 362 | 191 | 171 |
-| **TOTAL** | **3107** | **2243** | **864** |
+| `UNGUARDED` | 363 | 191 | 172 |
+| **TOTAL** | **3108** | **2243** | **865** |
 
 **The number the unification rule moves is the quantitative `UNGUARDED` count:
 `191`.** A qualitative reference — "Meg", "CPC", "Illinois" — is already
@@ -36,6 +36,7 @@ qualitative reference is not drift surface and removing one would be a loss.
 
 | File | Total | Quantitative |
 |---|---:|---:|
+| `session-0.1/index.html` | 1 | 0 |
 | `session-1/index.html` | 124 | 86 |
 | `session-2/index.html` | 50 | 22 |
 | `session-3/index.html` | 75 | 10 |
@@ -46,7 +47,7 @@ qualitative reference is not drift surface and removing one would be a loss.
 
 | Region | | Total | Quantitative |
 |---|---|---:|---:|
-| `R1` | body prose | 246 | 166 |
+| `R1` | body prose | 247 | 166 |
 | `R2` | script string literal | 104 | 20 |
 | `R7` | footer source entry | 4 | 0 |
 | `R3` | attribute value | 3 | 0 |
@@ -63,7 +64,7 @@ every one of them.
 
 | Class | Count |
 |---|---:|
-| `name` | 171 |
+| `name` | 172 |
 | `money` | 83 |
 | `date` | 42 |
 | `age` | 37 |
@@ -82,8 +83,8 @@ every one of them.
 | `spdAmended` | 13 |
 | `megApplicableAge` | 13 |
 | `investable` | 12 |
+| `megShort` | 11 |
 | `davidName` | 11 |
-| `megShort` | 10 |
 | `dorothyName` | 8 |
 | `preTaxPct` | 6 |
 | `megRetireAge` | 6 |
@@ -173,19 +174,19 @@ a round percentage — carries a context test, and a match that fails it is
 dropped. **The bias is deliberate and one-directional: this undercounts rather
 than inventing drift surface.**
 
-**1247 occurrence(s) declined.** `node scripts/case-inventory.mjs --misses` lists every one
+**1249 occurrence(s) declined.** `node scripts/case-inventory.mjs --misses` lists every one
 with the text around it, so the undercount can be judged rather than trusted.
 
 | Declined for | Count |
 |---|---:|
 | `ryanAge` | 480 |
-| `megRetireAge` | 148 |
+| `megRetireAge` | 149 |
 | `davidRetireAge` | 98 |
 | `davidRiskScore` | 66 |
 | `riskGap` | 65 |
 | `emmaAge` | 62 |
 | `tomAge` | 49 |
-| `megAge` | 39 |
+| `megAge` | 40 |
 | `marriedYears` | 36 |
 | `megRiskScore` | 31 |
 | `davidNewsMonth` | 23 |
