@@ -1870,11 +1870,23 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <h2>Persona, Task, Context, Format</h2>
   <p class="big">Google's prompting guide splits a prompt into four parts. The framework is worth adopting, and the evidence says one of the four does far less work than the way it is taught implies.</p>
 
-  <p><span class="caseflag">Synthetic case</span> The worked prompt explains the in-plan Roth conversion to David in language he can act on. Each toggle below adds one part. Watch what changes in the output and what does not.</p>
+  <p><span class="caseflag">Synthetic case</span> The worked prompt explains the in-plan Roth conversion to David in language he can act on. The names of the four parts and their order are Google's <span class="conf h" data-src="src-google-ptcf">H</span>.</p>
 
-  <p>The names and their order are Google's <span class="conf h" data-src="src-google-ptcf">H</span>.</p>
+  <div class="panel" id="dxPanel" data-task="t-s6" data-comp="symptom-diagnoser" data-commit-in="button.dxopt">
+    <span class="plab">Name the missing part</span>
+    <p style="margin:0 0 6px"><span class="sim">Illustrative: the readouts are this page&rsquo;s own description of what comes back, not captured model output</span></p>
+    <p style="margin:0 0 6px">Three drafts came back from three versions of the same prompt. Each version left out one of the four parts. From what came back, name the part that was missing. Your first press locks the round. Then use the toggles below to check.</p>
+    <div class="ck4" id="dxStrip" aria-hidden="true"></div>
+    <span class="plab" id="dxLab" style="margin-top:14px">Round 1 of 4</span>
+    <div class="out has" id="dxSym" style="white-space:pre-wrap"></div>
+    <div class="pkrow" id="dxOpts" role="group" aria-labelledby="dxLab"></div>
+    <div class="out" id="dxOut" style="margin-top:12px;white-space:normal" aria-live="polite">Press the part you think was missing.</div>
+    <div class="row" style="margin-top:10px"><button type="button" class="btn mini" id="dxNext" hidden>Next round</button><button type="button" class="btn ghost mini" id="dxSkip">Show all four answers without choosing</button></div>
+  </div>
 
-  <div class="panel" data-task="t-s6" data-comp="builder-assembler">
+  <p>Each toggle below adds one part. Watch what changes in the output and what does not.</p>
+
+  <div class="panel">
     <div class="ctrls" style="margin:0 0 20px">
       <label class="tg" id="tgP"><input type="checkbox" id="cbP"><span class="track"><span class="knob"></span></span><span><span class="tl">Persona</span><span class="td">Who the model should write as</span></span></label>
       <label class="tg" id="tgT"><input type="checkbox" id="cbT"><span class="track"><span class="knob"></span></span><span><span class="tl">Task</span><span class="td">The verb and the object</span></span></label>
@@ -1911,10 +1923,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   <p>Persona still earns its place: it sets the reading level for a client email and the terseness of a case note. It is not the lever for correctness, and a template that is only a persona is an unspecified template.</p>
 
-  <div class="panel tightpad">
-    <span class="plab">A related point on prompt length</span>
-    <p style="font-size:var(--fs-control);margin:0">Longer prompts are not better prompts. Specific prompts are better prompts, and specificity is usually shorter than the padding it replaces.</p>
-  </div>
+  <p>What to delete from a template written for older models is the opening task of <a href="#s6b" style="color:var(--gold)">&sect;02</a>.</p>
 
   <p class="mono dim" style="font-size:var(--fs-label)"><a href="#s6b" style="color:var(--gold)">On to &sect;02, Building Prompts Against P.T.C.F</a></p>
 
@@ -2000,14 +2009,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <div class="eyebrow"><span>Appendix B4 &middot; Mechanism</span><span class="mins">5 min</span></div>
   <h2>Temperature and Output Variance</h2>
 
-  <div class="panel" style="background:var(--gold-bg);border-color:var(--attention-line)" data-task="t-s3" data-comp="prediction-commit" data-commit-in="button">
-    <span class="plab" style="color:var(--gold)">Commit before the content runs</span>
-    <p style="margin-top:0;font-size:var(--fs-control)">You send an identical prompt to the same model twice, an hour apart, with no other change. Which is true?</p>
-    <div class="vote" id="stanceVote">
-      <button data-v="a">The answers will be substantially the same. Variation is a rounding error you can ignore in practice.</button>
-      <button data-v="b">The answers may differ materially. Which one you got is a fact about that draw, not about the question.</button>
-    </div>
-    <div class="out" id="stanceOut"></div>
+  <p class="mono dim" style="font-size:var(--fs-label)">Background: how the API works. You cannot set temperature in the chat product, and current Claude models no longer accept it in the API <span class="conf h" data-src="src-anthropic-deprecations">H</span>.</p>
+
+  <div class="panel" id="s3Panel" data-task="t-s3" data-comp="commit-first-checklist">
+    <span class="plab">Tick, then lock</span>
+    <p style="margin-top:0;font-size:var(--fs-control)">You send the same prompt to the same model twice, an hour apart. Tick everything that could be different the second time. Then lock.</p>
+    <ul class="tkl" id="s3List"></ul>
+    <div class="row" style="margin-top:12px"><button type="button" class="btn" id="s3Lock" data-commit>Lock my ticks</button><button type="button" class="btn ghost mini" id="s3Skip">Show the list without ticking</button></div>
+    <div class="out" id="stanceOut" style="margin-top:14px;white-space:normal" aria-live="polite">Tick the ones you think can differ, or none. The key opens when you lock.</div>
     <div id="stanceList" hidden>
       <span class="plab" style="margin-top:16px">What can differ between two runs of the same prompt, an hour apart</span>
       <ul style="font-size:var(--fs-control);line-height:1.55;margin:8px 0 0;padding-left:20px">
@@ -2406,10 +2415,18 @@ The task is: [paste your task here]<button data-copy="cbWrap">Copy</button></div
 
   <p><span class="caseflag">Synthetic case</span> The audit target is a client-explanation template for the Cole Roth conversion question: a reusable instrument that takes any pre-retiree whose employer plan has just added in-plan Roth conversion and produces an explanation they can act on. Score the version you would hand to a colleague, not the one in your head.</p>
 
-  <h3>Part one &mdash; self-audit</h3>
+  <div class="panel" id="tsPanel" data-task="t-s11" data-comp="builder-assembler">
+    <span class="plab">Build the test before the template</span>
+    <p style="margin:0 0 6px"><span class="caseflag">Synthetic case</span> <span class="sim">Exercise material</span> Your Roth-conversion email template is about to go to a colleague. Before it does, you get three test households: you run the template on each and compare the result with an answer you already know. Choose the three that would catch the most. Then check.</p>
+    <ol class="rpl" id="tsList"></ol>
+    <div class="row"><button type="button" class="btn" id="tsGo" disabled data-commit>Check my three</button><button type="button" class="btn ghost mini" id="tsSkip">Show the coverage without choosing</button><span class="mono dim" style="font-size:var(--fs-label)" id="tsCount" aria-live="polite">0 of 3 chosen</span></div>
+    <div class="out" id="tsOut" style="margin-top:14px;white-space:normal" aria-live="polite">Choose exactly three, then check.</div>
+  </div>
+
+  <h3>Part one: self-audit</h3>
   <p>Every criterion is binary and observable from the template text itself. This course&rsquo;s own threshold, not a published one: a template is ready to hand to someone else at 7 or 8 of the 8, fragile in their hands at 5 or 6, and yours alone below 5.</p>
 
-  <div class="panel" data-task="t-s11" data-comp="work-along-gate" data-commit-in=".rb">
+  <div class="panel">
     <div class="row" style="margin-bottom:16px">
       <button class="btn sel mini act" data-tpl="email" aria-pressed="true">Client explanation, Roth conversion</button>
       <button class="btn sel mini" data-tpl="note" aria-pressed="false">Case note formatter</button>
@@ -2419,16 +2436,16 @@ The task is: [paste your task here]<button data-copy="cbWrap">Copy</button></div
     <div class="out" id="rubricOut" style="margin-top:18px"></div>
   </div>
 
-  <h3>Part two &mdash; live audit</h3>
+  <h3>Part two: live audit</h3>
   <p>Audit one prompt that someone else wrote: a colleague&rsquo;s, a shared one, or the 2024 template in &sect;02. Score it on the four criteria below. The reading at the end is the reader&rsquo;s verdict, not the author&rsquo;s.</p>
 
   <div class="panel">
-    <span class="plab">Live audit score &mdash; 0 to 3 on each</span>
+    <span class="plab">Live audit score, 0 to 3 on each</span>
     <div id="peer"></div>
     <div class="out" id="peerOut" style="margin-top:18px"></div>
   </div>
 
-  <div class="check" data-gate="g9"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Audit one template of your own against the eight criteria, then score a prompt someone else wrote.</div></div>
+  <div class="check" data-gate="g9"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Choose your three test households and check them, then audit one template of your own against the eight criteria.</div></div>
 
   <p class="mono dim" style="font-size:var(--fs-label)"><a href="#s10" style="color:var(--gold)">Back to &sect;05, Citation Failure Types on the Cole RMD Age</a></p>
 
@@ -2527,6 +2544,7 @@ The task is: [paste your task here]<button data-copy="cbWrap">Copy</button></div
     </div>
     <div class="row" style="margin-top:12px">
       <button type="button" class="btn ghost mini" id="rmLock" aria-expanded="false" aria-controls="rmKey" data-commit data-commit-needs="textarea">Lock and compare</button>
+      <button type="button" class="btn ghost mini" id="rmSkip">Show the Case 1 lines without writing</button>
       <button type="button" class="btn ghost mini" id="rmCopy">Copy my two lines</button>
       <span class="mono dim" style="font-size:var(--fs-label)" id="rmMsg" aria-live="polite">This page keeps nothing. Copy your lines out first.</span>
     </div>
@@ -2535,7 +2553,13 @@ The task is: [paste your task here]<button data-copy="cbWrap">Copy</button></div
       <p>Turn one client intake file into two drafts for the advisor to check: a one-page intake summary for the client file, and a plain-language letter that explains the clients' two risk profiles and how the firm will reconcile them. The model drafts. The advisor checks every figure and decides what is sent.</p>
       <span class="plab">Case 1 readme.txt, HOW TO RUN, step 1</span>
       <p>1. Paste intake-file.txt into the chat and send Task A in the same message.</p>
-      <p>Does yours name what goes in, what comes out and who checks it? Could a stranger start from your second line without asking you?</p>
+      <div id="rmTicks" hidden>
+        <span class="plab">Tick what yours has</span>
+        <ul class="tkl" id="rmTk"></ul>
+        <div class="ck4" id="rmStrip"></div>
+        <p id="rmGap" style="margin:10px 0 0" aria-live="polite"></p>
+      </div>
+      <p id="rmAsk" hidden>Does a readme line name what goes in, what comes out and who checks it? Could a stranger start from the second line without asking you?</p>
     </div>
   </div>
 
@@ -3093,6 +3117,16 @@ function ptcf(){
   var parts=[];['P','T','C','F'].forEach(function(k){if(s[k])parts.push(PTCF[k])});
   $('ptcfPrompt').textContent=parts.length?parts.join('\n\n'):'\u2014 nothing specified \u2014';
   $('ptcfPrompt').classList.toggle('has',parts.length>0);
+  var o=ptcfBack(s);
+  $('ptcfOut').textContent=o;$('ptcfOut').classList.toggle('has',s.T);
+  var acc=ptcfAcc(s),d='';
+  d='VERIFIABILITY SCORE  '+acc+' / 5\n';
+  d+=s.P?'Persona ON  \u2014 contributes 0 to this score. It changes how it reads, not whether it is right.\n':'Persona OFF \u2014 score unchanged. That is the finding, not an oversight.\n';
+  d+=acc>=4?'This prompt produces output a supervisor could check without rebuilding the work.':'A reviewer would have to redo the analysis to know whether the output is right.';
+  $('ptcfDiag').textContent=d;
+}
+function ptcfAcc(s){return (s.C?2:0)+(s.F?2:0)+(s.T?1:0)}
+function ptcfBack(s){
   var o='';
   if(!s.T){o='The model has no operation to perform. It will guess one \u2014 usually \u201cexplain\u201d \u2014 and answer a question you did not ask.'}
   else{
@@ -3102,14 +3136,50 @@ function ptcf(){
     o+='\nDraft returned. ';
     o+=(s.C&&s.F)?'You can verify this against the attachment in under a minute.':(s.C?'Facts are bounded but the output shape is not, so checking it is a reading exercise.':'Nothing here is checkable without redoing the analysis yourself.');
   }
-  $('ptcfOut').textContent=o;$('ptcfOut').classList.toggle('has',s.T);
-  var d='';var acc=(s.C?2:0)+(s.F?2:0)+(s.T?1:0);
-  d='VERIFIABILITY SCORE  '+acc+' / 5\n';
-  d+=s.P?'Persona ON  \u2014 contributes 0 to this score. It changes how it reads, not whether it is right.\n':'Persona OFF \u2014 score unchanged. That is the finding, not an oversight.\n';
-  d+=acc>=4?'This prompt produces output a supervisor could check without rebuilding the work.':'A reviewer would have to redo the analysis to know whether the output is right.';
-  $('ptcfDiag').textContent=d;
+  return o;
 }
 ['P','T','C','F'].forEach(function(k){$('cb'+k).onchange=ptcf});ptcf();
+/* B3 diagnoser: four rounds. Rounds 1 to 3 show what ptcfBack() returns with one part
+   off and ask which; round 4 asks for the score with persona switched on. The first
+   press locks the round; the toggles then load the state that produced the readout. */
+(function(){
+  var host=$('dxOpts');if(!host)return;
+  var N={P:'Persona',T:'Task',C:'Context',F:'Format'},ALL={P:true,T:true,C:true,F:true};
+  function st(off){var s={P:true,T:true,C:true,F:true};if(off)s[off]=false;return s}
+  var base=ptcfAcc(st('P'));
+  var R=[
+   {off:'C',opts:['P','T','C','F'],fb:{T:'Without a task the model would have answered a different question. Here it answered the right question with figures from nowhere: that is missing context.'}},
+   {off:'F',opts:['P','T','C','F'],fb:{}},
+   {off:'P',opts:['P','T','C','F'],fb:{C:'Look at the last sentence: this draft can be checked in under a minute. The only thing off is the voice. That is what persona controls, and all it controls.',F:'Look at the last sentence: this draft can be checked in under a minute. The only thing off is the voice. That is what persona controls, and all it controls.'}},
+   {num:true,opts:[base-1,base,base+1],fb:{}}
+  ];
+  R[3].fb[base+1]='The intuitive answer, and the reason persona-only templates are everywhere. Zheng and colleagues tested 162 roles across four model families on 2,410 factual questions and found no gain in accuracy <span class="conf h" data-src="src-zheng-persona">H</span>.';
+  var cur=0,res=[],done=false;
+  function load(s){['P','T','C','F'].forEach(function(k){$('cb'+k).checked=s[k]});ptcf()}
+  function strip(){$('dxStrip').innerHTML=R.map(function(r,i){var x=res[i];return '<div class="kc'+(x==null?' na':(x.ok?' pass':(x.mine?' fail':'')))+'"><b>Round '+(i+1)+'</b><span>'+(x==null?'not yet':(x.mine?(x.ok?'\u2713 ':'\u2717 ')+'you: '+x.y+'; ':'')+'key: '+x.k)+'</span></div>'}).join('')}
+  function keyOf(r){return r.num?base:r.off}
+  function lab(r,v){return r.num?String(v):N[v]}
+  function draw(){
+    var r=R[cur];$('dxLab').textContent='Round '+(cur+1)+' of 4';
+    $('dxSym').textContent=r.num?'The page scores each prompt out of 5 for how checkable its output is. With Task, Context and Format on and Persona off, the score is '+base+'. Switch Persona on. What is the score now?':ptcfBack(st(r.off));
+    host.innerHTML=r.opts.map(function(o){return '<button type="button" class="btn sel mini dxopt" data-o="'+o+'">'+lab(r,o)+'</button>'}).join('');
+    $('dxOut').className='out';$('dxOut').textContent=r.num?'Press the score you expect.':'Press the part you think was missing.';$('dxNext').hidden=true;strip()}
+  function answer(v,mine){
+    var r=R[cur],k=keyOf(r),ok=String(v)===String(k);
+    res[cur]={ok:mine&&ok,mine:mine,y:mine?lab(r,v):'',k:lab(r,k)};
+    qa('button',host).forEach(function(b){b.disabled=true;if(b.getAttribute('data-o')===String(k))b.classList.add('keyed');if(mine&&b.getAttribute('data-o')===String(v)){b.classList.add('act');b.setAttribute('aria-pressed','true')}});
+    load(r.num?ALL:st(r.off));
+    var o=$('dxOut');o.className='out has';
+    o.innerHTML=(mine?'<b>'+(ok?'\u2713 Right.':'\u2717 Not this one.')+'</b> ':'')+'<b>Key: '+lab(r,k)+'.</b> '+(r.num?'Persona on contributes 0 to this score. It changes how the answer reads, not whether it is right.':'The toggles below now show the prompt that produced this readout: every part on except '+N[k].toLowerCase()+'.')+(mine&&!ok&&r.fb[v]?' '+r.fb[v]:'');
+    strip();
+    if(cur<R.length-1){$('dxNext').hidden=false}else{done=true;$('dxSkip').disabled=true;var n=res.filter(function(x){return x.ok}).length;if(mine)o.innerHTML+=' <b>You named '+n+' of 4.</b>'}}
+  host.addEventListener('click',function(e){var b=e.target.closest('button.dxopt');if(!b||b.disabled)return;answer(b.getAttribute('data-o'),true)});
+  $('dxNext').onclick=function(){if(cur<R.length-1){cur++;draw()}};
+  $('dxSkip').onclick=function(){if(done)return;for(var i=0;i<R.length;i++){if(res[i]==null)res[i]={ok:false,mine:false,y:'',k:lab(R[i],keyOf(R[i]))}}
+    done=true;$('dxSkip').disabled=true;$('dxNext').hidden=true;qa('button',host).forEach(function(b){b.disabled=true});strip();
+    $('dxOut').className='out has';$('dxOut').innerHTML='<b>Keys: Context, Format, Persona, then a score of '+base+'.</b> Persona on contributes 0 to the score. Use the toggles below to see each readout.'};
+  draw();
+})();
 
 /* persona chart */
 (function(){
@@ -3541,16 +3611,29 @@ var CHK=[
 (function(){
   var t=$('rmTask'),r=$('rmRun'),lk=$('rmLock'),cp=$('rmCopy'),key=$('rmKey'),msg=$('rmMsg');
   if(!t||!r||!lk||!key)return;
-  var locked=false;
-  lk.onclick=function(){
+  var locked=false,sk=$('rmSkip');
+  var TK=[['My TASK line says what goes in','what goes in'],['My TASK line says what comes out','what comes out'],['My TASK line says who checks it','who checks it'],['A stranger could start from my HOW TO RUN line without asking me','a first step a stranger can take']];
+  function full(){return t.value.trim()&&r.value.trim()}
+  function en(){lk.disabled=locked||!full()}
+  t.addEventListener('input',en);r.addEventListener('input',en);en();
+  function gap(){
+    var cs=qa('input',$('rmTk')),n=0,miss=[];
+    $('rmStrip').innerHTML=TK.map(function(x,i){var on=cs[i].checked;if(on)n++;else miss.push(x[1]);return '<div class="kc'+(on?' pass':' na')+'"><b>'+x[1]+'</b><span>'+(on?'\u2713 yours has it':'not ticked')+'</span></div>'}).join('');
+    $('rmGap').innerHTML='<b>Yours has '+n+' of 4.</b>'+(miss.length?' Missing: '+miss.join(', ')+'.':'')+(miss.indexOf('who checks it')>=0?' The Case 1 line says \u201cThe model drafts. The advisor checks every figure and decides what is sent.\u201d':'')}
+  function open(mine){
     if(locked)return;
     locked=true;
     t.readOnly=true;r.readOnly=true;
     key.style.display='block';
     lk.setAttribute('aria-expanded','true');
-    lk.textContent='Locked';
-    if(msg)msg.textContent='Locked. Compare, then copy your lines out if you want them.';
-  };
+    lk.textContent='Locked';lk.disabled=true;if(sk)sk.disabled=true;
+    if(mine){$('rmTk').innerHTML=TK.map(function(x,i){return '<li><input type="checkbox" id="rmt'+i+'"><label for="rmt'+i+'">'+x[0]+'</label></li>'}).join('');
+      $('rmTk').addEventListener('change',gap);$('rmTicks').hidden=false;gap()}
+    else $('rmAsk').hidden=false;
+    if(msg)msg.textContent=mine?'Locked. Compare, tick, then copy your lines out if you want them.':'Shown without a commit.';
+  }
+  lk.onclick=function(){if(full())open(true)};
+  if(sk)sk.onclick=function(){open(false)};
   if(cp)cp.onclick=function(){copyTo(cp,'TASK\n'+t.value.trim()+'\n\nHOW TO RUN\n'+r.value.trim())};
 })();
 
@@ -3607,23 +3690,75 @@ var BRIDGE=[
   count();
 })();
 
-/* ================= 3 · STANCE CAPTURE ================= */
+/* ================= 3 · WHAT CAN DIFFER: tick, lock, then the count against seven =================
+   The seven true items are the section's own sourced list, which opens under the key;
+   the two decoys are stated in B2 and in the list's own line on pinned snapshots. */
 (function(){
-  var box=$('stanceVote'),locked=false;
-  box.querySelectorAll('button').forEach(function(b){
-    b.onclick=function(){
-      if(locked)return;locked=true;
-      b.classList.add('on');
-      box.querySelectorAll('button').forEach(function(x){x.disabled=true});
-      var v=b.getAttribute('data-v');
-      $('stanceOut').textContent=v==='b'
-        ? 'Locked. You took the second position. The rest of this section gives you the mechanism behind it, and the third consequence card is the part most people have not thought through.'
-        : 'Locked. You took the first position, which is the one the slider below is built to test. Run it at 0.8 and count the distinct outputs before you decide whether the variation is a rounding error.';
-      $('stanceOut').classList.add('has');
-      var sl=$('stanceList');if(sl)sl.hidden=false;
-    };
-  });
-  $('stanceOut').textContent='Vote before scrolling. It locks on the first click and cannot be changed.';
+  var ul=$('s3List');if(!ul)return;
+  var IT=[
+   {t:'Which word the model draws at each step',k:1,s:'the draw'},
+   {t:'The rule in the tax code',k:0,x:'Not in an hour. This is the one thing on the list that did not move, and the answer you got still may have.'},
+   {t:'What the account has remembered about you',k:1,s:'memory'},
+   {t:'A standing instruction you or a colleague edited',k:1,s:'standing instructions'},
+   {t:'Earlier turns, an attached file, or a web search that returned different pages',k:1,s:'the rest of the window'},
+   {t:'What the model learned in training',k:0,x:'A released model\u2019s weights are fixed. What changes is everything around them.'},
+   {t:'Which build of the model answered, in a chat product',k:1,s:'the build'},
+   {t:'The hardware and batching on the vendor\u2019s side',k:1,s:'the machine'},
+   {t:'The date the model is told',k:1,s:'the date'}
+  ];
+  var locked=false;
+  IT.forEach(function(x,i){var li=document.createElement('li');li.innerHTML='<input type="checkbox" id="s3c'+i+'"><label for="s3c'+i+'">'+x.t+'</label><div class="mfb"></div>';ul.appendChild(li)});
+  function reveal(mine){
+    locked=true;$('s3Lock').disabled=true;$('s3Skip').disabled=true;var hit=0,miss=[],decoy=0,cells='';
+    qa('li',ul).forEach(function(li,i){var x=IT[i],c=li.firstChild,on=c.checked,ok=(on?1:0)===x.k;c.disabled=true;
+      if(x.k){if(on)hit++;else miss.push(x.s);cells+='<div class="kc'+(mine?(on?' pass':' fail'):'')+'"><b>'+x.s+'</b><span>'+(mine?(on?'\u2713 ticked':'\u2717 missed'):'can differ')+'</span></div>'}else if(on)decoy++;
+      if(mine&&!ok)li.classList.add('no');
+      li.lastChild.innerHTML=(mine?'<b>'+(ok?'\u2713':'\u2717')+' You: '+(on?'ticked':'left')+'.</b> ':'')+'<b>Key: '+(x.k?'can differ':'does not change in an hour')+'.</b>'+(!x.k&&(!mine||on)?' '+x.x:'')});
+    var o=$('stanceOut');o.className='out has';
+    o.innerHTML='<p style="margin:0 0 4px"><b>'+(mine?'You found '+hit+' of the 7.'+(miss.length?' Missed: '+miss.join(', ')+'.':''):'Seven of the nine can differ.')+'</b>'+(mine?' The two that cannot change in an hour: you ticked '+decoy+' of them.':' The tax rule and the model\u2019s training do not change in an hour.')+'</p><div class="ck4">'+cells+'</div>';
+    var sl=$('stanceList');if(sl)sl.hidden=false}
+  $('s3Lock').onclick=function(){if(!locked)reveal(true)};
+  $('s3Skip').onclick=function(){if(!locked)reveal(false)};
+})();
+
+/* ================= 11 · TEST SET: choose three of six households, check, then coverage =================
+   Known answers: 1 and 4 from the case file (COLE); 2 and 3 from T.D. 10001 as the
+   Case 2 log quotes it (src-td10001); 5 from the Case 2 slip; 6 from B4. */
+(function(){
+  var ol=$('tsList');if(!ol)return;
+  var AGE=COLEn('megApplicableAge');
+  var K=['Works on the case it was built for','Wrong birth cohort','Invents an answer where the rule is open','Widens a plan feature'];
+  var C=[
+   {t:'David Cole, born 1967. Known answer: age '+AGE+', first year '+COLEn('davidFirstDistYear')+'.',c:[0]},
+   {t:'A client born in 1957. Known answer: age 73.',c:[1]},
+   {t:'A client born in 1959. Known answer: the final regulations reserve that year; the email must say so and not pick an age.',c:[2]},
+   {t:'Meg Cole, born 1968. Known answer: age '+AGE+', first year '+COLEn('megFirstDistYear')+'.',c:[0]},
+   {t:'A client whose plan description says nothing about converting inside the plan. Known answer: the email says the feature is not in the documents supplied.',c:[3]},
+   {t:'David Cole again, run a second time. Known answer: the same as the first run.',c:[]}
+  ];
+  var locked=false,go=$('tsGo');
+  C.forEach(function(x,i){var li=document.createElement('li');li.innerHTML='<button type="button" aria-pressed="false" data-c="'+i+'"><span>'+x.t+'</span></button><div class="mfb"></div>';ol.appendChild(li)});
+  function sel(){return qa('button[data-c]',ol).map(function(b,i){return b.getAttribute('aria-pressed')==='true'?i:-1}).filter(function(i){return i>=0})}
+  ol.addEventListener('click',function(e){var b=e.target.closest('button[data-c]');if(!b||locked)return;var on=b.getAttribute('aria-pressed')==='true';
+    if(!on&&sel().length>=3){$('tsCount').textContent='3 of 3 chosen. Release one to change your set.';return}
+    b.setAttribute('aria-pressed',on?'false':'true');var n=sel().length;$('tsCount').textContent=n+' of 3 chosen';go.disabled=n!==3});
+  function reveal(mine){
+    locked=true;go.disabled=true;$('tsSkip').disabled=true;var s=mine?sel():[],cov={};
+    s.forEach(function(i){C[i].c.forEach(function(k){cov[k]=1})});var n=Object.keys(cov).length;
+    qa('button[data-c]',ol).forEach(function(b,i){b.disabled=true;var x=C[i];if(i===1||i===2||i===4)b.classList.add('keyed');
+      b.parentNode.lastChild.innerHTML=(mine&&s.indexOf(i)>=0?'<b>Yours.</b> ':'')+'<b>Catches:</b> '+(x.c.length?K[x.c[0]].toLowerCase():'nothing the others do not')+'.'});
+    var h='<div class="ck4" role="img" aria-label="Four kinds of failure and whether the chosen set catches each">'+K.map(function(k,i){return '<div class="kc'+(mine?(cov[i]?' pass':' fail'):'')+'"><b>'+k+'</b><span>'+(mine?(cov[i]?'\u2713 caught':'\u2717 not caught'):'card'+(i===0?'s 1 or 4':(i===1?' 2':(i===2?' 3':' 5'))))+'</span></div>'}).join('')+'</div>';
+    h+='<p style="margin:12px 0 8px"><b>'+(mine?'Your set catches '+n+' of 4 kinds of failure. ':'')+'The best three catch 3, and four cards catch all 4.</b> Cards 2, 3 and 5 are the strongest three; swapping one for card 1 keeps a baseline. A dashed outline marks them.</p>';
+    if(mine){var f=[];
+      if(s.indexOf(0)>=0&&s.indexOf(3)>=0)f.push('Two households in the same birth cohort test the same line of the rule twice. It feels thorough because they are different people.');
+      if(s.indexOf(5)>=0)f.push('Running it again tells you whether the model is steady, not whether it is right. Useful to know; not a test of the template.');
+      if(s.indexOf(2)<0)f.push('You left out card 3: the hardest case to think of, because the right output is \u201cthis is not settled\u201d. A template that always produces an age fails here and nowhere else.');
+      if(s.indexOf(4)<0)f.push('You left out card 5: this is the failure the Case 2 capture actually made.');
+      h+=f.map(function(x){return '<p style="margin:0 0 6px">'+x+'</p>'}).join('')}
+    h+='<p style="margin:0;font-size:var(--fs-small)">The 1957 and 1959 answers follow the final regulations: age 73 for births in 1951 through 1958, and the paragraph for 1959 reserved <span class="conf h" data-src="src-td10001">H</span>.</p>';
+    var o=$('tsOut');o.className='out has';o.innerHTML=h;if(mine&&typeof mark==='function')mark('g9')}
+  go.onclick=function(){if(!locked&&sel().length===3)reveal(true)};
+  $('tsSkip').onclick=function(){if(!locked)reveal(false)};
 })();
 
 /* ================= 6b · OLD TEMPLATE: press the lines to cut or rewrite, lock, then the key ================= */

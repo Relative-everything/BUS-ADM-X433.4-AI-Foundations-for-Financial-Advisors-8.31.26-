@@ -23,8 +23,8 @@ occurrence does not follow fails the check. Everything else can.
 |---|---:|---:|---:|
 | `INJECTED` | 2737 | 2044 | 693 |
 | `PINNED` | 8 | 8 | 0 |
-| `UNGUARDED` | 367 | 193 | 174 |
-| **TOTAL** | **3112** | **2245** | **867** |
+| `UNGUARDED` | 370 | 193 | 177 |
+| **TOTAL** | **3115** | **2245** | **870** |
 
 **The number the unification rule moves is the quantitative `UNGUARDED` count:
 `193`.** A qualitative reference — "Meg", "CPC", "Illinois" — is already
@@ -38,7 +38,7 @@ qualitative reference is not drift surface and removing one would be a loss.
 |---|---:|---:|
 | `session-0.1/index.html` | 1 | 0 |
 | `session-1/index.html` | 127 | 88 |
-| `session-2/index.html` | 51 | 22 |
+| `session-2/index.html` | 54 | 22 |
 | `session-3/index.html` | 75 | 10 |
 | `session-4/index.html` | 61 | 27 |
 | `session-5/index.html` | 52 | 46 |
@@ -48,7 +48,7 @@ qualitative reference is not drift surface and removing one would be a loss.
 | Region | | Total | Quantitative |
 |---|---|---:|---:|
 | `R1` | body prose | 247 | 166 |
-| `R2` | script string literal | 106 | 20 |
+| `R2` | script string literal | 109 | 20 |
 | `R4` | CSS | 5 | 5 |
 | `R7` | footer source entry | 5 | 1 |
 | `R3` | attribute value | 3 | 0 |
@@ -63,7 +63,7 @@ every one of them.
 
 | Class | Count |
 |---|---:|
-| `name` | 174 |
+| `name` | 177 |
 | `money` | 84 |
 | `date` | 42 |
 | `age` | 36 |
@@ -79,11 +79,11 @@ every one of them.
 | `ryanShort` | 22 |
 | `ruthShort` | 20 |
 | `davidEmployerShort` | 16 |
+| `davidName` | 13 |
 | `spdAmended` | 13 |
+| `megShort` | 12 |
 | `investable` | 12 |
 | `megApplicableAge` | 12 |
-| `megShort` | 11 |
-| `davidName` | 11 |
 | `riskGap` | 8 |
 | `dorothyName` | 8 |
 | `preTaxPct` | 6 |
