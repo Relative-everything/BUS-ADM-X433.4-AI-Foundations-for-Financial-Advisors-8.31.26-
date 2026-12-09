@@ -314,7 +314,7 @@ kind:           evidence
 moving_target:  false
 figure_class:   regulatory_date
 scope:          The four obligations of the 2024 amendments: a written incident response program; customer notification no later than 30 days after the firm becomes aware; service provider oversight, including the service provider's notice to the firm within 72 hours of becoming aware of a breach; and recordkeeping. The definition and scope limits of nonpublic personal information at 17 CFR 248.3, including the fact that an individual is a customer and information disclosed in a manner indicating the individual is a customer. The compliance dates 3 December 2025 and 3 June 2026.
-used_for.session-4: what counts as nonpublic personal information (§03); vendor oversight (Appendices D2 and D3); the written incident response programme and its three procedures (§04, §07)
+used_for.session-4: what counts as nonpublic personal information (§02); vendor oversight (Appendices D2 and D3); the written incident response programme and its three procedures (§03, §07)
 used_for.session-3: the privacy notice, the written incident response programme and the 30-day notification, named in Appendix C9 as obligations owed apart from any note-taker and taught in Session 4
 used_for.session-5: the service-provider reading behind the Where question for a note-taker or a CRM automation (Appendix E10)
 ```
@@ -337,7 +337,7 @@ scope:          §VII, Risk Areas Impacting Various Market Participants. A.1 cyb
 used_for.session-3: that the fiscal 2027 examination priorities, released 23 October 2026, state that they have no legal force or effect, and that an AI use policy is an examination expectation named in no rule (Appendix C9, §07)
 last_retrieved.session-3:2026-12-07
 figures.session-3: the no-legal-force statement, read in the document on 2026-11-14; the release date from sec.gov search results (FACTS sec-exam-priorities-status); the absence of a rule that names an AI use policy (FACTS ai-policy-requirement)
-used_for.session-4: the fiscal 2027 examination priorities covering AI and Regulation S-P, which state that they have no legal force or effect (§02); that an AI use policy is an examination expectation named in no rule (Appendix D2, §05, §07); its line on AI-generated phishing and deepfake voice and video (Appendix D4)
+used_for.session-4: the fiscal 2027 examination priorities covering AI and Regulation S-P, which state that they have no legal force or effect (§02); that an AI use policy is an examination expectation named in no rule (Appendix D2, §04, §07); its line on AI-generated phishing and deepfake voice and video (Appendix D4)
 last_retrieved.session-4:2026-12-07
 figures.session-4: the no-legal-force statement and the §VII.A.2 wording, read in the document on 2026-11-14 (FACTS sec-exam-priorities-status and ai-policy-requirement)
 ```
@@ -836,8 +836,8 @@ confidence:     not applicable
 kind:           fabricated
 moving_target:  false
 disclose_on_page: false
-scope:          A deliberately fabricated citation used as exercise material in the session-4 §05 record sorter (record 6), labelled in the answer key and the section's source line. MUST NEVER CARRY A CONFIDENCE CHIP.
-used_for.session-4: the §05 exercise, where it is the case cited in record 6 and the answer key names it as invented
+scope:          A deliberately fabricated citation used as exercise material in the session-4 §04 record sorter (record 6), labelled in the answer key and the section's source line. MUST NEVER CARRY A CONFIDENCE CHIP.
+used_for.session-4: the §04 exercise, where it is the case cited in record 6 and the answer key names it as invented
 ```
 
 ## src-finra2026
@@ -1048,7 +1048,7 @@ confidence:     M
 kind:           assigned_reading
 moving_target:  false
 scope:          A checklist for CFP professionals using generative AI: safeguard confidentiality, including using pseudonyms and anonymisation to remove confidential information before uploading; verify the accuracy of output; confirm the platform stores output in compliance with recordkeeping rules; confirm the vendor commits to notice of data breaches; and keep professional judgment with the professional.
-used_for.session-4: using pseudonyms and removing identifying details before upload (§03, Appendix D1)
+used_for.session-4: using pseudonyms and removing identifying details before upload (§02, Appendix D1)
 used_for.case-4: pseudonyms, and confidential information removed, before upload, behind the plan matrix and the replacement step
 used_for.session-3: the Session 4 reading card (the assigned reading on the reading card)
 ```
@@ -1471,18 +1471,18 @@ used_for.session-4: a program that asked a model to rewrite its own code every h
 
 ```source
 title:          Writing an effective AI prompt for an audit
-author:         [UNVERIFIED, needs source]
+author: Arman, D.
 publisher:      Journal of Accountancy, A&A Focus newsletter (AICPA)
 link:           https://www.journalofaccountancy.com/newsletters/a-a-focus/writing-an-effective-ai-prompt-for-an-audit/
 published:      2025-11-17
 last_retrieved: [UNVERIFIED, needs source]
 last_verified:
-retrieval_note: NOT RETRIEVED. journalofaccountancy.com is egress-blocked from this build environment (2026-09-27). The syllabus lists this reading as "Writing an Effective AI Prompt for an Audit Trail"; the page's own title, as the search engine returns it, is the one recorded here, and the November 2025 date is from the same summary. The article was not read, so the lesson claims nothing about what it says: it names it as the assigned reading behind the record block and no more. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. An A&A Focus webcast recap (Durak, Supkis Cheek, the STAR framework); the Journal dates it 17 November 2025; the byline is not shown in search metadata. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read.
+retrieval_note: NOT RETRIEVED. journalofaccountancy.com is egress-blocked from this build environment (2026-09-27). The syllabus lists this reading as "Writing an Effective AI Prompt for an Audit Trail"; the page's own title, as the search engine returns it, is the one recorded here, and the November 2025 date is from the same summary. The article was not read, so the lesson claims nothing about what it says: it names it as the assigned reading behind the record block and no more. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. An A&A Focus webcast recap (Durak, Supkis Cheek, the STAR framework); the Journal dates it 17 November 2025; the byline is not shown in search metadata. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read. Audit 2026-12-08 (browser read B07): byline "By Dave Arman, CPA", 17 November 2025; a write-up of the 5 November A&A Focus webcast.
 confidence:     M
 kind:           assigned_reading
 moving_target:  false
-scope:          The assigned reading for §05, from the Journal of Accountancy's A&A Focus series on AI in audit work. Its content is not characterised anywhere in the lesson.
-used_for.session-4: the assigned reading behind the record block (§05)
+scope:          The assigned reading for §04, from the Journal of Accountancy's A&A Focus series on AI in audit work. Its content is not characterised anywhere in the lesson.
+used_for.session-4: the assigned reading behind the record block (§04)
 ```
 
 ## src-claude-pricing
@@ -1900,9 +1900,9 @@ confidence:     H
 kind:           evidence
 moving_target:  true
 figure_class:   vendor_policy
-recheck_before: every teaching of session-4 §05
+recheck_before: every teaching of session-4 §04
 scope:          A skill is a folder with a SKILL.md file: YAML front matter with a required name (at most 64 characters, lowercase letters, numbers and hyphens) and a required description (non-empty, at most 1,024 characters, saying what the skill does and when to use it), then the instructions in markdown. Custom skills upload in the Claude app's settings on Pro, Max, Team and Enterprise plans.
-used_for.session-4: the skill form of the record block (§05) and of the inbox fixes (Appendix D4)
+used_for.session-4: the skill form of the record block (§04)
 used_for.session-0.1: the shape of a skill folder, a required SKILL.md that opens with a name and a description, behind the sample skill (section 06)
 last_retrieved.session-0.1: 2026-12-08
 figures.session-0.1: name: lowercase letters, numbers and hyphens, 64 characters at most; description: what the skill does and when to use it (read in full 2026-10-13)
@@ -2089,7 +2089,7 @@ confidence:     M
 kind:           authority
 moving_target:  false
 scope:          Paragraph (a)(7): originals of written communications received and copies of those sent relating to any recommendation made or proposed or any advice given or proposed; paragraph (e)(1): kept for not less than five years from the end of the fiscal year of the last entry, the first two years in an appropriate office of the adviser.
-used_for.session-4: the rule behind the prompt-as-sent slot of the record (§05)
+used_for.session-4: the rule behind the prompt-as-sent slot of the record (§04)
 ```
 
 ## src-finra-4511
@@ -2107,7 +2107,7 @@ confidence:     M
 kind:           authority
 moving_target:  false
 scope:          Members must make and preserve books and records under FINRA rules, the Exchange Act and its rules, in a format consistent with Exchange Act Rule 17a-4; records with no stated period are kept at least six years; correspondence under Rule 17a-4(b)(4) for three years, the first two in an easily accessible place.
-used_for.session-4: the broker-dealer counterpart of the books-and-records rule (§05)
+used_for.session-4: the broker-dealer counterpart of the books-and-records rule (§04)
 ```
 
 ## src-advisers-fiduciary
@@ -2143,7 +2143,7 @@ confidence:     M
 kind:           authority
 moving_target:  false
 scope:          A registered adviser must adopt and implement written policies and procedures reasonably designed to prevent violations, review them no less than annually, and designate a chief compliance officer; the AI-use policy and the record of its annual review are themselves required records.
-used_for.session-4: the rule behind the who-decided slot of the record and the annual review of the AI-use policy (§05)
+used_for.session-4: the rule behind the who-decided slot of the record and the annual review of the AI-use policy (§04)
 ```
 
 ## src-anthropic-deprecations
@@ -2608,12 +2608,12 @@ confidence:     M
 kind:           evidence
 moving_target:  false
 figure_class:   regulatory_date
-recheck_before: any teaching of session-3 Appendix C9, session-4 §04 and Appendix D3
+recheck_before: any teaching of session-3 Appendix C9, session-4 §03 and Appendix D3
 scope:          The compliance dates of the 2024 amendments, 3 December 2025 for larger entities and 3 June 2026 for smaller entities; the written incident response program; customer notice as soon as practicable and no later than 30 days after the firm becomes aware of unauthorized access to or use of customer information; and the 72-hour notice a service provider owes the firm.
 used_for.session-3: the compliance dates, the 30-day customer notice and the 72-hour service-provider notice behind the written incident response programme (Appendix C9)
 last_retrieved.session-3: 2026-10-11
 figures.session-3: the two compliance dates, the 30-day and 72-hour clocks (FACTS reg-sp-compliance, read 2026-10-11)
-used_for.session-4: the 30-day customer notice, the 72-hour notice a service provider owes the firm, the written incident response programme and the compliance dates 3 December 2025 and 3 June 2026, so the rule is in force for every covered firm (Appendices D2 and D3, §07, §04)
+used_for.session-4: the 30-day customer notice, the 72-hour notice a service provider owes the firm, the written incident response programme and the compliance dates 3 December 2025 and 3 June 2026, so the rule is in force for every covered firm (Appendices D2 and D3, §07, §03)
 last_retrieved.session-4: 2026-10-11
 figures.session-4: the 30-day and 72-hour clocks, the two compliance dates, and the absence of a 24-hour clock for telling a chief compliance officer (FACTS reg-sp-compliance, read 2026-10-11)
 used_for.case-4: the 30-day customer notice, the 72-hour notice a service provider owes the firm and the absence of a 24-hour clock for the chief compliance officer, behind the third commit question, the timeline and the failure the check catches

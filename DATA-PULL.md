@@ -9,7 +9,7 @@ appendix index drifted. Every row below is derived from a `moving_target` record
 in `SOURCES.md` and from the chips the corpus actually carries.
 
 **82 of 174 works are moving targets, feeding 423 of
-852 references.**
+858 references.**
 
 
 ---
@@ -294,7 +294,7 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | Index version | **[UNVERIFIED, needs source]** |
 | Last retrieved | 2026-10-27 |
 | Last verified by the instructor | **EMPTY** |
-| Re-check before | every teaching of session-4 §05 |
+| Re-check before | every teaching of session-4 §04 |
 | References | 7 |
 | Feeds | S0.1 `#s6` ×4 · S4 `#s7` · S4 `#sWS` · S4 `#sCR` |
 

@@ -3299,6 +3299,13 @@ dl.gloss dd{margin:2px 0 0;font-size:var(--fs-small);line-height:1.5;color:var(-
 .stmt b{font-family:var(--font-code);flex:none}
 .stmt[aria-pressed=true]::before{content:"\2691\00a0";flex:none}
 #sRSP mark{background:var(--gold-bg);color:inherit;padding:0 2px}
+#s9 .s9close{margin-top:22px;padding-top:16px;border-top:1px dashed var(--line)}
+#s9 #closeAns{width:100%;box-sizing:border-box;font-family:var(--font-reading);font-size:var(--fs-control);line-height:1.5;padding:10px 12px;border:1.5px solid var(--line);border-radius:var(--radius-sm);background:var(--card);color:var(--ink)}
+#s9 .s9ticks{display:flex;flex-direction:column;gap:6px;margin-top:6px;font-size:var(--fs-small)}
+#s9 .s9ticks label{display:flex;gap:8px;align-items:flex-start;min-height:28px}
+#s9 .s9bars{margin-top:14px;max-width:520px}
+#s9 [hidden]{display:none!important}
+#s9 mark.ck{background:var(--on-bg);color:inherit;padding:0 2px;border-radius:2px}
 </style></head>
 <body>
 <div id="topbar" data-outline-bar></div>
@@ -3854,6 +3861,38 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div class="row" style="margin-top:10px"><button type="button" class="btn ghost mini" id="bridgeShow">Show the answers without answering</button></div>
   </div>
 
+  <div class="panel" id="gloss">
+    <span class="plab">Glossary &middot; the twelve terms this session adds</span>
+    <dl class="gloss">
+      <div><dt>NPI</dt><dd>Nonpublic personal information, the client information Regulation S-P protects. It includes &ldquo;the fact that an individual is or has been one of your customers&rdquo;.</dd></div>
+      <div><dt>Pseudonymized</dt><dd>Names and details swapped for codes, with a key kept that can reverse the swap. The copy is still about a real person.</dd></div>
+      <div><dt>Anonymized</dt><dd>No key exists, and what is left cannot be put back together into one person.</dd></div>
+      <div><dt>The key</dt><dd>The table that matches each code to a name. It stays with the firm and never goes into a prompt.</dd></div>
+      <div><dt>Covered institution</dt><dd>Regulation S-P&rsquo;s term for a firm the rule binds.</dd></div>
+      <div><dt>Service provider</dt><dd>A term of the rule. This lesson treats an AI vendor under contract with the firm as one; whether a given vendor is one is a question for the firm&rsquo;s counsel.</dd></div>
+      <div><dt>Incident response program</dt><dd>The written program Regulation S-P requires, &ldquo;reasonably designed to detect, respond to, and recover from unauthorized access to or use of customer information&rdquo;.</dd></div>
+      <div><dt>CCO</dt><dd>Chief compliance officer.</dd></div>
+      <div><dt>Usage policy</dt><dd>The vendor&rsquo;s rules for what its tool may be used for, including the uses it calls high-risk.</dd></div>
+      <div><dt>Prompt injection</dt><dd>An instruction hidden in content the assistant reads, which it may follow as if it came from you.</dd></div>
+      <div><dt>Approval setting</dt><dd>Whether an assistant may take an action: off, ask each time, or always allow.</dd></div>
+      <div><dt>Record block</dt><dd>The four-part record kept with an AI-assisted answer: the prompt, the model and setting, the quoted source, and the decision, named and dated.</dd></div>
+    </dl>
+    <div class="apxonly">
+    <span class="plab" style="margin-top:16px">Appendix terms</span>
+    <dl class="gloss">
+      <div><dt>PII; de-identified</dt><dd>PII, personally identifiable information, is the everyday term; this session uses the rule&rsquo;s term, NPI. De-identified is the everyday word for a file with names and details replaced; this course says pseudonymized where a key exists.</dd></div>
+      <div><dt>Data Processing Addendum (DPA)</dt><dd>The part of a vendor&rsquo;s contract that says how it handles the data you send.</dd></div>
+      <div><dt>Zero data retention</dt><dd>A contract term under which the vendor does not keep prompts or answers after responding.</dd></div>
+      <div><dt>Audit report; SSO</dt><dd>An audit report is an outside auditor&rsquo;s account of the vendor&rsquo;s security: proof, not a promise. SSO, single sign-on, lets the firm decide who gets in and remove a leaver&rsquo;s access in one place.</dd></div>
+      <div><dt>Statistical watermark</dt><dd>A pattern in a model&rsquo;s word choices that a checker can test for. It adds no hidden characters.</dd></div>
+      <div><dt>SynthID; C2PA</dt><dd>SynthID is Google&rsquo;s watermark for generated images, video, audio and text. C2PA Content Credentials are signed details attached to a file about how it was made.</dd></div>
+      <div><dt>Deepfake</dt><dd>A generated face or voice made to pass as a real person&rsquo;s.</dd></div>
+      <div><dt>Least privilege</dt><dd>Connect only what the task needs: what an assistant cannot reach, it cannot send.</dd></div>
+      <div><dt>Audit trail</dt><dd>The dated record of what was asked, which model answered, what was checked and what was decided.</dd></div>
+    </dl>
+    </div>
+  </div>
+
   <div class="panel s0-frame">
     <span class="plab">Session 4's one thing</span>
     <span class="do">Do this now: 2 minutes</span>
@@ -4023,7 +4062,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <!-- DELIVERABLE:END -->
   </div>
 
-  <p class="big">Those three answers are the method for the next hour: what counts as client data in a prompt (&sect;03), when the clock starts (&sect;04), and what you keep (&sect;05).</p>
+  <p class="big">Those three answers are the method for the next hour: what counts as client data in a prompt (section 02), when the clock starts (section 03), and what you keep (section 04).</p>
 
   <div class="check" data-gate="gcase"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Pick one answer to each question, commit, then read the reveal against your own answers.</div></div>
   <p class="src">The Coles, their three confidences and the identifying combination are in the Cole case file, Parts A and J, synthetic by construction <span class="conf l" data-src="src-case">L</span>. The three questions are constructed for this lesson <span class="conf l" data-src="src-case">L</span>.</p>
@@ -4041,7 +4080,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <details>
   <summary><div class="eyebrow"><span>Appendix &middot; 10 optional sections</span><span class="mins">88 min</span></div></summary>
   <h2>Appendix contents</h2>
-  <p>The 8 sections of the core session run in about 62 minutes. Each card names the core section its appendix section follows.</p>
+  <p>The 8 sections of the core session run in about 60 minutes. Each card names the core section its appendix section follows.</p>
   <div class="apxgrid">
     <a class="apxcard" href="#sAnon"><span class="ac">D1 &middot; 12 min &middot; after &sect;02</span><b>Replace Details, Don't Just Delete Them</b></a>
     <a class="apxcard" href="#s3"><span class="ac">D2 &middot; 6 min &middot; after &sect;02</span><b>Where Your Prompt Goes</b></a>
@@ -4488,7 +4527,7 @@ DECISION: (the person fills in, after reading: what they
   <div class="panel">
     <span class="do">Then this: 2 minutes</span>
     <h4>Price One of Your Own Deliverables</h4>
-    <p class="hint">Price something you produce often. Checking means opening the source behind each answer, the grounded answer from Session 3. The record is the file an examiner can re-check, &sect;05.</p>
+    <p class="hint">Price something you produce often. Checking means opening the source behind each answer, the grounded answer from Session 3. The record is the file an examiner can re-check, section 04.</p>
     <div class="costwrap"><div id="costIn" class="sliders"></div><div id="costFig"></div></div>
     <div id="costOut" class="mpanel"></div>
     <p id="costSay" class="s6sr" aria-live="polite"></p>
@@ -4580,7 +4619,7 @@ DECISION: (the person fills in, after reading: what they
 
   <ul class="pts">
     <li><b>Why keep a trail.</b> FINRA&rsquo;s 2027 report lists &ldquo;Maintaining Detailed Activity Records&rdquo; among its effective practices for AI agents: actions &ldquo;logged with sufficient detail to reconstruct what happened and why&rdquo; <span class="conf h" data-src="src-finra2027" data-fact="finra-2027-oversight-report">H</span>. No rule names an AI use policy; the compliance-policy and recordkeeping rules govern AI use, and examiners review AI-related policies and procedures <span class="conf m" data-src="src-secpri" data-fact="ai-policy-requirement">M</span>.</li>
-    <li><b>Fill in what the model cannot.</b> A model cannot reliably report its own name, today&rsquo;s date or what you decided, so those lines are yours (&sect;05).</li>
+    <li><b>Fill in what the model cannot.</b> A model cannot reliably report its own name, today&rsquo;s date or what you decided, so those lines are yours (section 04).</li>
     <li><b>Five lines, every time.</b> Set the trail up once as a template, then fill five fields per run.</li>
   </ul>
 
@@ -4735,7 +4774,7 @@ DECISION: (the person fills in, after reading: what they
   <ul class="pts">
     <li><b>You will not run the detector.</b> The key stays with the vendor. Text detection is a private preview, open only to organisations eligible under EU law <span class="conf h" data-src="src-claude-marks">H</span>.</li>
     <li><b>What you can check</b>: a file, not text. The free Claude Content Checker at claude.com/check-content reads whether a file carries a Claude-issued Content Credential, a signed label that says the file was processed by Claude <span class="conf h" data-src="src-claude-marks">H</span>. A screenshot strips the label, so treat a label as a hint too <span class="conf h" data-src="src-claude-marks">H</span>.</li>
-    <li><b>What you keep instead</b>: your own record of what you ran and decided (§05). A mark, found or not, never replaces it.</li>
+    <li><b>What you keep instead</b>: your own record of what you ran and decided (section 04). A mark, found or not, never replaces it.</li>
     <li><b>Facts leave less room.</b> Google's text watermark works less well on factual answers, where there are fewer good ways to say the same thing <span class="conf h" data-src="src-synthid-text">H</span>.</li>
     <li><b>Rewording washes it out.</b> Heavy paraphrase or translation can make Claude's mark undetectable <span class="conf h" data-src="src-claude-marks">H</span>.</li>
   </ul>
@@ -4880,13 +4919,13 @@ DECISION: (the person fills in, after reading: what they
   <div class="eyebrow"><span>06 &middot; Discussion</span><span class="mins">15 min</span></div>
   <h2>Discussion: Does the Record Cost More Than the Tool Saves?</h2>
 
-  <p class="big">This session adds work to every AI task. Weigh it against the time AI saves.</p>
+  <p class="big">Session 1 showed why a model produces a wrong answer, Session 3 how often a grounded one still does, and today prices what it costs you: the check, the record and the approval. Weigh that work against the time AI saves.</p>
 
   <div class="panel" data-task="t-sD" data-comp="sealed-vote-debate" data-commit-in=".sdv">
     <span class="do">Do this now: 15 minutes</span>
     <h4>Vote, Weigh Both Cases, Add the Complication, Vote Again</h4>
     <p class="sdprop"><b>The proposition.</b> For a typical recurring deliverable, the full burden costs more time than the AI saves.</p>
-    <div class="sdseed" id="sdSeed" aria-live="polite"><span class="sdlab">Seeded by the 30-day poll</span><p id="sdSeedTxt">&sect;04 asked when the clock starts. A firm can defend a date only if it kept the record that shows it, and that record is the cost this discussion weighs against the time AI saves.</p></div>
+    <div class="sdseed" id="sdSeed" aria-live="polite"><span class="sdlab">In class: seeded by the 30-day poll</span><p id="sdSeedTxt">Section 03 asked when the clock starts. A firm can defend a date only if it kept the record that shows it, and that record is the cost this discussion weighs against the time AI saves.</p></div>
 
     <div class="sdstage">
       <div class="sdL">
@@ -4930,7 +4969,7 @@ DECISION: (the person fills in, after reading: what they
 
         <div id="caseKey" class="keyhide sdkey" style="display:none">
           <div class="sdcases">
-            <div class="sdcard ag"><span class="sdch">The case for agreeing</span>Checking grows with every answer and never gets faster. Add vetting the tool, the placeholders and the record block, and one deliverable can cost more than it saves.</div>
+            <div class="sdcard ag"><span class="sdch">The case for agreeing</span>Checking grows with every answer and never gets faster. Add vetting the tool, the placeholders, the record block and approving each send, and one deliverable can cost more than it saves.</div>
             <div class="sdcard dg"><span class="sdch">The case for disagreeing</span>Drafting is where the time goes, and AI cuts it to a fraction. A short client email has few claims to check, so the saving pays for the checking.</div>
           </div>
         </div>
@@ -4959,39 +4998,47 @@ DECISION: (the person fills in, after reading: what they
 </section>
 
 <section class="slide" id="s9" data-nav="Firm policy">
-  <div class="eyebrow"><span>07 &middot; Your firm's policy</span><span class="mins">5 min</span></div>
+  <div class="eyebrow"><span>07 &middot; Your firm&rsquo;s policy</span><span class="mins">3 min</span></div>
   <h2>Your Firm's AI Use Policy</h2>
 
   <p class="big"><b>78% of RIAs say their firm has no written AI policy</b> (35% at regional, independent and bank firms), in an ISS survey of 466 advisers fielded in June 2025 <span class="conf m" data-src="src-iss-ai-policy" data-fact="adoption-iss-policy">M</span>. Your firm's AI use policy is the assignment: write every clause so an examiner can check it.</p>
 
-  <div class="panel" data-task="t-s9" data-comp="builder-assembler" data-commit-in=".s9opt">
-    <span class="do">Do this now: 3 minutes</span>
-    <h4>Build the Policy Page</h4>
-    <p class="hint">Pick one clause per row, and compare each with your own draft. Both sound like policy: which one gives an examiner nothing to check?</p>
-    <div id="polOut" class="s9desk">
-      <div class="s9head">
-        <span class="s9banklab">Pick one per row</span>
-        <div class="s9mast">
-          <span class="s9kick">Your firm &middot; draft 1</span>
-          <b class="s9title">FIRM AI USE POLICY</b>
-        </div>
+  <div class="panel" data-task="t-s9" data-comp="prediction-commit" data-commit-in=".s9opt">
+    <span class="do">Do this now: 2 minutes</span>
+    <h4>Flag What an Examiner Cannot Check</h4>
+    <p class="hint">Draft 1 of a firm&rsquo;s AI use policy. Six clauses, all of which sound like policy. Mark each clause that gives an examiner nothing to check, then stamp it.</p>
+    <div id="polDraft" role="group" aria-label="Draft 1: six clauses. Press a clause to flag it."></div>
+    <div class="row" style="margin-top:10px">
+      <button class="btn" id="polStamp" type="button" data-empty="1">Stamp the draft</button>
+      <button class="btn ghost mini" id="polShow" type="button">Show the key without flagging</button>
+    </div>
+    <p class="fbk" id="polMsg" aria-live="polite"></p>
+    <div id="polKey" aria-live="polite"></div>
+    <div class="row" id="polCopyRow" hidden style="margin-top:12px"><button class="btn ghost mini" id="polCopy" type="button">Copy the six checkable clauses</button><span id="polCopyMsg" class="dim cmsg"></span></div>
+
+    <div class="s9close">
+      <span class="do">Then this: 1 minute</span>
+      <h4>The Closing Check</h4>
+      <div class="s9gates"><span class="s9gate"><b>1 In</b>What may go in?</span><span class="s9gate"><b>2 Where</b>Where does it go?</span><span class="s9gate"><b>3 Check</b>How do you check what comes out?</span><span class="s9gate"><b>4 Keep</b>What do you keep?</span></div>
+      <p class="hint">For one task from your own work, write one line for each stop: what goes in, where it goes, how you check it, what you keep.</p>
+      <textarea id="closeAns" rows="5" aria-label="Your four lines for the closing check" placeholder="In: &#10;Where: &#10;Check: &#10;Keep: "></textarea>
+      <div class="row" style="margin-top:10px">
+        <button class="btn" id="closeGo" type="button">Compare with the key</button>
+        <button class="btn ghost mini" id="closeShow" type="button">Show the key without writing</button>
       </div>
-      <ol id="polRows" class="s9rows"></ol>
-      <div class="s9foot">
-        <span class="s9sp" aria-hidden="true"></span>
-        <div class="s9pfoot">
-          <span class="s9flab">Examiner</span>
-          <span id="polTally" class="s9pips" aria-hidden="true"></span>
-          <span id="polCount" class="s9count"><b>0</b> of 6 can be checked</span>
-          <div class="s9sigbox">
-            <span class="s9sig">Approved by</span>
-            <span id="polBig" class="s9big" hidden>&#10003; All six can be checked</span>
-          </div>
+      <p class="fbk" id="closeMsg" aria-live="polite"></p>
+      <div id="closeOut" class="mpanel" aria-live="polite"><span class="hd">The key</span><span class="nil">Write your four lines first, then compare.</span></div>
+      <div id="closeSelf" hidden>
+        <span class="plab" style="margin-top:14px">Mine names each of these</span>
+        <div class="s9ticks">
+          <label><input type="checkbox" data-stop="In"> In: what goes in, and what never does</label>
+          <label><input type="checkbox" data-stop="Where"> Where: the tool and the plan it runs on</label>
+          <label><input type="checkbox" data-stop="Check"> Check: what gets traced to a source before it is used</label>
+          <label><input type="checkbox" data-stop="Keep"> Keep: the record that stays on file</label>
         </div>
+        <p class="fbk" id="closeGap" aria-live="polite"></p>
       </div>
     </div>
-    <div id="polRead" class="mpanel" aria-live="polite"></div>
-    <div class="row" style="margin-top:12px"><button class="btn" id="polCopy" type="button">Copy the outline</button><span id="polMsg" class="dim cmsg"></span></div>
   </div>
 
   <div class="panel" style="border-color:var(--on);border-width:2px">
@@ -5017,11 +5064,9 @@ DECISION: (the person fills in, after reading: what they
     <li><b>No rule asks for it by name.</b> An AI use policy is an examination expectation under Advisers Act Rule 206(4)-7, named in no SEC or FINRA rule: examiners review AI-related policies and procedures, and the accuracy of AI claims <span class="conf m" data-src="src-secpri" data-fact="ai-policy-requirement">M</span>. So the policy has to stand up to an examiner&rsquo;s check.</li>
   </ul>
 
-  <p class="src">Clauses constructed for this lesson, each tagged with the section that teaches it <span class="conf l" data-src="src-case">L</span>. Clause 1: FINRA Regulatory Notice 24-09 <span class="conf h" data-src="src-finra2409">H</span>. Clauses 2 and 4: SEC, Regulation S-P amendments (2024) <span class="conf h" data-src="src-regsp">H</span>, and the 30-day clock in clause 4 <span class="conf m" data-src="src-regsp-guide" data-fact="reg-sp-compliance">M</span>. Readings: Daly (2026) <span class="conf h" data-src="src-daly">H</span>; SEC FY2027 Exam Priorities &sect;VII <span class="conf h" data-src="src-secpri">H</span>. ISS Market Intelligence (2025), AI Adoption Set to Rise Amongst Advisors, the Advisor Pulse survey <span class="conf m" data-src="src-iss-ai-policy" data-fact="adoption-iss-policy">M</span>.</p>
+  <p class="src">The six clauses and the closing-check key are constructed for this lesson <span class="conf l" data-src="src-case">L</span>. Clause 1: FINRA (2026), 2027 Annual Regulatory Oversight Report <span class="conf h" data-src="src-finra2027" data-fact="finra-2027-oversight-report">H</span> and Regulatory Notice 24-09 <span class="conf h" data-src="src-finra2409">H</span>. Clauses 2 and 4: SEC, Regulation S-P, 17 CFR 248.3 and 248.30 <span class="conf h" data-src="src-regsp">H</span>, and the 30-day sentence in clause 4 <span class="conf m" data-src="src-regsp-guide" data-fact="reg-sp-compliance">M</span>. Readings: Daly (2026) <span class="conf h" data-src="src-daly">H</span>; SEC fiscal year 2027 examination priorities <span class="conf h" data-src="src-secpri">H</span>. ISS Market Intelligence (2025), AI Adoption Set to Rise Amongst Advisors, the Advisor Pulse survey <span class="conf m" data-src="src-iss-ai-policy" data-fact="adoption-iss-policy">M</span>.</p>
 
-  <div class="check" data-gate="g10"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Pick a clause for all six, then copy the outline.</div></div>
-
-  <div class="talk"><span class="th">Closing check</span><div class="s9gates"><span class="s9gate"><b>1 In</b>What may go in?</span><span class="s9gate"><b>2 Where</b>Where does it go?</span><span class="s9gate"><b>3 Check</b>How do you check what comes out?</span><span class="s9gate"><b>4 Keep</b>What do you keep?</span></div>Answer all four for one task from your own work.</div>
+  <div class="check" data-gate="g10"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Flag the draft and stamp it, then write your four lines.</div></div>
 
 </section>
 
@@ -5095,7 +5140,7 @@ DECISION: (the person fills in, after reading: what they
       <tr><td>04 &middot; The record</td><td>The Record an Examiner Can Re-Check</td><td class="n">5</td></tr>
       <tr><td>05 &middot; Hidden instructions</td><td>Hidden Instructions and an Assistant That Can Act</td><td class="n">6</td></tr>
       <tr><td>06 &middot; Discussion</td><td>Discussion: Does the Record Cost More Than the Tool Saves?</td><td class="n">15</td></tr>
-      <tr><td>07 &middot; Your firm's policy</td><td>Your Firm's AI Use Policy</td><td class="n">5</td></tr>
+      <tr><td>07 &middot; Your firm&rsquo;s policy</td><td>Your Firm's AI Use Policy</td><td class="n">3</td></tr>
       <tr class="apxrow"><td>Appendix D1 &middot; De-identifying</td><td>Replace Details, Don't Just Delete Them</td><td class="n">12</td></tr>
       <tr class="apxrow"><td>Appendix D2 &middot; The contract</td><td>Where Your Prompt Goes</td><td class="n">6</td></tr>
       <tr class="apxrow"><td>Appendix D3 &middot; Vendor oversight</td><td>Six Locks Before Client Data Goes In</td><td class="n">5</td></tr>
@@ -5108,7 +5153,7 @@ DECISION: (the person fills in, after reading: what they
       <tr class="apxrow"><td>Appendix D10 &middot; The handoff test</td><td>The Handoff Test</td><td class="n">10</td></tr>
       <tr class="nosum"><td>Break</td><td>Posted as a clock time, not a duration</td><td class="n">15</td></tr>
       <tr class="nosum"><td>Reserve</td><td>Transitions and overrun, inside the 180-minute block</td><td class="n">15</td></tr>
-      <tr class="alloc"><td>Allocated</td><td>Core 62 + appendix 88; the core alone runs 62 minutes, two minutes over the hour</td><td class="n">150</td></tr>
+      <tr class="alloc"><td>Allocated</td><td>Core 60 + appendix 88; the core alone runs 60 minutes, and fits the hour</td><td class="n">148</td></tr>
     </tbody>
 <!-- APXBUDGET:END -->
   </table>
@@ -5119,8 +5164,7 @@ DECISION: (the person fills in, after reading: what they
     <p style="max-width:74ch;font-size:var(--fs-small)">Every external figure carries a confidence label. <strong>H</strong>: checked directly against the named source. <strong>M</strong>: reported by a secondary source, derived from a stated relationship, or taken from a summary of a page that could not be opened directly. <strong>L</strong>: an illustration constructed for this lesson, not a published figure.</p>
     <ol class="srcs">
 <!-- SOURCES:BEGIN v1 -->
-<!-- generated by scripts/inject-sources.mjs from SOURCES.md — sha256 a4a340fe95473f5a7db62de89c15a9e17f2fcec096b23641b286e8a7ef122761 -->
-      <li id="src-joa-prompt">(2025, November 17). <em>Writing an effective AI prompt for an audit</em>. Journal of Accountancy, A&amp;A Focus newsletter (AICPA). <a href="https://www.journalofaccountancy.com/newsletters/a-a-focus/writing-an-effective-ai-prompt-for-an-audit/">journalofaccountancy.com</a> Used for: the assigned reading behind the record block (§05). <span class="conf m" data-src="src-joa-prompt">M</span></li>
+<!-- generated by scripts/inject-sources.mjs from SOURCES.md — sha256 7443608b87e7196b804cc4e7937e522c66d1dc3a47e3b66c21609b47c3f307f9 -->
       <li id="src-sg-deepfake-2026">Ang, R. (2026, May 17). <em>Fake Zoom call with PM Wong: police release deepfake footage of scam that caused victim to hand over S$4.9 million</em>. Mothership.sg. <a href="https://mothership.sg/2026/05/pm-wong-zoom-deepfake-scam/">mothership.sg/2026/05/pm-wong-zoom-deepfake-scam</a> Retrieved 2026, December 8. Used for: the third case on the bill: a video call with deepfaked officials, at least S$4.9 million, shown in Singapore dollars and not drawn on the US dollar scale (Appendix D4). <span class="conf h" data-src="src-sg-deepfake-2026">H</span></li>
       <li id="src-pricing">Anthropic. <em>Pricing</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/about-claude/pricing">platform.claude.com/docs/en/about-claude/pricing</a> Retrieved 2026, October 11. Other sessions cite other retrievals of this page. Used for: the per-million-token API price of the smallest Claude model, $0.10 in and $0.50 out for a prompt up to 100K tokens, on the firm tag of the ladder (Appendix D2) and in the cost line under the live API box. <span class="conf h" data-src="src-pricing">H</span></li>
       <li id="src-context-windows">Anthropic. <em>Context windows</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">platform.claude.com</a> Retrieved 2026, December 7. Other sessions cite other retrievals of this page. Used for: the context-window card and the context-rot card in the then-and-now deck (Appendix D6). <span class="conf h" data-src="src-context-windows">H</span></li>
@@ -5138,7 +5182,7 @@ DECISION: (the person fills in, after reading: what they
       <li id="src-anthropic-certs">Anthropic. <em>What certifications has Anthropic obtained?</em> Claude Help Center, support.claude.com article 10015870. <a href="https://support.claude.com/en/articles/10015870-what-certifications-has-anthropic-obtained">support.claude.com</a> Retrieved 2026, October 27. Used for: the audit rung of the ladder and the audit clause of the contract view (Appendices D2 and D3). <span class="conf h" data-src="src-anthropic-certs">H</span></li>
       <li id="src-anthropic-threat-aug25">Anthropic. (2025, August 27). <em>Detecting and countering misuse of AI: August 2025</em>. Anthropic. <a href="https://www.anthropic.com/news/detecting-countering-misuse-aug-2025">anthropic.com</a> Retrieved 2026, November 29. Used for: the scale line on the AI-written malware row of the four-attack board (Appendix D4). <span class="conf h" data-src="src-anthropic-threat-aug25">H</span></li>
       <li id="src-anthropic-injection">Anthropic. (2025, November 24). <em>Mitigating prompt injections in browser use</em>. Anthropic. <a href="https://www.anthropic.com/research/prompt-injection-defenses">anthropic.com/research/prompt-injection-defenses</a> Retrieved 2026, October 27. Used for: the quoted sentence that the browser assistant asks before high-risk actions (section 05). <span class="conf h" data-src="src-anthropic-injection">H</span></li>
-      <li id="src-agent-skills">Anthropic. <em>Agent Skills</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview">platform.claude.com</a> Retrieved 2026, October 27. Used for: the skill form of the record block (§05) and of the inbox fixes (Appendix D4). <span class="conf h" data-src="src-agent-skills">H</span></li>
+      <li id="src-agent-skills">Anthropic. <em>Agent Skills</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview">platform.claude.com</a> Retrieved 2026, October 27. Used for: the skill form of the record block (§04). <span class="conf h" data-src="src-agent-skills">H</span></li>
       <li id="src-claude-memory">Anthropic. (2025, September 11). <em>Bringing memory to teams</em>. claude.com blog. <a href="https://claude.com/resources/articles/memory">claude.com/resources/articles/memory</a> Retrieved 2026, October 27. Used for: the memory card in the then-and-now deck (Appendix D6). <span class="conf h" data-src="src-claude-memory">H</span></li>
       <li id="src-anthropic-thinking">Anthropic. (2025, February 24). <em>Claude 3.7 Sonnet and Claude Code</em>. Anthropic. <a href="https://www.anthropic.com/news/claude-3-7-sonnet">anthropic.com/news/claude-3-7-sonnet</a> Retrieved 2026, November 29. Used for: the chain-of-thought card in the then-and-now deck (Appendix D6). <span class="conf h" data-src="src-anthropic-thinking">H</span></li>
       <li id="src-anthropic-mcp">Anthropic. (2024, November 25). <em>Introducing the Model Context Protocol</em>. Anthropic. <a href="https://www.anthropic.com/news/model-context-protocol">anthropic.com/news/model-context-protocol</a> Retrieved 2026, November 29. Used for: the grounding card in the then-and-now deck (Appendix D6). <span class="conf h" data-src="src-anthropic-mcp">H</span></li>
@@ -5149,10 +5193,11 @@ DECISION: (the person fills in, after reading: what they
       <li id="src-anthropic-chrome-permissions">Anthropic. <em>Claude in Chrome permissions guide</em>. Claude Help Center, support.claude.com article 12902446. <a href="https://support.claude.com/en/articles/12902446-claude-in-chrome-permissions-guide">support.claude.com</a> Retrieved 2026, December 7. Used for: "no defense is perfect and no mode replaces your judgment" and the advice to stay close for work with real consequences, quoted (section 05). <span class="conf h" data-src="src-anthropic-chrome-permissions">H</span></li>
       <li id="src-anthropic-chrome-safely">Anthropic. <em>Use Claude in Chrome safely</em>. Claude Help Center, support.claude.com article 12902428. <a href="https://support.claude.com/en/articles/12902428-use-claude-in-chrome-safely">support.claude.com</a> Retrieved 2026, December 7. Used for: "The risk is not zero" and the vendor's own "less than 0.08%" internal test figure, both quoted (section 05). <span class="conf h" data-src="src-anthropic-chrome-safely">H</span></li>
       <li id="src-anthropic-cowork-safely">Anthropic. <em>Use Claude Cowork safely</em>. Claude Help Center, support.claude.com article 13364135. <a href="https://support.claude.com/en/articles/13364135-use-claude-cowork-safely">support.claude.com</a> Retrieved 2026, December 7. Used for: the two-condition rule for prompt injection and the "Always allow" sentence, both quoted (section 05). <span class="conf h" data-src="src-anthropic-cowork-safely">H</span></li>
+      <li id="src-joa-prompt">Arman, D. (2025, November 17). <em>Writing an effective AI prompt for an audit</em>. Journal of Accountancy, A&amp;A Focus newsletter (AICPA). <a href="https://www.journalofaccountancy.com/newsletters/a-a-focus/writing-an-effective-ai-prompt-for-an-audit/">journalofaccountancy.com</a> Used for: the assigned reading behind the record block (§04). <span class="conf m" data-src="src-joa-prompt">M</span></li>
       <li id="src-aa">Artificial Analysis. <em>Artificial Analysis Intelligence Index and cost-per-task figures</em>. Artificial Analysis. <a href="https://artificialanalysis.ai/models">artificialanalysis.ai/models</a> Retrieved 2026, August 13. Used for: benchmarks now reporting tokens and turns per task (Appendix D6). <span class="conf m" data-src="src-aa">M</span></li>
       <li id="src-meta-feed">Bouman, A. (2025, June 13). <em>Meta AI's discover feed is full of revealing personal info: here's how to protect your privacy</em>. Tom's Guide. <a href="https://www.tomsguide.com/computing/online-security/meta-ais-discover-feed-is-full-of-revealing-personal-info-heres-how-to-protect-your-privacy">tomsguide.com</a> Used for: the Meta AI app's Share button posting private chats to a public feed (Appendix D2). <span class="conf m" data-src="src-meta-feed">M</span></li>
       <li id="src-uae-voice">Brewster, T. (2021, October 14). <em>Fraudsters cloned company director's voice in $35 million heist, police find</em>. Forbes. <a href="https://www.forbes.com/sites/thomasbrewster/2021/10/14/huge-bank-fraud-uses-deep-fake-voice-tech-to-steal-millions/">forbes.com</a> Retrieved 2026, December 8. Used for: the second bar on the bill: a voice alone, up to $35 million (Appendix D4). <span class="conf h" data-src="src-uae-voice">H</span></li>
-      <li id="src-cfp-genai">CFP Board. (2025, February 25). <em>Generative AI Ethics Guide: A Checklist for Upholding the Code and Standards</em>. Certified Financial Planner Board of Standards, Inc. <a href="https://www.cfp.net/ethics/compliance-resources/2025/02/generative-ai-ethics-guide">cfp.net</a> Retrieved 2026, December 7. Used for: using pseudonyms and removing identifying details before upload (§03, Appendix D1). <span class="conf m" data-src="src-cfp-genai">M</span></li>
+      <li id="src-cfp-genai">CFP Board. (2025, February 25). <em>Generative AI Ethics Guide: A Checklist for Upholding the Code and Standards</em>. Certified Financial Planner Board of Standards, Inc. <a href="https://www.cfp.net/ethics/compliance-resources/2025/02/generative-ai-ethics-guide">cfp.net</a> Retrieved 2026, December 7. Used for: using pseudonyms and removing identifying details before upload (§02, Appendix D1). <span class="conf m" data-src="src-cfp-genai">M</span></li>
       <li id="src-cfp-code">CFP Board. (2019, October 1). <em>Code of Ethics and Standards of Conduct</em>. Certified Financial Planner Board of Standards, Inc. <a href="https://www.cfp.net/-/media/files/cfp-board/standards-and-ethics/cfp-code-and-standards.pdf">cfp.net</a> Used for: Standard A.14, reasonable care in selecting and using technology (Appendix D3). <span class="conf m" data-src="src-cfp-code">M</span></li>
       <li id="src-colorado-ag-ai">Colorado Department of Law, Office of the Attorney General. <em>Artificial Intelligence (the Colorado Attorney General's page on Senate Bill 26-189 and its rules)</em>. Colorado Attorney General. <a href="https://coag.gov/ai/">coag.gov/ai</a> Retrieved 2026, December 8. Used for: the attorney general's summary of whom the act places requirements on, and that the rules adopted on 19 November 2026 were not yet final (section 02). <span class="conf h" data-src="src-colorado-ag-ai">H</span></li>
       <li id="src-colorado-sb26-189" data-nochip="authority">Colorado General Assembly. (2026, May 14). <em>Senate Bill 26-189, Automated Decision-Making Technology (Session Laws of Colorado 2026, chapter 131)</em>. Colorado General Assembly. <a href="https://leg.colorado.gov/bills/sb26-189">leg.colorado.gov/bills/sb26-189</a> Retrieved 2026, December 7. Used for: the title and effective-date clause quoted on card 5, and "a financial or lending service" among consequential decisions (section 02).</li>
@@ -5166,7 +5211,7 @@ DECISION: (the person fills in, after reading: what they
       <li id="src-finra2026">Financial Industry Regulatory Authority. (2025, December 9). <em>2026 FINRA Annual Regulatory Oversight Report</em>. FINRA. <a href="https://www.finra.org/rules-guidance/guidance/reports/2026-finra-annual-regulatory-oversight-report">finra.org</a> Retrieved 2026, November 29. Used for: the monitoring sentence quoted beside slot 2 of the record, "may include storing prompt and output logs for accountability and troubleshooting; tracking which model version was used and when" (section 04); the assigned reading on the reading card. <span class="conf h" data-src="src-finra2026">H</span></li>
       <li id="src-finra-inj">Financial Industry Regulatory Authority. (2026, March 6). <em>Understanding Generative AI and Prompt Injection Fundamentals</em>. FINRA. <a href="https://www.finra.org/rules-guidance/key-topics/artificial-intelligence/understanding-generative-ai-and-prompt-injection-fundamentals">finra.org</a> Retrieved 2026, November 29. Used for: the sentence that a generative AI system "cannot reliably distinguish between legitimate operational instructions and these hidden malicious commands" (section 05); the March 2026 resource (Appendix D4). <span class="conf h" data-src="src-finra-inj">H</span></li>
       <li id="src-drift">Financial Industry Regulatory Authority. (2025, September 10). <em>Cybersecurity Alert: Salesloft Drift AI Supply Chain Attack</em>. FINRA. <a href="https://www.finra.org/rules-guidance/guidance/salesloft-drift-AI-supply-chain-attack">finra.org</a> Retrieved 2026, November 29. Used for: the connector breach on the exfiltration row of the four-attack board (Appendix D4). <span class="conf h" data-src="src-drift">H</span></li>
-      <li id="src-finra-4511" data-nochip="authority">Financial Industry Regulatory Authority. <em>FINRA Rule 4511, General Requirements, and Exchange Act Rule 17a-4</em>. FINRA Rulebook. <a href="https://www.finra.org/rules-guidance/rulebooks/finra-rules/4511">finra.org</a> Retrieved 2026, November 29. Used for: the broker-dealer counterpart of the books-and-records rule (§05).</li>
+      <li id="src-finra-4511" data-nochip="authority">Financial Industry Regulatory Authority. <em>FINRA Rule 4511, General Requirements, and Exchange Act Rule 17a-4</em>. FINRA Rulebook. <a href="https://www.finra.org/rules-guidance/rulebooks/finra-rules/4511">finra.org</a> Retrieved 2026, November 29. Used for: the broker-dealer counterpart of the books-and-records rule (§04).</li>
       <li id="src-finra2027">Financial Industry Regulatory Authority. (2026, December 7). <em>2027 FINRA Annual Regulatory Oversight Report: Artificial Intelligence, continuing and emerging trends</em>. FINRA. <a href="https://www.finra.org/rules-guidance/guidance/reports/2027-finra-annual-regulatory-oversight-report/ai">finra.org</a> Retrieved 2026, December 7. Used for: the sentence that FINRA rules apply to AI as to any other technology, and that FINRA is assessing whether further rulemaking or guidance is required (section 02); "Maintaining Detailed Activity Records" (section 04 and Appendix D7); the three effective practices for AI agents quoted in section 05. <span class="conf h" data-src="src-finra2027">H</span></li>
       <li id="src-synthid-text">Google. (2025, April 9). <em>SynthID: Tools for watermarking and detecting LLM-generated Text</em>. Google (Responsible Generative AI Toolkit). <a href="https://ai.google.dev/responsible/docs/safeguards/synthid">ai.google.dev/responsible/docs/safeguards/synthid</a> Retrieved 2026, August 25. Used for: watermarks working less well on factual answers, and the three results a detector can return (Appendix D9); the published scheme behind the knockout figure (Appendix D8). <span class="conf h" data-src="src-synthid-text">H</span></li>
       <li id="src-gemini-privacy">Google. <em>Gemini Apps Privacy Hub</em>. Gemini Apps Help, answer 13594961. <a href="https://support.google.com/gemini/answer/13594961">support.google.com/gemini/answer/13594961</a> Used for: Gemini's Keep Activity default, the 18-month auto-delete, human review and the three-year keep of reviewed chats, and 72 hours with the switch off (Appendix D2). <span class="conf m" data-src="src-gemini-privacy">M</span></li>
@@ -5194,20 +5239,20 @@ DECISION: (the person fills in, after reading: what they
       <li id="src-anthropic-agents">Schluntz, E., &amp; Zhang, B. (2024, December 19). <em>Building effective agents</em>. Anthropic Engineering. <a href="https://www.anthropic.com/research/building-effective-agents">anthropic.com/research/building-effective-agents</a> Retrieved 2026, November 29. Used for: the loop cards in the then-and-now deck and the second stale claim's current guidance (Appendix D6). <span class="conf h" data-src="src-anthropic-agents">H</span></li>
       <li id="src-chatgpt-index">TechCrunch. (2025, July 31). <em>Your public ChatGPT queries are getting indexed by Google and other search engines</em>. TechCrunch. <a href="https://techcrunch.com/2025/07/31/your-public-chatgpt-queries-are-getting-indexed-by-google-and-other-search-engines">techcrunch.com</a> Used for: shared ChatGPT chats appearing in Google search results, and the option's withdrawal (Appendix D2). <span class="conf m" data-src="src-chatgpt-index">M</span></li>
       <li id="src-trailofbits-image">Trail of Bits. (2025, August 21). <em>Weaponizing image scaling against production AI systems</em>. Trail of Bits blog. <a href="https://blog.trailofbits.com/2025/08/21/weaponizing-image-scaling-against-production-ai-systems/">blog.trailofbits.com</a> Retrieved 2026, December 8. Used for: text inside an image as a hiding technique, quoted (section 05). <span class="conf h" data-src="src-trailofbits-image">H</span></li>
-      <li id="src-regsp">U.S. Securities and Exchange Commission. (2024, May 16). <em>Regulation S-P: Privacy of consumer financial information and safeguarding customer information, 2024 amendments</em>. SEC, Release Nos. 34-100155; IA-6604; IC-35193 (File No. S7-05-23). <a href="https://www.federalregister.gov/documents/2024/06/03/2024-11116/regulation-s-p-privacy-of-consumer-financial-information-and-safeguarding-customer-information">federalregister.gov</a> Used for: what counts as nonpublic personal information (§03); vendor oversight (Appendices D2 and D3); the written incident response programme and its three procedures (§04, §07). <span class="conf h" data-src="src-regsp">H</span></li>
+      <li id="src-regsp">U.S. Securities and Exchange Commission. (2024, May 16). <em>Regulation S-P: Privacy of consumer financial information and safeguarding customer information, 2024 amendments</em>. SEC, Release Nos. 34-100155; IA-6604; IC-35193 (File No. S7-05-23). <a href="https://www.federalregister.gov/documents/2024/06/03/2024-11116/regulation-s-p-privacy-of-consumer-financial-information-and-safeguarding-customer-information">federalregister.gov</a> Used for: what counts as nonpublic personal information (§02); vendor oversight (Appendices D2 and D3); the written incident response programme and its three procedures (§03, §07). <span class="conf h" data-src="src-regsp">H</span></li>
       <li id="src-sec-ai">U.S. Securities and Exchange Commission. (2024, March 18). <em>Enforcement actions against Delphia (USA) Inc. and Global Predictions, Inc.</em> SEC. <a href="https://www.sec.gov/newsroom/press-releases/2024-36">sec.gov/newsroom/press-releases/2024-36</a> Retrieved 2026, October 11. Used for: the two AI-washing penalties under the Marketing Rule (§02). <span class="conf h" data-src="src-sec-ai">H</span></li>
       <li id="src-sec-withdraw">U.S. Securities and Exchange Commission. (2025, June 12). <em>Withdrawal of proposed regulatory actions, including Conflicts of Interest Associated with the Use of Predictive Data Analytics (S7-12-23)</em>. SEC, Release Nos. 33-11377; 34-103247; IA-6885; IC-35635. <a href="https://www.sec.gov/rules-regulations/2025/06/s7-12-23">sec.gov/rules-regulations/2025/06/s7-12-23</a> Retrieved 2026, October 11. Used for: the withdrawn 2023 predictive data analytics proposal, withdrawn on 12 June 2025 (§02 sorter and bullets). <span class="conf h" data-src="src-sec-withdraw">H</span></li>
-      <li id="src-advisers-204-2" data-nochip="authority">U.S. Securities and Exchange Commission. <em>Books and records to be maintained by investment advisers, 17 CFR 275.204-2</em>. Code of Federal Regulations. <a href="https://www.ecfr.gov/current/title-17/chapter-II/part-275/section-275.204-2">ecfr.gov</a> Used for: the rule behind the prompt-as-sent slot of the record (§05).</li>
+      <li id="src-advisers-204-2" data-nochip="authority">U.S. Securities and Exchange Commission. <em>Books and records to be maintained by investment advisers, 17 CFR 275.204-2</em>. Code of Federal Regulations. <a href="https://www.ecfr.gov/current/title-17/chapter-II/part-275/section-275.204-2">ecfr.gov</a> Used for: the rule behind the prompt-as-sent slot of the record (§04).</li>
       <li id="src-advisers-fiduciary" data-nochip="authority">U.S. Securities and Exchange Commission. (2019, June 5). <em>Commission Interpretation Regarding Standard of Conduct for Investment Advisers, Release IA-5248</em>. SEC. <a href="https://sec.gov/rules/interp/2019/ia-5248.pdf">sec.gov/rules/interp/2019/ia-5248.pdf</a> Used for: the sentence quoted beside slot 3 of the record, "An investment adviser must have a reasonable belief that the advice it provides is in the best interest of the client based on the client's objectives" (section 04); the step from that belief to keeping the quoted source is labelled on the page as the lesson's inference.</li>
-      <li id="src-advisers-206-4-7" data-nochip="authority">U.S. Securities and Exchange Commission. <em>Compliance procedures and practices, 17 CFR 275.206(4)-7</em>. Code of Federal Regulations. <a href="https://www.ecfr.gov/current/title-17/chapter-II/part-275/section-275.206(4)-7">ecfr.gov</a> Used for: the rule behind the who-decided slot of the record and the annual review of the AI-use policy (§05).</li>
-      <li id="src-regsp-guide">U.S. Securities and Exchange Commission. (2024). <em>Enhancements to Regulation S-P: A Small Entity Compliance Guide</em>. SEC. <a href="https://www.sec.gov/files/rules/final/2024/regulation-s-p-small-entity-compliance-guide.pdf">sec.gov</a> Retrieved 2026, October 11. Used for: the 30-day customer notice, the 72-hour notice a service provider owes the firm, the written incident response programme and the compliance dates 3 December 2025 and 3 June 2026, so the rule is in force for every covered firm (Appendices D2 and D3, §07, §04). <span class="conf m" data-src="src-regsp-guide">M</span></li>
-      <li id="src-secpri">U.S. Securities and Exchange Commission, Division of Examinations. (2026, October 23). <em>Examination priorities: Fiscal year 2027, §VII</em>. SEC. <a href="https://www.sec.gov/files/2027-exam-priorities.pdf">sec.gov/files/2027-exam-priorities.pdf</a> Retrieved 2026, December 7. Used for: the fiscal 2027 examination priorities covering AI and Regulation S-P, which state that they have no legal force or effect (§02); that an AI use policy is an examination expectation named in no rule (Appendix D2, §05, §07); its line on AI-generated phishing and deepfake voice and video (Appendix D4). <span class="conf h" data-src="src-secpri">H</span></li>
+      <li id="src-advisers-206-4-7" data-nochip="authority">U.S. Securities and Exchange Commission. <em>Compliance procedures and practices, 17 CFR 275.206(4)-7</em>. Code of Federal Regulations. <a href="https://www.ecfr.gov/current/title-17/chapter-II/part-275/section-275.206(4)-7">ecfr.gov</a> Used for: the rule behind the who-decided slot of the record and the annual review of the AI-use policy (§04).</li>
+      <li id="src-regsp-guide">U.S. Securities and Exchange Commission. (2024). <em>Enhancements to Regulation S-P: A Small Entity Compliance Guide</em>. SEC. <a href="https://www.sec.gov/files/rules/final/2024/regulation-s-p-small-entity-compliance-guide.pdf">sec.gov</a> Retrieved 2026, October 11. Used for: the 30-day customer notice, the 72-hour notice a service provider owes the firm, the written incident response programme and the compliance dates 3 December 2025 and 3 June 2026, so the rule is in force for every covered firm (Appendices D2 and D3, §07, §03). <span class="conf m" data-src="src-regsp-guide">M</span></li>
+      <li id="src-secpri">U.S. Securities and Exchange Commission, Division of Examinations. (2026, October 23). <em>Examination priorities: Fiscal year 2027, §VII</em>. SEC. <a href="https://www.sec.gov/files/2027-exam-priorities.pdf">sec.gov/files/2027-exam-priorities.pdf</a> Retrieved 2026, December 7. Used for: the fiscal 2027 examination priorities covering AI and Regulation S-P, which state that they have no legal force or effect (§02); that an AI use policy is an examination expectation named in no rule (Appendix D2, §04, §07); its line on AI-generated phishing and deepfake voice and video (Appendix D4). <span class="conf h" data-src="src-secpri">H</span></li>
       <li id="src-wolfram">Wolfram, S. (2023, February 14). <em>What is ChatGPT doing … and why does it work?</em> Stephen Wolfram Writings. <a href="https://writings.stephenwolfram.com/2023/02/what-is-chatgpt-doing-and-why-does-it-work/">writings.stephenwolfram.com</a> Retrieved 2026, December 7. Used for: the temperature passage in "It's Just Adding One Word at a Time" and the one-pass, no-loops description of the model (Appendix D6); also the assigned reading section on the reading card. <span class="conf h" data-src="src-wolfram">H</span></li>
-      <li id="src-hallowell" data-nochip="fabricated" class="fab"><b>Not a real source.</b> <em>Hallowell v. Commissioner, T.C. Memo. 2023-217</em> was invented for the §05 exercise, where it is the case cited in record 6 and the answer key names it as invented.</li>
+      <li id="src-hallowell" data-nochip="fabricated" class="fab"><b>Not a real source.</b> <em>Hallowell v. Commissioner, T.C. Memo. 2023-217</em> was invented for the §04 exercise, where it is the case cited in record 6 and the answer key names it as invented.</li>
 <!-- SOURCES:END -->
     </ol>
     </div>
-    <p style="font-size:var(--fs-small)">One citation in the Sources tab, marked <b>Not a real source</b>, was invented for the &sect;05 exercise.</p>
+    <p style="font-size:var(--fs-small)">One citation in the Sources tab, marked <b>Not a real source</b>, was invented for the section 04 exercise.</p>
 
   <p style="font-size:var(--fs-small)">The Cole household is synthetic and constructed for this course as a classroom anchor only. No real client data appears anywhere in this document. Figures that move &mdash; model prices, capability benchmarks, regulatory dates &mdash; carry an as-of date where they appear. Verify every benchmark, price and compliance date against the primary source before relying on it outside this classroom.</p>
   <p class="stamp">Last updated 2026-12-09. <a href="../changelog/">What changed</a></p>
@@ -7226,7 +7271,7 @@ try{
     '2 · Disguised. Every detail changed, and she barely moved: initials, “about” and “near” still point to her.',
     '3 · Replaced. A role, a range, a region: she is hidden, and the model keeps what it needs. Only into a tool your firm has vetted (Appendix D3).',
     '4 · Deleted. Hidden, but the model has nothing to plan with. Safe, but useless.'];
-  var AFTER='Every disguise gives her away; every replacement hides her and still helps. Check the whole prompt too: details you leave in can add up to one person, like an employer plus a job title (§03).';
+  var AFTER='Every disguise gives her away; every replacement hides her and still helps. Check the whole prompt too: details you leave in can add up to one person, like an employer plus a job title (section 02).';
   var VSH={safe:'safe to paste',still:'gives her away'};
   var TP=[[40,112],[156,152],[182,152],[66,112],[208,152],[92,112],[234,152],[321,176]];
 
@@ -7946,14 +7991,14 @@ try{
         '<br><b>Who has it:</b> '+esc(r.who)+
         '<br><span class="'+(r.pk==='if'?'cond':'flag')+'">Personal: '+esc(r.p)+'</span>'+
         '<br><span class="good">Firm: '+esc(r.f)+'</span> '+r.chip+
-        '<br><span class="dim">'+n+' of 6 steps seen.'+(n===6?' The firm door opens: client data possible once Appendix D3’s six answers are on paper. Personal: public or de-identified prompts only (§03).':' Climb on: '+(6-n)+' to go.')+'</span>';
+        '<br><span class="dim">'+n+' of 6 steps seen.'+(n===6?' The firm door opens: client data possible once Appendix D3’s six answers are on paper. Personal: public or de-identified prompts only (section 02).':' Climb on: '+(6-n)+' to go.')+'</span>';
       lOut.className='mpanel has';lOut.innerHTML=h;
     }
     function seeDoor(){
       var n=nSeen(),all=n===6;
       dBtn.setAttribute('aria-pressed','true');
       var h='<span class="hd">7 · Client file may go in?</span>'+
-        '<span class="flag">Personal: not for client files. No rule names the tool, but Regulation S-P safeguards, recordkeeping and your firm’s policy make it untenable. Public or de-identified prompts only (§03).</span> <span class="conf m" data-src="src-regsp-guide" data-fact="reg-sp-compliance">M</span> <span class="conf m" data-src="src-secpri" data-fact="ai-policy-requirement">M</span><br>'+
+        '<span class="flag">Personal: not for client files. No rule names the tool, but Regulation S-P safeguards, recordkeeping and your firm’s policy make it untenable. Public or de-identified prompts only (section 02).</span> <span class="conf m" data-src="src-regsp-guide" data-fact="reg-sp-compliance">M</span> <span class="conf m" data-src="src-secpri" data-fact="ai-policy-requirement">M</span><br>'+
         (all?'<span class="good">Firm: client data possible once Appendix D3’s six answers are on paper.</span><br><span class="dim">Same model on both sides. The plan bought the contract, and the contract opens the door.</span>':
           '<span class="dim">Firm: shut until all six steps are seen, '+n+' of 6 so far. Same model on both sides; the plan buys the contract.</span>');
       lOut.className='mpanel has';lOut.innerHTML=h;
@@ -8023,7 +8068,7 @@ var VQ=[
 ];
 var VPAY=[
  {k:'A',t:'Public',need:[],nd:'needs none',na:'no locks',d:'nothing about a client.'},
- {k:'B',t:'De-identified',need:[0,1,2],nd:'needs 1, 2, 3',na:'locks 1, 2 and 3',d:'names and details replaced, as in §03.'},
+ {k:'B',t:'De-identified',need:[0,1,2],nd:'needs 1, 2, 3',na:'locks 1, 2 and 3',d:'names and details replaced, as in section 02.'},
  {k:'C',t:'Client file',need:[0,1,2,3,4,5],nd:'needs all 6',na:'all 6 locks',d:'statements, estate documents, meeting notes.'}
 ];
 var pay=$('vPay'),rows=$('vRows'),out=$('vOut'),host=$('vSafe'),tabs=$('vTabs'),mail=$('vMail');
@@ -10114,7 +10159,7 @@ var COST=[
  {k:'ai',l:'Minutes to draft it with AI',h:'',min:5,max:120,v:20},
  {k:'n',l:'Answers you must open and check: facts, numbers, citations',h:'',min:0,max:20,v:5},
  {k:'per',l:'Minutes to check one answer',h:'',min:1,max:15,v:3},
- {k:'rec',l:'Minutes to fill in the record (§05)',h:'',min:0,max:15,v:4}
+ {k:'rec',l:'Minutes to fill in the record (section 04)',h:'',min:0,max:15,v:4}
 ];
 var host=$('costIn'),fig=$('costFig'),out=$('costOut'),say=$('costSay');if(!host||!out||!fig)return;
 var v={},prevN=5,dropT=null,sayT=null,said='';
@@ -10940,7 +10985,7 @@ var FIX=[
  'A one-line fix: readme.txt opens with TASK and WHO RUNS IT, and says which file to open first.',
  'The builder knew what they had installed and did not write it down. TOOL, PLAN, MODEL, EFFORT SETTING and SETUP STEPS hold it.',
  'INPUTS names the format and where the sample inputs are, and samples/ holds them. Without them, every runner guesses the format.',
- 'A compliance gap as well as a usability one. The readme.txt needs a DATA-HANDLING NOTE (§03).',
+ 'A compliance gap as well as a usability one. The readme.txt needs a DATA-HANDLING NOTE (section 02).',
  'It runs and cannot be trusted. VERIFICATION STEPS say what to open, and what should match.',
  'No amount of reading fixes it: only the builder knows. WHERE A HUMAN MUST DECIDE names who, and what. Note exactly what was referred to.',
  'Rare. Now run it on a new input: the next client is the real test, which is why samples/ holds two clients.'
@@ -11536,7 +11581,7 @@ try{
   function seed(){
     if(!sdTxt)return;
     var pk=S4STATE.rsp,c=S4STATE.rspTally;
-    var h='§04 asked when the clock starts. A firm can defend a date only if it kept the record that shows it, and that record is the cost this discussion weighs against the time AI saves.';
+    var h='Section 03 asked when the clock starts. A firm can defend a date only if it kept the record that shows it, and that record is the cost this discussion weighs against the time AI saves.';
     if(pk&&typeof pk.c==='number')h+=' You picked event '+(pk.c+1)+'.';
     if(c){
       var lo=-1,hi=-1,i;
@@ -11544,8 +11589,10 @@ try{
         if(c[i]>0&&(lo<0||c[i]<c[lo]))lo=i;
         if(c[i]>0&&(hi<0||c[i]>c[hi]))hi=i;
       }
-      if(lo>=0&&hi>=0&&lo!==hi)h+=' The room split '+c.join(', ')+' across events 1 to 5: the smallest group, event '+(lo+1)+' ('+c[lo]+'), opens the defence, and the largest, event '+(hi+1)+' ('+c[hi]+'), answers.';
-      else if(lo>=0)h+=' The whole room picked event '+(lo+1)+'. A zero spread is a finding: take the defence from the first vote instead.';
+      var nz=0;for(i=0;i<5;i++)if(c[i]>0)nz++;
+      if(nz>1&&c[lo]!==c[hi])h+=' The room split '+c.join(', ')+' across events 1 to 5: the smallest group, event '+(lo+1)+' ('+c[lo]+'), opens the defence, and the largest, event '+(hi+1)+' ('+c[hi]+'), answers.';
+      else if(nz>1)h+=' The room split evenly, '+c.join(', ')+' across events 1 to 5. Any group may open the defence; the next one answers.';
+      else if(nz===1)h+=' The whole room picked event '+(lo+1)+'. A zero spread is a finding: take the defence from the first vote instead.';
     }
     sdTxt.textContent=h;
   }
@@ -11558,134 +11605,98 @@ try{
 /* ----- section s9 ----- */
 try{
 (function(){
-/* ================= s9 · the examiner's stamp =================
-   Each pick types its clause onto one policy page. {braces} mark the words an
-   examiner could point at (highlighter sweep); ^carets^ mark a clause with
-   nothing to point at (rust wavy underline). Every click sets state, line,
-   tally, count, big stamp and readout at once; motion is CSS keyframes on the
-   freshly written nodes only. */
+/* ================= s9 · flag the draft, then the closing check =================
+   Six clauses of one draft policy, each judged alone: the learner flags the
+   ones an examiner could not check and stamps the draft once. The key then
+   shows found, missed and over-marked, and flips each vague clause to a
+   checkable version. {braces} mark the words an examiner could point at.
+   The closing check asks for four lines and compares them with a key. */
+var C27='<span class="conf h" data-src="src-finra2027" data-fact="finra-2027-oversight-report">H</span>',
+    C2409='<span class="conf h" data-src="src-finra2409">H</span>',
+    CRSP='<span class="conf h" data-src="src-regsp">H</span>',
+    CRSG='<span class="conf m" data-src="src-regsp-guide" data-fact="reg-sp-compliance">M</span>';
 var POL=[
- {q:'Why does the policy exist?',s:'§02',o:[
-   {l:'Our existing duties apply to AI in full.',t:'No US securities rule was written for AI; {our existing duties apply to it in full} ({FINRA Regulatory Notice 24-09}).',g:1,st:'Duty + authority',n:''},
-   {l:'To promote the responsible and ethical use of AI.',t:'^To promote the responsible and ethical use of AI^ across the firm.',g:0,st:'Vague: nothing to check',n:''}]},
- {q:'What is PII, and what may never go in?',s:'§03 · Appendix D2 · D3',o:[
-   {l:'Staff must use appropriate care with confidential client data.',t:'Staff ^must use appropriate care^ with confidential client data.',g:0,st:'Care is not a line',n:''},
-   {l:'Define PII and NPI; no NPI in unapproved tools.',t:'{PII} is anything that identifies a person. {NPI} is the client financial information Regulation S-P protects, including the fact that someone is our client. {No NPI goes into any unapproved tool}; identifying details are replaced first.',g:1,st:'Defined + a clear line',n:''}]},
- {q:'What does it cite?',s:'§02 · Appendix D5',o:[
-   {l:'FINRA 24-09, SEC FY2027 priorities, Regulation S-P, one study.',t:'{FINRA Regulatory Notice 24-09}; the {SEC Division of Examinations fiscal 2027 priorities}; {Regulation S-P}; and the Stanford study of legal AI tools ({Magesh and colleagues, 2025}) as the scholarly source.',g:1,st:'Primary + scholarly',n:''},
-   {l:'The accuracy figures our AI vendor publishes.',t:'The accuracy figures ^our AI vendor publishes^.',g:0,st:'Vendor marketing',n:'Cite it, and the vendor’s claim becomes your representation, which examiners review (§02).'}]},
- {q:'Who do staff contact, and when?',s:'§03 · §04',o:[
-   {l:'Report any concerns promptly to IT or Compliance.',t:'Report any concerns ^promptly^ to ^IT or Compliance^.',g:0,st:'No named role, no time limit',n:''},
-   {l:'Report to a named role within set hours.',t:'Suspected exposure of client information goes to {[named role]} {within [N] hours}: Regulation S-P’s {30-day notice clock} runs from when the firm becomes aware.',g:1,st:'Role + time limit',n:''}]},
- {q:'How does the firm know where AI was used?',s:'§05',o:[
-   {l:'Undisclosed AI use leads to disciplinary action.',t:'Undisclosed AI use will result in ^disciplinary action^.',g:0,st:'A penalty, no record',n:''},
-   {l:'A four-part record for every AI-assisted deliverable.',t:'Every AI-assisted client deliverable keeps a four-part record: {prompt}, {model and setting}, {quoted sources}, {the decision, named and dated}. No record is a records failure.',g:1,st:'Four-part record',n:''}]},
- {q:'Who is responsible?',s:'§02',o:[
-   {l:'The person who sends the work.',t:'{The person who sends the work} is responsible for it: not the tool, not the vendor, not a committee.',g:1,st:'One owner, unhedged',n:'The SEC’s Director of Investment Management called this open in 2026 (§02), so your policy settles it.'},
-   {l:'Shared by the user, the vendor and the AI committee.',t:'Responsibility is ^shared by the user, the vendor and the AI committee^.',g:0,st:'Shared means no owner',n:''}]}
+ {t:'To promote the responsible and ethical use of AI across the firm.',v:1,
+  fix:'{Our existing duties apply to our use of AI in full}. FINRA: its rules “apply when firms use AI just as they would with any other technology” ({2027 Annual Regulatory Oversight Report}; {Regulatory Notice 24-09}).',c:C27+' '+C2409,
+  miss:'You passed clause 1. It is how most policies open, so it reads as normal. Ask what an examiner would look at to see whether the firm did it. There is nothing.'},
+ {t:'Staff must use appropriate care with confidential client data.',v:1,
+  fix:'{NPI}, nonpublic personal information, is what Regulation S-P protects; it includes “the fact that an individual is or has been one of your customers”. {No NPI goes into any unapproved tool}; identifying details are replaced first.',c:CRSP,
+  miss:'You passed clause 2. “Appropriate care” sounds like a standard. It names no data and draws no line, so nobody can be shown to have crossed it.'},
+ {t:'An assistant may read and draft. Sending, sharing, paying and writing to the client record wait for approval by [named role], and each approval is logged.',v:0,
+  why:'It names the actions that wait, who approves, and a log an examiner can open. FINRA’s 2027 report lists “Setting Action Limits and Approval Requirements” and “Maintaining Detailed Activity Records” among its practices for AI agents.',c:C27,
+  over:'Clause 3 can be checked. It names the actions that wait, who approves, and a log an examiner can open. The bracket is a blank to fill, not a vague word.'},
+ {t:'Report any concerns promptly to IT or Compliance.',v:1,
+  fix:'Suspected exposure of client information goes to {[named role]} {within [N] hours}. Regulation S-P gives the firm “{not later than 30 days}, after becoming aware that unauthorized access to or use of customer information has occurred or is reasonably likely to have occurred”.',c:CRSG,
+  miss:'You passed clause 4. It does tell staff to report. “Promptly” is not a number and “IT or Compliance” is not a person, and the firm’s 30 days start when it becomes aware.'},
+ {t:'Every AI-assisted client deliverable keeps a four-part record: prompt, model and setting, quoted sources, the decision, named and dated. No record is a records failure.',v:0,
+  why:'Four named parts, and a file either has them or does not.',c:'',
+  over:'Clause 5 can be checked. Four named parts, and a file either has them or does not.'},
+ {t:'Responsibility is shared by the user, the vendor and the AI committee.',v:1,
+  fix:'{The person who sends the work} is responsible for it: not the tool, not the vendor, not a committee.',c:'',
+  miss:'You passed clause 6. Shared responsibility sounds fair. An examiner asks who signed off, and this clause answers nobody.'}
 ];
-var rows=$('polRows'),read=$('polRead');if(!rows||!read)return;
-var tally=$('polTally'),cnt=$('polCount'),big=$('polBig'),copyB=$('polCopy'),msg=$('polMsg');
-var pick={},last=-1,note='';
-
-function fmt(t){return esc(t).replace(/\{([^}]*)\}/g,'<mark class="ck">$1</mark>').replace(/\^([^\^]*)\^/g,'<mark class="bad">$1</mark>')}
-function plain(t){return String(t).replace(/[{}\^]/g,'')}
-function has(i){return Object.prototype.hasOwnProperty.call(pick,i)}
-function opt(i){return has(i)?POL[i].o[pick[i]]:null}
-
-function line(i){
-  var el=$('polL'+i);if(!el)return;
-  var r=POL[i],o=opt(i),h='<span class="s9tag">from '+esc(r.s)+'</span>';
-  if(!o){el.className='s9line empty';el.innerHTML=h+'<p class="s9ph">'+(i+1)+'. Not yet picked</p>';return}
-  el.className='s9line '+(o.g?'ok':'bad');
-  el.innerHTML=h+'<p class="s9clause"><span class="s9cn">'+(i+1)+'.</span> '+fmt(o.t)+'</p>'+
-    '<span class="s4stamp s9stamp '+(o.g?'ok':'bad')+'">'+(o.g?'✓ ':'✗ ')+esc(o.st)+'</span>'+
-    (o.n?'<p class="s9why">'+esc(o.n)+'</p>':'');
+var host=$('polDraft'),stamp=$('polStamp'),showB=$('polShow'),msg=$('polMsg'),key=$('polKey'),copyRow=$('polCopyRow'),copyB=$('polCopy'),copyMsg=$('polCopyMsg');
+if(!host||!stamp||!key)return;
+function fmt(t){return esc(t).replace(/\{([^}]*)\}/g,'<mark class="ck">$1</mark>')}
+function plain(t){return String(t).replace(/[{}]/g,'')}
+var pick=mkPick(host,POL.map(function(r,i){return '<b>'+(i+1)+'</b><span>'+esc(r.t)+'</span>'}),{multi:true,change:function(){lk.upd();if(msg&&pick.get().length)msg.textContent=''}});
+pick.btns.forEach(function(b,i){b.classList.add('stmt');b.setAttribute('aria-label','Clause '+(i+1)+': '+POL[i].t+' Press to flag it as giving an examiner nothing to check.')});
+var KEY=[];POL.forEach(function(r,i){if(r.v)KEY.push(i)});
+function reveal(ans){
+ var mine=ans?pick.get():[],found=0,missed=0,over=0,h='',fb='';
+ pick.freeze(KEY,ans);
+ h+='<div class="prow head"><div>Draft 1'+(ans?', with your flags':'')+'</div><div>What an examiner could check</div></div>';
+ POL.forEach(function(r,i){
+  var m=mine.indexOf(i)>=0,st,cl;
+  if(r.v&&m){found++;st='✓ Flagged, and it is vague';cl='hit'}
+  else if(r.v&&!m){if(ans)missed++;st=ans?'✗ Missed: you passed it':'Vague: nothing to check';cl=ans?'miss':'hit';if(ans)fb+='<p>'+esc(r.miss)+'</p>'}
+  else if(!r.v&&m){over++;st='✗ Over-marked: this one can be checked';cl='over';fb+='<p>'+esc(r.over)+'</p>'}
+  else{st=ans?'✓ Passed, and it can be checked':'Can be checked';cl=''}
+  h+='<div class="prow"><div class="'+cl+'"><span class="tl2">Clause '+(i+1)+' · '+st+'</span><span class="'+(r.v?'st':'')+'">'+esc(r.t)+'</span></div>'+
+     '<div'+(r.v?'':' style="border-color:var(--on)"')+'><span class="tl2">'+(r.v?'Rewritten so it can be checked':'✓ Already checkable')+'</span>'+(r.v?fmt(r.fix):esc(r.why))+(r.c?' '+r.c:'')+'</div></div>';
+ });
+ var passed=ans?(6-mine.length):0;
+ h+='<div class="s9bars"><div class="hbrow"><span class="hbl">An examiner can check <b>2 of 6</b> clauses in draft 1</span><span class="hbt"><i class="s" style="width:'+(2/6*100).toFixed(1)+'%"></i></span><span class="hbv">2 of 6</span></div>';
+ if(ans)h+='<div class="hbrow"><span class="hbl">You passed <b>'+passed+' of 6</b> as checkable</span><span class="hbt"><i class="'+(passed===2&&!missed&&!over?'s':'w')+'" style="width:'+(passed/6*100).toFixed(1)+'%"></i></span><span class="hbv">'+passed+' of 6</span></div>';
+ h+='</div>';
+ h+='<p class="fbk"><b>'+(ans?'Found '+found+' of 4 vague clauses, missed '+missed+', over-marked '+over+'.':'Shown without flags of yours: four of the six are vague.')+'</b> '+
+   (ans&&!missed&&!over?'<span class="good">✓ All four, and nothing else.</span> ':'')+'The test for your own draft is the same with no better version beside it: a named role, a number, a defined term or a record.</p>'+
+   (fb?'<div class="fbk">'+fb+'</div>':'');
+ key.innerHTML=h;
+ if(copyRow)copyRow.hidden=false;
 }
-
-function stats(){
-  var n=0,k=0,bad=[];
-  for(var i=0;i<POL.length;i++){var o=opt(i);if(!o)continue;n++;if(o.g)k++;else bad.push(i+1)}
-  return {n:n,k:k,bad:bad};
-}
-
-function listJoin(a){return a.length<2?String(a[0]):a.slice(0,-1).join(', ')+' and '+a[a.length-1]}
-
-function update(){
-  var s=stats(),i,h='';
-  if(tally){
-    for(i=0;i<POL.length;i++){var o=opt(i);
-      h+=o?(o.g?'<i class="s9pip ok">'+(i+1)+' ✓</i>':'<i class="s9pip bad">'+(i+1)+' ✗</i>'):'<i class="s9pip">'+(i+1)+'</i>'}
-    tally.innerHTML=h;
-  }
-  if(cnt)cnt.innerHTML='<b>'+s.k+'</b> of 6 can be checked';
-  var all=s.n===6&&s.k===6;
-  if(big)big.hidden=!all;
-  h='<span class="hd">Examiner</span>';
-  if(!s.n)h+='<span class="nil">No clause picked yet.</span>';
-  else{
-    if(last>=0&&opt(last)){var p=opt(last);
-      h+=(p.g?'<span class="good">Clause '+(last+1)+' ✓</span>':'<span class="flag">Clause '+(last+1)+' ✗</span>')+' '+esc(p.st)+'<br>'}
-    h+='<span class="kw">'+s.n+' of 6 picked · '+s.k+' can be checked.</span>';
-    if(all)h+='<br><span class="good">Now write each in your own firm’s words, with your three sources.</span>';
-    else if(s.n===6)h+='<br><span class="flag">'+(s.bad.length===1?'Swap clause '+s.bad[0]+': pick the other option.':'Swap clauses '+listJoin(s.bad)+': pick the other option in each row.')+'</span>';
-  }
-  if(note)h+='<br><span class="flag">'+esc(note)+'</span>';
-  read.className='mpanel'+(all?' has':'');read.innerHTML=h;
-}
-
-function setBtns(q){
-  var bs=rows.querySelectorAll('button[data-q="'+q+'"]'),o=opt(q),nb=$('polN'+q);
-  for(var j=0;j<bs.length;j++){var on=+bs[j].getAttribute('data-o')===pick[q];
-    bs[j].classList.toggle('act',on);
-    bs[j].classList.toggle('ok',on&&!!o&&!!o.g);bs[j].classList.toggle('bad',on&&!!o&&!o.g);
-    bs[j].setAttribute('aria-pressed',on?'true':'false')}
-  if(nb)nb.className='nb s9n'+(o?(o.g?' ok':' bad'):'');
-}
-
-function choose(q,o){
-  if(!(POL[q]&&POL[q].o[o]))return;
-  pick[q]=o;last=q;note='';setBtns(q);line(q);update();
-}
-
+var lk=wireLock({lock:stamp,show:showB,msg:msg,empty:function(){return pick.get().length===0},emptyMsg:'Flag at least one clause first, or use the other button to see the key without flagging.',reveal:reveal,gate:'g10'});
 function text(){
-  var t='FIRM AI USE POLICY: OUTLINE\n';
-  POL.forEach(function(r,i){var o=opt(i);
-    t+='\n'+(i+1)+'. '+r.q+'\n   '+(o?plain(o.t)+'\n   [Examiner: '+(o.g?'✓ ':'✗ ')+o.st+']':'[not yet chosen]')+'\n'});
-  return t+'\nWrite each clause in your own firm’s words. Cite at least three sources, one of them scholarly.\n';
+ var t='FIRM AI USE POLICY: OUTLINE\n';
+ POL.forEach(function(r,i){t+='\n'+(i+1)+'. '+plain(r.v?r.fix:r.t)+'\n'});
+ return t+'\nWrite each clause in your own firm’s words. Cite at least three sources, one of them scholarly.\n';
 }
+if(copyB)copyB.onclick=function(){copyText(text(),copyMsg)};
 
-POL.forEach(function(r,i){
-  var li=document.createElement('li');li.className='s9slot';li.setAttribute('data-i',String(i));
-  var h='<div class="s9q"><p class="s9qh"><span class="nb s9n" id="polN'+i+'">'+(i+1)+'</span>'+esc(r.q)+'</p>'+
-    '<div class="s9opts" role="group" aria-label="Clause '+(i+1)+' options">';
-  r.o.forEach(function(o,j){
-    h+='<button type="button" class="s9opt" data-q="'+i+'" data-o="'+j+'" aria-pressed="false"><b>'+String.fromCharCode(97+j)+'</b><span>'+esc(o.l)+'</span></button>'});
-  h+='</div></div><div class="s9line empty" id="polL'+i+'"></div>';
-  li.innerHTML=h;rows.appendChild(li);line(i);
-});
-
-rows.addEventListener('click',function(e){
-  var b=e.target&&e.target.closest?e.target.closest('button[data-q]'):null;
-  if(!b||!rows.contains(b))return;
-  choose(+b.getAttribute('data-q'),+b.getAttribute('data-o'));
-});
-
-if(copyB)copyB.onclick=function(){
-  var n=stats().n;copyText(text(),msg);last=-1;
-  note=n<6?'Copied with '+(6-n)+' of 6 rows empty. Pick all six, then copy again.':'';update();
-  if(n===6&&typeof mark==='function')mark('g10');
+/* ---------- the closing check ---------- */
+var ans=$('closeAns'),go=$('closeGo'),sh=$('closeShow'),cmsg=$('closeMsg'),cout=$('closeOut'),self=$('closeSelf'),gap=$('closeGap');
+if(!ans||!go||!cout)return;
+var cdone=false;
+var CK=[['In','the pseudonymized file, never the key or the three confidences.'],['Where','a plan the firm signed.'],['Check','every sentence about a rule or a place traced to its source.'],['Keep','prompt, model and date, quoted sources, the decision.']];
+function ckey(wrote){
+ if(cdone)return;cdone=true;ans.readOnly=true;go.disabled=true;if(sh)sh.disabled=true;
+ cout.className='mpanel has';
+ cout.innerHTML='<span class="hd">The key: the four stops for the Coles’ review prep <span class="conf l" data-src="src-case">L</span></span>'+CK.map(function(k){return '<b>'+k[0]+':</b> '+esc(k[1])}).join('<br>');
+ if(cmsg)cmsg.textContent=wrote?'Your four lines are locked. Mark them against the key.':'Key shown without lines of yours.';
+ if(self&&wrote)self.hidden=false;
+}
+go.onclick=function(){
+ var t=(ans.value||'').replace(/\b(In|Where|Check|Keep):/g,' ').trim();
+ if(t.split(/\s+/).filter(Boolean).length<4){if(cmsg)cmsg.textContent='Write a line for each stop first, or use the other button to see the key without writing.';return}
+ ckey(true);
 };
-
-REVEALS.push(function(){
-  for(var i=0;i<POL.length;i++){
-    for(var j=0;j<POL[i].o.length;j++)if(POL[i].o[j].g){pick[i]=j;break}
-    setBtns(i);line(i);
-  }
-  last=-1;note='';update();
+if(sh)sh.onclick=function(){ckey(false)};
+if(self)self.addEventListener('change',function(){
+ var bs=[].slice.call(self.querySelectorAll('input[type=checkbox]')),n=0,miss=[];
+ bs.forEach(function(b){if(b.checked)n++;else miss.push(b.getAttribute('data-stop'))});
+ if(gap)gap.innerHTML='<b>Your lines name '+n+' of 4 stops.</b> '+(n===4?'<span class="good">✓ All four.</span> That is the session: run them on every task.':'Still to name: '+esc(miss.join(', '))+'. Add the line, in your own words, before you close the page.');
 });
-
-update();
+REVEALS.push(function(){ckey(false)});
 })();
 }catch(err){try{console.warn("section s9 failed:",err&&err.message)}catch(_){}}
 /* ----- section sAud ----- */
@@ -11696,23 +11707,23 @@ try{
    mark the words a reviewer could re-open; ^carets^ mark a line with nothing to re-run. Every click
    sets state, line, tally, count, big stamp and readout at once. */
 var AUD=[
- {q:'What was asked?',s:'§05',o:[
+ {q:'What was asked?',s:'section 04',o:[
    {l:'The prompt as sent, word for word, with the pseudonym codes in it.',t:'{The prompt as sent, word for word}, with the {pseudonym codes} where the names were.',g:1,st:'Re-runnable',n:''},
    {l:'A summary of what I asked.',t:'^A summary of what I asked^.',g:0,st:'Wording lost',n:'A model answers the words it was given, not your summary of them. Without the exact words nobody can re-run it.'},
    {l:'The name of my usual template.',t:'^My usual review-prep template^.',g:0,st:'Template may have changed',n:'Templates get edited. Keep the text that was sent, not its name.'}]},
- {q:'Which model, and when?',s:'§05',o:[
+ {q:'Which model, and when?',s:'section 04',o:[
    {l:'The model id and setting the app shows, and the date and time of the run.',t:'{Model id and setting}, copied from the app; {date and time of the run}.',g:1,st:'Re-runnable',n:''},
    {l:'Claude, because it told me so when I asked.',t:'^Claude, as the model reported it^.',g:0,st:'A model cannot name itself',n:'A model cannot reliably report its own name or today’s date. Copy both from the app.'},
    {l:'The newest model.',t:'^The newest model^.',g:0,st:'Newest changes',n:'“Newest” points at a different model next month. An id and a date do not move.'}]},
- {q:'What went in?',s:'§03',o:[
+ {q:'What went in?',s:'section 02',o:[
    {l:'The pseudonymized file, by name and version, with the key held offline.',t:'{The pseudonymized file, by name and version}; {the key stays offline} in the firm’s own files.',g:1,st:'Re-runnable',n:''},
    {l:'The client file.',t:'^The client file^.',g:0,st:'Which version, which names?',n:'If the original went in, the names went with it. A reviewer also cannot tell which version was used.'},
    {l:'Whatever was open in the folder.',t:'^Whatever was open in the folder^.',g:0,st:'Not identifiable',n:'A reviewer cannot tell what the model read, so cannot re-run it.'}]},
- {q:'How was the answer checked?',s:'§05 · Appendix D5',o:[
+ {q:'How was the answer checked?',s:'section 04 · Appendix D5',o:[
    {l:'Each claim opened at its source, the sentence quoted, and the claims not verified listed.',t:'{Each claim opened at its source}, {the sentence quoted}, and {the claims not verified} listed.',g:1,st:'Re-runnable',n:''},
    {l:'Reviewed; looks right.',t:'^Reviewed; looks right^.',g:0,st:'Nothing to re-open',n:'A reviewer cannot re-check a feeling. Name the source that was opened.'},
    {l:'The model confirmed its own answer when I asked.',t:'^The model confirmed its own answer^.',g:0,st:'No source opened',n:'Asking the model to confirm its own answer opens no source, so a reviewer has nothing to re-open.'}]},
- {q:'What was decided?',s:'§05',o:[
+ {q:'What was decided?',s:'section 04',o:[
    {l:'What I did with the answer, who decided, and the date.',t:'{What I did with the answer}, {who decided}, and {the date}.',g:1,st:'Re-runnable',n:''},
    {l:'Approved.',t:'^Approved^.',g:0,st:'No name, no date',n:'Approved by whom, and when? The decision is the one line only a person can write.'},
    {l:'Sent to the client.',t:'^Sent to the client^.',g:0,st:'An action, not a decision',n:'It records that the work left, not who decided it should or on what basis.'}]}
@@ -11824,7 +11835,7 @@ function mark(id){
 }
 
 /* APXCORE:BEGIN generated-by=scripts/build-appendix.mjs */
-window.__coreMins=62;
+window.__coreMins=60;
 /* APXCORE:END */
 
 /* ===== appendix depth control: tier filter + core-only mode ===== */
