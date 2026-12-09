@@ -272,7 +272,7 @@
  {
   "id": "claude-consumer-retention",
   "statement": "Consumer-plan data retention under the model-training setting",
-  "value": "With \"Help improve Claude\" on, de-identified data may be kept up to 5 years in training pipelines; with it off, a deleted conversation is removed from back-end storage within 30 days; model training is opt-out on Free, Pro, Max and Ultra (on unless turned off)",
+  "value": "With \"Help improve Claude\" on, de-identified data may be kept up to 5 years in training pipelines; a conversation the person deletes is removed from back-end storage within 30 days, whichever way the setting is; model training is opt-out on Free, Pro, Max and Ultra (on unless turned off)",
   "unit": "",
   "applies_to": [
    "session-0.1",

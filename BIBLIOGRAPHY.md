@@ -5,11 +5,11 @@ the next run overwrites it.** To change an entry, change `SOURCES.md`. To change
 a reference count, change where the corpus cites the source — the counts here are
 read off the chips, never typed.
 
-**174 works, 858 references across 11 lessons.** 158 are
+**174 works, 866 references across 11 lessons.** 158 are
 cited by at least one claim; 16 are listed by a lesson without carrying a
 chip, and the reason each is exempt — or is not — is in the second table.
 
-**39 records carry at least one field this repository could not verify, and
+**36 records carry at least one field this repository could not verify, and
 every one of them is printed below as `[UNVERIFIED, needs source]` rather than omitted.** The
 rendered footer in a lesson omits an unknown field, because a footer in which
 thirty entries shout about a missing publisher helps nobody. This file is where a
@@ -319,8 +319,8 @@ Anthropic's fourth threat-intelligence report, covering misuse disrupted between
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **17** |
-| Cited in | case-1 `#built` · case-4 `#built` · case-4 `#next` · S0.1 `#s0` ×6 · S1 `#s10` · S1 `#s11` · S1 `#s14b` · S4 `#(footer)` · S4 `#s3` ×3 · S4 `#sCR` |
+| **Total references** | **19** |
+| Cited in | case-1 `#built` · case-4 `#built` · case-4 `#next` · S0.1 `#s0` ×6 · S1 `#s10` · S1 `#s11` · S1 `#s14b` · S4 `#(footer)` · S4 `#s3` ×4 · S4 `#sCR` ×2 |
 
 Free $0. Pro $20 a month billed monthly, $17 a month on annual billing. Max $100 a month for five times Pro usage; Ultra $200 a month with no five-hour limit and ten times Pro weekly usage. Team: standard seat $25 a month or $20 annual, premium seat $125 or $100, teams of 2 to 150, with SSO, admin controls, enterprise search and no model training on content by default. Enterprise: $20 a seat a month billed annually plus usage at API rates, minimum 20 seats, adding SSO/SAML and domain capture, role-based access, SCIM, audit logs, a compliance API, custom data retention and a HIPAA-ready offering. API per million tokens, October 2026: from $0.10 in and $0.50 out for the smallest model, for prompts up to 100K tokens, to $10 in and $50 out for the largest (FACTS claude-api-price-haiku-5-5 and claude-api-price-fable-5-1).
 
@@ -737,10 +737,10 @@ Future Claude models generate text that contains a statistical watermark, announ
 | Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
-| **Total references** | **13** |
-| Cited in | case-1 `#built` · case-4 `#next` · S0.1 `#s0` ×2 · S0.1 `#s8` · S0.1 `#s11` ×2 · S4 `#s3` ×2 · S4 `#sCR` ×3 · S5 `#s0` |
+| **Total references** | **14** |
+| Cited in | case-1 `#built` · case-4 `#next` · S0.1 `#s0` ×2 · S0.1 `#s8` · S0.1 `#s11` ×2 · S4 `#s3` ×3 · S4 `#sCR` ×3 · S5 `#s0` |
 
-With the model training setting ("Help improve Claude") on, de-identified data may be kept up to five years in training pipelines; with it off, a deleted conversation is removed from back-end storage within 30 days. Exceptions the page names: flagged content up to 2 years, safety classifier scores up to 7 years, and thumbs-up or thumbs-down feedback, which keeps the whole conversation up to 5 years. Applies to Free, Pro and Max accounts, not to Team, Enterprise or the API.
+Article 10023580 (dated March 16, 2026) covers "our consumer products such as Claude Free, Pro, Max"; it names no Ultra plan and states no default for the setting. The retention figures are on the sibling article 10023548, How long do you store my data? (dated July 1, 2026): "If you allow us to use your chats or coding sessions to improve Claude, we may retain your data in a de-identified format for up to 5 years in our model training pipelines."; a deleted conversation is "Deleted from our back-end storage systems within 30 days", stated for any deleted conversation; "We retain inputs and outputs for up to 2 years and trust and safety classification scores for up to 7 years if your chat or session is flagged"; thumbs feedback keeps the related conversation "for up to 5 years".
 
 ### Anthropic
 
@@ -1779,13 +1779,13 @@ TEXT WATERMARKING ONLY. The boundary is load-bearing, because the sibling record
 | Publisher | Gemini Apps Help, answer 13594961 |
 | Link | <https://support.google.com/gemini/answer/13594961> |
 | Published | *not applicable* |
-| Last retrieved | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
-| **Total references** | **4** |
-| Cited in | case-4 `#next` · S4 `#s3` ×2 · S4 `#sCR` |
+| **Total references** | **6** |
+| Cited in | case-4 `#next` · S4 `#s3` ×4 · S4 `#sCR` |
 
-With a personal Google account, Gemini Apps Activity ("Keep Activity") is on by default; activity is used to improve Google's models and may be read by trained reviewers. Activity auto-deletes after 18 months by default, with 3 or 36 months selectable. A conversation a reviewer has read is kept for up to three years even if the person deletes their activity. With the setting off, chats are kept up to 72 hours and not used to train models unless the person sends feedback. Google's own page warns against entering confidential information.
+The control is named "Gemini History". Help answer 13278892: "If you're 18 or over, History is on by default." and "Gemini history older than 18 months is auto-deleted by default."; the hub: "You can change your auto-delete setting in Gemini History from the default of 18 months to 3 months, 36 months, or indefinite." With History off: "future chats will still be saved for around 2 months". "If History is off and you don't submit feedback, Google also does not use your future chats to train generative AI models." Reviewed chats "are retained for up to three years". The hub warns: "Please don't enter confidential information that you wouldn't want a reviewer to see or Google to use to improve our services".
 
 ### Google
 
@@ -2292,13 +2292,13 @@ Over 200 preregistered legal queries, expert hand-scored, against Lexis+ AI, Wes
 | Publisher | Microsoft Support |
 | Link | <https://support.microsoft.com/en-us/microsoft-copilot/privacy-faq-for-microsoft-copilot> |
 | Published | *not applicable* |
-| Last retrieved | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
-| **Total references** | **3** |
-| Cited in | S4 `#s3` ×2 · S4 `#sCR` |
+| **Total references** | **4** |
+| Cited in | S4 `#s3` ×3 · S4 `#sCR` |
 
-With a personal Microsoft account, conversations may be used to train Microsoft's generative AI models unless the person opts out under "Training on conversation activity"; the opt-out is not the default. Conversation history is kept 18 months by default unless deleted sooner. Some users and regions are excluded from training by the vendor's own rules.
+The FAQ now says its Model Training section "applies only to the older version of the Microsoft Copilot app": "An updated version of the Microsoft Copilot app for web, desktop, and mobile devices is available as of August 18, 2026." For the older app: "Except for certain categories of users or users who have opted out, Microsoft uses data from Bing, MSN, Copilot, and interactions with ads on Microsoft for AI training." and "By default, we store conversation activity for 18 months." For the current app, Microsoft's privacy pages (support.microsoft.com/en-us/privacy/microsoft-copilot/activity-history and /privacy-controls): "Prompts, responses, and your file contents when using the Microsoft Copilot app aren't used to train foundation models."; the controls page lists no model-training switch; no retention period is given on the pages read.
 
 ### Microsoft
 
@@ -2406,13 +2406,13 @@ Preprint, abstract only: "even the strongest frontier models maintain link valid
 | Publisher | OpenAI Help Center, article 5722486 |
 | Link | <https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance> |
 | Published | *not applicable* |
-| Last retrieved | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
-| **Total references** | **6** |
-| Cited in | case-4 `#next` · S1 `#s10` · S4 `#s3` ×3 · S4 `#sCR` |
+| **Total references** | **8** |
+| Cited in | case-4 `#next` · S1 `#s10` · S4 `#s3` ×5 · S4 `#sCR` |
 
-On the Free, Plus and Pro plans the "Improve the model for everyone" setting is on by default and can be switched off under Data controls. ChatGPT Business (formerly Team), Enterprise, Edu, ChatGPT for Healthcare and the API are not used for training by default. Chats stay in the account until deleted; a deleted chat is removed from OpenAI's systems within 30 days; temporary chats are kept up to 30 days and not used for training. Every one of these is a term the vendor can change without notice.
+Article 5722486: "When you use our services for individuals (Free, Plus, Pro), we may use your content to train our models. You can choose whether your conversations help improve our models. To opt out, turn off Improve the model for everyone under Settings > Data controls in ChatGPT"; "By default, we don't use inputs or outputs from ChatGPT Business, ChatGPT Enterprise, ChatGPT Edu, or our API to improve our models." The article does not use the words "on by default". Retention is on article 8983778, Chat and file retention in ChatGPT: "Regular and archived chats remain saved to your account until you delete them or an applicable workspace retention policy removes them."; a deleted chat is scheduled "for permanent deletion from its systems within 30 days", with stated exceptions; a temporary chat may be kept "for up to 30 days for safety purposes". Every one of these is a term the vendor can change without notice.
 
 ### OpenAI
 
@@ -2751,8 +2751,8 @@ Conversations shared from ChatGPT with the "make this chat discoverable" box tic
 | Last retrieved | *not applicable* |
 | Last verified by the instructor | *not applicable* |
 | Confidence | L |
-| **Total references** | **107** |
-| Cited in | case-1 `#brief` · case-1 `#commit` · case-1 `#deliverable` · case-1 `#built` · case-2 `#brief` ×2 · case-2 `#commit` · case-2 `#deliverable` ×2 · case-2 `#built` · case-3 `#brief` · case-3 `#commit` · case-3 `#deliverable` · case-3 `#built` · case-4 `#brief` · case-4 `#commit` · case-4 `#deliverable` · case-4 `#built` · case-4 `#next` · case-5 `#brief` · case-5 `#commit` · case-5 `#deliverable` ×2 · case-5 `#built` · case-5 `#next` · S1 `#sCase` · S1 `#s9` · S2 `#s0` ×3 · S2 `#sCase` ×2 · S2 `#s6b` · S2 `#sZ` · S2 `#s9` · S2 `#sDel` · S3 `#sCase` · S3 `#s2` · S3 `#s4` ×2 · S3 `#sRag` · S3 `#s6` · S3 `#sPrep` ×2 · S3 `#s7` ×2 · S3 `#s9` · S3 `#s10` ×2 · S3 `#sChk` · S3 `#sOff` ×2 · S3 `#s12` · S3 `#s13` · S3 `#s16` · S4 `#s0` · S4 `#sCase` ×2 · S4 `#s1` ×2 · S4 `#sAnon` ×2 · S4 `#s3` · S4 `#s4` · S4 `#sRSP` ×2 · S4 `#s7` · S4 `#s6` · S4 `#sWS` · S4 `#sAud` · S4 `#sW1` · S4 `#sW2` · S4 `#s5` ×2 · S4 `#sDF` · S4 `#sD` · S4 `#s9` · S4 `#sCR` ×4 · S5 `#s0` · S5 `#sCase` · S5 `#s1` ×3 · S5 `#sE3` · S5 `#sE4` ×2 · S5 `#sE2` ×2 · S5 `#sE6` ×2 · S5 `#s2` ×3 · S5 `#s3` ×2 · S5 `#s4` · S5 `#sE1` · S5 `#s5` · S5 `#s7` · S5 `#s6` · S5 `#sLib` ×2 · S5 `#sE5` ×2 |
+| **Total references** | **108** |
+| Cited in | case-1 `#brief` · case-1 `#commit` · case-1 `#deliverable` · case-1 `#built` · case-2 `#brief` ×2 · case-2 `#commit` · case-2 `#deliverable` ×2 · case-2 `#built` · case-3 `#brief` · case-3 `#commit` · case-3 `#deliverable` · case-3 `#built` · case-4 `#brief` · case-4 `#commit` · case-4 `#deliverable` · case-4 `#built` · case-4 `#next` · case-5 `#brief` · case-5 `#commit` · case-5 `#deliverable` ×2 · case-5 `#built` · case-5 `#next` · S1 `#sCase` · S1 `#s9` · S2 `#s0` ×3 · S2 `#sCase` ×2 · S2 `#s6b` · S2 `#sZ` · S2 `#s9` · S2 `#sDel` · S3 `#sCase` · S3 `#s2` · S3 `#s4` ×2 · S3 `#sRag` · S3 `#s6` · S3 `#sPrep` ×2 · S3 `#s7` ×2 · S3 `#s9` · S3 `#s10` ×2 · S3 `#sChk` · S3 `#sOff` ×2 · S3 `#s12` · S3 `#s13` · S3 `#s16` · S4 `#s0` · S4 `#sCase` ×2 · S4 `#s1` ×2 · S4 `#sAnon` ×2 · S4 `#s3` · S4 `#s4` · S4 `#sRSP` ×2 · S4 `#s7` · S4 `#s6` · S4 `#sWS` · S4 `#sAud` · S4 `#sW1` · S4 `#sW2` · S4 `#s5` ×2 · S4 `#sDF` · S4 `#sD` · S4 `#s9` · S4 `#sCR` ×5 · S5 `#s0` · S5 `#sCase` · S5 `#s1` ×3 · S5 `#sE3` · S5 `#sE4` ×2 · S5 `#sE2` ×2 · S5 `#sE6` ×2 · S5 `#s2` ×3 · S5 `#s3` ×2 · S5 `#s4` · S5 `#sE1` · S5 `#s5` · S5 `#s7` · S5 `#s6` · S5 `#sLib` ×2 · S5 `#sE5` ×2 |
 
 Entirely synthetic. Every figure, document and family fact is invented, including the 2011 wills, the 2009 beneficiary form and the 2024 Roth conversion memorandum. Not based on any client, living or dead.
 
@@ -2922,8 +2922,8 @@ A registered adviser must adopt and implement written policies and procedures re
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
-| **Total references** | **27** |
-| Cited in | case-4 `#deliverable` ×2 · case-4 `#built` ×2 · case-4 `#next` · S3 `#sPol` ×2 · S4 `#sCase` · S4 `#s1` · S4 `#s4` ×3 · S4 `#sRSP` ×7 · S4 `#s9` · S4 `#sCR` ×7 |
+| **Total references** | **26** |
+| Cited in | case-4 `#deliverable` ×2 · case-4 `#built` ×2 · case-4 `#next` · S3 `#sPol` ×2 · S4 `#sCase` · S4 `#s1` · S4 `#s4` ×2 · S4 `#sRSP` ×7 · S4 `#s9` · S4 `#sCR` ×7 |
 
 The compliance dates of the 2024 amendments, 3 December 2025 for larger entities and 3 June 2026 for smaller entities; the written incident response program; customer notice as soon as practicable and no later than 30 days after the firm becomes aware of unauthorized access to or use of customer information; and the 72-hour notice a service provider owes the firm.
 

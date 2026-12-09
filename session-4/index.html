@@ -1657,6 +1657,10 @@ body:not(.reveal) #ovr{display:none}
 #s3 .s3ds.ok{fill:var(--on)}
 @media (prefers-reduced-motion:reduce){#s3 .s3ladder *{transition:none!important;animation:none!important}}
 /* ===== s4 ===== */
+#s4 .vcrow{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 12px;align-items:center;padding:6px 0;border-top:1px solid var(--line);font-family:var(--font-ui);font-size:var(--fs-small)}
+#s4 .vcrow:first-child{border-top:none}
+#s4 .vcrow .pkrow{margin:0}
+@media(max-width:640px){#s4 .vcrow{grid-template-columns:1fr}#s4 .prow{grid-template-columns:1fr}}
 /* ================= s4 · the vendor's safe ================= */
 /* A. three cards: one column with the badge on the right on a phone, three
    stacked cards from 720px */
@@ -4228,10 +4232,29 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <div class="eyebrow"><span>Appendix D2 &middot; The contract</span><span class="mins">6 min</span></div>
   <h2>Where Your Prompt Goes</h2>
 
-  <p class="big">The plan you pay for does not change the model. It changes the contract: who may train on what you type, how long it is kept, and who signed. The split is the same at all four big vendors.</p>
+  <p class="backl"><a href="#s1">Back to section 02, the rules and client data</a></p>
+  <p class="big">The plan you pay for does not change the model. It changes the contract: who may train on what you type, how long it is kept, and who signed.</p>
 
-  <div class="panel" data-task="t-s3" data-comp="parameter-sandbox">
-    <span class="do">Do this now: 4 minutes</span>
+  <div class="panel" data-task="t-s3" data-comp="estimate-reveal">
+    <span class="do">Do this first: 1 minute</span>
+    <h4>Guess Before You Look</h4>
+    <p>You sign up for a personal plan and never open Settings. For how long may the vendor keep a chat you had today? Pick one length and lock it. One guess, four vendors.</p>
+    <div id="s3Stops" class="pkrow" role="group" aria-label="Your guess: how long a chat is kept"></div>
+    <div class="row"><button class="btn" id="s3Lock" type="button" data-commit>Lock my guess</button><button class="btn ghost" id="s3Show" type="button">Show the four vendors without guessing</button><span id="s3Msg" class="dim cmsg" aria-live="polite"></span></div>
+    <div id="s3Gap" hidden>
+      <p class="hint" style="margin-top:14px">Each line below is the vendor&rsquo;s own sentence, read on its page on 8 December 2026. No line here is marked right or wrong: the four do not share one answer, and one of them publishes none.</p>
+      <div id="s3You"></div>
+      <div class="hbrow"><span class="hbl"><b>Gemini app, personal Google account.</b> &ldquo;If you&rsquo;re 18 or over, History is on by default.&rdquo; &ldquo;Gemini history older than 18 months is auto-deleted by default.&rdquo; <span class="conf m" data-src="src-gemini-privacy">M</span></span><span class="hbt"><i style="width:15%"></i></span><span class="hbv">18 mo</span></div>
+      <div class="hbrow"><span class="hbl"><b>ChatGPT, personal plans.</b> &ldquo;Regular and archived chats remain saved to your account until you delete them or an applicable workspace retention policy removes them.&rdquo; <span class="conf m" data-src="src-openai-data">M</span></span><span class="hbt"><i class="w" style="width:100%"></i></span><span class="hbv">no end</span></div>
+      <div class="hbrow"><span class="hbl"><b>Claude, personal plans.</b> &ldquo;If you allow us to use your chats or coding sessions to improve Claude, we may retain your data in a de-identified format for up to 5 years in our model training pipelines.&rdquo; <span class="conf m" data-src="src-claude-privacy-training" data-fact="claude-consumer-retention">M</span> The pricing page labels model training &ldquo;Opt-out&rdquo; on Free, Pro, Max and Ultra <span class="conf h" data-src="src-claude-pricing" data-fact="claude-plans">H</span>. Which way the switch sits on a new account was not read on the settings screen for this page, so the bar is drawn for the case where training is allowed.</span><span class="hbt"><i class="s" style="width:50%"></i></span><span class="hbv">5 yr</span></div>
+      <div class="hbrow"><span class="hbl"><b>Microsoft Copilot, personal Microsoft account.</b> The app available since 18 August 2026 gives no keeping period on the pages read: <!-- CLAIM weight=claim resolve="For the Microsoft Copilot app released 18 August 2026, used with a personal Microsoft account: how long does Microsoft keep a conversation by default? Read 'Microsoft Copilot for individuals: your data, privacy, and responsible AI' and the activity-history page on support.microsoft.com and record the sentence that gives a period, or record that none is given." candidate="18 months, the older app's FAQ figure" confidence=low -->[UNVERIFIED, needs source]. The older app&rsquo;s page said: &ldquo;By default, we store conversation activity for 18 months.&rdquo; <span class="conf m" data-src="src-ms-copilot">M</span></span><span class="hbt"><i style="width:15%;opacity:.45"></i></span><span class="hbv">18 mo?</span></div>
+      <p class="hint">Scale: the full width is ten years. A bar that fills it has no end date.</p>
+      <div id="s3Fb" class="fbk" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <div class="panel" data-comp="parameter-sandbox">
+    <span class="do">Then this: 2 minutes</span>
     <h4>Same Model, Different Contract</h4>
     <div class="s3wrap">
       <div class="s3ctl">
@@ -4244,10 +4267,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <div id="planFig" class="s3fig"></div>
       <div id="planOut" class="mpanel s3doc" aria-live="polite"><span class="hd">The contract</span><span class="nil">Pick a vendor, then a plan: A, B or C.</span></div>
       <div class="s3step2">
-        <span class="plab">2 &middot; Six places it leaks from</span>
-        <p class="hint">Open each place: what leaked there, and what to check in your own tool.</p>
-        <div id="setList" class="s3sets" role="group" aria-label="Six places it leaks from"></div>
-        <div id="setOut" class="mpanel" aria-live="polite"><span class="hd">Where it leaked</span><span class="nil">Open a place: 1 to 6.</span></div>
+        <span class="plab">2 &middot; Six places it gets out</span>
+        <p class="hint">Open each place: how it got out there, and what to check in your own tool.</p>
+        <div id="setList" class="s3sets" role="group" aria-label="Six places it gets out"></div>
+        <div id="setOut" class="mpanel" aria-live="polite"><span class="hd">How it got out</span><span class="nil">Open a place: 1 to 6.</span></div>
         <div class="row" style="margin-top:12px"><button class="btn" id="setCopy" type="button">Copy the six checks</button><span id="setMsg" class="dim cmsg"></span></div>
       </div>
     </div>
@@ -4270,15 +4293,15 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   </div>
 
   <ul class="pts">
-    <li><b>Personal plans start with the switch on</b> at all four: Claude&rsquo;s training switch <span class="conf h" data-src="src-anthropic-terms">H</span>, ChatGPT&rsquo;s Improve the model for everyone <span class="conf m" data-src="src-openai-data" data-fact="openai-consumer-training-default">M</span>, Copilot&rsquo;s Training on conversation activity <span class="conf m" data-src="src-ms-copilot">M</span>, Gemini&rsquo;s Keep Activity <span class="conf m" data-src="src-gemini-privacy">M</span>. Off is a setting you change.</li>
-    <li><b>Business plans exclude training</b> at all four, and your firm signed: Claude Team, Enterprise and the API <span class="conf h" data-src="src-anthropic-terms">H</span>; ChatGPT Business and Enterprise <span class="conf m" data-src="src-openai-data" data-fact="openai-consumer-training-default">M</span>, Microsoft 365 Copilot with a work account <span class="conf m" data-src="src-ms-copilot-edp">M</span> and Gemini in Google Workspace <span class="conf m" data-src="src-gemini-workspace">M</span> put how long in the contract, which Appendix D3 asks for.</li>
-    <li><b>What differs is how long a personal plan keeps it:</b> up to five years at Claude if you let it train on your chats, and 30 days if you do not <span class="conf m" data-src="src-claude-privacy-training" data-fact="claude-consumer-retention">M</span>; until you delete it at ChatGPT; 18 months at Copilot and at Gemini, or 72 hours once Gemini&rsquo;s switch is off. The calendar shows each.</li>
-    <li><b>The plan buys the contract, not the model.</b> Personal: Claude Pro at $20 a month, or $17 a month on annual billing <span class="conf h" data-src="src-claude-pricing" data-fact="claude-plans">H</span>, your click, training governed by a switch you set yourself <span class="conf h" data-src="src-anthropic-terms">H</span>. Firm: Team or Enterprise seats plus the API <span class="conf h" data-src="src-claude-pricing">H</span>, your firm&rsquo;s signature, no training <span class="conf h" data-src="src-anthropic-terms">H</span>, retention in writing <span class="conf h" data-src="src-anthropic-retention">H</span>, an audit report on request <span class="conf h" data-src="src-anthropic-dpa">H</span>.</li>
+    <li><b>On a personal plan the vendor may train on your chats unless you say no.</b> Claude: &ldquo;including training our models, unless you opt out of training through your account settings&rdquo; <span class="conf h" data-src="src-anthropic-terms">H</span>. ChatGPT: &ldquo;To opt out, turn off Improve the model for everyone&rdquo; <span class="conf m" data-src="src-openai-data" data-fact="openai-consumer-training-default">M</span>. Gemini: &ldquo;If you&rsquo;re 18 or over, History is on by default&rdquo; <span class="conf m" data-src="src-gemini-privacy">M</span>. The Copilot app available since 18 August 2026 has no training switch: prompts, responses and file contents &ldquo;aren&rsquo;t used to train foundation models&rdquo; <span class="conf m" data-src="src-ms-copilot">M</span>.</li>
+    <li><b>Business plans exclude training, and your firm signed.</b> Claude Team, Enterprise and the API: &ldquo;Anthropic may not train models on Customer Content from Services&rdquo; <span class="conf h" data-src="src-anthropic-terms">H</span>. ChatGPT Business and Enterprise <span class="conf m" data-src="src-openai-data" data-fact="openai-consumer-training-default">M</span>, Microsoft 365 Copilot with a work account <span class="conf m" data-src="src-ms-copilot-edp">M</span> and Gemini in Google Workspace <span class="conf m" data-src="src-gemini-workspace">M</span> are not used for training by default. How long each keeps a chat is in the contract, which Appendix D3 asks for.</li>
+    <li><b>What differs is how long a personal plan keeps it.</b> Claude: up to five years, de-identified, where you allow training; a conversation you delete is &ldquo;deleted from our back-end storage systems within 30 days&rdquo; <span class="conf m" data-src="src-claude-privacy-training" data-fact="claude-consumer-retention">M</span>. ChatGPT: until you delete it <span class="conf m" data-src="src-openai-data">M</span>. Gemini: 18 months by default, and &ldquo;around 2 months&rdquo; with History off <span class="conf m" data-src="src-gemini-privacy">M</span>. Copilot: no period on the current app&rsquo;s pages, as the guess above shows.</li>
+    <li><b>The plan buys the contract, not the model.</b> Personal: Claude Pro at $20 a month, or $17 a month on annual billing <span class="conf h" data-src="src-claude-pricing" data-fact="claude-plans">H</span>, your click, training governed by a setting you control yourself <span class="conf h" data-src="src-anthropic-terms">H</span>. Firm: Team or Enterprise seats plus the API <span class="conf h" data-src="src-claude-pricing">H</span>, your firm&rsquo;s signature, no training <span class="conf h" data-src="src-anthropic-terms">H</span>, retention in writing <span class="conf h" data-src="src-anthropic-retention">H</span>, an audit report on request <span class="conf h" data-src="src-anthropic-dpa">H</span>.</li>
   </ul>
 
-  <p class="src">Anthropic, Privacy Center and Commercial Terms, retrieved 14 August 2026 <span class="conf h" data-src="src-anthropic-terms">H</span>. Anthropic, Is my data used for model training?, Privacy Center: up to five years with the training setting on, 30 days with it off <span class="conf m" data-src="src-claude-privacy-training" data-fact="claude-consumer-retention">M</span>. OpenAI, How your data is used to improve model performance <span class="conf m" data-src="src-openai-data" data-fact="openai-consumer-training-default">M</span>. Microsoft, Privacy FAQ for Microsoft Copilot <span class="conf m" data-src="src-ms-copilot">M</span> and Enterprise data protection in Microsoft 365 Copilot <span class="conf m" data-src="src-ms-copilot-edp">M</span>. Google, Gemini Apps Privacy Hub <span class="conf m" data-src="src-gemini-privacy">M</span> and Generative AI in Google Workspace Privacy Hub <span class="conf m" data-src="src-gemini-workspace">M</span>. The leaks: Wiz Research (2025) on DeepSeek <span class="conf m" data-src="src-deepseek">M</span>; TechCrunch (2025) on shared ChatGPT chats in search results <span class="conf m" data-src="src-chatgpt-index">M</span>; Tom&rsquo;s Guide (2025) on the Meta AI feed <span class="conf m" data-src="src-meta-feed">M</span>; CVE-2025-32711 <span class="conf h" data-src="src-cve">H</span>. Vendor terms change without notice: check the page before you rely on a number. The map and the six places on it are drawn for this lesson <span class="conf l" data-src="src-case">L</span>. The ladder&rsquo;s steps: Anthropic, Plans and pricing, claude.com, retrieved 11 October 2026 <span class="conf h" data-src="src-claude-pricing" data-fact="claude-plans">H</span>; Anthropic, Pricing, Claude Platform Docs, retrieved 11 October 2026, for the lowest API price on the firm tag, $0.10 in per million tokens for a prompt up to 100K tokens <span class="conf h" data-src="src-pricing" data-fact="claude-api-price-haiku-5-5">H</span>; Anthropic, Consumer Terms, effective 8 October 2025, and Commercial Terms, effective 17 June 2025 <span class="conf h" data-src="src-anthropic-terms">H</span>; Anthropic, API and data retention, Claude Platform Docs <span class="conf h" data-src="src-anthropic-retention">H</span>; Anthropic, Data Processing Addendum, effective 24 February 2025 <span class="conf h" data-src="src-anthropic-dpa">H</span>; Anthropic, What certifications has Anthropic obtained?, Claude Help Center <span class="conf h" data-src="src-anthropic-certs">H</span>.</p>
+  <p class="src">Anthropic, Consumer Terms and Commercial Terms <span class="conf h" data-src="src-anthropic-terms">H</span>. Anthropic, Is my data used for model training? and How long do you store my data?, Privacy Center: up to five years, de-identified, where training is allowed; a deleted conversation leaves back-end storage within 30 days <span class="conf m" data-src="src-claude-privacy-training" data-fact="claude-consumer-retention">M</span>. OpenAI, How your data is used to improve model performance and Chat and file retention in ChatGPT <span class="conf m" data-src="src-openai-data" data-fact="openai-consumer-training-default">M</span>. Microsoft, Privacy FAQ for Microsoft Copilot (the older app) and the Copilot privacy pages for the app available since 18 August 2026 <span class="conf m" data-src="src-ms-copilot">M</span> and Enterprise data protection in Microsoft 365 Copilot <span class="conf m" data-src="src-ms-copilot-edp">M</span>. Google, Gemini Apps Privacy Hub <span class="conf m" data-src="src-gemini-privacy">M</span> and Generative AI in Google Workspace Privacy Hub <span class="conf m" data-src="src-gemini-workspace">M</span>. The six places: Wiz Research (2025) on DeepSeek <span class="conf m" data-src="src-deepseek">M</span>; TechCrunch (2025) on shared ChatGPT chats in search results <span class="conf m" data-src="src-chatgpt-index">M</span>; Tom&rsquo;s Guide (2025) on the Meta AI feed <span class="conf m" data-src="src-meta-feed">M</span>; CVE-2025-32711 <span class="conf h" data-src="src-cve">H</span>. Vendor terms change without notice: check the page before you rely on a number. The map and the six places on it are drawn for this lesson <span class="conf l" data-src="src-case">L</span>. The ladder&rsquo;s steps: Anthropic, Plans and pricing, claude.com <span class="conf h" data-src="src-claude-pricing" data-fact="claude-plans">H</span>; Anthropic, Pricing, Claude Platform Docs, for the lowest API price on the firm tag, $0.10 in per million tokens for a prompt up to 100K tokens <span class="conf h" data-src="src-pricing" data-fact="claude-api-price-haiku-5-5">H</span>; Anthropic, Consumer Terms, effective 8 October 2025, and Commercial Terms, effective 17 June 2025 <span class="conf h" data-src="src-anthropic-terms">H</span>; Anthropic, API and data retention, Claude Platform Docs <span class="conf h" data-src="src-anthropic-retention">H</span>; Anthropic, Data Processing Addendum, effective 24 February 2025 <span class="conf h" data-src="src-anthropic-dpa">H</span>; Anthropic, What certifications has Anthropic obtained?, Claude Help Center <span class="conf h" data-src="src-anthropic-certs">H</span>.</p>
 
-  <div class="check" data-gate="g4"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Pick your vendor and plan and watch the squares, then open the six places.</div></div>
+  <div class="check" data-gate="g4"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Lock your guess, pick a vendor and a plan, then open the six places.</div></div>
 
 </section>
 
@@ -4287,18 +4310,28 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <div class="eyebrow"><span>Appendix D3 &middot; Vendor oversight</span><span class="mins">5 min</span></div>
   <h2>Six Locks Before Client Data Goes In</h2>
 
+  <p class="backl"><a href="#s1">Back to section 02, the rules and client data</a></p>
   <p class="big">Every AI tool is a vendor holding whatever you give it. Approved means its answers are on paper: the data decides which of six locks must be shut first, and only an answer on paper shuts one.</p>
 
-  <div class="panel" data-task="t-s4" data-comp="builder-assembler" data-commit-in=".s4-ay,.s4-an,.s4-au">
-    <span class="do">Do this now: 3 minutes</span>
-    <h4>Six Locks, One Tool</h4>
+  <div class="panel" data-task="t-s4" data-comp="builder-assembler">
+    <span class="do">Do this first: 2 minutes</span>
+    <h4>First, the Coles&rsquo; Firm</h4>
+    <p>Read <a class="inl" href="#docVendor">Document 4C</a>, the vendor paragraph the model drafted for the firm&rsquo;s file. For each lock, what does the paragraph give the firm? Answer all six, then check against 4C.</p>
+    <div id="vcRows"></div>
+    <div class="row"><button class="btn" id="vCheck" type="button" data-commit>Check against 4C</button><button class="btn ghost" id="vcShow" type="button">Show the six answers without checking mine</button><span id="vcMsg" class="dim cmsg" aria-live="polite"></span></div>
+    <div id="vcKey" class="fbk" aria-live="polite"></div>
+  </div>
+
+  <div class="panel" data-comp="builder-assembler">
+    <span class="do">Then this: 2 minutes</span>
+    <h4>Six Locks, One Tool You Use</h4>
     <p class="hint">Pick what would go in, then answer each lock for one tool you use. Don&rsquo;t know leaves a lock open.</p>
     <div id="vPay" class="s4-pays" role="group" aria-label="What would go in"></div>
     <div class="s4-stage">
       <div class="s4-fig" id="vSafe"></div>
       <div class="s4-side">
         <div id="vRows" class="s4-rows"></div>
-        <div class="row s4-tools"><button type="button" class="btn ghost mini" id="vSample" aria-pressed="false">Try a sample tool</button><span id="vMode" class="s4-mode" aria-live="polite"></span></div>
+        <div class="row s4-tools"><button type="button" class="btn ghost mini" id="vSample" aria-pressed="false">Load the Coles&rsquo; firm from 4C</button><span id="vMode" class="s4-mode" aria-live="polite"></span></div>
         <div id="vOut" class="mpanel" aria-live="polite"><span class="hd">Verdict</span><span class="nil">Pick what goes in first: A, B or C.</span></div>
       </div>
     </div>
@@ -4307,7 +4340,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   </div>
 
   <div class="panel">
-    <span class="do">Then this: 2 minutes</span>
+    <span class="do">Then this: 1 minute</span>
     <h4>What the Clause Looks Like</h4>
     <p class="hint">Same six locks, as sentences in a contract. Click a lock.</p>
     <div class="s4-cl">
@@ -4324,14 +4357,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   </div>
 
   <ul class="pts">
-    <li><b>Regulation S-P, 2024 amendments.</b> Your firm must oversee its vendors, and each service provider must tell the firm within 72 hours of becoming aware of a breach. Both compliance dates have passed, 3 December 2025 for larger entities and 3 June 2026 for smaller ones, so the rule is in force for every covered firm <span class="conf m" data-src="src-regsp-guide" data-fact="reg-sp-compliance">M</span>.</li>
+    <li><b>Regulation S-P, 2024 amendments.</b> The duty sits with the firm. 17 CFR 248.30(a)(5)(i): its policies and procedures &ldquo;must be reasonably designed to ensure service providers take appropriate measures to&rdquo; notify the firm &ldquo;as soon as possible, but no later than 72 hours after becoming aware that a breach in security has occurred resulting in unauthorized access to a customer information system maintained by the service provider&rdquo;. Both compliance dates have passed, 3 December 2025 for larger entities and 3 June 2026 for smaller ones <span class="conf m" data-src="src-regsp-guide" data-fact="reg-sp-compliance">M</span>.</li>
     <li><b>CFP Board Standard A.14.</b> Take reasonable care when you select, use or recommend technology <span class="conf m" data-src="src-cfp-code">M</span>.</li>
-    <li><b>A contract changes who you are to the vendor.</b> Without it you are a consumer with a click; with it the vendor is your firm&rsquo;s service provider, which Regulation S-P makes your firm oversee and which owes the firm notice within 72 hours <span class="conf m" data-src="src-regsp-guide" data-fact="reg-sp-compliance">M</span>.</li>
+    <li><b>A contract changes who your firm is to the vendor.</b> Without it you are a consumer with a click. With it the vendor is a company your firm has hired and can hold to a written term, which is what lock 4 asks the contract to carry. The firm, not the individual adviser, oversees the vendor.</li>
   </ul>
 
-  <p class="src">SEC (2024), Regulation S-P amendments and small entity compliance guide: service provider oversight, the 72-hour notice to the firm, and the compliance dates of 3 December 2025 and 3 June 2026 <span class="conf m" data-src="src-regsp-guide" data-fact="reg-sp-compliance">M</span>. CFP Board, Code of Ethics and Standards of Conduct, Standard A.14 <span class="conf m" data-src="src-cfp-code">M</span>. The six locks, which data needs which, and the sample tool are this lesson&rsquo;s checklist <span class="conf l" data-src="src-case">L</span>. Anthropic, Commercial Terms of Service <span class="conf h" data-src="src-anthropic-terms">H</span>, Data Processing Addendum <span class="conf h" data-src="src-anthropic-dpa">H</span> and data retention policy <span class="conf h" data-src="src-anthropic-retention">H</span>: the six sentences in the contract view, verbatim or paraphrased as each is labelled.</p>
+  <p class="src">SEC (2024), Regulation S-P amendments and small entity compliance guide: service provider oversight, the 72-hour notice the firm&rsquo;s policies must secure from a service provider, and the compliance dates of 3 December 2025 and 3 June 2026 <span class="conf m" data-src="src-regsp-guide" data-fact="reg-sp-compliance">M</span>. CFP Board, Code of Ethics and Standards of Conduct, Standard A.14 <span class="conf m" data-src="src-cfp-code">M</span>. The six locks and which data needs which are this lesson&rsquo;s checklist; the first pass is keyed to Document 4C, a captured model draft <span class="conf l" data-src="src-case">L</span>. Anthropic, Commercial Terms of Service <span class="conf h" data-src="src-anthropic-terms">H</span>, Data Processing Addendum <span class="conf h" data-src="src-anthropic-dpa">H</span> and data retention policy <span class="conf h" data-src="src-anthropic-retention">H</span>: the six sentences in the contract view, verbatim or paraphrased as each is labelled.</p>
 
-  <div class="check" data-gate="g5"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Answer all six, then copy what you still need to ask.</div></div>
+  <div class="check" data-gate="g5"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Check the Coles&rsquo; firm against 4C, then answer the six for one tool you use.</div></div>
 
 </section>
 
@@ -5003,13 +5036,13 @@ DECISION: (the person fills in, after reading: what they
 
   <p class="big"><b>78% of RIAs say their firm has no written AI policy</b> (35% at regional, independent and bank firms), in an ISS survey of 466 advisers fielded in June 2025 <span class="conf m" data-src="src-iss-ai-policy" data-fact="adoption-iss-policy">M</span>. Your firm's AI use policy is the assignment: write every clause so an examiner can check it.</p>
 
-  <div class="panel" data-task="t-s9" data-comp="prediction-commit" data-commit-in=".s9opt">
+  <div class="panel" data-task="t-s9" data-comp="prediction-commit">
     <span class="do">Do this now: 2 minutes</span>
     <h4>Flag What an Examiner Cannot Check</h4>
     <p class="hint">Draft 1 of a firm&rsquo;s AI use policy. Six clauses, all of which sound like policy. Mark each clause that gives an examiner nothing to check, then stamp it.</p>
     <div id="polDraft" role="group" aria-label="Draft 1: six clauses. Press a clause to flag it."></div>
     <div class="row" style="margin-top:10px">
-      <button class="btn" id="polStamp" type="button" data-empty="1">Stamp the draft</button>
+      <button class="btn" id="polStamp" type="button" data-empty="1" data-commit>Stamp the draft</button>
       <button class="btn ghost mini" id="polShow" type="button">Show the key without flagging</button>
     </div>
     <p class="fbk" id="polMsg" aria-live="polite"></p>
@@ -5164,12 +5197,12 @@ DECISION: (the person fills in, after reading: what they
     <p style="max-width:74ch;font-size:var(--fs-small)">Every external figure carries a confidence label. <strong>H</strong>: checked directly against the named source. <strong>M</strong>: reported by a secondary source, derived from a stated relationship, or taken from a summary of a page that could not be opened directly. <strong>L</strong>: an illustration constructed for this lesson, not a published figure.</p>
     <ol class="srcs">
 <!-- SOURCES:BEGIN v1 -->
-<!-- generated by scripts/inject-sources.mjs from SOURCES.md — sha256 7443608b87e7196b804cc4e7937e522c66d1dc3a47e3b66c21609b47c3f307f9 -->
+<!-- generated by scripts/inject-sources.mjs from SOURCES.md — sha256 a06cce8c9531097882a5fd6d30c13f205783413e618ce09d7b73a7cb6527764b -->
       <li id="src-sg-deepfake-2026">Ang, R. (2026, May 17). <em>Fake Zoom call with PM Wong: police release deepfake footage of scam that caused victim to hand over S$4.9 million</em>. Mothership.sg. <a href="https://mothership.sg/2026/05/pm-wong-zoom-deepfake-scam/">mothership.sg/2026/05/pm-wong-zoom-deepfake-scam</a> Retrieved 2026, December 8. Used for: the third case on the bill: a video call with deepfaked officials, at least S$4.9 million, shown in Singapore dollars and not drawn on the US dollar scale (Appendix D4). <span class="conf h" data-src="src-sg-deepfake-2026">H</span></li>
       <li id="src-pricing">Anthropic. <em>Pricing</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/about-claude/pricing">platform.claude.com/docs/en/about-claude/pricing</a> Retrieved 2026, October 11. Other sessions cite other retrievals of this page. Used for: the per-million-token API price of the smallest Claude model, $0.10 in and $0.50 out for a prompt up to 100K tokens, on the firm tag of the ladder (Appendix D2) and in the cost line under the live API box. <span class="conf h" data-src="src-pricing">H</span></li>
       <li id="src-context-windows">Anthropic. <em>Context windows</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">platform.claude.com</a> Retrieved 2026, December 7. Other sessions cite other retrievals of this page. Used for: the context-window card and the context-rot card in the then-and-now deck (Appendix D6). <span class="conf h" data-src="src-context-windows">H</span></li>
       <li id="src-claude-marks">Anthropic. <em>How Claude marks AI-generated content</em>. Claude Help Center, support.claude.com article 16266773. <a href="https://support.claude.com/en/articles/16266773-how-claude-marks-ai-generated-content">support.claude.com</a> Retrieved 2026, December 7. Used for: which Claude models mark their text and where that is listed, who can check a mark and what it shows, and the Content Credential on supported files (Appendices D8 and D9); the EU marking rule in the §02 sorter. <span class="conf h" data-src="src-claude-marks">H</span></li>
-      <li id="src-anthropic-terms">Anthropic. <em>Consumer Terms of Service, Commercial Terms of Service and Privacy Policy</em>. Anthropic, anthropic.com/legal. <a href="https://www.anthropic.com/legal/commercial-terms">anthropic.com/legal/commercial-terms</a> Retrieved 2026, October 27. Used for: the consumer training switch, five-year and 30-day retention, and the business plans' exclusion from training (Appendix D2), and the Commercial Terms' exclusion of training behind a Claude API key in the Live API box (above §00). <span class="conf h" data-src="src-anthropic-terms">H</span></li>
+      <li id="src-anthropic-terms">Anthropic. <em>Consumer Terms of Service, Commercial Terms of Service and Privacy Policy</em>. Anthropic, anthropic.com/legal. <a href="https://www.anthropic.com/legal/commercial-terms">anthropic.com/legal/commercial-terms</a> Retrieved 2026, October 27. Used for: the consumer training clause and its opt-out, and the business plans' exclusion from training (Appendices D2 and D3), and the Commercial Terms' exclusion of training behind a Claude API key in the Live API box (above section 00). <span class="conf h" data-src="src-anthropic-terms">H</span></li>
       <li id="src-effort">Anthropic. <em>Change the model, effort, and thinking settings</em>. support.claude.com article 8664678. <a href="https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings">support.claude.com</a> Retrieved 2026, October 27. Used for: effort as the setting you change on current models (Appendix D6). <span class="conf h" data-src="src-effort">H</span></li>
       <li id="src-memory">Anthropic. <em>Use Claude's chat search and memory to build on previous context</em>. support.claude.com article 11817273. <a href="https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context">support.claude.com</a> Retrieved 2026, December 8. Used for: the memory flip card in the then-and-now deck: memory saved as a set of topics as you chat, on by default on consumer plans (Appendix D6). <span class="conf h" data-src="src-memory">H</span></li>
       <li id="src-models">Anthropic. <em>Models overview</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/models/overview">platform.claude.com/docs/en/models/overview</a> Retrieved 2026, October 11. Other sessions cite other retrievals of this page. Used for: the 1M-token context window of the current Claude models, on the context-window card of the then-and-now deck (Appendix D6). <span class="conf h" data-src="src-models">H</span></li>
@@ -5188,7 +5221,7 @@ DECISION: (the person fills in, after reading: what they
       <li id="src-anthropic-mcp">Anthropic. (2024, November 25). <em>Introducing the Model Context Protocol</em>. Anthropic. <a href="https://www.anthropic.com/news/model-context-protocol">anthropic.com/news/model-context-protocol</a> Retrieved 2026, November 29. Used for: the grounding card in the then-and-now deck (Appendix D6). <span class="conf h" data-src="src-anthropic-mcp">H</span></li>
       <li id="src-anthropic-deprecations">Anthropic. (2026, September 30). <em>Model deprecations</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/about-claude/model-deprecations">platform.claude.com/docs/en/about-claude/model-deprecations</a> Retrieved 2026, November 14. Other sessions cite other retrievals of this page. Used for: temperature removed from the API, on the then-and-now deck and its flip card (Appendix D6). <span class="conf h" data-src="src-anthropic-deprecations">H</span></li>
       <li id="src-claude-watermark">Anthropic. (2026, August 14). <em>How Claude's text watermarking works</em>. Anthropic, anthropic.com/news. <a href="https://www.anthropic.com/news/claude-text-watermark">anthropic.com/news/claude-text-watermark</a> Retrieved 2026, October 11. Used for: that Claude's text watermark is statistical, adds no hidden characters and does not identify users, and that supported files carry a content credential with no identifying information (Appendices D8 and D9). <span class="conf h" data-src="src-claude-watermark">H</span></li>
-      <li id="src-claude-privacy-training">Anthropic. <em>Is my data used for model training?</em> Anthropic Privacy Center, article 10023580. <a href="https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training">privacy.claude.com</a> Retrieved 2026, October 11. Other sessions cite other retrievals of this page. Used for: how long a personal Claude plan keeps chats: up to five years with the training setting on, 30 days with it off (Appendix D2). <span class="conf m" data-src="src-claude-privacy-training">M</span></li>
+      <li id="src-claude-privacy-training">Anthropic. <em>Is my data used for model training?</em> Anthropic Privacy Center, article 10023580. <a href="https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training">privacy.claude.com</a> Retrieved 2026, December 8. Other sessions cite other retrievals of this page. Used for: how long a personal Claude plan keeps chats: up to five years, de-identified, where training is allowed, and 30 days after a conversation is deleted (Appendix D2). <span class="conf m" data-src="src-claude-privacy-training">M</span></li>
       <li id="src-anthropic-aup">Anthropic. (2026, November 12). <em>Usage Policy</em>. Anthropic. <a href="https://www.anthropic.com/legal/aup">anthropic.com/legal/aup</a> Retrieved 2026, December 7. Used for: the two duties quoted on card 6 and the finance definition under it (section 02). <span class="conf h" data-src="src-anthropic-aup">H</span></li>
       <li id="src-anthropic-chrome-permissions">Anthropic. <em>Claude in Chrome permissions guide</em>. Claude Help Center, support.claude.com article 12902446. <a href="https://support.claude.com/en/articles/12902446-claude-in-chrome-permissions-guide">support.claude.com</a> Retrieved 2026, December 7. Used for: "no defense is perfect and no mode replaces your judgment" and the advice to stay close for work with real consequences, quoted (section 05). <span class="conf h" data-src="src-anthropic-chrome-permissions">H</span></li>
       <li id="src-anthropic-chrome-safely">Anthropic. <em>Use Claude in Chrome safely</em>. Claude Help Center, support.claude.com article 12902428. <a href="https://support.claude.com/en/articles/12902428-use-claude-in-chrome-safely">support.claude.com</a> Retrieved 2026, December 7. Used for: "The risk is not zero" and the vendor's own "less than 0.08%" internal test figure, both quoted (section 05). <span class="conf h" data-src="src-anthropic-chrome-safely">H</span></li>
@@ -5214,7 +5247,7 @@ DECISION: (the person fills in, after reading: what they
       <li id="src-finra-4511" data-nochip="authority">Financial Industry Regulatory Authority. <em>FINRA Rule 4511, General Requirements, and Exchange Act Rule 17a-4</em>. FINRA Rulebook. <a href="https://www.finra.org/rules-guidance/rulebooks/finra-rules/4511">finra.org</a> Retrieved 2026, November 29. Used for: the broker-dealer counterpart of the books-and-records rule (§04).</li>
       <li id="src-finra2027">Financial Industry Regulatory Authority. (2026, December 7). <em>2027 FINRA Annual Regulatory Oversight Report: Artificial Intelligence, continuing and emerging trends</em>. FINRA. <a href="https://www.finra.org/rules-guidance/guidance/reports/2027-finra-annual-regulatory-oversight-report/ai">finra.org</a> Retrieved 2026, December 7. Used for: the sentence that FINRA rules apply to AI as to any other technology, and that FINRA is assessing whether further rulemaking or guidance is required (section 02); "Maintaining Detailed Activity Records" (section 04 and Appendix D7); the three effective practices for AI agents quoted in section 05. <span class="conf h" data-src="src-finra2027">H</span></li>
       <li id="src-synthid-text">Google. (2025, April 9). <em>SynthID: Tools for watermarking and detecting LLM-generated Text</em>. Google (Responsible Generative AI Toolkit). <a href="https://ai.google.dev/responsible/docs/safeguards/synthid">ai.google.dev/responsible/docs/safeguards/synthid</a> Retrieved 2026, August 25. Used for: watermarks working less well on factual answers, and the three results a detector can return (Appendix D9); the published scheme behind the knockout figure (Appendix D8). <span class="conf h" data-src="src-synthid-text">H</span></li>
-      <li id="src-gemini-privacy">Google. <em>Gemini Apps Privacy Hub</em>. Gemini Apps Help, answer 13594961. <a href="https://support.google.com/gemini/answer/13594961">support.google.com/gemini/answer/13594961</a> Used for: Gemini's Keep Activity default, the 18-month auto-delete, human review and the three-year keep of reviewed chats, and 72 hours with the switch off (Appendix D2). <span class="conf m" data-src="src-gemini-privacy">M</span></li>
+      <li id="src-gemini-privacy">Google. <em>Gemini Apps Privacy Hub</em>. Gemini Apps Help, answer 13594961. <a href="https://support.google.com/gemini/answer/13594961">support.google.com/gemini/answer/13594961</a> Retrieved 2026, December 8. Used for: Gemini History on by default for adults, the 18-month auto-delete, human review and the three-year keep of reviewed chats, and around two months with History off (Appendix D2). <span class="conf m" data-src="src-gemini-privacy">M</span></li>
       <li id="src-gemini-workspace">Google. <em>Generative AI in Google Workspace Privacy Hub</em>. Google Workspace Help, answer 15706919. <a href="https://support.google.com/a/answer/15706919">support.google.com/a/answer/15706919</a> Used for: Workspace prompts not used to train models and not reviewed by humans (Appendix D2). <span class="conf m" data-src="src-gemini-workspace">M</span></li>
       <li id="src-gemini-api-terms">Google. <em>Gemini API Additional Terms of Service</em>. Google AI for Developers, ai.google.dev. <a href="https://ai.google.dev/gemini-api/terms">ai.google.dev/gemini-api/terms</a> Used for: why a free key is the training tier and a paid key is the contract tier (Appendix D2, and the Live API box above §00). <span class="conf m" data-src="src-gemini-api-terms">M</span></li>
       <li id="src-gemini-ratelimits">Google. <em>Rate limits</em>. Google AI for Developers, ai.google.dev. <a href="https://ai.google.dev/gemini-api/docs/rate-limits">ai.google.dev/gemini-api/docs/rate-limits</a> Used for: the one line saying the free quota is small and must be checked in your own console (§00, in the Live API box above it). <span class="conf l" data-src="src-gemini-ratelimits">L</span></li>
@@ -5225,12 +5258,12 @@ DECISION: (the person fills in, after reading: what they
       <li id="src-deloitte">Lalchand, S., Srinivas, V., Maggiore, B., &amp; Henderson, J. (2024, May 29). <em>Generative AI is expected to magnify the risk of deepfakes and other fraud in banking</em>. Deloitte Insights, Deloitte Center for Financial Services. <a href="https://www.deloitte.com/us/en/insights/industry/financial-services/deepfake-banking-fraud-risk-on-the-rise.html">deloitte.com</a> Retrieved 2026, December 8. Used for: the projected scale of generative-AI fraud, quoted and labelled a 2024 projection for 2027 on the four-attack board (Appendix D4). <span class="conf m" data-src="src-deloitte">M</span></li>
       <li id="src-lee-cognitive">Lee, H.-P., Sarkar, A., Tankelevitch, L., Drosos, I., Rintel, S., Banks, R., &amp; Wilson, N. (2025, April). <em>The impact of generative AI on critical thinking: Self-reported reductions in cognitive effort and confidence effects from a survey of knowledge workers</em>. Proceedings of the CHI Conference on Human Factors in Computing Systems (CHI '25), ACM, Yokohama, 26 April to 1 May 2025, 23 pages; doi 10.1145/3706598.3713778. Author's version hosted by Microsoft Research. <a href="https://www.microsoft.com/en-us/research/wp-content/uploads/2025/01/lee_2025_ai_critical_thinking_survey.pdf">microsoft.com</a> Retrieved 2026, December 7. Used for: the Session 5 reading card (the assigned reading on the reading card). <span class="conf h" data-src="src-lee-cognitive">H</span></li>
       <li id="src-magesh">Magesh, V., Surani, F., Dahl, M., Suzgun, M., Manning, C. D., &amp; Ho, D. E. (2025). <em>Hallucination-free? Assessing the reliability of leading AI legal research tools</em>. Journal of Empirical Legal Studies, 22(2), 216-242. <a href="https://onlinelibrary.wiley.com/doi/10.1111/jels.12413">onlinelibrary.wiley.com/doi/10.1111/jels.12413</a> Used for: the 17%, 33% and 43% per-question error rates behind the 100-memo simulation (Appendix D5). <span class="conf h" data-src="src-magesh">H</span></li>
-      <li id="src-ms-copilot">Microsoft. <em>Privacy FAQ for Microsoft Copilot</em>. Microsoft Support. <a href="https://support.microsoft.com/en-us/microsoft-copilot/privacy-faq-for-microsoft-copilot">support.microsoft.com</a> Used for: Copilot's personal-account training default, the opt-out setting, and the 18-month history (Appendix D2). <span class="conf m" data-src="src-ms-copilot">M</span></li>
+      <li id="src-ms-copilot">Microsoft. <em>Privacy FAQ for Microsoft Copilot</em>. Microsoft Support. <a href="https://support.microsoft.com/en-us/microsoft-copilot/privacy-faq-for-microsoft-copilot">support.microsoft.com</a> Retrieved 2026, December 8. Used for: that the current Copilot app does not train foundation models on prompts and has no training switch, that its pages give no keeping period, and the older app's 18 months (Appendix D2). <span class="conf m" data-src="src-ms-copilot">M</span></li>
       <li id="src-ms-copilot-edp">Microsoft. <em>Enterprise data protection in Microsoft 365 Copilot and Microsoft 365 Copilot Chat</em>. Microsoft Learn. <a href="https://learn.microsoft.com/en-us/copilot/microsoft-365/enterprise-data-protection">learn.microsoft.com</a> Used for: prompts and responses under a work account are not used to train the foundation models (Appendix D2). <span class="conf m" data-src="src-ms-copilot-edp">M</span></li>
       <li id="src-cve">Microsoft Security Response Center. (2025, June 11). <em>CVE-2025-32711 (EchoLeak, CVSS 9.3)</em>. Microsoft Security Update Guide. <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-32711">msrc.microsoft.com</a> Retrieved 2026, December 8. Used for: the public vulnerability record for CVE-2025-32711, quoted without the name EchoLeak (Appendix D4). <span class="conf h" data-src="src-cve">H</span></li>
       <li id="src-deepseek">Nagli, G. (Wiz Research). (2025, January 29). <em>Wiz Research uncovers exposed DeepSeek database leaking sensitive information, including chat history</em>. Wiz blog. <a href="https://www.wiz.io/blog/wiz-research-uncovers-exposed-deepseek-database-leak">wiz.io</a> Used for: the DeepSeek database left open with over a million log lines, chat history included (Appendix D2). <span class="conf m" data-src="src-deepseek">M</span></li>
       <li id="src-case"><em>The Cole household</em>. Constructed for this course as a classroom anchor, BUS ADM X433.4. Used for: every client, prompt, message, record, incident and sample package in this session's exercises, all written for this lesson. Entirely synthetic. Every figure, document and family fact is invented, including the 2011 wills, the 2009 beneficiary form and the 2024 Roth conversion memorandum. Not based on any client, living or dead. <span class="conf l" data-src="src-case">L</span></li>
-      <li id="src-openai-data">OpenAI. <em>How your data is used to improve model performance</em>. OpenAI Help Center, article 5722486. <a href="https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance">help.openai.com</a> Used for: ChatGPT's consumer training switch and its default, keeping until you delete, and the business plans' exclusion from training (Appendix D2). <span class="conf m" data-src="src-openai-data">M</span></li>
+      <li id="src-openai-data">OpenAI. <em>How your data is used to improve model performance</em>. OpenAI Help Center, article 5722486. <a href="https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance">help.openai.com</a> Retrieved 2026, December 8. Used for: ChatGPT's consumer training switch and its default, keeping until you delete, and the business plans' exclusion from training (Appendix D2). <span class="conf m" data-src="src-openai-data">M</span></li>
       <li id="src-openai-provenance">OpenAI. <em>Provenance signals in content processed by OpenAI tools</em>. OpenAI Help Center, article 8912793. <a href="https://help.openai.com/en/articles/8912793-provenance-signals-in-content-processed-by-openai-tools">help.openai.com</a> Retrieved 2026, December 8. Used for: what OpenAI marks: C2PA credentials and SynthID in images, the EU-only text watermark for ChatGPT, and the API switch (Appendix D8). <span class="conf m" data-src="src-openai-provenance">M</span></li>
       <li id="src-unit42-ipi">Palo Alto Networks Unit 42. (2026, March 3). <em>Fooling AI agents: web-based indirect prompt injection observed in the wild</em>. Palo Alto Networks. <a href="https://unit42.paloaltonetworks.com/ai-agent-prompt-injection/">unit42.paloaltonetworks.com/ai-agent-prompt-injection</a> Retrieved 2026, December 8. Used for: 22 techniques seen in the wild, with zero-sizing among the concealment methods (section 05). <span class="conf h" data-src="src-unit42-ipi">H</span></li>
       <li id="src-arup">Prakash, P. (2024, May 17). <em>A deepfake ‘CFO’ tricked British design firm Arup in $25 million fraud</em>. Fortune. <a href="https://fortune.com/europe/2024/05/17/arup-deepfake-fraud-scam-victim-hong-kong-25-million-cfo/">fortune.com</a> Retrieved 2026, December 8. Used for: the Arup deepfake video-call loss, $25.6 million (HK$200 million) over 15 transactions (Appendix D4). <span class="conf h" data-src="src-arup">H</span></li>
@@ -7517,9 +7550,9 @@ try{
      contract says); rv = squares a reviewed chat can reach; lab = the words. */
   var VEND=[
     {k:'Claude',chip:'<span class="conf h" data-src="src-anthropic-terms">H</span> <span class="conf m" data-src="src-claude-privacy-training" data-fact="claude-consumer-retention">M</span> <span class="conf h" data-src="src-anthropic-retention" data-fact="claude-api-retention">H</span>',sw:'Training on your chats',
-     A:['Free, Pro, Max','Claude Free, Pro or Max'],B:['Team, Enterprise','Claude Team or Enterprise'],C:['The Claude API','The Claude API'],
-     on:{sq:60,lab:'UP TO 5 YEARS',say:'Kept up to five years; may train future models.'},
-     off:{sq:1,lab:'30 DAYS',say:'Kept 30 days. Switch on: five years, and training.'},
+     A:['Free, Pro, Max, Ultra','Claude Free, Pro, Max or Ultra'],B:['Team, Enterprise','Claude Team or Enterprise'],C:['The Claude API','The Claude API'],
+     on:{sq:60,lab:'UP TO 5 YEARS',say:'Training allowed: de-identified data may be kept up to five years in the training pipelines.'},
+     off:{sq:1,lab:'30 DAYS ONCE DELETED',leg:'1 square: 30 days after you delete',say:'Training not allowed: no five-year training copy. A conversation you delete leaves back-end storage within 30 days. Which way the switch starts on a new account was not read for this page: open yours.'},
      biz:{sq:-1,lab:'IN THE CONTRACT',say:'No training. How long it is kept: set by the organisation, 30 days at minimum, in the contract Appendix D3 asks for.'},
      api:{sq:1,lab:'NONE BY DEFAULT',say:'No training. Not retained by default; 30 days on the newest models.'}},
     {k:'ChatGPT',chip:'<span class="conf m" data-src="src-openai-data" data-fact="openai-consumer-training-default">M</span>',sw:'Improve the model for everyone',
@@ -7528,16 +7561,16 @@ try{
      off:{sq:60,lab:'UNTIL YOU DELETE',say:'Still kept until you delete it. The switch stops training, not keeping.'},
      biz:{sq:-1,lab:'IN THE CONTRACT',say:'Not used for training. How long it is kept: in the contract, which Appendix D3 asks for.'},
      api:{sq:-1,lab:'IN THE CONTRACT',say:'Not used for training. How long it is kept: in the contract, which Appendix D3 asks for.'}},
-    {k:'Copilot',chip:'<span class="conf m" data-src="src-ms-copilot">M</span>',sw:'Training on conversation activity',
+    {k:'Copilot',chip:'<span class="conf m" data-src="src-ms-copilot">M</span>',sw:'No training switch in this app',nosw:true,
      A:['Copilot, personal','Copilot with a personal Microsoft account'],B:['Microsoft 365 Copilot','Microsoft 365 Copilot with a work account'],C:['Azure OpenAI','Azure OpenAI, the API'],
-     on:{sq:18,lab:'18 MONTHS',say:'History kept 18 months; may train models unless you opt out.'},
-     off:{sq:18,lab:'18 MONTHS',say:'Still kept 18 months. The switch stops training, not keeping.'},
+     on:{sq:-1,lab:'NO PERIOD PUBLISHED',leg:'dashed: no period on its pages',say:'The app available since 18 August 2026: prompts, responses and file contents are not used to train foundation models, and there is no training switch. How long a chat is kept: its pages give no period, which the guess above marks as open. The older app kept 18 months.'},
+     off:{sq:-1,lab:'NO PERIOD PUBLISHED',leg:'dashed: no period on its pages',say:''},
      biz:{sq:-1,lab:'IN THE CONTRACT',say:'Enterprise data protection: prompts and answers are not used to train. How long: in the contract, which Appendix D3 asks for.'},
      api:{sq:-1,lab:'IN THE CONTRACT',say:'Business terms your firm signs. Training and keeping: in the contract, which Appendix D3 asks for.',ns:true}},
-    {k:'Gemini',chip:'<span class="conf m" data-src="src-gemini-privacy">M</span>',sw:'Keep Activity',
+    {k:'Gemini',chip:'<span class="conf m" data-src="src-gemini-privacy">M</span>',sw:'Gemini History',
      A:['Gemini app, personal','the Gemini app with a personal Google account'],B:['Gemini in Workspace','Gemini in Google Workspace'],C:['The Gemini API','The Gemini API'],
-     on:{sq:18,rv:36,lab:'18 MONTHS',say:'Kept 18 months by default (3 or 36 to choose); used to improve models, and people may read chats. A chat a reviewer read is kept up to three years.'},
-     off:{sq:1,lab:'72 HOURS',say:'Kept 72 hours; not used to train.'},
+     on:{sq:18,rv:36,lab:'18 MONTHS',say:'Kept 18 months by default (3 months, 36 months or no end to choose); used to improve models, and people may read chats. A chat a reviewer read is kept up to three years.'},
+     off:{sq:2,lab:'AROUND 2 MONTHS',say:'History off: chats are still saved for around two months, and not used to train unless you send feedback.'},
      biz:{sq:-1,lab:'IN THE CONTRACT',say:'Not used to train, and no human review. How long: in the contract, which Appendix D3 asks for.'},
      api:{sq:-1,lab:'IN THE CONTRACT',say:'Business terms your firm signs. Training and keeping: in the contract, which Appendix D3 asks for.',ns:true}}
   ];
@@ -7545,7 +7578,7 @@ try{
   /* The six places, each with its syllabus word and the leak that happened there. */
   var SETS=[
     {n:'Training switch',s:'in your privacy settings',w:'THE DEFAULT',full:'The training switch in your privacy settings: is it off?',
-     ev:'On when you signed up, at all four vendors’ personal plans. Nobody leaked it: you agreed to it. Pick each vendor above and read plan A.'},
+     ev:'Nobody broke in here: the personal terms allow it unless you opt out. Pick each vendor above and read plan A, then open the setting in your own account.'},
     {n:'Chat history',s:'the vendor’s logs of it',w:'LOGS',full:'How long chat history is kept, and whether old chats are deleted',
      ev:'DeepSeek, January 2025: a database left open to the internet held over a million lines of logs, chat history included, until researchers reported it.',chip:'<span class="conf m" data-src="src-deepseek">M</span>'},
     {n:'Memory',s:'what it carries between chats',w:'MEMORY',full:'Memory: what the tool remembers about you between chats',
@@ -7553,19 +7586,20 @@ try{
     {n:'Shared links',s:'and the caches that copy them',w:'CACHES',full:'Shared links to chats you have created',
      ev:'ChatGPT, July 2025: chats shared with a “discoverable” box ticked appeared in Google search results. The option was withdrawn; a copy a search engine has made is the search engine’s.',chip:'<span class="conf m" data-src="src-chatgpt-index">M</span>'},
     {n:'Connected apps',s:'connectors to email, files, calendar',w:'CONNECTORS',full:'Connected apps: email, calendar, file storage',
-     ev:'EchoLeak, 2025: one crafted email made Microsoft 365 Copilot send internal data out through its own connection to email, with no click. Appendix D4 runs it.',chip:'<span class="conf h" data-src="src-cve">H</span>'},
+     ev:'CVE-2025-32711, 2025, in Microsoft’s own record: “Ai command injection in M365 Copilot allows an unauthorized attacker to disclose information over a network.” Section 05 runs the pattern.',chip:'<span class="conf h" data-src="src-cve">H</span>'},
     {n:'Uncovered features',s:'share feeds, note-takers, extensions',w:'FEATURES',full:'Features nobody covered: share feeds, meeting note-takers, browser extensions',
      ev:'Meta AI app, June 2025: a Share button posted private chats to a public feed, and many people had not realised their chats were public.',chip:'<span class="conf m" data-src="src-meta-feed">M</span>'}
   ];
-  var vend=0,plan=-1,train=true,chk=[false,false,false,false,false,false],lastOpen=-1;
+  var vend=0,plan=-1,train=true,chk=[false,false,false,false,false,false],lastOpen=-1,guessed=false,seenPlan=false;
+  function gate4(){var n=0,i;for(i=0;i<6;i++)if(chk[i])n++;if(guessed&&seenPlan&&n===6&&typeof mark==='function')mark('g4')}
   var pingT=null,pkTw=null;
   function V(){return VEND[vend]}
   function planName(i,full){return V()[PLANS[i].k][full?1:0]}
   /* what the calendar draws for the current vendor, plan and switch */
   function state(){
     if(plan<0)return {sq:0,rv:0,lab:'PICK A PLAN',cls:'m',say:'',hot:false};
-    var v=V(),s=plan===0?(train?v.on:v.off):(plan===1?v.biz:v.api),hot=(plan===0&&train);
-    return {sq:s.sq,rv:s.rv||0,lab:s.lab,say:s.say,hot:hot,ns:!!s.ns,cls:hot?'w':(s.sq<0?'q':(s.sq<=1?'o':'k'))};
+    var v=V(),s=plan===0?((train||v.nosw)?v.on:v.off):(plan===1?v.biz:v.api),hot=(plan===0&&train&&!v.nosw);
+    return {sq:s.sq,rv:s.rv||0,lab:s.lab,say:s.say,leg:s.leg||'',hot:hot,ns:!!s.ns,cls:hot?'w':(s.sq<0?'q':(s.sq<=2?'o':'k'))};
   }
 
   /* ---------- 1. vendors and plan tiles ---------- */
@@ -7714,7 +7748,7 @@ try{
       cells[i].setAttribute('class','s3cell'+(on?' '+cc:(rv?' kr':'')));
     }
     for(r=0;r<5;r++){rows[r].style.transitionDelay=(red?0:base+r*12*9)+'ms';tog(rows[r],'hot',open&&(s.sq<0||nn>r*12))}
-    legend.textContent=s.rv?'dashed: 36 months if read':(s.sq<0?'the contract says how many':'1 square = 1 month');
+    legend.textContent=s.leg||(s.rv?'dashed: 36 months if read':(s.sq<0?'the contract says how many':'1 square = 1 month'));
     /* who signed */
     tog(firm,'party',plan>0);
     if(plan<0)setVal(firmStat,'','');
@@ -7725,16 +7759,18 @@ try{
     page.style.transform=plan>0?'translateY(106px)':'translateY(0px)';
     tog(page,'f',plan>0);
     /* the switch */
-    sw.setAttribute('aria-disabled',String(plan!==0));
-    sw.setAttribute('aria-checked',String(plan===0&&train));
+    var nosw=!!V().nosw;
+    sw.setAttribute('aria-disabled',String(plan!==0||nosw));
+    sw.setAttribute('aria-checked',String(plan===0&&train&&!nosw));
     var st=sw.querySelector('.s3sws');
     if(st){
-      st.textContent=plan<0?'NO PLAN':(plan>0?'NO SWITCH':(train?'ON':'OFF'));
-      st.className='s3sws'+(plan!==0?' m':(train?' w':''));
+      st.textContent=plan<0?'NO PLAN':((plan>0||nosw)?'NO SWITCH':(train?'ON':'OFF'));
+      st.className='s3sws'+((plan!==0||nosw)?' m':(train?' w':''));
     }
     if(why){
       var v=V();
       if(plan<0)why.textContent='Pick a plan first.';
+      else if(plan===0&&nosw)why.textContent='No training switch in the current '+v.k+' app, and no keeping period on its pages.';
       else if(plan===0)why.textContent=train?'Flip it off. What happens to the squares?':
         (v.off.sq===v.on.sq?'Off: still '+v.off.lab.toLowerCase()+'. Training stops; keeping does not. Flip it back on.':'Off: '+v.off.lab.toLowerCase()+'. Flip it back on.');
       else why.textContent='No switch on '+planName(plan)+': the contract already excludes training. Try A.';
@@ -7748,6 +7784,7 @@ try{
       h+=open?'<span class="flag">'+esc(s.say)+'</span>':esc(s.say);
       h+='<br>'+(plan===0?'<span class="flag">Client information: not here. Your firm signed nothing.</span>':
         '<span class="good">Client information: possible, once your firm vets the tool (Appendix D3, next).</span>');
+
       if(!s.ns)h+='<br><span class="s3cite">'+esc(V().k)+'’s own terms '+V().chip+'</span>';
       out.className='mpanel has s3doc'+(plan===0?' s3a':' s3b');
       out.innerHTML=h;
@@ -7771,7 +7808,7 @@ try{
     var prev=state();plan=i;
     tiles.forEach(function(t,j){t.classList.toggle('act',j===i);t.setAttribute('aria-pressed',String(j===i))});
     drawAll(prev,300);
-    if(typeof mark==='function')mark('g4');
+    seenPlan=true;gate4();
     /* the model never changes: ping its tag */
     pingModel();
     /* the prompt flies from the laptop into the model */
@@ -7783,7 +7820,7 @@ try{
     },function(){pk.style.opacity='0'});
   }
   function setTrain(on){
-    if(plan!==0)return;
+    if(plan!==0||V().nosw)return;
     var prev=state();train=!!on;drawAll(prev,0);
   }
   sw.onclick=function(){setTrain(!train)};
@@ -7795,7 +7832,7 @@ try{
     var n=nChk();
     if(lastOpen<0){
       setOut.className='mpanel';
-      setOut.innerHTML='<span class="hd">Where it leaked</span><span class="nil">Open a place: 1 to 6.</span>';
+      setOut.innerHTML='<span class="hd">How it got out</span><span class="nil">Open a place: 1 to 6.</span>';
       label();return;
     }
     var s=SETS[lastOpen];
@@ -7817,7 +7854,7 @@ try{
       tog(bdg[k],'ok',true);
       bdt[k].setAttribute('class','s3bn ok');bdt[k].textContent='✓';
     }
-    drawSets();
+    drawSets();gate4();
   }
   if(copyBtn)copyBtn.onclick=function(){
     var t=SETS.map(function(s,i){return '- '+(i+1)+' '+s.w+': '+s.full});
@@ -7825,7 +7862,35 @@ try{
   };
 
   /* Shift+U: land on Claude's five-year wall; never opens the six places */
-  REVEALS.push(function(){if(vend!==0)setVend(0);if(plan!==0)setPlan(0);if(!train)setTrain(true)});
+  REVEALS.push(function(){var was=seenPlan;if(vend!==0)setVend(0);if(plan!==0)setPlan(0);if(!train)setTrain(true);seenPlan=was});
+
+  /* ---------- 0. the guess: lock one length, then read four vendors' own lines.
+     Lock-then-compare: no stop is keyed, because the four vendors do not share
+     one default and the Claude switch's starting state was not read. ---------- */
+  var STOPS=[['3 days',0.1],['30 days',1],['6 months',6],['18 months',18],['3 years',36],['5 years',60],['10 years',120],['no end date',1e9]];
+  var gHost=$('s3Stops'),gLock=$('s3Lock'),gGap=$('s3Gap'),gYou=$('s3You'),gFb=$('s3Fb');
+  if(gHost&&gLock&&gGap){
+    var gp=mkPick(gHost,STOPS.map(function(s){return s[0]}),{change:function(){gl.upd()}});
+    function rel(g,v,eq,lo,hi){return g===v?eq:(g<v?lo:hi)}
+    var gl=wireLock({lock:gLock,show:$('s3Show'),msg:$('s3Msg'),empty:function(){return gp.one()<0},
+      emptyMsg:'Pick a length first, or use the other button to see the four vendors without a guess.',
+      reveal:function(ans){
+        gp.freeze(null);gGap.hidden=false;
+        if(!ans){if($('s3Msg'))$('s3Msg').textContent='Shown without a locked guess.';return}
+        guessed=true;
+        var s=STOPS[gp.one()],m=s[1],w=m>=1e9?100:Math.max(1,Math.round(m/120*100));
+        gYou.innerHTML='<div class="hbrow"><span class="hbl"><b>Your guess: '+s[0]+'.</b></span><span class="hbt"><i class="s" style="width:'+w+'%;background:var(--gold)"></i></span><span class="hbv">you</span></div>';
+        var h='<p><b>Your guess, '+s[0]+', against each line.</b> Gemini’s 18-month default: '+rel(m,18,'the same','yours is shorter','yours is longer')+
+          '. ChatGPT, which sets no end: '+(m>=1e9?'the same':'yours is shorter')+
+          '. Claude where training is allowed, up to 5 years: '+rel(m,60,'the same','yours is shorter','yours is longer')+
+          '. Copilot: nothing to compare with, because the current app’s pages give no period.</p>';
+        if(m<=1)h+='<p>Thirty days is a real figure on two of these pages, and both times it is what happens after you delete: Claude deletes a conversation you delete from back-end storage “within 30 days”, and ChatGPT schedules a deleted chat for permanent deletion “within 30 days”. A chat you never delete is not on that clock.</p>';
+        else if(m===18)h+='<p>Eighteen months is the default at Gemini, and it was the older Copilot app’s figure. It is not a ceiling: ChatGPT sets no end, and Claude’s training copy can run to five years.</p>';
+        else if(m>=1e9)h+='<p>That is ChatGPT’s own wording: saved “until you delete them”. Gemini sets a default limit; Claude’s five years applies to de-identified data where training is allowed.</p>';
+        else h+='<p>No two of these vendors publish the same default, so one length cannot match them all. The setting you never opened is what picks the line that applies to you.</p>';
+        gFb.innerHTML=h;gate4();
+      }});
+  }
 
   setVend(0);
   drawSets();
@@ -7849,19 +7914,19 @@ try{
        is:'Your chats are not used to train a future model.',
        stops:'a client’s facts surfacing in a future model.',
        who:'your firm, by contract; you, only once you flip the switch.',
-       pk:'if',p:'only if the switch is off. Personal plans are opt-out, so it is on until you turn it off: check yours.',pc:'✓ ONLY IF OFF',pb:'YOU ✓ IF OFF',
+       pk:'if',p:'only if you have opted out. The Consumer Terms allow training “unless you opt out of training through your account settings”: check yours.',pc:'✓ ONLY IF OFF',pb:'YOU ✓ IF OFF',
        f:'off by contract.',fc:'✓ BY CONTRACT',
        chip:'<span class="conf h" data-src="src-anthropic-terms">H</span>'},
       {n:'Retention in writing',s:'RETENTION',sub:'how long chats are kept, on paper',
        is:'How long the vendor keeps your chats is written down.',
        stops:'a breach or a subpoena a year later finding your prompts.',
        who:'your firm only.',
-       pk:'no',p:'30 days if training is off, five years if it is on. The switch decides.',pc:'✗ 5 YEARS IF ON',pb:'YOU ✗',
-       f:'Not retained by default on the API, 30 days on the newest models; Enterprise sets its own period, 30 days at minimum; Zero Data Retention by arrangement.',fc:'✓ NONE BY DEFAULT',
+       pk:'no',p:'up to five years, de-identified, where training is allowed; a conversation you delete leaves back-end storage within 30 days. No contract fixes either for you.',pc:'✗ 5 YEARS IF ON',pb:'YOU ✗',
+       f:'Not retained by default on the API, 30 days on the newest models; Enterprise sets its own period, 30 days at minimum; Zero Data Retention by arrangement.',fc:'✓ IN THE CONTRACT',
        chip:'<span class="conf h" data-src="src-anthropic-retention" data-fact="claude-api-retention">H</span> <span class="conf m" data-src="src-claude-privacy-training" data-fact="claude-consumer-retention">M</span>'},
       {n:'A contract the firm signs',s:'THE CONTRACT',sub:'an authorised officer, not you',
        is:'The vendor answers to your firm, on paper.',
-       stops:'the vendor being a stranger rather than your firm’s service provider under Regulation S-P.',
+       stops:'the vendor being a stranger to your firm. Regulation S-P puts the duty to oversee a service provider on the firm, and a firm cannot oversee a vendor it has no contract with.',
        who:'your firm only.',
        pk:'no',p:'you clicked; your firm signed nothing.',pc:'✗ YOU CLICKED',pb:'YOU ✗',
        f:'an authorised officer accepts the Commercial Terms and the Data Processing Addendum.',fc:'✓ OFFICER SIGNS',
@@ -7885,7 +7950,7 @@ try{
        stops:'learning of a breach from a client.',
        who:'your firm only.',
        pk:'no',p:'none promised to you.',pc:'✗ NONE PROMISED',pb:'YOU ✗',
-       f:'48 hours in the Data Processing Addendum, against the 72 hours Regulation S-P makes your firm require.',fc:'✓ 48 HOURS',
+       f:'“within 48 hours” in the Data Processing Addendum. Regulation S-P asks that your firm’s policies be reasonably designed to ensure a service provider tells it “as soon as possible, but no later than 72 hours after becoming aware of a breach in security”.',fc:'✓ 48 HOURS',
        chip:'<span class="conf h" data-src="src-anthropic-dpa">H</span> <span class="conf m" data-src="src-regsp-guide" data-fact="reg-sp-compliance">M</span>'}
     ];
     var lBtns=[],seen=[false,false,false,false,false,false],climbT=[],i,cy;
@@ -8062,7 +8127,7 @@ var VQ=[
  {l:'Contract',q:'Did your firm sign a business contract for this tool?',ask:'Can our firm sign a business agreement for this tool, rather than using consumer terms?'},
  {l:'No training',q:'Does the contract say your content is not used to train models?',ask:'Does the contract exclude training on our content? Please point to the clause.'},
  {l:'Retention',q:'Is retention in writing: 30 days or less, or deleted on request?',ask:'How long do you keep our inputs and outputs, and can we have them deleted on request?'},
- {l:'72h notice',q:'Does the contract say the vendor tells your firm within 72 hours of becoming aware of a breach?',ask:'Will you notify our firm within 72 hours of becoming aware of a breach affecting our data? Please point to the clause.'},
+ {l:'Breach notice',q:'Does the contract say the vendor tells your firm “as soon as possible, but no later than 72 hours after becoming aware” of a breach?',ask:'Will you notify our firm as soon as possible, and no later than 72 hours after becoming aware of a breach affecting our data? Please point to the clause.'},
  {l:'Export',q:'Can you export prompts and outputs to keep as firm records?',ask:'Can we export prompts and outputs, with dates, to keep in our own records?'},
  {l:'Audit',q:'Has your firm read the vendor’s independent security audit report?',ask:'Can you send your most recent independent security audit report, such as a SOC 2 Type II?'}
 ];
@@ -8071,10 +8136,11 @@ var VPAY=[
  {k:'B',t:'De-identified',need:[0,1,2],nd:'needs 1, 2, 3',na:'locks 1, 2 and 3',d:'names and details replaced, as in section 02.'},
  {k:'C',t:'Client file',need:[0,1,2,3,4,5],nd:'needs all 6',na:'all 6 locks',d:'statements, estate documents, meeting notes.'}
 ];
-var pay=$('vPay'),rows=$('vRows'),out=$('vOut'),host=$('vSafe'),tabs=$('vTabs'),mail=$('vMail');
+var pay=$('vPay'),rows=$('vRows'),out=$('vOut'),host=$('vSafe'),mail=$('vMail');
 if(!pay||!rows||!out)return;
 
-var SAMPLE={0:'y',1:'y',2:'y',3:'u',4:'y',5:'u'};
+/* the sample is the Coles' firm as Document 4C leaves it: only lock 2 is on paper */
+var SAMPLE={0:'u',1:'y',2:'u',3:'u',4:'u',5:'u'};
 var p=-1,pForced=-2,mine={},ans=mine,smode=false,hand={},seen=[false,false,false],cur=0,lastV='',docP=-2,shT=null,shAlt=false;
 var GL={y:'✓',n:'✗',u:'?'};
 var PV={fine:'✓ fine',go:'✓ go',stop:'✗ stop',wait:'? not yet'};
@@ -8210,15 +8276,7 @@ function shake(hard){
  shT=setTimeout(function(){shT=null;if(docg)['s4-bA','s4-bB','s4-kA','s4-kB'].forEach(function(c){docg.classList.remove(c)});if(slot)slot.classList.remove('hit')},700);
 }
 
-/* ---------- C. six lock tabs ---------- */
 var tabB=[];
-if(tabs)VQ.forEach(function(v,i){
- var b=document.createElement('button');b.type='button';b.className='s4-tab';b.setAttribute('data-t',String(i));b.setAttribute('aria-pressed','false');
- var tn=document.createElement('span');tn.className='s4-tn';tn.textContent=String(i+1);b.appendChild(tn);
- var tg=document.createElement('span');tg.className='s4-tg';tg.setAttribute('aria-hidden','true');b.appendChild(tg);
- b.addEventListener('click',function(){select(i)});
- tabs.appendChild(b);tabB.push({b:b,tg:tg});
-});
 
 /* ---------- D. six rows, one shown ---------- */
 var rowE=[];
@@ -8329,7 +8387,7 @@ function draw(){
   });
   bgt.textContent=inn?'✓':v==='stop'?'✗':v==='wait'?'?':'';
   var s=p>=0?shutCount(p):0,nn=p>=0?VPAY[p].need.length:0;
-  ttl.textContent=smode?'The sample tool’s safe':'The vendor’s safe';
+  ttl.textContent=smode?'The Coles’ firm, per 4C':'The vendor’s safe';
   v1.textContent=v==='fine'?'✓ FINE':v==='go'?'✓ GO':v==='stop'?'✗ STOP':v==='wait'?'? NOT YET':'';
   var sc=inn?'ok':v==='stop'?'bad':v==='wait'?'mid':'';
   v1.setAttribute('class','s4-v1'+(sc?' '+sc:''));
@@ -8348,7 +8406,7 @@ function draw(){
   h='<span class="hd">Verdict</span><span class="nil">Pick what goes in first: A, B or C.</span>'+(n?'<br>'+n+' of 6 answered.':'');
  }else{
   var need=VPAY[p].need;
-  h='<span class="hd">Verdict · '+(smode?'sample tool · ':'')+VPAY[p].k+' · '+esc(VPAY[p].t)+' · '+n+' of 6 answered</span>';
+  h='<span class="hd">Verdict · '+(smode?'the Coles’ firm · ':'')+VPAY[p].k+' · '+esc(VPAY[p].t)+' · '+n+' of 6 answered</span>';
   if(v==='fine')h+='<b class="good">✓ Fine for this.</b> No client information, so no lock gates it. If an output reaches a client, keep the record (lock 5).';
   else if(v==='stop'){
    var no=need.filter(function(i){return ans[i]==='n'});
@@ -8372,27 +8430,29 @@ function draw(){
    li.classList.toggle('s4-gone',!on);mShown[i]=on;if(on)shown++;
   });
   var un=6-n,allY=owed().length===0;
-  mSub.textContent='Subject: '+(allY?'Confirming six answers on paper':'Six questions before client data goes into '+(smode?'the sample tool':'[tool]'));
+  mSub.textContent='Subject: '+(allY?'Confirming six answers on paper':'Six questions before client data goes into '+(smode?'Claude Team':'[tool]'));
   mNote.textContent=n===0?'Each No or Don’t know writes a question here.':allY?'Every lock is shut. The copy asks the vendor to confirm each clause in writing.':un>0?'+ '+un+' unanswered: asked too when you copy.':'';
   tog(mail,'s4-has',shown>0);
  }
  /* sample toggle */
- if(sample){sample.textContent=smode?'Back to my tool':'Try a sample tool';sample.setAttribute('aria-pressed',smode?'true':'false')}
- if(modeEl)modeEl.textContent=smode?'Showing the sample. Your answers are kept.':'';
+ if(sample){sample.textContent=smode?'Back to my tool':'Load the Coles’ firm from 4C';sample.setAttribute('aria-pressed',smode?'true':'false')}
+ if(modeEl)modeEl.textContent=smode?'Showing the Coles’ firm. Your answers are kept.':'';
  /* motion and gate */
  if(v==='stop'&&lastV!=='stop')shake(true);
  else if(v==='wait'&&(lastV==='go'||lastV==='fine'))shake(false);
  lastV=v;
- if(p>=0&&Object.keys(hand).length===6&&typeof mark==='function')mark('g5');
+ gate5();
 }
+var firstPass=false;
+function gate5(){if(firstPass&&p>=0&&Object.keys(hand).length===6&&typeof mark==='function')mark('g5')}
 
 /* the copy is always a real email: the open locks as questions while any is
    open, a request to confirm each clause in writing once every lock is shut */
 $('vCopy').onclick=function(){
  var o=owed(),t;
  if(o.length){
-  t=['Subject: Six questions before client data goes into '+(smode?'the sample tool':'[tool]'),'',
-     'Our firm is a registered investment adviser and must oversee its vendors under Regulation S-P. Before we use your tool with client information, please answer, and point to the clause:',''];
+  t=['Subject: Six questions before client data goes into '+(smode?'Claude Team':'[tool]'),'',
+     'Our firm is a registered investment adviser, and Regulation S-P requires the firm to oversee its service providers. Before we use your tool with client information, please answer, and point to the clause:',''];
   o.forEach(function(i){t.push('Lock '+(i+1)+': '+VQ[i].ask)});
  }else{
   t=['Subject: Confirming six answers on paper','',
@@ -8401,7 +8461,6 @@ $('vCopy').onclick=function(){
  }
  t.push('');t.push('Thank you.');
  copyText(t.join('\n'),$('vMsg'));
- if(typeof mark==='function')mark('g5');
 };
 /* the sample is a fresh copy each time; the learner's own answers (mine) and
    the gate's record of them (hand) are never touched by it */
@@ -8425,12 +8484,12 @@ var CL=[
  {s:'Anthropic may not train models on Customer Content from Services.',lab:'verbatim, Commercial Terms Section B',vb:true,chip:'<span class="conf h" data-src="src-anthropic-terms">H</span>'},
  {s:'Within thirty (30) days of termination or expiration of the Agreement, Anthropic will delete all copies of Customer Data; conversation content is not retained by default, 30 days on the covered models.',lab:'paraphrase of DPA Section H.1 plus the retention page',vb:false,chip:'<span class="conf h" data-src="src-anthropic-dpa">H</span> <span class="conf h" data-src="src-anthropic-retention" data-fact="claude-api-retention">H</span>'},
  {s:'Anthropic will notify Customer in writing without undue delay, but in any event within 48 hours, after becoming aware of any Security Breach.',lab:'verbatim, DPA Section G.1',vb:true,chip:'<span class="conf h" data-src="src-anthropic-dpa">H</span>',
-  more:'Anthropic’s DPA promises 48 hours, which beats the 72 hours Regulation S-P makes your firm require of every vendor <span class="conf m" data-src="src-regsp-guide" data-fact="reg-sp-compliance">M</span>.'},
+  more:'Anthropic’s DPA promises 48 hours. Regulation S-P asks that your firm’s policies be reasonably designed to ensure a service provider tells it “as soon as possible, but no later than 72 hours after becoming aware” of a breach <span class="conf m" data-src="src-regsp-guide" data-fact="reg-sp-compliance">M</span>.'},
  {s:'Customer retains all rights to its Inputs and owns its Outputs; within thirty days of termination Anthropic will, if requested, return a copy of all Customer Data or provide self-service functionality to do the same.',lab:'paraphrase of Commercial Terms Section B and DPA H.1(a)',vb:false,chip:'<span class="conf h" data-src="src-anthropic-terms">H</span> <span class="conf h" data-src="src-anthropic-dpa">H</span>'},
  {s:'Upon Customer’s written request, and subject to the confidentiality obligations set forth in the Agreement, Anthropic will provide Customer with such audit reports or certificates applicable to the Services (e.g., SOC 2 report), to the extent available.',lab:'verbatim, DPA Section F.1',vb:true,chip:'<span class="conf h" data-src="src-anthropic-dpa">H</span>'}
 ];
-var CLBIND='Anthropic to the Customer: your firm. An authorised officer signs for the firm, never you. Your own duty under Regulation S-P is to oversee the vendor <span class="conf h" data-src="src-regsp">H</span>.';
-var CLBIND_TXT='the vendor to the firm; an authorised officer signs for the firm, never the adviser; the adviser’s own duty under Regulation S-P is to oversee the vendor.';
+var CLBIND='Anthropic to the Customer: your firm. An authorised officer signs for the firm, never you. Under Regulation S-P the duty to oversee the vendor is the firm’s <span class="conf h" data-src="src-regsp">H</span>.';
+var CLBIND_TXT='the vendor to the firm; an authorised officer signs for the firm, never the adviser; under Regulation S-P the duty to oversee the vendor is the firm’s.';
 var clList=$('clList'),clOut=$('clOut'),clHost=$('clFig'),clCopy=$('clCopy');
 var clSeen=[false,false,false,false,false,false],clCur=-1,clB=[],clRows=[],clSvg=null,clCnt=null,clSig=null,clSq=null;
 function clN(){var n=0,i;for(i=0;i<6;i++)if(clSeen[i])n++;return n}
@@ -8491,17 +8550,56 @@ function clDraw(){
  clOut.className='mpanel has';clOut.innerHTML=h;
 }
 if(clCopy)clCopy.onclick=function(){
- var t=['SAMPLE WORDING: six clauses to look for; not any vendor’s contract',
+ var t=['SAMPLE WORDING drawn from one vendor’s published terms; not your contract',
         'Sentences drawn from Anthropic’s Commercial Terms and Data Processing Addendum, labelled verbatim or paraphrase. Read the live terms before you rely on any of them.',''];
  CL.forEach(function(c,i){t.push((i+1)+'. '+VQ[i].l+': '+(c.vb?'“'+c.s+'”':c.s)+' ('+c.lab+')')});
  t.push('');
- t.push('Lock 4 against the rule: 48 hours in the DPA; Regulation S-P makes the firm require 72 hours of every vendor. The contract beats the rule.');
+ t.push('Lock 4 against the rule: 48 hours in the DPA; under Regulation S-P the firm’s policies must be reasonably designed to ensure a service provider gives notice as soon as possible, but no later than 72 hours after becoming aware of a breach.');
  t.push('Who it binds: '+CLBIND_TXT);
  copyText(t.join('\n'),$('clMsg'));
 };
 REVEALS.push(function(){var i;for(i=0;i<6;i++)clSeen[i]=true;if(clCur<0)clCur=3;clDraw()});
 clDraw();
 draw();
+
+/* ---------- 0. the keyed first pass: the Coles' firm against Document 4C.
+   Key and quotations are the capture's own words (#docVendor); 0 = on paper,
+   1 = still to get in writing, 2 = the paragraph does not say. ---------- */
+var VCK=[1,0,1,1,2,2],VCO=['On paper','Still to get in writing','The paragraph does not say'];
+var VCQ=['“Before signing, get in writing that the firm is the Customer”','“Commercial Terms, Section B bars training on Customer Content”','“and the retention terms”; also “Team retention periods (not in pack)”','“the Claude Data Processing Addendum’s 48-hour breach notice”, in the list that starts “Before signing, get in writing”','no sentence on export','no sentence on an audit report'];
+var VCW=[
+ 'Not yet. The paragraph names a plan, which feels like a decision made. Its last sentence says the firm has not signed: “Before signing, get in writing that the firm is the Customer”.',
+ 'It is on paper already: the paragraph cites the clause, Section B. A published term you can point to shuts a lock; a salesperson’s answer does not.',
+ 'Not yet. The paragraph gives a figure, so it reads as settled. Read the verb: “get in writing”.',
+ 'Not yet. The paragraph gives a figure, so it reads as settled. Read the verb: “get in writing”.',
+ 'The paragraph is silent here. The model answered the question it was asked and nothing more.',
+ 'The paragraph is silent here. The model answered the question it was asked and nothing more; on the case page the advisor adds the audit report by hand.'];
+var vcHost=$('vcRows'),vcLock=$('vCheck'),vcKey=$('vcKey'),vcP=[];
+if(vcHost&&vcLock&&vcKey){
+ VQ.forEach(function(v,i){
+  var d=document.createElement('div');d.className='vcrow';
+  var b=document.createElement('b');b.textContent='Lock '+(i+1)+' · '+v.l;d.appendChild(b);
+  var h=document.createElement('div');h.className='pkrow';h.setAttribute('role','group');h.setAttribute('aria-label','Lock '+(i+1)+', '+v.l+': what 4C gives the firm');d.appendChild(h);
+  vcHost.appendChild(d);
+  vcP.push(mkPick(h,VCO,{change:function(){vl.upd()}}));
+ });
+ function vcN(){var n=0;vcP.forEach(function(x){if(x.one()>=0)n++});return n}
+ var vl=wireLock({lock:vcLock,show:$('vcShow'),msg:$('vcMsg'),empty:function(){return vcN()<6},
+  emptyMsg:'Answer all six locks first, or use the other button to see the six answers.',
+  reveal:function(ans){
+   var hit=0,h='';
+   VQ.forEach(function(v,i){
+    var y=vcP[i].one(),ok=ans&&y===VCK[i];if(ok)hit++;
+    vcP[i].freeze([VCK[i]],!!ans);
+    h+='<div class="prow"><div class="'+(ans?(ok?'hit':'miss'):'')+'"><span class="tl2">Lock '+(i+1)+' · '+esc(v.l)+(ans?' · you: '+esc(VCO[y])+(ok?' ✓':' ✗'):'')+'</span><b>'+esc(VCO[VCK[i]])+'.</b> 4C: '+esc(VCQ[i])+'.</div><div>'+
+      (ans&&!ok?esc(VCW[i]):(i===1?'The one lock the paragraph shuts, by naming a published clause.':(i>3?'Nothing in the paragraph to hold against this lock.':'Listed as something to get, so it is not yet held.')))+'</div></div>';
+   });
+   h='<p><b>'+(ans?'You matched '+hit+' of 6.':'The six answers, from Document 4C.')+'</b> The Coles’ coded file, data class 2 in 4C, is card B below, and card B needs locks 1, 2 and 3. Lock 2 is shut; locks 1 and 3 are still to get in writing. So the answer for the firm today is not yet: 2 of the 3 locks this file needs are open.</p>'+h+
+     '<p>Document 4C is a captured model draft, shown as captured <span class="conf l" data-src="src-case">L</span>. It lists personal plans as “Free, Pro, Max”; the pricing page now lists a fourth, Ultra <span class="conf h" data-src="src-claude-pricing" data-fact="claude-plans">H</span>. That is yours to catch, the same way the two silent locks are.</p>';
+   vcKey.innerHTML=h;
+   if(ans){firstPass=true;gate5()}
+  }});
+}
 })();
 }catch(err){try{console.warn("section s4 failed:",err&&err.message)}catch(_){}}
 /* ----- section s5 ----- */

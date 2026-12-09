@@ -30,18 +30,18 @@ script fails a marker in an undeclared form itself, since A16 never sees it.
 
 | | |
 |---|---|
-| Marked claims | **4** |
+| Marked claims | **5** |
 | `[UNCONFIRMED]` | **0** |
 | `[NEEDS SOURCE]` | 0 |
-| `[UNVERIFIED, needs source]` | 4 |
+| `[UNVERIFIED, needs source]` | 5 |
 | weight `answer` | 1: An answer key or the correctness of an exercise depends on it. A student is marked right or wrong by it. |
 | weight `exercise` | 1: A work-along gate or an interaction is built on it. The room does something because of it. |
-| weight `claim` | 1: A standalone factual claim in prose. A reader could repeat it to a client. |
+| weight `claim` | 2: A standalone factual claim in prose. A reader could repeat it to a client. |
 | weight `aside` | 1: A passing remark. Nothing else on the page leans on it. |
 | Markers that are not claims | 0 |
-| **A16's population** | **4**: the markers in `session-0.1`, `session-1`, `session-2`, `session-3`, `session-4`, `session-5`, the count A16 prints |
+| **A16's population** | **5**: the markers in `session-0.1`, `session-1`, `session-2`, `session-3`, `session-4`, `session-5`, the count A16 prints |
 | `index.html` | 0: read here, not by A16 |
-| **All markers read** | **4**: 4 marked claim(s) and 0 marker(s) that are not claims |
+| **All markers read** | **5**: 5 marked claim(s) and 0 marker(s) that are not claims |
 
 ## The order
 
@@ -104,11 +104,24 @@ the corpus on every run.
 | What would resolve it | Does SEC Rule 204-2 under the Advisers Act (17 CFR 275.204-2), or any SEC staff statement, say whether an AI note-taker's transcript or summary of a client meeting is a record a registered investment adviser must keep, and for how long? Read the rule text and any staff FAQ or risk alert and record the wording. |
 | Candidate source | *none* |
 
+### 4. `session-4/index.html:4250` · `#s3` · **[UNVERIFIED, needs source]**
+
+> The app available since 18 August 2026 gives no keeping period on the pages read: [UNVERIFIED, needs source].
+
+| | |
+|---|---|
+| File and line | `session-4/index.html:4250` |
+| Section | `#s3` (`standard`) |
+| Region | R1: body prose |
+| Marker | **[UNVERIFIED, needs source]** |
+| What would resolve it | For the Microsoft Copilot app released 18 August 2026, used with a personal Microsoft account: how long does Microsoft keep a conversation by default? Read 'Microsoft Copilot for individuals: your data, privacy, and responsible AI' and the activity-history page on support.microsoft.com and record the sentence that gives a period, or record that none is given. |
+| Candidate source | 18 months, the older app's FAQ figure, confidence **low** |
+
 ## weight `aside`
 
 *A passing remark. Nothing else on the page leans on it.*
 
-### 4. `session-0.1/index.html:1618` · `#s0` · **[UNVERIFIED, needs source]**
+### 5. `session-0.1/index.html:1618` · `#s0` · **[UNVERIFIED, needs source]**
 
 > H What a usage credit is, and whether it is bought, is not in this course&rsquo;s records: [UNVERIFIED, needs source].
 
