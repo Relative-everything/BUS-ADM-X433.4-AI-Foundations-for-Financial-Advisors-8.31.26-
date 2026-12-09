@@ -981,7 +981,7 @@ table.c3tab b.flag{color:var(--warn)}
 .backl a{color:var(--gold)}
 .deeper{font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;margin:16px 0 0;color:var(--muted)}
 .deeper a{color:var(--gold)}
-body.core-only .deeper{display:none}
+body.core-only .deeper,body.core-only .apxonly{display:none}
 dl.gloss{margin:8px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px 22px}
 dl.gloss div{min-width:0}
 dl.gloss dt{font-family:var(--font-display);font-weight:600;font-size:var(--fs-control)}
@@ -1532,6 +1532,37 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     </div>
     <div class="row" style="margin-top:16px"><button type="button" class="btn" id="brLock" data-commit>Lock my four answers and open the keys</button><button type="button" class="btn ghost mini" id="brShow">Show the keys without answering</button><span class="mono dim" id="brMsg" role="status" aria-live="polite" style="font-size:var(--fs-label)"></span></div>
     <p id="brSum" role="status" aria-live="polite" style="font-size:var(--fs-small);margin:12px 0 0"></p>
+  </div>
+
+  <div class="panel" id="gloss">
+    <span class="plab">Glossary &middot; the twelve terms this session adds</span>
+    <dl class="gloss">
+      <div><dt>Grounding (RAG)</dt><dd>The model answers from documents you supply instead of from memory. Also called retrieval-augmented generation.</dd></div>
+      <div><dt>Passage</dt><dd>A short stretch of a document: the unit a retrieval tool stores and ranks.</dd></div>
+      <div><dt>Index</dt><dd>The store of passages, each with a numeric record of its wording, that a question is compared against.</dd></div>
+      <div><dt>Ranking; retriever</dt><dd>The retriever is the part of the tool that searches the index. Ranking is the order it puts the passages in for one question.</dd></div>
+      <div><dt>Margin</dt><dd>The gap between the first and second passage's scores. A wide margin measures shared wording, not correctness.</dd></div>
+      <div><dt>Embedding</dt><dd>An array of numbers standing for a piece of text, built so that text of similar meaning gets similar numbers. This page's demo counts shared words instead.</dd></div>
+      <div><dt>Superseded</dt><dd>Replaced by a later document. Nothing in the old passage says so.</dd></div>
+      <div><dt>Extraction</dt><dd>The step where a model decides which sentences of a meeting become the record.</dd></div>
+      <div><dt>Standing instruction</dt><dd>An instruction saved in a tool and applied to every meeting or chat.</dd></div>
+      <div><dt>Source line</dt><dd>The line of the transcript or document that a statement came from.</dd></div>
+      <div><dt>Pseudonymize</dt><dd>Swap names for labels and keep the key in the file. Withheld passages are removed and marked. The copy is still not anonymous.</dd></div>
+      <div><dt>Connector; staged write</dt><dd>A connector lets an assistant read a system such as the CRM. A staged write is a change it prepares and holds until you approve it.</dd></div>
+    </dl>
+    <div class="apxonly">
+    <span class="plab" style="margin-top:16px">Appendix terms</span>
+    <dl class="gloss">
+      <div><dt>Meaning space; nearest neighbour</dt><dd>The picture of embeddings as points: text with similar numbers sits close together, and the closest point to a question is its nearest neighbour (C1).</dd></div>
+      <div><dt>Context window</dt><dd>All the text the model can refer to when it writes a response, the response included (C2).</dd></div>
+      <div><dt>Context engineering</dt><dd>Choosing what the model sees: its instructions, documents, tools and notes, and not only the wording of one prompt (C2).</dd></div>
+      <div><dt>Fine-tuning</dt><dd>Further training of a model on your own examples, which changes the model itself (C4).</dd></div>
+      <div><dt>Basis entry</dt><dd>The file note that records the options considered, the reason for the recommendation and the client's response (C10).</dd></div>
+      <div><dt>One-party consent</dt><dd>A recording rule under which the consent of one person on the call is enough (C8).</dd></div>
+      <div><dt>Litigation hold; discoverable</dt><dd>A hold suspends routine deletion once a dispute is expected. Discoverable material is material the other side in a dispute can demand (C9).</dd></div>
+      <div><dt>Incident response programme</dt><dd>The firm's written plan for detecting, containing and reporting unauthorised access to customer information (C9).</dd></div>
+    </dl>
+    </div>
   </div>
 
 
@@ -2318,7 +2349,7 @@ then a list of every element where my answer was thin.</pre>
 
   <ul class="pts">
     <li><b>Check more.</b> A citation is a handle, something specific to pull on.</li>
-    <li><b>Check less.</b> A citation reads as completed work, so a busy professional stops there. &sect;03 supplied evidence for this side; &sect;02 supplied evidence for the other, where reading the top passage against David's question about his plan is what exposed the 2024 memo as superseded by the 2026 plan description.</li>
+    <li><b>Check less.</b> A citation reads as completed work, so a busy professional stops there. Section 03 supplied evidence for this side; section 02 supplied evidence for the other, where reading the top passage against David's question about his plan is what exposed the 2024 memo as superseded by the 2026 plan description.</li>
     <li><b>The method.</b> Vote before you read the arguments. Read the case for each side, then the complication, then vote again. A vote that does not move is a finding, not a failure.</li>
   </ul>
 
@@ -2347,13 +2378,27 @@ then a list of every element where my answer was thin.</pre>
 
   <p class="big">What a planner does before, during and after a client meeting so that AI makes the intake and the record faster without making them wrong.</p>
 
-  <div class="panel" data-task="t-s16" data-comp="builder-assembler" data-commit-in="input[type=checkbox]">
-    <span class="do">Do this now: 2 minutes</span>
-    <h4>Tick What You Already Do</h4>
-    <p class="hint">Tick it for your client meetings, or the meeting you picked at the start. The readout names the gaps; say the number of the one you will close first. Copy the list out; this page keeps nothing.</p>
+  <div class="panel" data-task="t-s16" data-comp="closing-check">
+    <span class="do">Closing check: 3 minutes</span>
+    <h4>Hand It Over, or Keep It</h4>
+    <p class="hint">For each step, what could you open to check the tool's output? Then two lines about your own meeting, and lock.</p>
+    <div id="clFields">
+      <div class="bq"><p class="bqq" id="clQ0"><b>1.</b> The owner and the date on &ldquo;pull the beneficiary form&rdquo;.</p><div id="clA0" class="pkrow" role="group" aria-labelledby="clQ0"></div></div>
+      <div class="bq"><p class="bqq" id="clQ1"><b>2.</b> Whether David's plan allows in-plan Roth conversion today.</p><div id="clA1" class="pkrow" role="group" aria-labelledby="clQ1"></div></div>
+      <div class="bq"><p class="bqq" id="clQ2"><b>3.</b> How much the Coles should convert, and in which years.</p><div id="clA2" class="pkrow" role="group" aria-labelledby="clQ2"></div></div>
+      <div class="bq"><label class="bqq" for="clB0">One step of your own meeting workflow you would hand to a tool this week, and what you would open to check it.</label><input type="text" id="clB0" autocomplete="off"></div>
+      <div class="bq"><label class="bqq" for="clB1">One step you would keep, and why there is nothing to check it against.</label><input type="text" id="clB1" autocomplete="off"></div>
+      <div class="row" style="margin-top:14px"><button type="button" class="btn" id="clGo" data-commit data-commit-needs="input[type=text]">Lock and compare</button><button type="button" class="btn ghost mini" id="clShow">Show the key without answering</button><span class="mono dim" id="clMsg" role="status" aria-live="polite" style="font-size:var(--fs-label)"></span></div>
+    </div>
+    <div id="clOut" class="fbk" tabindex="-1" role="status" aria-live="polite"></div>
+  </div>
+
+  <div class="panel">
+    <span class="plab">To copy: the meeting checklist</span>
+    <p class="hint">Tick what you already do for your client meetings, or for the meeting you picked at the start. The readout names the gaps. Copy the list out; this page keeps nothing and nothing here is scored.</p>
     <div id="ckList"></div>
     <div id="ckOut" class="mpanel"><span class="hd">Your gaps</span><span class="nil">Tick the steps you already do.</span></div>
-    <div class="row" style="margin-top:12px"><button class="btn" id="ckCopy">Copy the checklist</button><span id="ckMsg" class="dim" style="font-family:'JetBrains Mono',monospace;font-size:var(--fs-label)"></span></div>
+    <div class="row" style="margin-top:12px"><button type="button" class="btn" id="ckCopy">Copy the checklist</button><span id="ckMsg" class="dim" role="status" aria-live="polite" style="font-family:'JetBrains Mono',monospace;font-size:var(--fs-label)"></span></div>
   </div>
 
   <div class="panel" style="border-color:var(--on);border-width:2px">
@@ -2363,7 +2408,7 @@ then a list of every element where my answer was thin.</pre>
 
   <div class="cards">
     <div class="card gold"><span class="num">Assignment</span><h4>AI usage policy for your firm</h4><p>Three cited sources minimum, at least one scholarly. Every source you need has appeared in this course.</p></div>
-    <div class="card warn" style="grid-column:1/-1"><span class="num">Part 1</span><h4>Final Project Part 1, the handoff package</h4><p>Upload to the course site: one .zip file, the Part 1 handoff package. It holds readme.txt, the workflow/ folder, the samples/ folder and selfcheck.txt. The readme.txt is plain text with twelve headings, in this order: TASK; WHO RUNS IT; TOOL, PLAN, MODEL, EFFORT SETTING; SETUP STEPS (numbered); INPUTS (the format, and where the sample inputs are); HOW TO RUN (the exact starter prompt); EXPECTED OUTPUT; VERIFICATION STEPS; WHERE A HUMAN MUST DECIDE; TWO FAILURE MODES YOU HIT; BASELINE VS AI TIME (baseline from Homework 1); DATA-HANDLING NOTE (the fields to remove or pseudonymize before real use). The workflow/ folder holds the skill .zip, or the prompt files and project instructions as .txt, plus any supporting files. The samples/ folder holds synthetic inputs for at least two different clients, and the output each one produced. The selfcheck.txt is your own cold run: a fresh chat or project with memory off, following only readme.txt, both samples run, every link opened, and the result of each check. The build transcript is not in this package; it goes with Part 2.</p><p>The checklist is in Session 2.</p></div>
+    <div class="card warn" style="grid-column:1/-1"><span class="num">Part 1</span><h4>Final Project Part 1, the handoff package</h4><p>What the package holds is set out in <a href="../session-2/index.html#s12">Session 2, section 07</a>: the readme with its twelve headings, the workflow folder, two synthetic samples and your own cold run. This session's source-line check and prepared copy are the kind of thing its VERIFICATION STEPS and DATA-HANDLING NOTE headings ask for.</p></div>
 <!-- READINGS:BEGIN s4 -->
 <!-- generated by scripts/build-readings.mjs from docs/next-term/readings.json · 4 item(s) · status tentative · do not edit between the sentinels -->
 <div class="card" data-readings="s4">
@@ -2381,9 +2426,7 @@ then a list of every element where my answer was thin.</pre>
 
   <p class="src">The checklist is built for this lesson from the sections above <span class="conf l" data-src="src-case">L</span>. The assignment terms are the course's, stated here in one form. The SEC's FY2027 examination priorities, released 23 October 2026, state that they have &ldquo;no legal force or effect&rdquo;; the rules behind them do bind <span class="conf m" data-src="src-secpri" data-fact="sec-exam-priorities-status">M</span>.</p>
 
-  <div class="check" data-gate="g12"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Tick the list, copy it out, name the one gap you will close first.</div></div>
-
-  <div class="talk"><span class="th">Closing check &middot; in chat, one line each, against this session's one thing</span>One step of your meeting workflow you would hand to a tool this week, one you would not, and why. If there is time: the grounded answer in &sect;02 was quoted correctly and was wrong. Where in your workflow do you catch that?</div>
+  <div class="check" data-gate="g12"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Answer the three steps, write your two lines, lock, and tick the two self-checks. Then copy the checklist.</div></div>
 
 </section>
 
@@ -2616,9 +2659,9 @@ document.addEventListener('keydown',function(e){
    keys it: steps 2, 4 and 6 sit under "Yours. The tool stays out". */
 var BRIDGE=[
  {l:'A',t:'Confirm it says what the model says it says.',k:2,w:'A real authority attached to a claim it does not support is the failure Magesh et al. measured, and it is invisible to anyone who stops at step one.'},
- {l:'B',t:'Confirm it applies to these facts.',k:4,w:'Last because it is the most expensive and requires the other three to have passed. This is the step this session is about: the Cole file will hand you a real, correctly read memo that was true when it was written and no longer describes the plan.'},
+ {l:'B',t:'Confirm it applies to these facts.',k:4,w:'Last because it is the most expensive and requires the other three to have passed: there is no point asking whether an authority fits these facts until you know it exists, says what is claimed and is still in force.'},
  {l:'C',t:'Confirm the authority exists at all.',k:1,w:'Nothing downstream matters if the citation is invented. This is the cheapest check and the one most often skipped because the citation looks well formed.'},
- {l:'D',t:'Confirm it is still current.',k:3,w:'Supersession is silent. A correct reading of a superseded source produces a confident wrong answer with a verifiable citation.'}
+ {l:'D',t:'Confirm it is still current.',k:3,w:'Supersession is silent. A correct reading of a superseded source produces a confident wrong answer with a verifiable citation. This is the check this session is about: the Cole file will hand you a real, correctly read memo that was true when it was written and has since been replaced.'}
 ];
 (function(){
  var L=$('bridgeList'),ord=[],I2=$('br2In'),I3=$('br3In'),GO=$('brLock'),SUM=$('brSum'),lk;
@@ -3919,15 +3962,17 @@ mkSorter({list:$('docList'),boxes:$('docBoxes'),out:$('docOut'),key:$('docKey'),
 /* ================= 15. Vote, defence, re-vote ================= */
 var VOTES=[{k:'more',t:'I check more'},{k:'same',t:'I check the same'},{k:'less',t:'I check less'}];
 var v1=null,v2=null;
+/* The complication's three figures are read from the live ranker, so they cannot drift from Part O. */
+var S2R=(function(){var r=rank(PRESET[0].q);return {a:n1(r[0].s*100),b:n1(r[1].s*100),m:n1((r[0].s-r[1].s)/r[0].s*100)}})();
 function showDefence(){
  var D=$('defence');if(!D)return;
  if(v1===null&&!document.body.classList.contains('reveal'))return;
  D.className='mpanel has keyhide';
  D.innerHTML='<span class="hd">The case for each side</span>'+
-  '<span class="good">If you voted "check more":</span> a citation converts an unfalsifiable claim into a falsifiable one. Before grounding you could only assess plausibility. Now you can open the document. That is what \u00a702 showed: opening the top passage put a date on the memo, '+COLEv('memoDate')+', and a reader who knew the plan had been amended since could see it was out of date.<br><br>'+
+  '<span class="good">If you voted "check more":</span> a citation converts an unfalsifiable claim into a falsifiable one. Before grounding you could only assess plausibility. Now you can open the document. That is what section 02 showed: opening the top passage put a date on the memo, '+COLEv('memoDate')+', and a reader who knew the plan had been amended since could see it was out of date.<br><br>'+
   '<span class="good">If you voted "check the same":</span> your verification protocol is a property of your process, not of the output format. If it did not change when you adopted the tool, that is a defensible position and the burden is on the other two sides.<br><br>'+
   '<span class="good">If you voted "check less":</span> the presence of a source is read by a busy professional as evidence the source was consulted. Magesh et al. measured tools making claims their own cited sources did not support, a failure only visible to someone who opens the citation, which is the thing the citation makes you feel you need not do.<br><br>'+
-  '<span class="hd">The complication</span><span class="flag">Every failure you saw in this session was fully cited. The number on screen: in \u00a702 the 2024 memo ranked first, 42.6 against 24.8 for the 2026 plan description, a margin of 41.9% that looks safe. The memo advised converting '+COLEm('memoConversion')+' on the premise that the Dunmore plan does not permit in-plan conversion, and that premise ended on '+COLEv('spdAmended')+'. It was retrieved accurately and quoted accurately, and the one document that is current, the 2026 plan description, ranked second and was never the passage the model answered from. Not one of those failures would have been caught by opening the citation and confirming the passage says what the model said it says, which is step two of the verification order you ranked at the start of this session. Checking the citation harder would not have helped. Only knowing which document should have been there would.</span>';
+  '<span class="hd">The complication</span><span class="flag">Every failure you saw in this session was fully cited. The number on screen: in section 02 the 2024 memo ranked first, '+S2R.a+' against '+S2R.b+' for the 2026 plan description, a margin of '+S2R.m+'% that looks safe, and adding \u201cnow\u201d to the question made it worse. The memo advised converting '+COLEm('memoConversion')+' on the premise that the Dunmore plan does not permit in-plan conversion, and that premise ended on '+COLEv('spdAmended')+'. It was retrieved accurately and quoted accurately, and the one document that is current, the 2026 plan description, ranked second and was never the passage the model answered from. Not one of those failures would have been caught by opening the citation and confirming the passage says what the model said it says, which is step two of the verification order you ranked at the start of this session. Checking the citation harder would not have helped. What catches it is step three, still current, and no citation carries the date of the document that replaced it. Only knowing which document should have been there would help.</span>';
  D.style.display='block';
 }
 function showRevote(){
@@ -3968,6 +4013,44 @@ function showRevote(){
 })();
 
 REVEALS.push(showDefence,showRevote);
+/* ================= 16a. Closing check: hand it over, or keep it ================= */
+/* Three Cole steps against one question (what could you open to check the
+   tool's output), then two written lines. Keys: step 1 a line in the transcript
+   (turn 5), step 2 a document in the file (passage D3, the plan description),
+   step 3 nothing it can see (no turn and no document holds the decision). */
+(function(){
+ var O=$('clOut'),B0=$('clB0'),B1=$('clB1'),lk;if(!O||!B0)return;
+ var OPT=['A line in the transcript','A document in the file','Nothing it can see'],KEY=[0,1,2];
+ var PK=[0,1,2].map(function(i){return mkPick($('clA'+i),OPT,{})});
+ var STEP=['The owner and the date on “pull the beneficiary form”','Whether David’s plan allows in-plan Roth conversion today','How much the Coles should convert, and in which years'];
+ function reveal(ans){
+  var h='',right=0;
+  B0.readOnly=true;B1.readOnly=true;
+  PK.forEach(function(p,i){
+   var v=ans?p.one():-1;p.freeze([KEY[i]],ans);if(v===KEY[i])right++;
+   h+='<span class="striplab">'+(i+1)+'. '+esc(STEP[i])+'</span>'+strip(OPT.map(function(o,j){var k=j===KEY[i],y=j===v;return {t:esc(o),s:(k?'✓ key':'')+(k&&y?', ':'')+(y?'you':''),c:(k?'k':'')+(y?' y':'')+(y&&!k?' w':'')}}));
+   if(i===0)h+='<p>'+(v===0?'<span class="good">Yes.</span> ':'')+'Turn 5 gives both, in David’s words. If a line gives it, the tool can be checked against the line.</p>';
+   if(i===1)h+='<p>'+(v===1?'<span class="good">Yes.</span> The plan description, amended '+esc(COLEv('spdAmended'))+'. Remember section 02: the tool may hand you the 2024 memo instead, so “a document in the file” means the right one.'
+     :v===0?'Turn 4 reports it, in the advisor’s voice. The thing to open is the plan description itself. And remember section 02: the tool may hand you the 2024 memo instead, so “a document in the file” means the right one.'
+     :v===2?'There is a document: the plan description, amended '+esc(COLEv('spdAmended'))+'. The risk is not that nothing can check it but that the wrong document gets retrieved.'
+     :'A document in the file: the plan description, amended '+esc(COLEv('spdAmended'))+'. The tool may hand you the 2024 memo instead, so it has to be the right document.')+'</p>';
+   if(i===2)h+='<p>'+(v===2?'<span class="good">Yes.</span> ':'')+'No turn and no document holds the answer. Turns 4 and 5 ask for a re-run. The decision is a judgement, and its basis is something you write.</p>';
+  });
+  h+='<p><b>'+(ans?right+' of 3 as the key has them. ':'')+'The rule in one line:</b> hand a step to a tool when there is a line or a document you can open to check its output; keep it when there is nothing to check against.</p>';
+  if(ans){
+   h+='<div class="two"><div><span class="tl2">The step you would hand over</span>'+esc(B0.value.trim())+'</div><div><span class="tl2">The step you would keep</span>'+esc(B1.value.trim())+'</div></div>';
+   h+='<label class="selfck"><input type="checkbox" id="clT0"> My first line names something I could open.</label><label class="selfck"><input type="checkbox" id="clT1"> My second line says what is missing, not just that it feels risky.</label>';
+   h+='<p id="clNone">Until the first box is ticked: you do not yet know how you would catch the step being wrong. Pick the source before you hand the step over.</p>';
+  }
+  h+='<p>That is the core. The appendix is optional depth; the outline shows what is left.</p>';
+  O.innerHTML=h;
+  if(ans){$('clT0').addEventListener('change',function(){$('clNone').style.display=this.checked?'none':''});try{O.focus()}catch(e){}}
+ }
+ lk=wireLock({lock:$('clGo'),show:$('clShow'),msg:$('clMsg'),gate:'g12',reveal:reveal,
+  empty:function(){return !B0.value.trim()||!B1.value.trim()},emptyMsg:'Write both lines first (the three picks can be left blank), or use the other button to see the key without answering.'});
+ [B0,B1].forEach(function(x){x.addEventListener('input',function(){lk.upd()})});
+})();
+
 /* ================= 16. The meeting checklist ================= */
 var CKL=[
  {g:'Before',t:'Consent to record is asked for and noted, every meeting.'},
@@ -3996,10 +4079,8 @@ var CKL=[
   if(gaps.length){h+='<br><br>';gaps.forEach(function(g){h+='<span class="flag">\u00b7 '+esc(g)+'</span><br>'})}
   else h+='<br><br><span class="good">Every step in place. The next thing to check is whether they survive a busy week.</span>';
   O.className='mpanel'+(n?' has':'');O.innerHTML=h;
-  if(n===CKL.length&&typeof mark==='function')mark('g12');
  }
  B.onclick=function(){
-  if(typeof mark==='function')mark('g12');
   var txt='Meeting checklist (Session 3)\n';var g='';
   CKL.forEach(function(c,i){if(c.g!==g){g=c.g;txt+='\n'+g+'\n'}txt+=(on[i]?'[x] ':'[ ] ')+(i+1)+'. '+c.t+'\n'});
   function ok(){M.textContent='Copied.';setTimeout(function(){M.textContent=''},2500)}
@@ -4106,7 +4187,8 @@ window.__coreMins=61;
       '<div class="pcell"><b>'+core+' min</b><span>'+nc+' core sections</span></div>'+
       '<div class="pcell"><b>'+apx+' min</b><span>'+na+' appendix sections</span></div>'+
       '<div class="pcell"><b>'+(core+apx)+' min</b><span>everything</span></div>'+
-    '</div>';
+    '</div>'+
+    '<p>In class: '+core+' minutes of core. Working alone: about 50, an estimate from the task timings that no learner has yet been timed against.</p>';
 
 })();
 </script>
