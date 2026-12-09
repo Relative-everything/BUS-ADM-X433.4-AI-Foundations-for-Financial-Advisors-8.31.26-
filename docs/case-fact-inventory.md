@@ -23,8 +23,8 @@ occurrence does not follow fails the check. Everything else can.
 |---|---:|---:|---:|
 | `INJECTED` | 2737 | 2044 | 693 |
 | `PINNED` | 8 | 8 | 0 |
-| `UNGUARDED` | 376 | 195 | 181 |
-| **TOTAL** | **3121** | **2247** | **874** |
+| `UNGUARDED` | 381 | 195 | 186 |
+| **TOTAL** | **3126** | **2247** | **879** |
 
 **The number the unification rule moves is the quantitative `UNGUARDED` count:
 `195`.** A qualitative reference — "Meg", "CPC", "Illinois" — is already
@@ -39,7 +39,7 @@ qualitative reference is not drift surface and removing one would be a loss.
 | `session-0.1/index.html` | 1 | 0 |
 | `session-1/index.html` | 127 | 88 |
 | `session-2/index.html` | 60 | 24 |
-| `session-3/index.html` | 75 | 10 |
+| `session-3/index.html` | 80 | 10 |
 | `session-4/index.html` | 61 | 27 |
 | `session-5/index.html` | 52 | 46 |
 
@@ -48,7 +48,7 @@ qualitative reference is not drift surface and removing one would be a loss.
 | Region | | Total | Quantitative |
 |---|---|---:|---:|
 | `R1` | body prose | 249 | 168 |
-| `R2` | script string literal | 113 | 20 |
+| `R2` | script string literal | 118 | 20 |
 | `R4` | CSS | 5 | 5 |
 | `R7` | footer source entry | 5 | 1 |
 | `R3` | attribute value | 3 | 0 |
@@ -63,7 +63,7 @@ every one of them.
 
 | Class | Count |
 |---|---:|
-| `name` | 181 |
+| `name` | 186 |
 | `money` | 84 |
 | `date` | 44 |
 | `age` | 36 |
@@ -74,10 +74,10 @@ every one of them.
 
 | Fact | Count |
 |---|---:|
+| `emmaShort` | 33 |
 | `domicile` | 30 |
-| `emmaShort` | 30 |
 | `ryanShort` | 22 |
-| `ruthShort` | 20 |
+| `ruthShort` | 21 |
 | `davidEmployerShort` | 16 |
 | `spdAmended` | 15 |
 | `davidName` | 13 |
@@ -96,6 +96,7 @@ every one of them.
 | `residenceTown` | 5 |
 | `mortgageMaturity` | 5 |
 | `david401kRoth` | 5 |
+| `tomShort` | 5 |
 | `ruthTown` | 5 |
 | `wages` | 4 |
 | `mortgage` | 4 |
@@ -104,7 +105,6 @@ every one of them.
 | `memoDate` | 4 |
 | `megLossTolerance` | 4 |
 | `davidLossTolerance` | 4 |
-| `tomShort` | 4 |
 | `asOfDate` | 3 |
 | `davidAge` | 3 |
 | `marriedDate` | 3 |
@@ -173,15 +173,15 @@ a round percentage — carries a context test, and a match that fails it is
 dropped. **The bias is deliberate and one-directional: this undercounts rather
 than inventing drift surface.**
 
-**1270 occurrence(s) declined.** `node scripts/case-inventory.mjs --misses` lists every one
+**1275 occurrence(s) declined.** `node scripts/case-inventory.mjs --misses` lists every one
 with the text around it, so the undercount can be judged rather than trusted.
 
 | Declined for | Count |
 |---|---:|
-| `ryanAge` | 482 |
+| `ryanAge` | 485 |
 | `megRetireAge` | 152 |
 | `davidRetireAge` | 101 |
-| `riskGap` | 68 |
+| `riskGap` | 69 |
 | `davidRiskScore` | 65 |
 | `emmaAge` | 58 |
 | `tomAge` | 48 |
@@ -204,9 +204,9 @@ with the text around it, so the undercount can be judged rather than trusted.
 | `davidAge` | 7 |
 | `ipsEquity` | 7 |
 | `ruthAge` | 5 |
+| `ruthShort` | 4 |
 | `megLossTolerance` | 3 |
 | `ryanShort` | 3 |
-| `ruthShort` | 3 |
 | `tomShort` | 3 |
 | `ipsDate` | 2 |
 | `allocFixed` | 2 |
@@ -221,9 +221,9 @@ with the text around it, so the undercount can be judged rather than trusted.
 | `session-1/index.html:1699` | UNGUARDED | $611,500 | <ul><li>Meg's 10%: $2,446,000 × 0.10 = $244,600</li><li>David's 25%: $2,446,000 × 0.25 = 〈$611,500〉</li></ul> <h4 class="doc-sec">How we will reconcil |
 | `session-1/index.html:1725` | UNGUARDED | $244,600 | t</td><td>Part G.1</td><td class="res">&#10003; matches</td></tr> <tr><td>Letter: 〈$244,600〉 is 10% of $2,446,000 and $611,500 is 25%</td><td>Recomput |
 | `session-1/index.html:1725` | UNGUARDED | $611,500 | res">&#10003; matches</td></tr> <tr><td>Letter: $244,600 is 10% of $2,446,000 and 〈$611,500〉 is 25%</td><td>Recomputed by hand</td><td class="res">&#1 |
-| `session-3/index.html:1540` | UNGUARDED | $3,000 | s care team says she &ldquo;may need the assisted living wing within a year&rdquo;, about 〈$3,000〉 more a month, and &ldquo;she cannot carry that for  |
-| `session-3/index.html:3337` | UNGUARDED | $3,000 | KI=[ {t:'Meg’s mother’s care team says she may need assisted living within a year, about 〈$3,000〉 a month more than she pays now.',k:'in',w:'Meg’s fir |
-| `session-3/index.html:3383` | UNGUARDED | $3,000 | 's mother\'s care team says she may need the assisted living wing within a year, at about 〈$3,000〉 a month more than she pays now. The new summary pla |
+| `session-3/index.html:1612` | UNGUARDED | $3,000 | s care team says she &ldquo;may need the assisted living wing within a year&rdquo;, about 〈$3,000〉 more a month, and &ldquo;she cannot carry that for  |
+| `session-3/index.html:3507` | UNGUARDED | $3,000 | KI=[ {t:'Meg’s mother’s care team says she may need assisted living within a year, about 〈$3,000〉 a month more than she pays now.',k:'in',w:'Meg’s fir |
+| `session-3/index.html:3553` | UNGUARDED | $3,000 | 's mother\'s care team says she may need the assisted living wing within a year, at about 〈$3,000〉 a month more than she pays now. The new summary pla |
 | `session-5/index.html:4237` | UNGUARDED | $3,000 | o name, no employer, no town. The one case figure it types is the meeting's own "about 〈$3,000〉 a month more" (CASE.md A.3, Part O), as spoken; the fi |
 | `session-5/index.html:4260` | UNGUARDED | $3,000 | e. The wife\u2019s mother may need assisted living within a year. The extra cost is about 〈$3,000〉 a month.', checks:'Verification: read the brief and |
 

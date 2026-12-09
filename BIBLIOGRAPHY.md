@@ -5,7 +5,7 @@ the next run overwrites it.** To change an entry, change `SOURCES.md`. To change
 a reference count, change where the corpus cites the source — the counts here are
 read off the chips, never typed.
 
-**173 works, 802 references across 11 lessons.** 154 are
+**173 works, 803 references across 11 lessons.** 154 are
 cited by at least one claim; 19 are listed by a lesson without carrying a
 chip, and the reason each is exempt — or is not — is in the second table.
 
@@ -2181,8 +2181,8 @@ What LiveBench 2.0 measures, its release dates, and the top of the 2026-11-06 re
 | Last retrieved | **[UNVERIFIED, needs source]** |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **12** |
-| Cited in | S2 `#s10` ×2 · S3 `#s6` ×2 · S3 `#s15` · S3 `#s16` ×2 · S4 `#s6` ×3 · S4 `#sCR` · S5 `#sE3` |
+| **Total references** | **13** |
+| Cited in | S2 `#s10` ×2 · S3 `#s1` · S3 `#s6` ×2 · S3 `#s15` · S3 `#s16` ×2 · S4 `#s6` ×3 · S4 `#sCR` · S5 `#sE3` |
 
 Over 200 preregistered legal queries, expert hand-scored, against Lexis+ AI, Westlaw AI-Assisted Research and GPT-4. Lexis+ AI, Ask Practical Law AI and GPT-4 were run between 22 March and 22 April 2024 and Westlaw AI-Assisted Research between 23 and 27 May 2024: a historical fixture. The measured rates belong to the tools as they were on that date and must never be "updated".
 

@@ -99,7 +99,7 @@ const firstDiff = (a, b) => { let i = 0; while (i < a.length && a[i] === b[i]) i
   }
 }
 { /* Case 3: the six comparison rows. Same six items, same verdicts; the prose columns are written per page. */
-  const rows = (t) => [...t.matchAll(/<tr>\s*<td[^>]*><input type="checkbox" class="c3chk"[\s\S]*?<\/tr>/g)].map((m) => {
+  const rows = (t) => [...t.matchAll(/<tr>\s*<td[^>]*><(?:input type="checkbox" class="c3chk"|span class="c3mk)[\s\S]*?<\/tr>/g)].map((m) => {
     const cells = [...m[0].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((c) => text(c[1]));
     const label = /aria-label="([^"]*)"/.exec(m[0])[1];
     const verdict = (/\b(Matches|Kept out|Differs)\b/.exec(cells[3] || '') || [])[1] || '?';

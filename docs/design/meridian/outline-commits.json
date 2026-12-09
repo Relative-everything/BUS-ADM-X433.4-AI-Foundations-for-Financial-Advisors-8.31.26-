@@ -23,7 +23,7 @@
   "t-s12c": {"in": "#rmLock", "needs": "textarea"}, "t-s12b": {"in": "#ccLock"}
  },
  "session-3/index.html": {
-  "t-s1": null, "t-sCase": {"in": "#c3Lock", "needs": "textarea"}, "t-s2cube": null, "t-s2": null, "t-s3": {"in": ".lbox"},
+  "t-s1": {"in": "#brLock"}, "t-sCase": {"in": "#c3Lock", "needs": "textarea"}, "t-s2cube": null, "t-s2": null, "t-s3": {"in": ".lbox"},
   "t-s4": null, "t-sRag": {"in": ".lbox"}, "t-s6": {"in": "button.btn.sel"}, "t-sPrep": null, "t-s7fig": null,
   "t-s7": {"in": "button.btn.sel"}, "t-s9": null, "t-s10": null, "t-sChk": {"in": ".lbox"}, "t-s11": {"in": "button.btn.sel"},
   "t-sOff": {"in": ".lbox"}, "t-s12": {"in": "button.btn.sel"}, "t-sPolQ": {"in": "button.btn.ghost"}, "t-sPol": null,

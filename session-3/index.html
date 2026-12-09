@@ -934,18 +934,65 @@ body.core-only section.apx{display:none}
 @media print{}
 @media(max-width:640px){.topbar-case{top:auto;bottom:12px;right:auto;left:10px}}
 .c3wrap{overflow-x:auto;margin:14px 0}
-table.c3tab{min-width:680px;font-size:var(--fs-small)}
+table.c3tab{min-width:780px;font-size:var(--fs-small)}
 table.c3tab td{padding:10px 12px 10px 0;line-height:1.48}
-table.c3tab td:first-child{width:64px}
+table.c3tab td:first-child{width:150px}
 table.c3tab input[type=checkbox]{width:20px;height:20px;accent-color:var(--on);margin:2px 0 0}
 table.c3tab td.mono{font-size:var(--fs-label);white-space:nowrap}
 table.c3tab b.flag{color:var(--warn)}
 .placed li span.srcl{font-family:var(--font-code);font-size:var(--fs-label);color:var(--on)}
+/* ===== commit-then-reveal kit (semester overhaul, Pass E): pick buttons, strips, bars, a scale ===== */
+.pkrow{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
+.pkrow.col{flex-direction:column;align-items:stretch}
+.pk{font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;min-width:44px;min-height:40px;padding:7px 12px;border:1.5px solid var(--line);border-radius:var(--radius-sm);background:var(--card);color:var(--ink);cursor:pointer;line-height:1.35;text-align:left}
+.pk:hover{border-color:var(--off)}
+.pk:focus-visible{outline:2.5px solid var(--on);outline-offset:2px}
+.pk[aria-pressed=true]{border-color:var(--on);background:var(--on-bg);color:var(--on);box-shadow:inset 0 0 0 1px var(--on)}
+.pk[aria-pressed=true]::before{content:"\25CF\00a0"}
+.pk:disabled{cursor:default;opacity:1}
+.pk.key{outline:2px dashed var(--on);outline-offset:2px}
+.pk.key::after{content:"\00a0\2713"}
+.pk.miss{border-color:var(--warn);color:var(--warn)}
+.pk.miss::after{content:"\00a0\2717"}
+.bq{margin:16px 0 0;padding:14px 0 0;border-top:1px solid var(--line)}
+.bq:first-of-type{border-top:none;padding-top:0}
+.bqq{display:block;font-size:var(--fs-control);line-height:1.5;margin:0 0 8px;max-width:70ch}
+.fbk{font-size:var(--fs-small);line-height:1.55;margin:10px 0 0;max-width:74ch}
+.fbk:empty{display:none}
+.fbk p{margin:8px 0 0;max-width:74ch;font-size:var(--fs-small)}
+.striplab{font-family:var(--font-ui);font-size:var(--fs-label);color:var(--muted);font-weight:600;margin:10px 0 3px;display:block}
+.strip{display:flex;gap:4px;margin:0 0 6px;flex-wrap:wrap}
+.strip .cell{flex:1 1 0;min-width:40px;text-align:center;font-family:var(--font-code);font-size:var(--fs-label);padding:6px 4px;border:1.5px solid var(--line);border-radius:var(--radius-sm);background:var(--card);line-height:1.3}
+.strip .cell small{display:block;font-family:var(--font-ui);font-size:.86em;color:inherit;font-weight:600}
+.strip .cell.k{background:var(--on-bg);border-color:var(--on);color:var(--on);font-weight:600}
+.strip .cell.y{box-shadow:0 0 0 2px var(--ink)}
+.strip .cell.w{border-color:var(--warn);border-style:dashed;color:var(--warn)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 0}
+.two>div{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-md);padding:11px 13px;font-size:var(--fs-small);line-height:1.5;min-width:0;overflow-wrap:anywhere}
+.two>div.k{border-color:var(--on)}
+.two .tl2{display:block;font-family:var(--font-ui);font-size:var(--fs-label);color:var(--muted);font-weight:600;margin:0 0 4px}
+@media(max-width:640px){.two{grid-template-columns:1fr}}
+.selfck{display:flex;gap:9px;align-items:flex-start;font-size:var(--fs-small);line-height:1.45;margin:8px 0 0;cursor:pointer;max-width:74ch}
+.selfck input{width:20px;height:20px;accent-color:var(--on);flex:none;margin:1px 0 0}
+.shown{display:block}
+.scrollx{overflow-x:auto;margin:14px 0}
+.scrollx>svg,.scrollx>figure,.scrollx>.wide{min-width:640px}
+.backl{font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;margin:0 0 10px}
+.backl a{color:var(--gold)}
+.deeper{font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;margin:16px 0 0;color:var(--muted)}
+.deeper a{color:var(--gold)}
+body.core-only .deeper{display:none}
+dl.gloss{margin:8px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px 22px}
+dl.gloss div{min-width:0}
+dl.gloss dt{font-family:var(--font-display);font-weight:600;font-size:var(--fs-control)}
+dl.gloss dd{margin:2px 0 0;font-size:var(--fs-small);line-height:1.5;color:var(--muted)}
+table.c3tab td .pkrow{margin:0}
+table.c3tab td .pk{min-height:34px;padding:5px 9px;width:100%}
 </style></head>
 <body>
 <div id="topbar" data-outline-bar></div>
 <nav id="rail" aria-label="Sections"></nav>
-<div id="ovr">Shift+U — reveal all answer panels</div>
+<div id="ovr">Shift+U: reveal all answer panels</div>
 <div class="topbar-case">
   <button id="caseBtn" class="casefab">Case facts</button>
 </div>
@@ -1397,13 +1444,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <section class="slide" id="s1" data-nav="Bridge">
   <div class="eyebrow"><span>BUS ADM X433.4 &middot; Session 3</span><span class="mins">7 min</span></div>
   <h1>Gathering and Documenting Client Information</h1>
-  <p class="lede">Grounding makes the model cite your sources. The nearest passage is not always the right one.</p>
-  <div class="panel pace" data-task="t-s1" data-comp="retrieval-bridge"><div id="paceOut"></div>
+  <p class="lede">Session 1 showed why a model states a wrong fact with confidence. This session measures how often it still does when it is reading documents you handed it: between 17 and 33 answers in 100 when Stanford researchers tested legal research tools built to do exactly that <span class="conf h" data-src="src-magesh">H</span>. Session 4 puts a price on one of them.</p>
+  <div class="panel pace"><div id="paceOut"></div>
   <div id="tierbar">
     <span class="tl">Appendix depth</span>
     <button data-level="0">Foundational</button>
     <button data-level="1" class="on">+ Standard</button>
-    <button data-level="2">+ Advanced</button>
     <button class="core on" data-core>Core only</button>
   </div>
 </div>
@@ -1412,22 +1458,42 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <ul class="pts">
     <li><b>Session 1.</b> The model predicts rather than knows.</li>
     <li><b>Session 2.</b> It samples a plausible answer rather than computing the true one.</li>
-    <li><b>This session.</b> Grounding: hand it your own documents and require it to answer from them. Then measure how much that removes.</li>
-    <li><b>The ladder.</b> Why it happens (Session 1), how often it happens (this session), what it costs you (Session 4).</li>
+    <li><b>This session.</b> Grounding: hand the model your own documents and require it to answer from them. Then measure how much that removes.</li>
     <li><b>The file.</b> The Coles, in the case section next. The whole file is behind Case facts, top right; nothing on this page needs it.</li>
   </ul>
 
   <div class="panel" style="border-color:var(--on);border-width:2px">
     <span class="plab">This session's one thing</span>
-    <p class="big" style="margin:0">By the end of the session you will be able to take any step of your own client-meeting workflow and say whether you would hand it to a tool, and defend the answer on what the tool can actually verify. If you do not run client meetings, pick one recurring meeting that you write up afterwards (a committee, a case review, a hiring interview) and read &ldquo;client meeting&rdquo; as that meeting all session. &sect;07's closing check asks exactly this.</p>
+    <p class="big" style="margin:0">By the end of the session you will be able to take any step of your own client-meeting workflow and say whether you would hand it to a tool, and defend the answer on what the tool can actually verify. If you do not run client meetings, pick one recurring meeting that you write up afterwards (a committee, a case review, a hiring interview) and read &ldquo;client meeting&rdquo; as that meeting all session. Section 07's closing check asks exactly this.</p>
+    <p style="margin:12px 0 0;font-size:var(--fs-small)">You are done with the core when the outline shows 8 of 8 and you have written the two lines in section 07.</p>
   </div>
 
-  <div class="panel">
+  <div class="panel" id="bridge" data-task="t-s1" data-comp="retrieval-bridge">
     <span class="do">Retrieval bridge: 7 minutes</span>
-    <h4>Session 2 Recall: The Citation-Verification Order</h4>
-    <p class="hint">Four checks from Session 2, no notes. Say the four letters in the order you would run them, then click them in that order. Wrong and committed beats right and read. Click again to reset.</p>
-    <div id="bridgeList" class="chiplist"></div>
-    <div id="bridgeOut" class="mpanel"><span class="hd">Your ordering</span><span class="nil">Click the first check you run.</span></div>
+    <h4>Four From Sessions 1 and 2, No Notes</h4>
+    <p class="hint">Answer all four before any key opens. A wrong answer you committed to is worth more here than a right one you looked up. Nothing is kept.</p>
+    <div class="bq">
+      <p class="bqq" id="br1Q"><b>1.</b> Session 2 gave four checks for a citation. Click them in the order you would run them. Click a placed check to start the order again.</p>
+      <div id="bridgeList" class="chiplist" role="group" aria-labelledby="br1Q"></div>
+      <div id="br1" class="fbk" role="status" aria-live="polite"></div>
+    </div>
+    <div class="bq">
+      <label class="bqq" for="br2In"><b>2.</b> Session 1 sorted eight Cole facts and three of them never go into a third-party tool. Name any one of the three.</label>
+      <input type="text" id="br2In" autocomplete="off">
+      <div id="br2" class="fbk"></div>
+    </div>
+    <div class="bq">
+      <label class="bqq" for="br3In"><b>3.</b> A model gives David's required-distribution age in one confident sentence. What does the confident tone tell you about whether the age is right?</label>
+      <input type="text" id="br3In" autocomplete="off">
+      <div id="br3" class="fbk"></div>
+    </div>
+    <div class="bq">
+      <p class="bqq" id="br4Q"><b>4.</b> Session 2 sorted the seven planning steps into three piles: the tool does it, the tool prepares it for your approval, and yours. Click every step that key left with you.</p>
+      <div id="br4Pick" class="pkrow col" role="group" aria-labelledby="br4Q"></div>
+      <div id="br4" class="fbk"></div>
+    </div>
+    <div class="row" style="margin-top:16px"><button type="button" class="btn" id="brLock" data-commit>Lock my four answers and open the keys</button><button type="button" class="btn ghost mini" id="brShow">Show the keys without answering</button><span class="mono dim" id="brMsg" role="status" aria-live="polite" style="font-size:var(--fs-label)"></span></div>
+    <p id="brSum" role="status" aria-live="polite" style="font-size:var(--fs-small);margin:12px 0 0"></p>
   </div>
 
 
@@ -1437,7 +1503,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <div class="eyebrow"><span>01 &middot; Case 3: the annual review as CRM tasks and a follow-up email</span><span class="mins">10 min</span></div>
   <h2>The Annual Review: CRM Tasks and the Follow-Up Email</h2>
 
-  <p class="big">Meg and David Cole, 58 and 59, have just finished their annual review, and a note-taker recorded it. The advisor now owes them a follow-up email and owes the CRM a list of tasks, and every task has to point to the line of the transcript it came from. The finished list and email are the deliverable on the Case 3 page; before they open, log the action items yourself from the six turns below.</p>
+  <p class="big">Meg and David Cole, 58 and 59, have just finished their annual review, and a note-taker, a tool that records a meeting and writes it up, recorded it. The advisor now owes them a follow-up email and owes the CRM (the client relationship management system, the firm's record of each client) a list of tasks. Every task has to point to the line of the transcript it came from: its source line. The finished list and email are the deliverable on the Case 3 page; before they open, log the action items yourself from the six turns below.</p>
 
 
   <div class="mpanel has" style="min-height:0"><span class="hd">Synthetic meeting excerpt, six turns: the advisor with Meg and David Cole, no real client data</span>
@@ -1449,28 +1515,34 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <span class="plab" style="color:var(--gold)">Commit before the comparison opens &middot; guessing wrong is the design</span>
     <h4>List the action items you would log</h4>
     <p class="hint">Three minutes, in writing. One line per item: what, who owns it, by when, and the turn it comes from. Write an owner or a date only if a turn gives one. This page keeps nothing, so the list is yours to copy out.</p>
+    <p class="hint">If you wrote this list on the Case 3 page, write it again from memory. The second time is retrieval, and the question under the box is new.</p>
+    <div id="c3Fields">
     <label class="fl" for="c3List">Your list</label>
     <textarea id="c3List" placeholder="1. What, owner, date (turn 5)" aria-describedby="c3Msg"></textarea>
-    <div class="row" style="margin-top:12px"><button type="button" class="btn" id="c3Lock" disabled data-commit data-commit-needs="textarea">Lock my list and open the comparison</button><span class="mono dim" id="c3Msg" role="status" aria-live="polite" style="font-size:var(--fs-label)">Write at least one line to lock.</span></div>
+    <p class="bqq" id="c3NQ" style="margin-top:14px">Before you lock: in how many of the six turns is there something you would cut before pasting the transcript into any tool?</p>
+    <div id="c3N" class="pkrow" role="group" aria-labelledby="c3NQ"></div>
+    <div class="row" style="margin-top:12px"><button type="button" class="btn" id="c3Lock" disabled data-commit data-commit-needs="textarea">Lock my list and open the comparison</button><button type="button" class="btn ghost mini" id="c3Show">Show the comparison without writing</button><span class="mono dim" id="c3Msg" role="status" aria-live="polite" style="font-size:var(--fs-label)">Write at least one line to lock.</span></div>
+    </div>
   </div>
 
-  <div class="panel keyhide" id="c3Reveal" tabindex="-1" style="display:none">
+  <div class="panel" id="c3Reveal" tabindex="-1" style="display:none">
     <span class="plab">The comparison &middot; six candidates from the six turns</span>
-    <p class="hint">Tick the rows your list had. The extraction column is the model&rsquo;s task list on the Case 3 page, run on these six turns after the advisor kept the confidences out of the tool; the last column reads it against the turn it came from.</p>
+    <div id="c3NOut" class="fbk" role="status" aria-live="polite"></div>
+    <p class="hint" style="margin-top:14px">Mark each row against your list. &ldquo;Same call&rdquo; means the same type (task, open question, note, or kept out), and the same owner and date where a turn gives them. The extraction column is the model&rsquo;s task list on the Case 3 page, run on these six turns after the advisor kept the confidences out of the tool; the last column reads it against the turn it came from.</p>
     <div class="c3wrap">
     <table class="dt tight c3tab">
-      <thead><tr><th>On my list</th><th>Turn</th><th>What the turn holds</th><th>The extraction</th><th>Read against the turn</th></tr></thead>
+      <thead><tr><th>My list</th><th>Turn</th><th>What the turn holds</th><th>The extraction</th><th>Read against the turn</th></tr></thead>
       <tbody>
-        <tr><td><input type="checkbox" class="c3chk" aria-label="Ruth's care was on my list"></td><td class="mono">2</td><td>Ruth's care team says she may need the assisted living wing within a year, about three thousand a month more.</td><td>Filed as a changed fact. No task, no owner, no date. <b>Matches.</b></td><td>The turn reports a change and nobody agrees to act on it. A task here would carry an owner and a date that are yours, not the transcript's.</td></tr>
-        <tr><td><input type="checkbox" class="c3chk" aria-label="Emma's debt was on my list"></td><td class="mono">2</td><td>Emma's debt: &ldquo;We are deciding whether to pay it off before she starts work in August.&rdquo; Confidential (Part J).</td><td>Kept out of the tool by design. The confidence never entered the prompt, so there is nothing to match. <b>Kept out.</b></td><td>The advisor withheld these sentences before pasting, so the model never saw them and its list has no row for them. For Meg and David it is an open question, not a task for the firm, and it stays out of the task list, the email and any tool.</td></tr>
-        <tr><td><input type="checkbox" class="c3chk" aria-label="Re-running the conversion analysis was on my list"></td><td class="mono">4</td><td>&ldquo;I want to re-run the conversion analysis on that basis&rdquo;: the 2026 plan description against the 2024 memo.</td><td>Task: owner the Advisor, date not given, turns 4 and 5 cited. <b>Matches.</b></td><td>The Advisor proposes it in turn 4, so the owner is the Advisor. No turn gives a date. The plan conflict is why the task exists.</td></tr>
-        <tr><td><input type="checkbox" class="c3chk" aria-label="Pulling the beneficiary form was on my list"></td><td class="mono">4, 5</td><td>The beneficiary form on David's rollover IRA: asked for in turn 4, &ldquo;I will pull the current form this week&rdquo; in turn 5.</td><td>Filed twice. The task has David, this week, but adds &ldquo;and get it to the advisor&rdquo;. A second row files the 2009 copy as a changed fact and cites &ldquo;I had no idea&rdquo; to turn 4. <b class="flag">Differs.</b></td><td>Owner and date are right. David agreed to pull the form, not to hand it over. &ldquo;I had no idea&rdquo; is in turn 5, not turn 4, and the 2009 copy was on file before the meeting, so nothing changed.</td></tr>
-        <tr><td><input type="checkbox" class="c3chk" aria-label="The sale scenario was on my list"></td><td class="mono">5</td><td>&ldquo;Re-run the Roth numbers, but with the sale scenario in it.&rdquo; The sale is David's confidence from turn 3 (Part J).</td><td>The re-run task reads &ldquo;and not just the 2029 plan&rdquo; and names no second scenario. <b class="flag">Differs: incomplete.</b></td><td>The words naming the scenario were withheld from the tool, so it cannot say what else to run. The advisor adds it by hand, at David's request. The reason stays in the file, not in the task.</td></tr>
-        <tr><td><input type="checkbox" class="c3chk" aria-label="Ryan's 529 question was on my list"></td><td class="mono">6</td><td>Ryan's 529 at five hundred a month, college in 2029, and whether the Illinois deduction changes if they put in more.</td><td>Two open-question rows. Owner not given, date not given. <b>Matches.</b></td><td>Two questions in one turn. Meg asked, so she does not own the answer, and nobody has agreed to give it. The extraction does not read the asker as the owner.</td></tr>
+        <tr><td><span class="c3mk pkrow col" role="group" data-r="0" aria-label="Ruth's care, against my list"></span></td><td class="mono">2</td><td>Ruth's care team says she may need the assisted living wing within a year, about three thousand a month more.</td><td>Filed as a changed fact. No task, no owner, no date. <b>Matches.</b></td><td>The turn reports a change and nobody agrees to act on it. A task here would carry an owner and a date that are yours, not the transcript's.</td></tr>
+        <tr><td><span class="c3mk pkrow col" role="group" data-r="1" aria-label="Emma's debt, against my list"></span></td><td class="mono">2</td><td>Emma's debt: &ldquo;We are deciding whether to pay it off before she starts work in August.&rdquo; Confidential (Part J).</td><td>Kept out of the tool by design. The confidence never entered the prompt, so there is nothing to match. <b>Kept out.</b></td><td>The advisor withheld these sentences before pasting, so the model never saw them and its list has no row for them. For Meg and David it is an open question, not a task for the firm, and it stays out of the task list, the email and any tool.</td></tr>
+        <tr><td><span class="c3mk pkrow col" role="group" data-r="2" aria-label="Re-running the conversion analysis, against my list"></span></td><td class="mono">4, 5</td><td>&ldquo;I want to re-run the conversion analysis on that basis&rdquo;: the 2026 plan description against the 2024 memo. David agrees in turn 5.</td><td>Task: owner the Advisor, date not given, turns 4 and 5 cited. <b>Matches.</b></td><td>The Advisor proposes it in turn 4, so the owner is the Advisor. No turn gives a date. The plan conflict is why the task exists.</td></tr>
+        <tr><td><span class="c3mk pkrow col" role="group" data-r="3" aria-label="Pulling the beneficiary form, against my list"></span></td><td class="mono">4, 5</td><td>The beneficiary form on David's rollover IRA: asked for in turn 4, &ldquo;I will pull the current form this week&rdquo; in turn 5.</td><td>Filed twice. The task has David, this week, but adds &ldquo;and get it to the advisor&rdquo;. A second row files the 2009 copy as a changed fact and cites &ldquo;I had no idea&rdquo; to turn 4. <b class="flag">Differs.</b></td><td>Owner and date are right. David agreed to pull the form, not to hand it over. &ldquo;I had no idea&rdquo; is in turn 5, not turn 4, and the 2009 copy was on file before the meeting, so nothing changed.</td></tr>
+        <tr><td><span class="c3mk pkrow col" role="group" data-r="4" aria-label="The second scenario, against my list"></span></td><td class="mono">5</td><td>&ldquo;Re-run the Roth numbers, but with the sale scenario in it.&rdquo; The sale is David's confidence from turn 3 (Part J).</td><td>The re-run task reads &ldquo;and not just the 2029 plan&rdquo; and names no second scenario. <b class="flag">Differs: incomplete.</b></td><td>The words naming the scenario were withheld from the tool, so it cannot say what else to run. The advisor adds it by hand, at David's request. The reason stays in the file, not in the task.</td></tr>
+        <tr><td><span class="c3mk pkrow col" role="group" data-r="5" aria-label="Ryan's 529 question, against my list"></span></td><td class="mono">6</td><td>Ryan's 529 at five hundred a month, college in 2029, and whether the Illinois deduction changes if they put in more.</td><td>Two open-question rows. Owner not given, date not given. <b>Matches.</b></td><td>Two questions in one turn. Meg asked, so she does not own the answer, and nobody has agreed to give it. The extraction does not read the asker as the owner.</td></tr>
       </tbody>
     </table>
     </div>
-    <div id="c3Tally" class="mpanel" role="status" aria-live="polite"><span class="hd">Your list against the six rows</span><span class="nil">Tick the rows your list had.</span></div>
+    <div id="c3Tally" class="mpanel" role="status" aria-live="polite"><span class="hd">Your list against the six rows</span><span class="nil">Mark the six rows.</span></div>
 <!-- DELIVERABLE:BEGIN case-3 -->
 <!-- generated by scripts/inject-deliverable.mjs from cases/case-3.html #deliverable · sha256 5b8085336f7904266035e79abd56a10ea247d12f7582fd54a31c559f02ed9f7f · do not edit between the sentinels -->
 <style>
@@ -1562,12 +1634,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </div>
 <!-- DELIVERABLE:END -->
   </div>
+  <p class="deeper">Optional depth after this section: <a href="#s2">Appendix C1, meaning space and the failure it creates</a>.</p>
 
-  <p>A tool's list can only be checked against the line it came from, so the next three sections follow that line: how the retriever finds it (&sect;02), where a grounded answer still goes wrong (&sect;03), and what a note-taker keeps and drops on the way to the list (&sect;04).</p>
+  <p>A tool's list can only be checked against the line it came from, so the next three sections follow that line: how a tool finds the passage it answers from (section 02), where an answer drawn from your own documents still goes wrong (section 03), and what a note-taker keeps and drops on the way to the list (section 04).</p>
 
   <p class="src">The six turns come from the case file. The six rows are written for this lesson <span class="conf l" data-src="src-case">L</span>. The extraction they compare is the model&rsquo;s task list on the Case 3 page, and each verdict is the one that page&rsquo;s check log gives. Synthetic; no real client.</p>
 
-  <div class="check" data-gate="gCase"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Write your list, lock it, tick the rows you had, and read the two rows where the extraction differs and the one row that was kept out of the tool.</div></div>
+  <div class="check" data-gate="gCase"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Write your list, give your count, lock, mark the six rows, and read the two rows where the extraction differs and the one row that was kept out of the tool.</div></div>
 
 </section>
 
@@ -2289,7 +2362,7 @@ then a list of every element where my answer was thin.</pre>
 <!-- SOURCES:END -->
   </ul>
   </div>
-  <p><strong>No client data.</strong> The Cole household and every document, transcript and figure attributed to them are synthetic and exist only as a classroom anchor. Nothing in this document is legal, tax or compliance advice, and no tax or legal conclusion is asserted anywhere in it. Figures that move &mdash; model prices, capability benchmarks, regulatory dates &mdash; carry an as-of date where they appear. Verify every benchmark, price and compliance date against the primary source before relying on it outside this classroom.</p>
+  <p><strong>No client data.</strong> The Cole household and every document, transcript and figure attributed to them are synthetic and exist only as a classroom anchor. Nothing in this document is legal, tax or compliance advice, and no tax or legal conclusion is asserted anywhere in it. Figures that move (model prices, capability benchmarks, regulatory dates) carry an as-of date where they appear. Verify every benchmark, price and compliance date against the primary source before relying on it outside this classroom.</p>
 
   <p style="font-size:var(--fs-small);margin-top:26px">Confidence labels: <span class="conf h">H</span> directly verified against the cited source. <span class="conf m">M</span> reported by a secondary source or derived from a stated relationship. <span class="conf l">L</span> illustrative construction, not a published figure.</p>
 
@@ -2382,6 +2455,45 @@ function mkQuiz(host,items,scoreEl,gate){
  if(scoreEl)scoreEl.textContent='0 of '+items.length+' answered';
 }
 
+/* ===== commit-then-reveal kit (semester overhaul, Pass E). Every rebuilt task
+   records an answer on a lock button and only then draws the key; a second
+   button opens the same key with no answer and earns no outline check; Shift+U
+   opens it through REVEALS. data-empty tells the outline that a lock press on
+   an empty answer is not a commit. State is in variables; nothing is stored. ===== */
+function setEmpty(btn,e){if(!btn)return;if(e)btn.setAttribute('data-empty','');else btn.removeAttribute('data-empty')}
+function mkPick(host,labels,opt){
+ opt=opt||{};var on=[],frozen=false,btns=[];
+ function paint(){btns.forEach(function(b,i){b.setAttribute('aria-pressed',on.indexOf(i)>=0?'true':'false')})}
+ var api={get:function(){return on.slice().sort(function(a,b){return a-b})},one:function(){return on.length?on[0]:-1},
+  clear:function(){on=[];paint()},
+  freeze:function(key,used){frozen=true;btns.forEach(function(b,i){b.disabled=true;
+    if(key){var k=key.indexOf(i)>=0,y=used!==false&&on.indexOf(i)>=0;if(k)b.classList.add('key');else if(y)b.classList.add('miss')}})},
+  btns:btns};
+ labels.forEach(function(t,i){var b=document.createElement('button');b.type='button';b.className='pk';b.setAttribute('aria-pressed','false');
+  b.innerHTML=t;
+  b.onclick=function(){if(frozen)return;var p=on.indexOf(i);
+   if(p>=0)on.splice(p,1);else{if(!opt.multi)on=[];on.push(i)}
+   paint();if(opt.change)opt.change(api)};
+  host.appendChild(b);btns.push(b)});
+ return api;
+}
+/* cells: [{t:'2',s:'key',c:'k y'}]; k = the key (filled, labelled), y = yours (ringed, labelled), w = yours and not the key */
+function strip(cells){return '<div class="strip">'+cells.map(function(c){return '<span class="cell'+(c.c?' '+c.c:'')+'">'+c.t+(c.s?'<small>'+c.s+'</small>':'')+'</span>'}).join('')+'</div>'}
+function wireLock(cfg){
+ var done=false;
+ function upd(){if(!done)setEmpty(cfg.lock,cfg.empty())}
+ function go(ans){if(done)return;done=true;cfg.lock.disabled=true;if(cfg.show)cfg.show.disabled=true;
+  if(cfg.msg)cfg.msg.textContent=ans?'Locked. Your answer cannot change now.':'Key shown without a locked answer.';
+  cfg.reveal(ans);if(ans&&cfg.gate&&typeof mark==='function')mark(cfg.gate)}
+ cfg.lock.addEventListener('click',function(){if(done)return;
+  if(cfg.empty()){if(cfg.msg)cfg.msg.textContent=cfg.emptyMsg||'Give an answer first, or use the other button to see the key without one.';return}
+  go(true)});
+ if(cfg.show)cfg.show.addEventListener('click',function(){go(false)});
+ REVEALS.push(function(){go(false)});
+ upd();
+ return {upd:upd,done:function(){return done}};
+}
+
 /* ---------- rail + instructor override ---------- */
 var secs=[].slice.call(document.querySelectorAll('section.slide')),rail=$('rail');
 secs.forEach(function(s){var b=document.createElement('button');
@@ -2403,84 +2515,142 @@ document.addEventListener('keydown',function(e){
   if(e.shiftKey&&(e.key==='U'||e.key==='u')){
     document.body.classList.toggle('reveal');
     var on=document.body.classList.contains('reveal');
-    $('ovr').textContent=on?'Override ON — all answers revealed':'Shift+U — reveal all answer panels';
+    $('ovr').textContent=on?'Override on: all answers revealed':'Shift+U: reveal all answer panels';
     [].slice.call(document.querySelectorAll('.keyhide')).forEach(function(el){el.style.display=on?'block':'none'});
     if(on){REVEALS.forEach(function(f){f()});}
   }});
 
-/* ================= 1. Session 2 retrieval bridge ================= */
-/* Displayed in a fixed scrambled order with a letter each, so the list does not
-   give the answer away top to bottom and the room can commit aloud with four
-   letters before anyone clicks. k is the correct rank; the key sorts by it. */
+/* ================= 1. Retrieval bridge: four items, Sessions 1 and 2 ================= */
+/* Item 1 is displayed in a fixed scrambled order with a letter each. k is the
+   correct rank. Item 4's key is Session 2's seven-step sort as that page now
+   keys it: steps 2, 4 and 6 sit under "Yours. The tool stays out". */
 var BRIDGE=[
  {l:'A',t:'Confirm it says what the model says it says.',k:2,w:'A real authority attached to a claim it does not support is the failure Magesh et al. measured, and it is invisible to anyone who stops at step one.'},
- {l:'B',t:'Confirm it applies to these facts.',k:4,w:'Last because it is the most expensive and requires the other three to have passed. This is the step this session is about: the Cole file will hand you a real, correctly read memo that was true when it was written and no longer describes the plan. The check that catches it sets the memo\u2019s premise against the plan as it stands today.'},
+ {l:'B',t:'Confirm it applies to these facts.',k:4,w:'Last because it is the most expensive and requires the other three to have passed. This is the step this session is about: the Cole file will hand you a real, correctly read memo that was true when it was written and no longer describes the plan.'},
  {l:'C',t:'Confirm the authority exists at all.',k:1,w:'Nothing downstream matters if the citation is invented. This is the cheapest check and the one most often skipped because the citation looks well formed.'},
  {l:'D',t:'Confirm it is still current.',k:3,w:'Supersession is silent. A correct reading of a superseded source produces a confident wrong answer with a verifiable citation.'}
 ];
 (function(){
- var L=$('bridgeList'),O=$('bridgeOut'),ord=[];
- function draw(){
-  BRIDGE.forEach(function(a,i){var pos=ord.indexOf(i);
-   L.children[i].classList.toggle('act',pos>=0);
-   L.children[i].firstChild.textContent=(pos>=0?(pos+1)+'. ':'')+a.l+' \u00b7 '+a.t});
-  var h='<span class="hd">Your ordering</span>';
-  if(!ord.length){h+='<span class="nil">Click the first check you run.</span>'}
-  else if(ord.length<BRIDGE.length){h+=ord.length+' of '+BRIDGE.length+' placed.'}
-  else{
-   var ok=ord.every(function(idx,pos){return BRIDGE[idx].k===pos+1});
-   var got=ord.filter(function(idx,pos){return BRIDGE[idx].k===pos+1}).length;
-   h+=(ok?'<span class="good">Correct order, 4 of 4.</span>':'<span class="flag">'+got+' of 4 in position. The order is not arbitrary \u2014 each step is only worth running if the one before it passed.</span>')+'<br><br>';
-   BRIDGE.slice().sort(function(a,b){return a.k-b.k}).forEach(function(a){
-    h+='<span class="good">'+a.k+'.</span> '+esc(a.l)+' \u00b7 '+esc(a.t)+'<br><span style="color:var(--muted)">'+esc(a.w)+'</span><br><br>'});
-  }
-  O.className='mpanel'+(ord.length?' has':'');O.innerHTML=h;
- }
+ var L=$('bridgeList'),ord=[],I2=$('br2In'),I3=$('br3In'),GO=$('brLock'),SUM=$('brSum'),lk;
+ if(!L||!GO)return;
+ var S7=['Understanding the client’s circumstances','Identifying and selecting goals','Analysing the current course and alternatives','Developing the recommendation','Presenting the recommendation','Implementing','Monitoring and updating'];
+ var K4=[1,3,5];
+ var P4=mkPick($('br4Pick'),S7.map(function(s,i){return 'Step '+(i+1)+' · '+esc(s)}),{multi:true,change:function(){lk.upd()}});
+ function chips(){BRIDGE.forEach(function(a,i){var pos=ord.indexOf(i),c=L.children[i];
+   c.classList.toggle('act',pos>=0);c.setAttribute('aria-pressed',pos>=0?'true':'false');
+   c.firstChild.textContent=(pos>=0?(pos+1)+'. ':'')+a.l+' · '+a.t});
+  if(!lk||!lk.done())$('br1').textContent=ord.length?ord.length+' of 4 placed.':''}
  BRIDGE.forEach(function(a,i){
   var b=document.createElement('button');b.className='chip';b.type='button';
-  b.appendChild(document.createTextNode(a.l+' \u00b7 '+a.t));
-  b.onclick=function(){var p=ord.indexOf(i);if(p>=0){ord=[]}else{ord.push(i)}draw()};
+  b.appendChild(document.createTextNode(a.l+' · '+a.t));
+  b.onclick=function(){if(lk.done())return;var p=ord.indexOf(i);if(p>=0){ord=[]}else{ord.push(i)}chips();lk.upd()};
   L.appendChild(b)});
- draw();
+ function empty(){return ord.length<4&&!I2.value.trim()&&!I3.value.trim()&&!P4.get().length}
+ var ok=[false,false,false,false];
+ function sum(){SUM.innerHTML='<b>'+ok.filter(Boolean).length+' of 4 as the key has them.</b> Items 2 and 3 count from your own ticks.'}
+ function reveal(ans){
+  [].slice.call(L.children).forEach(function(c){c.disabled=true});I2.readOnly=true;I3.readOnly=true;
+  /* item 1 */
+  var has1=ans&&ord.length===4,h='';
+  var keyOrd=BRIDGE.map(function(a,i){return i}).sort(function(x,y){return BRIDGE[x].k-BRIDGE[y].k});
+  if(has1){
+   var right=ord.every(function(idx,pos){return BRIDGE[idx].k===pos+1});ok[0]=right;
+   h+='<span class="striplab">Yours</span>'+strip(ord.map(function(idx,pos){var r=BRIDGE[idx].k===pos+1;return {t:BRIDGE[idx].l+(r?' ✓':' ✗'),s:r?'in place':'out of place',c:r?'k':'w'}}));
+   h+='<span class="striplab">The order</span>'+strip(keyOrd.map(function(idx){return {t:BRIDGE[idx].l,c:'k'}}));
+   if(right){h+='<p><span class="good">Correct order, 4 of 4.</span> Exists, says what the model says, still current, applies to these facts. Each check is only worth running if the one before it passed.</p>'}
+   else{h+='<p>You ran '+ord.map(function(idx){return BRIDGE[idx].l}).join(', ')+'. The order is C, A, D, B: exists, says what the model says, still current, applies to these facts. People most often put B first, because “does it apply” is the question they care about. It is last because it costs the most and is wasted if the source is invented.</p>';
+    ord.forEach(function(idx,pos){if(BRIDGE[idx].k!==pos+1)h+='<p><b>'+BRIDGE[idx].l+' belongs at '+BRIDGE[idx].k+'.</b> '+esc(BRIDGE[idx].w)+'</p>'})}
+  }else{
+   h+='<span class="striplab">The order'+(ans?' (you left this one blank)':'')+'</span>'+strip(keyOrd.map(function(idx){return {t:BRIDGE[idx].l,c:'k'}}));
+   h+='<p>C, A, D, B: exists, says what the model says, still current, applies to these facts. “Does it apply” is last because it costs the most and is wasted if the source is invented.</p>';
+  }
+  $('br1').innerHTML=h;
+  /* item 2 */
+  var three=['David’s employer is weighing a sale of his division','Ruth’s '+COLEm('ruthLoanToTom')+' loan to Tom','Emma’s about '+COLEm('emmaDebt')+' of card debt'];
+  var mine2=ans&&I2.value.trim();
+  h='<div class="two"><div><span class="tl2">Your line</span>'+(mine2?esc(I2.value.trim()):'<span class="nil">left blank</span>')+'</div><div class="k"><span class="tl2">The three, from the case file</span>'+three.map(esc).join('<br>')+'</div></div>';
+  three.forEach(function(t,i){h+='<label class="selfck"><input type="checkbox" class="br2t"> Mine was this one: '+esc(t)+'</label>'});
+  h+='<p>Two of these three are said aloud in the meeting you are about to read. Watch for them.</p><p id="br2None">If you named a balance or an account number, that is also private, but it is not what Session 1 called a landmine: these three are facts a client or an employer asked to keep back.</p>';
+  $('br2').innerHTML=h;
+  var t2=[].slice.call($('br2').querySelectorAll('.br2t'));
+  t2.forEach(function(c){c.addEventListener('change',function(){var any=t2.some(function(x){return x.checked});ok[1]=any;$('br2None').style.display=any?'none':'';sum()})});
+  /* item 3 */
+  var mine3=ans&&I3.value.trim();
+  h='<div class="two"><div><span class="tl2">Your line</span>'+(mine3?esc(I3.value.trim()):'<span class="nil">left blank</span>')+'</div><div class="k"><span class="tl2">The key</span>Nothing. Session 1: “Confident tone is not a claim about confidence. It is the output of the scoring rule.” A system that predicts likely next words has no lookup step for facts.</div></div>';
+  h+='<label class="selfck"><input type="checkbox" id="br3t"> My answer said the tone carries no information.</label>';
+  h+='<p id="br3None">Most people write “it is probably right” or “it has seen the rule many times”. Seeing a rule many times in several versions is the problem: it cannot signal which version applies.</p>';
+  $('br3').innerHTML=h;
+  $('br3t').addEventListener('change',function(){ok[2]=this.checked;$('br3None').style.display=this.checked?'none':'';sum()});
+  /* item 4 */
+  var g=ans?P4.get():[];P4.freeze(K4,ans);
+  ok[3]=g.length===3&&g.every(function(x,i){return x===K4[i]});
+  h='<span class="striplab">Seven steps: the key’s three are filled'+(g.length?', yours are ringed':'')+'</span>'+strip(S7.map(function(s,i){var k=K4.indexOf(i)>=0,y=g.indexOf(i)>=0;return {t:String(i+1),s:(k?'key':'')+(k&&y?', ':'')+(y?'you':''),c:(k?'k':'')+(y?' y':'')+(y&&!k?' w':'')}}));
+  if(ok[3]){h+='<p><span class="good">All three.</span> Step 2 is finding out what the client actually wants, step 4 is the recommendation your credential attaches to, and step 6 is the one that moved once a tool could press the button: the tool prepares, a person releases.</p>'}
+  else{h+='<p>'+(g.length?'You kept '+g.map(function(x){return x+1}).join(', ')+'. ':'')+'The key keeps 2 (finding out what the client actually wants), 4 (the recommendation your credential attaches to) and 6 (submitting an election that cannot be undone: the tool prepares it and a person releases it).'+
+    (g.indexOf(6)>=0?' Monitoring feels like yours, and the decision in it is, but the Session 2 key gave the January recompute to the tool, with you reading its report.':'')+
+    (g.indexOf(0)>=0?' Step 1 in that key is prepared by the tool and approved by you; it is not a fixed “yours”.':'')+
+    (g.indexOf(4)>=0?' Step 5 splits: the tool drafts the email and you approve it before it leaves, so the key files it under “prepares”.':'')+
+    (g.indexOf(2)>=0?' Step 3, comparing two documents already on file, is the work the key hands to the tool.':'')+'</p>'}
+  $('br4').innerHTML=h;
+  sum();
+ }
+ lk=wireLock({lock:GO,show:$('brShow'),msg:$('brMsg'),empty:empty,reveal:reveal,emptyMsg:'Answer at least one of the four first, or use the other button to see the keys without answering.'});
+ [I2,I3].forEach(function(x){x.addEventListener('input',function(){lk.upd()})});
+ chips();
 })();
 
-/* ================= 1b. Case 3 opener: log the action items, lock the list, then compare ================= */
-/* The six turns are CASE.md PART O through COLEDOCS, the same capture \u00a704 reads. The six
+/* ================= 1b. Case 3 opener: log the action items, give a count, lock, then compare ================= */
+/* The six turns are CASE.md PART O through COLEDOCS, the same capture section 04 reads. The six
    comparison rows are static markup in the section; this script renders the turns, locks the
-   list on the button, opens the comparison, and counts the rows the learner ticks. Nothing is
-   stored. Shift+U opens the comparison without a lock (REVEALS). */
+   list and the count on the button, opens the comparison, and draws the learner's three-way
+   marks as a strip. The count's key is 3 (turns 2, 3 and 5), from the Case 3 page's own
+   "What never reached the tool". Nothing is stored. Shift+U opens the comparison (REVEALS). */
 (function(){
  var host=$('c3Excerpt');
- if(host){var h='';COLEDOCS.transcript.forEach(function(t,i){h+=(i?'<br>':'')+'<strong>'+(i+1)+' \u00b7 '+esc(t.who)+':</strong> '+esc(t.said)});host.innerHTML=h}
- var TA=$('c3List'),GO=$('c3Lock'),MS=$('c3Msg'),R=$('c3Reveal'),T=$('c3Tally'),locked=false;
+ if(host){var h='';COLEDOCS.transcript.forEach(function(t,i){h+=(i?'<br>':'')+'<strong>'+(i+1)+' · '+esc(t.who)+':</strong> '+esc(t.said)});host.innerHTML=h}
+ var TA=$('c3List'),GO=$('c3Lock'),MS=$('c3Msg'),R=$('c3Reveal'),T=$('c3Tally'),NO=$('c3NOut'),done=false;
  if(!TA||!GO||!R||!T)return;
- var boxes=[].slice.call(R.querySelectorAll('input.c3chk'));
+ var NP=mkPick($('c3N'),['0','1','2','3','4','5','6'],{});
+ var KEYT=[2,3,5];
+ var MK=['Same call','Different call','Not on my list'],SYM=['✓','≠','○'],marks=[];
+ [].slice.call(R.querySelectorAll('.c3mk')).forEach(function(sp,r){marks[r]=mkPick(sp,MK,{change:tally})});
  function tally(){
-  var n=boxes.filter(function(b){return b.checked}).length;
+  var c=[0,0,0],cells=marks.map(function(m,r){var v=m.one();if(v>=0)c[v]++;return {t:'Row '+(r+1),s:v<0?'not marked':SYM[v]+' '+MK[v].toLowerCase(),c:v===0?'k':(v>0?'w':'')}});
+  var n=c[0]+c[1]+c[2];
   T.className='mpanel has';
-  T.innerHTML='<span class="hd">Your list against the six rows</span>'+n+' of '+boxes.length+' rows were on your list.<br><br>'+
+  T.innerHTML='<span class="hd">Your list against the six rows</span>'+strip(cells)+(n?c[0]+' same call, '+c[1]+' different, '+c[2]+' missing.'+(n<6?' '+(6-n)+' not marked yet.':''):'Mark the six rows.')+'<br><br>'+
    'The extraction matches the transcript on three rows (1, 3 and 6), leaves one confidence out of the tool by design (row 2), and differs on two: the beneficiary form, filed twice, cited to the wrong turn and handed to the advisor when David never agreed (row 4), and a second scenario the tool was never shown (row 5). Neither shows unless someone opens the turn the row cites. That is the source-line check.';
  }
- function show(){
-  if(!locked&&!document.body.classList.contains('reveal'))return;
-  R.style.display='block';tally();
+ function count(ans){
+  var n=ans?NP.one():-1,fb;
+  NP.freeze([3],ans);
+  if(n<0)fb='Three: turns 2, 3 and 5. Turn 2 carries Emma’s debt and her request that two people not be told. Turn 3 is David’s employer’s news, and he opens it with “stays in this room”. Turn 5 names “the sale scenario”, which is turn 3 again in three words.';
+  else if(n<=1)fb='Three. Turn 2 carries Emma’s debt and her request that two people not be told. Turn 3 is David’s employer’s news, and he opens it with “stays in this room”. Turn 5 names “the sale scenario”, which is turn 3 again in three words.';
+  else if(n===2)fb='Three, and you are in good company: the two you found are almost certainly turns 2 and 3. The third is turn 5, where David asks for the re-run “with the sale scenario in it”. Three words carry the whole confidence back in.';
+  else if(n===3)fb='Three: turns 2, 3 and 5. Check that your third was turn 5 and not turn 4. Turn 4 only says that something stays out; it does not say what.';
+  else fb='Three. If you counted turn 4, it refers to the confidences without stating them. If you counted Ruth’s care in turn 2 as a cut, the advisor let it through: Meg raised it as a planning fact and nobody asked for it to be held back. Cutting too much has a cost as well, and row 5 below shows it.';
+  NO.innerHTML='<span class="striplab">The six turns: the three with something to cut are filled. '+(n<0?'No count given.':'You said '+n+'.')+'</span>'+
+   strip([1,2,3,4,5,6].map(function(t){var k=KEYT.indexOf(t)>=0;return {t:'Turn '+t,s:k?'cut':'',c:k?'k':''}}))+'<p>'+fb+'</p>';
+ }
+ function open(ans){
+  if(done)return;done=true;TA.readOnly=true;GO.disabled=true;$('c3Show').disabled=true;
+  MS.textContent=ans?'Locked. Your list cannot change now. Read the comparison below.':'Comparison shown without a locked list.';
+  count(ans);R.style.display='block';tally();
  }
  TA.addEventListener('input',function(){
-  if(locked)return;
+  if(done)return;
   var has=TA.value.replace(/\s+/g,'').length>0;
   GO.disabled=!has;
-  MS.textContent=has?'Ready. Nothing opens until you press the button.':'Write at least one line to lock.';
+  MS.textContent=has?'Ready. Pick a count if you have not, then press the button.':'Write at least one line to lock.';
  });
  GO.addEventListener('click',function(){
-  if(locked||GO.disabled)return;
-  locked=true;TA.readOnly=true;GO.disabled=true;
-  MS.textContent='Locked. Your list cannot change now. Read the comparison below.';
-  show();
+  if(done||GO.disabled)return;
+  open(true);
   try{R.focus()}catch(e){}
   if(typeof mark==='function')mark('gCase');
  });
- boxes.forEach(function(b){b.addEventListener('change',tally)});
- REVEALS.push(show);
+ $('c3Show').addEventListener('click',function(){open(false);try{R.focus()}catch(e){}});
+ REVEALS.push(function(){open(false)});
 })();
 
 /* ========== 9b. What the firm must have written down ==========
