@@ -8,8 +8,8 @@ set rather than a reconciliation between two files that will drift the way the
 appendix index drifted. Every row below is derived from a `moving_target` record
 in `SOURCES.md` and from the chips the corpus actually carries.
 
-**81 of 173 works are moving targets, feeding 409 of
-818 references.**
+**81 of 173 works are moving targets, feeding 411 of
+825 references.**
 
 
 ---
@@ -509,6 +509,18 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 |---|---|---|---|---|
 | CLAUDE-CONNECTORS-001 | S0.1 | 2026-12-08 | **[UNVERIFIED, needs source]** | none typed |
 
+### `src-kitces-advisortech` — The Latest in Financial AdvisorTech, AdvisorTech columns, August 2026 and November 2025
+
+| | |
+|---|---|
+| Figure class | `cumulative_counter` |
+| Index version | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-07 |
+| Last verified by the instructor | **EMPTY** |
+| Re-check before | every teaching of session-3 Appendix C7 |
+| References | 3 |
+| Feeds | S3 `#s10` · S3 `#s11` ×2 |
+
 ### `src-ms-copilot` — Privacy FAQ for Microsoft Copilot
 
 | | |
@@ -822,18 +834,6 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | Pull | Lesson | Retrieved | Index version | Figures it landed in |
 |---|---|---|---|---|
 | AA-001 | S4 | 2026-08-13 | v4.1 | none typed since 2026-09-25; the frontier and divergence charts left the page with the rebuild |
-
-### `src-kitces-advisortech` — The Latest in Financial AdvisorTech, AdvisorTech columns, August 2026 and November 2025
-
-| | |
-|---|---|
-| Figure class | `cumulative_counter` |
-| Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | 2026-12-07 |
-| Last verified by the instructor | **EMPTY** |
-| Re-check before | every teaching of session-3 Appendix C7 |
-| References | 1 |
-| Feeds | S3 `#s10` |
 
 ### `src-charlotin` — AI Hallucination Cases database
 

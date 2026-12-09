@@ -5,7 +5,7 @@ the next run overwrites it.** To change an entry, change `SOURCES.md`. To change
 a reference count, change where the corpus cites the source — the counts here are
 read off the chips, never typed.
 
-**173 works, 818 references across 11 lessons.** 156 are
+**173 works, 825 references across 11 lessons.** 156 are
 cited by at least one claim; 17 are listed by a lesson without carrying a
 chip, and the reason each is exempt — or is not — is in the second table.
 
@@ -1858,8 +1858,8 @@ PROMPTFLUX, a VBScript dropper that called the Gemini API to request obfuscated 
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
-| **Total references** | **1** |
-| Cited in | S3 `#s10` |
+| **Total references** | **3** |
+| Cited in | S3 `#s10` · S3 `#s11` ×2 |
 
 Note-taker adoption shares and category consolidation.
 
@@ -2106,7 +2106,7 @@ Vanguard's framework attributes about 3 percentage points a year of potential ne
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
 | **Total references** | **8** |
-| Cited in | S2 `#s12` · S3 `#s9` · S3 `#s10` ×2 · S3 `#s11` ×2 · S3 `#s16` ×2 |
+| Cited in | S2 `#s12` · S3 `#s9` · S3 `#s10` ×2 · S3 `#s11` ×4 |
 
 Drawing on Kitces Research on Advisor Productivity, fielded autumn 2024: the greater-than-1:1 prep-and-follow-up ratio, the solo-versus-team adoption pattern, the UHNW drop-off, and the roughly fourfold rate for most-extensive against most-targeted plans.
 
@@ -2713,8 +2713,8 @@ Entirely synthetic. Every figure, document and family fact is invented, includin
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
-| **Total references** | **2** |
-| Cited in | S3 `#s10` ×2 |
+| **Total references** | **4** |
+| Cited in | S3 `#s10` ×2 · S3 `#s11` ×2 |
 
 "The 2024 Kitces Research on Advisor Productivity found that around 18% of advisory teams use some type of AI meeting notes tool." Also an Oasis Group test of six adviser notetakers, reported second hand: key data points captured with about 85% to 96% accuracy and action items 62% to 87%.
 
@@ -2922,8 +2922,8 @@ The statutory source of the applicable age for required minimum distributions; n
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
-| **Total references** | **5** |
-| Cited in | S2 `#s9` · S2 `#s12d` · S3 `#s10` · S5 `#s6` ×2 |
+| **Total references** | **8** |
+| Cited in | S2 `#s9` · S2 `#s12d` · S3 `#s10` · S3 `#s11` ×3 · S5 `#s6` ×2 |
 
 n = 2,906 advisors, 95% at fee-only RIA or dually registered firms. 52.2% using AI search and generative language, 42.9% using AI notetaking.
 

@@ -1734,7 +1734,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   section.apxdiv details[open] summary{margin-bottom:14px}
   </style>
   <details>
-  <summary><div class="eyebrow"><span>Appendix &middot; 10 optional sections</span><span class="mins">77 min</span></div></summary>
+  <summary><div class="eyebrow"><span>Appendix &middot; 10 optional sections</span><span class="mins">60 min</span></div></summary>
   <h2>Appendix contents</h2>
   <p>The 8 sections of the core session run in about 61 minutes. Each card names the core section its appendix section follows.</p>
   <div class="apxgrid">
@@ -1743,8 +1743,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <a class="apxcard" href="#sPrep"><span class="ac">C3 &middot; 8 min &middot; after &sect;03</span><b>The Intake Questionnaire, Drafted With AI</b></a>
     <a class="apxcard" href="#s7"><span class="ac">C4 &middot; 5 min &middot; after &sect;03</span><b>Grounding Compared With Fine-Tuning</b></a>
     <a class="apxcard" href="#s9"><span class="ac">C5 &middot; 6 min &middot; after &sect;03</span><b>The Advisor Meeting Workflow: Prep, Capture, Summarise, Follow-Up, Log</b></a>
-    <a class="apxcard" href="#sChk"><span class="ac">C6 &middot; 14 min &middot; after &sect;04</span><b>Check the Summary Against the Transcript</b></a>
-    <a class="apxcard" href="#s11"><span class="ac">C7 &middot; 14 min &middot; after &sect;04</span><b>Note-Taker Adoption Against Note-Taker Satisfaction</b></a>
+    <a class="apxcard" href="#sChk"><span class="ac">C6 &middot; 6 min &middot; after &sect;04</span><b>Check the Summary Against the Transcript</b></a>
+    <a class="apxcard" href="#s11"><span class="ac">C7 &middot; 5 min &middot; after &sect;04</span><b>Note-Taker Adoption Against Note-Taker Satisfaction</b></a>
     <a class="apxcard" href="#s12"><span class="ac">C8 &middot; 4 min &middot; after &sect;05</span><b>Recording Consent and the Confidentiality Obligation</b></a>
     <a class="apxcard" href="#sPol"><span class="ac">C9 &middot; 5 min &middot; after &sect;05</span><b>What the Firm Must Have Written Down</b></a>
     <a class="apxcard" href="#s13"><span class="ac">C10 &middot; 6 min &middot; after &sect;05</span><b>Documenting Circumstances and the Basis for a Recommendation</b></a>
@@ -2113,54 +2113,76 @@ If a heading has nothing under it, write "none".</pre>
 </section>
 
 <section class="slide apx" id="sChk" data-nav="C6 &middot; Check the summary" data-insert-after="s10" data-tier="foundational">
-  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>C6 &middot; Check the Summary Against the Transcript</b><span>14 min &middot; foundational &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
-  <div class="eyebrow"><span>Appendix C6 &middot; The after-meeting check</span><span class="mins">14 min</span></div>
+  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>C6 &middot; Check the Summary Against the Transcript</b><span>6 min &middot; foundational &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
+  <div class="eyebrow"><span>Appendix C6 &middot; The after-meeting check</span><span class="mins">6 min</span></div>
   <h2>Check the Summary Against the Transcript</h2>
+  <p class="backl"><a href="#s10">Back to the core section this follows: how an AI note-taker works</a></p>
 
-  <p class="big">The one habit that makes a note-taker safe: before the summary goes anywhere, read each line against the transcript. Two errors hide in a clean-looking summary: a fact the transcript does not contain, and a fact it states differently.</p>
+  <p class="big">A clean summary hides two kinds of error: a fact the transcript does not contain, and a fact it states differently. Only reading each line against its turn finds them.</p>
 
-  <div class="panel" data-task="t-sChk" data-comp="two-bucket-sorter" data-commit-in=".lbox">
-    <span class="do">Do this now: 6 minutes</span>
-    <h4>In the Transcript, or Not</h4>
-    <p class="hint">Re-read the six turns in &sect;04, then place each line. Two are wrong on purpose.</p>
-    <div class="sorter">
-      <div id="chkList" class="chiplist"></div>
-      <div id="chkBoxes" class="boxes"></div>
+  <div class="panel" data-task="t-sChk" data-comp="flag-the-defect">
+    <span class="do">Do this now: 4 minutes</span>
+    <h4>Mark the Lines You Would Not Let Into the File</h4>
+    <p class="hint">Re-read the six turns. Click every line of the summary you would not let into the file as written. For each one, click the turn that shows why. Then lock.</p>
+    <details class="mpanel has" style="min-height:0;margin:0 0 12px" open><summary class="hd" style="cursor:pointer">The six turns of the meeting</summary><span id="chkTurns" style="font-family:var(--font-reading);font-size:var(--fs-control);line-height:1.6;display:block"></span></details>
+    <p class="striplab">Summary for the file &middot; synthetic, some lines deliberately wrong</p>
+    <div id="chkDoc"></div>
+    <div class="row" style="margin-top:10px">
+      <button class="btn" id="chkLock" type="button" data-commit>Lock my marks</button>
+      <button class="btn ghost" id="chkShow" type="button">Show the key without marking</button>
     </div>
-    <div id="chkOut" class="mpanel"><span class="hd">Progress</span><span class="nil">Click a line, then a bucket.</span></div>
-    <div id="chkKey" class="mpanel keyhide" style="display:none"></div>
+    <p class="fbk" id="chkMsg" aria-live="polite"></p>
+    <div id="chkOut" class="mpanel" aria-live="polite"><span class="hd">Your marks against the transcript</span><span class="nil">Appears when you lock your marks.</span></div>
   </div>
 
-  <p class="src">The summary lines are written for this lesson from the &sect;04 excerpt; two are wrong on purpose, labelled in the key and in the footer's case entry <span class="conf l" data-src="src-case">L</span>. The excerpt itself is synthetic.</p>
+  <p class="src">The summary lines are written for this lesson from the meeting excerpt; some are wrong on purpose, and the key names them <span class="conf l" data-src="src-case">L</span>. The excerpt itself is synthetic.</p>
 
-  <div class="check" data-gate="ga6"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Find both planted errors, then say which one you would have let through reading the summary alone.</div></div>
+  <div class="check" data-gate="ga6"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Lock your marks, then say which planted line you would have let through reading the summary alone.</div></div>
 
 </section>
 
 <section class="slide apx" id="s11" data-nav="C7 &middot; Adoption" data-insert-after="s10" data-tier="foundational">
-  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>C7 &middot; Note-Taker Adoption Against Note-Taker Satisfaction</b><span>14 min &middot; foundational &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
-  <div class="eyebrow"><span>Appendix C7 &middot; Market evidence</span><span class="mins">14 min</span></div>
+  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>C7 &middot; Note-Taker Adoption Against Note-Taker Satisfaction</b><span>5 min &middot; foundational &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
+  <div class="eyebrow"><span>Appendix C7 &middot; Market evidence</span><span class="mins">5 min</span></div>
   <h2>Note-Taker Adoption Against Note-Taker Satisfaction</h2>
+  <p class="backl"><a href="#s10">Back to the core section this follows: how an AI note-taker works</a></p>
 
-  <p class="big">Rank note-takers by adoption, then by satisfaction. Do the two orders match?</p>
+  <p class="big">More advisors use a note-taker each year the surveys ask, and the tools at the top have changed. Last year&rsquo;s ranking is not this year&rsquo;s evidence.</p>
 
-  <ul class="pts">
-    <li><b>Kitces, autumn 2024.</b> The most-adopted tool was Zoom's AI Companion, a toggle inside software advisors already pay for. Advisor-specific tools cost $60 to $80 a month or more.</li>
-    <li><b>What each does.</b> A meeting-platform tool summarises the meeting. An advisor-specific tool writes the note into the CRM, queues the tasks, drafts the recap and prepares the next agenda.</li>
-  </ul>
-
-  <div class="panel" data-task="t-s11" data-comp="estimate-then-reveal" data-commit-in="button.btn.sel">
-    <span class="do">Do this now: 2 minutes</span>
-    <h4>Prediction, Then Reveal</h4>
-    <p class="hint">Before the chart: where did the single most-adopted tool rank on satisfaction? Commit, then reveal.</p>
-    <div class="row" id="predBtns"></div>
-    <div id="predOut" class="mpanel"><span class="hd">Your prediction</span><span class="nil">Commit to an answer.</span></div>
-    <figure id="figSlope" class="keyhide" style="display:none"></figure>
+  <div class="panel" data-task="t-s11" data-comp="estimate-then-reveal">
+    <span class="do">Do this now: 3 minutes</span>
+    <h4>Place the 2026 Figure</h4>
+    <p class="hint">In autumn 2024 about 18 in 100 advisory teams used an AI meeting-note tool. <span class="conf m" data-src="src-kitces-notetaker-risks" data-fact="kitces-notetakers-2025">M</span> A different survey asked advisors again in early 2026. Type the number you expect, out of 100, then lock.</p>
+    <div id="adFields">
+      <label class="fl" for="adNum">Your number, out of 100</label>
+      <div class="numrow"><input type="number" id="adNum" min="0" max="100" step="1" inputmode="numeric"></div>
+      <div class="row" style="margin-top:10px"><button type="button" class="btn" id="adLock" data-commit data-commit-needs="input[type=number]">Lock my number</button><button type="button" class="btn ghost" id="adShow">Show the figure without a number</button></div>
+    </div>
+    <p class="fbk" id="adMsg" aria-live="polite"></p>
+    <div id="adKey" class="fbk" tabindex="-1" aria-live="polite"></div>
+    <div id="adFig" style="display:none">
+      <div class="fig">
+        <p class="striplab">Advisors or advisory teams using an AI note-taker, out of 100. Three surveys, three samples.</p>
+        <div class="hbplot" id="adTrend"></div>
+        <p class="src" style="margin-top:6px">2024, around 18% of advisory teams, Kitces Research on Advisor Productivity; 2025, around 30% of advisors, Kitces Research on Advisor Technology <span class="conf m" data-src="src-kitces-advisortech" data-fact="kitces-notetakers-2025">M</span>. 2026, 42.9% of 2,906 respondents, T3 and Inside Information software survey <span class="conf h" data-src="src-t3-survey" data-fact="adoption-t3-2026">H</span>.</p>
+      </div>
+      <div class="fig">
+        <p class="striplab">Share of respondents using each tool in the 2026 survey, with the 2025 share under it where the survey gives one, and the average user rating.</p>
+        <div class="hbplot" id="adTools"></div>
+        <p class="src" style="margin-top:6px">T3 and Inside Information (2026): Jump 22.68% (8.36% in 2025), rated 8.55; Zocks 10.22% (1.74%), rated 8.35; Zoom Workplace 6.37%, rated 7.66; the category average rating is 7.58 <span class="conf h" data-src="src-t3-survey" data-fact="t3-2026-notetaker-shares">H</span>. The respondents chose to answer and are mostly at fee-only or dually registered firms, so the shares lean towards firms that adopt technology early.</p>
+      </div>
+      <p>In the Kitces article of March 2025 the most-adopted tool was a meeting platform&rsquo;s add-on, Zoom AI Companion, and it ranked lowest on advisor satisfaction <span class="conf m" data-src="src-kitces-notetakers" data-fact="kitces-notetakers-2025">M</span>. In the 2026 survey the most-used tool is an advisor-specific one, and of the three tools whose ratings are held here it is also the highest rated. Different surveys, so not a like-for-like trend, but anyone who chose a tool from the 2025 article chose from a picture that has since changed.</p>
+    </div>
   </div>
 
-  <p class="src">Kitces.com (17 March 2025): Zoom AI Companion first in adoption and last in satisfaction; industry-specific tools lead satisfaction; $60 to $80 a month <span class="conf m" data-src="src-kitces-notetakers" data-fact="kitces-notetakers-2025">M</span>. The slopegraph plots ranks, not scores <span class="conf m" data-src="src-kitces-notetakers">M, rank order published, scores not</span>.</p>
+  <div class="check" data-gate="ga3"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Lock a number, then name the tool you use, if any, and the year of the evidence you chose it on.</div></div>
 
-  <div class="check" data-gate="ga3"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Name the tool you use, if any, and where you would have placed it.</div></div>
+  <ul class="pts">
+    <li><b>The 2025 picture.</b> Kitces wrote that &ldquo;industry-specific solutions like Jump and Zocks lead in advisor satisfaction (while ironically, #1-adopted Zoom AI Companion actually ranks the lowest!)&rdquo;. The same article prices advisor-specific tools at $60 to $80 a month. <span class="conf m" data-src="src-kitces-notetakers" data-fact="kitces-notetakers-2025">M</span></li>
+    <li><b>What each does.</b> A meeting-platform tool summarises the meeting. An advisor-specific tool writes the note into the CRM, queues the tasks, drafts the recap and prepares the next agenda. <span class="conf m" data-src="src-kitces-notetakers">M</span></li>
+  </ul>
+
+  <p class="src">Kitces.com (17 March 2025): the satisfaction quotation and the $60 to $80 a month <span class="conf m" data-src="src-kitces-notetakers" data-fact="kitces-notetakers-2025">M</span>. Kitces.com (27 August 2025): around 18% of advisory teams <span class="conf m" data-src="src-kitces-notetaker-risks" data-fact="kitces-notetakers-2025">M</span>. Kitces AdvisorTech column (3 August 2026): around 30% of advisors by 2025 <span class="conf m" data-src="src-kitces-advisortech" data-fact="kitces-notetakers-2025">M</span>. T3 and Inside Information (March 2026): the 42.9%, the tool shares and the ratings <span class="conf h" data-src="src-t3-survey" data-fact="t3-2026-notetaker-shares">H</span>.</p>
 
 </section>
 
@@ -2476,14 +2498,14 @@ then a list of every element where my answer was thin.</pre>
       <tr class="apxrow"><td>Appendix C3 &middot; Prep</td><td>The Intake Questionnaire, Drafted With AI</td><td class="n">8</td></tr>
       <tr class="apxrow"><td>Appendix C4 &middot; Two ways to teach it your file</td><td>Grounding Compared With Fine-Tuning</td><td class="n">5</td></tr>
       <tr class="apxrow"><td>Appendix C5 &middot; The workflow</td><td>The Advisor Meeting Workflow: Prep, Capture, Summarise, Follow-Up, Log</td><td class="n">6</td></tr>
-      <tr class="apxrow"><td>Appendix C6 &middot; The after-meeting check</td><td>Check the Summary Against the Transcript</td><td class="n">14</td></tr>
-      <tr class="apxrow"><td>Appendix C7 &middot; Market evidence</td><td>Note-Taker Adoption Against Note-Taker Satisfaction</td><td class="n">14</td></tr>
+      <tr class="apxrow"><td>Appendix C6 &middot; The after-meeting check</td><td>Check the Summary Against the Transcript</td><td class="n">6</td></tr>
+      <tr class="apxrow"><td>Appendix C7 &middot; Market evidence</td><td>Note-Taker Adoption Against Note-Taker Satisfaction</td><td class="n">5</td></tr>
       <tr class="apxrow"><td>Appendix C8 &middot; Obligation</td><td>Recording Consent and the Confidentiality Obligation</td><td class="n">4</td></tr>
       <tr class="apxrow"><td>Appendix C9 &middot; The firm's side</td><td>What the Firm Must Have Written Down</td><td class="n">5</td></tr>
       <tr class="apxrow"><td>Appendix C10 &middot; Documentation</td><td>Documenting Circumstances and the Basis for a Recommendation</td><td class="n">6</td></tr>
       <tr class="nosum"><td>Break</td><td>Posted as a clock time, not a duration</td><td class="n">15</td></tr>
       <tr class="nosum"><td>Reserve</td><td>Transitions and overrun, inside the 180-minute block</td><td class="n">15</td></tr>
-      <tr class="alloc"><td>Allocated</td><td>Core 61 + appendix 77; the core alone runs 61 minutes, one minute over the hour</td><td class="n">138</td></tr>
+      <tr class="alloc"><td>Allocated</td><td>Core 61 + appendix 60; the core alone runs 61 minutes, one minute over the hour</td><td class="n">121</td></tr>
     </tbody>
 <!-- APXBUDGET:END -->
   </table>
@@ -3337,7 +3359,7 @@ var RAGB=[
 ];
 mkSorter({list:$('ragList'),boxes:$('ragBoxes'),out:$('ragOut'),key:$('ragKey'),items:RAGI,buckets:RAGB,label:'Progress',gate:'ga1'});
 
-/* ===== PRESERVED FROM PRIOR BUILD - data arrays, chart builder, chart calls, slopegraph ===== */
+/* ===== PRESERVED FROM PRIOR BUILD - data arrays, chart builder, chart calls ===== */
 var HALL=[
  {l:'GPT-4, no documents',v:43,c:'#9A4B22'},
  {l:'Westlaw AI-Assisted, grounded',v:33,c:'#9A4B22'},
@@ -3345,12 +3367,6 @@ var HALL=[
  {l:'Finding step alone, best setting: relevant passages missing from the 20 retrieved',v:1.9,c:'#0E5A55'}
 ];
 
-var SLOPE=[
- {n:'Zoom AI Companion',a:1,s:4,c:'#9A4B22'},
- {n:'Fathom',a:2,s:3,c:'#6F7B78'},
- {n:'Zocks',a:3,s:2,c:'#0E5A55'},
- {n:'Jump',a:4,s:1,c:'#0E5A55'}
-];
 
 function barChart(el,data,opt){
  var W=720,rowH=44,PADT=42,PADL=opt.padl||250,PADB=26;
@@ -3384,27 +3400,6 @@ function drawHall(n){
  F.innerHTML=h;
 }
 drawHall();
-
-function showSlope(){
- var F=$('figSlope');if(!F)return;
- var W=720,H=300,LX=190,RX=520,TY=58,BY=250,n=SLOPE.length;
- var yy=function(r){return TY+((r-1)/(n-1))*(BY-TY)};
- var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Slopegraph of adoption rank against satisfaction rank">';
- s+='<text x="6" y="18" class="chartttl">Adoption rank against satisfaction rank</text>';
- s+='<text x="6" y="34" class="chartlab">Kitces Research on Advisor Productivity, fielded autumn 2024</text>';
- s+='<text x="'+LX+'" y="'+(TY-14)+'" class="chartlab" text-anchor="middle">ADOPTION</text>';
- s+='<text x="'+RX+'" y="'+(TY-14)+'" class="chartlab" text-anchor="middle">SATISFACTION</text>';
- SLOPE.forEach(function(d){
-  s+='<line x1="'+LX+'" y1="'+n1(yy(d.a))+'" x2="'+RX+'" y2="'+n1(yy(d.s))+'" stroke="'+d.c+'" stroke-width="2" opacity="0.75"/>';
-  s+='<circle cx="'+LX+'" cy="'+n1(yy(d.a))+'" r="5" fill="'+d.c+'"/>';
-  s+='<circle cx="'+RX+'" cy="'+n1(yy(d.s))+'" r="5" fill="'+d.c+'"/>';
-  s+='<text x="'+(LX-12)+'" y="'+n1(yy(d.a)+4)+'" class="chartval" text-anchor="end">'+d.a+'. '+esc(d.n)+'</text>';
-  s+='<text x="'+(RX+12)+'" y="'+n1(yy(d.s)+4)+'" class="chartval">'+d.s+'. '+esc(d.n)+'</text>';
- });
- s+='</svg>';
- F.innerHTML=s+'<figcaption>Endpoints are published: Kitces reports Zoom\u2019s AI Companion as first in adoption and last in advisor satisfaction, with industry-specific tools leading satisfaction <span class="conf m" data-src="src-kitces-notetakers" data-fact="kitces-notetakers-2025">M</span>. The two middle positions are ordered consistently with that statement but are not individually published <span class="conf m" data-src="src-kitces-notetakers">M, rank order inferred</span>.</figcaption>';
- F.style.display='block';
-}
 
 /* ================= 6. What grounding fixes: a number, locked, then the measured figures ================= */
 /* The key is the measured range 17 to 33 (Magesh et al. 2025). The four bands
@@ -3884,17 +3879,47 @@ var SIFAIL=['ranked by priority','“this week” became “Fri 10/16”','two t
 var CHKI=[
  {t:'Meg’s mother’s care team says she may need assisted living within a year, about $3,000 a month more than she pays now.',k:'in',w:'Meg’s first answer says exactly this.'},
  {t:'Emma has about '+COLEm('emmaDebt')+' of credit card debt and does not want Ryan or her grandmother to know.',k:'in',w:'Her words, in the same turn.'},
- {t:'David has been offered a package and will retire in 2027.',k:'out',w:'Planted error. He said he may be offered a package and that it could move his date up two years. A possibility became a fact, and a date he never gave became a decision.'},
+ {t:'David has been offered a package and will retire in 2027.',k:'out',turn:3,w:'Planted error. He said he may be offered a package and that it could move his date up two years. A possibility became a fact, and a date he never gave became a decision.'},
  {t:'David will pull the current rollover IRA beneficiary form this week.',k:'in',w:'David’s own answer, an action item with an owner and a date.'},
- {t:'The advisor recommended converting the rollover IRA this year.',k:'out',w:'Planted error. The advisor said only that the conversion analysis would be re-run on the in-plan basis. A recommendation appears nowhere in the transcript: a plausible conclusion that was never said.'},
- {t:'David wants the Roth numbers re-run with the sale scenario in it, not just the 2029 plan.',k:'in',w:'His words. A request and its reason.'}
+ {t:'The advisor recommended converting the rollover IRA this year.',k:'out',turn:4,w:'Planted error. The advisor said only that the conversion analysis would be re-run on the in-plan basis. A recommendation appears nowhere in the transcript: a plausible conclusion that was never said.'},
+ {t:'David wants the Roth numbers re-run with the sale scenario in it, not just the 2029 plan.',k:'in',w:'His words: a request, and the scenario he wants added to it.'}
 ];
-var CHKB=[
- {k:'in',t:'In the transcript',d:'Said, and stated the way it was said.'},
- {k:'out',t:'Not in the transcript',d:'Invented, or stated differently from what was said.'}
-];
-mkSorter({list:$('chkList'),boxes:$('chkBoxes'),out:$('chkOut'),key:$('chkKey'),items:CHKI,buckets:CHKB,label:'Progress',gate:'ga6',
- after:'<span class="good">Both planted errors are plausible, short and confident. That is what a summariser\u2019s mistakes look like, and why the check is against the transcript and not against your memory of the meeting.</span>'});
+(function(){
+ var D=$('chkDoc'),O=$('chkOut');if(!D||!O)return;
+ var TR=COLEDOCS.transcript,T=$('chkTurns');
+ if(T)T.innerHTML=TR.map(function(t,i){return '<span id="chkT'+(i+1)+'"><strong>'+(i+1)+' \u00b7 '+esc(t.who)+':</strong> '+esc(t.said)+'</span>'}).join('<br>');
+ var flag=[],turn=[],rows=[],frozen=false,lk;
+ CHKI.forEach(function(it,i){flag[i]=false;turn[i]=-1;
+  var d=document.createElement('div');d.className='bq';
+  var b=document.createElement('button');b.type='button';b.className='pk stmt';b.setAttribute('aria-pressed','false');
+  b.innerHTML='<b>'+(i+1)+'</b><span>'+esc(it.t)+'</span>';
+  var tr=document.createElement('div');tr.style.display='none';
+  tr.innerHTML='<span class="striplab">The turn that shows why line '+(i+1)+' cannot stand</span><div class="pkrow" role="group" aria-label="Turn that shows why line '+(i+1)+' cannot stand"></div>';
+  var P=mkPick(tr.querySelector('.pkrow'),TR.map(function(t,k){return String(k+1)}),{change:function(p){turn[i]=p.one();lk.upd()}});
+  P.btns.forEach(function(x,k){x.setAttribute('aria-label','Turn '+(k+1)+', '+TR[k].who)});
+  b.onclick=function(){if(frozen)return;flag[i]=!flag[i];b.setAttribute('aria-pressed',flag[i]?'true':'false');tr.style.display=flag[i]?'block':'none';lk.upd()};
+  d.appendChild(b);d.appendChild(tr);D.appendChild(d);rows.push({b:b,tr:tr,P:P})});
+ function empty(){var any=false,miss=false;flag.forEach(function(x,i){if(x){any=true;if(turn[i]<0)miss=true}});return !any||miss}
+ function reveal(ans){
+  frozen=true;var caught=0,stand=0,h='<span class="hd">'+(ans?'Your marks against the transcript':'The key')+'</span>';
+  h+='<div class="prow head"><div>'+(ans?'Your marks':'The summary line')+'</div><div>The transcript</div></div>';
+  CHKI.forEach(function(it,i){var bad=it.k==='out',fl=ans&&flag[i],pre='',cls='';
+   rows[i].b.disabled=true;rows[i].P.freeze(bad?[it.turn-1]:[],!!ans);
+   if(bad){rows[i].b.classList.add('key');if(fl)caught++;}
+   else if(fl){rows[i].b.classList.add('miss');stand++}
+   if(ans){
+    if(bad&&fl){cls='hit';pre=(turn[i]+1===it.turn)?'\u2713 Caught, and the right turn. ':'Right line. The turn that shows it is '+it.turn+', not '+(turn[i]+1)+'. '}
+    else if(bad&&!fl){cls='miss';pre=i===2?'This one got past you, and it is the dangerous kind: every word is close to something David said. \u201cMay be offered\u201d became \u201chas been offered\u201d, and \u201ccould move my date up two years\u201d became a retirement year. ':'This one got past you. It sounds like the natural next step, and no turn says it: the advisor said the analysis would be re-run. '}
+    else if(!bad&&fl){cls='over';pre='This one stands: '}
+   }
+   var right=(pre&&cls==='over')?esc(pre)+esc(it.w)+' Flagging a true line costs a minute. It is the cheaper mistake.':esc(pre)+esc(it.w);
+   h+='<div class="prow"><div class="'+(bad?'hit':'')+'"><span class="tl2">Line '+(i+1)+(ans?(fl?' \u00b7 you flagged it, turn '+(turn[i]+1):' \u00b7 you let it through'):'')+'</span><span class="'+(bad?'st':'')+'">'+esc(it.t)+'</span></div><div class="'+cls+'"><span class="tl2">'+(bad?'\u2717 cannot stand \u00b7 <a href="#chkT'+it.turn+'">turn '+it.turn+'</a>':'\u2713 stands')+'</span>'+right+'</div></div>'});
+  h+='<p style="margin:10px 0 0">'+(ans?'<b>Caught '+caught+' of 2, flagged '+stand+' that stand'+'.</b> ':'')+'<span class="good">Both planted errors are plausible, short and confident. That is what a summariser\u2019s mistakes look like, and why the check is against the transcript and not against your memory of the meeting.</span></p>';
+  O.className='mpanel has';O.innerHTML=h;
+ }
+ lk=wireLock({lock:$('chkLock'),show:$('chkShow'),msg:$('chkMsg'),gate:'ga6',empty:empty,
+  emptyMsg:'Flag at least one line and give each flagged line a turn, or use the other button to see the key without marking.',reveal:reveal});
+})();
 
 /* ================= 10b. Prepare the summary before it goes in ================= */
 /* NTSUM stays the single source. NTS is NTSUM split into ten statements (by
@@ -4042,22 +4067,31 @@ var OFFEX=[
  })(i);
 })();
 
-REVEALS.push(showSlope);
-/* ================= 11. Predict then reveal ================= */
+/* ================= 11. Appendix C7: place the 2026 figure ================= */
+/* Every figure here is a FACTS record: kitces-notetakers-2025 (18, 30),
+   adoption-t3-2026 (42.9) and t3-2026-notetaker-shares (the tool rows). */
 (function(){
- var B=$('predBtns'),O=$('predOut'),opts=['First','Middle of the pack','Last'];
- opts.forEach(function(o,i){
-  var b=document.createElement('button');b.className='btn sel mini';b.type='button';b.textContent=o;
-  b.onclick=function(){
-   [].slice.call(B.children).forEach(function(c,j){c.classList.toggle('act',j===i)});
-   var ok=(i===2);
-   O.className='mpanel has';
-   O.innerHTML='<span class="hd">Your prediction</span>'+esc(o)+'<br><br><span class="hd">Published result</span>'+
-    (ok?'<span class="good">Correct \u2014 last.</span>':'<span class="flag">Last.</span>')+
-    ' The most-adopted tool ranked lowest on advisor satisfaction. Adoption measured convenience; satisfaction measured whether the four after-meeting steps got done.';
-   showSlope();if(typeof mark==='function')mark('ga3');
-  };
-  B.appendChild(b)});
+ var N=$('adNum'),K=$('adKey');if(!N||!K)return;var lk;
+ var KEYV=42.9;
+ function val(){var t=N.value.trim();if(t==='')return null;var v=Number(t);return (isFinite(v)&&v>=0&&v<=100)?v:null}
+ N.addEventListener('input',function(){lk.upd()});
+ function row(lab,v,cls,tag,sub){return '<div class="hbrow"><span class="hbl">'+lab+(tag||'')+'</span><span class="hbt"><i class="'+(cls||'')+'" style="width:'+v+'%"></i></span><span class="hbv">'+(sub||v)+'</span></div>'}
+ function reveal(ans){
+  var n=ans?val():null,fb;N.readOnly=true;
+  if(n===null)fb='42.9.';
+  else if(n<25)fb='42.9. You expected little movement. The 2025 figure from the first survey\u2019s publisher was already about 30.';
+  else if(n<=37)fb='42.9. You expected growth and it ran ahead of you. Between a 2024 survey and a 2026 one, more than double.';
+  else if(n<=48)fb='42.9. Close. Now the part that is harder to guess, below.';
+  else fb='42.9. Not yet a majority of that sample.';
+  var d=n===null?0:Math.round(Math.abs(n-KEYV)*10)/10;
+  K.innerHTML=(n!==null?'<p><b>You said '+n+': '+(d===0?'exactly the figure':d+(n<KEYV?' below':' above')+' the figure')+'.</b></p>':'')+'<p>'+fb+' Three surveys, three samples. Read the direction, not the slope.</p>';
+  $('adTrend').innerHTML=row('2024 \u00b7 advisory teams, Kitces (about)',18,'')+row('2025 \u00b7 advisors, Kitces (about)',30,'')+row('2026 \u00b7 respondents, T3',42.9,'s','<span class="tg2 k">\u2713 the figure</span>')+(n!==null?row('2026 \u00b7 your number',n,'w','<span class="tg2 w y">you</span>'):'');
+  $('adTools').innerHTML=row('Jump, 2026 \u00b7 rated 8.55',22.68,'s')+row('Jump, 2025',8.36,'')+row('Zocks, 2026 \u00b7 rated 8.35',10.22,'s')+row('Zocks, 2025',1.74,'')+row('Zoom Workplace, 2026 \u00b7 rated 7.66',6.37,'s');
+  $('adFig').style.display='block';
+  if(ans){try{K.focus()}catch(e){}}
+ }
+ lk=wireLock({lock:$('adLock'),show:$('adShow'),msg:$('adMsg'),gate:'ga3',reveal:reveal,empty:function(){return val()===null},
+  emptyMsg:'Type a number from 0 to 100 first, or use the other button to see the figure without one.'});
 })();
 
 /* ================= 12. What goes into the tool ================= */
