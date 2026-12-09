@@ -154,7 +154,7 @@ link:           https://artificialanalysis.ai/models
 published:      not applicable
 last_retrieved: 2026-08-13
 last_verified:
-retrieval_note: PULL-002 (session-2) carries a PARTIAL DATE, "2026-08". A month cannot be ordered against a day, which is where this record's version incoherence hid. The ordering rule now reports every partial date as a precondition failure AND orders it at its earliest possible day, so the v4.1.1 -> v4.1 regression against PULL-003 still fires. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Index versions v4.1, v4.1.1, v4.2 and v4.3 each have a dated announcement article on artificialanalysis.ai; each pull should cite the matching article so the version divergence is anchored. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-07: (semester overhaul, Phase 2 research) leaderboard and /models read in full. None of the models in the July and August pulls is on the board; the index is v5.0.2 and cost per task is on a different scale. The December rows are FACTS aa-frontier-scatter-2026-12 and aa-cost-frontier-2026-12; the pulls below stay as the record of what the pages plot. 2026-12-09: Session 1 no longer cites this record; its Appendix A7 chart was rebuilt on the December leaderboard read (src-aa-leaderboard, FACTS aa-frontier-scatter-2026-12).
+retrieval_note: PULL-002 (session-2) carries a PARTIAL DATE, "2026-08". A month cannot be ordered against a day, which is where this record's version incoherence hid. The ordering rule now reports every partial date as a precondition failure AND orders it at its earliest possible day, so the v4.1.1 -> v4.1 regression against PULL-003 still fires. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Index versions v4.1, v4.1.1, v4.2 and v4.3 each have a dated announcement article on artificialanalysis.ai; each pull should cite the matching article so the version divergence is anchored. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-07: (semester overhaul, Phase 2 research) leaderboard and /models read in full. None of the models in the July and August pulls is on the board; the index is v5.0.2 and cost per task is on a different scale. The December rows are FACTS aa-frontier-scatter-2026-12 and aa-cost-frontier-2026-12; the pulls below stay as the record of what the pages plot. 2026-12-09: Session 1 no longer cites this record; its Appendix A7 chart was rebuilt on the December leaderboard read (src-aa-leaderboard, FACTS aa-frontier-scatter-2026-12). Audit 2026-12-09 (overhaul Pass D): Session 2 Appendix B8 was rebuilt on the December 2026 leaderboard read (FACTS aa-cost-frontier-2026-12, chipped to src-aa-leaderboard), so the session-2 pull of this record (PULL-002, index v4.1.1, the August lineup) is retired from the page and its per-lesson lines are removed here.
 confidence:     M
 kind:           evidence
 moving_target:  true
@@ -162,11 +162,7 @@ figure_class:   benchmark_index
 index_version:  divergent, see the three pulls below
 recheck_before: every teaching of session-1 Appendix A7, session-2 Appendix B8 and session-4 Appendix D6
 scope:          A live leaderboard of capability index scores and cost per index task. Every figure drawn from it is a moving target and none of them is stable between terms.
-used_for.session-2: index scores and per-task costs for Opus 5, Fable 5, Sol, Opus 4.8 and Sonnet 5; how the cost per index task is measured and the kinds of question the index draws on, described in general terms
 used_for.session-4: benchmarks now reporting tokens and turns per task (Appendix D6)
-last_retrieved.session-2: 2026-08
-index_version.session-2: v4.1.1
-figures.session-2: index scores and per-task costs for Opus 5, Fable 5, Sol, Opus 4.8 and Sonnet 5; IDENTICAL to the session-1 pull under a later version string
 last_retrieved.session-4: 2026-08-13
 index_version.session-4: v4.1
 figures.session-4: none typed since 2026-09-25; the frontier and divergence charts left the page with the rebuild
@@ -182,15 +178,16 @@ link:           https://onlinelibrary.wiley.com/doi/10.1111/jels.12413
 published:      2025
 last_retrieved: [UNVERIFIED, needs source]
 last_verified:
-retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Published 23 April 2025, doi 10.1111/jels.12413 (preprint arXiv:2405.20362); RegLab page reglab.stanford.edu/publications/hallucination-free-assessing-the-reliability-of-leading-ai-legal-research-tools kept as the secondary. More than 200 queries, May 2024, and the 17 to 33 percent rates are confirmed; the 43 percent GPT-4 figure appears only in secondary posts (GAP, see register). Audit 2026-11-14: the arXiv preprint (2405.20362, PDF fetched and read) carries the figure in Figure 4, hallucinated responses Lexis 17%, Westlaw 33%, Practical Law 17%, GPT-4 43%, with GPT-4 accurate on 49%; the 43 percent GAP is closed against the preprint. The JELS page itself was not fetched, so last_retrieved does not move. Audit 2026-11-29: host not reachable from this build and not re-searched, being a stable identifier (DOI, statute, regulation, government or archive publication, or a fixed video); last confirmed 2026-10-27. Audit 2026-12-07: (semester overhaul, Phase 2 research) the arXiv version (2405.20362) was read: "each hallucinate between 17% and 33% of the time"; the journal page at the record link was not opened.
+retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Published 23 April 2025, doi 10.1111/jels.12413 (preprint arXiv:2405.20362); RegLab page reglab.stanford.edu/publications/hallucination-free-assessing-the-reliability-of-leading-ai-legal-research-tools kept as the secondary. More than 200 queries, May 2024, and the 17 to 33 percent rates are confirmed; the 43 percent GPT-4 figure appears only in secondary posts (GAP, see register). Audit 2026-11-14: the arXiv preprint (2405.20362, PDF fetched and read) carries the figure in Figure 4, hallucinated responses Lexis 17%, Westlaw 33%, Practical Law 17%, GPT-4 43%, with GPT-4 accurate on 49%; the 43 percent GAP is closed against the preprint. The JELS page itself was not fetched, so last_retrieved does not move. Audit 2026-11-29: host not reachable from this build and not re-searched, being a stable identifier (DOI, statute, regulation, government or archive publication, or a fixed video); last confirmed 2026-10-27. Audit 2026-12-07: (semester overhaul, Phase 2 research) the arXiv version (2405.20362) was read: "each hallucinate between 17% and 33% of the time"; the journal page at the record link was not opened. Audit 2026-12-08 (browser read A25): the journal page was read. "Volume22, Issue2 June 2025 Pages 216-242"; the tools "each hallucinate between 17% and 33% of the time"; "the sample size of 202 queries"; queries on Lexis+ AI, Ask Practical Law AI and GPT-4 "were run between March 22 and April 22, 2024", on Westlaw AI-AR "between May 23–27, 2024". The 43% GPT-4 figure is in a figure, not the text. So "tested May 2024" is true of Westlaw only; Session 2 now says March to May 2024.
 confidence:     H
 kind:           evidence
 moving_target:  false
 scope:          Over 200 preregistered legal queries, expert hand-scored, against Lexis+ AI, Westlaw AI-Assisted Research and GPT-4. Tools tested May 2024 — a historical fixture. The measured rates belong to the tools as they were on that date and must never be "updated".
-used_for.session-2: the measured hallucination rates for legal research tools
+used_for.session-2: the 17% to 33% hallucination range for legal research products on 202 queries run in March to May 2024 (section 05)
 used_for.session-3: the >17% / ~33% / 43% rates, the claim that tools made statements unsupported by the sources they cited, and the cross-study comparability caveat
 used_for.session-4: the 17%, 33% and 43% per-question error rates behind the 100-memo simulation (Appendix D5)
 used_for.session-5: the wrong-passage and unsupported-citation failure types (Appendix E3)
+last_retrieved.session-2: 2026-12-08
 ```
 
 ## src-openai-pricing
@@ -203,14 +200,13 @@ link:           https://developers.openai.com/api/docs/pricing
 published:      not applicable
 last_retrieved: [UNVERIFIED, needs source]
 last_verified:
-retrieval_note: The GPT-5.6 Sol, Terra and Luna rates in session-2 Appendix B8 entered the repository with the 2026-08 pull and no retrieval was recorded for them. openai.com was egress-blocked on 2026-09-12 when this record was written, so the rates are carried at M until the DW-081 re-pull records a retrieval. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): unreachable. The pricing page now lives on developers.openai.com (returned by search 2026-10-27); the Sol, Terra and Luna rates have changed since the August pull; re-pull from the model pages before teaching. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-07: (semester overhaul, Phase 2 research) pricing page read in full. MOVED: GPT-5.6 Sol $5 / $30, Terra $2 / $12, Luna $0.20 / $1.20, now behind the All models toggle; the flagship rows are GPT-6.2 Astra $8 / $40, GPT-6.2 Sol $2 / $10, GPT-6.1 Terra $1 / $5 and GPT-6 Luna $0.10 / $0.50 (FACTS openai-api-rates-gpt-5-6 and openai-api-lineup-and-rates). last_retrieved is not written because Session 2 still carries the August rates.
+retrieval_note: The GPT-5.6 Sol, Terra and Luna rates in session-2 Appendix B8 entered the repository with the 2026-08 pull and no retrieval was recorded for them. openai.com was egress-blocked on 2026-09-12 when this record was written, so the rates are carried at M until the DW-081 re-pull records a retrieval. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): unreachable. The pricing page now lives on developers.openai.com (returned by search 2026-10-27); the Sol, Terra and Luna rates have changed since the August pull; re-pull from the model pages before teaching. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-07: (semester overhaul, Phase 2 research) pricing page read in full. MOVED: GPT-5.6 Sol $5 / $30, Terra $2 / $12, Luna $0.20 / $1.20, now behind the All models toggle; the flagship rows are GPT-6.2 Astra $8 / $40, GPT-6.2 Sol $2 / $10, GPT-6.1 Terra $1 / $5 and GPT-6 Luna $0.10 / $0.50 (FACTS openai-api-rates-gpt-5-6 and openai-api-lineup-and-rates). last_retrieved is not written because Session 2 still carries the August rates. Audit 2026-12-09 (overhaul Pass D): the GPT-5.6 rates left Session 2 with the Appendix B8 rebuild; the OpenAI token prices now shown there are the ones Artificial Analysis records beside each row (FACTS aa-cost-frontier-2026-12).
 confidence:     M
 kind:           evidence
 moving_target:  true
 figure_class:   price
 recheck_before: every teaching of session-2 Appendix B8
 scope:          Per-token input and output rates for the GPT-5.6 Sol, Terra and Luna tiers, as carried in session-2's MODELS array.
-used_for.session-2: the OpenAI rates behind the blended token price and the cost estimator
 ```
 
 ## src-pricing
@@ -543,7 +539,7 @@ link:           https://www.gutenberg.org/ebooks/58881
 published:      1902
 last_retrieved: not applicable
 last_verified:
-retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Project Gutenberg #58881; Chapter II, Concerning Probability, begins on p. 3. Audit 2026-11-29: host not reachable from this build and not re-searched, being a stable identifier (DOI, statute, regulation, government or archive publication, or a fixed video); last confirmed 2026-10-27.
+retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Project Gutenberg #58881; Chapter II, Concerning Probability, begins on p. 3. Audit 2026-11-29: host not reachable from this build and not re-searched, being a stable identifier (DOI, statute, regulation, government or archive publication, or a fixed video); last confirmed 2026-10-27. Audit 2026-12-08 (browser read B17): the Project Gutenberg page lists the translators as Frederick Wilson Truscott and Frederick Lincoln Emory, eBook 58881; the page itself does not print 1902.
 confidence:     H
 kind:           background
 moving_target:  false
@@ -557,17 +553,18 @@ used_for.session-2: assigned reading behind Appendix B2; no measured claim rests
 title:          Prompting guide 101: A quick-start handbook for effective prompts
 author:         Google
 publisher:      Google
-link:           https://services.google.com/fh/files/misc/gemini-for-google-workspace-prompting-guide-101.pdf
+link:           https://web.archive.org/web/20260120054653/https://services.google.com/fh/files/misc/gemini-for-google-workspace-prompting-guide-101.pdf
 published:      2024-10
 last_retrieved: [UNVERIFIED, needs source]
 last_verified:
-retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. October 2024 edition; first edition April 2024. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read.
+retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. October 2024 edition; first edition April 2024. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read. Audit 2026-12-08 (browser read A04): the live link returns "File not found - 404"; the guide was read at the archive capture of 20 January 2026, https://web.archive.org/web/20260120054653/https://services.google.com/fh/files/misc/gemini-for-google-workspace-prompting-guide-101.pdf. Cover: "Prompting guide 101 / A quick-start handbook for effective prompts / October 2024 edition"; page 2: "The four main areas to consider when writing an effective prompt are: Persona, Task, Context, Format".
 confidence:     H
 kind:           evidence
 moving_target:  false
 scope:          The Persona-Task-Context-Format framework that session-2 Appendix B3 teaches and §02 scores against.
 used_for.session-2: the Persona-Task-Context-Format framework taught in Appendix B3 and scored in §02
 used_for.session-5: the Persona, Task, Context and Format names used to tag the sample prompt (Appendix E7)
+last_retrieved.session-2: 2026-12-08
 ```
 
 ## src-zheng-persona
@@ -580,12 +577,13 @@ link:           https://aclanthology.org/2024.findings-emnlp.888/
 published:      2024
 last_retrieved: [UNVERIFIED, needs source]
 last_verified:
-retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. doi 10.18653/v1/2024.findings-emnlp.888; 162 personas, 2,410 questions, four model families, null result confirmed. Supplement: the Wharton December 2025 replication. Audit 2026-11-29: host not reachable from this build and not re-searched, being a stable identifier (DOI, statute, regulation, government or archive publication, or a fixed video); last confirmed 2026-10-27.
+retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. doi 10.18653/v1/2024.findings-emnlp.888; 162 personas, 2,410 questions, four model families, null result confirmed. Supplement: the Wharton December 2025 replication. Audit 2026-11-29: host not reachable from this build and not re-searched, being a stable identifier (DOI, statute, regulation, government or archive publication, or a fixed video); last confirmed 2026-10-27. Audit 2026-12-08 (browser read A21): the ACL Anthology page was read; venue, pages 15126–15154, DOI 10.18653/v1/2024.findings-emnlp.888, "162 roles", "4 popular families of LLMs and 2,410 factual questions" and the null result confirmed.
 confidence:     H
 kind:           evidence
 moving_target:  false
 scope:          The study design and its null result: adding a persona to a system prompt did not improve measured performance.
 used_for.session-2: the study design and null result behind the caution on personas
+last_retrieved.session-2: 2026-12-08
 ```
 
 ## src-anthropic-fluency
@@ -616,12 +614,13 @@ link:           https://academic.oup.com/jla/article/16/1/64/7699227
 published:      2024
 last_retrieved: [UNVERIFIED, needs source]
 last_verified:
-retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Published version, doi 10.1093/jla/laae003 (preprint arXiv:2401.01301); open-access PDF at dho.stanford.edu/wp-content/uploads/Hallucinations_JLA.pdf. The 58, 69 and 88 percent rates are confirmed; the 800,000-question count appears only in a secondary post (GAP, see register). Audit 2026-11-14: the arXiv version (2401.01301, PDF fetched and read) states "In total, we execute more than 800,000 queries—200,000+ per LLM"; the count GAP is closed against the preprint. The OUP page answered 403 and was not fetched, so last_retrieved does not move. Audit 2026-11-29: host not reachable from this build and not re-searched, being a stable identifier (DOI, statute, regulation, government or archive publication, or a fixed video); last confirmed 2026-10-27. Audit 2026-12-07: (semester overhaul, Phase 2 research) the arXiv version (2401.01301, v2) was read: "between 58% of the time with ChatGPT 4 and 88% with Llama 2"; academic.oup.com answered 403. The abstract does not carry the 69% or the 800,000-question figures; those need the full text.
+retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Published version, doi 10.1093/jla/laae003 (preprint arXiv:2401.01301); open-access PDF at dho.stanford.edu/wp-content/uploads/Hallucinations_JLA.pdf. The 58, 69 and 88 percent rates are confirmed; the 800,000-question count appears only in a secondary post (GAP, see register). Audit 2026-11-14: the arXiv version (2401.01301, PDF fetched and read) states "In total, we execute more than 800,000 queries—200,000+ per LLM"; the count GAP is closed against the preprint. The OUP page answered 403 and was not fetched, so last_retrieved does not move. Audit 2026-11-29: host not reachable from this build and not re-searched, being a stable identifier (DOI, statute, regulation, government or archive publication, or a fixed video); last confirmed 2026-10-27. Audit 2026-12-07: (semester overhaul, Phase 2 research) the arXiv version (2401.01301, v2) was read: "between 58% of the time with ChatGPT 4 and 88% with Llama 2"; academic.oup.com answered 403. The abstract does not carry the 69% or the 800,000-question figures; those need the full text. Audit 2026-12-08 (browser read A27): the journal page was read. "LLMs hallucinate between 58% (ChatGPT 4) and 88% (Llama 2) of the time"; "we execute more than 800,000 queries—200,000+ per LLM"; four LLMs, including Google's PaLM 2. The 69% GPT-3.5 figure is not in the text (figure only). Session 2 now prints the 58 to 88 range and "queries", and no longer prints 69%.
 confidence:     H
 kind:           evidence
 moving_target:  false
 scope:          General-purpose models over more than 800,000 verifiable legal questions, 58-88% hallucination; GPT-4 58%, GPT-3.5 69%, Llama 2 88%. Those three model names are a HISTORICAL FIXTURE: the finding is about those models and updating them to current names would falsify it.
-used_for.session-2: the general-purpose model hallucination rates in the citation-failure section
+used_for.session-2: the 58% to 88% hallucination range for general-purpose models across more than 800,000 queries (section 05)
+last_retrieved.session-2: 2026-12-08
 ```
 
 ## src-charlotin
@@ -641,8 +640,8 @@ moving_target:  true
 figure_class:   cumulative_counter
 recheck_before: every teaching of session-2 §05
 scope:          A running count of court cases in which fabricated citations were filed. Cumulative counts as reported through a secondary tracker; the number only ever rises.
-used_for.session-2: the cumulative count of filed fabricated citations
-last_retrieved.session-2: 2026-06
+used_for.session-2: that a database of court findings of fabricated content exists; no count is printed (section 05)
+last_retrieved.session-2: 2026-12-07
 figures.session-2: the cumulative count the page states as of 9 June 2026; the database showed 2,417 cases on 2026-12-07
 ```
 
@@ -675,12 +674,11 @@ link:           https://www.kitces.com/blog/advisor-productivity-key-drivers-pra
 published:      2025
 last_retrieved: 2026-11-29
 last_verified:
-retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Kitces states about two hours of prep plus follow-up per meeting, more than an hour per meeting hour, not one hour per two-hour meeting; dated 2025 on 2024 data, not August 2026; the Advisor360 reliance figure was not found (GAP, see register). Audit 2026-11-14: a search result on businesswire.com attributes "just 3% rely on AI-generated financial recommendations" to Advisor360's 2026 Connected Wealth Report (300 advisors, released 13 January 2026), not to Kitces; the release answered 403 and was not read. The two Session 2 chips on the 3% figure still point here (register). Later on 2026-11-14: the two Session 2 chips on the 3% figure moved to the new record src-advisor360-2026. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record).
+retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Kitces states about two hours of prep plus follow-up per meeting, more than an hour per meeting hour, not one hour per two-hour meeting; dated 2025 on 2024 data, not August 2026; the Advisor360 reliance figure was not found (GAP, see register). Audit 2026-11-14: a search result on businesswire.com attributes "just 3% rely on AI-generated financial recommendations" to Advisor360's 2026 Connected Wealth Report (300 advisors, released 13 January 2026), not to Kitces; the release answered 403 and was not read. The two Session 2 chips on the 3% figure still point here (register). Later on 2026-11-14: the two Session 2 chips on the 3% figure moved to the new record src-advisor360-2026. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Audit 2026-12-09 (overhaul Pass D): the last Session 2 chip on this record, on the 3% figure in the seven-step key, moved to src-advisor360-2026, so used_for.session-2 is removed.
 confidence:     M
 kind:           evidence
 moving_target:  false
 scope:          About two hours of preparation and follow-up per client meeting, more than one hour per meeting hour.
-used_for.session-2: the prep-and-follow-up hour ratio
 ```
 
 ## src-morningstar
@@ -689,16 +687,17 @@ used_for.session-2: the prep-and-follow-up hour ratio
 title:          AI for advisors: Enhancing client conversations
 author:         Labotka, D.
 publisher:      Morningstar
-link:           https://www.morningstar.com/business/insights/blog/client-engagement/financial-advisor-ai-conversations
+link:           https://www.morningstar.com/business/insights/blog/financial-advisor-ai-conversations
 published:      2025-11
 last_retrieved: [UNVERIFIED, needs source]
 last_verified:
-retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Listed as November 2025 (2025-11-06 in one index); the earlier 2025-10-15 date is not supported. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read.
+retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Listed as November 2025 (2025-11-06 in one index); the earlier 2025-10-15 date is not supported. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read. Audit 2026-12-08 (browser read B35): the page was read at its final URL (the /client-engagement/ segment is gone): "AI for Advisors: Enhancing Client Conversations November 6, 2025 Danielle Labotka".
 confidence:     M
 kind:           background
 moving_target:  false
 scope:          Assigned reading for session-2. No page claim rests on it.
 used_for.session-2: assigned reading; no page claim rests on it
+last_retrieved.session-2: 2026-12-08
 ```
 
 ## src-finra2614
@@ -730,12 +729,13 @@ link:           https://www.businesswire.com/news/home/20260113913247/en/
 published:      2026-01-13
 last_retrieved: [UNVERIFIED, needs source]
 last_verified:
-retrieval_note: NOT RETRIEVED. businesswire.com answered 403 to this build's fetch on 2026-11-14. A search result on the publisher's domain gives the release date, a survey of 300 advisors fielded in fall 2025, and the sentence "just 3% rely on AI-generated financial recommendations", which is why the confidence is M. Added 2026-11-14 at the instructor's instruction, to take the two Session 2 chips on the 3% figure off src-kitces-productivity, which never carried it. Audit 2026-11-29: confirmed by search, page not read; Advisor360 hosts the report itself at advisor360.com/connected-wealth-report-2026 (with the press release on Business Wire as linked). Audit 2026-12-07: (semester overhaul, Phase 2 research) the report PDF (advisor360.com/hubfs/Website/Connected%20Wealth%20Report/2026%20CWR/2026-CWR-Advisors-and-AI.pdf) answered the registry pass once the host was allowed: "Advisor360° surveyed 300 financial advisors" and "93% of Advisors Want Final Say on AI Outputs" are in its text; the 3% figure was not found in the text layer (the figures are charts), so it stays unconfirmed.
+retrieval_note: NOT RETRIEVED. businesswire.com answered 403 to this build's fetch on 2026-11-14. A search result on the publisher's domain gives the release date, a survey of 300 advisors fielded in fall 2025, and the sentence "just 3% rely on AI-generated financial recommendations", which is why the confidence is M. Added 2026-11-14 at the instructor's instruction, to take the two Session 2 chips on the 3% figure off src-kitces-productivity, which never carried it. Audit 2026-11-29: confirmed by search, page not read; Advisor360 hosts the report itself at advisor360.com/connected-wealth-report-2026 (with the press release on Business Wire as linked). Audit 2026-12-07: (semester overhaul, Phase 2 research) the report PDF (advisor360.com/hubfs/Website/Connected%20Wealth%20Report/2026%20CWR/2026-CWR-Advisors-and-AI.pdf) answered the registry pass once the host was allowed: "Advisor360° surveyed 300 financial advisors" and "93% of Advisors Want Final Say on AI Outputs" are in its text; the 3% figure was not found in the text layer (the figures are charts), so it stays unconfirmed. Audit 2026-12-08 (browser reads A09 and B04): the Business Wire release was read. Dated "Jan 13, 2026"; "just 3% rely on AI-generated financial recommendations"; the body says 300 advisors and the About section 301; fielded "in the fall 2025 by FUSE Research Network". The 3% is a press-release figure, not in the report text.
 confidence:     M
 kind:           evidence
 moving_target:  false
 scope:          Advisor360's survey of 300 financial advisors, fielded in fall 2025 and released 13 January 2026: 3% rely on AI-generated financial recommendations. A vendor survey; the figure is directional.
-used_for.session-2: the roughly 3% of advisors who rely on a model's recommendation, set against the adoption share (§03 and the retrieval bridge)
+used_for.session-2: the roughly 3% of advisors who rely on a model's recommendation, set against the adoption share (section 03 and its key, and the discussion card)
+last_retrieved.session-2: 2026-12-08
 ```
 
 ## src-eo-14434
@@ -2559,7 +2559,7 @@ moving_target:  false
 figure_class:   regulatory_date
 recheck_before: any teaching of session-2 Appendix B9
 scope:          The simplified method for a late portability election: an estate not required to file under IRC 6018(a) may elect portability on a complete Form 706 filed on or before the fifth anniversary of death, which supersedes the second anniversary in Rev. Proc. 2017-34; later relief only by private letter ruling under Treas. Reg. 301.9100-3.
-used_for.session-2: the late portability election and its fifth-anniversary limit behind the key to the fifth triage item (Appendix B9)
+used_for.session-2: the late portability election and its fifth-anniversary limit behind the key to the sixth triage item (Appendix B9)
 last_retrieved.session-2:2026-12-07
 figures.session-2: the fifth anniversary of death as the limit, and a death in 2021 reaching it during 2026 (FACTS portability-late-election, read 2026-10-11)
 ```
@@ -2597,11 +2597,11 @@ used_for.case-4: the 30-day customer notice, the 72-hour notice a service provid
 title:          SECURE 2.0 Act of 2022, section 107 (increase in age for required beginning date)
 author:         United States Congress
 publisher:      Division T of the Consolidated Appropriations Act, 2023, Pub. L. 117-328
-link:           https://www.congress.gov/bill/117th-congress/house-bill/2617
+link:           https://www.govinfo.gov/content/pkg/PLAW-117publ328/html/PLAW-117publ328.htm
 published:      2022-12-29
 last_retrieved: 2026-10-12
 last_verified:
-retrieval_note: Citation and effect verified 2026-10-12 from three secondary summaries (Milliman, Foley, Kilpatrick Townsend) found by web search; congress.gov is not reachable from the build container, so the statutory text itself was not fetched. Applicable age 73 for those born 1951 to 1959 and 75 for 1960 and later; the 1959 cohort was clarified by the May 2023 chairs' letter and the July 2024 proposed regulations. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Audit 2026-11-29: host not reachable from this build and not re-searched, being a stable identifier (DOI, statute, regulation, government or archive publication, or a fixed video); last confirmed 2026-10-27.
+retrieval_note: Citation and effect verified 2026-10-12 from three secondary summaries (Milliman, Foley, Kilpatrick Townsend) found by web search; congress.gov is not reachable from the build container, so the statutory text itself was not fetched. Applicable age 73 for those born 1951 to 1959 and 75 for 1960 and later; the 1959 cohort was clarified by the May 2023 chairs' letter and the July 2024 proposed regulations. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Audit 2026-11-29: host not reachable from this build and not re-searched, being a stable identifier (DOI, statute, regulation, government or archive publication, or a fixed video); last confirmed 2026-10-27. Audit 2026-12-08 (overhaul Phase 5, batch 2): the statute text was read at the Government Publishing Office, https://www.govinfo.gov/content/pkg/PLAW-117publ328/html/PLAW-117publ328.htm; section 107 reads "(I) In the case of an individual who attains age 72 after December 31, 2022, and age 73 before January 1, 2033, the applicable age is 73. (II) In the case of an individual who attains age 74 after December 31, 2032, the applicable age is 75." congress.gov was still behind a challenge page on the 2026-12-08 browser read. Audit 2026-12-09 (Pass D): the statement that 73 applies to births 1951 to 1959 in the note above is superseded; the birth-year cohorts on the pages (1951 through 1958 at 73, 1959 reserved, 1960 and later at 75) are those of the final regulations and are chipped to src-td10001, not to this record. Session 2 and Case 2 now agree.
 content_changed:
 confidence:     M
 kind:           authority
@@ -2609,10 +2609,10 @@ moving_target:  false
 figure_class:   none
 recheck_before: any teaching of session-2 §05
 scope:          The statutory source of the applicable age for required minimum distributions; named as a citation inside the session-2 citation-triage items, evidencing no page claim.
-used_for.session-2: named as a cited authority in the citation-triage items (sound citation; also the planted mis-citation that attributes the wrong age to it)
-last_retrieved.session-2: 2026-10-12
+used_for.session-2: named as the authority in statement D of the Case 2 opener and in the planted mis-citation of the citation triage; the birth-year cohorts are chipped to src-td10001
+last_retrieved.session-2: 2026-12-08
 figures.session-2: none (the item text carries the applicable ages; the case facts carry Meg's and David's years)
-used_for.case-2: the section named in statement D of the exercise draft, and in the log rows for the planted age 73 and the corrected age 75, with the 1951 to 1958 and 1960 cohorts
+used_for.case-2: the section named in statement D of the exercise draft and in the log rows for the planted age 73 and the corrected age 75; the birth-year cohorts are chipped to src-td10001
 ```
 
 ## src-td10001
@@ -2633,8 +2633,8 @@ moving_target:  false
 figure_class:   none
 recheck_before: any teaching of session-2 §05
 scope:          The 2024 final regulations on required minimum distributions, Treas. Reg. §§ 1.401(a)(9)-1 to -9; named as a citation inside the session-2 citation-triage items.
-used_for.session-2: named as a cited authority in the citation-triage items
-last_retrieved.session-2: 2026-10-12
+used_for.session-2: the applicable ages by birth year in the Case 2 opener key (73 for births 1951 through 1958, the 1959 paragraph reserved, 75 for births on or after 1 January 1960), and the sound citation in the triage
+last_retrieved.session-2: 2026-11-29
 figures.session-2: none
 used_for.case-2: the final regulations named beside SECURE 2.0 section 107 for the corrected age 75, in the log's corrected-D row; and that they set age 73 for people born 1951 through 1958 and reserve 1959
 ```
@@ -2673,7 +2673,7 @@ link:           https://www.irs.gov/forms-pubs/about-form-8606
 published:      annual
 last_retrieved: 2026-10-12
 last_verified:
-retrieval_note: Scope verified 2026-10-12 from the 2022 to 2025 instruction texts found by web search (nondeductible contributions, distributions with basis, conversions to Roth IRAs, Roth distributions); irs.gov is not reachable from the build container, so the current form was not fetched. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Current instructions are the 2025 revision. Audit 2026-11-29: host not reachable from this build and not re-searched, being a stable identifier (DOI, statute, regulation, government or archive publication, or a fixed video); last confirmed 2026-10-27.
+retrieval_note: Scope verified 2026-10-12 from the 2022 to 2025 instruction texts found by web search (nondeductible contributions, distributions with basis, conversions to Roth IRAs, Roth distributions); irs.gov is not reachable from the build container, so the current form was not fetched. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Current instructions are the 2025 revision. Audit 2026-11-29: host not reachable from this build and not re-searched, being a stable identifier (DOI, statute, regulation, government or archive publication, or a fixed video); last confirmed 2026-10-27. Audit 2026-12-08 (overhaul Phase 5, batch 1): the About page and the 2025 instructions were read. "Use Form 8606 to report: ... Conversions from traditional, SEP, or SIMPLE IRAs to Roth IRAs". The instructions contain no "in-plan" and no "designated Roth" text, so the form does not cover a conversion inside an employer plan. Audit 2026-12-09 (Pass D): Case 2 log row B no longer rests its Verified mark on this page; the row is shown as open.
 content_changed:
 confidence:     M
 kind:           authority
@@ -2681,10 +2681,10 @@ moving_target:  true
 figure_class:   none
 recheck_before: any teaching of session-2 §05
 scope:          The form on which a Roth conversion and any IRA basis are reported; named as a citation inside the session-2 citation-triage items.
-used_for.session-2: named as a cited authority in the citation-triage items
-last_retrieved.session-2: 2026-10-12
+used_for.session-2: appears in the Case 2 log inside the opener (row B, shown as open)
+last_retrieved.session-2: 2026-12-08
 figures.session-2: none
-used_for.case-2: the IRS form page linked in the log's row for statement B, the conversion tax rule
+used_for.case-2: linked in the log row for statement B as a page that was read and does not cover an in-plan conversion; the row is open
 ```
 
 ## src-aa-leaderboard
@@ -2709,6 +2709,8 @@ used_for.session-1: the Appendix A7 chart (eight models, score against cost per 
 last_retrieved.session-1: 2026-12-08
 index_version.session-1: v5.0.1
 figures.session-1: four index scores with their effort settings, 2026-11-14 (FACTS leaderboard-snapshot-aa)
+used_for.session-2: index score, cost per index task and token prices for the seven models in the Appendix B8 ranking, and the definition of the cost-per-task unit
+last_retrieved.session-2: 2026-12-07
 ```
 
 ## src-aa-index
@@ -2900,11 +2902,11 @@ figures.session-4: 78% of RIAs with no written AI policy, 35% at regional, indep
 title:          Illinois Income Tax Act, 35 ILCS 5/203(a)(2)(F): the subtraction for federally taxed retirement income
 author:         Illinois General Assembly
 publisher:      Illinois Compiled Statutes
-link:           https://www.ilga.gov/legislation/ilcs/fulltext.asp?DocName=003500050K203
+link:           https://www.ilga.gov/Documents/legislation/ilcs/documents/003500050K203.htm
 published:      not applicable
 last_retrieved: 2026-10-12
 last_verified:
-retrieval_note: Verified 2026-10-12 by web search from a tax-preparation guide (TaxSlayer, Form IL-1040 line 5) and Illinois Department of Revenue general information letters as summarised by a rulings aggregator (IT 10-0025-GIL, IT 15-0008-GIL on a rollover to a Roth IRA, IT 23-0005-GIL): the subtraction reaches amounts included in federal income under IRC 402(a), 402(c), 403(a), 403(b), 406(a), 407(a) and 408, so a conversion from a qualified plan or IRA is subtractable to the extent included in federal AGI; general information letters are not binding on the Department. ilga.gov is not reachable from the build container, so the statutory text itself was not fetched. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Newest Department guidance found: IT 26-0004-GIL (2026-04-23). Audit 2026-11-29: host not reachable from this build and not re-searched, being a stable identifier (DOI, statute, regulation, government or archive publication, or a fixed video); last confirmed 2026-10-27.
+retrieval_note: Verified 2026-10-12 by web search from a tax-preparation guide (TaxSlayer, Form IL-1040 line 5) and Illinois Department of Revenue general information letters as summarised by a rulings aggregator (IT 10-0025-GIL, IT 15-0008-GIL on a rollover to a Roth IRA, IT 23-0005-GIL): the subtraction reaches amounts included in federal income under IRC 402(a), 402(c), 403(a), 403(b), 406(a), 407(a) and 408, so a conversion from a qualified plan or IRA is subtractable to the extent included in federal AGI; general information letters are not binding on the Department. ilga.gov is not reachable from the build container, so the statutory text itself was not fetched. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Newest Department guidance found: IT 26-0004-GIL (2026-04-23). Audit 2026-11-29: host not reachable from this build and not re-searched, being a stable identifier (DOI, statute, regulation, government or archive publication, or a fixed video); last confirmed 2026-10-27. Audit 2026-12-08 (browser read B13): 35 ILCS 5/203(a)(2)(F) read on ilga.gov at the Documents URL now on this record: "(F) An amount equal to all amounts included in such total pursuant to the provisions of Sections 402(a), 402(c), 403(a), 403(b), 406(a), 407(a), and 408 of the Internal Revenue Code, or included in such total as distributions under the provisions of any retirement or disability plan for employees of any governmental agency or unit, or retirement payments to retired partners". The subparagraph names IRC 408 and not 408A; that the subtraction reaches Roth-conversion income rests on Illinois Department of Revenue guidance, which was not read.
 content_changed:
 confidence:     M
 kind:           authority
@@ -2913,8 +2915,8 @@ figure_class:   none
 recheck_before: any teaching of session-2 and case-2
 scope:          The Illinois provision behind CASE.md E.3's treatment of a Roth conversion as federally taxed and subtracted on the Illinois return; named as a citation inside the session-2 citation-triage items and the case-2 verification log, evidencing no page claim of its own.
 used_for.session-2: named as a cited authority in the Case 2 opener's statement about the Illinois subtraction
-used_for.case-2: the Illinois row of the citation verification log
-last_retrieved.session-2: 2026-10-12
+used_for.case-2: the Illinois row of the citation verification log, with the subparagraph quoted and the open point that it names section 408 and not 408A
+last_retrieved.session-2: 2026-12-08
 figures.session-2: none
 ```
 
@@ -3212,6 +3214,8 @@ moving_target:  true
 figure_class:   vendor_policy
 recheck_before: every teaching of the Session 3 and Session 5 sections that name the plugin
 scope:          What the plugin is in the vendor's words: a bundle of connectors and workflow skills installed from the plugin directory, not a model or an app; it drafts and holds notes, emails and CRM updates for approval, places no trades and gives no investment advice. The connector list changes.
+used_for.session-2: that the adviser plugin drafts notes, emails and record updates and holds them for approval (section 03 key and section 04)
+last_retrieved.session-2: 2026-12-07
 ```
 
 ## src-chatgpt-pricing
@@ -3329,6 +3333,8 @@ moving_target:  true
 figure_class:   vendor_policy
 recheck_before: every teaching of Session 2 sections 01 and the delegation section
 scope:          Anthropic's general prompting guide. Used for: soften emphasis written for older models; explain why instead of bare commands; a one-sentence role sets focus and tone; examples steer format, tone and structure; and the system-prompt block "Payments, account numbers, and financial records" ("Never initiate, send or release a payment, withdrawal or transfer of money yourself ... Prepare the payment request and leave the release to a person"; "The block guides Claude and doesn't enforce anything, so have a person approve each call to any tool that can move money.").
+used_for.session-2: the vendor's instruction to its own model to prepare a payment and leave the release to a person, and never to send a message as a named person who has not read and approved it (sections 03 and 04)
+last_retrieved.session-2: 2026-12-07
 ```
 
 ## src-anthropic-prompting-newest
@@ -3349,6 +3355,8 @@ figure_class:   vendor product documentation
 recheck_before: every teaching of Session 2; the page is replaced when a newer model ships
 scope:          The vendor's prompting page for its newest model; the title and link change with each release, so name the model on a page only through a FACTS chip. Used for: prefer general instructions over prescriptive steps; an instruction containing "never" is treated as absolute; stale cautions build up through memory and instruction files; most of the capability gain arrives by high effort; write the final report "for an intelligent but low-context reader"; approve specifically ("Yes, run the migration on the staging database") instead of "continue".
 used_for.session-1: that most of the capability gain comes at High effort and that above High the gain is uneven, behind the Max option in Appendix A9
+used_for.session-2: "ask for approval before deleting files" in place of "never delete files"; say exactly what you want when telling a tool to keep going; remove instructions that ask for written-out reasoning (section 04)
+last_retrieved.session-2: 2026-12-07
 ```
 
 ## src-openai-prompt-guidance
@@ -3386,6 +3394,8 @@ confidence:     H
 kind:           evidence
 moving_target:  false
 scope:          OpenAI's plain-language guide. Used for the four parts of a clear assignment ("the result you want, who it's for, the relevant context and constraints, and what counts as done") and for decision boundaries ("State which actions can proceed independently and which require approval, replacing blanket \"always ask\" rules with clear boundaries.").
+used_for.session-2: the four parts of a clear assignment and stated approval boundaries in place of a blanket "always ask" (section 04)
+last_retrieved.session-2: 2026-12-07
 ```
 
 ## src-anthropic-chrome-permissions
@@ -3424,6 +3434,8 @@ moving_target:  true
 figure_class:   vendor_policy
 recheck_before: every teaching of Session 4
 scope:          The vendor's own account of browser-agent risk: "You remain responsible for all browser actions taken by Claude performed on your behalf."; it advises against use for "Managing financial accounts or investments"; Claude is prohibited from "Engaging in stock trading or investment transactions"; "Important: The risk is not zero."; attack success "less than 0.08% against our internal testing" (the vendor's internal figure, not an independent one); whatever is visible in a tab can be captured in screenshots.
+used_for.session-2: the vendor's advice against using its browser tool for managing financial accounts or investments (section 03)
+last_retrieved.session-2: 2026-12-07
 ```
 
 ## src-anthropic-cowork-safely
@@ -3478,6 +3490,8 @@ confidence:     M
 kind:           evidence
 moving_target:  false
 scope:          Preprint, abstract only: "even the strongest frontier models maintain link validity above 94% and relevance above 80%, yet achieve only 39-77% factual accuracy"; accuracy falls as tool calls rise from 2 to 150. Not peer reviewed; an LLM-as-judge method; the models tested are earlier than the December 2026 flagships. Label it a preprint wherever it is cited.
+used_for.session-2: the estimate that opens section 05: link validity above 94% against 39 to 77% factual accuracy, and accuracy falling as tool calls rise; labelled a preprint with the abstract read
+last_retrieved.session-2: 2026-12-07
 ```
 
 ## src-rao-2026
