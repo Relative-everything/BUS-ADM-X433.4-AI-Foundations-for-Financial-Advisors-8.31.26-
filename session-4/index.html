@@ -2220,6 +2220,14 @@ body:not(.reveal) #ovr{display:none}
 #sW1 .tsmcount{position:absolute;left:0;top:0;font-family:var(--font-code);font-size:var(--fs-label);font-weight:700;color:var(--ink);white-space:nowrap}
 #sW1 .tsmcount:not(:empty)::before{content:"";display:inline-block;width:9px;height:9px;border-radius:var(--radius-pill);background:var(--gold);margin-right:5px;vertical-align:-1px}
 #sW1 #tsLampOut .s4stamp{margin:2px 8px 6px 0}
+#sW1 .tspinin{display:grid;grid-template-columns:minmax(0,1fr) 90px;gap:6px 12px;align-items:center;max-width:460px;margin:10px 0;font-family:var(--font-ui);font-size:var(--fs-small)}
+#sW1 .tspinin input{width:90px;min-height:40px;font:inherit;padding:6px 8px;border:1.5px solid var(--line);border-radius:var(--radius-sm);background:var(--card);color:var(--ink)}
+#sW1 .tsmine{position:relative;height:0}
+#sW1 .tsmine.on{height:26px}
+#sW1 .tsmine .tspin{top:0;color:var(--gold);font-weight:700}
+#sW1 .tsmine .tspin::before{top:auto;bottom:-6px;background:var(--gold)}
+#sW1 [hidden]{display:none!important}
+#sW1 .wmcard{margin-bottom:18px}
 #sW1 .tsmpins{position:relative;height:0;transition:height .25s}
 #sW1 .tsmpins.on{height:30px}
 #sW1 .tspin{position:absolute;top:4px;transform:translateX(-50%);display:none;align-items:center;gap:2px;font-family:var(--font-code);font-size:var(--fs-label);color:var(--muted);white-space:nowrap}
@@ -4541,6 +4549,7 @@ DECISION: (the person fills in, after reading: what they
   <!-- APXSTUB:BEGIN --><div class="apxstub"><b>D5 &middot; What Checking Costs</b><span>5 min &middot; standard &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
   <div class="eyebrow"><span>Appendix D5 &middot; The verification burden</span><span class="mins">5 min</span></div>
   <h2>What Checking Costs</h2>
+  <p class="backl"><a href="#s7">Back to section 04, the record an examiner can re-check</a></p>
 
   <p class="pull">Session 1: why it happens. Session 3: how often. Session 4: what it costs you.</p>
 
@@ -4550,7 +4559,7 @@ DECISION: (the person fills in, after reading: what they
     <p class="hint">Each memo rests on five answers from a research tool, each wrong 17% of the time, the best tool's rate in the Stanford test below. Nobody checks. How many of 100 memos carry at least one wrong answer?</p>
     <label class="fl" for="mmGuess">Your guess: <span id="mmGuessVal">20</span> of 100</label>
     <input type="range" id="mmGuess" min="0" max="100" value="20">
-    <div class="row"><button class="btn" id="mmLock" type="button" data-commit>Lock my guess</button><button class="btn ghost" id="mmRun" type="button">Run 100 memos</button><button class="btn ghost" id="mmCheck" type="button" disabled>Check every answer</button></div>
+    <div class="row"><button class="btn" id="mmLock" type="button" data-commit>Lock my guess</button><button class="btn ghost" id="mmRun" type="button">Run 100 memos</button><button class="btn ghost mini" id="mmSkip" type="button">Run without a guess</button><button class="btn ghost" id="mmCheck" type="button" disabled>Check every answer</button></div>
     <div class="mmfig"><div id="mmGrid" class="mmgrid"></div><div id="mmSky"></div></div>
     <p class="cap" id="mmKey"><span class="kit"><i class="ksw" data-sw="clean"></i>one memo, a line per answer</span><span class="kit"><i class="ksw" data-sw="hit"></i>carries a wrong answer</span><span class="kit"><i class="ksw" data-sw="caught"></i>&#10003; caught by checking</span></p>
     <div id="mmOut" class="mpanel" aria-live="polite"><span class="hd">Result</span><span class="nil">Drag to your guess, lock it, then run.</span></div>
@@ -4581,6 +4590,7 @@ DECISION: (the person fills in, after reading: what they
   <!-- APXSTUB:BEGIN --><div class="apxstub"><b>D6 &middot; When a Source Goes Stale</b><span>13 min &middot; standard &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
   <div class="eyebrow"><span>Appendix D6 &middot; Source staleness</span><span class="mins">13 min</span></div>
   <h2>When a Source Goes Stale</h2>
+  <p class="backl"><a href="#s7">Back to section 04, the record an examiner can re-check</a></p>
 
   <p class="big">Wolfram's essay, the reading behind Sessions 1 to 3, was written in February 2023 about a 2020 model.</p>
 
@@ -4589,6 +4599,7 @@ DECISION: (the person fills in, after reading: what they
     <h4>Still True of the Tool You Use?</h4>
     <p class="hint">Call both claims first. Then drag each one to now and watch what changes: the sentence, or the tool.</p>
     <div class="quiz" id="staleQuiz" style="margin:0;border:none;padding:0"></div>
+    <div class="row"><button class="btn ghost mini" id="staleShow" type="button">Show both at now without calling</button></div>
     <div id="staleKey" class="mpanel keyhide" style="display:none" aria-live="polite"></div>
   </div>
 
@@ -4605,9 +4616,10 @@ DECISION: (the person fills in, after reading: what they
 
   <ul class="pts">
     <li><b>Staleness hides in an assumption:</b> that your tool has the dial, or answers straight away.</li>
+    <li><b>The test to carry out of this section:</b> what would have had to change for this sentence to be wrong today? Ask it of the oldest source you rely on at work.</li>
   </ul>
 
-  <p class="src">Wolfram (2023), "It's Just Adding One Word at a Time": the temperature passage and its one-pass description of the model <span class="conf h" data-src="src-wolfram">H</span>. Anthropic, Model deprecations, retrieved 27 October 2026: temperature removed from the API <span class="conf h" data-src="src-anthropic-deprecations">H</span>. Anthropic, Change the model, effort, and thinking settings, retrieved 20 August 2026 <span class="conf h" data-src="src-effort">H</span>. Artificial Analysis, tokens and turns per task as reported measures <span class="conf m" data-src="src-aa">M</span>. The two drawings are illustrative, made for this page <span class="conf l" data-src="src-case">L</span>. Anthropic pages opened 27 September 2026, one behind each card of the deck: memory in the Claude app <span class="conf h" data-src="src-claude-memory">H</span>; context engineering <span class="conf h" data-src="src-anthropic-ctx-eng">H</span>; thinking, built in since February 2025 <span class="conf h" data-src="src-anthropic-thinking">H</span>; the Model Context Protocol, web search and integrations <span class="conf h" data-src="src-anthropic-mcp">H</span>; context windows and context rot <span class="conf h" data-src="src-context-windows">H</span>; Agent Skills <span class="conf h" data-src="src-agent-skills">H</span>; building effective agents and the agent loop, December 2024 <span class="conf h" data-src="src-anthropic-agents">H</span>.</p>
+  <p class="src">Wolfram (2023), "It's Just Adding One Word at a Time": the temperature passage and its one-pass description of the model <span class="conf h" data-src="src-wolfram">H</span>. Anthropic, Model deprecations: temperature, top_p and top_k removed in API version 2026-10-21 <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-sampling-params-removed">H</span>. Anthropic, Change the model, effort, and thinking settings <span class="conf h" data-src="src-effort" data-fact="claude-effort-menu">H</span>. Artificial Analysis, output tokens per task as a reported measure <span class="conf m" data-src="src-aa">M</span>. The two drawings are illustrative, made for this page <span class="conf l" data-src="src-case">L</span>. Anthropic pages, one behind each card of the deck: memory in the Claude app <span class="conf h" data-src="src-claude-memory">H</span>; context engineering <span class="conf h" data-src="src-anthropic-ctx-eng">H</span>; thinking, built in since February 2025 <span class="conf h" data-src="src-anthropic-thinking">H</span>; the Model Context Protocol, web search and integrations <span class="conf h" data-src="src-anthropic-mcp">H</span>; context windows and context rot <span class="conf h" data-src="src-context-windows">H</span>; Agent Skills <span class="conf h" data-src="src-agent-skills">H</span>; building effective agents and the agent loop, December 2024 <span class="conf h" data-src="src-anthropic-agents">H</span>.</p>
 
   <div class="check" data-gate="ga3"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Call both claims before you drag either one to now.</div></div>
 
@@ -4617,13 +4629,14 @@ DECISION: (the person fills in, after reading: what they
   <!-- APXSTUB:BEGIN --><div class="apxstub"><b>D7 &middot; The Audit Trail for One AI-Assisted Deliverable</b><span>7 min &middot; standard &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
   <div class="eyebrow"><span>Appendix D7 &middot; Audit trail</span><span class="mins">7 min</span></div>
   <h2>The Audit Trail for One AI-Assisted Deliverable</h2>
+  <p class="backl"><a href="#s7">Back to section 04, the record an examiner can re-check</a></p>
 
   <p class="big">An audit trail lets someone who was not there re-run what you did. It takes five lines: the prompt, the model and the date, the inputs, the checks, and your decision.</p>
 
-  <div class="panel" data-task="t-sAud" data-comp="builder-assembler" data-commit-in=".s9opt">
+  <div class="panel" data-task="t-sAud" data-comp="builder-assembler">
     <span class="do">Do this now: 5 minutes</span>
     <h4>Assemble the Trail for the Coles&rsquo; Review Summary</h4>
-    <p class="hint">One deliverable: a summary of the Coles&rsquo; file, run on a pseudonymized copy. Pick one version of each line. A reviewer can re-run a line, or has nothing to re-run.</p>
+    <p class="hint">One deliverable: a summary of the Coles&rsquo; file, run on a pseudonymized copy. Pick one version of each line, then hand it to the reviewer. You get one hand-in before the stamps show. A reviewer can re-run a line, or has nothing to re-run.</p>
     <div id="audOut" class="s9desk">
       <div class="s9head">
         <span class="s9banklab">Pick one per row</span>
@@ -4647,7 +4660,7 @@ DECISION: (the person fills in, after reading: what they
       </div>
     </div>
     <div id="audRead" class="mpanel" aria-live="polite"></div>
-    <div class="row" style="margin-top:12px"><button class="btn" id="audCopy" type="button">Copy the trail</button><span id="audMsg" class="dim cmsg"></span></div>
+    <div class="row" style="margin-top:12px"><button class="btn" id="audHand" type="button" data-commit>Hand it to the reviewer</button><button class="btn ghost" id="audShow" type="button">Show the reviewer&rsquo;s five without handing in</button><button class="btn ghost" id="audCopy" type="button">Copy the trail</button><span id="audMsg" class="dim cmsg" aria-live="polite"></span></div>
   </div>
 
   <ul class="pts">
@@ -4658,20 +4671,70 @@ DECISION: (the person fills in, after reading: what they
 
   <p class="src">FINRA (2026), 2027 Annual Regulatory Oversight Report, the AI topic: activity records for AI agents <span class="conf h" data-src="src-finra2027" data-fact="finra-2027-oversight-report">H</span>. SEC Division of Examinations, FY2027 examination priorities, on policies and procedures for monitoring AI; no rule requires a document called an AI use policy <span class="conf m" data-src="src-secpri" data-fact="ai-policy-requirement">M</span>. The deliverable, the rows and the reviewer&rsquo;s notes are constructed for this lesson <span class="conf l" data-src="src-case">L</span>.</p>
 
-  <div class="check" data-gate="gaud"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Pick a version for all five lines, then copy the trail.</div></div>
+  <div class="check" data-gate="gaud"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Pick a version for all five lines, then hand the trail to the reviewer.</div></div>
 </section>
 
 <section class="slide apx" id="sW1" data-nav="D8 &middot; How a watermark works" data-insert-after="s7" data-tier="advanced">
   <!-- APXSTUB:BEGIN --><div class="apxstub"><b>D8 &middot; How a Text Watermark Works</b><span>14 min &middot; advanced &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
   <div class="eyebrow"><span>Appendix D8 &middot; Watermarks</span><span class="mins">14 min</span></div>
   <h2>How a Text Watermark Works</h2>
+  <p class="backl"><a href="#s7">Back to section 04, the record an examiner can re-check</a></p>
 
   <p class="big">Newer Claude models put an invisible mark in their text. Below is one published scheme; Claude's own may differ.</p>
 
-  <div class="panel" data-task="t-sW1" data-comp="parameter-sandbox">
-    <span class="do">Do this now: 4 minutes</span>
+  <div class="cards"><div class="card gold wmcard">
+    <span class="num">Is this text marked? As read on the vendors&rsquo; pages, 7 and 8 December 2026</span>
+    <h4>Watermark Status, in Three Lines</h4>
+    <ul>
+      <li><b>Claude.</b> Text from supported models carries a statistical watermark; it adds no hidden characters and names no user <span class="conf h" data-src="src-claude-watermark" data-fact="claude-text-watermark">H</span>. Its help page lists the models and surfaces, and says of some older models that &ldquo;outputs may not reliably carry the text watermark when temperature, top_p, or top_k is set to a non-default value&rdquo; <span class="conf h" data-src="src-claude-marks" data-fact="claude-text-watermark">H</span>.</li>
+      <li><b>Google.</b> SynthID marks images, video, audio and Gemini text <span class="conf m" data-src="src-synthid" data-fact="google-synthid">M</span>.</li>
+      <li><b>OpenAI.</b> Images carry C2PA content credentials and a SynthID mark; ChatGPT text is watermarked only in the EU, and API customers can turn text watermarks on <span class="conf m" data-src="src-openai-provenance" data-fact="openai-provenance">M</span>.</li>
+    </ul>
+    <p>A found mark is a hint and a missing one proves nothing, so your own record stays the proof. What a mark can and cannot prove: <a href="#sW2">Appendix D9</a>.</p>
+  </div></div>
+
+
+  <div class="panel" data-task="t-sW1" data-comp="prediction-commit">
+    <span class="do">Do this first: 3 minutes</span>
+    <h4>Only the Right Key Shows the Mark</h4>
+    <p>Key A wrote this 24-word email. A detector counts the words whose coin came up 1. Chance is about 12. Before you see a count, place three pins: the count with the key that wrote it, with a different key, and with the right key after a heavy rewrite.</p>
+    <div id="tsMail" class="tsmail"></div>
+    <div class="tspinin">
+      <label for="tsP1"><span class="nb">1</span> Key A, the key that wrote it</label><input type="number" id="tsP1" min="0" max="24" step="1" inputmode="numeric" aria-label="Pin 1: your count of 24 with Key A">
+      <label for="tsP2"><span class="nb">2</span> Key B, a different key</label><input type="number" id="tsP2" min="0" max="24" step="1" inputmode="numeric" aria-label="Pin 2: your count of 24 with Key B">
+      <label for="tsP3"><span class="nb">3</span> Key A, after a heavy rewrite</label><input type="number" id="tsP3" min="0" max="24" step="1" inputmode="numeric" aria-label="Pin 3: your count of 24 with Key A after a heavy rewrite">
+    </div>
+    <div class="row"><button class="btn" id="tsLock" type="button" data-commit>Lock my three pins</button><button class="btn ghost" id="tsShow" type="button">Show the three counts without pins</button><span id="tsMsg" class="dim cmsg" aria-live="polite"></span></div>
+    <div id="tsAfter" hidden>
+      <p class="tslegend" aria-hidden="true"><span class="tsd1"></span>the key gave this word a 1 <span class="tsd0"></span>a 0</p>
+      <div class="tsSteps" role="list" aria-label="The three readings, in order">
+        <div class="tsStep ok" id="tsStep1" role="listitem"><span class="nb">1</span><span>Same key &rarr; count the 1s &rarr; 19 of 24 &rarr; <b>MARK FOUND</b></span></div>
+        <div class="tsStep no" id="tsStep2" role="listitem"><span class="nb">2</span><span>Wrong key &rarr; different coins &rarr; 11 of 24 &rarr; <b>chance</b></span></div>
+        <div class="tsStep mid" id="tsStep3" role="listitem"><span class="nb">3</span><span>Right key, rewritten &rarr; 15 of 24 &rarr; <b>UNCERTAIN</b></span></div>
+      </div>
+      <div class="tsmeter" role="img" aria-label="Meter from 0 to 24 words that got a 1 from the key. Chance is about 12. 13 or fewer: no mark. 14 to 17: uncertain. 18 or more: mark. Your pins sit above the bar and the three actual counts under it.">
+        <div class="tsmine" id="tsMine" aria-hidden="true"></div>
+        <div class="tsmcount" id="tsCount" aria-hidden="true"></div><div class="tsmchance"><span>chance &asymp; 12</span></div>
+        <div class="tsmbar"><i id="tsFill"></i><b class="tsmmid"></b><b class="tsmt t1"></b><b class="tsmt t2"></b></div>
+        <div class="tsmends" aria-hidden="true"><span>0</span><span>24</span></div>
+        <div class="tsmpins" id="tsPins" aria-hidden="true"></div>
+        <div class="tsmzone" aria-hidden="true"><span class="z0">&#9675; 13 or fewer: no mark</span><span class="z1">? 14 to 17: uncertain</span><span class="z2">&#10003; 18 or more: mark</span></div>
+      </div>
+      <div id="tsGap" class="fbk" aria-live="polite"></div>
+      <span class="plab">Press a reading to see its words</span>
+      <div class="row tslamps" role="group" aria-label="Which key the detector holds">
+        <button class="btn sel mini" id="tsLampA" type="button" aria-pressed="false"><span class="nb">1</span> Key A: the key that wrote it</button>
+        <button class="btn sel mini" id="tsLampB" type="button" aria-pressed="false"><span class="nb">2</span> Key B: a different key</button>
+        <button class="btn sel mini" id="tsLampR" type="button" aria-pressed="false"><span class="nb">3</span> Key A, after a heavy rewrite</button>
+      </div>
+      <div id="tsLampOut" class="mpanel" aria-live="polite"><span class="hd">Detector</span><span class="nil">Press 1.</span></div>
+    </div>
+  </div>
+
+  <div class="panel" data-comp="parameter-sandbox">
+    <span class="do">Then this: 4 minutes</span>
     <h4>One Word, Three Rounds</h4>
-    <p class="hint">A secret key tosses a coin for each word, each round. Run it, then swap the key: does the email still read naturally?</p>
+    <p class="hint">How the count above gets made. A secret key tosses a coin for each word, each round. Run it, then swap the key: does the email still read naturally?</p>
     <div class="tsstage">
       <div class="row tsrow" role="group" aria-label="Run and choose the secret key">
         <button class="btn" id="tsRun" type="button">Run the knockout</button>
@@ -4689,33 +4752,6 @@ DECISION: (the person fills in, after reading: what they
   </div>
 
   <div class="panel">
-    <span class="do">Then this: 3 minutes</span>
-    <h4>Only the Right Key Shows the Mark</h4>
-    <p class="hint">Key A wrote this email. A detector is just someone counting: with the key that wrote it, most words show a 1. With any other key, the count is chance. Press 1, 2, 3 in order.</p>
-    <div id="tsMail" class="tsmail"></div>
-    <p class="tslegend" aria-hidden="true"><span class="tsd1"></span>the key gave this word a 1 <span class="tsd0"></span>a 0</p>
-    <div class="tsSteps" role="list" aria-label="The three readings, in order">
-      <div class="tsStep ok" id="tsStep1" role="listitem"><span class="nb">1</span><span>Same key &rarr; count the 1s &rarr; 19 of 24 &rarr; <b>MARK FOUND</b></span></div>
-      <div class="tsStep no" id="tsStep2" role="listitem"><span class="nb">2</span><span>Wrong key &rarr; different coins &rarr; 11 of 24 &rarr; <b>chance</b></span></div>
-      <div class="tsStep mid" id="tsStep3" role="listitem"><span class="nb">3</span><span>Right key, rewritten &rarr; 15 of 24 &rarr; <b>UNCERTAIN</b></span></div>
-    </div>
-    <div class="tsmeter" role="img" aria-label="Meter from 0 to 24 words that got a 1 from the key. Chance is about 12. 13 or fewer: no mark. 14 to 17: uncertain. 18 or more: mark. Each reading you take stays pinned under the bar.">
-      <div class="tsmcount" id="tsCount" aria-hidden="true"></div><div class="tsmchance"><span>chance &asymp; 12</span></div>
-      <div class="tsmbar"><i id="tsFill"></i><b class="tsmmid"></b><b class="tsmt t1"></b><b class="tsmt t2"></b></div>
-      <div class="tsmends" aria-hidden="true"><span>0</span><span>24</span></div>
-      <div class="tsmpins" id="tsPins" aria-hidden="true"></div>
-      <div class="tsmzone" aria-hidden="true"><span class="z0">&#9675; 13 or fewer: no mark</span><span class="z1">? 14 to 17: uncertain</span><span class="z2">&#10003; 18 or more: mark</span></div>
-    </div>
-    <span class="plab">Press in order</span>
-    <div class="row tslamps" role="group" aria-label="Which key the detector holds, in order">
-      <button class="btn sel mini" id="tsLampA" type="button" aria-pressed="false"><span class="nb">1</span> Key A: the key that wrote it</button>
-      <button class="btn sel mini" id="tsLampB" type="button" aria-pressed="false"><span class="nb">2</span> Key B: a different key</button>
-      <button class="btn sel mini" id="tsLampR" type="button" aria-pressed="false"><span class="nb">3</span> Key A, after a heavy rewrite</button>
-    </div>
-    <div id="tsLampOut" class="mpanel" aria-live="polite"><span class="hd">Detector</span><span class="nil">Press 1.</span></div>
-  </div>
-
-  <div class="panel">
     <span class="do">Then this: 2 minutes</span>
     <h4>Images Carry Two Kinds of Mark</h4>
     <p class="hint">One chart, two marks. Toggle each, then try to remove it.</p>
@@ -4724,7 +4760,7 @@ DECISION: (the person fills in, after reading: what they
       <div class="imctl">
         <span class="plab">The two marks</span>
         <div class="row" role="group" aria-label="Which marks the image carries">
-          <button class="btn sel mini act" id="imPix" type="button" aria-pressed="true">Pixel mark (SynthID)</button>
+          <button class="btn sel mini act" id="imPix" type="button" aria-pressed="true">Invisible mark (SynthID)</button>
           <button class="btn sel mini act" id="imLab" type="button" aria-pressed="true">Label (Content Credentials)</button>
         </div>
         <span class="plab">Try to remove them</span>
@@ -4738,19 +4774,8 @@ DECISION: (the person fills in, after reading: what they
     </div>
   </div>
 
-  <div class="cards"><div class="card gold wmcard">
-    <span class="num">Is this text marked? Status as of 11 October 2026</span>
-    <h4>Watermark Status, in Three Lines</h4>
-    <ul>
-      <li><b>Claude.</b> Text from supported models carries a statistical watermark; it adds no hidden characters and names no user <span class="conf h" data-src="src-claude-watermark" data-fact="claude-text-watermark">H</span>. Not every Claude reply is marked today.</li>
-      <li><b>Google.</b> SynthID marks images, video, audio and Gemini text <span class="conf m" data-src="src-synthid" data-fact="google-synthid">M</span>.</li>
-      <li><b>OpenAI.</b> Images carry C2PA content credentials and a SynthID mark; ChatGPT text is watermarked only in the EU, and API customers can turn text watermarks on <span class="conf m" data-src="src-openai-provenance" data-fact="openai-provenance">M</span>.</li>
-    </ul>
-    <p>A found mark is a hint and a missing one proves nothing, so your own record stays the proof. What a mark can and cannot prove: <a href="#sW2">Appendix D9</a>.</p>
-  </div></div>
-
   <ul class="pts">
-    <li><b>Which models.</b> Claude text from supported models carries a statistical watermark, announced on 14 August 2026 for future models <span class="conf h" data-src="src-claude-watermark" data-fact="claude-text-watermark">H</span>. Models launched from 2 August 2026 support it at launch, and Anthropic is adding earlier ones; its help page lists which models and which surfaces mark text today <span class="conf h" data-src="src-claude-marks">H</span>. So do not assume every Claude reply carries a mark.</li>
+    <li><b>Which models.</b> Claude text from supported models carries a statistical watermark, announced on 14 August 2026 for future models <span class="conf h" data-src="src-claude-watermark" data-fact="claude-text-watermark">H</span>. Models launched from 2 August 2026 support it at launch, and Anthropic is adding earlier ones; its help page lists which models and which surfaces mark text today <span class="conf h" data-src="src-claude-marks">H</span>. So do not assume every Claude reply carries a mark: &ldquo;Lack of a detected mark doesn&rsquo;t mean the content wasn&rsquo;t AI-generated or processed.&rdquo;</li>
     <li><b>Who can check.</b> Only organisations EU law makes eligible, such as regulators, researchers and the press <span class="conf h" data-src="src-claude-marks">H</span>. So you most likely cannot run the check yourself <span class="conf m" data-src="src-claude-marks">M</span>.</li>
     <li><b>What a mark says.</b> The text may have passed through Claude. The mark is statistical and adds no hidden characters. It does not identify users: nothing in it points to a person, a firm or a chat <span class="conf h" data-src="src-claude-watermark" data-fact="claude-text-watermark">H</span>.</li>
     <li><b>Other vendors mark too.</b> Google&rsquo;s SynthID puts imperceptible watermarks in images, video, audio and Gemini text <span class="conf m" data-src="src-synthid" data-fact="google-synthid">M</span>. OpenAI puts C2PA content credentials and a SynthID watermark in the images that ChatGPT and its API make; text watermarking is EU-only for ChatGPT, and API customers can turn it on <span class="conf m" data-src="src-openai-provenance" data-fact="openai-provenance">M</span>.</li>
@@ -4763,9 +4788,9 @@ DECISION: (the person fills in, after reading: what they
     </ul>
   </div>
 
-  <p class="src">Anthropic, How Claude marks AI-generated content, Claude Help Center, retrieved 11 October 2026 <span class="conf h" data-src="src-claude-marks">H</span>. Anthropic, How Claude&rsquo;s text watermark works, 14 August 2026, retrieved 11 October 2026: a statistical mark that adds no hidden characters and identifies no user <span class="conf h" data-src="src-claude-watermark" data-fact="claude-text-watermark">H</span>. OpenAI, Provenance signals in OpenAI-generated content, on C2PA credentials in images and the EU-only text watermark <span class="conf m" data-src="src-openai-provenance" data-fact="openai-provenance">M</span>. Google, SynthID Text: a detector answers watermarked, not watermarked or uncertain, against two thresholds <span class="conf h" data-src="src-synthid-text">H</span>; the knockout is the scheme it names, Dathathri and colleagues in Nature, simplified here to three rounds and toy coins <span class="conf m" data-src="src-synthid-text">M</span>. Google DeepMind, SynthID: imperceptible watermarks in images, video, audio and Gemini text, including a change to the pixels of an image that the eye cannot see <span class="conf m" data-src="src-synthid" data-fact="google-synthid">M</span>. Regulation (EU) 2024/1689, Article 50: machine-readable marks, applying from 2 August 2026 <span class="conf m" data-src="src-eu-ai-act">M</span>. The email, the words and their likelihoods, the coins and the detector&rsquo;s cut-offs, and the chart image with its two marks and three attacks, are made up for this lesson <span class="conf l" data-src="src-case">L</span>.</p>
+  <p class="src">Anthropic, How Claude marks AI-generated content, Claude Help Center <span class="conf h" data-src="src-claude-marks">H</span>. Anthropic, How Claude&rsquo;s text watermark works, 14 August 2026: a statistical mark that adds no hidden characters and identifies no user <span class="conf h" data-src="src-claude-watermark" data-fact="claude-text-watermark">H</span>. OpenAI, Provenance signals in OpenAI-generated content, on C2PA credentials in images and the EU-only text watermark <span class="conf m" data-src="src-openai-provenance" data-fact="openai-provenance">M</span>. Google, SynthID Text, read in the 28 December 2025 archive capture: &ldquo;Watermark detection is probabilistic&rdquo;, and a detector answers watermarked, not watermarked or uncertain, against two thresholds <span class="conf h" data-src="src-synthid-text">H</span>; the knockout is the scheme it names, Dathathri and colleagues in Nature, simplified here to three rounds and toy coins <span class="conf m" data-src="src-synthid-text">M</span>. Google DeepMind, SynthID: watermarks in images, video, audio and Gemini text, among them &ldquo;an invisible digital watermark&rdquo; in an image, &ldquo;designed to stand up to modifications like cropping, adding filters, changing frame rates, or lossy compression&rdquo; <span class="conf m" data-src="src-synthid" data-fact="google-synthid">M</span>. Regulation (EU) 2024/1689, Article 50: machine-readable marks, applying from 2 August 2026 <span class="conf m" data-src="src-eu-ai-act">M</span>. The email, the words and their likelihoods, the coins and the detector&rsquo;s cut-offs, and the chart image with its two marks and three attacks, are made up for this lesson <span class="conf l" data-src="src-case">L</span>.</p>
 
-  <div class="check" data-gate="ga1"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Run the knockout with Key A, Key B and the watermark off.</div></div>
+  <div class="check" data-gate="ga1"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Lock your three pins, then run the knockout with Key A, Key B and the watermark off.</div></div>
 
 </section>
 
@@ -4773,6 +4798,7 @@ DECISION: (the person fills in, after reading: what they
   <!-- APXSTUB:BEGIN --><div class="apxstub"><b>D9 &middot; What a Watermark Can and Cannot Prove</b><span>12 min &middot; advanced &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
   <div class="eyebrow"><span>Appendix D9 &middot; Watermark limits</span><span class="mins">12 min</span></div>
   <h2>What a Watermark Can and Cannot Prove</h2>
+  <p class="backl"><a href="#s7">Back to section 04, the record an examiner can re-check</a></p>
 
   <p class="big">A found mark is a hint, not proof. A missing mark never shows a person wrote it <span class="conf h" data-src="src-claude-marks">H</span>. One published kind of text watermark hides in which words the AI picks <span class="conf m" data-src="src-synthid-text">M, simplified</span>.</p>
 
@@ -4812,7 +4838,7 @@ DECISION: (the person fills in, after reading: what they
     <li><b>Rewording washes it out.</b> Heavy paraphrase or translation can make Claude's mark undetectable <span class="conf h" data-src="src-claude-marks">H</span>.</li>
   </ul>
 
-  <p class="src">Anthropic, How Claude marks AI-generated content, retrieved 11 October 2026: copying, editing, paraphrase, translation, what a found or missing mark means, who may run text detection, and the Content Checker for files <span class="conf h" data-src="src-claude-marks">H</span>. Google, SynthID Text: weaker on factual responses, survives a few changed words, and three possible detector results <span class="conf h" data-src="src-synthid-text">H</span>. The eight samples, the five histories and the detector result at each step are constructed for this lesson <span class="conf l" data-src="src-case">L</span>.</p>
+  <p class="src">Anthropic, How Claude marks AI-generated content: copying, editing, paraphrase, translation, what a found or missing mark means, who may run text detection, and the Content Checker for files <span class="conf h" data-src="src-claude-marks">H</span>. Google, SynthID Text, read in the 28 December 2025 archive capture: &ldquo;Watermark application is less effective on factual responses&rdquo;, the mark is robust to &ldquo;modifying a few words&rdquo;, and a detector has three possible results <span class="conf h" data-src="src-synthid-text">H</span>. The eight samples, the five histories and the detector result at each step are constructed for this lesson <span class="conf l" data-src="src-case">L</span>.</p>
 
   <div class="check" data-gate="ga2"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Place all eight, then take the paragraph to step 5.</div></div>
 
@@ -5107,15 +5133,16 @@ DECISION: (the person fills in, after reading: what they
   <!-- APXSTUB:BEGIN --><div class="apxstub"><b>D10 &middot; The Handoff Test</b><span>10 min &middot; standard &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
   <div class="eyebrow"><span>Appendix D10 &middot; The handoff test</span><span class="mins">10 min</span></div>
   <h2>The Handoff Test</h2>
+  <p class="backl"><a href="#s9">Back to section 07, your firm&rsquo;s AI use policy</a></p>
 
   <p class="big">Part 1 of your final project is an AI workflow you build. It is scalable when another advisor can run it for the next twenty clients without you. The test: hand it over and watch where they stop.</p>
 
   <p class="dim" style="font-size:var(--fs-control)">Upload to the course site: one .zip file, the Part 1 handoff package. It holds readme.txt, the workflow/ folder, the samples/ folder and selfcheck.txt. The readme.txt is plain text with twelve headings, in this order: TASK; WHO RUNS IT; TOOL, PLAN, MODEL, EFFORT SETTING; SETUP STEPS (numbered); INPUTS (the format, and where the sample inputs are); HOW TO RUN (the exact starter prompt); EXPECTED OUTPUT; VERIFICATION STEPS; WHERE A HUMAN MUST DECIDE; TWO FAILURE MODES YOU HIT; BASELINE VS AI TIME (baseline from Homework 1); DATA-HANDLING NOTE (the fields to remove or pseudonymize before real use). The workflow/ folder holds the skill .zip, or the prompt files and project instructions as .txt, plus any supporting files. The samples/ folder holds synthetic inputs for at least two different clients, and the output each one produced. The selfcheck.txt is your own cold run: a fresh chat or project with memory off, following only readme.txt, both samples run, every link opened, and the result of each check. The build transcript is not in this package; it goes with Part 2.</p>
 
-  <div class="panel" data-task="t-sCR" data-comp="symptom-diagnoser" data-commit-in=".cr-hit">
+  <div class="panel" data-task="t-sCR" data-comp="symptom-diagnoser">
     <span class="do">Do this now: 8 minutes</span>
     <h4>Run a Package Cold</h4>
-    <p class="hint">Follow the readme.txt using only this card, and ask nobody. Where did you first stop? Click it.</p>
+    <p>Follow the readme.txt using only this card, and ask nobody. Mark every station where a stranger would stop. Then run the builder.</p>
     <p style="margin:0 0 8px"><span class="sim">Sample package, gaps on purpose <span class="conf l" data-src="src-case">L</span></span></p>
     <div id="pkgText" class="pkg">
       <div class="pkghd"><b>HANDOFF PACKAGE</b>: Quarterly review email drafter <span class="pkgatt">In the .zip: readme.txt, workflow/prompt.txt</span></div>
@@ -5130,10 +5157,11 @@ DECISION: (the person fills in, after reading: what they
     <div class="crgrid">
       <div class="crfigcol">
         <div id="crFig"></div>
-        <div id="stuckOut" class="mpanel" aria-live="polite"><span class="hd">First stop</span><span class="nil">Click the station where you first stopped.</span></div>
+        <div id="stuckOut" class="mpanel" aria-live="polite"><span class="hd">Your marks</span><span class="nil">Click each station where a stranger would stop. Several may be marked.</span></div>
       </div>
       <div class="crcol">
-        <div class="row"><button class="btn ghost mini" id="pkgGaps" type="button">Show the gaps · run the builder</button></div>
+        <div class="row"><button class="btn" id="pkgLock" type="button" data-commit>Lock my marks and run the builder</button><button class="btn ghost mini" id="pkgGaps" type="button">Show the gaps without marking</button></div>
+        <p id="pkgMsg" class="dim cmsg" aria-live="polite"></p>
       </div>
     </div>
     <div id="pkgKey" class="mpanel keyhide" style="display:none" aria-live="polite"></div>
@@ -5154,7 +5182,7 @@ DECISION: (the person fills in, after reading: what they
 
   <p class="src">The handoff test restates the course&rsquo;s scalability standard for Part 1. The sample package and its five gaps are constructed for this lesson <span class="conf l" data-src="src-case">L</span>.</p>
 
-  <div class="check" data-gate="g9"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Run a package, then click the first thing that stopped you.</div></div>
+  <div class="check" data-gate="g9"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Mark every station where a stranger would stop, then lock your marks.</div></div>
 
 </section>
 
@@ -5197,7 +5225,7 @@ DECISION: (the person fills in, after reading: what they
     <p style="max-width:74ch;font-size:var(--fs-small)">Every external figure carries a confidence label. <strong>H</strong>: checked directly against the named source. <strong>M</strong>: reported by a secondary source, derived from a stated relationship, or taken from a summary of a page that could not be opened directly. <strong>L</strong>: an illustration constructed for this lesson, not a published figure.</p>
     <ol class="srcs">
 <!-- SOURCES:BEGIN v1 -->
-<!-- generated by scripts/inject-sources.mjs from SOURCES.md — sha256 a06cce8c9531097882a5fd6d30c13f205783413e618ce09d7b73a7cb6527764b -->
+<!-- generated by scripts/inject-sources.mjs from SOURCES.md — sha256 68205fda5037e619b0000b6aec11207c23fddd492368674a5b7e3b98f4921d73 -->
       <li id="src-sg-deepfake-2026">Ang, R. (2026, May 17). <em>Fake Zoom call with PM Wong: police release deepfake footage of scam that caused victim to hand over S$4.9 million</em>. Mothership.sg. <a href="https://mothership.sg/2026/05/pm-wong-zoom-deepfake-scam/">mothership.sg/2026/05/pm-wong-zoom-deepfake-scam</a> Retrieved 2026, December 8. Used for: the third case on the bill: a video call with deepfaked officials, at least S$4.9 million, shown in Singapore dollars and not drawn on the US dollar scale (Appendix D4). <span class="conf h" data-src="src-sg-deepfake-2026">H</span></li>
       <li id="src-pricing">Anthropic. <em>Pricing</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/about-claude/pricing">platform.claude.com/docs/en/about-claude/pricing</a> Retrieved 2026, October 11. Other sessions cite other retrievals of this page. Used for: the per-million-token API price of the smallest Claude model, $0.10 in and $0.50 out for a prompt up to 100K tokens, on the firm tag of the ladder (Appendix D2) and in the cost line under the live API box. <span class="conf h" data-src="src-pricing">H</span></li>
       <li id="src-context-windows">Anthropic. <em>Context windows</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">platform.claude.com</a> Retrieved 2026, December 7. Other sessions cite other retrievals of this page. Used for: the context-window card and the context-rot card in the then-and-now deck (Appendix D6). <span class="conf h" data-src="src-context-windows">H</span></li>
@@ -5215,19 +5243,20 @@ DECISION: (the person fills in, after reading: what they
       <li id="src-anthropic-certs">Anthropic. <em>What certifications has Anthropic obtained?</em> Claude Help Center, support.claude.com article 10015870. <a href="https://support.claude.com/en/articles/10015870-what-certifications-has-anthropic-obtained">support.claude.com</a> Retrieved 2026, October 27. Used for: the audit rung of the ladder and the audit clause of the contract view (Appendices D2 and D3). <span class="conf h" data-src="src-anthropic-certs">H</span></li>
       <li id="src-anthropic-threat-aug25">Anthropic. (2025, August 27). <em>Detecting and countering misuse of AI: August 2025</em>. Anthropic. <a href="https://www.anthropic.com/news/detecting-countering-misuse-aug-2025">anthropic.com</a> Retrieved 2026, November 29. Used for: the scale line on the AI-written malware row of the four-attack board (Appendix D4). <span class="conf h" data-src="src-anthropic-threat-aug25">H</span></li>
       <li id="src-anthropic-injection">Anthropic. (2025, November 24). <em>Mitigating prompt injections in browser use</em>. Anthropic. <a href="https://www.anthropic.com/research/prompt-injection-defenses">anthropic.com/research/prompt-injection-defenses</a> Retrieved 2026, October 27. Used for: the quoted sentence that the browser assistant asks before high-risk actions (section 05). <span class="conf h" data-src="src-anthropic-injection">H</span></li>
-      <li id="src-agent-skills">Anthropic. <em>Agent Skills</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview">platform.claude.com</a> Retrieved 2026, October 27. Used for: the skill form of the record block (§04). <span class="conf h" data-src="src-agent-skills">H</span></li>
+      <li id="src-agent-skills">Anthropic. <em>Agent Skills</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview">platform.claude.com</a> Retrieved 2026, October 27. Used for: the skill form of the record block (section 04) and the agents card of the then-and-now deck (Appendix D6). <span class="conf h" data-src="src-agent-skills">H</span></li>
       <li id="src-claude-memory">Anthropic. (2025, September 11). <em>Bringing memory to teams</em>. claude.com blog. <a href="https://claude.com/resources/articles/memory">claude.com/resources/articles/memory</a> Retrieved 2026, October 27. Used for: the memory card in the then-and-now deck (Appendix D6). <span class="conf h" data-src="src-claude-memory">H</span></li>
       <li id="src-anthropic-thinking">Anthropic. (2025, February 24). <em>Claude 3.7 Sonnet and Claude Code</em>. Anthropic. <a href="https://www.anthropic.com/news/claude-3-7-sonnet">anthropic.com/news/claude-3-7-sonnet</a> Retrieved 2026, November 29. Used for: the chain-of-thought card in the then-and-now deck (Appendix D6). <span class="conf h" data-src="src-anthropic-thinking">H</span></li>
       <li id="src-anthropic-mcp">Anthropic. (2024, November 25). <em>Introducing the Model Context Protocol</em>. Anthropic. <a href="https://www.anthropic.com/news/model-context-protocol">anthropic.com/news/model-context-protocol</a> Retrieved 2026, November 29. Used for: the grounding card in the then-and-now deck (Appendix D6). <span class="conf h" data-src="src-anthropic-mcp">H</span></li>
-      <li id="src-anthropic-deprecations">Anthropic. (2026, September 30). <em>Model deprecations</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/about-claude/model-deprecations">platform.claude.com/docs/en/about-claude/model-deprecations</a> Retrieved 2026, November 14. Other sessions cite other retrievals of this page. Used for: temperature removed from the API, on the then-and-now deck and its flip card (Appendix D6). <span class="conf h" data-src="src-anthropic-deprecations">H</span></li>
+      <li id="src-anthropic-deprecations">Anthropic. (2026, September 30). <em>Model deprecations</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/about-claude/model-deprecations">platform.claude.com/docs/en/about-claude/model-deprecations</a> Retrieved 2026, November 14. Other sessions cite other retrievals of this page. Used for: temperature, top_p and top_k removed in API version 2026-10-21, on the first stale claim and its flip card (Appendix D6). <span class="conf h" data-src="src-anthropic-deprecations">H</span></li>
       <li id="src-claude-watermark">Anthropic. (2026, August 14). <em>How Claude's text watermarking works</em>. Anthropic, anthropic.com/news. <a href="https://www.anthropic.com/news/claude-text-watermark">anthropic.com/news/claude-text-watermark</a> Retrieved 2026, October 11. Used for: that Claude's text watermark is statistical, adds no hidden characters and does not identify users, and that supported files carry a content credential with no identifying information (Appendices D8 and D9). <span class="conf h" data-src="src-claude-watermark">H</span></li>
       <li id="src-claude-privacy-training">Anthropic. <em>Is my data used for model training?</em> Anthropic Privacy Center, article 10023580. <a href="https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training">privacy.claude.com</a> Retrieved 2026, December 8. Other sessions cite other retrievals of this page. Used for: how long a personal Claude plan keeps chats: up to five years, de-identified, where training is allowed, and 30 days after a conversation is deleted (Appendix D2). <span class="conf m" data-src="src-claude-privacy-training">M</span></li>
       <li id="src-anthropic-aup">Anthropic. (2026, November 12). <em>Usage Policy</em>. Anthropic. <a href="https://www.anthropic.com/legal/aup">anthropic.com/legal/aup</a> Retrieved 2026, December 7. Used for: the two duties quoted on card 6 and the finance definition under it (section 02). <span class="conf h" data-src="src-anthropic-aup">H</span></li>
       <li id="src-anthropic-chrome-permissions">Anthropic. <em>Claude in Chrome permissions guide</em>. Claude Help Center, support.claude.com article 12902446. <a href="https://support.claude.com/en/articles/12902446-claude-in-chrome-permissions-guide">support.claude.com</a> Retrieved 2026, December 7. Used for: "no defense is perfect and no mode replaces your judgment" and the advice to stay close for work with real consequences, quoted (section 05). <span class="conf h" data-src="src-anthropic-chrome-permissions">H</span></li>
       <li id="src-anthropic-chrome-safely">Anthropic. <em>Use Claude in Chrome safely</em>. Claude Help Center, support.claude.com article 12902428. <a href="https://support.claude.com/en/articles/12902428-use-claude-in-chrome-safely">support.claude.com</a> Retrieved 2026, December 7. Used for: "The risk is not zero" and the vendor's own "less than 0.08%" internal test figure, both quoted (section 05). <span class="conf h" data-src="src-anthropic-chrome-safely">H</span></li>
       <li id="src-anthropic-cowork-safely">Anthropic. <em>Use Claude Cowork safely</em>. Claude Help Center, support.claude.com article 13364135. <a href="https://support.claude.com/en/articles/13364135-use-claude-cowork-safely">support.claude.com</a> Retrieved 2026, December 7. Used for: the two-condition rule for prompt injection and the "Always allow" sentence, both quoted (section 05). <span class="conf h" data-src="src-anthropic-cowork-safely">H</span></li>
+      <li id="src-anthropic-agents">Anthropic (the page credits "Erik S. and Barry Zhang"). (2024, December 19). <em>Building effective agents</em>. Anthropic Engineering. <a href="https://www.anthropic.com/research/building-effective-agents">anthropic.com/research/building-effective-agents</a> Retrieved 2026, November 29. Used for: the loop cards in the then-and-now deck and the second stale claim's current guidance (Appendix D6). <span class="conf h" data-src="src-anthropic-agents">H</span></li>
       <li id="src-joa-prompt">Arman, D. (2025, November 17). <em>Writing an effective AI prompt for an audit</em>. Journal of Accountancy, A&amp;A Focus newsletter (AICPA). <a href="https://www.journalofaccountancy.com/newsletters/a-a-focus/writing-an-effective-ai-prompt-for-an-audit/">journalofaccountancy.com</a> Used for: the assigned reading behind the record block (§04). <span class="conf m" data-src="src-joa-prompt">M</span></li>
-      <li id="src-aa">Artificial Analysis. <em>Artificial Analysis Intelligence Index and cost-per-task figures</em>. Artificial Analysis. <a href="https://artificialanalysis.ai/models">artificialanalysis.ai/models</a> Retrieved 2026, August 13. Used for: benchmarks now reporting tokens and turns per task (Appendix D6). <span class="conf m" data-src="src-aa">M</span></li>
+      <li id="src-aa">Artificial Analysis. <em>Artificial Analysis Intelligence Index and cost-per-task figures</em>. Artificial Analysis. <a href="https://artificialanalysis.ai/models">artificialanalysis.ai/models</a> Retrieved 2026, August 13. Used for: benchmarks now reporting output tokens per task (Appendix D6). <span class="conf m" data-src="src-aa">M</span></li>
       <li id="src-meta-feed">Bouman, A. (2025, June 13). <em>Meta AI's discover feed is full of revealing personal info: here's how to protect your privacy</em>. Tom's Guide. <a href="https://www.tomsguide.com/computing/online-security/meta-ais-discover-feed-is-full-of-revealing-personal-info-heres-how-to-protect-your-privacy">tomsguide.com</a> Used for: the Meta AI app's Share button posting private chats to a public feed (Appendix D2). <span class="conf m" data-src="src-meta-feed">M</span></li>
       <li id="src-uae-voice">Brewster, T. (2021, October 14). <em>Fraudsters cloned company director's voice in $35 million heist, police find</em>. Forbes. <a href="https://www.forbes.com/sites/thomasbrewster/2021/10/14/huge-bank-fraud-uses-deep-fake-voice-tech-to-steal-millions/">forbes.com</a> Retrieved 2026, December 8. Used for: the second bar on the bill: a voice alone, up to $35 million (Appendix D4). <span class="conf h" data-src="src-uae-voice">H</span></li>
       <li id="src-cfp-genai">CFP Board. (2025, February 25). <em>Generative AI Ethics Guide: A Checklist for Upholding the Code and Standards</em>. Certified Financial Planner Board of Standards, Inc. <a href="https://www.cfp.net/ethics/compliance-resources/2025/02/generative-ai-ethics-guide">cfp.net</a> Retrieved 2026, December 7. Used for: using pseudonyms and removing identifying details before upload (§02, Appendix D1). <span class="conf m" data-src="src-cfp-genai">M</span></li>
@@ -5246,12 +5275,12 @@ DECISION: (the person fills in, after reading: what they
       <li id="src-drift">Financial Industry Regulatory Authority. (2025, September 10). <em>Cybersecurity Alert: Salesloft Drift AI Supply Chain Attack</em>. FINRA. <a href="https://www.finra.org/rules-guidance/guidance/salesloft-drift-AI-supply-chain-attack">finra.org</a> Retrieved 2026, November 29. Used for: the connector breach on the exfiltration row of the four-attack board (Appendix D4). <span class="conf h" data-src="src-drift">H</span></li>
       <li id="src-finra-4511" data-nochip="authority">Financial Industry Regulatory Authority. <em>FINRA Rule 4511, General Requirements, and Exchange Act Rule 17a-4</em>. FINRA Rulebook. <a href="https://www.finra.org/rules-guidance/rulebooks/finra-rules/4511">finra.org</a> Retrieved 2026, November 29. Used for: the broker-dealer counterpart of the books-and-records rule (§04).</li>
       <li id="src-finra2027">Financial Industry Regulatory Authority. (2026, December 7). <em>2027 FINRA Annual Regulatory Oversight Report: Artificial Intelligence, continuing and emerging trends</em>. FINRA. <a href="https://www.finra.org/rules-guidance/guidance/reports/2027-finra-annual-regulatory-oversight-report/ai">finra.org</a> Retrieved 2026, December 7. Used for: the sentence that FINRA rules apply to AI as to any other technology, and that FINRA is assessing whether further rulemaking or guidance is required (section 02); "Maintaining Detailed Activity Records" (section 04 and Appendix D7); the three effective practices for AI agents quoted in section 05. <span class="conf h" data-src="src-finra2027">H</span></li>
-      <li id="src-synthid-text">Google. (2025, April 9). <em>SynthID: Tools for watermarking and detecting LLM-generated Text</em>. Google (Responsible Generative AI Toolkit). <a href="https://ai.google.dev/responsible/docs/safeguards/synthid">ai.google.dev/responsible/docs/safeguards/synthid</a> Retrieved 2026, August 25. Used for: watermarks working less well on factual answers, and the three results a detector can return (Appendix D9); the published scheme behind the knockout figure (Appendix D8). <span class="conf h" data-src="src-synthid-text">H</span></li>
+      <li id="src-synthid-text">Google. (2025, April 9). <em>SynthID: Tools for watermarking and detecting LLM-generated Text</em>. Google (Responsible Generative AI Toolkit). <a href="https://web.archive.org/web/20251228175004/https://ai.google.dev/responsible/docs/safeguards/synthid">web.archive.org</a> Retrieved 2026, December 8. Used for: watermarks working less well on factual answers, and the three results a detector can return (Appendix D9); the published scheme behind the knockout figure (Appendix D8). <span class="conf h" data-src="src-synthid-text">H</span></li>
       <li id="src-gemini-privacy">Google. <em>Gemini Apps Privacy Hub</em>. Gemini Apps Help, answer 13594961. <a href="https://support.google.com/gemini/answer/13594961">support.google.com/gemini/answer/13594961</a> Retrieved 2026, December 8. Used for: Gemini History on by default for adults, the 18-month auto-delete, human review and the three-year keep of reviewed chats, and around two months with History off (Appendix D2). <span class="conf m" data-src="src-gemini-privacy">M</span></li>
       <li id="src-gemini-workspace">Google. <em>Generative AI in Google Workspace Privacy Hub</em>. Google Workspace Help, answer 15706919. <a href="https://support.google.com/a/answer/15706919">support.google.com/a/answer/15706919</a> Used for: Workspace prompts not used to train models and not reviewed by humans (Appendix D2). <span class="conf m" data-src="src-gemini-workspace">M</span></li>
       <li id="src-gemini-api-terms">Google. <em>Gemini API Additional Terms of Service</em>. Google AI for Developers, ai.google.dev. <a href="https://ai.google.dev/gemini-api/terms">ai.google.dev/gemini-api/terms</a> Used for: why a free key is the training tier and a paid key is the contract tier (Appendix D2, and the Live API box above §00). <span class="conf m" data-src="src-gemini-api-terms">M</span></li>
       <li id="src-gemini-ratelimits">Google. <em>Rate limits</em>. Google AI for Developers, ai.google.dev. <a href="https://ai.google.dev/gemini-api/docs/rate-limits">ai.google.dev/gemini-api/docs/rate-limits</a> Used for: the one line saying the free quota is small and must be checked in your own console (§00, in the Live API box above it). <span class="conf l" data-src="src-gemini-ratelimits">L</span></li>
-      <li id="src-synthid">Google DeepMind. <em>SynthID</em>. Google DeepMind. <a href="https://deepmind.google/models/synthid/">deepmind.google/models/synthid</a> Retrieved 2026, October 11. Used for: the pixel-level image watermark that survives a screenshot, and what SynthID marks across images, video, audio and Gemini text (Appendix D8). <span class="conf m" data-src="src-synthid">M</span></li>
+      <li id="src-synthid">Google DeepMind. <em>SynthID</em>. Google DeepMind. <a href="https://deepmind.google/models/synthid/">deepmind.google/models/synthid</a> Retrieved 2026, December 8. Used for: what SynthID marks across images, video, audio and Gemini text, and the changes its image mark is designed to stand up to (Appendix D8). <span class="conf m" data-src="src-synthid">M</span></li>
       <li id="src-gtig-ai">Google Threat Intelligence Group. (2025, November 5). <em>GTIG AI Threat Tracker: Advances in threat actor usage of AI tools</em>. Google. <a href="https://cloud.google.com/blog/topics/threat-intelligence/threat-actor-usage-of-ai-tools">cloud.google.com</a> Retrieved 2026, November 29. Used for: a program that asked a model to rewrite its own code every hour (Appendix D4). <span class="conf m" data-src="src-gtig-ai">M</span></li>
       <li id="src-ibm-breach-2026">IBM. (2026, July 29). <em>IBM study: one in four malicious breaches are AI-enabled, costing companies $6 million on average</em>. IBM Newsroom. <a href="https://newsroom.ibm.com/2026-07-29-ibm-study-one-in-four-malicious-breaches-are-ai-enabled,-costing-companies-6-million-on-average">newsroom.ibm.com</a> Retrieved 2026, December 7. Used for: the scale line on the exfiltration row of the four-attack board (Appendix D4). <span class="conf h" data-src="src-ibm-breach-2026">H</span></li>
       <li id="src-iss-ai-policy">ISS Market Intelligence. (2025, July). <em>AI Adoption Set to Rise Amongst Advisors</em>. ISS Market Intelligence, Advisor Pulse; summarised by PLANADVISER, Advisers Using AI, by the Numbers. <a href="https://www.issmarketintelligence.com/resources/ai-adoption-set-to-rise-amongst-advisors/">issmarketintelligence.com</a> Retrieved 2026, October 11. Used for: the share of RIAs that say their firm has no written AI policy, where the AI use policy is introduced (§07). <span class="conf m" data-src="src-iss-ai-policy">M</span></li>
@@ -5269,7 +5298,6 @@ DECISION: (the person fills in, after reading: what they
       <li id="src-arup">Prakash, P. (2024, May 17). <em>A deepfake ‘CFO’ tricked British design firm Arup in $25 million fraud</em>. Fortune. <a href="https://fortune.com/europe/2024/05/17/arup-deepfake-fraud-scam-victim-hong-kong-25-million-cfo/">fortune.com</a> Retrieved 2026, December 8. Used for: the Arup deepfake video-call loss, $25.6 million (HK$200 million) over 15 transactions (Appendix D4). <span class="conf h" data-src="src-arup">H</span></li>
       <li id="src-anthropic-ctx-eng">Rajasekaran, P., Dixon, E., Ryan, C., &amp; Hadfield, J. (2025, September 29). <em>Effective context engineering for AI agents</em>. Anthropic Engineering. <a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents">anthropic.com</a> Retrieved 2026, November 29. Used for: the prompt-engineering card in the then-and-now deck (Appendix D6). <span class="conf h" data-src="src-anthropic-ctx-eng">H</span></li>
       <li id="src-ascii-smuggling">Rehberger, J. (2024, August 26). <em>Microsoft Copilot: From Prompt Injection to Exfiltration of Personal Information</em>. Embrace The Red. <a href="https://embracethered.com/blog/posts/2024/m365-copilot-prompt-injection-tool-invocation-and-data-exfil-using-ascii-smuggling/">embracethered.com</a> Retrieved 2026, December 8. Used for: invisible characters as a hiding technique (section 05). <span class="conf h" data-src="src-ascii-smuggling">H</span></li>
-      <li id="src-anthropic-agents">Schluntz, E., &amp; Zhang, B. (2024, December 19). <em>Building effective agents</em>. Anthropic Engineering. <a href="https://www.anthropic.com/research/building-effective-agents">anthropic.com/research/building-effective-agents</a> Retrieved 2026, November 29. Used for: the loop cards in the then-and-now deck and the second stale claim's current guidance (Appendix D6). <span class="conf h" data-src="src-anthropic-agents">H</span></li>
       <li id="src-chatgpt-index">TechCrunch. (2025, July 31). <em>Your public ChatGPT queries are getting indexed by Google and other search engines</em>. TechCrunch. <a href="https://techcrunch.com/2025/07/31/your-public-chatgpt-queries-are-getting-indexed-by-google-and-other-search-engines">techcrunch.com</a> Used for: shared ChatGPT chats appearing in Google search results, and the option's withdrawal (Appendix D2). <span class="conf m" data-src="src-chatgpt-index">M</span></li>
       <li id="src-trailofbits-image">Trail of Bits. (2025, August 21). <em>Weaponizing image scaling against production AI systems</em>. Trail of Bits blog. <a href="https://blog.trailofbits.com/2025/08/21/weaponizing-image-scaling-against-production-ai-systems/">blog.trailofbits.com</a> Retrieved 2026, December 8. Used for: text inside an image as a hiding technique, quoted (section 05). <span class="conf h" data-src="src-trailofbits-image">H</span></li>
       <li id="src-regsp">U.S. Securities and Exchange Commission. (2024, May 16). <em>Regulation S-P: Privacy of consumer financial information and safeguarding customer information, 2024 amendments</em>. SEC, Release Nos. 34-100155; IA-6604; IC-35193 (File No. S7-05-23). <a href="https://www.federalregister.gov/documents/2024/06/03/2024-11116/regulation-s-p-privacy-of-consumer-financial-information-and-safeguarding-customer-information">federalregister.gov</a> Used for: what counts as nonpublic personal information (§02); vendor oversight (Appendices D2 and D3); the written incident response programme and its three procedures (§03, §07). <span class="conf h" data-src="src-regsp">H</span></li>
@@ -9470,7 +9498,7 @@ try{
     res=tourney(key);tried[key]=1;tick(key);
     blank.textContent=TOK[res.champ].t;blank.classList.remove('land');blank.classList.add('pend');
     out.className='mpanel has pend';out.innerHTML=readout();
-    if(tried.A&&tried.B&&tried.OFF&&typeof mark==='function')mark('ga1');
+    gate1();
     var L=last();
     if(reduced()){show(L);finish();return}
     show(0);
@@ -9486,6 +9514,8 @@ try{
   show(0);
 
   /* ---------- Beat 2: shine a key on a whole email ---------- */
+  var pinned=false;
+  function gate1(){if(pinned&&tried.A&&tried.B&&tried.OFF&&typeof mark==='function')mark('ga1')}
   var mail=$('tsMail'),fill=$('tsFill'),lout=$('tsLampOut');
   var LB=[$('tsLampA'),$('tsLampB'),$('tsLampR')],lit=-1,W=[];
   var ORIG='Thank you for a helpful meeting today. I have attached the summary we discussed, and I will send the updated plan by Friday afternoon.'.split(' ');
@@ -9543,6 +9573,33 @@ try{
   }
   LB.forEach(function(b,q){if(b)b.onclick=function(){lamp(q)}});
 
+  /* the three pins: lock a count for each reading, then all three lamps light.
+     Key 19, 11, 15 is this page's constructed email (HITS above). */
+  var PI=[$('tsP1'),$('tsP2'),$('tsP3')],tsAfter=$('tsAfter'),tsGap=$('tsGap'),tsMine=$('tsMine'),TKEY=[19,11,15];
+  function pv(q){var e=PI[q];if(!e||e.value==='')return null;var v=Math.round(+e.value);return (v>=0&&v<=24)?v:null}
+  if(PI[0]&&$('tsLock')&&tsAfter){
+    var pl=wireLock({lock:$('tsLock'),show:$('tsShow'),msg:$('tsMsg'),empty:function(){return pv(0)===null||pv(1)===null||pv(2)===null},
+      emptyMsg:'Give all three pins a whole number from 0 to 24, or use the other button to see the counts.',
+      reveal:function(ans){
+        PI.forEach(function(e){e.disabled=true});
+        tsAfter.hidden=false;
+        [0,1,2].forEach(function(q){lamp(q)});lamp(0);
+        if(!ans){if(tsGap)tsGap.innerHTML='<p>The three counts: 19 with the key that wrote it, 11 with a different key, 15 with the right key after a heavy rewrite.</p>';return}
+        var y=[pv(0),pv(1),pv(2)],h='',close=true,NM=['Key A','Key B','Key A after a rewrite'];
+        if(tsMine){tsMine.innerHTML=y.map(function(v,q){return '<span class="tspin on you" style="left:'+(v/24*100).toFixed(3)+'%">you '+(q+1)+'</span>'}).join('');tsMine.classList.add('on')}
+        y.forEach(function(v,q){if(Math.abs(v-TKEY[q])>2)close=false;
+          h+='<p><b>Pin '+(q+1)+', '+NM[q]+':</b> you said '+v+', it is '+TKEY[q]+(v===TKEY[q]?' ✓':'')+'.</p>'});
+        if(y[1]<=6)h+='<p>Most people put a wrong key near zero, as if the mark were a password that fails. It is a count. Any key scores about half by chance, so the wrong key reads 11 of 24, which is indistinguishable from text nobody marked.</p>';
+        if(y[0]>=23)h+='<p>Not every word. The key nudges the choice; it does not dictate it, or the email would not read naturally. 19 of 24.</p>';
+        if(y[2]>=18)h+='<p>Too confident on pin 3. A rewrite replaces marked words with unmarked ones, and the count slides toward chance: 15, inside the uncertain band.</p>';
+        else if(y[2]<=13)h+='<p>Too low on pin 3. Some original words survive a rewrite, so the count stays above chance, though no longer above the line: 15.</p>';
+        if(close)h+='<p>Close on all three. The middle band is the one to remember: a detector can answer “uncertain”.</p>';
+        if(tsGap)tsGap.innerHTML=h;
+        pinned=true;gate1();
+      }});
+    PI.forEach(function(e){e.addEventListener('input',function(){pl.upd()})});
+  }
+
   /* ---------- Beat 3: one chart image, two kinds of mark ----------
      The picture is a bar chart drawn once. The pixel mark is a dot pattern over
      every pixel; the label is a tag pinned to the frame edge. Crop shades what
@@ -9554,7 +9611,7 @@ try{
   var im={pix:true,lab:true,atk:'none',used:false},imRender=null;
   if(imHost&&imOut){
     var coName='Cole household';
-    var isvg=svgRoot(imHost,380,250,'A chart image inside a file frame. The pixel mark shows as faint dots across the picture. The label shows as a signed tag pinned to the frame edge. Crop, screenshot and compress change the picture, and the readout says which mark survives.','imfig');
+    var isvg=svgRoot(imHost,380,250,'A chart image inside a file frame. The invisible mark is drawn as faint dots across the picture. The label shows as a signed tag pinned to the frame edge. Crop, screenshot and compress change the picture, and the readout says which mark survives.','imfig');
     var idefs=sv('defs',null,isvg);
     var pat=sv('pattern',{id:'sW1dots',width:14,height:14,patternUnits:'userSpaceOnUse'},idefs);
     sv('circle',{cx:4,cy:4,r:1.6,'class':'imdot'},pat);
@@ -9585,15 +9642,15 @@ try{
     svt(ghost,288,28,'✗ no label','','middle');
     var imText=function(){
       var a=im.atk,h='<span class="hd">'+(a==='none'?'Two kinds of mark':(a==='crop'?'After a crop':(a==='shot'?'After a screenshot':'After compression')))+'</span>';
-      if(!im.pix)h+='<span class="imrow"><span class="s4stamp gap">○ pixel mark</span> Off: nothing hidden in the pixels.</span>';
-      else if(a==='none')h+='<span class="imrow"><span class="s4stamp ok">✓ pixel mark</span> On: a change to the pixels that the eye cannot see, the way Google&rsquo;s SynthID marks an image <span class="conf m" data-src="src-synthid" data-fact="google-synthid">M</span>.</span>';
-      else if(a==='shot')h+='<span class="imrow"><span class="s4stamp ok">✓ pixel mark</span> Still there: a screenshot copies the pixels, and the mark is in the pixels <span class="conf m" data-src="src-synthid" data-fact="google-synthid">M</span>.</span>';
-      else h+='<span class="imrow"><span class="s4stamp ok">✓ pixel mark</span> Still there: it is in the pixels, and the pixels remain <span class="conf m" data-src="src-synthid" data-fact="google-synthid">M</span>.</span>';
+      if(!im.pix)h+='<span class="imrow"><span class="s4stamp gap">○ invisible mark</span> Off: no hidden watermark in the picture.</span>';
+      else if(a==='none')h+='<span class="imrow"><span class="s4stamp ok">✓ invisible mark</span> On: &ldquo;an invisible digital watermark&rdquo;, Google&rsquo;s words for what SynthID adds to an image <span class="conf m" data-src="src-synthid" data-fact="google-synthid">M</span>. The dots are this page&rsquo;s drawing of it.</span>';
+      else if(a==='shot')h+='<span class="imrow"><span class="s4stamp mid">? invisible mark</span> Not stated: Google lists &ldquo;cropping, adding filters, changing frame rates, or lossy compression&rdquo;, and a screenshot is not on its list <span class="conf m" data-src="src-synthid" data-fact="google-synthid">M</span>.</span>';
+      else h+='<span class="imrow"><span class="s4stamp ok">✓ invisible mark</span> Built to survive this: Google says the mark is &ldquo;designed to stand up to modifications like cropping, adding filters, changing frame rates, or lossy compression&rdquo; <span class="conf m" data-src="src-synthid" data-fact="google-synthid">M</span>.</span>';
       if(!im.lab)h+='<span class="imrow"><span class="s4stamp gap">○ label</span> Off: no signed metadata on the file.</span>';
       else if(a==='none')h+='<span class="imrow"><span class="s4stamp ok">✓ label</span> On: supported files Claude makes, such as .png, .jpg and .svg, carry a signed Content Credential with no identifying information <span class="conf h" data-src="src-claude-marks" data-fact="claude-text-watermark">H</span>, and the free Claude Content Checker at claude.com/check-content checks a file, not text <span class="conf h" data-src="src-claude-marks">H</span>.</span>';
       else if(a==='shot')h+='<span class="imrow"><span class="s4stamp bad">✗ label</span> Gone: a screenshot is a new file of pixels only, and the metadata stays behind <span class="conf h" data-src="src-claude-marks">H</span>.</span>';
       else h+='<span class="imrow"><span class="s4stamp mid">? label</span> Kept only if the app keeps the metadata: re-saving or a change of format strips it <span class="conf h" data-src="src-claude-marks">H</span>.</span>';
-      if(im.pix&&im.lab&&a==='shot')h+='<span class="imrow good">One mark lives in the pixels, the other in the file. Only the pixel mark outlives a screenshot.</span>';
+      if(im.pix&&im.lab&&a==='shot')h+='<span class="imrow good">One mark is in the picture, the other in the file&rsquo;s metadata. A screenshot leaves the label behind; whether the invisible mark outlives it is not on Google&rsquo;s page.</span>';
       else if(a==='none')h+='<span class="imrow kw">Now press Crop, Screenshot or Compress.</span>';
       return h;
     };
@@ -10197,9 +10254,15 @@ function doRun(animate){
   paintState(0);
   for(var w=0;w<n;w++)(function(w){later(150+w*360,function(){paintState(w+1)})})(w);
 }
+var skipped=false,skipB=$('mmSkip');
+if(skipB)skipB.onclick=function(){
+  if(locked!==null||skipped)return;
+  flush();skipped=true;gi.disabled=true;lockB.disabled=true;skipB.disabled=true;
+  doRun(true);
+};
 runB.onclick=function(){
   flush();
-  if(locked===null&&!isRev()){
+  if(locked===null&&!isRev()&&!skipped){
     out.className='mpanel';out.innerHTML='<span class="hd">Your guess</span><span class="flag">Lock a guess first.</span> The result means more once you have committed.';
     return;
   }
@@ -10326,7 +10389,7 @@ function draw(quiet){
   s.setAttribute('aria-label','Without AI: '+v.base+' minutes. With AI: '+v.ai+' drafting, '+v.n+' check'+(v.n===1?'':'s')+' at '+v.per+' minute'+(v.per===1?'':'s')+' each, '+v.rec+' for the record, '+tot+' in all. '+
     (save>0?'Still saves '+save+' minutes.':(save===0?'Breaks even.':'Costs '+(-save)+' minutes more.')));
   /* readout */
-  var o='<span class="hd">One deliverable</span>',second='<br>Checking is '+chk+' of your '+tot+' minutes with AI, and it grows with every answer.';
+  var o='<span class="hd">One deliverable</span>',second='<br>Checking is '+chk+' of your '+tot+' minutes with AI'+(v.n>0?', and it grows with every answer.':'.');
   if(v.rec>0&&v.rec<=v.ai&&v.rec<=chk)second+=' The record is the smallest bar; checking is the one that grows.';
   if(save>0)o+='<span class="good"><b>Still saves '+save+' minutes</b></span> of '+v.base+'.';
   else if(save===0)o+='<span class="flag"><b>Breaks even.</b></span> Checking and the record ate the whole saving.';
@@ -10384,13 +10447,13 @@ try{
  var OPTS=[['y','(a) Still true'],['r','(b) Stale now'],['x','(c) Never true']];
  var CL=[
   {q:'Temperature sets how random the output is. 0.8 works well for essays.',
-   now:'Temperature is deprecated on current Claude models: only 1.0 is accepted, any other value is rejected. What you set instead is effort (low, medium, high, xhigh, max) and adaptive thinking, where the model decides how much to think; most models default to high effort. In the Claude app the same control is the effort selector, and thinking cannot be switched off on the newest models.',
-   'do':'What to do instead: for an essay-style task, leave effort at its default, high, and write the brief well. There is no dial to set.',
+   now:'On the Claude API, temperature, top_p and top_k were “Removed in API version 2026-10-21”: a request that sets one “Returns a 400 error”, and the page’s advice is “Omit and use prompting to guide model behavior.” In the Claude app the menu beside the send button sets the model, the effort (Low, Medium, High, Extra high, Max) and whether it uses thinking; on the newest models “Thinking cannot be turned off”.',
+   'do':'What to do instead: for an essay-style task, leave effort at the level the menu marks Default and write the brief well. There is no dial to set.',
    then:'True when written: Wolfram reported 0.8 as the setting that works for essays.',
    aria:'Claim 1 drawn as a temperature dial from 0 to 1.0 with its needle at 0.8, the essay setting. Moved to now, the dial greys out, the needle is held at 1.0 with a padlock, and a five-level effort selector appears beside it.'},
   {q:'The model answers in one pass: no loops, each part of itself used once.',
-   now:'Reasoning models think before they answer, and current models run in a loop: gather context, take action with a tool, verify, repeat. Benchmarks report tokens and turns per task.',
-   'do':'What to do instead: plan for the loop, not for one answer. Let it think, let it act with a tool and check the result, then read the whole run, not just the last line. Count tokens and turns per task, as the benchmarks do.',
+   now:'Reasoning models think before they answer, and agents are, in Anthropic’s words, “LLMs using tools based on environmental feedback in a loop”. Benchmarks now report output tokens per task.',
+   'do':'What to do instead: plan for the loop, not for one answer. Let it think, let it act with a tool and check the result, then read the whole run, not just the last line.',
    then:'True when written: the model Wolfram described answered in one pass.',
    aria:'Claim 2 drawn as a straight path from prompt to answer, one pass. Moved to now, a thinking loop appears on the path before the answer, and the thinking share of the cost bar grows.'}
  ];
@@ -10670,8 +10733,8 @@ try{
   var a=cards[0],b=cards[1];if(!a||!b)return;
   var h='<span class="hd">Source check</span><div class="wsLab">'+
    row('Source','Wolfram, February 2023')+
-   row('1 · Temperature',a.revealed?'<span class="flag">✗ Stale now: held at 1.0; effort is what you set</span><span class="wsDo">'+esc(CL[0]['do'])+'</span>':'<span class="nil">○ Drag claim 1 to now</span>')+
-   row('2 · Answers in one pass',b.revealed?'<span class="flag">✗ Stale now: it thinks first, then runs the agent loop</span><span class="wsDo">'+esc(CL[1]['do'])+'</span>':'<span class="nil">○ Drag claim 2 to now</span>');
+   row('1 · Temperature',a.revealed?'<span class="flag">✗ Stale now: the parameter is removed; effort is what you set</span><span class="wsDo">'+esc(CL[0]['do'])+'</span>':'<span class="nil">○ Drag claim 1 to now</span>')+
+   row('2 · Answers in one pass',b.revealed?'<span class="flag">✗ Stale now: it thinks first, and an agent runs tools in a loop</span><span class="wsDo">'+esc(CL[1]['do'])+'</span>':'<span class="nil">○ Drag claim 2 to now</span>');
   if(a.revealed&&b.revealed&&a.call&&b.call){
    var n=(a.call==='r'?1:0)+(b.call==='r'?1:0);
    h+=row('Your calls','<span class="'+(n===2?'good':'wsN')+'">'+n+' of 2 held</span>');
@@ -10687,6 +10750,18 @@ try{
 
  cards.push(build(1));cards.push(build(2));
 
+ function showBoth(){
+  cards.forEach(function(c){
+   c.btns.forEach(function(b){b.disabled=true});
+   levers(c,true);stopAll(c);nudgeOff(c);
+   c.t=1;c.rng.value='100';c.rng.setAttribute('aria-valuetext','Now');draw(c);
+   arrive(c,'now');
+   c.f.end();draw(c);slam(c,true);
+  });
+  fillKey();key.className='mpanel has keyhide';key.style.display='block';
+  var sb=$('staleShow');if(sb)sb.disabled=true;
+ }
+ var ssb=$('staleShow');if(ssb)ssb.addEventListener('click',showBoth);
  REVEALS.push(function(){
   if(!revealOn())return;
   cards.forEach(function(c){
@@ -10709,21 +10784,21 @@ try{
  var grid=$('flipGrid'),all=$('flipAll'),cnt=$('flipCount');if(!grid||!all||!cnt)return;
  var DECK=[
   {a:'Set temperature about 0.8 for essays. <span class="conf h" data-src="src-wolfram">H</span>',
-   b:'No dial. Temperature is deprecated; effort and adaptive thinking replace it. <span class="conf h" data-src="src-anthropic-deprecations">H</span> <span class="conf h" data-src="src-effort">H</span>'},
+   b:'No dial on the Claude API: temperature was removed in API version 2026-10-21, and the docs say to &ldquo;use prompting to guide model behavior&rdquo; <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-sampling-params-removed">H</span>. In the app you set effort <span class="conf h" data-src="src-effort" data-fact="claude-effort-menu">H</span>.'},
   {a:'The model remembers nothing between chats.',
    b:'Claude remembers. Memory came to Team and Enterprise on 11 September 2025 and to Pro and Max on 23 October 2025. The app saves memory as a set of topics as you chat, on by default on consumer plans. <span class="conf h" data-src="src-claude-memory">H</span> <span class="conf h" data-src="src-memory">H</span>'},
   {a:'Prompt engineering: give it a role and the right words.',
-   b:'Context engineering: curate everything the model sees, its tools, its notes, what it retrieves. A role still sets tone, not accuracy. <span class="conf h" data-src="src-anthropic-ctx-eng">H</span>'},
+   b:'Context engineering: curate everything the model sees, its tools, its notes, what it retrieves. <span class="conf h" data-src="src-anthropic-ctx-eng">H</span>'},
   {a:'Add &ldquo;think step by step&rdquo;.',
-   b:'Reasoning is built in, since February 2025. Manual step-by-step prompting is a fallback for when thinking is off. <span class="conf h" data-src="src-anthropic-thinking">H</span>'},
+   b:'Reasoning is built in: thinking you can read arrived in February 2025 <span class="conf h" data-src="src-anthropic-thinking">H</span>, and on the newest models &ldquo;Thinking cannot be turned off&rdquo; <span class="conf h" data-src="src-effort" data-fact="claude-effort-menu">H</span>.'},
   {a:'To ground it, build your own retrieval pipeline.',
    b:'Grounding is built in: connectors through the Model Context Protocol (November 2024), web search with citations (March 2025), integrations and research (May 2025). <span class="conf h" data-src="src-anthropic-mcp">H</span>'},
   {a:'The context window is a few thousand tokens.',
    b:'9,000 tokens in March 2023; 100,000 in May 2023; 200,000 in November 2023; one million on current models, about 555,000 words <span class="conf h" data-src="src-models" data-fact="claude-context-window">H</span>. More is not free: accuracy and recall degrade as the count grows, which the docs call context rot. <span class="conf h" data-src="src-context-windows">H</span>'},
   {a:'Copy and paste into a chat box.',
-   b:'Agents act: computer use (October 2024), Claude Code (2025), Agent Skills (October 2025), folders of instructions the model loads when needed. <span class="conf h" data-src="src-agent-skills">H</span> <span class="conf h" data-src="src-anthropic-agents">H</span>'},
+   b:'Agents act: computer use (October 2024), Claude Code (2025), and Agent Skills, folders of instructions the model loads when needed. <span class="conf h" data-src="src-agent-skills">H</span> <span class="conf h" data-src="src-anthropic-agents">H</span>'},
   {a:'One prompt, one answer.',
-   b:'The agent loop: LLMs using tools based on environmental feedback in a loop, Anthropic&rsquo;s words from December 2024. Gather context, act with a tool, verify, repeat. The docs call it the agentic loop. <span class="conf h" data-src="src-anthropic-agents">H</span>'}
+   b:'The agent loop: &ldquo;LLMs using tools based on environmental feedback in a loop&rdquo;, Anthropic&rsquo;s words from December 2024. One prompt now starts many steps. <span class="conf h" data-src="src-anthropic-agents">H</span>'}
  ];
  var N=DECK.length,cards=[];
  function face(cls,tag,n,html){
@@ -11098,7 +11173,9 @@ function coldRun(){
  var host=$('crFig'),out=$('stuckOut'),gapsBtn=$('pkgGaps'),key=$('pkgKey');
  if(!host||!out)return;
  var LABEL='Two runners on the same seven-station route through a handoff package. Track A is you, running cold with the package only; track B is the builder, who also has their memory. Choosing where you first stopped drops a barrier on track A and greys every station after it; Show the gaps drops the sample\'s five barriers on track A while the builder passes the same five stations, each labelled with what the builder simply knows.';
- var st={stop:-1,rev:false,bRan:false};
+ var st={stop:-1,rev:false,bRan:false,locked:false},marks={},lockB=$('pkgLock'),pmsg=$('pkgMsg');
+ function nMarks(){var n=0;for(var k in marks)if(marks[k])n++;return n}
+ function markList(){var a=[];for(var k=0;k<7;k++)if(marks[k])a.push((k+1)+' '+NAME[k]);return a}
  var STEP=reduced()?0:240,BASE=reduced()?0:300;
  var XA=132,XB=254,Y0=84,Y1=464;
  function ya(k){return k<0?Y0:sy(k)}
@@ -11197,6 +11274,12 @@ function coldRun(){
    else if(rev&&isGap(k)&&k<stop){q='? you got past';qc='cr-q past'}
    else if(rev&&isGap(k)){q='✗ sample gap';qc='cr-q gap'}
    else if(stop>=0&&k>stop){q='not reached';qc='cr-q nr';nm='cr-name nr'}
+   if(!rev&&marks[k]){q='⚑ your mark';qc='cr-q stop'}
+   else if(st.locked&&rev&&stop<0){
+    if(isGap(k)&&marks[k]){q='✓ gap, marked';qc='cr-q ok'}
+    else if(isGap(k)){q='✗ gap, missed';qc='cr-q gap'}
+    else if(marks[k]){q='○ not a gap';qc='cr-q past'}
+   }
    F.Aq[k].textContent=q;F.Aq[k].setAttribute('class',qc);
    F.Aname[k].setAttribute('class',nm);
   }
@@ -11226,11 +11309,11 @@ function coldRun(){
    F.done.setAttribute('class','cr-bdone bd on');F.done.style.transitionDelay=(BASE+full)+'ms';
   }
   var c1;
-  if(stop<0)c1=rev?'a stranger\'s first stop: 2 · Tool':'click the station where you stopped';
+  if(stop<0)c1=rev?'a stranger\'s first stop: 2 · Tool':'mark every station where a stranger stops';
   else if(stop<6)c1='you stopped at '+(stop+1)+' · '+NAME[stop];
   else c1='you reached 7 · now try a new input';
   F.cap1.textContent=c1;
-  F.cap2.textContent=rev?'sample: 5 gaps · builder: 5 from memory':'B runs when you show the gaps';
+  F.cap2.textContent=rev?'sample: 5 gaps · builder: 5 from memory':'B runs when you lock your marks';
  }
 
  function readout(){
@@ -11241,7 +11324,21 @@ function coldRun(){
   if(i<6)out.innerHTML='<span class="hd">First stop · '+(i+1)+' '+esc(NAME[i])+' · '+esc(CAT[i])+' gap</span><b>'+esc(STUCK[i])+'.</b> '+esc(FIX[i])+note+'<br><span class="kw">Log only this stop, in one sentence: what were you trying to do?</span>';
   else out.innerHTML='<span class="hd">First stop · none · 7 Done</span><b>'+esc(STUCK[6])+'.</b> '+esc(FIX[6]);
  }
+ function toggle(i){
+  marks[i]=!marks[i];
+  chips.forEach(function(c,j){c.setAttribute('aria-pressed',marks[j]?'true':'false');c.classList.toggle('act',!!marks[j])});
+  setEmpty(lockB,nMarks()===0);
+  var a=markList();
+  out.className='mpanel';out.innerHTML='<span class="hd">Your marks</span>'+(a.length?esc(a.join(' · '))+'<br><span class="kw">Click a station again to clear it. Lock when you have marked every stop.</span>':'<span class="nil">Click each station where a stranger would stop. Several may be marked.</span>');
+  render(-1,false);
+ }
  function pick(i){
+  if(!st.rev){toggle(i);return}
+  if(st.stop<0){
+   out.className='mpanel has';
+   out.innerHTML='<span class="hd">Station '+(i+1)+' · '+esc(NAME[i])+(isGap(i)?' · '+esc(CAT[i])+' gap':' · not a gap in the sample')+'</span><b>'+esc(STUCK[i])+'.</b> '+esc(FIX[i]);
+   return;
+  }
   var prev=st.stop;st.stop=i;
   chips.forEach(function(c,j){
    c.classList.remove('act');c.classList.remove('fin');c.setAttribute('aria-pressed','false');
@@ -11249,7 +11346,6 @@ function coldRun(){
    if(j===i){c.classList.add('act');if(i===6)c.classList.add('fin');c.setAttribute('aria-pressed','true')}
   });
   readout();
-  if(typeof mark==='function')mark('g9');
   render(prev,false);
  }
 
@@ -11262,15 +11358,42 @@ function coldRun(){
    '<b>4 Client data.</b> Nothing says whether a real client’s summary may go in, or what to remove first. <span class="kw">Fill: DATA-HANDLING NOTE.</span><br>'+
    '<b>5 Check.</b> Nothing says how to tell whether the draft is right. <span class="kw">Fill: VERIFICATION STEPS.</span><br>'+
    '<b>6 Missing piece.</b> “Send the draft for review”: to whom, and who approves it? The package never names them. <span class="kw">Fill: WHERE A HUMAN MUST DECIDE.</span><br><br>'+
-   'Got past one? You filled it from your own head, the way the builder does.';
+   'Got past one? You filled it from your own head, the way the builder does.'+
+   '<br><span class="kw">Click any station to read what stops a stranger there and what fixes it.</span>';
+ }
+ function score(){
+  var hit=0,extra=0,h='';
+  GAPS.forEach(function(k){if(marks[k])hit++});
+  if(marks[0])extra++;if(marks[6])extra++;
+  h='<span class="hd">Your marks against the five gaps</span><b>You found '+hit+' of 5'+(extra?' and flagged '+extra+' that '+(extra>1?'are':'is')+' not a gap':'')+'.</b>';
+  if(marks[0])h+='<br>Station 1: the readme does say where to start: “Open workflow/prompt.txt”. The first real stop is the next station.';
+  if(marks[6]&&hit===0)h+='<br>Station 7: it did not finish clean. Watch where the other runner needs something only the builder knows.';
+  else if(marks[6])h+='<br>Station 7: a stranger does not get this far; the five gaps come first.';
+  if(!marks[3])h+='<br>Missed station 4, the quietest gap. Nothing stops you pasting a real quarter summary, which is why the readme needs a DATA-HANDLING NOTE.';
+  if(!marks[4])h+='<br>Missed station 5. It runs and produces an email, so it feels finished. Nothing in the package says how to tell whether the email is right.';
+  GAPS.forEach(function(k){if(marks[k])h+='<br>✓ '+(k+1)+' '+esc(NAME[k])+': '+esc(FIX[k])});
+  out.className='mpanel has';out.innerHTML=h;
+ }
+ if(lockB){
+  setEmpty(lockB,true);
+  lockB.addEventListener('click',function(){
+   if(st.rev)return;
+   if(nMarks()===0){if(pmsg)pmsg.textContent='Mark at least one station first, or use the other button to see the gaps.';return}
+   st.locked=true;lockB.disabled=true;if(gapsBtn)gapsBtn.disabled=true;
+   if(pmsg)pmsg.textContent='Locked. Your marks cannot change now.';
+   chips.forEach(function(c){c.classList.remove('act');c.setAttribute('aria-pressed','false')});
+   reveal();score();
+   if(typeof mark==='function')mark('g9');
+  });
  }
  function reveal(){
-  if(!st.rev){st.rev=true;render(st.stop,true);readout()}
+  if(!st.rev){st.rev=true;if(lockB)lockB.disabled=true;render(st.stop,true);readout()}
   showKey();
  }
  if(gapsBtn)gapsBtn.onclick=function(){
   var firstTime=!st.rev;
-  reveal();
+  reveal();gapsBtn.disabled=true;
+  if(firstTime){if(pmsg)pmsg.textContent='Shown without locked marks.';out.className='mpanel';out.innerHTML='<span class="hd">The five gaps</span><span class="nil">Click any station to read what stops a stranger there.</span>'}
   if(firstTime&&host&&window.innerWidth<700&&host.scrollIntoView){
    try{host.scrollIntoView({block:'start',behavior:reduced()?'auto':'smooth'})}catch(e){}
   }
@@ -11829,7 +11952,8 @@ var AUD=[
 var N=AUD.length;
 var rows=$('audRows'),read=$('audRead');if(!rows||!read)return;
 var tally=$('audTally'),cnt=$('audCount'),big=$('audBig'),copyB=$('audCopy'),msg=$('audMsg');
-var pick={},last=-1,note='';
+var pick={},last=-1,note='',handed=false,first=-1,shownOnly=false;
+var handB=$('audHand'),showB=$('audShow');
 
 function fmt(t){return esc(t).replace(/\{([^}]*)\}/g,'<mark class="ck">$1</mark>').replace(/\^([^\^]*)\^/g,'<mark class="bad">$1</mark>')}
 function plain(t){return String(t).replace(/[{}\^]/g,'')}
@@ -11840,6 +11964,7 @@ function line(i){
   var el=$('audL'+i);if(!el)return;
   var r=AUD[i],o=opt(i),h='<span class="s9tag">from '+esc(r.s)+'</span>';
   if(!o){el.className='s9line empty';el.innerHTML=h+'<p class="s9ph">'+(i+1)+'. Not yet picked</p>';return}
+  if(!handed){el.className='s9line';el.innerHTML=h+'<p class="s9clause"><span class="s9cn">'+(i+1)+'.</span> '+esc(plain(o.t))+'</p>';return}
   el.className='s9line '+(o.g?'ok':'bad');
   el.innerHTML=h+'<p class="s9clause"><span class="s9cn">'+(i+1)+'.</span> '+fmt(o.t)+'</p>'+
     '<span class="s4stamp s9stamp '+(o.g?'ok':'bad')+'">'+(o.g?'✓ ':'✗ ')+esc(o.st)+'</span>'+
@@ -11853,6 +11978,15 @@ function stats(){
 function listJoin(a){return a.length<2?String(a[0]):a.slice(0,-1).join(', ')+' and '+a[a.length-1]}
 function update(){
   var s=stats(),i,h='';
+  if(handB&&!handed)setEmpty(handB,s.n<N);
+  if(!handed){
+    if(tally){for(i=0;i<N;i++)h+='<i class="s9pip">'+(i+1)+(has(i)?' ●':'')+'</i>';tally.innerHTML=h}
+    if(cnt)cnt.innerHTML='<b>'+s.n+'</b> of '+N+' picked';
+    if(big)big.hidden=true;
+    read.className='mpanel';
+    read.innerHTML='<span class="hd">Reviewer</span>'+(s.n<N?'<span class="nil">'+s.n+' of '+N+' picked. The reviewer reads the trail when all five lines are in.</span>':'<span class="kw">Five of five picked. Hand it to the reviewer: the stamps show once.</span>')+(note?'<br><span class="flag">'+esc(note)+'</span>':'');
+    return;
+  }
   if(tally){
     for(i=0;i<N;i++){var o=opt(i);
       h+=o?(o.g?'<i class="s9pip ok">'+(i+1)+' ✓</i>':'<i class="s9pip bad">'+(i+1)+' ✗</i>'):'<i class="s9pip">'+(i+1)+'</i>'}
@@ -11866,7 +12000,7 @@ function update(){
   else{
     if(last>=0&&opt(last)){var p=opt(last);
       h+=(p.g?'<span class="good">Line '+(last+1)+' ✓</span>':'<span class="flag">Line '+(last+1)+' ✗</span>')+' '+esc(p.st)+'<br>'}
-    h+='<span class="kw">'+s.n+' of '+N+' picked · '+s.k+' can be re-run.</span>';
+    h+=(first>=0?'<b>First hand-in: the reviewer could re-run '+first+' of your '+N+' lines.</b><br>':'')+'<span class="kw">Now: '+s.k+' of '+N+' can be re-run.</span>';
     if(allok)h+='<br><span class="good">Now fill the five lines from your own run, and keep the key to the pseudonyms offline.</span>';
     else if(s.n===N)h+='<br><span class="flag">'+(s.bad.length===1?'Swap line '+s.bad[0]+': pick another version.':'Swap lines '+listJoin(s.bad)+': pick another version in each row.')+'</span>';
   }
@@ -11877,9 +12011,9 @@ function setBtns(q){
   var bs=rows.querySelectorAll('button[data-q="'+q+'"]'),o=opt(q),nb=$('audN'+q);
   for(var j=0;j<bs.length;j++){var on=+bs[j].getAttribute('data-o')===pick[q];
     bs[j].classList.toggle('act',on);
-    bs[j].classList.toggle('ok',on&&!!o&&!!o.g);bs[j].classList.toggle('bad',on&&!!o&&!o.g);
+    bs[j].classList.toggle('ok',handed&&on&&!!o&&!!o.g);bs[j].classList.toggle('bad',handed&&on&&!!o&&!o.g);
     bs[j].setAttribute('aria-pressed',on?'true':'false')}
-  if(nb)nb.className='nb s9n'+(o?(o.g?' ok':' bad'):'');
+  if(nb)nb.className='nb s9n'+(handed&&o?(o.g?' ok':' bad'):'');
 }
 function choose(q,o){
   if(!(AUD[q]&&AUD[q].o[o]))return;
@@ -11908,9 +12042,27 @@ rows.addEventListener('click',function(e){
 if(copyB)copyB.onclick=function(){
   var n=stats().n;copyText(text(),msg);last=-1;
   note=n<N?'Copied with '+(N-n)+' of '+N+' rows empty. Pick all '+N+', then copy again.':'';update();
-  if(n===N&&typeof mark==='function')mark('gaud');
 };
+function repaint(){for(var i=0;i<N;i++){setBtns(i);line(i)}update()}
+if(handB)handB.addEventListener('click',function(){
+  if(handed)return;
+  var s=stats();
+  if(s.n<N){note='Pick a version for each of the five lines first: '+(N-s.n)+' still empty.';update();return}
+  handed=true;first=s.k;note='';last=-1;handB.disabled=true;if(showB)showB.disabled=true;
+  if(msg)msg.textContent='Handed in. Swap any line the reviewer could not re-run.';
+  repaint();
+  if(typeof mark==='function')mark('gaud');
+});
+function showFive(){
+  if(handed)return;
+  handed=true;shownOnly=true;if(handB)handB.disabled=true;if(showB)showB.disabled=true;
+  if(msg)msg.textContent='Shown without a hand-in.';
+  for(var i=0;i<AUD.length;i++){for(var j=0;j<AUD[i].o.length;j++)if(AUD[i].o[j].g){pick[i]=j;break}}
+  last=-1;note='';repaint();
+}
+if(showB)showB.addEventListener('click',showFive);
 REVEALS.push(function(){
+  if(!handed){handed=true;shownOnly=true;if(handB)handB.disabled=true;if(showB)showB.disabled=true}
   for(var i=0;i<AUD.length;i++){
     for(var j=0;j<AUD[i].o.length;j++)if(AUD[i].o[j].g){pick[i]=j;break}
     setBtns(i);line(i);

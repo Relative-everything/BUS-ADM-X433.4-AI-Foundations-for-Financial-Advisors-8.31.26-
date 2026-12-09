@@ -35,8 +35,8 @@
   "t-s4": {"in": "#vCheck"}, "t-sRSP": {"in": "#rspList button"}, "t-s7": {"in": ".lbox"},
   "t-s5": {"in": "#injLock"},
   "t-sDF": {"in": "#dfBtns button"}, "t-s6": {"in": "#mmLock"}, "t-sWS": {"in": "button.btn.sel.mini"},
-  "t-sAud": {"in": ".s9opt"}, "t-sW1": null, "t-sW2": {"in": ".lbox"}, "t-sD": {"in": ".sdv"}, "t-s9": {"in": "#polStamp"},
-  "t-sCR": {"in": ".cr-hit"}
+  "t-sAud": {"in": "#audHand"}, "t-sW1": {"in": "#tsLock"}, "t-sW2": {"in": ".lbox"}, "t-sD": {"in": ".sdv"}, "t-s9": {"in": "#polStamp"},
+  "t-sCR": {"in": "#pkgLock"}
  },
  "session-5/index.html": {
   "t-s0": {"in": "button.btn.sel"}, "t-sCase": {"in": "#c5Commit"}, "t-s1": null, "t-sE3": {"in": ".lbox,.sE3-col"},

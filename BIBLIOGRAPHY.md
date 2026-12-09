@@ -5,7 +5,7 @@ the next run overwrites it.** To change an entry, change `SOURCES.md`. To change
 a reference count, change where the corpus cites the source — the counts here are
 read off the chips, never typed.
 
-**174 works, 866 references across 11 lessons.** 158 are
+**174 works, 868 references across 11 lessons.** 158 are
 cited by at least one claim; 16 are listed by a lesson without carrying a
 chip, and the reason each is exempt — or is not — is in the second table.
 
@@ -148,8 +148,8 @@ Top-20-chunk retrieval failure rates — baseline 5.7%, contextual embeddings 3.
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **17** |
-| Cited in | S4 `#sW1` ×5 · S4 `#sW2` ×6 · S4 `#sCR` ×6 |
+| **Total references** | **18** |
+| Cited in | S4 `#sW1` ×6 · S4 `#sW2` ×6 · S4 `#sCR` ×6 |
 
 Claude models launched in the EU on or after 2 August 2026 mark generated text with an imperceptible watermark at launch, the law gives models launched earlier a transition period and Anthropic is adding marking to them, the page keeps a per-model list of which models and which surfaces mark text, and marking applies "to output from supported models wherever Claude is offered, worldwide". Files Claude makes of a supported type (such as PNG, JPG and SVG) carry signed Content Credentials following the C2PA standard. Text watermark detection is in private preview, "available to eligible organizations as required under EU law (such as regulators, law enforcement, media, fact-checkers, independent researchers, educational organizations, and EU civil society groups)" and to enterprises with their own Article 50 obligations, through a registration form. A detected mark "tells you that the content may have been processed by Claude" and does not confirm full provenance; "Lack of a detected mark doesn't mean the content wasn't AI-generated or processed": heavy editing, paraphrase, translation, very short passages, or metadata stripped "through format conversion, re-saving, screenshots, or other means". The free Claude Content Checker checks a file, in the browser, for a Claude-issued credential; "The tool does not check text." Anthropic signed the EU AI Act Article 50(2) Code of Practice on Transparency of AI-Generated Content. That the mark carries no account or user identifier is stated in the announcement, src-claude-watermark, which is the record to cite for it.
 
@@ -205,8 +205,8 @@ The sidebar entry ("Click \"Customize\" or \"Plugins\" in the left sidebar") and
 | Last retrieved | 2026-10-27 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **8** |
-| Cited in | S0.1 `#s1` · S0.1 `#s10` · S1 `#s1` · S1 `#s12` ×2 · S1 `#s14b` · S4 `#sWS` · S4 `#sCR` |
+| **Total references** | **9** |
+| Cited in | S0.1 `#s1` · S0.1 `#s10` · S1 `#s1` · S1 `#s12` ×2 · S1 `#s14b` · S4 `#sWS` · S4 `#sCR` ×2 |
 
 The five effort levels, which models carry the effort selector, extended thinking not being disableable in Claude on Opus 5, xhigh requiring Opus 4.7 or newer, the rule that a change applies starting with Claude's next response, and admin role gating of models and effort levels.
 
@@ -474,7 +474,7 @@ One actor used Claude Code to automate reconnaissance, credential harvesting, in
 | **Total references** | **7** |
 | Cited in | S0.1 `#s6` ×4 · S4 `#s7` · S4 `#sWS` · S4 `#sCR` |
 
-A skill is a folder with a SKILL.md file: YAML front matter with a required name (at most 64 characters, lowercase letters, numbers and hyphens) and a required description (non-empty, at most 1,024 characters, saying what the skill does and when to use it), then the instructions in markdown. Custom skills upload in the Claude app's settings on Pro, Max, Team and Enterprise plans.
+A skill is a folder with a SKILL.md file: YAML front matter with a required name (at most 64 characters, lowercase letters, numbers and hyphens) and a required description (non-empty, at most 1,024 characters, saying what the skill does and when to use it), then the instructions in markdown. Custom skills upload in the Claude app's settings on "Pro, Max, Ultra, Team, and Enterprise plans with code execution enabled".
 
 ### Anthropic
 
@@ -493,7 +493,7 @@ A skill is a folder with a SKILL.md file: YAML front matter with a required name
 | **Total references** | **2** |
 | Cited in | S4 `#sWS` · S4 `#sCR` |
 
-Memory came to Team and Enterprise plans on 11 September 2025 and to Pro and Max on 23 October 2025; Claude saves memory as a set of individual topics as you chat rather than summarising afterwards.
+Memory came to Team and Enterprise plans on 11 September 2025 and to Pro and Max on 23 October 2025. The topics design is on the help article, src-memory.
 
 ### Anthropic
 
@@ -512,7 +512,7 @@ Memory came to Team and Enterprise plans on 11 September 2025 and to Pro and Max
 | **Total references** | **2** |
 | Cited in | S4 `#sWS` · S4 `#sCR` |
 
-Visible, extended step-by-step thinking arrived on 24 February 2025; by 2026 thinking is built in and adaptive, and "think step by step" is a fallback when it is off.
+"Claude 3.7 Sonnet can produce near-instant responses or extended, step-by-step thinking that is made visible to the user" (published 24 February 2025). The post says nothing about 2026 or about step-by-step prompting as a fallback.
 
 ### Anthropic
 
@@ -1045,6 +1045,25 @@ The click path changed: "One Plugins page now replaces the separate Skills, Conn
 | Cited in | S1 `#s15` |
 
 Assigned optional video for Session 2 (watch before class): prompt structure as Anthropic teaches it.
+
+### Anthropic (the page credits "Erik S. and Barry Zhang")
+
+**Building effective agents**  
+`src-anthropic-agents` · evidence
+
+| | |
+|---|---|
+| Author | Anthropic (the page credits "Erik S. and Barry Zhang") |
+| Publisher | Anthropic Engineering |
+| Link | <https://www.anthropic.com/research/building-effective-agents> |
+| Published | 2024-12-19 |
+| Last retrieved | 2026-11-29 |
+| Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
+| Confidence | H |
+| **Total references** | **3** |
+| Cited in | S4 `#sWS` · S4 `#sCR` ×2 |
+
+Agents "are typically just LLMs using tools based on environmental feedback in a loop". The phrases "gather context, take action, verify work, repeat" and "agentic loop" are not on this page.
 
 ### Arena
 
@@ -1758,9 +1777,9 @@ The Persona-Task-Context-Format framework that session-2 Appendix B3 teaches and
 |---|---|
 | Author | Google |
 | Publisher | Google (Responsible Generative AI Toolkit) |
-| Link | <https://ai.google.dev/responsible/docs/safeguards/synthid> |
+| Link | <https://web.archive.org/web/20251228175004/https://ai.google.dev/responsible/docs/safeguards/synthid> |
 | Published | 2025-04-09 |
-| Last retrieved | 2026-08-25 |
+| Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **5** |
@@ -1893,13 +1912,13 @@ The Gemini 4 model names and ids, and the deprecation of Gemini 4 Argon effectiv
 | Publisher | Google DeepMind |
 | Link | <https://deepmind.google/models/synthid/> |
 | Published | **[UNVERIFIED, needs source]** |
-| Last retrieved | 2026-10-11 |
+| Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
 | **Total references** | **6** |
 | Cited in | S4 `#sW1` ×3 · S4 `#sCR` ×3 |
 
-Tournament sampling in text, perturbation in image and video, and the frequency-domain approach in audio. Imperceptible watermarks in AI-generated images (Imagen), video (Veo), audio (Lyria, NotebookLM) and Gemini text, with detection in Gemini, Search and Chrome. Adoption is a vendor decision and changes; the mechanism does not.
+Read in full 2026-12-08: "SynthID embeds digital watermarks directly into AI-generated images, audio, text or video."; for images and video, "an invisible digital watermark", "designed to stand up to modifications like cropping, adding filters, changing frame rates, or lossy compression"; audio from Lyria and NotebookLM; text "generated by the Gemini app and web experience"; "Gemini, Search and Chrome will check for a SynthID watermark, and let you know if it finds one." The page does not mention pixels, screenshots, tournament sampling, Imagen or a frequency-domain method.
 
 ### Google Threat Intelligence Group
 
@@ -2679,25 +2698,6 @@ Cited ONLY for the design claim that interleaving categories during classificati
 | Cited in | S0.1 `#s11` |
 
 Assigned video for Session 1 (watch before class): what a large language model is, in eight minutes.
-
-### Schluntz, E., & Zhang, B.
-
-**Building effective agents**  
-`src-anthropic-agents` · evidence
-
-| | |
-|---|---|
-| Author | Schluntz, E., & Zhang, B. |
-| Publisher | Anthropic Engineering |
-| Link | <https://www.anthropic.com/research/building-effective-agents> |
-| Published | 2024-12-19 |
-| Last retrieved | 2026-11-29 |
-| Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
-| Confidence | H |
-| **Total references** | **3** |
-| Cited in | S4 `#sWS` · S4 `#sCR` ×2 |
-
-Agents "are typically just LLMs using tools based on environmental feedback in a loop"; the feedback loop is gather context, take action, verify work, repeat; the API documentation names the pattern the agentic loop.
 
 ### State of California; United States Congress
 

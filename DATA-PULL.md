@@ -8,8 +8,8 @@ set rather than a reconciliation between two files that will drift the way the
 appendix index drifted. Every row below is derived from a `moving_target` record
 in `SOURCES.md` and from the chips the corpus actually carries.
 
-**82 of 174 works are moving targets, feeding 431 of
-866 references.**
+**82 of 174 works are moving targets, feeding 433 of
+868 references.**
 
 
 ---
@@ -124,8 +124,8 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** |
 | Re-check before | every teaching of session-4 Appendices D8 and D9 |
-| References | 17 |
-| Feeds | S4 `#sW1` ×5 · S4 `#sW2` ×6 · S4 `#sCR` ×6 |
+| References | 18 |
+| Feeds | S4 `#sW1` ×6 · S4 `#sW2` ×6 · S4 `#sCR` ×6 |
 
 ### `src-context-windows` — Context windows
 
@@ -229,8 +229,8 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | Last retrieved | 2026-10-27 |
 | Last verified by the instructor | **EMPTY** |
 | Re-check before | every teaching of session-0.1 |
-| References | 8 |
-| Feeds | S0.1 `#s1` · S0.1 `#s10` · S1 `#s1` · S1 `#s12` ×2 · S1 `#s14b` · S4 `#sWS` · S4 `#sCR` |
+| References | 9 |
+| Feeds | S0.1 `#s1` · S0.1 `#s10` · S1 `#s1` · S1 `#s12` ×2 · S1 `#s14b` · S4 `#sWS` · S4 `#sCR` ×2 |
 
 **Registered retrievals**
 
@@ -341,7 +341,7 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 |---|---|
 | Figure class | `vendor_policy` |
 | Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | 2026-10-11 |
+| Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** |
 | Re-check before | every teaching of session-4 Appendices D8 and D9 |
 | References | 6 |
@@ -351,7 +351,7 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 
 | Pull | Lesson | Retrieved | Index version | Figures it landed in |
 |---|---|---|---|---|
-| SYNTHID-001 | S4 | 2026-10-11 | **[UNVERIFIED, needs source]** | what SynthID embeds in images, video, audio and Gemini text (FACTS google-synthid, from primary-domain snippets read 2026-10-11) |
+| SYNTHID-001 | S4 | 2026-12-08 | **[UNVERIFIED, needs source]** | what SynthID embeds and the four listed modifications (page read in full 2026-12-08, findings/P5-batch-2.md; FACTS google-synthid) |
 
 ### `src-gemini-privacy` — Gemini Apps Privacy Hub
 
@@ -389,7 +389,7 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 |---|---|
 | Figure class | `vendor_policy` |
 | Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | 2026-08-25 |
+| Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** |
 | Re-check before | every teaching of session-4 Appendices D8 and D9 |
 | References | 5 |
