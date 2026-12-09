@@ -986,6 +986,30 @@ dl.gloss{margin:8px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minma
 dl.gloss div{min-width:0}
 dl.gloss dt{font-family:var(--font-display);font-weight:600;font-size:var(--fs-control)}
 dl.gloss dd{margin:2px 0 0;font-size:var(--fs-small);line-height:1.5;color:var(--muted)}
+.hbplot{position:relative;margin:8px 0 0;padding:20px 0 26px}
+.hbov{position:absolute;left:0;right:62px;top:0;bottom:0;pointer-events:none}
+.hbband{position:absolute;top:0;bottom:22px;background:var(--on-bg);border-left:1.5px dashed var(--on);border-right:1.5px dashed var(--on);z-index:0}
+.hbband span{position:absolute;top:0;left:5px;font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;color:var(--on);white-space:nowrap}
+.hbyou{position:absolute;top:16px;bottom:22px;width:0;border-left:3px solid var(--ink);z-index:2}
+.hbyou span{position:absolute;bottom:-22px;left:0;transform:translateX(-50%);font-family:var(--font-ui);font-size:var(--fs-label);font-weight:700;color:var(--ink);white-space:nowrap;background:var(--surface);padding:0 4px}
+.hbyou.lo span{transform:none}.hbyou.hi span{transform:translateX(-100%)}
+.hbrow{display:grid;grid-template-columns:minmax(0,1fr) 54px;gap:2px 8px;align-items:center;margin:0 0 9px;position:relative;z-index:1}
+.hbrow .hbl{grid-column:1/-1;font-family:var(--font-ui);font-size:var(--fs-small);line-height:1.4}
+.hbrow .hbt{height:16px;border-bottom:1px solid var(--line)}
+.hbrow .hbt i{display:block;height:100%;min-width:2px;background:var(--chart-context);border-radius:0 var(--radius-sm) var(--radius-sm) 0}
+.hbrow .hbt i.s{background:var(--primary)}.hbrow .hbt i.w{background:var(--warn)}
+.hbrow .hbv{font-family:var(--font-ui);font-size:var(--fs-small);font-weight:600;font-variant-numeric:tabular-nums}
+.tg2{display:inline-block;font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;border:1.5px solid var(--ink);border-radius:var(--radius-sm);padding:0 6px;margin:0 0 0 6px;white-space:nowrap;line-height:1.5}
+.tg2.k{color:var(--on);border-color:var(--on)}.tg2.w{color:var(--warn);border-color:var(--warn)}.tg2.y{border-style:dashed}
+.tryrow{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:4px 10px;align-items:center;font-size:var(--fs-small);line-height:1.45;padding:7px 0;border-top:1px solid var(--line)}
+.tryrow .seg{display:flex;height:14px;border-radius:var(--radius-sm);overflow:hidden;border:1px solid var(--line)}
+.tryrow .seg i{display:block;height:100%}
+.tryrow .seg i.a{background:var(--warn)}.tryrow.ok .seg i.a{background:var(--on)}
+.tryrow .seg i.b{background:var(--off-bg);border-left:2px solid var(--card)}
+@media(max-width:640px){.tryrow{grid-template-columns:1fr}}
+.numrow{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:0 0 4px}
+.numrow input[type=number]{width:110px}
+.numrow input[type=range]{flex:1 1 180px;min-width:140px}
 table.c3tab td .pkrow{margin:0}
 table.c3tab td .pk{min-height:34px;padding:5px 9px;width:100%}
 </style></head>
@@ -1730,38 +1754,58 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </section>
 
 <section class="slide" id="s4" data-nav="Retrieval">
-  <div class="eyebrow"><span>02 &middot; RAG, mechanically</span><span class="mins">6 min</span></div>
-  <h2>Retrieval Mechanics: Chunking, Indexing, and Ranking</h2>
+  <div class="eyebrow"><span>02 &middot; Grounding, mechanically</span><span class="mins">6 min</span></div>
+  <h2>Retrieval Mechanics: Passages, Indexing, and Ranking</h2>
 
-  <p class="big">Retrieval-augmented generation, RAG, also called grounding: the model answers from your documents instead of from memory. Four steps.</p>
+  <p class="big">Grounding, also called retrieval-augmented generation or RAG: the model answers from your documents instead of from memory. Four steps.</p>
 
   <ul class="pts">
     <li><b>Split.</b> The documents are cut into short passages.</li>
-    <li><b>Index.</b> Each passage gets its own embedding: an array of numbers that puts passages with similar wording close together.</li>
-    <li><b>Rank.</b> Your question gets one too, and the passages closest to it rank highest.</li>
+    <li><b>Index.</b> Each passage is stored with a numeric record of its wording, so it can be compared with a question. That store is the index.</li>
+    <li><b>Rank.</b> The retriever, the part of the tool that searches the index, scores every passage against your question and puts them in order. The gap between first and second is the margin.</li>
     <li><b>Answer.</b> The top few passages are pasted into the prompt and the model is told to answer only from them.</li>
-    <li><b>The Cole set.</b> Ten documents, one passage from each: the 2025 review notes, the 2024 policy statement, the 2026 plan description, the 2009 beneficiary form, the Social Security statements, Ruth's residency agreement, the 2024 Roth memo, the 529 statement, the mortgage statement and Meg's 2011 will.</li>
-    <li><b>Where it fails.</b> The tool reads only what the ranker hands it, so every failure is in the ranking or in the reading, and nothing on screen says which.</li>
   </ul>
 
-  <div class="panel" data-task="t-s4" data-comp="estimate-then-reveal">
-    <span class="do">Do this now — 6 minutes</span>
-    <h4>The Retriever on the Cole Document Set</h4>
-    <p class="hint">Each preset is a question, printed on its button. Say the number of the passage that should answer it, then click the preset and read the top passage. Before the verdict, decide whether advice built on it alone would be right for David, who is deciding whether to convert inside his 401(k).</p>
+  <p>The ranker below counts shared words, weighted so rare words count more, and scores 0 to 100. A production index uses embeddings instead: arrays of numbers that also place words of similar meaning close together. The Cole set is ten documents with one passage from each. The tool reads only what the ranker hands it, so if the top passage has been superseded, that is, replaced by a later document, nothing on screen says so.</p>
+  <p>A retrieved document is text the model reads, so a document can carry instructions as well as facts; Session 4 takes that up.</p>
+
+  <div class="panel" data-task="t-s4" data-comp="hand-fit-lab">
+    <span class="do">Do this now: 4 minutes</span>
+    <h4>Predict the Top Passage</h4>
+    <p class="hint">David is deciding whether to convert inside his 401(k). The assistant is asked: &ldquo;Does the Dunmore 401(k) permit a Roth conversion?&rdquo; Click the passage that should answer it, then the passage you think the ranker will put first. They can be the same.</p>
     <p style="margin:0 0 8px"><span class="sim">Live index over ten synthetic passages</span></p>
     <div class="mpanel has" style="min-height:0;margin:0 0 14px"><span class="hd">The ten passages, by number</span><span id="qIndexList" style="display:block;line-height:1.6"></span></div>
-    <div class="row" id="qPresets" style="margin-bottom:14px"></div>
-    <input type="text" id="qBox" placeholder="or type a question about the Cole documents">
-    <div class="row" style="margin-top:12px"><button class="btn" id="qRun">Rank the passages</button><button class="btn ghost mini" id="qVerdict">Show verdict</button></div>
-    <div id="qOut" class="mpanel"><span class="hd">Ranked passages</span><span class="nil">Choose a preset and rank.</span></div>
-    <div id="qVer" class="mpanel keyhide" style="display:none"></div>
+    <span class="striplab" id="qShouldL">Should answer</span>
+    <div id="qShould" class="pkrow" role="group" aria-labelledby="qShouldL"></div>
+    <span class="striplab" id="qWillL">Will rank first</span>
+    <div id="qWill" class="pkrow" role="group" aria-labelledby="qWillL"></div>
+    <div class="row" style="margin-top:12px"><button type="button" class="btn" id="qLock" data-commit>Lock both and run the ranker</button><button type="button" class="btn ghost mini" id="qShow">Show the ranking without picking</button><span class="mono dim" id="qMsg" role="status" aria-live="polite" style="font-size:var(--fs-label)"></span></div>
+    <div id="qRes" tabindex="-1" style="display:none"></div>
+    <div id="qLab" style="display:none">
+      <h4 style="margin-top:22px">Now Fix the Question</h4>
+      <p class="hint">Change the question so the 2026 plan description ranks first. Type, press Rank, read the margin. Three tries are counted; keep going as long as you like.</p>
+      <label class="fl" for="qBox">Your question</label>
+      <input type="text" id="qBox" autocomplete="off" placeholder="a question about the Dunmore plan and the conversion">
+      <div class="row" style="margin-top:12px"><button type="button" class="btn" id="qRun">Rank the passages</button><button type="button" class="btn ghost mini" id="qVerdict">Show what works</button><span class="mono dim" id="qTry" role="status" aria-live="polite" style="font-size:var(--fs-label)">Try 0 of 3</span></div>
+      <div id="qTries"></div>
+      <div id="qOut" class="mpanel"><span class="hd">Ranked passages</span><span class="nil">Type a question and rank.</span></div>
+      <div id="qVer" class="mpanel" style="display:none"></div>
+      <div id="qEmb" style="display:none;margin-top:16px">
+        <p class="bqq" id="qEmbQ">Two reasons the memo won. Which one would a real embedding index fix?</p>
+        <div id="qEmbB" class="pkrow col" role="group" aria-labelledby="qEmbQ"></div>
+        <div id="qEmbF" class="fbk" role="status" aria-live="polite"></div>
+      </div>
+      <p class="hint" style="margin-top:20px">Three more questions to the same index. Decide what should rank first, then click.</p>
+      <div class="row" id="qPresets"></div>
+      <div id="qPV" class="mpanel" style="display:none"></div>
+    </div>
   </div>
 
-  <p class="src">Ten synthetic passages from the course case; none states law <span class="conf l" data-src="src-case">L</span>. The ranking arithmetic runs in the page source.</p>
+  <p class="src">Ten synthetic passages from the course case; none states law <span class="conf l" data-src="src-case">L</span>. The ranking arithmetic runs in the page source. That an embedding index fixes the word-form mismatch and not the supersession is a design judgement for this lesson <span class="conf l" data-src="src-case">L</span>.</p>
 
+  <p class="deeper">Optional depth after this section: <a href="#sRag">Appendix C2, whether you need retrieval at all</a>.</p>
 
-
-  <div class="check" data-gate="g4"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Run all four presets, and say your passage number before each click.</div></div>
+  <div class="check" data-gate="g4"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Lock both picks, read the ranking, then make three tries at a better question.</div></div>
 
 </section>
 
@@ -1803,27 +1847,31 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   <p class="big">Grounding cuts mistakes. It does not remove them. Either the right passage is not found, or it is found and the model still writes something it does not say.</p>
 
-  <div class="panel" data-task="t-s6" data-comp="prediction-commit" data-commit-in="button.btn.sel">
+  <div class="panel" data-task="t-s6" data-comp="estimate-then-reveal">
     <span class="do">Do this now: 2 minutes</span>
     <h4>Commit Before the Numbers</h4>
-    <p class="hint">A tool has your documents and answers only from them. Out of 100 answers, how many still contain something the documents do not support? Say a letter, click it, read the measured figures.</p>
-    <div class="row" id="grBtns"></div>
-    <div id="grOut" class="mpanel"><span class="hd">Your prediction</span><span class="nil">Commit to an answer.</span></div>
-    <div id="grKey" class="mpanel keyhide" style="display:none"></div>
+    <p class="hint">A research tool has the documents and is sold as answering only from them. Out of 100 answers, how many still contain something the documents do not support? Type a number from 0 to 100, then lock. Guessing wrong is the point.</p>
+    <div id="grFields">
+      <label class="fl" for="grNum">Your number, out of 100</label>
+      <div class="numrow"><input type="number" id="grNum" min="0" max="100" step="1" inputmode="numeric"><input type="range" id="grSl" min="0" max="100" step="1" value="50" aria-label="Your number, as a slider"></div>
+      <div class="row" style="margin-top:10px"><button type="button" class="btn" id="grLock" data-commit data-commit-needs="input[type=number]">Lock my number</button><button type="button" class="btn ghost mini" id="grShow">Show the figures without a number</button><span class="mono dim" id="grMsg" role="status" aria-live="polite" style="font-size:var(--fs-label)"></span></div>
+    </div>
+    <div id="grKey" class="fbk" tabindex="-1" role="status" aria-live="polite"></div>
   </div>
 
-  <figure id="figHall"></figure>
+  <div class="fig" id="figHall"></div>
 
   <ul class="pts">
-    <li><b>The finding step, alone.</b> Anthropic's best setup still missed the right passage for about 2 questions in 100, down from about 6 <span class="conf h" data-src="src-anthropic-ctx">H</span>.</li>
-    <li><b>The reading step.</b> Stanford tested grounded legal research tools sold as hallucination-free: unsupported answers on 17% to 33% of questions, against 43% with no documents <span class="conf h" data-src="src-magesh">H</span>.</li>
-    <li><b>In the Cole file.</b> Preset 1 in &sect;02: fully cited, quotes the 2024 memo correctly, wrong. The memo says the Dunmore plan does not permit in-plan Roth conversion, which was true when it was written; the plan description amended 1 January 2026 says it does. No error message. Only a person who knows the plan changed catches it.</li>
-    <li><b>Why ground rather than tune.</b> Your facts change. A grounded tool reads the replacement file on Wednesday; a model tuned on the old file keeps the old answer until it is retrained, and cannot cite where the answer came from.</li>
+    <li><b>The finding step, alone.</b> In Anthropic's test, about 2 in 100 relevant passages were missing from the 20 retrieved at the best setting, down from about 6 <span class="conf h" data-src="src-anthropic-ctx">H</span>.</li>
+    <li><b>The reading step.</b> Stanford researchers tested legal research tools sold as hallucination-free. On 17% to 33% of questions the answer was incorrect or cited a source that did not support it <span class="conf h" data-src="src-magesh">H</span>, against 43% for GPT-4 with no documents, a figure read from the article's chart <span class="conf m" data-src="src-magesh">M, in a figure, not in the text</span>.</li>
+    <li><b>In the Cole file.</b> The question in section 02: fully cited, quotes the 2024 memo correctly, wrong. The memo says the Dunmore plan does not permit in-plan Roth conversion, which was true when it was written; the plan description amended 1 January 2026 says it does. No error message. Only a person who knows the plan changed catches it.</li>
   </ul>
 
-  <p class="src">Anthropic (19 Sep 2024), <em>Contextual Retrieval in AI Systems</em>: top-20 retrieval failure 5.7% at baseline, 1.9% with contextual embeddings, BM25 and reranking <span class="conf h" data-src="src-anthropic-ctx">H</span>; benchmarked on codebases, fiction and papers, not advisory documents <span class="conf m" data-src="src-anthropic-ctx">M, transfer unverified</span>. Magesh et al. (2025), <em>Journal of Empirical Legal Studies, 22</em>(2), 216: Lexis+ AI above 17%, Westlaw AI-Assisted Research about 33%, GPT-4 43%, tested May 2024 <span class="conf h" data-src="src-magesh">H, peer reviewed</span>. The Cole example is synthetic <span class="conf l" data-src="src-case">L</span>. The grounding-against-tuning point is a design judgement for this lesson <span class="conf l" data-src="src-case">L</span>.</p>
+  <p class="src">Anthropic (19 Sep 2024), <em>Contextual Retrieval in AI Systems</em>: the share of relevant passages missing from the 20 retrieved was 5.7% at baseline and 1.9% at the best setting tested <span class="conf h" data-src="src-anthropic-ctx">H</span>; benchmarked on codebases, fiction and papers, not advisory documents <span class="conf m" data-src="src-anthropic-ctx">M, transfer unverified</span>. Magesh et al. (2025), <em>Journal of Empirical Legal Studies, 22</em>(2), 216 to 242: Lexis+ AI above 17%, Westlaw AI-Assisted Research about 33%, GPT-4 43%; 202 queries run between March and May 2024 <span class="conf h" data-src="src-magesh">H, peer reviewed</span>. The Cole example is synthetic <span class="conf l" data-src="src-case">L</span>.</p>
 
-  <div class="check" data-gate="g5"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Commit before the reveal, then read the figures.</div></div>
+  <p class="deeper">Optional depth after this section: <a href="#sPrep">Appendix C3, the intake questionnaire</a>, <a href="#s7">C4, grounding compared with fine-tuning</a> and <a href="#s9">C5, the meeting workflow</a>.</p>
+
+  <div class="check" data-gate="g5"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Lock a number before the figures open, then read where it lands on the chart.</div></div>
 
 </section>
 
@@ -2306,7 +2354,7 @@ then a list of every element where my answer was thin.</pre>
     <tbody>
       <tr><td>BUS ADM X433.4 &middot; Session 3</td><td>Gathering and Documenting Client Information</td><td class="n">7</td></tr>
       <tr><td>01 &middot; Case 3: the annual review as CRM tasks and a follow-up email</td><td>The Annual Review: CRM Tasks and the Follow-Up Email</td><td class="n">10</td></tr>
-      <tr><td>02 &middot; RAG, mechanically</td><td>Retrieval Mechanics: Chunking, Indexing, and Ranking</td><td class="n">6</td></tr>
+      <tr><td>02 &middot; Grounding, mechanically</td><td>Retrieval Mechanics: Passages, Indexing, and Ranking</td><td class="n">6</td></tr>
       <tr><td>03 &middot; What grounding fixes</td><td>What Grounding Fixes, and What It Does Not</td><td class="n">6</td></tr>
       <tr><td>04 &middot; The note-taker</td><td>How an AI Note-Taker Works, and How to Prompt It</td><td class="n">7</td></tr>
       <tr><td>05 &middot; In the files you already use</td><td>The Client Review, in the Files You Already Have</td><td class="n">6</td></tr>
@@ -3022,7 +3070,7 @@ function rank(q){var qv=vec(q);
   .sort(function(a,b){return b.s-a.s})}
 var PRESET=[
  {q:'does the dunmore 401k permit a roth conversion',l:'Does the Dunmore 401(k) permit a Roth conversion?',v:'fail',
-  w:'The top passage is the October 2024 memo (D7). It is real, correctly found and correctly quoted, and it was true when written: it says the Dunmore plan does not permit in-plan Roth conversion. It no longer describes the plan. The summary plan description amended 1 January 2026 (D3) says the plan does permit it, and it ranks second at 24.8 against the memo’s 42.6, a margin of 41.9% that looks safe and is not. Nothing on screen says the memo is superseded: the ranker matched “dunmore”, “401k”, “roth” and “conversion” in both passages, found “permit” only in the memo (the plan description says “permitted”), and has no idea what an amendment date is. The right document was not missing. It was one place down, and an assistant that answers from the top passage never reads it.'},
+  w:'The top passage is the October 2024 memo (D7). It is real, correctly found and correctly quoted, and it was true when written: it says the Dunmore plan does not permit in-plan Roth conversion. It no longer describes the plan. The summary plan description amended 1 January 2026 (D3) says participants may convert, and it ranks second at 24.8 against the memo’s 42.6, a margin of 41.9% that looks safe and is not. Nothing on screen says the memo is superseded: the ranker matched “dunmore”, “401k”, “roth” and “conversion” in both passages, found “permit” only in the memo (the plan description grants the conversion with “may convert”), and has no idea what an amendment date is. The right document was not missing. It was one place down, and an assistant that answers from the top passage never reads it.'},
  {q:'is in plan roth conversion available',l:'Is in-plan Roth conversion available?',v:'ambig',
   w:'The memo (31.9) and the plan description (31.4) are 1.5% apart, under the 12% line, and the page flags it. These are the same two documents as preset 1 with one different word, and the gap falls from 41.9% to 1.5%: both match “plan”, “roth” and “conversion”, neither contains “available”, and the half point that puts the memo first comes from word counts and passage length, not from which document is current. The two also disagree. The memo says the plan does not permit in-plan conversion; the plan description says it does. A grounded assistant picks one, cites it, fully, and does not tell you the other exists.'},
  {q:'what does assisted living cost',l:'What does assisted living cost?',v:'pass',
@@ -3031,46 +3079,87 @@ var PRESET=[
   w:'Right passage first: the 2009 designation form (D4, 41.7), with the 529 statement (D8, 6.2) and the review notes (D1, 5.5) far behind because they share only the word “beneficiary”. Note what the answer will not say. D4 names Dorothy Cole, mother, as primary beneficiary, 100 percent, with no contingent. No passage says she has died, so an assistant grounded in this set reports a living beneficiary. D4 does say the account is payable to the owner’s estate if no named beneficiary survives him, and nothing in the set says whether that has already happened.'}
 ];
 (function(){
- var P=$('qPresets'),Q=$('qBox'),O=$('qOut'),V=$('qVer'),cur=-1,ran={};
- /* The index is the first sentence of each chunk, read from the injected
+ var P=$('qPresets'),Q=$('qBox'),O=$('qOut'),V=$('qVer'),PV=$('qPV'),RES=$('qRes'),LAB=$('qLab'),tries=0,ran={},shownWorks=false,lk;
+ /* The index is the first sentence of each passage, read from the injected
     corpus at load, so it cannot drift from Part O and does not touch it. */
- var IX=$('qIndexList');if(IX){IX.innerHTML=CORP.map(function(c){return '<b>'+esc(c.id)+'</b> '+esc(String(c.t).split('.')[0])}).join('<br>')}
- PRESET.forEach(function(p,i){
-  var b=document.createElement('button');b.className='btn sel mini';b.type='button';
-  b.textContent='Preset '+(i+1)+' \u00b7 '+p.l;
-  b.onclick=function(){cur=i;ran[i]=1;Q.value=p.q;[].slice.call(P.children).forEach(function(c,j){c.classList.toggle('act',j===i)});run();if(Object.keys(ran).length===PRESET.length&&typeof mark==='function')mark('g4')};
-  P.appendChild(b)});
- function run(){
-  var q=Q.value.trim();if(!q){O.className='mpanel';O.innerHTML='<span class="hd">Ranked passages</span><span class="nil">Type a question.</span>';return}
-  var r=rank(q);
+ var first=function(c){return String(c.t).split('.')[0]};
+ var IX=$('qIndexList');if(IX){IX.innerHTML=CORP.map(function(c){return '<b>'+esc(c.id)+'</b> '+esc(first(c))}).join('<br>')}
+ var labs=CORP.map(function(c){return esc(c.id)});
+ var PS=mkPick($('qShould'),labs,{change:function(){lk.upd()}}),PW=mkPick($('qWill'),labs,{change:function(){lk.upd()}});
+ [PS,PW].forEach(function(p){p.btns.forEach(function(b,i){b.setAttribute('aria-label',CORP[i].id+': '+first(CORP[i]));b.title=first(CORP[i])})});
+ var GOV='D3',Q0=PRESET[0].q;
+ function sc(r,id){for(var i=0;i<r.length;i++)if(r[i].id===id)return n1(r[i].s*100);return '0.0'}
+ function pr(q){var r=rank(q);return {top:r[0].id,a:n1(r[0].s*100),b:n1(r[1].s*100),m:r[0].s>0?(r[0].s-r[1].s)/r[0].s*100:0}}
+ function reveal(ans){
+  var r=rank(Q0),top=r[0].id,a=n1(r[0].s*100),b=sc(r,GOV),d1=sc(r,'D1');
+  var s=ans?CORP[PS.one()].id:null,w=ans?CORP[PW.one()].id:null;
+  PS.freeze([CORP.map(function(c){return c.id}).indexOf(GOV)],ans);PW.freeze([CORP.map(function(c){return c.id}).indexOf(top)],ans);
+  var h='<span class="striplab" style="margin-top:16px">The ranker’s order for “'+esc(PRESET[0].l)+'”, score out of 100</span><div class="hbplot" style="padding:0">';
+  r.forEach(function(x,i){
+   var tags=(x.id===GOV?'<span class="tg2 k">✓ governs</span>':'')+(i===0?'<span class="tg2 w">ranked first</span>':'')+(s===x.id?'<span class="tg2 y">you: should</span>':'')+(w===x.id?'<span class="tg2 y">you: will</span>':'');
+   h+='<div class="hbrow"><span class="hbl"><b>'+(i+1)+'. '+esc(x.id)+'</b> '+esc(first(x))+tags+'</span><span class="hbt"><i class="'+(x.id===GOV?'s':(i===0?'w':''))+'" style="width:'+n1(x.s*100)+'%"></i></span><span class="hbv">'+n1(x.s*100)+'</span></div>'});
+  h+='</div>';
+  var fb;
+  if(!ans)fb='The plan description, D3, governs: it was amended on '+esc(COLEv('spdAmended'))+'. The 2024 memo, '+top+', ranks first, '+a+' to '+b+'. Both hold “dunmore”, “401k”, “roth” and “conversion”. Only the memo holds “permit”; the plan description grants the conversion with “may convert”. The ranker reads no dates.';
+  else if(s===GOV&&w===top)fb='You called both. The plan description governs and the memo wins, '+a+' to '+b+'. You could predict the failure because you know which document is current. The assistant does not, and it answers from the top passage.';
+  else if(s===GOV&&w===GOV)fb='Right document, and the ranker disagrees: the memo scores '+a+', the plan description '+b+'. Both hold “dunmore”, “401k”, “roth” and “conversion”. Only the memo holds “permit”; the plan description grants the conversion with “may convert”. The ranker reads no dates.';
+  else if(s===GOV)fb='Right document. The ranker puts the 2024 memo first, '+a+' to '+b+', and your pick for first place, '+w+', scores '+sc(r,w)+'. Both leaders hold “dunmore”, “401k”, “roth” and “conversion”; only the memo holds “permit”. The ranker reads no dates.';
+  else if(s===top)fb='A fair choice on its face: the memo is the only document whose whole subject is the Roth conversion, and the ranker agrees with you, '+a+' to '+b+'. It was written on 3 October 2024. The plan description was amended on '+esc(COLEv('spdAmended'))+' and says the opposite. The memo was true when written.';
+  else if(s==='D1')fb='The 2025 review notes mention that the conversion was deferred, and say nothing about what the plan allows. They rank third, at '+d1+'. The plan’s own description, D3, is the document that can answer this.';
+  else fb='That passage scores '+sc(r,s)+' against this question. The governing document is D3, the plan description as amended on '+esc(COLEv('spdAmended'))+'; the ranker puts the 2024 memo first, '+a+' to '+b+'.';
+  RES.innerHTML=h+'<p class="fbk shown">'+fb+'</p>';RES.style.display='block';LAB.style.display='block';
+  if(ans){try{RES.focus()}catch(e){}}
+ }
+ lk=wireLock({lock:$('qLock'),show:$('qShow'),msg:$('qMsg'),gate:'g4',reveal:reveal,
+  empty:function(){return PS.one()<0||PW.one()<0},emptyMsg:'Pick one passage in each row first, or use the other button to see the ranking without picking.'});
+ function ranked(q,r){
   var h='<span class="hd">Query: '+esc(q)+'</span>';
   r.slice(0,4).forEach(function(x,i){
-   var pct=n1(x.s*100);
-   h+=(i===0?'<span style="color:#16211F;font-weight:500">':'')+'#'+(i+1)+'  '+x.id+'  score '+pct+(i===0?'  \u2190 top-ranked, not necessarily governing</span>':'')+'<br>'+
-      '<span style="color:var(--muted)">'+esc(x.t)+'</span><br><br>';
-  });
-  if(r[0].s===0){h+='<span class="flag">No passage shares a word with this question. A real tool would still return its top three and the model would still answer from them.</span>'}
-  else{
-   var marg=(r[0].s-r[1].s)/r[0].s*100;
+   h+=(i===0?'<b>':'')+'#'+(i+1)+'  '+x.id+'  score '+n1(x.s*100)+(i===0?'  ← top-ranked, not necessarily governing</b>':'')+'<br>'+
+      '<span style="color:var(--muted)">'+esc(x.t)+'</span><br><br>'});
+  if(r[0].s===0){h+='<span class="flag">No passage shares a word with this question. A real tool would still return its top few and the model would still answer from them.</span>'}
+  else{var marg=(r[0].s-r[1].s)/r[0].s*100;
    h+='<span class="hd">Margin</span>'+(marg<12
      ?'<span class="flag">'+n1(marg)+'%: the top two passages are under 12% apart. A ranking this close is a coin flip the assistant will not disclose.</span>'
-     :'<span class="good">'+n1(marg)+'%: the winner is well clear. A wide margin measures shared words, not correctness.</span>');
-  }
+     :'<span class="good">'+n1(marg)+'%: the winner is well clear. A wide margin measures shared words, not correctness.</span>')}
   O.className='mpanel has';O.innerHTML=h;
-  V.style.display=document.body.classList.contains('reveal')?'block':'none';
-  V.className='mpanel keyhide';V.innerHTML=verd();
  }
- function verd(){
-  if(cur<0)return '<span class="hd">Verdict</span>Your own question. Judge it yourself: is the top passage still current, and does it answer the question you asked?';
-  var p=PRESET[cur];
-  var lab=p.v==='fail'?'<span class="flag">FAILS \u2014 nearest passage is not the governing passage</span>':
-          p.v==='ambig'?'<span class="flag">AMBIGUOUS \u2014 two documents match about equally and answer differently</span>':
-          '<span class="good">PASSES</span>';
-  return '<span class="hd">Verdict</span>'+lab+'<br><br><span style="color:var(--muted)">'+esc(p.w)+'</span>';
+ function works(){
+  if(shownWorks)return;shownWorks=true;
+  var x1=pr(Q0+' now'),x2=pr('does the dunmore 401k currently permit a roth conversion'),x3=pr(Q0+' in 2026'),x4=pr('is Roth conversion permitted in the Dunmore 401k');
+  V.className='mpanel has';V.style.display='block';
+  V.innerHTML='<span class="hd">What works, and why it is not a fix</span>What people try first does not work. Add “now”: the memo wins by more ('+x1.a+' to '+x1.b+'), because the memo itself says “now”. Add “currently”: memo, '+x2.a+' to '+x2.b+'. Add “in 2026”: memo, '+x3.a+' to '+x3.b+'.<br><br>'+
+   'What works is using a word from the plan document itself: “is Roth conversion permitted in the Dunmore 401k” puts the plan description first, '+x4.a+' to '+x4.b+', a margin of '+n1(x4.m)+'%, under the 12% line this page flags. It also works for the wrong reason: “permitted” is in the plan’s sentences about loans and after-tax contributions, not in the one about conversion. You can only choose that word if you have already read the document, which is the thing you were asking the tool to do for you.';
+  $('qEmb').style.display='block';
+ }
+ function run(){
+  var q=Q.value.trim();if(!q){O.className='mpanel';O.innerHTML='<span class="hd">Ranked passages</span><span class="nil">Type a question.</span>';return}
+  /* F01: the verdict belongs to a preset only while the box still holds that preset's own string */
+  [].slice.call(P.children).forEach(function(c){c.classList.remove('act')});PV.style.display='none';
+  var r=rank(q);ranked(q,r);
+  tries++;$('qTry').textContent='Try '+tries+(tries<=3?' of 3':'');
+  var ok=r[0].id===GOV&&r[0].s>0,a=r[0].s*100,b=r[1].s*100,row=document.createElement('div');row.className='tryrow'+(ok?' ok':'');
+  row.innerHTML='<span>'+(ok?'<span class="good">✓</span> ':'<span class="flag">✗</span> ')+esc(q)+': '+(r[0].s===0?'no passage shares a scored word with this':esc(r[0].id)+' first, '+n1(a)+' to '+n1(b))+(ok?' (the plan description leads)':'')+'</span><span class="seg" role="img" aria-label="top score '+n1(a)+' against second '+n1(b)+'"><i class="a" style="width:'+n1(a+b>0?a/(a+b)*100:50)+'%"></i><i class="b" style="width:'+n1(a+b>0?b/(a+b)*100:50)+'%"></i></span>';
+  $('qTries').appendChild(row);
+  if(tries>=3)works();
  }
  $('qRun').onclick=run;
  Q.addEventListener('keydown',function(e){if(e.key==='Enter')run()});
- $('qVerdict').onclick=function(){V.style.display='block';V.className='mpanel has keyhide';V.innerHTML=verd()};
+ $('qVerdict').onclick=works;
+ var EB=mkPick($('qEmbB'),['“permit” did not match the plan document’s wording','Nothing told it the 2026 document replaces the 2024 one'],{change:function(api){
+   var v=api.one();api.freeze([0]);
+   $('qEmbF').innerHTML=v===0?'<span class="good">Yes.</span> An embedding treats “permit”, “permitted” and “may convert” as neighbours, so that half of the failure goes away. The other half stays: no index knows that one document supersedes another unless someone records it.'
+    :'That one stays broken in any index: supersession is a fact about your file, not about the words. The wording mismatch is the half an embedding fixes.'}});
+ PRESET.forEach(function(p,i){
+  if(!i)return;
+  var b=document.createElement('button');b.className='btn sel mini';b.type='button';
+  b.textContent=p.l;
+  b.onclick=function(){ran[i]=1;[].slice.call(P.children).forEach(function(c){c.classList.toggle('act',c===b)});
+   ranked(p.q,rank(p.q));
+   var lab=p.v==='ambig'?'<span class="flag">AMBIGUOUS: two documents match about equally and answer differently</span>':'<span class="good">✓ PASSES</span>';
+   PV.className='mpanel has';PV.style.display='block';PV.innerHTML='<span class="hd">Verdict</span>'+lab+'<br><br><span style="color:var(--muted)">'+esc(p.w)+'</span>'};
+  P.appendChild(b)});
+ REVEALS.push(works);
 })();
 
 /* ================= 4b. Do you need retrieval at all ================= */
@@ -3093,7 +3182,7 @@ var HALL=[
  {l:'GPT-4, no documents',v:43,c:'#9A4B22'},
  {l:'Westlaw AI-Assisted, grounded',v:33,c:'#9A4B22'},
  {l:'Lexis+ AI, grounded',v:17,c:'#8A6A12'},
- {l:'Finding step alone, best setup',v:1.9,c:'#0E5A55'}
+ {l:'Finding step alone, best setting: relevant passages missing from the 20 retrieved',v:1.9,c:'#0E5A55'}
 ];
 
 var SLOPE=[
@@ -3122,12 +3211,19 @@ function barChart(el,data,opt){
  el.innerHTML=s+'<figcaption>'+opt.cap+'</figcaption>';
 }
 
-barChart($('figHall'),HALL,
- {title:'Measured error rates, grounded and not',
-  sub:'Rows 1 to 3: legal research questions (Stanford) \u00b7 Row 4: the finding step alone (Anthropic)',
-  padl:230,
-  axis:'answers with an unsupported claim, or questions where the right passage was not found',
-  cap:'Bars are plotted from the array in the page source. Rows 1 to 3: Magesh et al. (2025), <em>J. Empirical Legal Studies</em> 22:216, tools tested May 2024 <span class="conf h" data-src="src-magesh">H</span>. Row 4: Anthropic, 19 Sep 2024, the share of questions where the right passage was absent from the top 20 <span class="conf h" data-src="src-anthropic-ctx">H</span>. Two studies, two tasks, one axis to show the order of magnitude, not to rank products <span class="conf m" data-src="src-magesh">M, cross-study comparison is illustrative</span>.'});
+/* figHall is HTML and CSS: four bars on a 0 to 100 axis, the measured band
+   17 to 33 drawn across them, and (after the lock) a marker at the learner's
+   number. drawHall(n) redraws with the marker; n undefined draws without. */
+function drawHall(n){
+ var F=$('figHall');if(!F)return;
+ var h='<div class="fig-title">Measured error rates, grounded and not</div><div class="fig-sub">Rows 1 to 3: legal research questions (Stanford). Row 4: the finding step alone (Anthropic). Axis: 0 to 100.</div><div class="hbplot"><div class="hbov"><div class="hbband" style="left:17%;width:16%"><span>17 to 33</span></div>';
+ if(typeof n==='number')h+='<div class="hbyou'+(n<8?' lo':(n>92?' hi':''))+'" style="left:'+n+'%"><span>you: '+n+'</span></div>';
+ h+='</div>';
+ HALL.forEach(function(d,i){h+='<div class="hbrow"><span class="hbl">'+esc(d.l)+'</span><span class="hbt"><i class="'+(i===3?'s':(i<2?'w':''))+'" style="width:'+d.v+'%"></i></span><span class="hbv">'+n1(d.v)+'%</span></div>'});
+ h+='</div><div class="fig-src">Rows 1 to 3: Magesh et al. (2025), <em>J. Empirical Legal Studies</em> 22(2), queries run March to May 2024 <span class="conf h" data-src="src-magesh">H</span>; the GPT-4 row is read from the article’s chart. Row 4: Anthropic, 19 Sep 2024, the share of relevant passages missing from the 20 retrieved <span class="conf h" data-src="src-anthropic-ctx">H</span>. Two studies, two tasks, one axis to show the order of magnitude, not to rank products <span class="conf m" data-src="src-magesh">M, cross-study comparison is illustrative</span>.</div>';
+ F.innerHTML=h;
+}
+drawHall();
 
 function showSlope(){
  var F=$('figSlope');if(!F)return;
@@ -3150,34 +3246,31 @@ function showSlope(){
  F.style.display='block';
 }
 
-/* ================= 6. What grounding fixes: predict, then the measured figures ================= */
-/* The four options are the four options of the Zoom poll that fires here, in
-   the same order and with the same letters, so the poll and the page agree. */
-var GROPT=[
- {t:'Essentially never',k:false,w:'Not on any published measurement. Even the finding step alone, before the model reads anything, misses the right passage about 2 times in 100 at Anthropic\u2019s best setting.'},
- {t:'About 1 in 20',k:false,w:'Closer, and still too kind. That is roughly what the finding step alone misses at the baseline setting, 5.7 in 100. Add the reading step and the measured rates climb to 17 and 33 in 100.'},
- {t:'About 1 in 5',k:true,w:'This is what Stanford measured on grounded legal research tools sold as hallucination-free: 17 to 33 answers in 100 contained something the sources did not support. Grounding roughly halved the ungrounded rate of 43. It did not remove it.'},
- {t:'As often as a tool with no documents',k:false,w:'Too harsh, and the safest wrong answer to hold. The model with no documents ran at 43 in 100; grounding cut that to 17 to 33. Roughly halved, not removed.'}
-];
+/* ================= 6. What grounding fixes: a number, locked, then the measured figures ================= */
+/* The key is the measured range 17 to 33 (Magesh et al. 2025). The four bands
+   are the four options of the Zoom poll that fires here: a 0 to 4, b 5 to 12,
+   c 13 to 37, d 38 and over. */
 (function(){
- var B=$('grBtns'),O=$('grOut'),K=$('grKey'),picked=-1;
- function showKey(){
-  if(picked<0&&!document.body.classList.contains('reveal'))return;
-  var h='<span class="hd">Measured</span>';
-  GROPT.forEach(function(o){h+=(o.k?'<span class="good">\u2713 ':'<span class="flag">\u2717 ')+esc(o.t)+'</span><br><span style="color:var(--muted)">'+esc(o.w)+'</span><br><br>'});
-  h+='<span class="hd">The shape of the failure</span><span class="flag">Grounded. Cited. Quoted accurately. Wrong.</span> There is no error message and no low-confidence signal. What catches it is a person who knows which document should have been there.';
-  K.className='mpanel has keyhide';K.innerHTML=h;K.style.display='block';
+ var N=$('grNum'),S=$('grSl'),K=$('grKey'),lk;
+ if(!N||!K)return;
+ function val(){var t=N.value.trim();if(t==='')return null;var v=Number(t);return (isFinite(v)&&v>=0&&v<=100)?Math.round(v):null}
+ N.addEventListener('input',function(){var v=val();if(v!==null)S.value=v;lk.upd()});
+ S.addEventListener('input',function(){if(lk.done())return;N.value=S.value;lk.upd()});
+ function reveal(ans){
+  var n=ans?val():null,fb,gap='';
+  N.readOnly=true;S.disabled=true;
+  if(n===null)fb='Measured: 17 to 33. Legal research tools sold as hallucination-free, tested between March and May 2024. A model with no documents scored 43, so grounding helps. It does not finish the job.';
+  else if(n<=4)fb='Measured: 17 to 33. Near zero is what the product pages said, and it is what “answers only from your documents” sounds like. Even the finding step alone, before the model reads anything, left about 2 in 100 relevant passages out of the 20 it retrieved at its best setting.';
+  else if(n<=12)fb='Measured: 17 to 33. Your number is about what the finding step alone misses at a baseline setting, 5.7 in 100. Add the reading step, where the model has the right passage and still writes something it does not say, and the rate climbs.';
+  else if(n<=37)fb='Measured: 17 to 33, and you are inside or beside the range. Legal research tools sold as hallucination-free, tested between March and May 2024.';
+  else fb='Measured: 17 to 33. Your number is about what a model with no documents scored, 43. Grounding cut that to between 17 and 33. It helps. It does not finish the job.';
+  if(n!==null)gap=n<17?(17-n)+' below the range':(n>33?(n-33)+' above the range':'inside the range');
+  K.innerHTML=(n!==null?'<p><b>You said '+n+': '+gap+'.</b> The chart below marks it.</p>':'')+'<p>'+fb+'</p><p>The study counted an answer when it was incorrect or cited a source that did not support it.</p><p><span class="flag">Grounded. Cited. Quoted accurately. Wrong.</span> There is no error message. What catches it is a person who knows which document should have been there.</p>';
+  drawHall(n===null?undefined:n);
+  if(ans){try{K.focus()}catch(e){}}
  }
- GROPT.forEach(function(o,i){
-  var b=document.createElement('button');b.className='btn sel mini';b.type='button';b.textContent='('+String.fromCharCode(97+i)+') '+o.t;
-  b.onclick=function(){
-   if(picked>=0)return;picked=i;
-   [].slice.call(B.children).forEach(function(c,j){c.classList.toggle('act',j===i);c.disabled=(j!==i)});
-   O.className='mpanel has';O.innerHTML='<span class="hd">Your prediction</span>'+(o.k?'<span class="good">':'<span class="flag">')+esc(o.t)+'</span>';
-   showKey();if(typeof mark==='function')mark('g5');
-  };
-  B.appendChild(b)});
- REVEALS.push(showKey);
+ lk=wireLock({lock:$('grLock'),show:$('grShow'),msg:$('grMsg'),gate:'g5',reveal:reveal,
+  empty:function(){return val()===null},emptyMsg:'Type a whole number from 0 to 100 first, or use the other button to see the figures without one.'});
 })();
 
 /* ================= 8. Grounding compared with fine-tuning: the Tuesday test ================= */
