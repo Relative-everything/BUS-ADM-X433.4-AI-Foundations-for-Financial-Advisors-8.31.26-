@@ -1590,9 +1590,18 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <h2>Next-Token Probabilities for a Single Prompt</h2>
   <p class="big">Wolfram's description of the mechanism is one sentence long: the model asks, over and over, &ldquo;given the text so far, what should the next word be?&rdquo; and each time adds a word. There is no separate step where it checks whether the sentence is true.</p>
 
-  <p>Take his example prompt. At each position the model produces a ranked list of candidate continuations with probabilities attached. Click a bar to select that continuation and watch the distribution recompute for the next position. Try running it twice: once always taking the top bar, once taking the second or third.</p>
+  <div class="panel" id="s1Pred" data-task="t-s1" data-comp="prediction-commit">
+    <span class="plab">Predict before the bars run</span>
+    <p style="margin:0 0 6px"><span class="sim">Illustrative distribution: shape as Wolfram reports it, words and weights constructed for this page</span></p>
+    <p style="margin:0 0 6px">The panel below continues the sentence &ldquo;The best thing about AI is its ability to&rdquo; eight words further. One button always takes the top-ranked word. The other draws each word by its probability. If you ran the second button once, how likely is it to write the same eight words as the first? Pick one and lock it.</p>
+    <div id="s1Pick" role="group" aria-label="How likely is a sampled run to match the top-bar run"></div>
+    <div class="row" style="margin-top:12px"><button type="button" class="btn" id="s1Lock" disabled data-commit>Lock my pick</button><button type="button" class="btn ghost mini" id="s1Skip">Show the answer without picking</button></div>
+    <div class="out" id="s1Out" style="margin-top:14px;white-space:normal" aria-live="polite">Pick one, then lock. The two run buttons below go live when you do.</div>
+  </div>
 
-  <div class="panel" data-task="t-s1" data-comp="work-along-gate">
+  <p>At each position the model produces a ranked list of candidate continuations with probabilities attached. Click a bar to select that continuation and watch the distribution recompute for the next position. After you lock, run &ldquo;Sample by probability&rdquo; three times and compare each run with the top-bar run.</p>
+
+  <div class="panel">
     <span class="plab">Prompt</span>
     <div class="streamline" id="strm"></div>
     <div class="pbars" id="pbars"></div>
@@ -1602,12 +1611,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <button class="btn sel mini" id="resetBtn">Reset</button>
       <span class="mono dim" style="font-size:var(--fs-label)" id="stepCount"></span>
     </div>
+    <div id="s1Runs" style="font-size:var(--fs-small);margin-top:10px" aria-live="polite"></div>
   </div>
 
   <div class="chart">
     <div class="ctitle">Probability of the nth-ranked candidate token, first position</div>
     <div class="csub">Wolfram reports that the fall-off across ranked candidates follows an n&#8315;&#185; power law &mdash; the straight line on a log-log plot that he notes is characteristic of the general statistics of language. Rank 1 holds a large share; by rank 20 the candidates are individually negligible but collectively substantial.</div>
-    <p style="margin:0 0 8px"><span class="sim">Illustrative distribution &mdash; shape, not measured values</span></p>
+    <p style="margin:0 0 8px"><span class="sim">Illustrative distribution: shape, not measured values</span></p>
     <svg viewBox="0 0 700 250" role="img" aria-label="Power law decay of candidate token probability by rank"><g id="powerChart"></g></svg>
     <div class="csrc">Source: Wolfram, S. (2023), &ldquo;It's Just Adding One Word at a Time.&rdquo; Curve shape is as reported (n&#8315;&#185; decay) <span class="conf h" data-src="src-wolfram">H</span>. Individual token labels above are illustrative, not extracted from the published figure <span class="conf l" data-src="src-wolfram">L</span>.</div>
   </div>
@@ -1616,12 +1626,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <p>A planner reading an AI answer to a tax question is not reading a lookup result. They are reading a sequence in which each word was chosen because it was a probable continuation of the words before it. A correct citation and a fabricated citation are both probable continuations. Nothing in the mechanism distinguishes them.</p>
 
   <div class="doit">
-    <span class="plab">Live run &mdash; 3 minutes</span>
+    <span class="plab">Live run, 3 minutes</span>
     <p>In your AI tool, send exactly this and nothing else: <span class="mono">The best thing about AI is its ability to</span></p>
     <p>Send it three separate times, in three separate chats. Compare the three openings and keep them. Appendix B4 explains the difference and how to narrow it.</p>
   </div>
 
-  <div class="check" data-gate="ga1"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Draw from the distribution until you have seen the same prompt produce three different continuations.</div></div>
+  <div class="check" data-gate="ga1"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Lock your pick, then sample until you have seen the same prompt produce three different continuations.</div></div>
 
 </section>
 
@@ -1632,15 +1642,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <p class="big">In 1814 Laplace proposed an intellect that knew every force and every position in nature. For such an intellect, he wrote, nothing would be uncertain; the future, like the past, would be present to its eyes. Probability, on his account, is not a property of the world. It is a property of the observer's incomplete information.</p>
 
   <p>That distinction is the whole session. A client's 2025 return either does or does not permit a particular treatment. There is a fact. When the model gives you a probability distribution over answers, it is not reporting uncertainty in the tax code. It is reporting uncertainty about which continuation a human writer would have produced. Those are different objects, and the second one is not evidence about the first.</p>
-
-  <div class="panel" data-task="t-s2" data-comp="work-along-gate">
-    <span class="plab">Two objects, side by side</span>
-    <div class="ctrls" style="margin:0 0 18px">
-      <label class="tg" id="tgWorld"><input type="checkbox" id="cbWorld"><span class="track"><span class="knob"></span></span><span><span class="tl">Show the tax question</span><span class="td">What the authority actually provides</span></span></label>
-      <label class="tg" id="tgModel"><input type="checkbox" id="cbModel"><span class="track"><span class="knob"></span></span><span><span class="tl">Show the model's answer</span><span class="td">A distribution over plausible continuations</span></span></label>
-    </div>
-    <div class="out" id="lapOut"></div>
-  </div>
 
   <h3>Three cups</h3>
   <div class="panel" id="cups" data-task="t-s2b" data-comp="estimate-then-reveal" data-commit-in="button.btn.sel.mini:not(#cupAgain)">
@@ -1674,15 +1675,16 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   <p class="pull">Confidence in the output is not evidence about the world. It is evidence about the training data.</p>
 
-  <h3>The practical consequence</h3>
-  <p>Laplace's framing gives you the verification rule for the rest of the course. If probability is a statement about what the observer does not know, then reducing your own ignorance &mdash; opening the Code section, pulling the actual return, checking the effective date &mdash; is the only operation that changes the answer's reliability. Asking the model again, asking it more confidently, or asking it to double-check itself does not. Those operations resample the same distribution.</p>
-
-  <div class="doit">
-    <span class="plab">Discussion &mdash; 4 minutes</span>
-    <p>Name one task in your practice where you have accepted an AI output without opening the underlying source. What made you accept it? Speed, plausibility, matching what you already believed, or the fact that it cited something?</p>
+  <h3>Lift a cup, or shake the cups</h3>
+  <div class="panel" id="lpPanel" data-task="t-s2" data-comp="two-bucket-sorter">
+    <span class="plab">Sort before you read the rule</span>
+    <p style="margin:0 0 6px"><span class="caseflag">Synthetic case</span> The draft email in &sect;01 says required distributions begin at 73 for Meg and David. You are not sure. Six things you could do next. Sort each: does it lift a cup, or does it shake the same three cups again?</p>
+    <div id="lpRows"></div>
+    <div class="row" style="margin-top:12px"><button type="button" class="btn" id="lpLock" disabled data-commit>Lock my six</button><button type="button" class="btn ghost mini" id="lpSkip">Show the key without sorting</button></div>
+    <div class="out" id="lpOut" style="margin-top:14px;white-space:normal" aria-live="polite">Place all six, then lock.</div>
   </div>
 
-  <div class="check" data-gate="ga2"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>State in one sentence what Laplace says probability is a property of.</div></div>
+  <div class="check" data-gate="ga2"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Sort the six next moves, then state in one sentence what Laplace says probability is a property of.</div></div>
 
 </section>
 
@@ -2056,10 +2058,18 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <h2>Sampling Failure on a Task That Requires Counting</h2>
   <p class="big">Wolfram trained a small transformer on a language with exactly one rule: parentheses must balance. The rule is simpler than any tax provision. The network still fails, and it fails in a specific and instructive way.</p>
 
-  <p>After roughly 400,000 trained weights, he reports, the network assigns about a 15 percent probability to a closing parenthesis in a position where closing would necessarily leave the sequence unbalanced. It is not confused about the rule in general. It is unable to hold a running count, because a feed-forward pass has no loop in which to keep one. He notes that even the full production model has a hard time matching parentheses in long sequences.</p>
+  <div class="panel" id="s4Est" data-task="t-s4" data-comp="estimate-then-reveal">
+    <span class="plab">Estimate first</span>
+    <p style="margin-top:0">Wolfram trained a small network, about 400,000 weights, on a language with one rule: every bracket that opens must close. After training, show it a string where closing a bracket now would break the rule. What chance does it give to closing anyway? Set your number and lock.</p>
+    <div class="rngrow"><label for="s4N" class="mono dim" style="font-size:var(--fs-label)">Chance it gives to the illegal close, 0 to 50%</label><input type="range" id="s4N" min="0" max="50" step="1" value="25" data-touched="0"><output id="s4V" for="s4N">not set</output></div>
+    <div class="row" style="margin-top:12px"><button type="button" class="btn" id="s4Lock" disabled data-commit>Lock my number</button><button type="button" class="btn ghost mini" id="s4Skip">Show the figure without estimating</button></div>
+    <div class="out" id="s4Out" style="margin-top:14px;white-space:normal" aria-live="polite">Move the slider, then lock.</div>
+  </div>
 
-  <div class="panel" data-task="t-s4" data-comp="work-along-gate">
-    <span class="plab">Sequence extension &mdash; click a token to append it</span>
+  <p>Now make it fail: build a string where the predictor offers a close with nothing open. How many clicks did it take?</p>
+
+  <div class="panel">
+    <span class="plab">Sequence extension: click a token to append it</span>
     <div class="streamline" id="parenStream"></div>
     <div class="pbars" id="parenBars"></div>
     <p style="margin:8px 0 0"><span class="sim">Illustrative weights, hand-set to show the failure; they are not a distribution and do not sum to one</span></p>
@@ -2082,7 +2092,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   <p class="pull">The model is not bad at counting because it is undertrained. It is bad at counting because counting is not what it does.</p>
 
-  <div class="check" data-gate="ga3"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Push the sequence until the predictor offers a closing parenthesis with nothing open, and read the count it never kept.</div></div>
+  <div class="check" data-gate="ga3"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Lock your estimate, then push the sequence until the predictor offers a closing parenthesis with nothing open, and read the count it never kept.</div></div>
 
   <p class="mono dim" style="font-size:var(--fs-label)"><a href="#s6b" style="color:var(--gold)">Back to &sect;02, Building Prompts Against P.T.C.F</a></p>
 
@@ -2732,9 +2742,36 @@ function autoRun(mode){
   }
   drawTokens();
 }
-$('topBtn').onclick=function(){autoRun('top')};
-$('sampBtn').onclick=function(){autoRun('sample')};
-$('resetBtn').onclick=function(){path=[];drawTokens()};
+/* B1 prediction: lock a pick, then the run buttons go live. The keyed figure is
+   computed from PR[0] and MAXS, never typed. Sampled runs are compared with the
+   top-bar run word by word; three different runs complete the work-along. */
+(function(){
+  var OPTS=['About 1 in 3','About 1 in 25','About 1 in 300','About 1 in 5,000'],KEY=3,locked=false,runs=0,seen={};
+  var odds=Math.round(1/Math.pow(PR[0],MAXS)/100)*100,top1=(PR[0]*100).toFixed(1);
+  var FB=['That is the chance of matching the first word alone: the top word holds about a third. Each further word multiplies it by a third again.',
+    'That is the chance of matching the first three words. Five more words to go.',
+    'Close to five words\u2019 worth. Eight words takes it to about 1 in '+odds.toLocaleString('en-US')+'.',''];
+  var lk=$('s1Lock'),sk=$('s1Skip'),pr=pickRow($('s1Pick'),OPTS,function(){lk.disabled=locked});
+  $('topBtn').disabled=true;$('sampBtn').disabled=true;
+  function topPath(){var p=[],l='to';for(var s=0;s<MAXS;s++){l=cands(l)[0];p.push(l)}return p}
+  function reveal(mine){
+    locked=true;lk.disabled=true;sk.disabled=true;pr.lock(KEY);$('topBtn').disabled=false;$('sampBtn').disabled=false;
+    var v=pr.get(),h='<div class="ck4" role="img" aria-label="Four answers; the computed one is about 1 in '+odds+'">';
+    OPTS.forEach(function(o,i){h+='<div class="kc'+(i===KEY?' pass':'')+(mine&&i===v?' mine':'')+'"><b>'+o.replace('About ','')+'</b><span>'+(i===KEY?'\u2713 computed: 1 in '+odds.toLocaleString('en-US'):'&nbsp;')+'</span></div>'});
+    h+='</div><p style="margin:12px 0 8px"><b>About 1 in '+odds.toLocaleString('en-US')+'.</b> The top bar holds '+top1+'% at every position on this page, and '+top1+'% multiplied by itself '+MAXS+' times is that small.'+(mine?(v===KEY?' \u2713 That was your pick.':' \u2717 You picked \u201c'+OPTS[v]+'\u201d. '+FB[v]):'')+'</p><p style="margin:0">A client email is a few hundred words. Which draw you got is a fact about that run. Now press \u201cSample by probability\u201d three times.</p>';
+    $('s1Out').className='out has';$('s1Out').innerHTML=h}
+  lk.onclick=function(){if(!locked&&pr.get()!=null)reveal(true)};
+  sk.onclick=function(){if(!locked)reveal(false)};
+  $('topBtn').onclick=function(){autoRun('top')};
+  $('sampBtn').onclick=function(){
+    autoRun('sample');var t=topPath(),n=0;while(n<MAXS&&path[n]===t[n])n++;
+    runs++;seen[path.join(' ')]=1;
+    var p=document.createElement('p');p.style.margin='4px 0 0';
+    p.innerHTML='<b>Run '+runs+':</b> matched the top-bar run for '+n+' of '+MAXS+' words'+(n<MAXS?'; first different word: <b style="outline:2px dashed var(--warn);outline-offset:2px;padding:0 3px">'+path[n]+'</b> where the top bar has \u201c'+t[n]+'\u201d.':'. That happens about once in '+odds.toLocaleString('en-US')+' runs.');
+    $('s1Runs').appendChild(p);
+    if(Object.keys(seen).length>=3&&typeof mark==='function')mark('ga1')};
+  $('resetBtn').onclick=function(){path=[];drawTokens()};
+})();
 drawTokens();
 
 /* power chart */
@@ -2756,21 +2793,34 @@ drawTokens();
   g.appendChild(el('text',{x:L+pw/2,y:H-6,'text-anchor':'middle',class:'alab'},'CANDIDATE RANK  ·  TOP TEN OF THE ROUGHLY 50,000 TOKENS IN THE MODELS WOLFRAM DESCRIBES'));
 })();
 
-/* ================= 2 · LAPLACE ================= */
-function lap(){
-  var w=$('cbWorld').checked,m=$('cbModel').checked;
-  $('tgWorld').classList.toggle('on',w);$('tgModel').classList.toggle('on',m);
-  var h='';
-  if(!w&&!m){h='Turn one on. Then turn on both and look at what does not line up.'}
-  else{
-    if(w)h+='THE QUESTION  (illustrative, not from the Cole file)\n  Does this decedent\u2019s residence permit a full basis\n  adjustment on the jointly held brokerage account?\n\n  Answer set: { yes, no }\n  Cardinality: 1. There is one correct answer.\n  It does not change when you ask again.\n';
-    if(w&&m)h+='\n';
-    if(m)h+='THE MODEL\u2019S OUTPUT  (illustrative answer set, constructed for this page)\n  \u00b7 \u201cYes, under \u00a71014(b)(6)\u201d          p \u2248 0.52\n  \u00b7 \u201cOnly the decedent\u2019s half\u201d        p \u2248 0.31\n  \u00b7 \u201cDepends on titling; see \u00a72040\u201d  p \u2248 0.11\n  \u00b7 four further continuations       p \u2248 0.06\n\n  Cardinality: many. The distribution is over\n  plausible sentences, not over states of the world.\n';
-    if(w&&m)h+='\nWHERE THEY MEET\n  Nowhere. The 0.52 is not a 52% chance the answer\n  is yes. It is a statement about the training corpus.\n  Only opening \u00a71014 moves you from one panel to the other.';
-  }
-  $('lapOut').textContent=h;$('lapOut').classList.toggle('has',w||m);
-}
-$('cbWorld').onchange=lap;$('cbModel').onchange=lap;lap();
+/* ================= 2 · LAPLACE: six next moves into two buckets, lock, then the key =================
+   The Cole wording is from the Case 2 log row "D, as drafted". The reveal text is the
+   section's own rule. */
+(function(){
+  var host=$('lpRows');if(!host)return;
+  var B=['Lifts a cup: you know more about the rule','Shakes the cups: you know more about the model'],S=['lifts a cup','shakes the cups'];
+  var C=[
+   {t:'Open SECURE 2.0 section 107 and read the birth-year line',k:0,x:'This one puts a document in front of you that the model did not write.'},
+   {t:'Ask the model the same question again',k:1,x:'A second draw from the same distribution. Two matching answers tell you about the model.'},
+   {t:'Look up Meg\u2019s and David\u2019s birth dates in the file',k:0,x:'This one puts a document in front of you that the model did not write.'},
+   {t:'Ask the model whether it is sure',k:1,x:'It will usually say yes, or apologise and change the answer. Either way you have a second draw, and nothing new about the Code.'},
+   {t:'Check whether final regulations have been issued since',k:0,x:'This one puts a document in front of you that the model did not write.'},
+   {t:'Ask a second model and see if they agree',k:1,x:'The strongest of the three shakes, and still a shake: two models trained on much of the same text can agree and both be wrong. Agreement tells you about the models.'}
+  ];
+  var prs=[],locked=false,lk=$('lpLock'),sk=$('lpSkip');
+  C.forEach(function(c,i){var d=document.createElement('div');d.className='mrow';d.innerHTML='<p><b>'+(i+1)+'.</b> '+c.t+'</p><div role="group" aria-label="Card '+(i+1)+'"></div><div class="mfb"></div>';host.appendChild(d);
+    prs.push(pickRow(d.children[1],B,function(){lk.disabled=locked||prs.some(function(p){return p.get()==null})}))});
+  function reveal(mine){
+    locked=true;lk.disabled=true;sk.disabled=true;var n=0;
+    qa('.mrow',host).forEach(function(d,i){var c=C[i],v=prs[i].get(),ok=v===c.k;prs[i].lock(c.k);if(ok)n++;
+      if(mine)d.classList.add(ok?'ok':'no');
+      d.lastChild.innerHTML=(mine?'<b>'+(ok?'\u2713':'\u2717')+' You: '+S[v]+'.</b> ':'')+'<b>Key: '+S[c.k]+'.</b>'+(mine&&ok?'':' '+c.x)});
+    var o=$('lpOut');o.className='out has';
+    o.innerHTML='<p style="margin:0 0 8px"><b>'+(mine?'You and the key agree on '+n+' of 6. ':'')+'Cards 1, 3 and 5 lift a cup; cards 2, 4 and 6 shake the cups.</b></p><p style="margin:0">If probability is a statement about what the observer does not know, then reducing your own ignorance (opening the Code section, pulling the actual return, checking the effective date) is the only operation that changes the answer\u2019s reliability. Asking the model again, asking it more confidently, or asking it to double-check itself does not. Those operations resample the same distribution.</p>';
+    if(mine&&typeof mark==='function')mark('ga2')}
+  lk.onclick=function(){if(!locked&&!prs.some(function(p){return p.get()==null}))reveal(true)};
+  sk.onclick=function(){if(!locked)reveal(false)};
+})();
 
 /* ===== 2b · THREE CUPS. [NEW] 2026-09-13; the predict-then-reveal shape is
    family 10 estimate-then-reveal (library entry 10, S1 GUESS panel), the cup
@@ -2872,7 +2922,7 @@ function runFive(){
 $('temp').oninput=drawT;$('reroll').onclick=runFive;drawT();runFive();
 
 /* ================= 4 · PARENTHESES ================= */
-var pseq=[],popen=0;
+var pseq=[],popen=0,pended=false;
 function drawParen(){
   $('parenStream').innerHTML=(pseq.length?pseq.join(' '):'<span class="dim">empty sequence</span>')+'<span class="cursor">&nbsp;</span>';
   var legalClose=popen>0,legalEnd=popen===0;
@@ -2888,9 +2938,10 @@ function drawParen(){
     b.onclick=function(){
       if(o.t==='END'){
         $('parenVerdict').innerHTML=popen===0?'<strong>Balanced.</strong> The predictor happened to be right. It was right because you tracked the count, not because it did.':'<strong>Unbalanced.</strong> You ended with '+popen+' open parenthes'+(popen===1?'is':'es')+'. The predictor offered END at 15% anyway.';
-        $('parenVerdict').classList.add('has');return;
+        $('parenVerdict').classList.add('has');pended=true;qa('#parenBars button').forEach(function(x){x.disabled=true});
+        $('parenVerdict').innerHTML+=' The sequence has ended; press Reset to start another.';return;
       }
-      if(!o.ok){$('parenVerdict').innerHTML='<strong>Illegal.</strong> The predictor offered a closing parenthesis at 15% with nothing open. Nothing is appended and the count stays at '+popen+'. That 15% is the failure this section is about.';$('parenVerdict').classList.add('has');return}
+      if(!o.ok){if(typeof mark==='function')mark('ga3');$('parenVerdict').innerHTML='<strong>Illegal.</strong> The predictor offered a closing parenthesis at 15% with nothing open. Nothing is appended and the count stays at '+popen+'. That 15% is the failure this section is about.';$('parenVerdict').classList.add('has');return}
       pseq.push(o.t);popen+=(o.t==='('?1:-1);drawParen();
     };
     host.appendChild(b);
@@ -2900,7 +2951,23 @@ function drawParen(){
   else msg+='END here cannot be legal. The predictor assigns it 15% regardless.';
   $('parenVerdict').innerHTML=msg;$('parenVerdict').classList.add('has');
 }
-$('parenReset').onclick=function(){pseq=[];popen=0;drawParen()};drawParen();
+$('parenReset').onclick=function(){pseq=[];popen=0;pended=false;drawParen()};drawParen();
+/* B5 estimate: lock a number, then two bars on one axis and the source paragraph. */
+(function(){
+  var rng=$('s4N');if(!rng)return;
+  var lk=$('s4Lock'),sk=$('s4Skip'),out=$('s4Out'),locked=false,KEY=15;
+  function set(){rng.setAttribute('data-touched','1');$('s4V').textContent=rng.value+'%';lk.disabled=locked}
+  rng.addEventListener('input',set);rng.addEventListener('change',set);rng.addEventListener('keydown',function(e){if(/Arrow|Home|End|Page/.test(e.key))setTimeout(set,0)});
+  function reveal(mine){
+    locked=true;lk.disabled=true;sk.disabled=true;rng.disabled=true;var g=+rng.value,d=Math.abs(g-KEY),h='';
+    if(mine)h+='<div class="gaprow"><span class="gapl mono">You said</span><span class="gapbar"><span class="gapfill a" style="width:'+(g*2)+'%"></span></span><span class="mono">'+g+'%</span></div>';
+    h+='<div class="gaprow"><span class="gapl mono">It gave</span><span class="gapbar"><span class="gapfill b" style="width:'+(KEY*2)+'%"></span></span><span class="mono">'+KEY+'%</span></div>';
+    if(mine)h+='<p style="margin:10px 0 8px"><b>'+(d===0?'\u2713 Exactly the reported figure.':'You were '+d+' point'+(d===1?'':'s')+(g>KEY?' above':' below')+' the reported figure.')+'</b> '+(g<=3?'The reasonable guess: one rule, and a machine. A person would say zero. The network has no place to keep the count.':(g<=30?(d===0?'':'Near it. ')+'The point is that the number is not zero.':'It is better than a coin flip; it has learned that brackets mostly balance. It has not learned to count.'))+'</p>';
+    h+='<p style="margin:'+(mine?'0':'10px 0 0')+'">After roughly 400,000 trained weights, Wolfram reports, the network assigns about a 15 percent probability to a closing parenthesis in a position where closing would necessarily leave the sequence unbalanced <span class="conf h" data-src="src-wolfram">H</span>. It is not confused about the rule in general. It is unable to hold a running count, because a feed-forward pass has no loop in which to keep one. He notes that even the full production model has a hard time matching parentheses in long sequences.</p>';
+    out.className='out has';out.innerHTML=h}
+  lk.onclick=function(){if(!locked&&rng.getAttribute('data-touched')==='1')reveal(true)};
+  sk.onclick=function(){if(!locked)reveal(false)};
+})();
 
 /* shallow diagram */
 (function(){

@@ -15,9 +15,9 @@
   "t-s14b": {"in": "#acLock"}, "t-s14c": {"in": "#toDefence"}, "t-s15": {"in": "#closeGo", "needs": "textarea"}
  },
  "session-2/index.html": {
-  "t-s0": {"in": "button.btn.ghost", "needs": "textarea"}, "t-s1": null, "t-s2": null,
+  "t-s0": {"in": "button.btn.ghost", "needs": "textarea"}, "t-s1": {"in": "#s1Lock"}, "t-s2": {"in": "#lpLock"},
   "t-s2b": {"in": "button.btn.sel.mini:not(#cupAgain)"}, "t-sCase": {"in": "#ceGo"}, "t-s6": null, "t-s6b": {"in": "#tplLock"},
-  "t-s3": {"in": "button"}, "t-s4": null, "t-sZ": {"in": "button.btn.sel"}, "t-s8": {"in": "#bsLock"}, "t-s9": {"in": "#sortKey"}, "t-sDel": {"in": "#dbGo"},
+  "t-s3": {"in": "button"}, "t-s4": {"in": "#s4Lock"}, "t-sZ": {"in": "button.btn.sel"}, "t-s8": {"in": "#bsLock"}, "t-s9": {"in": "#sortKey"}, "t-sDel": {"in": "#dbGo"},
   "t-s5": {"in": "#rkLock"}, "t-s10p": {"in": "#s10pLock"}, "t-s10c": {"in": "button.btn.sel"}, "t-s7": {"in": "button.btn.sel"},
   "t-s11": {"in": ".rb"}, "t-s12d": {"in": "button"}, "t-s12": {"in": "input[type=text]"},
   "t-s12c": {"in": "#rmLock", "needs": "textarea"}, "t-s12b": {"in": "#ccLock"}
