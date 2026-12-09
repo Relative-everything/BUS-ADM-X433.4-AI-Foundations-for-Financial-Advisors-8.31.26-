@@ -1812,7 +1812,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <span class="plab">Estimate first <span class="tsecs">about 45 seconds</span></span>
     <p style="margin-top:0">Take 40,000 common English words. A two-word sequence can be any of 40,000 &times; 40,000 pairs. Wolfram counts the text available to learn from at a few hundred billion words on the web and another hundred billion in books. <span class="conf h" data-src="src-wolfram">H</span> At what sequence length do the possible sequences first outnumber all of that text? Pick a length, then lock.</p>
     <div id="wallPick" role="group" aria-label="Sequence length in words"></div>
-    <div class="row"><button type="button" class="btn" id="wallLock" disabled>Lock my guess</button></div>
+    <div class="row"><button type="button" class="btn" id="wallLock" disabled data-commit>Lock my guess</button></div>
     <div class="readout" id="wallFb" role="status" aria-live="polite"><span class="nil">A wrong guess here is the useful one. Most people guess too long.</span></div>
   </div>
 
@@ -1879,7 +1879,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <span class="plab">Sort first <span class="tsecs">about 90 seconds</span></span>
     <p style="margin-top:0">You are in one chat about the Cole file. Sort each card: is it inside the context window for the reply being written now, or outside it?</p>
     <div id="cwCards"></div>
-    <div class="row"><button type="button" class="btn" id="cwLock" disabled>Lock my sort and check it</button><span class="dim mono" style="font-size:var(--fs-label)">placed: <b id="cwN">0</b> of 8</span></div>
+    <div class="row"><button type="button" class="btn" id="cwLock" disabled data-commit>Lock my sort and check it</button><span class="dim mono" style="font-size:var(--fs-label)">placed: <b id="cwN">0</b> of 8</span></div>
     <div class="readout" id="cwFb" role="status" aria-live="polite"><span class="nil">Place all eight, then lock. Three of these are placed wrongly by most people.</span></div>
     <div class="hidden" id="cwMeter">
       <span class="plab" style="margin-top:16px">How much of the window the Cole documents use</span>
@@ -1930,23 +1930,28 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   <div class="wolf"><span class="wh">From the assigned reading, section "The Concept of Embeddings"</span>Built by looking at large amounts of text &mdash; he uses <b>5 billion words</b> &mdash; and seeing how similar the environments are in which words appear. "&thinsp;'alligator' and 'crocodile' will often appear almost interchangeably&hellip; But 'turnip' and 'eagle' won't tend to appear in otherwise similar sentences, so they'll be placed far apart."</div>
 
-  <div class="chartbox">
-    <span class="plab">Click a word for its neighbours &mdash; hand-constructed illustration, not a real projection</span>
-    <svg class="ch" id="embCh" viewBox="0 0 700 400" role="img" aria-label="Two-dimensional word layout"></svg>
-    <div class="readout" id="embOut"><span class="nil">Click any word.</span></div>
+  <p class="apxterms"><b>Two terms for this section</b> &middot; <b>Embedding</b>: the position a model gives a word, set by the sentences the word turns up in. <b>Vector</b>: the list of numbers that records that position.</p>
+
+  <div class="chartbox" data-task="t-s6" data-comp="click-map-explorer">
+    <span class="plab">Place a word first &mdash; hand-constructed illustration, not a real projection <span class="tsecs">about 45 seconds</span></span>
+    <p style="margin-top:0">This layout puts words close together when they turn up in the same kinds of sentence. &ldquo;Revocable&rdquo; is marked. Where does &ldquo;irrevocable&rdquo; go? Click the map to place it, then lock. (Keyboard: choose a region from the list below.)</p>
+    <svg class="ch" id="embCh" viewBox="0 0 700 400" role="img" aria-label="Two-dimensional word layout. Animals lower left, machines upper left, birds upper right, vegetables lower right, planning terms in the middle."></svg>
+    <div id="embPre" role="group" aria-label="Where to place irrevocable"></div>
+    <div class="row"><button type="button" class="btn" id="embLock" disabled data-commit>Lock my placement</button></div>
+    <div class="readout" id="embFb" role="status" aria-live="polite"><span class="nil">Place the word by where you think it belongs. There is no trick in the map.</span></div>
+    <div class="readout" id="embOut"><span class="nil">After the lock, click any word for its neighbours.</span></div>
   </div>
 
-  <div class="panel" data-task="t-s6" data-comp="commit-first-mcq" data-commit-in="button.btn.sel"><span class="plab">Answer from the layout</span><div class="quiz" id="embQuiz"></div></div>
-
-  <div class="talk"><span class="th">Why this matters for planning &mdash; discussion</span>The planning terms cluster together because they appear in each other's company, not because the model understands them. "Grantor retained annuity trust" and "grantor retained income trust" sit almost on top of each other in embedding space and do very different things. So do "revocable" and "irrevocable" &mdash; one letter of difference, opposite consequences, and the words appear in nearly identical sentences.
-  <ul><li>Where else does our vocabulary pair near-identical language with opposite outcomes? Start with a Roth conversion versus a Roth contribution, or 1035 versus 1031.</li><li>What does that predict about which planning errors these tools will make most often?</li></ul></div>
+  <div class="talk"><span class="th">Why this matters for planning &mdash; discussion</span>The planning terms cluster together because they appear in each other's company, not because the model understands them. &ldquo;Conversion&rdquo; and &ldquo;contribution&rdquo; sit almost on top of each other on this map and are different transactions. So do &ldquo;revocable&rdquo; and &ldquo;irrevocable&rdquo; &mdash; one letter of difference, opposite legal consequences, and the words appear in nearly identical sentences.
+  <ul><li>Where else does our vocabulary pair near-identical language with opposite outcomes? Start with a Roth conversion versus a Roth contribution.</li><li>What does that predict about which planning errors these tools will make most often?</li></ul></div>
 
   <h3>One word, two meanings</h3>
   <div class="row" id="craneBtns"></div>
   <div class="readout" id="craneOut" style="margin-top:12px"><span class="nil">Pick a sentence.</span></div>
   <p class="dim" style="font-size:var(--fs-small)">GPT-2 uses vectors of length 768; GPT-3 uses 12,288. What you clicked is two dimensions, hand-placed. No flat picture of a 12,288-dimensional space is faithful.</p>
 
-  <div class="check" data-gate="g6"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Answer all three questions correctly, then open both senses of "crane".</div></div>
+  <div class="check" data-gate="g6"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Place &ldquo;irrevocable&rdquo;, lock, then open both senses of &ldquo;crane&rdquo;.</div></div>
+  <p class="backl">Back to the core: <a class="inl" href="#s2">section 02, candidate rankings and the selection step</a></p>
  </div>
 </section>
 
@@ -1957,9 +1962,20 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <h2>The Task a Transformer Cannot Reliably Learn</h2>
   <p class="big">Wolfram trains a small transformer on a language with exactly one rule: parentheses must balance. It learns it well enough to look right, then fails.</p>
 
-  <div class="wolf"><span class="wh">From the assigned reading &mdash; his figures, section "What Really Lets ChatGPT Work?"</span>With 2 attention heads the learning converges after "10 million or so examples." Yet with its "<b>400,000</b> or so laboriously trained weights," it still assigns a <b>15%</b> probability to a closing parenthesis that would leave the sequence unbalanced. And: "even the full current ChatGPT has a hard time correctly matching parentheses in long sequences."</div>
+  <p class="apxterms"><b>Four terms for this section</b> &middot; <b>Transformer</b>: the kind of network these models are built from. <b>Attention head</b>: a part of it that decides which earlier tokens matter for the next one. <b>Weights</b>: the numbers training adjusts. <b>Feed-forward</b>: computed in one pass, with no going back.</p>
 
   <div class="panel" data-task="t-s7" data-comp="distribution-picker">
+    <span class="plab">Predict first <span class="tsecs">about 30 seconds</span></span>
+    <p style="margin-top:0">Wolfram trained a small network on about 10 million examples of one rule: parentheses must balance. After all that training, what probability does his network still give to a closing parenthesis that would break the rule? Set the bar, then lock.</p>
+    <div class="rngrow"><input type="range" class="rng" id="parenP" min="0" max="50" step="1" value="0" aria-label="Your predicted probability, in percent"><output id="parenPv" class="rngv">?</output></div>
+    <div class="row"><button type="button" class="btn" id="parenLock" disabled data-commit>Lock</button></div>
+    <div class="readout" id="parenFb" role="status" aria-live="polite"><span class="nil">Move the bar to your figure, then lock. The quotation with the answer opens after.</span></div>
+  </div>
+
+  <div class="hidden" id="parenAfter">
+  <div class="wolf"><span class="wh">From the assigned reading &mdash; his figures, section "What Really Lets ChatGPT Work?"</span>With 2 attention heads the learning converges after "10 million or so examples." Yet with its "<b>400,000</b> or so laboriously trained weights," it still assigns a <b>15%</b> probability to a closing parenthesis that would leave the sequence unbalanced. And: "even the full current ChatGPT has a hard time correctly matching parentheses in long sequences."</div>
+
+  <div class="panel">
     <span class="plab">Sequence builder &mdash; the simulated model predicts what comes next</span>
     <div class="parens" id="parenSeq"></div>
     <div class="depthbar" id="depthBar"></div>
@@ -1973,6 +1989,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div class="readout" id="parenOut"></div>
     <p style="margin-bottom:0"><span class="sim">Simulated shallow model &mdash; confidence degrades with depth, as Wolfram's trained net does</span></p>
   </div>
+  <p id="parenCole"></p>
+  </div>
 
   <p>Counting is algorithmic. The network is feed-forward &mdash; "there's no looping or 'going back'" &mdash; so it approximates a counter from local pattern, and the approximation decays with depth.</p>
   <p class="pull">Anything requiring an exact count across a long document is the failure case, not the edge case.</p>
@@ -1981,7 +1999,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <ul><li>Confirming the 2024 Roth conversion memo against the January 2026 plan summary, and listing every provision that conflicts</li><li>Checking that the $210,000 rollover IRA balance is the same figure on the statement, the beneficiary form summary and the balance sheet</li><li>Verifying that the 16.8% concentration is computed on the taxable account ($60,500 of $360,000), not on investable assets (2% of $2,446,000), in each place it appears</li><li>Tracing whether the 2011 powers of attorney were superseded by anything executed since, and confirming the file holds no later restatement</li></ul>
   Which of these have you already delegated to a tool this year, and did you total the numbers yourself?</div>
 
-  <div class="check" data-gate="g7"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Push the sequence to a depth where the model assigns real probability to an invalid token.</div></div>
+  <div class="check" data-gate="g7"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Lock a prediction, then push the sequence to a depth where the simulated model assigns real probability to an invalid token.</div></div>
+  <p class="backl">Back to the core: <a class="inl" href="#s9">section 03, the same question asked three times</a></p>
  </div>
 </section>
 
@@ -1992,7 +2011,15 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <h2>Fitting a Model by Hand</h2>
   <p class="big">Turn the knobs until the curve fits the fall times. You are minimising a loss function by hand &mdash; which is what training does, 175 billion knobs at a time.</p>
 
+  <p class="apxterms"><b>Two terms for this section</b> &middot; <b>Loss function</b>: one number for how far the model&rsquo;s output is from the data; training turns the knobs to make it small. <b>Monte Carlo</b>: running a plan through many random futures and counting how often it works.</p>
+
   <div class="panel" data-task="t-s4" data-comp="hand-fit-lab">
+    <span class="plab">Predict first <span class="tsecs">about 30 seconds</span></span>
+    <p style="margin-top:0">Three forms, each with knobs to turn. The target is a loss below 0.02. Before you touch a knob: which forms can get there?</p>
+    <div id="formPick" role="group" aria-label="Which forms can reach the target"></div>
+    <div class="row"><button type="button" class="btn" id="formLock" disabled data-commit>Lock</button></div>
+    <div class="readout" id="formFb" role="status" aria-live="polite"><span class="nil">Pick one and lock. Then find out with your own hands.</span></div>
+    <span class="plab" style="margin-top:20px">The lab</span>
     <div class="row" style="margin-bottom:14px">
       <button class="btn sel mini act" data-mf="lin">a + bx</button>
       <button class="btn sel mini" data-mf="quad">a + bx + cx&sup2;</button>
@@ -2010,7 +2037,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     </div>
   </div>
 
-  <p>Try the third form. It has as many knobs as the second and cannot fit this data at any setting, because its structure is wrong. The choice of structure is made before any data arrives, and no amount of training rescues a bad one.</p>
+  <p>Try the first and the third form. The straight line cannot bend, and the third has as many knobs as the second and still cannot fit this data at any setting, because its structure is wrong. The choice of structure is made before any data arrives, and no amount of training rescues a bad one.</p>
 
   <div class="talk"><span class="th">Planning parallel &mdash; discussion</span>Every Monte Carlo engine you run is a model with knobs: return assumptions, inflation, sequence-of-returns treatment, mortality table. A 91% probability of success is not a measurement. It is the output of a structure someone chose, fitted to assumptions someone set.
   <ul><li>Which of your planning software's assumptions can you actually name and defend to a client?</li><li>If two engines give Meg 91% and 76% on the same facts, which is wrong &mdash; and how would you find out?</li></ul></div>
@@ -2028,10 +2055,11 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <tr><td>Token vocabulary / whole words</td><td class="n">~50,000</td><td class="n">~50,000 / ~3,000</td></tr>
     </tbody>
   </table>
-  <p class="dim" style="font-size:var(--fs-small)"><span class="src">From the assigned reading, sections "Neural Nets" and "What Really Lets ChatGPT Work?"</span>Wolfram's comparison: brains have "about 100 billion neurons" and "maybe 100 trillion connections". He also estimates it takes "a bit less than one neural net weight to carry the information content of a word of training data" &mdash; the model is roughly the size of everything it read, and nothing in it can be looked up.</p>
+  <p class="dim" style="font-size:var(--fs-small)"><span class="src">From the assigned reading, sections "Neural Nets" and "What Really Lets ChatGPT Work?"</span>Wolfram's comparison: brains have "about 100 billion neurons" and "maybe 100 trillion connections". He also estimates it takes "a bit less than one neural net weight to carry the &lsquo;information content&rsquo; of a word of training data" &mdash; the model is roughly the size of everything it read, and nothing in it can be looked up.</p>
 
-  <div class="check" data-gate="g4"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Get the loss below 0.02, then submit all three scale guesses.</div></div>
+  <div class="check" data-gate="g4"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Lock your prediction, then get the curve below 0.02.</div></div>
   <span class="src">Fall times computed from t = &radic;(2h/g) at 5-metre spacing &mdash; idealised, as in the article. All model figures quoted from Wolfram (2023). <span class="conf h" data-src="src-wolfram">H</span></span>
+  <p class="backl">Back to the core: <a class="inl" href="#s2">section 02, candidate rankings and the selection step</a></p>
  </div>
 </section>
 
@@ -2040,7 +2068,22 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  <div class="body">
   <div class="eyebrow"><span>Appendix A6 &middot; Lab</span><span class="mins">16 min</span></div>
   <h2>The Nine Controls Between the Model and Your Answer</h2>
-  <p class="big">The model hands over a probability for every one of about 50,000 tokens. A stack of sampling algorithms then cuts that list down and picks one. Almost nobody using these tools professionally knows they exist.</p>
+  <p class="big">The model hands over a probability for every one of about 50,000 tokens. A stack of selection controls then cuts that list down and picks one. On current flagship models the vendor has fixed those controls, and the setting left in your hands is effort.</p>
+
+  <p class="apxterms"><b>Five terms for this section</b> &middot; <b>API</b>: the route by which software, not a person in a chat window, sends a request to a model. <b>Top K</b>: keep only the K highest-ranked candidates. <b>Top P</b>: keep the highest-ranked candidates until their probabilities add up to P. <b>Log-log axes</b>: both axes count in powers of ten. <b>Power law</b>: a curve that is a straight line on log-log axes.</p>
+
+  <div class="panel" data-task="t-s8" data-comp="multi-column-sorter">
+    <span class="plab">Sort first <span class="tsecs">about 90 seconds</span></span>
+    <p style="margin-top:0">Seven settings that shape an answer. Who holds each one today? Sort every card, then check.</p>
+    <div id="whoCards"></div>
+    <div class="row"><button type="button" class="btn" id="whoLock" disabled data-commit>Lock my sort and check it</button><span class="dim mono" style="font-size:var(--fs-label)">placed: <b id="whoN">0</b> of 7</span></div>
+    <div class="readout" id="whoFb" role="status" aria-live="polite"><span class="nil">Place all seven, then lock. An answer that was right two years ago is the useful wrong answer here.</span></div>
+    <div class="hidden" id="whoEx">
+      <span class="plab" style="margin-top:16px">The vendors&rsquo; own words</span>
+      <p style="font-size:var(--fs-small);margin:0 0 8px">Anthropic&rsquo;s deprecations table, the row for <code>temperature</code>, <code>top_p</code> and <code>top_k</code>: <q>Removed in API version <code>2026-10-21</code></q>, <q>Returns a 400 error. Earlier API versions return it when set to a non-default value on Claude 4.7 and later models and Claude Mythos Preview.</q> What to do instead: <q>Omit and use prompting to guide model behavior.</q> <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-sampling-params-removed">H</span></p>
+      <p style="font-size:var(--fs-small);margin:0">OpenAI&rsquo;s guide to its current GPT-6.2 models: <q>Unsupported parameters: When migrating Chat Completions requests, omit <code>temperature</code>, <code>top_p</code>, <code>logprobs</code>, and <code>top_logprobs</code>.</q> <span class="conf h" data-src="src-openai-prompt-guidance" data-fact="openai-sampling-params-unsupported">H</span></p>
+    </div>
+  </div>
 
   <h3>Probability Plotted Against Candidate Rank</h3>
   <div class="chartbox">
@@ -2055,7 +2098,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   <p>Below is the candidate distribution for a prompt about David&rsquo;s rollover IRA, shaped as the same rank<sup>&minus;1</sup> curve. Red bars are cut; green survive.</p>
 
-  <div class="panel" style="padding:18px 20px" data-task="t-s8" data-comp="pipeline-lab">
+  <h3>What These Controls Did, on Models That Still Take Them</h3>
+  <p class="dim" style="font-size:var(--fs-small)">To explore; not part of the task. Three of the nine, Temperature, Top K and Top P, are the ones the vendor tables above name. The other six come from tooling for open models, and this page has no source saying an assistant vendor offers them.</p>
+  <div class="panel" style="padding:18px 20px">
     <div class="row" style="margin-bottom:6px"><span class="dim" style="font-size:var(--fs-small)">Prompt:</span><span class="mono" id="labPrompt" style="font-size:var(--fs-small)"></span></div>
     <div class="pipeline" id="labPipe"></div>
   </div>
@@ -2089,7 +2134,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     </tbody>
   </table>
 
-  <p>The model's probabilities are not the answer. They are the input to a filtering stack somebody configured, usually by default, usually without telling you. These controls are exposed in the API and hidden in chat interfaces &mdash; if your final project runs through an API, you are choosing them whether you know it or not.</p>
+  <p>The model's probabilities are not the answer. They are the input to a filtering stack somebody configured, usually by default, usually without telling you. On the models that still take them, these controls belong to whoever built the tool &mdash; a developer, through the API, and the chat window never showed them. On current flagship models the vendor has removed them. <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-sampling-params-removed">H</span></p>
 
   <div class="panel hidden" data-lm-live>
     <span class="plab">The same control, on a real model</span>
@@ -2098,8 +2143,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     shows you <b>that</b> it does, against a live one. Run the same prompt at 0
     and again near 2. The model's temperature and the lab's are the same idea under
     different implementations, not the same number, so compare the character of
-    the output rather than matching the figures. Claude models from Opus 4.7 on no
-    longer take a temperature at all <span class="conf h" data-src="src-anthropic-deprecations">H</span>,
+    the output rather than matching the figures. On API version 2026-10-21 a request that
+    sets a temperature returns an error on every Claude model, and earlier versions return it for a
+    non-default value on Claude 4.7 and later <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-sampling-params-removed">H</span>,
     so with a Claude key this panel runs on the newest model your key reaches that
     still does, on the API version that still carries the setting <span class="conf h" data-src="src-api-migration-2026-10-21">H</span>, and names it on each row; if none is reachable, the row says so.</p>
     <label class="plab" for="lmTempP" style="margin-top:14px">Prompt, held constant between runs</label>
@@ -2114,8 +2160,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <span class="lmusage" id="lmTempUse"></span>
   </div>
 
-  <div class="check" data-gate="g8"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Configure the samplers so exactly three tokens survive and the leader holds more than 55% of the surviving mass.</div></div>
-  <span class="src">Algorithms follow the sampler definitions published in <b>artefact2's LLM sampling visualiser</b> (<a href="https://artefact2.github.io/llm-sampling/" style="color:var(--on)">artefact2.github.io/llm-sampling</a>), reimplemented here against an illustrative distribution. Worth running live &mdash; it uses recorded distributions from real models. <span class="conf m" data-src="src-sampling">M</span></span>
+  <div class="check" data-gate="g8"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Sort the seven settings and lock. The lab below is there to explore: three surviving tokens with the leader above 55% is its target.</div></div>
+  <span class="src">Algorithms follow the sampler definitions published in <b>artefact2's LLM sampling visualiser</b> (<a href="https://artefact2.github.io/llm-sampling/" style="color:var(--on)">artefact2.github.io/llm-sampling</a>), reimplemented here against an illustrative distribution. Worth running live &mdash; it uses recorded distributions from real models. <span class="conf h" data-src="src-sampling">H</span></span>
+  <p class="backl">Back to the core: <a class="inl" href="#s2">section 02, candidate rankings and the selection step</a> &middot; <a class="inl" href="#s14b">section 05, where effort is set</a></p>
  </div>
 </section>
 
@@ -3443,7 +3490,10 @@ $('nSlide').addEventListener('input',wallDraw);wallDraw();
 
 /* ===== 03 MODEL FIT + SCALE ===== */
 var G4={fit:0,guess:0};
-function checkG4(){if(G4.fit&&G4.guess)mark('g4')}
+function checkG4(){if(G4.fit&&G4.pred)mark('g4')}
+/* Best reachable loss for each form, read off this page's own "Fit it for me".
+   Re-derive if FLOORS, FALL or FORMS change. */
+var FITFLOOR={lin:0.0533,quad:0.0035,sin:0.4141};
 var FLOORS=[1,2,3,4,5,6,7,8],FALL=FLOORS.map(function(f){return Math.sqrt(2*f*5/9.81)});
 var FORMS={lin:{n:2,lab:['a','b'],basis:function(x){return[1,x]},rng:[[-2,3],[-.5,1]]},
  quad:{n:3,lab:['a','b','c'],basis:function(x){return[1,x,x*x]},rng:[[-2,3],[-.5,1],[-.15,.15]]},
@@ -3493,7 +3543,9 @@ function fitDraw(){
     $('fitOut').innerHTML='<span class="cz">Fitted</span>Loss '+l.toFixed(4)+'. You minimised a loss function by turning '+FORMS[mf].n+' knobs. Training does the same with 175 billion, using calculus instead of your hand.';
     G4.fit=1;checkG4()}
   else if(mf==='sin'){$('fitOut').className='readout bad';
-    $('fitOut').innerHTML='<span class="cz">Wrong structure</span>Same number of knobs as the quadratic, and it cannot fit at any setting. The failure is in the basis, chosen before any data arrived.'}
+    $('fitOut').innerHTML='<span class="cz">Wrong structure</span>Same number of knobs as the quadratic, and it cannot fit at any setting: its best is 0.41. The failure is in the form, chosen before any data arrived.'}
+  else if(mf==='lin'&&l<=FITFLOOR.lin*1.05){$('fitOut').className='readout bad';
+    $('fitOut').innerHTML='<span class="cz">At the floor</span>A straight line bottoms out at 0.053. The form is the limit, not your knob work.'}
   else{$('fitOut').className='readout';
     $('fitOut').innerHTML='<span class="nil">Loss '+l.toFixed(4)+'. Target is below 0.02.</span>'}}
 all('[data-mf]').forEach(function(b){b.onclick=function(){
@@ -3503,6 +3555,26 @@ $('fitAuto').onclick=function(){var p=bestFit();
     if($('kn'+i)){$('kn'+i).min=Math.min(r[0],p[i]);$('kn'+i).max=Math.max(r[1],p[i]);$('kn'+i).value=p[i];$('kv'+i).textContent=p[i].toFixed(3)}}
   fitDraw()};
 knobs();fitDraw();
+(function(){
+  var O=['Only the straight line, a + bx','Only the curve, a + bx + cx²','Only the wave, a + b/x + c·sin(x)','All three, with enough turning'];
+  var FB=['A straight line is the natural first guess, and it gets close: 0.053. It cannot bend, so it stops there.',
+          'Right. The data bend, and only this form can.',
+          'It has as many knobs as the curve. Knobs are not the point: its shape is wrong for this data, and its best is 0.41.',
+          'This is the belief the section is here to break. More turning does not help a form that cannot take the shape. The line stops at 0.053 and the wave at 0.41.'];
+  var locked=false,pr=pickRow($('formPick'),O,function(){$('formLock').disabled=false});
+  function open(made){
+    locked=true;var v=pr.get();pr.lock(1);$('formLock').disabled=true;
+    var lo=Math.log(0.002),hi=Math.log(0.6),w=function(x){return ((Math.log(x)-lo)/(hi-lo)*100).toFixed(1)};
+    var rows=[['Straight line',FITFLOOR.lin,0],['Curve',FITFLOOR.quad,1],['Wave',FITFLOOR.sin,2]].map(function(r){
+      var ring=made&&(v===r[2]||v===3);
+      return '<div class="hbar'+(r[1]<0.02?'':' bad')+(ring?' ring':'')+'"><span>'+r[0]+(ring?' (your pick)':'')+'</span><span class="hb"><span style="width:'+w(r[1])+'%"></span><i style="position:absolute;left:'+w(0.02)+'%;top:-4px;bottom:-4px;border-left:2px dashed var(--ink)"></i></span><span class="hv">'+r[1].toFixed(4)+'</span></div>'}).join('');
+    $('formFb').className='readout '+(made&&v!==1?'bad':'on');
+    $('formFb').innerHTML='<span class="cz">'+(made?'You said: '+O[v].toLowerCase()+'. The key: only the curve':'The key: only the curve')+'</span>'+(made?FB[v]:FB[1])+
+      '<span class="plab" style="margin-top:12px">Best reachable loss for each form, log scale. The dashed line is the 0.02 target</span>'+rows;
+    G4.pred=1;checkG4()}
+  $('formLock').onclick=function(){if(!locked&&pr.get()!=null)open(true)};
+  onRevealAll(function(){if(!locked)open(false)});
+})();
 
 var GUESS=[
  {q:'Weights in the ChatGPT (GPT-3) neural net',min:6,max:13,ans:175e9,
@@ -3514,19 +3586,21 @@ var GUESS=[
 (function(){
   var h='';
   GUESS.forEach(function(g,i){h+='<div style="margin-bottom:18px"><div class="slab"><span>'+g.q+'</span><b id="gv'+i+'">?</b></div>'+
-    '<input type="range" id="gs'+i+'" min="'+g.min+'" max="'+g.max+'" step="0.01" value="'+((g.min+g.max)/2)+'">'+
-    '<div class="readout" id="go'+i+'" style="min-height:auto;padding:10px 13px"><span class="nil">Move the slider, then submit.</span></div></div>'});
-  h+='<div class="row"><button class="btn" id="guessGo">Submit all three</button></div>';
+    '<input type="range" id="gs'+i+'" min="'+g.min+'" max="'+g.max+'" step="0.01" value="'+((g.min+g.max)/2)+'" aria-label="'+g.q+'">'+
+    '<div class="readout" id="go'+i+'" style="min-height:auto;padding:10px 13px"><span class="nil">Move the slider, then check.</span></div></div>'});
+  h+='<div class="row"><button type="button" class="btn" id="guessGo" disabled>Check all three</button></div>';
   $('guessPanel').innerHTML=h;
-  GUESS.forEach(function(g,i){var upd=function(){$('gv'+i).textContent=fmt(Math.round(Math.pow(10,parseFloat($('gs'+i).value))))};
-    $('gs'+i).addEventListener('input',upd);upd()});
+  var gm=[0,0,0];
+  GUESS.forEach(function(g,i){var upd=function(){gm[i]=1;$('gv'+i).textContent=fmt(Math.round(Math.pow(10,parseFloat($('gs'+i).value))));$('guessGo').disabled=gm.indexOf(0)>=0};
+    $('gs'+i).addEventListener('input',upd)});
   $('guessGo').onclick=function(){
+    if(gm.indexOf(0)>=0)return;
     GUESS.forEach(function(g,i){var v=Math.pow(10,parseFloat($('gs'+i).value)),ratio=v/g.ans;
       var off=ratio>1?ratio.toFixed(1)+'\u00d7 too high':(1/ratio).toFixed(1)+'\u00d7 too low';
       if(ratio>0.75&&ratio<1.33)off='within a third \u2014 good instinct';
       $('go'+i).className='readout on';
-      $('go'+i).innerHTML='<span class="cz">Actual '+fmt(g.ans)+' \u2014 you were '+off+'</span>'+g.note});
-    G4.guess=1;checkG4()}})();
+      $('go'+i).innerHTML='<span class="cz">Actual '+fmt(g.ans)+' \u2014 you were '+off+'</span>'+g.note+
+        gapTrack({min:Math.pow(10,g.min),max:Math.pow(10,g.max),log:1,you:v,key:g.ans,youL:'your guess',keyL:'actual',aria:'Your guess against the actual figure, log scale'})})}})();
 
 /* ===== 04 TOKENS ===== */
 var TIERS=[['Haiku 5.5',0.10],['Sonnet 5.5',2],['Opus 5.5',4],['Fable 5.2',8]];
@@ -3586,37 +3660,55 @@ var EMB=[
  {w:'GRAT',x:366,y:184,g:'p'},{w:'GRIT',x:382,y:196,g:'p'},
  {w:'conversion',x:412,y:230,g:'p'},{w:'contribution',x:428,y:242,g:'p'},
  {w:'trustee',x:332,y:256,g:'p'},{w:'remainder',x:398,y:268,g:'p'}];
+/* A3 place-a-point. The key is the page's own EMB entry for "irrevocable", 22.6 units
+   from "revocable". Re-derive the feedback distances if either point moves. */
+var embLocked=false;
 (function(){
-  var C={r:'var(--on)',b:'var(--gold)',v:'var(--warn)',m:'#4A6572',p:'var(--on)'},s='';
-  s+='<rect x="0" y="0" width="700" height="400" fill="#fff" rx="8"/>';
-  EMB.forEach(function(d,i){s+='<g class="pt" data-e="'+i+'"><circle cx="'+d.x+'" cy="'+d.y+'" r="6" style="fill:'+C[d.g]+'"/><text x="'+(d.x+11)+'" y="'+(d.y+4)+'">'+d.w+'</text></g>'});
-  s+='<text x="14" y="22" style="fill:var(--muted)">two dimensions, hand-placed \u2014 GPT-3 uses 12,288</text>';
-  $('embCh').innerHTML=s;
-  all('.pt',$('embCh')).forEach(function(g){g.onclick=function(){
-    all('.pt',$('embCh')).forEach(function(x){x.classList.toggle('sel',x===g)});
-    var d=EMB[+g.dataset.e];
-    var near=EMB.filter(function(o){return o!==d}).map(function(o){return{w:o.w,dd:Math.hypot(o.x-d.x,o.y-d.y)}}).sort(function(a,b){return a.dd-b.dd});
-    $('embOut').className='readout on';
-    $('embOut').innerHTML='<span class="cz">'+d.w+'</span>Nearest: <b>'+near[0].w+'</b>, then '+near[1].w+' and '+near[2].w+'. Furthest: '+near[near.length-1].w+
-      '. In a real embedding this proximity is not designed \u2014 it falls out of these words appearing in interchangeable sentences.'}})})();
-var EQ=[
- {t:'Wolfram\u2019s own example: which word sits nearest to "alligator"?',o:['crocodile','eagle','turnip'],a:0,
-  f:['Correct \u2014 his canonical near pair, because the two are substitutable in a sentence.','Wolfram uses alligator and crocodile precisely because they are substitutable in a sentence.']},
- {t:'Which pair does he give as the example of words placed far apart?',o:['eagle and hawk','turnip and eagle','GRAT and GRIT'],a:1,
-  f:['Correct. Neither appears in the environments the other does, so nothing pulls them together.','His example is turnip and eagle \u2014 words that never appear in otherwise similar sentences.']},
- {t:'Which planning pair sits closest together while doing nearly opposite things?',o:['revocable and irrevocable','trustee and remainder','conversion and GRAT'],a:0,
-  f:['Correct, and this is the danger. One letter apart, near-identical surrounding sentences, opposite consequences for estate inclusion, creditor protection and basis step-up.','Revocable and irrevocable is the pair. Near-identical context, opposite consequences \u2014 the model has nothing pulling them apart.']}];
-(function(){
-  var host=$('embQuiz');
-  host.innerHTML=EQ.map(function(q,i){return '<div class="qitem" data-i="'+i+'"><span class="qtext">'+q.t+'</span><div class="row qbtns">'+
-    q.o.map(function(o,j){return '<button class="btn sel mini" data-j="'+j+'">'+o+'</button>'}).join('')+'</div><div class="qfb"></div></div>'}).join('');
-  all('.qitem',host).forEach(function(it){var q=EQ[+it.dataset.i];
-    all('.qbtns button',it).forEach(function(b){b.onclick=function(){
-      if(it.classList.contains('done'))return;
-      var ok=+b.dataset.j===q.a;b.classList.add('picked');it.classList.add('done');
-      var fb=it.querySelector('.qfb');fb.className='qfb '+(ok?'right':'wrong');fb.textContent=ok?q.f[0]:q.f[1];
-      if(ok)eqRight++;checkG6()}})})})();
-var eqRight=0,craneOpen={};
+  var C={r:'var(--on)',b:'var(--gold)',v:'var(--warn)',m:'#4A6572',p:'var(--on)'};
+  var REV=EMB.filter(function(d){return d.w==='revocable'})[0],IRR=EMB.filter(function(d){return d.w==='irrevocable'})[0];
+  var you=null;
+  function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+  function draw(){
+    var s='<rect x="0" y="0" width="700" height="400" fill="#fff" rx="8"/>';
+    if(embLocked)s+='<circle cx="'+REV.x+'" cy="'+REV.y+'" r="40" style="fill:none;stroke:var(--muted);stroke-dasharray:4 4"/>';
+    EMB.forEach(function(d,i){if(d===IRR&&!embLocked)return;
+      var hot=d===REV||(d===IRR&&embLocked);
+      s+='<g class="pt" data-e="'+i+'"><circle cx="'+d.x+'" cy="'+d.y+'" r="'+(hot?8:6)+'" style="fill:'+C[d.g]+(hot?';stroke:var(--ink);stroke-width:2':'')+'"/><text x="'+(d.x+11)+'" y="'+(d.y+(d===IRR?16:4))+'"'+(hot?' style="font-weight:700;fill:var(--ink)"':'')+'>'+d.w+(d===IRR?' (the layout)':'')+'</text></g>'});
+    if(you){
+      if(embLocked)s+='<line x1="'+you.x+'" y1="'+you.y+'" x2="'+IRR.x+'" y2="'+IRR.y+'" style="stroke:var(--warn);stroke-width:2"/>';
+      s+='<g><rect x="'+(you.x-7)+'" y="'+(you.y-7)+'" width="14" height="14" style="fill:none;stroke:var(--ink);stroke-width:3;stroke-dasharray:4 2"/><text x="'+(you.x>560?you.x-12:you.x+12)+'" y="'+(you.y-10)+'" text-anchor="'+(you.x>560?'end':'start')+'" style="font-weight:700;fill:var(--ink)">your placement</text></g>'}
+    s+='<text x="14" y="22" style="fill:var(--muted)">two dimensions, hand-placed \u2014 GPT-3 uses 12,288</text>';
+    $('embCh').innerHTML=s;
+    if(embLocked)all('.pt',$('embCh')).forEach(function(g){g.onclick=function(){
+      all('.pt',$('embCh')).forEach(function(x){x.classList.toggle('sel',x===g)});
+      var d=EMB[+g.dataset.e];
+      var near=EMB.filter(function(o){return o!==d}).map(function(o){return{w:o.w,dd:Math.hypot(o.x-d.x,o.y-d.y)}}).sort(function(a,b){return a.dd-b.dd});
+      $('embOut').className='readout on';
+      $('embOut').innerHTML='<span class="cz">'+d.w+'</span>Nearest: <b>'+near[0].w+'</b>, then '+near[1].w+' and '+near[2].w+'. Furthest: '+near[near.length-1].w+
+        '. In a real embedding this proximity is not designed \u2014 it falls out of these words appearing in interchangeable sentences.'}})}
+  function place(x,y){if(embLocked)return;you={x:Math.max(8,Math.min(692,x)),y:Math.max(8,Math.min(392,y))};$('embLock').disabled=false;draw()}
+  $('embCh').addEventListener('click',function(e){if(embLocked)return;
+    var r=$('embCh').getBoundingClientRect();place((e.clientX-r.left)/r.width*700,(e.clientY-r.top)/r.height*400)});
+  var PRE=[[318,196],[410,282],[190,352],[170,110],[684,388]];
+  var pr=pickRow($('embPre'),['Beside \u201crevocable\u201d','Elsewhere among the planning terms','With the animals','With the machines','As far from \u201crevocable\u201d as the map allows'],function(i){place(PRE[i][0],PRE[i][1])});
+  function open(made){
+    embLocked=true;pr.lock(null);$('embLock').disabled=true;draw();
+    var gap=dist(REV,IRR).toFixed(0),t,end=' One letter apart, opposite consequences, adjacent in the space. Expect a model to swap terms like these, and read for it.';
+    if(!made)t='<span class="cz">The layout has it '+gap+' units from \u201crevocable\u201d</span>The two words appear in nearly identical sentences, so they are neighbours, and nothing in the layout pulls them apart.'+end;
+    else{var d=dist(you,REV),off=dist(you,IRR).toFixed(0);
+      t='<span class="cz">You placed it '+d.toFixed(0)+' units from \u201crevocable\u201d. The layout has it '+gap+' units away</span>';
+      if(d<=40)t+='That is where the layout has it. You placed it by the sentences it appears in, which is what the model does.';
+      else if(d<=150)t+='You moved it away because the two mean different things. The layout does not know that. The two words appear in nearly identical sentences, so they land '+gap+' units apart on a map 700 wide.';
+      else t+='You placed it by meaning: opposite words, opposite ends. The model places by company. \u201cRevocable\u201d and \u201cirrevocable\u201d share almost every neighbouring word, so they are neighbours, and nothing in the layout pulls them apart.';
+      t+=end+'<div class="fx">The line on the map joins your placement to the layout\u2019s point: '+off+' units. The dashed circle is 40 units round \u201crevocable\u201d.</div>';
+      $('embFb').className='readout '+(d<=40?'on':'bad')}
+    if(!made)$('embFb').className='readout on';
+    $('embFb').innerHTML=t;checkG6()}
+  $('embLock').onclick=function(){if(!embLocked&&you)open(true)};
+  onRevealAll(function(){if(!embLocked)open(false)});
+  draw();
+})();
+var craneOpen={};
 var CRANE=[
  {s:'"The crane lifted the beam onto the third storey."',k:'machine',n:'Lifted, beam, storey \u2014 every other word pulls the embedding toward excavator, bulldozer and winch.'},
  {s:'"The crane waded into the shallows and speared a fish."',k:'bird',n:'Waded, shallows, speared. The same five letters land in the bird region. The embedding is of the context, not the word.'}];
@@ -3627,7 +3719,7 @@ var CRANE=[
     var c=CRANE[+b.dataset.c];craneOpen[b.dataset.c]=1;
     $('craneOut').className='readout on';
     $('craneOut').innerHTML='<span class="cz">Resolves to the '+c.k+' region</span>'+c.n;checkG6()}})})();
-function checkG6(){if(eqRight>=3&&Object.keys(craneOpen).length>=2)mark('g6')}
+function checkG6(){if(embLocked&&Object.keys(craneOpen).length>=2)mark('g6')}
 
 /* ===== 06 PARENTHESES ===== */
 var pseq=[];
@@ -3639,7 +3731,8 @@ function parenDraw(){
   var db='',r=0;pseq.forEach(function(c){r+=c==='('?1:-1;db+='<i class="'+(r<0?'neg':'')+'" style="height:'+Math.min(52,Math.abs(r)*10+4)+'px"></i>'});
   $('depthBar').innerHTML=db;
   var err=1-Math.exp(-Math.max(0,d-2)/3),opts;
-  if(d===0)opts=[['(',0.30,1],[')',0.15,0],['END',0.55,1]];
+  if(d<0)opts=[['(',0.45,0],[')',0.20,0],['END',0.35,0]];
+  else if(d===0)opts=[['(',0.30,1],[')',0.15,0],['END',0.55,1]];
   else{var pe=err*0.35;opts=[['(',(1-pe)*0.42,1],[')',(1-pe)*0.58,1],['END',pe,0]]}
   var mx=Math.max.apply(null,opts.map(function(o){return o[1]}));
   $('parenDist').innerHTML=opts.map(function(o){
@@ -3647,15 +3740,36 @@ function parenDraw(){
       '<span class="dbar"><span style="width:'+(o[1]/mx*100).toFixed(1)+'%"></span></span><span class="pv">'+(o[1]*100).toFixed(1)+'%</span></div>'}).join('');
   var bad=opts.filter(function(o){return !o[2]})[0];
   if(!pseq.length){$('parenOut').className='readout';$('parenOut').innerHTML='<span class="nil">Add tokens and watch the invalid option.</span>';return}
+  if(run<0||d<0){$('parenOut').className='readout bad';
+    $('parenOut').innerHTML='<span class="cz">Unbalanced: this sequence already broke the rule</span>A closing parenthesis came before its opening one, so nothing that follows can repair it. Every option is marked invalid. The bars are simulated. Clear and build again.';return}
   if(bad&&bad[1]>0.15){$('parenOut').className='readout bad';
-    $('parenOut').innerHTML='<span class="cz">Broken at depth '+d+'</span>The model gives '+(bad[1]*100).toFixed(1)+'% to <b>'+(bad[0]==='END'?'&lt;END&gt;':bad[0])+'</b>, leaving '+d+' unclosed. It has lost the count. Wolfram\u2019s trained net does the same \u2014 400,000 weights, still 15% on an invalid close.';
+    $('parenOut').innerHTML='<span class="cz">Broken at depth '+d+'</span>The model gives '+(bad[1]*100).toFixed(1)+'% to <b>'+(bad[0]==='END'?'&lt;END&gt;':bad[0])+'</b>, leaving '+d+' unclosed. It has lost the count. Simulated figure. Wolfram\u2019s trained net shows the same kind of error \u2014 400,000 weights, still 15% on an invalid close.';
     mark('g7')}
   else if(d===0){$('parenOut').className='readout on';
-    $('parenOut').innerHTML='<span class="cz">Balanced at depth 0</span>Note the 15% still sitting on the invalid close. That is Wolfram\u2019s measured figure from his own network at exactly this state \u2014 balanced, and still wrong 15% of the time about what can follow.'}
+    $('parenOut').innerHTML='<span class="cz">Balanced at depth 0</span>Note the 15% still sitting on the invalid close. That is the figure Wolfram reports for his own network, used here for the balanced state \u2014 one rule, and still 15% on a close that breaks it.'}
   else{$('parenOut').className='readout on';
-    $('parenOut').innerHTML='<span class="cz">Depth '+d+'</span>Still tracking. Invalid token at '+(bad[1]*100).toFixed(1)+'%. Go deeper.'}}
+    $('parenOut').innerHTML='<span class="cz">Depth '+d+'</span>Still tracking. Invalid token at '+(bad[1]*100).toFixed(1)+'% (simulated). Go deeper.'}}
 all('[data-pk]').forEach(function(b){b.onclick=function(){pseq.push(b.dataset.pk);parenDraw()}});
 $('parenReset').onclick=function(){pseq=[];parenDraw()};parenDraw();
+/* A4 prediction. Key 15: the Wolfram quotation on this page. */
+(function(){
+  var moved=false,locked=false,P=$('parenP');
+  P.addEventListener('input',function(){moved=true;$('parenPv').textContent=P.value+'%';$('parenLock').disabled=false});
+  $('parenCole').innerHTML='The Case 1 summary wrote \u201c'+COLE.megFirstDistYear+' \u2212 '+COLE.megRetireYear+' = '+(COLE.megFirstDistYear-COLE.megRetireYear)+' years\u201d for a window the file gives as '+COLE.megWindowStart+' to '+COLE.megWindowEnd+'. Count that range yourself, both ends included, before you read on.';
+  function open(made){
+    locked=true;P.disabled=true;$('parenLock').disabled=true;$('parenAfter').classList.remove('hidden');
+    var g=+P.value,t;
+    if(!made)t='<span class="cz">The figure is 15%</span>One rule, about ten million examples, and Wolfram\u2019s network still gave 15% to a close that breaks it. It learned to look right, not to count.';
+    else{t='<span class="cz">You said '+g+'%. Wolfram reports 15%</span>';
+      if(g<=2)t+='Most people say zero: it is one rule and ten million examples. Wolfram\u2019s network still gave it 15%. It learned to look right, not to count.';
+      else if(g<=10)t+='Low, as you would expect from a trained system. The measured figure is higher: 15%.';
+      else if(g<=20)t+='Close. 15%.';
+      else t+='Lower than that, and still far from safe: 15%, about one time in seven.'}
+    t+=gapTrack({min:0,max:50,you:made?g:null,key:15,youL:made?'you '+g+'%':'',keyL:'reported 15%',aria:'Your prediction against the reported 15 percent'});
+    $('parenFb').className='readout '+(made&&(g<11||g>20)?'bad':'on');$('parenFb').innerHTML=t}
+  $('parenLock').onclick=function(){if(!locked&&moved)open(true)};
+  onRevealAll(function(){if(!locked)open(false)});
+})();
 
 /* ===== 07 SAMPLER LAB ===== */
 var LABTOK=['converted','rolled','reviewed','updated','retitled','confirmed','removed','distributed','deferred','named','withdrawn','reported','transferred','consolidated','taxed','split','retained','inherited','claimed','amended','reissued','closed','frozen','liquidated','pledged','abandoned','vaporised','teleported','levitated','summoned'];
@@ -3667,7 +3781,7 @@ var SM={
  typ_p:{on:false,v:0.95,min:0,max:1,step:0.01,name:'Typical P',desc:'Rank by how close each token\u2019s surprise is to the distribution\u2019s entropy, then apply Top P.'},
  top_p:{on:false,v:0.90,min:0,max:1,step:0.01,name:'Top P',desc:'Keep the most probable tokens until their probabilities sum past P.'},
  min_p:{on:false,v:0.05,min:0,max:1,step:0.01,name:'Min P',desc:'Keep tokens above P times the probability of the most likely token.'},
- top_a:{on:false,v:0.10,min:0,max:1,step:0.01,name:'Top A',desc:'Keep tokens above A times the square of the top token\u2019s probability.'},
+ top_a:{on:false,v:0.30,min:0,max:1,step:0.01,name:'Top A',desc:'Keep tokens above A times the square of the top token\u2019s probability.'},
  smooth:{on:false,v:0.30,min:0,max:2,step:0.01,name:'Smoothing factor',desc:'Reshape by T\u00b7exp(\u2212f\u00b7log(P/T)\u00b2). Suppresses the tail without a hard cut.'},
  dyntemp:{on:false,v:0.8,min:0,max:2,step:0.01,name:'Dynamic temperature',desc:'Vary temperature with entropy \u2014 hotter where unsure, cooler where confident.'},
  temp:{on:false,v:1.00,min:0.01,max:3,step:0.01,name:'Temperature',desc:'Scale by p^(1/T) and renormalise. Below 1 sharpens, above 1 flattens.'}};
@@ -3721,7 +3835,7 @@ function labDraw(){
     return '<span class="st'+(SM[k].on?' on':'')+'">'+SM[k].name+(SM[k].on?' '+(k==='dyntemp'&&SM.dyntemp._eff?SM.dyntemp._eff.toFixed(2):SM[k].v):'')+'</span>'}).join('<span class="ar">\u203a</span>');
   if(keep.length===3&&top>0.55){$('labTarget').className='readout on';
     $('labTarget').innerHTML='<span class="cz">Target met</span>Three survive and the leader holds '+(top*100).toFixed(1)+'%. Note what you did: you did not make the model more accurate. You narrowed what it was allowed to say. None of these controls touches the model.';
-    mark('g8')}
+    }
   else{$('labTarget').className='readout';
     $('labTarget').innerHTML='<span class="nil">Target: exactly 3 surviving, leader above 55%. Currently '+keep.length+' surviving, leader '+(top*100).toFixed(1)+'%. Hint: a hard shortlist plus a sharpening step.</span>'}
   return keep}
@@ -3739,11 +3853,42 @@ function labDraw(){
     if(!keep.length){$('labDraws').innerHTML='<span style="background:var(--warn-bg);color:var(--warn)">nothing survives</span>';return}
     var ps=keep.map(function(o){return o.p}),out=[];for(var i=0;i<12;i++)out.push(keep[drawFrom(ps)].t);
     $('labDraws').innerHTML=out.map(function(t){return '<span>'+t+'</span>'}).join('')};
-  $('labReset').onclick=function(){LABORDER.forEach(function(k){SM[k].on=false;
+  var SMDEF={};LABORDER.forEach(function(k){SMDEF[k]=SM[k].v});
+  $('labReset').onclick=function(){LABORDER.forEach(function(k){SM[k].on=false;SM[k].v=SMDEF[k];
+    document.querySelector('[data-sr="'+k+'"]').value=SMDEF[k];document.querySelector('[data-st="'+k+'"]').value=SMDEF[k];
     document.querySelector('[data-sm="'+k+'"]').checked=false;
     document.querySelector('[data-sr="'+k+'"]').disabled=true;$('mod_'+k).classList.remove('on')});
     $('labDraws').innerHTML='';labDraw()};
   labDraw()})();
+/* A6 sort. Keys follow FACTS claude-effort-menu (the menu sets model, effort and thinking;
+   thinking cannot be turned off on the current models) and claude-sampling-params-removed
+   (removed on the current API version; older models accept other values on older versions).
+   k: 0 you, 1 a developer on older models, 2 no one. */
+(function(){
+  var B=['You, in the app','A developer, through the API, on older models only','No one: fixed by the vendor on current flagship models'];
+  var yours='This is yours: section 05 sets it.',eff='This is the one you hold. It sits in the model menu beside the send button.';
+  var W=[
+   {t:'Which model answers',k:0,w:[null,yours,yours]},
+   {t:'Temperature, on a current flagship model',k:2,w:['Two years of advice said “turn the temperature down for consistency”. The chat window never offered it, and on these models it is gone.','It was a developer’s setting. On the newest API version a request that includes it comes back as an error.',null]},
+   {t:'Effort: Low, Medium, High and above',k:0,w:[null,eff,eff]},
+   {t:'Thinking on or off, on the current models',k:2,w:['The menu has a thinking control, so this is a fair answer. On the current models it cannot be switched off; what you choose is how much effort it spends.','On the current models it cannot be switched off by anyone; effort is what is left to set.',null]},
+   {t:'Your custom instructions',k:0,w:[null,yours,yours]},
+   {t:'Top P and Top K, on a current flagship model',k:2,w:['The chat window never offered them, and they were removed together with temperature.','Removed together with temperature.',null]},
+   {t:'Temperature, on an older model that still accepts it',k:1,w:['The chat window does not offer it. Where it still exists, it is set by whoever built the tool, through the API.',null,'Older models still accept it through older API versions. A tool your firm bought two years ago may be relying on that.']}];
+  var rows=[],locked=false;
+  $('whoCards').innerHTML=W.map(function(c,i){return '<p class="pklab" style="color:var(--ink);font-weight:500">'+c.t+'</p><div id="who'+i+'" role="group" aria-label="'+c.t+'"></div><div class="dim" id="whof'+i+'" style="font-size:var(--fs-small);margin:4px 0 0"></div>'}).join('');
+  W.forEach(function(c,i){rows[i]=pickRow($('who'+i),B,function(){
+    var n=rows.filter(function(r){return r.get()!=null}).length;$('whoN').textContent=n;$('whoLock').disabled=n<7})});
+  function open(made){
+    locked=true;$('whoLock').disabled=true;var ok=0;
+    W.forEach(function(c,i){var v=rows[i].get();rows[i].lock(c.k);var good=v===c.k;if(good)ok++;
+      $('whof'+i).innerHTML=!made?'Key: '+B[c.k]+'.':(good?'<b style="color:var(--on)">✓ Matches the key.</b>':'<b style="color:var(--warn)">≠ You: '+B[v]+'. Key: '+B[c.k]+'.</b> '+c.w[v])});
+    $('whoFb').className='readout on';
+    $('whoFb').innerHTML=(made?'<span class="cz">'+ok+' of 7 match the key</span>':'<span class="cz">The key</span>')+'Three are yours, three belong to no one on current flagship models, and one is a developer’s on older models. The vendors’ own wording is below.';
+    $('whoEx').classList.remove('hidden');mark('g8')}
+  $('whoLock').onclick=function(){if(!locked&&!$('whoLock').disabled)open(true)};
+  onRevealAll(function(){if(!locked)open(false)});
+})();
 
 
 var G9={k:0,sc:0};

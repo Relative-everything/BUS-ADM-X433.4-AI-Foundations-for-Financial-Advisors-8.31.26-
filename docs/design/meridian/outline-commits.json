@@ -9,8 +9,8 @@
   "t-vocab": {"in": "#vocabGo", "needs": "select"}, "t-ready": {"in": "#rdShow", "needs": "textarea"}
  },
  "session-1/index.html": {
-  "t-s1": {"in": "button.btn.ghost", "needs": "textarea"}, "t-case": {"in": "#caseCommit"}, "t-s2": {"in": "#s2lock"}, "t-s3": null, "t-s5": null,
-  "t-s6": {"in": "button.btn.sel"}, "t-s7": null, "t-s4": null, "t-s8": null, "t-s9": {"in": "#kLock"}, "t-s10": null, "t-s11": null,
+  "t-s1": {"in": "button.btn.ghost", "needs": "textarea"}, "t-case": {"in": "#caseCommit"}, "t-s2": {"in": "#s2lock"}, "t-s3": {"in": "#wallLock"}, "t-s5": {"in": "#cwLock"},
+  "t-s6": {"in": "#embLock"}, "t-s7": {"in": "#parenLock"}, "t-s4": {"in": "#formLock"}, "t-s8": {"in": "#whoLock"}, "t-s9": {"in": "#kLock"}, "t-s10": null, "t-s11": null,
   "t-s12": {"in": "button.btn.sel"}, "t-s13": {"in": "#csTo0,#csTo1"}, "t-s14": {"in": "button.btn.sel"},
   "t-s14b": {"in": "#acLock"}, "t-s14c": {"in": "#toDefence"}, "t-s15": {"in": "#closeGo", "needs": "textarea"}
  },
