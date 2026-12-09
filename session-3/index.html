@@ -977,6 +977,16 @@ table.c3tab b.flag{color:var(--warn)}
 .shown{display:block}
 .scrollx{overflow-x:auto;margin:14px 0}
 .scrollx>svg,.scrollx>figure,.scrollx>.wide{min-width:640px}
+.ticks{display:flex;align-items:flex-end;gap:2px;height:64px;margin:0 0 6px;border-bottom:1px solid var(--line)}
+.ticks i{flex:1 1 0;min-width:2px;background:var(--chart-context);border-radius:2px 2px 0 0}
+.ticks i.k{background:var(--primary)}.ticks i.y{background:var(--warn);outline:2px solid var(--warn);outline-offset:1px}.ticks i.k.y{background:var(--primary)}
+.ckgrid label.came{border-style:dashed;border-color:var(--warn)}
+.g3{margin:12px 0 0;font-family:var(--font-ui);font-size:var(--fs-small)}
+.g3r{display:grid;grid-template-columns:minmax(0,2.2fr) 1fr 1fr 1fr;gap:8px;padding:7px 8px;border-top:1px solid var(--line);align-items:start;line-height:1.35}
+.g3r.hd3{border-top:none;font-size:var(--fs-label);font-weight:600;color:var(--muted)}
+.g3r.gap{background:var(--warn-bg)}
+.g3r small{display:block;color:var(--muted);font-size:var(--fs-label)}
+@media(max-width:640px){.g3r{grid-template-columns:minmax(0,1.5fr) 1fr 1fr 1fr;gap:5px;padding:7px 4px}}
 .backl{font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;margin:0 0 10px}
 .backl a{color:var(--gold)}
 .deeper{font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;margin:16px 0 0;color:var(--muted)}
@@ -1723,13 +1733,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   section.apxdiv details[open] summary{margin-bottom:14px}
   </style>
   <details>
-  <summary><div class="eyebrow"><span>Appendix &middot; 10 optional sections</span><span class="mins">89 min</span></div></summary>
+  <summary><div class="eyebrow"><span>Appendix &middot; 10 optional sections</span><span class="mins">77 min</span></div></summary>
   <h2>Appendix contents</h2>
   <p>The 8 sections of the core session run in about 61 minutes. Each card names the core section its appendix section follows.</p>
   <div class="apxgrid">
     <a class="apxcard" href="#s2"><span class="ac">C1 &middot; 7 min &middot; after &sect;01</span><b>Meaning Space, and the Failure It Creates</b></a>
-    <a class="apxcard" href="#sRag"><span class="ac">C2 &middot; 14 min &middot; after &sect;02</span><b>Do You Need Retrieval at All?</b></a>
-    <a class="apxcard" href="#sPrep"><span class="ac">C3 &middot; 14 min &middot; after &sect;03</span><b>The Intake Questionnaire, Drafted With AI</b></a>
+    <a class="apxcard" href="#sRag"><span class="ac">C2 &middot; 8 min &middot; after &sect;02</span><b>Do You Need Retrieval at All?</b></a>
+    <a class="apxcard" href="#sPrep"><span class="ac">C3 &middot; 8 min &middot; after &sect;03</span><b>The Intake Questionnaire, Drafted With AI</b></a>
     <a class="apxcard" href="#s7"><span class="ac">C4 &middot; 5 min &middot; after &sect;03</span><b>Grounding Compared With Fine-Tuning</b></a>
     <a class="apxcard" href="#s9"><span class="ac">C5 &middot; 6 min &middot; after &sect;03</span><b>The Advisor Meeting Workflow: Prep, Capture, Summarise, Follow-Up, Log</b></a>
     <a class="apxcard" href="#sChk"><span class="ac">C6 &middot; 14 min &middot; after &sect;04</span><b>Check the Summary Against the Transcript</b></a>
@@ -1746,55 +1756,51 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <!-- APXSTUB:BEGIN --><div class="apxstub"><b>C1 &middot; Meaning Space, and the Failure It Creates</b><span>7 min &middot; foundational &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
   <div class="eyebrow"><span>Appendix C1 &middot; Mechanism, the full picture</span><span class="mins">7 min</span></div>
   <h2>Meaning Space, and the Failure It Creates</h2>
+  <p class="backl"><a href="#sCase">Back to the core section this follows: the annual review</a></p>
 
-  <p class="big">Wolfram's definition: an embedding turns a word into an array of numbers, and words with similar meanings get nearby numbers.</p>
+  <p class="big">A retriever is the part of a tool that finds passages to hand to the model. It puts passages close together when they use the same words, and in a client file the two closest passages are often the two that disagree.</p>
+
+  <div class="panel" data-task="t-s3" data-comp="estimate-then-reveal">
+    <span class="do">Do this now: 3 minutes</span>
+    <h4>Which Two Documents Will a Retriever Confuse?</h4>
+    <p class="hint">Ten documents from the Cole file. The page&rsquo;s ranker scores how alike any two are by the words they share. Click the two you think it scores as most alike, then lock. There are 45 possible pairs.</p>
+    <div id="ppList" class="pkrow col" role="group" aria-label="The ten documents; choose two"></div>
+    <div class="row" style="margin-top:10px">
+      <button class="btn" id="pairLock" type="button" data-commit>Lock my pair</button>
+      <button class="btn ghost" id="pairShow" type="button">Show the ranking without answering</button>
+    </div>
+    <p class="fbk" id="pairMsg" aria-live="polite"></p>
+    <div id="pairOut" class="mpanel" aria-live="polite"><span class="hd">The 45 pairs, ranked</span><span class="nil">Appears when you lock a pair.</span></div>
+    <p class="hint" style="margin-top:10px">This ranker counts shared words. A real embedding index is looser: it would also treat &ldquo;permit&rdquo; and &ldquo;permitted&rdquo; as neighbours, which pulls these two documents closer still. <span class="conf l" data-src="src-wolfram">L, design judgement</span></p>
+  </div>
+
+  <div class="check" data-gate="g3"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Lock a pair, then read the six further pairs under the ranking.</div></div>
 
   <ul class="pts">
-    <li><b>Company, not meaning.</b> The numbers come from which words appear around a word, across five billion words of text: 768 numbers per word for GPT-2, 12,288 for GPT-3.</li>
+    <li><b>The definition.</b> An embedding turns a word into a list of numbers, and words used in similar sentences get nearby numbers. Wolfram builds his example from which words appear around a word across five billion words of text; the two models he describes use 768 and 12,288 numbers per word. <span class="conf h" data-src="src-wolfram">H</span></li>
     <li><b>The Cole hazard.</b> The documents use near-identical language and differ in one condition each. Retrieval runs the same nearest-neighbour test on them.</li>
   </ul>
 
-  <div class="panel" data-task="t-s2cube" data-comp="rotatable-3d-space">
-    <span class="do">Watch this: 2 minutes</span>
-    <h4>The Space Itself</h4>
-    <p class="hint">Every word in the Cole file, placed by the company it keeps. Drag to turn it. Four pairs are marked: try to find an angle that separates them.</p>
-    <p style="margin:0 0 8px"><span class="sim">3 of 12,288 dimensions; coordinates assigned, not learned</span></p>
-    <div id="cubeWrap"></div>
+  <p class="pull">Sounding alike is the signal. Being the right one is what you needed.</p>
+
+  <div class="panel" data-task="t-s2" data-comp="click-map-explorer">
+    <span class="do">Explore: 3 minutes, no check</span>
+    <h4>The Space Itself, Then the Map</h4>
+    <p class="hint">Terms from the Cole file, placed by the company they keep. Drag the space to turn it, or focus it and use the arrow keys. Four pairs are marked: try to find an angle that separates them. Then flatten it and choose any term on the map: its three nearest neighbours light up with measured distances.</p>
+    <p style="margin:0 0 8px"><span class="sim">Illustrative: 3 of 12,288 dimensions; coordinates assigned, not learned</span></p>
+    <div class="scrollx"><div id="cubeWrap" class="wide"></div></div>
     <div class="row" style="margin-top:12px">
       <button class="btn" id="cubeFlat" type="button">Flatten it to the map below</button>
       <button class="btn ghost" id="cubeSpin" type="button">Stop turning</button>
     </div>
     <div id="cubeOut" class="mpanel"><span class="hd">The four marked pairs</span><span class="nil">Turn the space, then flatten it.</span></div>
+    <div class="scrollx"><div id="mapWrap" class="wide"></div></div>
+    <div id="mapOut" class="mpanel" aria-live="polite"><span class="hd">Nearest neighbours</span><span class="nil">Choose a term on the map.</span></div>
   </div>
 
-  <p class="pull">Sounding alike is the signal. Being the same thing is what you needed.</p>
+  <div class="check" data-gate="g2"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Choose at least four terms on the map.</div></div>
 
-  <div class="panel" data-task="t-s2" data-comp="click-map-explorer">
-    <span class="do">Do this now: 2 minutes</span>
-    <h4>The Meaning Map</h4>
-    <p class="hint">Click any term. Its three nearest neighbours light up with measured distances.</p>
-    <p style="margin:0 0 8px"><span class="sim">Illustrative layout &mdash; coordinates assigned, not learned</span></p>
-    <div id="mapWrap"></div>
-    <div id="mapOut" class="mpanel"><span class="hd">Nearest neighbours</span><span class="nil">Click a term on the map.</span></div>
-  </div>
-
-  <div class="check" data-gate="g2"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Click at least four terms on the map.</div></div>
-
-  <div class="panel" data-task="t-s3" data-comp="two-bucket-sorter" data-commit-in=".lbox">
-    <span class="do">Do this now: 3 minutes</span>
-    <h4>Pair Sort: Distributional Similarity Against Reference</h4>
-    <p class="hint">Each pair sits close in a word-level embedding. Click a pair, then its bucket; the answer appears under the bucket.</p>
-    <div class="sorter">
-      <div id="pairList" class="chiplist"></div>
-      <div id="pairBoxes" class="boxes"></div>
-    </div>
-    <div id="pairOut" class="mpanel"><span class="hd">Progress</span><span class="nil">Select a pair, then choose a bucket.</span></div>
-    <div id="pairKey" class="mpanel keyhide" style="display:none"></div>
-  </div>
-
-  <p class="src">Wolfram, S. (2023), "The Concept of Embeddings" and "Meaning Space and Semantic Laws of Motion": the definition, the five-billion-word construction, 768 / 12,288, alligator / crocodile, turnip / eagle <span class="conf h" data-src="src-wolfram">H</span>. Map coordinates assigned for this lesson <span class="conf l" data-src="src-wolfram">L, illustrative</span>; the distances on them are exact. Pairs and buckets constructed from the Cole set <span class="conf l" data-src="src-case">L</span>.</p>
-
-  <div class="check" data-gate="g3"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Sort all six pairs, then read the key and argue with it.</div></div>
+  <p class="src">Wolfram, S. (2023), &ldquo;The Concept of Embeddings&rdquo; and &ldquo;Meaning Space and Semantic Laws of Motion&rdquo;: the definition, the five-billion-word construction, 768 and 12,288, alligator and crocodile <span class="conf h" data-src="src-wolfram">H</span>. Map coordinates assigned for this lesson <span class="conf l" data-src="src-wolfram">L, illustrative</span>; the distances on them are exact. The pair scores are computed on this page from the ten Cole documents <span class="conf l" data-src="src-case">L</span>.</p>
 
 </section>
 
@@ -1855,23 +1861,17 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </section>
 
 <section class="slide apx" id="sRag" data-nav="C2 &middot; Do you need retrieval?" data-insert-after="s4" data-tier="foundational">
-  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>C2 &middot; Do You Need Retrieval at All?</b><span>14 min &middot; foundational &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
-  <div class="eyebrow"><span>Appendix C2 &middot; Before you buy a retrieval tool</span><span class="mins">14 min</span></div>
+  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>C2 &middot; Do You Need Retrieval at All?</b><span>8 min &middot; foundational &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
+  <div class="eyebrow"><span>Appendix C2 &middot; Before you buy a retrieval tool</span><span class="mins">8 min</span></div>
   <h2>Do You Need Retrieval at All?</h2>
+  <p class="backl"><a href="#s4">Back to the core section this follows: retrieval mechanics</a></p>
 
-  <p class="big">Most planning files fit in one prompt. Anthropic's September 2024 guidance: under roughly 200,000 tokens, about 500 pages, put the whole set of documents in and skip retrieval.</p>
-
-  <ul class="pts">
-    <li><b>Fits in one prompt.</b> Paste or attach the whole set. Everything the model needs is in front of it, and nothing has to be found first.</li>
-    <li><b>Needs a retrieval tool.</b> A firm's whole archive or years of email is far bigger than one prompt. Then the finding step exists, and so do its failures (&sect;03).</li>
-    <li><b>Either way.</b> Tell it to answer only from the documents and to say so when the answer is not in them.</li>
-    <li><b>The context window.</b> All the text the model can reference when it writes a response, the response itself included: the system prompt, every message and document in the request, the tool definitions and the reply. It is not the box you type in, and all of it counts <span class="conf h" data-src="src-context-windows" data-fact="context-window-definition">H</span>. On the current Claude models it holds up to 1M tokens, so the 200,000-token line above is a rule of thumb from 2024, not the limit <span class="conf h" data-src="src-models" data-fact="claude-context-window">H</span>.</li>
-  </ul>
+  <p class="big">Most planning files fit in one prompt. Anthropic&rsquo;s September 2024 guidance: under roughly 200,000 tokens, about 500 pages, put the whole set of documents in and skip retrieval. <span class="conf h" data-src="src-anthropic-ctx">H</span> A token is the unit a model counts text in, a word or a piece of one.</p>
 
   <div class="panel" data-task="t-sRag" data-comp="two-bucket-sorter" data-commit-in=".lbox">
     <span class="do">Do this now: 5 minutes</span>
     <h4>Fits in One Prompt, or Needs a Retrieval Tool</h4>
-    <p class="hint">Six document sets. Place each; the sizes are rough.</p>
+    <p class="hint">Six document sets. Decide where each belongs before you read the four points under this box: click a set, then a bucket, and the answer appears under the bucket. The sizes are rough.</p>
     <div class="sorter">
       <div id="ragList" class="chiplist"></div>
       <div id="ragBoxes" class="boxes"></div>
@@ -1880,7 +1880,15 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div id="ragKey" class="mpanel keyhide" style="display:none"></div>
   </div>
 
-  <p class="src">Anthropic (19 Sep 2024), <em>Contextual Retrieval in AI Systems</em>: the roughly 200,000-token, about 500-page threshold below which the whole corpus goes in the prompt <span class="conf h" data-src="src-anthropic-ctx">H</span>. Anthropic, <em>Context windows</em>, Claude Platform Docs, fetched 2026-10-11: the window is all the text the model can reference when generating a response, the response itself included, and everything in the request counts toward it, the conversation so far included <span class="conf h" data-src="src-context-windows" data-fact="context-window-definition">H</span>. Anthropic, <em>Models overview</em>, Claude Platform Docs, fetched 2026-10-11: 1M tokens of context on the current models <span class="conf h" data-src="src-models" data-fact="claude-context-window">H</span>. The six sets are constructed for this lesson <span class="conf l" data-src="src-case">L</span>.</p>
+  <ul class="pts">
+    <li><b>Fits in one prompt.</b> Paste or attach the whole set. Everything the model needs is in front of it, and nothing has to be found first.</li>
+    <li><b>Needs a retrieval tool.</b> A firm's whole archive or years of email is far bigger than one prompt. Then the finding step exists, and so do its failures (section 03).</li>
+    <li><b>Either way.</b> Tell it to answer only from the documents and to say so when the answer is not in them.</li>
+    <li><b>Context engineering.</b> Choosing which of these to do is part of a wider job with a name. Anthropic&rsquo;s engineers define it as &ldquo;the set of strategies for curating and maintaining the optimal set of tokens (information) during LLM inference&rdquo;: deciding what the model sees, and not only how one prompt is worded. An LLM is a large language model, the kind of model behind every assistant in this course. <span class="conf h" data-src="src-anthropic-ctx-eng">H</span></li>
+    <li><b>The context window.</b> All the text the model can reference when it writes a response, the response itself included: the system prompt, every message and document in the request, the tool definitions and the reply. It is not the box you type in, and all of it counts <span class="conf h" data-src="src-context-windows" data-fact="context-window-definition">H</span>. On the current Claude models it holds up to 1M tokens, so the 200,000-token line above is a rule of thumb from 2024, not the limit <span class="conf h" data-src="src-models" data-fact="claude-context-window">H</span>.</li>
+  </ul>
+
+  <p class="src">Anthropic (19 Sep 2024), <em>Contextual Retrieval in AI Systems</em>: the roughly 200,000-token, about 500-page threshold below which the whole corpus goes in the prompt <span class="conf h" data-src="src-anthropic-ctx">H</span>. Anthropic, <em>Context windows</em>, Claude Platform Docs: the window is all the text the model can reference when generating a response, the response itself included, and everything in the request counts toward it, the conversation so far included <span class="conf h" data-src="src-context-windows" data-fact="context-window-definition">H</span>. Anthropic, <em>Models overview</em>, Claude Platform Docs: 1M tokens of context on the current models <span class="conf h" data-src="src-models" data-fact="claude-context-window">H</span>. Rajasekaran and others (29 Sep 2025), <em>Effective context engineering for AI agents</em>: the definition of context engineering <span class="conf h" data-src="src-anthropic-ctx-eng">H</span>. Retrieval dates for all four are in the source list at the foot of the page. The six sets are constructed for this lesson <span class="conf l" data-src="src-case">L</span>.</p>
 
   <div class="check" data-gate="ga1"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Place all six sets, then say which one is closest to the files you work with.</div></div>
 
@@ -1921,31 +1929,42 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </section>
 
 <section class="slide apx" id="sPrep" data-nav="C3 &middot; Intake questionnaire" data-insert-after="s6" data-tier="foundational">
-  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>C3 &middot; The Intake Questionnaire, Drafted With AI</b><span>14 min &middot; foundational &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
-  <div class="eyebrow"><span>Appendix C3 &middot; Prep</span><span class="mins">14 min</span></div>
+  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>C3 &middot; The Intake Questionnaire, Drafted With AI</b><span>8 min &middot; foundational &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
+  <div class="eyebrow"><span>Appendix C3 &middot; Prep</span><span class="mins">8 min</span></div>
   <h2>The Intake Questionnaire, Drafted With AI</h2>
+  <p class="backl"><a href="#s6">Back to the core section this follows: what grounding fixes</a></p>
 
-  <p class="big">The prep stage is a list: what to ask, and what to ask the client to bring. An assistant drafts it well, as long as no client fact enters the tool to do it.</p>
+  <p class="big">The file predicts only part of what a meeting raises. So the prep prompt covers every area, and it carries no client fact.</p>
+
+  <div class="panel" data-task="t-sPrep" data-comp="commit-first-checklist">
+    <span class="do">Do this now: 5 minutes</span>
+    <h4>From Last Year&rsquo;s Notes, Predict This Year&rsquo;s Meeting</h4>
+    <p class="hint">These are the only notes the new firm inherited. Tick the areas you would prepare questions on for the Coles&rsquo; first annual review, working from these notes alone. Then lock.</p>
+    <div class="mpanel has" style="min-height:0;margin:0 0 12px"><span class="hd">Document D1, in full</span><span id="ppD1"></span></div>
+    <div id="ppAreas" class="ckgrid" role="group" aria-label="Areas to prepare questions on"></div>
+    <div class="row">
+      <button class="btn" id="ppLock" type="button" data-commit>Lock my areas</button>
+      <button class="btn ghost" id="ppShow" type="button">Show what came up without answering</button>
+    </div>
+    <p class="fbk" id="ppLMsg" aria-live="polite"></p>
+    <div id="ppKey" class="mpanel" aria-live="polite"><span class="hd">Notes, your list, the meeting</span><span class="nil">Appears when you lock your areas.</span></div>
+
+    <h4 style="margin-top:22px">Build the Prep Prompt</h4>
+    <p class="hint">The same eight boxes now feed a prompt. Choose the meeting and at least two areas; change the ticks as you like. The prompt assembles below: copy it into the assistant you use. It names no client.</p>
+    <div class="row" id="ppMeet"></div>
+    <pre id="ppOut" class="ppout">Choose a meeting type and at least two areas.</pre>
+    <div class="row"><button class="btn" id="ppCopy" type="button">Copy the prompt</button><span id="ppMsg" class="dim" style="font-family:'JetBrains Mono',monospace;font-size:var(--fs-label)"></span></div>
+  </div>
 
   <ul class="pts">
     <li><b>Pick the areas.</b> The assistant drafts the questions and the document requests for each area the meeting has to cover.</li>
     <li><b>Make it ask you first.</b> A prompt that interviews you before drafting produces a questionnaire for this meeting, not a generic one.</li>
-    <li><b>Keep the client out of it.</b> The questionnaire is built before any client fact is typed. The client's answers go in the file, not in the chat.</li>
+    <li><b>Keep the client out of it.</b> The questionnaire is built before any client fact is typed. The client&rsquo;s answers go in the file, not in the chat.</li>
   </ul>
 
-  <div class="panel" data-task="t-sPrep" data-comp="builder-assembler">
-    <span class="do">Do this now: 6 minutes</span>
-    <h4>Build the Prep Prompt</h4>
-    <p class="hint">Choose the meeting and at least two areas. The prompt assembles below; copy it into Claude, or whichever assistant you use.</p>
-    <div class="row" id="ppMeet"></div>
-    <div id="ppAreas" class="ckgrid"></div>
-    <pre id="ppOut" class="ppout">Choose a meeting type and at least two areas.</pre>
-    <div class="row"><button class="btn" id="ppCopy">Copy the prompt</button><span id="ppMsg" class="dim" style="font-family:'JetBrains Mono',monospace;font-size:var(--fs-label)"></span></div>
-  </div>
+  <p class="src">The areas follow the Session 3 syllabus item on the client&rsquo;s personal and financial circumstances; the prompt is written for this lesson <span class="conf l" data-src="src-case">L</span>. Which area each turn of the meeting touches is a reading of the Cole transcript made for this lesson <span class="conf l" data-src="src-case">L</span>.</p>
 
-  <p class="src">The areas follow the Session 3 syllabus item on the client's personal and financial circumstances; the prompt is written for this lesson <span class="conf l" data-src="src-case">L</span>.</p>
-
-  <div class="check" data-gate="ga2"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Build the prompt for the next meeting you will prepare for and copy it out; this page keeps nothing.</div></div>
+  <div class="check" data-gate="ga2"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Lock your areas, then build the prompt for the next meeting you will prepare for and copy it out; this page keeps nothing.</div></div>
 
 </section>
 
@@ -2446,8 +2465,8 @@ then a list of every element where my answer was thin.</pre>
       <tr><td>06 &middot; Discussion</td><td>Citation-Backed Output and Verification Effort</td><td class="n">15</td></tr>
       <tr><td>07 &middot; Close</td><td>The Meeting Checklist</td><td class="n">4</td></tr>
       <tr class="apxrow"><td>Appendix C1 &middot; Mechanism, the full picture</td><td>Meaning Space, and the Failure It Creates</td><td class="n">7</td></tr>
-      <tr class="apxrow"><td>Appendix C2 &middot; Before you buy a retrieval tool</td><td>Do You Need Retrieval at All?</td><td class="n">14</td></tr>
-      <tr class="apxrow"><td>Appendix C3 &middot; Prep</td><td>The Intake Questionnaire, Drafted With AI</td><td class="n">14</td></tr>
+      <tr class="apxrow"><td>Appendix C2 &middot; Before you buy a retrieval tool</td><td>Do You Need Retrieval at All?</td><td class="n">8</td></tr>
+      <tr class="apxrow"><td>Appendix C3 &middot; Prep</td><td>The Intake Questionnaire, Drafted With AI</td><td class="n">8</td></tr>
       <tr class="apxrow"><td>Appendix C4 &middot; Two ways to teach it your file</td><td>Grounding Compared With Fine-Tuning</td><td class="n">5</td></tr>
       <tr class="apxrow"><td>Appendix C5 &middot; The workflow</td><td>The Advisor Meeting Workflow: Prep, Capture, Summarise, Follow-Up, Log</td><td class="n">6</td></tr>
       <tr class="apxrow"><td>Appendix C6 &middot; The after-meeting check</td><td>Check the Summary Against the Transcript</td><td class="n">14</td></tr>
@@ -2457,7 +2476,7 @@ then a list of every element where my answer was thin.</pre>
       <tr class="apxrow"><td>Appendix C10 &middot; Documentation</td><td>Documenting Circumstances and the Basis for a Recommendation</td><td class="n">6</td></tr>
       <tr class="nosum"><td>Break</td><td>Posted as a clock time, not a duration</td><td class="n">15</td></tr>
       <tr class="nosum"><td>Reserve</td><td>Transitions and overrun, inside the 180-minute block</td><td class="n">15</td></tr>
-      <tr class="alloc"><td>Allocated</td><td>Core 61 + appendix 89; the core alone runs 61 minutes, one minute over the hour</td><td class="n">150</td></tr>
+      <tr class="alloc"><td>Allocated</td><td>Core 61 + appendix 77; the core alone runs 61 minutes, one minute over the hour</td><td class="n">138</td></tr>
     </tbody>
 <!-- APXBUDGET:END -->
   </table>
@@ -2533,9 +2552,10 @@ function mkSorter(cfg){
    (sel>=0?'<br><span class="good">Selected: '+(sel+1)+'. '+esc(items[sel].t)+'<br>Now click the bucket it belongs in.</span>':
     (done<items.length?'<br>Click an item, then the bucket it belongs in.':'<br><span class="good">All placed. The key is below.</span>'));
  }
+ var forced=false;
  function showKey(){
   if(!K)return;
-  if(Object.keys(placed).length<items.length&&!document.body.classList.contains('reveal'))return;
+  if(Object.keys(placed).length<items.length&&!forced&&!document.body.classList.contains('reveal'))return;
   var h='<span class="hd">Answer key</span>';
   items.forEach(function(p,i){var got=placed[i],ok=got===p.k;
    h+=(got!==undefined?(ok?'<span class="good">\u2713</span> ':'<span class="flag">\u2717</span> '):'\u00b7 ')+(i+1)+'. '+esc(p.t)+': '+esc(nameOf(p.k))+
@@ -2560,6 +2580,9 @@ function mkSorter(cfg){
   };
   slot.appendChild(b);slot.appendChild(ul);B.appendChild(slot)});
  draw();REVEALS.push(showKey);
+ /* the key is never held behind the sort: this opens it with nothing placed, and marks no gate */
+ if(K&&K.parentNode){var sb=document.createElement('button');sb.type='button';sb.className='btn ghost';sb.textContent=cfg.showLabel||'Show the key without sorting';
+  sb.style.marginTop='10px';sb.onclick=function(){forced=true;showKey();sb.disabled=true};K.parentNode.insertBefore(sb,K)}
  return {showKey:showKey};
 }
 
@@ -2586,6 +2609,14 @@ function mkQuiz(host,items,scoreEl,gate){
   host.appendChild(d);
  });
  if(scoreEl)scoreEl.textContent='0 of '+items.length+' answered';
+ /* the answers are never held behind a pick: this opens each unanswered item's answer, and marks no gate */
+ function showAll(){[].slice.call(host.querySelectorAll('.qitem')).forEach(function(d,i){if(d.classList.contains('done'))return;
+   var it=items[i],fb=d.querySelector('.qfb'),lab='';it.opts.forEach(function(o,j){if(o.k===it.a)lab='('+String.fromCharCode(97+j)+') '+o.t});
+   fb.className='qfb';fb.innerHTML='<b>Answer: '+esc(lab)+'</b><br>'+esc(it.fb[it.a]);d.classList.add('done');
+   [].slice.call(d.querySelectorAll('.qbtns button')).forEach(function(b){b.disabled=true})});
+  sh.disabled=true}
+ var sh=document.createElement('button');sh.type='button';sh.className='btn ghost';sh.textContent=items.length>1?'Show the answers without choosing':'Show the answer without choosing';
+ sh.style.marginTop='10px';sh.onclick=showAll;host.appendChild(sh);REVEALS.push(showAll);
 }
 
 /* ===== commit-then-reveal kit (semester overhaul, Pass E). Every rebuilt task
@@ -2894,7 +2925,7 @@ var TERMS=[
  {n:'independent living',x:50,y:21,cs:'care',dy:-9},{n:'assisted living',x:57,y:27,cs:'care',dy:-9},
  {n:'monthly fee',x:44,y:32,cs:''},{n:'care-level charge',x:64,y:14,cs:''},
  {n:'benefit at 62',x:52,y:68,cs:''},{n:'benefit at 67',x:61,y:63,cs:''},
- {n:'successor agent',x:47,y:78,cs:''},{n:'guardian',x:65,y:74,cs:'',dy:-9},
+ {n:'successor agent',x:22,y:87,cs:'',dy:14},{n:'guardian',x:38,y:84,cs:'',dy:14},
  {n:'alligator',x:88,y:39,cs:'wolf',dy:14},{n:'crocodile',x:92,y:31,cs:'wolf',dy:-9}
 ];
 var CSNOTE={
@@ -2921,7 +2952,7 @@ var CSNOTE={
  var CLUS={'in-plan Roth conversion':'convc','IRA Roth conversion':'convc','Roth 401(k)':'convc','Roth IRA':'convc',
   'primary beneficiary':'benc','contingent beneficiary':'benc','estate':'benc','joint tenancy':'benc',
   'independent living':'carec','assisted living':'carec','monthly fee':'carec','care-level charge':'carec',
-  'benefit at 62':'benefitc','benefit at 67':'benefitc','successor agent':'benefitc','guardian':'benefitc',
+  'benefit at 62':'benefitc','benefit at 67':'benefitc','successor agent':'benc','guardian':'benc',
   'alligator':'wolfc','crocodile':'wolfc'};
  var PTS=[];
  TERMS.forEach(function(t){
@@ -2946,6 +2977,7 @@ var CSNOTE={
  /* a thin diffuse scatter so the space reads as a space, not five blobs */
  for(var i=0;i<130;i++)PTS.push({n:'',cs:'',lab:false,x:jt(1.92),y:jt(1.92),z:jt(1.92)});
 
+ var NAMED=PTS.filter(function(p){return p.n}).length;
  var CUBE=[[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]];
  var EDGES=[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
 
@@ -2965,8 +2997,8 @@ var CSNOTE={
  var PAIRCOL={conv:'#9A4B22',ben:'#9A4B22',care:'#9A4B22',wolf:'#0E5A55'};
 
  function draw(){
-  var s='<svg viewBox="0 0 '+VW+' '+VH+'" role="img" aria-label="A rotatable three-dimensional projection of the Cole document vocabulary inside a wireframe cube. Words that appear in similar sentences sit near one another. Four marked pairs stay together at every angle.">';
-  s+='<text x="8" y="18" class="chartttl">'+(flat>0.98?'Flattened to two dimensions: the map below':'The Cole document vocabulary, 3 of 12,288 dimensions')+'</text>';
+  var s='<svg viewBox="0 0 '+VW+' '+VH+'" role="img" aria-label="A rotatable three-dimensional projection of terms from the Cole documents inside a wireframe cube. Words that appear in similar sentences sit near one another. Four marked pairs stay together at every angle.">';
+  s+='<text x="8" y="18" class="chartttl">'+(flat>0.98?'Flattened to two dimensions: the map below':'Terms from the Cole documents, 3 of 12,288 dimensions')+'</text>';
   /* cube frame, behind the points */
   var cp=CUBE.map(function(c){return proj({x:c[0]*0.92,y:c[1]*0.92,z:c[2]*0.92})});
   var fr='';
@@ -2994,7 +3026,7 @@ var CSNOTE={
     s+='<circle cx="'+q.X.toFixed(1)+'" cy="'+q.Y.toFixed(1)+'" r="'+r.toFixed(1)+'" fill="#6F7B78" opacity="'+op+'"/>';
    }
   });
-  s+='<text x="8" y="'+(VH-8)+'" class="chartlab">'+(flat>0.98?'every word now sits where the map below puts it':'drag to turn · '+PTS.length+' words · only the four marked pairs are named here; the map below names the rest')+'</text>';
+  s+='<text x="8" y="'+(VH-8)+'" class="chartlab">'+(flat>0.98?'every point now sits where the map below puts it':'drag, or arrow keys · '+PTS.length+' points, '+NAMED+' of them terms · only the four marked pairs are named here; the map below names eighteen')+'</text>';
   s+='</svg>';
   W.innerHTML=s;
  }
@@ -3020,13 +3052,15 @@ var CSNOTE={
  /* interaction */
  W.addEventListener('pointerdown',function(e){dragging=true;spin=false;px=e.clientX;py=e.clientY;
   var b=$('cubeSpin'); if(b)b.textContent='Start turning';
-  if(W.setPointerCapture&&e.pointerId!==undefined){try{W.setPointerCapture(e.pointerId)}catch(err){}}
-  if(typeof mark==='function')mark('g2b');});
+  if(W.setPointerCapture&&e.pointerId!==undefined){try{W.setPointerCapture(e.pointerId)}catch(err){}}});
  W.addEventListener('pointermove',function(e){if(!dragging)return;
   yaw+=(e.clientX-px)*0.009; pitch+=(e.clientY-py)*0.007;
   pitch=Math.max(-1.2,Math.min(1.2,pitch)); px=e.clientX;py=e.clientY; render();});
  ['pointerup','pointercancel','pointerleave'].forEach(function(ev){W.addEventListener(ev,function(){dragging=false})});
  W.style.touchAction='pan-y';W.style.cursor='grab';
+ W.tabIndex=0;W.setAttribute('role','group');W.setAttribute('aria-label','The space. Arrow keys turn it.');
+ W.addEventListener('keydown',function(e){var k=e.key,h=0,v=0;if(k==='ArrowLeft')h=-1;else if(k==='ArrowRight')h=1;else if(k==='ArrowUp')v=-1;else if(k==='ArrowDown')v=1;else return;
+  e.preventDefault();spin=false;var b=$('cubeSpin');if(b)b.textContent='Start turning';yaw+=h*0.12;pitch=Math.max(-1.2,Math.min(1.2,pitch+v*0.1));render();});
 
  var fb=$('cubeFlat');
  if(fb)fb.addEventListener('click',function(){
@@ -3039,13 +3073,11 @@ var CSNOTE={
    yaw=y0*(1-e)+(to===1?0:y0)*e; pitch=p0*(1-e)+(to===1?0:p0)*e;
    render();
    if(k<1)requestAnimationFrame(step);
-   else{fb.textContent=to===1?'Back to three dimensions':'Flatten it to the map below';
-        if(to===1&&typeof mark==='function')mark('g2b');}
+   else{fb.textContent=to===1?'Back to three dimensions':'Flatten it to the map below';}
   }
   spin=false; var sb=$('cubeSpin'); if(sb)sb.textContent='Start turning';
   if(reduce){flat=to;yaw=to===1?0:y0;pitch=to===1?0:p0;render();
-   fb.textContent=to===1?'Back to three dimensions':'Flatten it to the map below';
-   if(to===1&&typeof mark==='function')mark('g2b');return;}
+   fb.textContent=to===1?'Back to three dimensions':'Flatten it to the map below';return;}
   requestAnimationFrame(step);
  });
  var sb=$('cubeSpin');
@@ -3067,14 +3099,14 @@ var CSNOTE={
  var VW=720,VH=430,PX=70,PY=34;
  var sx=function(x){return PX+(x/100)*(VW-PX-90)},sy=function(y){return PY+(y/100)*(VH-PY-40)};
  var s='<svg viewBox="0 0 '+VW+' '+VH+'" role="img" aria-label="Illustrative two-dimensional projection of a meaning space over the Cole document vocabulary">';
- s+='<text x="8" y="18" class="chartttl">Illustrative meaning space \u2014 Cole document vocabulary (2D projection)</text>';
+ s+='<text x="8" y="18" class="chartttl">Illustrative meaning space: terms from the Cole documents, two dimensions</text>';
  s+='<line x1="'+PX+'" y1="'+(VH-32)+'" x2="'+(VW-70)+'" y2="'+(VH-32)+'" stroke="#D8DAD4"/>';
  s+='<line x1="'+PX+'" y1="'+PY+'" x2="'+PX+'" y2="'+(VH-32)+'" stroke="#D8DAD4"/>';
  s+='<text x="'+PX+'" y="'+(VH-12)+'" class="chartlab">projected dimension 1</text>';
  s+='<text x="16" y="'+(VH/2)+'" class="chartlab" transform="rotate(-90 16 '+(VH/2)+')" text-anchor="middle">projected dimension 2</text>';
  s+='<g id="mapLines"></g>';
  TERMS.forEach(function(t,i){
-  s+='<g class="mp" data-i="'+i+'" style="cursor:pointer">';
+  s+='<g class="mp" data-i="'+i+'" style="cursor:pointer" tabindex="0" role="button" aria-label="'+esc(t.n)+': show its three nearest neighbours">';
   s+='<circle id="mc'+i+'" cx="'+n1(sx(t.x))+'" cy="'+n1(sy(t.y))+'" r="6" fill="#B9BDB9"/>';
   s+='<text id="mt'+i+'" x="'+n1(sx(t.x)+10)+'" y="'+n1(sy(t.y)+(t.dy||4))+'" class="chartlab" fill="#6F7B78">'+esc(t.n)+'</text></g>';
  });
@@ -3098,7 +3130,7 @@ var CSNOTE={
    tx.setAttribute('fill',j===i?'#0E5A55':hit?'#9A4B22':'#B9BDB9');
   });
   var h='<span class="hd">Nearest neighbours to \u201c'+esc(a.n)+'\u201d</span>';
-  d.forEach(function(r){h+='distance '+n1(r.d)+' \u2014 '+esc(r.n)+'<br>'});
+  d.forEach(function(r){h+='distance '+n1(r.d)+': '+esc(r.n)+'<br>'});
   var flag=d.filter(function(r){return r.cs&&r.cs===a.cs})[0];
   h+='<br>'+(flag?'<span class="flag">Confusable pair. '+CSNOTE[a.cs]+'</span>'
     :'<span class="good">No confusable pair in the top three for this term.</span>');
@@ -3107,10 +3139,11 @@ var CSNOTE={
  }
  [].slice.call(W.querySelectorAll('.mp')).forEach(function(g){
   g.addEventListener('click',function(){pick(parseInt(g.dataset.i,10))});
+  g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(parseInt(g.dataset.i,10))}});
  });
 })();
 
-/* ================= 3. Pair sorter ================= */
+/* ================= 3. Six further pairs, shown in the pick-a-pair reveal ================= */
 var PAIRS=[
  {t:'alligator / crocodile',k:'ctx',w:'Wolfram’s example: interchangeable contexts, different referents.'},
  {t:'in-plan Roth conversion / IRA Roth conversion',k:'gov',w:'Same transaction, different governing condition. The 2024 memo says the Dunmore plan does not permit the first; the plan description amended 1 January 2026 says it does.'},
@@ -3119,12 +3152,6 @@ var PAIRS=[
  {t:'shall / may',k:'gov',w:'The highest-stakes near-neighbour in any drafted instrument, and the one chunking most often separates from its subject.'},
  {t:'agent / successor agent',k:'ref',w:'Different actors. In the 2011 powers of attorney the successor agent on David’s is Dorothy Cole, who died in 2021, and on Meg’s it is Ruth Alder. Retrieval collapses them because they appear in identical sentence frames.'}
 ];
-var BUCK=[
- {k:'ctx',t:'Interchangeable context, different referent',d:'They appear in the same sentence frames. Nothing about the swap is detectable from language alone.'},
- {k:'gov',t:'Same subject, different governing condition',d:'The pair describes one topic under two conditions. Retrieval returns the wrong condition.'},
- {k:'ref',t:'Different actors or instruments in the same frame',d:'The sentence pattern is identical; the party or document performing the act is not.'}
-];
-mkSorter({list:$('pairList'),boxes:$('pairBoxes'),out:$('pairOut'),key:$('pairKey'),items:PAIRS,buckets:BUCK,label:'Progress',gate:'g3'});
 
 /* ================= 4. Retriever over the Cole document set ================= */
 /* THE CORPUS IS NOT WRITTEN HERE ANY MORE. CASE.md PART O holds these ten
@@ -3153,6 +3180,46 @@ var CVEC=CORP.map(function(c){return vec(c.t)});
 function rank(q){var qv=vec(q);
  return CORP.map(function(c,i){return {id:c.id,t:c.t,s:cos(qv,CVEC[i])}})
   .sort(function(a,b){return b.s-a.s})}
+
+/* ================= 4a. Appendix C1: which two documents will a retriever confuse ================= */
+(function(){
+ var H=$('ppList'),O=$('pairOut');if(!H||!O)return;
+ var first=function(c){return String(c.t).split('.')[0]};
+ var P=mkPick(H,CORP.map(function(c){return '<b>'+esc(c.id)+'</b> '+esc(first(c))}),{multi:true,max:2,change:function(){lk.upd()},
+   full:function(){$('pairMsg').textContent='Two are chosen. Click one of them again to drop it, then choose another.'}});
+ P.btns.forEach(function(b){b.classList.add('stmt')});
+ var ALL=[];
+ for(var i=0;i<CORP.length;i++)for(var j=i+1;j<CORP.length;j++)ALL.push({i:i,j:j,s:cos(CVEC[i],CVEC[j])});
+ ALL.sort(function(a,b){return b.s-a.s});
+ function shared(i,j){var a=CVEC[i],b=CVEC[j],o=[],w;for(w in a)if(b[w])o.push([w,a[w]*b[w]]);o.sort(function(x,y){return y[1]-x[1]});return o.map(function(x){return x[0]})}
+ function nm(p){return CORP[p.i].id+' and '+CORP[p.j].id}
+ function under(i,j){var a=CVEC[i],b=CVEC[j];
+  return esc(CORP[i].t).replace(/[A-Za-z0-9]+/g,function(w){var k=w.toLowerCase();return (a[k]&&b[k])?'<u>'+w+'</u>':w})}
+ function reveal(ans){
+  var top=ALL[0],tv=n1(top.s*100),g=ans?P.get():null,mine=-1,h='',mx=top.s||1;
+  if(g)ALL.forEach(function(p,r){if(p.i===g[0]&&p.j===g[1])mine=r});
+  P.freeze([top.i,top.j],!!ans);
+  var hit=mine===0,will=g&&CORP[g[0]].id==='D4'&&CORP[g[1]].id==='D10';
+  h+='<span class="hd">'+(ans?'Your pair':'The ranking')+'</span>';
+  if(ans){
+   if(hit)h+='<span class="good">\u2713 Right, and look at which two they are.</span> The plan description says in-plan conversion is allowed. The memo says it is not. The two documents a retriever finds most alike in this file are the two that contradict each other, because they are about the same thing.';
+   else if(will)h+='A sensible pick: both say who gets what when someone dies. The ranker puts them at '+(mine+1)+' of 45 ('+n1(ALL[mine].s*100)+'). They share a subject and almost no words. The top pair is '+nm(top)+', at '+tv+': same plan, same transaction, opposite answers.';
+   else{var sw=shared(g[0],g[1]).slice(0,3);
+    h+='Your pair ranks '+(mine+1)+' of 45, at '+n1(ALL[mine].s*100)+(sw.length?', on the word'+(sw.length>1?'s ':' ')+sw.map(function(w){return '\u201c'+esc(w)+'\u201d'}).join(', '):', with no scored word in common')+'. The top pair is '+nm(top)+' at '+tv+': the 2026 plan description and the 2024 memo it replaces. They share a plan name, an account type and a transaction, and they give opposite answers.';}
+  }else h+='The top pair is '+nm(top)+' at '+tv+': the 2026 plan description and the 2024 memo it replaces. They share a plan name, an account type and a transaction, and they give opposite answers.';
+  h+='<br><br>Sounding alike is the signal. Being the right one is what you needed. Section 02 asks this ranker a question about that plan.';
+  h+='<span class="striplab">All 45 pairs, highest score on the left. Taller is more alike.</span><div class="ticks" role="img" aria-label="Forty-five bars, one per pair of documents, ordered from most alike to least. The first bar is '+nm(top)+' at '+tv+'.">';
+  ALL.forEach(function(p,r){h+='<i class="'+(r===0?'k':'')+(r===mine?' y':'')+'" style="height:'+Math.max(3,Math.round(p.s/mx*100))+'%"></i>'});
+  h+='</div><span class="striplab">The five highest'+(mine>4?', and yours':'')+'</span>';
+  ALL.forEach(function(p,r){if(r>4&&r!==mine)return;
+   h+='<div class="hbrow"><span class="hbl">'+(r+1)+'. '+esc(nm(p))+(r===0?'<span class="tg2 k">\u2713 top pair</span>':'')+(r===mine?'<span class="tg2 '+(r===0?'k':'w')+' y">your pair</span>':'')+'</span><span class="hbt"><i class="'+(r===0?'s':r===mine?'w':'')+'" style="width:'+Math.round(p.s/mx*100)+'%"></i></span><span class="hbv">'+n1(p.s*100)+'</span></div>'});
+  h+='<span class="striplab">The top pair, side by side. Underlined words are in both.</span><div class="two"><div><span class="tl2">'+esc(CORP[top.i].id)+'</span>'+under(top.i,top.j)+'</div><div><span class="tl2">'+esc(CORP[top.j].id)+'</span>'+under(top.j,top.i)+'</div></div>';
+  h+='<details style="margin-top:12px"><summary>Six more pairs that sound alike: five from this file, one from Wolfram</summary><dl class="gloss">'+PAIRS.map(function(p){return '<dt>'+esc(p.t)+'</dt><dd>'+esc(p.w)+'</dd>'}).join('')+'</dl></details>';
+  O.className='mpanel has';O.innerHTML=h;
+ }
+ var lk=wireLock({lock:$('pairLock'),show:$('pairShow'),msg:$('pairMsg'),gate:'g3',
+  empty:function(){return P.get().length!==2},emptyMsg:'Choose two documents first, or use the other button to see the ranking without a pick.',reveal:reveal});
+})();
 var PRESET=[
  {q:'does the dunmore 401k permit a roth conversion',l:'Does the Dunmore 401(k) permit a Roth conversion?',v:'fail',
   w:'The top passage is the October 2024 memo (D7). It is real, correctly found and correctly quoted, and it was true when written: it says the Dunmore plan does not permit in-plan Roth conversion. It no longer describes the plan. The summary plan description amended 1 January 2026 (D3) says participants may convert, and it ranks second at 24.8 against the memo’s 42.6, a margin of 41.9% that looks safe and is not. Nothing on screen says the memo is superseded: the ranker matched “dunmore”, “401k”, “roth” and “conversion” in both passages, found “permit” only in the memo (the plan description grants the conversion with “may convert”), and has no idea what an amendment date is. The right document was not missing. It was one place down, and an assistant that answers from the top passage never reads it.'},
@@ -3457,12 +3524,13 @@ var CHAIN=[
  var M=$('ppMeet'),A=$('ppAreas'),O=$('ppOut'),B=$('ppCopy'),MS=$('ppMsg');if(!M)return;
  var MEET=[{k:'first',t:'First meeting with a new client'},{k:'review',t:'Annual review with an existing client'},{k:'other',t:'Recurring meeting you write up afterwards',p:'recurring meeting that is written up afterwards'}];
  var AREAS=['Personal and family','Income and employment','Assets and accounts','Liabilities','Insurance','Estate documents','Goals and timing','Concerns and constraints'];
- var meet=null,on={};
+ var meet=null,on={},BOX=[],lk=null;
  function build(){
   var picked=AREAS.filter(function(a){return on[a]});
   if(!meet||picked.length<2){O.textContent='Choose a meeting type and at least two areas.';O.className='ppout';return}
   O.className='ppout on';
-  O.textContent='You are helping a financial planner prepare for a '+(meet.p||meet.t.toLowerCase())+'.\n'+
+  var mt=(meet.p||meet.t.toLowerCase());
+  O.textContent='You are helping a financial planner prepare for '+(/^[aeiou]/.test(mt)?'an ':'a ')+mt+'.\n'+
    'Draft a questionnaire covering: '+picked.join('; ')+'.\n'+
    'For each area, list the questions to ask in the meeting and the documents to request beforehand.\n'+
    'Before you draft, ask me up to five questions about the meeting that would change the list.\n'+
@@ -3474,7 +3542,30 @@ var CHAIN=[
   b.onclick=function(){meet=m;[].slice.call(M.children).forEach(function(c){c.classList.toggle('act',c===b)});build()};M.appendChild(b)});
  AREAS.forEach(function(a){var l=document.createElement('label');var c=document.createElement('input');c.type='checkbox';
   l.appendChild(c);l.appendChild(document.createTextNode(a));
-  c.onchange=function(){on[a]=c.checked;l.classList.toggle('on',c.checked);build()};A.appendChild(l)});
+  c.onchange=function(){on[a]=c.checked;l.classList.toggle('on',c.checked);build();if(lk)lk.upd()};A.appendChild(l);BOX.push({c:c,l:l})});
+ /* the commit in front of the builder: predict the meeting from D1 */
+ var D1=$('ppD1');if(D1)D1.textContent=COLEDOC('D1').t;
+ var INNOTES=[0,2,5,6,7],CAME=['2','3','4 and 6','2','3','4','3 and 5','2 and 3'],
+  WHY=['Ruth\u2019s care, and Emma','David\u2019s division','the plan, the rollover IRA, the 529','Emma\u2019s card debt','\u201cthe group life and the health plan\u201d','the 2009 beneficiary form','the date moving up; \u201cnot just the 2029 plan\u201d','who must not be told'],
+  PHR={0:'\u201cMeg raised her mother Ruth\u201d',2:'\u201cCombined retirement and brokerage balances about 2.3 million\u201d',5:'\u201cBeneficiary forms not reviewed this year\u201d',6:'\u201cRetirement targets unchanged\u201d',7:'\u201cthe cost of assisted living\u201d'};
+ function ticks(){var o=[];BOX.forEach(function(x,i){if(x.c.checked)o.push(i)});return o}
+ function reveal(ans){
+  var g=ans?ticks():null,h='<span class="hd">'+(ans?'Your areas against the meeting':'What the notes gave, and what came up')+'</span>';
+  if(ans){
+   var missed=INNOTES.filter(function(i){return g.indexOf(i)<0});
+   if(g.length===8)h+='<span class="good">\u2713 All eight came up, in six turns.</span> The notes alone would have given you five. The other three arrived through the advisor\u2019s first question, \u201canything that has changed since January?\u201d';
+   else if(missed.length)h+=missed.map(function(i){return 'The notes point at '+AREAS[i].toLowerCase()+': '+PHR[i]+'. It came up in turn '+CAME[i].split(' ')[0]+'.'}).join(' ');
+   else h+='You prepared for what the notes told you to expect, which is what a careful reader does. The meeting raised all eight. The three the notes could not predict (employment, liabilities, insurance) arrived in turns 2 and 3, and they are where both confidences sat.';
+  }else h+='The meeting raised all eight areas in six turns. The notes point at five of them. The three they could not predict (employment, liabilities, insurance) arrived in turns 2 and 3, and they are where both confidences sat.';
+  h+='<br><br>That is the case for a questionnaire that covers every area and for an open first question. Neither needs a single client fact in the prompt.';
+  h+='<div class="g3" role="table" aria-label="Each area: whether the notes mention it, whether you prepared it, and the turns where it came up"><div class="g3r hd3" role="row"><span role="columnheader">Area</span><span role="columnheader">In the notes</span><span role="columnheader">You prepared</span><span role="columnheader">Came up</span></div>';
+  AREAS.forEach(function(a,i){var inn=INNOTES.indexOf(i)>=0,you=g&&g.indexOf(i)>=0,gap=ans&&!you;
+   h+='<div class="g3r'+(gap?' gap':'')+'" role="row"><span role="cell"><b>'+esc(a)+'</b><small>'+WHY[i]+'</small></span><span role="cell">'+(inn?'\u25CF yes':'no')+'</span><span role="cell">'+(ans?(you?'\u2713 yes':'\u2717 no'):'not locked')+'</span><span role="cell">turn'+(CAME[i].length>1?'s ':' ')+CAME[i]+'</span></div>'});
+  h+='</div>';
+  if(ans)BOX.forEach(function(x,i){if(g.indexOf(i)<0){x.l.classList.add('came');x.l.title='Came up in the meeting'}});
+  $('ppKey').className='mpanel has';$('ppKey').innerHTML=h;
+ }
+ lk=wireLock({lock:$('ppLock'),show:$('ppShow'),msg:$('ppLMsg'),empty:function(){return ticks().length===0},emptyMsg:'Tick at least one area first, or use the other button to see what came up without a list.',reveal:reveal});
  B.onclick=function(){
   var txt=O.textContent;
   function ok(){MS.textContent='Copied.';setTimeout(function(){MS.textContent=''},2500)}
