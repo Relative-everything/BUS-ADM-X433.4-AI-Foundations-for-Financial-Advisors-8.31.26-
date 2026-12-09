@@ -7,7 +7,6 @@
   "applies_to": [
    "session-0.1",
    "session-1",
-   "session-2",
    "session-5",
    "session-3",
    "session-4"
@@ -1086,9 +1085,7 @@
   "statement": "Session 2 cost-frontier chart: Artificial Analysis Intelligence Index v4.1.1 score and cost per index task for seven models, August 2026 pull",
   "value": "Claude Opus 5 61 at $2.03; Claude Fable 5 60 at $2.75; GPT-5.6 Sol 59 at $1.04; Claude Opus 4.8 56 at $1.80; Claude Sonnet 5 55 at $2.29; GPT-5.6 Terra 55 at $0.52; GPT-5.6 Luna 51 at $0.21 (max reasoning effort; Terra and Luna costs derived from the stated ~50% and ~80% reductions relative to Sol)",
   "unit": "Intelligence Index v4.1.1 score; USD per index task",
-  "applies_to": [
-   "session-2"
-  ],
+  "applies_to": [],
   "source_url": "https://artificialanalysis.ai/models",
   "source_title": "Artificial Analysis Intelligence Index and cost-per-task figures (artificialanalysis.ai)",
   "retrieved": "2026-08-01",
@@ -1120,9 +1117,7 @@
   "statement": "OpenAI API per-token rates for the GPT-5.6 Sol, Terra and Luna tiers",
   "value": "GPT-5.6 Sol $5 input / $30 output; GPT-5.6 Terra $2 / $12; GPT-5.6 Luna $0.20 / $1.20 (the page's All models table; the GPT-5.6 family is no longer in the default flagship table)",
   "unit": "USD per MTok",
-  "applies_to": [
-   "session-2"
-  ],
+  "applies_to": [],
   "source_url": "https://developers.openai.com/api/docs/pricing",
   "source_title": "API pricing (developers.openai.com)",
   "retrieved": "2026-12-07",

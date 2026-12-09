@@ -3285,7 +3285,7 @@ var QZ=[
           if(x.getAttribute('data-o')===q.a&&!ok){x.style.opacity=1;x.classList.add('act')}});
         fb.style.display='block';fb.style.background=ok?'var(--on-bg)':'var(--warn-bg)';fb.style.color=ok?'#0A423F':'var(--warn)';
         fb.textContent=(ok?'\u2713  ':'\u2717  correct answer is '+q.a+'.  ')+q.f[pick];
-        tally();
+        tally();if(done===QZ.length&&typeof mark==='function')mark('g6');
       };
     });
   });
@@ -3579,7 +3579,7 @@ function base(){
   if(bad.length)o+='NOTE: a box that should hold a number does not, so it counts as 0 above.\n\n';
   o+='BREAK-EVEN NOTE\n';
   o+='An illustrative 40% time reduction, an assumption and not a measurement, would recover '+(hrs*12*0.4).toFixed(0)+' hours a year.\n';
-  o+='Subtract the verification time you measured in \u00a705 before\n';
+  o+='Subtract the time the four checks in \u00a705 take before\n';
   o+='you claim any of it. A workflow that saves 20 minutes of drafting\n';
   o+='and adds 12 minutes of citation checking has saved 8 minutes.';
   $('baseOut').textContent=o;
@@ -3678,7 +3678,7 @@ var BRIDGE=[
   a:'The first rung, why it happens. The model writes each word by choosing a probable continuation of the words before it, and a true statement and a false one can both be probable continuations. Nothing in that process checks which is which. How often it happens is Session 3; what it costs you is Session 4.',
   e:['Rung one, why it happens','Each word is a probable continuation','Nothing checks true against false']}
 ];
-/* Commit, then reveal: each item has its own lock, disabled while its box is empty,
+/* Commit, then reveal: each item has its own lock, which does nothing but say so while its box is empty,
    and a "show the key" control that opens the key with no commit. Locking freezes the
    box (readOnly) before the key shows. Under each key, the answer's checkable elements
    are buttons the learner presses for what their own answer said; the closing line
@@ -3692,7 +3692,7 @@ var BRIDGE=[
        '<p id="bq'+i+'" style="margin:0 0 11px;font-size:var(--fs-control)">'+b.q+'</p>'+
        '<textarea data-b="'+i+'" aria-labelledby="bq'+i+'" style="min-height:66px" placeholder="Answer from memory. No notes, no searching."></textarea>'+
        (b.num?'<div class="rngrow"><label for="bnum" class="mono dim" style="font-size:var(--fs-label)">As a number: the dearer side costs about how many times the other?</label><input type="number" id="bnum" min="0" max="100" step="0.5" inputmode="decimal" style="width:7ch"></div>':'')+
-       '<div class="row" style="margin-top:9px"><button type="button" class="btn ghost mini" data-rv="'+i+'" aria-controls="bans'+i+'" aria-describedby="bq'+i+'" disabled>Lock my answer</button><button type="button" class="btn sel mini" data-sk="'+i+'" aria-controls="bans'+i+'">Show the key without answering</button></div>'+
+       '<div class="row" style="margin-top:9px"><button type="button" class="btn ghost mini" data-rv="'+i+'" aria-controls="bans'+i+'" aria-describedby="bq'+i+'">Lock my answer</button><button type="button" class="btn sel mini" data-sk="'+i+'" aria-controls="bans'+i+'">Show the key without answering</button></div>'+
        '<div class="bans" id="bans'+i+'" data-b="'+i+'" style="display:none;font-size:var(--fs-small);line-height:1.55;margin-top:11px;padding:11px 14px;border-radius:7px;background:var(--on-bg);color:#0A423F"></div>'+
        '<div id="bel'+i+'" hidden><span class="plab" style="margin-top:12px">Press what your answer said</span><div class="bel" role="group" aria-label="Elements of the key for recall '+(i+1)+'">'+
        b.e.map(function(e,j){return '<button type="button" aria-pressed="false" data-el="'+i+'-'+j+'">'+e+'</button>'}).join('')+'</div><div id="bnumOut'+i+'"></div></div></div>';
@@ -3701,7 +3701,7 @@ var BRIDGE=[
   host.innerHTML=h;
   var tas=qa('textarea',host),keys=qa('.bans',host),rvs=qa('button[data-rv]',host),sks=qa('button[data-sk]',host),state=[0,0,0,0];
   function count(){
-    var n=0,r=0;tas.forEach(function(t,i){if(t.value.trim())n++;if(state[i])r++;if(!state[i])rvs[i].disabled=!t.value.trim()});
+    var n=0,r=0;tas.forEach(function(t,i){if(t.value.trim())n++;if(state[i])r++});
     $('bridgeCount').textContent=n+' of '+BRIDGE.length+' answered'+(r===BRIDGE.length?' \u00b7 all keys open':r?' \u00b7 '+r+' keys open':'');
   }
   tas.forEach(function(t){t.addEventListener('input',count)});
@@ -3723,7 +3723,7 @@ var BRIDGE=[
     else if(BRIDGE[i].num)$('bnum').readOnly=true;
     count();sum();
   }
-  rvs.forEach(function(b,i){b.onclick=function(){if(tas[i].value.trim())show(i,true)}});
+  rvs.forEach(function(b,i){b.onclick=function(){if(tas[i].value.trim())show(i,true);else if(!state[i]){keys[i].textContent='Nothing to lock yet. Write an answer first, or press \u201cShow the key without answering\u201d.';keys[i].style.display='block'}}});
   sks.forEach(function(b,i){b.onclick=function(){show(i,false)}});
   host.addEventListener('click',function(e){var b=e.target.closest('button[data-el]');if(!b)return;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');sum()});
   $('bridgeReveal').onclick=function(){for(var i=0;i<BRIDGE.length;i++){if(state[i])continue;show(i,!!tas[i].value.trim())}};
@@ -4062,7 +4062,7 @@ var BSQ=[
         box.querySelectorAll('button').forEach(function(x){x.disabled=true});
         var v=b.getAttribute('data-v');
         if(which===1){v1=v;$(outId).textContent='Locked. The distribution stays hidden until after the re-vote. Nothing you hear in the next eleven minutes can change this vote, which is the point of locking it.';}
-        else{v2=v;$(outId).textContent=v===v1?'Locked. You held your position under the complication. That is a finding, not a failure \u2014 report it as one.':'Locked. You moved. Name the specific fact that moved you.';}
+        else{v2=v;if(typeof mark==='function')mark('ga5');$(outId).textContent=v===v1?'Locked. You held your position under the complication. That is a finding, not a failure \u2014 report it as one.':'Locked. You moved. Name the specific fact that moved you.';}
         $(outId).classList.add('has');
       };
     });
