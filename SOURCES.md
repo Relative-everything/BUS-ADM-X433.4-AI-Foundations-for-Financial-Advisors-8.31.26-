@@ -306,15 +306,15 @@ author:         U.S. Securities and Exchange Commission
 publisher:      SEC, Release Nos. 34-100155; IA-6604; IC-35193 (File No. S7-05-23)
 link:           https://www.federalregister.gov/documents/2024/06/03/2024-11116/regulation-s-p-privacy-of-consumer-financial-information-and-safeguarding-customer-information
 published:      2024-05-16
-last_retrieved: [UNVERIFIED, needs source]
+last_retrieved: 2026-12-08
 last_verified:
-retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Adopted 16 May 2024; published 3 June 2024 at 89 FR 47688. Link filled with the Federal Register document. Audit 2026-11-29: host not reachable from this build and not re-searched, being a stable identifier (DOI, statute, regulation, government or archive publication, or a fixed video); last confirmed 2026-10-27. Audit 2026-12-07: (semester overhaul, Phase 2 research) the same final rule was read in full on govinfo.gov (89 FR 47688, https://www.govinfo.gov/content/pkg/FR-2024-06-03/html/2024-11116.htm), not at this record's federalregister.gov link, whose full-text pages redirect to a host the build cannot reach; no retrieval date is written for a different URL. 17 CFR 248.30(a)(4)(iii) and (a)(5)(i) are quoted in FACTS reg-sp-compliance.
+retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Adopted 16 May 2024; published 3 June 2024 at 89 FR 47688. Link filled with the Federal Register document. Audit 2026-11-29: host not reachable from this build and not re-searched, being a stable identifier (DOI, statute, regulation, government or archive publication, or a fixed video); last confirmed 2026-10-27. Audit 2026-12-07: (semester overhaul, Phase 2 research) the same final rule was read in full on govinfo.gov (89 FR 47688, https://www.govinfo.gov/content/pkg/FR-2024-06-03/html/2024-11116.htm), not at this record's federalregister.gov link, whose full-text pages redirect to a host the build cannot reach; no retrieval date is written for a different URL. 17 CFR 248.30(a)(4)(iii) and (a)(5)(i) are quoted in FACTS reg-sp-compliance. Audit 2026-12-09 (semester overhaul, Pass F, Session 4 rebuild): rule text read 2026-12-08 on govinfo and the Federal Register API (findings/P5-batch-4.md). Scope rewritten to the quoted text: the 72 hours is what the firm's policies must be reasonably designed to ensure of a service provider, not a duty the rule places on the vendor directly.
 confidence:     H
 kind:           evidence
 moving_target:  false
 figure_class:   regulatory_date
-scope:          The four obligations of the 2024 amendments: a written incident response program; customer notification no later than 30 days after the firm becomes aware; service provider oversight, including the service provider's notice to the firm within 72 hours of becoming aware of a breach; and recordkeeping. The definition and scope limits of nonpublic personal information at 17 CFR 248.3, including the fact that an individual is a customer and information disclosed in a manner indicating the individual is a customer. The compliance dates 3 December 2025 and 3 June 2026.
-used_for.session-4: what counts as nonpublic personal information (§02); vendor oversight (Appendices D2 and D3); the written incident response programme and its three procedures (§03, §07)
+scope: The 2024 amendments, read in the Federal Register (89 FR 47688, published 3 June 2024) and the codified text: a written incident response program with three procedures, 17 CFR 248.30(a)(3); customer notice "as soon as practicable, but not later than 30 days, after becoming aware that unauthorized access to or use of customer information has occurred or is reasonably likely to have occurred", 248.30(a)(4)(iii); written policies and procedures reasonably designed to require oversight of service providers and to ensure they notify the covered institution "as soon as possible, but no later than 72 hours after becoming aware that a breach in security has occurred resulting in unauthorized access to a customer information system maintained by the service provider", 248.30(a)(5)(i); recordkeeping. The definition and scope limits of nonpublic personal information at 17 CFR 248.3. The release gives compliance periods of 18 and 24 months after publication; the calendar dates 3 December 2025 and 3 June 2026 are from the SEC compliance guide (src-regsp-guide).
+used_for.session-4: what counts as nonpublic personal information (section 02); that the firm oversees the vendor (Appendices D2 and D3); the written incident response program, the 30-day notice and the 72-hour policy sentence (sections 03 and 07)
 used_for.session-3: the privacy notice, the written incident response programme and the 30-day notification, named in Appendix C9 as obligations owed apart from any note-taker and taught in Session 4
 used_for.session-5: the service-provider reading behind the Where question for a note-taker or a CRM automation (Appendix E10)
 ```
@@ -1318,20 +1318,20 @@ used_for.session-4: that the current Copilot app does not train foundation model
 ## src-ms-copilot-edp
 
 ```source
-title:          Enterprise data protection in Microsoft 365 Copilot and Microsoft 365 Copilot Chat
+title: Enterprise data protection in Microsoft Copilot and Microsoft Copilot Chat
 author:         Microsoft
 publisher:      Microsoft Learn
-link:           https://learn.microsoft.com/en-us/copilot/microsoft-365/enterprise-data-protection
+link: https://learn.microsoft.com/en-us/copilot/plan/enterprise-data-protection
 published:      not applicable
-last_retrieved: [UNVERIFIED, needs source]
+last_retrieved: 2026-12-08
 last_verified:
-retrieval_note: NOT RETRIEVED. learn.microsoft.com is egress-blocked from this build environment (2026-09-27). The substance in scope comes from search-engine summaries of the page, which is why the confidence is M. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Audit 2026-11-29: host not reachable from this build; search did not return this URL and returned "Microsoft Copilot Chat Privacy and Protections" (learn.microsoft.com/en-us/copilot/plan/privacy-and-protections) carrying the same enterprise data protection text, which suggests the page moved; unconfirmed, link left as is.
+retrieval_note: NOT RETRIEVED. learn.microsoft.com is egress-blocked from this build environment (2026-09-27). The substance in scope comes from search-engine summaries of the page, which is why the confidence is M. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Audit 2026-11-29: host not reachable from this build; search did not return this URL and returned "Microsoft Copilot Chat Privacy and Protections" (learn.microsoft.com/en-us/copilot/plan/privacy-and-protections) carrying the same enterprise data protection text, which suggests the page moved; unconfirmed, link left as is. Audit 2026-12-09 (semester overhaul, Pass F, Session 4 rebuild): read in full for the first time on 2026-12-08 (findings/P5-batch-1.md); the address redirects to /copilot/plan/enterprise-data-protection and the title no longer says "Microsoft 365"; "Last updated on 2026-11-04". Link, title and scope corrected. Confidence left at M so chips match; the read supports H.
 confidence:     M
 kind:           evidence
 moving_target:  true
 figure_class:   vendor_policy
 recheck_before: every teaching of session-4 Appendix D2
-scope:          Signed in with a work or school account, prompts and responses fall under enterprise data protection: the same contractual terms as Exchange mail and SharePoint files, encrypted at rest and in transit, and not used to train the underlying foundation models.
+scope: For Microsoft Copilot and Microsoft Copilot Chat "as used by organizations", covered by the Microsoft Products and Services Data Protection Addendum: "prompts and responses are protected by the same contractual terms and commitments widely trusted by our customers for their emails in Exchange and their files in SharePoint"; "encryption at rest and in transit"; "the prompts, responses, and data accessed through Microsoft Graph aren't used to train foundation models." The page does not use the words "work or school account"; "work account" on the lesson page is the lesson's gloss.
 used_for.session-4: prompts and responses under a work account are not used to train the foundation models (Appendix D2)
 ```
 
@@ -1362,17 +1362,17 @@ used_for.case-4: Gemini History, the 18-month auto-delete and around two months 
 title:          Generative AI in Google Workspace Privacy Hub
 author:         Google
 publisher:      Google Workspace Help, answer 15706919
-link:           https://support.google.com/a/answer/15706919
+link: https://knowledge.workspace.google.com/admin/generative-ai/generative-ai-in-google-workspace-privacy-hub
 published:      not applicable
-last_retrieved: [UNVERIFIED, needs source]
+last_retrieved: 2026-12-08
 last_verified:
-retrieval_note: NOT RETRIEVED. support.google.com is egress-blocked from this build environment (2026-09-27). The substance in scope comes from search-engine summaries of the page, which is why the confidence is M. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read.
+retrieval_note: NOT RETRIEVED. support.google.com is egress-blocked from this build environment (2026-09-27). The substance in scope comes from search-engine summaries of the page, which is why the confidence is M. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read. Audit 2026-12-09 (semester overhaul, Pass F, Session 4 rebuild): read in full for the first time on 2026-12-08 at its new host (findings/P5-batch-3.md; "Last updated: October 6, 2026"). The advertising clause is not on the page and is dropped from scope. Confidence left at M so chips match; the read supports H.
 confidence:     M
 kind:           evidence
 moving_target:  true
 figure_class:   vendor_policy
 recheck_before: every teaching of session-4 Appendix D2
-scope:          For Workspace accounts with Gemini, prompts, generated content and Workspace data are not used to train models outside the customer's domain without permission, are not reviewed by humans, and are not used for advertising; the Cloud Data Processing Addendum governs.
+scope: "Your content is not human reviewed or otherwise used for Generative AI model training outside your domain without permission."; "Workspace does not use customer data for training models without customer's prior permission or instruction."; "User prompts are considered customer data under the Cloud Data Processing Addendum."
 used_for.session-4: Workspace prompts not used to train models and not reviewed by humans (Appendix D2)
 used_for.case-4: Workspace prompts not used to train models and not reviewed by humans, in the vendor table of the reveal
 ```
@@ -1745,13 +1745,13 @@ author:         Financial Industry Regulatory Authority
 publisher:      FINRA
 link:           https://www.finra.org/rules-guidance/guidance/salesloft-drift-AI-supply-chain-attack
 published:      2025-09-10
-last_retrieved: 2026-11-29
+last_retrieved: 2026-12-08
 last_verified:
-retrieval_note: NOT RETRIEVED. finra.org is egress-blocked from this build environment (2026-09-27). The incident is described consistently by AppOmni, WTW, TechRadar and Paubox (August and September 2025), citing Google Threat Intelligence's count of more than 700 affected organisations. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Dated 10 September 2025; the MFA-bypass phrase in scope should be read off the alert before it is taught. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record).
+retrieval_note: NOT RETRIEVED. finra.org is egress-blocked from this build environment (2026-09-27). The incident is described consistently by AppOmni, WTW, TechRadar and Paubox (August and September 2025), citing Google Threat Intelligence's count of more than 700 affected organisations. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Dated 10 September 2025; the MFA-bypass phrase in scope should be read off the alert before it is taught. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Audit 2026-12-09 (semester overhaul, Pass F, Session 4 rebuild): read in full 2026-12-08 (findings/P5-batch-3.md). The 20 August 2025 revocation date is not on the alert and is dropped; the 2025-09-10 in `published` is not shown on the alert.
 confidence:     H
 kind:           evidence
 moving_target:  false
-scope:          In August 2025 stolen OAuth tokens from the Drift AI chatbot's Salesforce integration let an attacker export data from more than 700 organisations; the standing connector token bypassed multi-factor authentication; tokens were revoked on 20 August 2025. FINRA issued a cybersecurity alert to member firms.
+scope: "In August 2025, Salesloft experienced a supply chain breach through its Drift chatbot integration that impacted more than 700 organizations." "Threat actors stole OAuth authentication tokens that allowed them to impersonate the trusted Drift application"; "the threat actors bypassed traditional multi-factor authentication"; unauthorized access "between Aug. 8, 2025, and Aug. 18, 2025". The alert gives no token-revocation date and prints no publication date.
 used_for.session-4: the connector breach on the exfiltration row of the four-attack board (Appendix D4)
 ```
 
@@ -1873,15 +1873,15 @@ author:         Anthropic
 publisher:      Anthropic
 link:           https://www.anthropic.com/research/prompt-injection-defenses
 published:      2025-11-24
-last_retrieved: 2026-10-27
+last_retrieved: 2026-12-08
 last_verified:
-retrieval_note: Opened directly on 2026-09-27, with the Claude for Chrome pilot post on claude.com and the computer-use tool's security section in the platform docs. Audit 2026-10-27 (fetched in full): verified with corrections. Live title drops "the risk of". The 1 percent sentence is present; the platform docs now read "Claude follows commands found in content even when they conflict with your instructions"; the asks-before-publishing-purchasing wording is on claude.com/blog/claude-for-chrome. Audit 2026-11-29: the link redirected to https://www.anthropic.com/research/prompt-injection-defenses; the record now carries the final URL, fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check).
+retrieval_note: Opened directly on 2026-09-27, with the Claude for Chrome pilot post on claude.com and the computer-use tool's security section in the platform docs. Audit 2026-10-27 (fetched in full): verified with corrections. Live title drops "the risk of". The 1 percent sentence is present; the platform docs now read "Claude follows commands found in content even when they conflict with your instructions"; the asks-before-publishing-purchasing wording is on claude.com/blog/claude-for-chrome. Audit 2026-11-29: the link redirected to https://www.anthropic.com/research/prompt-injection-defenses; the record now carries the final URL, fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-09 (semester overhaul, Pass F, Session 4 rebuild): read 2026-12-08 (findings/P5-batch-1.md); two scope quotations corrected to the current text.
 confidence:     H
 kind:           evidence
 moving_target:  true
 figure_class:   vendor_policy
 recheck_before: every teaching of session-4 Appendix D4
-scope:          "A 1% attack success rate, while a significant improvement, still represents meaningful risk"; the platform docs warn that "Claude will follow commands found in content even when they conflict with your instructions"; Claude for Chrome "asks users before taking high-risk actions like publishing, purchasing, or sharing personal data".
+scope: "A 1% attack success rate—while a significant improvement—still represents meaningful risk."; the computer-use docs now read "In some circumstances, Claude follows commands found in content even when they conflict with your instructions."; the Claude for Chrome article (claude.com/resources/articles/claude-for-chrome): "Action confirmations: Claude asks users before taking high-risk actions like publishing, purchasing, or sharing personal data."
 used_for.session-4: the quoted sentence that the browser assistant asks before high-risk actions (section 05)
 ```
 
@@ -2082,9 +2082,9 @@ author:         U.S. Securities and Exchange Commission
 publisher:      Code of Federal Regulations
 link:           https://www.ecfr.gov/current/title-17/chapter-II/part-275/section-275.204-2
 published:      not applicable
-last_retrieved: [UNVERIFIED, needs source]
+last_retrieved: 2026-12-08
 last_verified:
-retrieval_note: NOT RETRIEVED. ecfr.gov, law.cornell.edu and govinfo.gov are egress-blocked from this build environment (2026-09-27). The rule's citation is certain; its wording as stated in scope is from the maintainer's knowledge of the rule and is why the confidence is M. Read paragraph (a)(7) and paragraph (e)(1) before teaching them as settled. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): unreachable. Audit 2026-11-29: host not reachable from this build and not re-searched, being a stable identifier (DOI, statute, regulation, government or archive publication, or a fixed video); last confirmed 2026-10-27.
+retrieval_note: NOT RETRIEVED. ecfr.gov, law.cornell.edu and govinfo.gov are egress-blocked from this build environment (2026-09-27). The rule's citation is certain; its wording as stated in scope is from the maintainer's knowledge of the rule and is why the confidence is M. Read paragraph (a)(7) and paragraph (e)(1) before teaching them as settled. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): unreachable. Audit 2026-11-29: host not reachable from this build and not re-searched, being a stable identifier (DOI, statute, regulation, government or archive publication, or a fixed video); last confirmed 2026-10-27. Audit 2026-12-09 (semester overhaul, Pass F, Session 4 rebuild): paragraphs (a)(7) and (e)(1) read on 2026-12-08 in the govinfo annual edition revised as of 1 April 2025 (https://www.govinfo.gov/content/pkg/CFR-2025-title17-vol5/xml/CFR-2025-title17-vol5-sec275-204-2.xml; findings/P5-batch-1.md); the scope matches. Whether the section changed after that edition was not read. This supersedes the NOT RETRIEVED opening above.
 confidence:     M
 kind:           authority
 moving_target:  false
@@ -2100,9 +2100,9 @@ author:         Financial Industry Regulatory Authority
 publisher:      FINRA Rulebook
 link:           https://www.finra.org/rules-guidance/rulebooks/finra-rules/4511
 published:      not applicable
-last_retrieved: 2026-11-29
+last_retrieved: 2026-12-08
 last_verified:
-retrieval_note: NOT RETRIEVED. finra.org is egress-blocked from this build environment (2026-09-27). The rules' citations are certain; the periods in scope are from the maintainer's knowledge and are why the confidence is M. A broker-dealer's correspondence period differs from an adviser's, so the page never states one number for both. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Supplement: FINRA's SEA Rule 17a-4 and Related Interpretations page, which carries the retention periods the scope states. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record).
+retrieval_note: NOT RETRIEVED. finra.org is egress-blocked from this build environment (2026-09-27). The rules' citations are certain; the periods in scope are from the maintainer's knowledge and are why the confidence is M. A broker-dealer's correspondence period differs from an adviser's, so the page never states one number for both. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Supplement: FINRA's SEA Rule 17a-4 and Related Interpretations page, which carries the retention periods the scope states. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Audit 2026-12-09 (semester overhaul, Pass F, Session 4 rebuild): Rule 4511 read on finra.org and 17 CFR 240.17a-4(b)(4) on govinfo (annual edition revised 1 April 2025, https://www.govinfo.gov/content/pkg/CFR-2025-title17-vol4/xml/CFR-2025-title17-vol4-sec240-17a-4.xml) on 2026-12-08 (findings/P5-batch-2.md). The three-year period is 17a-4(b)(4), "not less than three years, the first two years in an easily accessible place"; Rule 4511 points to it.
 confidence:     M
 kind:           authority
 moving_target:  false

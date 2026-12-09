@@ -9,7 +9,7 @@ read off the chips, never typed.
 cited by at least one claim; 16 are listed by a lesson without carrying a
 chip, and the reason each is exempt — or is not — is in the second table.
 
-**36 records carry at least one field this repository could not verify, and
+**32 records carry at least one field this repository could not verify, and
 every one of them is printed below as `[UNVERIFIED, needs source]` rather than omitted.** The
 rendered footer in a lesson omits an unknown field, because a footer in which
 thirty entries shout about a missing publisher helps nobody. This file is where a
@@ -449,13 +449,13 @@ One actor used Claude Code to automate reconnaissance, credential harvesting, in
 | Publisher | Anthropic |
 | Link | <https://www.anthropic.com/research/prompt-injection-defenses> |
 | Published | 2025-11-24 |
-| Last retrieved | 2026-10-27 |
+| Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **1** |
 | Cited in | S4 `#s5` |
 
-"A 1% attack success rate, while a significant improvement, still represents meaningful risk"; the platform docs warn that "Claude will follow commands found in content even when they conflict with your instructions"; Claude for Chrome "asks users before taking high-risk actions like publishing, purchasing, or sharing personal data".
+"A 1% attack success rate—while a significant improvement—still represents meaningful risk."; the computer-use docs now read "In some circumstances, Claude follows commands found in content even when they conflict with your instructions."; the Claude for Chrome article (claude.com/resources/articles/claude-for-chrome): "Action confirmations: Claude asks users before taking high-risk actions like publishing, purchasing, or sharing personal data."
 
 ### Anthropic
 
@@ -1703,13 +1703,13 @@ A self-regulatory organisation publishing a standalone primer on an attack techn
 | Publisher | FINRA |
 | Link | <https://www.finra.org/rules-guidance/guidance/salesloft-drift-AI-supply-chain-attack> |
 | Published | 2025-09-10 |
-| Last retrieved | 2026-11-29 |
+| Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **1** |
 | Cited in | S4 `#sCR` |
 
-In August 2025 stolen OAuth tokens from the Drift AI chatbot's Salesforce integration let an attacker export data from more than 700 organisations; the standing connector token bypassed multi-factor authentication; tokens were revoked on 20 August 2025. FINRA issued a cybersecurity alert to member firms.
+"In August 2025, Salesloft experienced a supply chain breach through its Drift chatbot integration that impacted more than 700 organizations." "Threat actors stole OAuth authentication tokens that allowed them to impersonate the trusted Drift application"; "the threat actors bypassed traditional multi-factor authentication"; unauthorized access "between Aug. 8, 2025, and Aug. 18, 2025". The alert gives no token-revocation date and prints no publication date.
 
 ### Financial Industry Regulatory Authority
 
@@ -1722,7 +1722,7 @@ In August 2025 stolen OAuth tokens from the Drift AI chatbot's Salesforce integr
 | Publisher | FINRA Rulebook |
 | Link | <https://www.finra.org/rules-guidance/rulebooks/finra-rules/4511> |
 | Published | *not applicable* |
-| Last retrieved | 2026-11-29 |
+| Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
 | **Total references** | **2** |
@@ -1815,15 +1815,15 @@ The control is named "Gemini History". Help answer 13278892: "If you're 18 or ov
 |---|---|
 | Author | Google |
 | Publisher | Google Workspace Help, answer 15706919 |
-| Link | <https://support.google.com/a/answer/15706919> |
+| Link | <https://knowledge.workspace.google.com/admin/generative-ai/generative-ai-in-google-workspace-privacy-hub> |
 | Published | *not applicable* |
-| Last retrieved | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
 | **Total references** | **3** |
 | Cited in | case-4 `#next` · S4 `#s3` ×2 |
 
-For Workspace accounts with Gemini, prompts, generated content and Workspace data are not used to train models outside the customer's domain without permission, are not reviewed by humans, and are not used for advertising; the Cloud Data Processing Addendum governs.
+"Your content is not human reviewed or otherwise used for Generative AI model training outside your domain without permission."; "Workspace does not use customer data for training models without customer's prior permission or instruction."; "User prompts are considered customer data under the Cloud Data Processing Addendum."
 
 ### Google
 
@@ -2321,22 +2321,22 @@ The FAQ now says its Model Training section "applies only to the older version o
 
 ### Microsoft
 
-**Enterprise data protection in Microsoft 365 Copilot and Microsoft 365 Copilot Chat**  
+**Enterprise data protection in Microsoft Copilot and Microsoft Copilot Chat**  
 `src-ms-copilot-edp` · evidence · **moving target**
 
 | | |
 |---|---|
 | Author | Microsoft |
 | Publisher | Microsoft Learn |
-| Link | <https://learn.microsoft.com/en-us/copilot/microsoft-365/enterprise-data-protection> |
+| Link | <https://learn.microsoft.com/en-us/copilot/plan/enterprise-data-protection> |
 | Published | *not applicable* |
-| Last retrieved | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
 | **Total references** | **2** |
 | Cited in | S4 `#s3` ×2 |
 
-Signed in with a work or school account, prompts and responses fall under enterprise data protection: the same contractual terms as Exchange mail and SharePoint files, encrypted at rest and in transit, and not used to train the underlying foundation models.
+For Microsoft Copilot and Microsoft Copilot Chat "as used by organizations", covered by the Microsoft Products and Services Data Protection Addendum: "prompts and responses are protected by the same contractual terms and commitments widely trusted by our customers for their emails in Exchange and their files in SharePoint"; "encryption at rest and in transit"; "the prompts, responses, and data accessed through Microsoft Graph aren't used to train foundation models." The page does not use the words "work or school account"; "work account" on the lesson page is the lesson's gloss.
 
 ### Microsoft Security Response Center
 
@@ -2805,13 +2805,13 @@ Images that look benign at full size reveal an instruction once the AI platform 
 | Publisher | SEC, Release Nos. 34-100155; IA-6604; IC-35193 (File No. S7-05-23) |
 | Link | <https://www.federalregister.gov/documents/2024/06/03/2024-11116/regulation-s-p-privacy-of-consumer-financial-information-and-safeguarding-customer-information> |
 | Published | 2024-05-16 |
-| Last retrieved | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **9** |
 | Cited in | S3 `#sPol` · S4 `#s1` ×3 · S4 `#s9` · S4 `#sCR` ×3 · S5 `#s6` |
 
-The four obligations of the 2024 amendments: a written incident response program; customer notification no later than 30 days after the firm becomes aware; service provider oversight, including the service provider's notice to the firm within 72 hours of becoming aware of a breach; and recordkeeping. The definition and scope limits of nonpublic personal information at 17 CFR 248.3, including the fact that an individual is a customer and information disclosed in a manner indicating the individual is a customer. The compliance dates 3 December 2025 and 3 June 2026.
+The 2024 amendments, read in the Federal Register (89 FR 47688, published 3 June 2024) and the codified text: a written incident response program with three procedures, 17 CFR 248.30(a)(3); customer notice "as soon as practicable, but not later than 30 days, after becoming aware that unauthorized access to or use of customer information has occurred or is reasonably likely to have occurred", 248.30(a)(4)(iii); written policies and procedures reasonably designed to require oversight of service providers and to ensure they notify the covered institution "as soon as possible, but no later than 72 hours after becoming aware that a breach in security has occurred resulting in unauthorized access to a customer information system maintained by the service provider", 248.30(a)(5)(i); recordkeeping. The definition and scope limits of nonpublic personal information at 17 CFR 248.3. The release gives compliance periods of 18 and 24 months after publication; the calendar dates 3 December 2025 and 3 June 2026 are from the SEC compliance guide (src-regsp-guide).
 
 ### U.S. Securities and Exchange Commission
 
@@ -2862,7 +2862,7 @@ That the SEC withdrew its 2023 proposal on conflicts of interest from predictive
 | Publisher | Code of Federal Regulations |
 | Link | <https://www.ecfr.gov/current/title-17/chapter-II/part-275/section-275.204-2> |
 | Published | *not applicable* |
-| Last retrieved | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
 | **Total references** | **2** |

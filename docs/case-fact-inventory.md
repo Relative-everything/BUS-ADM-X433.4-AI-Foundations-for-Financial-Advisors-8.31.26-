@@ -173,20 +173,20 @@ a round percentage — carries a context test, and a match that fails it is
 dropped. **The bias is deliberate and one-directional: this undercounts rather
 than inventing drift surface.**
 
-**1310 occurrence(s) declined.** `node scripts/case-inventory.mjs --misses` lists every one
+**1309 occurrence(s) declined.** `node scripts/case-inventory.mjs --misses` lists every one
 with the text around it, so the undercount can be judged rather than trusted.
 
 | Declined for | Count |
 |---|---:|
 | `ryanAge` | 497 |
 | `megRetireAge` | 155 |
-| `davidRetireAge` | 103 |
-| `davidRiskScore` | 78 |
+| `davidRetireAge` | 104 |
+| `davidRiskScore` | 79 |
 | `riskGap` | 69 |
 | `emmaAge` | 57 |
 | `tomAge` | 48 |
 | `megAge` | 38 |
-| `marriedYears` | 37 |
+| `marriedYears` | 35 |
 | `megRiskScore` | 30 |
 | `davidNewsMonth` | 26 |
 | `earlyReduction` | 19 |
@@ -194,8 +194,8 @@ with the text around it, so the undercount can be judged rather than trusted.
 | `delayedCredit` | 15 |
 | `rmdExciseTax` | 15 |
 | `davidLossTolerance` | 11 |
-| `megApplicableAge` | 11 |
 | `asOfDate` | 10 |
+| `megApplicableAge` | 10 |
 | `umbrella` | 9 |
 | `megRoth` | 7 |
 | `propertyTax` | 7 |
