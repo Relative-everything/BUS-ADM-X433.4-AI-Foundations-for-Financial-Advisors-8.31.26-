@@ -401,19 +401,19 @@
  {
   "id": "openai-models-and-plans",
   "statement": "Current OpenAI model family and ChatGPT plan prices",
-  "value": "Model family (read 2026-12-07 on developers.openai.com): GPT-6.2 Astra, GPT-6.2 Sol, GPT-6.1 Terra and GPT-6 Luna; GPT-6.2 was released 2026-11-17. ChatGPT plan prices (not re-read; primary-domain snippets of 2026-10-11): Free $0, Go $8 (US), Plus $20, Pro from $100 with $100 / $200 / $500 tiers",
+  "value": "Model family (read 2026-12-07 on developers.openai.com): GPT-6.2 Astra, GPT-6.2 Sol, GPT-6.1 Terra and GPT-6 Luna; GPT-6.2 was released 2026-11-17. ChatGPT plan prices (chatgpt.com/pricing read in a browser 2026-12-08): Free $0, Go $8, Plus $20, Pro from $100 with Pro 100, Pro 200 and Pro 500 tiers; Business Standard seat $20 a month billed annually or $25 monthly, Premium seat $100 or $125",
   "unit": "USD per month",
   "applies_to": [
    "session-1"
   ],
   "source_url": "https://chatgpt.com/pricing/",
   "source_title": "ChatGPT pricing (chatgpt.com)",
-  "retrieved": "2026-10-11",
-  "confidence": "M",
+  "retrieved": "2026-12-08",
+  "confidence": "H",
   "volatility": "high",
   "reverify_before": "each-session",
   "retired_values": [],
-  "notes": "chatgpt.com is unreachable from the build container and search returned two cached snapshots (one still listing GPT-5.6 variants), so per-plan model assignments are provisional until the live page is read. Prefer tier-generic prose. 2026-12-07 (P2-other-vendors): the model half MOVED and is read at H from the API models page and changelog: \"GPT-6.2 Astra / Our most capable model for your hardest projects\", \"GPT-6.2 Sol / Our go-to model for everyday work\", \"GPT-6.1 Terra\", \"GPT-6 Luna\"; release sequence GPT-6 Astra 3 September, GPT-6 Sol and Luna 22 September, GPT-6.1 Sol 29 September, GPT-6.1 Terra 26 October, GPT-6.2 Astra and Sol 17 November 2026. The earlier value named \"GPT-6 family (Astra, Sol, Luna) and GPT-6.1 Sol\". The plan half was NOT read: chatgpt.com/pricing answered a plain fetch on 2026-12-07 but its prices are filled in by script, so retrieved and M stay where they were; seven aggregator pages and a help.openai.com snippet agree with the prices. Which model each plan serves is a GAP, and the \"new $200 sign-ups paused from 2026-09-10\" clause was seen nowhere in this run and is dropped from the value. session-1/index.html line 2088 and instructor-notes/session-1.md still carry the earlier family and the paused clause, so no retired string is registered. API rates are record openai-api-lineup-and-rates."
+  "notes": "chatgpt.com is unreachable from the build container and search returned two cached snapshots (one still listing GPT-5.6 variants), so per-plan model assignments are provisional until the live page is read. Prefer tier-generic prose. 2026-12-07 (P2-other-vendors): the model half MOVED and is read at H from the API models page and changelog: \"GPT-6.2 Astra / Our most capable model for your hardest projects\", \"GPT-6.2 Sol / Our go-to model for everyday work\", \"GPT-6.1 Terra\", \"GPT-6 Luna\"; release sequence GPT-6 Astra 3 September, GPT-6 Sol and Luna 22 September, GPT-6.1 Sol 29 September, GPT-6.1 Terra 26 October, GPT-6.2 Astra and Sol 17 November 2026. The earlier value named \"GPT-6 family (Astra, Sol, Luna) and GPT-6.1 Sol\". The plan half was NOT read: chatgpt.com/pricing answered a plain fetch on 2026-12-07 but its prices are filled in by script, so retrieved and M stay where they were; seven aggregator pages and a help.openai.com snippet agree with the prices. Which model each plan serves is a GAP, and the \"new $200 sign-ups paused from 2026-09-10\" clause was seen nowhere in this run and is dropped from the value. session-1/index.html line 2088 and instructor-notes/session-1.md still carry the earlier family and the paused clause, so no retired string is registered. API rates are record openai-api-lineup-and-rates. Price half read 2026-12-08 in a browser (docs/changes/2026-12-07-semester-overhaul/browser-read-results.md, A02): \"Free $0 / month\", \"Go $8 / month\", \"Plus $20 / month\", \"Pro From $100 / month\", matching the 2026-10-11 snippets, so M becomes H. The page's compare table lists per-plan models (it still shows GPT-5.6 variants beside GPT-6.x and does not use the developer names GPT-6.2 Astra or GPT-6.1 Terra); the served pages keep tier-generic prose. SOURCES: src-chatgpt-pricing."
  },
  {
   "id": "openai-provenance",
@@ -450,6 +450,23 @@
   "reverify_before": "each-session",
   "retired_values": [],
   "notes": "Primary-domain snippets only (host unreachable from the build container). The Google One page also lists a $9.99 AI Plus (2 TB) variant and shows Pro at $199.99 per year, so \"$199.99\" is ambiguous without the period. Read 2026-12-07 by the registry pass (gemini.google/subscriptions answered a plain fetch once the host was allowed; P2-other-vendors had only snippets): Free \"$0 per month with a Google Account\"; Google AI Plus \"$4.99 per month\" with 400 GB; Google AI Pro \"$19.99 per month\" with 5 TB; Google AI Ultra \"$99.99 per month $199.99 per month 5x 20x\". Unchanged, so M becomes H. The page names Gemini 4 Hydrogen on Plus, Gemini 4 Neon on Pro and Gemini 4 Carbon on Ultra. The $9.99 2 TB variant noted above was not on the page."
+ },
+ {
+  "id": "gemini-4-model-ids",
+  "statement": "Gemini 4 model names and ids, and the deprecation of Gemini 4 Argon",
+  "value": "Gemini 4 Carbon (gemini-4-carbon), Gemini 4 Neon (gemini-4-neon), Gemini 4 Hydrogen (gemini-4-hydrogen); Gemini 4 Argon (gemini-4-argon) is deprecated: \"Effective December 15, 2026, it will no longer be available to select in Google AI Studio. API requests to gemini-4-argon will automatically route to gemini-4-carbon at Gemini 4 Carbon rates.\"",
+  "unit": "",
+  "applies_to": [
+   "session-1"
+  ],
+  "source_url": "https://ai.google.dev/gemini-api/docs/models",
+  "source_title": "Gemini models (Google AI for Developers)",
+  "retrieved": "2026-12-08",
+  "confidence": "H",
+  "volatility": "high",
+  "reverify_before": "each-session",
+  "retired_values": [],
+  "notes": "Created 2026-12-09 from a browser read of 2026-12-08 (docs/changes/2026-12-07-semester-overhaul/browser-read-results.md, A05); the address lands on aistudio.google.com/docs/models. Carbon is described as \"Our strongest reasoning model\". The page gives no per-model \"stable\" badge. Session 1 Appendix A7 names Gemini 4 Argon on the Arena board and says it is deprecated. SOURCES: src-gemini-models."
  },
  {
   "id": "google-synthid",
@@ -517,19 +534,19 @@
  {
   "id": "leaderboard-snapshot-arena",
   "statement": "Arena text leaderboard, most recent readable snapshot",
-  "value": "Gemini 4 Argon 1,525 (preliminary) first, Claude Opus 5.5 1,507 second, snapshot dated 2026-10-08 (secondary roundup)",
+  "value": "Board dated 2026-11-22 (9,241,799 votes, 427 models), top ten: Gemini 4 Carbon (High) 1,527; Gemini 4 Argon (High) 1,520; Gemini 4 Neon (xHigh) 1,512; Muse Wonder (Max) 1,512; Claude Opus 5.5 (High) 1,507; Claude Fable 5 (High) 1,504; Claude Opus 4.6 (High) 1,503; Claude Fable 5.2 (Max) 1,502; Claude Fable 5.1 (Max) 1,502; Claude Opus 4.7 (High) 1,501",
   "unit": "Arena score",
   "applies_to": [
    "session-1"
   ],
   "source_url": "https://arena.ai/leaderboard/chat/text",
   "source_title": "Arena text leaderboard (arena.ai)",
-  "retrieved": "2026-10-11",
-  "confidence": "L",
+  "retrieved": "2026-12-08",
+  "confidence": "H",
   "volatility": "high",
   "reverify_before": "each-session",
   "retired_values": [],
-  "notes": "The live board could not be read (host unreachable); the pair comes from one secondary roundup (slash-digital.io, 2026-10-08) with Argon's 1,525 corroborated by two others. Scores move weekly: re-read the live board the week before Session 1 and treat this record as a placeholder until then. 2026-12-07 (P2-benchmarks): the live board still answers 403 on four URLs, so value and retrieved are unchanged. Search snippets of arena.ai's own page, not a reading, describe a 22 November 2026 snapshot with Gemini 4 Carbon (High) first at about 1,527, Gemini 4 Argon (High) 1,520 second and Claude Opus 5.5 (High) 1,507 fifth; three snippets agree on first place and on Opus 5.5 at 1,507 (M), ranks 6 to 10 rest on one snippet (L). Arena's leaderboard changelog, which was read, records Claude Fable 5.2 (Max), GPT-6.2 Astra (Max) and GPT-6.1 Terra (Max) joining the text arena on 19 November 2026. A person opening the board in a browser is still what verifies this record."
+  "notes": "The live board could not be read (host unreachable); the pair comes from one secondary roundup (slash-digital.io, 2026-10-08) with Argon's 1,525 corroborated by two others. Scores move weekly: re-read the live board the week before Session 1 and treat this record as a placeholder until then. 2026-12-07 (P2-benchmarks): the live board still answers 403 on four URLs, so value and retrieved are unchanged. Search snippets of arena.ai's own page, not a reading, describe a 22 November 2026 snapshot with Gemini 4 Carbon (High) first at about 1,527, Gemini 4 Argon (High) 1,520 second and Claude Opus 5.5 (High) 1,507 fifth; three snippets agree on first place and on Opus 5.5 at 1,507 (M), ranks 6 to 10 rest on one snippet (L). Arena's leaderboard changelog, which was read, records Claude Fable 5.2 (Max), GPT-6.2 Astra (Max) and GPT-6.1 Terra (Max) joining the text arena on 19 November 2026. A person opening the board in a browser is still what verifies this record. MOVED 2026-12-08 (docs/changes/2026-12-07-semester-overhaul/browser-read-results.md, A01 and B12): the board was read in a browser, where the bot wall did not appear; the header reads \"Nov 22, 2026 / 9,241,799 votes / 427 models\". The earlier value, \"Gemini 4 Argon 1,525 (preliminary) first, Claude Opus 5.5 1,507 second, snapshot dated 2026-10-08 (secondary roundup)\", came from a roundup and is superseded; it is not registered as a retired string because 1,507 is still Opus 5.5's score. Methodology page: \"Bradley-Terry regression\"; \"Elo-like rating of model strength\"."
  },
  {
   "id": "leaderboard-snapshot-aa",
@@ -569,19 +586,19 @@
  {
   "id": "livebench-last-release",
   "statement": "LiveBench 2.0 latest release",
-  "value": "LiveBench 2.0 release 2026-11-06, last updated 11 November 2026 (the third 2.0 release, after 2026-10-14 and 2026-10-25); 2026-06-25 was the last release of the earlier board, now labelled LiveBench 1.0",
+  "value": "LiveBench 2.0 release 2026-11-06, last updated 11 November 2026 (the third 2.0 release, after 2026-10-14 and 2026-10-25); 2026-06-25 was the last release of the earlier board, now labelled LiveBench 1.0; top of the 2026-11-06 release as the board renders it: Gemini 4 Neon 87.4, Claude Fable 5.2 (xhigh) 84.9, GPT-6.2 Astra 84.9, GPT-6 Astra 84.3, Claude Fable 5.1 84.0",
   "unit": "release date",
   "applies_to": [
    "session-1"
   ],
   "source_url": "https://livebench.ai/",
   "source_title": "LiveBench",
-  "retrieved": "2026-12-07",
+  "retrieved": "2026-12-08",
   "confidence": "H",
   "volatility": "high",
   "reverify_before": "each-session",
   "retired_values": [],
-  "notes": "Homepage snippet plus GitHub issue titles referencing the 2026-06-25 release; the GitHub README is stale (still says 2025-04-25). 2026-11-14: livebench.ai fetched; it is now LiveBench 2.0, a long-horizon benchmark, and the page (a script application) gave no release name to a plain fetch. A search result gives a release of 2026-11-06, unread. The value stays as the last release read on the earlier board until the live page is read in a browser. MOVED 2026-12-07 (P2-benchmarks; the site's script bundle and data files were read, the rendered board was not): the 2.0 release list is [\"20261014\",\"20261025\",\"20261106\"] and the bundle gives \"11 November 2026\" as last updated. Top of the 2026-11-06 release, with Overall computed by the research agent from the per-suite scores and the release's own weights (it reproduces the one Overall the site states, 84.9 for Claude Fable 5.2 at xhigh), so M for the order: gemini-4-neon 87.4, claude-fable-5.2 (xhigh) 84.9, gpt-6.2-astra 84.9, gpt-6-astra 84.3, claude-fable-5.1 84.0; 45 models in the file. The earlier value, LiveBench-2026-06-25, is still a true statement about the earlier board and still sits on session-1, so it is not a retired string."
+  "notes": "Homepage snippet plus GitHub issue titles referencing the 2026-06-25 release; the GitHub README is stale (still says 2025-04-25). 2026-11-14: livebench.ai fetched; it is now LiveBench 2.0, a long-horizon benchmark, and the page (a script application) gave no release name to a plain fetch. A search result gives a release of 2026-11-06, unread. The value stays as the last release read on the earlier board until the live page is read in a browser. MOVED 2026-12-07 (P2-benchmarks; the site's script bundle and data files were read, the rendered board was not): the 2.0 release list is [\"20261014\",\"20261025\",\"20261106\"] and the bundle gives \"11 November 2026\" as last updated. Top of the 2026-11-06 release, with Overall computed by the research agent from the per-suite scores and the release's own weights (it reproduces the one Overall the site states, 84.9 for Claude Fable 5.2 at xhigh), so M for the order: gemini-4-neon 87.4, claude-fable-5.2 (xhigh) 84.9, gpt-6.2-astra 84.9, gpt-6-astra 84.3, claude-fable-5.1 84.0; 45 models in the file. The earlier value, LiveBench-2026-06-25, is still a true statement about the earlier board and still sits on session-1, so it is not a retired string. Read 2026-12-08 in a browser (docs/changes/2026-12-07-semester-overhaul/browser-read-results.md, A13): \"Last updated 11 November 2026\"; the release selector defaults to \"2026-11-06 · LiveBench 2.0\"; the rendered top five match the order computed from the data files, so the order is now read, not computed."
  },
  {
   "id": "reg-sp-compliance",
@@ -1299,7 +1316,8 @@
   "applies_to": [
    "session-0.1",
    "session-4",
-   "session-5"
+   "session-5",
+   "session-1"
   ],
   "source_url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
   "source_title": "Use Claude's chat search and memory to build on previous context (Claude Help Center)",

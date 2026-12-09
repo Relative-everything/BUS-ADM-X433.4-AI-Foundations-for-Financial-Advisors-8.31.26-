@@ -154,7 +154,7 @@ link:           https://artificialanalysis.ai/models
 published:      not applicable
 last_retrieved: 2026-08-13
 last_verified:
-retrieval_note: PULL-002 (session-2) carries a PARTIAL DATE, "2026-08". A month cannot be ordered against a day, which is where this record's version incoherence hid. The ordering rule now reports every partial date as a precondition failure AND orders it at its earliest possible day, so the v4.1.1 -> v4.1 regression against PULL-003 still fires. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Index versions v4.1, v4.1.1, v4.2 and v4.3 each have a dated announcement article on artificialanalysis.ai; each pull should cite the matching article so the version divergence is anchored. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-07: (semester overhaul, Phase 2 research) leaderboard and /models read in full. None of the models in the July and August pulls is on the board; the index is v5.0.2 and cost per task is on a different scale. The December rows are FACTS aa-frontier-scatter-2026-12 and aa-cost-frontier-2026-12; the pulls below stay as the record of what the pages plot.
+retrieval_note: PULL-002 (session-2) carries a PARTIAL DATE, "2026-08". A month cannot be ordered against a day, which is where this record's version incoherence hid. The ordering rule now reports every partial date as a precondition failure AND orders it at its earliest possible day, so the v4.1.1 -> v4.1 regression against PULL-003 still fires. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Index versions v4.1, v4.1.1, v4.2 and v4.3 each have a dated announcement article on artificialanalysis.ai; each pull should cite the matching article so the version divergence is anchored. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-07: (semester overhaul, Phase 2 research) leaderboard and /models read in full. None of the models in the July and August pulls is on the board; the index is v5.0.2 and cost per task is on a different scale. The December rows are FACTS aa-frontier-scatter-2026-12 and aa-cost-frontier-2026-12; the pulls below stay as the record of what the pages plot. 2026-12-09: Session 1 no longer cites this record; its Appendix A7 chart was rebuilt on the December leaderboard read (src-aa-leaderboard, FACTS aa-frontier-scatter-2026-12).
 confidence:     M
 kind:           evidence
 moving_target:  true
@@ -162,12 +162,8 @@ figure_class:   benchmark_index
 index_version:  divergent, see the three pulls below
 recheck_before: every teaching of session-1 Appendix A7, session-2 Appendix B8 and session-4 Appendix D6
 scope:          A live leaderboard of capability index scores and cost per index task. Every figure drawn from it is a moving target and none of them is stable between terms.
-used_for.session-1: the capability-against-price frontier and the tier comparison
 used_for.session-2: index scores and per-task costs for Opus 5, Fable 5, Sol, Opus 4.8 and Sonnet 5; how the cost per index task is measured and the kinds of question the index draws on, described in general terms
 used_for.session-4: benchmarks now reporting tokens and turns per task (Appendix D6)
-last_retrieved.session-1: 2026-07-28
-index_version.session-1: [UNVERIFIED, needs source]
-figures.session-1: index scores and cost per index task for the frontier chart; the body dates the pull 17 and 24 July and the footer dates it 28 July
 last_retrieved.session-2: 2026-08
 index_version.session-2: v4.1.1
 figures.session-2: index scores and per-task costs for Opus 5, Fable 5, Sol, Opus 4.8 and Sonnet 5; IDENTICAL to the session-1 pull under a later version string
@@ -298,7 +294,7 @@ confidence:     H
 kind:           evidence
 moving_target:  false
 scope:          FINRA's position that existing rules reach generative AI and that supervision is not suspended by the technology. Creates no new obligations.
-used_for.session-1: the position that existing rules apply to generative AI and that supervision is not suspended by the technology, and that the notice is still published with no rescission, beside FINRA's 2026 Annual Regulatory Oversight Report and its Generative AI section
+used_for.session-1: the position that existing rules apply to generative AI and that supervision is not suspended by the technology, and that the notice is still published with no rescission (Appendix A10 and the section 06 complication)
 used_for.session-4: FINRA's position that its rules are technology neutral, that its AI notice adds no new requirement, and that the notice is still published with no rescission (§02)
 last_retrieved.session-4: 2026-10-11
 figures.session-4: the notice is still published with no rescission (FACTS finra-24-09-status, from finra.org snippets read 2026-10-11)
@@ -375,9 +371,9 @@ author:         Rohrer, D., Dedrick, R. F., & Stershic, S.
 publisher:      Journal of Educational Psychology, 107(3), 900–908
 link:           https://doi.org/10.1037/edu0000001
 published:      2015
-last_retrieved: 2026-08-29
+last_retrieved: 2026-12-08
 last_verified:
-retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Audit 2026-11-29: host not reachable from this build and not re-searched, being a stable identifier (DOI, statute, regulation, government or archive publication, or a fixed video); last confirmed 2026-10-27.
+retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Audit 2026-11-29: host not reachable from this build and not re-searched, being a stable identifier (DOI, statute, regulation, government or archive publication, or a fixed video); last confirmed 2026-10-27. Read 2026-12-08 in a browser (docs/changes/2026-12-07-semester-overhaul/browser-read-results.md, B01), publisher landing page from the DOI: "Compared with blocked practice, interleaved practice produced higher scores on both the immediate and delayed tests (Cohen’s ds = 0.42 and 0.79, respectively)"; 126 seventh-grade students over three months. Full text behind access; identity and the finding confirmed on the abstract.
 confidence:     H
 kind:           evidence
 moving_target:  false
@@ -393,9 +389,9 @@ author:         artefact2
 publisher:      GitHub Pages
 link:           https://artefact2.github.io/llm-sampling/
 published:      2024-07
-last_retrieved: [UNVERIFIED, needs source]
+last_retrieved: 2026-12-08
 last_verified:
-retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Repository last updated 9 July 2024; the nine-control count should be read off the page before class. Audit 2026-11-29: host not reachable from this build and the tool page was not returned by two web searches (one extended); liveness GAP, with the instructor (DW row).
+retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Repository last updated 9 July 2024; the nine-control count should be read off the page before class. Audit 2026-11-29: host not reachable from this build and the tool page was not returned by two web searches (one extended); liveness GAP, with the instructor (DW row). Read 2026-12-08 in a browser (docs/changes/2026-12-07-semester-overhaul/browser-read-results.md, B16): nine controls with help markers (Temperature, Dynamic temperature, Smoothing factor, Top K, Top P, Min P, Top A, Tail Free Z, Typical P). The 2024-07 date is not shown on the page.
 confidence:     H
 kind:           evidence
 moving_target:  false
@@ -595,14 +591,14 @@ used_for.session-2: the study design and null result behind the caution on perso
 ## src-anthropic-fluency
 
 ```source
-title:          AI Fluency: Framework & Foundations
-author:         Anthropic
+title:          AI Fluency: Framework and foundations
+author:         Dakan, R., Feller, J., & Anthropic
 publisher:      Anthropic Academy
-link:           https://anthropic.skilljar.com/ai-fluency-framework-foundations
+link:           https://academy.claude.com/courses/ai-fluency-framework-foundations
 published:      2025
-last_retrieved: [UNVERIFIED, needs source]
+last_retrieved: 2026-12-08
 last_verified:
-retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. anthropic.com/ai-fluency redirects (307) to the Skilljar course; the Skilljar host and the Coursera mirror (coursera.org/learn/ai-fluency-framework-foundations) are confirmed by domain-restricted search, not fetched. Built with Rick Dakan and Joseph Feller; the Delegation, Description, Discernment, Diligence framing is the course's spine. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read.
+retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. anthropic.com/ai-fluency redirects (307) to the Skilljar course; the Skilljar host and the Coursera mirror (coursera.org/learn/ai-fluency-framework-foundations) are confirmed by domain-restricted search, not fetched. Built with Rick Dakan and Joseph Feller; the Delegation, Description, Discernment, Diligence framing is the course's spine. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read. Read 2026-12-08 in a browser (docs/changes/2026-12-07-semester-overhaul/browser-read-results.md, B03): the Skilljar address now shows a "We’ve moved to Claude Academy" notice, so the link is repointed to academy.claude.com. Course title "AI Fluency: Framework and foundations"; "four interconnected competencies (Delegation, Description, Discernment, and Diligence)"; "Copyright 2025 Rick Dakan, Joseph Feller, and Anthropic." The module names and the 20-minute figure on the reading card were not read.
 confidence:     H
 kind:           assigned_reading
 moving_target:  false
@@ -1269,6 +1265,7 @@ recheck_before: every teaching of session-4 Appendix D2
 scope:          On the Free, Plus and Pro plans the "Improve the model for everyone" setting is on by default and can be switched off under Data controls. ChatGPT Business (formerly Team), Enterprise, Edu, ChatGPT for Healthcare and the API are not used for training by default. Chats stay in the account until deleted; a deleted chat is removed from OpenAI's systems within 30 days; temporary chats are kept up to 30 days and not used for training. Every one of these is a term the vendor can change without notice.
 used_for.session-4: ChatGPT's consumer training switch and its default, keeping until you delete, and the business plans' exclusion from training (Appendix D2)
 used_for.case-4: ChatGPT's consumer training setting and the business plans' exclusion from training, in the vendor table of the reveal
+used_for.session-1: that ChatGPT consumer content may be used for training unless the setting is turned off, in the other-assistants table (Appendix A7)
 ```
 
 ## src-ms-copilot
@@ -1540,20 +1537,20 @@ used_for.session-1: the API retention behind a Claude key, in the live model con
 ## src-anthropic-api-credits
 
 ```source
-title:          API credits for Max and Team plans
+title:          API credits for Max, Ultra, and Team plans
 author:         Anthropic
 publisher:      Claude Platform Docs
 link:           https://platform.claude.com/docs/en/about-claude/api-credits-for-subscribers
 published:      not applicable
-last_retrieved: 2026-10-27
+last_retrieved: 2026-12-08
 last_verified:
-retrieval_note: Opened directly on 2026-10-16, with the Help Center article of the same name (17154008). The programme was announced 7 October 2026. Audit 2026-10-27 (fetched in full): verified. The 7 October 2026 announcement date is carried by a third-party aggregator only; no dated first-party page was found. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check).
+retrieval_note: Opened directly on 2026-10-16, with the Help Center article of the same name (17154008). The programme was announced 7 October 2026. Audit 2026-10-27 (fetched in full): verified. The 7 October 2026 announcement date is carried by a third-party aggregator only; no dated first-party page was found. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Read 2026-12-08 (findings/P5-batch-2.md): the title now names Ultra; "Monthly amount: $100 USD (Max), $200 USD (Ultra), up to $500 USD (Team, pooled*)"; the sharing sentence now reads "All usage of the covered products in the linked organization draws from the same balance."
 confidence:     H
 kind:           evidence
 moving_target:  true
 figure_class:   vendor_policy
 recheck_before: every teaching of session-1 and session-4
-scope:          Max 5x plans carry $100 USD a month of Claude API credit, Max 20x $200, Team plans a pooled balance capped at $500; the credit is claimed by linking one Claude Console organisation to the plan, arrives each billing cycle and does not roll over. "Every API key and workspace in the linked organization draws from the same balance. To cap spending on a project, give it its own workspace and set that workspace's spend limit." "If the organization has no credits left, API requests stop until your next monthly API credits arrive. Usage is never charged to your Claude plan." The credits cover the Claude API, Managed Agents, the Agent SDK and the playground, and not Claude Code or the Claude apps.
+scope:          Max plans carry $100 USD a month of Claude API credit, Ultra $200, Team plans a pooled balance capped at $500; the credit is claimed by linking one Claude Console organisation to the plan, arrives each billing cycle and does not roll over. "All usage of the covered products in the linked organization draws from the same balance. To cap spending on a project, give it its own workspace and set that workspace's spend limit." "If the organization has no credits left, API requests stop until your next monthly API credits arrive. Usage is never charged to your Claude plan." The credits cover the Claude API, Managed Agents, the Agent SDK and the playground, and not Claude Code or the Claude apps.
 used_for.session-1: a key issued from the course workspace draws on a class balance that stops when spent, with nothing charged to the student, in the live model console (above §01)
 used_for.session-4: a key issued from the course workspace draws on a class balance that stops when spent, with nothing charged to the student, in the Live API box (above §00)
 ```
@@ -2171,15 +2168,15 @@ author:         Anthropic
 publisher:      Claude Platform Docs
 link:           https://platform.claude.com/docs/en/api/migration-2026-10-21
 published:      not applicable
-last_retrieved: 2026-10-27
+last_retrieved: 2026-12-08
 last_verified:
-retrieval_note: Fetched in full 2026-10-27 by the bibliography audit, with the API versions page. The sampling-parameters section states the removal, the 400 on every model, and the fallback of keeping a request on 2023-06-01; the TypeScript SDK page states that SDKs from major version 1.0 send 2026-10-21 by default. Added by the audit because the Messages API reference and the Opus 5.5 migration guide no longer carry the temperature rule. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check).
+retrieval_note: Fetched in full 2026-10-27 by the bibliography audit, with the API versions page. The sampling-parameters section states the removal, the 400 on every model, and the fallback of keeping a request on 2023-06-01; the TypeScript SDK page states that SDKs from major version 1.0 send 2026-10-21 by default. Added by the audit because the Messages API reference and the Opus 5.5 migration guide no longer carry the temperature rule. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Read 2026-12-08 (findings/P5-batch-2.md): "a request that sends temperature, top_p, or top_k returns a 400 error, even at the parameter’s default value." The first SDK major versions to send 2026-10-21 differ by language: TypeScript and PHP 1.0.0; Python, Go, Ruby and the CLI 2.0.0; Java 3.0.0; C# 13.0.0. The "major version 1.0" sentence above holds for TypeScript and PHP only.
 confidence:     H
 kind:           evidence
 moving_target:  true
 figure_class:   vendor_policy
 recheck_before: every teaching of session-1 Appendix A6
-scope:          Under API version 2026-10-21 the temperature, top_p and top_k request parameters are removed and a request that sends any of them returns a 400 error on every model; a request that relies on a non-default value must either stop sending the parameter or stay on API version 2023-06-01, where Claude 4.6 and earlier models still accept it. SDKs from major version 1.0 send 2026-10-21 by default, so a console that varies temperature has to name the earlier version itself.
+scope:          Under API version 2026-10-21 the temperature, top_p and top_k request parameters are removed and a request that sends any of them returns a 400 error on every model; a request that relies on a non-default value must either stop sending the parameter or stay on API version 2023-06-01, where Claude 4.6 and earlier models still accept it. The first SDK major versions to send 2026-10-21 by default differ by language (TypeScript and PHP 1.0.0; Python, Go, Ruby and the CLI 2.0.0; Java 3.0.0; C# 13.0.0), so a console that varies temperature has to name the earlier version itself.
 used_for.session-1: why the live temperature panel pins API version 2023-06-01 as well as a 4.6-or-earlier model (Appendix A6)
 ```
 
@@ -2698,9 +2695,9 @@ author:         Artificial Analysis
 publisher:      Artificial Analysis
 link:           https://artificialanalysis.ai/leaderboards/models
 published:      not applicable
-last_retrieved: 2026-11-14
+last_retrieved: 2026-12-08
 last_verified:
-retrieval_note: artificialanalysis.ai is unreachable from the build container (FACTS leaderboard-snapshot-aa, 2026-10-11); the snapshot is read from primary-domain search snippets and carried at M. Effort tiers matter: Opus 5.5 at High scores 54 against 58 at Max, and GPT-6 Astra at High scores 51. The scores are not comparable with the index figures in the July 2026 scatter, which src-aa carries. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Supplement: the dated launch articles (artificialanalysis.ai/articles/claude-opus-5-5 and /claude-sonnet-5-5); re-read the board the week before Session 1. Audit 2026-11-14 (page fetched and read; the host is allowed since that day): the index is v5.0.1 and the page's own summary lists Claude Fable 5.2 (Max) 65, Fable 5.2 (Xhigh) 62, Fable 5.2 (High) 62, Gemini 4 Carbon (High) 60 and Claude Opus 5.5 (Max) 59. The 7 October snapshot (v4.3.2) left the Session 1 table. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-07: (semester overhaul, Phase 2 research) page read in full. MOVED to v5.0.2: Claude Fable 5.2 (Max) 65, GPT-6.2 Astra (Max) 62, Gemini 4 Neon (Xhigh) 62, Gemini 4 Carbon (High) 60, Claude Opus 5.5 (Max) 59 (FACTS leaderboard-snapshot-aa). The effort example above is stale: Opus 5.5 is 52 at High and 59 at Max. last_retrieved is not advanced because Session 1 still shows the 14 November snapshot.
+retrieval_note: artificialanalysis.ai is unreachable from the build container (FACTS leaderboard-snapshot-aa, 2026-10-11); the snapshot is read from primary-domain search snippets and carried at M. Effort tiers matter: Opus 5.5 at High scores 54 against 58 at Max, and GPT-6 Astra at High scores 51. The scores are not comparable with the index figures in the July 2026 scatter, which src-aa carries. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Supplement: the dated launch articles (artificialanalysis.ai/articles/claude-opus-5-5 and /claude-sonnet-5-5); re-read the board the week before Session 1. Audit 2026-11-14 (page fetched and read; the host is allowed since that day): the index is v5.0.1 and the page's own summary lists Claude Fable 5.2 (Max) 65, Fable 5.2 (Xhigh) 62, Fable 5.2 (High) 62, Gemini 4 Carbon (High) 60 and Claude Opus 5.5 (Max) 59. The 7 October snapshot (v4.3.2) left the Session 1 table. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-07: (semester overhaul, Phase 2 research) page read in full. MOVED to v5.0.2: Claude Fable 5.2 (Max) 65, GPT-6.2 Astra (Max) 62, Gemini 4 Neon (Xhigh) 62, Gemini 4 Carbon (High) 60, Claude Opus 5.5 (Max) 59 (FACTS leaderboard-snapshot-aa). The effort example above is stale: Opus 5.5 is 52 at High and 59 at Max. last_retrieved is not advanced because Session 1 still shows the 14 November snapshot. Read in full 2026-12-07 (P2-benchmarks) and again 2026-12-08 (findings/P5-batch-2.md): index v5.0.2; the top-five sentence and the cost-per-task rows are in FACTS leaderboard-snapshot-aa, aa-frontier-scatter-2026-12 and aa-effort-variants-2026-12. Claude Opus 5.5 is 52 at High and 59 at Max on v5.0.2; the 54 against 58 pair above was an October reading on an older index version. M stays: a live board.
 confidence:     M
 kind:           evidence
 moving_target:  true
@@ -2708,8 +2705,8 @@ figure_class:   benchmark_index
 index_version:  v5.0.1
 recheck_before: every teaching of session-1 Appendix A7
 scope:          The current Intelligence Index scores of the leading models at a stated effort setting. A live leaderboard: every figure drawn from it is a moving target.
-used_for.session-1: the current Intelligence Index snapshot beside the July scatter (Appendix A7): Claude Fable 5.2 (Max) 65, Claude Fable 5.2 (High) 62, Gemini 4 Carbon (High) 60, Claude Opus 5.5 (Max) 59, 14 November 2026
-last_retrieved.session-1: 2026-11-14
+used_for.session-1: the Appendix A7 chart (eight models, score against cost per index task, index v5.0.2), the snapshot row of the leaderboard table, the Opus 5.5 High against Max pair, and the High against Max cost of the top model in Appendix A9
+last_retrieved.session-1: 2026-12-08
 index_version.session-1: v5.0.1
 figures.session-1: four index scores with their effort settings, 2026-11-14 (FACTS leaderboard-snapshot-aa)
 ```
@@ -2722,18 +2719,18 @@ author:         Artificial Analysis
 publisher:      Artificial Analysis
 link:           https://artificialanalysis.ai/methodology/intelligence-benchmarking
 published:      not applicable
-last_retrieved: 2026-11-14
+last_retrieved: 2026-12-08
 last_verified:
-retrieval_note: Host unreachable from the build container (FACTS aa-index-definition, 2026-10-11); the description is read from primary-domain snippets. The evaluations-page FAQ still says 25% per category; the v4.3 announcement and the methodology page say 30/20/20/30, which is what the lesson states. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Supplement: the methodology page (artificialanalysis.ai/methodology/intelligence-benchmarking) and the v4.3 announcement article. Audit 2026-11-14 (methodology page fetched and read): "Artificial Analysis Intelligence Index v5.0.1 incorporates 9 evaluations" and "a weighted average across four categories: Knowledge Work (25%), Coding (25%), Science (25%), and General (25%)". The record is repointed from the evaluations page (artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index), whose FAQ lagged the methodology in October, to the methodology page that was read. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-07: (semester overhaul, Phase 2 research) methodology page read in full. MOVED to v5.0.2, which replaced Terminal-Bench 4.0 with 4.1; nine evaluations and four 25% categories held (FACTS aa-index-definition). last_retrieved is not advanced because Session 1 still says v5.0.1.
+retrieval_note: Host unreachable from the build container (FACTS aa-index-definition, 2026-10-11); the description is read from primary-domain snippets. The evaluations-page FAQ still says 25% per category; the v4.3 announcement and the methodology page say 30/20/20/30, which is what the lesson states. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Supplement: the methodology page (artificialanalysis.ai/methodology/intelligence-benchmarking) and the v4.3 announcement article. Audit 2026-11-14 (methodology page fetched and read): "Artificial Analysis Intelligence Index v5.0.1 incorporates 9 evaluations" and "a weighted average across four categories: Knowledge Work (25%), Coding (25%), Science (25%), and General (25%)". The record is repointed from the evaluations page (artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index), whose FAQ lagged the methodology in October, to the methodology page that was read. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-07: (semester overhaul, Phase 2 research) methodology page read in full. MOVED to v5.0.2, which replaced Terminal-Bench 4.0 with 4.1; nine evaluations and four 25% categories held (FACTS aa-index-definition). last_retrieved is not advanced because Session 1 still says v5.0.1. Read 2026-12-07 (P2-benchmarks, methodology page in full) and 2026-12-08 (findings/P5-batch-3.md): the index is v5.0.2. "Scaled 0 to 100" is not on the page, so Session 1 no longer says it.
 confidence:     M
 kind:           evidence
 moving_target:  true
 figure_class:   benchmark_index
 index_version:  v5.0.1
 recheck_before: every teaching of session-1 Appendix A7
-scope:          What the Intelligence Index measures: a weighted average of 9 evaluations in four categories, scaled 0 to 100, at version 5.0.1.
-used_for.session-1: what the Intelligence Index measures, version 5.0.1 (Appendix A7)
-last_retrieved.session-1: 2026-11-14
+scope:          What the Intelligence Index measures: a weighted average of 9 evaluations in four categories, scaled 0 to 100, at version 5.0.2.
+used_for.session-1: what the Intelligence Index measures, version 5.0.2 (Appendix A7)
+last_retrieved.session-1: 2026-12-08
 index_version.session-1: v5.0.1
 figures.session-1: 9 evaluations; Knowledge Work, Coding, Science and General at 25% each; scale 0 to 100 (FACTS aa-index-definition)
 ```
@@ -2746,17 +2743,17 @@ author:         LiveBench
 publisher:      livebench.ai
 link:           https://livebench.ai/
 published:      not applicable
-last_retrieved: 2026-11-14
+last_retrieved: 2026-12-08
 last_verified:
-retrieval_note: The site is unreachable from the build container (FACTS livebench-last-release, 2026-10-11). The release date is read from the homepage snippet and GitHub issue titles that reference the 2026-06-25 release; the GitHub README is stale and still says 2025-04-25. The description (23 objective tasks in 7 categories, refreshed about every six months) comes from the README, fetched in full. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): unreachable. livebench.ai was returned by search on 2026-10-27 as LiveBench 2.0 with the v1 board at livebench.ai/v1/ (latest release 2026-06-25); the task count and release name in scope are GAP until read from the site. Audit 2026-11-14 (page fetched and read): the site titles itself "LiveBench 2.0 - A challenging, contamination-free long-horizon AI benchmark" and describes models doing "real work (decks, research reports, bug fixes, apps that run for hours)". The 23-tasks-in-7-categories description belonged to the earlier board and left the Session 1 table; the new board's release name needs a browser. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-07: (semester overhaul, Phase 2 research) the site's script bundle and data files were read: the latest LiveBench 2.0 release is 2026-11-06, last updated 11 November 2026; 2026-06-25 was the last LiveBench 1.0 release (FACTS livebench-last-release). last_retrieved is not advanced because Session 1 still carries the earlier line.
-confidence:     M
+retrieval_note: The site is unreachable from the build container (FACTS livebench-last-release, 2026-10-11). The release date is read from the homepage snippet and GitHub issue titles that reference the 2026-06-25 release; the GitHub README is stale and still says 2025-04-25. The description (23 objective tasks in 7 categories, refreshed about every six months) comes from the README, fetched in full. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): unreachable. livebench.ai was returned by search on 2026-10-27 as LiveBench 2.0 with the v1 board at livebench.ai/v1/ (latest release 2026-06-25); the task count and release name in scope are GAP until read from the site. Audit 2026-11-14 (page fetched and read): the site titles itself "LiveBench 2.0 - A challenging, contamination-free long-horizon AI benchmark" and describes models doing "real work (decks, research reports, bug fixes, apps that run for hours)". The 23-tasks-in-7-categories description belonged to the earlier board and left the Session 1 table; the new board's release name needs a browser. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-07: (semester overhaul, Phase 2 research) the site's script bundle and data files were read: the latest LiveBench 2.0 release is 2026-11-06, last updated 11 November 2026; 2026-06-25 was the last LiveBench 1.0 release (FACTS livebench-last-release). last_retrieved is not advanced because Session 1 still carries the earlier line. Read 2026-12-08 in a browser (docs/changes/2026-12-07-semester-overhaul/browser-read-results.md, A13): "Last updated 11 November 2026"; release selector default "2026-11-06 · LiveBench 2.0"; rendered top of the board Gemini 4 Neon 87.4, Claude Fable 5.2 (xhigh) 84.9, GPT-6.2 Astra 84.9. The rendered board matches the order computed from the data files on 2026-12-07.
+confidence:     H
 kind:           evidence
 moving_target:  true
 figure_class:   benchmark_index
 recheck_before: every teaching of session-1 Appendix A7
-scope:          What LiveBench measures. Since its relaunch as LiveBench 2.0 the page is a script application and gave no release name to a plain fetch.
-used_for.session-1: what LiveBench 2.0 measures, and LiveBench-2026-06-25 as the last question release read on the earlier board (Appendix A7)
-last_retrieved.session-1: 2026-11-14
+scope:          What LiveBench 2.0 measures, its release dates, and the top of the 2026-11-06 release as the board renders it.
+used_for.session-1: what LiveBench 2.0 measures, and the top three of its 2026-11-06 release: Gemini 4 Neon 87.4, Claude Fable 5.2 (xhigh) 84.9, GPT-6.2 Astra 84.9 (Appendix A7)
+last_retrieved.session-1: 2026-12-08
 figures.session-1: LiveBench 2.0, long-horizon work graded on what the model hands back; last release read on the earlier board LiveBench-2026-06-25 (FACTS aa-index-definition and livebench-last-release)
 ```
 
@@ -2768,18 +2765,18 @@ author:         Arena
 publisher:      arena.ai
 link:           https://arena.ai/leaderboard/chat/text
 published:      not applicable
-last_retrieved: 2026-10-11
+last_retrieved: 2026-12-08
 last_verified:
-retrieval_note: The live board could not be read (arena.ai unreachable from the build container, FACTS leaderboard-snapshot-arena, 2026-10-11). The pair of scores comes from one secondary roundup dated 2026-10-08, with Gemini 4 Argon's 1,525 corroborated by two others. Scores move weekly, so this is a placeholder until the live board is re-read the week before Session 1. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Gemini 4 Argon at 1,525 (preliminary) in first place is corroborated; Claude Opus 5.5 at 1,507 in second is not (snapshots show 1504 fourth on 2 October, 1508 third on 13 October); replace with the live board figure the week before Session 1. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read. Audit 2026-12-07: (semester overhaul, Phase 2 research) leaderboard paths still answer 403; snippets only (FACTS leaderboard-snapshot-arena).
-confidence:     L
+retrieval_note: The live board could not be read (arena.ai unreachable from the build container, FACTS leaderboard-snapshot-arena, 2026-10-11). The pair of scores comes from one secondary roundup dated 2026-10-08, with Gemini 4 Argon's 1,525 corroborated by two others. Scores move weekly, so this is a placeholder until the live board is re-read the week before Session 1. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Gemini 4 Argon at 1,525 (preliminary) in first place is corroborated; Claude Opus 5.5 at 1,507 in second is not (snapshots show 1504 fourth on 2 October, 1508 third on 13 October); replace with the live board figure the week before Session 1. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read. Audit 2026-12-07: (semester overhaul, Phase 2 research) leaderboard paths still answer 403; snippets only (FACTS leaderboard-snapshot-arena). Read 2026-12-08 in a browser (docs/changes/2026-12-07-semester-overhaul/browser-read-results.md, A01 and B12): the board header reads "Nov 22, 2026 / 9,241,799 votes / 427 models"; the bot wall did not appear. Top ten in FACTS leaderboard-snapshot-arena. Methodology page: "Bradley-Terry regression", "Elo-like rating of model strength". The secondary roundup above is superseded.
+confidence:     H
 kind:           evidence
 moving_target:  true
 figure_class:   leaderboard_position
 recheck_before: every teaching of session-1 Appendix A7
-scope:          What Arena measures, human pairwise preference votes converted to a Bradley-Terry (Elo-style) score, and the first two places on its text leaderboard in a secondary snapshot dated 8 October 2026.
-used_for.session-1: what Arena measures and the first two places on its text leaderboard, Gemini 4 Argon 1,525 (preliminary) and Claude Opus 5.5 1,507, snapshot dated 8 October 2026 (Appendix A7)
-last_retrieved.session-1: 2026-10-11
-figures.session-1: two scores and the snapshot date (FACTS leaderboard-snapshot-arena); the measure description is FACTS aa-index-definition
+scope:          What Arena measures, human pairwise preference votes converted to a Bradley-Terry (Elo-style) score, and the top of its text leaderboard as dated 22 November 2026.
+used_for.session-1: what Arena measures and four places on its text leaderboard dated 22 November 2026: Gemini 4 Carbon (High) 1,527 first, Gemini 4 Argon (High) 1,520 second, Claude Opus 5.5 (High) 1,507 fifth, Claude Fable 5.2 (Max) 1,502 eighth (Appendix A7)
+last_retrieved.session-1: 2026-12-08
+figures.session-1: four scores and the board date (FACTS leaderboard-snapshot-arena, board read in a browser 2026-12-08); the measure description is FACTS aa-index-definition, confirmed on the methodology page the same day
 ```
 
 ## src-arena-rename
@@ -2792,8 +2789,8 @@ link:           https://arena.ai/blog/lmarena-is-now-arena
 published:      2026-01-28
 last_retrieved: 2026-12-07
 last_verified:
-retrieval_note: arena.ai is unreachable from the build container (FACTS arena-rename, 2026-10-11); the date comes from the blog post's search metadata. A historical "formerly LMArena" is fine; a present-tense LMArena is not. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Audit 2026-11-29: the link redirected to https://arena.ai/blog/lmarena-is-now-arena; the record now carries the final URL, fetched by this build (HTTP 200, page title matches the record). Audit 2026-12-07: (semester overhaul, Phase 2 research) blog post read in full: "Published on 28 Jan 2026"; "LMArena is now Arena"; "Now available at: arena.ai." (FACTS arena-rename, now H).
-confidence:     M
+retrieval_note: arena.ai is unreachable from the build container (FACTS arena-rename, 2026-10-11); the date comes from the blog post's search metadata. A historical "formerly LMArena" is fine; a present-tense LMArena is not. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Audit 2026-11-29: the link redirected to https://arena.ai/blog/lmarena-is-now-arena; the record now carries the final URL, fetched by this build (HTTP 200, page title matches the record). Audit 2026-12-07: (semester overhaul, Phase 2 research) blog post read in full: "Published on 28 Jan 2026"; "LMArena is now Arena"; "Now available at: arena.ai." (FACTS arena-rename, now H). 2026-12-09: confidence raised to H to match FACTS arena-rename, whose 2026-12-07 note records the blog post read in full ("Published on 28 Jan 2026 ... LMArena is now Arena").
+confidence:     H
 kind:           evidence
 moving_target:  false
 scope:          The leaderboard formerly called LMArena, and before that Chatbot Arena, has been Arena, at arena.ai, since 28 January 2026.
@@ -2831,9 +2828,9 @@ author:         Anthropic
 publisher:      Anthropic Privacy Center, article 10023580
 link:           https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training
 published:      not applicable
-last_retrieved: 2026-10-11
+last_retrieved: 2026-12-08
 last_verified:
-retrieval_note: privacy.claude.com is unreachable from the build container (FACTS claude-consumer-retention, 2026-10-11). The values come from primary-domain search snippets plus the fully fetched anthropic.com post "Updates to Consumer Terms and Privacy Policy", read again in full on 2026-10-12: up to five years if you allow model training, the existing 30-day period if you do not. The page does not say whether the toggle starts on or off, so the lesson takes the training default from the Consumer Terms, src-anthropic-terms, and states none from this page. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): unreachable. privacy.claude.com is unreachable from this build; the 5-year, 30-day, 2-year, 7-year and 5-year figures and the plan scope are confirmed by domain-restricted search snippets. Supplement: How long do you store my data? (privacy.claude.com/en/articles/10023548) and the Privacy Policy (anthropic.com/legal/privacy), which states the default-on wording "unless you opt out". Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-07: (semester overhaul, Phase 2 research) article read in full (dated March 16, 2026), with the retention article 10023548 (dated July 1, 2026), where the five-year and 30-day sentences are (FACTS claude-consumer-retention, now H). last_retrieved is not advanced here only because the reading card and five inline chips show this record at M; raising it is a page-pass decision. Audit 2026-12-08: (semester overhaul, pass B, Session 0.1 rebuild) last_retrieved.session-0.1 moved to 2026-12-08: article 10023580 and the retention article 10023548 read in full 2026-12-08 (findings/P5-batch-2.md). The retention figures are on 10023548, and the 30-day deletion is stated there for any deleted conversation, not only with the setting off; Session 0.1 was reworded to that. The record itself (link, confidence, scope) is left for the accuracy pass.
+retrieval_note: privacy.claude.com is unreachable from the build container (FACTS claude-consumer-retention, 2026-10-11). The values come from primary-domain search snippets plus the fully fetched anthropic.com post "Updates to Consumer Terms and Privacy Policy", read again in full on 2026-10-12: up to five years if you allow model training, the existing 30-day period if you do not. The page does not say whether the toggle starts on or off, so the lesson takes the training default from the Consumer Terms, src-anthropic-terms, and states none from this page. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): unreachable. privacy.claude.com is unreachable from this build; the 5-year, 30-day, 2-year, 7-year and 5-year figures and the plan scope are confirmed by domain-restricted search snippets. Supplement: How long do you store my data? (privacy.claude.com/en/articles/10023548) and the Privacy Policy (anthropic.com/legal/privacy), which states the default-on wording "unless you opt out". Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-07: (semester overhaul, Phase 2 research) article read in full (dated March 16, 2026), with the retention article 10023548 (dated July 1, 2026), where the five-year and 30-day sentences are (FACTS claude-consumer-retention, now H). last_retrieved is not advanced here only because the reading card and five inline chips show this record at M; raising it is a page-pass decision. Audit 2026-12-08: (semester overhaul, pass B, Session 0.1 rebuild) last_retrieved.session-0.1 moved to 2026-12-08: article 10023580 and the retention article 10023548 read in full 2026-12-08 (findings/P5-batch-2.md). The retention figures are on 10023548, and the 30-day deletion is stated there for any deleted conversation, not only with the setting off; Session 0.1 was reworded to that. The record itself (link, confidence, scope) is left for the accuracy pass. Read in full 2026-12-08 (findings/P5-batch-2.md): the page is dated "March 16, 2026". The retention figures in scope (five years, 30 days, two years, seven years) are on the sibling article 10023548, "How long do you store my data?" (https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data), also read in full: a conversation the person deletes is "Deleted from our back-end storage systems within 30 days", whatever the training setting. Neither article names Ultra or a default.
 confidence:     M
 kind:           assigned_reading
 moving_target:  true
@@ -2846,7 +2843,7 @@ figures.session-4: the five-year and 30-day retention (FACTS claude-consumer-ret
 used_for.session-5: the five-year and 30-day retention under the training setting, in the retrieval bridge's first question (§00) and the chat assistant's Where answer (Appendix E10)
 last_retrieved.session-5: 2026-10-11
 figures.session-5: up to five years with the training setting on, 30 days with it off (FACTS claude-consumer-retention, from primary-domain snippets read 2026-10-11); no default stated
-used_for.case-1: how long a personal plan keeps conversations under the training setting, beside the readme's data-handling note
+used_for.case-1: that a conversation the person deletes is removed from back-end storage within 30 days, and that with the training setting on de-identified data may be kept up to five years, beside the readme’s data-handling note
 used_for.case-4: how long a personal Claude plan keeps conversations under the training setting, in the vendor table of the reveal and behind the vendor paragraph
 used_for.session-0.1: what the Help improve Claude setting means on a personal plan: up to five years with it on, 30 days with it off, and the three named exceptions (section 00); also the Session 1 assigned reading on the reading card
 last_retrieved.session-0.1: 2026-12-08
@@ -3084,9 +3081,9 @@ author:         Internal Revenue Service
 publisher:      IRS newsroom
 link:           https://www.irs.gov/newsroom/understanding-irs-guidance-a-brief-primer
 published:      not stated
-last_retrieved: 2026-10-13
+last_retrieved: 2026-12-08
 last_verified:
-retrieval_note: Existence and content (revenue rulings, revenue procedures, notices, announcements, and their place in the Internal Revenue Bulletin) verified 2026-10-13 from the IRS newsroom listing and two law-library guides found by web search; irs.gov is not reachable from the build container. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Audit 2026-11-29: host not reachable from this build and not re-searched, being a stable identifier (DOI, statute, regulation, government or archive publication, or a fixed video); last confirmed 2026-10-27.
+retrieval_note: Existence and content (revenue rulings, revenue procedures, notices, announcements, and their place in the Internal Revenue Bulletin) verified 2026-10-13 from the IRS newsroom listing and two law-library guides found by web search; irs.gov is not reachable from the build container. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Audit 2026-11-29: host not reachable from this build and not re-searched, being a stable identifier (DOI, statute, regulation, government or archive publication, or a fixed video); last confirmed 2026-10-27. Read in full 2026-12-08 (findings/P5-batch-4.md): confirmed; the page says it was last reviewed 28 February 2026.
 content_changed:
 confidence:     M
 kind:           assigned_reading
@@ -3105,11 +3102,11 @@ author:         Anthropic (Moran, H., & Ryan, C.)
 publisher:      YouTube
 link:           https://www.youtube.com/watch?v=ysPbXH0LpIE
 published:      2025-07-31
-last_retrieved: 2026-10-13
+last_retrieved: 2026-12-08
 last_verified:
-retrieval_note: Listed in the runbook's Appendix R (tentative); a web search on 2026-10-13 returned nothing that confirms the title, date or id, so the record stands at L until Jared confirms the link on review. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. YouTube search returns the exact id ysPbXH0LpIE titled Prompting 101; presented 22 May 2025 at Code w/ Claude, about 24:49; the 2025-07-31 upload date is not confirmed from YouTube. Left at L so the reading card (docs/next-term/readings.json carries the chip) and the footer agree; a raise to M once that file is revised. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read.
+retrieval_note: Listed in the runbook's Appendix R (tentative); a web search on 2026-10-13 returned nothing that confirms the title, date or id, so the record stands at L until Jared confirms the link on review. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. YouTube search returns the exact id ysPbXH0LpIE titled Prompting 101; presented 22 May 2025 at Code w/ Claude, about 24:49; the 2025-07-31 upload date is not confirmed from YouTube. Left at L so the reading card (docs/next-term/readings.json carries the chip) and the footer agree; a raise to M once that file is revised. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read. Read 2026-12-08 in a browser (docs/changes/2026-12-07-semester-overhaul/browser-read-results.md, B14): title "Prompting 101 | Code w/ Claude", channel Anthropic, upload date 2025-07-31 (confirmed), duration 24 minutes 53 seconds, recorded at Code w/ Claude on 22 May 2025, speakers Hannah Moran and Christian Ryan. The "unconfirmed" caveat above no longer applies.
 content_changed:
-confidence:     L
+confidence:     H
 kind:           assigned_reading
 moving_target:  true
 figure_class:   none
@@ -3168,10 +3165,10 @@ author:         OpenAI
 publisher:      OpenAI; a summary of Kalai, Nachum, Vempala and Zhang, arXiv:2509.04664
 link:           https://openai.com/index/why-language-models-hallucinate/
 published:      2025-09-05
-last_retrieved: [UNVERIFIED, needs source]
+last_retrieved: 2026-12-08
 last_verified:
-retrieval_note: Added 2026-12-07. The Session 1 reading card links this post but was keyed to src-kalai, the arXiv paper, a different document at a different confidence (Phase 1, Session 0.1, F07). openai.com is not reachable from the build; the title and date are from search summaries (FACTS openai-hallucination-paper), so M. The paper itself is src-kalai.
-confidence:     M
+retrieval_note: Added 2026-12-07. The Session 1 reading card links this post but was keyed to src-kalai, the arXiv paper, a different document at a different confidence (Phase 1, Session 0.1, F07). openai.com is not reachable from the build; the title and date are from search summaries (FACTS openai-hallucination-paper), so M. The paper itself is src-kalai. Read 2026-12-08 (findings/P5-batch-3.md, and in a browser, docs/changes/2026-12-07-semester-overhaul/browser-read-results.md, A12): title and "September 5, 2025" on the page; "language models hallucinate because standard training and evaluation procedures reward guessing over acknowledging uncertainty."
+confidence:     H
 kind:           assigned_reading
 moving_target:  false
 scope:          OpenAI's short account of why training and evaluation reward guessing over acknowledging uncertainty. The assigned ten-minute reading; the paper behind it is src-kalai.
@@ -3188,7 +3185,7 @@ link:           https://www.anthropic.com/legal/aup
 published:      2026-11-12
 last_retrieved: 2026-12-07
 last_verified:
-retrieval_note: Added 2026-12-07 from the semester overhaul's Phase 2 research (page HTML read; the finance bullet and the two controls were read, not every line). The published date is the policy's stated effective date. Announcement: anthropic.com/news/2026-usage-policy-update. Quotations in FACTS anthropic-usage-policy-2026-11-12. No page cites this record yet.
+retrieval_note: Added 2026-12-07 from the semester overhaul's Phase 2 research (page HTML read; the finance bullet and the two controls were read, not every line). The published date is the policy's stated effective date. Announcement: anthropic.com/news/2026-usage-policy-update. Quotations in FACTS anthropic-usage-policy-2026-11-12. Session 1 section 06 cites it from 2026-12-09.
 confidence:     H
 kind:           evidence
 moving_target:  true
@@ -3217,6 +3214,50 @@ recheck_before: every teaching of the Session 3 and Session 5 sections that name
 scope:          What the plugin is in the vendor's words: a bundle of connectors and workflow skills installed from the plugin directory, not a model or an app; it drafts and holds notes, emails and CRM updates for approval, places no trades and gives no investment advice. The connector list changes.
 ```
 
+## src-chatgpt-pricing
+
+```source
+title:          ChatGPT pricing
+author:         OpenAI
+publisher:      chatgpt.com
+link:           https://chatgpt.com/pricing/
+published:      not applicable
+last_retrieved: 2026-12-08
+last_verified:
+retrieval_note: Added 2026-12-09 from a browser read of 2026-12-08 (docs/changes/2026-12-07-semester-overhaul/browser-read-results.md, A02). Individual plans as rendered on the cards: "Free $0 / month", "Go $8 / month", "Plus $20 / month", "Pro From $100 / month". Business view: Standard seat $20 a month billed annually or $25 monthly; Premium seat $100 or $125. The privacy row on all four individual plans reads "Content is used to train our models ... Opt-out available". The prices are filled in by script, so a plain fetch does not show them.
+confidence:     H
+kind:           evidence
+moving_target:  true
+figure_class:   price
+recheck_before: every teaching of session-1 Appendix A7
+scope:          ChatGPT individual plan prices (Free, Go, Plus, Pro) and the Business seat prices, as the pricing page rendered them on 8 December 2026.
+used_for.session-1: the ChatGPT plan prices in the other-assistants table (Appendix A7)
+last_retrieved.session-1: 2026-12-08
+figures.session-1: Free $0, Go $8, Plus $20, Pro from $100 a month (FACTS openai-models-and-plans; read in a browser 2026-12-08)
+```
+
+## src-gemini-models
+
+```source
+title:          Gemini models
+author:         Google
+publisher:      Google AI for Developers
+link:           https://ai.google.dev/gemini-api/docs/models
+published:      not applicable
+last_retrieved: 2026-12-08
+last_verified:
+retrieval_note: Added 2026-12-09 from a browser read of 2026-12-08 (docs/changes/2026-12-07-semester-overhaul/browser-read-results.md, A05); the address lands on aistudio.google.com/docs/models. "gemini-4-argon is deprecated. Effective December 15, 2026, it will no longer be available to select in Google AI Studio. API requests to gemini-4-argon will automatically route to gemini-4-carbon at Gemini 4 Carbon rates." The page lists Gemini 4 Carbon, Neon and Hydrogen as the other Gemini 4 models.
+confidence:     H
+kind:           evidence
+moving_target:  true
+figure_class:   vendor_policy
+recheck_before: every teaching of session-1 Appendix A7
+scope:          The Gemini 4 model names and ids, and the deprecation of Gemini 4 Argon effective 15 December 2026.
+used_for.session-1: that Gemini 4 Argon, second on the Arena board, is deprecated from 15 December 2026 (Appendix A7)
+last_retrieved.session-1: 2026-12-08
+figures.session-1: the deprecation date and the routing to Gemini 4 Carbon (FACTS gemini-4-model-ids; read in a browser 2026-12-08)
+```
+
 ## src-finra2027
 
 ```source
@@ -3227,11 +3268,12 @@ link:           https://www.finra.org/rules-guidance/guidance/reports/2027-finra
 published:      2026-12-07
 last_retrieved: 2026-12-07
 last_verified:
-retrieval_note: Added 2026-12-07 from the semester overhaul's Phase 2 research (the AI topic and the news release read in full). It supersedes src-finra2026 as the current edition. Quotations in FACTS finra-2027-oversight-report. No page cites this record yet; the Session 4 reading card still points at the 2026 report.
+retrieval_note: Added 2026-12-07 from the semester overhaul's Phase 2 research (the AI topic and the news release read in full). It supersedes src-finra2026 as the current edition. Quotations in FACTS finra-2027-oversight-report. Session 1 Appendix A10 cites it from 2026-12-09; the Session 4 reading card still points at the 2026 report.
 confidence:     H
 kind:           evidence
 moving_target:  false
 scope:          The AI topic of FINRA's 2027 report: a quarter of member firms report using generative AI; effective practices for privacy, hallucination, vendor AI and AI agents; Notice 24-09 listed as a current resource. FINRA regulates broker-dealers, so for an RIA-only adviser this is a practice reference.
+used_for.session-1: the 25 percent adoption sentence, the agent risk list and the two hallucination practices quoted in Appendix A10, and that the report lists Notice 24-09 as a current resource
 ```
 
 ## src-openai-deprecations
@@ -3306,6 +3348,7 @@ moving_target:  true
 figure_class:   vendor product documentation
 recheck_before: every teaching of Session 2; the page is replaced when a newer model ships
 scope:          The vendor's prompting page for its newest model; the title and link change with each release, so name the model on a page only through a FACTS chip. Used for: prefer general instructions over prescriptive steps; an instruction containing "never" is treated as absolute; stale cautions build up through memory and instruction files; most of the capability gain arrives by high effort; write the final report "for an intelligent but low-context reader"; approve specifically ("Yes, run the migration on the staging database") instead of "continue".
+used_for.session-1: that most of the capability gain comes at High effort and that above High the gain is uneven, behind the Max option in Appendix A9
 ```
 
 ## src-openai-prompt-guidance
