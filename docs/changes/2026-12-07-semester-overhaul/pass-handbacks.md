@@ -69,3 +69,39 @@ Open items
 11. `verify-migration` check 2 scans git-ignored PNG screenshots in `.verify-shots` and can go red on chance bytes.
 12. Instructor fact cards for other sessions are probably as stale as Session 1's was.
 13. Poll 4 predicted split is still a prediction.
+
+## Pass D: Session 2 and Case 2 (head 0862a42; gate green except `test-editorial-regions` T7, red by ratchet)
+
+Judgment calls
+1. Captures e2 and e3 (2026-10-12) are kept verbatim and labelled "not re-run". The email's "born from 1951 to 1959" is a second keyed flag the learner must catch in the Case 2 flag task; the correction beside it reads "regulations: 1951 through 1958".
+2. The pack text (reused across runs) is corrected to "born from 1951 through 1958", with a visible note that the pack as sent on 2026-10-12 read "1951 to 1959" and that the fingerprint is of the message as sent.
+3. Statement B is shown as open on both pages with the gap marker; "exactly one citation wrong" now reads as: D is the one keyed wrong, A holds, C matches the file with a stated caveat, B is unverified.
+4. Case 2 keeps six sections (`checks.mjs` requires them); `next` has its own lock-then-compare task.
+5. No Shift+U on Session 2 or Case 2. Every lock has a "show without answering" control that opens the reveal and earns no check.
+6. `t-s9` earns on the lock button, which enables at seven of seven cards placed.
+7. B8 is anchored after `sDel`; its chips are `src-aa-leaderboard` M although the FACTS record is H.
+8. s10 uses the study's ranges (39 to 77; base rates 58 to 88 and 17 to 33); the per-tool Lexis and Westlaw figures, the GPT-3.5 69% figure and the Charlotin case count are dropped.
+9. Design feedback lines with no record behind them were left out ("about twice the tokens", "most long jobs with tools", "$1.88 a month"); the approval-boundary sentence is attributed to OpenAI only.
+10. T.D. 10001 sits under "The law itself" in the Case 2 source sorter (final regulations).
+11. s6b keeps its title; the fifth row is introduced in the text as this course's addition. The editor's live counter still checks four elements.
+12. `src-secure2-107` repointed to the govinfo public-law text; its confidence letter left at M although P5 says H is earned.
+13. The closing check's commit is the lock button, disabled while the box is empty.
+
+Legal, tax and regulatory sentences changed (for instructor review)
+- Age-73 cohort, both pages and the pack: "born in 1951 through 1958", the 1959 paragraph reserved, 75 for births on or after 1 January 1960. T.D. 10001, section 1.401(a)(9)-2: "(iv) Employees born in 1951 through 1958. In the case of an employee born on or after January 1, 1951, but before January 1, 1959, the applicable age is age 73; (v) [Reserved] (vi) Employees born after 1959. In the case of an employee born on or after January 1, 1960, the applicable age is age 75."
+- SECURE 2.0 section 107 as quoted in the D rows: "attains age 72 after December 31, 2022, and age 73 before January 1, 2033, the applicable age is 73" and "attains age 74 after December 31, 2032, the applicable age is 75."
+- Statement B: no longer marked verified against Form 8606. The form page read on 2026-12-08 says "Use Form 8606 to report: ... Conversions from traditional, SEP, or SIMPLE IRAs to Roth IRAs"; an in-plan conversion was not found on it. No sentence on the tax point was written from recall.
+- Statement C: the log row quotes 35 ILCS 5/203(a)(2)(F), "An amount equal to all amounts included in such total pursuant to the provisions of Sections 402(a), 402(c), 403(a), 403(b), 406(a), 407(a), and 408 of the Internal Revenue Code", and says the Department of Revenue guidance is unread.
+- Portability and gift-tax triage items lost their dated wording (F12); no new rule text was added.
+
+Open items
+1. For the instructor, statement B: do IRC sections 408A(d)(3) and 402A(c)(4) state that an in-plan Roth conversion is taxable in the year of conversion and cannot be undone, or is another provision the authority? Read both sections and record the text.
+2. Captures e2 and e3 need a re-run with the corrected pack (no API key in this pass).
+3. Statement C: whether a section 408A conversion amount falls within 203(a)(2)(F); the Illinois Department of Revenue guidance has not been read.
+4. `test-editorial-regions` T7: Session 2 entity em-dash count is 25 against a baseline of 28. The baseline needs a recorded move.
+5. Appendix tasks still with no locked commit: `t-s1`, `t-s2`, `t-s6`, `t-s4`; `s3`, `s11` and the `t-s12c` ticks not rebuilt to the design. s0 design items (objective line, glossary card, bridge item swap; F16, F17, F38) not done.
+6. F05 work-along marks other than g5 and g8; F21 and F24 (SVG label size at 390 px, generator level); F31, F34 to F37, F40; C2-08, C2-10, C2-14 to C2-16.
+7. FACTS `aa-cost-frontier-2026-08` and `openai-api-rates-gpt-5-6` still list session-2 in `applies_to` though the page no longer cites them; the instructor fact card for Session 2 is still the November list and its adoption line reads M where the record is H.
+8. Break length: the notes say 10 minutes, the P1 finding reports 15 elsewhere; not reconciled.
+9. `src-secure2-107` confidence letter (M, P5 says H).
+10. Poll 3 was rewritten for a four-item triage; it has not been run.
