@@ -900,6 +900,64 @@ a.btn{text-decoration:none;display:inline-block}
   .cf-flag{background:none;border-bottom:1.5px solid #000}
 }
 </style>
+<style>
+/* ===== commit-then-reveal components (2026-12 rebuild). HTML and CSS only: tracks,
+   strips and grids are drawn in markup so they stay readable at 390px. ===== */
+.pkrow{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
+.pkrow .btn{text-transform:none;letter-spacing:0;text-align:left;line-height:1.35}
+.pkrow .btn:disabled{opacity:1;cursor:default}
+.pkrow .btn.keyed{outline:2px dashed var(--on);outline-offset:2px}
+.pkrow .btn.keyed::after{content:" \2713"}
+.pklab{display:block;font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;color:var(--muted);margin:14px 0 0}
+.gt{position:relative;height:26px;background:var(--off-bg);border:1px solid var(--line);border-radius:var(--radius-sm);margin:30px 0 34px}
+.gt .gb{position:absolute;top:0;bottom:0;background:var(--gold-bg);border-left:1px dashed var(--gold);border-right:1px dashed var(--gold);overflow:hidden}
+.gt .gb i{position:absolute;left:4px;top:5px;font-style:normal;font-family:var(--font-ui);font-size:11px;line-height:1.2;color:var(--gold);white-space:nowrap}
+.gt .gm{position:absolute;top:-7px;bottom:-7px;width:0;border-left:3px solid var(--on)}
+.gt .gm b{position:absolute;left:0;transform:translateX(-50%);white-space:nowrap;font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;line-height:1.2}
+.gt .gm.l b{transform:none;left:-3px}.gt .gm.r b{transform:none;left:auto;right:0}
+.gt .gm.you{border-left:3px dashed var(--ink)}.gt .gm.you b{bottom:calc(100% + 2px);color:var(--ink)}
+.gt .gm.key b{top:calc(100% + 2px);color:var(--on)}
+.gt .gx{position:absolute;top:50%;height:0;border-top:2px solid var(--warn)}
+.gt .gl{position:absolute;top:-4px;bottom:-4px;width:0;border-left:2px solid var(--warn)}
+.gtcap{font-size:var(--fs-small);margin:0 0 6px}
+@media (max-width:560px){.gt .gb i{display:none}}
+.rng{width:100%;max-width:520px;height:28px}
+.rngrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:8px 0 0}
+.rngrow output,.rngv{font-family:var(--font-code);font-size:var(--fs-control);font-weight:600;min-width:5ch}
+.strip4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0 0}
+.strip4 .sc{border:2px solid var(--on);border-radius:var(--radius-sm);padding:8px 6px;font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;text-align:center;line-height:1.35}
+.strip4 .sc small{display:block;font-weight:400;color:inherit;opacity:.85}
+.strip4 .sc.s2{background:var(--on);color:var(--on-primary)}
+.strip4 .sc.s1{background:linear-gradient(90deg,var(--on-bg) 50%,var(--card) 50%)}
+.strip4 .sc.s0{border-style:dashed}
+.strip4 .sc.sx{border-color:var(--line);color:var(--muted)}
+.britem{border-top:1px solid var(--line);padding:14px 0 12px}
+.britem:first-child{border-top:none}
+.britem textarea,.onel{width:100%;font-family:var(--font-code);font-size:var(--fs-small);line-height:1.55;padding:10px 12px;border:1px solid var(--line);border-radius:var(--radius-md);background:var(--page);color:var(--ink)}
+.britem textarea{min-height:58px;resize:vertical}
+.britem textarea[readonly],.onel[readonly]{border-style:dashed;cursor:default}
+.britem textarea:focus,.onel:focus{outline:2.5px solid var(--on);outline-offset:2px}
+.yk{width:100%;border-collapse:collapse;margin:12px 0 0;font-size:var(--fs-small)}
+.yk th{font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;text-align:left;color:var(--muted);padding:6px 8px;border-bottom:1.5px solid var(--line)}
+.yk td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.45}
+.yk .mk2{font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;white-space:nowrap}
+.yk .mk2.ok{color:var(--on)}.yk .mk2.no{color:var(--warn)}
+@media (max-width:560px){.yk,.yk tbody,.yk tr,.yk td{display:block}.yk thead{display:none}.yk tr{border-bottom:1.5px solid var(--line);padding:6px 0}.yk td{border:none;padding:2px 0}.yk td[data-h]::before{content:attr(data-h) ": ";font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;color:var(--muted)}}
+.dots{display:flex;gap:10px;align-items:center;margin:6px 0}
+.dots .dl{font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;min-width:11ch}
+.dots .dt2{display:inline-flex;align-items:center;justify-content:center;min-width:64px;padding:5px 8px;border:2px solid var(--ink);border-radius:999px;font-family:var(--font-code);font-size:var(--fs-label)}
+.dots .dt2.bad{border-color:var(--warn);color:var(--warn)}.dots .dt2.okk{border-color:var(--on);color:var(--on)}.dots .dt2.na{border-style:dashed;color:var(--muted);border-color:var(--line)}
+.hbar{display:grid;grid-template-columns:minmax(0,13ch) minmax(0,1fr) auto;gap:6px 10px;align-items:center;margin:6px 0;font-size:var(--fs-small)}
+.hbar .hb{position:relative;height:18px;background:var(--off-bg);border-radius:var(--radius-sm)}
+.hbar .hb span{position:absolute;left:0;top:0;bottom:0;background:var(--on);border-radius:var(--radius-sm);min-width:2px}
+.hbar.you .hb span{background:var(--ink)}.hbar.bad .hb span{background:var(--warn)}
+.hbar .hv{font-family:var(--font-code);font-size:var(--fs-label);white-space:nowrap}
+.hbar.ring{outline:2px dashed var(--ink);outline-offset:3px;border-radius:var(--radius-sm)}
+.tsecs{font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;color:var(--muted);margin-left:8px}
+.apxterms{font-size:var(--fs-small);color:var(--muted);border-left:3px solid var(--line);padding:2px 0 2px 12px;margin:0 0 16px}
+.apxterms b{color:var(--ink);font-family:var(--font-ui);font-size:var(--fs-label)}
+.backl{font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600}
+</style>
 </head>
 <body>
 <div id="topbar">
@@ -1351,7 +1409,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <div class="wrap cf-band-in">
     <p class="cf-kicker"><span class="cf-stamp">Case file 1</span><span class="cf-hh">The Cole household &middot; Naperville, Illinois</span></p>
     <h1>Intake Summary and <span style="white-space:nowrap">Risk-Profile</span> Letter</h1>
-    <p class="cf-sub">Two documents for the advisor to check: a one-page summary for the file, and a plain-language letter that explains two very different risk profiles.</p>
+    <p class="cf-sub">Two documents for the advisor to check: a one-page summary for the file, and a plain-language letter that explains each spouse&rsquo;s risk profile.</p>
     <dl class="cf-meta">
       <div><dt>Clients</dt><dd>Meg and David Cole</dd></div>
       <div><dt>File as of</dt><dd>31 December 2026</dd></div>
@@ -1399,18 +1457,22 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <section class="slide" id="commit" data-nav="Your call">
  <div class="body">
   <div class="eyebrow"><span>2 &middot; Your call first</span><span class="mins">7 min</span></div>
-  <h2>Rank the Facts, Predict the Scores</h2>
+  <h2>Rank the Facts, Place the Scores</h2>
   <p class="big">Before the finished documents open, make two calls. A wrong guess followed by the answer is remembered better than the answer alone, so guessing wrong is the design. Nothing you enter is saved or sent.</p>
 
   <div class="panel" style="background:var(--gold-bg);border-color:var(--attention-line)" data-task="t-case" data-comp="prediction-commit">
-    <span class="plab" style="color:var(--gold)">Commit before the finished version opens &middot; guessing wrong is the design</span>
+    <span class="plab" style="color:var(--gold)">Commit before the finished version opens &middot; guessing wrong is the design <span class="tsecs">about 4 minutes</span></span>
     <h4 style="margin:4px 0 8px">1. Rank the three intake facts that most change the plan</h4>
     <p class="dim" style="font-size:var(--fs-small);margin:0 0 10px">Select three, in rank order. Select a ranked fact again to remove it.</p>
     <div class="chiplist" id="caseFacts" role="group" aria-label="Eight intake facts. Select three in rank order."></div>
     <p class="dim mono" style="font-size:var(--fs-label);margin:10px 0 0">ranked: <b id="caseRanked">0</b> of 3</p>
-    <h4 style="margin:18px 0 8px">2. Predict how Meg&rsquo;s and David&rsquo;s risk scores compare</h4>
-    <div class="vote" id="caseVote" role="group" aria-label="Predicted direction of the two risk scores"></div>
-    <div class="row" style="margin-top:12px"><button type="button" class="btn" id="caseCommit" disabled>Commit both answers</button><button type="button" class="btn ghost" id="caseSkip">Show the answer without committing</button><span class="mono dim" id="caseMsg" role="status" aria-live="polite" style="font-size:var(--fs-label)">Rank three facts and pick one prediction.</span></div>
+    <label class="pklab" for="caseWhy">In one line: why does your first choice lead?</label>
+    <input type="text" class="onel" id="caseWhy" maxlength="220" autocomplete="off" style="margin-top:6px" placeholder="Optional. It locks with your answers and is set beside the summary&rsquo;s reason.">
+    <h4 style="margin:20px 0 8px">2. Place each spouse&rsquo;s risk score</h4>
+    <p style="font-size:var(--fs-small);margin:0 0 6px">The firm&rsquo;s twelve-question questionnaire scores each person from 0 to 100; a higher score tolerates more risk. Drag both markers, or use the arrow keys.</p>
+    <div class="rngrow"><label for="caseMeg" id="caseMegL" style="min-width:26ch">Meg</label><input type="range" class="rng" id="caseMeg" min="0" max="100" step="1" value="50"><span class="rngv" id="caseMegV" aria-live="polite">?</span></div>
+    <div class="rngrow"><label for="caseDavid" id="caseDavidL" style="min-width:26ch">David</label><input type="range" class="rng" id="caseDavid" min="0" max="100" step="1" value="50"><span class="rngv" id="caseDavidV" aria-live="polite">?</span></div>
+    <div class="row" style="margin-top:14px"><button type="button" class="btn" id="caseCommit" disabled>Commit both answers</button><button type="button" class="btn ghost" id="caseSkip">Show the answer without committing</button><span class="mono dim" id="caseMsg" role="status" aria-live="polite" style="font-size:var(--fs-label)">Rank three facts and move both markers.</span></div>
   </div>
 
   <div class="panel hidden" id="caseReveal" tabindex="-1" role="region" aria-label="The reveal">
@@ -1423,7 +1485,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   <p>There is no single correct three. The summary&rsquo;s lead is the advisor&rsquo;s call, made on one test: does the fact change what the plan has to do, or only what has to be fixed? Compare your reasons with the reasons above, not just your list.</p>
 
-  <div class="check" data-gate="gcommit"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Rank three facts, pick a prediction, commit, and read the reveal against your own answers.</div></div>
+  <div class="check" data-gate="gcommit"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Rank three facts, place both markers, commit, and read each marker against the file&rsquo;s score.</div></div>
   <span class="src">Every fact above is in the Cole case file (Parts A, C, F, G and H), synthetic by construction. <span class="conf l" data-src="src-case">L</span></span>
  </div>
 </section>
@@ -1862,7 +1924,7 @@ real client data.</pre>
   </ol>
   <p style="font-size:var(--fs-small);margin-top:26px">Confidence labels: <span class="conf h">H</span> directly verified against the cited source. <span class="conf m">M</span> reported by a secondary source or derived from a stated relationship. <span class="conf l">L</span> illustrative construction, not a published figure.</p>
   </div>
-  <p class="stamp">Case File 1 &middot; file as of 31 December 2026 &middot; captures dated 2026-10-12. Last updated 2026-12-07. <a href="../changelog/">What changed</a></p>
+  <p class="stamp">Case File 1 &middot; file as of 31 December 2026 &middot; captures dated 2026-10-12. Last updated 2026-12-09. <a href="../changelog/">What changed</a></p>
   </div>
 </footer>
 
@@ -1899,36 +1961,70 @@ function mark(id){if(done[id])return;done[id]=1;
 var bo=$('briefOpen');
 if(bo)bo.onclick=function(){var b=$('caseBtn');if(b)b.click()};
 
-/* ===== 2 your call first: rank three facts, predict the scores, commit, reveal =====
-   prediction-commit. The eight facts and the three answers are the same
-   ones the Session 1 opener (#sCase) asks, written from COLE, so the two
-   pages agree. The commit locks on the button; the reveal can also be opened
-   without a commit. Nothing is stored. */
+/* ===== Commit-then-reveal helpers (2026-12 rebuild) =====
+   pickRow: one row of buttons, one choice, lockable. gapTrack: a drawn track with
+   the learner's marker, the keyed marker and the distance between them. Both are
+   plain markup, so they scale with the column and need no viewBox. */
+function pickRow(host,opts,onpick){
+  var v=null,locked=false;
+  host.classList.add('pkrow');
+  host.innerHTML=opts.map(function(o,i){return '<button type="button" class="btn sel mini" data-i="'+i+'" aria-pressed="false">'+o+'</button>'}).join('');
+  host.addEventListener('click',function(e){var b=e.target.closest('button[data-i]');if(!b||locked)return;
+    v=+b.dataset.i;all('button[data-i]',host).forEach(function(x){var on=x===b;x.classList.toggle('act',on);x.setAttribute('aria-pressed',on?'true':'false')});
+    if(onpick)onpick(v)});
+  return {get:function(){return v},
+    lock:function(key){locked=true;all('button[data-i]',host).forEach(function(x){x.disabled=true;
+      if(key!=null&&+x.dataset.i===key)x.classList.add('keyed')})},
+    isLocked:function(){return locked}}}
+function gapTrack(o){
+  var f=o.log?function(v){return (Math.log(v)-Math.log(o.min))/(Math.log(o.max)-Math.log(o.min))*100}
+            :function(v){return (v-o.min)/(o.max-o.min)*100};
+  var cl=function(p){return Math.max(0,Math.min(100,p))},side=function(p){return p<22?' l':(p>78?' r':'')};
+  var h='<div class="gt" role="img" aria-label="'+(o.aria||'')+'">';
+  (o.bands||[]).forEach(function(b){h+='<span class="gb" style="left:'+cl(f(b.a)).toFixed(2)+'%;width:'+(cl(f(b.b))-cl(f(b.a))).toFixed(2)+'%"><i>'+b.l+'</i></span>'});
+  (o.lines||[]).forEach(function(v){h+='<span class="gl" style="left:'+cl(f(v)).toFixed(2)+'%"></span>'});
+  var k=cl(f(o.key));
+  if(o.you!=null){var y=cl(f(o.you));
+    h+='<span class="gx" style="left:'+Math.min(y,k).toFixed(2)+'%;width:'+Math.abs(y-k).toFixed(2)+'%"></span>'+
+       '<span class="gm you'+side(y)+'" style="left:'+y.toFixed(2)+'%"><b>'+o.youL+'</b></span>'}
+  h+='<span class="gm key'+side(k)+'" style="left:'+k.toFixed(2)+'%"><b>'+o.keyL+'</b></span></div>';
+  return h}
+
+/* ===== CASE 1 COMMITMENT: rank three intake facts, place the two scores, commit, reveal =====
+   prediction-commit. This block and the panel it drives are the same text on
+   session-1/index.html (#sCase) and cases/case-1.html (#commit); change both
+   together (docs/next-term/checks.mjs compares CASEF and CASEV). Every figure
+   is read from COLE, and the two band ranges are read from the letter that is
+   already on the page, so nothing here retypes the case. The commit locks on
+   the button; the reveal draws each marker against the file's score. Skipping,
+   or Shift+U on a lesson, opens the same reveal with no marker and locks the
+   panel, so an answer cannot be entered after the key is on screen. */
 (function(){
   var host=$('caseFacts');if(!host)return;
   if(typeof COLE==='undefined'){host.innerHTML='<p class="dim">The case facts did not load, so this step cannot run. Reload the page.</p>';return}
-
 var CASEF=[
-   {t:COLE.preTaxPct+'% of the investable assets sit in pre-tax accounts',
-    w:'Every dollar of it is ordinary income to someone in some year, which is the fact the Roth question turns on.'},
-   {t:'The beneficiary form on David’s '+COLEm('davidRollover')+' rollover IRA names '+COLE.dorothyName+', who died '+COLE.dorothyDied+', and no one else',
-    w:'The form is dated '+COLE.rolloverFormDate+' and, with no surviving beneficiary, pays to the estate by default. Neither spouse has engaged with it, which is why an intake can miss it.'},
-   {t:'Meg stops work at '+COLE.megRetireAge+' in '+COLE.megRetireYear+' and David at '+COLE.davidRetireAge+' in '+COLE.davidRetireYear,
-    w:'The years between the last paycheck and the first required distribution are the conversion window: Meg '+COLE.megWindowStart+' to '+COLE.megWindowEnd+', David '+COLE.davidWindowStart+' to '+COLE.davidWindowEnd+'.'},
-   {t:COLE.ruthName+', '+COLE.ruthAge+', may need assisted living at a base rate of '+COLEm('ruthAssistedBase')+' a month, and neither spouse has long-term care coverage',
-    w:'Her independent-living fee is '+COLEm('ruthMonthlyFee')+' a month today. Being ready for her is one of the household’s five stated goals.'},
-   {t:'The Dunmore stock is '+COLE.esppPct+'% of the taxable account',
-    w:'It is '+COLE.allocEspp+'% of investable assets, inside the '+COLE.ipsMaxPosition+'% policy limit, so the limit and the account tell different stories.'},
-   {t:'The wills and powers of attorney date from '+COLE.willsDate+' and name '+COLE.guardian+' as guardian of children, one of whom is now an adult',
-    w:'They also name a successor agent who has died, and there is no trust.'},
-   {t:'The prior adviser’s memo of '+COLE.memoDate+' says the Dunmore plan does not permit in-plan Roth conversion',
-    w:'The plan summary amended '+COLE.spdAmended+' permits it. The memo is signed and sourced, and it is wrong about the plan now.'},
-   {t:'Group life cover ends when each paycheck does, and Meg’s '+COLEm('megTermLife')+' term policy ends in '+COLE.megTermEnds,
-    w:'The household’s cover falls away on the same clock as the income. Meg’s individual term policy lapses two years into her retirement.'}];
-  var CASEV=[
-   {k:'A',t:'Close together: within 10 points of each other'},
-   {k:'B',t:'Meg scores higher: she tolerates more risk than David, by 10 points or more'},
-   {k:'C',t:'David scores higher: he tolerates more risk than Meg, by 10 points or more'}];
+ {t:COLE.preTaxPct+'% of the investable assets sit in pre-tax accounts',
+  w:'Every dollar of it is ordinary income to someone in some year, which is the fact the Roth question turns on.'},
+ {t:'The beneficiary form on David’s '+COLEm('davidRollover')+' rollover IRA names '+COLE.dorothyName+', who died '+COLE.dorothyDied+', and no one else',
+  w:'The form is dated '+COLE.rolloverFormDate+' and, with no surviving beneficiary, pays to the estate by default. Neither spouse has engaged with it, which is why an intake can miss it.'},
+ {t:'Meg stops work at '+COLE.megRetireAge+' in '+COLE.megRetireYear+' and David at '+COLE.davidRetireAge+' in '+COLE.davidRetireYear,
+  w:'The years with no paycheck and no required distribution are the conversion window: Meg '+COLE.megWindowStart+' to '+COLE.megWindowEnd+', David '+COLE.davidWindowStart+' to '+COLE.davidWindowEnd+'.'},
+ {t:COLE.ruthName+', '+COLE.ruthAge+', may need assisted living at a base rate of '+COLEm('ruthAssistedBase')+' a month, and neither spouse has long-term care coverage',
+  w:'Her independent-living fee is '+COLEm('ruthMonthlyFee')+' a month today. Being ready for her is one of the household’s five stated goals.'},
+ {t:'The Dunmore stock is '+COLE.esppPct+'% of the taxable account',
+  w:'It is '+COLE.allocEspp+'% of investable assets, inside the '+COLE.ipsMaxPosition+'% policy limit, so the limit and the account tell different stories.'},
+ {t:'The wills and powers of attorney date from '+COLE.willsDate+' and name '+COLE.guardian+' as guardian of children, one of whom is now an adult',
+  w:'They also name a successor agent who has died, and there is no trust.'},
+ {t:'The prior adviser’s memo of '+COLE.memoDate+' says the Dunmore plan does not permit in-plan Roth conversion',
+  w:'The plan summary amended '+COLE.spdAmended+' permits it. The memo is signed and sourced, and it is wrong about the plan now.'},
+ {t:'Group life cover ends when each paycheck does, and Meg’s '+COLEm('megTermLife')+' term policy ends in '+COLE.megTermEnds,
+  w:'The household’s cover falls away on the same clock as the income. Meg’s individual term policy lapses two years into her retirement.'}];
+/* The three letters the room types in chat. The markers are read into one of
+   them after the commit, so the live tally still works. */
+var CASEV=[
+ {k:'A',t:'Close together: within 10 points of each other'},
+ {k:'B',t:'Meg scores higher: she tolerates more risk than David, by 10 points or more'},
+ {k:'C',t:'David scores higher: he tolerates more risk than Meg, by 10 points or more'}];
   /* What the finished summary does with each fact. LEAD is the order the summary
      leads with; SIT says where each of the eight sits on the page (Document 3A). */
   var LEAD=[0,2,3];
@@ -1936,73 +2032,105 @@ var CASEF=[
    {where:'Lead 1',why:'Most of the savings has not been taxed yet, so most planning choices are choices about when, and at what rate, it will be.'},
    {where:'Open item',why:'A form to replace, not a change to the plan. The clients never raised it, so it comes from reading the designations table, not from the conversation.'},
    {where:'Lead 2',why:'The two stop dates set the clock the plan works to: the paychecks end in '+COLE.megRetireYear+' and '+COLE.davidRetireYear+', and the window that follows is where the Roth question gets decided.'},
-   {where:'Lead 3',why:'It would lift Ruth\u2019s monthly cost from '+COLEm('ruthMonthlyFee')+' to at least '+COLEm('ruthAssistedBase')+', and neither spouse has cover to meet it.'},
+   {where:'Lead 3',why:'It would lift Ruth’s monthly cost from '+COLEm('ruthMonthlyFee')+' to at least '+COLEm('ruthAssistedBase')+', and neither spouse has cover to meet it.'},
    {where:'Not on the page',why:'It did not make the one page. At '+COLE.allocEspp+'% of investable assets it is inside the '+COLE.ipsMaxPosition+'% policy limit, though it is '+COLE.esppPct+'% of the taxable account. It stays in the file.'},
    {where:'Open item',why:'The successor agent and the missing trust are on the page. They are a drafting job for counsel and do not change the numbers.'},
    {where:'Open item',why:'It changes the route a conversion would take, not whether conversion is the question. The memo is re-run, not followed.'},
    {where:'Open item',why:'The cover falls away on the same clock as the paychecks. It is a gap to size once the dates are fixed.'}];
-  var rank=[],vote=null,locked=false;
-  var gap=COLE.davidRiskScore-COLE.megRiskScore,truth=Math.abs(gap)<10?'A':(gap<0?'B':'C');
+  var rank=[],locked=false,moved={m:false,d:false};
+  var ms=COLE.megRiskScore,ds=COLE.davidRiskScore,gap=ds-ms;
+  function letter(d){return Math.abs(d)<10?'A':(d<0?'B':'C')}
+  function pts(n){return n+' point'+(n===1?'':'s')}
+  function escH(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+  var truth=letter(gap),rm=$('caseMeg'),rd=$('caseDavid'),why=$('caseWhy');
+  $('caseMegL').textContent='Meg, '+COLE.megAge+', '+COLE.megRole.toLowerCase();
+  $('caseDavidL').textContent='David, '+COLE.davidAge+', '+COLE.davidRole.toLowerCase();
   host.innerHTML=CASEF.map(function(f,i){
     return '<button type="button" class="chip caserank" data-f="'+i+'" aria-pressed="false"><span class="crk"></span><span>'+f.t+'</span></button>'}).join('');
-  $('caseVote').innerHTML=CASEV.map(function(o){
-    return '<button type="button" class="vopt" data-cv="'+o.k+'" aria-pressed="false"><span class="vk">'+o.k+'</span><span>'+o.t+'</span></button>'}).join('');
+  /* The questionnaire's band ranges are printed in the letter (Document 3B). */
+  function bandOf(n){var m=new RegExp(n+' band \\((\\d+) to (\\d+)\\)').exec(document.body.textContent||'');
+    return m?{a:+m[1],b:+m[2],l:n+' '+m[1]+' to '+m[2]}:null}
+  function track(name,you,key){
+    var bs=[bandOf(COLE.megRiskBand),bandOf(COLE.davidRiskBand)].filter(Boolean),d=you==null?null:you-key;
+    return '<p class="gtcap"><b>'+name+'.</b> '+(d==null?'The file has '+key+'.':'You placed '+you+'; the file has '+key+'. '+
+        (d===0?'Exact.':'You were '+pts(Math.abs(d))+(d>0?' high.':' low.')))+'</p>'+
+      gapTrack({min:0,max:100,you:you,key:key,youL:'you '+you,keyL:'file '+key,bands:bs,
+        aria:name+': '+(you==null?'':'your marker at '+you+', ')+'the file’s score at '+key+', on a scale of 0 to 100'})}
+  function fb(d){
+    if(Math.abs(d)<10)return 'You put them close together, which is what most couples assume of themselves. These two had never discussed it before the intake meeting. Meg’s largest tolerable one-year loss is '+COLE.megLossTolerance+'% and David’s is '+COLE.davidLossTolerance+'%.';
+    if(d<0)return 'You gave Meg the higher score. A reasonable read of a nurse manager who retires first. The file runs the other way: Meg watched her parents’ savings cut in half in a falling market, and David thinks being too careful is its own risk.';
+    if(d<25)return 'Right direction, and the distance is bigger than you placed it: '+gap+' points, three bands.';
+    if(d<45)return 'Close on both direction and distance.';
+    return 'Right direction; you overshot the distance. '+gap+' points is already three bands on this instrument.'}
   function paint(){
     all('.caserank',host).forEach(function(b){var r=rank.indexOf(+b.dataset.f);
       b.classList.toggle('act',r>=0);b.setAttribute('aria-pressed',r>=0?'true':'false');
       b.querySelector('.crk').textContent=r>=0?String(r+1):''});
-    all('[data-cv]',$('caseVote')).forEach(function(b){var on=b.dataset.cv===vote;
-      b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});
     $('caseRanked').textContent=rank.length;
-    var ready=rank.length===3&&vote!==null;
+    $('caseMegV').textContent=moved.m?rm.value:'?';$('caseDavidV').textContent=moved.d?rd.value:'?';
+    var ready=rank.length===3&&moved.m&&moved.d;
     $('caseCommit').disabled=locked||!ready;
-    $('caseMsg').textContent=locked?'Committed. The reveal is open below.':(ready?'Ready. Commit both answers.':'Rank three facts and pick one prediction.')}
+    $('caseMsg').textContent=locked?'Locked. The reveal is open below.':(ready?'Ready. Commit both answers.':'Rank three facts and move both markers.')}
+  function tally(){
+    if(!$('caseTallyBars'))return;
+    var c={},s=0;CASEV.forEach(function(o){var e=document.querySelector('[data-ct="'+o.k+'"]');
+      c[o.k]=Math.max(0,parseFloat(e&&e.value)||0);s+=c[o.k]});
+    $('caseTallyBars').innerHTML=s?CASEV.map(function(o){var p=c[o.k]/s*100;
+      return '<div class="drow'+(o.k===truth?' keep':'')+'"><span>'+o.k+(o.k===truth?' (the scores)':'')+'</span><span class="dbar"><span style="width:'+p.toFixed(1)+'%"></span></span><span class="pv">'+p.toFixed(0)+'%</span></div>'}).join(''):''}
+  function lock(){locked=true;rm.disabled=true;rd.disabled=true;why.readOnly=true;
+    if($('caseSkip'))$('caseSkip').disabled=true;
+    all('.caserank',host).forEach(function(b){b.disabled=true})}
   function reveal(committed){
-    var ms=COLE.megRiskScore,ds=COLE.davidRiskScore,d='';
-    if(committed){
-      var ok=vote===truth;
-      d+='<span class="cz">Your commitment</span><b>Your three, in rank order</b><ol style="margin:6px 0 10px;padding-left:20px">'+
-        rank.map(function(i){return '<li>'+CASEF[i].t+'</li>'}).join('')+'</ol>'+
-        '<b>Your prediction, '+vote+':</b> '+(ok?'right.':'not this time.')+' Meg scored '+ms+' and David '+ds+', '+Math.abs(gap)+' points apart.'}
-    else d+='<span class="cz">The scores</span>Meg scored '+ms+' and David '+ds+', '+Math.abs(gap)+' points apart.';
-    $('caseOut').className='readout on';$('caseOut').innerHTML=d;
-    $('caseScores').innerHTML=
-      '<div class="drow keep"><span>Meg</span><span class="dbar"><span style="width:'+ms+'%"></span></span><span class="pv">'+ms+'</span></div>'+
-      '<div class="drow keep"><span>David</span><span class="dbar"><span style="width:'+ds+'%"></span></span><span class="pv">'+ds+'</span></div>';
+    var o='';
+    if(committed){var pm=+rm.value,pd=+rd.value,d=pd-pm;
+      o='<span class="cz">Your two markers against the file</span>'+track('Meg',pm,ms)+track('David',pd,ds)+
+        '<p style="margin:0 0 8px">You put them <b>'+pts(Math.abs(d))+' apart</b>'+(d===0?'':', with '+(d>0?'David':'Meg')+' higher')+
+        '. The file has them '+Math.abs(gap)+' apart, David higher: three bands.</p><div class="fx">'+fb(d)+'</div>'+
+        '<p class="dim mono" style="font-size:var(--fs-label);margin:10px 0 0">In a live room, your markers say '+letter(d)+': '+CASEV[['A','B','C'].indexOf(letter(d))].t+'.</p>'}
+    else o='<span class="cz">The two scores in the file</span>'+track('Meg',null,ms)+track('David',null,ds)+
+      '<p style="margin:0">'+Math.abs(gap)+' points apart, David higher: three bands. No marker of yours is drawn, because none was committed.</p>';
+    var bl=[bandOf(COLE.megRiskBand),bandOf(COLE.davidRiskBand)].filter(Boolean).map(function(x){return x.l}).join(' and ');
+    if(bl)o+='<p class="dim" style="font-size:var(--fs-label);margin:8px 0 0">Shaded on each track, the two bands the letter names: '+bl+'. Dashed marker: yours. Solid marker: the file.</p>';
+    $('caseOut').className='readout on';$('caseOut').innerHTML=o;
+    $('caseScores').innerHTML='';
     var shared=0;if(committed)rank.forEach(function(i){if(LEAD.indexOf(i)>=0)shared++});
     var l='<span class="cz">What the finished summary leads with</span>';
-    if(committed)l+='<p style="margin:0 0 8px">Your three and the summary&rsquo;s lead share <b>'+shared+' of 3</b> facts.</p>';
-    l+='<ol style="margin:6px 0 4px;padding-left:20px">'+LEAD.map(function(i){return '<li>'+CASEF[i].t+'</li>'}).join('')+'</ol>'+
-      '<ul class="cf-sit">'+CASEF.map(function(f,i){
+    if(committed){var w=why.value.replace(/^\s+|\s+$/g,'');
+      l+='<p style="margin:0 0 8px">Your three and the summary’s lead share <b>'+shared+' of 3</b> facts.</p>'+
+        '<p style="margin:0 0 8px"><b>Your reason for your first choice:</b> '+(w?escH(w):'<span class="dim">none written</span>')+
+        '<br><b>Where the summary put that fact:</b> '+SIT[rank[0]].where+'. '+SIT[rank[0]].why+'</p>'}
+    l+='<ul class="cf-sit">'+CASEF.map(function(f,i){
         var lead=LEAD.indexOf(i)>=0,mine=committed&&rank.indexOf(i)>=0;
         return '<li><span class="cf-where'+(lead?' lead':'')+'">'+SIT[i].where+'</span>'+
           (mine?'<span class="cf-where">Your #'+(rank.indexOf(i)+1)+'</span>':'')+f.t+'. '+f.w+
           '<span class="why">Why it sits there: '+SIT[i].why+'</span></li>'}).join('')+'</ul>';
     $('caseLead').className='readout on';$('caseLead').innerHTML=l;
-    var n='<span class="cz">What the file says about the two scores</span>Meg is '+COLE.megRiskBand+' and David is '+COLE.davidRiskBand+': three bands apart. The largest one-year loss each would tolerate before wanting to change the plan is '+
+    $('caseNotes').className='readout on';
+    $('caseNotes').innerHTML='<span class="cz">What the file says about the two scores</span>Meg is '+COLE.megRiskBand+' and David is '+COLE.davidRiskBand+': three bands apart. The largest one-year loss each would tolerate before wanting to change the plan is '+
       COLE.megLossTolerance+'% for Meg and '+COLE.davidLossTolerance+'% for David. The couple had never discussed it before the intake meeting.'+
       '<div class="fx">So the letter cannot open with &ldquo;your risk tolerance&rdquo;. Its first job is to say that there are two, and that neither is wrong.</div>';
-    $('caseNotes').className='readout on';$('caseNotes').innerHTML=n;
-    $('caseReveal').classList.remove('hidden')}
+    $('caseReveal').classList.remove('hidden');tally()}
+  function done(){var g=document.querySelector('[data-gate="gcase"]')?'gcase':'gcommit';mark(g);
+    if($('caseReveal').scrollIntoView)$('caseReveal').scrollIntoView();
+    if($('caseReveal').focus)$('caseReveal').focus()}
   host.addEventListener('click',function(e){
     var b=e.target.closest('.caserank');if(!b||locked)return;
     var i=+b.dataset.f,pos=rank.indexOf(i);
     if(pos>=0)rank.splice(pos,1);else if(rank.length<3)rank.push(i);
     paint()});
-  $('caseVote').addEventListener('click',function(e){
-    var b=e.target.closest('[data-cv]');if(!b||locked)return;
-    vote=b.dataset.cv;paint()});
+  rm.addEventListener('input',function(){moved.m=true;paint()});
+  rd.addEventListener('input',function(){moved.d=true;paint()});
   $('caseCommit').onclick=function(){
-    if(locked||rank.length<3||vote===null)return;
-    locked=true;reveal(true);paint();mark('gcommit');
-    $('caseSkip').disabled=true;
-    if($('caseReveal').scrollIntoView)$('caseReveal').scrollIntoView();
-    if($('caseReveal').focus)$('caseReveal').focus()};
-  $('caseSkip').onclick=function(){
+    if(locked||rank.length<3||!moved.m||!moved.d)return;
+    lock();reveal(true);paint();done()};
+  if($('caseSkip'))$('caseSkip').onclick=function(){
     if(locked)return;
-    reveal(false);mark('gcommit');
-    if($('caseReveal').scrollIntoView)$('caseReveal').scrollIntoView();
-    if($('caseReveal').focus)$('caseReveal').focus()};
+    lock();reveal(false);paint();done()};
+  if($('caseTallyIn')){
+    $('caseTallyIn').innerHTML=CASEV.map(function(o){
+      return '<label class="mono dim" style="font-size:12px">'+o.k+' <input type="text" inputmode="numeric" data-ct="'+o.k+'" placeholder="0" style="width:70px" aria-label="Chat count for answer '+o.k+'"></label>'}).join('');
+    all('[data-ct]').forEach(function(i){i.addEventListener('input',tally)})}
+  if(typeof onRevealAll==='function')onRevealAll(function(){if(!locked){lock();reveal(false);paint()}});
   paint()})();
 
 /* ===== 3 deliverable: print ===== */

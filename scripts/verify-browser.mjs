@@ -310,14 +310,20 @@ for (const rel of LESSONS) {
         }
       };
       const one = () => { const r = document.querySelector('#s2dist .drow'); if (r) r.click(); };
+      /* Since 2026-12-09 the bars are drawn only after the learner locks two
+         predictions, so the drive locks first, the way a student would. */
+      document.querySelector('#s2p1 button').click();
+      document.querySelector('#s2p2 button').click();
+      document.getElementById('s2lock').click();
+      const drawn = document.querySelectorAll('#s2dist .drow').length;
       document.getElementById('s2reset').click();
       scan('0');
       for (let i = 1; i <= 6; i++) { one(); scan(String(i)); }
       document.getElementById('s2reset').click();
       scan('0 after reset');
-      return { bad, placed: document.getElementById('s2count').textContent };
+      return { bad, drawn, placed: document.getElementById('s2count').textContent };
     });
-    say(samp.bad.length === 0 && samp.placed === '0',
+    say(samp.bad.length === 0 && samp.placed === '0' && samp.drawn === 5,
         `s02 no retired Part K figure renders, and every distribution sums to 100 ranked (8 states)` +
         (samp.bad.length ? `\n        ${samp.bad.slice(0, 4).join('\n        ')}` : ''));
   }

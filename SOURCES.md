@@ -1137,6 +1137,7 @@ used_for.session-4: effort as the setting you change on current models (Appendix
 used_for.session-0.1: that the model menu sets three things (the model, the effort and thinking) and that higher effort is more thorough, slower and uses limits faster (section 01 and the vocabulary card)
 last_retrieved.session-0.1: 2026-12-08
 figures.session-0.1: three settings in the model menu; no level is named on the page (FACTS claude-effort-menu; read in full 2026-12-08, findings/P5-batch-3.md)
+used_for.session-1: that the model menu sets the model, the effort and thinking, that each model has a recommended level marked as the default, and that higher effort is more thorough, slower and uses limits faster (section 05, step 1b, and the glossary card)
 ```
 
 ## src-memory
@@ -1161,6 +1162,7 @@ last_retrieved.session-0.1: 2026-12-08
 figures.session-0.1: memory on by default for Free, Pro, Max and Ultra; on Team and Enterprise most organizations created on or after 31 October 2026 start with it on for each member and older ones with it off until the member turns it on; managed under Settings > Your Claude (Settings > Memory in the older layout); never saved: government ID numbers, criminal history, financial account numbers, immigration status; deleting a chat does not delete the memory made from it (read in full 2026-12-08, findings/P5-batch-4.md)
 used_for.session-2: Appendix B4, memory as a source of run-to-run difference
 used_for.session-4: the memory flip card in the then-and-now deck: memory saved as a set of topics as you chat, on by default on consumer plans (Appendix D6)
+used_for.session-1: the opening recall, item 1: that a new chat starts empty apart from what custom instructions and memory add
 ```
 
 ## src-models
@@ -1223,6 +1225,7 @@ used_for.session-0.1: what Instructions for Claude and project instructions are,
 last_retrieved.session-0.1: 2026-10-13
 figures.session-0.1: Instructions for Claude apply to all of a user's conversations; project instructions apply only to chats in that project; Free accounts can create five projects (read in full 2026-10-13)
 used_for.session-2: Appendix B4, standing instructions as a source of run-to-run difference
+used_for.session-1: the opening recall, item 2: that custom instructions saved in Settings apply to every conversation on the account
 ```
 
 ## src-tools3
@@ -3004,6 +3007,7 @@ scope:          Incognito chats are temporary conversations not saved to chat hi
 used_for.session-0.1: what an incognito chat leaves out, that it is retained for 30 days by default, where it opens, and that Team and Enterprise exports include it (section 07)
 last_retrieved.session-0.1: 2026-12-08
 figures.session-0.1: 30 days default retention (read in full 2026-10-13)
+used_for.session-1: the opening recall, item 4: that an incognito chat is kept out of history and memory and is still retained for 30 days by default
 ```
 
 ## src-claude-projects
@@ -3048,6 +3052,7 @@ scope:          Connectors let Claude access a user's apps and services, retriev
 used_for.session-0.1: what a connector is, that Claude inherits the user's permissions in the service, the warning that connecting can change data, and the owner step on Team and Enterprise (section 05)
 last_retrieved.session-0.1: 2026-12-08
 figures.session-0.1: none typed
+used_for.session-1: the opening recall, item 3: that a connector reaches what the user's own login can reach and may be able to change it
 ```
 
 ## src-3b1b-llm
@@ -3190,6 +3195,7 @@ moving_target:  true
 figure_class:   vendor_policy
 recheck_before: every teaching of the Session 1 disclosure discussion and Session 4 section 01
 scope:          The High-risk Use Case Requirements as rewritten for 12 November 2026: finance is named (personalized recommendations on specific investment products, individual tax advice, return preparation), with two duties, review by a qualified person before the output is delivered as advice and disclosure that AI was used. A vendor contract term, not a regulation.
+used_for.session-1: the two quotations in the section 06 complication: the finance entry in the high-risk uses, and the duty to tell the person who receives the advice that AI was used; and that a qualified person reviews such an output before it is delivered as advice
 ```
 
 ## src-claude-financial-advisors
@@ -3319,6 +3325,7 @@ moving_target:  true
 figure_class:   vendor product documentation
 recheck_before: every teaching of Session 2; the page is replaced when a newer model ships
 scope:          OpenAI's guide for its newest API models (GPT-6.2 Astra and Sol). Used for: "specify the outcome the model should complete and which decisions need the user's input"; revisit "be concise"; "Treat your final answer as the user's first look at your work"; and the unsupported sampling parameters (FACTS openai-sampling-params-unsupported). The longer GPT-5.6 guide (developers.openai.com/api/docs/guides/prompt-guidance-gpt-5p6, also read in full) carries "Describe the destination rather than prescribing every step" and "Avoid unnecessary absolute rules"; the current page does not repeat those lines.
+used_for.session-1: that the current OpenAI reasoning models do not take a temperature setting (section 02)
 ```
 
 ## src-openai-model-guide-gpt6

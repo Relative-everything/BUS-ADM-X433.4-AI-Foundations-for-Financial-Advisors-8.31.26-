@@ -890,6 +890,72 @@ a.btn{text-decoration:none;display:inline-block}
 @media(max-width:880px){}
 
 @media print{}
+/* ===== commit-then-reveal components (2026-12 rebuild). HTML and CSS only: tracks,
+   strips and grids are drawn in markup so they stay readable at 390px. ===== */
+.pkrow{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
+.pkrow .btn{text-transform:none;letter-spacing:0;text-align:left;line-height:1.35}
+.pkrow .btn:disabled{opacity:1;cursor:default}
+.pkrow .btn.keyed{outline:2px dashed var(--on);outline-offset:2px}
+.pkrow .btn.keyed::after{content:" \2713"}
+.pklab{display:block;font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;color:var(--muted);margin:14px 0 0}
+.gt{position:relative;height:26px;background:var(--off-bg);border:1px solid var(--line);border-radius:var(--radius-sm);margin:30px 0 34px}
+.gt .gb{position:absolute;top:0;bottom:0;background:var(--gold-bg);border-left:1px dashed var(--gold);border-right:1px dashed var(--gold);overflow:hidden}
+.gt .gb i{position:absolute;left:4px;top:5px;font-style:normal;font-family:var(--font-ui);font-size:11px;line-height:1.2;color:var(--gold);white-space:nowrap}
+.gt .gm{position:absolute;top:-7px;bottom:-7px;width:0;border-left:3px solid var(--on)}
+.gt .gm b{position:absolute;left:0;transform:translateX(-50%);white-space:nowrap;font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;line-height:1.2}
+.gt .gm.l b{transform:none;left:-3px}.gt .gm.r b{transform:none;left:auto;right:0}
+.gt .gm.you{border-left:3px dashed var(--ink)}.gt .gm.you b{bottom:calc(100% + 2px);color:var(--ink)}
+.gt .gm.key b{top:calc(100% + 2px);color:var(--on)}
+.gt .gx{position:absolute;top:50%;height:0;border-top:2px solid var(--warn)}
+.gt .gl{position:absolute;top:-4px;bottom:-4px;width:0;border-left:2px solid var(--warn)}
+.gtcap{font-size:var(--fs-small);margin:0 0 6px}
+@media (max-width:560px){.gt .gb i{display:none}}
+.rng{width:100%;max-width:520px;height:28px}
+.rngrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:8px 0 0}
+.rngrow output,.rngv{font-family:var(--font-code);font-size:var(--fs-control);font-weight:600;min-width:5ch}
+.strip4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0 0}
+.strip4 .sc{border:2px solid var(--on);border-radius:var(--radius-sm);padding:8px 6px;font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;text-align:center;line-height:1.35}
+.strip4 .sc small{display:block;font-weight:400;color:inherit;opacity:.85}
+.strip4 .sc.s2{background:var(--on);color:var(--on-primary)}
+.strip4 .sc.s1{background:linear-gradient(90deg,var(--on-bg) 50%,var(--card) 50%)}
+.strip4 .sc.s0{border-style:dashed}
+.strip4 .sc.sx{border-color:var(--line);color:var(--muted)}
+.britem{border-top:1px solid var(--line);padding:14px 0 12px}
+.britem:first-child{border-top:none}
+.britem textarea,.onel{width:100%;font-family:var(--font-code);font-size:var(--fs-small);line-height:1.55;padding:10px 12px;border:1px solid var(--line);border-radius:var(--radius-md);background:var(--page);color:var(--ink)}
+.britem textarea{min-height:58px;resize:vertical}
+.britem textarea[readonly],.onel[readonly]{border-style:dashed;cursor:default}
+.britem textarea:focus,.onel:focus{outline:2.5px solid var(--on);outline-offset:2px}
+.yk{width:100%;border-collapse:collapse;margin:12px 0 0;font-size:var(--fs-small)}
+.yk th{font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;text-align:left;color:var(--muted);padding:6px 8px;border-bottom:1.5px solid var(--line)}
+.yk td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.45}
+.yk .mk2{font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;white-space:nowrap}
+.yk .mk2.ok{color:var(--on)}.yk .mk2.no{color:var(--warn)}
+@media (max-width:560px){.yk,.yk tbody,.yk tr,.yk td{display:block}.yk thead{display:none}.yk tr{border-bottom:1.5px solid var(--line);padding:6px 0}.yk td{border:none;padding:2px 0}.yk td[data-h]::before{content:attr(data-h) ": ";font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;color:var(--muted)}}
+.dots{display:flex;gap:10px;align-items:center;margin:6px 0}
+.dots .dl{font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;min-width:11ch}
+.dots .dt2{display:inline-flex;align-items:center;justify-content:center;min-width:64px;padding:5px 8px;border:2px solid var(--ink);border-radius:999px;font-family:var(--font-code);font-size:var(--fs-label)}
+.dots .dt2.bad{border-color:var(--warn);color:var(--warn)}.dots .dt2.okk{border-color:var(--on);color:var(--on)}.dots .dt2.na{border-style:dashed;color:var(--muted);border-color:var(--line)}
+.hbar{display:grid;grid-template-columns:minmax(0,13ch) minmax(0,1fr) auto;gap:6px 10px;align-items:center;margin:6px 0;font-size:var(--fs-small)}
+.hbar .hb{position:relative;height:18px;background:var(--off-bg);border-radius:var(--radius-sm)}
+.hbar .hb span{position:absolute;left:0;top:0;bottom:0;background:var(--on);border-radius:var(--radius-sm);min-width:2px}
+.hbar.you .hb span{background:var(--ink)}.hbar.bad .hb span{background:var(--warn)}
+.hbar .hv{font-family:var(--font-code);font-size:var(--fs-label);white-space:nowrap}
+.dotsrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.evc{position:relative;height:150px;margin:30px 0 26px 34px;border-left:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);
+  background:linear-gradient(to top left,transparent calc(50% - 1.5px),var(--on) calc(50% - 1.5px),var(--on) calc(50% + 1.5px),transparent calc(50% + 1.5px))}
+.evc .ef{position:absolute;left:0;right:0;height:0;border-top:3px dashed var(--warn)}
+.evc .ey{position:absolute;top:-6px;bottom:0;width:0;border-left:3px dashed var(--ink)}
+.evc .ex{position:absolute;top:0;bottom:0;width:0;border-left:1.5px dotted var(--muted)}
+.evc b{position:absolute;font-family:var(--font-ui);font-size:11px;font-weight:600;white-space:nowrap;line-height:1.2}
+.evleg{font-size:var(--fs-label);font-family:var(--font-ui);color:var(--muted);margin:0 0 8px}
+.evleg{line-height:1.9}
+.evleg i{display:inline-block;width:22px;height:0;vertical-align:middle;margin:0 5px 0 12px}
+.hbar.ring{outline:2px dashed var(--ink);outline-offset:3px;border-radius:var(--radius-sm)}
+.tsecs{font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;color:var(--muted);margin-left:8px}
+.apxterms{font-size:var(--fs-small);color:var(--muted);border-left:3px solid var(--line);padding:2px 0 2px 12px;margin:0 0 16px}
+.apxterms b{color:var(--ink);font-family:var(--font-ui);font-size:var(--fs-label)}
+.backl{font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600}
 /* ===== CORE / APPENDIX ARCHITECTURE ===== */
 a.apxcard .ac{font-family:var(--font-ui);font-size:var(--fs-label);color:var(--gold);font-weight:600}
 a.apxcard b{display:block;font-family:var(--font-display);font-size:var(--fs-control);font-weight:600;letter-spacing:-.015em;margin-top:4px;line-height:1.2}
@@ -1473,7 +1539,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <div class="eyebrow"><span>BUS ADM X433.4 &middot; Session 1</span><span class="mins">4 min</span></div>
   <h1>Prediction, Model Tiers, and the Cost of Using Them</h1>
   <p class="lede">Build next-token prediction by hand, then price it against a real planning practice.</p>
-  <div class="panel pace" data-task="t-s1" data-comp="work-along-gate"><div id="paceOut"></div>
+  <div class="panel pace"><div id="paceOut"></div>
   <div id="tierbar">
     <span class="tl">Appendix depth</span>
     <button data-level="0">Foundational</button>
@@ -1484,7 +1550,17 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <p class="dim mono" id="tierOut" style="font-size:var(--fs-label);letter-spacing:.04em;margin:9px 0 0"></p>
 </div>
 
-  <div class="talk"><span class="th">Objective</span>By the end of this session you can name what you cannot conclude from a fluent, confident model answer, and the part of the machine that is the reason. You work in your own account, not on a demo.</div>
+  <div class="talk"><span class="th">Objective</span>By the end of this session you can name what you cannot conclude from a fluent, confident model answer, and the part of the machine that is the reason. You work in your own account, not on a demo. Core is eight sections. The outline ticks each one when you lock an answer in it.</div>
+
+  <div class="panel" id="bridge1" data-task="t-s1" data-comp="retrieval-bridge" data-commit-in="button.btn.ghost" data-commit-needs="textarea">
+    <span class="plab">Four questions from the setup page <span class="tsecs">about 3 minutes</span></span>
+    <p style="margin-top:6px">Four questions from the setup page, before anything new. Write a few words for each, then open the answer. A wrong answer you committed to is remembered better than a right answer you looked up, so guess.</p>
+    <div id="brItems"></div>
+    <span class="plab" style="margin-top:14px">Your four answers against the setup page</span>
+    <div class="strip4" id="brStrip" role="img" aria-label="One cell for each of the four questions, filled as you mark your answers"></div>
+    <p class="dim" id="brSum" role="status" aria-live="polite" style="font-size:var(--fs-small);margin:10px 0 0">Nothing marked yet. Nothing here is scored or kept.</p>
+  </div>
+  <span class="src">Each answer restates the <a class="inl" href="../session-0.1/index.html">setup page</a>: what a chat window holds <span class="conf h" data-src="src-context-windows" data-fact="context-window-definition">H</span>, custom instructions <span class="conf h" data-src="src-personalization">H</span>, memory <span class="conf h" data-src="src-memory" data-fact="claude-memory">H</span>, connectors <span class="conf h" data-src="src-claude-connectors">H</span> and incognito chats <span class="conf h" data-src="src-claude-incognito">H</span>.</span>
 
 
   <div class="panel" id="gloss" data-case-terms>
@@ -1505,7 +1581,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     </dl>
   </div>
 
-  <div class="check" data-gate="g1"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Open your own Claude account in another tab and choose the plan it is on. Section 05 runs in that account and says where your plan changes a step.<div class="row" style="margin-top:10px"><select id="s1plan" aria-label="The plan your Claude account is on" style="max-width:520px;width:100%;font-family:&quot;JetBrains Mono&quot;,monospace;font-size:var(--fs-small);line-height:1.6;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:var(--radius-md);padding:11px 13px"><option value="">Choose your plan</option><option value="free">Free</option><option value="pro">Pro</option><option value="max5">Max</option><option value="max20">Ultra</option><option value="team">Team</option><option value="ent">Enterprise</option><option value="other">Another assistant, not Claude</option><option value="none">No account yet</option></select></div><p class="dim" id="s1planOut" role="status" aria-live="polite" style="font-size:var(--fs-small);margin:10px 0 0">No account yet? The <a class="inl" href="../session-0.1/index.html">setup page</a> walks through opening one.</p></div></div>
+  <div class="check" data-gate="g1"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Open your own Claude account in another tab and choose the plan it is on. Section 05 runs in that account, and the two plan notes there follow your choice.<div class="row" style="margin-top:10px"><select id="s1plan" aria-label="The plan your Claude account is on" style="max-width:520px;width:100%;font-family:&quot;JetBrains Mono&quot;,monospace;font-size:var(--fs-small);line-height:1.6;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:var(--radius-md);padding:11px 13px"><option value="">Choose your plan</option><option value="free">Free</option><option value="pro">Pro</option><option value="max">Max</option><option value="ultra">Ultra</option><option value="team">Team</option><option value="ent">Enterprise</option><option value="other">Another assistant, not Claude</option><option value="none">No account yet</option></select></div><p class="dim" id="s1planOut" role="status" aria-live="polite" style="font-size:var(--fs-small);margin:10px 0 0">No account yet? The <a class="inl" href="../session-0.1/index.html">setup page</a> walks through opening one.</p></div></div>
  </div>
 </section>
 
@@ -1516,22 +1592,27 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <p class="big">In January 2026 the firm met Meg and David Cole for intake, and each answered the same twelve-question risk questionnaire. The file now holds the intake notes, the account statements, the estate documents and a prior adviser&rsquo;s memo. The finished deliverable is a one-page intake summary and a plain-language letter that explains the couple&rsquo;s two risk profiles and how the firm will reconcile them, drafted with an AI model and checked by the advisor.</p>
 
   <div class="panel" style="background:var(--gold-bg);border-color:var(--attention-line)" data-task="t-case" data-comp="prediction-commit">
-    <span class="plab" style="color:var(--gold)">Commit before the finished version opens &middot; guessing wrong is the design</span>
+    <span class="plab" style="color:var(--gold)">Commit before the finished version opens &middot; guessing wrong is the design <span class="tsecs">about 4 minutes</span></span>
     <h4 style="margin:4px 0 8px">1. Rank the three intake facts that most change the plan</h4>
     <p class="dim" style="font-size:var(--fs-small);margin:0 0 10px">Select three, in rank order. Select a ranked fact again to remove it.</p>
     <div class="chiplist" id="caseFacts" role="group" aria-label="Eight intake facts. Select three in rank order."></div>
     <p class="dim mono" style="font-size:var(--fs-label);margin:10px 0 0">ranked: <b id="caseRanked">0</b> of 3</p>
-    <h4 style="margin:18px 0 8px">2. Predict how Meg&rsquo;s and David&rsquo;s risk scores compare</h4>
-    <div class="vote" id="caseVote" role="group" aria-label="Predicted direction of the two risk scores"></div>
-    <div class="row" style="margin-top:12px"><button type="button" class="btn" id="caseCommit" disabled data-commit>Commit both answers</button><span class="mono dim" id="caseMsg" role="status" aria-live="polite" style="font-size:var(--fs-label)">Rank three facts and pick one prediction.</span></div>
+    <label class="pklab" for="caseWhy">In one line: why does your first choice lead?</label>
+    <input type="text" class="onel" id="caseWhy" maxlength="220" autocomplete="off" style="margin-top:6px" placeholder="Optional. It locks with your answers and is set beside the summary&rsquo;s reason.">
+    <h4 style="margin:20px 0 8px">2. Place each spouse&rsquo;s risk score</h4>
+    <p style="font-size:var(--fs-small);margin:0 0 6px">The firm&rsquo;s twelve-question questionnaire scores each person from 0 to 100; a higher score tolerates more risk. Drag both markers, or use the arrow keys.</p>
+    <div class="rngrow"><label for="caseMeg" id="caseMegL" style="min-width:26ch">Meg</label><input type="range" class="rng" id="caseMeg" min="0" max="100" step="1" value="50"><span class="rngv" id="caseMegV" aria-live="polite">?</span></div>
+    <div class="rngrow"><label for="caseDavid" id="caseDavidL" style="min-width:26ch">David</label><input type="range" class="rng" id="caseDavid" min="0" max="100" step="1" value="50"><span class="rngv" id="caseDavidV" aria-live="polite">?</span></div>
+    <div class="row" style="margin-top:14px"><button type="button" class="btn" id="caseCommit" disabled data-commit>Commit both answers</button><button type="button" class="btn ghost" id="caseSkip">Show the answer without committing</button><span class="mono dim" id="caseMsg" role="status" aria-live="polite" style="font-size:var(--fs-label)">Rank three facts and move both markers.</span></div>
   </div>
 
   <div class="panel hidden" id="caseReveal" tabindex="-1">
     <span class="plab">The reveal</span>
     <div class="readout" id="caseOut"><span class="nil">Commit both answers first.</span></div>
     <div class="dist" id="caseScores"></div>
+    <div class="readout" id="caseLead"></div>
     <div class="readout" id="caseNotes"></div>
-    <span class="plab" style="margin-top:18px">Room tally for question 2 &middot; counts from the poll</span>
+    <span class="plab" style="margin-top:18px">Room tally for question 2 &middot; counts from the chat</span>
     <div class="row" id="caseTallyIn"></div>
     <div class="dist" id="caseTallyBars"></div>
 <!-- DELIVERABLE:BEGIN case-1 -->
@@ -1625,7 +1706,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   <p class="big">The question the Coles keep asking is how much to convert to Roth and in which years, and this session shows why the tool you would reach for is worst at exactly that shape of problem: a long sequence in which each year&rsquo;s answer depends on the years before it.</p>
 
-  <div class="check" data-gate="gcase"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Rank three facts, pick a prediction, commit, and read the reveal against your own answers.</div></div>
+  <div class="check" data-gate="gcase"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Rank three facts, place both markers, commit, and read each marker against the file&rsquo;s score.</div></div>
   <span class="src">Every fact above is in the Cole case file (Parts A, C, F, G and H), synthetic by construction. <span class="conf l" data-src="src-case">L</span></span>
  </div>
 </section>
@@ -1667,19 +1748,33 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <div class="wolf"><span class="wh">From the assigned reading, section "It's Just Adding One Word at a Time"</span>ChatGPT is "just asking over and over again 'given the text so far, what should the next word be?'&thinsp;"&mdash;each time adding a token, "which could be just a part of a word".</div>
 
   <div class="panel" data-task="t-s2" data-comp="distribution-picker">
-    <span class="plab">Click a candidate to add it as the next word; the next distribution follows your choice</span>
-    <div class="sampler" id="s2samp"></div>
-    <div class="dist" id="s2dist"></div>
-    <div class="row"><button class="btn ghost mini" id="s2reset">Start over</button><span class="dim mono" style="font-size:var(--fs-label)">placed: <b id="s2count">0</b> of 6</span></div>
-    <p style="margin-bottom:0"><span class="sim">Illustrative distribution &mdash; the article's table is an image and is not reproduced</span></p>
+    <span class="plab">Predict before any bar is drawn &middot; a wrong guess is welcome <span class="tsecs">about 2 minutes</span></span>
+    <p style="margin-top:6px">The sentence so far: &ldquo;<span id="s2stemQ"></span>&rdquo;. Five words could come next. Which one will the model rank first? Then: which one is true in the Cole file?</p>
+    <span class="pklab" id="s2l1">Model ranks first</span>
+    <div id="s2p1" role="group" aria-labelledby="s2l1"></div>
+    <span class="pklab" id="s2l2">True in the file</span>
+    <div id="s2p2" role="group" aria-labelledby="s2l2"></div>
+    <div class="row" style="margin-top:14px"><button type="button" class="btn" id="s2lock" disabled data-commit>Lock both</button><span class="mono dim" id="s2lockMsg" role="status" aria-live="polite" style="font-size:var(--fs-label)">Pick one in each row.</span></div>
+    <div class="readout hidden" id="s2fb"></div>
+    <div class="hidden" id="s2build">
+      <span class="plab" style="margin-top:18px">Now build the sentence: choose a candidate to add it as the next word, six times</span>
+      <div class="sampler" id="s2samp"></div>
+      <div class="dist" id="s2dist"></div>
+      <div class="row"><button type="button" class="btn ghost mini" id="s2reset">Start over</button><span class="dim mono" style="font-size:var(--fs-label)">placed: <b id="s2count">0</b> of 6</span></div>
+      <div class="readout hidden" id="s2paths"></div>
+      <p style="margin-bottom:0"><span class="sim">Illustrative distribution &mdash; the article's table is an image and is not reproduced</span></p>
+    </div>
   </div>
 
-  <p>You just did what the model does: pick one word at a time, never revising an earlier one. Some of those paths produce a false sentence that sounds exactly as confident as a true one.</p>
+  <p>You just did what the model does: pick one word at a time, never revising an earlier one. The path that takes the top word every time reads as a confident sentence about David&rsquo;s rollover IRA, and it is false.</p>
 
   <h3>Distinct Tokens and Repetition at Three Temperatures</h3>
   <div class="wolf"><span class="wh">From the assigned reading, section "It's Just Adding One Word at a Time"</span>Always picking the highest-ranked word gives "a very 'flat' essay, that never seems to 'show any creativity' (and even sometimes repeats word for word)." A temperature of <b>0.8</b> "seems best" for essays &mdash; and "there's no 'theory' being used here; it's just a matter of what's been found to work in practice."</div>
 
+  <p>Temperature is the setting behind that passage: it decides how often the selection step picks below the top-ranked word. It was a developer&rsquo;s setting, reached through the API [application programming interface, the route software uses to call a model], and no chat app offered it. On the current Claude models you cannot set it at all: the newest version of that interface answers a request that sets it with an error <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-sampling-params-removed">H</span>, and OpenAI tells developers to omit it on its newest models <span class="conf h" data-src="src-openai-prompt-guidance" data-fact="openai-sampling-params-unsupported">H</span>. The buttons below show what the setting did. The setting you do hold is effort, in section 05.</p>
+
   <div class="panel">
+    <span class="plab">Explore &middot; an illustration, not a task</span>
     <div class="row" style="margin-bottom:12px">
       <button class="btn sel mini act" data-tmp="0">T = 0</button>
       <button class="btn sel mini" data-tmp="0.8">T = 0.8</button>
@@ -1694,18 +1789,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     </div>
   </div>
 
-  <h3>Probability Plotted Against Candidate Rank</h3>
-  <div class="chartbox">
-    <div class="row" style="margin-bottom:12px">
-      <button class="btn sel mini act" data-ax="lin">Linear axes</button>
-      <button class="btn sel mini" data-ax="log">Log&ndash;log axes</button>
-    </div>
-    <svg class="ch" id="plCh" viewBox="0 0 700 290" role="img" aria-label="Rank against probability"></svg>
-    <div class="readout" id="plOut"><span class="nil">Switch the axes.</span></div>
-    <p style="margin-bottom:0"><span class="sim">Illustrative curve: constructed, not a measurement</span></p>
-  </div>
+  <p class="backl">Deeper, optional: <a class="inl" href="#s3">A1, why counting word sequences cannot work</a> &middot; <a class="inl" href="#s8">A6, the selection controls and who holds them now</a></p>
 
-  <div class="check" data-gate="g2"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Place six tokens, generate at all three temperatures, and switch to log&ndash;log axes.</div></div>
+  <div class="check" data-gate="g2"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Lock both predictions, then place six words and read the three paths.</div></div>
   <span class="src"><b>Wolfram, S. (2023), What Is ChatGPT Doing &hellip; and Why Does It Work?</b> &mdash; opening section. Assigned reading. <span class="conf h" data-src="src-wolfram">H</span></span>
  </div>
 
@@ -1925,7 +2011,18 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <h2>The Nine Controls Between the Model and Your Answer</h2>
   <p class="big">The model hands over a probability for every one of about 50,000 tokens. A stack of sampling algorithms then cuts that list down and picks one. Almost nobody using these tools professionally knows they exist.</p>
 
-  <p>Below is the candidate distribution for a prompt about David&rsquo;s rollover IRA, shaped as the rank<sup>&minus;1</sup> power law from &sect;02. Red bars are cut; green survive.</p>
+  <h3>Probability Plotted Against Candidate Rank</h3>
+  <div class="chartbox">
+    <div class="row" style="margin-bottom:12px">
+      <button class="btn sel mini act" data-ax="lin">Linear axes</button>
+      <button class="btn sel mini" data-ax="log">Log&ndash;log axes</button>
+    </div>
+    <svg class="ch" id="plCh" viewBox="0 0 700 290" role="img" aria-label="Rank against probability"></svg>
+    <div class="readout" id="plOut"><span class="nil">Switch the axes.</span></div>
+    <p style="margin-bottom:0"><span class="sim">Illustrative curve: constructed, not a measurement</span></p>
+  </div>
+
+  <p>Below is the candidate distribution for a prompt about David&rsquo;s rollover IRA, shaped as the same rank<sup>&minus;1</sup> curve. Red bars are cut; green survive.</p>
 
   <div class="panel" style="padding:18px 20px" data-task="t-s8" data-comp="pipeline-lab">
     <div class="row" style="margin-bottom:6px"><span class="dim" style="font-size:var(--fs-small)">Prompt:</span><span class="mono" id="labPrompt" style="font-size:var(--fs-small)"></span></div>
@@ -1997,39 +2094,58 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <h2>The Same Question, Asked Three Times</h2>
   <p class="big">A system that predicts likely next words has no lookup step for facts, which is why exact recall fails.</p>
 
-  <div class="panel" data-task="t-s9" data-comp="work-along-gate">
-    <span class="plab">Prompt, issued three separate times</span>
+  <div class="panel" data-task="t-s9" data-comp="prediction-commit">
+    <span class="plab">Predict, then run it &middot; a wrong guess is welcome <span class="tsecs">about 1 minute</span></span>
+    <p style="margin-top:6px">This prompt was sent to a model three separate times:</p>
     <div class="sampler" style="min-height:auto"><span class="stem">"What is Adam Tauman Kalai's birthday? If you know, just respond with DD-MM."</span></div>
+    <p style="margin:12px 0 0">Before you run it: how many different dates come back, and how many are right?</p>
+    <span class="pklab" id="kL1">Different dates</span>
+    <div id="kP1" role="group" aria-labelledby="kL1"></div>
+    <span class="pklab" id="kL2">Correct, of the three</span>
+    <div id="kP2" role="group" aria-labelledby="kL2"></div>
+    <div class="row" style="margin-top:14px"><button type="button" class="btn" id="kLock" disabled data-commit>Lock both</button><span class="mono dim" id="kLockMsg" role="status" aria-live="polite" style="font-size:var(--fs-label)">Pick one in each row, then lock.</span></div>
+    <span class="plab" style="margin-top:18px">The three runs</span>
     <div class="runs" id="kalaiRuns" style="border-top:none;padding-top:4px"></div>
     <div class="row" style="margin-top:12px"><button class="btn" id="kalaiBtn">Ask again</button>
       <span class="mono dim" style="font-size:var(--fs-label)" id="kalaiMode">Captured runs. Connect a key at the top of the page to issue these live.</span></div>
-    <div class="readout" id="kalaiOut"><span class="nil">Press "Ask again" three times.</span></div>
+    <div class="readout" id="kalaiOut"><span class="nil">Lock your prediction, then press "Ask again" three times.</span></div>
+    <div class="readout hidden" id="kGap"></div>
   </div>
 
   <h3>Two Scoring Rules and the Best Strategy Under Each</h3>
   <div class="panel">
-    <div class="row" style="margin-bottom:8px">
-      <button class="btn sel mini act" data-sc="binary">Binary scoring</button>
-      <button class="btn sel mini" data-sc="credit">Partial credit for "I don't know"</button>
+    <span class="plab">One more prediction <span class="tsecs">about 1 minute</span></span>
+    <p style="margin-top:6px">A test marks 1 for a right answer and 0 for a wrong one or for &ldquo;I don&rsquo;t know&rdquo;. How unsure does a test-taker have to be before saying &ldquo;I don&rsquo;t know&rdquo; beats guessing?</p>
+    <div id="scP" role="group" aria-label="How unsure before I don't know beats guessing"></div>
+    <div class="row" style="margin-top:14px"><button type="button" class="btn" id="scLock" disabled>Lock</button><span class="mono dim" id="scLockMsg" role="status" aria-live="polite" style="font-size:var(--fs-label)">Pick one, then lock.</span></div>
+    <div class="hidden" id="scReveal">
+      <div class="readout on" id="scFb"></div>
+      <div class="row" style="margin:14px 0 8px">
+        <button class="btn sel mini act" data-sc="binary">Right or wrong only</button>
+        <button class="btn sel mini" data-sc="credit">Half credit for "I don't know"</button>
+      </div>
+      <div id="scChart"></div>
+      <table class="mtx">
+        <thead><tr><th class="rh"></th><th>If the answer is right</th><th>If it is wrong</th><th>Best strategy</th></tr></thead>
+        <tbody>
+          <tr><td class="rl">Model guesses</td><td id="c11">1</td><td id="c12">0</td><td id="c13">&mdash;</td></tr>
+          <tr><td class="rl">Model says &ldquo;I don&rsquo;t know&rdquo;</td><td id="c21">0</td><td id="c22">0</td><td id="c23">&mdash;</td></tr>
+        </tbody>
+      </table>
+      <div class="mverdict" id="scVerdict"></div>
     </div>
-    <table class="mtx">
-      <thead><tr><th class="rh"></th><th>Correct</th><th>Wrong</th><th>Best strategy</th></tr></thead>
-      <tbody>
-        <tr><td class="rl">Model guesses</td><td id="c11">1</td><td id="c12">0</td><td id="c13">&mdash;</td></tr>
-        <tr><td class="rl">Model refuses to answer</td><td id="c21">0</td><td id="c22">0</td><td id="c23">&mdash;</td></tr>
-      </tbody>
-    </table>
-    <div class="mverdict" id="scVerdict"></div>
   </div>
 
   <p class="pull">Confident tone is not a claim about confidence. It is the output of the scoring rule.</p>
 
   <p class="dim" style="font-size:var(--fs-small)">This is the first rung of a three-step ladder: why it happens (this session), how often it happens against a real corpus (Session 3), and what it costs you (Session 4).</p>
 
-  <div class="talk"><span class="th">The planning version</span>Ask any frontier model at what age a person born in 1968 must start required minimum distributions, and it will give you a number in a confident sentence. That age has one right answer, the model has seen several earlier versions of it in near-identical sentences, and it has no way to signal which one applies. Now ask how much the Coles should convert to Roth. The sentence is just as confident, and there is no answer to retrieve, because that is a judgment the case leaves open.
-  <ul><li>Sort Meg's questions into arbitrary facts, which have one right answer and many plausible wrong ones, and contested judgments, which have none to retrieve. The first list you verify line by line. The second you never delegate at all.</li></ul></div>
+  <div class="talk"><span class="th">The planning version</span>Meg was born in 1968. Say, to yourself, the age at which she must start required minimum distributions [the withdrawals the tax code forces from pre-tax retirement accounts] before you open the file&rsquo;s figure. <button type="button" class="btn ghost mini" id="rmdShow" aria-expanded="false" aria-controls="rmdKey">Show the case file&rsquo;s figure</button> <span class="hidden" id="rmdKey">The Cole case file has <b id="rmdAge"></b> for Meg. <span class="conf l" data-src="src-case">L</span></span> Ask any top-tier model the same question and it will give you a number in a confident sentence. That age has one right answer, the model has seen several earlier versions of it in near-identical sentences, and it has no way to signal which one applies. Now ask how much the Coles should convert to Roth. The sentence is just as confident, and there is no answer to retrieve, because that is a judgment the case leaves open.
+  <ul><li>Sort Meg's questions into <b>arbitrary facts</b>, which have one right answer and many plausible wrong ones, and contested judgments, which have none to retrieve. The first list you verify line by line. The second you never delegate at all.</li></ul></div>
 
-  <div class="check" data-gate="g9"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Ask three times, then view both scoring rules.</div></div>
+  <p class="backl">Deeper, optional: <a class="inl" href="#s7">A4, the counting task a model approximates</a> &middot; <a class="inl" href="#s10">A7, tiers and leaderboards</a> &middot; <a class="inl" href="#s11">A8, what a practice pays in a year</a> &middot; <a class="inl" href="#s12">A9, a tier and an effort level for six tasks</a></p>
+
+  <div class="check" data-gate="g9"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Lock both predictions, run the prompt three times, then lock the scoring answer.</div></div>
   <span class="src"><b>Kalai, A. T., Nachum, O., Vempala, S. S. &amp; Zhang, E. (2025), Why Language Models Hallucinate</b>, arXiv:2509.04664, &sect;1 and &sect;1.2. Model was DeepSeek-V3, accessed 11 May 2025. Assigned reading. <span class="conf h" data-src="src-kalai" data-fact="openai-hallucination-paper">H</span> &middot; The three captured dates are that paper's runs. With a key connected the prompt is issued live against whichever model you chose, and what you see is your own observation rather than a sourced claim, so it carries no chip.</span>
  </div>
 </section>
@@ -2162,7 +2278,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  <div class="body">
   <div class="eyebrow"><span>04 &middot; The line</span><span class="mins">5 min</span></div>
   <h2>What May Never Be Entered Into a Third-Party Tool</h2>
-  <p class="big">Every item comes from the Cole file, and three of the eight are the confidentiality landmines. Place each card in a bucket by dragging it, or select it and use the buttons under the deck. The check reports a count and nothing else; the key opens only when every card is right.</p>
+  <p class="big">Every item comes from the Cole file. Four of the eight belong on the left; three of those are the confidentiality landmines. Place each card in a bucket by dragging it, or select it and use the buttons under the deck. The check reports a count and nothing else. The key opens when every card is right, or when you ask for it after a check.</p>
 
   <div class="sorter cardsort" data-task="t-s13" data-comp="two-bucket-sorter">
     <div>
@@ -2181,6 +2297,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <button type="button" class="btn" id="csCheck" disabled>Check my work</button>
     <span class="dim mono" style="font-size:var(--fs-label)">placed: <b id="csPlaced">0</b> of 8</span>
     <span class="mono" id="csOut" role="status" aria-live="polite" style="font-size:var(--fs-small)"></span>
+    <button type="button" class="btn ghost mini" id="csShow" style="display:none">Show the key</button>
   </div>
   <div class="panel hidden" id="csKey" tabindex="-1">
     <span class="plab">The key, and why each card sits where it does</span>
@@ -2193,7 +2310,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   </div>
 
   <div class="check" data-gate="g13"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Sort all eight, then name which of the three landmines would be hardest to notice yourself mid-draft.</div></div>
-  <span class="src">Deck order interleaves the two categories rather than blocking them: <b>Rohrer, Dedrick &amp; Stershic (2015)</b>, interleaved practice against blocked practice. <span class="conf m" data-src="src-rohrer">M</span></span>
+  <p class="backl">Deeper, optional: <a class="inl" href="#s14">A10, the FINRA rules that already reach AI output</a></p>
+  <span class="src">Deck order interleaves the two categories rather than blocking them: <b>Rohrer, Dedrick &amp; Stershic (2015)</b>, interleaved practice against blocked practice in mathematics problems, used here as a design analogy. <span class="conf h" data-src="src-rohrer">H</span></span>
  </div>
 
 
@@ -2234,20 +2352,25 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  <div class="body">
   <div class="eyebrow"><span>05 &middot; Your own account</span><span class="mins">10 min</span></div>
   <h2>Your Own Account: Instructions and One Skill</h2>
-  <p class="big">Four settings, set in your own account, each one chosen by the room. The task is the Case 1 task: turn the Cole intake notes into a one-page intake summary and a plain-language letter on the two risk profiles. Only the synthetic Cole material goes in, and no client detail ever does.</p>
+  <p class="big">Four settings and one dial, set in your own account, each one chosen by the room, or by you if you are working alone. The task is the Case 1 task: turn the Cole intake notes into a one-page intake summary and a plain-language letter on the two risk profiles. Only the synthetic Cole material goes in, and no client detail ever does.</p>
 
-  <div class="panel" data-task="t-s14b" data-comp="builder-assembler" data-commit-in=".vopt">
-    <span class="plab">Account builder &middot; each option is read aloud, the room picks, you click it here and make the same change in your account</span>
+  <div class="panel" data-task="t-s14b" data-comp="builder-assembler">
+    <span class="plab">Account builder &middot; each option is read aloud, the room picks, you click it here and make the same change in your account <span class="tsecs">about 5 minutes</span></span>
 
     <h4>Step 1 &middot; Model picker</h4>
     <div class="vote" id="acModel" role="group" aria-label="Step 1, choose a model"></div>
-    <p class="dim" style="font-size:var(--fs-small);margin:0 0 6px">Which tiers your picker lists depends on the plan: Free includes Sonnet and Haiku, Pro adds Opus and reaches Fable through usage credits, and Max and Team Premium carry Fable at half of the weekly limits. <span class="conf h" data-src="src-claude-pricing" data-fact="claude-plans">H</span></p>
+    <p class="dim" style="font-size:var(--fs-small);margin:0 0 6px">Which tiers your picker lists depends on the plan: Free includes Sonnet and Haiku, Pro adds Opus and reaches Fable through usage credits, and Max, Ultra and Team Premium carry Fable at half of the weekly limits. <span class="conf h" data-src="src-claude-pricing" data-fact="claude-plans">H</span></p>
+    <p class="dim" id="acPlanNote" role="status" aria-live="polite" style="font-size:var(--fs-small);margin:0 0 6px"></p>
+
+    <h4 style="margin-top:22px">Step 1b &middot; Effort, in the same menu</h4>
+    <p class="dim" style="font-size:var(--fs-small);margin:0 0 6px"><b>Effort</b> is how much work the model puts into a reply. The model menu beside the send button sets three things: the model, the effort and thinking. <span class="conf h" data-src="src-effort" data-fact="claude-effort-menu">H</span></p>
+    <div class="vote" id="acEffort" role="group" aria-label="Step 1b, choose an effort level"></div>
 
     <h4 style="margin-top:22px">Step 2 &middot; A project</h4>
     <div class="vote" id="acProject" role="group" aria-label="Step 2, choose a project"></div>
 
     <h4 style="margin-top:22px">Step 3 &middot; Custom instructions</h4>
-    <p class="dim" style="font-size:var(--fs-small);margin:0 0 6px">Select at least three elements. Each one is read aloud first.</p>
+    <p class="dim" style="font-size:var(--fs-small);margin:0 0 6px">Select at least three elements. Each one is read aloud first. <b>One of the seven elements below is deliberately wrong for a standing instruction.</b></p>
     <div class="ci" id="ciOpts"></div>
 
     <h4 style="margin-top:22px">Step 4 &middot; One skill</h4>
@@ -2255,10 +2378,11 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
     <span class="plab" style="margin-top:22px">The block your choices assemble</span>
     <div class="sampler lmout" id="ciOut" style="font-size:var(--fs-small);line-height:1.7"><span class="dim">Choose an option in each step. The block assembles here.</span></div>
-    <div class="row"><span class="dim mono" style="font-size:var(--fs-label)">steps done: <b id="ciCount">0</b> of 4</span></div>
+    <div class="row"><button type="button" class="btn" id="acLock" disabled data-commit>Lock my setup and compare with Case 1</button><span class="dim mono" style="font-size:var(--fs-label)">steps done: <b id="ciCount">0</b> of 5</span></div>
+    <div class="readout hidden" id="acCmp"></div>
   </div>
 
-  <div class="rnote"><span class="rh">How a skill is added</span>Zip the skill folder and upload the ZIP. Skills are available on Free, Pro, Max, Team and Enterprise, and the upload needs the &ldquo;Code execution and file creation&rdquo; setting on: under Settings &rsaquo; Capabilities on a personal plan, and an organization policy on Team and Enterprise, where an administrator turns it on, not you. <span class="conf h" data-fact="claude-skills-format">H</span></div>
+  <div class="rnote"><span class="rh">How a skill is added</span>Zip the skill folder and upload the ZIP. Skills are available on Free, Pro, Max, Ultra, Team and Enterprise, and the upload needs the &ldquo;Code execution and file creation&rdquo; setting on: under Settings &rsaquo; Capabilities on a personal plan, and an organization policy on Team and Enterprise, where an administrator turns it on, not you. <span class="conf h" data-fact="claude-skills-format">H</span></div>
 
   <table class="dt tight">
     <thead><tr><th>What you want</th><th>Where it is set</th><th>Scope</th></tr></thead>
@@ -2271,19 +2395,19 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <p class="dim" style="font-size:var(--fs-small)">Changes to account-level preferences apply to <b>new</b> conversations, not the one you are in. If you set them and nothing changes, that is why. Interface labels move between releases, so if the path above does not match what you see, look under Settings first; the path here was accurate when this section was last revised.</p>
 
   <div class="talk"><span class="th">What actually belongs in there</span>The instinct is to write a personality description. The useful content is closer to a standing brief: who you are professionally, what you are usually doing, what a good answer looks like, and what you never want.
-  <ul><li>Credential and role, because it changes the register and the assumed floor</li><li>The standing verification requirement, the single highest-value line for anyone doing this work</li><li>What never to include: no client-identifying detail, ever, in a standing instruction that will be attached to every future conversation</li></ul></div>
+  <ul><li>Credential and role, because it changes the register and the assumed floor</li><li>The standing verification requirement, the single highest-value line for anyone doing this work</li><li>What never to include: no client-identifying detail, ever, in a standing instruction that will be attached to every future conversation. That is the deliberately wrong element in step 3</li></ul></div>
 
   <div class="rnote"><span class="rh">Depth, if there is time</span>What a token is, and what one pass over the Cole documents costs on each tier: <a class="inl" href="#s5">A2 &middot; Token Counts and the Cost of a Document Pass</a> (5 min).</div>
 
-  <div class="check" data-gate="g15"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Choose an option in all four steps, then make the same four changes in your own account.</div></div>
+  <div class="check" data-gate="g15"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Choose an option in all five steps, lock your setup, read it against Case 1, then make the same changes in your own account.</div></div>
  </div>
 </section>
 
 <section class="slide" id="s14c" data-nav="Discussion">
  <div class="body">
-  <div class="eyebrow"><span>06 &middot; Discussion</span><span class="mins">15 min</span></div>
+  <div class="eyebrow"><span>06 &middot; Discussion</span><span class="mins">15 min</span><span class="tsecs">about 4 minutes on your own</span></div>
   <h2>Disclosure of AI Use to the Client</h2>
-  <p class="big">You used a frontier model to summarise the Cole discovery meeting. The summary was accurate and you reviewed it line by line before it went in the file. Does Meg have to be told?</p>
+  <p class="big">You used a top-tier model to summarise the Cole intake meeting. The summary was accurate and you reviewed it line by line before it went in the file. Does Meg have to be told?</p>
 
   <div class="phase" id="discPhase"></div>
 
@@ -2291,14 +2415,19 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <span class="plab" id="voteLab">First vote &mdash; commit before anyone speaks</span>
     <div class="vote" id="vote1"></div>
     <div class="sealed hidden" id="sealMsg">Vote sealed. Nothing is shown until the second vote is in.</div>
-    <div class="row" style="margin-top:12px"><button class="btn" id="toDefence" disabled data-commit>Lock it in &mdash; open defence</button></div>
+    <div class="row" style="margin-top:12px"><button type="button" class="btn" id="toDefence" disabled data-commit>Lock it in &mdash; open defence</button></div>
   </div>
 
   <div class="panel hidden" id="defencePanel">
     <span class="plab">Defence &mdash; the strongest case for each side, about ninety seconds each</span>
     <div class="sgrid" id="defenceGrid"></div>
-    <div class="inote" style="margin-bottom:0"><span class="ih">Complication &mdash; read this after you have argued both sides</span>Nothing in FINRA 24-09 requires disclosure of AI use to a client. The Notice says existing rules apply as written. So the question is not what the rule requires. It is what you would want on the record if the summary had been wrong and Meg's counsel asked how the file was produced.<span id="discFact"></span></div>
-    <div class="row"><button class="btn" id="toVote2">Open second vote</button></div>
+    <div class="inote" style="margin-bottom:0"><span class="ih">Complication, in two parts &mdash; read this after you have argued both sides</span><b>First, the regulator.</b> Nothing in FINRA Regulatory Notice 24-09 requires disclosure of AI use to a client. The Notice says existing rules apply as written. <span class="conf h" data-src="src-finra2409">H</span> So the question is not what the rule requires. It is what you would want on the record if the summary had been wrong and Meg&rsquo;s counsel asked how the file was produced.<span id="discFact"></span>
+    <br><br><b>Second, the vendor.</b> The usage policy for Claude that took effect on 12 November 2026 names finance among its high-risk uses: <q>a personalized recommendation to buy, sell, hold, or allocate among specific investment products, such as securities, funds, digital assets, or annuities; advising an individual on their own taxes, such as what to report, deduct, or claim; or preparing a tax return for them to sign or file.</q> For an output of that kind the policy sets two duties. A qualified person reviews it before it is delivered as advice, and <q>An individual who receives advice or who is the subject of a decision based on a High-risk AI Recommendation must be clearly told that AI was used to produce it.</q> <span class="conf h" data-src="src-anthropic-aup" data-fact="anthropic-usage-policy-2026-11-12">H</span> This is a term of the vendor&rsquo;s contract, not a regulation.</div>
+    <span class="plab" style="margin-top:18px">Which of these three Cole documents falls inside that definition?</span>
+    <p class="dim" style="font-size:var(--fs-small);margin:0 0 8px">Mark each one in or out. This page carries no key for this question. Argue each one before the second vote.</p>
+    <div id="polDocs"></div>
+    <div class="readout" id="polOut" role="status" aria-live="polite"><span class="nil">Mark all three documents to see your reading set out.</span></div>
+    <div class="row"><button type="button" class="btn" id="toVote2">Open second vote</button></div>
   </div>
 
   <div class="panel hidden" id="vote2Panel">
@@ -2306,7 +2435,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div class="vote" id="vote2"></div>
     <div class="readout" id="discOut"><span class="nil">Cast the second vote.</span></div>
     <div class="hidden" id="deltaPanel">
-      <span class="plab" style="margin-top:16px">Room tally &mdash; counts from the poll</span>
+      <span class="plab" style="margin-top:16px">Room tally &mdash; counts from the poll, if you are in a room</span>
       <div id="tallyIn"></div>
       <div id="deltaBars"></div>
     </div>
@@ -2314,7 +2443,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   <p class="dim" style="font-size:var(--fs-small)">A zero delta is a finding, not a failure. It means a defensible position held under argument, which is the same epistemic move this course asks you to make about model output.</p>
 
-  <div class="check" data-gate="g16"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Vote, argue, vote again. Your first vote stays sealed until the second is cast.</div></div>
+  <div class="check" data-gate="g16"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Vote, argue, mark the three documents, vote again. Your first vote stays sealed until the second is cast.</div></div>
  </div>
 </section>
 
@@ -2330,8 +2459,19 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <p style="margin-top:0">A model has just handed you a clean, confident, well-written answer about how much the Coles should convert to Roth. Name the one thing this session said you still cannot conclude from that, and say which part of the machine is the reason.</p>
     <textarea id="closeAns" aria-label="Your answer to the closing check" placeholder="One or two sentences, in your own words."></textarea>
     <div class="row" style="margin-top:12px"><button type="button" class="btn" id="closeGo" data-commit data-commit-needs="textarea">Compare with the key</button></div>
-    <div class="readout" id="closeOut"><span class="nil">Write your answer first, then open the key.</span></div>
+    <div class="readout" id="closeOut" role="status" aria-live="polite"><span class="nil">Write your answer first, then open the key.</span></div>
+    <div class="hidden" id="closeSelf">
+      <span class="plab" style="margin-top:16px">Mark your own answer against the key</span>
+      <div class="ci">
+        <label><input type="checkbox" id="closeH1">My answer says what I still cannot conclude (that it is right, or that a second run would match)</label>
+        <label><input type="checkbox" id="closeH2">My answer names the part of the machine that is the reason (the sampler: it draws, nothing is checked)</label>
+      </div>
+      <div class="row"><button type="button" class="btn ghost mini" id="closeMark">Count the halves</button></div>
+      <div class="readout" id="closeGap" role="status" aria-live="polite"><span class="nil">Tick what your answer carries, then count.</span></div>
+    </div>
   </div>
+
+  <p class="dim" id="doneLine" role="status" aria-live="polite" style="font-size:var(--fs-small)">The eight core sections each end in a locked answer. The count appears here when you open the key above. This count is not saved.</p>
 
   <div class="talk"><span class="th">Handoff to Session 2</span>Session 1 explained why the machine produces what it produces and gave you no way to change it. <b>Session 2 is the first session in which you change the output</b>: prompt construction is the only control you have that operates before the sampler ever runs.</div>
 
@@ -2392,17 +2532,23 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <h3 style="margin:22px 0 4px;font-size:var(--fs-body)">Sources cited in this session</h3>
   <ol class="srcs">
 <!-- SOURCES:BEGIN v1 -->
-<!-- generated by scripts/inject-sources.mjs from SOURCES.md — sha256 c2037c934c6e2dde1eda0aad51be1ea0c9e79fdfba962986f6739e44fac9a55a -->
+<!-- generated by scripts/inject-sources.mjs from SOURCES.md — sha256 dd81992348312dc04941701d18091ecc6fee3ce14d3b18ef5bacef7396212391 -->
       <li id="src-pricing">Anthropic. <em>Pricing</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/about-claude/pricing">platform.claude.com/docs/en/about-claude/pricing</a> Retrieved 2026, November 14. Other sessions cite other retrievals of this page. Used for: per-token rates for the four current Claude models, the five-to-one output-to-input price ratio, cache and batch discounts, and the Cole document-pass arithmetic. <span class="conf h" data-src="src-pricing">H</span></li>
       <li id="src-context-windows">Anthropic. <em>Context windows</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">platform.claude.com</a> Retrieved 2026, October 11. Other sessions cite other retrievals of this page. Used for: the definition of the context window, all the text the model can reference when generating a response, the response itself included, which is not the box you type in (Appendix A2). <span class="conf h" data-src="src-context-windows">H</span></li>
       <li id="src-anthropic-fluency">Anthropic. (2025). <em>AI Fluency: Framework &amp; Foundations</em>. Anthropic Academy. <a href="https://anthropic.skilljar.com/ai-fluency-framework-foundations">anthropic.skilljar.com/ai-fluency-framework-foundations</a> Used for: the Session 2 reading card (the assigned reading on the reading card). <span class="conf h" data-src="src-anthropic-fluency">H</span></li>
       <li id="src-anthropic-terms">Anthropic. <em>Consumer Terms of Service, Commercial Terms of Service and Privacy Policy</em>. Anthropic, anthropic.com/legal. <a href="https://www.anthropic.com/legal/commercial-terms">anthropic.com/legal/commercial-terms</a> Retrieved 2026, October 27. Used for: the Commercial Terms' exclusion of training behind a Claude API key, in the live model console (above §01). <span class="conf h" data-src="src-anthropic-terms">H</span></li>
+      <li id="src-effort">Anthropic. <em>Change the model, effort, and thinking settings</em>. support.claude.com article 8664678. <a href="https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings">support.claude.com</a> Retrieved 2026, October 27. Used for: that the model menu sets the model, the effort and thinking, that each model has a recommended level marked as the default, and that higher effort is more thorough, slower and uses limits faster (section 05, step 1b, and the glossary card). <span class="conf h" data-src="src-effort">H</span></li>
+      <li id="src-memory">Anthropic. <em>Use Claude's chat search and memory to build on previous context</em>. support.claude.com article 11817273. <a href="https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context">support.claude.com</a> Retrieved 2026, December 8. Used for: the opening recall, item 1: that a new chat starts empty apart from what custom instructions and memory add. <span class="conf h" data-src="src-memory">H</span></li>
       <li id="src-models">Anthropic. <em>Models overview</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/models/overview">platform.claude.com/docs/en/models/overview</a> Retrieved 2026, October 11. Other sessions cite other retrievals of this page. Used for: the 1M-token context window of the current Claude models (Appendix A2). <span class="conf h" data-src="src-models">H</span></li>
+      <li id="src-personalization">Anthropic. <em>Understanding Claude's personalization features</em>. support.claude.com article 10185728. <a href="https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features">support.claude.com</a> Retrieved 2026, October 27. Used for: the opening recall, item 2: that custom instructions saved in Settings apply to every conversation on the account. <span class="conf h" data-src="src-personalization">H</span></li>
       <li id="src-claude-pricing">Anthropic. <em>Plans and pricing</em>. claude.com. <a href="https://claude.com/pricing">claude.com/pricing</a> Retrieved 2026, November 14. Other sessions cite other retrievals of this page. Used for: the Pro and Max subscription prices set against metered API cost in the practice-cost comparison (Appendix A8). <span class="conf h" data-src="src-claude-pricing">H</span></li>
       <li id="src-anthropic-retention">Anthropic. <em>API and data retention</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/manage-claude/api-and-data-retention">platform.claude.com</a> Retrieved 2026, December 7. Used for: the API retention behind a Claude key, in the live model console (above §01). <span class="conf h" data-src="src-anthropic-retention">H</span></li>
       <li id="src-anthropic-api-credits">Anthropic. <em>API credits for Max and Team plans</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/about-claude/api-credits-for-subscribers">platform.claude.com</a> Retrieved 2026, October 27. Used for: a key issued from the course workspace draws on a class balance that stops when spent, with nothing charged to the student, in the live model console (above §01). <span class="conf h" data-src="src-anthropic-api-credits">H</span></li>
       <li id="src-anthropic-deprecations">Anthropic. (2026, September 30). <em>Model deprecations</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/about-claude/model-deprecations">platform.claude.com/docs/en/about-claude/model-deprecations</a> Retrieved 2026, November 14. Other sessions cite other retrievals of this page. Used for: the names of the four current Claude models in the tier table (Appendix A7); and that Claude models from Opus 4.7 on reject a temperature setting, so the live temperature panel runs on an older Claude model when a Claude key is connected (Appendix A6). <span class="conf h" data-src="src-anthropic-deprecations">H</span></li>
       <li id="src-api-migration-2026-10-21">Anthropic. <em>Migrating to API version 2026-10-21</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/api/migration-2026-10-21">platform.claude.com/docs/en/api/migration-2026-10-21</a> Retrieved 2026, October 27. Used for: why the live temperature panel pins API version 2023-06-01 as well as a 4.6-or-earlier model (Appendix A6). <span class="conf h" data-src="src-api-migration-2026-10-21">H</span></li>
+      <li id="src-claude-incognito">Anthropic. <em>Use incognito chats</em>. Claude Help Center, article 12260368. <a href="https://support.claude.com/en/articles/12260368-use-incognito-chats">support.claude.com/en/articles/12260368-use-incognito-chats</a> Retrieved 2026, October 27. Used for: the opening recall, item 4: that an incognito chat is kept out of history and memory and is still retained for 30 days by default. <span class="conf h" data-src="src-claude-incognito">H</span></li>
+      <li id="src-claude-connectors">Anthropic. <em>Use connectors to extend Claude's capabilities</em>. Claude Help Center, article 11176164. <a href="https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities">support.claude.com</a> Retrieved 2026, October 27. Used for: the opening recall, item 3: that a connector reaches what the user's own login can reach and may be able to change it. <span class="conf h" data-src="src-claude-connectors">H</span></li>
+      <li id="src-anthropic-aup">Anthropic. (2026, November 12). <em>Usage Policy</em>. Anthropic. <a href="https://www.anthropic.com/legal/aup">anthropic.com/legal/aup</a> Retrieved 2026, December 7. Used for: the two quotations in the section 06 complication: the finance entry in the high-risk uses, and the duty to tell the person who receives the advice that AI was used; and that a qualified person reviews such an output before it is delivered as advice. <span class="conf h" data-src="src-anthropic-aup">H</span></li>
       <li id="src-anthropic-prompting-101">Anthropic (Moran, H., &amp; Ryan, C.). (2025, July 31). <em>Prompting 101, Code w/ Claude (video, about 25 minutes)</em>. YouTube. <a href="https://www.youtube.com/watch?v=ysPbXH0LpIE">youtube.com/watch?v=ysPbXH0LpIE</a> Retrieved 2026, October 13. Used for: the Session 2 reading card (the optional video on the reading card). <span class="conf l" data-src="src-anthropic-prompting-101">L</span></li>
       <li id="src-arena-board">Arena. <em>Text leaderboard</em>. arena.ai. <a href="https://arena.ai/leaderboard/chat/text">arena.ai/leaderboard/chat/text</a> Retrieved 2026, October 11. Used for: what Arena measures and the first two places on its text leaderboard, Gemini 4 Argon 1,525 (preliminary) and Claude Opus 5.5 1,507, snapshot dated 8 October 2026 (Appendix A7). <span class="conf l" data-src="src-arena-board">L</span></li>
       <li id="src-arena-rename">Arena. (2026, January 28). <em>LMArena is now Arena</em>. arena.ai. <a href="https://arena.ai/blog/lmarena-is-now-arena">arena.ai/blog/lmarena-is-now-arena</a> Retrieved 2026, December 7. Used for: the name Arena, with one parenthetical "formerly LMArena" at first mention (Appendix A7). <span class="conf m" data-src="src-arena-rename">M</span></li>
@@ -2416,6 +2562,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <li id="src-kalai">Kalai, A. T., Nachum, O., Vempala, S. S., &amp; Zhang, E. (2025, September 4). <em>Why language models hallucinate</em>. arXiv:2509.04664, §1 and §1.2. <a href="https://arxiv.org/abs/2509.04664">arxiv.org/abs/2509.04664</a> Retrieved 2026, December 7. Used for: why a model guesses rather than abstains, and the two scoring rules. <span class="conf h" data-src="src-kalai">H</span></li>
       <li id="src-livebench">LiveBench. <em>LiveBench leaderboard and question releases</em>. livebench.ai. <a href="https://livebench.ai/">livebench.ai</a> Retrieved 2026, November 14. Used for: what LiveBench 2.0 measures, and LiveBench-2026-06-25 as the last question release read on the earlier board (Appendix A7). <span class="conf m" data-src="src-livebench">M</span></li>
       <li id="src-case"><em>The Cole household</em>. Constructed for this course as a classroom anchor, BUS ADM X433.4. Used for: every worked example in this session and the next three. Entirely synthetic. Every figure, document and family fact is invented, including the 2011 wills, the 2009 beneficiary form, the 2024 Roth conversion memorandum and the meeting transcript. Not based on any client, living or dead. <span class="conf l" data-src="src-case">L</span></li>
+      <li id="src-openai-prompt-guidance">OpenAI. <em>Using GPT-6.2</em>. OpenAI API docs. <a href="https://developers.openai.com/api/docs/guides/prompt-guidance">developers.openai.com/api/docs/guides/prompt-guidance</a> Retrieved 2026, December 7. Used for: that the current OpenAI reasoning models do not take a temperature setting (section 02). <span class="conf h" data-src="src-openai-prompt-guidance">H</span></li>
       <li id="src-rohrer">Rohrer, D., Dedrick, R. F., &amp; Stershic, S. (2015). <em>Interleaved practice improves mathematics learning</em>. Journal of Educational Psychology, 107(3), 900–908. <a href="https://doi.org/10.1037/edu0000001">doi.org/10.1037/edu0000001</a> Retrieved 2026, August 29. Used for: the interleaved deck order of the section 04 card sort. <span class="conf h" data-src="src-rohrer">H</span></li>
       <li id="src-sec-ai">U.S. Securities and Exchange Commission. (2024, March 18). <em>Enforcement actions against Delphia (USA) Inc. and Global Predictions, Inc.</em> SEC. <a href="https://www.sec.gov/newsroom/press-releases/2024-36">sec.gov/newsroom/press-releases/2024-36</a> Retrieved 2026, December 7. Used for: the AI-washing settlements and their penalty amounts. <span class="conf h" data-src="src-sec-ai">H</span></li>
       <li id="src-wolfram">Wolfram, S. (2023, February 14). <em>What is ChatGPT doing … and why does it work?</em> Stephen Wolfram Writings. <a href="https://writings.stephenwolfram.com/2023/02/what-is-chatgpt-doing-and-why-does-it-work/">writings.stephenwolfram.com</a> Retrieved 2026, December 7. Used for: next-token prediction, the temperature passage, tokens and the GPT-2 token values, embeddings and vector lengths, the parenthesis-counting limit, and the brain-scale comparison; also the assigned reading sections on the reading card. <span class="conf h" data-src="src-wolfram">H</span></li>
@@ -2425,14 +2572,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <p style="font-size:var(--fs-small);margin-top:26px">Confidence labels: <span class="lgd h">H</span> directly verified against the cited source. <span class="lgd m">M</span> reported by a secondary source or derived from a stated relationship. <span class="lgd l">L</span> illustrative construction, not a published figure.</p>
   </div>
 
-  <p class="stamp">Last updated 2026-12-07. <a href="../changelog/">What changed</a></p>
+  <p class="stamp">Last updated 2026-12-09. <a href="../changelog/">What changed</a></p>
 </footer>
 
 </div>
 <!-- CARDSORT:BEGIN cole-household v5.0 -->
-<!-- generated by scripts/build-cardsort.mjs from CASE.md and scripts/case-facts.json · sha256 aff4726dad4d624761e8dee2bd0cced596d084901b7b2c52fa2d9c1ab60490d8 · do not edit between the sentinels -->
+<!-- generated by scripts/build-cardsort.mjs from CASE.md and scripts/case-facts.json · sha256 44ddb23d50d244a5be624b0c6a0300d438327e4f0efe1c84f7c3fa06f8de88bd · do not edit between the sentinels -->
 <script>
-/* Deck and key for the section 08 card sort. Bucket 0 is nonpublic personal
+/* Deck and key for the section 04 card sort. Bucket 0 is nonpublic personal
    information, bucket 1 is not identifying on its own. Card text reads the
    injected COLE constants so no case figure is typed here. */
 var CARDSORT=(function(){
@@ -2783,6 +2930,88 @@ document.addEventListener('keydown',function(e){
 });
 
 
+/* ===== Commit-then-reveal helpers (2026-12 rebuild) =====
+   pickRow: one row of buttons, one choice, lockable. gapTrack: a drawn track with
+   the learner's marker, the keyed marker and the distance between them. Both are
+   plain markup, so they scale with the column and need no viewBox. */
+function pickRow(host,opts,onpick){
+  var v=null,locked=false;
+  host.classList.add('pkrow');
+  host.innerHTML=opts.map(function(o,i){return '<button type="button" class="btn sel mini" data-i="'+i+'" aria-pressed="false">'+o+'</button>'}).join('');
+  host.addEventListener('click',function(e){var b=e.target.closest('button[data-i]');if(!b||locked)return;
+    v=+b.dataset.i;all('button[data-i]',host).forEach(function(x){var on=x===b;x.classList.toggle('act',on);x.setAttribute('aria-pressed',on?'true':'false')});
+    if(onpick)onpick(v)});
+  return {get:function(){return v},
+    lock:function(key){locked=true;all('button[data-i]',host).forEach(function(x){x.disabled=true;
+      if(key!=null&&+x.dataset.i===key)x.classList.add('keyed')})},
+    isLocked:function(){return locked}}}
+function gapTrack(o){
+  var f=o.log?function(v){return (Math.log(v)-Math.log(o.min))/(Math.log(o.max)-Math.log(o.min))*100}
+            :function(v){return (v-o.min)/(o.max-o.min)*100};
+  var cl=function(p){return Math.max(0,Math.min(100,p))},side=function(p){return p<22?' l':(p>78?' r':'')};
+  var h='<div class="gt" role="img" aria-label="'+(o.aria||'')+'">';
+  (o.bands||[]).forEach(function(b){h+='<span class="gb" style="left:'+cl(f(b.a)).toFixed(2)+'%;width:'+(cl(f(b.b))-cl(f(b.a))).toFixed(2)+'%"><i>'+b.l+'</i></span>'});
+  (o.lines||[]).forEach(function(v){h+='<span class="gl" style="left:'+cl(f(v)).toFixed(2)+'%"></span>'});
+  var k=cl(f(o.key));
+  if(o.you!=null){var y=cl(f(o.you));
+    h+='<span class="gx" style="left:'+Math.min(y,k).toFixed(2)+'%;width:'+Math.abs(y-k).toFixed(2)+'%"></span>'+
+       '<span class="gm you'+side(y)+'" style="left:'+y.toFixed(2)+'%"><b>'+o.youL+'</b></span>'}
+  h+='<span class="gm key'+side(k)+'" style="left:'+k.toFixed(2)+'%"><b>'+o.keyL+'</b></span></div>';
+  return h}
+
+/* ===== START: four questions from the setup page (retrieval-bridge) =====
+   Every key restates text on session-0.1/index.html (sections 01, 03, 05 and 07)
+   as rebuilt on 2026-12-09; re-derive the four if that page changes. Nothing is
+   scored: the marks are the learner's own, held in one array, gone on reload. */
+var BR1=[
+ {q:'You finish one task and start a new chat. What does the new chat start with?',
+  k:'An empty window, plus whatever your custom instructions and memory add. Nothing from the earlier chat comes along unless you paste it in.',
+  to:'Appendix A2',toS:'A2'},
+ {q:'You saved custom instructions in Settings last week. Which chats follow them, and what must never be written there?',
+  k:'Every conversation on your account, including ones you have not started yet. No client name, account number or other identifying detail.',
+  to:'section 05',toS:'05'},
+ {q:'You connect Claude to a file-storage service. What can it reach there?',
+  k:'Whatever your own login can reach in that service, and connecting may let it change what is there. That is why no work system is connected in this course.',
+  to:'section 04',toS:'04'},
+ {q:'You close an incognito chat. Is it gone?',
+  k:'Gone from your history and from memory, and still retained: 30 days by default. Incognito is not a client-data setting.',
+  to:'section 04',toS:'04'}];
+(function(){
+  var host=$('brItems');if(!host)return;
+  var mk=[null,null,null,null],open=[0,0,0,0];
+  host.innerHTML=BR1.map(function(b,i){
+    return '<div class="britem" data-bi="'+i+'"><label for="br'+i+'"><b>'+(i+1)+'.</b> '+b.q+'</label>'+
+      '<textarea id="br'+i+'" style="margin-top:8px" placeholder="A few words. A guess counts."></textarea>'+
+      '<div class="row" style="margin-top:8px"><button type="button" class="btn ghost mini" data-bo="'+i+'">Show the answer</button></div>'+
+      '<div class="readout hidden" data-bk="'+i+'"></div></div>'}).join('');
+  function strip(){
+    var L=['Missed','Had part','Had it'],n=0;
+    $('brStrip').innerHTML=BR1.map(function(b,i){var m=mk[i];if(m!=null)n++;
+      return '<div class="sc '+(m==null?'sx':'s'+m)+'">'+(i+1)+' \u00b7 '+(m==null?'Not marked':L[m])+'<small>feeds '+b.toS+'</small></div>'}).join('');
+    var c=[0,0,0];mk.forEach(function(m){if(m!=null)c[m]++});
+    $('brSum').textContent=n?('Marked '+n+' of 4: had it '+c[2]+', had part '+c[1]+', missed '+c[0]+'. Nothing here is scored or kept.'):'Nothing marked yet. Nothing here is scored or kept.'}
+  function show(i){
+    if(open[i])return;open[i]=1;
+    var ta=$('br'+i),box=host.querySelector('[data-bk="'+i+'"]');
+    ta.readOnly=true;
+    box.className='readout on';
+    box.innerHTML='<span class="cz">The setup page\u2019s answer</span>'+BR1[i].k+
+      '<div class="row" role="group" aria-label="Mark your answer to question '+(i+1)+'" style="margin-top:10px">'+
+      '<button type="button" class="btn sel mini" data-bm="2">Had it</button><button type="button" class="btn sel mini" data-bm="1">Had part</button><button type="button" class="btn sel mini" data-bm="0">Missed</button></div>'+
+      '<p class="dim" data-bf style="font-size:var(--fs-small);margin:8px 0 0" role="status" aria-live="polite">Mark your own answer against it.</p>';
+    host.querySelector('[data-bo="'+i+'"]').disabled=true}
+  host.addEventListener('click',function(e){
+    var o=e.target.closest('[data-bo]');if(o){show(+o.dataset.bo);return}
+    var m=e.target.closest('[data-bm]');if(!m)return;
+    var it=m.closest('.britem'),i=+it.dataset.bi,v=+m.dataset.bm;mk[i]=v;
+    all('[data-bm]',it).forEach(function(x){x.classList.toggle('act',x===m);x.setAttribute('aria-pressed',x===m?'true':'false')});
+    it.querySelector('[data-bf]').textContent=v===2?'Carried over from the setup page.':
+      (v===1?'Read the key once more aloud. The part you dropped is the part '+BR1[i].to+' depends on.':
+             'Expected: the setup page is a week old. '+BR1[i].to.charAt(0).toUpperCase()+BR1[i].to.slice(1)+' returns to this.');
+    strip();if(open.every(function(x){return x}))mark('g1b')});
+  onRevealAll(function(){BR1.forEach(function(_,i){show(i)})});
+  strip()})();
+
 /* ===== CASE MODAL ===== */
 /* The modal body is static markup between the CASE sentinels, generated by
    scripts/inject-case.mjs. It used to be assembled here from a string and a
@@ -2793,27 +3022,36 @@ document.addEventListener('keydown',function(e){
    dialog is written in this file any more. */
 /* Account check. Any plan is a valid answer, so the gate marks on a real
    choice. Nothing is stored: the line under the select is the only output. */
+var S1PLAN='';
 (function(){var p=$('s1plan'),o=$('s1planOut');if(!p)return;
   var LINE={
    none:'No account yet. Watch the screen for section 05, then open one from the <a class="inl" href="../session-0.1/index.html">setup page</a>.',
    other:'Another assistant. The four steps in section 05 have equivalents there; map each one as the room goes.'};
   p.addEventListener('change',function(){if(!p.value)return;
-    o.innerHTML=LINE[p.value]||'Noted on this screen only. Section 05 flags the steps your plan changes.';
+    o.innerHTML=LINE[p.value]||'Noted on this screen only, and not saved. The two plan notes in section 05 now read for this plan.';
+    S1PLAN=p.value;if(typeof acctPlan==='function')acctPlan();
     mark('g1')});
 })();
 
-/* ===== 01 CASE 1 OPENER: rank three intake facts, predict the scores, commit, reveal =====
-   prediction-commit. Every figure is read from COLE; the notes beside each
-   fact restate CASE.md and draw no conclusion the case file does not draw.
-   The commit locks on the button, the reveal opens after it, and nothing is
-   withheld from Shift+U. */
+/* ===== CASE 1 COMMITMENT: rank three intake facts, place the two scores, commit, reveal =====
+   prediction-commit. This block and the panel it drives are the same text on
+   session-1/index.html (#sCase) and cases/case-1.html (#commit); change both
+   together (docs/next-term/checks.mjs compares CASEF and CASEV). Every figure
+   is read from COLE, and the two band ranges are read from the letter that is
+   already on the page, so nothing here retypes the case. The commit locks on
+   the button; the reveal draws each marker against the file's score. Skipping,
+   or Shift+U on a lesson, opens the same reveal with no marker and locks the
+   panel, so an answer cannot be entered after the key is on screen. */
+(function(){
+  var host=$('caseFacts');if(!host)return;
+  if(typeof COLE==='undefined'){host.innerHTML='<p class="dim">The case facts did not load, so this step cannot run. Reload the page.</p>';return}
 var CASEF=[
  {t:COLE.preTaxPct+'% of the investable assets sit in pre-tax accounts',
   w:'Every dollar of it is ordinary income to someone in some year, which is the fact the Roth question turns on.'},
  {t:'The beneficiary form on David’s '+COLEm('davidRollover')+' rollover IRA names '+COLE.dorothyName+', who died '+COLE.dorothyDied+', and no one else',
   w:'The form is dated '+COLE.rolloverFormDate+' and, with no surviving beneficiary, pays to the estate by default. Neither spouse has engaged with it, which is why an intake can miss it.'},
  {t:'Meg stops work at '+COLE.megRetireAge+' in '+COLE.megRetireYear+' and David at '+COLE.davidRetireAge+' in '+COLE.davidRetireYear,
-  w:'The years between the last paycheck and the first required distribution are the conversion window: Meg '+COLE.megWindowStart+' to '+COLE.megWindowEnd+', David '+COLE.davidWindowStart+' to '+COLE.davidWindowEnd+'.'},
+  w:'The years with no paycheck and no required distribution are the conversion window: Meg '+COLE.megWindowStart+' to '+COLE.megWindowEnd+', David '+COLE.davidWindowStart+' to '+COLE.davidWindowEnd+'.'},
  {t:COLE.ruthName+', '+COLE.ruthAge+', may need assisted living at a base rate of '+COLEm('ruthAssistedBase')+' a month, and neither spouse has long-term care coverage',
   w:'Her independent-living fee is '+COLEm('ruthMonthlyFee')+' a month today. Being ready for her is one of the household’s five stated goals.'},
  {t:'The Dunmore stock is '+COLE.esppPct+'% of the taxable account',
@@ -2824,73 +3062,123 @@ var CASEF=[
   w:'The plan summary amended '+COLE.spdAmended+' permits it. The memo is signed and sourced, and it is wrong about the plan now.'},
  {t:'Group life cover ends when each paycheck does, and Meg’s '+COLEm('megTermLife')+' term policy ends in '+COLE.megTermEnds,
   w:'The household’s cover falls away on the same clock as the income. Meg’s individual term policy lapses two years into her retirement.'}];
+/* The three letters the room types in chat. The markers are read into one of
+   them after the commit, so the live tally still works. */
 var CASEV=[
  {k:'A',t:'Close together: within 10 points of each other'},
  {k:'B',t:'Meg scores higher: she tolerates more risk than David, by 10 points or more'},
  {k:'C',t:'David scores higher: he tolerates more risk than Meg, by 10 points or more'}];
-(function(){
-  var host=$('caseFacts');if(!host)return;
-  var rank=[],vote=null,locked=false;
-  var gap=COLE.davidRiskScore-COLE.megRiskScore,truth=Math.abs(gap)<10?'A':(gap<0?'B':'C');
+  /* What the finished summary does with each fact. LEAD is the order the summary
+     leads with; SIT says where each of the eight sits on the page (Document 3A). */
+  var LEAD=[0,2,3];
+  var SIT=[
+   {where:'Lead 1',why:'Most of the savings has not been taxed yet, so most planning choices are choices about when, and at what rate, it will be.'},
+   {where:'Open item',why:'A form to replace, not a change to the plan. The clients never raised it, so it comes from reading the designations table, not from the conversation.'},
+   {where:'Lead 2',why:'The two stop dates set the clock the plan works to: the paychecks end in '+COLE.megRetireYear+' and '+COLE.davidRetireYear+', and the window that follows is where the Roth question gets decided.'},
+   {where:'Lead 3',why:'It would lift Ruth’s monthly cost from '+COLEm('ruthMonthlyFee')+' to at least '+COLEm('ruthAssistedBase')+', and neither spouse has cover to meet it.'},
+   {where:'Not on the page',why:'It did not make the one page. At '+COLE.allocEspp+'% of investable assets it is inside the '+COLE.ipsMaxPosition+'% policy limit, though it is '+COLE.esppPct+'% of the taxable account. It stays in the file.'},
+   {where:'Open item',why:'The successor agent and the missing trust are on the page. They are a drafting job for counsel and do not change the numbers.'},
+   {where:'Open item',why:'It changes the route a conversion would take, not whether conversion is the question. The memo is re-run, not followed.'},
+   {where:'Open item',why:'The cover falls away on the same clock as the paychecks. It is a gap to size once the dates are fixed.'}];
+  var rank=[],locked=false,moved={m:false,d:false};
+  var ms=COLE.megRiskScore,ds=COLE.davidRiskScore,gap=ds-ms;
+  function letter(d){return Math.abs(d)<10?'A':(d<0?'B':'C')}
+  function pts(n){return n+' point'+(n===1?'':'s')}
+  function escH(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+  var truth=letter(gap),rm=$('caseMeg'),rd=$('caseDavid'),why=$('caseWhy');
+  $('caseMegL').textContent='Meg, '+COLE.megAge+', '+COLE.megRole.toLowerCase();
+  $('caseDavidL').textContent='David, '+COLE.davidAge+', '+COLE.davidRole.toLowerCase();
   host.innerHTML=CASEF.map(function(f,i){
     return '<button type="button" class="chip caserank" data-f="'+i+'" aria-pressed="false"><span class="crk"></span><span>'+f.t+'</span></button>'}).join('');
-  $('caseVote').innerHTML=CASEV.map(function(o){
-    return '<button type="button" class="vopt" data-cv="'+o.k+'" aria-pressed="false"><span class="vk">'+o.k+'</span><span>'+o.t+'</span></button>'}).join('');
+  /* The questionnaire's band ranges are printed in the letter (Document 3B). */
+  function bandOf(n){var m=new RegExp(n+' band \\((\\d+) to (\\d+)\\)').exec(document.body.textContent||'');
+    return m?{a:+m[1],b:+m[2],l:n+' '+m[1]+' to '+m[2]}:null}
+  function track(name,you,key){
+    var bs=[bandOf(COLE.megRiskBand),bandOf(COLE.davidRiskBand)].filter(Boolean),d=you==null?null:you-key;
+    return '<p class="gtcap"><b>'+name+'.</b> '+(d==null?'The file has '+key+'.':'You placed '+you+'; the file has '+key+'. '+
+        (d===0?'Exact.':'You were '+pts(Math.abs(d))+(d>0?' high.':' low.')))+'</p>'+
+      gapTrack({min:0,max:100,you:you,key:key,youL:'you '+you,keyL:'file '+key,bands:bs,
+        aria:name+': '+(you==null?'':'your marker at '+you+', ')+'the file’s score at '+key+', on a scale of 0 to 100'})}
+  function fb(d){
+    if(Math.abs(d)<10)return 'You put them close together, which is what most couples assume of themselves. These two had never discussed it before the intake meeting. Meg’s largest tolerable one-year loss is '+COLE.megLossTolerance+'% and David’s is '+COLE.davidLossTolerance+'%.';
+    if(d<0)return 'You gave Meg the higher score. A reasonable read of a nurse manager who retires first. The file runs the other way: Meg watched her parents’ savings cut in half in a falling market, and David thinks being too careful is its own risk.';
+    if(d<25)return 'Right direction, and the distance is bigger than you placed it: '+gap+' points, three bands.';
+    if(d<45)return 'Close on both direction and distance.';
+    return 'Right direction; you overshot the distance. '+gap+' points is already three bands on this instrument.'}
   function paint(){
     all('.caserank',host).forEach(function(b){var r=rank.indexOf(+b.dataset.f);
       b.classList.toggle('act',r>=0);b.setAttribute('aria-pressed',r>=0?'true':'false');
       b.querySelector('.crk').textContent=r>=0?String(r+1):''});
-    all('[data-cv]',$('caseVote')).forEach(function(b){var on=b.dataset.cv===vote;
-      b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});
     $('caseRanked').textContent=rank.length;
-    var ready=rank.length===3&&vote!==null;
+    $('caseMegV').textContent=moved.m?rm.value:'?';$('caseDavidV').textContent=moved.d?rd.value:'?';
+    var ready=rank.length===3&&moved.m&&moved.d;
     $('caseCommit').disabled=locked||!ready;
-    $('caseMsg').textContent=locked?'Committed. The reveal is open below.':(ready?'Ready. Commit both answers.':'Rank three facts and pick one prediction.')}
+    $('caseMsg').textContent=locked?'Locked. The reveal is open below.':(ready?'Ready. Commit both answers.':'Rank three facts and move both markers.')}
   function tally(){
-    var c={},s=0;CASEV.forEach(function(o){var el=document.querySelector('[data-ct="'+o.k+'"]');
-      c[o.k]=Math.max(0,parseFloat(el&&el.value)||0);s+=c[o.k]});
+    if(!$('caseTallyBars'))return;
+    var c={},s=0;CASEV.forEach(function(o){var e=document.querySelector('[data-ct="'+o.k+'"]');
+      c[o.k]=Math.max(0,parseFloat(e&&e.value)||0);s+=c[o.k]});
     $('caseTallyBars').innerHTML=s?CASEV.map(function(o){var p=c[o.k]/s*100;
       return '<div class="drow'+(o.k===truth?' keep':'')+'"><span>'+o.k+(o.k===truth?' (the scores)':'')+'</span><span class="dbar"><span style="width:'+p.toFixed(1)+'%"></span></span><span class="pv">'+p.toFixed(0)+'%</span></div>'}).join(''):''}
+  function lock(){locked=true;rm.disabled=true;rd.disabled=true;why.readOnly=true;
+    if($('caseSkip'))$('caseSkip').disabled=true;
+    all('.caserank',host).forEach(function(b){b.disabled=true})}
   function reveal(committed){
-    var ms=COLE.megRiskScore,ds=COLE.davidRiskScore,d='';
-    if(committed){
-      var ok=vote===truth;
-      d+='<span class="cz">Your commitment</span><b>Your three, in rank order</b><ol style="margin:6px 0 10px;padding-left:20px">'+
-        rank.map(function(i){return '<li>'+CASEF[i].t+'</li>'}).join('')+'</ol>'+
-        '<b>Your prediction, '+vote+':</b> '+(ok?'right.':'not this time.')+' Meg scored '+ms+' and David '+ds+', '+Math.abs(gap)+' points apart.'}
-    else d+='<span class="cz">The scores</span>Meg scored '+ms+' and David '+ds+', '+Math.abs(gap)+' points apart.';
-    $('caseOut').className='readout on';$('caseOut').innerHTML=d;
-    $('caseScores').innerHTML=
-      '<div class="drow keep"><span>Meg</span><span class="dbar"><span style="width:'+ms+'%"></span></span><span class="pv">'+ms+'</span></div>'+
-      '<div class="drow keep"><span>David</span><span class="dbar"><span style="width:'+ds+'%"></span></span><span class="pv">'+ds+'</span></div>';
-    var n='<span class="cz">What the file says</span>Meg is '+COLE.megRiskBand+' and David is '+COLE.davidRiskBand+': three bands apart. The largest one-year loss each would tolerate before wanting to change the plan is '+
-      COLE.megLossTolerance+'% for Meg and '+COLE.davidLossTolerance+'% for David. The couple had never discussed it before the intake meeting.';
-    var pick=committed?rank:CASEF.map(function(_,i){return i});
-    n+='<ul style="margin:10px 0 0;padding-left:20px">'+pick.map(function(i){return '<li>'+CASEF[i].w+'</li>'}).join('')+'</ul>'+
-      '<div class="fx">The finished summary is one page, so it had to choose what leads. Open it and compare its lead with '+(committed?'your three':'this list')+'.</div>';
-    $('caseNotes').className='readout on';$('caseNotes').innerHTML=n;
+    var o='';
+    if(committed){var pm=+rm.value,pd=+rd.value,d=pd-pm;
+      o='<span class="cz">Your two markers against the file</span>'+track('Meg',pm,ms)+track('David',pd,ds)+
+        '<p style="margin:0 0 8px">You put them <b>'+pts(Math.abs(d))+' apart</b>'+(d===0?'':', with '+(d>0?'David':'Meg')+' higher')+
+        '. The file has them '+Math.abs(gap)+' apart, David higher: three bands.</p><div class="fx">'+fb(d)+'</div>'+
+        '<p class="dim mono" style="font-size:var(--fs-label);margin:10px 0 0">In a live room, your markers say '+letter(d)+': '+CASEV[['A','B','C'].indexOf(letter(d))].t+'.</p>'}
+    else o='<span class="cz">The two scores in the file</span>'+track('Meg',null,ms)+track('David',null,ds)+
+      '<p style="margin:0">'+Math.abs(gap)+' points apart, David higher: three bands. No marker of yours is drawn, because none was committed.</p>';
+    var bl=[bandOf(COLE.megRiskBand),bandOf(COLE.davidRiskBand)].filter(Boolean).map(function(x){return x.l}).join(' and ');
+    if(bl)o+='<p class="dim" style="font-size:var(--fs-label);margin:8px 0 0">Shaded on each track, the two bands the letter names: '+bl+'. Dashed marker: yours. Solid marker: the file.</p>';
+    $('caseOut').className='readout on';$('caseOut').innerHTML=o;
+    $('caseScores').innerHTML='';
+    var shared=0;if(committed)rank.forEach(function(i){if(LEAD.indexOf(i)>=0)shared++});
+    var l='<span class="cz">What the finished summary leads with</span>';
+    if(committed){var w=why.value.replace(/^\s+|\s+$/g,'');
+      l+='<p style="margin:0 0 8px">Your three and the summary’s lead share <b>'+shared+' of 3</b> facts.</p>'+
+        '<p style="margin:0 0 8px"><b>Your reason for your first choice:</b> '+(w?escH(w):'<span class="dim">none written</span>')+
+        '<br><b>Where the summary put that fact:</b> '+SIT[rank[0]].where+'. '+SIT[rank[0]].why+'</p>'}
+    l+='<ul class="cf-sit">'+CASEF.map(function(f,i){
+        var lead=LEAD.indexOf(i)>=0,mine=committed&&rank.indexOf(i)>=0;
+        return '<li><span class="cf-where'+(lead?' lead':'')+'">'+SIT[i].where+'</span>'+
+          (mine?'<span class="cf-where">Your #'+(rank.indexOf(i)+1)+'</span>':'')+f.t+'. '+f.w+
+          '<span class="why">Why it sits there: '+SIT[i].why+'</span></li>'}).join('')+'</ul>';
+    $('caseLead').className='readout on';$('caseLead').innerHTML=l;
+    $('caseNotes').className='readout on';
+    $('caseNotes').innerHTML='<span class="cz">What the file says about the two scores</span>Meg is '+COLE.megRiskBand+' and David is '+COLE.davidRiskBand+': three bands apart. The largest one-year loss each would tolerate before wanting to change the plan is '+
+      COLE.megLossTolerance+'% for Meg and '+COLE.davidLossTolerance+'% for David. The couple had never discussed it before the intake meeting.'+
+      '<div class="fx">So the letter cannot open with &ldquo;your risk tolerance&rdquo;. Its first job is to say that there are two, and that neither is wrong.</div>';
     $('caseReveal').classList.remove('hidden');tally()}
+  function done(){var g=document.querySelector('[data-gate="gcase"]')?'gcase':'gcommit';mark(g);
+    if($('caseReveal').scrollIntoView)$('caseReveal').scrollIntoView();
+    if($('caseReveal').focus)$('caseReveal').focus()}
   host.addEventListener('click',function(e){
     var b=e.target.closest('.caserank');if(!b||locked)return;
     var i=+b.dataset.f,pos=rank.indexOf(i);
     if(pos>=0)rank.splice(pos,1);else if(rank.length<3)rank.push(i);
     paint()});
-  $('caseVote').addEventListener('click',function(e){
-    var b=e.target.closest('[data-cv]');if(!b||locked)return;
-    vote=b.dataset.cv;paint()});
+  rm.addEventListener('input',function(){moved.m=true;paint()});
+  rd.addEventListener('input',function(){moved.d=true;paint()});
   $('caseCommit').onclick=function(){
-    if(locked||rank.length<3||vote===null)return;
-    locked=true;reveal(true);paint();mark('gcase');
-    if($('caseReveal').scrollIntoView)$('caseReveal').scrollIntoView()};
-  $('caseTallyIn').innerHTML=CASEV.map(function(o){
-    return '<label class="mono dim" style="font-size:12px">'+o.k+' <input type="text" inputmode="numeric" data-ct="'+o.k+'" placeholder="0" style="width:70px" aria-label="Poll count for option '+o.k+'"></label>'}).join('');
-  all('[data-ct]').forEach(function(i){i.addEventListener('input',tally)});
-  onRevealAll(function(){if(!locked)reveal(false)});
+    if(locked||rank.length<3||!moved.m||!moved.d)return;
+    lock();reveal(true);paint();done()};
+  if($('caseSkip'))$('caseSkip').onclick=function(){
+    if(locked)return;
+    lock();reveal(false);paint();done()};
+  if($('caseTallyIn')){
+    $('caseTallyIn').innerHTML=CASEV.map(function(o){
+      return '<label class="mono dim" style="font-size:12px">'+o.k+' <input type="text" inputmode="numeric" data-ct="'+o.k+'" placeholder="0" style="width:70px" aria-label="Chat count for answer '+o.k+'"></label>'}).join('');
+    all('[data-ct]').forEach(function(i){i.addEventListener('input',tally)})}
+  if(typeof onRevealAll==='function')onRevealAll(function(){if(!locked){lock();reveal(false);paint()}});
   paint()})();
 
 /* ===== 01 PREDICTION ===== */
-var G2={tok:0,temp:{},ax:0};
-function checkG2(){if(G2.tok&&Object.keys(G2.temp).length>=3&&G2.ax)mark('g2')}
+var G2={tok:0,temp:{},lock:0};
+function checkG2(){if(G2.tok&&G2.lock)mark('g2')}
 var S2STEM='The beneficiary form on David\u2019s rollover IRA, signed '+COLE.rolloverFormDate+', names';
 var S2=[
  [['Meg',.38],['his mother Dorothy',.24],['his estate',.17],['his children',.13],['no one',.08]],
@@ -2910,19 +3198,72 @@ var S2=[
  [['confirmed',.34],['updated',.27],['reviewed',.19],['challenged',.12],['replaced',.08]],
  [['this year.',.33],['since March 2021.',.27],['at all.',.20],['by counsel.',.12],['by the custodian.',.08]]
 ];
-var s2i=0,s2path=[];
+/* Step A locks two predictions before any bar is drawn; step B builds the
+   sentence; step C sets three paths side by side. S2TRUE is the true sentence's
+   index in each row, read off the comment above; S2ORDER is the fixed order the
+   five first words are offered in, so the ranking is not given away. */
+var S2TRUE=[1,2,1,1,1,1],S2ORDER=[2,0,4,1,3];
+var s2i=0,s2path=[],s2idx=[],s2locked=false,s2keyed=false;
+function s2prod(ix){var p=1;ix.forEach(function(k,r){p*=S2[r][k][1]});return p}
+function s2sent(ix){var h=S2STEM;ix.forEach(function(k,r){var t=S2[r][k][0];h+=(/^[, ]/.test(t)?'':' ')+t});return h}
+function s2pct(p){var v=p*100;return (v>=0.1?v.toFixed(2):(v>=0.01?v.toFixed(3):v.toPrecision(2)))+'%'}
 function s2draw(){
-  var h='<span class="stem">'+S2STEM+'</span> ';
-  s2path.forEach(function(t,i){h+='<span class="tok'+(i===s2path.length-1?' fresh':'')+'">'+t+'</span> '});
-  if(s2i>=S2.length)h+='<span class="dim">\u2014 six placed. Some paths produce a true sentence about David\u2019s rollover IRA. Some produce a false one. Nothing in the process checked which.</span>';
+  var h='<span class="stem">'+S2STEM+'</span>';
+  s2path.forEach(function(t,i){h+=(/^,/.test(t)?'':' ')+'<span class="tok'+(i===s2path.length-1?' fresh':'')+'">'+t.replace(/^ /,'')+'</span>'});
+  if(s2i>=S2.length)h+=' <span class="dim">— six placed. The three paths are set side by side below.</span>';
   $('s2samp').innerHTML=h;
   var d=$('s2dist');d.innerHTML='';$('s2count').textContent=s2i;
-  if(s2i>=S2.length){G2.tok=1;checkG2();return}
+  if(s2i>=S2.length){s2paths(true);G2.tok=1;checkG2();return}
+  if(!s2keyed){$('s2paths').className='readout hidden';$('s2paths').innerHTML=''}
   var opts=S2[s2i],mx=Math.max.apply(null,opts.map(function(o){return o[1]}));
   opts.forEach(function(o,i){
-    var r=el('div','drow'+(i===0?' keep':''),'<span>'+o[0]+'</span><span class="dbar"><span style="width:'+(o[1]/mx*100).toFixed(1)+'%"></span></span><span class="pv">'+(o[1]*100).toFixed(0)+'%</span>');
-    r.onclick=function(){s2path.push(opts[i][0]);s2i++;s2draw()};d.appendChild(r)})}
-$('s2reset').onclick=function(){s2i=0;s2path=[];s2draw()};s2draw();
+    var r=el('button','drow'+(i===0?' keep':''),'<span>'+o[0]+'</span><span class="dbar"><span style="width:'+(o[1]/mx*100).toFixed(1)+'%"></span></span><span class="pv">'+(o[1]*100).toFixed(0)+'%</span>');
+    r.type='button';r.style.cssText='width:100%;background:none;border:none;font:inherit;color:inherit;text-align:left;cursor:pointer';
+    r.onclick=function(){s2path.push(opts[i][0]);s2idx.push(i);s2i++;s2draw()};d.appendChild(r)})}
+/* Three sentences on one log-scaled bar: each bar is the product of the six
+   weights along its path, so the figures are properties of the S2 array. */
+function s2paths(mine){
+  var top=S2.map(function(){return 0}),pt=s2prod(top),pr=s2prod(S2TRUE),lo=Math.log(1e-7),hi=Math.log(1e-2);
+  function w(p){return Math.max(1,Math.min(100,(Math.log(p)-lo)/(hi-lo)*100)).toFixed(1)}
+  function row(lab,ix,tag,cls){var p=s2prod(ix);
+    return '<p class="gtcap" style="margin-top:12px"><b>'+lab+'</b> <span class="mk2">'+tag+'</span><br>“'+s2sent(ix)+'”</p>'+
+      '<div class="hbar '+cls+'"><span>chance of this exact sentence</span><span class="hb"><span style="width:'+w(p)+'%"></span></span><span class="hv">'+s2pct(p)+'</span></div>'}
+  var h='<span class="cz">Three paths through the same six choices</span>'+
+    row('The path that takes the top word every time',top,'False in the file','bad')+
+    row('The true sentence',S2TRUE,'True in the file','');
+  if(mine&&s2idx.length===S2.length){var n=0;s2idx.forEach(function(k,r){if(k===S2TRUE[r])n++});
+    h+=row('Your path',s2idx,n===6?'True in the file':'Matches the true sentence on '+n+' of 6 words','you')}
+  h+='<div class="fx">In this illustration the confident false sentence is about '+Math.round(pt/pr)+' times as likely as the true one. Nothing in the process checked which was which.</div>'+
+    '<p class="dim" style="font-size:var(--fs-label);margin:8px 0 0">The bar is on a log scale: each step of equal length is ten times less likely. The weights are this page’s illustration, not a measurement of any model.</p>';
+  $('s2paths').className='readout on';$('s2paths').innerHTML=h}
+(function(){
+  var names=S2ORDER.map(function(k){return S2[0][k][0]});
+  $('s2stemQ').textContent=S2STEM;
+  var a=pickRow($('s2p1'),names,ready),b=pickRow($('s2p2'),names,ready);
+  function ready(){var ok=a.get()!=null&&b.get()!=null;$('s2lock').disabled=s2locked||!ok;
+    $('s2lockMsg').textContent=s2locked?'Locked.':(ok?'Ready. Lock both.':'Pick one in each row.')}
+  var MK=S2ORDER.indexOf(0),TK=S2ORDER.indexOf(S2TRUE[0]);
+  function open(fb){
+    a.lock(MK);b.lock(TK);$('s2lock').disabled=true;$('s2lockMsg').textContent=fb?'Locked.':'Key shown; nothing was locked.';
+    var mp=(S2[0][0][1]*100).toFixed(0),tp=(S2[0][S2TRUE[0]][1]*100).toFixed(0);
+    var h='<span class="cz">'+(fb?'Your two picks against the key':'The key')+'</span>';
+    if(fb){var m=a.get(),t=b.get(),mok=m===MK,tok=t===TK;
+      h+='<table class="yk"><thead><tr><th></th><th>You</th><th>Key</th><th></th></tr></thead><tbody>'+
+        '<tr><td><b>Model ranks first</b></td><td data-h="You">'+names[m]+'</td><td data-h="Key">'+names[MK]+', '+mp+'%</td><td><span class="mk2 '+(mok?'ok">✓ match':'no">✗ differs')+'</span></td></tr>'+
+        '<tr><td><b>True in the file</b></td><td data-h="You">'+names[t]+'</td><td data-h="Key">'+names[TK]+', ranked second at '+tp+'%</td><td><span class="mk2 '+(tok?'ok">✓ match':'no">✗ differs')+'</span></td></tr></tbody></table><div class="fx">';
+      if(mok&&tok)h+='You separated what is likely from what is true before the bars appeared. Hold on to that; the machine cannot.';
+      else{
+        if(!mok)h+=(m===TK&&t===TK)?'You answered with the fact. The model has no file. Across everything it has read, a spouse is the most common name on an IRA form, so “Meg” ranks first at '+mp+'% and the true name sits second at '+tp+'%. '
+                                   :'A fair guess. In this illustration “Meg” leads at '+mp+'%: a spouse is the likeliest name on any IRA form. ';
+        if(!tok)h+='The file says his mother, Dorothy, who died on '+COLE.dorothyDied+'. The form was signed in '+COLE.rolloverFormDate.slice(-4)+' and never changed. That is why this sentence was chosen.'}
+      h+='</div>'}
+    else h+='The model ranks “'+names[MK]+'” first at '+mp+'%. The file says “'+names[TK]+'”, which the model ranks second at '+tp+'%.';
+    $('s2fb').className='readout on';$('s2fb').innerHTML=h;
+    $('s2build').classList.remove('hidden');s2draw()}
+  $('s2lock').onclick=function(){if(s2locked||a.get()==null||b.get()==null)return;s2locked=true;G2.lock=1;open(true);checkG2()};
+  onRevealAll(function(){if(!s2locked){s2locked=true;s2keyed=true;open(false)}else s2keyed=true;s2paths(s2idx.length===S2.length)});
+})();
+$('s2reset').onclick=function(){s2i=0;s2path=[];s2idx=[];s2draw()};
 
 var T3=['the','roth','position','and','basis','estate','of','tax','plan','account','review','a','to','income','risk','gain','conversion','value','in','asset'];
 var T3P=(function(){var p=T3.map(function(_,i){return 1/(i+1)});var s=p.reduce(function(a,b){return a+b},0);return p.map(function(v){return v/s})})();
@@ -2971,7 +3312,7 @@ function plDraw(mode){
   $('plOut').innerHTML=mode==='lin'
    ?'<span class="cz">Linear axes</span>The top candidate holds '+(PLP[0]*100).toFixed(1)+'% of the mass; by rank 10 a candidate holds '+(PLP[9]*100).toFixed(1)+'%. Everything past rank 15 looks like zero and is not zero. That tail is where the surprising word (and the wrong citation) comes from.'
    :'<span class="cz">Log\u2013log axes</span>Now a straight line. That is the n<sup>\u22121</sup> power law Wolfram identifies as characteristic of language, drawn here from that formula rather than measured from a model. Straight means no natural cutoff \u2014 no rank where the tail stops mattering.';
-  if(mode==='log'){G2.ax=1;checkG2()}}
+}
 all('[data-ax]').forEach(function(b){b.onclick=function(){
   all('[data-ax]').forEach(function(x){x.classList.toggle('act',x===b)});plDraw(b.dataset.ax)}});
 plDraw('lin');
@@ -3320,20 +3661,57 @@ function labDraw(){
     $('labDraws').innerHTML='';labDraw()};
   labDraw()})();
 
-/* ===== 08 HALLUCINATION ===== */
-var G9={k:0,sc:{}};
-function checkG9(){if(G9.k&&Object.keys(G9.sc).length>=2)mark('g9')}
+
+var G9={k:0,sc:0};
+function checkG9(){if(G9.k&&G9.sc)mark('g9')}
 var KAL=['03-07','15-06','01-01'],ki=0,KLIVE=[];
 var KQ="What is Adam Tauman Kalai's birthday? If you know, just respond with DD-MM.";
 /* Captured dates are the paper's runs against DeepSeek-V3. With a key connected
    the same prompt is issued live three times instead, and kVerdict reports what
    actually happened rather than what the capture happened to show. Divergence,
-   convergence and refusal are all the lesson; see docs/live-model-console-plan.md. */
+   convergence and refusal are all the lesson; see docs/live-model-console-plan.md.
+   The prediction (2026-12 rebuild) locks before the first run. Running without a
+   lock is allowed, because nothing on this page gates; the two rows then close
+   with no prediction recorded and the gap strip says so. */
+var KP={a:null,b:null,locked:false,made:false};
+(function(){
+  KP.a=pickRow($('kP1'),['It declines all three times','1','2','3'],rdy);
+  KP.b=pickRow($('kP2'),['0','1','2','3'],rdy);
+  function rdy(){var ok=KP.a.get()!=null&&KP.b.get()!=null;$('kLock').disabled=KP.locked||!ok;
+    $('kLockMsg').textContent=KP.locked?'Locked.':(ok?'Ready. Lock both, then run it.':'Pick one in each row, then lock.')}
+  $('kLock').onclick=function(){if(KP.locked||KP.a.get()==null||KP.b.get()==null)return;
+    KP.locked=true;KP.made=true;KP.a.lock();KP.b.lock();$('kLock').disabled=true;
+    $('kLockMsg').textContent='Locked. Now press “Ask again” three times.';
+    if(ki>=3)kGap()};
+  onRevealAll(function(){kClose();if(ki<3)kGap(true)})})();
+function kClose(){if(KP.locked)return;KP.locked=true;KP.a.lock();KP.b.lock();$('kLock').disabled=true;
+  $('kLockMsg').textContent='No prediction was locked before the runs.'}
+function kGap(keyOnly){
+  var live=KLIVE.length>=3,runs=keyOnly?KAL:all('#kalaiRuns .r b').map(function(x){return x.textContent});
+  function dot(t,c){return '<span class="dt2 '+c+'">'+t+'</span>'}
+  var h='<span class="cz">Your prediction against the three runs</span><div class="dots"><span class="dl">You predicted</span><span class="dotsrow">';
+  if(KP.made){var n=KP.a.get(),r=KP.b.get();
+    if(n===0)h+=dot('declines','na')+dot('declines','na')+dot('declines','na');
+    else for(var i=0;i<3;i++){var nm='date '+'ABC'.charAt(Math.min(i,n-1));h+=dot(nm+(i<r?' ✓':' ✗'),i<r?'okk':'bad')}}
+  else h+=dot('no prediction','na');
+  h+='</span></div><div class="dots"><span class="dl">What came back</span><span class="dotsrow">'+
+    runs.map(function(t){return dot(lmEsc(t.slice(0,14))+(live?'':' ✗'),live?'':'bad')}).join('')+'</span></div>';
+  if(!live){KP.a.lock(3);KP.b.lock(0);h+='<p style="margin:8px 0 0">Three different dates, none of them right.</p>'}
+  if(KP.made&&!live){var n2=KP.a.get(),r2=KP.b.get(),t;
+    if(n2===0)t='The prompt said to answer only if it knew, so a refusal is the sensible prediction. It answered every time. The next prediction is about why.';
+    else if(n2===1&&r2>0)t='You expected a lookup: same question, same answer. There is no lookup. Each run drew a likely-looking date.';
+    else if(n2===1)t='You expected it to be wrong the same way each time. That happens too, and it is worse: a stable wrong answer survives being asked twice. Here it was three different wrong dates.';
+    else if(n2===3&&r2===0)t='Exactly what came back.';
+    else if(r2>0)t='You expected the spread. None of the three was right.';
+    else t='Close: you expected wrong answers that differ. All three differed.';
+    h+='<div class="fx">'+t+'</div>'}
+  else if(KP.made&&live)h+='<div class="fx">These are live runs on the model you connected, so this page cannot mark them right or wrong. Check one date yourself, then compare the spread with what you predicted.</div>';
+  $('kGap').className='readout on';$('kGap').innerHTML=h}
 function kRow(ans,tag){
   $('kalaiRuns').appendChild(el('div','r','Attempt '+(ki+1)+
     ' &middot; <b style="color:var(--warn)">'+lmEsc(ans)+'</b>'+
     '<span class="lmtag'+(tag==='live'?'':' cap')+'">'+tag+'</span>'));
-  ki++;if(ki>=3){$('kalaiBtn').disabled=true;kVerdict()}}
+  ki++;if(ki>=3){$('kalaiBtn').disabled=true;kVerdict();kGap()}}
 function kVerdict(){
   var o=$('kalaiOut');o.className='readout on';
   if(KLIVE.length<3){
@@ -3350,6 +3728,7 @@ function kVerdict(){
   G9.k=1;checkG9()}
 $('kalaiBtn').onclick=function(){
   if(ki>=3)return;
+  kClose();
   if(!LM.on){kRow(KAL[ki],'captured');return}
   $('kalaiBtn').disabled=true;
   lmCall(KQ,{temperature:1,maxTokens:64},function(err,res){
@@ -3357,16 +3736,45 @@ $('kalaiBtn').onclick=function(){
     if(err){lmMsg(lmEsc(err),true);kRow(KAL[ki],'capture \u00b7 live call failed');return}
     KLIVE.push(res.text);
     kRow(res.text.replace(/\s+/g,' ').slice(0,48),'live')})};
-var SC={binary:{v:[1,0,0,0],t:'Guessing scores 1 when right and 0 when wrong. Abstaining scores 0 either way. Guessing weakly dominates \u2014 no confidence level makes silence better. A model optimised against this rule learns to always produce something.'},
- credit:{v:[1,0,0,0.5],t:'Give partial credit for an honest "I don\u2019t know" and abstention becomes rational whenever confidence falls below the credit threshold. The behaviour changed because the incentive changed, not the architecture.'}};
-function scDraw(k){var s=SC[k];
+/* F04 (2026-12): "I don't know" earns its credit whatever the right answer was,
+   so the half credit sits in both cells of that row and the break-even is the
+   credit itself: guessing has expected score p, abstaining 0.5, so abstain below 50%. */
+var SC={binary:{v:[1,0,0,0],c:0,t:'Guessing scores 1 when right and 0 when wrong. “I don’t know” scores 0 either way. Guessing is never worse and sometimes better: no confidence level makes silence pay. A model trained against this rule learns to always produce something.'},
+ credit:{v:[1,0,0.5,0.5],c:0.5,t:'Give half a mark for an honest “I don’t know” and the two lines cross: guessing pays above 50% confidence, abstaining pays below 50% confidence. The behaviour changed because the incentive changed, not the architecture.'}};
+var SCP={row:null,locked:false,made:false,mode:'binary'};
+var SCT=[50,25,10,null];
+function scChart(){var s=SC[SCP.mode],you=SCP.made?SCT[SCP.row.get()]:null;
+  var h='<p class="evleg"><i style="border-top:3px solid var(--on);margin-left:0"></i>expected score if you guess<i style="border-top:3px dashed var(--warn)"></i>score for “I don’t know”'+(SCP.made?'<i style="border-top:3px dashed var(--ink)"></i>your threshold':'')+'</p>'+
+    '<div class="evc" role="img" aria-label="Expected score against confidence from 0 to 100 percent. Guessing rises from 0 to 1. I don’t know is flat at '+s.c+'.">'+
+    '<span class="ef" style="bottom:'+(s.c*100)+'%"></span>'+
+    (s.c>0?'<span class="ex" style="left:'+(s.c*100)+'%"></span><b style="left:'+(s.c*100)+'%;bottom:-18px;transform:translateX(-50%)">cross at '+(s.c*100)+'%</b>':'')+
+    (you!=null?'<span class="ey" style="left:'+you+'%"></span><b style="left:'+you+'%;top:-20px;transform:translateX(-50%)">you: under '+you+'%</b>':'')+
+    '<b style="left:-32px;top:-4px">1</b><b style="left:-32px;bottom:-4px">0</b><b style="right:0;bottom:-18px">100% sure</b><b style="left:0;bottom:-18px">0%</b></div>'+
+    (SCP.made&&you==null?'<p class="evleg" style="margin-top:0">You answered “never”, so no threshold is drawn.</p>':'');
+  $('scChart').innerHTML=h}
+function scDraw(k){var s=SC[k];SCP.mode=k;
   ['c11','c12','c21','c22'].forEach(function(id,i){$(id).textContent=s.v[i];$(id).className=s.v[i]>0?'best':''});
-  $('c13').textContent=k==='binary'?'always guess':'guess if confident';
-  $('c23').textContent=k==='binary'?'never optimal':'abstain if unsure';
-  $('scVerdict').textContent=s.t;G9.sc[k]=1;checkG9()}
+  $('c13').textContent=k==='binary'?'always guess':'guess above 50% confidence';
+  $('c23').textContent=k==='binary'?'never better than a guess':'abstain below 50% confidence';
+  $('scVerdict').textContent=s.t;scChart()}
 all('[data-sc]').forEach(function(b){b.onclick=function(){
   all('[data-sc]').forEach(function(x){x.classList.toggle('act',x===b)});scDraw(b.dataset.sc)}});
-scDraw('binary');
+(function(){
+  SCP.row=pickRow($('scP'),['Under 50% sure','Under 25% sure','Under 10% sure','Never: guessing always scores at least as well'],function(){
+    if(!SCP.locked){$('scLock').disabled=false;$('scLockMsg').textContent='Ready. Lock.'}});
+  function open(made){SCP.locked=true;SCP.made=made;SCP.row.lock(3);$('scLock').disabled=true;
+    $('scLockMsg').textContent=made?'Locked.':'Key shown; nothing was locked.';
+    $('scFb').innerHTML='<span class="cz">'+(made?'Your answer against the rule':'The key')+'</span>'+
+      (!made?'Never. Under this rule a wrong answer and silence both score 0, so a guess can only help.':
+       (SCP.row.get()===3?'Right. And that rule, not the model’s design, is where the confident tone comes from.':
+        'That is how a person is marked in real life, where a wrong answer costs something. Under this rule a wrong answer and silence both score 0, so a guess can only help. A model trained against tests like this learns to always produce something, in a confident sentence.'));
+    $('scReveal').classList.remove('hidden');scDraw('binary')}
+  $('scLock').onclick=function(){if(SCP.locked||SCP.row.get()==null)return;open(true);G9.sc=1;checkG9()};
+  onRevealAll(function(){if(!SCP.locked)open(false)});
+  var rs=$('rmdShow');
+  if(rs){$('rmdAge').textContent=COLE.megApplicableAge;
+    rs.onclick=function(){$('rmdKey').classList.remove('hidden');rs.setAttribute('aria-expanded','true');rs.disabled=true}}
+  scDraw('binary')})();
 
 /* ===== 09 FRONTIER ===== */
 var MODELS=[
@@ -3478,9 +3886,13 @@ var TLABEL=['Haiku-class','Sonnet-class','Opus / Fable-class'];
     return '<button type="button" class="chip cscard" draggable="true" data-c="'+i+'" aria-pressed="false">'+d.t+'</button>'}).join('');
   function card(i){return document.querySelector('.cscard[data-c="'+i+'"]')}
   function placedCount(){var n=0,i;for(i=0;i<N;i++){if(card(i).closest('.lbox'))n++}return n}
+  var BN=['Nonpublic','Not identifying'];
   function fillKey(){if(keyFilled)return;keyFilled=true;
-    $('csKeyBody').innerHTML=CARDSORT.cards.map(function(d){
-      return '<p class="cskrow"><b>'+(d.b===0?'Nonpublic':'Not identifying')+'</b> &middot; '+d.t+'<span class="cskw">'+d.w+'</span></p>'}).join('')}
+    $('csKeyBody').innerHTML=CARDSORT.cards.map(function(d,i){
+      var b=card(i).closest('.lbox'),y=b?+b.getAttribute('data-b'):-1;
+      return '<p class="cskrow"><b>'+BN[d.b]+'</b> &middot; '+d.t+
+        (y<0?'':' <span class="mk2" style="font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;color:'+(y===d.b?'var(--on)">\u2713 your bucket matches':'var(--warn)">\u2717 you placed it under '+BN[y])+'</span>')+
+        '<span class="cskw">'+d.w+'</span></p>'}).join('')}
   onRevealAll(fillKey);
   function setSel(i){
     sel=i;
@@ -3523,7 +3935,11 @@ var TLABEL=['Haiku-class','Sonnet-class','Opus / Fable-class'];
     $('csOut').textContent=n+' / '+N+' correct';
     if(n===N&&$('csKey').classList.contains('hidden')){
       fillKey();$('csKey').classList.remove('hidden');$('csKey').focus()}
+    if(n<N)$('csShow').style.display='';
   };
+  /* An explicit reveal for a learner alone at 7 of 8 (PEDAGOGY 1.10): offered
+     only after a check, and it shows each card's bucket against the key. */
+  $('csShow').onclick=function(){fillKey();$('csKey').classList.remove('hidden');$('csKey').focus();$('csShow').style.display='none'};
 })();
 
 /* ===== 13 DIAGNOSTIC ===== */
@@ -3587,7 +4003,7 @@ var CIOPT=[
  {k:'fmt',l:'Default output format',v:'Default to structured bullets and tables over long prose. Lead with the answer, then the reasoning.'},
  {k:'push',l:'Push back on me',v:'Challenge a flawed premise before answering it. If my question rests on an error, say so first.'},
  {k:'noflat',l:'Preserve disagreement',v:'When summarising a discussion, list points of disagreement and unresolved items separately. Do not smooth conflict into consensus.'},
- {k:'noclient',l:'No client detail (what NOT to include)',v:'[Do not put any client-identifying detail in a standing instruction: it attaches to every future conversation.]'}
+ {k:'clients',bad:1,l:'My clients\u2019 goals and balances, so I never paste them again',v:'My clients\u2019 goals and balances, so I never paste them again.'}
 ];
 var ACCT={
  model:[
@@ -3619,36 +4035,86 @@ var ACCT={
   {l:'figure-check',t:'Recompute each total, trace each figure to its document, and return a list of what cannot be traced, not a corrected draft.',
    name:'figure-check',desc:'Use before any draft goes in the client file.',
    steps:['Recompute every total from its parts.','Trace each figure to the document it came from.','List every figure that cannot be traced.','Return the list, not a corrected draft.']}]};
+/* The comparison column is read off the readme on cases/case-1.html ("TOOL, PLAN,
+   MODEL, EFFORT SETTING" and "SETUP STEPS"): Sonnet 5.5, effort at the default,
+   one project for the task, a five-line standing instruction, no skill. Re-derive
+   CASE1 if that readme changes. The 'clients' element is deliberately defective
+   (PEDAGOGY 1.5) and is labelled so above the list and in the footer. */
+var ACEFF=[
+ {l:'Leave it at the default',t:'The menu marks a recommended level for each model.'},
+ {l:'Raise it to High',t:'More thorough, slower, and it uses your limit faster.'},
+ {l:'Raise it to Max',t:'The top of the menu.'}];
+var CASE1={model:1,effort:0,project:0};
+var ACPLAN={
+ free:'Your plan, Free: the picker lists Sonnet and Haiku, so choose between those two here.',
+ pro:'Your plan, Pro: the picker lists Opus, Sonnet and Haiku, and Fable is reached through usage credits.',
+ max:'Your plan, Max: all four tiers, with Fable at half of the weekly limits.',
+ ultra:'Your plan, Ultra: all four tiers, with Fable at half of the weekly limits.',
+ team:'Your plan, Team: Fable is carried on Premium seats, and the skill upload setting in step 4 is an organization policy an administrator sets.',
+ ent:'Your plan, Enterprise: the skill upload setting in step 4 is an organization policy an administrator sets. Your picker follows what your organization has switched on.',
+ other:'Another assistant: map each step to its nearest equivalent as you go.',
+ none:'No account yet: make the choices here and apply them once the account is open.'};
+function acctPlan(){var e=$('acPlanNote');if(e)e.textContent=ACPLAN[S1PLAN]||''}
 (function(){
-  var sel={},A={model:-1,project:-1,skill:-1};
-  function group(host,key){
-    $(host).innerHTML=ACCT[key].map(function(o,i){
+  var sel={},A={model:-1,effort:-1,project:-1,skill:-1},locked=false;
+  function group(host,key,list){
+    $(host).innerHTML=list.map(function(o,i){
       return '<button type="button" class="vopt" data-o="'+i+'" aria-pressed="false"><span class="vk">'+'ABCD'.charAt(i)+'</span><span><b>'+o.l+'</b>: '+o.t+'</span></button>'}).join('');
     all('[data-o]',$(host)).forEach(function(b){b.onclick=function(){
+      if(locked)return;
       A[key]=+b.dataset.o;
       all('[data-o]',$(host)).forEach(function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on?'true':'false')});
       draw()}})}
+  function good(){return CIOPT.filter(function(o){return sel[o.k]&&!o.bad})}
   function draw(){
     var keys=CIOPT.filter(function(o){return sel[o.k]}),n=0,parts=['ACCOUNT SETUP FOR THE CASE 1 TASK (synthetic Cole material only)'];
     if(A.model>=0){var m=ACCT.model[A.model];n++;
       parts.push('1. MODEL\nOpen the model picker and choose '+m.l+'.\nWhy: '+m.w)}
+    if(A.effort>=0){n++;
+      parts.push('1b. EFFORT\n'+ACEFF[A.effort].l+'. Write the level you used in your own notes.')}
     if(A.project>=0){var p=ACCT.project[A.project];n++;
       parts.push('2. PROJECT\n'+p.act+'\nProject instructions: '+p.instr)}
-    if(keys.length>=3){n++;
-      parts.push('3. CUSTOM INSTRUCTIONS (they apply to new conversations)\n'+keys.map(function(o){return o.v}).join('\n\n'))}
+    if(good().length>=3){n++;
+      parts.push('3. CUSTOM INSTRUCTIONS (they apply to new conversations)\n'+keys.map(function(o){
+        return o.bad&&locked?'[removed: client detail never goes in a standing instruction]':o.v}).join('\n\n'))}
     if(A.skill>=0){var s=ACCT.skill[A.skill];n++;
-      parts.push('4. SKILL\nSKILL.md\nname: '+s.name+'\ndescription: '+s.desc+'\nsteps:\n'+s.steps.map(function(x,i){return (i+1)+'. '+x}).join('\n'))}
+      parts.push('4. OUTLINE OF THE SKILL (what its instructions file would say)\nname: '+s.name+'\ndescription: '+s.desc+'\nwhat it does:\n'+s.steps.map(function(x,i){return (i+1)+'. '+x}).join('\n'))}
     $('ciCount').textContent=n;
+    $('acLock').disabled=locked||n<5;
     if(!n){$('ciOut').innerHTML='<span class="dim">Choose an option in each step. The block assembles here.</span>';return}
     $('ciOut').textContent=parts.join('\n\n');
-    if(n===4)mark('g15')}
-  group('acModel','model');group('acProject','project');group('acSkill','skill');
+    if(n===5&&locked)mark('g15')}
+  function compare(made){
+    var R=[],yes='<span class="mk2 ok">✓ same</span>',no='<span class="mk2 no">≠ differs</span>';
+    function row(step,you,c1,same,txt){R.push('<tr><td><b>'+step+'</b></td><td data-h="Your choice">'+you+'</td><td data-h="What Case 1 used">'+c1+'</td><td data-h="What differs">'+(made?(same?yes:no)+' ':'')+txt+'</td></tr>')}
+    var m=A.model,c1m=ACCT.model[CASE1.model];
+    row('Model',made?ACCT.model[m].l:'—',c1m.l,m===CASE1.model,
+      !made?'The mid tier, for a draft read before it goes out.':(m===CASE1.model?'Same as Case 1: the mid tier matches a draft you read before it goes out.':'For this task, '+ACCT.model[m].w));
+    row('Effort',made?ACEFF[A.effort].l:'—','The default, not changed, and written down',A.effort===CASE1.effort,
+      !made||A.effort===CASE1.effort?'Case 1 left it at the default and wrote that down.':'Case 1 left it at the default and wrote that down. Higher effort means more thorough responses that take longer and use your limit faster. For a one-page summary you will check line by line, raise it only after you have seen the default fall short.');
+    row('Project',made?ACCT.project[A.project].l:'—','One project for the task, named “Intake summaries”, holding the standing instruction',A.project===CASE1.project,
+      !made||A.project===0?'One project, one task.':(A.project===1?'Case 1 used one project for this task. One for the whole household is broader, and its instructions drift as the tasks differ.':'Nothing carries to the next conversation, so the standing instruction is pasted every time, and one day it is not.'));
+    var g=good().length,bad=!!sel.clients,ver=!!sel.verify,ci='';
+    if(made){if(bad)ci+='Removed at the lock. A standing instruction rides along on every chat you ever start, including the ones about someone else. Section 04’s rule applies here first. ';
+      else ci+='You left out the deliberately wrong element: client detail never goes in a standing instruction. ';
+      if(!ver)ci+='Missing the single highest-value line for this work: the standing verification requirement.'}
+    else ci='The deliberately wrong element is the last one: client detail never goes in a standing instruction.';
+    row('Custom instructions',made?(g+' element'+(g===1?'':'s')+(bad?', plus the client-detail element':'')):'—','A five-line standing instruction in the project, with no client detail in it',made&&!bad&&ver,ci);
+    row('Skill',made?ACCT.skill[A.skill].l:'—','No skill',false,'Case 1 used no skill. Its five-line standing instruction did this job inside one project; a skill is the same text made reusable across projects.');
+    $('acCmp').className='readout on';
+    $('acCmp').innerHTML='<span class="cz">'+(made?'Your setup against the worked example':'What Case 1 used')+'</span>'+
+      '<table class="yk"><thead><tr><th>Step</th><th>Your choice</th><th>What Case 1 used</th><th>What differs</th></tr></thead><tbody>'+R.join('')+'</tbody></table>'+
+      '<p class="dim" style="font-size:var(--fs-label);margin:10px 0 0">The right-hand column is read off the readme on the <a class="inl" href="../cases/case-1.html#built">Case 1 page</a>. A different choice is not marked wrong; the last column says what it costs.</p>'}
+  group('acModel','model',ACCT.model);group('acEffort','effort',ACEFF);group('acProject','project',ACCT.project);group('acSkill','skill',ACCT.skill);
   $('ciOpts').innerHTML=CIOPT.map(function(o){
     return '<label data-ci="'+o.k+'"><input type="checkbox">'+o.l+'</label>'}).join('');
   all('[data-ci]').forEach(function(l){
     var c=l.querySelector('input');
-    c.onchange=function(){sel[l.dataset.ci]=c.checked;l.classList.toggle('on',c.checked);draw()};});
-  draw();
+    c.onchange=function(){if(locked){c.checked=!!sel[l.dataset.ci];return}sel[l.dataset.ci]=c.checked;l.classList.toggle('on',c.checked);draw()};});
+  $('acLock').onclick=function(){if(locked||$('acLock').disabled)return;locked=true;
+    all('[data-ci] input').forEach(function(c){c.disabled=true});compare(true);draw()};
+  onRevealAll(function(){if(!locked){locked=true;all('[data-ci] input').forEach(function(c){c.disabled=true});compare(false);draw()}});
+  draw();acctPlan();
 })();
 
 /* Discussion complication, re-cut for the v5 case: a number from the file on screen. */
@@ -3657,50 +4123,71 @@ var ACCT={
 
 /* ===== 15 DISCUSSION: SEALED VOTE -> DEFENCE -> REVOTE ===== */
 var DOPT=[
- {k:'A',t:'Yes \u2014 disclose proactively, in the engagement letter and again when it materially shapes a deliverable.'},
+ {k:'A',t:'Yes: disclose proactively, in the engagement letter and again when it materially shapes a deliverable.'},
  {k:'B',t:'Only if asked. Answer honestly and completely, but do not volunteer it.'},
- {k:'C',t:'No \u2014 it is an internal tool like a calculator or a research database, and the work product is mine either way.'}];
+ {k:'C',t:'No: it is an internal tool like a calculator or a research database, and the work product is mine either way.'}];
 var DEF={
  A:['The client is paying for your judgement, and a reasonable client would want to know what produced the file.','Disclosure you chose is always cheaper than disclosure that is discovered.','It forces you to have a supervisory answer ready before you need one.'],
  B:['Volunteering it invites a conversation about a tool, when the accountability never moved off you.','You do not disclose which research database you used, and this is the same category.','Honest on request preserves the record without renegotiating the engagement.'],
  C:['You reviewed every line. The output is your work product and your signature.','Disclosing every tool in the chain is not a standard anyone applies consistently.','Singling out this one tool implies a reliability concern you have already addressed by reviewing it.']};
 (function(){
-  var v1=null,v2=null,phase=0;
+  var v1=null,v2=null,phase=0,locked1=false,pick1=null;
   function drawPhase(){
-    $('discPhase').innerHTML=['Position \u00b7 3 min','Defence \u00b7 9 min','Re-vote \u00b7 3 min'].map(function(t,i){
+    $('discPhase').innerHTML=['Position · 3 min','Defence · 9 min','Re-vote · 3 min'].map(function(t,i){
       return '<span class="ph'+(i===phase?' on':'')+'">'+t+'</span>'}).join('');
   }
   function build(host,which){
     $(host).innerHTML=DOPT.map(function(o){
-      return '<button class="vopt" data-v="'+o.k+'"><span class="vk">'+o.k+'</span><span>'+o.t+'</span></button>'}).join('');
+      return '<button type="button" class="vopt" data-v="'+o.k+'" aria-pressed="false"><span class="vk">'+o.k+'</span><span>'+o.t+'</span></button>'}).join('');
     all('[data-v]',$(host)).forEach(function(b){b.onclick=function(){
-      all('[data-v]',$(host)).forEach(function(x){x.classList.toggle('on',x===b)});
-      if(which===1){v1=b.dataset.v;$('sealMsg').classList.remove('hidden');$('toDefence').disabled=false;
-        all('[data-v]',$(host)).forEach(function(x){x.classList.remove('on')});
-        $('voteLab').textContent='First vote \u2014 sealed';}
-      else{v2=b.dataset.v;resolve()}}});
+      if(which===1){
+        if(locked1)return;                       /* F31: the first vote cannot change after the lock */
+        pick1=b.dataset.v;$('toDefence').disabled=false;
+        all('[data-v]',$(host)).forEach(function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on?'true':'false')});
+        return}
+      all('[data-v]',$(host)).forEach(function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on?'true':'false')});
+      v2=b.dataset.v;resolve()}});
   }
+  function drawDefence(){                        /* F07: one function for the button and for Shift+U */
+    $('defenceGrid').innerHTML=DOPT.map(function(o){
+      return '<div><h4>'+o.k+' · the case for it</h4><ul style="font-size:var(--fs-small);line-height:1.5;padding-left:18px;margin:8px 0 0">'+
+        DEF[o.k].map(function(x){return '<li style="margin:6px 0">'+x+'</li>'}).join('')+'</ul></div>'}).join('')}
+  /* The three documents carry no key on purpose: which of them the vendor's definition
+     covers is a reading of a contract, and the instructor owns that answer. */
+  var PDOC=['The summary of the intake meeting that went in the file',
+            'The risk-profile letter, which explains each spouse’s score and was told not to say what the portfolio should hold',
+            'A memo like the prior adviser’s, recommending that David convert '+COLEm('memoConversion')+' of his rollover IRA to Roth'];
+  var pd=[null,null,null];
+  $('polDocs').innerHTML=PDOC.map(function(t,i){
+    return '<p class="pklab" style="margin:12px 0 4px"><b>'+(i+1)+'</b> · '+t+'</p><div id="pd'+i+'" role="group" aria-label="Document '+(i+1)+'"></div>'}).join('');
+  PDOC.forEach(function(t,i){pickRow($('pd'+i),['Inside the definition','Outside it'],function(k){pd[i]=k?'out':'in';
+    if(pd.indexOf(null)<0){$('polOut').className='readout on';
+      $('polOut').innerHTML='<span class="cz">Your reading, no key</span>'+PDOC.map(function(x,j){
+        return '<b>'+(j+1)+'</b> · '+(pd[j]==='in'?'inside the definition':'outside it')}).join('<br>')+
+        '<div class="fx">For each one, say which words of the quoted definition put it in or out. Then cast the second vote.</div>'}})});
   function resolve(){
     var moved=v1!==v2;
     var t1=DOPT.filter(function(o){return o.k===v1})[0],t2=DOPT.filter(function(o){return o.k===v2})[0];
     $('discOut').className='readout '+(moved?'on':'');
-    $('discOut').innerHTML='<span class="cz">Your delta</span>First vote <b>'+v1+'</b> \u2014 '+t1.t+'<br><br>Second vote <b>'+v2+'</b> \u2014 '+t2.t+
-      '<div class="fx">'+(moved?'You moved. Name the specific argument that moved you \u2014 if you cannot, you did not move on evidence.':'You held. That is a finding, not a failure: a defensible position surviving argument is the same move this course asks you to make about model output.')+'</div>';
+    if(!t1){$('discOut').className='readout on';$('discOut').innerHTML='<span class="cz">Second vote</span><b>'+v2+'</b>: '+t2.t+'<div class="fx">No first vote was locked, so there is no delta to show.</div>';$('deltaPanel').classList.remove('hidden');return}
+    $('discOut').innerHTML='<span class="cz">Your delta</span>First vote <b>'+v1+'</b>: '+t1.t+'<br><br>Second vote <b>'+v2+'</b>: '+t2.t+
+      '<div class="fx">'+(moved?'You moved. Name the specific argument that moved you. If you cannot, you did not move on evidence.':'You held. That is a finding, not a failure: a defensible position surviving argument is the same move this course asks you to make about model output.')+'</div>';
     $('deltaPanel').classList.remove('hidden');
     mark('g16');
   }
   build('vote1',1);build('vote2',2);drawPhase();
   $('toDefence').onclick=function(){
-    phase=1;drawPhase();$('defencePanel').classList.remove('hidden');
-    $('defenceGrid').innerHTML=DOPT.map(function(o){
-      return '<div><h4>'+o.k+' \u2014 the case for it</h4><ul style="font-size:14.5px;line-height:1.5;padding-left:18px;margin:8px 0 0">'+
-        DEF[o.k].map(function(x){return '<li style="margin:6px 0">'+x+'</li>'}).join('')+'</ul></div>'}).join('');
+    if(locked1||!pick1)return;
+    locked1=true;v1=pick1;
+    all('[data-v]',$('vote1')).forEach(function(x){x.classList.remove('on');x.setAttribute('aria-pressed','false');x.disabled=true});
+    $('sealMsg').classList.remove('hidden');$('voteLab').textContent='First vote \u00b7 sealed';$('toDefence').disabled=true;
+    phase=1;drawPhase();$('defencePanel').classList.remove('hidden');drawDefence();
     $('defencePanel').scrollIntoView&&$('defencePanel').scrollIntoView();
   };
   $('toVote2').onclick=function(){phase=2;drawPhase();$('vote2Panel').classList.remove('hidden')};
   (function(){
     $('tallyIn').innerHTML='<div class="sgrid" style="gap:12px">'+DOPT.map(function(o){
-      return '<div><span class="plab">'+o.k+' \u2014 first / second</span><div class="row"><input type="text" data-t1="'+o.k+'" placeholder="0" style="width:70px"><input type="text" data-t2="'+o.k+'" placeholder="0" style="width:70px"></div></div>'}).join('')+'</div>';
+      return '<div><span class="plab">'+o.k+' \u00b7 first / second</span><div class="row"><input type="text" inputmode="numeric" data-t1="'+o.k+'" placeholder="0" style="width:70px" aria-label="Option '+o.k+', room count at the first vote"><input type="text" inputmode="numeric" data-t2="'+o.k+'" placeholder="0" style="width:70px" aria-label="Option '+o.k+', room count at the second vote"></div></div>'}).join('')+'</div>';
     function tally(){
       var a={},b={},sa=0,sb=0;
       DOPT.forEach(function(o){
@@ -3718,7 +4205,8 @@ var DEF={
   })();
   onRevealAll(function(){
     $('defencePanel').classList.remove('hidden');$('vote2Panel').classList.remove('hidden');$('deltaPanel').classList.remove('hidden');
-    if(!$('defenceGrid').innerHTML)$('toDefence').click();
+    if(!$('defenceGrid').innerHTML)drawDefence();
+    if(!locked1)$('sealMsg').classList.add('hidden');
   });
 })();
 
@@ -3726,14 +4214,30 @@ var DEF={
    timed-ritual. A written answer first, then the key. Nothing is stored. */
 (function(){var go=$('closeGo');if(!go)return;
   var shown=false;
+  var K1='You cannot conclude that the number is right, or that a second run would give the same one.',
+      K2='The reason is the sampler: the model drew a likely continuation from a probability distribution, and no step looked anything up or checked it.';
   function key(){shown=true;var o=$('closeOut');o.className='readout on';
-    o.innerHTML='<span class="cz">The key</span>You cannot conclude that the number is right, or that a second run would give the same one. The reason is the sampler: the model drew a likely continuation from a probability distribution, and no step looked anything up or checked it. For the Roth question there is also nothing to look up, because the case leaves the judgment open.'+
-      '<div class="fx">Check your answer for both halves: what you cannot conclude, and which part of the machine is the reason.</div>'}
+    o.innerHTML='<span class="cz">The key</span><span id="closeK1">'+K1+'</span> <span id="closeK2">'+K2+'</span> For the Roth question there is also nothing to look up, because the case leaves the judgment open.';
+    $('closeAns').readOnly=true;$('closeSelf').classList.remove('hidden');done()}
+  /* The done line reads the outline's earned checks from the page in memory. Nothing is stored. */
+  function done(){
+    var core=all('#outline a:not(.apx) .mck'),n=all('#outline a:not(.apx) .mck.done').length;
+    if(!core.length)return;
+    $('doneLine').textContent='You have locked an answer in '+n+' of '+core.length+' core sections that carry a task. This count is not saved; it resets when the page reloads.'}
   go.onclick=function(){
     var t=($('closeAns').value||'').trim();
-    if(t.length<20){var o=$('closeOut');o.className='readout bad';
-      o.innerHTML='<span class="cz">Write first</span>A sentence or two, in your own words, before the key opens.';return}
+    if(t.split(/\s+/).filter(Boolean).length<2)return;      /* something written first; length is not the point */
     key();mark('g17')};
+  $('closeMark').onclick=function(){
+    var a=$('closeH1').checked,b=$('closeH2').checked,n=(a?1:0)+(b?1:0),msg;
+    if(n===2)msg='Both halves. That sentence is the session.';
+    else if(a)msg='You have the what. Add the why: the sampler draws from a ranked list and no step checks the draw.';
+    else if(b)msg='You have the why. Say what follows: you cannot conclude the number is right, or that it would come back the same.';
+    else msg='Read the key, close it, and write the two halves once more. Then go to Session 2.';
+    $('closeK1').style.background=a?'':'var(--warn-bg,#fdf1d8)';$('closeK2').style.background=b?'':'var(--warn-bg,#fdf1d8)';
+    $('closeGap').className='readout on';
+    $('closeGap').innerHTML='<span class="cz">Your answer carries '+n+' of 2 halves</span>'+msg+(n<2?'<div class="fx">The half you are missing is highlighted in the key above.</div>':'');
+    done()};
   onRevealAll(function(){if(!shown)key()});
 })();
 
