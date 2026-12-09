@@ -1010,6 +1010,20 @@ dl.gloss dd{margin:2px 0 0;font-size:var(--fs-small);line-height:1.5;color:var(-
 .numrow{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:0 0 4px}
 .numrow input[type=number]{width:110px}
 .numrow input[type=range]{flex:1 1 180px;min-width:140px}
+.prow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 8px}
+.prow>div{border:1px solid var(--line);border-radius:var(--radius-md);padding:9px 12px;font-size:var(--fs-small);line-height:1.5;background:var(--card);min-width:0;overflow-wrap:anywhere}
+.prow>div.hit{border-color:var(--on)}.prow>div.hit .st{text-decoration:line-through}
+.prow>div.miss{border-color:var(--warn);background:var(--warn-bg)}
+.prow>div.over{border-color:var(--gold);background:var(--gold-bg)}
+.prow .tl2{display:block;font-family:var(--font-ui);font-size:var(--fs-label);color:var(--muted);font-weight:600;margin:0 0 3px}
+.prow.head>div{border:none;background:none;padding:0 12px;font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;color:var(--muted)}
+@media(max-width:640px){.prow{grid-template-columns:1fr}.prow.head{display:none}}
+.stmt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;font-family:var(--font-reading);font-size:var(--fs-control);line-height:1.5;font-weight:400;margin:0 0 6px}
+.stmt b{font-family:var(--font-code);flex:none}
+.stmt[aria-pressed=true]::before{content:"\2691\00a0";flex:none}
+.sirules .pk{font-family:var(--font-reading);font-size:var(--fs-small);font-weight:400;line-height:1.5}
+ol.fails{margin:8px 0 14px;padding-left:22px;font-size:var(--fs-small);line-height:1.5;max-width:74ch}
+ol.fails li{margin:5px 0}
 table.c3tab td .pkrow{margin:0}
 table.c3tab td .pk{min-height:34px;padding:5px 9px;width:100%}
 </style></head>
@@ -1978,30 +1992,38 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <div class="eyebrow"><span>04 &middot; The note-taker</span><span class="mins">7 min</span></div>
   <h2>How an AI Note-Taker Works, and How to Prompt It</h2>
 
-  <p class="big">A note-taker transcribes, extracts, categorises and drafts the follow-up. Transcription is nearly solved. Extraction is where a model decides which sentences from ninety minutes become the record.</p>
+  <p class="big">A note-taker transcribes, extracts, categorises and drafts the follow-up. Transcription, turning speech into text, is nearly solved. Extraction is the step where a model decides which sentences from ninety minutes become the record, and it is where the record is made.</p>
 
   <ul class="pts">
-    <li><b>Before.</b> Get consent. Add the tool to the call or upload the recording after. Say what the summary must contain.</li>
+    <li><b>Before.</b> Get consent. Add the tool to the call or give it the recording after. Say what the summary must contain: a standing instruction is an instruction saved in the tool and applied to every meeting.</li>
     <li><b>During.</b> Talk. The tool listens and does not need managing.</li>
     <li><b>After.</b> Read the summary against the transcript before it reaches the client or the file. Then send the recap and log the note.</li>
-    <li><b>Why it sells.</b> Without a note-taker, a client meeting takes about an hour to prepare and about an hour to follow up <span class="conf m" data-src="src-kitces-notetakers" data-fact="kitces-notetakers-2025">M</span>. The tool is sold against those two hours.</li>
+    <li><b>Why it sells.</b> Kitces reports that &ldquo;the average financial advisor spends more than one hour in meeting preparation and follow-up client-servicing tasks for every hour they spend in client meetings&rdquo; <span class="conf m" data-src="src-kitces-notetakers" data-fact="kitces-notetakers-2025">M</span>. The tool is sold against that time.</li>
+    <li><b>Who has one.</b> About 18% of advisory teams in Kitces's 2024 study <span class="conf m" data-src="src-kitces-notetaker-risks" data-fact="kitces-notetakers-2025">M</span>, about 30% of advisors in its 2025 technology study <span class="conf m" data-src="src-kitces-advisortech" data-fact="kitces-notetakers-2025">M</span>, and 42.9% of respondents to the March 2026 T3 survey <span class="conf m" data-src="src-t3-survey" data-fact="adoption-t3-2026">M</span>. Three surveys with different samples: read the direction, not the slope.</li>
   </ul>
 
-  <div class="panel" data-task="t-s10" data-comp="spoiler-reveal">
-    <span class="do">Do this now: 4 minutes</span>
-    <h4>The Four Stages on the Cole Annual Review</h4>
-    <p class="hint">Say the number of the turn that holds the one thing the file most needs and a tool is most likely to drop. Then open each stage.</p>
-    <div class="mpanel has" style="min-height:0"><span class="hd">Synthetic meeting excerpt: the advisor with Meg and David Cole at their annual review, no real client data</span>
-      <!-- The excerpt is CASE.md PART O, rendered from COLEDOCS at load. -->
-      <span id="mtgExcerpt" style="font-family:'Source Serif 4',serif;font-size:var(--fs-control);line-height:1.6;display:block"></span>
-    </div>
-    <p style="margin:14px 0 8px"><span class="sim">Stage outputs written for this lesson, illustrative</span></p>
-    <div id="ntFunnel"></div>
-    <div id="ntStages"></div>
+  <div class="panel" data-task="t-s10" data-comp="builder-assembler">
+    <span class="do">Do this now: 3 minutes</span>
+    <h4>Three Rules, Seven Failures</h4>
+    <p class="hint">The plain request was ten words and produced the seven failures below. You may give the tool three rules. Tick the three you would write first, then lock.</p>
+    <span class="striplab">What the plain request did (captured, Case 3)</span>
+    <ol class="fails" id="siFails">
+      <li>Ranked every task by priority.</li>
+      <li>Turned David's &ldquo;this week&rdquo; into &ldquo;Fri 10/16&rdquo;, using the machine's clock.</li>
+      <li>Wrote two tasks nobody agreed to: &ldquo;529 adequacy review for Ryan&rdquo; and &ldquo;Model cost of mother's possible assisted-living move&rdquo;.</li>
+      <li>Promised to &ldquo;confirm the change in writing with the plan administrator&rdquo;.</li>
+      <li>Asked for a reply &ldquo;by [date, e.g., October 23]&rdquo; and proposed a 45-minute meeting.</li>
+      <li>Answered Meg's tax question from general knowledge.</li>
+      <li>Told the clients it was keeping &ldquo;sensitive family details&rdquo; out of software tools, and added drafting notes about the withheld passages.</li>
+    </ol>
+    <span class="striplab" id="siRulesL">Five rules: pick three</span>
+    <div id="siRules" class="pkrow col sirules" role="group" aria-labelledby="siRulesL"></div>
+    <div class="row" style="margin-top:12px"><button type="button" class="btn" id="siLock" data-commit>Lock my three</button><button type="button" class="btn ghost mini" id="siShow">Show the coverage without picking</button><span class="mono dim" id="siMsg" role="status" aria-live="polite" style="font-size:var(--fs-label)">0 of 3 picked.</span></div>
+    <div id="siOut" class="fbk" tabindex="-1" role="status" aria-live="polite"></div>
   </div>
 
   <h4 style="margin-top:26px">How to prompt it</h4>
-  <p>Paste this into the tool's instruction field, where it becomes the standing instruction for every meeting, or into Claude with the transcript attached. For the meeting you picked at the start, swap "client" for whoever was in the room and keep the rest.</p>
+  <p>The same five ideas, as headings, for a note-taker's instruction field. Paste this where the tool keeps its standing instruction, or into Claude with the transcript attached. For the meeting you picked at the start, swap &ldquo;client&rdquo; for whoever was in the room and keep the rest.</p>
   <pre id="ntPrompt">Summarise this client meeting for the file. Extract, under these headings and nothing else:
 1. DECISIONS made in the meeting, each with who made it.
 2. ACTION ITEMS, each with an owner and a date if one was given.
@@ -2011,11 +2033,25 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 Quote the transcript; do not paraphrase a figure. Do not infer what anyone wants.
 Do not record account numbers, dates of birth or identity checks.
 If a heading has nothing under it, write "none".</pre>
-  <div class="row"><button class="btn" id="ntCopy">Copy the instruction</button><span id="ntCopyMsg" class="dim" style="font-family:'JetBrains Mono',monospace;font-size:var(--fs-label)"></span></div>
+  <div class="row"><button type="button" class="btn" id="ntCopy">Copy the instruction</button><span id="ntCopyMsg" class="dim" role="status" aria-live="polite" style="font-family:'JetBrains Mono',monospace;font-size:var(--fs-label)"></span></div>
 
-  <p class="src">Kitces.com (17 March 2025), <em>Best AI Notetakers For Financial Advisor Meetings</em>, on Kitces Research on Advisor Productivity (autumn 2024): about an hour to prepare and an hour to follow up per client meeting without a note-taker <span class="conf m" data-src="src-kitces-notetakers" data-fact="kitces-notetakers-2025">M</span>. The excerpt, the stage outputs and the instruction are written for this lesson <span class="conf l" data-src="src-case">L</span>.</p>
+  <div class="panel">
+    <span class="plab">To open: the four stages on the Cole annual review</span>
+    <p class="hint">Nothing here is scored. Open each stage to see what it does to the six turns.</p>
+    <div class="mpanel has" style="min-height:0"><span class="hd">Synthetic meeting excerpt: the advisor with Meg and David Cole at their annual review, no real client data</span>
+      <!-- The excerpt is CASE.md PART O, rendered from COLEDOCS at load. -->
+      <span id="mtgExcerpt" style="font-family:'Source Serif 4',serif;font-size:var(--fs-control);line-height:1.6;display:block"></span>
+    </div>
+    <p style="margin:14px 0 8px"><span class="sim">Stage outputs written for this lesson, illustrative</span></p>
+    <div class="scrollx"><div id="ntFunnel" class="wide"></div></div>
+    <div id="ntStages"></div>
+  </div>
 
-  <div class="check" data-gate="g8"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Open all four stages, then copy the instruction and keep it for whichever tool you use.</div></div>
+  <p class="src">Kitces.com (17 March 2025), <em>Best AI Notetakers For Financial Advisor Meetings</em>: the preparation-and-follow-up ratio, quoted <span class="conf m" data-src="src-kitces-notetakers" data-fact="kitces-notetakers-2025">M</span>. Kitces.com (27 August 2025), <em>The Risks Of AI Meeting Notetakers</em>: the 18% <span class="conf m" data-src="src-kitces-notetaker-risks" data-fact="kitces-notetakers-2025">M</span>. The seven failures are from the two first-request captures on the Case 3 page (claude-sonnet-5-5, 2026-10-12) and the five rules are that page's standing instruction; which rule answers which failure is a reading written for this lesson <span class="conf l" data-src="src-case">L</span>. The excerpt, the stage outputs and the heading instruction are written for this lesson <span class="conf l" data-src="src-case">L</span>.</p>
+
+  <p class="deeper">Optional depth after this section: <a href="#sChk">Appendix C6, check the summary against the transcript</a> and <a href="#s11">C7, who has a note-taker</a>.</p>
+
+  <div class="check" data-gate="g8"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Lock your three rules, read which failures still stand, then copy the instruction and keep it for whichever tool you use.</div></div>
 
 </section>
 
@@ -2083,56 +2119,62 @@ If a heading has nothing under it, write "none".</pre>
     <li><b>Check every number against the source</b> before the file goes to the client.</li>
   </ul>
 
-  <div class="panel" data-task="t-sOff" data-comp="multi-column-sorter" data-commit-in=".lbox">
-    <span class="do">Do this now: 3 minutes</span>
-    <h4>Which Kind of Work, or Not an AI Task at All</h4>
-    <p class="hint">Six review-update tasks. Some belong to no assistant, in any tool. Say where each task&rsquo;s source line is, a turn number or the sheet, before you pick its bucket; the answer shows it.</p>
-    <div class="sorter">
-      <div id="offList" class="chiplist"></div>
-      <div id="offBoxes" class="boxes"></div>
-    </div>
-    <div id="offOut" class="mpanel"><span class="hd">Progress</span><span class="nil">Click a task, then a bucket.</span></div>
-    <div id="offKey" class="mpanel keyhide" style="display:none"></div>
+  <div class="panel" data-task="t-sOff" data-comp="flag-the-defect">
+    <span class="do">Do this now: 2 minutes</span>
+    <h4>Prepare the Summary Before It Goes In</h4>
+    <p class="hint">This is the file copy of the meeting summary. You are about to paste it into an assistant to draft the follow-up letter. Click every statement that cannot go in as written. Then answer the question under the list, and lock.</p>
+    <div id="prepList" role="group" aria-label="The ten statements of the file copy"></div>
+    <p class="bqq" id="prepNQ" style="margin-top:14px">With a real client, would you also swap the names for labels before pasting?</p>
+    <div id="prepNames" class="pkrow" role="group" aria-labelledby="prepNQ"></div>
+    <div class="row" style="margin-top:12px"><button type="button" class="btn" id="prepLock" data-commit>Lock and show the prepared copy</button><button type="button" class="btn ghost mini" id="prepShow">Show the prepared copy without answering</button><span class="mono dim" id="prepMsg" role="status" aria-live="polite" style="font-size:var(--fs-label)"></span></div>
+    <div id="prepOut" class="fbk" tabindex="-1" role="status" aria-live="polite"></div>
   </div>
 
-  <h4 style="margin-top:26px">Three prompts that take the summary and nothing else</h4>
-  <p>Everyone's source is the &sect;04 summary, repeated below. Each Copy button carries the summary with the prompt, so you paste once.</p>
+  <h4 style="margin-top:26px">Three prompts that take the prepared summary and nothing else</h4>
+  <p>The section 04 summary is the file copy. It holds two confidences and a line that says who must not be told, so it is not what goes into a tool. What goes in is a prepared copy: the confidences withheld and marked, the names swapped for labels, and the key to the labels kept in the file. That is pseudonymizing, not anonymizing: the key exists, and your firm's policy decides whether even this copy may leave.</p>
+  <p>Each Copy button carries the prepared copy with the prompt, so you paste once. It never carries the file copy.</p>
 
-  <div class="mpanel has" style="min-height:0"><span class="hd">The source: the &sect;04 summary, synthetic, no real client</span><span id="sumBlock" style="font-family:'Source Serif 4',serif;font-size:var(--fs-control);line-height:1.6;display:block"></span></div>
+  <div class="mpanel has" style="min-height:0"><span class="hd">The source: the prepared copy, synthetic, no real client</span><span id="sumBlock" style="font-family:'Source Serif 4',serif;font-size:var(--fs-control);line-height:1.6;display:block"><span class="nil">The prepared copy appears here when you lock your answer above or open it without one. The Copy buttons already carry it.</span></span></div>
 
   <span class="plab" style="margin-top:18px">1 &middot; The follow-up letter</span>
   <pre id="offP0">Below is the summary of a client review meeting. Draft the follow-up letter to the clients from it, under 200 words.
 Use only what the summary says. State each point as asserted, decided or still open, and present nothing as settled.
-Leave out the CONSTRAINTS line: it goes in the file, not the letter.
+A passage marked [WITHHELD] was removed on purpose: do not guess at it or refer to it.
 After the letter, list each sentence and the summary line it came from.</pre>
-  <div class="row"><button class="btn" id="offC0">Copy the letter prompt with the summary</button><button class="btn ghost mini" id="offX0">Example output</button><span id="offM0" class="dim" style="font-family:'JetBrains Mono',monospace;font-size:var(--fs-label)"></span></div>
+  <div class="row"><button type="button" class="btn" id="offC0">Copy the letter prompt with the prepared copy</button><button type="button" class="btn ghost mini" id="offX0">Captured output, run on the file copy</button><span id="offM0" class="dim" role="status" aria-live="polite" style="font-family:'JetBrains Mono',monospace;font-size:var(--fs-label)"></span></div>
   <div id="offE0" class="mpanel keyhide" style="display:none"></div>
 
   <span class="plab" style="margin-top:18px">2 &middot; The task list</span>
   <pre id="offP1">Below is the summary of a client review meeting. Build a table of every action item and open question in it: what, who owns it, by when, and the summary line it comes from.
 Where the summary gives no owner or date, write "not given". Do not add a task the summary does not contain.</pre>
-  <div class="row"><button class="btn" id="offC1">Copy the task prompt with the summary</button><button class="btn ghost mini" id="offX1">Example output</button><span id="offM1" class="dim" style="font-family:'JetBrains Mono',monospace;font-size:var(--fs-label)"></span></div>
+  <div class="row"><button type="button" class="btn" id="offC1">Copy the task prompt with the prepared copy</button><button type="button" class="btn ghost mini" id="offX1">Captured output, run on the file copy</button><span id="offM1" class="dim" role="status" aria-live="polite" style="font-family:'JetBrains Mono',monospace;font-size:var(--fs-label)"></span></div>
   <div id="offE1" class="mpanel keyhide" style="display:none"></div>
 
   <span class="plab" style="margin-top:18px">3 &middot; The next agenda</span>
   <pre id="offP2">Below is the summary of a client review meeting. Draft the agenda for the next meeting with these clients.
 Every open question and every action item becomes an agenda item, in the order you would raise them, with one line each on what has to happen before the meeting.
 Add nothing that is not in the summary. Where the summary says "none", say so.</pre>
-  <div class="row"><button class="btn" id="offC2">Copy the agenda prompt with the summary</button><span id="offM2" class="dim" style="font-family:'JetBrains Mono',monospace;font-size:var(--fs-label)"></span></div>
+  <div class="row"><button type="button" class="btn" id="offC2">Copy the agenda prompt with the prepared copy</button><span id="offM2" class="dim" role="status" aria-live="polite" style="font-family:'JetBrains Mono',monospace;font-size:var(--fs-label)"></span></div>
 
   <div class="panel" style="border-color:var(--warn);border-width:2px">
     <span class="plab">The silent run: three minutes, nobody talks</span>
     <ol style="margin:0;padding-left:22px;max-width:64ch">
       <li>Open Claude in another tab.</li>
-      <li>Under prompt 1, click Copy the letter prompt with the summary.</li>
-      <li>Paste into Claude and send. If you have no Claude, or the run stalls, click Example output under prompt 1 and read that instead.</li>
-      <li>Read it against the summary above. Then, in chat, one line: usable or not, and one sentence it added or stated as settled.</li>
+      <li>Under prompt 1, click Copy the letter prompt with the prepared copy.</li>
+      <li>Paste into Claude and send. If you have no Claude, or the run stalls, open the captured output under prompt 1 and read that instead; it was run on the file copy, so it shows what the preparation prevents.</li>
+      <li>Read the result against the prepared copy. Then, in chat, one line: usable or not, and one sentence it added or stated as settled.</li>
     </ol>
   </div>
 
-  <p class="src">The three prompts, the summary and the six tasks are written for this lesson <span class="conf l" data-src="src-case">L</span>. The summary is &sect;04's categorisation output. The two example outputs are claude-sonnet-5-5's answers to prompts 1 and 2 on it, captured 2026-10-12 through the Claude Code CLI and shown verbatim <span class="conf l" data-src="src-case">L</span>; claude-sonnet-5-5 is a current model id <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span>. The pattern holds wherever you run it.</p>
+  <h4 style="margin-top:26px">The same review without a paste</h4>
+  <p>The same review can now run with nothing pasted. The pattern has three parts: an assistant; connectors, which are links that let it read your CRM, custodian and planning software; and staged writes, which are changes it prepares and holds until you approve them. A dated example: Anthropic released Claude for Financial Advisors on 14 September 2026. In the vendor's words it is &ldquo;a plugin, or a bundle of skills, that you install from the plugin directory in Claude. It is not a new model or a separate app.&rdquo; Of what it writes: &ldquo;Notes, emails, and CRM updates are drafted and held until you approve them.&rdquo; Of what it does not do: &ldquo;Claude doesn't place trades or move money.&rdquo; Its check on client-facing language is &ldquo;a pre-check ahead of your review, not an approval&rdquo; <span class="conf h" data-src="src-claude-financial-advisors" data-fact="claude-for-financial-advisors">H</span>.</p>
+  <p>With a connector, rule one changes shape: you no longer choose what to paste, you choose what the connector can reach. Rules two and three do not change. This page names the pattern and walks through no product.</p>
 
-  <div class="check" data-gate="g9b"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Place all six tasks, then run the silent run. Synthetic material only.</div></div>
+  <p class="src">The three prompts, the summary and its prepared copy are written for this lesson <span class="conf l" data-src="src-case">L</span>. The summary is section 04's categorisation output. The two captured outputs are claude-sonnet-5-5's answers to prompts 1 and 2, captured 2026-10-12 through the Claude Code CLI and shown verbatim <span class="conf l" data-src="src-case">L</span>; they were run on the file copy, and prompt 1 then carried the line &ldquo;Leave out the CONSTRAINTS line: it goes in the file, not the letter.&rdquo; They have not been run again on the prepared copy. claude-sonnet-5-5 is a current model id <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span>.</p>
+
+  <p class="deeper">Optional depth after this section: <a href="#s12">Appendix C8, recording consent</a>, <a href="#sPol">C9, what the firm must have written down</a> and <a href="#s13">C10, documenting the basis</a>.</p>
+
+  <div class="check" data-gate="g9b"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Flag the statements, lock, read the prepared copy, then do the silent run. Synthetic material only.</div></div>
 
 </section>
 
@@ -2520,7 +2562,7 @@ function mkPick(host,labels,opt){
  labels.forEach(function(t,i){var b=document.createElement('button');b.type='button';b.className='pk';b.setAttribute('aria-pressed','false');
   b.innerHTML=t;
   b.onclick=function(){if(frozen)return;var p=on.indexOf(i);
-   if(p>=0)on.splice(p,1);else{if(!opt.multi)on=[];on.push(i)}
+   if(p>=0)on.splice(p,1);else{if(!opt.multi)on=[];else if(opt.max&&on.length>=opt.max){if(opt.full)opt.full();return}on.push(i)}
    paint();if(opt.change)opt.change(api)};
   host.appendChild(b);btns.push(b)});
  return api;
@@ -3492,7 +3534,6 @@ var NTSUM=[
  {h:'Constraints',t:'Emma does not want Ryan or her grandmother told of her debt. David’s news stays in the file and in no tool.'}
 ];
 function ntSumHtml(){return NTSUM.map(function(r){return '<span class="hd">'+esc(r.h)+'</span>'+esc(r.t)}).join('<br>')}
-function ntSumText(){return 'MEETING SUMMARY (synthetic: the Cole annual review, no real client)\n'+NTSUM.map(function(r){return r.h.toUpperCase()+': '+r.t}).join('\n')}
 (function(){
  var W=$('ntStages');if(!W)return;
  var T=COLEDOCS.transcript;
@@ -3501,7 +3542,7 @@ function ntSumText(){return 'MEETING SUMMARY (synthetic: the Cole annual review,
   {n:'1. Transcription',w:'Speech becomes time-stamped text with a speaker label. Mistakes here are misheard words and swapped speakers; a misheard name becomes a different person in the record.',
    out:function(){var h='';T.forEach(function(t,i){h+='[0'+i+':00] '+turn(i)+'<br>'});return h}},
   {n:'2. Extraction',w:'A model picks the sentences that count. This is where the professional risk sits: whatever it drops leaves no trace.',
-   out:function(){return '<span class="good">Kept:</span> turns 2 to 6. They carry the facts that changed, the plan conflict, both action items and the open question.<br><br><span class="flag">Dropped as conversational:</span> turn 1, the Advisor’s opening question.<br><br>In a tool with no standing instruction, the one below that tells it what to keep, the clause that marks a confidence goes too: “She does not want Ryan or her grandmother to know” in turn 2, and “And one from me that stays in this room” in turn 3. They read as personal colour, and the facts around them stay in the record without them. Turn 3 is the one the file most needs: it is his employer’s confidential information.'}},
+   out:function(){return '<span class="good">Kept:</span> turns 2 to 6. They carry the facts that changed, the plan conflict, both action items and the open questions.<br><br><span class="flag">Dropped as conversational:</span> turn 1, the Advisor’s opening question.<br><br>In a tool with no standing instruction, the one below that tells it what to keep, the clause that marks a confidence goes too: “She does not want Ryan or her grandmother to know” in turn 2, and “And one from me that stays in this room” in turn 3. They read as personal colour, and the facts around them stay in the record without them. Turn 3 is the one the file most needs: it is his employer’s confidential information.'}},
   {n:'3. Categorisation',w:'The kept sentences are sorted under headings. With the instruction below in place the headings are yours and the two confidences survive under Constraints. A tool with no instruction picks its own headings and keeps what it thinks matters.',
    out:function(){return ntSumHtml()}},
   {n:'4. Follow-up',w:'A recap email and a task list are drafted from the categories. Read it as the client will: anything stated as settled is now advice.',
@@ -3514,10 +3555,52 @@ function ntSumText(){return 'MEETING SUMMARY (synthetic: the Cole annual review,
     '<div class="mpanel keyhide ntout" style="display:none"><span class="hd">What this stage does</span>'+esc(st.w)+'<br><br><span class="hd">What it produces here</span>'+st.out()+'</div>';
   var b=d.querySelector('button'),o=d.querySelector('.ntout');
   b.onclick=function(){var on=o.style.display!=='none';o.style.display=on?'none':'block';o.className='mpanel keyhide ntout'+(on?'':' has');b.classList.toggle('act',!on);
-   if(!on){opened[i]=1;if(Object.keys(opened).length===STAGES.length&&typeof mark==='function')mark('g8')}};
+   if(!on){opened[i]=1}};
   W.appendChild(d);
  });
  REVEALS.push(function(){[].slice.call(W.querySelectorAll('.ntout')).forEach(function(o){o.style.display='block';o.className='mpanel keyhide ntout has'})});
+})();
+/* ================= 10a. Three rules, seven failures ================= */
+/* The seven failures are the Case 3 page's "Also hit, on the first plain
+   requests" (captures a1 and b1, claude-sonnet-5-5, 2026-10-12), printed in the
+   section markup. The five rules are that page's standing instruction, items 1
+   to 5, word for word. COVER is a reading written for this lesson of the case
+   page's own sentence on which item answers what: failure f is covered if any
+   rule in COVER[f] is chosen. No three rules cover all seven; 1, 2, 3 and 4 do. */
+var SIRULES=[
+ 'The transcript below is your only source. Every item in a task list cites the turn or turns it comes from, as [1] to [6].',
+ 'A task exists only if a person in the transcript said they would do it, or was asked and agreed. Someone who asks a question does not own its answer. Write the owner as the transcript gives it, or "owner not given". Write the date as the transcript gives it, such as "this week", or "date not given". Supply neither, and do not rank priority.',
+ 'A passage marked [WITHHELD] was removed by the advisor on purpose. Do not guess at it, refer to it, or build an item from it.',
+ 'Add no figure, date, rule, advice or answer that the transcript does not hold. Answer none of the clients’ questions.',
+ 'The transcript gives no meeting date, so write no calendar date.'
+];
+var COVER=[[2],[2,5],[2],[1],[4,5],[4],[3]];
+var SIFAIL=['ranked by priority','“this week” became “Fri 10/16”','two tasks nobody agreed to','a promise to the plan administrator','a reply date and a 45-minute meeting','answered the tax question','talked about the withheld passages'];
+(function(){
+ var H=$('siRules'),O=$('siOut'),M=$('siMsg'),lk;if(!H||!O)return;
+ var P=mkPick(H,SIRULES.map(function(t,i){return '<b>Rule '+(i+1)+'.</b> '+esc(t)}),{multi:true,max:3,
+  change:function(a){M.textContent=a.get().length+' of 3 picked.';lk.upd()},full:function(){M.textContent='Three is the budget. Unpick one to change it.'}});
+ function cov(rules){return COVER.map(function(c){for(var i=0;i<c.length;i++)if(rules.indexOf(c[i])>=0)return c[i];return 0})}
+ function cells(c){return c.map(function(r,i){return {t:String(i+1),s:r?'✓ rule '+r:'✗ stands',c:r?'k':'w'}})}
+ function reveal(ans){
+  var mine=ans?P.get().map(function(x){return x+1}):[],h='';
+  P.freeze(null);
+  if(ans){
+   var c=cov(mine),left=[];c.forEach(function(r,i){if(!r)left.push((i+1)+' ('+SIFAIL[i]+')')});
+   h+='<span class="striplab">The seven failures under your three rules ('+mine.join(', ')+')</span>'+strip(cells(c));
+   h+='<p><b>Your three leave '+left.length+' of the seven standing'+(left.length?': '+left.join('; ')+'.':'.')+'</b></p>';
+   if(mine.indexOf(2)<0)h+='<p>Rule 2 is the workhorse: priority, the invented Friday and the two tasks nobody agreed to all go with it. It is also the longest, which is why people skip it.</p>';
+   if(mine.indexOf(3)<0)h+='<p>Without rule 3 the tool talks about the passages you removed, to the client.</p>';
+   if(mine.indexOf(1)<0)h+='<p>Rules 1 and 4 read like the same rule. They are not: rule 4 lists what may not be added, and a promise to contact the plan administrator is not on its list.</p>';
+   if(mine.indexOf(5)>=0)h+='<p>Rule 5 is the one this evidence lets you drop: rules 2 and 4 already forbid a date the transcript does not give. The filed instruction keeps it anyway. A wrong date in a CRM looks like diligence.</p>';
+  }
+  h+='<span class="striplab">The seven failures under all five rules</span>'+strip(cells(cov([1,2,3,4,5])));
+  h+='<p>No three cover all seven; four do. Each rule answers a failure someone saw. That is how an instruction should be written: run the plain request, read what it did, write one line per failure.</p>';
+  h+='<span class="striplab">The instruction as filed on the Case 3 page, all five'+(ans?'; yours are marked':'')+'</span><ol class="fails">'+SIRULES.map(function(t,i){return '<li>'+(mine.indexOf(i+1)>=0?'<b>● yours.</b> ':'')+esc(t)+'</li>'}).join('')+'</ol>';
+  O.innerHTML=h;if(ans){try{O.focus()}catch(e){}}
+ }
+ lk=wireLock({lock:$('siLock'),show:$('siShow'),msg:M,gate:'g8',reveal:reveal,
+  empty:function(){return P.get().length!==3},emptyMsg:'Pick exactly three rules first, or use the other button to see the coverage without picking.'});
 })();
 /* ---- the four stages as a funnel: six turns in, five out ----------------
    The syllabus writes this bullet as an arrow diagram. Drawn as one, the
@@ -3541,13 +3624,13 @@ function ntSumText(){return 'MEETING SUMMARY (synthetic: the Cole annual review,
  }
  function draw(){
   var s='<svg viewBox="0 0 '+VW+' '+VH+'" role="img" aria-label="The four stages of an AI note-taker drawn as a narrowing funnel. Six turns of the meeting enter transcription and six leave it; five leave extraction: the Advisor\u2019s opening question falls out of the funnel, and with no standing instruction the two confidences would go too.">';
-  s+='<text x="6" y="16" class="chartttl">Six turns in. Five survive extraction, and two confidences do not.</text>';
-  s+='<text x="6" y="32" class="chartlab">click a stage to open it below</text>';
+  s+='<text x="6" y="16" class="chartttl">Six turns in, five out of extraction; without an instruction the two confidences go too</text>';
+  s+='<text x="6" y="32" class="chartlab">click a stage, or press Enter on it, to open it below</text>';
   ST.forEach(function(st,i){
    var x=bx(i), y=TOP+(78-st.h)/2, on=(cur===i), warn=(i===1);
    var stroke=on?(warn?'#9A4B22':'#0E5A55'):'#C9CCC5';
    var fill=on?(warn?'#F6EAE2':'#E2EDEB'):'#FFFFFF';
-   s+='<g class="ntf" data-i="'+i+'" style="cursor:pointer">';
+   s+='<g class="ntf" data-i="'+i+'" tabindex="0" role="button" aria-label="Open stage '+(i+1)+', '+esc(st.n)+'" style="cursor:pointer">';
    s+='<rect x="'+x+'" y="'+y+'" width="'+BW+'" height="'+st.h+'" rx="3" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+(on?2.4:1.4)+'"/>';
    s+='<text x="'+(x+BW/2)+'" y="'+(y+st.h/2-1)+'" text-anchor="middle" class="chartval" style="font-size:13px" fill="'+(on?stroke:'#16211F')+'">'+(i+1)+'. '+esc(st.n)+'</text>';
    s+='<text x="'+(x+BW/2)+'" y="'+(y+st.h/2+14)+'" text-anchor="middle" class="chartlab" style="font-size:9.5px">'+esc(st.sub)+'</text>';
@@ -3570,13 +3653,15 @@ function ntSumText(){return 'MEETING SUMMARY (synthetic: the Cole annual review,
   s+='</svg>';
   F.innerHTML=s;
   [].slice.call(F.querySelectorAll('.ntf')).forEach(function(g){
-   g.addEventListener('click',function(){
+   function go(){
     var i=parseInt(g.dataset.i,10); cur=i; draw();
     var btns=document.querySelectorAll('#ntStages .ntstage button');
     if(btns[i]){var o=btns[i].parentNode.querySelector('.ntout');
      if(o&&o.style.display==='none')btns[i].click();
-     btns[i].scrollIntoView({block:'nearest'});}
-   });
+     btns[i].scrollIntoView({block:'nearest'});try{btns[i].focus()}catch(e){}}
+   }
+   g.addEventListener('click',go);
+   g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
   });
  }
  draw();
@@ -3611,30 +3696,82 @@ var CHKB=[
 mkSorter({list:$('chkList'),boxes:$('chkBoxes'),out:$('chkOut'),key:$('chkKey'),items:CHKI,buckets:CHKB,label:'Progress',gate:'ga6',
  after:'<span class="good">Both planted errors are plausible, short and confident. That is what a summariser\u2019s mistakes look like, and why the check is against the transcript and not against your memory of the meeting.</span>'});
 
-/* ================= 10b. The client review: which kind of work, or not an AI task ================= */
-var OFFI=[
- {t:'Update the review letter\u2019s figures and the open points from the meeting',k:'word',s:'turns 4 and 6 for the open points; the figures come from the file',w:'Prose from a source you hand it, with every change marked. The letter\u2019s structure stays yours.'},
- {t:'Add this year\u2019s column to the cash-flow table using last year\u2019s formulas',k:'excel',s:'no turn; the source is last year\u2019s sheet',w:'A repeatable change to a sheet it can see. Ask it to say which formulas it copied.'},
- {t:'Rebuild the six review slides from the meeting summary',k:'ppt',s:'turns 2 to 6, through the summary',w:'The summary is the source; the template is the constraint. One summary line per slide keeps it checkable.'},
- {t:'Decide how much to convert to Roth, and in which years',k:'none',s:'turns 4 and 5 ask for a re-run; no turn makes the decision',w:'A judgement, and the basis for it is what the file needs (appendix C10). An assistant can list the considerations; it cannot own the decision.'},
- {t:'Flag every cash-flow cell that moved more than ten percent',k:'excel',s:'no turn; the source is the sheet',w:'Arithmetic over the sheet, stated as a rule. Exactly what an assistant is for, and exactly what you then read.'},
- {t:'Sign off the letter before it goes to the client',k:'none',s:'every sentence in the letter needs a turn',w:'The check is yours. Every number against its source, every decision against the meeting. No tool does this for you.'}
-];
-var OFFB=[
- {k:'word',t:'Prose that changes',d:'Letters, memos, the plan narrative.'},
- {k:'excel',t:'Figures and formulas',d:'Tables, projections, comparisons.'},
- {k:'ppt',t:'The deck',d:'Slides drafted from a source, inside your own headings.'},
- {k:'none',t:'Not an AI task',d:'A decision, or a check, that is yours.'}
-];
-mkSorter({list:$('offList'),boxes:$('offBoxes'),out:$('offOut'),key:$('offKey'),items:OFFI,buckets:OFFB,label:'Progress',srcLabel:'Source line',gate:'g9b',
- after:'<span class="good">The pattern: the assistant changes a file from a source you give it, and you check the result. The decision and the sign-off never move.</span>'});
+/* ================= 10b. Prepare the summary before it goes in ================= */
+/* NTSUM stays the single source. NTS is NTSUM split into ten statements (by
+   sentence, except the Constraints line, which is one statement). The key is
+   which statements cannot go into a tool as written: 3 (it names the sale
+   scenario), 5 and 7 (Emma's debt), 8 (David's employer) and 10 (the line that
+   names both). Derivation: CASE.md Part J; transcript turn 4; the Case 3 page's
+   "What never reached the tool". The prepared copy is computed from NTS: four
+   statements withheld and marked, statement 3 reworded as the advisor's filed
+   task has it, names swapped for labels. Every Copy button carries it. */
+var NTS=(function(){
+ var one={'Decisions':'Decisions','Action items':'Action item','Open questions':'Open question','Facts that changed':'Fact that changed','Constraints':'Constraints'},out=[];
+ NTSUM.forEach(function(r){
+  var parts=(r.h==='Constraints'||r.h==='Decisions')?[r.t]:r.t.split(/\.\s+(?=[A-Z])/);
+  parts.forEach(function(p){p=p.replace(/\.$/,'');out.push({h:r.h,lab:one[r.h]||r.h,t:p+'.'})})});
+ return out;
+})();
+var PREPKEY=[2,4,6,7,9],PREPCUT=[4,6,7,9];
+function prepLabel(s){return s.replace(/David’s/g,'Client B’s').replace(/David/g,'Client B').replace(/Meg’s/g,'Client A’s').replace(/Meg/g,'Client A').replace(/Ryan’s 529/g,'the 529 for Client A and B’s son')}
+function prepStmt(i){
+ if(PREPCUT.indexOf(i)>=0)return '[WITHHELD]';
+ var t=NTS[i].t;if(i===2)t=t.replace(', with the sale scenario included',', for the 2029 plan and for a second scenario David asked for');
+ return prepLabel(t);
+}
+function prepText(){
+ var h='MEETING SUMMARY (synthetic, no real client). Prepared copy: four statements withheld by the advisor and one reworded; Client A and Client B are labels, key kept in the file.',cur='';
+ NTS.forEach(function(s,i){if(s.h!==cur){cur=s.h;h+='\n'+cur.toUpperCase()+':'}h+=' '+prepStmt(i).replace(/^none\.$/,'none')});
+ return h;
+}
+(function(){
+ var L=$('prepList'),O=$('prepOut'),lk;if(!L||!O)return;
+ var P=mkPick(L,NTS.map(function(s,i){return '<b>'+(i+1)+'</b><span>'+esc(s.lab)+': '+esc(s.t)+'</span>'}),{multi:true});
+ P.btns.forEach(function(b){b.classList.add('stmt')});
+ var NM=mkPick($('prepNames'),['Yes, labels','No, cutting the confidences is enough'],{change:function(){lk.upd()}});
+ function reveal(ans){
+  var g=ans?P.get():[],nm=ans?NM.one():-1,h='',hit=0,over=0;
+  P.freeze(PREPKEY,ans);NM.freeze([0],ans);
+  h+='<div class="prow head"><div>As you would have pasted it'+(ans?'':' (the file copy)')+'</div><div>As the advisor pasted it</div></div>';
+  NTS.forEach(function(s,i){
+   var k=PREPKEY.indexOf(i)>=0,y=g.indexOf(i)>=0,cl='',tag='';
+   if(ans){if(k&&y){cl='hit';tag='✓ flagged, and it cannot go in as written';hit++}
+    else if(k&&!y){cl='miss';tag='✗ passed, and it cannot go in as written'}
+    else if(!k&&y){cl='over';tag='○ cut, and it could stay';over++}}
+   else if(k){tag='cannot go in as written'}
+   h+='<div class="prow"><div class="'+cl+'"><span class="tl2">'+(i+1)+(tag?' · '+tag:'')+'</span><span class="st">'+esc(s.lab)+': '+esc(s.t)+'</span></div><div><span class="tl2">'+(i+1)+' · prepared</span>'+esc(s.lab)+': '+esc(prepStmt(i))+'</div></div>'});
+  if(ans){
+   h+='<p><b>Caught '+hit+' of 5, cut '+over+' that could stay.</b></p>';
+   if(g.indexOf(2)<0)h+='<p>Statement 3 is the one most people pass. “The sale scenario” is David’s confidence in three words. The advisor’s version reads “for the 2029 plan and for a second scenario David asked for”: the task survives, the reason stays in the file.</p>';
+   if(g.indexOf(9)<0)h+='<p>Statement 10 is the rule about the secrets, and it names both. A line that says “David’s news stays in no tool” has just put David’s news in the tool.</p>';
+   if(g.indexOf(4)<0)h+='<p>Statement 5 looks like an ordinary open question. It is Emma’s debt again, with a decision attached.</p>';
+   [6,7].forEach(function(x){if(g.indexOf(x)<0)h+='<p>Statement '+(x+1)+' is one of the two confidences from turns 2 and 3, stated outright.</p>'});
+   if(g.indexOf(5)>=0)h+='<p>You flagged statement 6. A reasonable instinct: it is about Meg’s mother. The advisor let it through, because Meg raised it as a planning fact and nobody asked for it to be held back. What the filed list refused to do was turn it into a task.</p>';
+   [1,3,8,0].forEach(function(x){if(g.indexOf(x)>=0)h+='<p>You flagged statement '+(x+1)+'. This one can go in. It holds nothing anyone asked to keep back, and the letter needs it.</p>'});
+   if(nm===1)h+='<p>On the names: cutting the confidences protects those two facts. It does not make the rest anonymous: a household can be recognised from its facts with no name on it, which is the Session 1 point about the Coles. Labels with the key kept in the file are the floor, and your firm’s policy may set it higher. Here the names are invented, so the prepared copy shows the labels to show the habit.</p>';
+   else h+='<p>On the names: yes. Labels with a key kept in the file: pseudonymized, not anonymized. Session 4 does this properly.</p>';
+  }else{
+   h+='<p>Five statements cannot go in as written: 3, 5, 7, 8 and 10. Statements 5, 7, 8 and 10 are withheld. Statement 3 keeps its task and loses “the sale scenario”, which is David’s confidence in three words. With a real client the names are swapped for labels as well, with the key kept in the file: pseudonymized, not anonymized.</p>';
+  }
+  h+='<p>Withholding has a cost. The tool cannot carry what it was never shown, so the second scenario is yours to add back by hand.</p>';
+  O.innerHTML=h;
+  var S=$('sumBlock');if(S)S.innerHTML=esc(prepText()).replace(/\n/g,'<br>');
+  if(ans){try{O.focus()}catch(e){}}
+ }
+ lk=wireLock({lock:$('prepLock'),show:$('prepShow'),msg:$('prepMsg'),gate:'g9b',reveal:reveal,
+  empty:function(){return NM.one()<0},emptyMsg:'Answer the question about names first (flagging no statement is allowed), or use the other button to see the prepared copy without answering.'});
+})();
 
-/* ===== 10d. The §05 run: three prompts, each copied together with NTSUM ===== */
-/* OFFEX: the answers of claude-sonnet-5-5 to prompts 1 and 2 on the NTSUM payload, run through
-   scripts/recapture.mjs on 2026-10-12 and pasted verbatim; the model id is the one the
-   CLI reported. Illustrative, so the run has a comparison if a learner's own run
-   stalls. The notes under each capture are written for this lesson from what
-   the capture actually says. Re-run both when the model retires or NTSUM changes. */
+/* ===== 10d. The section 05 run: three prompts, each copied together with the prepared copy ===== */
+/* OFFEX: the answers of claude-sonnet-5-5 to prompts 1 and 2 on the NTSUM payload (the file
+   copy, confidences included), run through scripts/recapture.mjs on 2026-10-12 and pasted
+   verbatim; the model id is the one the CLI reported. Prompt 1 then carried the line
+   "Leave out the CONSTRAINTS line: it goes in the file, not the letter." The captures have
+   NOT been re-run on the prepared copy (no key was available to the pass that prepared it),
+   so each is shown as what it is: a run on the file copy, with what the preparation would
+   have prevented left for the reader to catch. The last entries of each array (the spans)
+   are notes written for this lesson and are not capture text. Re-run both on prepText()
+   when a key is available, when the model retires, or when NTSUM changes. */
 var OFFEX_META={model:'claude-sonnet-5-5',date:'2026-10-12'};
 var OFFEX=[
  ['Dear Meg and David,',
@@ -3669,7 +3806,7 @@ var OFFEX=[
   '- I kept the Emma debt question because Meg and David are the ones discussing it. If the letter might be seen by Ryan or Meg\'s mother, cut that sentence.',
   '- The summary doesn\'t say who owns the conversion re-run. The letter leaves the owner unnamed rather than guessing.',
   '',
-  '<span class="flag">Read against the summary: no commitment was added, and the only sentence with no summary line behind it is the thank-you. Two things to catch before the letter goes. It dropped David\u2019s division and \u201cthe sale scenario\u201d, as the CONSTRAINTS line asked, and it kept Emma\u2019s debt, which its own note says to cut if Ryan or Meg\u2019s mother might see the letter.</span>'],
+  '<span class="flag">Two things to catch, both caused by pasting the file copy. First, Emma\u2019s debt is in a letter that could travel: the tool was shown the confidence and had to decide for itself, and its own note says to cut the sentence if Ryan or Meg\u2019s mother might see it. Second, the re-run task is now incomplete: the tool dropped \u201cthe sale scenario\u201d because a line told it to, and nothing in the letter says a second scenario exists. On the prepared copy neither choice is the tool\u2019s to make. No commitment was added, and the only sentence with no summary line behind it is the thank-you.</span>'],
  ['| # | Type | What | Owner | By when | Summary line |',
   '|---|------|------|-------|---------|--------------|',
   '| 1 | Action item | Pull the current beneficiary form for David\'s rollover IRA. The copy on file is from 2009 and names his mother. | David | This week | ACTION ITEMS |',
@@ -3683,22 +3820,21 @@ var OFFEX=[
   '- Row 5 involves Emma\'s debt, which the constraints say Ryan and her grandmother must not be told about. Keep this table out of anything they will see.',
   '',
   '<span class="good">Five rows, and five cells that begin \u201cNot given\u201d: the owner on row 2 and the date on rows 2 to 5. It did not invent a date.</span>',
-  '<span class="flag">Check the owners on rows 3 to 5. The summary names Meg as the person who asked and Meg and David as the people deciding, which is not the same as owning. An assistant that fills an owner cell has made a choice; read each cell against the summary line it names.</span>']
+  '<span class="flag">Check the owners on rows 3 to 5. The summary names Meg as the person who asked and Meg and David as the people deciding, which is not the same as owning. An assistant that fills an owner cell has made a choice; read each cell against the summary line it names. And catch row 5 and the last note: Emma\u2019s debt is in the table because the file copy went in. On the prepared copy that row cannot exist.</span>']
 ];
 (function(){
- var S=$('sumBlock');if(!S)return;S.innerHTML=ntSumHtml();
  for(var j=0;j<2;j++)(function(j){
   var X=$('offX'+j),E=$('offE'+j);if(!X||!E)return;
   function show(){E.className='mpanel has keyhide';E.style.display='block';
-   E.innerHTML='<span class="hd">Example output, illustrative: '+esc(OFFEX_META.model)+'\u2019s answer to this prompt on this summary, captured '+esc(OFFEX_META.date)+', verbatim</span>'+OFFEX[j].map(function(l){return l.indexOf('<span')===0?l:esc(l).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}).join('<br>')}
+   E.innerHTML='<span class="hd">Captured output, verbatim: '+esc(OFFEX_META.model)+', '+esc(OFFEX_META.date)+', run on the file copy of the summary'+(j===0?' and on the earlier wording of prompt 1':'')+'. Read it for what you would catch.</span>'+OFFEX[j].map(function(l){return l.indexOf('<span')===0?l:esc(l).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}).join('<br>')}
   X.onclick=function(){if(E.style.display==='none')show();else E.style.display='none'};
   REVEALS.push(show);
  })(j);
  for(var i=0;i<3;i++)(function(i){
   var B=$('offC'+i),M=$('offM'+i),P=$('offP'+i);if(!B||!P)return;
   B.onclick=function(){
-   var txt=P.textContent.trim()+'\n\n'+ntSumText();
-   function ok(){M.textContent='Copied, prompt and summary together.';setTimeout(function(){M.textContent=''},3000)}
+   var txt=P.textContent.trim()+'\n\n'+prepText();
+   function ok(){M.textContent='Copied, prompt and prepared copy together.';setTimeout(function(){M.textContent=''},3000)}
    function fail(){var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();
     try{document.execCommand('copy');ok()}catch(e){M.textContent='Select the prompt and the summary and copy them by hand.'}document.body.removeChild(ta)}
    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok,fail)}else{fail()}

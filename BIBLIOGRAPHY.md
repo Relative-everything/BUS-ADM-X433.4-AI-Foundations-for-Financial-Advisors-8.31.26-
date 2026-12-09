@@ -5,8 +5,8 @@ the next run overwrites it.** To change an entry, change `SOURCES.md`. To change
 a reference count, change where the corpus cites the source — the counts here are
 read off the chips, never typed.
 
-**173 works, 804 references across 11 lessons.** 154 are
-cited by at least one claim; 19 are listed by a lesson without carrying a
+**173 works, 810 references across 11 lessons.** 156 are
+cited by at least one claim; 17 are listed by a lesson without carrying a
 chip, and the reason each is exempt — or is not — is in the second table.
 
 **49 records carry at least one field this repository could not verify, and
@@ -889,8 +889,8 @@ The High-risk Use Case Requirements as rewritten for 12 November 2026: finance i
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **1** |
-| Cited in | S2 `#s12` |
+| **Total references** | **2** |
+| Cited in | S2 `#s12` · S3 `#sOff` |
 
 What the plugin is in the vendor's words: a bundle of connectors and workflow skills installed from the plugin directory, not a model or an app; it drafts and holds notes, emails and CRM updates for approval, places no trades and gives no investment advice. The connector list changes.
 
@@ -1844,6 +1844,25 @@ Tournament sampling in text, perturbation in image and video, and the frequency-
 
 PROMPTFLUX, a VBScript dropper that called the Gemini API to request obfuscated rewrites of its own source code, described as experimental and not yet able to do real damage; PROMPTSTEAL, which generated commands through a hosted model; and the report's statement that, for the first time, malware families used large language models during execution. Google disabled the associated API access.
 
+### Henry-Moreland, B.
+
+**The Latest in Financial AdvisorTech, AdvisorTech columns, August 2026 and November 2025**  
+`src-kitces-advisortech` · background · **moving target**
+
+| | |
+|---|---|
+| Author | Henry-Moreland, B. |
+| Publisher | Kitces.com |
+| Link | <https://www.kitces.com/blog/the-latest-in-financial-advisortech-august-2026-ycharts-zephyr-hadrius-greenboard-feathery/> |
+| Published | 2026-08-03 |
+| Last retrieved | 2026-12-07 |
+| Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
+| Confidence | M |
+| **Total references** | **1** |
+| Cited in | S3 `#s10` |
+
+Note-taker adoption shares and category consolidation.
+
 ### IBM
 
 **IBM study: one in four malicious breaches are AI-enabled, costing companies $6 million on average**  
@@ -2675,10 +2694,29 @@ Conversations shared from ChatGPT with the "make this chat discoverable" box tic
 | Last retrieved | *not applicable* |
 | Last verified by the instructor | *not applicable* |
 | Confidence | L |
-| **Total references** | **101** |
-| Cited in | case-1 `#brief` · case-1 `#commit` · case-1 `#deliverable` · case-1 `#built` · case-2 `#brief` ×2 · case-2 `#commit` · case-2 `#deliverable` ×2 · case-2 `#built` · case-3 `#brief` · case-3 `#commit` · case-3 `#deliverable` · case-3 `#built` · case-4 `#brief` · case-4 `#commit` · case-4 `#deliverable` · case-4 `#built` · case-4 `#next` · case-5 `#brief` · case-5 `#commit` · case-5 `#deliverable` ×2 · case-5 `#built` · case-5 `#next` · S1 `#sCase` · S1 `#s9` · S2 `#s0` ×3 · S2 `#sCase` ×2 · S2 `#s6b` · S2 `#sZ` · S2 `#s9` · S2 `#sDel` · S3 `#sCase` · S3 `#s2` · S3 `#s4` ×2 · S3 `#sRag` · S3 `#s6` · S3 `#sPrep` · S3 `#s7` · S3 `#s9` · S3 `#s10` · S3 `#sChk` · S3 `#sOff` ×2 · S3 `#s12` · S3 `#s13` · S3 `#s16` · S4 `#s0` · S4 `#sCase` ×2 · S4 `#s2` ×3 · S4 `#sAnon` · S4 `#s3` · S4 `#s4` · S4 `#sRSP` · S4 `#s7` · S4 `#s5` · S4 `#s6` · S4 `#sWS` · S4 `#sAud` · S4 `#sW1` · S4 `#sW2` · S4 `#sD` · S4 `#s9` · S4 `#sCR` ×4 · S5 `#s0` · S5 `#sCase` · S5 `#s1` ×3 · S5 `#sE3` · S5 `#sE4` ×2 · S5 `#sE2` ×2 · S5 `#sE6` ×2 · S5 `#s2` ×3 · S5 `#s3` ×2 · S5 `#s4` · S5 `#sE1` · S5 `#s5` · S5 `#s7` · S5 `#s6` · S5 `#sLib` ×2 · S5 `#sE5` ×2 |
+| **Total references** | **102** |
+| Cited in | case-1 `#brief` · case-1 `#commit` · case-1 `#deliverable` · case-1 `#built` · case-2 `#brief` ×2 · case-2 `#commit` · case-2 `#deliverable` ×2 · case-2 `#built` · case-3 `#brief` · case-3 `#commit` · case-3 `#deliverable` · case-3 `#built` · case-4 `#brief` · case-4 `#commit` · case-4 `#deliverable` · case-4 `#built` · case-4 `#next` · case-5 `#brief` · case-5 `#commit` · case-5 `#deliverable` ×2 · case-5 `#built` · case-5 `#next` · S1 `#sCase` · S1 `#s9` · S2 `#s0` ×3 · S2 `#sCase` ×2 · S2 `#s6b` · S2 `#sZ` · S2 `#s9` · S2 `#sDel` · S3 `#sCase` · S3 `#s2` · S3 `#s4` ×2 · S3 `#sRag` · S3 `#s6` · S3 `#sPrep` · S3 `#s7` · S3 `#s9` · S3 `#s10` ×2 · S3 `#sChk` · S3 `#sOff` ×2 · S3 `#s12` · S3 `#s13` · S3 `#s16` · S4 `#s0` · S4 `#sCase` ×2 · S4 `#s2` ×3 · S4 `#sAnon` · S4 `#s3` · S4 `#s4` · S4 `#sRSP` · S4 `#s7` · S4 `#s5` · S4 `#s6` · S4 `#sWS` · S4 `#sAud` · S4 `#sW1` · S4 `#sW2` · S4 `#sD` · S4 `#s9` · S4 `#sCR` ×4 · S5 `#s0` · S5 `#sCase` · S5 `#s1` ×3 · S5 `#sE3` · S5 `#sE4` ×2 · S5 `#sE2` ×2 · S5 `#sE6` ×2 · S5 `#s2` ×3 · S5 `#s3` ×2 · S5 `#s4` · S5 `#sE1` · S5 `#s5` · S5 `#s7` · S5 `#s6` · S5 `#sLib` ×2 · S5 `#sE5` ×2 |
 
 Entirely synthetic. Every figure, document and family fact is invented, including the 2011 wills, the 2009 beneficiary form and the 2024 Roth conversion memorandum. Not based on any client, living or dead.
+
+### The risks of AI meeting notetakers: Evaluating accuracy
+
+**The risks of AI meeting notetakers: Evaluating accuracy**  
+`src-kitces-notetaker-risks` · evidence
+
+| | |
+|---|---|
+| Author | **[UNVERIFIED, needs source]** |
+| Publisher | Kitces.com |
+| Link | <https://www.kitces.com/blog/artificial-intelligence-ai-meeting-notetakers-note-tools-client-communication-accuracy-domentation/> |
+| Published | 2025-08-27 |
+| Last retrieved | 2026-12-07 |
+| Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
+| Confidence | M |
+| **Total references** | **2** |
+| Cited in | S3 `#s10` ×2 |
+
+"The 2024 Kitces Research on Advisor Productivity found that around 18% of advisory teams use some type of AI meeting notes tool." Also an Oasis Group test of six adviser notetakers, reported second hand: key data points captured with about 85% to 96% accuracy and action items 62% to 87%.
 
 ### Trail of Bits
 
@@ -2884,8 +2922,8 @@ The statutory source of the applicable age for required minimum distributions; n
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
-| **Total references** | **4** |
-| Cited in | S2 `#s9` · S2 `#s12d` · S5 `#s6` ×2 |
+| **Total references** | **5** |
+| Cited in | S2 `#s9` · S2 `#s12d` · S3 `#s10` · S5 `#s6` ×2 |
 
 n = 2,906 advisors, 95% at fee-only RIA or dually registered firms. 52.2% using AI search and generative language, 42.9% using AI notetaking.
 
@@ -2968,7 +3006,6 @@ source that does not belong in that lesson's footer.
 | `src-finra2507` | evidence | S3 | **NO — finding** |
 | `src-finra-agents-2026` | evidence |  | **NO — finding** |
 | `src-hallowell` | fabricated | S4 | yes, by kind |
-| `src-kitces-advisortech` | background | S3 | yes, by kind |
 | `src-kessler` | fabricated | S2 | yes, by kind |
 | `src-kitces-productivity` | evidence |  | **NO — finding** |
 | `src-morningstar` | background | S2 | yes, by kind |
@@ -2976,7 +3013,6 @@ source that does not belong in that lesson's footer.
 | `src-openai-pricing` | evidence |  | **NO — finding** |
 | `src-openai-deprecations` | evidence |  | **NO — finding** |
 | `src-rao-2026` | evidence |  | **NO — finding** |
-| `src-kitces-notetaker-risks` | evidence | S3 | **NO — finding** |
 | `src-equifax` | background |  | yes, by kind |
 
 **Cited elsewhere, listed without a chip here.** The corpus-wide count
@@ -2985,7 +3021,5 @@ lesson whose footer names it.
 
 | Source | Listed by | Cited in |
 |---|---|---|
-| `src-t3-survey` | S3 | S2, S5 |
 | `src-finra2614` | S3 | S4 |
 | `src-anthropic-ctx-eng` | S3 | S4 |
-| `src-claude-financial-advisors` | S3 | S2 |

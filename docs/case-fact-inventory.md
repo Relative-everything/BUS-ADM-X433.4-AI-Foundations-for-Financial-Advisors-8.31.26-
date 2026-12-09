@@ -23,8 +23,8 @@ occurrence does not follow fails the check. Everything else can.
 |---|---:|---:|---:|
 | `INJECTED` | 2737 | 2044 | 693 |
 | `PINNED` | 8 | 8 | 0 |
-| `UNGUARDED` | 386 | 197 | 189 |
-| **TOTAL** | **3131** | **2249** | **882** |
+| `UNGUARDED` | 391 | 197 | 194 |
+| **TOTAL** | **3136** | **2249** | **887** |
 
 **The number the unification rule moves is the quantitative `UNGUARDED` count:
 `197`.** A qualitative reference — "Meg", "CPC", "Illinois" — is already
@@ -39,7 +39,7 @@ qualitative reference is not drift surface and removing one would be a loss.
 | `session-0.1/index.html` | 1 | 0 |
 | `session-1/index.html` | 127 | 88 |
 | `session-2/index.html` | 60 | 24 |
-| `session-3/index.html` | 85 | 12 |
+| `session-3/index.html` | 90 | 12 |
 | `session-4/index.html` | 61 | 27 |
 | `session-5/index.html` | 52 | 46 |
 
@@ -47,9 +47,9 @@ qualitative reference is not drift surface and removing one would be a loss.
 
 | Region | | Total | Quantitative |
 |---|---|---:|---:|
-| `R1` | body prose | 249 | 168 |
-| `R2` | script string literal | 121 | 21 |
-| `R4` | CSS | 6 | 6 |
+| `R1` | body prose | 251 | 169 |
+| `R2` | script string literal | 125 | 21 |
+| `R4` | CSS | 5 | 5 |
 | `R7` | footer source entry | 5 | 1 |
 | `R3` | attribute value | 4 | 0 |
 | `R8` | source note | 1 | 1 |
@@ -63,20 +63,20 @@ every one of them.
 
 | Class | Count |
 |---|---:|
-| `name` | 189 |
+| `name` | 194 |
 | `money` | 84 |
 | `date` | 45 |
-| `age` | 36 |
+| `age` | 37 |
 | `pct` | 17 |
-| `count` | 15 |
+| `count` | 14 |
 
 ## `UNGUARDED`, by fact
 
 | Fact | Count |
 |---|---:|
-| `emmaShort` | 33 |
+| `emmaShort` | 36 |
 | `domicile` | 30 |
-| `ryanShort` | 22 |
+| `ryanShort` | 24 |
 | `ruthShort` | 20 |
 | `davidEmployerShort` | 20 |
 | `spdAmended` | 15 |
@@ -84,7 +84,7 @@ every one of them.
 | `megShort` | 12 |
 | `investable` | 12 |
 | `megApplicableAge` | 12 |
-| `riskGap` | 9 |
+| `riskGap` | 8 |
 | `dorothyName` | 8 |
 | `preTaxPct` | 6 |
 | `megRetireAge` | 6 |
@@ -115,6 +115,7 @@ every one of them.
 | `mortgagePayment` | 3 |
 | `ruthMonthlyFee` | 2 |
 | `ruthAssistedBase` | 2 |
+| `ryanAge` | 2 |
 | `netWorth` | 2 |
 | `rothTotal` | 2 |
 | `taxableTotal` | 2 |
@@ -141,7 +142,6 @@ every one of them.
 | `davidSsFra` | 2 |
 | `ruthAge` | 1 |
 | `emmaAge` | 1 |
-| `ryanAge` | 1 |
 | `travelBudget` | 1 |
 | `esppPct` | 1 |
 | `brokerage` | 1 |
@@ -173,15 +173,15 @@ a round percentage — carries a context test, and a match that fails it is
 dropped. **The bias is deliberate and one-directional: this undercounts rather
 than inventing drift surface.**
 
-**1280 occurrence(s) declined.** `node scripts/case-inventory.mjs --misses` lists every one
+**1283 occurrence(s) declined.** `node scripts/case-inventory.mjs --misses` lists every one
 with the text around it, so the undercount can be judged rather than trusted.
 
 | Declined for | Count |
 |---|---:|
-| `ryanAge` | 489 |
+| `ryanAge` | 490 |
 | `megRetireAge` | 152 |
 | `davidRetireAge` | 102 |
-| `riskGap` | 68 |
+| `riskGap` | 69 |
 | `davidRiskScore` | 65 |
 | `emmaAge` | 58 |
 | `tomAge` | 48 |
@@ -189,8 +189,8 @@ with the text around it, so the undercount can be judged rather than trusted.
 | `marriedYears` | 36 |
 | `megRiskScore` | 34 |
 | `davidNewsMonth` | 19 |
+| `earlyReduction` | 17 |
 | `megSs62` | 16 |
-| `earlyReduction` | 16 |
 | `delayedCredit` | 15 |
 | `rmdExciseTax` | 15 |
 | `davidLossTolerance` | 11 |
@@ -221,9 +221,9 @@ with the text around it, so the undercount can be judged rather than trusted.
 | `session-1/index.html:1699` | UNGUARDED | $611,500 | <ul><li>Meg's 10%: $2,446,000 × 0.10 = $244,600</li><li>David's 25%: $2,446,000 × 0.25 = 〈$611,500〉</li></ul> <h4 class="doc-sec">How we will reconcil |
 | `session-1/index.html:1725` | UNGUARDED | $244,600 | t</td><td>Part G.1</td><td class="res">&#10003; matches</td></tr> <tr><td>Letter: 〈$244,600〉 is 10% of $2,446,000 and $611,500 is 25%</td><td>Recomput |
 | `session-1/index.html:1725` | UNGUARDED | $611,500 | res">&#10003; matches</td></tr> <tr><td>Letter: $244,600 is 10% of $2,446,000 and 〈$611,500〉 is 25%</td><td>Recomputed by hand</td><td class="res">&#1 |
-| `session-3/index.html:1636` | UNGUARDED | $3,000 | s care team says she &ldquo;may need the assisted living wing within a year&rdquo;, about 〈$3,000〉 more a month, and &ldquo;she cannot carry that for  |
-| `session-3/index.html:3600` | UNGUARDED | $3,000 | KI=[ {t:'Meg’s mother’s care team says she may need assisted living within a year, about 〈$3,000〉 a month more than she pays now.',k:'in',w:'Meg’s fir |
-| `session-3/index.html:3646` | UNGUARDED | $3,000 | 's mother\'s care team says she may need the assisted living wing within a year, at about 〈$3,000〉 a month more than she pays now. The new summary pla |
+| `session-3/index.html:1650` | UNGUARDED | $3,000 | s care team says she &ldquo;may need the assisted living wing within a year&rdquo;, about 〈$3,000〉 more a month, and &ldquo;she cannot carry that for  |
+| `session-3/index.html:3685` | UNGUARDED | $3,000 | KI=[ {t:'Meg’s mother’s care team says she may need assisted living within a year, about 〈$3,000〉 a month more than she pays now.',k:'in',w:'Meg’s fir |
+| `session-3/index.html:3783` | UNGUARDED | $3,000 | 's mother\'s care team says she may need the assisted living wing within a year, at about 〈$3,000〉 a month more than she pays now. The new summary pla |
 | `session-5/index.html:4237` | UNGUARDED | $3,000 | o name, no employer, no town. The one case figure it types is the meeting's own "about 〈$3,000〉 a month more" (CASE.md A.3, Part O), as spoken; the fi |
 | `session-5/index.html:4260` | UNGUARDED | $3,000 | e. The wife\u2019s mother may need assisted living within a year. The extra cost is about 〈$3,000〉 a month.', checks:'Verification: read the brief and |
 

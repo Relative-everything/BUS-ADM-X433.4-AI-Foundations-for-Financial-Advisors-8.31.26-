@@ -8,8 +8,8 @@ set rather than a reconciliation between two files that will drift the way the
 appendix index drifted. Every row below is derived from a `moving_target` record
 in `SOURCES.md` and from the chips the corpus actually carries.
 
-**81 of 173 works are moving targets, feeding 407 of
-804 references.**
+**81 of 173 works are moving targets, feeding 409 of
+810 references.**
 
 
 ---
@@ -762,6 +762,25 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 |---|---|---|---|---|
 | ARENA-BOARD-001 | S1 | 2026-12-08 | **[UNVERIFIED, needs source]** | four scores and the board date (FACTS leaderboard-snapshot-arena, board read in a browser 2026-12-08); the measure description is FACTS aa-index-definition, confirmed on the methodology page the same day |
 
+### `src-claude-financial-advisors` — Claude for Financial Advisors
+
+| | |
+|---|---|
+| Figure class | `vendor_policy` |
+| Index version | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-07 |
+| Last verified by the instructor | **EMPTY** |
+| Re-check before | every teaching of the Session 3 and Session 5 sections that name the plugin |
+| References | 2 |
+| Feeds | S2 `#s12` · S3 `#sOff` |
+
+**Registered retrievals**
+
+| Pull | Lesson | Retrieved | Index version | Figures it landed in |
+|---|---|---|---|---|
+| CLAUDE-FINANCIAL-ADVISORS-001 | S2 | 2026-12-07 | **[UNVERIFIED, needs source]** | — |
+| CLAUDE-FINANCIAL-ADVISORS-002 | S3 | 2026-12-07 | **[UNVERIFIED, needs source]** | — |
+
 ### `src-openai-prompt-guidance` — Using GPT-6.2
 
 | | |
@@ -803,6 +822,18 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | Pull | Lesson | Retrieved | Index version | Figures it landed in |
 |---|---|---|---|---|
 | AA-001 | S4 | 2026-08-13 | v4.1 | none typed since 2026-09-25; the frontier and divergence charts left the page with the rebuild |
+
+### `src-kitces-advisortech` — The Latest in Financial AdvisorTech, AdvisorTech columns, August 2026 and November 2025
+
+| | |
+|---|---|
+| Figure class | `cumulative_counter` |
+| Index version | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-07 |
+| Last verified by the instructor | **EMPTY** |
+| Re-check before | every teaching of session-3 Appendix C7 |
+| References | 1 |
+| Feeds | S3 `#s10` |
 
 ### `src-charlotin` — AI Hallucination Cases database
 
@@ -1074,25 +1105,6 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | References | 1 |
 | Feeds | S1 `#s14c` |
 
-### `src-claude-financial-advisors` — Claude for Financial Advisors
-
-| | |
-|---|---|
-| Figure class | `vendor_policy` |
-| Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | 2026-12-07 |
-| Last verified by the instructor | **EMPTY** |
-| Re-check before | every teaching of the Session 3 and Session 5 sections that name the plugin |
-| References | 1 |
-| Feeds | S2 `#s12` |
-
-**Registered retrievals**
-
-| Pull | Lesson | Retrieved | Index version | Figures it landed in |
-|---|---|---|---|---|
-| CLAUDE-FINANCIAL-ADVISORS-001 | S2 | 2026-12-07 | **[UNVERIFIED, needs source]** | — |
-| CLAUDE-FINANCIAL-ADVISORS-002 | S3 | 2026-12-07 | **[UNVERIFIED, needs source]** | — |
-
 ### `src-chatgpt-pricing` — ChatGPT pricing
 
 | | |
@@ -1180,18 +1192,6 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | Last retrieved | **[UNVERIFIED, needs source]** |
 | Last verified by the instructor | **EMPTY** |
 | Re-check before | every teaching of session-2 Appendix B8 |
-| References | 0 |
-| Feeds | *nothing on the page* |
-
-### `src-kitces-advisortech` — The Latest in Financial AdvisorTech, AdvisorTech columns, August 2026 and November 2025
-
-| | |
-|---|---|
-| Figure class | `cumulative_counter` |
-| Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | 2026-12-07 |
-| Last verified by the instructor | **EMPTY** |
-| Re-check before | every teaching of session-3 Appendix C7 |
 | References | 0 |
 | Feeds | *nothing on the page* |
 
