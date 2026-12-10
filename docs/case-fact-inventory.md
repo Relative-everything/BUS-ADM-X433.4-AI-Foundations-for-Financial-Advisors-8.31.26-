@@ -23,8 +23,8 @@ occurrence does not follow fails the check. Everything else can.
 |---|---:|---:|---:|
 | `INJECTED` | 2737 | 2044 | 693 |
 | `PINNED` | 6 | 6 | 0 |
-| `UNGUARDED` | 394 | 198 | 196 |
-| **TOTAL** | **3137** | **2248** | **889** |
+| `UNGUARDED` | 393 | 198 | 195 |
+| **TOTAL** | **3136** | **2248** | **888** |
 
 **The number the unification rule moves is the quantitative `UNGUARDED` count:
 `198`.** A qualitative reference — "Meg", "CPC", "Illinois" — is already
@@ -40,7 +40,7 @@ qualitative reference is not drift surface and removing one would be a loss.
 | `session-1/index.html` | 127 | 88 |
 | `session-2/index.html` | 60 | 24 |
 | `session-3/index.html` | 95 | 13 |
-| `session-4/index.html` | 58 | 26 |
+| `session-4/index.html` | 57 | 26 |
 | `session-5/index.html` | 53 | 47 |
 
 ## `UNGUARDED`, by region
@@ -48,7 +48,7 @@ qualitative reference is not drift surface and removing one would be a loss.
 | Region | | Total | Quantitative |
 |---|---|---:|---:|
 | `R1` | body prose | 247 | 167 |
-| `R2` | script string literal | 132 | 24 |
+| `R2` | script string literal | 131 | 24 |
 | `R4` | CSS | 6 | 6 |
 | `R7` | footer source entry | 5 | 1 |
 | `R3` | attribute value | 4 | 0 |
@@ -62,7 +62,7 @@ every one of them.
 
 | Class | Count |
 |---|---:|
-| `name` | 196 |
+| `name` | 195 |
 | `money` | 82 |
 | `date` | 48 |
 | `age` | 36 |
@@ -77,7 +77,7 @@ every one of them.
 | `domicile` | 30 |
 | `ryanShort` | 24 |
 | `ruthShort` | 22 |
-| `davidEmployerShort` | 20 |
+| `davidEmployerShort` | 19 |
 | `spdAmended` | 17 |
 | `davidName` | 13 |
 | `megShort` | 12 |
@@ -173,17 +173,17 @@ a round percentage — carries a context test, and a match that fails it is
 dropped. **The bias is deliberate and one-directional: this undercounts rather
 than inventing drift surface.**
 
-**1306 occurrence(s) declined.** `node scripts/case-inventory.mjs --misses` lists every one
+**1310 occurrence(s) declined.** `node scripts/case-inventory.mjs --misses` lists every one
 with the text around it, so the undercount can be judged rather than trusted.
 
 | Declined for | Count |
 |---|---:|
-| `ryanAge` | 510 |
-| `megRetireAge` | 152 |
+| `ryanAge` | 513 |
+| `megRetireAge` | 153 |
 | `davidRetireAge` | 104 |
-| `davidRiskScore` | 80 |
+| `davidRiskScore` | 81 |
 | `riskGap` | 69 |
-| `emmaAge` | 57 |
+| `emmaAge` | 56 |
 | `tomAge` | 47 |
 | `megAge` | 40 |
 | `marriedYears` | 32 |
