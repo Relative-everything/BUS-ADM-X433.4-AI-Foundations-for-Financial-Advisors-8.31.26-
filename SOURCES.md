@@ -1113,9 +1113,9 @@ used_for.session-4: the consumer training clause and its opt-out, and the busine
 used_for.session-1: the Commercial Terms' exclusion of training behind a Claude API key, in the live model console (above §01)
 used_for.session-5: the consumer training default behind the chat assistant's Where answer (Appendix E10)
 used_for.case-4: the consumer training clause and its opt-out, and the business plans' exclusion from training under the Commercial Terms, behind the second commit question and the vendor table
-used_for.session-0.1: where the model training setting sits, in your Privacy Settings, and that it applies to Free, Pro and Max accounts and not to Team or Enterprise (section 00)
-last_retrieved.session-0.1: 2026-10-13
-figures.session-0.1: the setting is changed in Privacy Settings; the update applies to Free, Pro and Max and not to services under the Commercial Terms (the 28 August 2025 news post, read in full 2026-10-13); no default stated
+used_for.session-0.1: what the model training setting decides, that Anthropic may use chats for training unless you opt out, and that you change it in your Privacy Settings (section 00)
+last_retrieved.session-0.1: 2026-12-08
+figures.session-0.1: training "unless you opt out of training through your account settings" (Consumer Terms) and "You can change your choice in your Privacy Settings at any time." (the 28 August 2025 news post), both read in full 2026-12-08 (findings/P5-batch-1.md); the plan list and the setting's name are cited to src-claude-pricing and FACTS claude-consumer-retention, not to this record; no default stated
 ```
 
 ## src-directory
@@ -1181,7 +1181,7 @@ moving_target:  true
 figure_class:   vendor_policy
 recheck_before: every teaching of session-0.1
 scope:          Memory "is on by default for Free, Pro, Max, and Ultra plans on the web, Claude Desktop, and Claude Mobile". "On Team and Enterprise plans, owners control whether memory is available. In most organizations created on or after October 31, 2026 (Pacific Time), memory starts on for each member unless they've turned it off before with the same account. In older organizations, it's off for each member until they turn it on." "Owners and Primary Owners can turn memory on or off for the organization in Organization settings > Capabilities. This organization-wide setting is on by default."; "Turning off memory at the organization level doesn't delete existing memory entries." Where it is managed: "Settings > Your Claude (or Settings > Memory in the older Settings layout)"; the legacy experience is under "Settings > Your Claude (or Settings > Capabilities in the older Settings layout)". "Claude saves memory as a set of individual topics as you chat, rather than summarizing conversations after they end"; in the legacy experience the synthesis "is updated every 24 hours". Everything remembered is listed under Topics, each readable, editable and deletable. Project memory: "Each project has its own memory. While working in a project, Claude uses the project's memory alongside your memory from chats outside of projects, but not memory from other projects"; to keep it fully separate, turn off "Use account memory". One chat without memory: the "+" menu, "Memory" off, before the first message; "Unlike an incognito chat, the chat stays in your chat history". Never saved, even on request: government ID numbers, criminal history, financial account numbers, immigration status. "When a conversation is deleted, including under a retention period, memory entries generated from it aren't removed, but you can delete individual memories while memory is on." Pause keeps existing memory and stops using and adding to it; Reset "Permanently deletes all memories including project memories". On Enterprise and Team, incognito chats are included in standard data exports and follow the organization's retention policies (retained for at least 30 days). Past-chat search is on the paid plans (Pro, Max, Ultra, Team, Enterprise), appears as tool calls, is limited to the project inside a project, and is unavailable where an Enterprise organization uses customer-managed encryption keys. Upgraded from M to H by the verified evidence annex, section A; read in full again 2026-10-13 and 2026-12-08.
-used_for.session-0.1: what memory saves and where it is managed, who controls it by plan, how a project's memory sits beside account memory, what is never saved, the Memory switch in the + menu for one chat, that deleting a chat leaves its memory entries, and what an incognito chat leaves out of history and memory (sections 01, 07, 08, 10 and 11)
+used_for.session-0.1: that a paid plan can search past chats with Search and reference chats on, what memory saves and where it is managed, who controls it by plan, how a project's memory sits beside account memory, what is never saved, the Memory switch in the + menu for one chat, that deleting a chat leaves its memory entries, and what an incognito chat leaves out of history and memory (sections 01, 07, 08, 10 and 11)
 last_retrieved.session-0.1: 2026-12-08
 figures.session-0.1: memory on by default for Free, Pro, Max and Ultra; on Team and Enterprise most organizations created on or after 31 October 2026 start with it on for each member and older ones with it off until the member turns it on; managed under Settings > Your Claude (Settings > Memory in the older layout); never saved: government ID numbers, criminal history, financial account numbers, immigration status; deleting a chat does not delete the memory made from it (read in full 2026-12-08, findings/P5-batch-4.md)
 used_for.session-2: Appendix B4, memory as a source of run-to-run difference
@@ -1246,9 +1246,9 @@ moving_target:  true
 figure_class:   vendor_policy
 recheck_before: every teaching of session-0.1
 scope:          Profile instructions applying account-wide, project instructions, skills as a separate mechanism, and five projects on the free plan.
-used_for.session-0.1: what Instructions for Claude and project instructions are, where each applies, and that a Free account can hold five projects (sections 02 and 03)
-last_retrieved.session-0.1: 2026-10-13
-figures.session-0.1: Instructions for Claude apply to all of a user's conversations; project instructions apply only to chats in that project; Free accounts can create five projects (read in full 2026-10-13)
+used_for.session-0.1: what custom instructions and project instructions are, where each applies, the setting's label on the current and the older Settings layout, and that a Free account can hold five projects (sections 02 and 03)
+last_retrieved.session-0.1: 2026-12-08
+figures.session-0.1: instructions "will be applied to all of your conversations with Claude", under "Instructions" (or "Instructions for Claude" in the older Settings layout); project instructions "only apply to chats within that project"; Free accounts can create five projects (read in full 2026-12-08, findings/P5-batch-1.md)
 used_for.session-2: Appendix B4, standing instructions as a source of run-to-run difference
 used_for.session-1: the opening recall, item 2: that custom instructions saved in Settings apply to every conversation on the account
 ```
@@ -2876,9 +2876,9 @@ last_retrieved.session-5: 2026-12-08
 figures.session-5: the five-year training-pipeline figure and the 30-day deletion of a deleted conversation (article 10023548, read in full 2026-12-08; FACTS claude-consumer-retention); no default stated
 used_for.case-1: that a conversation the person deletes is removed from back-end storage within 30 days, and that with the training setting on de-identified data may be kept up to five years, beside the readme’s data-handling note
 used_for.case-4: how long a personal Claude plan keeps conversations: up to five years, de-identified, where training is allowed, and 30 days after a conversation is deleted, in the vendor table of the reveal and behind the vendor paragraph
-used_for.session-0.1: what the Help improve Claude setting means on a personal plan: up to five years with it on, 30 days with it off, and the three named exceptions (section 00); also the Session 1 assigned reading on the reading card
+used_for.session-0.1: the name of the Help improve Claude setting and what it means on a personal plan: with it on, de-identified data may be kept up to five years; a deleted conversation is removed within 30 days whichever way it is set; and the three named exceptions; the retention figures are stated in the sibling article 10023548, How long do you store my data? (sections 00 and 08); also the Session 1 assigned reading on the reading card
 last_retrieved.session-0.1: 2026-12-08
-figures.session-0.1: up to five years with the setting on, within 30 days with it off, exceptions of two, seven and five years (FACTS claude-consumer-retention, from primary-domain snippets read 2026-10-11); no default stated
+figures.session-0.1: up to five years, de-identified, with the setting on; a deleted conversation removed from back-end storage within 30 days whichever way the setting is; exceptions of two, seven and five years (article 10023548, read in full 2026-12-08, findings/P5-batch-2.md; FACTS claude-consumer-retention); no default stated
 ```
 
 ## src-openai-provenance
@@ -3054,10 +3054,10 @@ kind:           evidence
 moving_target:  true
 figure_class:   vendor_policy
 recheck_before: the start of each term
-scope:          Projects are available to all users including Free, which can create five; a project is created from the Projects page with + New Project; Claude does not see a project's name or description; Set project instructions saves instructions that Claude uses for all the chats within the project; context is not shared across chats in a project unless it is added to project knowledge.
-used_for.session-0.1: how a project is created, that Claude does not see its name or description, and that its instructions apply to all chats in it (section 02)
-last_retrieved.session-0.1: 2026-10-13
-figures.session-0.1: five projects on Free (read in full 2026-10-13)
+scope:          Projects are available to all users including Free, which can create five; a project is created from the Projects page with + New Project; Claude does not see a project's name or description; Set project instructions saves instructions that Claude uses for all the chats within the project; context is not shared across chats in a project unless it is added to project knowledge; "If you see Project coordinator, turn it off to create a classic project." (findings/P5-batch-1.md, read 2026-12-08).
+used_for.session-0.1: how a project is created, with Project coordinator turned off where it shows, that Claude does not see its name or description, and that its instructions apply to all chats in it (section 02)
+last_retrieved.session-0.1: 2026-12-08
+figures.session-0.1: five projects on Free; "If you see Project coordinator, turn it off to create a classic project." (read in full 2026-12-08, findings/P5-batch-1.md)
 ```
 
 ## src-claude-connectors

@@ -8,8 +8,8 @@ set rather than a reconciliation between two files that will drift the way the
 appendix index drifted. Every row below is derived from a `moving_target` record
 in `SOURCES.md` and from the chips the corpus actually carries.
 
-**82 of 174 works are moving targets, feeding 433 of
-871 references.**
+**82 of 174 works are moving targets, feeding 453 of
+902 references.**
 
 
 ---
@@ -41,11 +41,11 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 |---|---|
 | Figure class | `vendor lifecycle schedule` |
 | Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | 2026-11-14 |
+| Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** |
 | Re-check before | each teaching of Session 5 |
-| References | 76 |
-| Feeds | case-1 `#deliverable` ×3 · case-1 `#built` ×2 · case-2 `#deliverable` ×2 · case-2 `#built` ×2 · case-3 `#deliverable` ×5 · case-3 `#built` ×2 · case-4 `#deliverable` ×4 · case-4 `#built` ×3 · case-5 `#brief` · case-5 `#commit` · case-5 `#deliverable` ×4 · case-5 `#built` ×5 · case-5 `#next` ×2 · S0.1 `#s0` · S1 `#s1` · S1 `#sCase` ×2 · S1 `#s2` · S1 `#s8` ×3 · S1 `#s10` · S2 `#sCase` · S2 `#s3` ×3 · S2 `#s8` · S3 `#sCase` ×2 · S3 `#sOff` · S4 `#sCase` ×3 · S4 `#sWS` · S4 `#sCR` · S5 `#sCase` ×5 · S5 `#s1` ×3 · S5 `#sE2` ×2 · S5 `#sE6` ×4 · S5 `#sE5` ×4 |
+| References | 82 |
+| Feeds | case-1 `#deliverable` ×3 · case-1 `#built` ×2 · case-2 `#deliverable` ×2 · case-2 `#built` ×2 · case-3 `#deliverable` ×5 · case-3 `#built` ×2 · case-4 `#deliverable` ×4 · case-4 `#built` ×3 · case-5 `#brief` ×3 · case-5 `#commit` · case-5 `#deliverable` ×4 · case-5 `#built` ×5 · case-5 `#next` ×3 · S0.1 `#s0` · S1 `#s1` · S1 `#sCase` ×2 · S1 `#s2` · S1 `#s8` ×3 · S1 `#s10` · S2 `#sCase` · S2 `#s3` ×3 · S2 `#s8` · S3 `#sCase` ×2 · S3 `#sOff` · S4 `#sCase` ×3 · S4 `#sWS` · S4 `#sCR` · S5 `#sCase` ×5 · S5 `#s1` ×5 · S5 `#sE2` ×2 · S5 `#sE6` ×4 · S5 `#sE5` ×5 |
 
 **Registered retrievals**
 
@@ -53,9 +53,10 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 |---|---|---|---|---|
 | ANTHROPIC-DEPRECATIONS-001 | S3 | 2026-10-11 | **[UNVERIFIED, needs source]** | the id claude-sonnet-5-5 (FACTS claude-model-ids-and-retirements, read in full 2026-10-11) |
 | ANTHROPIC-DEPRECATIONS-002 | S2 | 2026-10-11 | **[UNVERIFIED, needs source]** | model names Fable 5.1, Opus 5.5, Sonnet 5.5 and Haiku 5.5, and the id claude-sonnet-5-5 (FACTS claude-model-ids-and-retirements, read in full 2026-10-11) |
-| ANTHROPIC-DEPRECATIONS-003 | S5 | 2026-11-14 | **[UNVERIFIED, needs source]** | the retirement and not-sooner-than date of every row on the §02 calendar, Haiku 5.5 (7 October 2027) added and Haiku 4.5 (15 October 2026) moved to the legacy rows; Sonnet 4.5 deprecated 30 September 2026 and retiring 30 November 2026 with Sonnet 5.5 as the replacement; at least 60 days of notice (FACTS claude-model-ids-and-retirements, read in full 2026-10-11 and again 2026-10-12) |
-| ANTHROPIC-DEPRECATIONS-004 | S1 | 2026-11-14 | **[UNVERIFIED, needs source]** | model names Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5 (FACTS claude-model-ids-and-retirements, read in full 2026-11-14) |
-| ANTHROPIC-DEPRECATIONS-005 | S0.1 | 2026-12-07 | **[UNVERIFIED, needs source]** | model names Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5 (FACTS claude-model-ids-and-retirements, read in full 2026-11-14) |
+| ANTHROPIC-DEPRECATIONS-003 | S1 | 2026-11-14 | **[UNVERIFIED, needs source]** | model names Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5 (FACTS claude-model-ids-and-retirements, read in full 2026-11-14) |
+| ANTHROPIC-DEPRECATIONS-004 | S5 | 2026-12-07 | **[UNVERIFIED, needs source]** | Sonnet 4.5 deprecated 30 September 2026 and retired 30 November 2026 with Sonnet 5.5 as the replacement; Opus 4.5 deprecated 23 November 2026, retiring 22 January 2027; the rows of the lifecycle table the §02 calendar draws from 1 June 2026 on; at least 60 days of notice (FACTS claude-model-lifecycle-table-2026-12, claude-model-ids-and-retirements and claude-opus-4-5-retirement, page read in full 2026-12-07, findings/P2-anthropic.md) |
+| ANTHROPIC-DEPRECATIONS-005 | case-5 | 2026-12-07 | **[UNVERIFIED, needs source]** | deprecated 2026-09-30 and retired 2026-11-30, 61 days apart; not-sooner-than dates 7 October, 28 September and 22 September 2027 (FACTS claude-model-ids-and-retirements and claude-model-lifecycle-table-2026-12, page read in full 2026-12-07, findings/P2-anthropic.md) |
+| ANTHROPIC-DEPRECATIONS-006 | S0.1 | 2026-12-07 | **[UNVERIFIED, needs source]** | model names Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5 (FACTS claude-model-ids-and-retirements, read in full 2026-11-14) |
 
 ### `src-pricing` — Pricing
 
@@ -93,7 +94,7 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 
 | Pull | Lesson | Retrieved | Index version | Figures it landed in |
 |---|---|---|---|---|
-| ANTHROPIC-TERMS-001 | S0.1 | 2026-10-13 | **[UNVERIFIED, needs source]** | the setting is changed in Privacy Settings; the update applies to Free, Pro and Max and not to services under the Commercial Terms (the 28 August 2025 news post, read in full 2026-10-13); no default stated |
+| ANTHROPIC-TERMS-001 | S0.1 | 2026-12-08 | **[UNVERIFIED, needs source]** | training "unless you opt out of training through your account settings" (Consumer Terms) and "You can change your choice in your Privacy Settings at any time." (the 28 August 2025 news post), both read in full 2026-12-08 (findings/P5-batch-1.md); the plan list and the setting's name are cited to src-claude-pricing and FACTS claude-consumer-retention, not to this record; no default stated |
 
 ### `src-claude-pricing` — Plans and pricing
 
@@ -148,6 +149,24 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | CONTEXT-WINDOWS-003 | S1 | 2026-10-11 | **[UNVERIFIED, needs source]** | none typed; the definition paraphrases the page's first sentence (FACTS context-window-definition, read in full 2026-10-11) |
 | CONTEXT-WINDOWS-004 | S0.1 | 2026-12-07 | **[UNVERIFIED, needs source]** | none typed; the definition paraphrases the page's first sentence (FACTS context-window-definition, read in full 2026-10-11) |
 
+### `src-memory` — Use Claude's chat search and memory to build on previous context
+
+| | |
+|---|---|
+| Figure class | `vendor_policy` |
+| Index version | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-08 |
+| Last verified by the instructor | **EMPTY** |
+| Re-check before | every teaching of session-0.1 |
+| References | 14 |
+| Feeds | S0.1 `#s1` ×2 · S0.1 `#s7` · S0.1 `#s8` ×5 · S0.1 `#s11` · S1 `#s1` · S2 `#s3` · S4 `#sCR` · S5 `#sE6` ×2 |
+
+**Registered retrievals**
+
+| Pull | Lesson | Retrieved | Index version | Figures it landed in |
+|---|---|---|---|---|
+| MEMORY-001 | S0.1 | 2026-12-08 | **[UNVERIFIED, needs source]** | memory on by default for Free, Pro, Max and Ultra; on Team and Enterprise most organizations created on or after 31 October 2026 start with it on for each member and older ones with it off until the member turns it on; managed under Settings > Your Claude (Settings > Memory in the older layout); never saved: government ID numbers, criminal history, financial account numbers, immigration status; deleting a chat does not delete the memory made from it (read in full 2026-12-08, findings/P5-batch-4.md) |
+
 ### `src-claude-privacy-training` — Is my data used for model training?
 
 | | |
@@ -158,15 +177,15 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | Last verified by the instructor | **EMPTY** |
 | Re-check before | every teaching of session-4 Appendix D2 |
 | References | 14 |
-| Feeds | case-1 `#built` · case-4 `#next` · S0.1 `#s0` ×2 · S0.1 `#s8` · S0.1 `#s11` ×2 · S4 `#s3` ×3 · S4 `#sCR` ×3 · S5 `#s0` |
+| Feeds | case-1 `#built` · case-4 `#next` · S0.1 `#s0` ×3 · S0.1 `#s8` · S0.1 `#s11` ×2 · S4 `#s3` ×3 · S4 `#sCR` ×3 |
 
 **Registered retrievals**
 
 | Pull | Lesson | Retrieved | Index version | Figures it landed in |
 |---|---|---|---|---|
-| CLAUDE-PRIVACY-TRAINING-001 | S5 | 2026-10-11 | **[UNVERIFIED, needs source]** | up to five years with the training setting on, 30 days with it off (FACTS claude-consumer-retention, from primary-domain snippets read 2026-10-11); no default stated |
-| CLAUDE-PRIVACY-TRAINING-002 | S4 | 2026-12-08 | **[UNVERIFIED, needs source]** | the five-year training-pipeline figure and the 30-day deletion of a deleted conversation (article 10023548, read in full 2026-12-08; FACTS claude-consumer-retention); no default stated |
-| CLAUDE-PRIVACY-TRAINING-003 | S0.1 | 2026-12-08 | **[UNVERIFIED, needs source]** | up to five years with the setting on, within 30 days with it off, exceptions of two, seven and five years (FACTS claude-consumer-retention, from primary-domain snippets read 2026-10-11); no default stated |
+| CLAUDE-PRIVACY-TRAINING-001 | S4 | 2026-12-08 | **[UNVERIFIED, needs source]** | the five-year training-pipeline figure and the 30-day deletion of a deleted conversation (article 10023548, read in full 2026-12-08; FACTS claude-consumer-retention); no default stated |
+| CLAUDE-PRIVACY-TRAINING-002 | S5 | 2026-12-08 | **[UNVERIFIED, needs source]** | the five-year training-pipeline figure and the 30-day deletion of a deleted conversation (article 10023548, read in full 2026-12-08; FACTS claude-consumer-retention); no default stated |
+| CLAUDE-PRIVACY-TRAINING-003 | S0.1 | 2026-12-08 | **[UNVERIFIED, needs source]** | up to five years, de-identified, with the setting on; a deleted conversation removed from back-end storage within 30 days whichever way the setting is; exceptions of two, seven and five years (article 10023548, read in full 2026-12-08, findings/P5-batch-2.md; FACTS claude-consumer-retention); no default stated |
 
 ### `src-anthropic-dpa` — Data Processing Addendum
 
@@ -202,24 +221,6 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | MODELS-004 | S4 | 2026-10-11 | **[UNVERIFIED, needs source]** | 1M tokens of context on the current Claude models, about 555,000 words (FACTS claude-context-window, read in full 2026-10-11) |
 | MODELS-005 | S0.1 | 2026-12-07 | **[UNVERIFIED, needs source]** | 1M tokens of context on the current Claude models (FACTS claude-context-window, read in full 2026-10-11) |
 
-### `src-memory` — Use Claude's chat search and memory to build on previous context
-
-| | |
-|---|---|
-| Figure class | `vendor_policy` |
-| Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | 2026-12-08 |
-| Last verified by the instructor | **EMPTY** |
-| Re-check before | every teaching of session-0.1 |
-| References | 11 |
-| Feeds | S0.1 `#s1` · S0.1 `#s7` · S0.1 `#s8` ×5 · S0.1 `#s11` · S1 `#s1` · S2 `#s3` · S4 `#sCR` |
-
-**Registered retrievals**
-
-| Pull | Lesson | Retrieved | Index version | Figures it landed in |
-|---|---|---|---|---|
-| MEMORY-001 | S0.1 | 2026-12-08 | **[UNVERIFIED, needs source]** | memory on by default for Free, Pro, Max and Ultra; on Team and Enterprise most organizations created on or after 31 October 2026 start with it on for each member and older ones with it off until the member turns it on; managed under Settings > Your Claude (Settings > Memory in the older layout); never saved: government ID numbers, criminal history, financial account numbers, immigration status; deleting a chat does not delete the memory made from it (read in full 2026-12-08, findings/P5-batch-4.md) |
-
 ### `src-effort` — Change the model, effort, and thinking settings
 
 | | |
@@ -254,7 +255,7 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 
 | Pull | Lesson | Retrieved | Index version | Figures it landed in |
 |---|---|---|---|---|
-| PERSONALIZATION-001 | S0.1 | 2026-10-13 | **[UNVERIFIED, needs source]** | Instructions for Claude apply to all of a user's conversations; project instructions apply only to chats in that project; Free accounts can create five projects (read in full 2026-10-13) |
+| PERSONALIZATION-001 | S0.1 | 2026-12-08 | **[UNVERIFIED, needs source]** | instructions "will be applied to all of your conversations with Claude", under "Instructions" (or "Instructions for Claude" in the older Settings layout); project instructions "only apply to chats within that project"; Free accounts can create five projects (read in full 2026-12-08, findings/P5-batch-1.md) |
 
 ### `src-openai-data` — How your data is used to improve model performance
 
@@ -365,6 +366,36 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | References | 6 |
 | Feeds | case-4 `#next` · S4 `#s3` ×4 · S4 `#sCR` |
 
+### `src-claude-projects` — How can I create and manage projects?
+
+| | |
+|---|---|
+| Figure class | `vendor_policy` |
+| Index version | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-10-27 |
+| Last verified by the instructor | **EMPTY** |
+| Re-check before | the start of each term |
+| References | 6 |
+| Feeds | S0.1 `#s1` · S0.1 `#s2` ×4 · S0.1 `#s11` |
+
+**Registered retrievals**
+
+| Pull | Lesson | Retrieved | Index version | Figures it landed in |
+|---|---|---|---|---|
+| CLAUDE-PROJECTS-001 | S0.1 | 2026-12-08 | **[UNVERIFIED, needs source]** | five projects on Free; "If you see Project coordinator, turn it off to create a classic project." (read in full 2026-12-08, findings/P5-batch-1.md) |
+
+### `src-openai-deprecations` — Deprecations
+
+| | |
+|---|---|
+| Figure class | `regulatory_date` |
+| Index version | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-07 |
+| Last verified by the instructor | **EMPTY** |
+| Re-check before | every teaching of Session 5 section 00 |
+| References | 6 |
+| Feeds | S5 `#sCase` · S5 `#s1` ×4 · S5 `#sE5` |
+
 ### `src-anthropic-prompting` — Prompting best practices
 
 | | |
@@ -395,23 +426,36 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | References | 5 |
 | Feeds | S4 `#sW1` ×2 · S4 `#sW2` ×3 |
 
-### `src-claude-projects` — How can I create and manage projects?
+### `src-claude-code-skills` — Extend Claude with skills
+
+| | |
+|---|---|
+| Figure class | `vendor product documentation` |
+| Index version | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-10-27 |
+| Last verified by the instructor | **EMPTY** |
+| Re-check before | each teaching of Session 5 |
+| References | 5 |
+| Feeds | S5 `#s1` ×2 · S5 `#sLib` ×3 |
+
+### `src-claude-financial-advisors` — Claude for Financial Advisors
 
 | | |
 |---|---|
 | Figure class | `vendor_policy` |
 | Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | 2026-10-27 |
+| Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** |
-| Re-check before | the start of each term |
+| Re-check before | every teaching of the Session 3 and Session 5 sections that name the plugin |
 | References | 5 |
-| Feeds | S0.1 `#s1` · S0.1 `#s2` ×3 · S0.1 `#s11` |
+| Feeds | S2 `#s12` · S3 `#sOff` · S5 `#s7` · S5 `#s6` ×2 |
 
 **Registered retrievals**
 
 | Pull | Lesson | Retrieved | Index version | Figures it landed in |
 |---|---|---|---|---|
-| CLAUDE-PROJECTS-001 | S0.1 | 2026-10-13 | **[UNVERIFIED, needs source]** | five projects on Free (read in full 2026-10-13) |
+| CLAUDE-FINANCIAL-ADVISORS-001 | S2 | 2026-12-07 | **[UNVERIFIED, needs source]** | — |
+| CLAUDE-FINANCIAL-ADVISORS-002 | S3 | 2026-12-07 | **[UNVERIFIED, needs source]** | — |
 
 ### `src-anthropic-prompting-newest` — Prompting Claude Fable 5.2
 
@@ -460,36 +504,6 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | Re-check before | every teaching of session-4 Appendix D2 |
 | References | 4 |
 | Feeds | S4 `#s3` ×3 · S4 `#sCR` |
-
-### `src-anthropic-models-overview` — Models overview
-
-| | |
-|---|---|
-| Figure class | `vendor model lineup` |
-| Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | 2026-12-07 |
-| Last verified by the instructor | **EMPTY** |
-| Re-check before | each teaching of Session 5 |
-| References | 4 |
-| Feeds | S5 `#s1` ×3 · S5 `#sE5` |
-
-**Registered retrievals**
-
-| Pull | Lesson | Retrieved | Index version | Figures it landed in |
-|---|---|---|---|---|
-| ANTHROPIC-MODELS-OVERVIEW-001 | S5 | 2026-11-14 | **[UNVERIFIED, needs source]** | the four current models Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5 and their not-sooner-than dates (9 November, 22 September, 28 September and 7 October 2027), with Fable 5.1 (1 September 2027) and Haiku 4.5 among the legacy models (FACTS claude-model-ids-and-retirements, read in full 2026-11-14) |
-
-### `src-claude-code-skills` — Extend Claude with skills
-
-| | |
-|---|---|
-| Figure class | `vendor product documentation` |
-| Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | 2026-10-27 |
-| Last verified by the instructor | **EMPTY** |
-| Re-check before | each teaching of Session 5 |
-| References | 4 |
-| Feeds | S5 `#s1` ×2 · S5 `#sLib` ×2 |
 
 ### `src-claude-code-settings` — Settings files and precedence
 
@@ -684,6 +698,18 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | ANTHROPIC-CHROME-SAFELY-001 | S2 | 2026-12-07 | **[UNVERIFIED, needs source]** | — |
 | ANTHROPIC-CHROME-SAFELY-002 | S4 | 2026-12-07 | **[UNVERIFIED, needs source]** | — |
 
+### `src-anthropic-skills-best-practices` — Skill authoring best practices
+
+| | |
+|---|---|
+| Figure class | `vendor product documentation` |
+| Index version | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-07 |
+| Last verified by the instructor | **EMPTY** |
+| Re-check before | every teaching of Session 5 and of the Session 0.1 skill exercise |
+| References | 3 |
+| Feeds | S5 `#sE2` ×3 |
+
 ### `src-finra2507` — Regulatory Notice 25-07 (request for comment, 14 April 2025)
 
 | | |
@@ -835,25 +861,6 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 |---|---|---|---|---|
 | ARENA-BOARD-001 | S1 | 2026-12-08 | **[UNVERIFIED, needs source]** | four scores and the board date (FACTS leaderboard-snapshot-arena, board read in a browser 2026-12-08); the measure description is FACTS aa-index-definition, confirmed on the methodology page the same day |
 
-### `src-claude-financial-advisors` — Claude for Financial Advisors
-
-| | |
-|---|---|
-| Figure class | `vendor_policy` |
-| Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | 2026-12-07 |
-| Last verified by the instructor | **EMPTY** |
-| Re-check before | every teaching of the Session 3 and Session 5 sections that name the plugin |
-| References | 2 |
-| Feeds | S2 `#s12` · S3 `#sOff` |
-
-**Registered retrievals**
-
-| Pull | Lesson | Retrieved | Index version | Figures it landed in |
-|---|---|---|---|---|
-| CLAUDE-FINANCIAL-ADVISORS-001 | S2 | 2026-12-07 | **[UNVERIFIED, needs source]** | — |
-| CLAUDE-FINANCIAL-ADVISORS-002 | S3 | 2026-12-07 | **[UNVERIFIED, needs source]** | — |
-
 ### `src-openai-prompt-guidance` — Using GPT-6.2
 
 | | |
@@ -895,6 +902,30 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | Re-check before | every teaching of Session 0.1 sections 05 and 06 |
 | References | 2 |
 | Feeds | S0.1 `#s5` · S0.1 `#s6` |
+
+### `src-claude-projects-what` — What are projects?
+
+| | |
+|---|---|
+| Figure class | `vendor_policy` |
+| Index version | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-07 |
+| Last verified by the instructor | **EMPTY** |
+| Re-check before | every teaching of Session 0.1 section 02 |
+| References | 2 |
+| Feeds | S0.1 `#s2` ×2 |
+
+### `src-claude-personal-finance` — Use Personal Finance in Claude
+
+| | |
+|---|---|
+| Figure class | `vendor_policy` |
+| Index version | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-07 |
+| Last verified by the instructor | **EMPTY** |
+| Re-check before | every teaching of the Session 3 and Session 5 sections that name it |
+| References | 2 |
+| Feeds | S5 `#s6` ×2 |
 
 ### `src-aa` — Artificial Analysis Intelligence Index and cost-per-task figures
 
@@ -1039,30 +1070,6 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | Re-check before | every teaching of session-1 Appendix A6 |
 | References | 1 |
 | Feeds | S1 `#s8` |
-
-### `src-openai-retire-4o` — Retiring GPT-4o and other ChatGPT models
-
-| | |
-|---|---|
-| Figure class | `vendor lifecycle schedule` |
-| Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | **[UNVERIFIED, needs source]** |
-| Last verified by the instructor | **EMPTY** |
-| Re-check before | each teaching of Session 5 |
-| References | 1 |
-| Feeds | S5 `#s1` |
-
-### `src-rightcapital-iris` — RightCapital launches Iris, the first planning-focused AI agent designed to transform the financial planning process
-
-| | |
-|---|---|
-| Figure class | `vendor product claim` |
-| Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | **[UNVERIFIED, needs source]** |
-| Last verified by the instructor | **EMPTY** |
-| Re-check before | each teaching of Session 5 |
-| References | 1 |
-| Feeds | S5 `#s6` |
 
 ### `src-claude-code-host` — Host and maintain a marketplace
 
@@ -1226,18 +1233,6 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 |---|---|---|---|---|
 | COLORADO-AG-AI-001 | S4 | 2026-12-08 | **[UNVERIFIED, needs source]** | — |
 
-### `src-claude-projects-what` — What are projects?
-
-| | |
-|---|---|
-| Figure class | `vendor_policy` |
-| Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | 2026-12-07 |
-| Last verified by the instructor | **EMPTY** |
-| Re-check before | every teaching of Session 0.1 section 02 |
-| References | 1 |
-| Feeds | S0.1 `#s2` |
-
 ### `src-openai-pricing` — API pricing
 
 | | |
@@ -1262,39 +1257,39 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | References | 0 |
 | Feeds | *nothing on the page* |
 
-### `src-openai-deprecations` — Deprecations
+### `src-openai-retire-4o` — Retiring GPT-4o and other ChatGPT models
 
 | | |
 |---|---|
-| Figure class | `regulatory_date` |
+| Figure class | `vendor lifecycle schedule` |
 | Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | 2026-12-07 |
+| Last retrieved | **[UNVERIFIED, needs source]** |
 | Last verified by the instructor | **EMPTY** |
-| Re-check before | every teaching of Session 5 section 00 |
+| Re-check before | each teaching of Session 5 |
 | References | 0 |
 | Feeds | *nothing on the page* |
 
-### `src-anthropic-skills-best-practices` — Skill authoring best practices
+### `src-rightcapital-iris` — RightCapital launches Iris, the first planning-focused AI agent designed to transform the financial planning process
 
 | | |
 |---|---|
-| Figure class | `vendor product documentation` |
+| Figure class | `vendor product claim` |
 | Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | 2026-12-07 |
+| Last retrieved | **[UNVERIFIED, needs source]** |
 | Last verified by the instructor | **EMPTY** |
-| Re-check before | every teaching of Session 5 and of the Session 0.1 skill exercise |
+| Re-check before | each teaching of Session 5 |
 | References | 0 |
 | Feeds | *nothing on the page* |
 
-### `src-claude-personal-finance` — Use Personal Finance in Claude
+### `src-anthropic-models-overview` — Models overview
 
 | | |
 |---|---|
-| Figure class | `vendor_policy` |
+| Figure class | `vendor model lineup` |
 | Index version | **[UNVERIFIED, needs source]** |
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** |
-| Re-check before | every teaching of the Session 3 and Session 5 sections that name it |
+| Re-check before | each teaching of Session 5 |
 | References | 0 |
 | Feeds | *nothing on the page* |
 
@@ -1332,14 +1327,14 @@ wrong when they go stale.
 | S2 | `Fable 5`, `Opus 5`, `Sol`, `Sonnet 5`, `Terra` | 19 |
 | S3 | — | 0 |
 | S4 | `Fable 5`, `Opus 4.7`, `Opus 5`, `Sonnet 5` | 7 |
-| S5 | `Fable 5`, `Haiku 4.5`, `Opus 4.7`, `Opus 4.8`, `Opus 5`, `Sonnet 5` | 33 |
+| S5 | `Fable 5`, `Haiku 4.5`, `Opus 4.7`, `Opus 4.8`, `Opus 5`, `Sonnet 5` | 29 |
 | case-1 | `Opus 5`, `Sonnet 5` | 10 |
 | case-2 | `Opus 5`, `Sonnet 5` | 7 |
 | case-3 | `Opus 5`, `Sonnet 5` | 7 |
 | case-4 | `Opus 5`, `Sonnet 5` | 7 |
-| case-5 | `Opus 5`, `Sonnet 5` | 7 |
+| case-5 | `Opus 5`, `Sonnet 5` | 8 |
 
-**161 occurrences across 11 lessons.** This count is read off
+**158 occurrences across 11 lessons.** This count is read off
 the corpus on every run, so it cannot go stale the way a typed one would.
 
 

@@ -1555,7 +1555,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
      screen and with the plan chosen in Task 1; Task 3 is an estimate on a time ladder.
      ================================================================== -->
 <section class="slide" id="s0" data-nav="What you need">
-  <div class="eyebrow"><span>00 &middot; Start here</span><span class="mins">8 min</span></div>
+  <div class="eyebrow"><span>00 &middot; Start here</span><span class="mins">9 min</span></div>
   <h1>Start here: setup and click-along</h1>
   <p class="lede">Set up your own paid Claude account, then click through every menu you will use in Sessions 1 to 5.</p>
 
@@ -1564,7 +1564,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <div class="talk"><span class="th">How to work through it</span>
   <ul>
     <li>Keep your Claude account open in a second tab and move between the two.</li>
-    <li>Take the sections in any order. Nothing locks. The arrow keys step from section to section, and each Work along cue turns green when its task is done.</li>
+    <li>Take the sections in any order; no section waits for another. The arrow keys step from section to section, and each Work along cue turns green when its task is done.</li>
     <li>Every section opens with a question. Answer it before you read on. A wrong guess is intended: it is the quickest way to find out what a setting does, and the page shows you the distance between your answer and the product&rsquo;s. Every question also has a <b>Show the key without answering</b> button, so nothing here can hold you up.</li>
     <li>Put no real client information into any of it. The starter text on this page is synthetic, and so is the household behind the Case facts button.</li>
     <li>This page forgets everything when it reloads: the green cues, your answers, the numbers you typed. Keep the tab open, and write down what you want to keep.</li>
@@ -1592,7 +1592,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <tr><td><b>Pro</b></td><td>$20 a month, or $17 a month billed annually</td><td>The minimum.</td></tr>
       <tr><td><b>Max</b></td><td>$100 a month</td><td>Works, with five times the usage of Pro.</td></tr>
       <tr><td><b>Ultra</b></td><td>$200 a month</td><td>Works, with ten times the weekly usage of Pro.</td></tr>
-      <tr><td><b>Team</b></td><td>Standard $25 a month ($20 annual); Premium $125 ($100 annual)</td><td>Bought by an organization. Some switches below belong to its administrator.</td></tr>
+      <tr><td><b>Team</b></td><td>Standard $25 a month ($20 annual); Premium $125 ($100 annual)</td><td>Bought by an organization. Some switches below are set by its owners.</td></tr>
       <tr><td><b>Enterprise</b></td><td>$20 per seat billed annually, plus usage</td><td>Same as Team.</td></tr>
     </tbody>
   </table>
@@ -1641,7 +1641,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <p data-pick="planbad" class="hidden">Your screen and the plan table disagree. The screen wins. Model lists change often; write down what you see and the date.</p>
       <!-- CLAIM weight=aside resolve="one clause from claude.com/pricing or a Claude Help Center article saying what a usage credit is and whether it is bought, then into FACTS claude-plans" candidate="claude.com/pricing" confidence=low -->
       <p data-pick="credits" class="hidden">Fable on a Pro plan runs on usage credits. <span class="conf h" data-src="src-claude-pricing" data-fact="claude-plans">H</span> What a usage credit is, and whether it is bought: [UNVERIFIED, needs source]. Read it on your plan page before you choose Fable.</p>
-      <p data-pick="nolist" class="hidden">On a Team or Enterprise plan your organization decides which models you see, so your screen is the record.</p>
+      <p data-pick="nolist" class="hidden">On a Team or Enterprise plan, read the list on your screen: it is the record for your account.</p>
       <p data-pick="noplan" class="hidden">Choose your plan in Task 1 and press Compare again to see the third column.</p>
       <p>The four current models are Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5. <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span> The plan table gives Sonnet and Haiku to Free; Opus, Sonnet and Haiku to Pro, with Fable through usage credits; and all four to Max and Ultra. <span class="conf h" data-src="src-claude-pricing" data-fact="claude-plans">H</span></p>
       <p class="dim" style="font-size:var(--fs-small)">Model names change often. If your menu shows names this page does not, the names on your screen win.</p>
@@ -1792,7 +1792,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <h3 class="stepsh">Do it, and watch the prediction happen &middot; about 4 minutes</h3>
   <ol class="steps">
     <li>Open <b>Projects</b> from the left side of your account, or go to <code>claude.ai/projects</code>.</li>
-    <li>Click <b>+ New Project</b>.</li>
+    <li>Click <b>+ New Project</b>. If you see <b>Project coordinator</b>, turn it off: these steps use a classic project. <span class="conf h" data-src="src-claude-projects">H</span></li>
     <li>Name it <code>BUS ADM X433.4 AI Foundations</code>. The name is for you; the rules go in the instructions.</li>
     <li>Before you add any instructions, start a chat inside the project and send: <code>What rule applies to this chat?</code> Note the answer.</li>
     <li>Click <b>Set project instructions</b>, paste the text below, and click <b>Save instructions</b>.</li>
@@ -1803,7 +1803,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <li>Ask the same question again in a new chat inside the project, then once more in a chat outside it. Three answers, one thing changed each time: no project rule, then the coursework rule, then no project rule again.</li>
   </ol>
 
-  <div class="check" data-gate="g2"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Done when you have three answers to the same question. Say how they came out.<div class="row" style="margin-top:10px"><button type="button" class="btn mini ghost" data-done="g2">The three answers differed as predicted</button><button type="button" class="btn mini ghost" data-done="g2" data-obs="g2no">They did not</button></div><p class="obs hidden" id="g2no">Check two things. The chat you opened &ldquo;inside&rdquo; shows the project&rsquo;s name above the message box. And the instructions were saved: reopen the project and look for them. If your account-wide instructions from an earlier sitting mention coursework, the outside chat may name a rule too; that is section 03 at work.</p></div></div>
+  <div class="check" data-gate="g2"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Done when you have three answers to the same question. Say how they came out.<div class="row" style="margin-top:10px"><button type="button" class="btn mini ghost" data-done="g2">The three answers differed as predicted</button><button type="button" class="btn mini ghost" data-done="g2" data-obs="g2no">They did not</button></div><p class="obs hidden" id="g2no">Check two things. The chat you opened &ldquo;inside&rdquo; shows the project&rsquo;s name above the message box. And the instructions were saved: reopen the project and look for them. If your account-wide instructions from an earlier sitting mention coursework, the outside chat may name a rule too; that is section 03 at work. If the project opened as one single conversation, it is the new version of projects, where a project is one conversation, so step 6 cannot run as written. <span class="conf h" data-src="src-claude-projects-what">H</span> Create a classic project (step 2) and try again.</p></div></div>
 </section>
 
 <section class="slide" id="s3" data-nav="Instructions">
@@ -1813,7 +1813,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <div class="panel" data-task="t-instructions" data-comp="multi-column-sorter" id="ciPanel">
     <span class="plab">Sort first &middot; about 2 minutes</span>
     <p class="dim" style="margin-top:0;font-size:var(--fs-small)">A constructed draft, written for this exercise with lines that do not belong. The household named in it is the course&rsquo;s synthetic Cole household.</p>
-    <p class="qtext">An adviser pasted these seven lines into Instructions for Claude, the setting that applies to her whole account. Decide where each line should live, then lock. You can disagree with the key afterwards: where a line lives is partly a judgment call, and the key gives its reason for each one.</p>
+    <p class="qtext">An adviser pasted these seven lines into her custom instructions, the Settings box that applies to her whole account. Decide where each line should live, then lock. You can disagree with the key afterwards: where a line lives is partly a judgment call, and the key gives its reason for each one.</p>
     <div class="cgrid" id="ciGrid">
       <div class="cq" data-key="acct">
         <p class="ctext mono">Give the answer first, then the reasoning.</p>
@@ -1856,7 +1856,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <p class="score" id="ciScore"></p>
       <p>The key keeps three lines at the account level, sends two to a project and keeps two out of every instruction box. The three kept lines are in the starter set below, marked, so the lines you just judged are the ones you are about to paste.</p>
       <div class="fx">
-        <p><b>Custom instructions</b> are standing text that shapes every new conversation on your account. Claude calls them Instructions for Claude, and whatever you put there is applied to all of your conversations; a project&rsquo;s instructions apply only to the chats in that project. <span class="conf h" data-src="src-personalization">H</span></p>
+        <p><b>Custom instructions</b> are standing text that shapes every new conversation on your account. In Settings they are called Instructions (Instructions for Claude on the older Settings layout), and whatever you put there is applied to all of your conversations; a project&rsquo;s instructions apply only to the chats in that project. <span class="conf h" data-src="src-personalization">H</span></p>
         <div class="rnote warn"><span class="rh">Account-wide means every chat</span>That includes the ones you forget about. Put no client name, account number or other identifying detail in your instructions. Your firm&rsquo;s policy decides what may go into any tool, before a vendor setting does.</div>
       </div>
     </div>
@@ -1865,7 +1865,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <h3 class="stepsh">Do it &middot; about 4 minutes</h3>
   <ol class="steps">
     <li>Click your initials in the lower-left corner and choose <b>Settings</b>.</li>
-    <li>Find <b>Instructions for Claude</b>. If you already have instructions there, copy them somewhere safe first, then add the starter set below them.</li>
+    <li>Find <b>Instructions</b> (<b>Instructions for Claude</b> on the older Settings layout). If you already have instructions there, copy them somewhere safe first, then add the starter set below them.</li>
   </ol>
   <div class="copybox" id="starterText">I am a financial advisor taking a course on AI. Write in plain English for a smart reader who is not a specialist. <span class="kept">Give the answer first, then the reasoning</span>, and keep it short. <span class="kept">Define a technical term the first time you use it.</span> Show arithmetic so I can check it. If you are unsure of a fact, say so and tell me how to verify it. <span class="kept">Never invent a source, figure or citation.</span> Do not ask for client names or account numbers.</div>
   <div class="copyrow"><button type="button" class="btn ghost mini" data-copy="starterText">Copy the starter set</button><span class="cmsg" id="starterTextMsg" role="status" aria-live="polite"></span></div>
@@ -1960,7 +1960,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <p data-cn="i12" class="hidden">The other folders: her question was about one folder. Her permission covers every folder her login can open, and the connector follows the permission.</p>
       <p data-cn="all" class="hidden">Right on all six rows: four reached, two not. Her question was about one folder. Her permission was about all of them.</p>
       <div class="fx">
-        <p>A <b>connector</b> lets Claude reach an app or service you already use, read its data and take actions in it. Claude inherits your permissions in that service: it can reach what you can reach, and connecting grants it permission to access and potentially change data there. <span class="conf h" data-src="src-claude-connectors">H</span> (The standard behind connectors is called MCP, the Model Context Protocol; Session 5 returns to it. <span class="conf h" data-src="src-anthropic-mcp" data-fact="mcp-name">H</span>)</p>
+        <p>A <b>connector</b> lets Claude reach an app or service you already use, read its data and take actions in it. Claude inherits your permissions in that service: it can reach what you can reach, and connecting grants it permission to access and potentially change data there. <span class="conf h" data-src="src-claude-connectors">H</span> (The standard behind connectors is called MCP, the Model Context Protocol; the appendix terms of Session 5 come back to it. <span class="conf h" data-src="src-anthropic-mcp" data-fact="mcp-name">H</span>)</p>
         <p>The reason for the rule below is not only what Claude could read. A document or an email can contain text written to instruct an assistant, and an assistant that can both read it and act in your systems can be steered by it. <span class="conf h" data-src="src-anthropic-cowork-safely">H</span> Session 4 takes this apart.</p>
       </div>
     </div>
@@ -2004,11 +2004,11 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     </div>
   </div>
 
-  <p>Skills are available on Free, Pro, Max, Ultra, Team and Enterprise, and they need the <b>Code execution and file creation</b> setting on: under Settings, then Capabilities, on a personal plan, where the same switch is called <b>Create and edit files</b> on accounts with the updated Settings layout. On Team and Enterprise it is a setting your administrator controls, not you. <span class="conf h" data-src="src-claude-skills-use" data-fact="claude-skills-format">H</span></p>
+  <p>Skills are available on Free, Pro, Max, Ultra, Team and Enterprise, and they need the <b>Code execution and file creation</b> setting on: under Settings, then Capabilities, on a personal plan, where the same switch is called <b>Create and edit files</b> on accounts with the updated Settings layout. On Team and Enterprise it is an organization setting that an owner controls, not you. <span class="conf h" data-src="src-claude-skills-use" data-fact="claude-skills-format">H</span></p>
 
   <h3 class="stepsh">Do it: a skill of your own, in seven steps &middot; about 8 minutes</h3>
   <ol class="steps">
-    <li>Check that <b>Code execution and file creation</b> (or <b>Create and edit files</b>) is on under Settings, then Capabilities. On a Team or Enterprise plan your administrator sets it; if it is off, read the steps and skip the upload.</li>
+    <li>Check that <b>Code execution and file creation</b> (or <b>Create and edit files</b>) is on under Settings, then Capabilities. On a Team or Enterprise plan an owner sets it for the organization; if it is off, read the steps and skip the upload.</li>
     <li>On your computer, make a folder named <code>plain-english-summary</code>.</li>
     <li>Inside it, make a plain-text file named <code>SKILL.md</code> and paste the sample below. Save it as plain text, not as a Word or rich-text file.</li>
   </ol>
@@ -2135,7 +2135,7 @@ description: Rewrites a pasted passage as a plain-English summary for a client. 
      clock stops. The worksheet prints on its own.
      ================================================================== -->
 <section class="slide" id="s9" data-nav="Baseline">
-  <div class="eyebrow"><span>09 &middot; Worksheet</span><span class="mins">5 min</span><span class="minsx">plus your own task</span></div>
+  <div class="eyebrow"><span>09 &middot; Worksheet</span><span class="mins">4 min</span><span class="minsx">plus your own task</span></div>
   <h2>Baseline timing worksheet</h2>
   <p class="big">One number from this page is used again: how many minutes a task you do every week takes you by hand today. Measure it now, before AI touches the task, because a baseline rebuilt from memory later is a guess. Session 2 asks for this number when you start your final project. Write your guess down first, so you can see the distance between the guess and the clock.</p>
 
@@ -2244,7 +2244,7 @@ description: Rewrites a pasted passage as a plain-English summary for a client. 
       <span class="plab" style="margin-top:20px">Labels on your screen: places to find, not terms to learn</span>
       <ul class="labels">
         <li><b>Help improve Claude</b>: the training switch, in your Privacy Settings.</li>
-        <li><b>Instructions for Claude</b>: your custom instructions, in Settings.</li>
+        <li><b>Instructions</b> (<b>Instructions for Claude</b> on the older layout): your custom instructions, in Settings.</li>
         <li><b>Plugins</b> (<b>Customize</b> on accounts not yet moved): connectors and skills, in the left sidebar.</li>
         <li><b>Code execution and file creation</b> (<b>Create and edit files</b> on the updated layout): the switch skills need, under Settings, then Capabilities.</li>
         <li><b>Your Claude</b> (<b>Memory</b> on the older layout): memory, in Settings.</li>
@@ -2266,7 +2266,7 @@ description: Rewrites a pasted passage as a plain-English summary for a client. 
     <p class="qtext">Four questions from earlier on this page. One line each, from memory, no scrolling back. Then lock, read each model answer beside your own, and mark yourself. Getting one wrong here is cheaper than getting it wrong in Session 1.</p>
     <ol class="bridge" id="rdList">
       <li data-sec="s3"><label for="rd0">You want one rule to reach every chat you ever start, and another to reach only your coursework chats. Where does each one go?</label><textarea id="rd0" rows="2"></textarea>
-        <div class="bans hidden"><p><b>Model answer.</b> The first goes in Instructions for Claude, the account setting. The second goes in the project&rsquo;s instructions. Not in the project&rsquo;s name: Claude does not read that. <span class="conf h" data-src="src-personalization">H</span> <span class="conf h" data-src="src-claude-projects">H</span></p><div class="row selfmark" role="group" aria-label="Mark your answer to question 1"><button type="button" class="btn mini sel" data-m="2">Had it</button><button type="button" class="btn mini sel" data-m="1">Had part of it</button><button type="button" class="btn mini sel" data-m="0">Missed it</button><a class="hidden reread" href="#s3">Reread section 03</a></div></div></li>
+        <div class="bans hidden"><p><b>Model answer.</b> The first goes in your custom instructions, the account setting. The second goes in the project&rsquo;s instructions. Not in the project&rsquo;s name: Claude does not read that. <span class="conf h" data-src="src-personalization">H</span> <span class="conf h" data-src="src-claude-projects">H</span></p><div class="row selfmark" role="group" aria-label="Mark your answer to question 1"><button type="button" class="btn mini sel" data-m="2">Had it</button><button type="button" class="btn mini sel" data-m="1">Had part of it</button><button type="button" class="btn mini sel" data-m="0">Missed it</button><a class="hidden reread" href="#s3">Reread section 03</a></div></div></li>
       <li data-sec="s5"><label for="rd1">A colleague says: &ldquo;I only connected it so Claude could read one client folder.&rdquo; In one line, what did the connector actually give Claude?</label><textarea id="rd1" rows="2"></textarea>
         <div class="bans hidden"><p><b>Model answer.</b> Everything her login can open in that service, and possibly the ability to change it. A connector is not scoped by the question. <span class="conf h" data-src="src-claude-connectors">H</span></p><div class="row selfmark" role="group" aria-label="Mark your answer to question 2"><button type="button" class="btn mini sel" data-m="2">Had it</button><button type="button" class="btn mini sel" data-m="1">Had part of it</button><button type="button" class="btn mini sel" data-m="0">Missed it</button><a class="hidden reread" href="#s5">Reread section 05</a></div></div></li>
       <li data-sec="s8"><label for="rd2">You delete a chat. Name one thing that is not deleted with it, or not deleted at once.</label><textarea id="rd2" rows="2"></textarea>
@@ -2305,7 +2305,7 @@ description: Rewrites a pasted passage as a plain-English summary for a client. 
   <h4>Four items, about 51 minutes</h4>
   <ul class="readlist">
     <li><b>Reading</b> · <a href="https://writings.stephenwolfram.com/2023/02/what-is-chatgpt-doing-and-why-does-it-work/">What Is ChatGPT Doing … and Why Does It Work? Sections: It's Just Adding One Word at a Time; Where Do the Probabilities Come From?; What Is a Model?</a>. Wolfram, S., 2023-02-14. About 30 min. <span class="conf h" data-src="src-wolfram">H</span></li>
-    <li><b>Reading</b> · <a href="https://openai.com/index/why-language-models-hallucinate/">Why language models hallucinate</a>. OpenAI (Kalai, Nachum, Vempala, Zhang), 2025-09-05. About 10 min. <span class="conf m" data-src="src-openai-hallucinate-post">M</span></li>
+    <li><b>Reading</b> · <a href="https://openai.com/index/why-language-models-hallucinate/">Why language models hallucinate</a>. OpenAI (Kalai, Nachum, Vempala, Zhang), 2025-09-05. About 10 min. <span class="conf h" data-src="src-openai-hallucinate-post">H</span></li>
     <li><b>Reading</b> · <a href="https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training">Is my data used for model training?</a>. Anthropic Privacy Center, 2026. About 3 min. <span class="conf m" data-src="src-claude-privacy-training">M</span></li>
     <li><b>Video</b> · <a href="https://www.youtube.com/watch?v=LPZh9BOjkQs">Large Language Models explained briefly</a>. 3Blue1Brown (Grant Sanderson), 2024-11-20. About 8 min (watch before class). <span class="conf m" data-src="src-3b1b-llm">M</span></li>
   </ul>
@@ -2322,7 +2322,7 @@ description: Rewrites a pasted passage as a plain-English summary for a client. 
     <table class="tbudget" data-timing>
       <thead><tr><th>Section</th><th>Title</th><th>Min</th></tr></thead>
       <tbody>
-        <tr><td>00 &middot; Start here</td><td>What you need: the plan, the model picker, the data setting</td><td class="n">8</td></tr>
+        <tr><td>00 &middot; Start here</td><td>What you need: the plan, the model picker, the data setting</td><td class="n">9</td></tr>
         <tr><td>01 &middot; Click-along</td><td>New chat</td><td class="n">7</td></tr>
         <tr><td>02 &middot; Click-along</td><td>Projects</td><td class="n">6</td></tr>
         <tr><td>03 &middot; Click-along</td><td>Custom instructions</td><td class="n">8</td></tr>
@@ -2331,7 +2331,7 @@ description: Rewrites a pasted passage as a plain-English summary for a client. 
         <tr><td>06 &middot; Click-along</td><td>Skills</td><td class="n">13</td></tr>
         <tr><td>07 &middot; Click-along</td><td>Incognito</td><td class="n">4</td></tr>
         <tr><td>08 &middot; Click-along</td><td>Memory</td><td class="n">7</td></tr>
-        <tr><td>09 &middot; Worksheet</td><td>Baseline timing worksheet</td><td class="n">5</td></tr>
+        <tr><td>09 &middot; Worksheet</td><td>Baseline timing worksheet</td><td class="n">4</td></tr>
         <tr><td>10 &middot; Vocabulary</td><td>Vocabulary card</td><td class="n">5</td></tr>
         <tr><td>11 &middot; Close</td><td>What to have ready</td><td class="n">5</td></tr>
         <tr class="alloc"><td>Allocated</td><td>Self-paced, so there is no break and no reserve. Your own timed task in section 09 is extra</td><td class="n">80</td></tr>
@@ -2346,25 +2346,25 @@ description: Rewrites a pasted passage as a plain-English summary for a client. 
     <p class="mono" style="font-size:var(--fs-label)">Sources</p>
     <ol style="font-size:var(--fs-small);line-height:1.6">
 <!-- SOURCES:BEGIN v1 -->
-<!-- generated by scripts/inject-sources.mjs from SOURCES.md — sha256 f0c7b16611b08e6ddca985939ec3ea9d06ff41d21b099ea3e6e0bbf6f4d87f26 -->
+<!-- generated by scripts/inject-sources.mjs from SOURCES.md — sha256 41463c4146ff77df721494a4a3ac55a592028d0d32d4b82965b48ef36bf39e8e -->
       <li id="src-context-windows">Anthropic. <em>Context windows</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">platform.claude.com</a> Retrieved 2026, December 7. Other sessions cite other retrievals of this page. Used for: the definition of the context window, all the text the model can reference when generating a response, the response itself included, in section 01 and on the vocabulary card. <span class="conf h" data-src="src-context-windows">H</span></li>
-      <li id="src-anthropic-terms">Anthropic. <em>Consumer Terms of Service, Commercial Terms of Service and Privacy Policy</em>. Anthropic, anthropic.com/legal. <a href="https://www.anthropic.com/legal/commercial-terms">anthropic.com/legal/commercial-terms</a> Retrieved 2026, October 13. Used for: where the model training setting sits, in your Privacy Settings, and that it applies to Free, Pro and Max accounts and not to Team or Enterprise (section 00). <span class="conf h" data-src="src-anthropic-terms">H</span></li>
+      <li id="src-anthropic-terms">Anthropic. <em>Consumer Terms of Service, Commercial Terms of Service and Privacy Policy</em>. Anthropic, anthropic.com/legal. <a href="https://www.anthropic.com/legal/commercial-terms">anthropic.com/legal/commercial-terms</a> Retrieved 2026, December 8. Used for: what the model training setting decides, that Anthropic may use chats for training unless you opt out, and that you change it in your Privacy Settings (section 00). <span class="conf h" data-src="src-anthropic-terms">H</span></li>
       <li id="src-directory">Anthropic. <em>Browse skills, connectors, and plugins in one directory</em>. support.claude.com article 14328846. <a href="https://support.claude.com/en/articles/14328846-browse-skills-connectors-and-plugins-in-one-directory">support.claude.com</a> Retrieved 2026, December 8. Used for: where the connectors catalog sits: Plugins or Customize in the left sidebar, then connectors (section 05). <span class="conf h" data-src="src-directory">H</span></li>
       <li id="src-effort">Anthropic. <em>Change the model, effort, and thinking settings</em>. support.claude.com article 8664678. <a href="https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings">support.claude.com</a> Retrieved 2026, December 8. Used for: that the model menu sets three things (the model, the effort and thinking) and that higher effort is more thorough, slower and uses limits faster (section 01 and the vocabulary card). <span class="conf h" data-src="src-effort">H</span></li>
-      <li id="src-memory">Anthropic. <em>Use Claude's chat search and memory to build on previous context</em>. support.claude.com article 11817273. <a href="https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context">support.claude.com</a> Retrieved 2026, December 8. Used for: what memory saves and where it is managed, who controls it by plan, how a project's memory sits beside account memory, what is never saved, the Memory switch in the + menu for one chat, that deleting a chat leaves its memory entries, and what an incognito chat leaves out of history and memory (sections 01, 07, 08, 10 and 11). <span class="conf h" data-src="src-memory">H</span></li>
+      <li id="src-memory">Anthropic. <em>Use Claude's chat search and memory to build on previous context</em>. support.claude.com article 11817273. <a href="https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context">support.claude.com</a> Retrieved 2026, December 8. Used for: that a paid plan can search past chats with Search and reference chats on, what memory saves and where it is managed, who controls it by plan, how a project's memory sits beside account memory, what is never saved, the Memory switch in the + menu for one chat, that deleting a chat leaves its memory entries, and what an incognito chat leaves out of history and memory (sections 01, 07, 08, 10 and 11). <span class="conf h" data-src="src-memory">H</span></li>
       <li id="src-models">Anthropic. <em>Models overview</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/models/overview">platform.claude.com/docs/en/models/overview</a> Retrieved 2026, December 7. Other sessions cite other retrievals of this page. Used for: the 1M-token context window of the current Claude models (section 01). <span class="conf h" data-src="src-models">H</span></li>
-      <li id="src-personalization">Anthropic. <em>Understanding Claude's personalization features</em>. support.claude.com article 10185728. <a href="https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features">support.claude.com</a> Retrieved 2026, October 13. Used for: what Instructions for Claude and project instructions are, where each applies, and that a Free account can hold five projects (sections 02 and 03). <span class="conf h" data-src="src-personalization">H</span></li>
+      <li id="src-personalization">Anthropic. <em>Understanding Claude's personalization features</em>. support.claude.com article 10185728. <a href="https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features">support.claude.com</a> Retrieved 2026, December 8. Used for: what custom instructions and project instructions are, where each applies, the setting's label on the current and the older Settings layout, and that a Free account can hold five projects (sections 02 and 03). <span class="conf h" data-src="src-personalization">H</span></li>
       <li id="src-tools3">Anthropic. (2026, June 2). <em>When should I use web search, extended thinking, and research?</em> support.claude.com article 11095361. <a href="https://support.claude.com/en/articles/11095361-when-should-i-use-web-search-extended-thinking-and-research">support.claude.com</a> Retrieved 2026, December 8. Used for: when web search suits a question and when research does: one or two tool calls against five or more over one to three minutes (section 04). <span class="conf h" data-src="src-tools3">H</span></li>
       <li id="src-claude-pricing">Anthropic. <em>Plans and pricing</em>. claude.com. <a href="https://claude.com/pricing">claude.com/pricing</a> Retrieved 2026, December 7. Other sessions cite other retrievals of this page. Used for: the plan prices (Free, Pro, Max, Ultra, Team, Enterprise), Pro as the course minimum, which models each plan includes, and the training label on the individual plans (section 00). <span class="conf h" data-src="src-claude-pricing">H</span></li>
       <li id="src-agent-skills">Anthropic. <em>Agent Skills</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview">platform.claude.com</a> Retrieved 2026, December 8. Used for: the shape of a skill folder, a required SKILL.md that opens with a name and a description, behind the sample skill (section 06). <span class="conf h" data-src="src-agent-skills">H</span></li>
       <li id="src-anthropic-mcp">Anthropic. (2024, November 25). <em>Introducing the Model Context Protocol</em>. Anthropic. <a href="https://www.anthropic.com/news/model-context-protocol">anthropic.com/news/model-context-protocol</a> Retrieved 2026, December 8. Used for: that MCP is the Model Context Protocol, an open standard for connecting AI assistants to the systems where data lives (section 05). <span class="conf h" data-src="src-anthropic-mcp">H</span></li>
       <li id="src-anthropic-deprecations">Anthropic. (2026, November 23). <em>Model deprecations</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/about-claude/model-deprecations">platform.claude.com/docs/en/about-claude/model-deprecations</a> Retrieved 2026, December 7. Other sessions cite other retrievals of this page. Used for: the names of the four current Claude models, in the model-picker check (section 00). <span class="conf h" data-src="src-anthropic-deprecations">H</span></li>
-      <li id="src-claude-privacy-training">Anthropic. <em>Is my data used for model training?</em> Anthropic Privacy Center, article 10023580. <a href="https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training">privacy.claude.com</a> Retrieved 2026, December 8. Used for: what the Help improve Claude setting means on a personal plan: up to five years with it on, 30 days with it off, and the three named exceptions (section 00); also the Session 1 assigned reading on the reading card. <span class="conf m" data-src="src-claude-privacy-training">M</span></li>
+      <li id="src-claude-privacy-training">Anthropic. <em>Is my data used for model training?</em> Anthropic Privacy Center, article 10023580. <a href="https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training">privacy.claude.com</a> Retrieved 2026, December 8. Used for: the name of the Help improve Claude setting and what it means on a personal plan: with it on, de-identified data may be kept up to five years; a deleted conversation is removed within 30 days whichever way it is set; and the three named exceptions; the retention figures are stated in the sibling article 10023548, How long do you store my data? (sections 00 and 08); also the Session 1 assigned reading on the reading card. <span class="conf m" data-src="src-claude-privacy-training">M</span></li>
       <li id="src-claude-skills-use">Anthropic. <em>Use skills in Claude</em>. Claude Help Center, article 12512180. <a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">support.claude.com</a> Retrieved 2026, December 7. Used for: how a custom skill is added (a ZIP of the skill folder), the plans that offer skills, and the code execution setting they need (section 06). <span class="conf h" data-src="src-claude-skills-use">H</span></li>
       <li id="src-claude-web-search">Anthropic. <em>Enable and use web search</em>. Claude Help Center, article 10684626. <a href="https://support.claude.com/en/articles/10684626-enable-and-use-web-search">support.claude.com</a> Retrieved 2026, December 8. Used for: where the web search switch is, that the newer layout has none, and that responses carry citations (section 04). <span class="conf h" data-src="src-claude-web-search">H</span></li>
       <li id="src-claude-research">Anthropic. <em>Use research on Claude</em>. Claude Help Center, article 11088861. <a href="https://support.claude.com/en/articles/11088861-use-research-on-claude">support.claude.com</a> Retrieved 2026, December 8. Used for: that research needs a paid plan, where it is switched on, that it can use up usage limits faster, and that it uses connector tools without asking each time (section 04). <span class="conf h" data-src="src-claude-research">H</span></li>
       <li id="src-claude-incognito">Anthropic. <em>Use incognito chats</em>. Claude Help Center, article 12260368. <a href="https://support.claude.com/en/articles/12260368-use-incognito-chats">support.claude.com/en/articles/12260368-use-incognito-chats</a> Retrieved 2026, December 8. Used for: what an incognito chat leaves out, that it is retained for 30 days by default, where it opens, and that Team and Enterprise exports include it (section 07). <span class="conf h" data-src="src-claude-incognito">H</span></li>
-      <li id="src-claude-projects">Anthropic. <em>How can I create and manage projects?</em> Claude Help Center, article 9519177. <a href="https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects">support.claude.com</a> Retrieved 2026, October 13. Used for: how a project is created, that Claude does not see its name or description, and that its instructions apply to all chats in it (section 02). <span class="conf h" data-src="src-claude-projects">H</span></li>
+      <li id="src-claude-projects">Anthropic. <em>How can I create and manage projects?</em> Claude Help Center, article 9519177. <a href="https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects">support.claude.com</a> Retrieved 2026, December 8. Used for: how a project is created, with Project coordinator turned off where it shows, that Claude does not see its name or description, and that its instructions apply to all chats in it (section 02). <span class="conf h" data-src="src-claude-projects">H</span></li>
       <li id="src-claude-connectors">Anthropic. <em>Use connectors to extend Claude's capabilities</em>. Claude Help Center, article 11176164. <a href="https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities">support.claude.com</a> Retrieved 2026, December 8. Used for: what a connector is, that Claude inherits the user's permissions in the service, the warning that connecting can change data, and the owner step on Team and Enterprise (section 05). <span class="conf h" data-src="src-claude-connectors">H</span></li>
       <li id="src-anthropic-cowork-safely">Anthropic. <em>Use Claude Cowork safely</em>. Claude Help Center, support.claude.com article 13364135. <a href="https://support.claude.com/en/articles/13364135-use-claude-cowork-safely">support.claude.com</a> Retrieved 2026, December 7. Used for: why no work system is connected: an assistant that can read text from outside and also act can be steered by that text (section 05). <span class="conf h" data-src="src-anthropic-cowork-safely">H</span></li>
       <li id="src-claude-plugins-page">Anthropic. (2026, November 20). <em>One Plugins page in Claude</em>. claude.com changelog. <a href="https://claude.com/changelog/plugins-page">claude.com/changelog/plugins-page</a> Retrieved 2026, December 7. Used for: that the sidebar entry is Plugins on accounts already moved and Customize on accounts not yet moved, so the page names both (sections 05, 06 and 10). <span class="conf h" data-src="src-claude-plugins-page">H</span></li>
@@ -2566,8 +2566,8 @@ var pickRedo=null;
     pro:'Pro is the minimum, and every step below runs on it.',
     max:'Max works. Every step below runs on it.',
     ultra:'Ultra works. Every step below runs on it.',
-    team:'Team works. Some switches below belong to your organization&rsquo;s administrator, and each section says where that changes a step.',
-    ent:'Enterprise works. Some switches below belong to your organization&rsquo;s administrator, and each section says where that changes a step.',
+    team:'Team works. Some switches below are set by your organization&rsquo;s owners, and each section says where that changes a step.',
+    ent:'Enterprise works. Some switches below are set by your organization&rsquo;s owners, and each section says where that changes a step.',
     none:'Open an account at claude.ai, choose Pro or higher, and come back to this step.'};
   var BLANK=o.innerHTML;
   sel.addEventListener('change',function(){stRefresh();if(pickRedo)pickRedo();if(!sel.value){o.innerHTML=BLANK;return}
@@ -2676,14 +2676,15 @@ var pickRedo=null;
     if(num('srG1')===null||num('srG2')===null)lock.setAttribute('data-empty','');else lock.removeAttribute('data-empty')})});
   var off=stdShow('srShow',lock,function(){$('srG1').disabled=true;$('srG2').disabled=true;$('srHint').textContent='Key shown. No guess was locked.';render()});
   lock.addEventListener('click',function(){if(locked)return;var a=num('srG1'),b=num('srG2');
-    if(a===null||b===null){$('srHint').textContent=(a===null&&b===null?'Both boxes need':a===null?'The box for request 1 needs':'The box for request 2 needs')+' a whole number from 0 to 99. Enter it,'+OTHER;return}
+    if(a===null||b===null){$('srHint').textContent=(a===null&&b===null?'Both boxes need a whole number from 0 to 99. Enter them,':(a===null?'The box for request 1':'The box for request 2')+' needs a whole number from 0 to 99. Enter it,')+OTHER;return}
     off();g1=a;g2=b;locked=true;$('srG1').disabled=true;$('srG2').disabled=true;lock.disabled=true;
     $('srHint').textContent='Locked.';render()});
   $('srSeenGo').addEventListener('click',function(){var v=num('srSeen'),m=$('srSeenMsg');
     if(v===null){m.textContent='Enter a whole number from 0 to 99.';return}
     seen=v;
-    if(locked){render();m.textContent='Added: '+plural(v,'step')+' on your screen against your guess of '+g1+'.'}
-    else if(lock.disabled){render();m.textContent='Added: '+plural(v,'step')+' on your screen.'}
+    var rg=v>=1&&v<=2?' That is inside the one or two the vendor describes for a plain question.':' The vendor describes one or two for a plain question; your screen is the record.';
+    if(locked){render();m.textContent='Added: '+plural(v,'step')+' on your screen against your guess of '+g1+'.'+rg}
+    else if(lock.disabled){render();m.textContent='Added: '+plural(v,'step')+' on your screen.'+rg}
     else m.textContent='Noted: '+v+'. It joins the scale when your two guesses are locked.'});
 })();
 
@@ -2866,6 +2867,9 @@ function stRefresh(){var sp=$('stPlan');if(!sp)return;
     off();render()});
 })();
 stRefresh();scrollers();
+/* A closed reference panel opens for printing and closes again after. */
+window.addEventListener('beforeprint',function(){all('details.refd').forEach(function(d){if(!d.open){d.open=true;d.setAttribute('data-pr','1')}})});
+window.addEventListener('afterprint',function(){all('details.refd[data-pr]').forEach(function(d){d.open=false;d.removeAttribute('data-pr')})});
 
 /* ===== Labelled checkboxes read as selected without relying on colour alone ===== */
 all('.ci label').forEach(function(l){var c=l.querySelector('input');if(!c)return;
