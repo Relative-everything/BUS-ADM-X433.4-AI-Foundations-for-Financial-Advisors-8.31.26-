@@ -918,6 +918,62 @@ table.dt td.mono{font-size:var(--fs-label);white-space:nowrap}
   .doc-body .cf-log tr.bad td.rt{text-decoration:underline}
   .doc-body p.cf-note-print{font-size:8pt}
 }
+
+/* Pass G: the commit-then-reveal kit this page shares with session-5, and the four added tasks */
+.pkrow{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
+.pkrow.col{flex-direction:column;align-items:stretch}
+.pk{font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;min-width:44px;min-height:40px;padding:7px 12px;border:1.5px solid var(--line);border-radius:var(--radius-sm);background:var(--card);color:var(--ink);cursor:pointer;line-height:1.35;text-align:left}
+.pk:hover{border-color:var(--off)}
+.pk:focus-visible{outline:2.5px solid var(--on);outline-offset:2px}
+.pk[aria-pressed=true]{border-color:var(--on);background:var(--on-bg);color:var(--on);box-shadow:inset 0 0 0 1px var(--on)}
+.pk[aria-pressed=true]::before{content:"\25CF\00a0"}
+.pk:disabled{cursor:default;opacity:1}
+.pk.key{outline:2px dashed var(--on);outline-offset:2px}
+.pk.key::after{content:"\00a0\2713"}
+.pk.miss{border-color:var(--warn);color:var(--warn)}
+.pk.miss::after{content:"\00a0\2717"}
+.fbk{font-size:var(--fs-small);line-height:1.55;margin:10px 0 0;max-width:74ch}
+.fbk:empty{display:none}
+.fbk p{margin:8px 0 0;max-width:74ch;font-size:var(--fs-small)}
+.striplab{font-family:var(--font-ui);font-size:var(--fs-label);color:var(--muted);font-weight:600;margin:10px 0 3px;display:block}
+.tg2{display:inline-block;font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;border:1.5px solid var(--ink);border-radius:var(--radius-sm);padding:0 6px;margin:0 0 0 6px;white-space:nowrap;line-height:1.5}
+.tg2.k{color:var(--on);border-color:var(--on)}.tg2.w{color:var(--warn);border-color:var(--warn)}.tg2.y{border-style:dashed}
+.icons{display:flex;gap:5px;flex-wrap:wrap;margin:2px 0 8px}
+.icons i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:30px;height:34px;border:1.5px solid var(--line);border-radius:var(--radius-sm);background:var(--card);font-family:var(--font-code);font-size:var(--fs-label);font-weight:600}
+.icons i.ok{border-color:var(--on);color:var(--on);background:var(--on-bg)}
+.icons i.bad{border-color:var(--warn);color:var(--warn);border-style:dashed}
+.icons i.you{box-shadow:0 0 0 2.5px var(--gold)}
+.rowcard{border:1.5px solid var(--line);border-radius:var(--radius-md);background:var(--card);padding:9px 12px;margin:0 0 7px;font-size:var(--fs-small);line-height:1.5;min-width:0;overflow-wrap:anywhere}
+.rowcard.first{border-color:var(--warn);background:var(--warn-bg)}
+.rowcard.you{box-shadow:0 0 0 2.5px var(--gold)}
+.rowcard .rh{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;margin:0 0 3px}
+.rowcard p{margin:4px 0 0;max-width:none;font-size:var(--fs-small)}
+.c5b2{margin-top:18px;padding-top:14px;border-top:1px dashed var(--line)}
+.cmsg{font-family:var(--font-code);font-size:var(--fs-label);color:var(--muted)}
+.tkh{font-size:var(--fs-small);color:var(--muted);line-height:1.45;max-width:74ch;margin:0 0 8px}
+.brbar{margin:12px 0 4px;max-width:640px}
+.brbar .brt{position:relative;height:26px;border-bottom:2px solid var(--line)}
+.brbar .brt .seg{position:absolute;bottom:0;height:10px;background:var(--on-bg);border:1.5px solid var(--on);border-bottom:0}
+.brbar .brt .m{position:absolute;bottom:-2px;width:0;height:24px;border-left:3px solid var(--ink)}
+.brbar .brt .m.t{border-left-color:var(--on)}
+.brbar .brt .m.you{border-left:3px dashed var(--gold);height:26px}
+.brbar .brends{display:flex;justify-content:space-between;font-family:var(--font-code);font-size:var(--fs-label);color:var(--muted);padding-top:3px}
+.brleg{list-style:none;margin:6px 0 0;padding:0;font-size:var(--fs-small);line-height:1.5}
+.brleg li{margin:2px 0}
+.brleg i{display:inline-block;width:0;height:14px;margin:0 9px 0 3px;vertical-align:-2px;border-left:3px solid var(--ink)}
+.brleg i.t{border-left-color:var(--on)}.brleg i.you{border-left:3px dashed var(--gold)}
+.brleg i.sg{width:14px;height:8px;margin:0 6px 0 0;border:1.5px solid var(--on);background:var(--on-bg)}
+.rngrow{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;max-width:640px;margin:8px 0}
+.rngrow label{font-family:var(--font-ui);font-size:var(--fs-small);font-weight:600}
+mark.cf-you{background:var(--gold-bg);box-shadow:inset 0 -2px 0 var(--gold);padding:0 2px;color:inherit}
+.ck6{list-style:none;margin:10px 0 0;padding:0;max-width:520px}
+.ck6 li{display:flex;justify-content:space-between;gap:12px;border:1.5px solid var(--line);border-radius:var(--radius-sm);background:var(--card);padding:6px 10px;margin:0 0 5px;font-size:var(--fs-small)}
+.ck6 li span{font-family:var(--font-code);font-size:var(--fs-label);white-space:nowrap}
+.ck6 li.new{border:2px dashed var(--warn);background:var(--warn-bg);font-weight:600}
+.nxline{width:100%;max-width:640px;font-family:var(--font-reading);font-size:var(--fs-control);min-height:44px;padding:8px 10px;border:1.5px solid var(--line);border-radius:var(--radius-sm);background:var(--card);color:var(--ink)}
+.nxline:focus-visible{outline:2.5px solid var(--on);outline-offset:2px}
+pre.nxmodel{margin:10px 0;white-space:pre-wrap}
+@media print{mark.cf-you{background:none;box-shadow:none}}
 </style>
 </head>
 <body>
@@ -1396,7 +1452,20 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <div class="eyebrow"><span>1 &middot; Case brief</span><span class="mins">3 min</span></div>
   <h2>The Coles, and the Workflow Behind Their <span style="white-space:nowrap">One-Pager</span></h2>
   <p class="big">Meg and David Cole, 58 and 59, plan to stop work in mid-2028 and late 2029. They hold $2,446,000 of investable assets, 70.3% of it in pre-tax accounts, and a mortgage of $165,200 at 3.10% that runs to November 2037. Their paychecks have paid for everything so far. When the paychecks stop, the firm gives them one page that says what comes in, when, and what stands behind it, and it redrafts the page whenever their numbers move.</p>
-  <p>The drafting follows a five-step workflow the firm wrote down, with an AI model at step 3. The workflow was written and tested on the model <span class="mono">claude-sonnet-4-5-20250929</span>, which Anthropic deprecated on 30 September 2026 and lists to retire on 30 November 2026 <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span>. The page has to keep coming out right after that date, and the firm has to be able to show that it does.</p>
+  <p>The drafting follows a five-step workflow the firm wrote down in one file, named SKILL.md, with an AI model at steps 2 and 3. The workflow was written and tested on the model <span class="mono">claude-sonnet-4-5-20250929</span>. That string is a model id, the exact name a program uses to ask for one model. On 30 September 2026 Anthropic announced that the model would be retired <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span>. The vendor&rsquo;s page has two words for what follows. Deprecated means the model still answers and has a stop date. Retired means requests to it fail <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span>.</p>
+
+  <div class="panel" style="background:var(--gold-bg);border-color:var(--attention-line)" data-task="t-brief" data-comp="estimate-then-reveal">
+    <span class="plab" style="color:var(--gold)">Commit first &middot; guessing wrong is the design</span>
+    <h4 style="margin:4px 0 8px">How many days&rsquo; notice did the firm get? Drag to your guess and lock it. Guessing wrong is the design.</h4>
+    <div class="rngrow"><label for="brDay">Your guess: <span id="brVal">not set</span></label>
+    <input type="range" id="brDay" min="0" max="365" step="1" value="0" aria-valuetext="not set"></div>
+    <div class="row" style="margin-top:8px"><button type="button" class="btn" id="brLock" data-empty>Lock my guess</button><button type="button" class="btn ghost mini" id="brShow">Show the notice without guessing</button><span class="cmsg" id="brMsg" role="status" aria-live="polite">Move the slider to your guess first.</span></div>
+    <div id="brRev" class="hidden" tabindex="-1">
+      <div id="brBar"></div>
+      <div id="brOut" class="fbk" aria-live="polite"></div>
+    </div>
+  </div>
+  <p>The page has to keep coming out right after the model is gone, and the firm has to be able to show that it does.</p>
 
   <h3>What the advisor needs</h3>
   <ol class="cf-steps">
@@ -1410,7 +1479,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <p style="margin-top:0">Every fact in the household is in the case-facts window, the same one the lessons carry: the balance sheet, the mortgage, the clocks and the synthetic Social Security estimates. It opens over this page and closes on Escape.</p>
     <div class="row"><button type="button" class="btn ghost" id="briefOpen">Open the case facts</button><span class="dim mono" style="font-size:var(--fs-label)">Make your call in step 2 first.</span></div>
   </div>
-  <span class="src">The Cole household is synthetic: every person, employer, account and document in it is invented, and the model draft below is labelled as AI-assisted. Household facts: Cole case file, Parts C, D and F. <span class="conf l" data-src="src-case">L</span></span>
+  <div class="check" data-gate="gbrief"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Lock a guess at the notice, then read the bar against it.</div></div>
+  <span class="src">Anthropic, Model deprecations, platform.claude.com, read 7 December 2026: the two dates and the two lifecycle words <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span>. The Cole household is synthetic: every person, employer, account and document in it is invented, and the model draft below is labelled as AI-assisted. Household facts: Cole case file, Parts C, D and F. <span class="conf l" data-src="src-case">L</span></span>
  </div>
 </section>
 
@@ -1419,28 +1489,37 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  <div class="body">
   <div class="eyebrow"><span>2 &middot; Your call first</span><span class="mins">7 min</span></div>
   <h2>Predict the First Break</h2>
-  <p class="big">Before the finished documents open, make two calls about the workflow below. A wrong guess followed by the answer is remembered better than the answer alone, so guessing wrong is the design. Nothing you enter is saved or sent.</p>
+  <p class="big">Before the finished documents open, make two calls about the workflow below: which step stopped first and why, then one count. A wrong guess followed by the answer is remembered better than the answer alone, so guessing wrong is the design. Nothing you enter is saved or sent.</p>
 
   <div class="panel" style="background:var(--gold-bg);border-color:var(--attention-line)" data-task="t-case" data-comp="prediction-commit">
     <span class="plab" style="color:var(--gold)">Commit before the finished version opens &middot; guessing wrong is the design</span>
     <span class="plab">The documented workflow &middot; five steps, constructed for this case file</span>
-    <h4 style="margin:4px 0 8px">1. Which step breaks first when the model is retired?</h4>
-    <div class="vote" id="c5Steps" role="group" aria-label="The five documented steps of the workflow. Pick the one you predict breaks first."></div>
-    <h4 style="margin:18px 0 8px">2. Why does it break?</h4>
+    <h4 style="margin:4px 0 8px">1. On 30 November 2026 the model was retired. Which step of the workflow, as it was written, stopped first?</h4>
+    <div class="vote" id="c5Steps" role="group" aria-label="The five documented steps of the workflow. Pick the one you predict stopped first."></div>
+    <h4 style="margin:18px 0 8px">2. Why that step?</h4>
     <div class="vote" id="c5Why" role="group" aria-label="Four reasons. Pick the one that explains the first break."></div>
-    <div class="row" style="margin-top:12px"><button type="button" class="btn" id="c5Commit" disabled>Commit both answers</button><button type="button" class="btn ghost" id="c5Skip">Show the answer without committing</button><span class="mono dim" id="c5Msg" role="status" aria-live="polite" style="font-size:var(--fs-label)">Pick a step and a reason.</span></div>
+    <div class="row" style="margin-top:12px"><button type="button" class="btn" id="c5Commit" disabled>Commit both answers</button><button type="button" class="btn ghost mini" id="c5Skip">Show the answer without committing</button><span class="mono dim" id="c5Msg" role="status" aria-live="polite" style="font-size:var(--fs-label)">Pick a step and a reason.</span></div>
   </div>
 
   <div class="panel hidden" id="c5Reveal" tabindex="-1" role="region" aria-label="The reveal">
-    <span class="plab">The reveal</span>
+    <span class="plab">The first break, on the five steps</span>
     <div class="readout" id="c5Out"><span class="nil">Commit both answers first.</span></div>
-    <div class="cf-wrap" id="c5Table"></div>
+    <div id="c5Table" style="margin-top:12px"></div>
+
+    <div class="c5b2" id="c5B2">
+      <span class="plab" style="color:var(--gold)">Second call &middot; 1 minute</span>
+      <h4 style="margin:4px 0 8px">How Many of Eight Came Back in the Layout Asked For?</h4>
+      <p class="tkh">The firm did not wait. On 12 October 2026 it ran the same prompt eight times on the old model and eight times on the replacement. Every figure was right in all sixteen drafts. Of the eight drafts from the replacement, how many came back in the layout the prompt asked for? Pick a count, then lock.</p>
+      <div class="pkrow" id="c5N" role="group" aria-label="How many of the eight replacement drafts kept the layout: pick 0 to 8"></div>
+      <div class="row"><button type="button" class="btn" id="c5Lock2" data-empty>Lock my count</button><button type="button" class="btn ghost mini" id="c5Show2">Show the count without a guess</button><span class="cmsg" id="c5Msg2" role="status" aria-live="polite"></span></div>
+      <div id="c5Out2" class="fbk" aria-live="polite"></div>
+    </div>
   </div>
 
-  <p>Compare your reasons with the reasons above, not just your pick. Two of the four reasons are true of the steps that break second, and a true reason for the wrong step is the usual way to lose this one.</p>
+  <p>Compare your reason with the reasons above, not just your pick. Two of the four reasons are true of the steps that break second, and a true reason for the wrong step is the usual way to lose this one.</p>
 
-  <div class="check" data-gate="gcommit"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Pick a step and a reason, commit, and read the reveal against your own answers.</div></div>
-  <span class="src">Anthropic, Model deprecations, platform.claude.com, opened 12 October 2026: the dates, and the sentence that requests to retired models fail. <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span> The workflow and its five steps are constructed for this case file, and the counts in the reveal come from the runs in section 4. <span class="conf l" data-src="src-case">L</span></span>
+  <div class="check" data-gate="gcommit"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Commit a step and a reason, then lock a count out of eight, and read each reveal against your own answer.</div></div>
+  <span class="src">Anthropic, Model deprecations, platform.claude.com, read 7 December 2026: the dates, and the sentence &ldquo;Requests to retired models fail.&rdquo; <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span> The firm&rsquo;s runs are dated 12 October 2026. The workflow and its five steps are constructed for this case file, and the counts in the reveal are rows 1 and 2 of Document 5B, which opens next. <span class="conf l" data-src="src-case">L</span></span>
  </div>
 </section>
 
@@ -1449,7 +1528,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  <div class="body">
   <div class="eyebrow"><span>3 &middot; The finished deliverable</span><span class="mins">5 min</span></div>
   <h2>The One-Pager and the Log</h2>
-  <p class="big noprint">Two documents. Document 5A is the one-pager, drafted by claude-sonnet-5-5 from the household file in section 4 and checked by the advisor against the case file. Document 5B is the log that records what the tests showed when the model behind the workflow changed. Both are synthetic. The model&rsquo;s text in 5A is pasted exactly as it came back; markdown marks became formatting and nothing else changed.</p>
+  <p class="big noprint">Two documents. Document 5A is the one-pager, drafted by claude-sonnet-5-5 from the household file shown under How it was built and checked by the advisor against the case file. Document 5B is the log that records what the tests showed when the model behind the workflow changed. Both are synthetic. The model&rsquo;s text in 5A is pasted exactly as it came back; markdown marks became formatting and nothing else changed. Where the draft says &ldquo;tax character&rdquo; it means how an account is taxed when money comes out: pre-tax, Roth or taxable.</p>
   <p class="cf-legend noprint">A flag would mark a figure that disagrees with the case file. This draft has none. The failure this case caught was in the layout, not in a number.</p>
   <div class="row noprint" style="margin:14px 0 0"><button type="button" class="btn ghost mini" id="printBtn">Print the two documents</button></div>
 
@@ -1467,12 +1546,21 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     </div>
   </article>
 
+  <div class="panel noprint" style="background:var(--gold-bg);border-color:var(--attention-line)" data-task="t-flag" data-comp="click-document-set" id="dlvPanel">
+    <span class="plab" style="color:var(--gold)">Commit first &middot; read Document 5A again before you pick</span>
+    <h4 style="margin:4px 0 8px">The task gave the model seven instructions about form. The draft above passed all five checks, and it breaks one of the seven. Read Document 5A again, click the instruction it does not follow, and lock.</h4>
+    <div class="pkrow col" id="dlvSeven" role="group" aria-label="Seven instructions from the task. Pick the one Document 5A does not follow."></div>
+    <div class="row"><button type="button" class="btn" id="dlvLock" data-empty>Lock my pick</button><button type="button" class="btn ghost mini" id="dlvShow">Show the one without picking</button><span class="cmsg" id="dlvMsg" role="status" aria-live="polite">Pick one of the seven.</span></div>
+    <div id="dlvOut" class="fbk" aria-live="polite"></div>
+  </div>
+  <div class="check noprint" data-gate="gdeliv"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Pick the instruction Document 5A does not follow, lock, and read the draft again with the marks on.</div></div>
+
   <article class="doc" id="docLog" aria-labelledby="docLogLab">
     <div class="doc-h"><span>Document 5B</span><span>Maintenance log &middot; retirement-income workflow</span></div>
-    <div class="doc-label" id="docLogLab"><span class="sim">Synthetic &middot; the advisor&rsquo;s record</span><span>dates, models and counts are from the runs described in section 4</span></div>
+    <div class="doc-label" id="docLogLab"><span class="sim">Synthetic &middot; the advisor&rsquo;s record</span><span>dates, models and counts are from the runs described in How It Was Built, Case File 5</span></div>
     <div class="doc-body">
       <h3 class="doc-title">Maintenance log: retirement-income one-pager</h3>
-      <p>Trigger: Anthropic&rsquo;s page lists <span class="mono">claude-sonnet-4-5-20250929</span> as deprecated on 30 September 2026 and retiring on 30 November 2026, and names <span class="mono">claude-sonnet-5-5</span> as the replacement <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span>. Every run below was made on 2026-10-12, 49 days before the retirement date. Each row is eight drafts put through the five checks in section 4.</p>
+      <p>Trigger, as read on 2026-10-12: Anthropic&rsquo;s page lists <span class="mono">claude-sonnet-4-5-20250929</span> as deprecated on 30 September 2026 and retiring on 30 November 2026, and names <span class="mono">claude-sonnet-5-5</span> as the replacement <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span>. Every run below was made on 2026-10-12, 49 days before the retirement date. Each row is eight drafts put through the five checks the workflow file lists.</p>
       <div class="cf-lw">
       <table class="cf-log wide">
         <thead><tr><th scope="col">Date</th><th scope="col">Model</th><th scope="col">Change observed</th><th scope="col">Fix</th><th scope="col">Re-test result</th></tr></thead>
@@ -1505,9 +1593,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         <tr><td>Mortgage: balance $165,200, 15-year fixed at 3.10%, $1,488 a month, matures November 2037</td><td>Part C.4</td><td class="res">&#10003; matches</td></tr>
       </tbody>
     </table>
-    <p class="cf-pre-note">Read separately: nothing in the draft recommends a claiming age, a conversion amount or a spending level, and no figure is derived. The closing sentence says the page decides none of them. The draft runs 194 words against the 300 asked.</p>
+    <p class="cf-pre-note">Read separately: nothing in the draft recommends a claiming age, a conversion amount or a spending level, and no figure is derived. The closing sentence says the page decides none of them. The draft runs 190 words as shown here, against the 300 asked.</p>
   </details>
-  <span class="src noprint">The one-pager is claude-sonnet-5-5&rsquo;s answer to the task in section 4, captured 2026-10-12 through the Claude Code command line and shown verbatim <span class="conf l" data-src="src-case">L</span>; claude-sonnet-5-5 is a current model id <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span>. The log is written for this case file; its counts come from the runs described in section 4 <span class="conf l" data-src="src-case">L</span>.</span>
+  <span class="src noprint">The one-pager is claude-sonnet-5-5&rsquo;s answer to the task shown under How it was built, captured 2026-10-12 through the Claude Code command line and shown verbatim <span class="conf l" data-src="src-case">L</span>; claude-sonnet-5-5 is a current model id <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span>. The log is written for this case file; its counts come from the runs described under How it was built <span class="conf l" data-src="src-case">L</span>.</span>
  </div>
 </section>
 
@@ -1521,7 +1609,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <div class="pipeline" aria-label="The workflow, in order"><span class="st on">Household file</span><span class="ar" aria-hidden="true">&rarr;</span><span class="st">Task</span><span class="ar" aria-hidden="true">&rarr;</span><span class="st">Model line</span><span class="ar" aria-hidden="true">&rarr;</span><span class="st">Draft</span><span class="ar" aria-hidden="true">&rarr;</span><span class="st">Five checks</span><span class="ar" aria-hidden="true">&rarr;</span><span class="st on">Advisor decides and files</span></div>
 
   <h3>The workflow file</h3>
-  <p>This is SKILL.md after the swap. Two things changed from the five steps you predicted on. Step 2 no longer carries the model id: a MODEL block above the steps names the one allowed model and tells the runner to stop on any other. And step 4 names five checks and a score in place of &ldquo;make sure it looks right&rdquo;.</p>
+  <p>This is SKILL.md, the workflow file, after the swap. Three things changed from the five steps you predicted on. Step 2 no longer carries the model id: a MODEL block (four lines under the heading MODEL, above the steps) names the one allowed model and tells the runner to stop on any other. Step 4 names five checks and a score in place of &ldquo;make sure it looks right&rdquo;. And step 5 now files the model id, the date and the prompt&rsquo;s hash.</p>
   <div class="cf-copy">
     <div class="cf-copybar"><span class="plab" id="lblSkill">SKILL.md &middot; the workflow file, as of 2026-10-12</span><button type="button" class="btn ghost mini" data-copy="preSkill" aria-describedby="lblSkill">Copy</button></div>
     <pre id="preSkill" class="long" tabindex="0">SKILL.md
@@ -1550,7 +1638,7 @@ THE FIVE CHECKS
   </div>
 
   <h3>The prompts</h3>
-  <p>Each capture was one message: the standing instruction, then the household file, then the task. The command-line capture added one line of its own, telling the model to reply in the chat and use no tools; that line is not part of the workflow. The task went through four wordings, and the log names each by its hash.</p>
+  <p>Each capture was one message: the standing instruction, then the household file, then the task. The command-line capture added one line of its own, telling the model to reply in the chat and use no tools; that line is not part of the workflow. The task went through four wordings, and the log names each by its hash: the first twelve characters of its sha256, a fingerprint computed from the exact text, so that a prompt changed by one character gets a different one.</p>
 
   <div class="cf-copy">
     <div class="cf-copybar"><span class="plab" id="lblStanding">Standing instruction &middot; goes in the Project instructions</span><button type="button" class="btn ghost mini" data-copy="preStanding" aria-describedby="lblStanding">Copy</button></div>
@@ -1624,8 +1712,17 @@ End with one sentence, not a heading, saying that this page decides nothing abou
   </div>
   <span class="mono dim cf-pre-note" id="copyMsg" role="status" aria-live="polite"></span>
 
+  <div class="panel" style="background:var(--gold-bg);border-color:var(--attention-line)" data-task="t-cost" data-comp="estimate-then-reveal">
+    <span class="plab" style="color:var(--gold)">Commit first &middot; guessing wrong is the design</span>
+    <h4 style="margin:4px 0 8px">Getting from 1 of 8 to 8 of 8 took 24 drafts on the replacement model. What did those 24 drafts cost in model fees? Pick a point on the scale and lock.</h4>
+    <div class="pkrow" id="bltScale" role="group" aria-label="Nine amounts from 1 cent to 150 dollars, each about three times the one before. Pick one."></div>
+    <div class="row"><button type="button" class="btn" id="bltLock" data-empty>Lock my pick</button><button type="button" class="btn ghost mini" id="bltShow">Show the fee without guessing</button><span class="cmsg" id="bltMsg" role="status" aria-live="polite">Pick an amount.</span></div>
+    <div id="bltOut" class="fbk" aria-live="polite"></div>
+  </div>
+  <div class="check" data-gate="gbuilt"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Lock an amount for the 24 drafts, then read the cost table against it.</div></div>
+
   <h3>The model, and why</h3>
-  <p>The replacement is Sonnet 5.5 (<span class="mono">claude-sonnet-5-5</span>), the id Anthropic&rsquo;s page names for <span class="mono">claude-sonnet-4-5-20250929</span> <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span>. The choice rests on changing one thing at a time: the same tier, the next generation, so that anything the log finds comes from the model and not from a tier change as well. Price did not decide it, since a draft costs a cent or two on any tier. Only Sonnet 5.5 was run on the replacement side, so this page makes no claim about what Haiku 5.5 or Opus 5.5 would have drafted.</p>
+  <p>The replacement is Sonnet 5.5 (<span class="mono">claude-sonnet-5-5</span>), the id Anthropic&rsquo;s page names for <span class="mono">claude-sonnet-4-5-20250929</span> <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span>. The choice rests on changing one thing at a time: the same tier (the vendor&rsquo;s size and price class: Haiku, Sonnet or Opus), the next generation, so that anything the log finds comes from the model and not from a tier change as well. Price did not decide it, since a draft costs about a cent or less on the tiers listed. Only Sonnet 5.5 was run on the replacement side, so this page makes no claim about what Haiku 5.5 or Opus 5.5 would have drafted.</p>
   <div class="cf-wrap">
   <table class="dt tight cf-tiers">
     <thead><tr><th scope="col">Tier</th><th scope="col">Model id</th><th scope="col">Not retired before</th><th scope="col" class="n">Per million tokens, in / out</th><th scope="col" class="n">One draft, estimated</th></tr></thead>
@@ -1650,7 +1747,7 @@ End with one sentence, not a heading, saying that this page decides nothing abou
 
   <h3>The one failure, and how it was caught</h3>
   <div class="cf-quote"><span class="qh">From log row 2 &middot; Document 5B</span>Same prompt, eight drafts. Bullets nested a second level in 7 of 8 drafts, and in none of 8 on the old id. Figures, windows, length and limits clean in 8 of 8.</div>
-  <p><b>The loud break did not happen, and the date is why.</b> On 2026-10-12 the old id still answered. Anthropic&rsquo;s page says &ldquo;requests to retired models will fail&rdquo; <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span>, so the baseline in row 1 could only be taken while the old id could be asked. After 30 November 2026 its answers cannot be reproduced, and the log is all that is left of them.</p>
+  <p><b>The loud break did not happen, and the date is why.</b> On 2026-10-12 the old id still answered. Anthropic&rsquo;s page says &ldquo;Requests to retired models fail.&rdquo; <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span> So the baseline in row 1 could only be taken while the old id could be asked. After 30 November 2026 its answers cannot be reproduced, and the log is all that is left of them.</p>
   <p><b>The quiet break.</b> The swap changed one line of the workflow and nothing else. The new model got every figure right in all eight drafts, as the old one did, and it nested bullets in 7 of 8. The workflow never said &ldquo;one level of bullets&rdquo;, because the old model never needed telling; the rule existed only in the old model&rsquo;s habits. Step 4 as it was written asks whether a draft looks right, and these drafts read well, so a reader had nothing to fail them on until someone wrote the rule down.</p>
   <p><b>The first fix did not hold.</b> Row 3 added one sentence, and 4 of 8 drafts still broke the layout: three nested again and one indented a continuation line. Reading one new draft and seeing it flat would have passed row 3. Running all eight through all five checks did not. Row 4 replaced the sentence with two that say where the bullets start and where a list of figures goes, and 8 of 8 passed on the replacement and 8 of 8 on the old id.</p>
   <h4 style="margin:22px 0 8px">Also hit, on the looser wording</h4>
@@ -1661,11 +1758,12 @@ End with one sentence, not a heading, saying that this page decides nothing abou
 
   <h3>Where the human decides</h3>
   <ul class="cf-steps">
-    <li><b>When to swap.</b> The retirement date is public, so the advisor sets the swap and the re-test before 30 November 2026, while the old id can still give a baseline.</li>
+    <li><b>When to swap.</b> The retirement date was public, so the advisor set the swap and the re-test before 30 November 2026, while the old id could still give a baseline.</li>
     <li><b>Which model.</b> Same tier, next generation, one change at a time. Moving to another tier is a second change, with its own row.</li>
     <li><b>What counts as a pass.</b> The advisor set 5 of 5 as the line and the layout rule as the firm&rsquo;s house style, one level of bullets for a one-page template. A different firm could choose differently; what the log owes is the sentence that enforces the choice.</li>
     <li><b>What stays out of the tool.</b> The case file records a second possible date for David&rsquo;s last paycheck. It rests on something the clients told the firm in confidence, so the household file carries the planned date only and the page says &ldquo;planned&rdquo;. Whether and how the clients are told the date could move is the advisor&rsquo;s decision.</li>
     <li><b>What the page leaves out.</b> The case file also holds the amounts at age 70 and the Medicare figures. Adding either is the advisor&rsquo;s call, and it earns a new row, because it changes the prompt.</li>
+    <li><b>The form of address.</b> The task says &ldquo;Address them as &lsquo;you&rsquo;&rdquo; and the filed draft is written in the third person. None of the five checks tests it, so 8 of 8 passed. Sending the draft back, or accepting the third person for a file copy, is the advisor&rsquo;s call, and either way it earns a row and a sixth check.</li>
     <li><b>Filing.</b> The advisor reads the draft, signs it, and files it with the model id, the date and the prompt&rsquo;s sha256.</li>
   </ul>
   <span class="src">The prompts, the household file, the drafts and the log are written for this case file and labelled synthetic <span class="conf l" data-src="src-case">L</span>. Model ids, retirement dates, prices and the replacement are from the registry entries cited beside them.</span>
@@ -1679,8 +1777,9 @@ End with one sentence, not a heading, saying that this page decides nothing abou
   <h2>What Goes in the Next Row?</h2>
   <p class="big">Row 3 of the log says: prompt v2, one added sentence, 4 of 8 drafts pass. Choose what the advisor does next, then read why.</p>
   <div class="panel" data-task="t-check" data-comp="commit-first-mcq">
-    <span class="plab">Pick one, then read the answer</span>
+    <span class="plab">Pick one, then read the answer &middot; one attempt</span>
     <div class="vote" id="chkVote" role="group" aria-label="Four possible next steps"></div>
+    <div class="row" style="margin-top:10px"><button type="button" class="btn ghost mini" id="chkShow">Show the answer without picking</button></div>
     <div class="readout" id="chkOut" role="status" aria-live="polite"><span class="nil">Pick a next step first.</span></div>
   </div>
   <div class="check" data-gate="gcheck"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Pick a next step and read the answer.</div></div>
@@ -1693,6 +1792,20 @@ End with one sentence, not a heading, saying that this page decides nothing abou
   <div class="eyebrow"><span>6 &middot; Continue to the lesson</span><span class="mins">1 min</span></div>
   <h2>On to Session 5</h2>
   <p class="big">The lesson opens on this same question and then builds the two lines that let a skill outlive the model it was written on: a gate on which models may run it, and a score a draft must reach before it ships.</p>
+  <div class="panel" style="background:var(--gold-bg);border-color:var(--attention-line)" data-task="t-next" data-comp="commit-first-checklist">
+    <span class="plab" style="color:var(--gold)">Write first &middot; then set it against the firm&rsquo;s lines</span>
+    <h4 style="margin:4px 0 8px"><label for="nxLine">Before you go: think of one AI workflow you use. Type the one line you would add to its notes tonight. Nothing you type is saved or sent.</label></h4>
+    <input type="text" class="nxline" id="nxLine" autocomplete="off" maxlength="240">
+    <div class="row" style="margin-top:10px"><button type="button" class="btn" id="nxShow" disabled>Show the firm&rsquo;s two lines</button><button type="button" class="btn ghost mini" id="nxSkip">Show them without writing a line</button><span class="cmsg" id="nxMsg" role="status" aria-live="polite">Type a line first.</span></div>
+    <div id="nxRev" class="hidden" tabindex="-1">
+      <span class="plab" style="margin-top:14px">The MODEL block in the firm&rsquo;s workflow file</span>
+      <pre class="nxmodel" id="nxModel"></pre>
+      <p class="tkh" id="nxAsk">Tick what your own line already does.</p>
+      <div class="pkrow col" id="nxTicks" role="group" aria-label="Three things the firm's lines do. Tick each one your own line does."></div>
+      <div id="nxOut" class="fbk" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="check" data-gate="gnext"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Type one line, open the firm&rsquo;s lines, and tick what yours already does.</div></div>
   <p>Your answers here are not carried over. The lesson asks again, and they can change.</p>
   <div class="cf-go"><a class="btn" href="../session-5/index.html#sCase">Continue to Session 5</a></div>
   <p><a class="inl" href="../index.html">Back to the course hub</a></p>
@@ -1757,87 +1870,221 @@ function mark(id){if(done[id])return;done[id]=1;
   if(c){c.classList.add('done');var m=c.querySelector('.mk');if(m)m.textContent='✓';
     var i=secs.indexOf(c.closest('section.slide'));if(pips[i])pips[i].classList.add('done')}}
 
+
+/* ===== commit-then-reveal kit (Pass G), the same three helpers session-5 carries =====
+   A lock commits and cannot be undone; a second control shows the answer without one and marks no cue. */
+function setEmpty(btn,e){if(!btn)return;if(e)btn.setAttribute('data-empty','');else btn.removeAttribute('data-empty')}
+function mkPick(host,labels,opt){
+ opt=opt||{};var on=[],frozen=false,btns=[];
+ function paint(){btns.forEach(function(b,i){b.setAttribute('aria-pressed',on.indexOf(i)>=0?'true':'false')})}
+ var api={get:function(){return on.slice().sort(function(a,b){return a-b})},one:function(){return on.length?on[0]:-1},
+  freeze:function(key,used){frozen=true;btns.forEach(function(b,i){b.disabled=true;
+    if(key){var k=key.indexOf(i)>=0,y=used!==false&&on.indexOf(i)>=0;if(k)b.classList.add('key');else if(y)b.classList.add('miss')}})},
+  btns:btns};
+ labels.forEach(function(t,i){var b=document.createElement('button');b.type='button';b.className='pk';b.setAttribute('aria-pressed','false');
+  b.innerHTML=t;
+  b.onclick=function(){if(frozen)return;var q=on.indexOf(i);
+   if(q>=0)on.splice(q,1);else{if(!opt.multi)on=[];on.push(i)}
+   paint();if(opt.change)opt.change(api)};
+  host.appendChild(b);btns.push(b)});
+ return api;
+}
+function wireLock(cfg){
+ var done=false;
+ function upd(){if(!done)setEmpty(cfg.lock,cfg.empty())}
+ function go(ans){if(done)return;done=true;cfg.lock.disabled=true;if(cfg.show)cfg.show.disabled=true;
+  if(cfg.msg)cfg.msg.textContent=ans?'Locked. Your answer cannot change now.':'Shown without a locked answer.';
+  cfg.reveal(ans);if(ans&&cfg.gate)mark(cfg.gate)}
+ cfg.lock.addEventListener('click',function(){if(done)return;
+  if(cfg.empty()){if(cfg.msg)cfg.msg.textContent=cfg.emptyMsg||'Give an answer first, or use the other button to see the answer without one.';return}
+  go(true)});
+ if(cfg.show)cfg.show.addEventListener('click',function(){go(false)});
+ upd();
+ return {upd:upd,done:function(){return done}};
+}
+var CHIPDEP='<span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span>';
+var CHIPCASE='<span class="conf l" data-src="src-case">L</span>';
+function dnum(iso){var q=iso.split('-');return Math.round(Date.UTC(+q[0],+q[1]-1,+q[2])/86400000)}
+
+/* ===== 1 brief: how many days' notice (estimate-then-reveal) =====
+   Truth is computed from the three dates: notice given 2026-09-30 and retirement 2026-11-30 (FACTS
+   claude-model-ids-and-retirements), and the firm's test day 2026-10-12 (Document 5B). */
+(function(){
+  var sl=$('brDay'),val=$('brVal'),lock=$('brLock'),show=$('brShow'),msg=$('brMsg'),rev=$('brRev'),bar=$('brBar'),out=$('brOut');
+  if(!sl||!lock||!rev||!bar||!out)return;
+  var D0='2026-09-30',DT='2026-10-12',D1='2026-11-30';
+  var NOTICE=dnum(D1)-dnum(D0),TEST=dnum(DT)-dnum(D0),LEFT=NOTICE-TEST,MAX=365,touched=false;
+  function pct(n){return (Math.max(0,Math.min(MAX,n))/MAX*100).toFixed(2)+'%'}
+  sl.addEventListener('input',function(){touched=true;var g=+sl.value;if(val)val.textContent=g+(g===1?' day':' days');sl.setAttribute('aria-valuetext',g+' days');wl.upd();if(msg&&!wl.done())msg.textContent='Lock it when it is your guess.'});
+  var wl=wireLock({lock:lock,show:show,msg:msg,gate:'gbrief',empty:function(){return !touched},
+   emptyMsg:'Move the slider to your guess first, or show the notice without one.',
+   reveal:function(ans){
+    var g=ans?+sl.value:-1;sl.disabled=true;
+    bar.innerHTML='<div class="brbar" role="img" aria-label="A bar from 0 to 365 days. The firm tested on day '+TEST+'. The model was retired on day '+NOTICE+'.'+(g>=0?' Your guess was '+g+' days.':'')+'">'+
+     '<div class="brt"><i class="seg" style="left:'+pct(TEST)+';width:'+pct(LEFT)+'"></i><b class="m t" style="left:'+pct(TEST)+'"></b><b class="m" style="left:'+pct(NOTICE)+'"></b>'+(g>=0?'<b class="m you" style="left:'+pct(g)+'"></b>':'')+'</div>'+
+     '<div class="brends"><span>0</span><span>'+MAX+' days</span></div></div>'+
+     '<ul class="brleg"><li><i class="t"></i>Day '+TEST+': the firm ran its tests, 12 October 2026.</li><li><i></i>Day '+NOTICE+': the model was retired, 30 November 2026 '+CHIPDEP+'.</li><li><i class="sg"></i>Between them: '+LEFT+' days left.</li>'+(g>=0?'<li><i class="you"></i>Your guess: '+g+(g===1?' day.':' days.')+'</li>':'')+'</ul>';
+    var h='';
+    if(g>=0){var d=Math.abs(g-NOTICE);h='<p><b>You said '+g+(g===1?' day':' days')+'. It was '+NOTICE+(d?': '+d+' away.':', to the day.')+'</b> '+
+      (g>120?'You expected the kind of notice a custodian gives for a platform change. It was two months.':
+       g>NOTICE?'Close, and still generous.':
+       'About right. Now look at day '+TEST+': that is when this firm ran its tests, with '+LEFT+' days to spare. The rest of this file is what those '+LEFT+' days bought.')+'</p>';}
+    else h='<p><b>'+NOTICE+' days.</b> Notice was given on 30 September 2026 and the model was retired on 30 November 2026. This firm ran its tests on day '+TEST+', with '+LEFT+' days to spare. The rest of this file is what those '+LEFT+' days bought.</p>';
+    h+='<p>Anthropic says it gives at least 60 days&rsquo; notice before it retires a publicly released model <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-lifecycle-table-2026-12">H</span>. The date is public. The window is short.</p>';
+    out.innerHTML=h;rev.classList.remove('hidden');
+   }});
+})();
+
 /* ===== 1 brief: open the shared case-facts window =====
    The window is generated into the page by scripts/inject-case.mjs; this
    button only presses the top-bar control, so there is one viewer. */
 var bo=$('briefOpen');
 if(bo)bo.onclick=function(){var b=$('caseBtn');if(b)b.click()};
 
-/* ===== 2 your call first: pick the step, pick the reason, commit, reveal =====
-   prediction-commit. The five steps are the ones the Session 5 opener (#sCase)
-   asks about, written once here and rendered as the vote buttons and again as
-   the reveal table, so the two pages agree. The commit locks on the button; the
-   reveal can also be opened without a commit. Nothing is stored. */
+/* ===== 2 your call first: two calls (Pass G) =====
+   prediction-commit. Call 1: a step and a reason, committed together; the reveal draws the five steps
+   with FIRST and SECOND stamps, each reason on the step it is true of, and the learner's own picks
+   ringed. Call 2: a count out of eight, locked; two rows of eight draft marks with the learner's count
+   outlined. Truths: step 2, reason a (the step names a retired id, FACTS claude-model-ids-and-retirements);
+   1 of 8 (Document 5B row 2) and 6 of 8 on the old model (row 1). STEPS, WHY and the key are the ones
+   session-5 #sCase carries; docs/next-term/checks.mjs compares them. Showing the answer without a
+   commitment locks both questions. Nothing is stored. */
 (function(){
   var stepsEl=$('c5Steps'),whyEl=$('c5Why'),commit=$('c5Commit'),skip=$('c5Skip'),msg=$('c5Msg'),
       reveal=$('c5Reveal'),out=$('c5Out'),tbl=$('c5Table');
   if(!stepsEl||!whyEl||!commit||!msg||!reveal||!out||!tbl)return;
-  var CHIP='<span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span>';
-  var CHIPL='<span class="conf l" data-src="src-case">L</span>';
-  var STEPS=[
-   {t:'Paste the household’s figures from the client file into the prompt.',
-    res:'Nothing changes: the figures come from the file, not from the model.',see:'No change to see.'},
-   {t:'Run the prompt on the model the skill file names: <span class="mono">claude-sonnet-4-5-20250929</span>.',
-    res:'Breaks first. The skill names a model that retires on 30 November 2026, and “requests to retired models will fail” '+CHIP+'.',see:'An error. The run stops.'},
-   {t:'Draft the one-pager: three headings, plain English, bullets under each.',
-    res:'Can change on the replacement: the wording, the length, the layout. Here, bullets nested under bullets in 7 of 8 drafts '+CHIPL+'.',see:'Only a counted test sees it: eight drafts, five checks.'},
-   {t:'Check it: read the draft and make sure it looks right.',
-    res:'Cannot tell. “Looks right” compares the draft with your memory of the last one, and a changed answer can read the same.',see:'It does not.'},
-   {t:'Save the draft to the client file.',
-    res:'Nothing changes, but it files whatever step 4 passed.',see:'No change to see.'}
-  ];
-  var WHY=[
-   {k:'a',t:'It names a model that will no longer answer.'},
-   {k:'b',t:'Its wording only works on the model it was tested on.'},
-   {k:'c',t:'Its check cannot tell a changed answer from a right one.'},
-   {k:'d',t:'Nothing breaks: the workflow is the prompt, and the prompt stays the same.'}
-  ];
-  var TRUTH=1,WHYOK='a';
+  var CHIP=CHIPDEP;
+var STEPS=[
+ {t:'Paste the household’s figures from the client file into the prompt.',stamp:'no change',res:'The figures come from the file, not from the model.'},
+ {t:'Run the prompt on the model the skill file (the workflow’s written instructions) names: <span class="mono">claude-sonnet-4-5-20250929</span>.',stamp:'FIRST · loud: an error',res:'The step names a model id that was retired on 30 November 2026. “Requests to retired models fail.” '+CHIP+' The run stops with an error.'},
+ {t:'Draft the one-pager: three headings, plain English, bullets under each.',stamp:'SECOND · quiet',res:'Can change on the replacement: the wording, the length, the layout '+CHIPCASE+'. Nobody sees it until step 2 is fixed, and then only a written test does.'},
+ {t:'Check it: read the draft and make sure it looks right.',stamp:'SECOND · quiet',res:'“Looks right” compares the draft with your memory of the last one, and a changed answer can read the same.'},
+ {t:'Save the draft to the client file.',stamp:'no change',res:'The save is a save. It files whatever step 4 passed.'}
+];
+var WHY=[
+ {k:'a',t:'It named a model that no longer answers.',on:1},
+ {k:'b',t:'Its wording only worked on the model it was tested on.',on:2},
+ {k:'c',t:'Its check could not tell a changed answer from a right one.',on:3},
+ {k:'d',t:'Nothing broke: the workflow is the prompt, and the prompt stayed the same.',on:-1}
+];
+var TRUTH=1,WHYOK='a';
   var pickS=-1,pickW=null,locked=false;
 
   stepsEl.innerHTML=STEPS.map(function(s,i){return '<button type="button" class="vopt" data-cs="'+i+'" aria-pressed="false"><span class="vk">'+(i+1)+'</span><span>'+s.t+'</span></button>'}).join('');
   whyEl.innerHTML=WHY.map(function(w){return '<button type="button" class="vopt" data-cw="'+w.k+'" aria-pressed="false"><span class="vk">'+w.k+'</span><span>'+esc(w.t)+'</span></button>'}).join('');
 
   function paint(){
-    all('[data-cs]',stepsEl).forEach(function(b){var on=(+b.getAttribute('data-cs')===pickS);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});
-    all('[data-cw]',whyEl).forEach(function(b){var on=(b.getAttribute('data-cw')===pickW);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});
+    all('[data-cs]',stepsEl).forEach(function(b){var on=(+b.getAttribute('data-cs')===pickS);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');if(locked)b.setAttribute('aria-disabled','true')});
+    all('[data-cw]',whyEl).forEach(function(b){var on=(b.getAttribute('data-cw')===pickW);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');if(locked)b.setAttribute('aria-disabled','true')});
     var ready=pickS>=0&&pickW!==null;
-    commit.disabled=locked||!ready;
-    if(skip)skip.disabled=locked;
-    msg.textContent=locked?'Committed. The reveal is open below.':(ready?'Ready. Commit both answers.':'Pick a step and a reason.');
+    commit.disabled=locked||!ready;if(skip)skip.disabled=locked;
+    if(!locked)msg.textContent=ready?'Ready. Commit both answers.':'Pick a step and a reason.';
   }
-  function table(){
-    var h='<table class="dt tight cf-c5"><thead><tr><th scope="col">Step</th><th scope="col">On and after 30 November 2026</th><th scope="col">How you would see it</th></tr></thead><tbody>';
-    STEPS.forEach(function(s,i){h+='<tr'+(i===TRUTH?' class="first"':'')+'><td>'+(i+1)+(i===TRUTH?' &middot; first':'')+'</td><td>'+s.res+'</td><td>'+s.see+'</td></tr>'});
-    return h+'</tbody></table>';
+  function table(committed){
+    return STEPS.map(function(s,i){
+      var mine=committed&&i===pickS,why=WHY.filter(function(w){return w.on===i});
+      var h='<div class="rowcard'+(i===TRUTH?' first':'')+(mine?' you':'')+'"><span class="rh"><span class="mono">Step '+(i+1)+'</span><span class="tg2'+(i===TRUTH?' w':'')+'">'+esc(s.stamp)+'</span>'+(mine?'<span class="tg2 y">your step</span>':'')+'</span>'+s.t+'<p>'+s.res+'</p>';
+      why.forEach(function(w){h+='<p><span class="tg2'+(w.k===WHYOK?' k':'')+(committed&&w.k===pickW?' y':'')+'">reason '+w.k+(committed&&w.k===pickW?' · yours':'')+'</span> '+esc(w.t)+' True of this step.</p>'});
+      return h+'</div>'}).join('')+
+      '<div class="rowcard'+(committed&&pickW==='d'?' you':'')+'"><span class="rh"><span class="tg2'+(committed&&pickW==='d'?' y':'')+'">reason d'+(committed&&pickW==='d'?' · yours':'')+'</span></span>'+esc(WHY[3].t)+'<p>True of no step. The prompt runs on something, and that something had an end date.</p></div>';
+  }
+  function say(){
+    var okS=pickS===TRUTH;
+    if(okS&&pickW==='a')return 'Step 2, reason a. You called the loud break. Now the quiet one.';
+    var h='';
+    if(pickS===0||pickS===4)h='The figures come from the file and the save is a save. Neither touches the model. ';
+    else if(pickS===2||pickS===3)h='That step does break, second and quietly. The first thing the firm would have seen on 1 December 2026 is an error at step 2. ';
+    else h='Step 2 is the first break. ';
+    if(pickW==='b')h+='Your reason is true, of step 3. The wording did turn out to depend on the old model. It is the second break, and nobody sees it until step 2 is fixed.';
+    else if(pickW==='c')h+='Your reason is true, of step 4. “Looks right” cannot see a change. It is the second break.';
+    else if(pickW==='d')h+='Reasonable: the prompt is the part you wrote. But the prompt runs on something, and that something had an end date.';
+    else h+='Your reason is the right one, and it belongs to step 2: the step names the model.';
+    return h;
   }
   function show(committed){
-    var d;
-    if(committed){
-      var okS=pickS===TRUTH,okW=pickW===WHYOK;
-      d='<span class="cz">Your commitment</span><b>Step '+(pickS+1)+':</b> '+(okS?'right.':'not the first break.')+' <b>Reason '+esc(pickW)+':</b> '+(okW?'right.':'not why the first break happens.');
-    }else d='<span class="cz">The first break</span>';
-    d+='<br>Step 2 breaks first: the skill names a model that stops answering on 30 November 2026 '+CHIP+'. Steps 3 and 4 break second, and quietly, once step 2 is swapped; reasons b and c are true of them, and are still not the first break.';
-    d+='<div class="fx">The loud break is the cheap one. The quiet ones cannot be seen by reading the page, so what you write down has to name the model, the date and the test. This case counted step 3: with the prompt unchanged, the replacement nested bullets in 7 of 8 drafts and the old id in none of 8, and every figure was right in all 16 '+CHIPL+'. Section 3 has the log.</div>';
+    locked=true;
+    var d=committed?'<span class="cz">Your commitment · step '+(pickS+1)+', reason '+esc(pickW)+'</span>'+say():'<span class="cz">Opened without committing</span>Step 2 stopped first, for reason a.';
+    d+='<div class="fx">The loud break is the cheap one: an error names itself. The quiet ones cannot be seen by reading the page, so what the firm writes down has to name the model, the date and the test.</div>';
     out.className='readout on';out.innerHTML=d;
-    tbl.innerHTML=table();
-    reveal.classList.remove('hidden');scrollers();
+    tbl.innerHTML=table(committed);
+    reveal.classList.remove('hidden');
+    msg.textContent=committed?'Committed. The reveal is open below.':'Opened without committing.';
+    paint();
+    try{reveal.focus({preventScroll:true})}catch(e1){}
+    try{if(reveal.scrollIntoView)reveal.scrollIntoView({block:'nearest'})}catch(e2){}
   }
   stepsEl.addEventListener('click',function(e){var b=e.target&&e.target.closest?e.target.closest('[data-cs]'):null;if(!b||locked)return;pickS=+b.getAttribute('data-cs');paint()});
   whyEl.addEventListener('click',function(e){var b=e.target&&e.target.closest?e.target.closest('[data-cw]'):null;if(!b||locked)return;pickW=b.getAttribute('data-cw');paint()});
-  commit.onclick=function(){
-    if(locked||pickS<0||pickW===null)return;
-    locked=true;show(true);paint();mark('gcommit');
-    try{reveal.focus({preventScroll:true})}catch(e1){}
-    try{if(reveal.scrollIntoView)reveal.scrollIntoView({block:'nearest'})}catch(e2){}
-  };
-  if(skip)skip.onclick=function(){
-    if(locked)return;
-    show(false);mark('gcommit');
-    try{reveal.focus({preventScroll:true})}catch(e1){}
-    try{if(reveal.scrollIntoView)reveal.scrollIntoView({block:'nearest'})}catch(e2){}
-  };
+  commit.onclick=function(){if(locked||pickS<0||pickW===null)return;show(true)};
+  if(skip)skip.onclick=function(){if(!locked)show(false)};
+
+  /* ---- call 2: the count out of eight ---- */
+  var NEW_OK=1,OLD_OK=6,nHost=$('c5N'),o2=$('c5Out2');
+  if(nHost&&o2&&$('c5Lock2')){
+    var nums=[];for(var n=0;n<=8;n++)nums.push(String(n));
+    var nPick=mkPick(nHost,nums,{change:function(){lk2.upd()}});
+    var icons=function(ok,you){var h='<div class="icons" role="img" aria-label="'+ok+' of 8 drafts kept the layout'+(you>=0?'; your count was '+you:'')+'">';
+      for(var i=0;i<8;i++)h+='<i class="'+(i<ok?'ok':'bad')+(you>=0&&i<you?' you':'')+'">'+(i<ok?'✓':'⚑')+'</i>';return h+'</div>'};
+    var lk2=wireLock({lock:$('c5Lock2'),show:$('c5Show2'),msg:$('c5Msg2'),gate:'gcommit',empty:function(){return nPick.one()<0},
+      emptyMsg:'Pick a count from 0 to 8 first, or show the count without one.',
+      reveal:function(ans){
+        var g=ans?nPick.one():-1;nPick.freeze([NEW_OK],!!ans);
+        var h='<span class="striplab">Replacement, same prompt'+(g>=0?' · the gold outline is your count':'')+'</span>'+icons(NEW_OK,g)+
+              '<span class="striplab">Old model, same prompt</span>'+icons(OLD_OK,-1);
+        if(g>=0){h+='<p><b>You said '+g+' of 8. It was 1 of 8'+(g===1?'.':', '+Math.abs(g-1)+' away.')+'</b> ';
+          h+=(g>=6?'Most people sit here, because the figures were perfect. The figures were never the risk. The layout rule lived in the old model’s habits, not in the prompt.':
+              g>=2?'You expected some drift. It was nearly total: 7 of 8 nested their bullets.':
+              'Close. Notice the second row: the old model itself passed 6 of 8. A baseline is a measurement, not a pass.')+'</p>';}
+        else h+='<p><b>1 of 8.</b> Seven of the eight nested their bullets a second level. The old model itself passed 6 of 8: a baseline is a measurement, not a pass.</p>';
+        h+='<p>The counts are rows 1 and 2 of the maintenance log, Document 5B, which opens next with the one-pager '+CHIPCASE+'.</p>';
+        o2.innerHTML=h;
+      }});
+  }
   paint();
+})();
+
+/* ===== 3 deliverable: the instruction the draft does not follow (click-document-set) =====
+   The seven are quoted from the task in #preTask. Truth: "Address them as "you"." Document 5A has no
+   "you" or "your" and names Meg and David throughout. The capture itself is never edited: on reveal the
+   names are wrapped in a highlight in the live page only. */
+(function(){
+  var host=$('dlvSeven'),lock=$('dlvLock'),show=$('dlvShow'),msg=$('dlvMsg'),out=$('dlvOut'),doc=$('docOnePager');
+  if(!host||!lock||!out)return;
+  var SEVEN=[
+   {q:'in plain English for two people who are not finance specialists',f:'Arguable. &lsquo;By tax character&rsquo; is not plain to everyone, and a person has to judge that. But one instruction is broken outright.'},
+   {q:'Address them as "you".',f:'Right. The task said &lsquo;you&rsquo;; the draft says &lsquo;Meg&rsquo;s&rsquo; and &lsquo;David&rsquo;s&rsquo; from start to finish.'},
+   {q:'No more than 300 words.',f:'190 words on this page&rsquo;s count. Check 3 counts them.'},
+   {q:'exactly three headings, with bullets under each',f:'Three headings, bullets under each. Check 2 counts them.'},
+   {q:'Every bullet starts at the left margin: no nested bullets',f:'Flat in this draft. This is the rule rows 2 to 4 of the log fought for, and check 2 now tests it.'},
+   {q:'Say that the amounts are synthetic estimates in 2026 dollars.',f:'The first bullet under the second heading says so, and the advisor&rsquo;s ten-statement check lists it.'},
+   {q:'End with one sentence, not a heading, saying that this page decides nothing about when to claim, how much to convert or how much to spend.',f:'The last line says exactly that.'}
+  ];
+  var TRUE=1,CHECKS=['Figures','Layout','Length','Limits','Dates and windows'];
+  var pick=mkPick(host,SEVEN.map(function(s,i){return (i+1)+'. &ldquo;'+esc(s.q)+'&rdquo;'}),{change:function(){wl.upd();if(msg&&!wl.done())msg.textContent='Lock it when it is your pick.'}});
+  function hilite(){
+    if(!doc||!document.createTreeWalker)return 0;
+    var body=doc.querySelector('.doc-body');if(!body)return 0;
+    var w=document.createTreeWalker(body,NodeFilter.SHOW_TEXT,null),nodes=[],n,c=0;
+    while((n=w.nextNode()))nodes.push(n);
+    nodes.forEach(function(t){
+      var parts=t.nodeValue.split(/\b(Meg|David)\b/);if(parts.length<2)return;
+      var f=document.createDocumentFragment();
+      parts.forEach(function(s,i){if(i%2){var m=document.createElement('mark');m.className='cf-you';m.textContent=s;f.appendChild(m);c++}else if(s)f.appendChild(document.createTextNode(s))});
+      t.parentNode.replaceChild(f,t)});
+    return c;
+  }
+  var wl=wireLock({lock:lock,show:show,msg:msg,gate:'gdeliv',empty:function(){return pick.one()<0},
+   emptyMsg:'Pick one of the seven first, or show the one without picking.',
+   reveal:function(ans){
+    var g=ans?pick.one():-1;pick.freeze([TRUE],!!ans);
+    var c=hilite(),h='';
+    if(g>=0)h='<p><b>'+(g===TRUE?'':'Your pick, instruction '+(g+1)+': ')+'</b>'+SEVEN[g].f+(g===TRUE?'':' The broken one is instruction 2, &ldquo;Address them as &lsquo;you&rsquo;.&rdquo; The draft says &lsquo;Meg&rsquo;s&rsquo; and &lsquo;David&rsquo;s&rsquo; from start to finish.')+'</p>';
+    else h='<p><b>Instruction 2:</b> &ldquo;Address them as &lsquo;you&rsquo;.&rdquo; The draft says &lsquo;Meg&rsquo;s&rsquo; and &lsquo;David&rsquo;s&rsquo; from start to finish.</p>';
+    h+='<p>Document 5A above now has '+(c?'each of the '+c+' places it names Meg or David':'every Meg and David')+' marked: each is a place the task asked for &ldquo;you&rdquo;. The draft has no &ldquo;you&rdquo; in it.</p>';
+    h+='<span class="striplab">The five checks every draft was put through, and the one nobody wrote</span><ul class="ck6">'+CHECKS.map(function(n,i){return '<li>'+(i+1)+'. '+n+'<span>8 of 8</span></li>'}).join('')+'<li class="new">6. Form of address<span>never written</span></li></ul>';
+    h+='<p>Five checks, 8 of 8, and one instruction nobody tested. A rule that is not in the checks is a rule nobody runs. Sending it back or accepting the third person for a file copy is the advisor&rsquo;s call, and either way it earns a row.</p>';
+    out.innerHTML=h;
+   }});
 })();
 
 /* ===== 3 deliverable: print ===== */
@@ -1868,31 +2115,94 @@ document.addEventListener('click',function(e){
   var lab=b.getAttribute('aria-describedby'),what=(lab&&$(lab))?$(lab).textContent.split(' · ')[0]:'the text';
   copyText(b,box.textContent,what)});
 
+/* ===== 4 how it was built: what the 24 drafts cost (estimate-then-reveal) =====
+   Truth: about $0.15, the figure this section's cost note gives for the 24 replacement drafts
+   (24 x about $0.0062 at the Sonnet 5.5 rates in the tier table). Nine stops, each about three times the last. */
+(function(){
+  var host=$('bltScale'),lock=$('bltLock'),show=$('bltShow'),msg=$('bltMsg'),out=$('bltOut');
+  if(!host||!lock||!out)return;
+  var STOPS=[0.01,0.05,0.15,0.5,1.5,5,15,50,150],LAB=['1 cent','5 cents','15 cents','50 cents','$1.50','$5','$15','$50','$150'],TRUE=2;
+  var pick=mkPick(host,LAB,{change:function(){wl.upd();if(msg&&!wl.done())msg.textContent='Lock it when it is your pick.'}});
+  var wl=wireLock({lock:lock,show:show,msg:msg,gate:'gbuilt',empty:function(){return pick.one()<0},
+   emptyMsg:'Pick an amount first, or show the fee without guessing.',
+   reveal:function(ans){
+    var g=ans?pick.one():-1;pick.freeze([TRUE],!!ans);
+    var h='';
+    if(g>=0){
+      var r=STOPS[g]/STOPS[TRUE],rt=g===TRUE?'the fee':(r>1?'about '+Math.round(r).toLocaleString('en-US')+' times the fee':(Math.round(1/r)===3?'about a third of the fee':'about one fifteenth of the fee'));
+      h='<p><b>You said '+LAB[g]+': '+rt+'.</b> '+
+        (g>=5?'A fair guess if testing sounds like a project. The fee was fifteen cents. What the test cost was attention: someone read 24 drafts against five checks.':
+         g>=3?'Right order of thinking, still high. The fee was fifteen cents.':
+         'Right. So fees are never the reason to read one draft and call it tested.')+'</p>';
+    }else h='<p><b>About 15 cents.</b> Fees are never the reason to read one draft and call it tested. What the test cost was attention: someone read 24 drafts against five checks.</p>';
+    h+='<p>The marked stop is the fee. The arithmetic is under the cost table below: about 0.6 of a cent a draft on the model used, 24 times '+CHIPCASE+'.</p>';
+    out.innerHTML=h;
+   }});
+})();
+
+/* ===== 6 continue: one line for a workflow of your own (commit-first-checklist) =====
+   The reveal shows the first three lines of the MODEL block, read from #preSkill so it cannot drift. */
+(function(){
+  var inp=$('nxLine'),show=$('nxShow'),skip=$('nxSkip'),msg=$('nxMsg'),rev=$('nxRev'),model=$('nxModel'),ticks=$('nxTicks'),out=$('nxOut'),ask=$('nxAsk'),sk=$('preSkill');
+  if(!inp||!show||!rev||!model||!ticks||!out)return;
+  var T=['Names a model by its id','Names a date','Names a test to run before that date'],done=false,pick=null,wrote=false;
+  function has(){return inp.value.replace(/\s+/g,'').length>0}
+  inp.addEventListener('input',function(){if(done)return;show.disabled=!has();if(msg)msg.textContent=has()?'Now open the firm’s lines.':'Type a line first.'});
+  function count(){
+    if(!wrote){out.innerHTML='';return}
+    var on=pick.get(),miss=T.filter(function(_,i){return on.indexOf(i)<0}).map(function(s){return s.charAt(0).toLowerCase()+s.slice(1)});
+    var h='<p><b>Your line has '+on.length+' of 3.'+(miss.length?' Missing: '+miss.join('; ')+'.':'')+'</b>';
+    if(!on.length)h+=' Most first lines say &lsquo;check it still works&rsquo;. The firm&rsquo;s line says on what, by when, against which test.';
+    out.innerHTML=h+'</p>';
+  }
+  function open(w){
+    if(done)return;done=true;wrote=w;show.disabled=true;if(skip)skip.disabled=true;inp.readOnly=true;
+    var m=sk?/MODEL\n([\s\S]*?)\nChanged/.exec(sk.textContent):null;
+    model.textContent=m?m[1]:'';
+    pick=mkPick(ticks,T,{multi:true,change:count});
+    if(!w){pick.freeze(null);if(ask)ask.textContent='Three things the firm’s lines do.'}
+    rev.classList.remove('hidden');count();
+    if(msg)msg.textContent=w?'Your line is fixed. Tick what it already does.':'Shown without a line of your own.';
+    if(w)mark('gnext');
+  }
+  show.onclick=function(){if(has())open(true)};
+  if(skip)skip.onclick=function(){open(false)};
+})();
+
 /* ===== 5 check yourself: commit-first-mcq ===== */
 var CHK=[
- {t:'File the one-pager now. The figures were right in all eight drafts, and the figures are what the clients read.',
-  f:'Right figures answer check 1 only. The row says 4 of 8 drafts pass all five, so a draft filed on this prompt is a draw, and a workflow that passes half the time has not been fixed.'},
  {t:'Drop the layout check from SKILL.md, since the figures are what matter and every figure was right.',
   f:'That moves the standard to fit the model and leaves the rule unwritten. If the firm decides one level of bullets no longer matters, that decision gets its own row with its own date. Dropping the check because a draft fails it does not.'},
  {t:'Write a stronger fix, record its exact words in a new row, and re-run all eight drafts through all five checks.',
   f:'Row 4 did exactly this: two sentences, the hash a8d11455f8e1, and 8 of 8 on the replacement and 8 of 8 on the old id. A changed prompt re-runs the whole set because a fix can move any answer, and the exact words are what let a stranger apply it again.'},
+ {t:'File the one-pager now. The figures were right in all eight drafts, and the figures are what the clients read.',
+  f:'Right figures answer check 1 only. The row says 4 of 8 drafts pass all five, so a draft filed on this prompt is a draw, and a workflow that passes half the time has not been fixed.'},
  {t:'Go back to claude-sonnet-4-5-20250929, which nested no bullets in the eight baseline drafts.',
-  f:'The old id retires on 30 November 2026, and requests to retired models will fail <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span>. A rollback with an end date is a delay, not a fix.'}];
-var CHKOK=2;
+  f:'It nested none, which makes this tempting. That model was retired on 30 November 2026 and requests to it fail <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span>. There is nothing to go back to; before the date it would have been a delay, not a fix.'}];
+var CHKOK=1;
 (function(){
   var host=$('chkVote');if(!host)return;
-  var picked=false;
+  var picked=false,sh=$('chkShow');
   host.innerHTML=CHK.map(function(o,i){
     return '<button type="button" class="vopt" data-ck="'+i+'" aria-pressed="false"><span class="vk">'+'ABCD'.charAt(i)+'</span><span>'+esc(o.t)+'</span></button>'}).join('');
+  function fin(i){
+    picked=true;if(sh)sh.disabled=true;
+    all('[data-ck]',host).forEach(function(x){x.setAttribute('aria-disabled','true')});
+    var out=$('chkOut');
+    if(i<0){out.className='readout on';out.innerHTML='<span class="cz">The answer, shown without a pick</span>The next row is B. '+CHK[CHKOK].f;return}
+    var ok=i===CHKOK;
+    out.className='readout '+(ok?'on':'bad');
+    out.innerHTML='<span class="cz">'+(ok?'Right':'Not this one')+'</span>'+CHK[i].f+
+      (ok?'':'<div class="fx">The next row is B. '+CHK[CHKOK].f+'</div>');
+    mark('gcheck')}
   host.addEventListener('click',function(e){
     var b=e.target.closest('[data-ck]');if(!b||picked)return;
-    picked=true;var i=+b.dataset.ck,ok=i===CHKOK;
+    var i=+b.dataset.ck;
     all('[data-ck]',host).forEach(function(x){var on=x===b;
       x.classList.toggle('on',on);x.setAttribute('aria-pressed',on?'true':'false')});
-    var out=$('chkOut');out.className='readout '+(ok?'on':'bad');
-    out.innerHTML='<span class="cz">'+(ok?'Right':'Not this one')+'</span>'+CHK[i].f+
-      (ok?'':'<div class="fx">The next row is C. '+CHK[CHKOK].f+'</div>');
-    mark('gcheck')})})();
+    fin(i)});
+  if(sh)sh.onclick=function(){if(!picked)fin(-1)};
+})();
 })();
 </script>
 
