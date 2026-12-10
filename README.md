@@ -9,14 +9,15 @@ source the site is built from.
 
 ## What these lessons are
 
-Each session is one interactive HTML page. There is nothing to install, no
-account to create, and no login. Open a session in any current desktop browser
-and work down the page.
+Each session is one interactive HTML page. The pages themselves need nothing
+installed and no login. The course does need one thing of yours: a paid Claude
+account, which the setup page walks you through. Open a session in any current
+desktop browser and work down the page.
 
-The lessons are not slides. Roughly every section asks you to do something:
-sort a list, run a sampler, score your own prompt, commit to a prediction
-before the answer opens. Reading a session without working it will take a
-third of the time and teach a fraction of the material.
+The lessons are not slides. Every section opens with a question you answer and
+lock before the answer is shown: rank, sort, estimate, flag, write a line.
+Reading a session without working it will take a third of the time and teach a
+fraction of the material.
 
 ## Your work is not saved
 
@@ -48,8 +49,8 @@ is never stored, never appears in a link, and is gone the moment you reload.
 
 Three things worth knowing before you use it:
 
-- **Nothing depends on it.** Every exercise works, and every gate completes,
-  with no key. Nothing is graded on it.
+- **Nothing depends on it.** Every exercise works with no key, on captured
+  runs. Nothing is graded on it.
 - **Do not send client information through it.** Google's terms for the free
   tier let it use what you submit to improve its products, and let human
   reviewers read it. A Claude API key runs under Anthropic's Commercial Terms,
@@ -70,34 +71,36 @@ Three things worth knowing before you use it:
 ## How to use a lesson
 
 - Work top to bottom. Later sections assume the earlier ones.
-- Answer panels stay shut until you open them. Commit to an answer first; the
-  sequencing is the point, and a wrong answer you committed to beats a right
-  one you read.
+- Answer panels stay shut until you lock an answer. Commit to an answer first;
+  the sequencing is the point, and a wrong answer you committed to beats a
+  right one you read. A second button on each task shows the key without an
+  answer; using it skips the part that does the teaching.
 - Each session splits into a **core** of about an hour that always runs, and an
-  **appendix** of optional depth. Gold links in the core point down to the
-  appendix material that belongs at that moment, and every appendix section
-  links back to where it came from.
+  **appendix** of optional depth; the setup page has no appendix. Gold links in
+  the core point down to the appendix material that belongs at that moment, and
+  every appendix section links back to where it came from.
 - A control at the top of each lesson filters the appendix by depth
-  (foundational, standard, advanced) or hides it entirely for the short
-  version.
-- The **Shift+U** label on the lesson pages that carry it is the instructor's
-  reveal-all override. Using it yourself skips the part that does the teaching.
+  (foundational, standard and, where a lesson has it, advanced) or hides it
+  entirely for the short version.
+- The **Shift+U** label in each lesson's top bar is the reveal-all override: it
+  shows every answer and cannot be undone until you reload.
 - Each session has a **case file** (`cases/case-N.html`) to open before class: a
   finished advisor deliverable set up as a problem, your call first, then how it
   was built, with the model and date of every captured output. The lesson opens
-  on the same case, and the Case link in its top bar takes you back to the file.
+  on the same case, and a link in that opening section takes you back to the
+  file. The Case facts button on every page opens the household's figures.
 - Printing works. Print preview gives you a clean copy without the navigation.
 
 ## The sessions
 
 | # | Title | Link | Case file (open before class) |
 |---|---|---|---|
-| 0 | Start here: setup and click-along (self-paced, about an hour) | [session-0.1](session-0.1/) | [case-1](cases/case-1.html) is the first thing to open after setup |
-| 1 | Prediction, Model Tiers, and the Cost of Using Them | [session-1](session-1/) | [Case 1: intake summary and risk-profile letter](cases/case-1.html) |
-| 2 | Practical AI Usage in Daily Advisory Workflows | [session-2](session-2/) | [Case 2: Roth conversion email and citation log](cases/case-2.html) |
-| 3 | Gathering and Documenting Client Information | [session-3](session-3/) | [Case 3: annual-review notes to CRM tasks and a follow-up email](cases/case-3.html) |
-| 4 | Compliance, Security and Responsible Use | [session-4](session-4/) | [Case 4: de-identified file, vendor decision and breach timeline](cases/case-4.html) |
-| 5 | Final Project and Advisor Use Case Deep Dive | [session-5](session-5/) | [Case 5: retirement-income one-pager and maintenance log](cases/case-5.html) |
+| 0.1 | Start here: setup and click-along (self-paced, about an hour) | [session-0.1](session-0.1/index.html) | [case-1](cases/case-1.html) is the first thing to open after setup |
+| 1 | Prediction, Model Tiers, and the Cost of Using Them | [session-1](session-1/index.html) | [Case 1: intake summary and risk-profile letter](cases/case-1.html) |
+| 2 | Practical AI Usage in Daily Advisory Workflows | [session-2](session-2/index.html) | [Case 2: Roth conversion email and citation log](cases/case-2.html) |
+| 3 | Gathering and Documenting Client Information | [session-3](session-3/index.html) | [Case 3: annual-review notes to CRM tasks and a follow-up email](cases/case-3.html) |
+| 4 | Compliance, Security and Responsible Use | [session-4](session-4/index.html) | [Case 4: de-identified file, vendor decision and breach timeline](cases/case-4.html) |
+| 5 | Final Project and Advisor Use Case Deep Dive | [session-5](session-5/index.html) | [Case 5: retirement-income one-pager and maintenance log](cases/case-5.html) |
 
 Session dates, deadlines, submission and grading are set by the instructor
 outside this site. Lessons are updated in place across cohorts, so a date
@@ -120,9 +123,9 @@ household, injected from the same `CASE.md` block, so a figure on a case page is
 the figure on every lesson.
 
 It is also **not your final-project dataset**. Part 1 is built on a real
-recurring task from your own practice, using your own synthetic or
-de-identified data. A workflow built around the Coles fails the handoff test,
-because your reviewer already knows every input.
+recurring task from your own practice, using synthetic data you construct
+yourself. A workflow built around the Coles fails the handoff test, because
+your reviewer already knows every input.
 
 ## How claims are evidenced
 
@@ -133,13 +136,14 @@ themselves to the standard they teach.
   source itself was opened and the claim read from it; **M** the claim rests on
   secondary reports, or on a primary source that could only be confirmed
   through excerpts rather than opened in full; **L** illustrative or contested.
-  Each chip resolves to a numbered entry in that lesson's footer.
+  Each chip resolves to an entry in the Sources tab of that page's Case facts
+  panel.
 - Where published sources disagree, both figures are shown rather than averaged
   or quietly resolved.
 - **Some exhibits are deliberately wrong.** Fabricated citations are planted as
   exercise material, and every one is labelled as such on the page where it
-  appears and again in the footer. If you find something that looks fabricated,
-  check whether it is labelled before you report it.
+  appears and again in the page's source list. If you find something that
+  looks fabricated, check whether it is labelled before you report it.
 - Model prices and capability benchmarks carry an as-of date and move fast.
   Verify any figure before relying on it outside the classroom.
 
@@ -153,9 +157,9 @@ teaches or acts on it.
 
 ## Revision history
 
-Every substantive change is recorded in [the changelog](changelog/), newest
-first. Lessons are updated in place, so the page you open is always current and
-there are no version numbers to track.
+Every substantive change is recorded in [the changelog](changelog/index.html),
+newest first. Lessons are updated in place, so the page you open is always
+current and there are no version numbers to track.
 
 Maintainers and contributors: see [MAINTAINING.md](MAINTAINING.md), and
 [EDITORIAL.md](EDITORIAL.md) for the rules the prose in these lessons is
