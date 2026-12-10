@@ -2578,6 +2578,44 @@ dl.gloss dd{margin:2px 0 0;font-size:var(--fs-small);line-height:1.5;color:var(-
 #sCase .c5b2{margin-top:18px;padding-top:14px;border-top:1px dashed var(--line)}
 #sCase .c5since{margin:16px 0 0}
 #sCase .c5since li{margin:5px 0}
+/* s1 panel A (Pass G): six tool lines, a lock, then the vendors' calendar as rows. HTML and CSS, no SVG. */
+#s1 .s1-lines{display:flex;flex-direction:column;gap:6px;margin:8px 0 10px}
+#s1 .s1-lines .pk{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;font-size:var(--fs-small);line-height:1.45}
+#s1 .s1-lines .pk b{flex:none;font-family:var(--font-code)}
+#s1 .s1-lines .pk code{font-family:var(--font-code);font-size:.92em;overflow-wrap:anywhere}
+#s1 .s1-lines .pk[aria-pressed=true]::before{content:"\2713\00a0";flex:none;font-weight:700}
+.cal{margin:10px 0 0}
+.cal .calhd{display:flex;justify-content:space-between;font-family:var(--font-code);font-size:var(--fs-label);color:var(--muted);margin:0 0 2px;padding-left:160px}
+.calrow{display:grid;grid-template-columns:150px minmax(0,1fr);gap:2px 10px;align-items:center;padding:6px 0;border-top:1px solid var(--line);font-size:var(--fs-label);line-height:1.4}
+.calrow.rule{border-top:2px solid var(--ink)}
+.calrow .nm{font-family:var(--font-display);font-weight:600;font-size:var(--fs-small);min-width:0;overflow-wrap:anywhere}
+.calrow .nm small{display:block;font-family:var(--font-ui);font-weight:600;font-size:var(--fs-label);color:var(--muted)}
+.calrow .nm small.Deprecated,.calrow .nm small.set{color:var(--gold)}
+.calrow .nm small.Retired{color:var(--warn)}
+.calrow .nm small.Active{color:var(--on)}
+.caltrk{position:relative;height:16px;min-width:0}
+.caltrk::before{content:"";position:absolute;left:0;right:0;top:7px;height:2px;background:var(--line)}
+.caltrk .bar{position:absolute;left:0;top:5px;height:6px;border-radius:3px;background:var(--off)}
+.caltrk .bar.on{background:var(--on)}
+.caltrk .dep{position:absolute;top:5px;height:6px;background:repeating-linear-gradient(90deg,var(--gold) 0 3px,transparent 3px 6px)}
+.caltrk .x{position:absolute;top:-2px;transform:translateX(-50%);font-family:var(--font-code);font-weight:700;color:var(--warn);line-height:20px}
+.caltrk .fl{position:absolute;top:3px;width:10px;height:10px;margin-left:-5px;border-radius:50%;border:2px solid var(--on);background:var(--card)}
+.caltrk .now{position:absolute;top:-6px;bottom:-6px;width:0;border-left:1.5px dashed var(--ink)}
+.calrow .dt{grid-column:2;font-family:var(--font-code);color:var(--muted);min-width:0;overflow-wrap:anywhere}
+.calrow.mine{background:var(--gold-bg)}
+.calrow.mine .nm,.calrow.mine .dt{padding-left:6px}
+.calkey{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px;font-family:var(--font-code);font-size:var(--fs-label);color:var(--muted)}
+.calkey li{display:flex;align-items:center;gap:6px}
+.calkey i{display:inline-block;width:18px;height:6px;border-radius:3px;background:var(--off)}
+.calkey i.on{background:var(--on)}.calkey i.dep{background:repeating-linear-gradient(90deg,var(--gold) 0 3px,transparent 3px 6px)}
+.calkey i.now{width:0;height:14px;border-left:1.5px dashed var(--ink);background:none;border-radius:0}
+.calkey i.fl{width:10px;height:10px;border-radius:50%;border:2px solid var(--on);background:var(--card)}
+@media(max-width:640px){.calrow{grid-template-columns:minmax(0,1fr)}.calrow .dt{grid-column:1}.cal .calhd{padding-left:0}}
+#s1 .s1-fb{list-style:none;margin:10px 0 0;padding:0}
+#s1 .s1-fb li{font-size:var(--fs-small);line-height:1.5;margin:0 0 8px;max-width:74ch}
+#s1 .s1-gkt tr.you td{background:var(--gold-bg);font-weight:600}
+#s1 .s1-explore{margin:12px 0 0}
+#s1 .s1-explore label{display:flex;justify-content:space-between;gap:10px;font-size:var(--fs-small)}
 </style></head>
 <body>
 <div id="topbar" data-outline-bar></div>
@@ -3293,54 +3331,47 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <section class="slide" id="s1" data-nav="The tools change">
   <div class="eyebrow"><span>02 &middot; The tools change</span><span class="mins">5 min</span></div>
   <h2>The Model Your Workflow Runs On Will Retire</h2>
-  <p class="big">Every current and legacy model on Anthropic&rsquo;s own calendar has a retirement date or a not-sooner-than date. Pin a workflow to one and drag the day forward. Then build the two lines that let a skill outlive the model it was written on.</p>
+  <p class="big">Every model a firm&rsquo;s tools run on has a public end date or will get one. Read the calendar for the whole tool list, not for one tool. Then build the two lines that let a skill outlive the model it was written on.</p>
 
-  <div class="panel" data-task="t-s1" data-comp="parameter-sandbox">
+  <div class="panel" data-task="t-s1" data-comp="click-document-set">
     <span class="do">Do this now: 2 minutes</span>
-    <h4>Pin It, Then Drag the Day</h4>
-    <p class="hint">Pick what the package pins the workflow to, then drag the day. Watch the status.</p>
-    <div class="s1-ctl">
-      <span class="plab">1 &middot; Pin the workflow to</span>
-      <div id="s1Pins" class="s1-pins" role="group" aria-label="What the package pins the workflow to">
-        <button class="btn sel mini" type="button" aria-pressed="false" data-pin="0" aria-label="A: the model the package named, Claude Sonnet 4.5"><b>A</b><span class="n">The model the package named</span><i class="s1-tag">Claude Sonnet 4.5</i></button>
-        <button class="btn sel mini" type="button" aria-pressed="false" data-pin="1" aria-label="B: the current replacement, Claude Sonnet 5.5"><b>B</b><span class="n">The current replacement</span><i class="s1-tag">Claude Sonnet 5.5</i></button>
-        <button class="btn sel mini" type="button" aria-pressed="false" data-pin="2" aria-label="C: whatever the app picks today"><b>C</b><span class="n">Whatever the app picks today</span><i class="s1-tag">No model named</i></button>
+    <h4>Which of These Has a Stop Date?</h4>
+    <p class="hint" style="max-width:74ch">A firm lists the six places it uses an AI model. As of <span data-asof>7 December 2026</span>, tick every line whose model has stopped answering or has a published date on which it will. Then lock, and the vendors&rsquo; calendars answer.</p>
+    <p class="s1-simrow"><span class="sim">The firm and its tool list are constructed for this lesson <span class="conf l" data-src="src-case">L</span>. Model ids and dates are the vendors&rsquo; own <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-lifecycle-table-2026-12">H</span> <span class="conf h" data-src="src-openai-deprecations" data-fact="openai-api-deprecations-early-2027">H</span></span></p>
+    <div id="s1Lines" class="s1-lines" role="group" aria-label="Six lines of the firm&rsquo;s tool list. Tick each one whose model has stopped or has a published stop date."></div>
+    <div class="row"><button class="btn" id="s1Lock" type="button" data-empty data-commit>Lock my ticks</button><button class="btn sel mini" id="s1None" type="button" aria-pressed="false">None of them</button><button class="btn ghost mini" id="s1Show" type="button">Show the calendar without ticking</button></div>
+    <p id="s1Msg" class="dim cmsg" role="status" aria-live="polite">Tick at least one line, or press None of them.</p>
+    <div id="s1Rev" class="keyhide" style="display:none" tabindex="-1">
+      <div id="s1Out" class="mpanel has" aria-live="polite"></div>
+      <span class="plab" style="margin-top:14px">The vendors&rsquo; calendars, 1 June 2026 to 31 December 2027</span>
+      <div id="s1Cal" class="cal"></div>
+      <ul class="calkey" aria-hidden="true">
+        <li><i></i>served until the stop date</li>
+        <li><i class="dep"></i>notice given, still answering</li>
+        <li><b style="color:var(--warn)">&#10005;</b>stops on this date</li>
+        <li><i class="on"></i>will not stop before the circle</li>
+        <li><i class="fl"></i>floor date, not a stop date</li>
+        <li><i class="now"></i>the day shown</li>
+      </ul>
+      <div class="s1-explore">
+        <label for="s1Day"><span>After the reveal, move the day and watch the status words change. This earns nothing.</span><span id="s1DayVal" class="mono"></span></label>
+        <input type="range" id="s1Day" min="0" max="578" step="1" value="189">
       </div>
-      <span class="plab">2 &middot; Drag the day</span>
-      <div class="s1-day">
-        <label class="fl" for="s1Day"><span>Day: <span id="s1DayVal">4 October 2026</span></span></label>
-        <input type="range" id="s1Day" min="0" max="913" step="1" value="460" aria-valuetext="4 October 2026">
-        <div class="ticks s1-ticks" aria-hidden="true"><span>Jul 2025</span><span>Jan 2026</span><span>Jul 2026</span><span>Jan 2027</span><span>Jul 2027</span><span>Dec 2027</span></div>
-        <div id="s1Jump" class="row s1-jump" role="group" aria-label="Jump to a date on the calendar">
-          <button type="button" class="btn sel mini" data-jump="dep">30 Sep 2026 &middot; deprecated</button>
-          <button type="button" class="btn sel mini" data-jump="ret">30 Nov 2026 &middot; retires</button>
-          <button type="button" class="btn sel mini" data-jump="nst">28 Sep 2027 &middot; not sooner than</button>
-        </div>
-      </div>
+      <p class="cap s1-cap">Rows are Anthropic&rsquo;s lifecycle table as read on <span data-asof>7 December 2026</span> <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-lifecycle-table-2026-12">H</span> and, below the rule, three groups from OpenAI&rsquo;s API deprecations page read the same day <span class="conf h" data-src="src-openai-deprecations" data-fact="openai-api-deprecations-early-2027">H</span>. Each grey bar ends on the date the page gives; none has a drawn start. Rows that retired before June 2026 are left off.</p>
     </div>
-    <div id="s1Fig" class="s1-fig"></div>
-    <ul class="s1-key" aria-hidden="true">
-      <li><i class="s1-k off"></i>retired on the date shown</li>
-      <li><i class="s1-k dep"></i>deprecated: the notice period</li>
-      <li><i class="s1-k on"></i>current lineup, not retired sooner than</li>
-      <li><i class="s1-k leg"></i>legacy, still served</li>
-      <li><i class="s1-k brief"></i>the brief, on the cursor</li>
-    </ul>
-    <p class="cap s1-cap">Dates and lifecycle terms from Anthropic&rsquo;s deprecation page and models overview, opened 12 October 2026 <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span> <span class="conf h" data-src="src-anthropic-models-overview" data-fact="claude-model-ids-and-retirements">H</span>. Each bar ends on the date the page gives; none has a drawn start. The brief and its pin are constructed for this lesson <span class="conf l" data-src="src-case">L</span>.</p>
-    <div id="s1Out" class="mpanel" aria-live="polite"><span class="hd">Status</span><span class="nil">Pin the workflow first: A, B or C. Then drag the day.</span></div>
   </div>
 
   <div class="panel s1-gatep">
     <span class="do">Then this: 3 minutes</span>
     <h4>The Gate and the Scorecard</h4>
-    <p class="hint">Drag one model gate and one quality rule onto the skill card, or click a rule and then its slot. Then press Advance the model and read what each generation does to the skill.</p>
-    <p class="s1-simrow"><span class="sim">The skill, the generations after the next one and their results are constructed for this lesson <span class="conf l" data-src="src-case">L</span></span></p>
+    <p class="hint">Drag one model gate and one quality rule onto the skill card, or click a rule and then its slot. Then press Advance the model four times and read what each step does to the skill.</p>
+    <p class="s1-simrow"><span class="sim">The skill, the two later releases and every result are constructed for this lesson <span class="conf l" data-src="src-case">L</span></span></p>
     <div class="s1-build">
       <div class="s1-tray">
         <span class="plab">Model gate &middot; pick one</span>
         <div class="s1-chips" id="s1Gates" role="group" aria-label="Three model gates: drag one onto the skill card, or click it and then the gate slot">
-          <button class="s1-rule" type="button" data-drag data-kind="gate" data-k="pin" aria-pressed="false"><b>A</b><span>Run only on Claude Sonnet 4.5, the model it was written on</span></button>
-          <button class="s1-rule" type="button" data-drag data-kind="gate" data-k="two" aria-pressed="false"><b>B</b><span>Run only on the two newest generations on the vendor&rsquo;s current list. Otherwise stop and say which are allowed</span></button>
+          <button class="s1-rule" type="button" data-drag data-kind="gate" data-k="pin" aria-pressed="false"><b>A</b><span>Run only on Claude Sonnet 4.5, the model the builder tested on</span></button>
+          <button class="s1-rule" type="button" data-drag data-kind="gate" data-k="two" aria-pressed="false"><b>B</b><span>Run only on the two newest Sonnet models the vendor still serves. Otherwise stop and say which are allowed</span></button>
           <button class="s1-rule" type="button" data-drag data-kind="gate" data-k="any" aria-pressed="false"><b>C</b><span>Run on whatever model the app has today</span></button>
         </div>
         <span class="plab">Quality rule &middot; pick one</span>
@@ -3365,18 +3396,22 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div id="s1GFig" class="s1-gfig"></div>
     <div id="s1GOut" class="mpanel" aria-live="polite"><span class="hd">What happens</span><span class="nil">Fill both slots, then advance the model.</span></div>
     <div id="s1GKey" class="mpanel keyhide" style="display:none"></div>
-    <div class="row" style="margin-top:12px"><button class="btn ghost mini" id="s1Copy" type="button">Copy the two lines</button><span id="s1CopyMsg" class="dim cmsg" aria-live="polite"></span></div>
+    <div class="row" style="margin-top:12px"><button class="btn ghost mini" id="s1Copy" type="button" disabled>Copy the two lines</button><span id="s1CopyMsg" class="dim cmsg" aria-live="polite"></span></div>
   </div>
 
   <ul class="pts">
-    <li><b>The calendar is public.</b> Anthropic lists every retirement with a date and names the replacement; it promises at least 60 days&rsquo; notice; the current lineup is four models, and older models stay served as legacy until their own dates <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span> <span class="conf h" data-src="src-anthropic-models-overview" data-fact="claude-model-ids-and-retirements">H</span>.</li>
-    <li><b>A scorecard outlives a model.</b> &ldquo;Looks right&rdquo; compares the brief with your memory of the last one. Five named checks compare it with what right looks like, on any model, and tell you which check a new generation broke.</li>
-    <li><b>A gate is a rule in the skill.</b> A skill file can name the model it runs on, and a firm can lock the list of models any session may use <span class="conf h" data-src="src-claude-code-skills">H</span> <span class="conf h" data-src="src-claude-code-settings">H</span>. The gate here reads the vendor&rsquo;s current list and allows the two newest generations, so you approve once per release and nothing older runs by accident.</li>
+    <li><b>Three words.</b> Active: served, with a floor date it will not stop before. Deprecated: still answers, stop date set. Retired: requests fail <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-lifecycle-table-2026-12">H</span>.</li>
+    <li><b>Notice is about two months.</b> Anthropic promises at least 60 days. Sonnet 4.5 got 61 and Opus 4.5 got 60 <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-lifecycle-table-2026-12">H</span>.</li>
+    <li><b>Your vendors have calendars too.</b> Ask each one which model its tool runs on and where it publishes changes. OpenAI&rsquo;s list is public in the same way <span class="conf h" data-src="src-openai-deprecations" data-fact="openai-api-deprecations-early-2027">H</span>.</li>
+    <li><b>A scorecard outlives a model.</b> &ldquo;Looks right&rdquo; compares the brief with your memory of the last one. Five named checks compare it with what right looks like, on any model, and tell you which check a new release broke.</li>
+    <li><b>The gate is a sentence you write into the skill.</b> A skill file has a model field, but it sets the model only when you run the skill by name. When the assistant applies the skill on its own, the session keeps its model <span class="conf h" data-src="src-claude-code-skills">H</span>. A firm can lock the list of models any session may use <span class="conf h" data-src="src-claude-code-settings">H</span>. So the gate here is an instruction in the skill&rsquo;s own text: check which model the session is on, and stop if it is not one of the two newest.</li>
   </ul>
 
-  <p class="src">Anthropic, Model deprecations, platform.claude.com, opened 14 November 2026: the lifecycle terms, the dates and the notice period <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span>. Anthropic, Models overview, platform.claude.com, opened 14 November 2026: the current lineup and the legacy models <span class="conf h" data-src="src-anthropic-models-overview" data-fact="claude-model-ids-and-retirements">H</span>. Anthropic (2025), Commitments on model deprecation and preservation <span class="conf h" data-src="src-anthropic-deprecation-commitments">H</span>. Claude Code documentation, Skills and Settings, opened 4 October 2026: a skill&rsquo;s model field and the managed list of available models <span class="conf h" data-src="src-claude-code-skills">H</span> <span class="conf h" data-src="src-claude-code-settings">H</span>. OpenAI, Retiring GPT-4o and other ChatGPT models, as reported <span class="conf m" data-src="src-openai-retire-4o">M</span>. The skill card and the generations after the next are constructed for this lesson <span class="conf l" data-src="src-case">L</span>.</p>
+  <p class="deeper">Going deeper: <a href="#sE2">Appendix E2</a> writes the test set a scorecard runs on. <a href="#sE6">Appendix E6</a> keeps the log of each model change.</p>
 
-  <div class="check" data-gate="g2"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Pin the workflow, drag the day past a retirement, then fill both slots and advance the model.</div></div>
+  <p class="src">Anthropic, Model deprecations, platform.claude.com, read 7 December 2026: the lifecycle words, every date and the notice period <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-lifecycle-table-2026-12">H</span>. OpenAI, Deprecations, developers.openai.com, read 7 December 2026: the three shutdown dates <span class="conf h" data-src="src-openai-deprecations" data-fact="openai-api-deprecations-early-2027">H</span>. Claude Code documentation, Skills and Settings: a skill&rsquo;s model field and the managed list of available models <span class="conf h" data-src="src-claude-code-skills">H</span> <span class="conf h" data-src="src-claude-code-settings">H</span>. The firm, its tool list, the skill card and the two later releases are constructed for this lesson <span class="conf l" data-src="src-case">L</span>.</p>
+
+  <div class="check" data-gate="g2"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Lock your ticks on the six lines. Then fill both slots and advance the model four times.</div></div>
 </section>
 
 <section class="slide apx" id="sE3" data-nav="E3 &middot; Failure types" data-insert-after="s1" data-tier="foundational">
@@ -4954,187 +4989,140 @@ paint();
 /* ----- section s1 ----- */
 try{
 (function(){
-/* ================= s1 · the calendar: pin a workflow, drag the day =================
-   Anthropic's own lifecycle page and models overview (src-anthropic-deprecations,
-   src-anthropic-models-overview, both opened 12 October 2026) as rows on one timeline, July 2025
-   to December 2027: eight retirements, Sonnet 4.5's notice period, and every current and
-   legacy model's not-sooner-than date. Three pins: the model the package named (Sonnet 4.5),
-   its replacement (Sonnet 5.5), or whatever the app picks. A day slider moves a cursor; the
-   workflow card rides it on the pinned row and changes its stamp: RUNS, DEPRECATED, FAILS,
-   ACTIVE, CHECK, RUNS UNTESTED. No model id strings; product names as the pages print them. */
-var pinsEl=$('s1Pins'),day=$('s1Day'),dayVal=$('s1DayVal'),fig=$('s1Fig'),out=$('s1Out'),jump=$('s1Jump');
-if(!pinsEl||!day||!fig||!out)return;
-var T0=Date.UTC(2025,6,1),MAXD=913;
-function dayOf(iso){var p=iso.split('-');return Math.round((Date.UTC(+p[0],+p[1]-1,+p[2])-T0)/86400000)}
-var MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
-var MON3=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-function fmt(d){var t=new Date(T0+d*86400000);return t.getUTCDate()+' '+MON[t.getUTCMonth()]+' '+t.getUTCFullYear()}
-function fmt3(d){var t=new Date(T0+d*86400000);return t.getUTCDate()+' '+MON3[t.getUTCMonth()]+' '+t.getUTCFullYear()}
-var DEP=dayOf('2026-09-30'),RET=dayOf('2026-11-30'),NST=dayOf('2027-09-28'),TODAY=dayOf('2026-10-04');
-/* one row per entry on the two pages: end = retirement date; open = not-sooner-than date;
-   lineup = one of the four current models; legacy = still served; any = no model named */
-var ROWS=[
- {l:'Claude 2, 2.1, Sonnet 3',end:dayOf('2025-07-21')},
- {l:'Sonnet 3.5',end:dayOf('2025-10-28')},
- {l:'Opus 3',end:dayOf('2026-01-05')},
- {l:'Sonnet 3.7, Haiku 3.5',end:dayOf('2026-02-19')},
- {l:'Haiku 3',end:dayOf('2026-04-20')},
- {l:'Sonnet 4, Opus 4',end:dayOf('2026-06-15')},
- {l:'Opus 4.1',end:dayOf('2026-08-05')},
- {l:'Sonnet 4.5',dep:DEP,end:RET,hot:true},
- {l:'Haiku 4.5',open:dayOf('2026-10-15'),legacy:true},
- {l:'Opus 4.5',open:dayOf('2026-11-24'),legacy:true},
- {l:'Opus 4.6',open:dayOf('2027-02-05'),legacy:true},
- {l:'Sonnet 4.6',open:dayOf('2027-02-17'),legacy:true},
- {l:'Opus 4.7',open:dayOf('2027-04-16'),legacy:true},
- {l:'Opus 4.8',open:dayOf('2027-05-28'),legacy:true},
- {l:'Fable 5',open:dayOf('2027-06-09'),legacy:true},
- {l:'Sonnet 5',open:dayOf('2027-06-30'),legacy:true},
- {l:'Opus 5',open:dayOf('2027-07-24'),legacy:true},
- {l:'Fable 5.1',open:dayOf('2027-09-01'),legacy:true},
- {l:'Opus 5.5',open:dayOf('2027-09-22'),lineup:true},
- {l:'Sonnet 5.5',open:NST,lineup:true},
- {l:'Haiku 5.5',open:dayOf('2027-10-07'),lineup:true},
- {l:'Fable 5.2',open:dayOf('2027-11-09'),lineup:true},
- {l:'Whatever the app picks',any:true}
+/* ================= s1 panel A · which of these has a stop date? (Pass G) =================
+   Six lines of a constructed firm's tool list. The learner ticks the ones whose model has stopped or
+   has a published stop date, locks, and only then sees the vendors' calendars. The key is derived
+   from LIFE and OAI (FACTS claude-model-lifecycle-table-2026-12 and openai-api-deprecations-early-2027)
+   against AS_OF: a line is flagged when its row carries a retirement or shutdown date. No status is typed. */
+(function(){
+var host=$('s1Lines'),lock=$('s1Lock'),noneB=$('s1None'),showB=$('s1Show'),msg=$('s1Msg'),rev=$('s1Rev'),out=$('s1Out'),cal=$('s1Cal'),day=$('s1Day'),dayVal=$('s1DayVal');
+if(!host||!lock||!rev||!out||!cal)return;
+var LN=[
+ {t:'Retirement one-pager, as first written',id:'claude-sonnet-4-5-20250929',row:lifeRow('claude-sonnet-4-5-20250929')},
+ {t:'Retirement one-pager, after the swap',id:'claude-sonnet-5-5',row:lifeRow('claude-sonnet-5-5')},
+ {t:'Research assistant, set up last winter',id:'claude-opus-4-5',row:lifeRow('claude-opus-4-5-20251101')},
+ {t:'Quick-lookup helper',id:'claude-haiku-4-5-20251001',row:lifeRow('claude-haiku-4-5-20251001')},
+ {t:'Meeting note-taker, per its vendor’s help page',id:'whisper-1',pre:'transcription by ',post:' (OpenAI)',row:OAI[2],oai:true},
+ {t:'CRM email-draft add-in, per its vendor',id:'gpt-4o-2024-11-20',post:' (OpenAI)',row:OAI[1],oai:true}
 ];
-var NR=ROWS.length,PINROW=[7,19,22];
-var CHIP='<span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span>',CHIP2='<span class="conf h" data-src="src-anthropic-models-overview" data-fact="claude-model-ids-and-retirements">H</span>';
-
-/* ---------- the figure, built once ---------- */
-var W=680,AX0=150,AX1=552,DX=560,YAX=28,PITCH=20;
-function xOf(d){return AX0+(AX1-AX0)*Math.max(0,Math.min(MAXD,d))/MAXD}
-function rowY(i){return 48+i*PITCH}
-var H=rowY(NR-1)+74;
-var svg=svgRoot(fig,W,H,'A timeline from July 2025 to December 2027. One row per model: eight retired rows, each bar ending on its retirement date; Sonnet 4.5 deprecated on 30 September 2026 and retiring on 30 November 2026; thirteen current and legacy models, each running to its not-sooner-than date, from Haiku 4.5 on 15 October 2026 to Haiku 5.5 on 7 October 2027. A dashed cursor marks the day on the slider; a small marker rides it on the pinned row, and the status stamp sits under the cursor date.','fig','img');
-sv('line',{x1:AX0,y1:YAX,x2:AX1,y2:YAX,'class':'s1-ax'},svg);
-[['Jul 2025','2025-07-01'],['Jan 2026','2026-01-01'],['Jul 2026','2026-07-01'],['Jan 2027','2027-01-01'],['Jul 2027','2027-07-01'],['Dec 2027','2027-12-31']].forEach(function(t,i){
-  var x=xOf(dayOf(t[1]));
-  sv('line',{x1:x,y1:YAX-4,x2:x,y2:YAX+4,'class':'s1-ax'},svg);
-  sv('line',{x1:x,y1:YAX+6,x2:x,y2:rowY(NR-1)+10,'class':'s1-grid'},svg);
-  svt(svg,i===5?x+6:x,YAX-9,t[0],'s1-axt',i===5?'end':'middle');
-});
-svt(svg,DX,YAX-9,'date','s1-axt');
-var rowG=[];
-ROWS.forEach(function(r,i){
-  var g=sv('g',{'class':'s1-row'},svg),y=rowY(i);
-  var lc='s1-lab'+(r.any?' dim':(r.lineup?' lineup':(r.legacy?' leg':'')));
-  svt(g,6,y+4,r.l,lc);
-  if(r.any){sv('line',{x1:AX0,y1:y,x2:AX1,y2:y,'class':'s1-bar cur'},g);svt(g,DX,y+4,'no date','s1-date')}
-  else if(r.open!==undefined){
-    var xo=xOf(r.open),k=r.lineup?'live':'leg';
-    sv('line',{x1:AX0,y1:y,x2:xo-6,y2:y,'class':'s1-bar '+k},g);
-    sv('path',{d:'M'+(xo-10)+' '+(y-6)+' L'+(xo-2)+' '+y+' L'+(xo-10)+' '+(y+6),'class':'s1-open '+k},g);
-    svt(g,DX,y+4,'▸ '+fmt3(r.open),'s1-date '+k);
-  } else {
-    var solidEnd=r.dep!==undefined?r.dep:r.end;
-    sv('line',{x1:AX0,y1:y,x2:xOf(solidEnd),y2:y,'class':'s1-bar'+(r.hot?' hot':'')},g);
-    if(r.dep!==undefined){
-      sv('line',{x1:xOf(r.dep),y1:y,x2:xOf(r.end),y2:y,'class':'s1-dep'},g);
-      svt(g,(xOf(r.dep)+xOf(r.end))/2,y-9,'61 days’ notice','s1-date hot','middle');
-    }
-    svt(g,xOf(r.end)+4,y+4,'✗','s1-x');
-    svt(g,DX,y+4,'✗ '+fmt3(r.end),'s1-date'+(r.hot?' hot':''));
+var KEY=[];LN.forEach(function(l,i){if(l.row&&l.row.ret)KEY.push(i)});
+var none=false;
+var pick=mkPick(host,LN.map(function(l,i){return '<b>'+(i+1)+'</b><span>'+esc(l.t)+' · '+(l.pre||'')+'<code>'+esc(l.id)+'</code>'+(l.post||'')+'</span>'}),{multi:true,change:function(){none=false;paintNone();wl.upd();msg.textContent=pick.get().length?plural(pick.get().length,'line')+' ticked.':'Tick at least one line, or press None of them.'}});
+function paintNone(){if(noneB)noneB.setAttribute('aria-pressed',none?'true':'false')}
+if(noneB)noneB.onclick=function(){if(wl.done())return;none=!none;if(none)pick.clear();paintNone();wl.upd();msg.textContent=none?'None of them: press Lock my ticks to commit that.':'Tick at least one line, or press None of them.'};
+/* ----- the calendar ----- */
+var A0=dnum('2026-06-01'),A1=dnum('2027-12-31'),cur=dnum(AS_OF);
+function pct(n){return Math.max(0,Math.min(100,(n-A0)/(A1-A0)*100)).toFixed(2)+'%'}
+function dist(iso){var n=dnum(iso)-cur,x=Math.abs(n);return n===0?'on the day shown':(n>0?'in '+plural(x,'day'):plural(x,'day')+' ago')}
+function stOf(r,oai){if(!r.ret)return 'Active';if(dnum(r.ret)<=cur)return oai?'Shut down':'Retired';if(oai)return 'Shutdown date set';return (r.dep&&dnum(r.dep)<=cur)?'Deprecated':'Active'}
+var ROWS=[];
+LIFE.forEach(function(r){if(r.ret&&dnum(r.ret)<A0)return;ROWS.push({r:r,name:r.l,oai:false})});
+OAI.forEach(function(r,i){ROWS.push({r:r,name:r.l,oai:true,rule:i===0})});
+var badge={};   /* row index -> badge html, filled at reveal */
+function drawCal(){
+ var h='<div class="calhd" aria-hidden="true"><span>Jun 2026</span><span>Jan 2027</span><span>Jul 2027</span><span>Dec 2027</span></div>',lab=[];
+ ROWS.forEach(function(x,i){
+  var r=x.r,st=stOf(r,x.oai),cls=st==='Shutdown date set'?'set':(st==='Shut down'?'Retired':st),trk='',dt='';
+  if(r.ret){
+   trk+='<span class="bar" style="width:'+pct(dnum(r.ret))+'"></span>';
+   if(r.dep)trk+='<span class="dep" style="left:'+pct(dnum(r.dep))+';width:calc('+pct(dnum(r.ret))+' - '+pct(dnum(r.dep))+')"></span>';
+   trk+='<span class="x" style="left:'+pct(dnum(r.ret))+'">✕</span>';
+   if(x.oai)dt=(dnum(r.ret)<=cur?'shut down ':'shuts down ')+dlong(r.ret)+', '+dist(r.ret);
+   else dt=(r.dep?'notice '+dlong(r.dep)+'; ':'')+(dnum(r.ret)<=cur?'retired ':'retires ')+dlong(r.ret)+', '+dist(r.ret);
+  }else{
+   trk+='<span class="bar on" style="width:'+pct(dnum(r.f))+'"></span><span class="fl" style="left:'+pct(dnum(r.f))+'"></span>';
+   dt='not sooner than '+dlong(r.f)+(dnum(r.f)<=cur?', a floor that has passed':'')+'; no stop date';
   }
-  rowG.push(g);
-});
-var cur=sv('line',{x1:0,y1:YAX-2,x2:0,y2:rowY(NR-1)+10,'class':'s1-cur'},svg);
-var curT=svt(svg,0,rowY(NR-1)+26,'','s1-curt','middle');
-var card=sv('g',{'class':'s1-cardg'},svg);
-sv('rect',{x:-9,y:-6,width:18,height:12,rx:2,'class':'s1-cardr'},card);
-sv('line',{x1:-5,y1:-1.5,x2:5,y2:-1.5,'class':'s1-cardl'},card);
-sv('line',{x1:-5,y1:2,x2:2,y2:2,'class':'s1-cardl'},card);
-var stampG=sv('g',{'class':'s1-stampg'},svg);
-stampG.style.transform='translate('+(AX0+60)+'px,'+(rowY(NR-1)+46)+'px)';   /* parked inside the figure while hidden: a transition that starts at the origin puts the stamp text outside the viewBox for a frame (DW-170, 2026-10-27) */
-sv('rect',{x:-60,y:-11,width:120,height:20,rx:4,'class':'s1-stampr'},stampG);
-var stamp=svt(stampG,0,3.5,'','s1-stamp','middle');
-
-/* ---------- state ---------- */
-var pin=-1,moved=false,gated=false;
-function val(){var v=parseInt(day.value,10);return isNaN(v)?0:Math.max(0,Math.min(MAXD,v))}
-function status(p,d){
-  if(p===0){
-    if(d<DEP)return {k:'run',s:'RUNS',t:'<b>Running.</b> On this day Sonnet 4.5 was active. Its deprecation was announced on 30 September 2026; nothing in the package says what to do when it is.'};
-    if(d<RET)return {k:'dep',s:'DEPRECATED',t:'<b>Deprecated since 30 September 2026.</b> The brief still runs. Retirement 30 November 2026, '+(RET-d)+' day'+(RET-d===1?'':'s')+' away: the replacement is Sonnet 5.5 '+CHIP+'. Test the package on it before then (Appendix E2), or give the skill a gate that stops it first (below).'};
-    return {k:'fail',s:'FAILS',t:'<b>Retired on 30 November 2026.</b> “Requests to retired models will fail” '+CHIP+'. A runner who opens this package gets an error, and the readme.txt does not say what to do.'};
-  }
-  if(p===1){
-    if(d<NST)return {k:'run',s:'ACTIVE',t:'<b>Active.</b> One of the four models in the current lineup '+CHIP2+', not retired sooner than 28 September 2027 '+CHIP+'. Still write the date you tested it: the next notice comes at least 60 days before a retirement, and only a dated test tells you what changed.'};
-    return {k:'un',s:'CHECK',t:'<b>The not-sooner-than date has passed.</b> A retirement may have been announced since this page was built. Open the calendar before you trust the pin.'};
-  }
-  return {k:'un',s:'RUNS, UNTESTED',t:'<b>It runs on whatever is current,</b> which may not be what you tested: a result that looks the same can rest on a different model, and nothing in the record says which.'};
+  trk+='<span class="now" style="left:'+pct(cur)+'"></span>';
+  h+='<div class="calrow'+(x.rule?' rule':'')+(badge[i]?' mine':'')+'"><span class="nm">'+esc(x.name)+(badge[i]||'')+'<small class="'+cls+'">'+st+'</small></span><span class="caltrk" aria-hidden="true">'+trk+'</span><span class="dt">'+dt+'</span></div>';
+  lab.push(x.name+': '+st+', '+dt);
+ });
+ cal.innerHTML=h;
+ cal.setAttribute('role','group');
+ cal.setAttribute('aria-label','The calendar on '+dlongN(cur)+'. '+lab.join('. ')+'.');
+ if(dayVal)dayVal.textContent=(cur===dnum(AS_OF)?'As read on ':'Day shown: ')+dlongN(cur);
+ if(day)day.setAttribute('aria-valuetext',dlongN(cur));
 }
-function draw(){
-  var d=val(),x=xOf(d);
-  if(dayVal)dayVal.textContent=fmt(d);
-  day.setAttribute('aria-valuetext',fmt(d));
-  cur.setAttribute('x1',x);cur.setAttribute('x2',x);
-  curT.setAttribute('x',Math.max(AX0+40,Math.min(AX1-40,x)));curT.textContent=fmt(d);
-  all('button',pinsEl).forEach(function(b){var on=parseInt(b.getAttribute('data-pin'),10)===pin;b.classList.toggle('act',on);b.setAttribute('aria-pressed',on?'true':'false')});
-  rowG.forEach(function(g,i){g.setAttribute('class','s1-row'+(pin>=0&&PINROW[pin]===i?' pinned':''))});
-  if(pin<0){card.setAttribute('class','s1-cardg');stampG.setAttribute('class','s1-stampg');out.className='mpanel';out.innerHTML='<span class="hd">Status</span><span class="nil">Pin the workflow first: A, B or C. Then drag the day.</span>';return}
-  var st=status(pin,d),y=rowY(PINROW[pin]);
-  card.style.transform='translate('+x+'px,'+y+'px)';
-  card.setAttribute('class','s1-cardg show '+st.k);
-  stampG.style.transform='translate('+Math.max(AX0+60,Math.min(AX1-50,x))+'px,'+(rowY(NR-1)+46)+'px)';
-  stampG.setAttribute('class','s1-stampg show '+st.k);
-  stamp.textContent=st.s;
-  out.className='mpanel has';
-  out.innerHTML='<span class="hd">Status · '+esc(['A','B','C'][pin])+' · '+esc(fmt(d))+'</span>'+st.t;
-  if(moved&&!gated){gated=true;if(typeof mark==='function')mark('g2')}
+function dlongN(n){var t=new Date(n*86400000);return t.getUTCDate()+' '+MONL[t.getUTCMonth()]+' '+t.getUTCFullYear()}
+if(day){day.max=String(A1-A0);day.value=String(cur-A0);
+ var mv=function(){cur=A0+parseInt(day.value,10);drawCal()};
+ day.addEventListener('input',mv);day.addEventListener('change',mv)}
+/* ----- per-line reason, tense generated ----- */
+function why(i,mode){
+ var r=LN[i].row,mine=mode!=='miss',fa=mode==='false';
+ if(i===0)return (mine?'':'Missed. ')+'This is Case 5’s model. '+tns(r.ret,'Retires','Retired')+' '+dlong(r.ret)+': requests '+tns(r.ret,'will fail','fail')+'.';
+ if(i===1)return (fa?'False alarm. A date is printed beside it, so the tick is reasonable. ':'')+'“Not sooner than '+dlong(r.f)+'” is a floor: a promise it will not stop before then, not a date it stops. No stop date yet. Put a note in the diary for next summer.';
+ if(i===2)return (mine?'':'Missed. ')+'It looks current beside Haiku 4.5. It got its notice on '+dlong(r.dep)+' and '+tns(r.ret,'stops','stopped')+' on '+dlong(r.ret)+', '+(dnum(r.ret)-dnum(r.dep))+' days later. The short id with no date in it is covered by the same notice.';
+ if(i===3)return (fa?'False alarm. ':'')+'The oldest name on the list, and its floor of '+dlong(r.f)+' '+tns(r.f,'has not passed','has passed')+'. It is still listed Active with no stop date. Older does not mean dated. You watch this one; you cannot schedule it.';
+ return (mine?'':'Missed. ')+'You did not choose this model; your vendor did. Its stop date is on OpenAI’s public list all the same: '+dlong(r.ret)+'. The tool you tested is a different tool the day after, and whether you hear about it depends on your vendor.';
 }
-all('button',pinsEl).forEach(function(b){b.onclick=function(){pin=parseInt(b.getAttribute('data-pin'),10);draw()}});
-day.addEventListener('input',function(){moved=true;draw()});
-day.addEventListener('change',function(){moved=true;draw()});
-if(jump)all('button',jump).forEach(function(b){b.onclick=function(){
-  var k=b.getAttribute('data-jump'),v=k==='dep'?DEP:(k==='ret'?RET:NST);
-  day.value=String(v);moved=true;draw();
-}});
-REVEALS.push(function(){try{pin=0;day.value=String(RET+1);moved=true;draw()}catch(e){}});
-draw();
-
+function reveal(ans){
+ var mine=ans?pick.get():[],c=0,f=0,items=[];
+ pick.freeze(KEY,ans);if(noneB)noneB.disabled=true;
+ LN.forEach(function(l,i){
+  var k=KEY.indexOf(i)>=0,y=mine.indexOf(i)>=0,tag='';
+  if(ans){
+   if(k&&y){c++;tag='<span class="tg2 k">line '+(i+1)+' · called</span>'}
+   else if(k){tag='<span class="tg2 w">line '+(i+1)+' · missed</span>'}
+   else if(y){f++;tag='<span class="tg2 w y">line '+(i+1)+' · false alarm</span>'}
+   else tag='<span class="tg2">line '+(i+1)+' · left alone</span>';
+  }else tag='<span class="tg2'+(k?' k':'')+'">line '+(i+1)+(k?' · stop date':' · no stop date')+'</span>';
+  for(var j=0;j<ROWS.length;j++)if(ROWS[j].r===l.row)badge[j]=(badge[j]||'')+' '+tag;
+  if(!ans||(k&&!y)||(!k&&y))items.push('<li><b>Line '+(i+1)+'.</b> '+esc(why(i,!ans?'plain':(k?'miss':'false')))+'</li>');
+ });
+ var h='<span class="hd">'+(ans?'Your ticks against the calendar':'The key, with no ticks locked')+'</span>';
+ if(ans){
+  h+='<span class="'+(c===KEY.length&&!f?'good':'kw')+'">You called '+c+' of '+KEY.length+', with '+(f===0?'no false alarm':plural(f,'false alarm'))+'.</span>';
+  if(c===KEY.length&&!f)h+='<span class="kw">Two of the four dates belong to tools where the firm never picked the model.</span>';
+ }else h+='<span class="kw">'+KEY.length+' of the six lines have a stop date: '+KEY.map(function(i){return i+1}).join(', ')+'. The other two have a floor and no stop date.</span>';
+ if(items.length)h+='<ul class="s1-fb">'+items.join('')+'</ul>';
+ out.innerHTML=h;
+ rev.style.display='block';drawCal();
+}
+var wl=wireLock({lock:lock,show:showB,msg:msg,empty:function(){return !none&&pick.get().length===0},emptyMsg:'Tick at least one line or press None of them first, or use the other button to see the calendar without ticking.',reveal:reveal});
+})();
 /* ================= beat 2 · the gate and the scorecard =================
    Two slots on a skill card; five rules in a tray. A rule is placed by drag (mkDrag) or by
-   click-then-click; both call place(). Advance the model walks four steps: today (every fact
-   from the two Anthropic pages, H), 1 December 2026 (Sonnet 4.5 retired, H), the next Sonnet
-   and the one after (constructed, L). Each step stamps the gate's verdict and, where the
+   click-then-click; both call place(). Advance the model walks four steps: 12 October 2026, inside the notice period (H),
+   1 December 2026, after the retirement (H), the next Sonnet and the one after (constructed, L). Each step stamps the gate's verdict and, where the
    skill ran, the quality rule's. The only pairing with no silent failure is B with 2. */
 (function(){
 var gatesEl=$('s1Gates'),qualsEl=$('s1Quals'),slotG=$('s1SlotGate'),slotQ=$('s1SlotQual'),adv=$('s1Adv'),genLab=$('s1GenLab'),resetB=$('s1Reset'),gfig=$('s1GFig'),gout=$('s1GOut'),gkey=$('s1GKey'),copyB=$('s1Copy'),cmsg=$('s1CopyMsg');
 if(!gatesEl||!qualsEl||!slotG||!slotQ||!adv||!gfig||!gout)return;
 var RULE={
- pin:{kind:'gate',s:'A',t:'only Sonnet 4.5',line:'model gate: run only on claude Sonnet 4.5 (pinned to one model)'},
- two:{kind:'gate',s:'B',t:'the two newest generations',line:'model gate: run only on the two newest generations on the vendor’s current model list; if the session model is older, stop and say which models are allowed'},
+ pin:{kind:'gate',s:'A',t:'only Sonnet 4.5',line:'model gate: run only on Claude Sonnet 4.5, the model the builder tested on'},
+ two:{kind:'gate',s:'B',t:'the two newest Sonnets',line:'model gate: run only on the two newest Sonnet models the vendor still serves; otherwise stop and say which models are allowed'},
  any:{kind:'gate',s:'C',t:'whatever the app has',line:'model gate: none; run on whatever model the app picks'},
  looks:{kind:'qual',s:'1',t:'looks right',line:'quality: read the brief and ship it if it looks right'},
  score:{kind:'qual',s:'2',t:'five-check scorecard',line:'quality: score the brief against five checks (three headings; under 250 words; bullets, never a table; NOT IN NOTE where a fact is missing; CONFLICT where two lines disagree); ship at 5 of 5, otherwise hold and name the check that failed'}
 };
 var STEPS=[
- {lab:'Today',sub:'4 Oct 2026',real:true,  models:[{n:'Sonnet 4.5',st:'dep'},{n:'Sonnet 5.5',st:'act'}],newest:'Sonnet 5.5 and Sonnet 5'},
+ {lab:'12 Oct 2026',sub:'inside the notice period',real:true,  models:[{n:'Sonnet 4.5',st:'dep'},{n:'Sonnet 5.5',st:'act'}],newest:'Sonnet 5.5 and Sonnet 5'},
  {lab:'1 Dec 2026',sub:'after the retirement',real:true,models:[{n:'Sonnet 4.5',st:'ret'},{n:'Sonnet 5.5',st:'act'}],newest:'Sonnet 5.5 and Sonnet 5'},
  {lab:'Next Sonnet',sub:'ships · constructed',real:false,models:[{n:'Sonnet 4.5',st:'ret'},{n:'Sonnet 5.5',st:'act'},{n:'the next Sonnet',st:'act'}],newest:'the next Sonnet and Sonnet 5.5'},
- {lab:'One after that',sub:'ships · constructed',real:false,models:[{n:'Sonnet 4.5',st:'ret'},{n:'Sonnet 5.5',st:'leg'},{n:'the next Sonnet',st:'act'},{n:'the one after',st:'act'}],newest:'the one after and the next Sonnet'}
+ {lab:'One after that',sub:'ships · constructed',real:false,models:[{n:'Sonnet 4.5',st:'ret'},{n:'Sonnet 5.5',st:'act'},{n:'the next Sonnet',st:'act'},{n:'the one after',st:'act'}],newest:'the one after and the next Sonnet'}
 ];
 var STN={act:'ACTIVE',dep:'DEPRECATED',ret:'RETIRED',leg:'LEGACY'};
 var H1='<span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span>';
-var FAILQ='“Requests to retired models will fail”';
+var FAILQ='“Requests to retired models fail.”';
+var LEFT=dnum('2026-11-30')-dnum('2026-10-12');
 /* what one step does to the skill, given the two rules. run: runs | stop | fail | untested; ship: ok | hold | unchecked | null */
 function outcome(g,q,i){
  var o={run:'',model:'',gate:'',ship:null,shipTxt:'',gateStamp:'',shipStamp:''};
  var changed=false;
  if(g==='pin'){
   o.model='Sonnet 4.5';
-  if(i===0){o.run='runs';o.gateStamp='RUNS';o.gate='Sonnet 4.5 is deprecated, with '+(RET-TODAY)+' days to its retirement '+H1+'. The pin does not know that.'}
+  if(i===0){o.run='runs';o.gateStamp='RUNS';o.gate='Sonnet 4.5 had '+LEFT+' days left '+H1+'. The pin did not know that.'}
   else{o.run='fail';o.gateStamp='FAILS';o.gate=(i===1?'Sonnet 4.5 retired on 30 November 2026. ':'')+FAILQ+' '+H1+'. The skill is dead until someone edits it, and the pin never said so.'}
  }else if(g==='two'){
-  if(i===0){o.run='stop';o.model='Sonnet 4.5';o.gateStamp='STOPPED';o.gate='The session is on Sonnet 4.5, the package’s model. The two newest on the list today are '+STEPS[0].newest+' '+H1+', so the gate stops and says so. You move the pin to Sonnet 5.5: one change, once, before anything ships.'}
+  if(i===0){o.run='stop';o.model='Sonnet 4.5';o.gateStamp='STOPPED';o.gate='The session is on Sonnet 4.5, the model the builder tested on. The two newest Sonnet models on the list that day are '+STEPS[0].newest+' '+H1+', so the gate stops and says so. You move the pin to Sonnet 5.5: one change, once, before anything ships.'}
   else if(i===1){o.run='runs';o.model='Sonnet 5.5';o.gateStamp='RUNS';o.gate='Sonnet 5.5 is one of the two newest '+H1+'. The gate lets it through; Sonnet 4.5’s retirement passed without touching this skill.'}
-  else if(i===2){o.run='runs';o.model='Sonnet 5.5';o.gateStamp='RUNS';o.gate='A new generation is on the list. Sonnet 5.5 is still one of the two newest, so the skill keeps running while you test the next one.'}
+  else if(i===2){o.run='runs';o.model='Sonnet 5.5';o.gateStamp='RUNS';o.gate='A new release is on the list. Sonnet 5.5 is still one of the two newest, so the skill keeps running while you test the next one.'}
   else{o.run='stop';o.model='the next Sonnet';o.gateStamp='STOPPED';o.gate='Sonnet 5.5 has dropped out of the two newest. The gate stops, names the next Sonnet, and you re-approve it after a test: once per release, never by surprise.';changed=true}
  }else{
   var cm=['Sonnet 5.5','Sonnet 5.5','the next Sonnet','the one after'][i];
   o.run='untested';o.model=cm;o.gateStamp='UNTESTED';
-  o.gate='The app picked '+cm+' today. Nothing in the skill knows what it was tested on, so nothing can say whether this run is the one you checked.';
+  o.gate='The app picked '+cm+' on this step. Nothing in the skill knows what it was tested on, so nothing can say whether this run is the one you checked.';
   changed=(i>=2);
  }
  var ran=(o.run==='runs'||o.run==='untested'||(o.run==='stop'&&i===3&&g==='two'));
@@ -5200,7 +5188,8 @@ function paintTray(){
  var both=!!slot.gate&&!!slot.qual;
  adv.disabled=!both||step>=3;
  if(adv.disabled)adv.setAttribute('aria-disabled','true');else adv.removeAttribute('aria-disabled');
- if(step>=3)adv.textContent='All four generations run';
+ if(step>=3)adv.textContent='All four steps run';
+ if(copyB)copyB.disabled=!both;
  else adv.textContent='Advance the model ▸';
  if(genLab)genLab.textContent=!both?(slot.gate||slot.qual?'One slot filled.':'Both slots are empty.'):(step<0?'Ready: '+RULE[slot.gate].s+' with '+RULE[slot.qual].s+'. Press Advance the model.':(step>=3?'Done: '+RULE[slot.gate].s+' with '+RULE[slot.qual].s+'. Start again to try another pair.':'Step '+(step+1)+' of 4: '+STEPS[step].lab+'.'));
 }
@@ -5226,7 +5215,7 @@ function paintFig(){
   c.qs.g.setAttribute('class','s1-gstamp'+(o&&o.ship?' on '+qcls[o.ship]:''));c.qs.t.textContent=o&&o.ship?o.shipStamp:'';
   c.gl.textContent=o?('on '+o.model):'';c.gl.setAttribute('class','s1-gsub'+(o?' on':''));
  });
- var lab='The vendor’s list, up to four Sonnet generations with their lifecycle state, and the run, four steps. ';
+ var lab='The vendor’s list, up to four Sonnet models with their lifecycle state, and the run, four steps. ';
  if(step<0)lab+='Nothing has run yet.';
  else{lab+=hist.map(function(o,i){return 'Step '+(i+1)+', '+STEPS[i].lab+': gate '+o.gateStamp.toLowerCase()+' on '+o.model+(o.ship?', quality '+o.shipStamp.toLowerCase():'')}).join('; ')+'.'}
  fsvg.setAttribute('aria-label',lab);
@@ -5248,10 +5237,10 @@ function summary(){
  var fails=0,stops=0,silent=0,holds=0;
  hist.forEach(function(o){if(o.run==='fail')fails++;if(o.run==='stop')stops++;if(o.ship==='unchecked'&&/table/.test(o.shipTxt))silent++;if(o.ship==='hold')holds++});
  var g=slot.gate,q=slot.qual,s='';
- if(fails)s+=fails+' of 4 generations failed outright, with no message in the skill. ';
+ if(fails)s+=fails+' of 4 steps failed outright, with no message in the skill. ';
  if(stops)s+=stops+' stop'+(stops>1?'s':'')+' with the allowed models named. ';
- if(holds)s+=holds+' hold with the failing check named. ';
- if(silent)s+=silent+' change shipped that nobody saw. ';
+ if(holds)s+=plural(holds,'hold')+' with the failing check named. ';
+ if(silent)s+=plural(silent,'change')+' shipped that nobody saw. ';
  if(g==='two'&&q==='score')s+='No failure, no silent change: the pair that lets a skill outlive its model.';
  else s+='Try B with 2: a gate that names what is allowed and a scorecard that names what right looks like.';
  return s;
@@ -5286,13 +5275,17 @@ function advance(){
 }
 function showKey(){
  if(!gkey)return;
- var h='<span class="hd">Key · the six pairs after four generations</span><table class="s1-gkt"><thead><tr><th>Pair</th><th>Failed</th><th>Stopped, reason named</th><th>Held, check named</th><th>Shipped unseen</th></tr></thead><tbody>';
+ var h='<span class="hd">Key · the six pairs after four steps</span><table class="s1-gkt"><thead><tr><th>Pair</th><th>Failed</th><th>Stopped, reason named</th><th>Held, check named</th><th>Shipped unseen</th></tr></thead><tbody>';
+ var mineSi=-1,mineF=0;
  [['pin','looks'],['pin','score'],['any','looks'],['any','score'],['two','looks'],['two','score']].forEach(function(p){
   var f=0,st=0,ho=0,si=0;
   for(var i=0;i<4;i++){var o=outcome(p[0],p[1],i);if(o.run==='fail')f++;if(o.run==='stop')st++;if(o.ship==='hold')ho++;if(o.ship==='unchecked'&&/table/.test(o.shipTxt))si++}
-  h+='<tr><td>'+RULE[p[0]].s+' + '+RULE[p[1]].s+'</td><td>'+f+'</td><td>'+st+'</td><td>'+ho+'</td><td>'+si+'</td></tr>';
+  var me=(slot.gate===p[0]&&slot.qual===p[1]);if(me){mineSi=si;mineF=f}
+  h+='<tr'+(me?' class="you"':'')+'><td>'+RULE[p[0]].s+' + '+RULE[p[1]].s+(me?' · your pair':'')+'</td><td>'+f+'</td><td>'+st+'</td><td>'+ho+'</td><td>'+si+'</td></tr>';
  });
- h+='</tbody></table><span class="kw">B with 2 is the only row with nothing failed and nothing shipped unseen. The stops are the feature: once per release, you re-test and re-approve.</span>';
+ h+='</tbody></table>';
+ if(mineSi>=0)h+='<span class="'+(mineSi||mineF?'flag':'good')+'">Your pair '+(mineF?'failed outright on '+plural(mineF,'step')+' and ':'')+'shipped '+(mineSi===0?'no change':plural(mineSi,'change'))+' nobody saw. B with 2 failed on none and shipped none.</span>';
+ h+='<span class="kw">B with 2 is the only row with nothing failed and nothing shipped unseen. The stops are the feature: once per release, you re-test and re-approve.</span>';
  gkey.className='mpanel has keyhide';gkey.innerHTML=h;gkey.style.display='block';
 }
 function resetAll(){
@@ -5312,8 +5305,9 @@ adv.addEventListener('click',function(){try{advance()}catch(e){}});
 if(resetB)resetB.addEventListener('click',function(){try{resetAll()}catch(e){}});
 if(copyB)copyB.addEventListener('click',function(){
  try{
-  var g=slot.gate||'two',q=slot.qual||'score';
-  var txt='SKILL.md · meeting-prep brief\n'+RULE[g].line+'\n'+RULE[q].line+'\nrecord: model, date, scorecard result, decision\nsource for the model list: Anthropic, Model deprecations and Models overview (platform.claude.com), opened 12 October 2026';
+  if(!slot.gate||!slot.qual)return;
+  var g=slot.gate,q=slot.qual;
+  var txt='SKILL.md · meeting-prep brief\n'+RULE[g].line+'\n'+RULE[q].line+'\nrecord: model, date, scorecard result, decision\nsource for the model list: Anthropic, Model deprecations (platform.claude.com), read '+dlong(AS_OF);
   copyText(txt,cmsg);
  }catch(e){}
 });

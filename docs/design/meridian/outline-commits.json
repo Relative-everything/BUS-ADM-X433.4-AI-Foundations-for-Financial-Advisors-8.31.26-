@@ -39,7 +39,7 @@
   "t-sCR": {"in": "#pkgLock"}
  },
  "session-5/index.html": {
-  "t-s0": {"in": "button.btn.sel"}, "t-sCase": {"in": "#c5Commit"}, "t-s1": null, "t-sE3": {"in": ".lbox,.sE3-col"},
+  "t-s0": {"in": "button.btn.sel"}, "t-sCase": {"in": "#c5Commit"}, "t-s1": {"in": "#s1Lock"}, "t-sE3": {"in": ".lbox,.sE3-col"},
   "t-sE4": {"in": "button.btn.sel.mini"}, "t-sE2": {"in": "button.btn.sel.mini"}, "t-sE6": {"in": "#e6Lock"}, "t-s2": null,
   "t-s3": {"in": "#s3Lock"}, "t-s4": {"in": ".s4-opt"}, "t-sE1": null, "t-s5": {"in": "#s5Lock"},
   "t-s8": {"in": "button.btn.sel.mini"}, "t-s7": {"in": ".lbox"}, "t-s6": {"in": ".s6-chip.dst,.s6-port.dst"}, "t-sLib": null,
