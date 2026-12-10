@@ -1,12 +1,12 @@
-# P7 cohesion read: Sessions 0.1 to 3 and Cases 1 to 3 (rebuilt), against Sessions 4, 5 and Cases 4, 5 (not yet rebuilt)
+# P7 cohesion read: Sessions 0.1 to 4 and Cases 1 to 4 (rebuilt), against Session 5 and Case 5 (not yet rebuilt)
 
-Read-only, 2026-12-10, branch `claude/semester-repo-overhaul-o2jcxo`. Session 4 and Case 4 were being edited during this read; Session 5, Case 4 and Case 5 content is not reviewed in depth. Line numbers are as read on 2026-12-10 and will drift on the in-flight pages.
+Read-only, 2026-12-10, branch `claude/semester-repo-overhaul-o2jcxo`. Sessions 0.1 to 3 and Cases 1 to 3 were read first; Session 4 and Case 4 were re-run after Pass F landed (head 64dd94b) and their state is in the section "Session 4 and Case 4 after Pass F", which supersedes any earlier row that calls them in flight. Session 5 and Case 5 were being edited and are not reviewed in depth. Line numbers are as read on 2026-12-10.
 
 ## Summary
 
-1. 60 findings: severity 1 (blocks a class) 0; severity 2 (wrong or misleading) 16; severity 3 (polish) 34; "expected until Pass F or G" 8; 2 rows record a clean result. All eleven pages and the hub load with no console error, no href points at a missing file, and no Cole figure in prose disagrees with CASE.md.
-2. The largest inconsistency is the reveal-all override: one-way on Sessions 0.1 and 1, absent on Session 2 and Cases 1 to 3, a toggle with a misleading label on Sessions 3, 4 and 5 (E-01, E-02). The lock family has four wordings and four behaviours on an incomplete answer (E-03, E-04). The outline check is sound everywhere: showing a key or pressing Shift+U earns nothing.
-3. The spiral breaks at two joins: Session 2's bridge tests content that is only in Session 1's appendix, and Session 1's closing handoff describes a section 05 that the rebuild replaced (B-01, B-02). Sessions 2 and 3 have no closing pointer to the next session (B-05).
+1. 67 findings: severity 1 (blocks a class) 0; severity 2 (wrong or misleading) 19; severity 3 (polish) 38; 8 rows written as "expected until Pass F or G", of which Pass F closed three, left four as registered open items and Pass G owns one; 2 rows record a clean result. All eleven pages and the hub load with no console error, no href points at a missing file, and no Cole figure in prose disagrees with CASE.md.
+2. The largest inconsistency is the reveal-all override: one-way on Sessions 0.1 and 1, absent on Session 2 and Cases 1 to 3, a toggle with a misleading label on Sessions 3, 4 and 5, and on rebuilt Session 4 the label is still not shown until the key is pressed (E-01, E-02, S4-02). The lock family has four wordings and four behaviours on an incomplete answer (E-03, E-04). The outline check is sound everywhere: showing a key or pressing Shift+U earns nothing.
+3. The spiral breaks at three joins: Session 2's bridge tests content that is only in Session 1's appendix (B-01), rebuilt Session 4's bridge item 3 tests fine-tuning, which is only in Session 3's appendix (S4-01), and Session 1's closing handoff describes a section 05 that the rebuild replaced (B-02). Sessions 2, 3 and 4 have no closing pointer to the next session (B-05, S4-04).
 4. Three terms change meaning between pages (NPI, staged action against staged write, where the pseudonymization key lives: V-01 to V-03), and four appendix sections repeat an earlier page's exercise without adding to it (F-01 to F-04).
 5. The repository does not yet meet PEDAGOGY 1.8 from a folder: 26 directory hrefs and no lesson-to-hub link (G-02, G-03). The build spec for these and the hub is `../designs/P6-hub-and-shared.md`.
 
@@ -22,7 +22,7 @@ Read-only, 2026-12-10, branch `claude/semester-repo-overhaul-o2jcxo`. Session 4 
 
 Glossary cards (G) and inline or per-section term lines (I). Case pages 1 to 3 carry no glossary card (the Terms tab of the case panel is generated; C1-03 is still open).
 
-| Term | 0.1 | S1 | S2 | S3 | S4 (in flight) |
+| Term | 0.1 | S1 | S2 | S3 | S4 |
 |---|---|---|---|---|---|
 | Token | G `session-0.1` 2200 to 2215; I s1 1721 | G 1597 | | | |
 | Context window | G; I s1 | G 1605; I A2 1946 | | G appendix terms 1568 | |
@@ -84,7 +84,7 @@ Counts against the cap of about 12 (PEDAGOGY 4): 0.1 twelve; S1 thirteen on the 
 | | 2 one of the three confidences | S1 `#s13` | Yes. |
 | | 3 what a confident tone tells you | S1 `#s9` | Yes; the key quotes S1 word for word ("Confident tone is not a claim about confidence. It is the output of the scoring rule."). |
 | | 4 steps the key left with you (2, 4, 6) | S2 `#s9` | Yes against the S2 key; S2's prose under the key says "Steps 2 and 4 stay with you" and treats step 6 separately (B-04). |
-| S4 `#s0` (in flight) | four lettered questions "From Session 2", "From Session 3" | not reviewed in depth | Old multiple-choice form ("Say a letter for each, then click it"); differs from the three rebuilt bridges. For Pass F. |
+| S4 `#s0` (rebuilt) | four lettered questions, two "From Session 3", two "From Session 2" | Items 1, 2 and 4 are core content of the page named. Item 3 (a model fine-tuned on last month's file against a grounded tool) is taught only in Session 3 appendix C4: see S4-01. | Kept as click-to-lock multiple choice with "Show the answers without answering"; the three earlier bridges are typed recall. See S4-03. |
 
 ### b.2 Findings
 
@@ -216,7 +216,7 @@ The arc reads as one course: 0.1 the tool and its controls; Session 1 why a mode
 ### f.3 The three weakest joins
 
 1. **Session 1 to Session 2.** The handoff at the end of Session 1 describes the old section 05 (B-02); Session 2's bridge items 1 and 2 can only be answered from Session 1's appendix (B-01); and Session 2's first three appendix sections restart Session 1's mechanism (F-01, F-02). A learner who did only the core of Session 1 meets a quiz on what they were told was optional.
-2. **Session 3 to Session 4.** Rebuilt Session 3 has no closing pointer (B-05); Session 4's bridge is still the old multiple-choice form; Case 4 still states 72 hours as the vendor's duty and "de-identified" where Session 3 now says pseudonymized (C-09, V-03). Most of this is expected until Pass F, which should be given this list.
+2. **Session 3 to Session 4.** Session 3 has no closing pointer (B-05); rebuilt Session 4's bridge item 3 rests on Session 3's appendix (S4-01) and is the only multiple-choice bridge (S4-03); Session 3 tells the learner the key is kept "in the file" and Session 4 that it "never goes into a prompt" (V-03); the Case 4 title, opener and Document 4A still say "De-Identified" while the note inside the document says "pseudonymized, not anonymized" (S4-05).
 3. **Session 0.1 to Session 1.** Two promises 0.1 makes about Session 1 are not kept in its core (F-06), and Session 1's bridge item 1 is described as feeding appendix A2.
 
 A fourth, smaller: Session 2 to Session 3 has no closing pointer either (B-05), though Session 3's bridge does reach back correctly.
@@ -232,19 +232,35 @@ A fourth, smaller: Session 2 to Session 3 has no closing pointer either (B-05), 
 | G-03 | 2 | six lessons | No lesson links to the hub (P1 H-05, still reproduces). Lesson-to-lesson links: 0.1 to S1, S1 to 0.1, S3 to S2 (`#s12`, `#s9`); S2, S4 and S5 link to no other lesson. | grep counts | Part 2 item 3. |
 | G-04 | 3 | S2 | Links to `../cases/case-1.html` as well as Case 2 (the readme comparison in `#s12`): correct, and the only cross-case link in a lesson. | grep | none |
 
-## Expected until Pass F or G (do not fix on the rebuilt pages)
+## Session 4 and Case 4 after Pass F (re-run at head 64dd94b)
 
-- Session 4 still prices Fable 5.1 at $10 and $50 (C-01); Case tier tables omit the top tier (C-02, all five cases, fix in the generator or with F and G).
-- Case 4 and Session 5 state retention as a conditional 30 days where 0.1 states the plan-specific rule (C-03, C-06).
-- Case 4 states "Regulation S-P's 72 hours" as the vendor's duty (C-09); Session 4 and Case 4 use "de-identified" where Session 3 teaches pseudonymized (V-03, C-07, C-08).
-- Sessions 4 and 5: Shift+U toggles, the label is invisible until pressed and uses a middle dot (E-02, E-06); no "Back to the core" links yet; bridge in the old form.
+Measured with the same scripts (`inter4.js`, `inter24.js`, `s4.js`, `charts.js`, `links.js`, `test-outline.mjs`). Both pages load with no error and no horizontal overflow at 390 px. Session 4: 60 core minutes in 8 sections, 88 appendix in 10, 18 tasks, 10 "Back to" links, 17 of 19 SVG figures with no label under 9 px at 390 px. Outline: 0 of 8 after show-without-answering and after Shift+U, so the earning rule holds. Case 4: six tasks, each with a show-without-answering control; no Shift+U (as Cases 1 to 3).
+
+What Pass F closed from the list this file first carried: the 72 hours is now stated as what the firm's policies must ensure of a service provider (S4 `sRSP`, glossary; agrees with Session 3); "staged action" is gone from Session 4, so V-02 is now only between 0.1, Session 2 and Session 3; the glossary defines NPI, pseudonymized, anonymized and the key in the rule's terms; appendix back-links exist.
+
+| id | sev | where | finding | evidence | fix |
+|---|---|---|---|---|---|
+| S4-01 | 2 | `session-4/index.html` 5900 (bridge item 3) | "Which setup gives the new answer? (a) A model fine-tuned on last month's file (b) A grounded tool reading the current file". Fine-tuning is taught on Session 3 only in appendix C4; the core mentions it once, in a link to that appendix (`session-3/index.html` 1926). Same defect as B-01: a retrieval item on optional content (PEDAGOGY 3.4). | grep "fine-tun" on Session 3: section `#s6` line 1926 (the link) and appendix only. | Replace option (a) with a core Session 3 idea, for example "The same grounded tool reading last month's file", or re-word the stem to the Session 3 core point that a grounded answer is only as current as the file. |
+| S4-02 | 2 | `session-4/index.html` 3325 | `<div id="ovr">Shift+U &middot; reveal all answer panels</div>` is `display:none` at 1280 px and 390 px until the key is pressed; then it reads "Override on · all answers revealed"; a second press restores the first label and hides it while the keys stay open (hidden elements 18, then 7, then 7). PEDAGOGY 4: "one-way, labeled in the top bar". Unchanged by the rebuild (E-02, E-06). | `s4.js`, `inter4.js`. | Label visible at 1280 px before the press; one-way; colon, not a middle dot (e.3). |
+| S4-03 | 3 | `session-4/index.html` `#s0` | The only bridge of the five that is multiple choice and locks on the click ("Say a letter for each, then click it. The answer locks"). 0.1 to Session 3 ask for typed or ordered recall with a lock button. Recognition is a weaker retrieval than recall. | Rendered text. | Instructor's call: either accept (it is a three-minute opener for a live room) and record it in DECISIONS, or convert two of the four to typed recall. |
+| S4-04 | 3 | `session-4/index.html` `#s9`, `#sCR`, 5112 | No closing pointer to Session 5: the only forward reference is the reading card. Joins B-05 (Sessions 2 and 3). The page links to no other lesson and not to the hub (G-03). | grep "Session 5": lines 5112 and 5288 only. | One sentence at the end of `#s9`: what Session 5 does with the policy and the record. |
+| S4-05 | 3 | `cases/case-4.html` 6, 1464, 1495, 1585; `session-4/index.html` 3946, 3947, 3994 | Title "De-Identified File", the opener heading "The Client File, De-Identified" and the Document 4A header say de-identified; the note inside 4A and the glossary (3895) say "pseudonymized, not anonymized" and that "this course says pseudonymized where a key exists". The page corrects its own title. | Quoted lines. | Rename to "Pseudonymized File" on the case title, the opener and the 4A header (4A's header is in a capture: if it cannot change, say so under it), then hub card and README row 4. |
+| S4-06 | 3 | `session-4/index.html` 3876 | Glossary panel has no `data-case-terms`: no Terms tab in the Case facts panel (V-13). | Tabs read in Chromium: Facts, Map, Sources. | Add the attribute. |
+| S4-07 | 2 | `docs/design/meridian/test-outline.mjs` 93 to 104 | The outline test crashes on rebuilt Session 4: its step finds two `button.vopt` groups in `t-sCase`, clicks one option in each, and `#c4Commit` stays disabled (the opener now needs a third answer that is not a `button.vopt`), so the click times out and Session 5 is never tested. Pass F's "full gate green" is true because this test is not in the gate. 52 PASS lines before the crash. | Run on 2026-12-10 at 64dd94b. | P6 spec A3: fix the step, wrap named blocks in try and catch, then add the test to the gate. |
+
+Still open on these two pages, registered by Pass F and not new findings: the Live API price table holds Fable 5.1 at $10 and $50 and has no Fable 5.2 row (C-01; inside a fence byte-paired with Session 1); the captured Pack B, Pack C and Document 4C state the 72 hours as the vendor's duty and "Free, Pro, Max" with no default (C-03, C-09; `session-4` 4033, 4044, 4061; `case-4` 1618, 1636), with the advisor's correction beside them and a re-capture listed; the Magesh 43% is chipped H on Session 4 (4579, 4583) and M, read from a figure, on Session 3 (C-08); `#ladFig` (30 of 42 labels under 9 px, minimum 8.1) and `#imgFig` (9 of 10, 8.8) at 390 px; "Upload to the course site: one .zip file" at 5140 (submission wording on a served page, Pass F open item 13).
+
+## Expected until Pass G (do not fix on the rebuilt pages)
+
+- Case tier tables omit the top tier on all five cases (C-02): fix in the generator.
+- Session 5 states retention as a conditional 30 days where 0.1 states the plan-specific rule (C-06).
+- Session 5: Shift+U toggles, the label is invisible until pressed and uses a middle dot (E-02, E-06); bridge in the old form; no "Back to the core" links.
 - The MCP pointer from Session 3 to Session 5 has no landing (B-07).
-- `docs/design/meridian/test-outline.mjs` crashes in its Session 4 named steps while that page is in flight (P6 spec A3).
 
 ## Not checked
 
 - Cases 1 to 3 and the appendix sections of Sessions 2 and 3 were read through extracts and section heads, not end to end.
-- Sessions 4 and 5 and Cases 4 and 5 were not reviewed; their line numbers above will drift.
+- Session 4 and Case 4 were re-run through the scripts and greps after Pass F, not read end to end. Session 5 and Case 5 were not reviewed; their line numbers above will drift.
 - Answer keys were not re-derived, wrong-answer feedback was not judged for correctness, and no tax or regulatory statement was checked against its source.
 - Keyboard-only operation, screen-reader output, Safari, Firefox and a real phone. All measurements are headless Chromium at 1280 px and 390 px.
 - The pre-push gate and the skill validators were not run (read-only task; only `test-outline.mjs` and my own scripts ran). Scripts and dumps are in `/tmp/claude-0/s/941159040808/scratchpad/p7-coh/`.

@@ -2559,6 +2559,7 @@ dl.gloss dd{margin:2px 0 0;font-size:var(--fs-small);line-height:1.5;color:var(-
 .stmt b{font-family:var(--font-code);flex:none}
 .stmt[aria-pressed=true]::before{content:"\2691\00a0";flex:none}
 /* ===== Pass G (semester overhaul): Session 5 rebuilt sections. Each rule is scoped to its section id. ===== */
+.glk{color:var(--gold);font-weight:600}
 .asofline{font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;color:var(--muted)}
 .gline{font-size:var(--fs-small);line-height:1.55;margin:10px 0 0;max-width:74ch}
 .gline:empty{display:none}
@@ -3139,27 +3140,38 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <div class="eyebrow"><span>01 &middot; Case 5: the retirement-income one-pager and the maintenance log</span><span class="mins">10 min</span></div>
   <h2>The One-Pager That Has to Survive a Model Change</h2>
 
-  <p class="big">The finished deliverable is a one-page retirement-income summary for Meg and David Cole, with the log that keeps the workflow behind it honest. They hold $2,446,000 of investable assets and plan to stop work at 60 and 62, and the firm redrafts the one-pager whenever their numbers move. The workflow that drafts it was written and tested on Claude Sonnet 4.5, which Anthropic deprecated on 30 September 2026 and lists to retire on 30 November 2026 <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span>.</p>
-
+  <p class="big">The finished deliverable is a one-page retirement-income summary for Meg and David Cole, with the log that keeps the workflow behind it honest. The workflow was written and tested on Claude Sonnet 4.5. Anthropic gave notice on that model on 30 September 2026 and retired it on 30 November 2026 <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span>. The firm ran its tests on 12 October 2026, 49 days before the date. You are reading the record as of <span data-asof data-fact-date="claude-model-lifecycle-table-2026-12">7 December 2026</span>.</p>
 
   <div class="panel c5-commit" data-task="t-sCase" data-comp="prediction-commit">
-    <span class="do">Do this now: 3 minutes</span>
+    <span class="do">Do this now: 4 minutes, two calls</span>
     <span class="plab" style="color:var(--gold)">Commit before the finished version opens &middot; guessing wrong is the design</span>
     <span class="plab c5-wl">The documented workflow &middot; five steps, constructed for this lesson</span>
-    <h4>1. Which step breaks first when the model is retired?</h4>
-    <div class="vote" id="c5Steps" role="group" aria-label="The five documented steps of the workflow. Pick the one you predict breaks first."></div>
-    <h4 class="c5-q2">2. Why does it break?</h4>
+    <h4>1. On 30 November 2026 the model was retired. Which step of the workflow, as it was written, stopped first?</h4>
+    <div class="vote" id="c5Steps" role="group" aria-label="The five documented steps of the workflow. Pick the one you predict stopped first."></div>
+    <h4 class="c5-q2">2. Why that step?</h4>
     <div class="vote" id="c5Why" role="group" aria-label="Four reasons. Pick the one that explains the first break."></div>
-    <div class="row c5-crow"><button type="button" class="btn" id="c5Commit" disabled data-commit>Commit both answers</button><span class="mono dim" id="c5Msg" role="status" aria-live="polite">Pick a step and a reason.</span></div>
+    <div class="row c5-crow"><button type="button" class="btn" id="c5Commit" disabled data-commit>Commit both answers</button><button type="button" class="btn ghost mini" id="c5Skip">Show the answer without committing</button><span class="mono dim" id="c5Msg" role="status" aria-live="polite">Pick a step and a reason.</span></div>
   </div>
 
   <div class="panel keyhide c5-reveal" id="c5Reveal" tabindex="-1" style="display:none">
-    <span class="plab">The reveal</span>
+    <span class="plab">The first break, on the five steps</span>
     <div class="readout" id="c5Out"><span class="nil">Commit both answers first.</span></div>
-    <div class="c5wrap" id="c5Table"></div>
-    <span class="plab c5-tl">Room tally for question 1 &middot; counts from the poll</span>
+    <div id="c5Table"></div>
+
+    <div class="c5b2" id="c5B2">
+      <span class="do">Second call: 1 minute</span>
+      <h4>How Many of Eight Came Back in the Layout Asked For?</h4>
+      <p class="hint" style="max-width:74ch">The firm did not wait. On 12 October 2026 it ran the same prompt eight times on the old model and eight times on the replacement. Every figure was right in all sixteen drafts. Of the eight drafts from the replacement, how many came back in the layout the prompt asked for? Pick a count, then lock.</p>
+      <div class="pkrow" id="c5N" role="group" aria-label="How many of the eight replacement drafts kept the layout: pick 0 to 8"></div>
+      <div class="row"><button type="button" class="btn" id="c5Lock2">Lock my count</button><button type="button" class="btn ghost mini" id="c5Show2">Show the count without a guess</button><span class="mono dim" id="c5Msg2" role="status" aria-live="polite" style="font-size:var(--fs-label)"></span></div>
+      <div id="c5Out2" class="fbk" aria-live="polite"></div>
+    </div>
+
+    <span class="plab c5-tl">The room, in a live session &middot; type the poll counts for call 1 and call 2</span>
     <div class="row c5-tally" id="c5TallyIn"></div>
     <div class="dist" id="c5TallyBars"></div>
+    <div class="row c5-tally" id="c5TallyIn2"></div>
+    <div class="dist" id="c5TallyBars2"></div>
 <!-- DELIVERABLE:BEGIN case-5 -->
 <!-- generated by scripts/inject-deliverable.mjs from cases/case-5.html #deliverable · sha256 83e7da98c8854dd1e205a3e9c976a0eeb2b911ed4e0167bba9a6fff362ec9a33 · do not edit between the sentinels -->
 <style>
@@ -3239,12 +3251,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <p class="dim" style="font-size:var(--fs-small)">How it was built, and the check: <a href="../cases/case-5.html">the Case 5 page</a>.</p>
 </div>
 <!-- DELIVERABLE:END -->
-    <p class="big c5-bridge">The date was public weeks ahead, so the next section builds the two lines that let a skill outlive its model, and Appendix E6 shows the one log row that records the swap.</p>
+    <span class="plab" style="margin-top:18px">Since then, as of <span data-asof>7 December 2026</span></span>
+    <ul class="pts c5since" id="c5Since"></ul>
+    <p class="big c5-bridge">The date was public weeks ahead, so the next section reads the calendar for a whole firm, and <a href="#sE6" class="glk">Appendix E6</a> has you build one such log row.</p>
   </div>
 
-  <p class="src">Anthropic, Model deprecations, platform.claude.com, opened 12 October 2026: the dates, and the sentence that requests to retired models fail <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span>. The Coles&rsquo; ages, retirement ages and $2,446,000 come from the case file, synthetic by construction. The workflow, its five steps and the one-pager it drafts are constructed for this lesson <span class="conf l" data-src="src-case">L</span>.</p>
+  <p class="src">Anthropic, Model deprecations, platform.claude.com, read <span data-asof>7 December 2026</span>: the dates, and the sentence &ldquo;Requests to retired models fail.&rdquo; <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span>. OpenAI, Deprecations, read the same day <span class="conf h" data-src="src-openai-deprecations" data-fact="openai-api-deprecations-early-2027">H</span>. The firm&rsquo;s runs are dated 12 October 2026 and are the case file&rsquo;s own record. The Coles&rsquo; figures come from the case file, synthetic by construction. The workflow, its five steps and the one-pager it drafts are constructed for this lesson <span class="conf l" data-src="src-case">L</span>.</p>
 
-  <div class="check" data-gate="gCase"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Pick a step and a reason, commit both, then read the reveal against your own answers.</div></div>
+  <div class="check" data-gate="gCase"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Commit a step and a reason, then lock a count out of eight, and read each reveal against your own answer.</div></div>
 </section>
 
 <!-- APXPANEL:BEGIN generated-by=scripts/build-appendix.mjs -->
@@ -4810,35 +4824,30 @@ REVEALS.push(function(){
 /* ----- section sCase ----- */
 try{
 (function(){
-/* ================= sCase · Case 5 opener: predict the break, commit, reveal =================
-   prediction-commit (Constructive). The five documented steps of one workflow are written once, in
-   STEPS, and rendered as the vote buttons and again as the reveal table. Two commits, a step and a
-   reason, lock on the button; the reveal opens after it, and nothing is withheld from Shift+U (REVEALS).
-   The room tally is keyed in by the instructor from the Zoom poll; nothing is stored or sent. The dates
-   and the sentence about retired models are FACTS claude-model-ids-and-retirements (H); the workflow and
-   its steps are constructed for this lesson (L). Pattern: session-1's case opener, session-3's table. */
-var stepsEl=$('c5Steps'),whyEl=$('c5Why'),commit=$('c5Commit'),msg=$('c5Msg'),
-    reveal=$('c5Reveal'),out=$('c5Out'),tbl=$('c5Table'),tin=$('c5TallyIn'),bars=$('c5TallyBars');
+/* ================= sCase · Case 5 opener: two calls (Pass G) =================
+   prediction-commit. Call 1: a step and a reason, committed together; the reveal draws the five steps
+   with FIRST and SECOND stamps, each reason on the step it is true of, and the learner's own picks
+   ringed. Call 2: a count out of eight, locked; two rows of eight draft marks with the learner's count
+   bracketed. Truths: step 2, reason a (the step names a retired id, FACTS claude-model-ids-and-retirements);
+   1 of 8 (Document 5B row 2: nested in 7 of 8, 1 of 8 pass all five checks, layout the only failing
+   check) and 6 of 8 on the old model (row 1). The same commitment is on cases/case-5.html. The room
+   tally is typed in from a poll; nothing is stored or sent. */
+var stepsEl=$('c5Steps'),whyEl=$('c5Why'),commit=$('c5Commit'),skip=$('c5Skip'),msg=$('c5Msg'),
+    reveal=$('c5Reveal'),out=$('c5Out'),tbl=$('c5Table'),tin=$('c5TallyIn'),bars=$('c5TallyBars'),tin2=$('c5TallyIn2'),bars2=$('c5TallyBars2');
 if(!stepsEl||!whyEl||!commit||!msg||!reveal||!out||!tbl||!tin||!bars)return;
 var CHIP='<span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span>';
-var CHIPL='<span class="conf l" data-src="src-case">L</span>';
 var STEPS=[
- {t:'Paste the household’s figures from the client file into the prompt.',
-  res:'Nothing changes: the figures come from the file, not from the model.',see:'No change to see.'},
- {t:'Run the prompt on the model the skill file names: <span class="mono">claude-sonnet-4-5-20250929</span>.',
-  res:'Breaks first. The skill names a model that retires on 30 November 2026, and “requests to retired models will fail” '+CHIP+'.',see:'An error. The run stops.'},
- {t:'Draft the one-pager: three headings, plain English, bullets under each.',
-  res:'Can change on the replacement: the wording, the length, a table where the prompt asked for bullets '+CHIPL+'.',see:'Only a test set sees it (Appendix E2).'},
- {t:'Check it: read the draft and make sure it looks right.',
-  res:'Cannot tell. “Looks right” compares the draft with your memory of the last one, and a changed answer can read the same.',see:'It does not.'},
- {t:'Save the draft to the client file.',
-  res:'Nothing changes, but it files whatever step 4 passed.',see:'No change to see.'}
+ {t:'Paste the household’s figures from the client file into the prompt.',stamp:'no change',res:'The figures come from the file, not from the model.'},
+ {t:'Run the prompt on the model the skill file (the workflow’s written instructions) names: <span class="mono">claude-sonnet-4-5-20250929</span>.',stamp:'FIRST · loud: an error',res:'The step names a model id that was retired on 30 November 2026. “Requests to retired models fail.” '+CHIP+' The run stops with an error.'},
+ {t:'Draft the one-pager: three headings, plain English, bullets under each.',stamp:'SECOND · quiet',res:'Can change on the replacement: the wording, the length, the layout '+CHIPCASE+'. Nobody sees it until step 2 is fixed, and then only a written test does.'},
+ {t:'Check it: read the draft and make sure it looks right.',stamp:'SECOND · quiet',res:'“Looks right” compares the draft with your memory of the last one, and a changed answer can read the same.'},
+ {t:'Save the draft to the client file.',stamp:'no change',res:'The save is a save. It files whatever step 4 passed.'}
 ];
 var WHY=[
- {k:'a',t:'It names a model that will no longer answer.'},
- {k:'b',t:'Its wording only works on the model it was tested on.'},
- {k:'c',t:'Its check cannot tell a changed answer from a right one.'},
- {k:'d',t:'Nothing breaks: the workflow is the prompt, and the prompt stays the same.'}
+ {k:'a',t:'It named a model that no longer answers.',on:1},
+ {k:'b',t:'Its wording only worked on the model it was tested on.',on:2},
+ {k:'c',t:'Its check could not tell a changed answer from a right one.',on:3},
+ {k:'d',t:'Nothing broke: the workflow is the prompt, and the prompt stayed the same.',on:-1}
 ];
 var TRUTH=1,WHYOK='a';
 var pickS=-1,pickW=null,locked=false;
@@ -4846,51 +4855,99 @@ var pickS=-1,pickW=null,locked=false;
 stepsEl.innerHTML=STEPS.map(function(s,i){return '<button type="button" class="vopt" data-cs="'+i+'" aria-pressed="false"><span class="vk">'+(i+1)+'</span><span>'+s.t+'</span></button>'}).join('');
 whyEl.innerHTML=WHY.map(function(w){return '<button type="button" class="vopt" data-cw="'+w.k+'" aria-pressed="false"><span class="vk">'+w.k+'</span><span>'+esc(w.t)+'</span></button>'}).join('');
 tin.innerHTML=STEPS.map(function(_,i){return '<label class="mono dim">Step '+(i+1)+' <input type="text" inputmode="numeric" id="c5Ct'+i+'" placeholder="0" aria-label="Poll count for step '+(i+1)+'"></label>'}).join('');
+var BANDS=['0 to 2','3 to 5','6 to 8'];
+if(tin2)tin2.innerHTML=BANDS.map(function(b,i){return '<label class="mono dim">'+b+' of 8 <input type="text" inputmode="numeric" id="c5Cb'+i+'" placeholder="0" aria-label="Poll count for a guess of '+b+' of 8"></label>'}).join('');
 
 function paint(){
  all('[data-cs]',stepsEl).forEach(function(b){var on=(+b.getAttribute('data-cs')===pickS);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');if(locked)b.setAttribute('aria-disabled','true')});
  all('[data-cw]',whyEl).forEach(function(b){var on=(b.getAttribute('data-cw')===pickW);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');if(locked)b.setAttribute('aria-disabled','true')});
  var ready=pickS>=0&&pickW!==null;
- commit.disabled=locked||!ready;
- msg.textContent=locked?'Committed. The reveal is open below.':(ready?'Ready. Commit both answers.':'Pick a step and a reason.');
+ commit.disabled=locked||!ready;if(skip)skip.disabled=locked;
+ if(!locked)msg.textContent=ready?'Ready. Commit both answers.':'Pick a step and a reason.';
 }
-function table(){
- var h='<table class="dt tight c5tab"><thead><tr><th>Step</th><th>On and after 30 November 2026</th><th>How you would see it</th></tr></thead><tbody>';
- STEPS.forEach(function(s,i){h+='<tr'+(i===TRUTH?' class="first"':'')+'><td>'+(i+1)+(i===TRUTH?' &middot; first':'')+'</td><td>'+s.res+'</td><td>'+s.see+'</td></tr>'});
- return h+'</tbody></table>';
+function table(committed){
+ return STEPS.map(function(s,i){
+  var mine=committed&&i===pickS,why=WHY.filter(function(w){return w.on===i});
+  var h='<div class="rowcard'+(i===TRUTH?' first':'')+(mine?' you':'')+'"><span class="rh"><span class="mono">Step '+(i+1)+'</span><span class="tg2'+(i===TRUTH?' w':'')+'">'+esc(s.stamp)+'</span>'+(mine?'<span class="tg2 y">your step</span>':'')+'</span>'+s.t+'<p>'+s.res+'</p>';
+  why.forEach(function(w){h+='<p><span class="tg2'+(w.k===WHYOK?' k':'')+(committed&&w.k===pickW?' y':'')+'">reason '+w.k+(committed&&w.k===pickW?' · yours':'')+'</span> '+esc(w.t)+' True of this step.</p>'});
+  return h+'</div>'}).join('')+
+  '<div class="rowcard'+(committed&&pickW==='d'?' you':'')+'"><span class="rh"><span class="tg2'+(committed&&pickW==='d'?' y':'')+'">reason d'+(committed&&pickW==='d'?' · yours':'')+'</span></span>'+esc(WHY[3].t)+'<p>True of no step. The prompt runs on something, and that something had an end date.</p></div>';
+}
+function say(){
+ var okS=pickS===TRUTH;
+ if(okS&&pickW==='a')return 'Step 2, reason a. You called the loud break. Now the quiet one.';
+ var h='';
+ if(pickS===0||pickS===4)h='The figures come from the file and the save is a save. Neither touches the model. ';
+ else if(pickS===2||pickS===3)h='That step does break, second and quietly. The first thing the firm would have seen on 1 December 2026 is an error at step 2. ';
+ else h='Step 2 is the first break. ';
+ if(pickW==='b')h+='Your reason is true, of step 3. The wording did turn out to depend on the old model. It is the second break, and nobody sees it until step 2 is fixed.';
+ else if(pickW==='c')h+='Your reason is true, of step 4. “Looks right” cannot see a change. It is the second break.';
+ else if(pickW==='d')h+='Reasonable: the prompt is the part you wrote. But the prompt runs on something, and that something had an end date.';
+ else h+='Your reason is the right one, and it belongs to step 2: the step names the model.';
+ return h;
 }
 function tally(){
  var c=[],s=0;
  STEPS.forEach(function(_,i){var e=$('c5Ct'+i),v=Math.max(0,parseFloat(e&&e.value)||0);c.push(v);s+=v});
- bars.innerHTML=s?STEPS.map(function(_,i){var p=c[i]/s*100;
-  return '<div class="drow'+(i===TRUTH?' keep':'')+'"><span>Step '+(i+1)+(i===TRUTH?' · first':'')+'</span><span class="dbar"><span style="width:'+p.toFixed(1)+'%"></span></span><span class="pv">'+p.toFixed(0)+'%</span></div>'}).join(''):'';
+ bars.innerHTML=s?STEPS.map(function(_,i){var q=c[i]/s*100;
+  return '<div class="drow'+(i===TRUTH?' keep':'')+'"><span>Step '+(i+1)+(i===TRUTH?' · first':'')+'</span><span class="dbar"><span style="width:'+q.toFixed(1)+'%"></span></span><span class="pv">'+q.toFixed(0)+'%</span></div>'}).join(''):'';
+ if(!tin2||!bars2)return;
+ var c2=[],s2=0;BANDS.forEach(function(_,i){var e=$('c5Cb'+i),v=Math.max(0,parseFloat(e&&e.value)||0);c2.push(v);s2+=v});
+ bars2.innerHTML=s2?BANDS.map(function(b,i){var q=c2[i]/s2*100;
+  return '<div class="drow'+(i===0?' keep':'')+'"><span>'+b+(i===0?' · holds 1':'')+'</span><span class="dbar"><span style="width:'+q.toFixed(1)+'%"></span></span><span class="pv">'+q.toFixed(0)+'%</span></div>'}).join(''):'';
 }
 function show(committed){
- var d;
- if(committed){
-  var okS=pickS===TRUTH,okW=pickW===WHYOK;
-  d='<span class="cz">Your commitment</span><b>Step '+(pickS+1)+':</b> '+(okS?'right.':'not the first break.')+' <b>Reason '+esc(pickW)+':</b> '+(okW?'right.':'not why the first break happens.');
- }else d='<span class="cz">The first break</span>';
- d+='<br>Step 2 breaks first: the skill names a model that stops answering on 30 November 2026 '+CHIP+'. Steps 3 and 4 break second, and quietly, once step 2 is swapped; reasons b and c are true of them, and are still not the first break.';
- d+='<div class="fx">The loud break is the cheap one. The quiet ones cannot be seen by reading the page, so what you write down has to name the model, the date and the test.</div>';
+ locked=true;
+ var d=committed?'<span class="cz">Your commitment · step '+(pickS+1)+', reason '+esc(pickW)+'</span>'+say():'<span class="cz">Opened without committing</span>Step 2 stopped first, for reason a.';
+ d+='<div class="fx">The loud break is the cheap one: an error names itself. The quiet ones cannot be seen by reading the page, so what the firm writes down has to name the model, the date and the test.</div>';
  out.className='readout on';out.innerHTML=d;
- tbl.innerHTML=table();
+ tbl.innerHTML=table(committed);
  reveal.style.display='block';
- tally();
+ msg.textContent=committed?'Committed. The reveal is open below.':'Opened without committing.';
+ paint();tally();
 }
 stepsEl.addEventListener('click',function(e){var b=e.target&&e.target.closest?e.target.closest('[data-cs]'):null;if(!b||locked)return;pickS=+b.getAttribute('data-cs');paint()});
 whyEl.addEventListener('click',function(e){var b=e.target&&e.target.closest?e.target.closest('[data-cw]'):null;if(!b||locked)return;pickW=b.getAttribute('data-cw');paint()});
-all('input',tin).forEach(function(i){i.addEventListener('input',tally)});
+all('input',tin).concat(tin2?all('input',tin2):[]).forEach(function(i){i.addEventListener('input',tally)});
 commit.onclick=function(){
  try{
   if(locked||pickS<0||pickW===null)return;
-  locked=true;show(true);paint();
-  if(typeof mark==='function')mark('gCase');
+  show(true);
   try{reveal.focus({preventScroll:true})}catch(e1){}
   try{if(reveal.scrollIntoView)reveal.scrollIntoView({block:'nearest'})}catch(e2){}
  }catch(e){}
 };
+if(skip)skip.onclick=function(){try{if(!locked)show(false)}catch(e){}};
 REVEALS.push(function(){try{if(!locked)show(false)}catch(e){}});
+
+/* ---- call 2: the count out of eight ---- */
+var NEW_OK=1,OLD_OK=6;
+var nums=[];for(var n=0;n<=8;n++)nums.push(String(n));
+var nPick=mkPick($('c5N'),nums,{change:function(){lk2.upd()}});
+function icons(ok,you){var h='<div class="icons" role="img" aria-label="'+ok+' of 8 drafts kept the layout'+(you>=0?'; your count was '+you:'')+'">';
+ for(var i=0;i<8;i++)h+='<i class="'+(i<ok?'ok':'bad')+(you>=0&&i<you?' you':'')+'">'+(i<ok?'✓':'⚑')+'</i>';return h+'</div>'}
+var lk2=wireLock({lock:$('c5Lock2'),show:$('c5Show2'),msg:$('c5Msg2'),empty:function(){return nPick.one()<0},
+ emptyMsg:'Pick a count from 0 to 8 first, or show the count without one.',
+ reveal:function(ans){
+  var g=ans?nPick.one():-1;nPick.freeze([NEW_OK],!!ans);
+  var h='<span class="striplab">Replacement, same prompt'+(g>=0?' · the gold outline is your count':'')+'</span>'+icons(NEW_OK,g)+
+        '<span class="striplab">Old model, same prompt</span>'+icons(OLD_OK,-1);
+  if(g>=0){h+='<p><b>You said '+g+' of 8. It was 1 of 8'+(g===1?'.':', '+Math.abs(g-1)+' away.')+'</b> ';
+   h+=(g>=6?'Most people sit here, because the figures were perfect. The figures were never the risk. The layout rule lived in the old model’s habits, not in the prompt.':
+       g>=2?'You expected some drift. It was nearly total: 7 of 8 nested their bullets.':
+       'Close. Notice the second row: the old model itself passed 6 of 8. A baseline is a measurement, not a pass.')+'</p>';}
+  else h+='<p><b>1 of 8.</b> Seven of the eight nested their bullets a second level. The old model itself passed 6 of 8: a baseline is a measurement, not a pass.</p>';
+  h+='<p>The counts are rows 1 and 2 of the maintenance log, Document 5B, which opens next with the one-pager '+CHIPCASE+'.</p>';
+  $('c5Out2').innerHTML=h;
+  if(ans&&typeof mark==='function')mark('gCase');
+ }});
+/* ---- since then: three lines generated from the FACTS rows against AS_OF ---- */
+(function(){var e=$('c5Since');if(!e)return;
+ var s45=lifeRow('claude-sonnet-4-5-20250929'),o45=lifeRow('claude-opus-4-5-20251101');
+ e.innerHTML='<li><b>Claude Sonnet 4.5:</b> retired '+dlong(s45.ret)+'. Requests to it fail. Row 1 of the log is the only record of what it did '+CHIP+'.</li>'+
+  '<li><b>Claude Opus 4.5:</b> notice given '+dlong(o45.dep)+', '+tns(o45.ret,'retires','retired')+' '+dlong(o45.ret)+', '+ddist(o45.ret)+' <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-opus-4-5-retirement">H</span>.</li>'+
+  '<li><b>Another vendor, same calendar:</b> OpenAI '+tns(OAI[1].ret,'shuts','shut')+' down GPT-4o on its API on '+dlong(OAI[1].ret)+' and '+tns(OAI[2].ret,'shuts','shut')+' down its transcription models on '+dlong(OAI[2].ret)+' '+CHIPOAI+'. The next section asks which of a firm’s tools that touches.</li>';
+})();
 paint();
 })();
 }catch(err){try{console.warn("section sCase failed:",err&&err.message)}catch(_){}}

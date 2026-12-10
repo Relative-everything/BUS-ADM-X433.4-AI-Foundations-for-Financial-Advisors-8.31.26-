@@ -1,6 +1,6 @@
 # P6 build spec: hub and shared files (closing pass)
 
-Written 2026-12-10, read-only, from the repository as it stood that day (Sessions 0.1 to 3 and Cases 1 to 3 rebuilt; Session 4 and Case 4 in flight; Session 5 and Case 5 not started). An ordered edit list for one editor. Line numbers are as read on 2026-12-10; find by the quoted text, not the number. Nothing here was applied.
+Written 2026-12-10, read-only, from the repository as it stood that day (Sessions 0.1 to 3 and Cases 1 to 3 rebuilt when the spec was drafted; Session 4 and Case 4 re-checked after Pass F landed at 64dd94b; Session 5 and Case 5 being edited in Pass G). An ordered edit list for one editor. Line numbers are as read on 2026-12-10; find by the quoted text, not the number. Nothing here was applied.
 
 Order of work: Part A (generators and validators, so the gate can check the rest), Part B (the case map, regenerated onto every page), Part C (the hub), Part D (lesson-level shared edits), Part E (README, CLAUDE.md, MAINTAINING.md), Part F (gate, changelog, register). Each part is one commit.
 
@@ -114,9 +114,9 @@ Check: change one span to "8 December 2026", run, expect one FAIL line; revert.
 
 Recommendation: yes, add it. It is the only test that asserts the outline's earning rule in a browser (O2: revealing everything earns nothing; C1 to C3: reveal alone, empty lock, real commit), and passes B to E each ran it by hand.
 
-State on 2026-12-10: O1 to O6 pass on Sessions 0.1, 1, 2 and 3. The Session 4 named steps (lines 93 to 104) throw a Playwright `TimeoutError` because they click `#c4Commit` and `[data-test-pick]`, which the in-flight Pass F is changing. Before the test joins the gate:
+State on 2026-12-10, at head 64dd94b (Session 4 rebuilt): O1 to O6 pass on Sessions 0.1, 1, 2, 3 and 4 (52 PASS lines). The Session 4 named steps (lines 93 to 104) then crash with a Playwright `TimeoutError`: the step collects `button.vopt` groups inside `[data-task="t-sCase"]`, finds two, clicks one option in each, and `#c4Commit` stays disabled because the rebuilt opener needs a third answer that is not a `button.vopt`. Session 5 is never reached. Pass F reported the full gate green, which is true only because this test is not in the gate. Before the test joins the gate:
 
-1. Lines 93 to 104: rewrite the Session 4 steps against the rebuilt case opener (its lock button id and the control that fills an answer), or move the named steps to Session 3 (`#brLock` after filling `#br2In` and `#br3In`), which is stable.
+1. Lines 93 to 104: make the step fill all three answers of `t-sCase` (read the third control's type from the page: it is not a `button.vopt`), or replace the hand-rolled fill with the page's own `data-commit-needs` fields; keep the `#c4Commit` click and the `1/1` assertion. Run it and confirm Session 5's block is reached.
 2. Line 71 onward (Session 2): keep; `#bridge button.btn.ghost` still resolves.
 3. Wrap each named block in `try { ... } catch (e) { ok(false, 'session-N named steps threw', String(e).slice(0, 200)); }` so a moved selector is one FAIL line, not a crash that hides the later pages.
 4. If Shift+U becomes one-way on every page (D2), O2 needs no change.
@@ -284,7 +284,7 @@ Session 3, line 1360:
 <p>Handing the model your own documents, and measuring what that fixes and what it does not. You check a meeting's follow-up tasks against the transcript, see how retrieval picks a passage and when it picks the wrong one, write the standing instruction for a note-taker, and prepare a client file so that what was said in confidence never reaches the tool.</p>
 ```
 
-Session 4, lines 1369 and 1372 (`<span class="dt">Fourth meeting</span>`). Written from the in-flight core rows (rules and client data; the thirty-day and 72-hour clocks; the record; hidden instructions; discussion; firm policy). Re-read against the page when Pass F lands:
+Session 4, lines 1369 and 1372 (`<span class="dt">Fourth meeting</span>`). Checked against the rebuilt core rows at 64dd94b (case opener; rules and client data; the thirty-day and 72-hour clocks; the record; hidden instructions; discussion; firm policy):
 
 ```html
 <p>The rules that bind you and the client data they protect. You prepare a client file whose key stays at the firm, work the two clocks of a breach under Regulation S-P, build the record an examiner can re-check, meet an instruction hidden in a document an assistant reads, and draft your firm's AI use policy.</p>
@@ -304,7 +304,7 @@ Line 1380, keep, with one word changed ("opened before class" to "worked before 
 <p class="dim" style="font-size:var(--fs-small);margin:-6px 0 14px">One case file per session, worked before the lesson: a finished advisor deliverable set up as a problem, your call first, then how it was built. Every figure is synthetic (the Cole household).</p>
 ```
 
-Case 4 card title (1385) says "De-Identified File". Sessions 3 and 4 now teach "pseudonymized where a key exists". If Pass F renames the Case 4 page, copy its `<h1>` here and into README row 4; if it does not, leave both.
+Case 4 card title (1385) says "De-Identified File". Sessions 3 and 4 now teach "pseudonymized where a key exists". Pass F did not rename it (`cases/case-4.html` 6 and 1464 still read "De-Identified File", while the note inside Document 4A says "pseudonymized, not anonymized": P7-cohesion S4-05). Recommended: rename to "Pseudonymized File, Vendor Decision and Breach Timeline" on the case `<title>` and `<h1>`, the Session 4 opener (3946, 3947), this card and README row 4, in one commit; the Document 4A header is a capture and keeps its wording with a line under it. If the instructor keeps the title, leave all five places.
 
 Line 1392:
 
@@ -377,7 +377,7 @@ with
 
 On `cases/case-1.html` 1994, `case-2` 1797, `case-3` 1933, `case-4` 1931, `case-5` 1721: only `../changelog/` to `../changelog/index.html` (each case page already has "Back to the course hub").
 
-Sessions 4 and 5 are in or awaiting their passes: hand these two lines to Pass F and Pass G, or apply them after.
+Session 4 is rebuilt: apply its line here. Session 5 is in Pass G (its stamp had moved to line 4078 by the second read): hand that line to Pass G or apply it after.
 
 Also for the instructor to rule on (finding E-07 in P7-cohesion): the six lesson top bars carry four different left-hand labels ("Start here · setup and click-along", "Session 1 · Cole household", "BUS ADM X433.4 · Session 2", and the generated outline bar on Sessions 3 to 5). One form, "BUS ADM X433.4 · Session N", linked to `../index.html`, would give the hub link a second, more visible home.
 
@@ -388,7 +388,7 @@ PEDAGOGY 4: "Shift+U, one-way, labeled in the top bar". Measured: one-way on 0.1
 1. `session-1/index.html` 1052: `Shift+U &mdash; reveal all answer panels` to `Shift+U: reveal all answer panels`.
 2. `session-3/index.html` 2728 to 2731 and 4318: make the handler one-way (`if(on)return; on=true; ...`) and set the label to `All revealed`, as 0.1 2395 does.
 3. `session-2/index.html`: add `<span id="ovr" class="mono">Shift+U: reveal all answer panels</span>` to the top bar (1120 to 1123) and a handler that clicks every "Show ... without ..." button and opens the five older tasks' keys; it must not be a trusted click, so no outline check is earned (`outline.js` already ignores script clicks).
-4. Sessions 4 and 5: to Passes F and G (toggle to one-way; label visible before the press; middle dot to colon).
+4. Session 4 (rebuilt, unchanged by Pass F): line 3325 `<div id="ovr">Shift+U &middot; reveal all answer panels</div>` is `display:none` until the key is pressed. Make it visible at 1280 px, change `&middot;` to a colon, make the handler one-way and the pressed label "All revealed". Session 5: the same, to Pass G.
 5. Case pages: instructor's decision whether they carry it; if not, record the exception in DECISIONS.
 6. README line 83 then reads true without "that carry it" (E1).
 
@@ -435,11 +435,11 @@ Fix, the pattern Pass E already uses on Session 3 (`session-3/index.html` 979 to
 5. `docs/design/meridian/svg-text-rules.json` and `layout-audit.mjs` record SVG text sizes: run `node docs/design/meridian/layout-audit.mjs` if it is part of the pass's checks, and update nothing by hand.
 6. Verify: no horizontal document overflow at 390 px on either page (`document.documentElement.scrollWidth === 390`), each wrapper scrolls, and `verify-migration` check 14b (SVG hygiene) still passes.
 
-For Passes F and G, same measurement: Session 4 `#ladFig` (30 of 42 labels under 9 px, minimum 8.1) and `#imgFig` (9 of 10, 8.8). Session 5, scaled and not scrolling: `#s0Fig` 6.3 px, `#e1Fig` 6.1, `#s5Fig` 6.5, `#s8Fig` 6.4, `#s7RankFig` 6.9, `#s7Fig` 7.2, `#s4Fig` 7.4, `#s2Meter` 7.4, `#e3Fig`, `#e4Fig`, `#s2Fig` 8.0; already in scrollers and still under 9 px: `#libFig` 7.1, `#e5Fig` 7.6, `#e2Fig` 7.9, `#s1Fig` 8.5, `#s1GFig` 8.4, `#s6Fig` 8.4.
+Session 4 after Pass F (17 of 19 figures now have no label under 9 px; two remain, wrap both in `.scrollx` with `min-width:420px` and `380px`, their viewBox widths), then Session 5 for Pass G, same measurement: Session 4 `#ladFig` (30 of 42 labels under 9 px, minimum 8.1) and `#imgFig` (9 of 10, 8.8). Session 5, scaled and not scrolling: `#s0Fig` 6.3 px, `#e1Fig` 6.1, `#s5Fig` 6.5, `#s8Fig` 6.4, `#s7RankFig` 6.9, `#s7Fig` 7.2, `#s4Fig` 7.4, `#s2Meter` 7.4, `#e3Fig`, `#e4Fig`, `#s2Fig` 8.0; already in scrollers and still under 9 px: `#libFig` 7.1, `#e5Fig` 7.6, `#e2Fig` 7.9, `#s1Fig` 8.5, `#s1GFig` 8.4, `#s6Fig` 8.4.
 
-### D7. Session 3 glossary in the Terms tab
+### D7. Session 3 and Session 4 glossaries in the Terms tab
 
-`session-3/index.html` 1548: `<div class="panel" id="gloss">` to `<div class="panel" id="gloss" data-case-terms>`, as Sessions 1 (1594) and 2 (1592) have, so the case panel shows a Terms tab (today Session 3's panel has Facts, Map, Sources only). The same for Session 4 (3876) in Pass F.
+`session-3/index.html` 1548: `<div class="panel" id="gloss">` to `<div class="panel" id="gloss" data-case-terms>`, as Sessions 1 (1594) and 2 (1592) have, so the case panel shows a Terms tab (today Session 3's panel has Facts, Map, Sources only). Session 4 still lacks it after Pass F: the same edit at `session-4/index.html` 3876.
 
 ## Part E. Documentation
 
@@ -452,7 +452,7 @@ For Passes F and G, same measurement: Session 4 `#ladFig` (30 of 42 labels under
 | 38 to 39 | "The setup page and Sessions 2, 3 and 5 have neither" | Still true (checked: no console host string on those four pages). | keep |
 | 51 | "Every exercise works, and every gate completes, with no key." | No page has gates (PEDAGOGY 1.10); the cue is called "Work along". | "Every exercise works with no key, on captured runs." |
 | 76 | "a **core** of about an hour that always runs" | Core minutes are 60, 63, 61, 60 and 45; the setup page has no core or appendix (57 minutes). | "a **core** of 45 to 60 minutes" and add "The setup page is one hour with no appendix." |
-| 77 to 79 | "Gold links in the core point down to the appendix ... and every appendix section links back" | Back-links exist on Sessions 1, 2 and 3; Sessions 4 and 5 gain them in Passes F and G (strategy X6). | keep once F and G land; until then "on the rebuilt lessons" is not worth a README edit. Re-check before merging. |
+| 77 to 79 | "Gold links in the core point down to the appendix ... and every appendix section links back" | Back-links exist on Sessions 1 to 4 (Session 4: 10 after Pass F); Session 5 gains them in Pass G (strategy X6). | keep once F and G land; until then "on the rebuilt lessons" is not worth a README edit. Re-check before merging. |
 | 80 to 82 | "filters the appendix by depth (foundational, standard, advanced)" | Session 3 has no advanced sections and no Advanced button. | "(foundational, standard and, where a lesson has it, advanced)" |
 | 83 to 84 | "The **Shift+U** label on the lesson pages that carry it" | Session 2 has no Shift+U today; D2 restores it. | After D2: "The **Shift+U** label in each lesson's top bar is the reveal-all override: it shows every answer and cannot be undone until you reload." |
 | 73 to 75 | "Answer panels stay shut until you open them." | Rebuilt tasks have a lock and a second button that shows the key without an answer. | "Answer panels stay shut until you lock an answer. A second button shows the key without one; using it skips the part that does the teaching." |
@@ -460,7 +460,7 @@ For Passes F and G, same measurement: Session 4 `#ladFig` (30 of 42 labels under
 | 89 | "Print preview gives you a clean copy without the navigation." | The floating Case facts button prints on the hub until C7. | keep after C7. |
 | 95 to 100, 156 | `(session-0.1/)` ... `(session-5/)`, `(changelog/)` | Directory links (H-04). | `(session-0.1/index.html)` ... `(session-5/index.html)`, `(changelog/index.html)` |
 | 95 | "| 0 | Start here ..." | The page is Session 0.1 everywhere else. | "| 0.1 |" |
-| 99 | "Case 4: de-identified file, vendor decision and breach timeline" | Matches the Case 4 title today; follow Pass F if it renames. | conditional |
+| 99 | "Case 4: de-identified file, vendor decision and breach timeline" | Matches the Case 4 title today; follows the rename in C5 if the instructor takes it. | conditional |
 | 102 to 104 | "Session dates, deadlines, submission and grading are set by the instructor outside this site." | Accurate; README is not a served lesson or case page, so the wording is allowed. | keep |
 | 122 to 124 | "using your own synthetic or de-identified data" | PEDAGOGY 1.4; the hub rule says no real client data (H-12). | "using synthetic data you construct yourself" |
 | 132 to 136 | "Each chip resolves to a numbered entry in that lesson's footer." | Sources are in the Sources tab of the Case facts panel on all six lessons and all five case pages (checked in Chromium). | "Each chip resolves to an entry in the Sources tab of that page's Case facts panel." |
@@ -501,6 +501,6 @@ Replace with:
    - PEDAGOGY 1.8(b) ratifies one console host; README, MAINTAINING and Sessions 1 and 4 use two.
    - Case pages: carry Shift+U or record the exception.
    - Top-bar label, one form on six lessons (D1).
-   - Hub card text for Sessions 4 and 5 to be re-read after Passes F and G (C4); Case 4 title (C5).
+   - Hub card text for Session 5 to be re-read after Pass G (C4); Case 4 title, rename or keep (C5).
    - Break length 10 or 15 minutes (PEDAGOGY 4 carries both; pass D and E open items).
 5. Not in this spec because another pass owns it: every finding in `findings/P7-cohesion.md` sections a to c that is a one-page text edit (the bridge attributions, the Session 1 handoff sentence, the glossary rows). Those belong with a short cohesion pass over Sessions 1 to 3 after Passes F and G, so the Session 4 and 5 terms can be reconciled in the same sitting.
