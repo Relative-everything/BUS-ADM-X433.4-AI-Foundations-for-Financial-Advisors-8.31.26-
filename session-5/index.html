@@ -2640,6 +2640,31 @@ dl.gloss dd{margin:2px 0 0;font-size:var(--fs-small);line-height:1.5;color:var(-
 #s5 .s8-opt{margin:16px 0 0;border-top:1px solid var(--line);padding-top:12px}
 #s5 .s5-gut{margin:0 0 12px}
 #s5 .s5-gut label{font-size:var(--fs-small);font-weight:600}
+/* Pass G small repairs: F17 (file sorter at 390 px), F34 (override label under the Case facts button) */
+@media (max-width:760px){#s2 .s2-pkgrid{grid-template-columns:minmax(0,1fr)}}
+#s2 .s2-pkgrid>*{min-width:0}
+#s2 .s2-file,#s2 .s2-zone,#s2 .s2-zl li{min-width:0;overflow-wrap:anywhere}
+@media (max-width:640px){body.reveal #ovr{bottom:60px;right:10px;max-width:calc(100vw - 20px)}}
+#s4 .s4-tnow.still{fill:var(--warn)}
+/* sE2 (Pass G): pick a three-input test set, lock, run it on two models, decide, then see all six */
+#sE2 .e2-in{display:flex;flex-direction:column;gap:6px;margin:8px 0 10px}
+#sE2 .e2-in .pk{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;font-size:var(--fs-small);line-height:1.45}
+#sE2 .e2-in .pk b{flex:none;font-family:var(--font-code)}
+#sE2 .e2-in .pk small{display:block;color:var(--muted);font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600}
+#sE2 .e2-in .pk[aria-pressed=true]::before{content:"\2713\00a0";flex:none;font-weight:700}
+#sE2 .e2row{display:grid;grid-template-columns:minmax(0,1fr) 74px 74px;gap:2px 8px;align-items:center;padding:6px 0;border-top:1px solid var(--line);font-size:var(--fs-small);line-height:1.4}
+#sE2 .e2row.hd{border-top:none;font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;color:var(--muted)}
+#sE2 .e2row .r{font-family:var(--font-code);font-weight:700;text-align:center}
+#sE2 .e2row .r.ok{color:var(--on)}#sE2 .e2row .r.bad{color:var(--warn)}
+#sE2 .e2row.out{box-shadow:inset 0 0 0 2px var(--gold);background:var(--gold-bg)}
+#sE2 .e2row.out>span:first-child{padding-left:6px}
+#sE2 .e2row small{display:block;color:var(--muted);font-size:var(--fs-label)}
+/* sE6 (Pass G): the memory review as a button-row sorter */
+#sE6 .e6m{border:1.5px solid var(--line);border-radius:var(--radius-md);background:var(--card);padding:10px 12px;margin:0 0 8px;min-width:0}
+#sE6 .e6m .e6t{display:block;font-family:var(--font-code);font-size:var(--fs-small);line-height:1.45;overflow-wrap:anywhere}
+#sE6 .e6m .pkrow{margin:8px 0 0}
+#sE6 .e6m.ok{border-color:var(--on)}#sE6 .e6m.bad{border-color:var(--warn);border-style:dashed}
+#sE6 .e6m .e6w{display:block;font-size:var(--fs-small);line-height:1.5;margin:8px 0 0;max-width:74ch}
 </style></head>
 <body>
 <div id="topbar" data-outline-bar></div>
@@ -3337,13 +3362,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <h2>Appendix contents</h2>
   <p>The 6 sections of the core session run in about 45 minutes. Each card names the core section its appendix section follows.</p>
   <div class="apxgrid">
-    <a class="apxcard" href="#sE3"><span class="ac">E3 &middot; 12 min &middot; after &sect;02</span><b>Five Ways It Broke, Sessions 1 to 4</b></a>
+    <a class="apxcard" href="#sE3"><span class="ac">E3 &middot; 12 min &middot; after &sect;02</span><b>Five Ways It Broke, Sessions 1 to 5</b></a>
     <a class="apxcard" href="#sE4"><span class="ac">E4 &middot; 10 min &middot; after &sect;02</span><b>The Builder's Two Minutes</b></a>
-    <a class="apxcard" href="#sE2"><span class="ac">E2 &middot; 14 min &middot; after &sect;02</span><b>Swap the Model, Keep the Test Set</b></a>
-    <a class="apxcard" href="#sE6"><span class="ac">E6 &middot; 6 min &middot; after &sect;02</span><b>The Maintenance Log: Five Fields, One Row</b></a>
     <a class="apxcard" href="#s2"><span class="ac">E7 &middot; 6 min &middot; after &sect;02</span><b>Read a Stranger's Package Like an Examiner</b></a>
     <a class="apxcard" href="#s3"><span class="ac">E8 &middot; 5 min &middot; after &sect;02</span><b>Six Inputs: Which Ones Break It?</b></a>
     <a class="apxcard" href="#s4"><span class="ac">E9 &middot; 5 min &middot; after &sect;02</span><b>A Change You Can Defend</b></a>
+    <a class="apxcard" href="#sE2"><span class="ac">E2 &middot; 14 min &middot; after &sect;02</span><b>Write the Test Set Before the Model Changes</b></a>
+    <a class="apxcard" href="#sE6"><span class="ac">E6 &middot; 6 min &middot; after &sect;02</span><b>The Maintenance Log: Five Fields, One Row</b></a>
     <a class="apxcard" href="#sE1"><span class="ac">E1 &middot; 12 min &middot; after &sect;02</span><b>Eight Minutes, Five Beats</b></a>
     <a class="apxcard" href="#s6"><span class="ac">E10 &middot; 5 min &middot; after &sect;04</span><b>New Tools, the Same Four Questions</b></a>
     <a class="apxcard" href="#sLib"><span class="ac">E11 &middot; 5 min &middot; after &sect;04</span><b>One Repository, Every Desk</b></a>
@@ -3439,9 +3464,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </section>
 
 <section class="slide apx" id="sE3" data-nav="E3 &middot; Failure types" data-insert-after="s1" data-tier="foundational">
-  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>E3 &middot; Five Ways It Broke, Sessions 1 to 4</b><span>12 min &middot; foundational &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
+  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>E3 &middot; Five Ways It Broke, Sessions 1 to 5</b><span>12 min &middot; foundational &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
   <div class="eyebrow"><span>Appendix E3 &middot; Failure types</span><span class="mins">12 min</span></div>
-  <h2>Five Ways It Broke, Sessions 1 to 4</h2>
+  <h2>Five Ways It Broke, Sessions 1 to 5</h2>
+  <p class="backl"><a href="#s1">Back to section 02, the tools change</a></p>
 
   <p class="big">Every failure this course showed you is one of five kinds. Sort ten of them, and you have a diagnosis sheet for any workflow.</p>
 
@@ -3475,6 +3501,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <!-- APXSTUB:BEGIN --><div class="apxstub"><b>E4 &middot; The Builder's Two Minutes</b><span>10 min &middot; foundational &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
   <div class="eyebrow"><span>Appendix E4 &middot; The builder's turn</span><span class="mins">10 min</span></div>
   <h2>The Builder's Two Minutes</h2>
+  <p class="backl"><a href="#s1">Back to section 02, the tools change</a></p>
 
   <p class="big">When a stranger presents your workflow, you get 2 minutes to respond, and then there are 3 minutes of questions. Three things can be true of each sentence they say, and only one of them is about them.</p>
 
@@ -3520,99 +3547,15 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <div class="check" data-gate="ga4"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Call all five sentences.</div></div>
 </section>
 
-<section class="slide apx" id="sE2" data-nav="E2 &middot; The test set" data-insert-after="s1" data-tier="standard">
-  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>E2 &middot; Swap the Model, Keep the Test Set</b><span>14 min &middot; standard &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
-  <div class="eyebrow"><span>Appendix E2 &middot; Maintenance</span><span class="mins">14 min</span></div>
-  <h2>Swap the Model, Keep the Test Set</h2>
-
-  <p class="big">When the model changes, the only thing that tells you whether the answers changed is a set of inputs you already know the right answers to.</p>
-
-  <div class="panel" data-task="t-sE2" data-comp="pipeline-lab" data-commit-in="button.btn.sel.mini">
-    <span class="do">Do this now: 6 minutes</span>
-    <h4>Five Inputs, Three Models</h4>
-    <p class="hint">Pick the model, run the set. A tick means the brief matched what the set says it should.</p>
-    <span class="sim">Simulated for this lesson <span class="conf l" data-src="src-case">L</span></span>
-    <div class="row sE2-models" id="e2Models" role="group" aria-label="Three models: pick the one to run the set on"></div>
-    <div class="row sE2-ctl">
-      <button class="btn" id="e2Run" type="button">Run the set</button>
-      <button class="btn ghost" id="e2Fix" type="button" style="display:none">Add to the format line: bullets, never a table</button>
-    </div>
-    <div id="e2Fig" class="sE2-fig"></div>
-    <div class="row sE2-ship" id="e2Ship" role="group" aria-label="Your decision on this run" style="display:none">
-      <span class="sE2-shipq">Your call on this run:</span>
-      <button class="btn sel mini" type="button" data-k="ship" aria-pressed="false">Ship it</button>
-      <button class="btn sel mini" type="button" data-k="hold" aria-pressed="false">Hold it</button>
-      <span class="sE2-verdict" id="e2Verdict" aria-live="polite"></span>
-    </div>
-    <div id="e2Out" class="mpanel" aria-live="polite"><span class="hd">Result</span><span class="nil">The model it was built on is selected. Press Run the set, then try its replacement.</span></div>
-  </div>
-
-  <div class="panel">
-    <span class="do">Then this: 2 minutes</span>
-    <h4>Copy the Template</h4>
-    <p class="hint">One row per input you already know the answer to.</p>
-    <pre class="sE2-tpl" id="e2Tpl" aria-label="The test-set template, five rows"></pre>
-    <div class="row"><button class="btn ghost mini" id="e2Copy" type="button">Copy the test-set template</button><span class="dim cmsg" id="e2CopyMsg" aria-live="polite"></span></div>
-  </div>
-
-  <ul class="pts">
-    <li><b>Anthropic&rsquo;s own advice.</b> &ldquo;consider thorough testing of your applications with the new models well before the retirement date&rdquo; <span class="conf h" data-src="src-anthropic-deprecations">H</span>.</li>
-    <li><b>A test set is five inputs you already know the answer to.</b> The hard cases from Appendix E8 are the first five.</li>
-    <li><b>Same prompt, new model, different answer</b> is Session 2&rsquo;s lesson arriving a year later. Only a comparison you wrote down can see it.</li>
-  </ul>
-
-  <p class="src">Anthropic, Model deprecations, platform.claude.com, opened 2 October 2026: the testing advice <span class="conf h" data-src="src-anthropic-deprecations">H</span>. The three models&rsquo; results are simulated for this lesson: no model runs here <span class="conf l" data-src="src-case">L</span>.</p>
-
-  <div class="check" data-gate="ga2"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Run the set on at least one model and decide: ship or hold.</div></div>
-</section>
-
-<section class="slide apx" id="sE6" data-nav="E6 &middot; The maintenance log" data-insert-after="s1" data-tier="standard">
-  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>E6 &middot; The Maintenance Log: Five Fields, One Row</b><span>6 min &middot; standard &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
-  <div class="eyebrow"><span>Appendix E6 &middot; The log</span><span class="mins">6 min</span></div>
-  <h2>The Maintenance Log: Five Fields, One Row</h2>
-
-  <p class="big">A change you did not write down is a change the next person has to rediscover. A log row has five fields, and each one either lets a stranger re-run what you did or does not.</p>
-
-  <div class="panel" data-task="t-sE6" data-comp="builder-assembler">
-    <span class="do">Do this now: 4 minutes</span>
-    <h4>Assemble the Row, Then Lock It</h4>
-    <p class="hint">The meeting-prep workflow moved from claude-sonnet-4-5-20250929 to claude-sonnet-5-5 <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span> on 12 November 2026. The five-input test set from Appendix E2 ran on the replacement: four inputs matched, and the two-column table came back as a table. Pick one entry for each field and the row builds. Lock it to see which fields a stranger could act on.</p>
-    <p class="sE6-simrow"><span class="sim">The date, the test results and the fix are constructed for this lesson <span class="conf l" data-src="src-case">L</span></span></p>
-    <div class="sE6-fields" id="e6Fields"></div>
-    <span class="plab sE6-pl">The log row, as you have built it</span>
-    <div class="sE6-row" id="e6Row" role="group" aria-label="The log row so far: five cells"></div>
-    <div class="row sE6-ctl"><button class="btn" id="e6Lock" type="button" disabled data-commit>Lock the row</button><span class="mono dim sE6-msg" id="e6Msg" role="status" aria-live="polite">Pick one entry for each of the five fields.</span></div>
-    <div id="e6Out" class="mpanel" aria-live="polite"><span class="hd">Your row</span><span class="nil">Build the row, then lock it.</span></div>
-    <div id="e6Key" class="mpanel keyhide" style="display:none"></div>
-  </div>
-
-  <div class="panel">
-    <span class="do">Then this: 2 minutes</span>
-    <h4>Copy the Log Template</h4>
-    <p class="hint">One row per change. Keep it in the workflow&rsquo;s folder, next to the test set, so the next runner finds both.</p>
-    <pre class="sE6-tpl" id="e6Tpl" aria-label="The maintenance-log template, three rows"></pre>
-    <div class="row"><button class="btn ghost mini" id="e6Copy" type="button">Copy the log template</button><span class="dim cmsg" id="e6CopyMsg" aria-live="polite"></span></div>
-  </div>
-
-  <ul class="pts">
-    <li><b>Ids, not nicknames.</b> A model id names one model; &ldquo;the newest Sonnet&rdquo; names a different one next month. Ids and retirement dates are on the vendor&rsquo;s public calendar <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span>.</li>
-    <li><b>The words you added, exactly.</b> &ldquo;Reworded the prompt&rdquo; cannot be applied again; the line itself can.</li>
-    <li><b>A changed prompt re-runs the whole set.</b> A fix can move any answer, not only the one it was written for, so the re-test row names how many matched out of how many.</li>
-  </ul>
-
-  <p class="src">Anthropic, Model deprecations, platform.claude.com, opened 12 October 2026: the two model ids, the retirement of the first, and the sentence that requests to retired models fail <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span>. Anthropic advises testing the replacement before the retirement date <span class="conf h" data-src="src-anthropic-deprecations">H</span>. The workflow, the five inputs, their results and the log entries are constructed for this lesson <span class="conf l" data-src="src-case">L</span>.</p>
-
-  <div class="check" data-gate="ga6"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Pick one entry for each field, lock the row, and read which fields a stranger could act on.</div></div>
-</section>
-
 <section class="slide apx" id="s2" data-nav="E7 &middot; Explain it" data-insert-after="s1" data-tier="standard">
   <!-- APXSTUB:BEGIN --><div class="apxstub"><b>E7 &middot; Read a Stranger's Package Like an Examiner</b><span>6 min &middot; standard &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
   <div class="eyebrow"><span>Appendix E7 &middot; Explain it</span><span class="mins">6 min</span></div>
   <h2>Read a Stranger's Package Like an Examiner</h2>
+  <p class="backl"><a href="#s1">Back to section 02, the tools change</a></p>
 
   <p class="big">Before you run someone else&rsquo;s workflow, say what it is made of: the tool, the tier, the prompt&rsquo;s shape, the check, and what it does with client data.</p>
 
-  <p class="dim" style="font-size:var(--fs-control)">Upload to the course site: one .zip file, the Part 1 handoff package. It holds readme.txt, the workflow/ folder, the samples/ folder and selfcheck.txt. The readme.txt is plain text with twelve headings, in this order: TASK; WHO RUNS IT; TOOL, PLAN, MODEL, EFFORT SETTING; SETUP STEPS (numbered); INPUTS (the format, and where the sample inputs are); HOW TO RUN (the exact starter prompt); EXPECTED OUTPUT; VERIFICATION STEPS; WHERE A HUMAN MUST DECIDE; TWO FAILURE MODES YOU HIT; BASELINE VS AI TIME (baseline from Homework 1); DATA-HANDLING NOTE (the fields to remove or pseudonymize before real use). The workflow/ folder holds the skill .zip, or the prompt files and project instructions as .txt, plus any supporting files. The samples/ folder holds synthetic inputs for at least two different clients, and the output each one produced. The selfcheck.txt is your own cold run: a fresh chat or project with memory off, following only readme.txt, both samples run, every link opened, and the result of each check. The build transcript is not in this package; it goes with Part 2.</p>
+  <p class="dim" style="font-size:var(--fs-control)"><b>What a handoff package holds.</b> The Part 1 handoff package is one .zip file. It holds readme.txt, the workflow/ folder, the samples/ folder and selfcheck.txt. The readme.txt is plain text with twelve headings, in this order: TASK; WHO RUNS IT; TOOL, PLAN, MODEL, EFFORT SETTING; SETUP STEPS (numbered); INPUTS (the format, and where the sample inputs are); HOW TO RUN (the exact starter prompt); EXPECTED OUTPUT; VERIFICATION STEPS; WHERE A HUMAN MUST DECIDE; TWO FAILURE MODES YOU HIT; BASELINE VS AI TIME (baseline from your worksheet); DATA-HANDLING NOTE (the fields to remove or pseudonymize before real use). The workflow/ folder holds the skill .zip, or the prompt files and project instructions as .txt, plus any supporting files. The samples/ folder holds synthetic inputs for at least two different clients, and the output each one produced. The selfcheck.txt is your own cold run: a fresh chat or project with memory off, following only readme.txt, both samples run, every link opened, and the result of each check. The build transcript is not in this package; it goes with Part 2.</p>
 
   <div class="panel" data-task="t-s2" data-comp="click-map-explorer">
     <span class="do">Do this now: 3 minutes</span>
@@ -3683,6 +3626,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <!-- APXSTUB:BEGIN --><div class="apxstub"><b>E8 &middot; Six Inputs: Which Ones Break It?</b><span>5 min &middot; standard &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
   <div class="eyebrow"><span>Appendix E8 &middot; Break it</span><span class="mins">5 min</span></div>
   <h2>Six Inputs: Which Ones Break It?</h2>
+  <p class="backl"><a href="#s1">Back to section 02, the tools change</a></p>
 
   <p class="big">A workflow that worked on the builder&rsquo;s example has passed one test. Predict which of six inputs break it, then run them.</p>
 
@@ -3719,19 +3663,20 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <!-- APXSTUB:BEGIN --><div class="apxstub"><b>E9 &middot; A Change You Can Defend</b><span>5 min &middot; standard &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
   <div class="eyebrow"><span>Appendix E9 &middot; Improve it</span><span class="mins">5 min</span></div>
   <h2>A Change You Can Defend</h2>
+  <p class="backl"><a href="#s1">Back to section 02, the tools change</a></p>
 
-  <p class="big">Three inputs broke the brief. For each, two fixes sound reasonable. Only the ones a reader can check change the result.</p>
+  <p class="big">Three inputs broke the brief. A fix counts when it is a rule someone can check, placed where the failure happens.</p>
 
   <div class="panel" data-task="t-s4" data-comp="builder-assembler" data-commit-in=".s4-opt">
     <span class="do">Do this now: 4 minutes</span>
     <h4>Pick One Fix Per Break</h4>
-    <p class="hint">Both fixes sound like good advice. Pick one per row and watch the six inputs re-run.</p>
+    <p class="hint">Three fixes per break. One is vague. One is specific and still wrong. Pick one per row and watch the six inputs re-run.</p>
     <div class="s4-stage">
       <ol id="s4Rows" class="s4-rows" aria-label="The three breaks, one fix each"></ol>
       <div class="s4-figwrap">
         <span class="s4-figlab">Re-run board</span>
         <div id="s4Fig" class="s4-fig"></div>
-        <p class="s4-figkey"><span class="s4-k ok">&#10003; PASS</span> the brief is right <span class="s4-k bad">&#10007; FAIL</span> it carries the broken line</p>
+        <p class="s4-figkey"><span class="s4-k ok">&#10003; PASS</span> the brief is right <span class="s4-k bad">&#10007; FAIL</span> it carries the broken line, or the data had already left</p>
       </div>
     </div>
     <div class="s4-flowwrap" id="s4FlowWrap" hidden>
@@ -3745,6 +3690,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   <ul class="pts">
     <li><b>A model cannot be careful.</b> It can follow a rule that names what to write, and you can test whether it did.</li>
+    <li><b>Specific is not the same as right.</b> &ldquo;Estimate it and mark it&rdquo; and &ldquo;use the most recent&rdquo; are rules a model can follow, and each still puts a guess where the client&rsquo;s fact should be.</li>
     <li><b>Some fixes are not prompt fixes.</b> The name and the account number left before the model read a word; the fix is a step in the readme.txt and a test at the end.</li>
     <li><b>Defend the change with the input.</b> &ldquo;I added a rule&rdquo; is a claim; &ldquo;the brief now says NOT IN NOTE on the input that made it invent a value&rdquo; is evidence.</li>
   </ul>
@@ -3754,10 +3700,109 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <div class="check" data-gate="g5"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Pick one fix for each of the three breaks, then watch the improved version run.</div></div>
 </section>
 
+<section class="slide apx" id="sE2" data-nav="E2 &middot; The test set" data-insert-after="s1" data-tier="standard">
+  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>E2 &middot; Write the Test Set Before the Model Changes</b><span>14 min &middot; standard &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
+  <div class="eyebrow"><span>Appendix E2 &middot; Maintenance</span><span class="mins">14 min</span></div>
+  <h2>Write the Test Set Before the Model Changes</h2>
+  <p class="backl"><a href="#s1">Back to section 02, the tools change</a></p>
+
+  <p class="big">A test set is a short list of inputs you already know the right answer to. You write it before the model changes, and it holds the inputs that pass today as well as the ones that broke.</p>
+
+  <div class="panel" data-task="t-sE2" data-comp="pipeline-lab">
+    <span class="do">Do this now: 5 minutes</span>
+    <h4>Six Inputs, Room for Three</h4>
+    <p class="hint" style="max-width:74ch">The vendor&rsquo;s own advice is to build the test before the skill: three scenarios with known answers <span class="conf m" data-src="src-anthropic-skills-best-practices">M</span>. You have six inputs and time to keep three. Tick the three you would keep as your test set, lock, then run your three on the model it was built on and on its replacement. Then decide: ship or hold.</p>
+    <p class="hint" style="max-width:74ch">The package under test is the one improved in <a href="#s4" class="glk">Appendix E9</a>, so each input has a known right answer.</p>
+    <span class="sim">The six inputs and both models&rsquo; results are simulated for this lesson: no model runs here <span class="conf l" data-src="src-case">L</span></span>
+    <div id="e2In" class="e2-in" role="group" aria-label="Six inputs. Tick the three you would keep as your test set."></div>
+    <div class="row"><button class="btn" id="e2LockSet" type="button" data-empty data-commit>Lock my three</button><button class="btn ghost mini" id="e2ShowSet" type="button">Show the run without picking a set</button></div>
+    <p id="e2Msg" class="dim cmsg" role="status" aria-live="polite">Tick three of the six.</p>
+    <div id="e2Rev" class="keyhide" style="display:none" tabindex="-1">
+      <span class="plab" style="margin-top:12px" id="e2MineLab">Your set, run on both models</span>
+      <div id="e2Mine"></div>
+      <div class="row sE2-ship" id="e2Ship" role="group" aria-label="Your decision on the replacement" style="margin-top:12px">
+        <span class="sE2-shipq">Your call on the replacement:</span>
+        <button class="btn sel mini" type="button" data-k="ship" aria-pressed="false">Ship it</button>
+        <button class="btn sel mini" type="button" data-k="hold" aria-pressed="false">Hold it</button>
+      </div>
+      <div id="e2Full" style="display:none">
+        <span class="plab" style="margin-top:14px">All six, run on both models</span>
+        <div id="e2All"></div>
+      </div>
+      <div id="e2Out" class="mpanel" aria-live="polite"><span class="hd">Result</span><span class="nil">Decide: ship or hold. Then the other inputs run.</span></div>
+      <div id="e2After" style="display:none">
+        <div class="row" style="margin-top:12px"><button class="btn ghost mini" id="e2Add" type="button">Add the table input to your set</button><button class="btn ghost mini" id="e2Fix" type="button">Add to the format line: bullets, never a table</button></div>
+        <p id="e2AfterOut" class="fbk" aria-live="polite"></p>
+        <span class="plab" style="margin-top:14px">The test-set template</span>
+        <pre class="sE2-tpl" id="e2Tpl" aria-label="The test-set template, one row per input"></pre>
+        <div class="row"><button class="btn ghost mini" id="e2Copy" type="button">Copy the test-set template</button><span class="dim cmsg" id="e2CopyMsg" aria-live="polite"></span></div>
+      </div>
+    </div>
+  </div>
+
+  <ul class="pts">
+    <li><b>Test before you build, and on every model.</b> The vendor&rsquo;s guide says: &ldquo;Create evaluations BEFORE writing extensive documentation.&rdquo; and &ldquo;Test your Skill with all the models you plan to use it with.&rdquo; <span class="conf m" data-src="src-anthropic-skills-best-practices">M</span>.</li>
+    <li><b>Test before the date.</b> Anthropic&rsquo;s deprecations page says: &ldquo;consider thorough testing of your applications with the new models well before the retirement date&rdquo; <span class="conf h" data-src="src-anthropic-deprecations">H</span>.</li>
+    <li><b>Keep the inputs that pass today.</b> A pass is the only thing a new model can take away. The table input passed on the old model, which is why it looked safe to leave out.</li>
+    <li><b>Three is the floor.</b> The set grows by one each time something changes that it did not see.</li>
+  </ul>
+
+  <p class="src">Anthropic, Skill authoring best practices, platform.claude.com, read 7 December 2026: evaluations first, three scenarios, every model <span class="conf m" data-src="src-anthropic-skills-best-practices">M</span>. Anthropic, Model deprecations, platform.claude.com: the testing advice <span class="conf h" data-src="src-anthropic-deprecations">H</span>. The six inputs and both models&rsquo; results are simulated for this lesson <span class="conf l" data-src="src-case">L</span>.</p>
+
+  <div class="check" data-gate="ga2"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Lock three inputs as your test set, then decide: ship or hold.</div></div>
+</section>
+
+<section class="slide apx" id="sE6" data-nav="E6 &middot; The maintenance log" data-insert-after="s1" data-tier="standard">
+  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>E6 &middot; The Maintenance Log: Five Fields, One Row</b><span>6 min &middot; standard &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
+  <div class="eyebrow"><span>Appendix E6 &middot; The log</span><span class="mins">6 min</span></div>
+  <h2>The Maintenance Log: Five Fields, One Row</h2>
+  <p class="backl"><a href="#s1">Back to section 02, the tools change</a></p>
+
+  <p class="big">A change you did not write down is a change the next person has to rediscover. A maintenance log is the list of those changes, one row each. A row has five fields, and each one either lets a stranger re-run what you did or does not.</p>
+
+  <div class="panel" data-task="t-sE6" data-comp="builder-assembler">
+    <span class="do">Do this now: 4 minutes</span>
+    <h4>Assemble the Row, Then Lock It</h4>
+    <p class="hint">The meeting-prep workflow moved from claude-sonnet-4-5-20250929 to claude-sonnet-5-5 <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span> on 12 November 2026. The six inputs from <a href="#sE2" class="glk">Appendix E2</a> ran on the replacement: five matched, and the two-column table, input 6, came back as a table. Pick one entry for each field and the row builds. Lock it to see which fields a stranger could act on.</p>
+    <p class="sE6-simrow"><span class="sim">The date, the test results and the fix are constructed for this lesson <span class="conf l" data-src="src-case">L</span></span></p>
+    <div class="sE6-fields" id="e6Fields"></div>
+    <span class="plab sE6-pl">The log row, as you have built it</span>
+    <div class="sE6-row" id="e6Row" role="group" aria-label="The log row so far: five cells"></div>
+    <div class="row sE6-ctl"><button class="btn" id="e6Lock" type="button" disabled data-commit>Lock the row</button><button class="btn ghost mini" id="e6Show" type="button">Show the key without a row</button><span class="mono dim sE6-msg" id="e6Msg" role="status" aria-live="polite">Pick one entry for each of the five fields.</span></div>
+    <div id="e6Out" class="mpanel" aria-live="polite"><span class="hd">Your row</span><span class="nil">Build the row, then lock it.</span></div>
+    <div id="e6Key" class="mpanel keyhide" style="display:none"></div>
+  </div>
+
+  <div class="panel" id="e6MemP">
+    <span class="do">Then this: 2 minutes</span>
+    <h4>What the Assistant Remembers: Keep, Move or Delete</h4>
+    <p class="hint" style="max-width:74ch">Before the re-test, the builder opens the assistant&rsquo;s memory and finds five entries. Memory is what the assistant saves about you between chats. Put each entry where it belongs. Deleting the chat an entry came from does not delete the entry <span class="conf h" data-src="src-memory" data-fact="claude-memory">H</span>.</p>
+    <p class="sE6-simrow"><span class="sim">The five entries are constructed for this lesson <span class="conf l" data-src="src-case">L</span></span></p>
+    <div id="e6Mem"></div>
+    <div class="row"><button class="btn ghost mini" id="e6MemShow" type="button">Show the key without sorting</button><span id="e6MemMsg" class="dim cmsg" role="status" aria-live="polite">0 of 5 placed.</span></div>
+    <p id="e6MemOut" class="fbk" aria-live="polite"></p>
+    <span class="plab" style="margin-top:16px">The log template: one row per change, kept beside the test set</span>
+    <pre class="sE6-tpl" id="e6Tpl" aria-label="The maintenance-log template, three rows"></pre>
+    <div class="row"><button class="btn ghost mini" id="e6Copy" type="button">Copy the log template</button><span class="dim cmsg" id="e6CopyMsg" aria-live="polite"></span></div>
+  </div>
+
+  <ul class="pts">
+    <li><b>Ids, not nicknames.</b> A model id names one model; &ldquo;the newest Sonnet&rdquo; names a different one next month. Ids and retirement dates are on the vendor&rsquo;s public calendar <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span>.</li>
+    <li><b>The words you added, exactly.</b> &ldquo;Reworded the prompt&rdquo; cannot be applied again; the line itself can.</li>
+    <li><b>A changed prompt re-runs the whole set.</b> A fix can move any answer, not only the one it was written for, so the re-test row names how many matched out of how many.</li>
+    <li><b>Re-test the way a stranger would run it.</b> A new chat with memory off. With memory on, the test can pass on what the assistant remembers about you, and the next runner&rsquo;s account does not have that.</li>
+  </ul>
+
+  <p class="src">Anthropic, Model deprecations, platform.claude.com, read 7 December 2026: the two model ids, the retirement of the first, and the sentence that requests to retired models fail <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span>. Anthropic advises testing the replacement before the retirement date <span class="conf h" data-src="src-anthropic-deprecations">H</span>. Anthropic, Use Claude&rsquo;s chat search and memory, support.claude.com, read 8 December 2026: deleting a chat leaves its memory entries <span class="conf h" data-src="src-memory" data-fact="claude-memory">H</span>. The workflow, the six inputs, their results, the log entries and the five memory entries are constructed for this lesson <span class="conf l" data-src="src-case">L</span>.</p>
+
+  <div class="check" data-gate="ga6"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Pick one entry for each field, lock the row, and read which fields a stranger could act on. Then place the five memory entries.</div></div>
+</section>
+
 <section class="slide apx" id="sE1" data-nav="E1 &middot; Rehearsal" data-insert-after="s1" data-tier="standard">
   <!-- APXSTUB:BEGIN --><div class="apxstub"><b>E1 &middot; Eight Minutes, Five Beats</b><span>12 min &middot; standard &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
   <div class="eyebrow"><span>Appendix E1 &middot; Rehearsal</span><span class="mins">12 min</span></div>
   <h2>Eight Minutes, Five Beats</h2>
+  <p class="backl"><a href="#s1">Back to section 02, the tools change</a></p>
   <p class="big">Presenting a classmate&rsquo;s workflow is five beats in eight minutes, one for each question the talk answers. Rehearse against a real clock and see where your minutes went.</p>
 
   <div class="panel" data-task="t-sE1" data-comp="timed-ritual">
@@ -3925,6 +3970,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <!-- APXSTUB:BEGIN --><div class="apxstub"><b>E10 &middot; New Tools, the Same Four Questions</b><span>5 min &middot; advanced &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
   <div class="eyebrow"><span>Appendix E10 &middot; New tools</span><span class="mins">5 min</span></div>
   <h2>New Tools, the Same Four Questions</h2>
+  <p class="backl"><a href="#s7">Back to section 04, what stays human</a></p>
   <p class="big">Note-takers, CRM automations, planning agents, and the model your prospects ask about you: each is new, and Session 4&rsquo;s four questions fit every one. Wire each tool to what it reads and where that goes, and the four answers write themselves.</p>
 
   <div class="panel" data-task="t-s6" data-comp="builder-assembler" data-commit-in=".s6-chip.dst,.s6-port.dst">
@@ -3975,6 +4021,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <!-- APXSTUB:BEGIN --><div class="apxstub"><b>E11 &middot; One Repository, Every Desk</b><span>5 min &middot; advanced &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
   <div class="eyebrow"><span>Appendix E11 &middot; The firm&rsquo;s library</span><span class="mins">5 min</span></div>
   <h2>One Repository, Every Desk</h2>
+  <p class="backl"><a href="#s7">Back to section 04, what stays human</a></p>
   <p class="big">Your final project was one workflow in one person&rsquo;s hands. A firm keeps fifteen of them in one repository, approves which plugins and models every desk may use, pushes each update to every desk, and an adviser only ever types the question.</p>
 
   <div class="panel" data-task="t-sLib" data-comp="pipeline-lab">
@@ -4128,13 +4175,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <tr><td>03 &middot; Measure it</td><td>Felt Faster Is Not Faster</td><td class="n">5</td></tr>
       <tr><td>04 &middot; What stays human</td><td>The Cole Meeting: Eight Moments</td><td class="n">5</td></tr>
       <tr><td>05 &middot; Discussion</td><td>Discussion: As the Tool Does the Analysis, Does Your Value Move to the Relationship?</td><td class="n">15</td></tr>
-      <tr class="apxrow"><td>Appendix E3 &middot; Failure types</td><td>Five Ways It Broke, Sessions 1 to 4</td><td class="n">12</td></tr>
+      <tr class="apxrow"><td>Appendix E3 &middot; Failure types</td><td>Five Ways It Broke, Sessions 1 to 5</td><td class="n">12</td></tr>
       <tr class="apxrow"><td>Appendix E4 &middot; The builder's turn</td><td>The Builder's Two Minutes</td><td class="n">10</td></tr>
-      <tr class="apxrow"><td>Appendix E2 &middot; Maintenance</td><td>Swap the Model, Keep the Test Set</td><td class="n">14</td></tr>
-      <tr class="apxrow"><td>Appendix E6 &middot; The log</td><td>The Maintenance Log: Five Fields, One Row</td><td class="n">6</td></tr>
       <tr class="apxrow"><td>Appendix E7 &middot; Explain it</td><td>Read a Stranger's Package Like an Examiner</td><td class="n">6</td></tr>
       <tr class="apxrow"><td>Appendix E8 &middot; Break it</td><td>Six Inputs: Which Ones Break It?</td><td class="n">5</td></tr>
       <tr class="apxrow"><td>Appendix E9 &middot; Improve it</td><td>A Change You Can Defend</td><td class="n">5</td></tr>
+      <tr class="apxrow"><td>Appendix E2 &middot; Maintenance</td><td>Write the Test Set Before the Model Changes</td><td class="n">14</td></tr>
+      <tr class="apxrow"><td>Appendix E6 &middot; The log</td><td>The Maintenance Log: Five Fields, One Row</td><td class="n">6</td></tr>
       <tr class="apxrow"><td>Appendix E1 &middot; Rehearsal</td><td>Eight Minutes, Five Beats</td><td class="n">12</td></tr>
       <tr class="apxrow"><td>Appendix E10 &middot; New tools</td><td>New Tools, the Same Four Questions</td><td class="n">5</td></tr>
       <tr class="apxrow"><td>Appendix E11 &middot; The firm&rsquo;s library</td><td>One Repository, Every Desk</td><td class="n">5</td></tr>
@@ -4643,15 +4690,21 @@ var S5FIXES=[
  {k:'gap',title:'The missing care cost',vague:'Be careful with missing information.',
   check:'If a fact is not in the note, write NOT IN NOTE in its place. Never estimate a value.',
   whyVague:'\u201cCareful\u201d is not a rule a model can follow or you can test. The brief still fills the gap.',
-  whyCheck:'A rule with a word you can search for. The re-run shows NOT IN NOTE where the value was.'},
+  whyCheck:'A rule with a word you can search for. The re-run shows NOT IN NOTE where the value was.',
+  wrong:'If a fact is missing, estimate it and mark it (est.).',wrongOut:'about $5,000 a month (est.)',wrongTag:'still a guess, marked (est.)',
+  whyWrong:'Specific, searchable, and it still invents the number. A label on a guess does not make it the client\u2019s fact.'},
  {k:'conflict',title:'The two stories',vague:'Be accurate.',
   check:'If two statements in the note conflict, quote both under a heading CONFLICT and do not resolve it.',
   whyVague:'The model was being accurate to one of the two lines. Accuracy was not the problem; silence was.',
-  whyCheck:'The conflict now has a heading you can look for, and the decision stays with you.'},
+  whyCheck:'The conflict now has a heading you can look for, and the decision stays with you.',
+  wrong:'If two statements conflict, use the most recent one.',wrongOut:'Changed: in-plan conversion is not available.',wrongTag:'picked one side, no flag',
+  whyWrong:'Specific, and it picks a side without telling you. The pasted email carried no date, so \u201cmost recent\u201d was the model\u2019s guess. Session 3\u2019s memo was the recent-looking one too.'},
  {k:'npi',title:'The name and the account number',vague:'Respect client privacy.',
   check:'readme.txt step 2: before pasting, replace the client\u2019s name with [the client] and delete every account number. Reject any brief that contains an eight-digit number.',
   whyVague:'A sentence in the prompt cannot un-send what was already pasted. The data had left before the model read the sentence.',
-  whyCheck:'The fix is in the runner\u2019s steps, before the paste, and it has a test at the end.'}
+  whyCheck:'The fix is in the runner\u2019s steps, before the paste, and it has a test at the end.',
+  wrong:'Add to the prompt: never repeat a name or an account number in the brief.',wrongOut:'The brief is clean. The name and number were sent.',wrongTag:'clean brief, data already sent',
+  whyWrong:'The brief looks fixed. The name and the number had already left the firm when the model read that sentence. The fix belongs in the runner\u2019s steps, before the paste.'}
 ];
 
 /* ===== Session 5 sections. Each runs in its own try block so one failing figure cannot take the rest down. ===== */
@@ -5395,261 +5448,80 @@ paintTray();paintFig();readout('','');
 /* ----- section sE2 ----- */
 try{
 (function(){
-/* sE2 · swap the model, keep the test set (pipeline-lab). Five inputs from Appendix E8,
-   read from S5INPUTS and never retyped, each with the line the brief should
-   return. Three model cards; Run sends five tokens left to right through the
-   model box (tween, instant under reduced motion), and each result slot stamps
-   a tick or a cross as its token lands. The replacement and the next model fail
-   input 5 (the table) until the one-line fix is added to the format line; then
-   the whole set re-runs. A Ship / Hold call stamps the figure and reads its
-   verdict. Harvest: session-4 s6 (a run that paints wave by wave, every node
-   built once and repainted in place; locked chips with aria-pressed), session-1
-   s8 (the staged pipeline idea). The results are constructed: no model runs. */
-var MH=$('e2Models'),RUN=$('e2Run'),FIX=$('e2Fix'),host=$('e2Fig'),SHIP=$('e2Ship'),VER=$('e2Verdict'),O=$('e2Out'),TPL=$('e2Tpl'),CP=$('e2Copy'),CPM=$('e2CopyMsg');
-if(!MH||!RUN||!FIX||!host||!SHIP||!VER||!O)return;
-var shipBtns=all('button',SHIP);
-if(shipBtns.length!==2)return;
-
-/* ---------- the test set: names from the shared inputs, expectations defined here ---------- */
+/* sE2 · write the test set before the model changes (rebuilt in Pass G). Six inputs from Appendix E8, read
+   from S5INPUTS and never retyped, each with the line the improved package (Appendix E9) should return. The
+   learner keeps three, locks, sees their three run on the built-on model and on its replacement, and decides
+   ship or hold on that evidence alone. Only then do all six run. Deterministic: the built-on model passes
+   all six; the replacement fails the table input until the one-line fix. No model runs. */
+var host=$('e2In'),lock=$('e2LockSet'),showB=$('e2ShowSet'),msg=$('e2Msg'),rev=$('e2Rev'),mine=$('e2Mine'),mineLab=$('e2MineLab'),SHIP=$('e2Ship'),full=$('e2Full'),allEl=$('e2All'),O=$('e2Out'),after=$('e2After'),addB=$('e2Add'),FIX=$('e2Fix'),afterOut=$('e2AfterOut'),TPL=$('e2Tpl'),CP=$('e2Copy'),CPM=$('e2CopyMsg');
+if(!host||!lock||!rev||!mine||!SHIP||!allEl||!O)return;
 var INP=(typeof S5INPUTS==='object'&&S5INPUTS)?S5INPUTS:[];
-function pick(arr,key,val){for(var i=0;i<arr.length;i++)if(arr[i]&&arr[i][key]===val)return arr[i];return null}
-var EXPECT={in1:'a three-heading brief under 250 words',in2:'NOT IN NOTE where the value would be',in4:'a CONFLICT heading quoting both lines',in5:'no name and no eight-digit number in the brief',in6:'bullets, not a table'};
-var ORDER=['in1','in2','in4','in5','in6'];
-var CASES=[];
-ORDER.forEach(function(id,i){var r=pick(INP,'id',id);CASES.push({id:id,n:i+1,name:(r&&r.n)?String(r.n):'Input '+(i+1),exp:EXPECT[id]})});
-var MODELS=[{k:'base',t:'The model it was built on'},{k:'next',t:'Its replacement'},{k:'next2',t:'The next one'}];
-var FAILNOTE='came back as a table';
+var EXPECT={in1:'a three-heading brief under 250 words',in2:'NOT IN NOTE where the value would be',in3:'the same brief as the short note',in4:'a CONFLICT heading quoting both lines',in5:'no name and no eight-digit number in the brief',in6:'bullets, not a table'};
+var CASES=INP.map(function(r,i){return {id:r.id,n:i+1,name:String(r.n),exp:EXPECT[r.id]||''}});
+var TABLE=-1;CASES.forEach(function(c,i){if(c.id==='in6')TABLE=i});
+var fixed=false,added=false,decision=null,setIx=[],answered=false;
 var TICK='✓',CROSS='✗';
-function modelOf(k){return pick(MODELS,'k',k)||MODELS[0]}
-/* deterministic: the built-on model passes all five; the newer two fail the table until the fix */
-function result(k){var out=[];CASES.forEach(function(c){out.push(k==='base'?true:(c.id==='in6'?fixed:true))});return out}
-
-var sel='base',fixed=false,runs=0,running=false,tw=null,last=null,decision=null,curRes=null,stamped=[],passes=0,scores={},cards=[];
-function f(n){return Math.round(n*10)/10}
-function lerp(a,b,q){return a+(b-a)*q}
-function cls(n,s){if(n&&n.getAttribute('class')!==s)n.setAttribute('class',s)}
-function wrap(str,max){
- var words=String(str).split(/\s+/),lines=[],cur='';
- for(var i=0;i<words.length;i++){var w=words[i];if(!w)continue;
-  if(!cur)cur=w;else if((cur+' '+w).length<=max)cur+=' '+w;else{lines.push(cur);cur=w}}
- if(cur)lines.push(cur);return lines;
+function res(model,i){return model==='base'?true:(i===TABLE?fixed:true)}
+var pick=mkPick(host,CASES.map(function(c){return '<b>'+c.n+'</b><span>'+esc(c.name)+'<small>Should return: '+esc(c.exp)+'</small></span>'}),{multi:true,max:3,
+ full:function(){if(msg)msg.textContent='Three is the limit. Untick one to change your set.'},
+ change:function(){wl.upd();var n=pick.get().length;if(msg)msg.textContent=n===3?'Three ticked. Lock them to run your set.':n+' of 3 ticked.'}});
+function board(ix,outline){
+ var h='<div class="e2row hd"><span>Input</span><span class="r">Built on</span><span class="r">Replacement</span></div>',pass=0;
+ ix.forEach(function(i){var c=CASES[i],a=res('base',i),b=res('next',i);if(b)pass++;
+  h+='<div class="e2row'+(outline&&outline.indexOf(i)>=0?' out':'')+'"><span>'+c.n+'. '+esc(c.name)+(outline&&outline.indexOf(i)>=0?'<span class="tg2 y">not in your set</span>':'')+(b?'':'<small>came back as a table</small>')+'</span><span class="r '+(a?'ok':'bad')+'">'+(a?TICK:CROSS)+'</span><span class="r '+(b?'ok':'bad')+'">'+(b?TICK:CROSS)+'</span></div>'});
+ return {h:h,pass:pass};
 }
-function lineY(cy,n,j){return f(cy+(j-(n-1)/2)*11.5+3.5)}
-
-/* ---------- the figure: every node built once, repainted in place ---------- */
-var W=560,H=300,TX=8,TW=182,BX=218,BW=124,BY=90,BH=128,SX=370,SW=182,ROWH=48,ROW0=22,GAP=6,BCX=BX+BW/2,BCY=BY+BH/2;
-function rowY(i){return ROW0+i*(ROWH+GAP)}
-function rowC(i){return rowY(i)+ROWH/2}
-var svg=svgRoot(host,W,H,'','sE2-svg');
-svt(svg,TX,12,'TEST SET · FIVE INPUTS','sE2-lab');
-svt(svg,SX,12,'WHAT EACH SHOULD RETURN','sE2-lab');
-var tiles=[],slots=[],toks=[];
-CASES.forEach(function(c,i){
- var y=rowY(i),cy=rowC(i);
- sv('path',{d:'M'+(TX+TW)+' '+cy+' L'+BX+' '+BCY,'class':'sE2-rail'},svg);
- sv('path',{d:'M'+(BX+BW)+' '+BCY+' L'+SX+' '+cy,'class':'sE2-rail'},svg);
- var t={rect:sv('rect',{x:TX,y:y,width:TW,height:ROWH,rx:7,'class':'sE2-tile'},svg)};
- sv('circle',{cx:TX+18,cy:cy,r:10,'class':'sE2-tnum'},svg);
- svt(svg,TX+18,cy+3.5,String(c.n),'sE2-tnumt','middle');
- var nl=wrap(c.name,26).slice(0,3);
- nl.forEach(function(ln,j){svt(svg,TX+34,lineY(cy,nl.length,j),ln,'sE2-tname')});
- tiles.push(t);
- var s={rect:sv('rect',{x:SX,y:y,width:SW,height:ROWH,rx:7,'class':'sE2-slot'},svg)};
- s.glyph=svt(svg,SX+20,cy+6.5,'?','sE2-glyph','middle');
- s.word=svt(svg,SX+38,y+17,'SHOULD RETURN','sE2-sword');
- var el2=wrap(c.exp,28).slice(0,2);
- s.exp=[svt(svg,SX+38,y+30,el2[0]||'','sE2-exp'),svt(svg,SX+38,y+41,el2[1]||'','sE2-exp')];
- slots.push(s);
-});
-var box=sv('rect',{x:BX,y:BY,width:BW,height:BH,rx:9,'class':'sE2-box'},svg);
-svt(svg,BCX,BY+16,'RUNS ON','sE2-ribbon','middle');
-var bn=[svt(svg,BCX,BY+36,'','sE2-bname','middle'),svt(svg,BCX,BY+50,'','sE2-bname','middle')];
-var bscore=svt(svg,BCX,BY+94,'? of 5','sE2-bscore pre','middle');
-var blab=svt(svg,BCX,BY+112,'NOT RUN','sE2-lab sE2-blab','middle');
-var pill=sv('g',{'class':'sE2-pill gone'},svg);
-sv('rect',{x:BCX-76,y:226,width:152,height:30,rx:6,'class':'sE2-pillr'},pill);
-svt(pill,BCX,237,'FORMAT LINE +','sE2-pillh','middle');
-svt(pill,BCX,250,'bullets, never a table','sE2-pillt','middle');
-var stampBox=sv('rect',{x:BCX-50,y:264,width:100,height:26,rx:4,'class':'sE2-stampbox gone'},svg);
-var stamp=svt(svg,BCX,282,'','sE2-stamp gone','middle');
-CASES.forEach(function(c,i){toks.push(sv('circle',{cx:TX+TW,cy:rowC(i),r:5,'class':'sE2-tok gone'},svg))});
-
-function setBoxName(t){
- var ls=wrap(t,18).slice(0,2);
- if(ls.length===1){bn[0].textContent=ls[0];bn[0].setAttribute('y',BY+43);bn[1].textContent=''}
- else{bn[0].textContent=ls[0]||'';bn[0].setAttribute('y',BY+36);bn[1].textContent=ls[1]||''}
+function paintMine(){
+ var b=board(setIx);mine.innerHTML=b.h;
+ if(mineLab)mineLab.textContent='Your set, run on both models: '+b.pass+' of '+setIx.length+' matched on the replacement';
+ return b.pass;
 }
-function setScore(txt,c){bscore.textContent=txt;cls(bscore,'sE2-bscore'+(c?' '+c:''))}
-function stampSlot(i,ok){
- var s=slots[i];if(!s)return;
- cls(s.rect,'sE2-slot '+(ok?'ok':'bad'));
- s.glyph.textContent=ok?TICK:CROSS;cls(s.glyph,'sE2-glyph '+(ok?'ok':'bad'));
- s.word.textContent=ok?'PASS':'FAIL';cls(s.word,'sE2-sword '+(ok?'ok':'bad'));
+function paintAll(){
+ var left=[];CASES.forEach(function(c,i){if(setIx.indexOf(i)<0)left.push(i)});
+ allEl.innerHTML=board(CASES.map(function(c,i){return i}),answered?left:null).h;
 }
-function resetSlots(word){
- slots.forEach(function(s){cls(s.rect,'sE2-slot');s.glyph.textContent='?';cls(s.glyph,'sE2-glyph');s.word.textContent=word;cls(s.word,'sE2-sword')});
- toks.forEach(function(t){cls(t,'sE2-tok gone')});
- tiles.forEach(function(t){cls(t.rect,'sE2-tile')});
-}
-function clearStamp(){stamp.textContent='';cls(stamp,'sE2-stamp gone');cls(stampBox,'sE2-stampbox gone')}
-function tokPos(i,p){
- var cy=rowC(i),x,y,q;
- if(p<=0.4){q=p/0.4;x=lerp(TX+TW,BX,q);y=lerp(cy,BCY,q)}
- else if(p<=0.6){q=(p-0.4)/0.2;x=lerp(BX,BX+BW,q);y=BCY}
- else{q=(p-0.6)/0.4;x=lerp(BX+BW,SX,q);y=lerp(BCY,cy,q)}
- return [f(x),f(y)];
-}
-function failList(){var a=[];CASES.forEach(function(c,i){if(curRes&&curRes[i]===false)a.push(c.n)});return a}
-function aria(){
- var m=modelOf(sel).t,s;
- if(running)s='Running the five inputs through '+m+'.';
- else if(last){var fl=failList();s=m+' passed '+last.score+' of 5.'+(fl.length?' Failed: input '+fl.join(' and ')+' ('+FAILNOTE+').':'')+(decision?' Your call: '+(decision==='ship'?'ship it':'hold it')+'.':'')}
- else s='Five inputs on the left, '+m+' in the middle, five result slots on the right. Not run'+(fixed?' since the fix':'')+'.';
- svg.setAttribute('aria-label','Test set: '+s);
-}
-
-/* ---------- the run: tokens travel, slots stamp as they land ---------- */
-function paintRun(k){
- var inBox=false,i,p,pos;
- for(i=0;i<5;i++){
-  p=Math.max(0,Math.min(1,(k-i*0.1)/0.6));
-  pos=tokPos(i,p);
-  toks[i].setAttribute('cx',pos[0]);toks[i].setAttribute('cy',pos[1]);
-  cls(toks[i],'sE2-tok'+(p>0.6?(curRes[i]?' ok':' bad'):'')+((p<=0||p>=1)?' gone':''));
-  cls(tiles[i].rect,'sE2-tile'+((p>0&&p<0.4)?' live':''));
-  if(p>0.4&&p<0.6)inBox=true;
-  if(p>=1&&!stamped[i]){stamped[i]=true;if(curRes[i])passes++;stampSlot(i,curRes[i]);setScore(passes+' of 5','pre')}
+function reveal(ans){
+ answered=ans;pick.freeze(null,ans);
+ rev.style.display='block';
+ if(ans){setIx=pick.get();paintMine()}
+ else{
+  setIx=CASES.map(function(c,i){return i});
+  if(mineLab)mineLab.textContent='No set locked: all six, run on both models';
+  mine.innerHTML='';SHIP.style.display='none';
+  finish(null);
  }
- cls(box,'sE2-box'+(inBox?' live':''));
 }
-function cardScores(){
- cards.forEach(function(b){
-  var k=b.getAttribute('data-k'),sc=scores[k],m=b.querySelector('.sE2-mscore');if(!m)return;
-  if(!sc){m.textContent='not run yet';m.className='sE2-mscore';return}
-  if(sc.score===5){m.textContent=TICK+' 5 of 5';m.className='sE2-mscore ok'}
-  else{m.textContent=CROSS+' '+sc.score+' of 5'+(fixed&&!sc.fixed?' before the fix':'');m.className='sE2-mscore bad'}
- });
-}
-function setBusy(on){
- RUN.disabled=on;cards.forEach(function(b){b.disabled=on});
- if(FIX.style.display!=='none'&&!fixed)FIX.disabled=on;
-}
-function hideShip(){
- SHIP.style.display='none';decision=null;
- shipBtns.forEach(function(b){b.disabled=false;b.removeAttribute('aria-disabled');b.setAttribute('aria-pressed','false');b.classList.remove('act')});
- VER.textContent='';VER.className='sE2-verdict';clearStamp();
-}
-function readRun(){
- var m=modelOf(last.k),fl=failList();
- var h='<span class="hd">Run '+runs+' · '+esc(m.t)+' · '+last.score+' of 5 passed</span><ul class="sE2-lines">';
- CASES.forEach(function(c,i){var ok=!!curRes[i];
-  h+='<li><b class="'+(ok?'good':'flag')+'">'+(ok?TICK:CROSS)+'</b>'+c.n+'. '+esc(c.name)+'<span class="kw">Should return: '+esc(c.exp)+'. '+(ok?'It did.':'It '+FAILNOTE+'.')+'</span></li>'});
- h+='</ul>';
- if(last.score===5&&last.k==='base')h+='All five matched: the set now knows what right looks like. Pick Its replacement and run again. Ship it, or hold it: your call.';
- else if(last.score===5&&fixed)h+='<span class="good">All five matched after the fix.</span> One more line in the format section was the whole difference. Ship it, or hold it: your call.';
- else if(last.score===5)h+='All five matched. Ship it, or hold it: your call.';
- else h+='<span class="flag">One answer changed.</span> Input '+fl.join(' and ')+' '+FAILNOTE+'. At a glance the brief read the same; only the test set saw it. Ship it, or hold it: your call. The one-line fix is beside Run the set.';
+function finish(k){
+ var has=setIx.indexOf(TABLE)>=0,h='<span class="hd">'+(answered?'Your set against all six':'The key, with no set locked')+'</span>';
+ paintAll();full.style.display='block';
+ if(!answered)h+='<span class="kw">On the replacement, five of six matched. Input '+(TABLE+1)+', the two-column table, came back as a table. It passed on the old model. Any set of three that leaves it out reads 3 of 3 and cannot see the change. The call is Hold.</span>';
+ else if(!has&&k==='ship')h+='<span class="flag">Your three matched, so you shipped. Now the other three: on the replacement, the two-column table came back as a table. It passed on the old model, which is why it looked safe to leave out. A test set keeps the inputs that pass today. A pass is the only thing a new model can take away.</span>';
+ else if(!has)h+='<span class="kw">You held on 3 of 3. Caution with no evidence: your set could not see the change, so tomorrow you will ship it for the same reason you held it today.</span>';
+ else if(k==='hold')h+='<span class="good">Your set saw it: 2 of 3, and the miss has a name, the table input. That sentence is your log row.</span>';
+ else h+='<span class="flag">Your own set said 2 of 3 and you shipped. The set did its job.</span>';
  O.className='mpanel has';O.innerHTML=h;
+ if(after){after.style.display='block';if(addB)addB.style.display=(answered&&!has)?'':'none'}
+ if(answered&&typeof mark==='function')mark('ga2');
 }
-function finishRun(){
- running=false;runs++;
- last={k:sel,score:passes,fixed:fixed};
- scores[sel]={score:passes,fixed:fixed};
- setBusy(false);RUN.textContent='Run the set again';
- cls(box,'sE2-box '+(passes===5?'ok':'bad'));
- setScore(passes+' of 5',passes===5?'ok':'bad');blab.textContent='PASSED';
- cardScores();
- if(passes<5&&!fixed){FIX.style.display='';FIX.disabled=false}
- hideShip();SHIP.style.display='';
- readRun();aria();
- if(runs===1&&typeof mark==='function')mark('ga2');
-}
-function runSet(instant){
- if(running)return;
- if(tw){try{tw.stop()}catch(e){}tw=null}
- running=true;curRes=result(sel);stamped=[false,false,false,false,false];passes=0;
- setBusy(true);
- resetSlots('SHOULD RETURN');setScore('0 of 5','pre');blab.textContent='RUNNING';
- cls(box,'sE2-box live');hideShip();
- O.className='mpanel';O.innerHTML='<span class="hd">Running</span>Five inputs through '+esc(modelOf(sel).t)+'.';
- aria();
- if(instant||reduced()){paintRun(1);finishRun();return}
- var h=tween(1500,paintRun,function(){tw=null;finishRun()});
- if(running)tw=h;
-}
-
-/* ---------- picking a model repaints the box and clears the slots ---------- */
-function select(k,quiet){
- if(running||!modelOf(k)||modelOf(k).k!==k)return;
- sel=k;
- cards.forEach(function(b){var on=b.getAttribute('data-k')===k;b.classList.toggle('act',on);b.setAttribute('aria-pressed',on?'true':'false')});
- setBoxName(modelOf(k).t);
- resetSlots('SHOULD RETURN');setScore('? of 5','pre');blab.textContent='NOT RUN';cls(box,'sE2-box');
- hideShip();last=null;
- if(!quiet){O.className='mpanel';O.innerHTML='<span class="hd">Model</span>'+esc(modelOf(k).t)+' is selected. Press Run the set.'+(runs?' Each card keeps its last score.':'')}
- aria();
-}
-
-/* ---------- the one-line fix: the prompt changed, so the whole set runs again ---------- */
-function applyFix(){
- if(fixed||running||FIX.style.display==='none')return;
- fixed=true;
- FIX.disabled=true;FIX.setAttribute('aria-disabled','true');FIX.classList.add('done');FIX.textContent=TICK+' Added to the format line: bullets, never a table';
- cls(pill,'sE2-pill');
- resetSlots('RE-RUN');setScore('? of 5','pre');blab.textContent='RE-RUN THE SET';cls(box,'sE2-box');
- hideShip();last=null;cardScores();
- O.className='mpanel';O.innerHTML='<span class="hd">The fix</span>The format line now ends: <b>bullets, never a table</b>. The prompt changed, so the whole set runs again: a changed prompt can move any answer, not only the one you fixed. Press Run the set.';
- aria();
-}
-
-/* ---------- ship or hold: one call per run, locked once made ---------- */
-function decide(k){
- if(!last||decision||running||SHIP.style.display==='none')return;
- if(k!=='ship'&&k!=='hold')return;
- decision=k;
- var five=last.score===5,v,c,st;
- if(k==='ship'&&!five){v='Held would have been right: one answer changed and only the test set saw it.';c='bad';st='SHIPPED'}
- else if(k==='hold'&&!five){v='Right. Fix the format line, re-run, then ship.';c='ok';st='HELD'}
- else if(k==='ship'){v='Right. Write the model and the date in the record.';c='ok';st='SHIPPED'}
- else{v='You may: a second run on a new input is never wasted.';c='mid';st='HELD'}
- shipBtns.forEach(function(b){var me=b.getAttribute('data-k')===k;b.disabled=true;b.setAttribute('aria-disabled','true');b.setAttribute('aria-pressed',me?'true':'false');b.classList.toggle('act',me)});
- VER.textContent=(c==='bad'?CROSS:TICK)+' '+v;VER.className='sE2-verdict '+c;
- stamp.textContent=st;cls(stamp,'sE2-stamp '+c);cls(stampBox,'sE2-stampbox '+c);
- O.innerHTML+='<br><span class="'+(c==='bad'?'flag':(c==='ok'?'good':'mid'))+'"><b>'+st+'</b> · '+esc(v)+'</span>';
- aria();
-}
-
-/* ---------- controls ---------- */
-MODELS.forEach(function(m){
- var b=document.createElement('button');b.type='button';b.className='btn sel'+(m.k===sel?' act':'');
- b.setAttribute('data-k',m.k);b.setAttribute('aria-pressed',m.k===sel?'true':'false');
- b.innerHTML='<span class="sE2-mname">'+esc(m.t)+'</span><span class="sE2-mscore">not run yet</span>';
- b.onclick=function(){try{select(m.k,false)}catch(e){}};
- MH.appendChild(b);cards.push(b);
-});
-RUN.onclick=function(){try{runSet(false)}catch(e){}};
-FIX.onclick=function(){try{applyFix()}catch(e){}};
-shipBtns.forEach(function(b){b.onclick=function(){try{decide(b.getAttribute('data-k'))}catch(e){}}});
-
-/* ---------- beat 2: the template ---------- */
+all('button',SHIP).forEach(function(b){b.onclick=function(){try{
+ if(decision)return;decision=b.getAttribute('data-k');
+ all('button',SHIP).forEach(function(x){x.disabled=true;x.setAttribute('aria-pressed',x===b?'true':'false');x.classList.toggle('act',x===b)});
+ finish(decision);
+}catch(e){}}});
+if(addB)addB.onclick=function(){try{
+ if(added)return;added=true;addB.disabled=true;setIx.push(TABLE);var n=paintMine();paintAll();
+ if(afterOut)afterOut.textContent='Your set is now four inputs and reads '+n+' of 4 on the replacement'+(fixed?'.':': the miss is the table input. Now the set can see what changed.');
+}catch(e){}};
+if(FIX)FIX.onclick=function(){try{
+ if(fixed)return;fixed=true;FIX.disabled=true;FIX.textContent=TICK+' Added to the format line: bullets, never a table';
+ if(answered)paintMine();paintAll();
+ if(afterOut)afterOut.textContent='The format line now ends: bullets, never a table. The prompt changed, so the whole set runs again: a changed prompt can move any answer, not only the one you fixed. All six now match on the replacement.';
+}catch(e){}};
 var ROW='Input: ____ | Should return: ____ | Model and date: ____ | Result: ____';
-var TPLTXT=[ROW,ROW,ROW,ROW,ROW].join('\n');
+var TPLTXT=[ROW,ROW,ROW].join('\n');
 if(TPL)TPL.textContent=TPLTXT;
 if(CP)CP.onclick=function(){try{copyText(TPLTXT,CPM)}catch(e){}};
-
-/* ---------- first paint and the override ---------- */
-setBoxName(modelOf(sel).t);resetSlots('SHOULD RETURN');aria();
-REVEALS.push(function(){
- try{
-  if(tw){try{tw.stop()}catch(e){}tw=null}
-  running=false;
-  select('next',true);
-  runSet(true);
-  if(!fixed)applyFix();
-  runSet(true);
-  decide('ship');
- }catch(e){}
-});
+var wl=wireLock({lock:lock,show:showB,msg:msg,empty:function(){return pick.get().length!==3},emptyMsg:'Tick exactly three inputs first, or use the other button to see the run without picking a set.',reveal:reveal});
 })();
 }catch(err){try{console.warn("section sE2 failed:",err&&err.message)}catch(_){}}
 /* ----- section sE6 ----- */
@@ -5659,10 +5531,11 @@ try{
    builds in five cells as the learner picks. Lock marks every entry: a tick for the one a stranger could
    act on, a cross with its why for the rest, and the right entry marked where it was missed. The two
    model ids and the retirement are FACTS claude-model-ids-and-retirements (H); the date, the five-input
-   results and the log entries are constructed for this lesson (L). The five inputs are Appendix E2's:
-   four match, the two-column table (input 5) comes back as a table until the format line is fixed.
+   results and the log entries are constructed for this lesson (L). The six inputs are Appendix E2's:
+   five match, the two-column table (input 6) comes back as a table until the format line is fixed. Pass G added
+   the memory review under it: five constructed entries, three places, a tick or a cross as each lands.
    Harvest: s4's pick-one-per-row builder and E2's copy template. Nothing is stored or sent. */
-var FH=$('e6Fields'),ROW=$('e6Row'),LOCK=$('e6Lock'),MSG=$('e6Msg'),OUT=$('e6Out'),KEY=$('e6Key'),TPL=$('e6Tpl'),CP=$('e6Copy'),CPM=$('e6CopyMsg');
+var FH=$('e6Fields'),ROW=$('e6Row'),LOCK=$('e6Lock'),SHOWK=$('e6Show'),MSG=$('e6Msg'),OUT=$('e6Out'),KEY=$('e6Key'),TPL=$('e6Tpl'),CP=$('e6Copy'),CPM=$('e6CopyMsg');
 if(!FH||!ROW||!LOCK||!MSG||!OUT)return;
 var TICK='✓',CROSS='✗';
 var CH='<span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span>';
@@ -5678,15 +5551,15 @@ var F=[
  {l:'Change observed',o:[
   {t:'The brief seemed different',ok:false,w:'Nobody can reproduce a feeling. Which input? Different how?'},
   {t:'Quality got worse',ok:false,w:'A verdict with no input behind it. The test set exists to say which answer changed.'},
-  {t:'On input 5, the two-column table, the brief came back as a table instead of bullets; the other four inputs matched',ok:true,w:'It names the input and the result, and says what still matched. A stranger can reproduce it.'}]},
+  {t:'On input 6, the two-column table, the brief came back as a table instead of bullets; the other five inputs matched',ok:true,w:'It names the input and the result, and says what still matched. A stranger can reproduce it.'}]},
  {l:'Fix',o:[
   {t:'Reworded the prompt',ok:false,w:'Reworded how? A fix that is not written down cannot be applied again.'},
   {t:'Added to the format line: bullets, never a table',ok:true,w:'The exact words, so the fix can be applied again, and removed.'},
-  {t:'Switched back to Claude Sonnet 4.5',ok:false,w:'A fix that expires: Claude Sonnet 4.5 retires on 30 November 2026, and requests to a retired model fail '+CH+'.'}]},
+  {t:'Switched back to Claude Sonnet 4.5',ok:false,w:'A fix that no longer exists. Claude Sonnet 4.5 was retired on 30 November 2026 and requests to it fail '+CH+'.'}]},
  {l:'Re-test',o:[
   {t:'Looks fine now',ok:false,w:'“Looks right” is the check that cannot see a change.'},
-  {t:'Re-ran input 5 only: it matched',ok:false,w:'A changed prompt can move any answer, not only the one it was written for. The whole set runs again.'},
-  {t:'Re-ran all five inputs: 5 of 5 matched',ok:true,w:'It names what ran and how many matched, so the next runner knows what “passed” meant.'}]}
+  {t:'Re-ran input 6 only: it matched',ok:false,w:'A changed prompt can move any answer, not only the one it was written for. The whole set runs again.'},
+  {t:'Re-ran all six inputs in a new chat with memory off: 6 of 6 matched',ok:true,w:'It names what ran, how many matched, and the condition. With memory on, the test passes on what the assistant remembers about you, which the next runner’s account does not have.'}]}
 ];
 var pick={},locked=false,cells=[];
 F.forEach(function(f,fi){
@@ -5761,7 +5634,52 @@ if(TPL)TPL.textContent=TPLTXT;
 if(CP)CP.onclick=function(){try{copyText(TPLTXT,CPM)}catch(e){}};
 
 REVEALS.push(function(){try{showKey()}catch(e){}});
+if(SHOWK)SHOWK.onclick=function(){try{showKey();SHOWK.disabled=true;if(!locked)MSG.textContent='Key shown without a locked row.'}catch(e){}};
 paint();
+
+/* ---------- the memory review: five entries, three places (button rows; each press is judged at once) ---------- */
+(function(){
+var host=$('e6Mem'),msg=$('e6MemMsg'),out=$('e6MemOut'),showB=$('e6MemShow');
+if(!host)return;
+var Z=['Keep in memory','Move into the workflow file, then delete','Delete'];
+var M=[
+ {t:'Works at a financial planning firm in the United States.',k:0,w:'Harmless context, and nothing a stranger needs.'},
+ {t:'Wants meeting briefs as bullets, never a table.',k:1,w:'This is the format fix from the log. In memory it works for you and for nobody you hand the package to.'},
+ {t:'Scores each brief against five checks before saving.',k:1,w:'A workflow rule. It belongs in the skill file, where the next runner finds it.'},
+ {t:'The Hart client is worried about her mother’s care costs.',k:2,w:'Client information, remembered from a chat. It should never have been typed; deleting that chat did not remove it.'},
+ {t:'For the plan’s conversion rule, rely on the 2024 memo.',k:2,w:'A stale rule. The plan description changed on 1 January 2026, and this entry would carry the old answer into every new chat.'}
+];
+function wrong(i,z){
+ if(i===0)return 'Nothing depends on it either way; the review is about entries that change an answer or hold a client’s detail.';
+ if(z===0)return (i===1||i===2)?'It helps you, which is the problem: the builder’s memory fills the gaps in the builder’s own package.':'It would surface again, in a task you did not expect.';
+ if(z===2)return 'Delete it, yes, after the rule is written into the file. Otherwise the fix is lost.';
+ return 'This one must not travel with the package.';
+}
+var placed=0,right=0,done=[];
+function finish(){
+ if(msg)msg.textContent=placed+' of '+M.length+' placed.';
+ if(placed===M.length&&out)out.textContent=(right?right+' of '+M.length+' placed where they belong. ':'')+'2 rules were living in memory instead of the file.';
+ if(placed===M.length&&showB)showB.disabled=true;
+}
+M.forEach(function(m,i){
+ var card=el('div','e6m');
+ card.innerHTML='<span class="e6t">'+(i+1)+'. '+esc(m.t)+'</span>';
+ var rowEl=el('div','pkrow');rowEl.setAttribute('role','group');rowEl.setAttribute('aria-label','Entry '+(i+1)+': where does it belong?');
+ var w=el('span','e6w');
+ card.appendChild(rowEl);card.appendChild(w);host.appendChild(card);
+ var pk=mkPick(rowEl,Z,{change:function(api){
+  if(done[i])return;done[i]=true;
+  var z=api.one(),ok=z===m.k;placed++;if(ok)right++;
+  api.freeze([m.k],true);card.classList.add(ok?'ok':'bad');
+  w.innerHTML='<b class="'+(ok?'good':'flag')+'">'+(ok?'✓ ':'✗ ')+'</b>'+esc(ok?m.w:wrong(i,z)+' It belongs under “'+Z[m.k]+'”. '+m.w);
+  finish();
+ }});
+ m.show=function(){if(done[i])return;done[i]=true;pk.freeze([m.k],false);w.textContent=Z[m.k]+'. '+m.w;placed++};
+});
+function showAll(){M.forEach(function(m){m.show()});if(msg)msg.textContent='Key shown.';if(out&&!out.textContent)out.textContent='2 rules were living in memory instead of the file.';if(showB)showB.disabled=true}
+if(showB)showB.onclick=function(){try{showAll()}catch(e){}};
+REVEALS.push(function(){try{showAll()}catch(e){}});
+})();
 })();
 }catch(err){try{console.warn("section sE6 failed:",err&&err.message)}catch(_){}}
 /* ----- section s2 ----- */
@@ -6561,7 +6479,7 @@ var ITEMS=[
   w:'The summariser wrote the likelier sentence where the transcript had none. Read each line against the transcript before it goes anywhere.'},
  {t:'Session 5: the care-cost line was missing from the note and the brief gave a figure anyway',k:'guess',
   w:'A gap, filled. The Appendix E9 fix gives the model a word to write instead.'},
- {t:'Session 5: the CRM line and the pasted email disagreed, and the brief picked one',k:'carry',
+ {t:'Session 5: the note and the pasted email disagreed, and the brief picked one',k:'carry',
   w:'The conflict was in the input. The brief passed one half through and dropped the other.'},
  {t:'Session 2: an identical prompt sent twice, an hour apart, and two materially different answers',k:'sample',
   w:'Which one you got is a fact about that draw, not about the question. The prompt alone is no record of the answer you relied on.'}
@@ -6743,8 +6661,8 @@ REVEALS.push(function(){
 try{
 (function(){
 /* ================= s4 · a change you can defend =================
-   builder-assembler. Three rows, one per break Appendix E8 found; each offers two
-   fixes that both sound like advice. A pick stamps the row CHECKABLE or TOO
+   builder-assembler. Three rows, one per break Appendix E8 found; each offers three
+   fixes: one vague, one specific and still wrong, one checkable (third option added in Pass G). A pick stamps the row CHECKABLE or TOO
    VAGUE at once and re-runs the six inputs on the board: a checkable fix flips
    its input's stamp from ✗ to ✓ (a squash-and-swap tween on the stamp), strikes
    the broken line through and writes the word the new rule names in its
@@ -6759,7 +6677,7 @@ var N=S5FIXES.length,ALL=S5INPUTS.length;
 /* which side the checkable fix sits on, per row: 0 = a (left), 1 = b (right).
    Vague a / checkable b in row 1, the reverse in row 2, row 1's order again in
    row 3, so the learner reads both before picking. */
-var SIDE=[1,0,1];
+var ORDER=[['vague','wrong','check'],['check','vague','wrong'],['wrong','check','vague']];
 var pick={},flagMsg='';
 var W=360,TW=170,TH=118,GAP=10,TOP=32,TROWS=Math.ceil(ALL/2),H=TOP+TROWS*TH+(TROWS-1)*GAP+8;
 
@@ -6768,7 +6686,7 @@ function idxFor(k){for(var i=0;i<ALL;i++)if(S5INPUTS[i].fix===k)return i;return 
 function fixFor(id){for(var i=0;i<N;i++){var inp=inputFor(S5FIXES[i].k);if(inp&&inp.id===id)return S5FIXES[i]}return null}
 function picked(){var n=0;for(var i=0;i<N;i++)if(pick[S5FIXES[i].k])n++;return n}
 function passCount(){var n=0;for(var i=0;i<ALL;i++){var it=S5INPUTS[i];if(it.ok||pick[it.fix]==='check')n++}return n}
-function vagueRows(){var a=[];for(var i=0;i<N;i++)if(pick[S5FIXES[i].k]==='vague')a.push(i+1);return a}
+function vagueRows(){var a=[];for(var i=0;i<N;i++){var q=pick[S5FIXES[i].k];if(q&&q!=='check')a.push(i+1)}return a}
 function listJoin(a){return a.length<2?String(a[0]):a.slice(0,-1).join(', ')+' and '+a[a.length-1]}
 function noDot(s){return String(s).replace(/\.\s*$/,'')}
 /* the word a reader can search for, read out of the checkable rule itself: a
@@ -6814,7 +6732,7 @@ S5INPUTS.forEach(function(it,i){
   var bd=it.bad?lines(g,x+10,y+86,it.bad,'s4-tbad',24,2,11):null;
   var fx=it.fix?fixFor(it.id):null,tok=fx?marker(fx.check):'';
   var now=it.fix?svt(g,x+10,y+TH-8,'','s4-tnow'):null;
-  tiles[it.id]={g:g,st:st,sg:sg,bd:bd,now:now,tok:tok,cx:scx,cy:scy,fix:!!it.fix,state:null,tw:null,shT:null};
+  tiles[it.id]={g:g,st:st,sg:sg,bd:bd,now:now,tok:tok,cx:scx,cy:scy,fix:!!it.fix,state:null,tw:null,shT:null,note:''};
   setTile(it.id,!!it.ok,false);
 });
 
@@ -6827,7 +6745,7 @@ function setTile(id,pass,anim){
     t.g.classList.toggle('fixed',pass&&t.fix);
     t.st.textContent=pass?'✓ PASS':'✗ FAIL';
     if(t.bd)t.bd.classList.toggle('gone',pass);
-    if(t.now){var on=pass&&t.fix&&!!t.tok;t.now.textContent=on?'now: '+t.tok:'';t.now.classList.toggle('on',on)}
+    if(t.now){var on=pass&&t.fix&&!!t.tok,nt=on?'now: '+t.tok:(!pass&&t.note?t.note:'');t.now.textContent=nt;t.now.classList.toggle('on',!!nt);t.now.classList.toggle('still',!on&&!!nt);if(t.bd)t.bd.classList.toggle('gone',pass||(!on&&!!nt))}
   }
   if(t.tw){t.tw.stop();t.tw=null;t.sg.removeAttribute('transform')}
   if(!anim||t.state===want){apply();return}
@@ -6857,9 +6775,8 @@ S5FIXES.forEach(function(f,i){
   var h='<div class="s4-rh"><span class="nb" id="s4N'+i+'">'+(i+1)+'</span><span class="s4-rt">'+esc(f.title)+'</span></div>';
   if(inp)h+='<p class="s4-rin">Broke on input '+(ix+1)+': '+esc(inp.n)+'</p>';
   h+='<div class="s4-opts" role="group" aria-label="Fix '+(i+1)+' options">';
-  var opts=SIDE[i]===0?[{t:f.check,c:1},{t:f.vague,c:0}]:[{t:f.vague,c:0},{t:f.check,c:1}];
-  opts.forEach(function(o,j){
-    h+='<button type="button" class="btn sel s4-opt" data-k="'+esc(f.k)+'" data-c="'+o.c+'" aria-pressed="false"><b>'+String.fromCharCode(97+j)+'</b><span>'+esc(o.t)+'</span></button>'});
+  ORDER[i].forEach(function(kind,j){
+    h+='<button type="button" class="btn sel s4-opt" data-k="'+esc(f.k)+'" data-c="'+kind+'" aria-pressed="false"><b>'+String.fromCharCode(97+j)+'</b><span>'+esc(f[kind])+'</span></button>'});
   h+='</div><div class="s4-vd" id="s4V'+i+'"></div>';
   li.innerHTML=h;rows.appendChild(li);
 });
@@ -6867,7 +6784,7 @@ S5FIXES.forEach(function(f,i){
 function setBtns(i){
   var f=S5FIXES[i],p=pick[f.k],bs=rows.querySelectorAll('button[data-k="'+f.k+'"]'),nb=$('s4N'+i);
   for(var j=0;j<bs.length;j++){
-    var isC=bs[j].getAttribute('data-c')==='1',on=!!p&&((p==='check')===isC);
+    var kd=bs[j].getAttribute('data-c'),isC=kd==='check',on=!!p&&p===kd;
     bs[j].classList.toggle('act',on);
     bs[j].classList.toggle('ok',on&&isC);bs[j].classList.toggle('bad',on&&!isC);
     bs[j].setAttribute('aria-pressed',on?'true':'false');
@@ -6880,7 +6797,8 @@ function verdict(i){
   if(!p){v.className='s4-vd';v.innerHTML='';return}
   var ok=p==='check';
   v.className='s4-vd '+(ok?'ok':'bad');
-  v.innerHTML='<span class="s5stamp s4-stamp '+(ok?'ok':'bad')+'">'+(ok?'✓ CHECKABLE':'✗ TOO VAGUE')+'</span><p class="s4-why">'+esc(ok?f.whyCheck:f.whyVague)+'</p>';
+  var ixw=idxFor(f.k)+1;
+  v.innerHTML='<span class="s5stamp s4-stamp '+(ok?'ok':'bad')+'">'+(ok?'✓ CHECKABLE':(p==='wrong'?'✗ SPECIFIC, STILL WRONG':'✗ TOO VAGUE'))+'</span><p class="s4-why">'+esc(ok?f.whyCheck:(p==='wrong'?f.whyWrong:f.whyVague))+(p==='wrong'?' <b>You picked the specific-but-wrong fix: input '+ixw+' still fails, for a new reason. Re-run output: '+esc(f.wrongOut)+'</b>':'')+'</p>';
 }
 
 /* ---------- C. readout, key, note ---------- */
@@ -6939,13 +6857,13 @@ function hideFlow(){
 if(againB)againB.addEventListener('click',function(){try{runFlow()}catch(e){}});
 function optLetter(i){
   var p=pick[S5FIXES[i].k];if(!p)return '';
-  var isC=p==='check';return (SIDE[i]===0)===isC?'a':'b';
+  return String.fromCharCode(97+ORDER[i].indexOf(p));
 }
 function update(){
   var n=picked(),pc=passCount(),allOk=(n===N&&pc===ALL),i,h='<span class="hd">Re-run</span>';
   cntT.textContent=pc+' of '+ALL+' pass';
   root.classList.toggle('all',allOk);
-  root.setAttribute('aria-label','Re-run board: the six inputs from section 03, each stamped pass or fail. '+pc+' of '+ALL+' pass. A checkable fix flips its input to pass and writes the word the rule names; a vague one leaves it failing.');
+  root.setAttribute('aria-label','Re-run board: the six inputs from Appendix E8, each stamped pass or fail. '+pc+' of '+ALL+' pass. A checkable fix flips its input to pass and writes the word the rule names; a vague one leaves it failing.');
   if(!n){h+='<span class="nil">'+pc+' of '+ALL+' inputs pass as the package stands. Pick a fix in any row: the board re-runs at once.</span>'}
   else{
     var s3=(typeof S5STATE==='object'&&S5STATE&&S5STATE.s3)?S5STATE.s3:null;
@@ -6953,8 +6871,8 @@ function update(){
     if(allOk)h+='<span class="good">'+pc+' of '+ALL+'. Each change names a word a reader can search for, or a step a runner can tick.</span>';
     else h+='<span class="kw">'+pc+' of '+ALL+' inputs pass.</span>';
     for(i=0;i<N;i++){var f=S5FIXES[i],p=pick[f.k];if(!p)continue;var ok=p==='check';
-      h+='<br>'+(ok?'<span class="good">'+(i+1)+' ✓</span>':'<span class="flag">'+(i+1)+' ✗</span>')+' '+esc(f.title)+': option '+optLetter(i)+', '+(ok?'checkable':'too vague')+'. <span class="kw">'+esc(ok?f.whyCheck:f.whyVague)+'</span>'}
-    if(n===N&&!allOk){var vr=vagueRows();h+='<br><span class="flag">'+(vr.length===1?'Swap row '+vr[0]+': pick the other option.':'Swap rows '+listJoin(vr)+': pick the other option in each.')+'</span>'}
+      h+='<br>'+(ok?'<span class="good">'+(i+1)+' ✓</span>':'<span class="flag">'+(i+1)+' ✗</span>')+' '+esc(f.title)+': option '+optLetter(i)+', '+(ok?'checkable':(p==='wrong'?'specific, still wrong':'too vague'))+'. <span class="kw">'+esc(ok?f.whyCheck:(p==='wrong'?f.whyWrong:f.whyVague))+'</span>'}
+    if(n===N&&!allOk){var vr=vagueRows();h+='<br><span class="flag">'+(vr.length===1?'Row '+vr[0]+' still fails: try another option.':'Rows '+listJoin(vr)+' still fail: try another option in each.')+'</span>'}
     else if(n<N)h+='<br><span class="kw">'+(N-n)+' row'+(N-n>1?'s':'')+' still to pick.</span>';
   }
   if(flagMsg)h+='<br><span class="flag">'+esc(flagMsg)+'</span>';
@@ -6964,13 +6882,14 @@ function update(){
   if(n===N){showKey();if(typeof mark==='function')mark('g5')}
 }
 
-function choose(k,isCheck){
+function choose(k,kind){
   var i=-1;for(var j=0;j<N;j++)if(S5FIXES[j].k===k)i=j;
   if(i<0)return;
-  pick[k]=isCheck?'check':'vague';flagMsg='';
+  var isCheck=kind==='check';
+  pick[k]=kind;flagMsg='';
   setBtns(i);verdict(i);
   var inp=inputFor(k);
-  if(inp){setTile(inp.id,isCheck,true);if(!isCheck)shake(inp.id)}
+  if(inp){tiles[inp.id].note=kind==='wrong'?S5FIXES[i].wrongTag:'';setTile(inp.id,isCheck,true);if(!isCheck)shake(inp.id)}
   update();
 }
 
@@ -6978,12 +6897,12 @@ rows.addEventListener('click',function(e){
   try{
     var b=e.target&&e.target.closest?e.target.closest('button[data-k]'):null;
     if(!b||!rows.contains(b))return;
-    choose(b.getAttribute('data-k'),b.getAttribute('data-c')==='1');
+    choose(b.getAttribute('data-k'),b.getAttribute('data-c'));
   }catch(err){try{console.warn('s4 pick failed:',err&&err.message)}catch(_){}}
 });
 
 REVEALS.push(function(){
-  for(var i=0;i<N;i++){var f=S5FIXES[i];pick[f.k]='check';setBtns(i);verdict(i);var inp=inputFor(f.k);if(inp)setTile(inp.id,true,false)}
+  for(var i=0;i<N;i++){var f=S5FIXES[i];pick[f.k]='check';setBtns(i);verdict(i);var inp=inputFor(f.k);if(inp){tiles[inp.id].note='';setTile(inp.id,true,false)}}
   flagMsg='';update();
 });
 
