@@ -274,3 +274,130 @@ Open items
 11. For the closing pass: SVG label size at 390 px (F18, C5-11); the hub prints no minutes for Session 5 or Case 5, so nothing there changes; `verify-migration` checks 1 to 3 go green when `designs/P6-hub-and-shared.md` lines 45 and 68 stop spelling the purged terms.
 
 Checks at the end of the pass: every gate script exits 0 except `verify-migration` (checks 1, 2 and 3: the retired terms appear on lines 45 and 68 of `designs/P6-hub-and-shared.md`, a reviewers' file this pass may not edit). `verify-browser.mjs` 0 failures; `test-outline.mjs` green with the new Session 5 step; `docs/next-term/checks.mjs` 0 failures; `test-editorial-regions` T7 green (session-5 classifier 1 literal / 2 entity, equal to the baseline, which was not edited). Learner run in Chromium at 1280 and 390 px: all 17 lesson tasks and all 6 Case 5 tasks on the right, wrong and show-without-answering paths (138 runs), no console error, nothing in browser storage, no request beyond Google Fonts, no horizontal overflow, no unmarked scrolling box, every cue earned on the two answer paths and none on the show path.
+
+## Pass H: fix pass for Session 0.1, Session 1 and Case 1 (head d976517 plus the closing commit; gate green except `verify-migration` checks 1 to 3 and `verify-style`, red only on other editors' worktrees under the git-ignored `.claude/worktrees/`, and `test-editorial-regions` T7, red by ratchet: session-1 classifier 1/41 against baseline 1/43)
+
+Three editors worked this pass in turn; the first two stopped at the usage limit, and their in-flight edits (WIP commits 2179482, 5e2cc3f and 063bf36) were reviewed and kept before the pass went on.
+
+Judgment calls
+1. One control standard on all three pages (instructor decision of 2026-12-10, reference Pass G): every lock is live and declines an incomplete answer in a status line that names what is missing and the other button; one wording family ("Lock my ...", "Lock both", "Lock and compare"); "Show the key without answering" beside every lock, earning no outline check and no cue; Shift+U one-way with the top-bar label "Shift+U: show every key", then "Every key shown"; no script clicks a commit control. Session 0.1 sections 00 Task 1 (the plan menu) and 09 (the baseline) have no key, so they have no show control, and the baseline lock stays live after Shift+U. Case 1 now carries Shift+U (P7-14, C1-12), as Case 5 does.
+2. Session 0.1, P7-01: the three reveal tables (`#pickTable`, `#cnTable`, `#mmGrid`) stack under 600 px rather than scroll, so no key column is ever off screen.
+3. Session 0.1, P7-02: row 1 of the new-chat grid keeps "Stays behind" and now states its condition (the last chat's messages "with Search and reference chats switched off"); the feedback names the chat-search switch and sends the reader to section 08.
+4. Session 0.1, P7-04, B-06 and F-06: the baseline section now says "Session 2 asks for this number when you start your final project", not that Session 1 uses it. C-13: "Homework 1" is gone from the page and the notes.
+5. Session 0.1, P7-05: every chip is reprinted at the measured figure; the page says about 80 minutes (was 57) and names a 32-minute path (sections 00, 02, 03, 09 and 11). Nothing was cut: Session 0.1 is a setup page with an honest total.
+6. Session 0.1, P7-17 and P7-18: the frequency claims with no record were cut ("the commonest way this fails" and four like it); the two maintainer-voice lines became reader instructions ("read the list on your screen: it is the record for your account"; "look for the same upload there and follow your screen"). What a usage credit is stays a visible gap, "[UNVERIFIED, needs source]", with its unsourced-register row, because no record holds the clause.
+7. Session 0.1, P7-10, P7-11, P7-16, P7-19, P7-20 and P7-23 as the finding proposed (the instruction grid's key gives a reason for every line, where the prompt had promised two judgment calls it never named; request 2 "sent with Research switched on", "Right on all six rows: four reached, two not", "Still held" with each row's retention, "no organization to see it", "than your screen lists", "have now met", section 01 retitled "New chat", "owner" for the role throughout; the notes now say "owner" too). P7-22: section 02 tells the reader to turn off Project coordinator and use a classic project, and a note says that an account showing one conversation per project has the new version ("a project is one conversation") and should create a classic project and try again; chip H on `src-claude-projects-what`.
+8. Session 1 bridge (instructor answer 2): four one-pick items on the setup page's core, each wrong option a named misconception whose feedback points to the setup section that teaches it; the first pick locks the item and the reveal shows the pick beside the key. The four items and what they rest on are listed below.
+9. Session 1, Decision 1: the core measures 56.1 minutes against chips that sum to 60, and the chips were kept: Decision 1 asks for a core of about 60, and every chip is within a minute of its measure except the named discussion, which keeps its ratified 15 (DW-040) against a measured 13.0. Appendix chips are reprinted at the measure: 42 minutes, was 86. No task was merged or removed (instructor answer 3).
+10. Session 1 break: the shared budget generator prints a 10-minute break row (instructor answer 1), which regenerated the budget tables on Sessions 2 to 5; nothing else on those pages changed.
+11. Session 1 leaks (P7-03, P7-04, P7-05, P7-10, P7-16): each sentence that gave a key away before its lock was moved into that task's reveal; the A4 count sits behind a reveal; the s9 prediction names and declines the impossible pairs.
+12. Session 1, P7-08: A9 tasks 5 and 6 accept any tier (`any:1`), since the page's own feedback says the tier does not protect the learner there; the check or the method does. P7-09 and E-05: the s13 card sort has one lock with a gap line per card, and the deck locks when the key opens. P7-22: "(your pick)" tags. P7-27: the depth bar fills only the depth in force.
+13. Session 1 shared items (designs/P6-hub-and-shared.md Part D): D1 footer links; D3 read-date sentence ("The read date of each board and price is in the source list below"); D4 lede in P6's words, with the h1 and title kept ("Prediction, Model Tiers, and the Cost of Using Them"); D5 course rule without its em dash; D6 item 1, the four older SVG charts in marked `.scrollx` boxes. `#fitCh` is held at 460 px only below 880 px: from 881 to 1280 px it fills its column (388 to 449 px wide, smallest label 10.5 px), so no desktop width scrolls; at 390 px every label is 11.4 px or more and the document does not overflow.
+14. Session 1, P7-28: the A2 label takes a middle dot, the form of the page's other "To explore" labels; A3 already had a colon. The em-dash count fell (classifier 1/41 against the recorded 1/43). P7-19: the case opener says the letter "explains each spouse's risk profile", the Case 1 brief's words, so the task that asks where each score sits no longer hears first that they differ.
+15. Case 1, P7-13: the matching task, the list of checks, the readme and the section 5 question wait for the flag lock or its show control under one `cf-gate` class; with no script everything shows; the intake pack the flag task sends the reader to stays open. Section 5 is retitled "The Check You Would Rely On" so its heading no longer names the failure.
+16. Case 1, P7-23: chips 3, 8, 11, 10, 2 and 2, header "About 36 minutes, then Session 1" (was 25). Measured 34.6 minutes with the gates open, 32.4 as loaded; each chip is the measure rounded, so the total reads 36.
+17. Case 1 cohesion rows: V-07 (standing instruction glossed at first use), C-02 (the tier table gains Fable 5.2 at $8 / $40 from FACTS `claude-api-price-fable-5-2`; 4,700 input tokens at $8 and 1,600 output at $40 a million is $0.1016, printed "about $0.10"), D-02 (the 2.5% slip is described as a figure worked out again instead of copied, on the page and in the section 6 key).
+18. Not edited, by rule: the live-console fences (LM, LMBOX, LMSTYLE), CASE.md, PEDAGOGY, CHANGELOG, DECISIONS, the register, the checklist, `scripts/editorial-baseline.json`, the readings fence (generated from `docs/next-term/readings.json`), and every captured model output.
+
+Legal, tax and regulatory sentences changed
+1. Session 1 glossary, Nonpublic personal information (cohesion V-01): "Client information that is not public. Regulation S-P is the rule that protects it (Session 4). In this course none of it enters a third-party AI tool." Chip H on `src-regsp`. Relied on: SOURCES `src-regsp`, `used_for.session-1`: "that nonpublic personal information is the client information Regulation S-P protects, named in the glossary with Session 4 as where the rule is taught (section 01)", and its scope line "The definition and scope limits of nonpublic personal information at 17 CFR 248.3". No words of 248.3 are quoted in the record; Session 4 quotes one clause ("the fact that an individual is or has been one of your customers").
+2. Session 1 A2 (cohesion V-08): "Your duty of care, the standard of care you owe the client, is the constraint." The gloss is Session 2's wording at its section 9; no primary text is quoted for it on either page.
+3. Session 1 instructor notes, fact card line for FACTS `reg-sp-compliance`: now the corrected record, which quotes 17 CFR 248.30(a)(4)(iii), customer notice "as soon as practicable, but not later than 30 days, after becoming aware that unauthorized access to or use of customer information has occurred or is reasonably likely to have occurred", and 248.30(a)(5)(i), service-provider notice "as soon as possible, but no later than 72 hours after becoming aware that a breach in security has occurred resulting in unauthorized access to a customer information system maintained by the service provider".
+4. Vendor policy, Session 0.1 section 00 (P7-03), split across the records that hold each part: "Free, Pro, Max and Ultra accounts carry a model training setting, and on these plans it is on unless you turn it off" (H, `src-claude-pricing`, FACTS `claude-plans`: "The comparison table labels model training Opt-out on Free, Pro, Max and Ultra and None by default on Team and Enterprise"); "The setting is called Help improve Claude" (M, `src-claude-privacy-training`, FACTS `claude-consumer-retention`, whose value begins `With "Help improve Claude" on`); "It decides whether Anthropic may use your chats to train its models, and you change it in your Privacy Settings" (H, `src-anthropic-terms`: chats may be used "including training our models, unless you opt out of training through your account settings"); "On Team and Enterprise plans the plan table lists no model training on your content by default" (H, `claude-plans`, the same comparison-table sentence).
+5. Vendor policy, Session 0.1 sections 07 and 08 (P7-19, P7-20): the memory reveal's vendor row now reads "Still held. The two ordinary chats were never deleted. An incognito chat is retained for 30 days by default; a deleted chat is removed from storage within 30 days" (H, `src-claude-incognito`; H, FACTS `claude-consumer-retention`: "a conversation the person deletes is removed from back-end storage within 30 days, whichever way the setting is"), replacing "Kept for a period" for all four rows. The incognito feedback's "On a personal plan nobody else was ever looking" is now "On a personal plan there is no organization to see it"; the next sentence, on Team and Enterprise exports and retention, rests on `src-claude-incognito` and is unchanged.
+6. No tax sentence changed. The Session 1 A9 IRMAA gloss is as Pass C wrote it, without a quoted primary text (open item 4).
+
+Session 1 bridge, and what each item rests on in Session 0.1's core
+1. "You finish one task and click New chat, outside any project, with memory and chat search off. What does the new chat start with?" Key (a) "An empty window, plus your custom instructions". Rests on section 01 (the new-chat grid: custom instructions come in; the last chat's messages, its PDF and the project's instructions stay behind) and sections 02 and 03.
+2. "My client Meg Cole prefers a phone call to email." Where does it belong? Key (d) "In no instruction box: it identifies a client". Rests on section 03 (the instruction-sorting grid, line 3 keyed "Not in any instructions"); option (c) points to section 08 (memory).
+3. A connector to the firm's file storage. Key (c) "Every folder her login can open, and possibly the power to change files". Rests on section 05 (the connector table: "Changing or deleting files, where her login can: Reaches, potentially").
+4. An incognito chat after it is closed. Key (b) "It stays out of your history and memory, and is kept for 30 days by default". Rests on section 07 (statement B, "retained for 30 days by default") and the section 08 memory grid.
+Nothing the Session 2 bridge rests on moved in this pass after 8b03e1f: Session 1's core changed only in its lede, the case opener's description of the letter and the course rule's punctuation.
+
+Minutes (Decision 1 method: visible words outside closed details at load, before any lock, at 200 words a minute, plus each task's stated minutes; headless Chromium, `file://`, 1280 x 900. "Before" is the pages at 88e6b87.)
+
+Session 0.1 (no appendix; a setup page, not cut)
+
+| Section | Before: words, measured, chip | After: words, task minutes, measured, chip |
+|---|---|---|
+| 00 | 741, 3.7, 5 | 705, 1+2+2, 8.5, 9 |
+| 01 | 294, 1.5, 5 | 311, 2+3, 6.6, 7 |
+| 02 | 261, 1.3, 5 | 289, 1+4, 6.4, 6 |
+| 03 | 458, 2.3, 6 | 491, 2+4, 8.5, 8 |
+| 04 | 277, 1.4, 5 | 295, 1+4, 6.5, 6 |
+| 05 | 328, 1.6, 4 | 342, 1+3, 5.7, 6 |
+| 06 | 594, 3.0, 6 | 608, 2+8, 13.0, 13 |
+| 07 | 231, 1.2, 4 | 244, 1+2, 4.2, 4 |
+| 08 | 301, 1.5, 4 | 313, 2+3, 6.6, 7 |
+| 09 | 292, 1.5, 6 | 282, 3, 4.4, 4 |
+| 10 | 554, 2.8, 4 | 563, 2, 4.8, 5 |
+| 11 | 356, 1.8, 3 | 369, 3, 4.8, 5 |
+| Total | 23.4 measured (no task stated a time), 57 printed | 80.1 measured, 80 printed |
+
+Session 1
+
+| Section | Before: measured, chip | After: words, task minutes, measured, chip |
+|---|---|---|
+| Opener and bridge (s1) | 4.8, 4 | 569, 1, 3.8, 4 |
+| 01 Case 1 (sCase) | 6.1, 10 | 420, 8, 10.1, 10 |
+| 02 Candidate rankings (s2) | 4.2, 6 | 457, 3, 5.3, 6 |
+| 03 Same question three times (s9) | 4.7, 6 | 549, 2+1, 5.7, 6 |
+| 04 What may never be entered (s13) | 1.6, 5 | 327, 3, 4.6, 5 |
+| 05 Your own account (s14b) | 9.3, 10 | 841, 5, 9.2, 10 |
+| 06 Disclosure discussion (s14c) | 0.9, 15 | 204, 12, 13.0, 15 |
+| 07 Close (s15) | 1.2, 4 | 249, 3, 4.2, 4 |
+| Core | 32.9, 60 | 56.1, 60 |
+| A1 (s3) | 2.3, 11 | 313, 45 s, 2.3, 2 |
+| A2 (s5) | 4.8, 5 | 605, 90 s, 4.5, 5 |
+| A3 (s6) | 2.8, 9 | 316, 45 s, 2.3, 2 |
+| A4 (s7) | 2.4, 9 | 378, 30 s, 2.4, 2 |
+| A5 (s4) | 3.2, 12 | 482, 30 s, 2.9, 3 |
+| A6 (s8) | 6.8, 10 | 989, 90 s, 6.4, 6 |
+| A7 (s10) | 6.6, 8 | 1,066, 75 s, 6.6, 7 |
+| A8 (s11) | 3.2, 7 | 511, 40 s, 3.2, 3 |
+| A9 (s12) | 3.0, 6 | 612, 3, 6.1, 6 |
+| A10 (s14) | 2.9, 9 | 579, 3, 5.9, 6 |
+| Appendix | 37.9, 86 | 42.7, 42 |
+
+Printed on the page: core 60, appendix 42, "102 min everything"; the budget table adds a 10-minute break and a 15-minute reserve.
+
+Case 1
+
+| Section | Before: words, task time, measured, chip | After: words, task time, measured, chip |
+|---|---|---|
+| 1 Brief | 369, 40 s, 2.5, 3 | 369, 40 s, 2.5, 3 |
+| 2 Your call first | 373, 4, 5.9, 7 | 384, 6, 7.9, 8 |
+| 3 Deliverable | 1,317, 4, 10.6, 5 | 1,316, 4, 10.6, 11 |
+| 4 How it was built | 1,657, 2, 10.3, 6 | 1,681, 2, 10.4, 10 |
+| 5 The check | 120, 0, 0.6, 3 | 131, 1, 1.7, 2 |
+| 6 Continue | 146, 45 s, 1.5, 1 | 161, 45 s, 1.6, 2 |
+| Total | 31.3 measured, 25 printed | 34.6 measured with the gates open (32.4 as loaded), 36 printed |
+
+Open items
+1. Session 1 A10 (P7-07): the section is "Existing FINRA Rules as Applied to AI" and its one task matches symptoms to this session's mechanisms; nothing asks the learner to use the rule table, and mechanism 4 ("It was trained to produce a coherent story") is taught in no section. Question: add one rule-matching item per FINRA row and teach mechanism 4, or keep the matcher as the session's diagnostic and retitle the task block to say so?
+2. Session 1 s14c (carried from Pass C): question: which of the three Cole documents (the intake summary, the risk-profile letter, a memo that recommends a conversion amount) falls inside the usage policy's high-risk definition, or does the page stay keyless as the notes now say?
+3. Case 1 matcher key, cards 1, 2 and 4 (carried from Pass C): question: is that the right reading of the standing instruction?
+4. Session 1 A9 IRMAA gloss, "the income-related adjustment that raises a Medicare premium when income two years earlier was above a set level" (carried from Pass C): question: confirm the wording, or name the primary text it should quote.
+5. Case 1 C1-06 (carried): question: flag "so any gap in Ruth's savings would fall on the household" as a second finding, or soften check 4 to say the "why it changes the plan" clauses are the model's reasoning?
+6. P7-29, DW-218 and D-165: CASE.md C.3.5 and PEDAGOGY 5.7 say Session 1's intake summary misses the stale beneficiary form; the capture lists it under open items. Question: re-capture a summary that misses it, or reword the CASE.md sentence and PEDAGOGY 5.7?
+7. Session 1 NPI gloss (legal sentence 1): question: is "Client information that is not public" the gloss you want for Session 1, given that the record quotes none of 17 CFR 248.3? If not, which words of 248.3 should SOURCES quote?
+8. Session 1 h1 and title, "Prediction, Model Tiers, and the Cost of Using Them" (P7-15 residue): the core holds no pricing; cost is appendix A2, A7 and A8. Question: keep the title (it is the hub card's and the notes'), or rename the session everywhere it is printed?
+9. Session 0.1 section 00 Task 2: what a usage credit is, and whether it is bought, is a visible gap. Question: may the next live read of claude.com/pricing supply the clause for FACTS `claude-plans`?
+10. Session 0.1 section 06 (P7-25 part 2): `src-agent-skills` lists custom skill upload on Pro, Max, Ultra, Team and Enterprise; `src-claude-skills-use` adds Free; the page says Free. Question: settle on a live read, and until then keep Free?
+11. Readings fence "(watch before class; optional)" on Session 1 (P7-18, Pass E F31) and the console's "Nothing is graded on it" (DW-048, Pass C item 1): both are generated or fenced and unchanged. Question as in Pass E item 6 and DW-048.
+12. Gate: re-record the session-1 A9 baseline at 1 literal / 41 entity (standing rule 11), as DW-227 did at 1/43.
+
+Proposed register rows
+1. Session 1 A10's task does not use the section's rule table, and mechanism 4 is taught nowhere on the page (P7-07). Needs the instructor's design call (open item 1). Files: `session-1/index.html`, `instructor-notes/session-1.md`.
+2. Session 1's NPI glossary row rests on a scope line of `src-regsp`, not a quotation of 17 CFR 248.3 (V-01 fix). Close by quoting the definition in SOURCES after a read, or by the instructor's confirmation (open item 7). Files: `SOURCES.md`, `session-1/index.html`.
+3. Custom skills on the Free plan: two records disagree and Session 0.1 section 06 follows the wider one (P7-25). Close on a live read. Files: `SOURCES.md` (`src-agent-skills`, `src-claude-skills-use`), `session-0.1/index.html`.
+4. Session 0.1 interface labels no record holds (P7-21, P7-22): "Click your initials in the lower-left corner", "A black border", the "Incognito chat" label, "the x at the upper right", the upload button names on the Plugins layout, "Project coordinator", and what a project in the new version looks like. The notes list them for a live read; close when read. Files: `session-0.1/index.html`, `instructor-notes/session-0.1.md`.
+5. `scripts/verify-style.mjs` walks git-ignored folders, so in a checkout that holds parallel worktrees under `.claude/worktrees/` it reports "20 file(s) lack the style fence". Pass S taught `verify-migration` to skip them (A1, commit 51e5c6d on its branch); give `verify-style` the same skip list. Files: `scripts/verify-style.mjs`.
+6. Session 1 title against content (open item 8). Files: `session-1/index.html`, `index.html`, `instructor-notes/session-1.md`.
+
+Proposed term-start checklist items
+1. Under D, a live-account sitting for Session 0.1 before Session 1: on a Pro account (and a Team account if one is at hand), read every label in `instructor-notes/session-0.1.md` "Read these on a live account the week before", and the usage-credit clause on claude.com/pricing; then add the clause to FACTS `claude-plans`, replace the section 00 gap on the page, rebuild the generated registers as MAINTAINING describes, and correct any label the screen contradicts.
+2. Under D, the same sitting: whether a Free account can upload a custom skill (settles `src-agent-skills` against `src-claude-skills-use` and Session 0.1 section 06).
+3. Under D, item 12 (FACTS) for Case 1: `claude-api-price-fable-5-2` feeds the Case 1 tier table ($8 / $40, about $0.10 for the two drafts); if the price moves, the row and the cost line move with it.
+
+Checks at the end of the pass: every gate script exits 0 except three. `verify-migration` (checks 1 to 3) and `verify-style` are red only on files under the git-ignored `.claude/worktrees/`; on a copy of the tree without that folder both exit 0 (`verify-migration` 16 passed). `test-editorial-regions` T7 is red by ratchet (session-1 classifier 1 literal / 41 entity against the recorded 1/43; baseline not edited). `verify-browser.mjs` 0 failures; `test-outline.mjs` green ("outline and earned checks behave as checkpoint 3 asks"); `docs/next-term/checks.mjs` 0 failures. Learner run in Chromium at 1280 x 800 and 390 x 844: all 14 Session 0.1 tasks, all 18 Session 1 tasks and all 6 Case 1 tasks on the right, wrong, show-without-answering, Shift+U and incomplete-lock paths (30 page runs, 1,341 checks), no console or page error, no storage or cookie write, no request beyond Google Fonts, no horizontal overflow, no unmarked scrolling box, no tap target under 40 px at 390, every reveal after its lock with the learner's answer beside the key, nothing earned on a show path; every task control reached by Tab with a visible focus ring (118, 207 and 20 controls).

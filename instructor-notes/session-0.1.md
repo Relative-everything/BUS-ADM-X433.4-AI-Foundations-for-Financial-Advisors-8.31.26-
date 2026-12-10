@@ -42,7 +42,7 @@ Ask for a hand count on each, without a poll, in the first two minutes. The page
 
 - The live model console is not on this page; it lives in Sessions 1 and 4.
 - Section 05 is look-only: a connector gives Claude your permissions in that service, so no work system is connected in this course. The protocol behind connectors is the Model Context Protocol (FACTS:mcp-name).
-- Skills, memory and incognito settings differ on Team and Enterprise plans, where an administrator decides some of them; the page says where (FACTS:claude-skills-format).
+- Skills, memory and incognito settings differ on Team and Enterprise plans, where an owner (the page's word throughout) decides some of them; the page says where (FACTS:claude-skills-format).
 - Read these on a live account the week before; the page names both labels wherever the records do, and says the label depends on the account:
   - Left sidebar: Plugins on moved accounts, Customize (with Connectors and Skills tabs) on others. No record gives the upload button names on the Plugins layout; section 06 step 5 tells the student to look for the same upload and follow the screen.
   - Memory settings: Settings, then Your Claude; Memory on the older Settings layout (section 08 step 1).
