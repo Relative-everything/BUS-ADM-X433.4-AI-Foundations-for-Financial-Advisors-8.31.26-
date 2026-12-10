@@ -2149,7 +2149,7 @@ svg [data-drop].drop-over{stroke:var(--on);stroke-width:3;fill:var(--on-bg)}
 #sLib #libOut .r.agent b{color:var(--ink)}
 #sLib #libOut .r .kw{display:block;font-size:var(--fs-small)}
 #sLib #libOut .tally{display:block;margin-top:10px;font-size:var(--fs-label);color:var(--muted)}
-/* beat 2: three proposals, three places */
+/* beat 2: four proposals, three places */
 #sLib .sLib-govgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 18px;align-items:start}
 @media (max-width:760px){#sLib .sLib-govgrid{grid-template-columns:1fr}}
 #sLib .sLib-props{display:flex;flex-direction:column;gap:8px}
@@ -2664,7 +2664,15 @@ dl.gloss dd{margin:2px 0 0;font-size:var(--fs-small);line-height:1.5;color:var(-
 #sE6 .e6m .e6t{display:block;font-family:var(--font-code);font-size:var(--fs-small);line-height:1.45;overflow-wrap:anywhere}
 #sE6 .e6m .pkrow{margin:8px 0 0}
 #sE6 .e6m.ok{border-color:var(--on)}#sE6 .e6m.bad{border-color:var(--warn);border-style:dashed}
-#sE6 .e6m .e6w{display:block;font-size:var(--fs-small);line-height:1.5;margin:8px 0 0;max-width:74ch}
+#sE6 .e6m .e6w{display:block;font-size:var(--fs-small);line-height:1.5;margin:8px 0 0;max-width:74ch}/* Pass G: E11 tick-and-lock in front of the library figure */
+#sLib .sLib-ticks{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;margin:8px 0 10px}
+@media (max-width:760px){#sLib .sLib-ticks{grid-template-columns:minmax(0,1fr)}}
+#sLib .sLib-ticks .pk{display:block;width:100%;text-align:left;font-size:var(--fs-small);line-height:1.4}
+#sLib .sLib-ticks .pk b{font-family:var(--font-code);font-weight:600}
+#sLib .sLib-ticks .pk small{display:block;color:var(--muted);font-family:var(--font-reading);font-size:var(--fs-label);font-weight:400;line-height:1.4;margin-top:2px}
+#sLib .sLib-row.pred{stroke:var(--gold);stroke-width:2}
+#sLib .sLib-row.lit.pred{stroke:var(--gold);stroke-width:2}
+#sLib #libFb .ln{display:block;margin:6px 0 0}
 </style></head>
 <body>
 <div id="topbar" data-outline-bar></div>
@@ -3971,7 +3979,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <div class="eyebrow"><span>Appendix E10 &middot; New tools</span><span class="mins">5 min</span></div>
   <h2>New Tools, the Same Four Questions</h2>
   <p class="backl"><a href="#s7">Back to section 04, what stays human</a></p>
-  <p class="big">Note-takers, CRM automations, planning agents, and the model your prospects ask about you: each is new, and Session 4&rsquo;s four questions fit every one. Wire each tool to what it reads and where that goes, and the four answers write themselves.</p>
+  <p class="big">Whatever the new tool is, the same four questions apply: what goes in, where it goes, how you check it, what you keep. A vendor&rsquo;s adviser plugin and a client&rsquo;s own linked assistant answer them very differently. Wire each tool to what it reads and where that goes, and the four answers write themselves.</p>
 
   <div class="panel" data-task="t-s6" data-comp="builder-assembler" data-commit-in=".s6-chip.dst,.s6-port.dst">
     <span class="do">Do this now: 4 minutes</span>
@@ -3980,22 +3988,25 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div class="s6-trays">
       <div class="s6-tray">
         <span class="plab">What it reads &middot; onto a left port</span>
-        <div class="s6-chips" id="s6Src" role="group" aria-label="Four things a tool can read: drag one onto a tool's left port, or click it and then the port">
+        <div class="s6-chips" id="s6Src" role="group" aria-label="Five things a tool can read: drag one onto a tool's left port, or click it and then the port">
           <button class="s6-chip src" type="button" data-drag data-kind="src" data-k="you" aria-pressed="false">You, typing</button>
-          <button class="s6-chip src" type="button" data-drag data-kind="src" data-k="file" aria-pressed="false">The client file</button>
+          <button class="s6-chip src" type="button" data-drag data-kind="src" data-k="sys" aria-pressed="false">The firm&rsquo;s systems, through connectors</button>
           <button class="s6-chip src" type="button" data-drag data-kind="src" data-k="meet" aria-pressed="false">The meeting</button>
           <button class="s6-chip src" type="button" data-drag data-kind="src" data-k="pub" aria-pressed="false">Your public pages</button>
+          <button class="s6-chip src" type="button" data-drag data-kind="src" data-k="cl" aria-pressed="false">The client&rsquo;s own linked accounts</button>
         </div>
       </div>
       <div class="s6-tray">
         <span class="plab">Where it goes &middot; onto a right port</span>
-        <div class="s6-chips" id="s6Dst" role="group" aria-label="Three places a tool's data can go: drag one onto a tool's right port, or click it and then the port">
+        <div class="s6-chips" id="s6Dst" role="group" aria-label="Four places a tool's data can go: drag one onto a tool's right port, or click it and then the port">
           <button class="s6-chip dst" type="button" data-drag data-kind="dst" data-k="plan" aria-pressed="false">The plan your firm is on</button>
           <button class="s6-chip dst" type="button" data-drag data-kind="dst" data-k="vendor" aria-pressed="false">A vendor&rsquo;s servers, as a service provider</button>
           <button class="s6-chip dst" type="button" data-drag data-kind="dst" data-k="index" aria-pressed="false">The open model&rsquo;s index</button>
+          <button class="s6-chip dst" type="button" data-drag data-kind="dst" data-k="own" aria-pressed="false">The client&rsquo;s own account: no contract with you</button>
         </div>
       </div>
     </div>
+    <p class="hint" style="max-width:74ch">A connector is a link that lets the assistant read another system, such as the custodian or the client-records system (CRM). A plugin is a bundle of connectors and skills installed together.</p>
     <div class="s6-stage">
       <div class="s6-figcol">
         <div id="s6Fig" class="s6-fig"></div>
@@ -4004,15 +4015,17 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <div id="s6Out" class="mpanel" aria-live="polite"><span class="hd">The four questions</span><span class="nil">Nothing wired yet: 0 of 5 tools. Drag a chip onto a port.</span></div>
     </div>
     <div id="s6Key" class="mpanel keyhide" style="display:none"></div>
+    <div class="row" style="margin-top:10px"><button class="btn ghost mini" id="s6Show" type="button">Show the five wires without wiring</button></div>
   </div>
 
   <ul class="pts">
-    <li><b>The questions do not change.</b> What may go in, where it goes, how you check what comes out, what you keep: a note-taker and a planning agent answer them differently, and both must answer.</li>
-    <li><b>Adoption is fast.</b> 42.9% of surveyed advisers used an AI note-taker in 2026, and 52.2% an AI search or generative tool <span class="conf m" data-src="src-t3-survey" data-fact="adoption-t3-2026">M</span>.</li>
-    <li><b>The reading.</b> Kitces (2025) on optimizing for AI search: the one recommendation that every summary of it repeats is a consistent who, what and where <span class="conf m" data-src="src-kitces-aisearch">M</span>.</li>
+    <li><b>The questions do not change.</b> What may go in, where it goes, how you check what comes out, what you keep. A note-taker and an adviser plugin answer them differently, and both must answer.</li>
+    <li><b>Adoption is fast.</b> 42.9% of surveyed advisers used an AI note-taker in 2026, and 52.2% an AI search or generative tool <span class="conf h" data-src="src-t3-survey" data-fact="adoption-t3-2026">H</span>.</li>
+    <li><b>The two new tools sit at opposite ends.</b> The adviser plugin has the widest reach, under your firm&rsquo;s contract <span class="conf h" data-src="src-claude-financial-advisors" data-fact="claude-for-financial-advisors">H</span>. The client-linked assistant holds real client figures under no contract with you at all <span class="conf h" data-src="src-claude-personal-finance" data-fact="claude-personal-finance">H</span>.</li>
+    <li><b>Being found.</b> Carnduff, writing on Kitces.com (2025) about AI search, recommends one consistent who, what and where across every platform <span class="conf m" data-src="src-kitces-aisearch">M</span>.</li>
   </ul>
 
-  <p class="src">Anthropic, Consumer and Commercial Terms <span class="conf h" data-src="src-anthropic-terms">H</span>. SEC, Regulation S-P, applied to vendors as service providers <span class="conf m" data-src="src-regsp">M, applied</span>. T3 / Inside Information (2026), Software Survey, as summarised by Kitces <span class="conf m" data-src="src-t3-survey" data-fact="adoption-t3-2026">M</span>; InvestmentNews (2026) on the same survey <span class="conf m" data-src="src-investmentnews-t3-2026">M</span>. RightCapital (2026), as reported <span class="conf m" data-src="src-rightcapital-iris">M</span>. Pew Research Center (2025) <span class="conf m" data-src="src-pew-ai-summaries">M</span>. Kitces.com (17 November 2025), Ways advisors can optimize for AI search, the assigned reading, not opened from this build <span class="conf m" data-src="src-kitces-aisearch">M</span>. The desk, the ports and the wires are constructed <span class="conf l" data-src="src-case">L</span>.</p>
+  <p class="src">Anthropic, Claude for Financial Advisors, claude.com, read 7 December 2026 <span class="conf h" data-src="src-claude-financial-advisors" data-fact="claude-for-financial-advisors">H</span>. Anthropic, Use Personal Finance in Claude, support.claude.com, read 7 December 2026 <span class="conf h" data-src="src-claude-personal-finance" data-fact="claude-personal-finance">H</span>. Anthropic, Consumer and Commercial Terms <span class="conf h" data-src="src-anthropic-terms">H</span>. SEC, Regulation S-P: the firm&rsquo;s duty to oversee its service providers, applied here to an AI vendor under contract <span class="conf m" data-src="src-regsp">M, applied</span>. T3 / Inside Information (2026), Software Survey, read 7 December 2026 <span class="conf h" data-src="src-t3-survey" data-fact="adoption-t3-2026">H</span>; InvestmentNews (2026) on the same survey <span class="conf m" data-src="src-investmentnews-t3-2026">M</span>. Pew Research Center (2025), read 8 December 2026 <span class="conf m" data-src="src-pew-ai-summaries">M</span>. Carnduff, Kitces.com (17 November 2025), Ways advisors can optimize for AI search <span class="conf m" data-src="src-kitces-aisearch">M</span>. The desk, the ports and the wires are constructed <span class="conf l" data-src="src-case">L</span>.</p>
 
   <div class="check" data-gate="g7"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Wire all five tools: a source on the left, a destination on the right.</div></div>
 </section>
@@ -4026,30 +4039,36 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   <div class="panel" data-task="t-sLib" data-comp="pipeline-lab">
     <span class="do">Do this now: 3 minutes</span>
-    <h4>Type the Question, Watch the Library Answer</h4>
-    <p class="hint">Pick a question an adviser might type, or write your own, and press Send. Nobody names a skill: the ones whose descriptions match the words light up and run in order. Then push an update and watch the desks.</p>
+    <h4>Which Skills Will Run?</h4>
+    <p class="hint" style="max-width:74ch">An adviser types a question and names no skill. Pick a question. Before you press Send, tick every skill you expect to run, from the eleven the firm wrote. Lock, then Send.</p>
     <p class="sLib-simrow"><span class="sim">The firm, its fifteen skills and agents, the six desks and the four questions are constructed for this lesson <span class="conf l" data-src="src-case">L</span></span></p>
     <div class="sLib-ask">
       <div class="row sLib-picks" id="libPicks" role="group" aria-label="Four questions an adviser might type: pick one"></div>
       <div class="sLib-typed">
         <label class="rlab" for="libOwn">Or type your own. It stays on this page; nothing is sent or saved.</label>
-        <div class="row sLib-ownrow"><input type="text" id="libOwn" placeholder="Pull the Hart meeting into tasks and draft the recap" aria-label="Your own question to the firm's assistant"><button class="btn" id="libSend" type="button">Send as the adviser</button></div>
+        <div class="row sLib-ownrow"><input type="text" id="libOwn" placeholder="Pull the Hart meeting into tasks and draft the recap" aria-label="Your own question to the firm's assistant"><button class="btn" id="libSend" type="button" disabled>Send as the adviser</button></div>
       </div>
     </div>
+    <span class="plab">The eleven skills the firm wrote, each with its description. Tick the ones you expect to run.</span>
+    <div id="libTicks" class="sLib-ticks" role="group" aria-label="Eleven skills, each with its description. Tick every one you expect to run on the chosen question."></div>
+    <div class="row"><button class="btn" id="libLock" type="button" data-empty data-commit>Lock my ticks and send</button><button class="btn ghost mini" id="libShow" type="button">Send without ticking</button></div>
+    <p id="libMsg" class="dim cmsg" role="status" aria-live="polite">Pick or type a question, then tick at least one skill.</p>
     <div id="libFig" class="sLib-fig"></div>
     <div class="row sLib-ctl">
       <button class="btn ghost" id="libPush" type="button">Push an update: de-identify v1.4 &rarr; v1.5</button>
       <span class="sLib-ver" id="libVer" aria-live="polite">Repository at v1.4 &middot; 6 of 6 desks at v1.4</span>
     </div>
-    <div id="libOut" class="mpanel" aria-live="polite"><span class="hd">What ran</span><span class="nil">Pick or type a question and press Send.</span></div>
+    <div id="libFb" class="fbk" aria-live="polite"></div>
+    <div id="libOut" class="mpanel" aria-live="polite"><span class="hd">What ran</span><span class="nil">Nothing has been sent yet.</span></div>
+    <p class="hint" style="max-width:74ch;margin-top:12px">This page matches words. A real assistant reads each description for meaning. The rule is the same either way: it can use only what the description says, so write it short and specific <span class="conf h" data-src="src-claude-code-skills">H</span>.</p>
   </div>
 
   <div class="panel sLib-gov">
     <span class="do">Then this: 2 minutes</span>
-    <h4>Three Things Someone Will Try</h4>
+    <h4>Four Things Someone Will Try</h4>
     <p class="hint">Drag each onto the firm: the repository, the policy, or a desk. Or click it, then the place. The policy decides.</p>
     <div class="sLib-govgrid">
-      <div class="sLib-props" id="libProps" role="group" aria-label="Three proposals: drag one onto a place, or click it and then the place"></div>
+      <div class="sLib-props" id="libProps" role="group" aria-label="Four proposals: drag one onto a place, or click it and then the place"></div>
       <div class="sLib-places" role="group" aria-label="Three places: the repository, the policy, a desk">
         <button class="sLib-place" type="button" data-drop data-k="repo" id="libPRepo"><b>The repository</b><span>a pull request, reviewed, then on every desk</span></button>
         <button class="sLib-place" type="button" data-drop data-k="policy" id="libPPolicy"><b>The policy</b><span>managed settings: which marketplaces, plugins and models</span></button>
@@ -4061,14 +4080,15 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   </div>
 
   <ul class="pts">
-    <li><b>Skills trigger on words, not names.</b> A skill is a folder with one file that says what it does and when to use it; the assistant reads that description and applies the skill when the question matches <span class="conf h" data-src="src-claude-code-skills">H</span>.</li>
+    <li><b>Skills trigger on the description, not the name.</b> A skill is a folder with one file that says what it does and when to use it; the assistant reads that description and applies the skill when the question matches <span class="conf h" data-src="src-claude-code-skills">H</span>.</li>
+    <li><b>The format travels, so the file gets read first.</b> The vendor that wrote the format gave it to the Agentic AI Foundation on 22 October 2026 as an open standard, and counts more than 70 agent platforms that had taken it up by then <span class="conf h" data-src="src-agent-skills-aaif" data-fact="agent-skills-standard">H</span>. A skill written elsewhere can run on your desk unchanged. A pull request (a change someone else must read and approve) is where a firm reads it before it does.</li>
     <li><b>One repository, every desk.</b> A marketplace is a git repository with one catalogue file. An administrator names it and its plugins once in the managed settings; every machine installs them at its next session start and refreshes them in the background <span class="conf h" data-src="src-claude-code-marketplace">H</span> <span class="conf h" data-src="src-claude-code-org">H</span>.</li>
     <li><b>The policy is the floor.</b> Managed settings outrank every other setting. A marketplace outside the allow-list is refused as blocked by enterprise policy, and the list of models a session may use is locked the same way <span class="conf h" data-src="src-claude-code-org">H</span> <span class="conf h" data-src="src-claude-code-settings">H</span>.</li>
   </ul>
 
-  <p class="src">Claude Code documentation, code.claude.com, opened 4 October 2026: Skills, the file that describes a skill and the description that triggers it <span class="conf h" data-src="src-claude-code-skills">H</span>; Create a marketplace, a git repository with one catalogue file <span class="conf h" data-src="src-claude-code-marketplace">H</span>; Manage plugins for your organization, the managed keys that register a marketplace, enable its plugins, turn on automatic updates and refuse the rest <span class="conf h" data-src="src-claude-code-org">H</span>; Host and maintain a marketplace, how an update reaches users <span class="conf h" data-src="src-claude-code-host">H</span>; Settings, the precedence of managed settings and the lock on available models <span class="conf h" data-src="src-claude-code-settings">H</span>. One vendor&rsquo;s form of the pattern, the one whose documentation was opened. The firm and everything in it are constructed <span class="conf l" data-src="src-case">L</span>.</p>
+  <p class="src">Claude Code documentation, code.claude.com, opened 4 October 2026: Skills, the file that describes a skill and the description that triggers it <span class="conf h" data-src="src-claude-code-skills">H</span>; Create a marketplace, a git repository with one catalogue file <span class="conf h" data-src="src-claude-code-marketplace">H</span>; Manage plugins for your organization, the managed keys that register a marketplace, enable its plugins, turn on automatic updates and refuse the rest <span class="conf h" data-src="src-claude-code-org">H</span>; Host and maintain a marketplace, how an update reaches users <span class="conf h" data-src="src-claude-code-host">H</span>; Settings, the precedence of managed settings and the lock on available models <span class="conf h" data-src="src-claude-code-settings">H</span>. The folder-and-description format is a shared standard, given to the Agentic AI Foundation on 22 October 2026 <span class="conf h" data-src="src-agent-skills-aaif" data-fact="agent-skills-standard">H</span>; the repository and policy mechanics shown are one vendor&rsquo;s, the one whose documentation was opened. The firm and everything in it are constructed <span class="conf l" data-src="src-case">L</span>.</p>
 
-  <div class="check" data-gate="gl"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Send two questions, push one update, and place all three proposals.</div></div>
+  <div class="check" data-gate="gl"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Lock your ticks on one question, send a second, push one update, and place all four proposals.</div></div>
 </section>
 
 <section class="slide" id="sE5" data-nav="Discussion">
@@ -7650,56 +7670,58 @@ try{
    goes). Chips in two trays are dragged onto the ports (mkDrag) or clicked and then placed; the
    same place() judges both. A right pair lights the wire and the four Session 4 stops along it,
    and the readout writes that tool's four answers; a wrong pair bounces the port with a why.
-   The chips are stamps, not tokens: one source can serve several tools. Facts and chip keys as
-   before; the desk, the ports and the wires are constructed. The SVG is built once and painted
+   The chips are stamps, not tokens: one source can serve several tools. Tools rewritten in Pass G; the desk, the ports and the wires are constructed. The SVG is built once and painted
    in place. */
 var srcTray=$('s6Src'),dstTray=$('s6Dst'),fig=$('s6Fig'),out=$('s6Out'),key=$('s6Key');
 if(!srcTray||!dstTray||!fig||!out)return;
 /* the attribute is assembled in two pieces so the static key scan reads only literal keys */
 function chip(k,l,extra,fact){return ' <span class="conf '+l.toLowerCase()+'" data-src='+'"'+k+'"'+(fact?' data-fact='+'"'+fact+'"':'')+'>'+l+(extra?', '+extra:'')+'</span>'}
-var SRCN={you:'You, typing',file:'The client file',meet:'The meeting',pub:'Your public pages'};
-var DSTN={plan:'The plan your firm is on',vendor:'A vendor’s servers, as a service provider',index:'The open model’s index'};
+var SRCN={you:'You, typing',sys:'The firm’s systems, through connectors',meet:'The meeting',pub:'Your public pages',cl:'The client’s own linked accounts'};
+var DSTN={plan:'The plan your firm is on',vendor:'A vendor’s servers, as a service provider',index:'The open model’s index',own:'The client’s own account: no contract with you'};
+var FA=chip('src-claude-financial-advisors','H','','claude-for-financial-advisors'),PF=chip('src-claude-personal-finance','H','','claude-personal-finance');
+/* Five tools (Pass G, strategy D-164): the adviser plugin is a NAMED PATTERN with one dated example, not a product walkthrough;
+   the client-linked assistant is the consumer feature a client may bring to a meeting. Every vendor sentence is a FACTS quotation. */
 var TOOLS=[
  {n:'Chat assistant',src:'you',dst:'plan',
-  q:['Only de-identified text (Session 4, §02).',
-     'On a personal plan, your chats may be used for training unless you switch that off, and Claude keeps a copy up to five years if you let it train on your chats and 30 days if you do not; on a plan your firm signed, the contract decides'+chip('src-anthropic-terms','H')+chip('src-claude-privacy-training','M','','claude-consumer-retention')+'.',
+  q:['Only de-identified text (Session 4).',
+     'On a personal plan, your chats may be used for training unless you switch that off. Where you allow training, they may be kept, de-identified, for up to five years; a conversation you delete leaves back-end storage within 30 days. On a plan your firm signed, the contract decides'+chip('src-anthropic-terms','H')+chip('src-claude-privacy-training','M','','claude-consumer-retention')+'.',
      'Open the source behind each answer (Session 3).',
-     'The four-slot record (Session 4, §07).'],
+     'The four-slot record (Session 4).'],
   nw:'Nothing new: this is the course so far.',
-  wrong:{file:'A chat assistant reads what you type, and only that. The file is what you must not paste whole.',meet:'It was not in the room; a note-taker was.',pub:'Your pages are what a prospect’s search reads, not what you paste into a chat.',
-         vendor:'The plan is the contract. Signed by your firm, the chat vendor is a service provider; clicked by you, it is nobody’s. The question is which plan, so the answer is the plan.',index:'A chat on a business plan is not training data; on a personal plan it may be. Either way it is not the public index.'}},
+  wrong:{sys:'With no connector on, a chat assistant reads what you type, and only that. The file is what you must not paste whole.',meet:'It was not in the room; a note-taker was.',pub:'Your pages are what a prospect’s search reads, not what you paste into a chat.',cl:'Those are the client’s links in the client’s own app. Here you are the one typing.',
+         vendor:'The plan is the contract. Signed by your firm, the chat vendor is a service provider; clicked through by one person, it is that person’s alone. The question is which plan, so the answer is the plan.',index:'A chat on a business plan is not training data; on a personal plan it may be. Either way it is not the public index.',own:'This is your account or your firm’s, not the client’s. The question is which plan it is on.'}},
  {n:'Note-taker',src:'meet',dst:'vendor',
   q:['The whole conversation, including what the client did not mean for a file, and the client’s consent to record it (Session 3).',
-     'A vendor’s servers; the vendor is a service provider your firm must vet and contract with'+chip('src-regsp','M','applied')+'.',
+     'A vendor’s servers. Regulation S-P puts the duty to oversee a service provider on the firm, and this lesson treats an AI vendor under contract as one'+chip('src-regsp','M','applied')+'.',
      'The summary against the transcript (Session 3).',
      'The consent, and the summary as the record.'],
   nw:'In the 2026 software survey of 2,906 advisers, 42.9% used an AI note-taker'+chip('src-t3-survey','H','','adoption-t3-2026')+', a category tracked for the first time, with 14 tools'+chip('src-investmentnews-t3-2026','M')+'.',
-  wrong:{you:'It hears the whole meeting, not what you type.',file:'It hears a conversation; the file is what it writes to afterwards.',pub:'A meeting is not public, and that is the point.',
-         plan:'A note-taker is a vendor your firm vets and contracts with as a service provider; the plan is the chat tool’s question.',index:'The transcript goes to the vendor’s servers under a contract, not into any public index.'}},
- {n:'CRM automation',src:'file',dst:'vendor',
-  q:['The meeting’s tasks and notes, written back by a tool that acts without you.',
-     'The CRM vendor and the model behind it; the same service-provider duties'+chip('src-regsp','M','applied')+'.',
-     'An approval step before it sends, pays or deletes (Session 4, §05: access, not wording, is the defence).',
-     'The log of what the automation did and who approved it.'],
-  nw:'The survey found established CRM and planning tools still dominant, with AI as a supplement rather than a replacement'+chip('src-investmentnews-t3-2026','M')+'.',
-  wrong:{you:'An automation acts on the file without you: that is its use and its risk.',meet:'It reads the record of the meeting in the file, not the room.',pub:'Nothing public is in a CRM record.',
-         plan:'The CRM is a vendor under contract; the chat plan is a different question.',index:'Client records go to the CRM vendor’s servers, under a contract, never into a public index.'}},
- {n:'Planning-software agent',f:'Planning agent',src:'file',dst:'vendor',
-  q:['The client’s whole plan file, already inside the software.',
-     'Inside the planning vendor’s existing contract; ask whether the agent’s model is covered by it.',
-     'Re-run the simulation yourself and compare; an agent that explains a result is not a check of it.',
-     'Which version of the plan the agent read, and the date.'],
-  nw:'One vendor launched a planning agent in June 2026 that reads plan data, flags anomalies and runs retirement simulations inside the advisor’s workflow'+chip('src-rightcapital-iris','M')+'.',
-  wrong:{you:'It reads the whole plan file, not a prompt you type.',meet:'The plan file is what it reads; the meeting is where you talk about the result.',pub:'A plan is the least public document a client has.',
-         plan:'The planning software is already a vendor under contract. The question is whether the agent’s model is covered by that contract.',index:'Plan data stays with the planning vendor, under its contract.'}},
+  wrong:{you:'It hears the whole meeting, not what you type.',sys:'It hears a conversation; the firm’s systems are what it writes to afterwards.',pub:'A meeting is not public, and that is the point.',cl:'The client linked nothing here. The note-taker hears what the client says aloud.',
+         plan:'A note-taker is a vendor your firm vets and contracts with as a service provider; the plan is the chat tool’s question.',index:'The transcript goes to the vendor’s servers under a contract, not into any public index.',own:'Your firm chose this tool and signed for it. The client did not.'}},
+ {n:'Adviser plugin',src:'sys',dst:'plan',
+  q:['Whatever its connectors reach: custodian balances, positions and transactions, CRM records, plan data. You decide which connectors are on. Each one is a door.',
+     'The plan your assistant is on, and every vendor you connect. The vendor’s own page recommends its Enterprise plan for a registered investment adviser, as the only plan with audit logs and compliance controls'+FA+'.',
+     'It drafts and holds. Notes, emails and CRM updates wait for your approval; it places no trades and moves no money'+FA+'. Its compliance step is, in the vendor’s words, “a pre-check ahead of your review, not an approval”'+FA+'. Read each draft against what it pulled.',
+     'What it pulled, what it drafted, what you approved, and the date. The approval is the record.'],
+  nw:'The pattern: a vendor bundles connectors and skills into one plugin for one profession. The dated example is Claude for Financial Advisors, released 14 September 2026: “a plugin, or a bundle of skills, that you install from the plugin directory in Claude. It is not a new model or a separate app.”'+FA,
+  wrong:{you:'You type the request. The plugin reads far more than you typed; that is its use and its risk.',meet:'A note-taker hears the meeting. The plugin reads what the note-taker and the CRM filed afterwards.',pub:'Nothing it reads through a custodian connector is public.',cl:'Those are the client’s links in the client’s own app. The plugin reads your firm’s systems.',
+         vendor:'Each connected vendor is a service provider, yes. The plugin itself runs inside your assistant, so the first question is which plan that assistant is on.',index:'Client records never belong in a public index, and this does not put them there.',own:'Your firm signed for this one, or you did by clicking.'}},
+ {n:'Client-linked assistant',f:'Client-linked',src:'cl',dst:'own',
+  q:['The client’s own bank, card, loan and investment accounts, linked by the client, read-only'+PF+'. Nothing came from you.',
+     'The client’s own account with the vendor. Your firm has no contract and no say.',
+     'The client arrives with an answer built on real figures. Ask to see it, then check it against the file as you would any outside projection.',
+     'A note of what the client brought, what you checked, and what you advised. The advice is still yours to document.'],
+  nw:'One vendor’s consumer assistant now lets a person link accounts. It is in beta, in the United States, on personal plans only, and it is not on the Team or Enterprise plans a firm buys'+PF+'. So it is a tool the client brings, not one you run.',
+  wrong:{you:'You pasted nothing and connected nothing. The client did.',sys:'You pasted nothing and connected nothing. The client did.',meet:'You pasted nothing and connected nothing. The client did, before the meeting.',pub:'You pasted nothing and connected nothing. The client did, and none of it is public.',
+         plan:'There is no contract between your firm and this tool. That is what is new about it.',vendor:'There is no contract between your firm and this tool. That is what is new about it.',index:'The client’s figures do not go into a public index. They sit in the client’s own account with the vendor.'}},
  {n:'AI search',src:'pub',dst:'index',rev:true,
   q:['Your public pages, reviews and directory listings; nothing of the client’s.',
      'The model’s index, which you do not control.',
      'Ask the model about your firm and read what it says about you.',
-     'One consistent who, what and where: your name and firm, your niche, your place, repeated across platforms, the assigned reading’s recommendation'+chip('src-kitces-aisearch','M')+'.'],
-  nw:'When an AI summary appears, Google users clicked a result on 8% of visits against 15% without one'+chip('src-pew-ai-summaries','M')+'.',
-  wrong:{you:'Nothing of yours goes in. The model reads what is public about you.',file:'The client file never meets the open index; the day it does is Session 4’s worst case.',meet:'A meeting is private; a prospect’s search reads your public pages.',
-         plan:'No plan of yours covers the open index.',vendor:'There is no contract: the index is the open model’s own, and you do not control it.'}}
+     'One consistent who, what and where: your name and firm, your niche, your place, repeated across platforms'+chip('src-kitces-aisearch','M')+'.'],
+  nw:'In a March 2025 study of 900 US adults, Google users clicked a result on 8% of visits when an AI summary appeared, against 15% without one'+chip('src-pew-ai-summaries','M')+'.',
+  wrong:{you:'Nothing of yours goes in. The model reads what is public about you.',sys:'The firm’s systems never meet the open index; the day they do is Session 4’s worst case.',meet:'A meeting is private; a prospect’s search reads your public pages.',cl:'A client’s linked accounts are private to the client. A prospect’s search reads your public pages.',
+         plan:'No plan of yours covers the open index.',vendor:'There is no contract: the index is the open model’s own, and you do not control it.',own:'The index is nobody’s account. It is the open model’s own, and you do not control it.'}}
 ];
 var QN=['1 In','2 Where','3 Check','4 Keep'],QQ=['What may go in?','Where does it go?','How do you check it?','What do you keep?'];
 var N=TOOLS.length;
@@ -7748,7 +7770,7 @@ var stops=[0,1,2,3].map(stopG),timers=[];
 function stopPos(i){var cy=ty(i)+BH/2;return [[LX+LW+25,cy],[TX+TW+25,cy],[TX+12,cy+30],[TX+82,cy+30]]}
 
 /* ---------- state ---------- */
-var held=null,cur=-1,gated=false;
+var held=null,cur=-1,gated=false,bounces=0,miscontract=0,shown=false;
 function wired(i){return rows[i].src===TOOLS[i].src&&rows[i].dst===TOOLS[i].dst}
 function nWired(){var n=0;for(var i=0;i<N;i++)if(wired(i))n++;return n}
 function portLabel(o,kind){
@@ -7807,7 +7829,7 @@ function place(i,kind,k){
  var o=rows[i],t=TOOLS[i];
  if(wired(i)){readout('Tool '+(i+1)+' is wired. Pick another tool.','kw');return false}
  var want=kind==='src'?t.src:t.dst;
- if(k!==want){bounce(i,kind);held={kind:kind,k:k};paint();readout('✗ '+esc(t.n)+' and '+esc(kind==='src'?SRCN[k]:DSTN[k])+': '+esc(t.wrong[k]||'Not that.')+' Still in hand.','flag');return false}
+ if(k!==want){bounces++;if(kind==='dst'&&(k==='plan'||k==='vendor')&&(want==='index'||want==='own'))miscontract++;bounce(i,kind);held={kind:kind,k:k};paint();readout('✗ '+esc(t.n)+' and '+esc(kind==='src'?SRCN[k]:DSTN[k])+': '+esc(t.wrong[k]||'Not that.')+' Still in hand.','flag');return false}
  if(kind==='src')o.src=k;else o.dst=k;
  held=null;paint();
  if(wired(i)){showTool(i);if(nWired()===N){showKey();if(!gated){gated=true;if(typeof mark==='function')mark('g7')}}}
@@ -7833,7 +7855,8 @@ function showKey(){
  if(!key)return;
  var h='<span class="hd">Key · five tools, two ports each</span>';
  TOOLS.forEach(function(t,i){h+='<span class="s6-kl"><b>'+(i+1)+' · '+esc(t.n)+'</b>: reads '+esc(SRCN[t.src])+' → goes to '+esc(DSTN[t.dst])+'. <span class="kw">'+t.q[1]+'</span></span>'});
- h+='<span class="s6-kl kw">Three of five are service providers under a contract your firm signs; one is the plan you clicked; one is the public index nobody signs.</span>';
+ h+='<span class="s6-kl kw">Two go to the plan, whoever signed it. One goes to a vendor your firm contracts with as a service provider. One sits in the client’s own account, where your firm has no contract. One is the public index nobody signs.</span>';
+ if(!shown)h+='<span class="s6-kl '+(bounces?'flag':'good')+'">'+(bounces?plural(bounces,'bounce')+': '+miscontract+' of them put a tool under a contract it does not have.':'No bounces: every tool went to the contract it really has, or to none.')+'</span>';
  key.className='mpanel has keyhide';key.innerHTML=h;key.style.display='block';
 }
 if(typeof mkDrag==='function')mkDrag({
@@ -7843,7 +7866,10 @@ if(typeof mkDrag==='function')mkDrag({
  onDrop:function(d,t){if(d.kind!==t.kind){bounce(t.i,t.kind);readout('✗ '+esc(d.kind==='src'?SRCN[d.k]:DSTN[d.k])+' is '+(d.kind==='src'?'something a tool reads: it goes on a left port.':'a place data goes: it goes on a right port.'),'flag');return}place(t.i,t.kind,d.k)},
  onMiss:function(d){held=null;paint();readout('Dropped off the desk: '+esc(d.kind==='src'?SRCN[d.k]:DSTN[d.k])+' is back in its tray.','kw')}
 });
-REVEALS.push(function(){try{rows.forEach(function(o,i){o.src=TOOLS[i].src;o.dst=TOOLS[i].dst});held=null;paint();showTool(4);showKey();if(!gated){gated=true;if(typeof mark==='function')mark('g7')}}catch(e){}});
+function showAll(){rows.forEach(function(o,i){o.src=TOOLS[i].src;o.dst=TOOLS[i].dst});held=null;shown=true;paint();showTool(2);showKey()}
+var s6Show=$('s6Show');
+if(s6Show)s6Show.onclick=function(){try{showAll();s6Show.disabled=true}catch(e){}};
+REVEALS.push(function(){try{showAll()}catch(e){}});
 paint();
 })();
 }catch(err){try{console.warn("section s6 failed:",err&&err.message)}catch(_){}}
@@ -7856,25 +7882,27 @@ try{
    adviser types into. Right: six desks. Beat 1: a question, picked or typed, goes from a desk
    into the assistant; the skills whose description words match light in order (gatekeeper
    first, record last, verifier when a skill cites); the answer returns to the desk. Beat 2:
-   push an update and the desks pick it up one by one. Beat 3: three proposals dragged onto
+   push an update and the desks pick it up one by one. Beat 3: four proposals dragged onto
    the firm; the policy accepts or refuses each. The mechanics of marketplaces, managed
    settings and description-triggered skills are the vendor's documentation (H); the firm, the
    skills, the desks and the routing words are constructed (L). Built once, painted in place. */
 var picks=$('libPicks'),own=$('libOwn'),send=$('libSend'),fig=$('libFig'),push=$('libPush'),ver=$('libVer'),out=$('libOut');
+var ticks=$('libTicks'),lockB=$('libLock'),showB=$('libShow'),lmsg=$('libMsg'),fb=$('libFb');
 var props=$('libProps'),pRepo=$('libPRepo'),pPol=$('libPPolicy'),pDesk=$('libPDesk'),gout=$('libGovOut'),key=$('libKey');
-if(!picks||!own||!send||!fig||!push||!out)return;
+if(!picks||!own||!send||!fig||!push||!out||!ticks||!lockB)return;
 function chip(k,l){return ' <span class="conf '+l.toLowerCase()+'" data-src='+'"'+k+'">'+l+'</span>'}
+var H_STD=' <span class="conf h" data-src="src-agent-skills-aaif" data-fact="agent-skills-standard">H</span>';
 var H_SK=chip('src-claude-code-skills','H'),H_ORG=chip('src-claude-code-org','H'),H_HOST=chip('src-claude-code-host','H'),H_SET=chip('src-claude-code-settings','H');
 /* the library: a = agent; kw = the description words the router matches; cites = the verifier follows it */
 var LIB=[
  {n:'gatekeeper',a:true,d:'Runs before every skill. Refuses any paste that carries a client name or an account number, and says what to remove.',always:'first'},
  {n:'de-identify',d:'Replaces names and identifiers with placeholders before any client text goes further.',kw:['client','clients','name','note','notes','transcript','email','paste','file','meeting','review','hart','cole','letter','recap']},
  {n:'meeting-prep',d:'A one-page brief from the de-identified note: what changed, three questions, one risk.',kw:['prep','prepare','review','meeting','agenda','brief','thursday','tuesday','before']},
- {n:'notes-to-tasks',d:'Turns a transcript or notes into dated tasks and a recap, with the line each task came from.',kw:['notes','transcript','tasks','task','follow','recap','summar','action']},
+ {n:'notes-to-tasks',d:'Turns a transcript or notes into dated tasks and a recap, with the line each task came from.',kw:['notes','transcript','tasks','task','follow','recap','summarise','summarize','summary','action','actions']},
  {n:'client-letter',d:'Drafts a client letter or email in the firm’s voice, from the points you give it.',kw:['letter','email','draft','write','quarterly','recap','message']},
  {n:'compliance-check',d:'Reads any outgoing text for promises, performance claims and missing disclosures before it leaves.',kw:['email','letter','post','send','compliance','approve','marketing','claim','guarantee','performance','recap']},
- {n:'limits-lookup',d:'Current-year contribution limits, deadlines and required minimums, each with its dated source.',kw:['limit','limits','contribution','rmd','401','ira','roth','cutoff','2026','2027','catch'],cites:true},
- {n:'trust-reader',d:'Summarises a trust or will by provision, quoting the page each point comes from.',kw:['trust','will','estate','provision','trustee','document','beneficiar'],cites:true},
+ {n:'limits-lookup',d:'Current-year contribution limits, deadlines and required minimums, each with its dated source.',kw:['limit','limits','contribution','contributions','rmd','401','401k','ira','roth','cutoff','2026','2027','catch'],cites:true},
+ {n:'trust-reader',d:'Summarises a trust or will by provision, quoting the page each point comes from.',kw:['trust','trusts','a will','the will','wills','estate','provision','provisions','trustee','document','beneficiary','beneficiaries'],cites:true},
  {n:'tax-memo',d:'A research memo on one tax question, on the two newest model generations only, scored against a five-check scorecard.',kw:['tax','memo','basis','gain','deduction','section','capital','loss'],cites:true},
  {n:'paperwork-checklist',d:'The forms and signatures an account opening or transfer needs, in order.',kw:['open','account','transfer','form','forms','paperwork','acat','signature']},
  {n:'prospect-dossier',d:'What is public about a named prospect, every line cited, nothing inferred.',kw:['prospect','dossier','background','who is','research','logistics','company'],cites:true},
@@ -7887,19 +7915,19 @@ var PROMPTS=[
  'Prep me for the Cole review on Thursday: what changed, and what to ask.',
  'Turn this transcript into tasks and draft the recap email to the Harts.',
  'What is the 2027 Roth contribution limit for a client over 50, and does this trust let the trustee make it?',
- 'Who is Dana Whitfield of Whitfield Logistics, and what should I know before Tuesday?'
+ 'Who is Dana Okafor of Okafor Logistics, and what should I know before Tuesday?'
 ];
-var DESKS=6,REPO_V=4,deskV=[4,4,4,4,4,4],sends=0,pushes=0,gated=false,busy=false,timers=[];
+var DESKS=6,REPO_V=4,deskV=[4,4,4,4,4,4],sends=0,pushes=0,gated=false,busy=false,timers=[],pred={},lockedAns=false,placedAll=false;
 function vtxt(v){return 'v1.'+v}
 function clearT(){timers.forEach(function(t){clearTimeout(t)});timers=[]}
 function later(fn,ms){if(reduced())fn();else timers.push(setTimeout(fn,ms))}
 
 /* ---------- the figure, built once ---------- */
-var W=680,H=382;
+var W=680,H=390;
 var svg=svgRoot(fig,W,H,'','sLib-svg','img');
 var RX=10,RW=208,RY=18;
 svt(svg,RX,12,'THE REPOSITORY','sLib-h');
-sv('rect',{x:RX,y:RY,width:RW,height:340,rx:9,'class':'sLib-repo'},svg);
+sv('rect',{x:RX,y:RY,width:RW,height:348,rx:9,'class':'sLib-repo'},svg);
 svt(svg,RX+10,RY+16,'github · firm/claude-skills','sLib-rt');
 svt(svg,RX+10,RY+28,'.claude-plugin/marketplace.json','sLib-rp');
 var ROW0=RY+38,ROWH=19,rowEls=[];
@@ -7979,7 +8007,7 @@ function route(q){
  LIB.forEach(function(sk,i){
   if(sk.a||!sk.kw)return;
   var m=[];
-  sk.kw.forEach(function(w){if(joined.indexOf(' '+w)>=0||joined.indexOf(w)>=0)m.push(w)});
+  sk.kw.forEach(function(w){if(joined.indexOf(' '+w+' ')>=0)m.push(w)});   /* whole words only (Pass G, F35) */
   if(m.length)hits.push({i:i,why:m.slice(0,3).join(', ')});
  });
  /* de-identify runs only when something else that reads client text runs */
@@ -7996,7 +8024,7 @@ function route(q){
 
 /* ---------- painting ---------- */
 function clearFig(){
- rowEls.forEach(function(e){e.r.setAttribute('class','sLib-row'+(e===newRow?' new':''))});
+ rowEls.forEach(function(e,i){e.r.setAttribute('class','sLib-row'+(pred[i]?' pred':''))});if(newRow)newRow.r.setAttribute('class','sLib-row new');
  wIn.setAttribute('class','sLib-wire in');wOut.setAttribute('class','sLib-wire');wRows.forEach(function(w){w.setAttribute('class','sLib-wire')});
  tok.setAttribute('class','sLib-tok');
  asst.setAttribute('class','sLib-asst');
@@ -8004,8 +8032,9 @@ function clearFig(){
  deskEls.forEach(function(d){d.r.setAttribute('class','sLib-desk');d.ans.setAttribute('class','sLib-ans');d.at.setAttribute('class','sLib-anst')});
 }
 function wrapQ(q){var w=String(q).split(' '),L=[],c='';w.forEach(function(t){if(!c)c=t;else if((c+' '+t).length<=30)c+=' '+t;else{L.push(c);c=t}});if(c)L.push(c);if(L.length>3){L=L.slice(0,3);L[2]=L[2].slice(0,27)+'…'}return L}
-function runQuestion(q,desk){
+function runQuestion(q,desk,keep){
  if(busy)return;
+ if(!keep)pred={};
  q=String(q||'').replace(/\s+/g,' ').replace(/^\s+|\s+$/g,'');
  if(!q){out.className='mpanel';out.innerHTML='<span class="hd">What ran</span><span class="flag">Type a question first, or pick one.</span>';try{own.focus({preventScroll:true})}catch(e){}return}
  busy=true;clearT();clearFig();
@@ -8019,7 +8048,7 @@ function runQuestion(q,desk){
  R.seq.forEach(function(h,k){
   later(function(){
    var e=rowEls[h.i];
-   e.r.setAttribute('class','sLib-row lit');
+   e.r.setAttribute('class','sLib-row lit'+(pred[h.i]?' pred':''));
    wRows[h.i].setAttribute('d','M'+AX+' '+(AY+40)+' C '+(AX-20)+' '+(AY+40)+' '+(RX+RW+20)+' '+e.y+' '+(RX+RW)+' '+e.y);
    wRows[h.i].setAttribute('class','sLib-wire on');
    /* nine slots (DW-163, 2026-10-27): a route longer than that keeps its last slot for the final step (the record-writer) and folds the
@@ -8046,7 +8075,7 @@ function runQuestion(q,desk){
  sends++;gate();
  svg.setAttribute('aria-label','The firm: a repository of fifteen skills and agents on the left, the managed policy and the assistant in the middle, six desks on the right. Adviser '+(desk+1)+' asked: '+q+'. The route: '+R.seq.map(function(hh){return LIB[hh.i].n}).join(', ')+'. Repository at '+vtxt(REPO_V)+'; desks at '+deskV.map(vtxt).join(', ')+'.');
 }
-function gate(){if(!gated&&sends>=2&&pushes>=1){gated=true;if(typeof mark==='function')mark('gl')}}
+function gate(){if(!gated&&lockedAns&&sends>=2&&pushes>=1&&placedAll){gated=true;if(typeof mark==='function')mark('gl')}}
 function paintVer(){
  var same=0;deskV.forEach(function(v){if(v===REPO_V)same++});
  rowEls.forEach(function(e,i){if(i===1){e.v.textContent=vtxt(REPO_V);e.v.setAttribute('class','sLib-rv'+(REPO_V>4?' new':''))}});
@@ -8078,16 +8107,56 @@ function doPush(){
 /* ---------- controls ---------- */
 PROMPTS.forEach(function(q,i){
  var b=document.createElement('button');b.type='button';b.className='btn sel';b.textContent=q;b.setAttribute('aria-pressed','false');
- b.addEventListener('click',function(){try{all('.btn',picks).forEach(function(x){x.classList.toggle('act',x===b);x.setAttribute('aria-pressed',x===b?'true':'false')});own.value=q;runQuestion(q,i%DESKS)}catch(e){}});
+ b.addEventListener('click',function(){try{
+  [].forEach.call(picks.querySelectorAll('.btn'),function(x){x.classList.toggle('act',x===b);x.setAttribute('aria-pressed',x===b?'true':'false')});
+  own.value=q;chosen=i;
+  if(wl.done())runQuestion(q,i%DESKS);else{wl.upd();say()}
+ }catch(e){}});
  picks.appendChild(b);
 });
-send.addEventListener('click',function(){try{all('.btn',picks).forEach(function(x){x.classList.remove('act');x.setAttribute('aria-pressed','false')});runQuestion(own.value,(sends+4)%DESKS)}catch(e){}});
-own.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();try{send.click()}catch(err){}}});
+/* the tick-and-lock (Pass G): the eleven skills the firm wrote, each with its description */
+var SK=[];LIB.forEach(function(sk,i){if(!sk.a)SK.push(i)});
+var chosen=-1;
+function qNow(){return String(own.value||'').replace(/\s+/g,' ').replace(/^\s+|\s+$/g,'')}
+function say(){if(!lmsg||wl.done())return;var n=tick.get().length;lmsg.textContent=!qNow()?'Pick or type a question first.':(n?plural(n,'skill')+' ticked. Lock to send the question.':'Tick every skill you expect to run.')}
+var tick=mkPick(ticks,SK.map(function(i){return '<b>'+esc(LIB[i].n)+'</b><small>'+esc(LIB[i].d)+'</small>'}),{multi:true,change:function(){wl.upd();say()}});
+var NUMW=['No','One','Two','Three','Four'];
+function first(why){return String(why).split(', ')[0]}
+var wl=wireLock({lock:lockB,show:showB,msg:lmsg,
+ empty:function(){return !qNow()||!tick.get().length},
+ emptyMsg:'Pick or type a question and tick at least one skill, or use the other button to send without ticking.',
+ reveal:function(ans){
+  var q=qNow();if(!q){q=PROMPTS[2];own.value=q}
+  var R=route(q),ran={},ag=0;
+  R.seq.forEach(function(h){if(LIB[h.i].a)ag++;else ran[h.i]=h.why});
+  var mine=ans?tick.get():[],keyIx=[],c=0,m=0,t=0,h='';
+  pred={};mine.forEach(function(k){pred[SK[k]]=true});
+  SK.forEach(function(i,k){
+   var r=ran[i]!==undefined,y=mine.indexOf(k)>=0,n='<b>'+esc(LIB[i].n)+'</b>',w=r?esc(first(ran[i])):'';
+   if(r){keyIx.push(k);t++}
+   if(r&&y){c++;h+='<span class="ln"><span class="tg2 k">called</span> '+n+': called. Its description matched &lsquo;'+w+'&rsquo;.</span>'}
+   else if(r&&ans){m++;h+='<span class="ln"><span class="tg2 w">missed</span> '+n+': missed. It ran because the question says &lsquo;'+w+'&rsquo;, and its description covers that. Nobody asked for it by name.</span>'}
+   else if(r){h+='<span class="ln">'+n+': ran. The question says &lsquo;'+w+'&rsquo;, and its description covers that. Nobody asked for it by name.</span>'}
+   else if(y){h+='<span class="ln"><span class="tg2 w">did not run</span> '+n+': did not run. Nothing in the question matches what its description says it is for.</span>'}
+  });
+  if(!t)h+='<span class="ln">No skill ran: nothing in the question matches any description. The assistant answers plainly.</span>';
+  h+='<span class="ln">'+(NUMW[ag]||ag)+' more ran that you could not tick: the gatekeeper first, the record-writer last. The firm decided those, not the adviser.</span>';
+  if(ans)h='<p><b>You called '+c+' of '+t+'; '+m+' ran that you did not expect.</b> The gold outlines in the repository are your ticks; the filled rows are what ran.</p>'+h;
+  else h='<p><b>'+plural(t,'skill')+' ran on this question.</b> No ticks were locked, so there is nothing to compare.</p>'+h;
+  tick.freeze(keyIx,ans);
+  if(fb)fb.innerHTML=h;
+  lockedAns=!!ans;send.disabled=false;
+  runQuestion(q,chosen>=0?chosen%DESKS:4,true);
+  if(lmsg)lmsg.textContent=(ans?'Locked and sent.':'Sent without ticks.')+' Now pick another question, or type one and press Send, to watch a second route.';
+ }});
+own.addEventListener('input',function(){chosen=-1;[].forEach.call(picks.querySelectorAll('.btn'),function(x){x.classList.remove('act');x.setAttribute('aria-pressed','false')});wl.upd();say()});
+send.addEventListener('click',function(){try{if(!wl.done())return;[].forEach.call(picks.querySelectorAll('.btn'),function(x){x.classList.remove('act');x.setAttribute('aria-pressed','false')});runQuestion(own.value,(sends+4)%DESKS)}catch(e){}});
+own.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();try{if(wl.done())send.click();else lockB.click()}catch(err){}}});
 push.addEventListener('click',function(){try{doPush()}catch(e){}});
 paintVer();
 svg.setAttribute('aria-label','The firm: a repository of fifteen skills and agents on the left, the managed policy and the assistant in the middle, six desks on the right. Nothing has been asked yet. Repository at v1.4; every desk at v1.4.');
 
-/* ================= beat 3: three proposals, three places ================= */
+/* ================= beat 3: four proposals, three places ================= */
 if(props&&pRepo&&pPol&&pDesk&&gout){
  var PLACES={repo:pRepo,policy:pPol,desk:pDesk};
  var PROPS=[
@@ -8102,8 +8171,13 @@ if(props&&pRepo&&pPol&&pDesk&&gout){
   {t:'An older model, picked for speed, on one desk',ok:'policy',
    v:{policy:'Refused. The managed list of available models is locked above every user setting; the model picker offers only approved models'+H_SET+'.',
       repo:'The repository holds skills, not models. The model list lives in the policy.',
-      desk:'The desk’s own setting loses: managed settings outrank it, and a model off the list cannot be chosen'+H_SET+'.'}}
+      desk:'The desk’s own setting loses: managed settings outrank it, and a model off the list cannot be chosen'+H_SET+'.'}},
+  {t:'A skill a colleague downloaded from another firm’s public repository',ok:'repo',
+   v:{repo:'Accepted as a pull request (a change someone else must read and approve), after every line is read. Skills are a shared format now, so the file runs here unchanged'+H_STD+'. That is the reason it is read first: a skill is a set of instructions, and instructions from outside are untrusted until reviewed.',
+      desk:'It would run; the format is shared across vendors'+H_STD+'. Nobody would have read it. A downloaded skill is a stranger’s instructions with your client file in reach.',
+      policy:'The policy says where a desk may install from. It does not read a skill. Reading it is the pull request’s job.'}}
  ];
+ var NP=PROPS.length;
  var gheld=-1,gplaced={},gm=0;
  PROPS.forEach(function(p,i){
   var b=document.createElement('button');b.type='button';b.className='sLib-prop';b.setAttribute('data-drag','');b.setAttribute('aria-pressed','false');b.setAttribute('data-i',String(i));
@@ -8117,27 +8191,31 @@ if(props&&pRepo&&pPol&&pDesk&&gout){
  }
  function gread(line,cls){
   var n=Object.keys(gplaced).length;
-  var h='<span class="hd">The policy decides · '+n+' of 3 placed'+(gm?' · '+gm+(gm===1?' bounce':' bounces'):'')+'</span>'+(line?'<span class="v '+(cls||'')+'">'+line+'</span>':'');
-  if(n===3)h+='<span class="v"><b>the shape</b>Skills travel one way, from a reviewed repository to every desk. Policy travels the other, from the firm to every machine. An adviser types in the middle and never has to know either.</span>';
+  var h='<span class="hd">The policy decides · '+n+' of '+NP+' placed'+(gm?' · '+gm+(gm===1?' bounce':' bounces'):'')+'</span>'+(line?'<span class="v '+(cls||'')+'">'+line+'</span>':'');
+  if(n===NP)h+='<span class="v"><b>the shape</b>Skills travel one way, from a reviewed repository to every desk. Policy travels the other, from the firm to every machine. An adviser types in the middle and never has to know either.</span>';
   gout.className='mpanel'+(n?' has':'');gout.innerHTML=h;
  }
  function gbounce(k){var el=PLACES[k];el.classList.remove('miss');setTimeout(function(){el.classList.add('miss')},10);setTimeout(function(){el.classList.remove('miss')},500)}
  function gplace(i,k){
   if(gplaced[i]!==undefined)return false;
-  var p=PROPS[i],ok=(p.ok===k)||(i>0&&k==='desk');
+  var p=PROPS[i],ok=(p.ok===k),acc=(p.ok==='repo');   /* one right place each (Pass G) */
   if(!ok){gm++;gbounce(k);gheld=i;gpaint();gread('✗ '+esc(p.t)+' → '+esc(k==='repo'?'the repository':(k==='policy'?'the policy':'a desk'))+'. '+p.v[k]+' Still in hand.','no');return false}
   gplaced[i]=k;gheld=-1;gpaint();
-  var el=PLACES[k];el.classList.remove('ok');el.classList.remove('no');el.classList.add(i===0?'ok':'no');
-  if(i===0&&k==='repo'&&!newRow){newRow=rowEls[7];rowEls.forEach(function(e){e.r.setAttribute('class','sLib-row')});newRow.r.setAttribute('class','sLib-row new');newRow.t.textContent='estate-summariser';newRow.v.textContent='v0.1 · review';
-   /* the eighth row stood in for the new skill: the trust reader keeps its own line in the key */}
-  if(i>0)pol.setAttribute('class','sLib-pol hit');later(function(){pol.setAttribute('class','sLib-pol')},700);
-  gread((i===0?'✓ ':'✗ refused: ')+esc(p.t)+' → '+esc(k==='repo'?'the repository':(k==='policy'?'the policy':'a desk'))+'. '+p.v[k],i===0?'ok':'no');
-  if(Object.keys(gplaced).length===3)gkey();
+  var el=PLACES[k];el.classList.remove('ok');el.classList.remove('no');el.classList.add(acc?'ok':'no');
+  if(i===0&&!newRow){   /* the new skill gets its own sixteenth row; no existing row is written over (Pass G, F35) */
+   var ny=ROW0+LIB.length*ROWH;
+   newRow={r:sv('rect',{x:RX+8,y:ny,width:RW-16,height:ROWH-3,rx:3,'class':'sLib-row new'},svg)};
+   newRow.t=svt(svg,RX+14,ny+11.5,'estate-summariser','sLib-rn');
+   newRow.v=svt(svg,RX+RW-14,ny+11.5,'v0.1 · review','sLib-rv new','end');
+  }
+if(!acc){pol.setAttribute('class','sLib-pol hit');later(function(){pol.setAttribute('class','sLib-pol')},700)}
+  gread((acc?'✓ ':'✗ refused: ')+esc(p.t)+' → '+esc(k==='repo'?'the repository':(k==='policy'?'the policy':'a desk'))+'. '+p.v[k],acc?'ok':'no');
+  if(Object.keys(gplaced).length===NP){gkey();placedAll=true;gate()}
   return true;
  }
  function gkey(){
   if(!key)return;
-  var h='<span class="hd">Key · the three proposals</span>';
+  var h='<span class="hd">Key · the four proposals</span>';
   PROPS.forEach(function(p,i){h+='<b>'+(i+1)+' · '+esc(p.t)+'</b><br><span class="kw">'+p.v[p.ok]+'</span><br><br>'});
   h+='The skills a firm runs are code in a repository, reviewed like code and shipped like code. The adviser’s part is the question.';
   key.className='mpanel has keyhide';key.innerHTML=h;key.style.display='block';
@@ -8155,7 +8233,7 @@ if(props&&pRepo&&pPol&&pDesk&&gout){
 }
 REVEALS.push(function(){
  try{
-  if(sends<2){runQuestion(PROMPTS[1],1);busy=false;clearT();runQuestion(PROMPTS[2],2);busy=false;clearT()}
+  if(sends<2){busy=false;clearT();runQuestion(PROMPTS[1],1);busy=false;clearT()}
   if(pushes<1){doPush();busy=false;clearT();paintVer()}
   gate();
  }catch(e){}
