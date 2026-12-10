@@ -968,6 +968,8 @@ text{font-family:var(--font-code)}
 .alab{font-size:10.5px;fill:var(--muted);letter-spacing:.04em}
 .dlab{font-size:11px;fill:var(--ink)}
 .dlab.b{font-weight:500}
+.scrollx{overflow-x:auto;margin:14px 0}
+.scrollx>svg,.scrollx>figure,.scrollx>.wide{min-width:640px}
 
 /* DW-020. The footer legend explains the chip notation; it is not a chip, so it
    carries its own class and no data-src. Same look as .conf. */
@@ -1113,12 +1115,53 @@ body.core-only section.apx{display:none}
 .rkl .rkb{display:flex;gap:6px}
 .pbar.dxrow{grid-template-columns:22px 210px minmax(0,1fr)}
 @media (max-width:560px){.pbar.dxrow{grid-template-columns:22px minmax(0,1fr)}.pbar.dxrow>span:last-child{grid-column:2}}
+/* ===== one control standard (instructor decision 2026-12-10; P7 cohesion e.3), as Session 1 carries it ===== */
+#ovr{font-family:var(--font-ui);font-size:var(--fs-label);color:var(--on);white-space:nowrap;font-weight:600;border:1.5px solid var(--on);border-radius:var(--radius-sm);padding:4px 9px}
+@media (max-width:720px){#ovr{display:none}#caseBtn{flex:none}}
+.ytag{font-weight:600;white-space:nowrap}
+.gline{font-size:var(--fs-small);line-height:1.5;margin:10px 0 0}
+.tsecs{font-weight:400;text-transform:none;letter-spacing:0}
+.copybox{padding-top:56px}
+.scrolls::before{content:"Wider than the screen: scroll sideways \2192";display:block;position:sticky;left:0;width:max-content;font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;color:var(--muted);margin:0 0 4px}
+.scrolls:focus-visible{outline:2.5px solid var(--on);outline-offset:2px}
+#bridge .qtext{font-size:var(--fs-control);line-height:1.5}
+#bridge .qbtns .btn{text-transform:none;letter-spacing:0;text-align:left;line-height:1.4}
+#bridge .qfb:empty{display:none}
+#bridge .qbtns button.keyed{opacity:1;outline:2px dashed var(--on);outline-offset:2px;color:var(--on)}
+#bridge .qbtns button.keyed::after,#bridge .qbtns button.picked.ok::after{content:" \2713"}
+#bridge .qbtns button.picked.bad{background:var(--warn);border-color:var(--warn);color:var(--on-primary);opacity:1}
+#bridge .qbtns button.picked.bad::after{content:" \2717"}
+#bridge .qbtns button.picked.ok{background:var(--on);border-color:var(--on);color:var(--on-primary);opacity:1}
+.strip4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0 0}
+.strip4 .sc{border:2px solid var(--on);border-radius:var(--radius-sm);padding:8px 6px;font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;text-align:center;line-height:1.35}
+.strip4 .sc small{display:block;font-weight:400;color:inherit;opacity:.85}
+.strip4 .sc.s2{background:var(--on);color:var(--on-primary)}
+.strip4 .sc.s0{border-style:dashed}
+.strip4 .sc.sx{border-color:var(--line);color:var(--muted)}
+.qkey{opacity:1!important;outline:2px dashed var(--on);outline-offset:2px}
+@media (max-width:640px){
+  .btn,.btn.mini,.vopt,.pbar,#tierbar button,#caseBtn,#topbar .casebtn,#outlineToggle,.copybox button,.vote button,.bsrow button{min-height:40px}
+  .tkl input[type=checkbox]{width:24px;height:24px}
+  .tkl label{min-height:40px;display:flex;align-items:center}
+  input[type=range]{min-height:40px;margin:2px 0}
+  section.apxdiv summary,details.tfold>summary,details>summary.plab{min-height:40px;padding:8px 0;box-sizing:border-box}
+}
+/* a reveal table stacks its cells below 600 px: no column is ever off the side of a box */
+@media (max-width:600px){
+  table.stk,table.stk tbody,table.stk tr,table.stk td{display:block;width:auto}
+  table.stk thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  table.stk tr{border-bottom:1px solid var(--line);padding:8px 0}
+  table.stk td{border:none;padding:3px 0}
+  table.stk td[data-th]::before{content:attr(data-th) ": ";font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;color:var(--muted)}
+}
+@media print{.scrolls::before{display:none}}
 </style>
 </head>
 <body>
 <div id="prog"></div>
 <div id="topbar">
   <span class="tb-l">BUS ADM X433.4 &middot; Session 2</span>
+  <span id="ovr" class="mono">Shift+U: show every key</span>
   <button id="caseBtn">Case facts</button>
 </div>
 <div id="caseModal"><div class="inner" id="caseInner">
@@ -1643,7 +1686,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div class="ctitle">Probability of the nth-ranked candidate token, first position</div>
     <div class="csub">Wolfram reports that the fall-off across ranked candidates follows an n&#8315;&#185; power law &mdash; the straight line on a log-log plot that he notes is characteristic of the general statistics of language. Rank 1 holds a large share; by rank 20 the candidates are individually negligible but collectively substantial.</div>
     <p style="margin:0 0 8px"><span class="sim">Illustrative distribution: shape, not measured values</span></p>
-    <svg viewBox="0 0 700 250" role="img" aria-label="Power law decay of candidate token probability by rank"><g id="powerChart"></g></svg>
+    <div class="scrollx"><svg viewBox="0 0 700 250" role="img" aria-label="Power law decay of candidate token probability by rank"><g id="powerChart"></g></svg></div>
     <div class="csrc">Source: Wolfram, S. (2023), &ldquo;It's Just Adding One Word at a Time.&rdquo; Curve shape is as reported (n&#8315;&#185; decay) <span class="conf h" data-src="src-wolfram">H</span>. Individual token labels above are illustrative, not extracted from the published figure <span class="conf l" data-src="src-wolfram">L</span>.</div>
   </div>
 
@@ -1931,7 +1974,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <div class="chart">
     <div class="ctitle">Effect of adding a persona to the system prompt on factual accuracy</div>
     <div class="csub">Persona changes register, vocabulary and audience calibration. On objective questions with a checkable answer, it does not reliably change whether the answer is right.</div>
-    <svg viewBox="0 0 700 230" role="img" aria-label="Bar chart of persona study findings"><g id="personaChart"></g></svg>
+    <div class="scrollx"><svg viewBox="0 0 700 230" role="img" aria-label="Bar chart of persona study findings"><g id="personaChart"></g></svg></div>
     <div class="csrc">Source: Zheng, M., Pei, J., Logeswaran, L., et al. (2024). <em>When &ldquo;A Helpful Assistant&rdquo; Is Not Really Helpful: Personas in System Prompts Do Not Improve Performances of Large Language Models.</em> Findings of EMNLP 2024. Study design and null result as reported <span class="conf h" data-src="src-zheng-persona">H</span>.</div>
   </div>
 
@@ -2117,7 +2160,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <div class="chart">
     <div class="ctitle">Two kinds of task, one architecture</div>
     <div class="csub">Tasks a human solves at a glance are the ones the network handles. Tasks requiring an explicit procedure carried across steps are the ones it approximates and then drops.</div>
-    <svg viewBox="0 0 700 210" role="img" aria-label="Comparison of pattern tasks and procedural tasks"><g id="shallowChart"></g></svg>
+    <div class="scrollx"><svg viewBox="0 0 700 210" role="img" aria-label="Comparison of pattern tasks and procedural tasks"><g id="shallowChart"></g></svg></div>
     <div class="csrc">Source: Wolfram, S. (2023), &ldquo;What Really Lets ChatGPT Work?&rdquo; and the parenthesis-language section. Characterisation as reported <span class="conf h" data-src="src-wolfram">H</span>.</div>
   </div>
 
@@ -2701,7 +2744,7 @@ The task is: [paste your task here]<button data-copy="cbWrap">Copy</button></div
     <p style="font-size:var(--fs-small)">One citation in the Sources tab, marked <b>Not a real source</b>, was invented for the &sect;05 exercise.</p>
     <p style="font-size:var(--fs-small)">Nothing in this file is tax or legal advice. Every characterisation of an authority is a teaching illustration built on a synthetic case, and several are deliberately wrong and labelled as such. Verify against the Code, the regulations and the current IRS instructions before any of it informs a recommendation. That instruction is the course.</p>
     <p style="font-size:var(--fs-small)">BUS ADM X433.4 &mdash; AI Foundations for Financial Advisors. UC Berkeley Extension. Session 2.</p>
-  <p class="stamp">Last updated 2026-12-10. <a href="../changelog/">What changed</a></p>
+  <p class="stamp">Last updated 2026-12-10. <a href="../changelog/index.html">What changed</a> &middot; <a href="../index.html">Course hub</a></p>
 
   </div>
 </footer>
@@ -2734,6 +2777,47 @@ function copyTo(btn,txt,okLabel){
 document.addEventListener('click',function(e){
   var b=e.target.closest('button[data-copy]');if(!b)return;
   var box=$(b.getAttribute('data-copy'));copyTo(b,box.textContent.replace(/Copy$/,'').trim());
+});
+
+/* ---------- one control standard (instructor decision 2026-12-10; P7 cohesion e.3) ----------
+   The kit Session 1 carries. Every task has one "Show the key without answering" button: it
+   opens the key for good, disables the lock and itself, earns no outline check and ticks no
+   work-along cue (mark() is silent while SHOWING). Shift+U presses every one of them, once.
+   A lock is never disabled to mean "not yet": while the answer is incomplete it carries
+   data-empty, so the outline does not count a press, and a press says in a status line what
+   is missing and names the other button. */
+var SHOWING=0;
+function showing(fn){SHOWING++;try{fn()}catch(err){}SHOWING--}
+var REVEALERS=[];
+function onRevealAll(fn){REVEALERS.push(fn)}
+function stdShow(id,lock,open){var b=$(id);if(!b)return function(){};
+  function go(e){if(b.disabled)return;b.disabled=true;if(lock){lock.disabled=true;lock.setAttribute('data-empty','')}
+    var byBtn=!!(e&&e.type==='click');showing(function(){open(byBtn)})}
+  b.addEventListener('click',go);onRevealAll(go);
+  return function(){b.disabled=true}}
+var OTHER=' or use the other button to see the key without answering.';
+function setEmpty(b,empty){if(!b)return;if(empty)b.setAttribute('data-empty','');else b.removeAttribute('data-empty')}
+function say(id,t){var m=$(id);if(m){m.className=m.className.replace(/\bhas\b/,'').trim();m.textContent=t}}
+/* A box wider than its space says so and is a tab stop while it scrolls. */
+function scrollers(){qa('.scrollx,.cf-lw').forEach(function(w){
+  if(w.offsetParent!==null&&w.scrollWidth>w.clientWidth+1&&/auto|scroll/.test(getComputedStyle(w).overflowX)){w.classList.add('scrolls');w.setAttribute('tabindex','0');w.setAttribute('role','region');if(!w.getAttribute('aria-label')){w.setAttribute('aria-label','Scrolls sideways');w.setAttribute('data-sl','1')}}
+  else if(w.classList.contains('scrolls')){w.classList.remove('scrolls');w.removeAttribute('tabindex');w.removeAttribute('role');if(w.getAttribute('data-sl')){w.removeAttribute('aria-label');w.removeAttribute('data-sl')}}})}
+window.addEventListener('resize',scrollers);
+document.addEventListener('click',function(){window.setTimeout(scrollers,60)});
+document.addEventListener('toggle',function(){window.setTimeout(scrollers,60)},true);
+window.addEventListener('load',scrollers);
+document.addEventListener('keydown',function(e){
+  /* No key bound here fires while a typing surface has focus (DW-064). */
+  var ae=document.activeElement,tg=(ae&&ae.tagName)||'';
+  if(tg==='TEXTAREA'||tg==='INPUT'||tg==='SELECT'||(ae&&ae.isContentEditable))return;
+  if(e.shiftKey&&(e.key==='U'||e.key==='u')){
+    /* One-way. It presses every "Show the key without answering" button: no cue turns green,
+       no outline check is earned, nothing else is unhidden, and a second press does nothing.
+       The live console stays closed: it needs a key, and Shift+U is not a connection. */
+    if(document.body.classList.contains('reveal'))return;
+    document.body.classList.add('reveal');
+    REVEALERS.forEach(function(f){try{f()}catch(err){}});
+    $('ovr').textContent='Every key shown';window.setTimeout(scrollers,60)}
 });
 
 /* ================= 1 · NEXT TOKEN ================= */
@@ -3024,12 +3108,12 @@ $('parenReset').onclick=function(){pseq=[];popen=0;pended=false;drawParen()};dra
   function box(x,y,w,h,fill,stroke){g.appendChild(el('rect',{x:x,y:y,width:w,height:h,rx:9,fill:fill,stroke:stroke,'stroke-width':1.5}))}
   box(6,12,330,182,'var(--on-bg)','var(--on)');
   box(364,12,330,182,'var(--warn-bg)','#E0C6B4');
-  g.appendChild(el('text',{x:26,y:42,class:'dlab b','font-size':'13'},'WHAT ONE FORWARD PASS DOES'));
-  g.appendChild(el('text',{x:384,y:42,class:'dlab b','font-size':'13',fill:'var(--warn)'},'WHAT A RUNNING COUNT REQUIRES'));
+  g.appendChild(el('text',{x:26,y:42,class:'dlab b',style:'font-size:13px'},'WHAT ONE FORWARD PASS DOES'));
+  g.appendChild(el('text',{x:384,y:42,class:'dlab b',style:'font-size:13px',fill:'var(--warn)'},'WHAT A RUNNING COUNT REQUIRES'));
   var lft=['Reads every token seen so far','Weights them by learned attention','Emits one distribution, once','No loop, no stored variable','Each neuron used exactly once'];
   var rgt=['Holds a value between steps','Increments and decrements it','Compares it against a rule','Repeats until a condition is met','Uses the same element many times'];
-  lft.forEach(function(t,i){g.appendChild(el('circle',{cx:32,cy:70+i*24,r:3,fill:'var(--on)'}));g.appendChild(el('text',{x:44,y:74+i*24,class:'dlab','font-size':'12.5'},t))});
-  rgt.forEach(function(t,i){g.appendChild(el('circle',{cx:390,cy:70+i*24,r:3,fill:'var(--warn)'}));g.appendChild(el('text',{x:402,y:74+i*24,class:'dlab','font-size':'12.5'},t))});
+  lft.forEach(function(t,i){g.appendChild(el('circle',{cx:32,cy:70+i*24,r:3,fill:'var(--on)'}));g.appendChild(el('text',{x:44,y:74+i*24,class:'dlab',style:'font-size:12.5px'},t))});
+  rgt.forEach(function(t,i){g.appendChild(el('circle',{cx:390,cy:70+i*24,r:3,fill:'var(--warn)'}));g.appendChild(el('text',{x:402,y:74+i*24,class:'dlab',style:'font-size:12.5px'},t))});
   g.appendChild(el('text',{x:350,y:206,'text-anchor':'middle',class:'alab'},'THE SECOND COLUMN IS NOT A HARDER VERSION OF THE FIRST. IT IS A DIFFERENT MACHINE.'));
 })();
 
@@ -3213,11 +3297,11 @@ function ptcfBack(s){
   stats.forEach(function(s,i){
     var x=14+i*168;
     g.appendChild(el('rect',{x:x,y:10,width:152,height:78,rx:9,fill:'var(--off-bg)'}));
-    g.appendChild(el('text',{x:x+16,y:52,class:'dlab','font-size':'30','font-weight':'700',fill:'var(--ink)'},s[0]));
+    g.appendChild(el('text',{x:x+16,y:52,class:'dlab',style:'font-size:30px;font-weight:700',fill:'var(--ink)'},s[0]));
     g.appendChild(el('text',{x:x+16,y:72,class:'alab'},s[1].toUpperCase()));
   });
   g.appendChild(el('rect',{x:518,y:10,width:176,height:78,rx:9,fill:'var(--warn-bg)',stroke:'#E0C6B4','stroke-width':1.5}));
-  g.appendChild(el('text',{x:534,y:44,class:'dlab','font-size':'19','font-weight':'700',fill:'var(--warn)'},'No gain'));
+  g.appendChild(el('text',{x:534,y:44,class:'dlab',style:'font-size:19px;font-weight:700',fill:'var(--warn)'},'No gain'));
   g.appendChild(el('text',{x:534,y:64,class:'alab',fill:'var(--warn)'},'VS NO-PERSONA CONTROL'));
   g.appendChild(el('text',{x:534,y:80,class:'alab',fill:'var(--warn)'},'ON OBJECTIVE ACCURACY'));
   g.appendChild(el('line',{x1:14,y1:112,x2:686,y2:112,class:'axis'}));
@@ -3228,7 +3312,7 @@ function ptcfBack(s){
   ];
   rows.forEach(function(r,i){
     var y=136+i*34;
-    g.appendChild(el('text',{x:14,y:y+4,class:'dlab','font-size':'12.5'},r[0]));
+    g.appendChild(el('text',{x:14,y:y+4,class:'dlab',style:'font-size:12.5px'},r[0]));
     g.appendChild(el('text',{x:400,y:y+4,class:'alab',fill:r[2]},r[1].toUpperCase()));
   });
   g.appendChild(el('text',{x:14,y:224,class:'alab'},'THE USABLE LEVER IS THE ONE YOU CANNOT OPERATE: YOU ONLY KNOW THE BEST ROLE AFTER YOU KNOW THE ANSWER.'));
@@ -4114,8 +4198,11 @@ function pickRow(host,opts,onpick){
     v=+b.dataset.i;qa('button[data-i]',host).forEach(function(x){var on=x===b;x.classList.toggle('act',on);x.setAttribute('aria-pressed',on?'true':'false')});
     if(onpick)onpick(v)});
   return {get:function(){return v},
-    lock:function(key){locked=true;qa('button[data-i]',host).forEach(function(x){x.disabled=true;
-      if(key!=null&&+x.dataset.i===key)x.classList.add('keyed')})}}}
+    lock:function(key,made){locked=true;qa('button[data-i]',host).forEach(function(x){x.disabled=true;var me=v!=null&&+x.dataset.i===v;
+      if(key!=null&&+x.dataset.i===key)x.classList.add('keyed');
+      if(me&&made===false){x.classList.remove('act');x.setAttribute('aria-pressed','false')}
+      else if(me&&!x.querySelector('.ytag'))x.insertAdjacentHTML('beforeend',' <span class="ytag">(your pick)</span>')})},
+    isLocked:function(){return locked}}}
 function gapTrack(o){
   var f=function(v){return (v-o.min)/(o.max-o.min)*100};
   var cl=function(p){return Math.max(0,Math.min(100,p))},side=function(p){return p<22?' l':(p>78?' r':'')};
@@ -4394,6 +4481,7 @@ var DBRP=[
 /* ===== family 1: work-along gates — completion feedback only (pedagogy R10) ===== */
 var __done={};
 function mark(id){
+  if(SHOWING)return;             /* a key opened without an answer ticks no cue */
   if(__done[id])return; __done[id]=1;
   var c=document.querySelector('[data-gate="'+id+'"]');
   if(!c)return;
