@@ -12,7 +12,7 @@
  *   O5  the page asked for nothing over the network
  *   O6  at 320 px the outline is a closed drawer, the page does not scroll sideways, and the Outline
  *       button opens it
- * On Sessions 0.1, 2, 4 and 5, named steps:
+ * On Sessions 0.1, 1, 2, 4 and 5, named steps:
  *   C1  a reveal control alone leaves its section's count at 0
  *   C2  a lock-and-reveal on an empty answer box leaves it at 0 (Session 2)
  *   C3  a commit moves the count to 1 and, when it is the section's only task, draws the done check
@@ -85,6 +85,35 @@ for (const lesson of LESSONS) {
   await click('#mmGrid .cb'); await click('#mmCheck'); r = await row(page, 's8'); ok(r.n === '0/1', 'session-0.1 C2 "Lock my grid" on one cell of eight earns nothing', r.n);
   await click('#ncShow'); r = await row(page, 's1'); ok(r.n === '0/1' && await cues() === 0, 'session-0.1 C1 "Show the key without answering" earns no check and no cue', r.n + ', ' + (await cues()) + ' cue(s) in all');
   const st = await storage(page); ok(!(st.ls + st.ss + st.ck + st.idb), 'session-0.1 storage still empty after commits', JSON.stringify(st));
+  await ctx.close(); }
+/* ---- Session 1 (Pass H; one control standard, instructor decision 2026-12-10) ---- */
+{ const { ctx, page } = await open('session-1', 1440); const click = sel => page.locator(sel).first().click({ timeout: 5000 });
+  const cues = () => page.evaluate(() => document.querySelectorAll('.check.done').length);
+  const say = id => page.evaluate(id => document.getElementById(id).textContent, id);
+  let r = await row(page, 'sCase'); ok(r && r.n === '0/1', 'session-1 start: case opener shows 0/1', JSON.stringify(r));
+  await page.keyboard.press('Shift+U'); await page.waitForTimeout(200);
+  ok(await earned(page) === 0 && await cues() === 0, 'session-1 C1 Shift+U earns no check and ticks no work-along cue', (await cues()) + ' cue(s)');
+  const lab1 = await say('ovr'); await page.keyboard.press('Shift+U'); await page.waitForTimeout(100);
+  const lab2 = await page.evaluate(() => document.getElementById('ovr').textContent + '|' + document.body.classList.contains('reveal'));
+  ok(lab1 === 'Every key shown' && lab2 === 'Every key shown|true', 'session-1 Shift+U is one-way: a second press changes nothing', lab1 + ' / ' + lab2);
+  await page.reload({ waitUntil: 'load' }); await page.waitForTimeout(200);
+  const vis = await page.evaluate(() => { const o = document.getElementById('ovr'), b = o.getBoundingClientRect(); return getComputedStyle(o).display !== 'none' && b.top < 46 && o.textContent; });
+  ok(vis === 'Shift+U: show every key', 'session-1 the override label is in the top bar before any press', String(vis));
+  await click('#brShow'); r = await row(page, 's1');
+  const brOff = await page.evaluate(() => [...document.querySelectorAll('#brQuiz button.btn.sel')].every(b => b.disabled));
+  ok(r.n === '0/1' && await cues() === 0 && brOff, 'session-1 C1 the bridge\'s "Show the key without answering" earns no check and no cue, and disables the options', r.n + ', options disabled: ' + brOff);
+  await click('#caseCommit'); r = await row(page, 'sCase'); ok(r.n === '0/1' && /missing|first|Rank/i.test(await say('caseMsg')), 'session-1 C2 "Lock both" on an empty case opener earns nothing and says what is missing', r.n + ' ' + await say('caseMsg'));
+  for (const f of [0, 2, 3]) await click('#caseFacts button[data-f="' + f + '"]');
+  await page.locator('#caseMeg').focus(); await page.keyboard.press('ArrowLeft'); await page.locator('#caseDavid').focus(); await page.keyboard.press('ArrowRight');
+  r = await row(page, 'sCase'); ok(r.n === '0/1', 'session-1 ranking three facts and moving both markers, before the lock, earns nothing', r.n);
+  await click('#caseCommit'); r = await row(page, 'sCase'); ok(r.n === '1/1' && /done/.test(r.cls), 'session-1 C3 "Lock both" earns the check', r.n + ' ' + r.cls);
+  await click('#csCheck'); r = await row(page, 's13'); ok(r.n === '0/1' && /Place all eight/.test(await say('csOut')), 'session-1 C2 "Lock my sort" with no card placed earns nothing and says what is missing', r.n + ' ' + await say('csOut'));
+  await click('#csShow'); r = await row(page, 's13');
+  const csOff = await page.evaluate(() => document.getElementById('csCheck').disabled);
+  ok(r.n === '0/1' && csOff, 'session-1 C1 "Show the key without answering" on the sort earns nothing and disables the lock', r.n + ', lock disabled: ' + csOff);
+  await page.reload({ waitUntil: 'load' }); await page.waitForTimeout(200);
+  await click('#brQuiz button.btn.sel'); r = await row(page, 's1'); ok(r.n === '1/1' && /done/.test(r.cls), 'session-1 C3 a bridge pick earns the bridge\'s check', r.n + ' ' + r.cls);
+  const st = await storage(page); ok(!(st.ls + st.ss + st.ck + st.idb), 'session-1 storage still empty after commits', JSON.stringify(st));
   await ctx.close(); }
 /* ---- Session 2 ---- */
 { const { ctx, page } = await open('session-2', 1440); const click = sel => page.locator(sel).first().click({ timeout: 5000 });

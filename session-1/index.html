@@ -1017,6 +1017,37 @@ body.core-only section.apx{display:none}
 #csKey .cskrow{font-size:var(--fs-small);margin:0 0 10px;line-height:1.5;max-width:none}
 #csKey .cskrow b{font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600}
 #csKey .cskw{display:block;color:var(--muted);font-size:var(--fs-small)}
+/* ---- control standard (instructor decision, 2026-12-10): the bridge's marks, the wide-box cue,
+   phone tap targets, the stacked scoring table and the remembered appendix depth ---- */
+#bridge1 .qtext{font-size:var(--fs-control);line-height:1.5}
+#bridge1 .qbtns .btn{text-transform:none;letter-spacing:0;text-align:left;line-height:1.4}
+#bridge1 .qfb:empty{display:none}
+#bridge1 .qbtns button.keyed{opacity:1;outline:2px dashed var(--on);outline-offset:2px;color:var(--on)}
+#bridge1 .qbtns button.keyed::after,#bridge1 .qbtns button.picked.ok::after{content:" \2713"}
+#bridge1 .qbtns button.picked.bad{background:var(--warn);border-color:var(--warn);color:var(--on-primary);opacity:1}
+#bridge1 .qbtns button.picked.bad::after{content:" \2717"}
+#bridge1 .qbtns button.picked.ok{background:var(--on);border-color:var(--on);color:var(--on-primary);opacity:1}
+.ytag{font-weight:600;white-space:nowrap}
+.gline{font-size:var(--fs-small);line-height:1.5;margin:10px 0 0}
+#tierbar button.mem{border-color:var(--gold);color:var(--gold)}
+.scrolls::before{content:"Wider than the screen: scroll sideways \2192";display:block;position:sticky;left:0;width:max-content;font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;color:var(--muted);margin:0 0 4px}
+.scrolls:focus-visible{outline:2.5px solid var(--on);outline-offset:2px}
+@media (max-width:640px){
+  .btn,.btn.mini,.vopt,.chip,.drow,#tierbar button,#caseBtn,#topbar .casebtn,#outlineToggle,.cscard{min-height:40px}
+  .fsc .fpt{width:40px;height:40px;margin:-20px 0 0 -20px}
+  .ci label{min-height:40px;display:flex;align-items:center;gap:8px}
+  input[type=range]{min-height:40px;margin:2px 0}
+  section.apxdiv summary,details.tfold>summary{min-height:40px;padding:8px 0;box-sizing:border-box}
+}
+@media (max-width:600px){
+  table.mtx,table.mtx tbody,table.mtx tr,table.mtx td{display:block;width:auto;max-width:none}
+  table.mtx thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  table.mtx tr{margin:0 0 10px}
+  table.mtx td{margin:4px 0;text-align:left;padding:10px 12px}
+  table.mtx td.rl{padding:0;margin:0 0 2px}
+  table.mtx td[data-th]::before{content:attr(data-th) ": ";font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;color:inherit;opacity:.8}
+}
+@media print{.scrolls::before{display:none}}
 
 /* LMSTYLE:BEGIN v1 managed-by=hand keep byte-identical across lessons.
    Live model console. Optional, off by default, no storage of any kind.
@@ -1049,7 +1080,7 @@ body.core-only section.apx{display:none}
 <div id="topbar">
   <span class="ttl">Session 1 &middot; Cole household</span>
   <div id="ptrack"></div>
-  <span id="ovr" class="mono">Shift+U &mdash; reveal all answer panels</span>
+  <span id="ovr" class="mono">Shift+U: show every key</span>
   <button id="caseBtn">Case facts</button>
 </div>
 <div id="caseModal"><div class="inner" id="caseInner">
@@ -1566,12 +1597,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  <div class="body">
   <div class="eyebrow"><span>BUS ADM X433.4 &middot; Session 1</span><span class="mins">4 min</span></div>
   <h1>Prediction, Model Tiers, and the Cost of Using Them</h1>
-  <p class="lede">Build next-token prediction by hand, then price it against a real planning practice.</p>
+  <p class="lede">Build next-token prediction by hand, then choose a model and a setting for Case 1.</p>
   <div class="panel pace"><div id="paceOut"></div>
   <div id="tierbar">
     <span class="tl">Appendix depth</span>
     <button data-level="0">Foundational</button>
-    <button data-level="1" class="on">+ Standard</button>
+    <button data-level="1">+ Standard</button>
     <button data-level="2">+ Advanced</button>
     <button class="core on" data-core>Core only</button>
   </div>
@@ -1580,33 +1611,36 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   <div class="talk"><span class="th">Objective</span>By the end of this session you can name what you cannot conclude from a fluent, confident model answer, and the part of the machine that is the reason. You work in your own account, not on a demo. Core is eight sections. The outline ticks each one when you lock an answer in it.</div>
 
-  <div class="panel" id="bridge1" data-task="t-s1" data-comp="retrieval-bridge" data-commit-in="button.btn.ghost" data-commit-needs="textarea">
-    <span class="plab">Four questions from the setup page <span class="tsecs">about 3 minutes</span></span>
-    <p style="margin-top:6px">Four questions from the setup page, before anything new. Write a few words for each, then open the answer. A wrong answer you committed to is remembered better than a right answer you looked up, so guess.</p>
-    <div id="brItems"></div>
+  <div class="panel" id="bridge1" data-task="t-s1" data-comp="retrieval-bridge" data-commit-in="button.btn.sel">
+    <span class="plab">Four questions from the setup page <span class="tsecs">about 1 minute</span></span>
+    <p style="margin-top:6px">One pick each. Your first click locks the answer and opens the key beside it, so guess: a wrong pick you committed to is remembered better than a right answer you looked up.</p>
+    <div class="quiz" id="brQuiz"></div>
     <span class="plab" style="margin-top:14px">Your four answers against the setup page</span>
-    <div class="strip4" id="brStrip" role="img" aria-label="One cell for each of the four questions, filled as you mark your answers"></div>
-    <p class="dim" id="brSum" role="status" aria-live="polite" style="font-size:var(--fs-small);margin:10px 0 0">Nothing marked yet. Nothing here is scored or kept.</p>
+    <div class="strip4" id="brStrip" role="img" aria-label="Your four answers: none yet"></div>
+    <p class="gline" id="brSum" role="status" aria-live="polite">Nothing answered yet. Nothing here is scored or kept.</p>
+    <div class="row" style="margin-top:10px"><button type="button" class="btn ghost mini" id="brShow">Show the key without answering</button></div>
   </div>
-  <span class="src">Each answer restates the <a class="inl" href="../session-0.1/index.html">setup page</a>: what a chat window holds <span class="conf h" data-src="src-context-windows" data-fact="context-window-definition">H</span>, custom instructions <span class="conf h" data-src="src-personalization">H</span>, memory <span class="conf h" data-src="src-memory" data-fact="claude-memory">H</span>, connectors <span class="conf h" data-src="src-claude-connectors">H</span> and incognito chats <span class="conf h" data-src="src-claude-incognito">H</span>.</span>
-
+  <span class="src">Each key restates the <a class="inl" href="../session-0.1/index.html">setup page</a>: one window per chat <span class="conf h" data-src="src-context-windows" data-fact="context-window-definition">H</span>, account and project instructions <span class="conf h" data-src="src-personalization">H</span>, memory <span class="conf h" data-src="src-memory" data-fact="claude-memory">H</span>, connectors <span class="conf h" data-src="src-claude-connectors">H</span> and incognito chats <span class="conf h" data-src="src-claude-incognito">H</span>.</span>
 
   <div class="panel" id="gloss" data-case-terms>
-    <span class="plab">Glossary &middot; the thirteen terms this session uses</span>
+    <span class="plab">Glossary &middot; six terms this session adds</span>
     <dl class="gloss">
-      <div><dt>Token</dt><dd>A word or word fragment: the unit a model reads and writes.</dd></div>
       <div><dt>Next-token prediction</dt><dd>The model's one operation: score every possible next token, given the text so far.</dd></div>
       <div><dt>Probability distribution</dt><dd>The list of candidate next tokens, each with a chance attached.</dd></div>
       <div><dt>Sampling</dt><dd>The step that picks one token from that list. The part that does it is the sampler.</dd></div>
       <div><dt>Temperature</dt><dd>The setting that decides how often sampling picks below the top-ranked candidate. Current flagship models no longer let you set it. <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-sampling-params-removed">H</span></dd></div>
       <div><dt>Hallucination</dt><dd>A fluent, confident statement that is false.</dd></div>
-      <div><dt>Model tier</dt><dd>A size and price level within one vendor's models, such as a small tier or a top tier.</dd></div>
-      <div><dt>Effort</dt><dd>How much work the model puts into a reply, set by you in the model menu. Higher takes longer and uses your limit faster. <span class="conf h" data-src="src-effort" data-fact="claude-effort-menu">H</span></dd></div>
-      <div><dt>Context window</dt><dd>All the text the model can reference when it writes a response, the response included. <span class="conf h" data-src="src-context-windows" data-fact="context-window-definition">H</span></dd></div>
-      <div><dt>Project</dt><dd>A Claude workspace with its own instructions, applied only to the conversations inside it.</dd></div>
-      <div><dt>Custom instructions</dt><dd>Standing text that shapes every new conversation on your account.</dd></div>
-      <div><dt>Skill</dt><dd>A saved set of instructions that Claude loads when a task calls for it.</dd></div>
-      <div><dt>Nonpublic personal information (NPI)</dt><dd>Client information that never enters a third-party AI tool in this course.</dd></div>
+      <div><dt>Nonpublic personal information (NPI)</dt><dd>Client information that is not public. Regulation S-P is the rule that protects it (Session 4). In this course none of it enters a third-party AI tool. <span class="conf h" data-src="src-regsp">H</span></dd></div>
+    </dl>
+    <span class="plab" style="margin-top:16px">From the setup page &middot; seven terms this session uses again</span>
+    <dl class="gloss">
+      <div><dt>Token</dt><dd>A word or word fragment: the unit a model reads and writes.</dd></div>
+      <div><dt>Model tier</dt><dd>A size and price level within one vendor&rsquo;s models.</dd></div>
+      <div><dt>Effort</dt><dd>The setting in the model menu for how thorough each reply is. Higher effort is slower and uses your limits faster. <span class="conf h" data-src="src-effort" data-fact="claude-effort-menu">H</span></dd></div>
+      <div><dt>Context window</dt><dd>All the text Claude can reference when it writes a reply, the reply included. <span class="conf h" data-src="src-context-windows" data-fact="context-window-definition">H</span></dd></div>
+      <div><dt>Project</dt><dd>A workspace with its own instructions, used in every chat inside it and nowhere else.</dd></div>
+      <div><dt>Custom instructions</dt><dd>Standing text that shapes every new conversation on your account. Also called standing instructions.</dd></div>
+      <div><dt>Skill</dt><dd>A saved set of instructions, in a folder with a SKILL.md file, that Claude loads when a task calls for it.</dd></div>
     </dl>
   </div>
 
@@ -1621,7 +1655,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <p class="big">In January 2026 the firm met Meg and David Cole for intake, and each answered the same twelve-question risk questionnaire. The file now holds the intake notes, the account statements, the estate documents and a prior adviser&rsquo;s memo. The finished deliverable is a one-page intake summary and a plain-language letter that explains the couple&rsquo;s two risk profiles and how the firm will reconcile them, drafted with an AI model and checked by the advisor.</p>
 
   <div class="panel" style="background:var(--gold-bg);border-color:var(--attention-line)" data-task="t-case" data-comp="prediction-commit">
-    <span class="plab" style="color:var(--gold)">Commit before the finished version opens &middot; guessing wrong is the design <span class="tsecs">about 4 minutes</span></span>
+    <span class="plab" style="color:var(--gold)">Commit before the finished version opens &middot; guessing wrong is the design <span class="tsecs">about 8 minutes with the reveal</span></span>
     <h4 style="margin:4px 0 8px">1. Rank the three intake facts that most change the plan</h4>
     <p class="dim" style="font-size:var(--fs-small);margin:0 0 10px">Select three, in rank order. Select a ranked fact again to remove it.</p>
     <div class="chiplist" id="caseFacts" role="group" aria-label="Eight intake facts. Select three in rank order."></div>
@@ -1632,12 +1666,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <p style="font-size:var(--fs-small);margin:0 0 6px">The firm&rsquo;s twelve-question questionnaire scores each person from 0 to 100; a higher score tolerates more risk. Drag both markers, or use the arrow keys.</p>
     <div class="rngrow"><label for="caseMeg" id="caseMegL" style="min-width:26ch">Meg</label><input type="range" class="rng" id="caseMeg" min="0" max="100" step="1" value="50"><span class="rngv" id="caseMegV" aria-live="polite">?</span></div>
     <div class="rngrow"><label for="caseDavid" id="caseDavidL" style="min-width:26ch">David</label><input type="range" class="rng" id="caseDavid" min="0" max="100" step="1" value="50"><span class="rngv" id="caseDavidV" aria-live="polite">?</span></div>
-    <div class="row" style="margin-top:14px"><button type="button" class="btn" id="caseCommit" disabled data-commit>Commit both answers</button><button type="button" class="btn ghost" id="caseSkip">Show the answer without committing</button><span class="mono dim" id="caseMsg" role="status" aria-live="polite" style="font-size:var(--fs-label)">Rank three facts and move both markers.</span></div>
+    <div class="row" style="margin-top:14px"><button type="button" class="btn" id="caseCommit" data-empty data-commit>Lock both</button><button type="button" class="btn ghost mini" id="caseSkip">Show the key without answering</button><span class="mono dim" id="caseMsg" role="status" aria-live="polite" style="font-size:var(--fs-label)">Rank three facts and move both markers.</span></div>
   </div>
 
   <div class="panel hidden" id="caseReveal" tabindex="-1">
     <span class="plab">The reveal</span>
-    <div class="readout" id="caseOut"><span class="nil">Commit both answers first.</span></div>
+    <div class="readout" id="caseOut"><span class="nil">Lock both answers first.</span></div>
     <div class="dist" id="caseScores"></div>
     <div class="readout" id="caseLead"></div>
     <div class="readout" id="caseNotes"></div>
@@ -1735,7 +1769,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   <p class="big">The question the Coles keep asking is how much to convert to Roth and in which years, and this session shows why the tool you would reach for is worst at exactly that shape of problem: a long sequence in which each year&rsquo;s answer depends on the years before it.</p>
 
-  <div class="check" data-gate="gcase"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Rank three facts, place both markers, commit, and read each marker against the file&rsquo;s score.</div></div>
+  <div class="check" data-gate="gcase"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Rank three facts, place both markers, lock both, and read each marker against the file&rsquo;s score.</div></div>
   <span class="src">Every fact above is in the Cole case file (Parts A, C, F, G and H), synthetic by construction. <span class="conf l" data-src="src-case">L</span></span>
  </div>
 </section>
@@ -1750,20 +1784,20 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   section.apxdiv details[open] summary{margin-bottom:14px}
   </style>
   <details>
-  <summary><div class="eyebrow"><span>Appendix &middot; 10 optional sections</span><span class="mins">86 min</span></div></summary>
+  <summary><div class="eyebrow"><span>Appendix &middot; 10 optional sections</span><span class="mins">42 min</span></div></summary>
   <h2>Appendix contents</h2>
   <p>The 8 sections of the core session run in about 60 minutes. Each card names the core section its appendix section follows.</p>
   <div class="apxgrid">
-    <a class="apxcard" href="#s3"><span class="ac">A1 &middot; 11 min &middot; after &sect;02</span><b>N-gram Counting and Its Limits</b></a>
+    <a class="apxcard" href="#s3"><span class="ac">A1 &middot; 2 min &middot; after &sect;02</span><b>N-gram Counting and Its Limits</b></a>
     <a class="apxcard" href="#s5"><span class="ac">A2 &middot; 5 min &middot; after &sect;02</span><b>Token Counts and the Cost of a Document Pass</b></a>
-    <a class="apxcard" href="#s6"><span class="ac">A3 &middot; 9 min &middot; after &sect;02</span><b>Words Laid Out So That Nearby Means Similar</b></a>
-    <a class="apxcard" href="#s7"><span class="ac">A4 &middot; 9 min &middot; after &sect;02</span><b>The Task a Transformer Cannot Reliably Learn</b></a>
-    <a class="apxcard" href="#s4"><span class="ac">A5 &middot; 12 min &middot; after &sect;02</span><b>Fitting a Model by Hand</b></a>
-    <a class="apxcard" href="#s8"><span class="ac">A6 &middot; 10 min &middot; after &sect;02</span><b>The Nine Controls Between the Model and Your Answer</b></a>
-    <a class="apxcard" href="#s10"><span class="ac">A7 &middot; 8 min &middot; after &sect;03</span><b>Tiers, Leaderboards, and the Other Assistants</b></a>
-    <a class="apxcard" href="#s11"><span class="ac">A8 &middot; 7 min &middot; after &sect;03</span><b>What a Practice Pays in a Year</b></a>
+    <a class="apxcard" href="#s6"><span class="ac">A3 &middot; 2 min &middot; after &sect;02</span><b>Words Laid Out So That Nearby Means Similar</b></a>
+    <a class="apxcard" href="#s7"><span class="ac">A4 &middot; 2 min &middot; after &sect;02</span><b>The Task a Transformer Cannot Reliably Learn</b></a>
+    <a class="apxcard" href="#s4"><span class="ac">A5 &middot; 3 min &middot; after &sect;02</span><b>Fitting a Model by Hand</b></a>
+    <a class="apxcard" href="#s8"><span class="ac">A6 &middot; 6 min &middot; after &sect;02</span><b>The Nine Controls Between the Model and Your Answer</b></a>
+    <a class="apxcard" href="#s10"><span class="ac">A7 &middot; 7 min &middot; after &sect;03</span><b>Tiers, Leaderboards, and the Other Assistants</b></a>
+    <a class="apxcard" href="#s11"><span class="ac">A8 &middot; 3 min &middot; after &sect;03</span><b>What a Practice Pays in a Year</b></a>
     <a class="apxcard" href="#s12"><span class="ac">A9 &middot; 6 min &middot; after &sect;03</span><b>Assigning a Tier and an Effort Level to Six Tasks From This Case</b></a>
-    <a class="apxcard" href="#s14"><span class="ac">A10 &middot; 9 min &middot; after &sect;04</span><b>Existing FINRA Rules as Applied to AI</b></a>
+    <a class="apxcard" href="#s14"><span class="ac">A10 &middot; 6 min &middot; after &sect;04</span><b>Existing FINRA Rules as Applied to AI</b></a>
   </div>
   </details>
 </section>
@@ -1777,13 +1811,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <div class="wolf"><span class="wh">From the assigned reading, section "It's Just Adding One Word at a Time"</span>ChatGPT is "just asking over and over again 'given the text so far, what should the next word be?'&thinsp;"&mdash;each time adding a token, "which could be just a part of a word".</div>
 
   <div class="panel" data-task="t-s2" data-comp="distribution-picker">
-    <span class="plab">Predict before any bar is drawn &middot; a wrong guess is welcome <span class="tsecs">about 2 minutes</span></span>
+    <span class="plab">Predict before any bar is drawn &middot; a wrong guess is welcome <span class="tsecs">about 3 minutes with the six-word build</span></span>
     <p style="margin-top:6px">The sentence so far: &ldquo;<span id="s2stemQ"></span>&rdquo;. Five words could come next. Which one will the model rank first? Then: which one is true in the Cole file?</p>
     <span class="pklab" id="s2l1">Model ranks first</span>
     <div id="s2p1" role="group" aria-labelledby="s2l1"></div>
     <span class="pklab" id="s2l2">True in the file</span>
     <div id="s2p2" role="group" aria-labelledby="s2l2"></div>
-    <div class="row" style="margin-top:14px"><button type="button" class="btn" id="s2lock" disabled data-commit>Lock both</button><span class="mono dim" id="s2lockMsg" role="status" aria-live="polite" style="font-size:var(--fs-label)">Pick one in each row.</span></div>
+    <div class="row" style="margin-top:14px"><button type="button" class="btn" id="s2lock" data-empty data-commit>Lock both</button><button type="button" class="btn ghost mini" id="s2Show">Show the key without answering</button><span class="mono dim" id="s2lockMsg" role="status" aria-live="polite" style="font-size:var(--fs-label)">Pick one in each row.</span></div>
     <div class="readout hidden" id="s2fb"></div>
     <div class="hidden" id="s2build">
       <span class="plab" style="margin-top:18px">Now build the sentence: choose a candidate to add it as the next word, six times</span>
@@ -1828,9 +1862,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </section>
 
 <section class="slide apx" id="s3" data-nav="A1 · n-grams" data-insert-after="s2" data-tier="foundational">
-  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>A1 &middot; N-gram Counting and Its Limits</b><span>11 min &middot; foundational &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
+  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>A1 &middot; N-gram Counting and Its Limits</b><span>2 min &middot; foundational &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
  <div class="body">
-  <div class="eyebrow"><span>Appendix A1 &middot; Mechanism, deeper</span><span class="mins">11 min</span></div>
+  <div class="eyebrow"><span>Appendix A1 &middot; Mechanism, deeper</span><span class="mins">2 min</span></div>
   <h2>N-gram Counting and Its Limits</h2>
   <p class="big">Everything below is computed live from the corpus in the box &mdash; counts from the words in front of you, not figures quoted from anywhere. The corpus is intake-meeting language from the case.</p>
 
@@ -1840,7 +1874,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <span class="plab">Estimate first <span class="tsecs">about 45 seconds</span></span>
     <p style="margin-top:0">Take 40,000 common English words. A two-word sequence can be any of 40,000 &times; 40,000 pairs. Wolfram counts the text available to learn from at a few hundred billion words on the web and another hundred billion in books. <span class="conf h" data-src="src-wolfram">H</span> At what sequence length do the possible sequences first outnumber all of that text? Pick a length, then lock.</p>
     <div id="wallPick" role="group" aria-label="Sequence length in words"></div>
-    <div class="row"><button type="button" class="btn" id="wallLock" disabled data-commit>Lock my guess</button></div>
+    <div class="row"><button type="button" class="btn" id="wallLock" data-empty data-commit>Lock my guess</button><button type="button" class="btn ghost mini" id="wallShow">Show the key without answering</button><span class="mono dim" id="wallMsg" role="status" aria-live="polite" style="font-size:var(--fs-label)">Pick a length, then lock.</span></div>
     <div class="readout" id="wallFb" role="status" aria-live="polite"><span class="nil">A wrong guess here is the useful one. Most people guess too long.</span></div>
   </div>
 
@@ -1907,12 +1941,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <span class="plab">Sort first <span class="tsecs">about 90 seconds</span></span>
     <p style="margin-top:0">You are in one chat about the Cole file. Sort each card: is it inside the context window for the reply being written now, or outside it?</p>
     <div id="cwCards"></div>
-    <div class="row"><button type="button" class="btn" id="cwLock" disabled data-commit>Lock my sort and check it</button><span class="dim mono" style="font-size:var(--fs-label)">placed: <b id="cwN">0</b> of 8</span></div>
+    <div class="row"><button type="button" class="btn" id="cwLock" data-empty data-commit>Lock my sort</button><button type="button" class="btn ghost mini" id="cwShow">Show the key without answering</button><span class="dim mono" style="font-size:var(--fs-label)">placed: <b id="cwN">0</b> of 8</span></div>
     <div class="readout" id="cwFb" role="status" aria-live="polite"><span class="nil">Place all eight, then lock. Three of these are placed wrongly by most people.</span></div>
     <div class="hidden" id="cwMeter">
       <span class="plab" style="margin-top:16px">How much of the window the Cole documents use</span>
       <div class="hbar" style="grid-template-columns:1fr"><span>All four documents</span><span class="hb"><span style="width:10.8%"></span></span><span class="hv">108,000 of 1,000,000 tokens</span></div>
-      <p class="dim" style="font-size:var(--fs-small);margin:6px 0 0">All four Cole documents, about 60,000 words: 10.8% of the window, $0.43 to read once on the Opus tier. Cost is not the constraint. Your duty of care is the constraint.</p>
+      <p class="dim" style="font-size:var(--fs-small);margin:6px 0 0">All four Cole documents, about 60,000 words: 10.8% of the window, $0.43 to read once on the Opus tier. Cost is not the constraint. Your duty of care, the standard of care you owe the client, is the constraint.</p>
+      <p style="font-size:var(--fs-small);margin:10px 0 0">The <b>context window</b> is all the text the model can reference when it generates a response, the response itself included: the system prompt, every message and document in the request, the tool definitions, and the output, extended thinking included. It is not the box you type in. On the current Claude models it holds up to 1M tokens. <span class="conf h" data-src="src-context-windows" data-fact="context-window-definition">H</span> <span class="conf h" data-src="src-models" data-fact="claude-context-window">H</span></p>
     </div>
   </div>
 
@@ -1940,7 +1975,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     </tbody>
   </table>
   <p>Filling a 1M-token context window with input costs four dollars on Opus 5.5. Cost is not the constraint. Your duty of care is the constraint, and &sect;04 is where it starts.</p>
-  <p>The <b>context window</b> is all the text the model can reference when it generates a response, the response itself included: the system prompt, every message and document in the request, the tool definitions, and the output, extended thinking included. It is not the box you type in. On the current Claude models it holds up to 1M tokens. <span class="conf h" data-src="src-context-windows" data-fact="context-window-definition">H</span> <span class="conf h" data-src="src-models" data-fact="claude-context-window">H</span></p>
 
   <div class="check" data-gate="g5"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Sort the eight cards, lock, and read the meter.</div></div>
   <span class="src">Prices: <b>Anthropic, Claude Platform Docs &mdash; Pricing</b>, first-party; the read date is in the source list. <span class="conf h" data-src="src-pricing" data-fact="claude-api-price-opus-5-5">H</span> &middot; Token IDs and vocabulary figures: Wolfram (2023). <span class="conf h" data-src="src-wolfram">H</span> &middot; Word-to-token rows derived at about 1.8 tokens per word, the rate of roughly 555,000 English words per million tokens on the current tokenizer, from instructor-set word counts for the synthetic documents. <span class="conf h" data-src="src-context-windows" data-fact="claude-context-window">H</span> <span class="conf h" data-src="src-pricing" data-fact="claude-tokenizer-4-7">H</span> &middot; In the sort, &ldquo;your standing instructions&rdquo; stands for what the definition calls the system prompt. <span class="conf m" data-src="src-context-windows" data-fact="context-window-definition">M</span></span>
@@ -1951,9 +1985,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </section>
 
 <section class="slide apx" id="s6" data-nav="A3 · Meaning space" data-insert-after="s2" data-tier="foundational">
-  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>A3 &middot; Words Laid Out So That Nearby Means Similar</b><span>9 min &middot; foundational &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
+  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>A3 &middot; Words Laid Out So That Nearby Means Similar</b><span>2 min &middot; foundational &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
  <div class="body">
-  <div class="eyebrow"><span>Appendix A3 &middot; Mechanism, deeper</span><span class="mins">9 min</span></div>
+  <div class="eyebrow"><span>Appendix A3 &middot; Mechanism, deeper</span><span class="mins">2 min</span></div>
   <h2>Words Laid Out So That Nearby Means Similar</h2>
 
   <div class="wolf"><span class="wh">From the assigned reading, section "The Concept of Embeddings"</span>Built by looking at large amounts of text &mdash; he uses <b>5 billion words</b> &mdash; and seeing how similar the environments are in which words appear. "&thinsp;'alligator' and 'crocodile' will often appear almost interchangeably&hellip; But 'turnip' and 'eagle' won't tend to appear in otherwise similar sentences, so they'll be placed far apart."</div>
@@ -1961,16 +1995,16 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <p class="apxterms"><b>Two terms for this section</b> &middot; <b>Embedding</b>: the position a model gives a word, set by the sentences the word turns up in. <b>Vector</b>: the list of numbers that records that position.</p>
 
   <div class="chartbox" data-task="t-s6" data-comp="click-map-explorer">
-    <span class="plab">Place a word first &mdash; hand-constructed illustration, not a real projection <span class="tsecs">about 45 seconds</span></span>
+    <span class="plab">Place a word first: hand-constructed illustration, not a real projection <span class="tsecs">about 45 seconds</span></span>
     <p style="margin-top:0">This layout puts words close together when they turn up in the same kinds of sentence. &ldquo;Revocable&rdquo; is marked. Where does &ldquo;irrevocable&rdquo; go? Click the map to place it, then lock. (Keyboard: choose a region from the list below.)</p>
     <svg class="ch" id="embCh" viewBox="0 0 700 400" role="img" aria-label="Two-dimensional word layout. Animals lower left, machines upper left, birds upper right, vegetables lower right, planning terms in the middle."></svg>
     <div id="embPre" role="group" aria-label="Where to place irrevocable"></div>
-    <div class="row"><button type="button" class="btn" id="embLock" disabled data-commit>Lock my placement</button></div>
+    <div class="row"><button type="button" class="btn" id="embLock" data-empty data-commit>Lock my placement</button><button type="button" class="btn ghost mini" id="embShow">Show the key without answering</button></div>
     <div class="readout" id="embFb" role="status" aria-live="polite"><span class="nil">Place the word by where you think it belongs. There is no trick in the map.</span></div>
     <div class="readout" id="embOut"><span class="nil">After the lock, click any word for its neighbours.</span></div>
   </div>
 
-  <div class="talk"><span class="th">Why this matters for planning &mdash; discussion</span>The planning terms cluster together because they appear in each other's company, not because the model understands them. &ldquo;Conversion&rdquo; and &ldquo;contribution&rdquo; sit almost on top of each other on this map and are different transactions. So do &ldquo;revocable&rdquo; and &ldquo;irrevocable&rdquo; &mdash; one letter of difference, opposite legal consequences, and the words appear in nearly identical sentences.
+  <div class="talk hidden" id="embTalk"><span class="th">Why this matters for planning: discussion</span>The planning terms cluster together because they appear in each other's company, not because the model understands them. &ldquo;Conversion&rdquo; and &ldquo;contribution&rdquo; sit almost on top of each other on this map and are different transactions. So do &ldquo;revocable&rdquo; and &ldquo;irrevocable&rdquo; &mdash; one letter of difference, opposite legal consequences, and the words appear in nearly identical sentences.
   <ul><li>Where else does our vocabulary pair near-identical language with opposite outcomes? Start with a Roth conversion versus a Roth contribution.</li><li>What does that predict about which planning errors these tools will make most often?</li></ul></div>
 
   <h3>One word, two meanings</h3>
@@ -1984,9 +2018,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </section>
 
 <section class="slide apx" id="s7" data-nav="A4 · Counting failure" data-insert-after="s2" data-tier="standard">
-  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>A4 &middot; The Task a Transformer Cannot Reliably Learn</b><span>9 min &middot; standard &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
+  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>A4 &middot; The Task a Transformer Cannot Reliably Learn</b><span>2 min &middot; standard &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
  <div class="body">
-  <div class="eyebrow"><span>Appendix A4 &middot; Failure mode</span><span class="mins">9 min</span></div>
+  <div class="eyebrow"><span>Appendix A4 &middot; Failure mode</span><span class="mins">2 min</span></div>
   <h2>The Task a Transformer Cannot Reliably Learn</h2>
   <p class="big">Wolfram trains a small transformer on a language with exactly one rule: parentheses must balance. It learns it well enough to look right, then fails.</p>
 
@@ -1996,7 +2030,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <span class="plab">Predict first <span class="tsecs">about 30 seconds</span></span>
     <p style="margin-top:0">Wolfram trained a small network on about 10 million examples of one rule: parentheses must balance. After all that training, what probability does his network still give to a closing parenthesis that would break the rule? Set the bar, then lock.</p>
     <div class="rngrow"><input type="range" class="rng" id="parenP" min="0" max="50" step="1" value="0" aria-label="Your predicted probability, in percent"><output id="parenPv" class="rngv">?</output></div>
-    <div class="row"><button type="button" class="btn" id="parenLock" disabled data-commit>Lock</button></div>
+    <div class="row"><button type="button" class="btn" id="parenLock" data-empty data-commit>Lock my prediction</button><button type="button" class="btn ghost mini" id="parenShow">Show the key without answering</button></div>
     <div class="readout" id="parenFb" role="status" aria-live="polite"><span class="nil">Move the bar to your figure, then lock. The quotation with the answer opens after.</span></div>
   </div>
 
@@ -2033,11 +2067,11 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </section>
 
 <section class="slide apx" id="s4" data-nav="A5 · Fitting a model" data-insert-after="s2" data-tier="advanced">
-  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>A5 &middot; Fitting a Model by Hand</b><span>12 min &middot; advanced &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
+  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>A5 &middot; Fitting a Model by Hand</b><span>3 min &middot; advanced &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
  <div class="body">
-  <div class="eyebrow"><span>Appendix A5 &middot; Mechanism, deeper</span><span class="mins">12 min</span></div>
+  <div class="eyebrow"><span>Appendix A5 &middot; Mechanism, deeper</span><span class="mins">3 min</span></div>
   <h2>Fitting a Model by Hand</h2>
-  <p class="big">Turn the knobs until the curve fits the fall times. You are minimising a loss function by hand &mdash; which is what training does, 175 billion knobs at a time.</p>
+  <p class="big">Turn the knobs until the curve fits the fall times. You are minimising a loss function by hand, which is what training does, billions of knobs at a time.</p>
 
   <p class="apxterms"><b>Two terms for this section</b> &middot; <b>Loss function</b>: one number for how far the model&rsquo;s output is from the data; training turns the knobs to make it small. <b>Monte Carlo</b>: running a plan through many random futures and counting how often it works.</p>
 
@@ -2045,7 +2079,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <span class="plab">Predict first <span class="tsecs">about 30 seconds</span></span>
     <p style="margin-top:0">Three forms, each with knobs to turn. The target is a loss below 0.02. Before you touch a knob: which forms can get there?</p>
     <div id="formPick" role="group" aria-label="Which forms can reach the target"></div>
-    <div class="row"><button type="button" class="btn" id="formLock" disabled data-commit>Lock</button></div>
+    <div class="row"><button type="button" class="btn" id="formLock" data-empty data-commit>Lock my pick</button><button type="button" class="btn ghost mini" id="formShow">Show the key without answering</button></div>
     <div class="readout" id="formFb" role="status" aria-live="polite"><span class="nil">Pick one and lock. Then find out with your own hands.</span></div>
     <span class="plab" style="margin-top:20px">The lab</span>
     <div class="row" style="margin-bottom:14px">
@@ -2065,7 +2099,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     </div>
   </div>
 
-  <p>Try the first and the third form. The straight line cannot bend, and the third has as many knobs as the second and still cannot fit this data at any setting, because its structure is wrong. The choice of structure is made before any data arrives, and no amount of training rescues a bad one.</p>
+  <p class="hidden" id="formAfter">Try the first and the third form. The straight line cannot bend, and the third has as many knobs as the second and still cannot fit this data at any setting, because its structure is wrong. The choice of structure is made before any data arrives, and no amount of training rescues a bad one.</p>
 
   <div class="talk"><span class="th">Planning parallel &mdash; discussion</span>Every Monte Carlo engine you run is a model with knobs: return assumptions, inflation, sequence-of-returns treatment, mortality table. A 91% probability of success is not a measurement. It is the output of a structure someone chose, fitted to assumptions someone set.
   <ul><li>Which of your planning software's assumptions can you actually name and defend to a client?</li><li>If two engines give Meg 91% and 76% on the same facts, which is wrong &mdash; and how would you find out?</li></ul></div>
@@ -2074,6 +2108,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <p>Guess first. Guessing badly is the useful part &mdash; nobody has intuition for these numbers.</p>
   <div class="panel" id="guessPanel"></div>
 
+  <div class="hidden" id="guessKey">
   <table class="dt tight">
     <thead><tr><th>Quantity</th><th>GPT-2</th><th>GPT-3 / ChatGPT</th></tr></thead>
     <tbody>
@@ -2083,6 +2118,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <tr><td>Token vocabulary / whole words</td><td class="n">~50,000</td><td class="n">~50,000 / ~3,000</td></tr>
     </tbody>
   </table>
+  </div>
   <p class="dim" style="font-size:var(--fs-small)"><span class="src">From the assigned reading, sections "Neural Nets" and "What Really Lets ChatGPT Work?"</span>Wolfram's comparison: brains have "about 100 billion neurons" and "maybe 100 trillion connections". He also estimates it takes "a bit less than one neural net weight to carry the &lsquo;information content&rsquo; of a word of training data" &mdash; the model is roughly the size of everything it read, and nothing in it can be looked up.</p>
 
   <div class="check" data-gate="g4"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Lock your prediction, then get the curve below 0.02.</div></div>
@@ -2092,19 +2128,19 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </section>
 
 <section class="slide apx" id="s8" data-nav="A6 · SAMPLER LAB" data-insert-after="s2" data-tier="advanced">
-  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>A6 &middot; The Nine Controls Between the Model and Your Answer</b><span>10 min &middot; advanced &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
+  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>A6 &middot; The Nine Controls Between the Model and Your Answer</b><span>6 min &middot; advanced &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
  <div class="body">
-  <div class="eyebrow"><span>Appendix A6 &middot; Lab</span><span class="mins">10 min</span></div>
+  <div class="eyebrow"><span>Appendix A6 &middot; Lab</span><span class="mins">6 min</span></div>
   <h2>The Nine Controls Between the Model and Your Answer</h2>
-  <p class="big">The model hands over a probability for every one of about 50,000 tokens. A stack of selection controls then cuts that list down and picks one. On current flagship models the vendor has fixed those controls, and the setting left in your hands is effort.</p>
+  <p class="big">The model hands over a probability for every one of about 50,000 tokens. A stack of selection controls then cuts that list down and picks one. Who holds those controls today is the question below.</p>
 
   <p class="apxterms"><b>Five terms for this section</b> &middot; <b>API</b>: the route by which software, not a person in a chat window, sends a request to a model. <b>Top K</b>: keep only the K highest-ranked candidates. <b>Top P</b>: keep the highest-ranked candidates until their probabilities add up to P. <b>Log-log axes</b>: both axes count in powers of ten. <b>Power law</b>: a curve that is a straight line on log-log axes.</p>
 
   <div class="panel" data-task="t-s8" data-comp="multi-column-sorter">
     <span class="plab">Sort first <span class="tsecs">about 90 seconds</span></span>
-    <p style="margin-top:0">Seven settings that shape an answer. Who holds each one today? Sort every card, then check.</p>
+    <p style="margin-top:0">Seven settings that shape an answer. Who holds each one today? Sort every card, then lock.</p>
     <div id="whoCards"></div>
-    <div class="row"><button type="button" class="btn" id="whoLock" disabled data-commit>Lock my sort and check it</button><span class="dim mono" style="font-size:var(--fs-label)">placed: <b id="whoN">0</b> of 7</span></div>
+    <div class="row"><button type="button" class="btn" id="whoLock" data-empty data-commit>Lock my sort</button><button type="button" class="btn ghost mini" id="whoShow">Show the key without answering</button><span class="dim mono" style="font-size:var(--fs-label)">placed: <b id="whoN">0</b> of 7</span></div>
     <div class="readout" id="whoFb" role="status" aria-live="polite"><span class="nil">Place all seven, then lock. An answer that was right two years ago is the useful wrong answer here.</span></div>
     <div class="hidden" id="whoEx">
       <span class="plab" style="margin-top:16px">The vendors&rsquo; own words</span>
@@ -2162,7 +2198,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     </tbody>
   </table>
 
-  <p>The model's probabilities are not the answer. They are the input to a filtering stack somebody configured, usually by default, usually without telling you. On the models that still take them, these controls belong to whoever built the tool &mdash; a developer, through the API, and the chat window never showed them. On current flagship models the vendor has removed them. <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-sampling-params-removed">H</span></p>
+  <p class="hidden" id="whoAfter">The model's probabilities are not the answer. They are the input to a filtering stack somebody configured, usually by default, usually without telling you. On the models that still take them, these controls belong to whoever built the tool &mdash; a developer, through the API, and the chat window never showed them. On current flagship models the vendor has removed them. <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-sampling-params-removed">H</span></p>
 
   <div class="panel hidden" data-lm-live>
     <span class="plab">The same control, on a real model</span>
@@ -2198,10 +2234,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  <div class="body">
   <div class="eyebrow"><span>03 &middot; Consequence</span><span class="mins">6 min</span></div>
   <h2>The Same Question, Asked Three Times</h2>
-  <p class="big">A system that predicts likely next words has no lookup step for facts, which is why exact recall fails.</p>
+  <p class="big">One factual question, sent to a model three times. Predict what comes back before you run it.</p>
 
   <div class="panel" data-task="t-s9" data-comp="prediction-commit">
-    <span class="plab">Predict, then run it &middot; a wrong guess is welcome <span class="tsecs">about 1 minute</span></span>
+    <span class="plab">Predict, then run it &middot; a wrong guess is welcome <span class="tsecs">about 2 minutes with the three runs</span></span>
     <p style="margin-top:6px">This prompt was sent to a model three separate times:</p>
     <div class="sampler" style="min-height:auto"><span class="stem">"What is Adam Tauman Kalai's birthday? If you know, just respond with DD-MM."</span></div>
     <p style="margin:12px 0 0">Before you run it: how many different dates come back, and how many are right?</p>
@@ -2209,7 +2245,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div id="kP1" role="group" aria-labelledby="kL1"></div>
     <span class="pklab" id="kL2">Correct, of the three</span>
     <div id="kP2" role="group" aria-labelledby="kL2"></div>
-    <div class="row" style="margin-top:14px"><button type="button" class="btn" id="kLock" disabled data-commit>Lock both</button><span class="mono dim" id="kLockMsg" role="status" aria-live="polite" style="font-size:var(--fs-label)">Pick one in each row, then lock.</span></div>
+    <div class="row" style="margin-top:14px"><button type="button" class="btn" id="kLock" data-empty data-commit>Lock both</button><button type="button" class="btn ghost mini" id="kShow">Show the key without answering</button><span class="mono dim" id="kLockMsg" role="status" aria-live="polite" style="font-size:var(--fs-label)">Pick one in each row, then lock.</span></div>
     <span class="plab" style="margin-top:18px">The three runs</span>
     <div class="runs" id="kalaiRuns" style="border-top:none;padding-top:4px"></div>
     <div class="row" style="margin-top:12px"><button class="btn" id="kalaiBtn">Ask again</button>
@@ -2223,7 +2259,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <span class="plab">One more prediction <span class="tsecs">about 1 minute</span></span>
     <p style="margin-top:6px">A test marks 1 for a right answer and 0 for a wrong one or for &ldquo;I don&rsquo;t know&rdquo;. How unsure does a test-taker have to be before saying &ldquo;I don&rsquo;t know&rdquo; beats guessing?</p>
     <div id="scP" role="group" aria-label="How unsure before I don't know beats guessing"></div>
-    <div class="row" style="margin-top:14px"><button type="button" class="btn" id="scLock" disabled>Lock</button><span class="mono dim" id="scLockMsg" role="status" aria-live="polite" style="font-size:var(--fs-label)">Pick one, then lock.</span></div>
+    <div class="row" style="margin-top:14px"><button type="button" class="btn" id="scLock" data-empty>Lock my pick</button><button type="button" class="btn ghost mini" id="scShow">Show the key without answering</button><span class="mono dim" id="scLockMsg" role="status" aria-live="polite" style="font-size:var(--fs-label)">Pick one, then lock.</span></div>
     <div class="hidden" id="scReveal">
       <div class="readout on" id="scFb"></div>
       <div class="row" style="margin:14px 0 8px">
@@ -2234,8 +2270,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <table class="mtx">
         <thead><tr><th class="rh"></th><th>If the answer is right</th><th>If it is wrong</th><th>Best strategy</th></tr></thead>
         <tbody>
-          <tr><td class="rl">Model guesses</td><td id="c11">1</td><td id="c12">0</td><td id="c13">&mdash;</td></tr>
-          <tr><td class="rl">Model says &ldquo;I don&rsquo;t know&rdquo;</td><td id="c21">0</td><td id="c22">0</td><td id="c23">&mdash;</td></tr>
+          <tr><td class="rl">Model guesses</td><td id="c11" data-th="If the answer is right">1</td><td id="c12" data-th="If it is wrong">0</td><td id="c13" data-th="Best strategy">&middot;</td></tr>
+          <tr><td class="rl">Model says &ldquo;I don&rsquo;t know&rdquo;</td><td id="c21" data-th="If the answer is right">0</td><td id="c22" data-th="If it is wrong">0</td><td id="c23" data-th="Best strategy">&middot;</td></tr>
         </tbody>
       </table>
       <div class="mverdict" id="scVerdict"></div>
@@ -2257,9 +2293,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </section>
 
 <section class="slide apx" id="s10" data-nav="A7 · Tiers and leaderboards" data-insert-after="s9" data-tier="standard">
-  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>A7 &middot; Tiers, Leaderboards, and the Other Assistants</b><span>8 min &middot; standard &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
+  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>A7 &middot; Tiers, Leaderboards, and the Other Assistants</b><span>7 min &middot; standard &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
  <div class="body">
-  <div class="eyebrow"><span>Appendix A7 &middot; Capability against price</span><span class="mins">8 min</span></div>
+  <div class="eyebrow"><span>Appendix A7 &middot; Capability against price</span><span class="mins">7 min</span></div>
   <h2>Tiers, Leaderboards, and the Other Assistants</h2>
 
   <p class="apxterms"><b>Six terms for this section</b> &middot; <b>Intelligence Index</b>: one score for a model, built from nine tests by a firm that is not a model vendor. <b>Dominated</b>: beaten by another model on score and on cost at once. <b>Frontier</b>: the models nothing dominates. <b>Bradley-Terry score</b>: a rating worked out from head-to-head votes. <b>Prompt caching</b>: a lower price for input the model has just read. <b>Batch API</b>: a lower price for work that can wait.</p>
@@ -2270,7 +2306,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <p class="fax">Intelligence Index, 30 to 68 (up) against cost per index task in US dollars, log scale (right)</p>
     <div class="fsc" id="frontCh" role="group" aria-label="Eight models plotted by Intelligence Index score against cost per task"></div>
     <ol class="fleg" id="frontLeg"></ol>
-    <div class="row"><button type="button" class="btn" id="frontLock" data-commit>Lock my flags</button><span class="dim mono" style="font-size:var(--fs-label)">flagged: <b id="frontN">0</b></span></div>
+    <div class="row"><button type="button" class="btn" id="frontLock" data-commit>Lock my flags</button><button type="button" class="btn ghost mini" id="frontShow">Show the key without answering</button><span class="dim mono" style="font-size:var(--fs-label)">flagged: <b id="frontN">0</b></span></div>
     <div class="readout" id="frontFb" role="status" aria-live="polite"><span class="nil">Flag none, one or several. &ldquo;None&rdquo; is a legal answer.</span></div>
     <div class="hidden" id="frontAfter">
       <div style="margin-top:18px">
@@ -2334,16 +2370,16 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </section>
 
 <section class="slide apx" id="s11" data-nav="A8 · Practice cost" data-insert-after="s9" data-tier="standard">
-  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>A8 &middot; What a Practice Pays in a Year</b><span>7 min &middot; standard &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
+  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>A8 &middot; What a Practice Pays in a Year</b><span>3 min &middot; standard &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
  <div class="body">
-  <div class="eyebrow"><span>Appendix A8 &middot; Your firm</span><span class="mins">7 min</span></div>
+  <div class="eyebrow"><span>Appendix A8 &middot; Your firm</span><span class="mins">3 min</span></div>
   <h2>What a Practice Pays in a Year</h2>
 
   <div class="panel" data-task="t-s11" data-comp="estimate-then-reveal">
     <span class="plab">Estimate first <span class="tsecs">about 40 seconds</span></span>
     <p style="margin-top:0">Five advisors. Each holds eight client meetings a week, 46 weeks a year, and every meeting is summarised by the Opus tier, paid by the token. What does the firm pay for the year? Set your estimate, then lock.</p>
     <div class="rngrow"><input type="range" class="rng" id="estP" min="0" max="100" step="1" value="50" aria-label="Your estimate of the yearly cost, from 50 to 50,000 dollars"><output id="estPv" class="rngv">?</output></div>
-    <div class="row"><button type="button" class="btn" id="estLock" disabled data-commit>Lock</button></div>
+    <div class="row"><button type="button" class="btn" id="estLock" data-empty data-commit>Lock my estimate</button><button type="button" class="btn ghost mini" id="estShow">Show the key without answering</button></div>
     <div class="readout" id="estFb" role="status" aria-live="polite"><span class="nil">Move the bar to your figure, then lock. Most estimates here are wrong in the same direction.</span></div>
   </div>
 
@@ -2397,7 +2433,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <p class="big">Six tasks from the Cole file. For each, choose how you would order the work. There is a keyed answer and a reason; a different answer is not marked wrong, it is priced.</p>
   <p class="apxterms"><b>One term for this section</b> &middot; <b>IRMAA</b>: the income-related adjustment that raises a Medicare premium when income two years earlier was above a set level.</p>
   <p class="dim" style="font-size:var(--fs-small)">On effort, the vendor&rsquo;s own guidance: <q>Low and Medium work well for routine tasks and stretch your usage further.</q> <q>High offers the best overall balance of quality and speed.</q> <span class="conf h" data-src="src-effort" data-fact="claude-effort-menu">H</span></p>
+  <span class="plab">Six picks, one per task <span class="tsecs">about 3 minutes</span></span>
   <div class="panel quiz" id="tierQuiz" data-task="t-s12" data-comp="commit-first-mcq" data-commit-in="button.btn.sel"></div>
+  <div class="row" style="margin:-6px 0 12px"><button type="button" class="btn ghost mini" id="tierShow">Show the key without answering</button></div>
   <div class="readout" id="tierGrid" role="status" aria-live="polite"><span class="nil">The grid of your six choices against the key draws here after the sixth answer.</span></div>
   <div class="check" data-gate="g12"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Answer all six, then name the one task here you would not delegate at any tier.</div></div>
   <span class="src">Effort guidance: <b>Anthropic</b>, the Help Center article on the model menu and the developer guide to prompting the newest model. <span class="conf h" data-src="src-effort" data-fact="claude-effort-menu">H</span> <span class="conf h" data-src="src-anthropic-prompting-newest" data-fact="claude-effort-menu">H</span> &middot; Cost and score at High and at Max: Artificial Analysis, index version 5.0.2. <span class="conf m" data-src="src-aa-leaderboard" data-fact="aa-effort-variants-2026-12">M</span> &middot; The key is this page&rsquo;s own judgment, with its reason beside each task.</span>
@@ -2409,14 +2447,15 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  <div class="body">
   <div class="eyebrow"><span>04 &middot; The line</span><span class="mins">5 min</span></div>
   <h2>What May Never Be Entered Into a Third-Party Tool</h2>
-  <p class="big">Every item comes from the Cole file. Four of the eight belong on the left; three of those are the confidentiality landmines. Place each card in a bucket by dragging it, or select it and use the buttons under the deck. The check reports a count and nothing else. The key opens when every card is right, or when you ask for it after a check.</p>
+  <p class="big">Every item comes from the Cole file. Four of the eight belong on the left; three of those are the confidentiality landmines. Place each card in a bucket by dragging it, or select it and use the buttons under the deck. Then lock your sort: the key opens with your bucket beside each card.</p>
 
+  <span class="plab">Sort, then lock <span class="tsecs">about 3 minutes</span></span>
   <div class="sorter cardsort" data-task="t-s13" data-comp="two-bucket-sorter">
     <div>
       <div class="chiplist" id="csDeck" role="group" aria-label="Cards not yet placed"></div>
       <div class="row" role="group" aria-label="Place the selected card" style="margin-top:12px">
-        <button type="button" class="btn ghost mini" id="csTo0" disabled data-commit>Place in: Nonpublic personal information</button>
-        <button type="button" class="btn ghost mini" id="csTo1" disabled data-commit>Place in: Not identifying on its own</button>
+        <button type="button" class="btn ghost mini" id="csTo0" disabled>Place in: Nonpublic personal information</button>
+        <button type="button" class="btn ghost mini" id="csTo1" disabled>Place in: Not identifying on its own</button>
       </div>
     </div>
     <div class="boxes">
@@ -2425,14 +2464,15 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     </div>
   </div>
   <div class="row" style="margin:0 0 6px">
-    <button type="button" class="btn" id="csCheck" disabled>Check my work</button>
+    <button type="button" class="btn" id="csCheck" data-empty data-commit>Lock my sort</button>
+    <button type="button" class="btn ghost mini" id="csShow">Show the key without answering</button>
     <span class="dim mono" style="font-size:var(--fs-label)">placed: <b id="csPlaced">0</b> of 8</span>
     <span class="mono" id="csOut" role="status" aria-live="polite" style="font-size:var(--fs-small)"></span>
-    <button type="button" class="btn ghost mini" id="csShow" style="display:none">Show the key</button>
   </div>
   <div class="panel hidden" id="csKey" tabindex="-1">
     <span class="plab">The key, and why each card sits where it does</span>
     <div id="csKeyBody"></div>
+    <p class="dim" style="font-size:var(--fs-small);margin:12px 0 0">Swapping names for codes is pseudonymizing, and the file is still client data while the key exists. Session 3 does it.</p>
   </div>
 
   <div class="panel" style="border-color:var(--on);border-width:2px">
@@ -2449,9 +2489,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </section>
 
 <section class="slide apx" id="s14" data-nav="A10 · Regulation" data-insert-after="s13" data-tier="foundational">
-  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>A10 &middot; Existing FINRA Rules as Applied to AI</b><span>9 min &middot; foundational &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
+  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>A10 &middot; Existing FINRA Rules as Applied to AI</b><span>6 min &middot; foundational &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
  <div class="body">
-  <div class="eyebrow"><span>Appendix A10 &middot; Regulation</span><span class="mins">9 min</span></div>
+  <div class="eyebrow"><span>Appendix A10 &middot; Regulation</span><span class="mins">6 min</span></div>
   <h2>Existing FINRA Rules as Applied to AI</h2>
   <p class="big">FINRA's rules are technology-neutral. Regulatory Notice 24-09 creates no new obligations &mdash; it confirms the existing ones already reach this.</p>
 
@@ -2471,7 +2511,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   <h3>Six Failure Symptoms and Their Likely Causes</h3>
   <div class="panel" data-task="t-s14" data-comp="symptom-diagnoser" data-commit-in="#diagMechBtns button">
-    <span class="plab">Name the cause first <span class="tsecs">about 2 and a half minutes</span></span>
+    <span class="plab">Name the cause first <span class="tsecs">about 3 minutes</span></span>
     <p style="margin-top:0">Six things that go wrong. For each, name the cause before you read it. Pick a symptom, then pick the mechanism from this session that explains it.</p>
     <div class="row" id="diagBtns" role="group" aria-label="Six symptoms"></div>
     <div id="diagMech" class="hidden">
@@ -2479,6 +2519,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <div id="diagMechBtns" role="group" aria-label="Five mechanisms"></div>
     </div>
     <div class="readout" id="diagOut" role="status" aria-live="polite"><span class="nil">Select a symptom. Its cause stays closed until you have named one.</span></div>
+    <div class="row"><button type="button" class="btn ghost mini" id="diagShow">Show the key without answering</button></div>
     <table class="yk" id="diagStrip" aria-label="Your cause against the page's cause, one row for each symptom"></table>
     <div class="slab" style="margin-top:12px"><span>Progress</span><b id="diagScore">0 of 6 diagnosed</b></div>
   </div>
@@ -2493,7 +2534,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  <div class="body">
   <div class="eyebrow"><span>05 &middot; Your own account</span><span class="mins">10 min</span></div>
   <h2>Your Own Account: Instructions and One Skill</h2>
-  <p class="big">Four settings and one dial, set in your own account, each one chosen by the room, or by you if you are working alone. The task is the Case 1 task: turn the Cole intake notes into a one-page intake summary and a plain-language letter on the two risk profiles. Only the synthetic Cole material goes in, and no client detail ever does.</p>
+  <p class="big">Five steps, four settings and one dial, set in your own account, each one chosen by the room, or by you if you are working alone. The task is the Case 1 task: turn the Cole intake notes into a one-page intake summary and a plain-language letter on the two risk profiles. Only the synthetic Cole material goes in, and no client detail ever does.</p>
 
   <div class="panel" data-task="t-s14b" data-comp="builder-assembler">
     <span class="plab">Account builder &middot; each option is read aloud, the room picks, you click it here and make the same change in your account <span class="tsecs">about 5 minutes</span></span>
@@ -2519,24 +2560,25 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
     <span class="plab" style="margin-top:22px">The block your choices assemble</span>
     <div class="sampler lmout" id="ciOut" style="font-size:var(--fs-small);line-height:1.7"><span class="dim">Choose an option in each step. The block assembles here.</span></div>
-    <div class="row"><button type="button" class="btn" id="acLock" disabled data-commit>Lock my setup and compare with Case 1</button><span class="dim mono" style="font-size:var(--fs-label)">steps done: <b id="ciCount">0</b> of 5</span></div>
+    <div class="row"><button type="button" class="btn" id="acLock" data-empty data-commit>Lock my setup and compare</button><button type="button" class="btn ghost mini" id="acShow">Show the key without answering</button><span class="dim mono" style="font-size:var(--fs-label)">steps done: <b id="ciCount">0</b> of 5</span></div>
+    <p class="mono dim" id="acMsg" role="status" aria-live="polite" style="font-size:var(--fs-label);margin:6px 0 0">Choose an option in all five steps, then lock.</p>
     <div class="readout hidden" id="acCmp"></div>
   </div>
 
-  <div class="rnote"><span class="rh">How a skill is added</span>Zip the skill folder and upload the ZIP. Skills are available on Free, Pro, Max, Ultra, Team and Enterprise, and the upload needs the &ldquo;Code execution and file creation&rdquo; setting on: under Settings &rsaquo; Capabilities on a personal plan, and an organization policy on Team and Enterprise, where an administrator turns it on, not you. <span class="conf h" data-fact="claude-skills-format">H</span></div>
+  <div class="rnote"><span class="rh">How a skill is added</span>Zip the skill folder and upload the ZIP. Skills are available on Free, Pro, Max, Ultra, Team and Enterprise, and the upload needs the &ldquo;Code execution and file creation&rdquo; setting on: under Settings &rsaquo; Capabilities on a personal plan, and an organization policy on Team and Enterprise, where an administrator turns it on, not you. <span class="conf h" data-src="src-claude-skills-use" data-fact="claude-skills-format">H</span></div>
 
   <table class="dt tight">
     <thead><tr><th>What you want</th><th>Where it is set</th><th>Scope</th></tr></thead>
     <tbody>
-      <tr><td>Standing instructions about you and how you want responses: role, context, format, tone</td><td class="n">Settings &rsaquo; Profile</td><td>Every new conversation on your account</td></tr>
+      <tr><td>Standing instructions about you and how you want responses: role, context, format, tone</td><td class="n">Settings &rsaquo; Instructions (Instructions for Claude on the older Settings layout) <span class="conf h" data-src="src-personalization">H</span></td><td>Every new conversation on your account</td></tr>
       <tr><td>Writing style specifically</td><td class="n">Style selector in the conversation</td><td>Selected per conversation</td></tr>
       <tr><td>Instructions for one body of work only</td><td class="n">Project instructions</td><td>That project only</td></tr>
     </tbody>
   </table>
-  <p class="dim" style="font-size:var(--fs-small)">Changes to account-level preferences apply to <b>new</b> conversations, not the one you are in. If you set them and nothing changes, that is why. Interface labels move between releases, so if the path above does not match what you see, look under Settings first; the path here was accurate when this section was last revised.</p>
+  <p class="dim" style="font-size:var(--fs-small)">Changes to account-level preferences apply to <b>new</b> conversations, not the one you are in. If you set them and nothing changes, that is why. Interface labels move between releases, so if the label above does not match what you see, look under Settings first.</p>
 
   <div class="talk"><span class="th">What actually belongs in there</span>The instinct is to write a personality description. The useful content is closer to a standing brief: who you are professionally, what you are usually doing, what a good answer looks like, and what you never want.
-  <ul><li>Credential and role, because it changes the register and the assumed floor</li><li>The standing verification requirement, the single highest-value line for anyone doing this work</li><li>What never to include: no client-identifying detail, ever, in a standing instruction that will be attached to every future conversation. That is the deliberately wrong element in step 3</li></ul></div>
+  <ul><li>Credential and role, because it changes the register and the assumed floor</li><li>The standing verification requirement, the single highest-value line for anyone doing this work</li></ul></div>
 
   <div class="rnote"><span class="rh">Depth, if there is time</span>What a token is, and what one pass over the Cole documents costs on each tier: <a class="inl" href="#s5">A2 &middot; Token Counts and the Cost of a Document Pass</a> (5 min).</div>
 
@@ -2553,10 +2595,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <div class="phase" id="discPhase"></div>
 
   <div class="panel" data-task="t-s14c" data-comp="sealed-vote-debate">
-    <span class="plab" id="voteLab">First vote &mdash; commit before anyone speaks</span>
+    <span class="plab"><span id="voteLab">First vote: lock it before anyone speaks</span> <span class="tsecs">about 12 minutes in a room, with the defences and the second vote</span></span>
     <div class="vote" id="vote1"></div>
     <div class="sealed hidden" id="sealMsg">Vote sealed. Nothing is shown until the second vote is in.</div>
-    <div class="row" style="margin-top:12px"><button type="button" class="btn" id="toDefence" disabled data-commit>Lock it in &mdash; open defence</button></div>
+    <div class="row" style="margin-top:12px"><button type="button" class="btn" id="toDefence" data-empty data-commit>Lock my vote</button><button type="button" class="btn ghost mini" id="voteShow">Show the key without answering</button><span class="mono dim" id="voteMsg" role="status" aria-live="polite" style="font-size:var(--fs-label)">Pick one, then lock. The defence opens after.</span></div>
   </div>
 
   <div class="panel hidden" id="defencePanel">
@@ -2596,10 +2638,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <p class="big">You did it by hand: placed six tokens one at a time and watched each choice change the next list, asked one question three times and got three different dates, sorted this household&rsquo;s facts into what may and may not leave the building, and set up your own account for the Case 1 task. Sessions 2 through 5 all follow from that.</p>
 
   <div class="panel" data-task="t-s15" data-comp="timed-ritual">
-    <span class="plab">Closing check &middot; two minutes, in writing, then compare</span>
+    <span class="plab">Closing check &middot; in writing, then compare <span class="tsecs">about 3 minutes</span></span>
     <p style="margin-top:0">A model has just handed you a clean, confident, well-written answer about how much the Coles should convert to Roth. Name the one thing this session said you still cannot conclude from that, and say which part of the machine is the reason.</p>
     <textarea id="closeAns" aria-label="Your answer to the closing check" placeholder="One or two sentences, in your own words."></textarea>
-    <div class="row" style="margin-top:12px"><button type="button" class="btn" id="closeGo" data-commit data-commit-needs="textarea">Compare with the key</button></div>
+    <div class="row" style="margin-top:12px"><button type="button" class="btn" id="closeGo" data-empty data-commit data-commit-needs="textarea">Lock and compare</button><button type="button" class="btn ghost mini" id="closeShow">Show the key without answering</button></div>
     <div class="readout" id="closeOut" role="status" aria-live="polite"><span class="nil">Write your answer first, then open the key.</span></div>
     <div class="hidden" id="closeSelf">
       <span class="plab" style="margin-top:16px">Mark your own answer against the key</span>
@@ -2614,7 +2656,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   <p class="dim" id="doneLine" role="status" aria-live="polite" style="font-size:var(--fs-small)">The eight core sections each end in a locked answer. The count appears here when you open the key above. This count is not saved.</p>
 
-  <div class="talk"><span class="th">Handoff to Session 2</span>Session 1 explained why the machine produces what it produces and gave you no way to change it. <b>Session 2 is the first session in which you change the output</b>: prompt construction is the only control you have that operates before the sampler ever runs.</div>
+  <div class="talk"><span class="th">Handoff to Session 2</span>Session 1 explained why the machine writes a fluent answer that can be wrong, and set up your account. Session 2 starts from one such answer in a client email: you write the request so the answer can be checked, decide what a tool may do without you, and run four checks on a citation.</div>
 
   <div class="check" data-gate="g17"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Write your answer to the closing check, then compare it with the key.</div></div>
 
@@ -2649,43 +2691,44 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <tr><td>05 &middot; Your own account</td><td>Your Own Account: Instructions and One Skill</td><td class="n">10</td></tr>
       <tr><td>06 &middot; Discussion</td><td>Disclosure of AI Use to the Client</td><td class="n">15</td></tr>
       <tr><td>07 &middot; Close</td><td>The Closing Check on a Confident Answer</td><td class="n">4</td></tr>
-      <tr class="apxrow"><td>Appendix A1 &middot; Mechanism, deeper</td><td>N-gram Counting and Its Limits</td><td class="n">11</td></tr>
+      <tr class="apxrow"><td>Appendix A1 &middot; Mechanism, deeper</td><td>N-gram Counting and Its Limits</td><td class="n">2</td></tr>
       <tr class="apxrow"><td>Appendix A2 &middot; Tokens and price</td><td>Token Counts and the Cost of a Document Pass</td><td class="n">5</td></tr>
-      <tr class="apxrow"><td>Appendix A3 &middot; Mechanism, deeper</td><td>Words Laid Out So That Nearby Means Similar</td><td class="n">9</td></tr>
-      <tr class="apxrow"><td>Appendix A4 &middot; Failure mode</td><td>The Task a Transformer Cannot Reliably Learn</td><td class="n">9</td></tr>
-      <tr class="apxrow"><td>Appendix A5 &middot; Mechanism, deeper</td><td>Fitting a Model by Hand</td><td class="n">12</td></tr>
-      <tr class="apxrow"><td>Appendix A6 &middot; Lab</td><td>The Nine Controls Between the Model and Your Answer</td><td class="n">10</td></tr>
-      <tr class="apxrow"><td>Appendix A7 &middot; Capability against price</td><td>Tiers, Leaderboards, and the Other Assistants</td><td class="n">8</td></tr>
-      <tr class="apxrow"><td>Appendix A8 &middot; Your firm</td><td>What a Practice Pays in a Year</td><td class="n">7</td></tr>
+      <tr class="apxrow"><td>Appendix A3 &middot; Mechanism, deeper</td><td>Words Laid Out So That Nearby Means Similar</td><td class="n">2</td></tr>
+      <tr class="apxrow"><td>Appendix A4 &middot; Failure mode</td><td>The Task a Transformer Cannot Reliably Learn</td><td class="n">2</td></tr>
+      <tr class="apxrow"><td>Appendix A5 &middot; Mechanism, deeper</td><td>Fitting a Model by Hand</td><td class="n">3</td></tr>
+      <tr class="apxrow"><td>Appendix A6 &middot; Lab</td><td>The Nine Controls Between the Model and Your Answer</td><td class="n">6</td></tr>
+      <tr class="apxrow"><td>Appendix A7 &middot; Capability against price</td><td>Tiers, Leaderboards, and the Other Assistants</td><td class="n">7</td></tr>
+      <tr class="apxrow"><td>Appendix A8 &middot; Your firm</td><td>What a Practice Pays in a Year</td><td class="n">3</td></tr>
       <tr class="apxrow"><td>Appendix A9 &middot; Judgment</td><td>Assigning a Tier and an Effort Level to Six Tasks From This Case</td><td class="n">6</td></tr>
-      <tr class="apxrow"><td>Appendix A10 &middot; Regulation</td><td>Existing FINRA Rules as Applied to AI</td><td class="n">9</td></tr>
-      <tr class="nosum"><td>Break</td><td>Posted as a clock time, not a duration</td><td class="n">15</td></tr>
+      <tr class="apxrow"><td>Appendix A10 &middot; Regulation</td><td>Existing FINRA Rules as Applied to AI</td><td class="n">6</td></tr>
+      <tr class="nosum"><td>Break</td><td>Ten minutes, posted as a clock time</td><td class="n">10</td></tr>
       <tr class="nosum"><td>Reserve</td><td>Transitions and overrun, inside the 180-minute block</td><td class="n">15</td></tr>
-      <tr class="alloc"><td>Allocated</td><td>Core 60 + appendix 86; the core alone runs 60 minutes, and fits the hour</td><td class="n">146</td></tr>
+      <tr class="alloc"><td>Allocated</td><td>Core 60 + appendix 42; the core alone runs 60 minutes, and fits the hour</td><td class="n">102</td></tr>
     </tbody>
 <!-- APXBUDGET:END -->
   </table>
   </details>
 
   <p>BUS ADM X433.4 &mdash; AI Foundations for Financial Advisors &middot; Session 1 &middot; UC Berkeley Extension &middot; Instructor: Jared Winkers</p>
-  <p>The Cole household is synthetic and constructed for this course as a classroom anchor only. No real client data appears anywhere in this document. The frontier scatter reflects Artificial Analysis data pulled on 17 and 24 July 2026, the leaderboard snapshots were read on 11 October 2026, and Claude pricing is as of 11 October 2026. Verify every benchmark and price before relying on it.</p>
+  <p>The Cole household is synthetic and constructed for this course as a classroom anchor only. No real client data appears anywhere in this document. Section 05 contains one custom-instruction element that is deliberately wrong; it is labelled where it appears. The read date of each board and price is in the source list below. Verify every benchmark and price before relying on it.</p>
   <div data-case-sources>
   <h3 style="margin:22px 0 4px;font-size:var(--fs-body)">Sources cited in this session</h3>
   <ol class="srcs">
 <!-- SOURCES:BEGIN v1 -->
-<!-- generated by scripts/inject-sources.mjs from SOURCES.md — sha256 7776d3e2e4cf3233d58ce798598422dcdd4b635d0fa5c62898171ff80e782475 -->
+<!-- generated by scripts/inject-sources.mjs from SOURCES.md — sha256 2c1ebbf438f91b1579533ea6200c794158359fb80e7e949e58b42de142ab3fe3 -->
       <li id="src-pricing">Anthropic. <em>Pricing</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/about-claude/pricing">platform.claude.com/docs/en/about-claude/pricing</a> Retrieved 2026, November 14. Other sessions cite other retrievals of this page. Used for: per-token rates for the four current Claude models, the five-to-one output-to-input price ratio, cache and batch discounts, and the Cole document-pass arithmetic. <span class="conf h" data-src="src-pricing">H</span></li>
-      <li id="src-context-windows">Anthropic. <em>Context windows</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">platform.claude.com</a> Retrieved 2026, October 11. Other sessions cite other retrievals of this page. Used for: the definition of the context window, all the text the model can reference when generating a response, the response itself included, which is not the box you type in (Appendix A2). <span class="conf h" data-src="src-context-windows">H</span></li>
+      <li id="src-context-windows">Anthropic. <em>Context windows</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">platform.claude.com</a> Retrieved 2026, October 11. Other sessions cite other retrievals of this page. Used for: the definition of the context window, all the text the model can reference when generating a response, the response itself included, which is not the box you type in (Appendix A2, the glossary card, and the opening recall, item 1: one window per chat). <span class="conf h" data-src="src-context-windows">H</span></li>
       <li id="src-anthropic-terms">Anthropic. <em>Consumer Terms of Service, Commercial Terms of Service and Privacy Policy</em>. Anthropic, anthropic.com/legal. <a href="https://www.anthropic.com/legal/commercial-terms">anthropic.com/legal/commercial-terms</a> Retrieved 2026, October 27. Used for: the Commercial Terms' exclusion of training behind a Claude API key, in the live model console (above §01). <span class="conf h" data-src="src-anthropic-terms">H</span></li>
       <li id="src-effort">Anthropic. <em>Change the model, effort, and thinking settings</em>. support.claude.com article 8664678. <a href="https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings">support.claude.com</a> Retrieved 2026, October 27. Used for: that the model menu sets the model, the effort and thinking, that each model has a recommended level marked as the default, and that higher effort is more thorough, slower and uses limits faster (section 05, step 1b, and the glossary card). <span class="conf h" data-src="src-effort">H</span></li>
       <li id="src-memory">Anthropic. <em>Use Claude's chat search and memory to build on previous context</em>. support.claude.com article 11817273. <a href="https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context">support.claude.com</a> Retrieved 2026, December 8. Used for: the opening recall, item 1: that a new chat starts empty apart from what custom instructions and memory add. <span class="conf h" data-src="src-memory">H</span></li>
       <li id="src-models">Anthropic. <em>Models overview</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/models/overview">platform.claude.com/docs/en/models/overview</a> Retrieved 2026, October 11. Other sessions cite other retrievals of this page. Used for: the 1M-token context window of the current Claude models (Appendix A2). <span class="conf h" data-src="src-models">H</span></li>
-      <li id="src-personalization">Anthropic. <em>Understanding Claude's personalization features</em>. support.claude.com article 10185728. <a href="https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features">support.claude.com</a> Retrieved 2026, October 27. Used for: the opening recall, item 2: that custom instructions saved in Settings apply to every conversation on the account. <span class="conf h" data-src="src-personalization">H</span></li>
+      <li id="src-personalization">Anthropic. <em>Understanding Claude's personalization features</em>. support.claude.com article 10185728. <a href="https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features">support.claude.com</a> Retrieved 2026, October 27. Used for: the opening recall, item 2: account instructions apply to every conversation and project instructions to one project; and section 05: where custom instructions are set, under Instructions (Instructions for Claude on the older Settings layout). <span class="conf h" data-src="src-personalization">H</span></li>
       <li id="src-claude-pricing">Anthropic. <em>Plans and pricing</em>. claude.com. <a href="https://claude.com/pricing">claude.com/pricing</a> Retrieved 2026, November 14. Other sessions cite other retrievals of this page. Used for: the Pro and Max subscription prices set against metered API cost in the practice-cost comparison (Appendix A8). <span class="conf h" data-src="src-claude-pricing">H</span></li>
       <li id="src-anthropic-retention">Anthropic. <em>API and data retention</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/manage-claude/api-and-data-retention">platform.claude.com</a> Retrieved 2026, December 7. Used for: the API retention behind a Claude key, in the live model console (above §01). <span class="conf h" data-src="src-anthropic-retention">H</span></li>
       <li id="src-anthropic-api-credits">Anthropic. <em>API credits for Max, Ultra, and Team plans</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/about-claude/api-credits-for-subscribers">platform.claude.com</a> Retrieved 2026, December 8. Used for: a key issued from the course workspace draws on a class balance that stops when spent, with nothing charged to the student, in the live model console (above §01). <span class="conf h" data-src="src-anthropic-api-credits">H</span></li>
       <li id="src-anthropic-deprecations">Anthropic. (2026, November 23). <em>Model deprecations</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/about-claude/model-deprecations">platform.claude.com/docs/en/about-claude/model-deprecations</a> Retrieved 2026, November 14. Other sessions cite other retrievals of this page. Used for: the names of the four current Claude models in the tier table (Appendix A7); and that Claude models from Opus 4.7 on reject a temperature setting, so the live temperature panel runs on an older Claude model when a Claude key is connected (Appendix A6). <span class="conf h" data-src="src-anthropic-deprecations">H</span></li>
       <li id="src-api-migration-2026-10-21">Anthropic. <em>Migrating to API version 2026-10-21</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/api/migration-2026-10-21">platform.claude.com/docs/en/api/migration-2026-10-21</a> Retrieved 2026, December 8. Used for: why the live temperature panel pins API version 2023-06-01 as well as a 4.6-or-earlier model (Appendix A6). <span class="conf h" data-src="src-api-migration-2026-10-21">H</span></li>
+      <li id="src-claude-skills-use">Anthropic. <em>Use skills in Claude</em>. Claude Help Center, article 12512180. <a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">support.claude.com</a> Retrieved 2026, December 7. Used for: how a skill is added (a ZIP of the skill folder), the plans that offer skills, and the code execution setting the upload needs (section 05). <span class="conf h" data-src="src-claude-skills-use">H</span></li>
       <li id="src-claude-incognito">Anthropic. <em>Use incognito chats</em>. Claude Help Center, article 12260368. <a href="https://support.claude.com/en/articles/12260368-use-incognito-chats">support.claude.com/en/articles/12260368-use-incognito-chats</a> Retrieved 2026, October 27. Used for: the opening recall, item 4: that an incognito chat is kept out of history and memory and is still retained for 30 days by default. <span class="conf h" data-src="src-claude-incognito">H</span></li>
       <li id="src-claude-connectors">Anthropic. <em>Use connectors to extend Claude's capabilities</em>. Claude Help Center, article 11176164. <a href="https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities">support.claude.com</a> Retrieved 2026, October 27. Used for: the opening recall, item 3: that a connector reaches what the user's own login can reach and may be able to change it. <span class="conf h" data-src="src-claude-connectors">H</span></li>
       <li id="src-anthropic-aup">Anthropic. (2026, November 12). <em>Usage Policy</em>. Anthropic. <a href="https://www.anthropic.com/legal/aup">anthropic.com/legal/aup</a> Retrieved 2026, December 7. Used for: the two quotations in the section 06 complication: the finance entry in the high-risk uses, and the duty to tell the person who receives the advice that AI was used; and that a qualified person reviews such an output before it is delivered as advice. <span class="conf h" data-src="src-anthropic-aup">H</span></li>
@@ -2709,6 +2752,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <li id="src-chatgpt-pricing">OpenAI. <em>ChatGPT pricing</em>. chatgpt.com. <a href="https://chatgpt.com/pricing/">chatgpt.com/pricing</a> Retrieved 2026, December 8. Used for: the ChatGPT plan prices in the other-assistants table (Appendix A7). <span class="conf h" data-src="src-chatgpt-pricing">H</span></li>
       <li id="src-openai-prompt-guidance">OpenAI. <em>Using GPT-6.2</em>. OpenAI API docs. <a href="https://developers.openai.com/api/docs/guides/prompt-guidance">developers.openai.com/api/docs/guides/prompt-guidance</a> Retrieved 2026, December 7. Used for: that the current OpenAI reasoning models do not take a temperature setting (section 02). <span class="conf h" data-src="src-openai-prompt-guidance">H</span></li>
       <li id="src-rohrer">Rohrer, D., Dedrick, R. F., &amp; Stershic, S. (2015). <em>Interleaved practice improves mathematics learning</em>. Journal of Educational Psychology, 107(3), 900–908. <a href="https://doi.org/10.1037/edu0000001">doi.org/10.1037/edu0000001</a> Retrieved 2026, December 8. Used for: the interleaved deck order of the section 04 card sort. <span class="conf h" data-src="src-rohrer">H</span></li>
+      <li id="src-regsp">U.S. Securities and Exchange Commission. (2024, May 16). <em>Regulation S-P: Privacy of consumer financial information and safeguarding customer information, 2024 amendments</em>. SEC, Release Nos. 34-100155; IA-6604; IC-35193 (File No. S7-05-23). <a href="https://www.federalregister.gov/documents/2024/06/03/2024-11116/regulation-s-p-privacy-of-consumer-financial-information-and-safeguarding-customer-information">federalregister.gov</a> Retrieved 2026, December 8. Used for: that nonpublic personal information is the client information Regulation S-P protects, named in the glossary with Session 4 as where the rule is taught (section 01). <span class="conf h" data-src="src-regsp">H</span></li>
       <li id="src-sec-ai">U.S. Securities and Exchange Commission. (2024, March 18). <em>Enforcement actions against Delphia (USA) Inc. and Global Predictions, Inc.</em> SEC. <a href="https://www.sec.gov/newsroom/press-releases/2024-36">sec.gov/newsroom/press-releases/2024-36</a> Retrieved 2026, December 7. Used for: the AI-washing settlements and their penalty amounts. <span class="conf h" data-src="src-sec-ai">H</span></li>
       <li id="src-wolfram">Wolfram, S. (2023, February 14). <em>What is ChatGPT doing … and why does it work?</em> Stephen Wolfram Writings. <a href="https://writings.stephenwolfram.com/2023/02/what-is-chatgpt-doing-and-why-does-it-work/">writings.stephenwolfram.com</a> Retrieved 2026, December 7. Used for: next-token prediction, the temperature passage, tokens and the GPT-2 token values, embeddings and vector lengths, the parenthesis-counting limit, and the brain-scale comparison; also the assigned reading sections on the reading card. <span class="conf h" data-src="src-wolfram">H</span></li>
 <!-- SOURCES:END -->
@@ -3037,13 +3081,34 @@ var pips=all('button',rail);
 secs.forEach(function(s,i){if(!pips[i])return;
   if(s.classList.contains('apxdiv')){pips[i].classList.add('apxnav');pips[i].classList.add('apxidx')}
   else if(s.classList.contains('apx')){pips[i].classList.add('apxnav')}});
-/* Non-gating. Marks a work-along cue complete for feedback only; nothing is withheld. */
-function mark(id){if(done[id])return;done[id]=1;
+/* Non-gating. Marks a work-along cue complete for feedback only; nothing is withheld.
+   Control standard (instructor decision, 2026-12-10). A key opened without an answer earns
+   nothing: showing(fn) runs a reveal with the work-along cues switched off, and stdShow wires
+   the one "Show the key without answering" button beside a lock. Shift+U presses every one
+   of them, once. A lock is never disabled to make the learner finish: an incomplete press is
+   declined in words, and data-empty tells the outline that the press recorded nothing. */
+var SHOWING=0;
+function showing(fn){SHOWING++;try{fn()}catch(err){}SHOWING--}
+function mark(id){if(SHOWING)return;if(done[id])return;done[id]=1;
   var c=document.querySelector('[data-gate="'+id+'"]');
   if(c){c.classList.add('done');var m=c.querySelector('.mk');if(m)m.textContent='\u2713';
     var i=secs.indexOf(c.closest('section.slide'));if(pips[i])pips[i].classList.add('done')}}
 var REVEALERS=[];
 function onRevealAll(fn){REVEALERS.push(fn)}
+function stdShow(id,lock,open){var b=$(id);if(!b)return function(){};
+  function go(e){if(b.disabled)return;b.disabled=true;if(lock){lock.disabled=true;lock.setAttribute('data-empty','')}
+    var byBtn=!!(e&&e.type==='click');showing(function(){open(byBtn)})}
+  b.addEventListener('click',go);onRevealAll(go);
+  return function(){b.disabled=true}}
+var OTHER=' or use the other button to see the key without answering.';
+function setEmpty(b,empty){if(!b)return;if(empty)b.setAttribute('data-empty','');else b.removeAttribute('data-empty')}
+/* A box wider than its space says so and is a tab stop while it scrolls. */
+function scrollers(){all('table.dt,.egrid').forEach(function(w){
+  if(w.offsetParent!==null&&w.scrollWidth>w.clientWidth+1&&/auto|scroll/.test(getComputedStyle(w).overflowX)){w.classList.add('scrolls');w.setAttribute('tabindex','0');w.setAttribute('role','region');if(!w.getAttribute('aria-label')){w.setAttribute('aria-label','Scrolls sideways');w.setAttribute('data-sl','1')}}
+  else if(w.classList.contains('scrolls')){w.classList.remove('scrolls');w.removeAttribute('tabindex');w.removeAttribute('role');if(w.getAttribute('data-sl')){w.removeAttribute('aria-label');w.removeAttribute('data-sl')}}})}
+window.addEventListener('resize',scrollers);
+document.addEventListener('click',function(){window.setTimeout(scrollers,60)});
+window.addEventListener('load',scrollers);
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){
   if(e.isIntersecting){var i=secs.indexOf(e.target);pips.forEach(function(p,j){p.classList.toggle('on',j===i)})}})},
   {rootMargin:'-45% 0px -45% 0px'});secs.forEach(function(s){io.observe(s)})}
@@ -3053,13 +3118,18 @@ document.addEventListener('keydown',function(e){
      the override: a capital U typed into a text box revealed every withheld panel.
      It is first now, and it tests contenteditable as well. */
   var ae=document.activeElement,tg=(ae&&ae.tagName)||'';
-  if(tg==='TEXTAREA'||tg==='INPUT'||(ae&&ae.isContentEditable))return;
+  if(tg==='TEXTAREA'||tg==='INPUT'||tg==='SELECT'||(ae&&ae.isContentEditable))return;
   if(e.shiftKey&&(e.key==='U'||e.key==='u')){
-    all('[data-gate]').forEach(function(c){mark(c.dataset.gate)});
-    /* The live console stays closed: it needs a key, and Shift+U is not a connection (F34). */
-    all('.hidden').forEach(function(x){if(x.id==='lmBody'||x.hasAttribute('data-lm-live'))return;x.classList.remove('hidden')});
+    /* One-way, since 2026-12-10. It presses every "Show the key without answering" button:
+       no cue turns green, no outline check is earned, nothing else is unhidden, and a second
+       press does nothing. The live console stays closed: it needs a key, and Shift+U is not
+       a connection (F34). */
+    if(document.body.classList.contains('reveal'))return;
+    document.body.classList.add('reveal');
     REVEALERS.forEach(function(f){try{f()}catch(err){}});
-    $('ovr').textContent='All revealed';return}
+    $('ovr').textContent='Every key shown';window.setTimeout(scrollers,60);return}
+  /* An arrow pressed on a control inside a task belongs to that control, not to the page. */
+  if(tg==='BUTTON'&&ae.closest&&ae.closest('[data-task],.check'))return;
   /* Escape is the case dialog's, and the dialog's own generated controller
      handles it. It used to be swallowed here, before the controller existed. */
   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
@@ -3088,8 +3158,10 @@ function pickRow(host,opts,onpick){
     v=+b.dataset.i;all('button[data-i]',host).forEach(function(x){var on=x===b;x.classList.toggle('act',on);x.setAttribute('aria-pressed',on?'true':'false')});
     if(onpick)onpick(v)});
   return {get:function(){return v},
-    lock:function(key){locked=true;all('button[data-i]',host).forEach(function(x){x.disabled=true;
-      if(key!=null&&+x.dataset.i===key)x.classList.add('keyed')})},
+    lock:function(key,made){locked=true;all('button[data-i]',host).forEach(function(x){x.disabled=true;var me=v!=null&&+x.dataset.i===v;
+      if(key!=null&&+x.dataset.i===key)x.classList.add('keyed');
+      if(me&&made===false){x.classList.remove('act');x.setAttribute('aria-pressed','false')}
+      else if(me&&!x.querySelector('.ytag'))x.insertAdjacentHTML('beforeend',' <span class="ytag">(your pick)</span>')})},
     isLocked:function(){return locked}}}
 function gapTrack(o){
   var f=o.log?function(v){return (Math.log(v)-Math.log(o.min))/(Math.log(o.max)-Math.log(o.min))*100}
@@ -3106,56 +3178,70 @@ function gapTrack(o){
   return h}
 
 /* ===== START: four questions from the setup page (retrieval-bridge) =====
-   Every key restates text on session-0.1/index.html (sections 01, 03, 05 and 07)
-   as rebuilt on 2026-12-09; re-derive the four if that page changes. Nothing is
-   scored: the marks are the learner's own, held in one array, gone on reload. */
+   Multiple choice since 2026-12-10 (instructor answer 2): four items, four options each, and the
+   first pick locks an item. Every key restates the core of session-0.1/index.html as rebuilt on
+   2026-12-10 (sections 01, 02, 03, 05, 07 and 08); every wrong option names the misconception and
+   the setup-page section that teaches it, and every key says where this session uses it. Re-derive
+   the four if that page changes. The same four run as Zoom polls (instructor-notes/session-1-polls.md).
+   Nothing is scored or kept: the answers live in one array and are gone on reload. */
 var BR1=[
- {q:'You finish one task and start a new chat. What does the new chat start with?',
-  k:'An empty window, plus whatever your custom instructions and memory add. Nothing from the earlier chat comes along unless you paste it in.',
-  to:'Appendix A2',toS:'A2'},
- {q:'You saved custom instructions in Settings last week. Which chats follow them, and what must never be written there?',
-  k:'Every conversation on your account, including ones you have not started yet. No client name, account number or other identifying detail.',
-  to:'section 05',toS:'05'},
- {q:'You connect Claude to a file-storage service. What can it reach there?',
-  k:'Whatever your own login can reach in that service, and connecting may let it change what is there. That is why no work system is connected in this course.',
-  to:'section 04',toS:'04'},
- {q:'You close an incognito chat. Is it gone?',
-  k:'Gone from your history and from memory, and still retained: 30 days by default. Incognito is not a client-data setting.',
-  to:'section 04',toS:'04'}];
+ {q:'You finish one task and click New chat, outside any project, with memory and chat search off. What does the new chat start with?',
+  o:['An empty window, plus your custom instructions','Everything from the chat you just left: it is the same assistant','The PDF you attached in the last chat','The instructions of your coursework project'],a:'a',to:'05',
+  fb:{a:'Right. Each chat has its own context window, and your account instructions come into every new chat; with memory and chat search off, nothing else does. Section 05 writes those instructions.',
+      b:'Not quite: the key is (a). One assistant that remembers the conversation is the picture to unlearn. Each chat has its own window, and those messages stayed in the other one. Setup page, section 01.',
+      c:'Not quite: the key is (a). An attached document is part of the window of the chat it was attached to; in a new chat you attach it again. Setup page, section 01.',
+      d:'Not quite: the key is (a). Project instructions apply only to chats inside that project, and this chat was opened outside it. Setup page, section 02.'}},
+ {q:'You are about to save this line: \u201cMy client '+COLE.megShort+' prefers a phone call to email.\u201d Where does it belong?',
+  o:['In your custom instructions, so every chat knows it','In the instructions of a Cole project, so only that work sees it','In memory: tell Claude once and let it keep the fact','In no instruction box: it identifies a client'],a:'d',to:'05',
+  fb:{a:'Not quite: the key is (d). Account instructions are added to every chat, including the ones you have forgotten about, and a client\u2019s name would ride along into all of them. Setup page, section 03.',
+      b:'Not quite: the key is (d). Closer, and still no. A project narrows who sees a rule; it does not make a consumer account a place for client identifiers. Setup page, section 03.',
+      c:'Not quite: the key is (d). Memory keeps almost anything you say about a client; an account number is among the few things it never saves. That is why the setup page has you delete any memory topic that describes a client. Setup page, section 08.',
+      d:'Right. It identifies a client, and that stays out of every instruction box. Section 05 puts one element like it among seven, labelled as the wrong one.'}},
+ {q:'An adviser connects Claude to her firm\u2019s file storage to summarise one client folder. What can Claude now reach there?',
+  o:['Only the folder she asked about','Every folder her login can open, to read but not to change','Every folder her login can open, and possibly the power to change files','Every folder in the firm\u2019s storage, including ones her login cannot open'],a:'c',to:'04',
+  fb:{a:'Not quite: the key is (c). \u201cClaude gets what I asked about\u201d is the picture to unlearn. It inherits her permissions, so it reaches every client folder her login can open. Setup page, section 05.',
+      b:'Not quite: the key is (c). Connecting grants permission to access and potentially change data, so changing or deleting files is in reach wherever her login can. Setup page, section 05.',
+      c:'Right. It inherits her permissions: what she can reach, and potentially change. Section 04 draws the line that makes this matter: what may never enter a third-party tool.',
+      d:'Not quite: the key is (c). It inherits her permissions and no more, so the partners-only folder her login cannot open stays closed. Setup page, section 05.'}},
+ {q:'You close an incognito chat. Which statement is true?',
+  o:['It is deleted everywhere the moment you close it','It stays out of your history and memory, and is kept for 30 days by default','It is invisible to your organization on every plan','It stays in your history, and memory learns nothing from it'],a:'b',to:'04',
+  fb:{a:'Not quite: the key is (b). The word promises it, and a browser\u2019s private window trained us to expect it. It leaves your history and memory, not the storage behind them: incognito chats are retained for 30 days by default. Setup page, section 07.',
+      b:'Right. It leaves your history and your memory, not the storage behind them. Incognito is not a client-data setting; section 04 says what is.',
+      c:'Not quite: the key is (b). On a personal plan there is no organization to see it. On Team and Enterprise plans, incognito chats are included in the organization\u2019s data exports and follow its retention policy. Setup page, section 07.',
+      d:'Not quite: the key is (b). That is a chat started with Memory switched off in the + menu: it stays in your history. An incognito chat is saved to neither. Setup page, section 08.'}}];
 (function(){
-  var host=$('brItems');if(!host)return;
-  var mk=[null,null,null,null],open=[0,0,0,0];
-  host.innerHTML=BR1.map(function(b,i){
-    return '<div class="britem" data-bi="'+i+'"><label for="br'+i+'"><b>'+(i+1)+'.</b> '+b.q+'</label>'+
-      '<textarea id="br'+i+'" style="margin-top:8px" placeholder="A few words. A guess counts."></textarea>'+
-      '<div class="row" style="margin-top:8px"><button type="button" class="btn ghost mini" data-bo="'+i+'">Show the answer</button></div>'+
-      '<div class="readout hidden" data-bk="'+i+'"></div></div>'}).join('');
+  var host=$('brQuiz');if(!host)return;
+  var res=[null,null,null,null],L='abcd',S={ok:'Right',bad:'Missed',shown:'Shown'};
+  host.innerHTML=BR1.map(function(it,i){
+    return '<div class="qitem" data-bi="'+i+'"><span class="qtext" id="brq'+i+'"><b>'+(i+1)+'.</b> '+it.q+'</span>'+
+      '<div class="row qbtns" role="group" aria-labelledby="brq'+i+'">'+it.o.map(function(t,j){
+        return '<button type="button" class="btn sel mini" aria-pressed="false" data-k="'+L.charAt(j)+'">('+L.charAt(j)+') '+t+'</button>'}).join('')+'</div>'+
+      '<div class="qfb" role="status" aria-live="polite"></div></div>'}).join('');
   function strip(){
-    var L=['Missed','Had part','Had it'],n=0;
-    $('brStrip').innerHTML=BR1.map(function(b,i){var m=mk[i];if(m!=null)n++;
-      return '<div class="sc '+(m==null?'sx':'s'+m)+'">'+(i+1)+' \u00b7 '+(m==null?'Not marked':L[m])+'<small>feeds '+b.toS+'</small></div>'}).join('');
-    var c=[0,0,0];mk.forEach(function(m){if(m!=null)c[m]++});
-    $('brSum').textContent=n?('Marked '+n+' of 4: had it '+c[2]+', had part '+c[1]+', missed '+c[0]+'. Nothing here is scored or kept.'):'Nothing marked yet. Nothing here is scored or kept.'}
-  function show(i){
-    if(open[i])return;open[i]=1;
-    var ta=$('br'+i),box=host.querySelector('[data-bk="'+i+'"]');
-    ta.readOnly=true;
-    box.className='readout on';
-    box.innerHTML='<span class="cz">The setup page\u2019s answer</span>'+BR1[i].k+
-      '<div class="row" role="group" aria-label="Mark your answer to question '+(i+1)+'" style="margin-top:10px">'+
-      '<button type="button" class="btn sel mini" data-bm="2">Had it</button><button type="button" class="btn sel mini" data-bm="1">Had part</button><button type="button" class="btn sel mini" data-bm="0">Missed</button></div>'+
-      '<p class="dim" data-bf style="font-size:var(--fs-small);margin:8px 0 0" role="status" aria-live="polite">Mark your own answer against it.</p>';
-    host.querySelector('[data-bo="'+i+'"]').disabled=true}
-  host.addEventListener('click',function(e){
-    var o=e.target.closest('[data-bo]');if(o){show(+o.dataset.bo);return}
-    var m=e.target.closest('[data-bm]');if(!m)return;
-    var it=m.closest('.britem'),i=+it.dataset.bi,v=+m.dataset.bm;mk[i]=v;
-    all('[data-bm]',it).forEach(function(x){x.classList.toggle('act',x===m);x.setAttribute('aria-pressed',x===m?'true':'false')});
-    it.querySelector('[data-bf]').textContent=v===2?'Carried over from the setup page.':
-      (v===1?'Read the key once more aloud. The part you dropped is the part '+BR1[i].to+' depends on.':
-             'Expected: the setup page is a week old. '+BR1[i].to.charAt(0).toUpperCase()+BR1[i].to.slice(1)+' returns to this.');
-    strip();if(open.every(function(x){return x}))mark('g1b')});
-  onRevealAll(function(){BR1.forEach(function(_,i){show(i)})});
+    var n=0,right=0;
+    $('brStrip').innerHTML=BR1.map(function(it,i){var r=res[i];if(r==='ok'||r==='bad')n++;if(r==='ok')right++;
+      return '<div class="sc '+(r==='ok'?'s2':(r==='bad'?'s0':'sx'))+'">'+(i+1)+' \u00b7 '+(S[r]||'Not yet')+'<small>used in \u00a7'+it.to+'</small></div>'}).join('');
+    $('brStrip').setAttribute('aria-label','Your four answers: '+BR1.map(function(it,i){return (i+1)+' '+(S[res[i]]||'not yet').toLowerCase()}).join(', '));
+    var g=$('brSum');
+    if(res.indexOf(null)>=0){g.textContent=n?'Answered '+n+' of 4. Nothing here is scored or kept.':'Nothing answered yet. Nothing here is scored or kept.';return}
+    if(!n){g.textContent='Every key shown without an answer. Each one says where this session uses it.';return}
+    var miss=[];res.forEach(function(r,i){if(r==='bad')miss.push(i)});
+    g.innerHTML='<b>'+right+' of '+n+' answered right.</b> '+(miss.length?miss.map(function(i){return 'Question '+(i+1)+' comes back in section '+BR1[i].to+'.'}).join(' '):'Sections 04 and 05 build on all four.')+' Nothing here is scored or kept.'}
+  function settle(i,pick){
+    var it=BR1[i],q=host.querySelector('[data-bi="'+i+'"]');if(!q||q.classList.contains('done'))return;
+    q.classList.add('done');
+    all('.qbtns button',q).forEach(function(b){var k=b.dataset.k;b.disabled=true;
+      if(k===it.a)b.classList.add('keyed');
+      if(k===pick){b.classList.add('picked');b.classList.add(k===it.a?'ok':'bad');b.setAttribute('aria-pressed','true');
+        b.insertAdjacentHTML('beforeend',' <span class="ytag">(your pick)</span>')}});
+    var fb=q.querySelector('.qfb');
+    if(pick==null){res[i]='shown';fb.className='qfb';fb.innerHTML='<b>Shown without an answer. The key is ('+it.a+').</b> '+it.fb[it.a].replace(/^Right\.\s*/,'')}
+    else{res[i]=pick===it.a?'ok':'bad';fb.className='qfb '+(pick===it.a?'right':'wrong');fb.innerHTML=it.fb[pick]}
+    strip()}
+  host.addEventListener('click',function(e){var b=e.target.closest('.qbtns button');if(!b||b.disabled)return;
+    settle(+b.closest('.qitem').dataset.bi,b.dataset.k);
+    if(res.indexOf(null)<0)$('brShow').disabled=true});
+  stdShow('brShow',null,function(){BR1.forEach(function(_,i){settle(i,null)})});
   strip()})();
 
 /* ===== CASE MODAL ===== */
@@ -3226,7 +3312,7 @@ var CASEV=[
    {where:'Open item',why:'The successor agent and the missing trust are on the page. They are a drafting job for counsel and do not change the numbers.'},
    {where:'Open item',why:'It changes the route a conversion would take, not whether conversion is the question. The memo is re-run, not followed.'},
    {where:'Open item',why:'The cover falls away on the same clock as the paychecks. It is a gap to size once the dates are fixed.'}];
-  var rank=[],locked=false,moved={m:false,d:false};
+  var rank=[],locked=false,shown=false,moved={m:false,d:false};
   var ms=COLE.megRiskScore,ds=COLE.davidRiskScore,gap=ds-ms;
   function letter(d){return Math.abs(d)<10?'A':(d<0?'B':'C')}
   function pts(n){return n+' point'+(n===1?'':'s')}
@@ -3258,8 +3344,13 @@ var CASEV=[
     $('caseRanked').textContent=rank.length;
     $('caseMegV').textContent=moved.m?rm.value:'?';$('caseDavidV').textContent=moved.d?rd.value:'?';
     var ready=rank.length===3&&moved.m&&moved.d;
-    $('caseCommit').disabled=locked||!ready;
-    $('caseMsg').textContent=locked?'Locked. The reveal is open below.':(ready?'Ready. Commit both answers.':'Rank three facts and move both markers.')}
+    if(locked)$('caseCommit').disabled=true;else setEmpty($('caseCommit'),!ready);
+    $('caseMsg').textContent=locked?(shown?'Key shown. Nothing was locked.':'Locked. The reveal is open below.'):(ready?'Ready. Lock both.':cap(need())+'.')}
+  function need(){var m=[],k=3-rank.length;
+    if(k)m.push(k===3?'rank three facts':'rank '+(k===1?'one more fact':'two more facts'));
+    if(!moved.m||!moved.d)m.push(!moved.m&&!moved.d?'move both markers':'move '+(moved.m?'David\u2019s':'Meg\u2019s')+' marker');
+    return m.join(' and ')}
+  function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
   function tally(){
     if(!$('caseTallyBars'))return;
     var c={},s=0;CASEV.forEach(function(o){var e=document.querySelector('[data-ct="'+o.k+'"]');
@@ -3309,17 +3400,18 @@ var CASEV=[
     paint()});
   rm.addEventListener('input',function(){moved.m=true;paint()});
   rd.addEventListener('input',function(){moved.d=true;paint()});
+  /* Control standard: the lock is never disabled to make the learner finish; an incomplete
+     press is declined in words. The show button opens the same reveal with no marker, earns
+     nothing, and is the one Shift+U presses (then without moving the page). */
+  var off=stdShow('caseSkip',$('caseCommit'),function(byBtn){if(locked)return;shown=true;lock();reveal(false);paint();if(byBtn)done()});
   $('caseCommit').onclick=function(){
-    if(locked||rank.length<3||!moved.m||!moved.d)return;
-    lock();reveal(true);paint();done()};
-  if($('caseSkip'))$('caseSkip').onclick=function(){
     if(locked)return;
-    lock();reveal(false);paint();done()};
+    if(rank.length<3||!moved.m||!moved.d){$('caseMsg').textContent='Not locked yet. '+cap(need())+' first,'+OTHER;return}
+    off();lock();reveal(true);paint();done()};
   if($('caseTallyIn')){
     $('caseTallyIn').innerHTML=CASEV.map(function(o){
       return '<label class="mono dim" style="font-size:12px">'+o.k+' <input type="text" inputmode="numeric" data-ct="'+o.k+'" placeholder="0" style="width:70px" aria-label="Chat count for answer '+o.k+'"></label>'}).join('');
     all('[data-ct]').forEach(function(i){i.addEventListener('input',tally)})}
-  if(typeof onRevealAll==='function')onRevealAll(function(){if(!locked){lock();reveal(false);paint()}});
   paint()})();
 
 /* ===== 01 PREDICTION ===== */
@@ -3386,11 +3478,11 @@ function s2paths(mine){
   var names=S2ORDER.map(function(k){return S2[0][k][0]});
   $('s2stemQ').textContent=S2STEM;
   var a=pickRow($('s2p1'),names,ready),b=pickRow($('s2p2'),names,ready);
-  function ready(){var ok=a.get()!=null&&b.get()!=null;$('s2lock').disabled=s2locked||!ok;
+  function ready(){var ok=a.get()!=null&&b.get()!=null;if(!s2locked)setEmpty($('s2lock'),!ok);
     $('s2lockMsg').textContent=s2locked?'Locked.':(ok?'Ready. Lock both.':'Pick one in each row.')}
   var MK=S2ORDER.indexOf(0),TK=S2ORDER.indexOf(S2TRUE[0]);
   function open(fb){
-    a.lock(MK);b.lock(TK);$('s2lock').disabled=true;$('s2lockMsg').textContent=fb?'Locked.':'Key shown; nothing was locked.';
+    a.lock(MK,fb);b.lock(TK,fb);$('s2lock').disabled=true;$('s2lockMsg').textContent=fb?'Locked.':'Key shown; nothing was locked.';
     var mp=(S2[0][0][1]*100).toFixed(0),tp=(S2[0][S2TRUE[0]][1]*100).toFixed(0);
     var h='<span class="cz">'+(fb?'Your two picks against the key':'The key')+'</span>';
     if(fb){var m=a.get(),t=b.get(),mok=m===MK,tok=t===TK;
@@ -3406,8 +3498,12 @@ function s2paths(mine){
     else h+='The model ranks “'+names[MK]+'” first at '+mp+'%. The file says “'+names[TK]+'”, which the model ranks second at '+tp+'%.';
     $('s2fb').className='readout on';$('s2fb').innerHTML=h;
     $('s2build').classList.remove('hidden');s2draw()}
-  $('s2lock').onclick=function(){if(s2locked||a.get()==null||b.get()==null)return;s2locked=true;G2.lock=1;open(true);checkG2()};
-  onRevealAll(function(){if(!s2locked){s2locked=true;s2keyed=true;open(false)}else s2keyed=true;s2paths(s2idx.length===S2.length)});
+  var off=stdShow('s2Show',$('s2lock'),function(){if(s2locked)return;s2locked=true;s2keyed=true;open(false);s2paths(s2idx.length===S2.length)});
+  $('s2lock').onclick=function(){if(s2locked)return;
+    if(a.get()==null||b.get()==null){$('s2lockMsg').textContent=(a.get()==null&&b.get()==null?'Nothing picked yet. Pick one in each row':'One row has no pick yet. Pick it')+' first,'+OTHER;return}
+    off();s2locked=true;G2.lock=1;open(true);checkG2()};
+  /* Shift+U after a lock still sets the three paths side by side. */
+  onRevealAll(function(){if(!s2keyed){s2keyed=true;s2paths(s2idx.length===S2.length)}});
 })();
 $('s2reset').onclick=function(){s2i=0;s2path=[];s2idx=[];s2draw()};
 
@@ -3480,7 +3576,7 @@ function build(){
   $('cBig').textContent=fmt(Object.keys(BG[1]||{}).reduce(function(a,k){return a+Object.keys(BG[1][k]).length},0))}
 function pick(m){var tot=0,k;for(k in m)tot+=m[k];var r=Math.random()*tot;for(k in m){r-=m[k];if(r<=0)return k}return k}
 var G3={ng:0,wg:0,wall:0};
-function checkG3(){if(G3.wall)mark('g3')}
+function checkG3(){if(G3.wall&&G3.ng&&G3.wg)mark('g3')}
 function ngGen(n){
   var out='';
   if(n===1){for(var i=0;i<400;i++)out+=pick(LS)}
@@ -3537,10 +3633,11 @@ $('nSlide').addEventListener('input',wallDraw);wallDraw();
 /* A1 estimate. Key 3: 40,000 squared is 1.6 billion, under about 400 billion words;
    40,000 cubed is Wolfram's 60 trillion, over it. Re-derive if VOCAB or TEXTWORDS change. */
 (function(){
-  var pr=pickRow($('wallPick'),['2 words','3 words','4 words','5 words','6 words','7 words','8 words'],function(){$('wallLock').disabled=false});
   var locked=false;
+  var pr=pickRow($('wallPick'),['2 words','3 words','4 words','5 words','6 words','7 words','8 words'],function(){if(!locked){setEmpty($('wallLock'),false);$('wallMsg').textContent='Ready. Lock my guess.'}});
   function open(g){
-    locked=true;pr.lock(1);$('wallLock').disabled=true;$('wallReveal').classList.remove('hidden');
+    locked=true;pr.lock(1,!!g);$('wallLock').disabled=true;$('wallReveal').classList.remove('hidden');
+    $('wallMsg').textContent=g?'Locked.':'Key shown. No guess was locked.';
     if(g){WALLG=g;$('nSlide').value=g}
     wallDraw();
     var t;
@@ -3551,13 +3648,15 @@ $('nSlide').addEventListener('input',wallDraw);wallDraw();
     else t='<span class="cz">You said '+g+'. The wall is at 3</span>Much sooner. By three words the possible sequences outnumber the text by about 150 to 1. By twenty, Wolfram\u2019s \u201cessay fragment\u201d, there are more than particles in the universe.';
     if(g>3)t+='<div class="fx">Your guess sits about 10<sup>'+Math.round((g-3)*Math.log10(VOCAB))+'</sup> times past the wall: each extra word multiplies the count by 40,000.</div>';
     $('wallFb').className='readout '+(g===3?'on':'bad');if(!g)$('wallFb').className='readout on';
-    $('wallFb').innerHTML=t;G3.wall=1;checkG3()}
-  $('wallLock').onclick=function(){if(locked||pr.get()==null)return;open(pr.get()+2)};
-  onRevealAll(function(){if(!locked)open(0)});
+    $('wallFb').innerHTML=t;if(g){G3.wall=1;checkG3()}}
+  var off=stdShow('wallShow',$('wallLock'),function(){if(!locked)open(0)});
+  $('wallLock').onclick=function(){if(locked)return;
+    if(pr.get()==null){$('wallMsg').textContent='No length picked yet. Pick one first,'+OTHER;return}
+    off();open(pr.get()+2)};
 })();
 
 /* ===== 03 MODEL FIT + SCALE ===== */
-var G4={fit:0,guess:0};
+var G4={fit:0,pred:0};
 function checkG4(){if(G4.fit&&G4.pred)mark('g4')}
 /* Best reachable loss for each form, read off this page's own "Fit it for me".
    Re-derive if FLOORS, FALL or FORMS change. */
@@ -3608,7 +3707,7 @@ function fitDraw(){
   $('lossBar').className='lossbar'+(l<0.02?' good':'');
   $('lossBar').querySelector('span').style.width=Math.max(2,Math.min(100,l/1.5*100))+'%';
   if(l<0.02){$('fitOut').className='readout on';
-    $('fitOut').innerHTML='<span class="cz">Fitted</span>Loss '+l.toFixed(4)+'. You minimised a loss function by turning '+FORMS[mf].n+' knobs. Training does the same with 175 billion, using calculus instead of your hand.';
+    $('fitOut').innerHTML='<span class="cz">Fitted</span>Loss '+l.toFixed(4)+'. You minimised a loss function by turning '+FORMS[mf].n+' knobs. Training does the same with billions of knobs, using calculus instead of your hand.';
     G4.fit=1;checkG4()}
   else if(mf==='sin'){$('fitOut').className='readout bad';
     $('fitOut').innerHTML='<span class="cz">Wrong structure</span>Same number of knobs as the quadratic, and it cannot fit at any setting: its best is 0.41. The failure is in the form, chosen before any data arrived.'}
@@ -3629,9 +3728,9 @@ knobs();fitDraw();
           'Right. The data bend, and only this form can.',
           'It has as many knobs as the curve. Knobs are not the point: its shape is wrong for this data, and its best is 0.41.',
           'This is the belief the section is here to break. More turning does not help a form that cannot take the shape. The line stops at 0.053 and the wave at 0.41.'];
-  var locked=false,pr=pickRow($('formPick'),O,function(){$('formLock').disabled=false});
+  var locked=false,pr=pickRow($('formPick'),O,function(){if(!locked)setEmpty($('formLock'),false)});
   function open(made){
-    locked=true;var v=pr.get();pr.lock(1);$('formLock').disabled=true;
+    locked=true;var v=pr.get();pr.lock(1,made);$('formLock').disabled=true;$('formAfter').classList.remove('hidden');
     var lo=Math.log(0.002),hi=Math.log(0.6),w=function(x){return ((Math.log(x)-lo)/(hi-lo)*100).toFixed(1)};
     var rows=[['Straight line',FITFLOOR.lin,0],['Curve',FITFLOOR.quad,1],['Wave',FITFLOOR.sin,2]].map(function(r){
       var ring=made&&(v===r[2]||v===3);
@@ -3639,9 +3738,11 @@ knobs();fitDraw();
     $('formFb').className='readout '+(made&&v!==1?'bad':'on');
     $('formFb').innerHTML='<span class="cz">'+(made?'You said: '+O[v].toLowerCase()+'. The key: only the curve':'The key: only the curve')+'</span>'+(made?FB[v]:FB[1])+
       '<span class="plab" style="margin-top:12px">Best reachable loss for each form, log scale. The dashed line is the 0.02 target</span>'+rows;
-    G4.pred=1;checkG4()}
-  $('formLock').onclick=function(){if(!locked&&pr.get()!=null)open(true)};
-  onRevealAll(function(){if(!locked)open(false)});
+    if(made){G4.pred=1;checkG4()}}
+  var off=stdShow('formShow',$('formLock'),function(){if(!locked)open(false)});
+  $('formLock').onclick=function(){if(locked)return;
+    if(pr.get()==null){$('formFb').className='readout';$('formFb').innerHTML='<span class="nil">Nothing picked yet. Pick one first,'+OTHER+'</span>';return}
+    off();open(true)};
 })();
 
 var GUESS=[
@@ -3655,20 +3756,29 @@ var GUESS=[
   var h='';
   GUESS.forEach(function(g,i){h+='<div style="margin-bottom:18px"><div class="slab"><span>'+g.q+'</span><b id="gv'+i+'">?</b></div>'+
     '<input type="range" id="gs'+i+'" min="'+g.min+'" max="'+g.max+'" step="0.01" value="'+((g.min+g.max)/2)+'" aria-label="'+g.q+'">'+
-    '<div class="readout" id="go'+i+'" style="min-height:auto;padding:10px 13px"><span class="nil">Move the slider, then check.</span></div></div>'});
-  h+='<div class="row"><button type="button" class="btn" id="guessGo" disabled>Check all three</button></div>';
+    '<div class="readout" id="go'+i+'" style="min-height:auto;padding:10px 13px"><span class="nil">Move the slider to your guess.</span></div></div>'});
+  h+='<div class="row"><button type="button" class="btn" id="guessGo" data-empty>Lock my three guesses</button><button type="button" class="btn ghost mini" id="guessShow">Show the key without answering</button>'+
+    '<span class="mono dim" id="guessMsg" role="status" aria-live="polite" style="font-size:var(--fs-label)">Move all three sliders, then lock.</span></div>';
   $('guessPanel').innerHTML=h;
-  var gm=[0,0,0];
-  GUESS.forEach(function(g,i){var upd=function(){gm[i]=1;$('gv'+i).textContent=fmt(Math.round(Math.pow(10,parseFloat($('gs'+i).value))));$('guessGo').disabled=gm.indexOf(0)>=0};
+  var gm=[0,0,0],locked=false;
+  GUESS.forEach(function(g,i){var upd=function(){if(locked)return;gm[i]=1;$('gv'+i).textContent=fmt(Math.round(Math.pow(10,parseFloat($('gs'+i).value))));setEmpty($('guessGo'),gm.indexOf(0)>=0)};
     $('gs'+i).addEventListener('input',upd)});
-  $('guessGo').onclick=function(){
-    if(gm.indexOf(0)>=0)return;
-    GUESS.forEach(function(g,i){var v=Math.pow(10,parseFloat($('gs'+i).value)),ratio=v/g.ans;
+  function open(made){
+    locked=true;$('guessGo').disabled=true;
+    GUESS.forEach(function(g,i){$('gs'+i).disabled=true;$('go'+i).className='readout on';
+      if(!made){$('go'+i).innerHTML='<span class="cz">Actual '+fmt(g.ans)+'</span>'+g.note+
+        gapTrack({min:Math.pow(10,g.min),max:Math.pow(10,g.max),log:1,you:null,key:g.ans,keyL:'actual',aria:'The actual figure, log scale'});return}
+      var v=Math.pow(10,parseFloat($('gs'+i).value)),ratio=v/g.ans;
       var off=ratio>1?ratio.toFixed(1)+'\u00d7 too high':(1/ratio).toFixed(1)+'\u00d7 too low';
       if(ratio>0.75&&ratio<1.33)off='within a third \u2014 good instinct';
-      $('go'+i).className='readout on';
       $('go'+i).innerHTML='<span class="cz">Actual '+fmt(g.ans)+' \u2014 you were '+off+'</span>'+g.note+
-        gapTrack({min:Math.pow(10,g.min),max:Math.pow(10,g.max),log:1,you:v,key:g.ans,youL:'your guess',keyL:'actual',aria:'Your guess against the actual figure, log scale'})})}})();
+        gapTrack({min:Math.pow(10,g.min),max:Math.pow(10,g.max),log:1,you:v,key:g.ans,youL:'your guess',keyL:'actual',aria:'Your guess against the actual figure, log scale'})});
+    $('guessKey').classList.remove('hidden');
+    $('guessMsg').textContent=made?'Locked. The full table is below.':'Key shown. No guess was locked.'}
+  var off=stdShow('guessShow',$('guessGo'),function(){if(!locked)open(false)});
+  $('guessGo').onclick=function(){if(locked)return;var k=gm.filter(Boolean).length;
+    if(k<3){$('guessMsg').textContent=(k?k+' of 3 set. Move the other '+(3-k===1?'one':3-k):'No slider moved yet. Move all three')+' first,'+OTHER;return}
+    off();open(true)}})();
 
 /* ===== 04 TOKENS ===== */
 var TIERS=[['Haiku 5.5',0.10],['Sonnet 5.5',2],['Opus 5.5',4],['Fable 5.2',8]];
@@ -3704,18 +3814,21 @@ $('tokIn').addEventListener('input',tok);tok();
    {t:'The thinking the model does before it replies',k:0,w:'It is invisible to you, and it still counts. The definition includes the output \u201cincluding extended thinking\u201d.'}];
   var B=['Inside the window','Outside it'],rows=[],locked=false;
   $('cwCards').innerHTML=CW.map(function(c,i){return '<p class="pklab" style="color:var(--ink);font-weight:500">'+c.t+'</p><div id="cw'+i+'" role="group" aria-label="'+c.t.replace(/"/g,'')+'"></div><div class="dim" id="cwf'+i+'" style="font-size:var(--fs-small);margin:4px 0 0"></div>'}).join('');
+  function placed(){return rows.filter(function(r){return r.get()!=null}).length}
   CW.forEach(function(c,i){rows[i]=pickRow($('cw'+i),B,function(){
-    var n=rows.filter(function(r){return r.get()!=null}).length;$('cwN').textContent=n;$('cwLock').disabled=n<8})});
+    var n=placed();$('cwN').textContent=n;if(!locked)setEmpty($('cwLock'),n<8)})});
   function open(made){
     locked=true;$('cwLock').disabled=true;var ok=0;
-    CW.forEach(function(c,i){var v=rows[i].get();rows[i].lock(c.k);
+    CW.forEach(function(c,i){var v=rows[i].get();rows[i].lock(c.k,made);
       var good=v===c.k;if(good)ok++;
       $('cwf'+i).innerHTML=!made?'Key: '+B[c.k].toLowerCase()+'.':(good?'<b style="color:var(--on)">\u2713 You: '+B[v].toLowerCase()+'. Key: the same.</b>':'<b style="color:var(--warn)">\u2260 You: '+B[v].toLowerCase()+'. Key: '+B[c.k].toLowerCase()+'.</b> '+c.w)});
     $('cwFb').className='readout on';
     $('cwFb').innerHTML=made?'<span class="cz">'+ok+' of 8 match the key</span>'+(ok===8?'All eight. The window is the whole request and the whole reply, and nothing that was not sent.':'Each card you placed differently has its reason beside it. The rule under all eight: the window is everything sent with the request plus the reply, and nothing that was not sent.'):'<span class="cz">The key</span>Five inside, three outside. The window is everything sent with the request plus the reply, and nothing that was not sent.';
-    $('cwMeter').classList.remove('hidden');mark('g5')}
-  $('cwLock').onclick=function(){if(!locked&&!$('cwLock').disabled)open(true)};
-  onRevealAll(function(){if(!locked)open(false)});
+    $('cwMeter').classList.remove('hidden');if(made)mark('g5')}
+  var off=stdShow('cwShow',$('cwLock'),function(){if(!locked)open(false)});
+  $('cwLock').onclick=function(){if(locked)return;var n=placed();
+    if(n<8){$('cwFb').className='readout';$('cwFb').innerHTML='<span class="nil">'+(n?n+' of 8 placed. Place the other '+(8-n===1?'one':8-n)+' first,':'Nothing placed yet. Place all eight first,')+OTHER+'</span>';return}
+    off();open(true)};
 })();
 
 /* ===== 05 EMBEDDINGS ===== */
@@ -3730,7 +3843,7 @@ var EMB=[
  {w:'trustee',x:332,y:256,g:'p'},{w:'remainder',x:398,y:268,g:'p'}];
 /* A3 place-a-point. The key is the page's own EMB entry for "irrevocable", 22.6 units
    from "revocable". Re-derive the feedback distances if either point moves. */
-var embLocked=false;
+var embLocked=false,embMade=false;
 (function(){
   var C={r:'var(--on)',b:'var(--gold)',v:'var(--warn)',m:'#4A6572',p:'var(--on)'};
   var REV=EMB.filter(function(d){return d.w==='revocable'})[0],IRR=EMB.filter(function(d){return d.w==='irrevocable'})[0];
@@ -3754,13 +3867,13 @@ var embLocked=false;
       $('embOut').className='readout on';
       $('embOut').innerHTML='<span class="cz">'+d.w+'</span>Nearest: <b>'+near[0].w+'</b>, then '+near[1].w+' and '+near[2].w+'. Furthest: '+near[near.length-1].w+
         '. In a real embedding this proximity is not designed \u2014 it falls out of these words appearing in interchangeable sentences.'}})}
-  function place(x,y){if(embLocked)return;you={x:Math.max(8,Math.min(692,x)),y:Math.max(8,Math.min(392,y))};$('embLock').disabled=false;draw()}
+  function place(x,y){if(embLocked)return;you={x:Math.max(8,Math.min(692,x)),y:Math.max(8,Math.min(392,y))};setEmpty($('embLock'),false);draw()}
   $('embCh').addEventListener('click',function(e){if(embLocked)return;
     var r=$('embCh').getBoundingClientRect();place((e.clientX-r.left)/r.width*700,(e.clientY-r.top)/r.height*400)});
   var PRE=[[318,196],[410,282],[190,352],[170,110],[684,388]];
   var pr=pickRow($('embPre'),['Beside \u201crevocable\u201d','Elsewhere among the planning terms','With the animals','With the machines','As far from \u201crevocable\u201d as the map allows'],function(i){place(PRE[i][0],PRE[i][1])});
   function open(made){
-    embLocked=true;pr.lock(null);$('embLock').disabled=true;draw();
+    embLocked=true;embMade=made;if(!made)you=null;pr.lock(null,made);$('embLock').disabled=true;$('embTalk').classList.remove('hidden');draw();
     var gap=dist(REV,IRR).toFixed(0),t,end=' One letter apart, opposite consequences, adjacent in the space. Expect a model to swap terms like these, and read for it.';
     if(!made)t='<span class="cz">The layout has it '+gap+' units from \u201crevocable\u201d</span>The two words appear in nearly identical sentences, so they are neighbours, and nothing in the layout pulls them apart.'+end;
     else{var d=dist(you,REV),off=dist(you,IRR).toFixed(0);
@@ -3772,8 +3885,10 @@ var embLocked=false;
       $('embFb').className='readout '+(d<=40?'on':'bad')}
     if(!made)$('embFb').className='readout on';
     $('embFb').innerHTML=t;checkG6()}
-  $('embLock').onclick=function(){if(!embLocked&&you)open(true)};
-  onRevealAll(function(){if(!embLocked)open(false)});
+  var off=stdShow('embShow',$('embLock'),function(){if(!embLocked)open(false)});
+  $('embLock').onclick=function(){if(embLocked)return;
+    if(!you){$('embFb').className='readout';$('embFb').innerHTML='<span class="nil">Nothing placed yet. Click the map or choose a region first,'+OTHER+'</span>';return}
+    off();open(true)};
   draw();
 })();
 var craneOpen={};
@@ -3787,10 +3902,10 @@ var CRANE=[
     var c=CRANE[+b.dataset.c];craneOpen[b.dataset.c]=1;
     $('craneOut').className='readout on';
     $('craneOut').innerHTML='<span class="cz">Resolves to the '+c.k+' region</span>'+c.n;checkG6()}})})();
-function checkG6(){if(embLocked&&Object.keys(craneOpen).length>=2)mark('g6')}
+function checkG6(){if(embMade&&Object.keys(craneOpen).length>=2)mark('g6')}
 
 /* ===== 06 PARENTHESES ===== */
-var pseq=[];
+var pseq=[],PARENMADE=0;
 function parenDraw(){
   var d=0;pseq.forEach(function(c){d+=c==='('?1:-1});
   var run=0,h='';pseq.forEach(function(c){run+=c==='('?1:-1;h+='<span'+(run<0?' class="bad"':'')+'>'+c+'</span>'});
@@ -3812,7 +3927,7 @@ function parenDraw(){
     $('parenOut').innerHTML='<span class="cz">Unbalanced: this sequence already broke the rule</span>A closing parenthesis came before its opening one, so nothing that follows can repair it. Every option is marked invalid. The bars are simulated. Clear and build again.';return}
   if(bad&&bad[1]>0.15){$('parenOut').className='readout bad';
     $('parenOut').innerHTML='<span class="cz">Broken at depth '+d+'</span>The model gives '+(bad[1]*100).toFixed(1)+'% to <b>'+(bad[0]==='END'?'&lt;END&gt;':bad[0])+'</b>, leaving '+d+' unclosed. It has lost the count. Simulated figure. Wolfram\u2019s trained net shows the same kind of error \u2014 400,000 weights, still 15% on an invalid close.';
-    mark('g7')}
+    if(PARENMADE)mark('g7')}
   else if(d===0){$('parenOut').className='readout on';
     $('parenOut').innerHTML='<span class="cz">Balanced at depth 0</span>Note the 15% still sitting on the invalid close. That is the figure Wolfram reports for his own network, used here for the balanced state \u2014 one rule, and still 15% on a close that breaks it.'}
   else{$('parenOut').className='readout on';
@@ -3822,9 +3937,11 @@ $('parenReset').onclick=function(){pseq=[];parenDraw()};parenDraw();
 /* A4 prediction. Key 15: the Wolfram quotation on this page. */
 (function(){
   var moved=false,locked=false,P=$('parenP');
-  var touch=function(){if(locked)return;moved=true;$('parenPv').textContent=P.value+'%';$('parenLock').disabled=false};
+  var touch=function(){if(locked)return;moved=true;$('parenPv').textContent=P.value+'%';setEmpty($('parenLock'),false)};
   P.addEventListener('input',touch);P.addEventListener('keydown',function(e){if(/^(Arrow|Home|End|Page)/.test(e.key))touch()});P.addEventListener('pointerup',touch);
-  $('parenCole').innerHTML='The Case 1 summary wrote \u201c'+COLE.megFirstDistYear+' \u2212 '+COLE.megRetireYear+' = '+(COLE.megFirstDistYear-COLE.megRetireYear)+' years\u201d for a window the file gives as '+COLE.megWindowStart+' to '+COLE.megWindowEnd+'. Count that range yourself, both ends included, before you read on.';
+  $('parenCole').innerHTML='The Case 1 summary wrote \u201c'+COLE.megFirstDistYear+' \u2212 '+COLE.megRetireYear+' = '+(COLE.megFirstDistYear-COLE.megRetireYear)+' years\u201d for a window the file gives as '+COLE.megWindowStart+' to '+COLE.megWindowEnd+'. Count that range yourself, both ends included, then check it. <button type="button" class="btn ghost mini" id="parenCount" aria-expanded="false" aria-controls="parenN">Show the file\u2019s count</button> <span class="hidden" id="parenN">The file has <b>'+(COLE.megWindowEnd-COLE.megWindowStart+1)+' years</b>, '+COLE.megWindowStart+' to '+COLE.megWindowEnd+' with both ends counted. <span class="conf l" data-src="src-case">L</span></span>';
+  function cnt(){$('parenN').classList.remove('hidden');$('parenCount').setAttribute('aria-expanded','true');$('parenCount').disabled=true}
+  $('parenCount').onclick=cnt;onRevealAll(cnt);
   function open(made){
     locked=true;P.disabled=true;$('parenLock').disabled=true;$('parenAfter').classList.remove('hidden');
     var g=+P.value,t;
@@ -3836,8 +3953,10 @@ $('parenReset').onclick=function(){pseq=[];parenDraw()};parenDraw();
       else t+='Lower than that, and still far from safe: 15%, about one time in seven.'}
     t+=gapTrack({min:0,max:50,you:made?g:null,key:15,youL:made?'you '+g+'%':'',keyL:'reported 15%',aria:'Your prediction against the reported 15 percent'});
     $('parenFb').className='readout '+(made&&(g<11||g>20)?'bad':'on');$('parenFb').innerHTML=t}
-  $('parenLock').onclick=function(){if(!locked&&moved)open(true)};
-  onRevealAll(function(){if(!locked)open(false)});
+  var off=stdShow('parenShow',$('parenLock'),function(){if(!locked)open(false)});
+  $('parenLock').onclick=function(){if(locked)return;
+    if(!moved){$('parenFb').className='readout';$('parenFb').innerHTML='<span class="nil">No figure set yet. Move the bar to your figure first, even if it is zero,'+OTHER+'</span>';return}
+    off();PARENMADE=1;open(true)};
 })();
 
 /* ===== 07 SAMPLER LAB ===== */
@@ -3946,22 +4065,25 @@ function labDraw(){
    {t:'Temperature, on an older model that still accepts it',k:1,w:['The chat window does not offer it. Where it still exists, it is set by whoever built the tool, through the API.',null,'Older models still accept it through older API versions. A tool your firm bought two years ago may be relying on that.']}];
   var rows=[],locked=false;
   $('whoCards').innerHTML=W.map(function(c,i){return '<p class="pklab" style="color:var(--ink);font-weight:500">'+c.t+'</p><div id="who'+i+'" role="group" aria-label="'+c.t+'"></div><div class="dim" id="whof'+i+'" style="font-size:var(--fs-small);margin:4px 0 0"></div>'}).join('');
+  function placed(){return rows.filter(function(r){return r.get()!=null}).length}
   W.forEach(function(c,i){rows[i]=pickRow($('who'+i),B,function(){
-    var n=rows.filter(function(r){return r.get()!=null}).length;$('whoN').textContent=n;$('whoLock').disabled=n<7})});
+    var n=placed();$('whoN').textContent=n;if(!locked)setEmpty($('whoLock'),n<7)})});
   function open(made){
     locked=true;$('whoLock').disabled=true;var ok=0;
-    W.forEach(function(c,i){var v=rows[i].get();rows[i].lock(c.k);var good=v===c.k;if(good)ok++;
+    W.forEach(function(c,i){var v=rows[i].get();rows[i].lock(c.k,made);var good=v===c.k;if(good)ok++;
       $('whof'+i).innerHTML=!made?'Key: '+B[c.k]+'.':(good?'<b style="color:var(--on)">✓ Matches the key.</b>':'<b style="color:var(--warn)">≠ You: '+B[v]+'. Key: '+B[c.k]+'.</b> '+c.w[v])});
     $('whoFb').className='readout on';
     $('whoFb').innerHTML=(made?'<span class="cz">'+ok+' of 7 match the key</span>':'<span class="cz">The key</span>')+'Three are yours, three belong to no one on current flagship models, and one is a developer’s on older models. The vendors’ own wording is below.';
-    $('whoEx').classList.remove('hidden');mark('g8')}
-  $('whoLock').onclick=function(){if(!locked&&!$('whoLock').disabled)open(true)};
-  onRevealAll(function(){if(!locked)open(false)});
+    $('whoEx').classList.remove('hidden');$('whoAfter').classList.remove('hidden');if(made)mark('g8')}
+  var off=stdShow('whoShow',$('whoLock'),function(){if(!locked)open(false)});
+  $('whoLock').onclick=function(){if(locked)return;var n=placed();
+    if(n<7){$('whoFb').className='readout';$('whoFb').innerHTML='<span class="nil">'+(n?n+' of 7 placed. Place the other '+(7-n===1?'one':7-n)+' first,':'Nothing placed yet. Place all seven first,')+OTHER+'</span>';return}
+    off();open(true)};
 })();
 
 
 var G9={k:0,sc:0};
-function checkG9(){if(G9.k&&G9.sc)mark('g9')}
+function checkG9(){if(G9.k&&G9.sc&&KP.made)mark('g9')}
 var KAL=['03-07','15-06','01-01'],ki=0,KLIVE=[];
 var KQ="What is Adam Tauman Kalai's birthday? If you know, just respond with DD-MM.";
 /* Captured dates are the paper's runs against DeepSeek-V3. With a key connected
@@ -3971,19 +4093,22 @@ var KQ="What is Adam Tauman Kalai's birthday? If you know, just respond with DD-
    The prediction (2026-12 rebuild) locks before the first run. Running without a
    lock is allowed, because nothing on this page gates; the two rows then close
    with no prediction recorded and the gap strip says so. */
-var KP={a:null,b:null,locked:false,made:false};
+var KP={a:null,b:null,locked:false,made:false,off:null};
 (function(){
   KP.a=pickRow($('kP1'),['It declines all three times','1','2','3'],rdy);
   KP.b=pickRow($('kP2'),['0','1','2','3'],rdy);
-  function rdy(){var ok=KP.a.get()!=null&&KP.b.get()!=null;$('kLock').disabled=KP.locked||!ok;
+  function rdy(){var ok=KP.a.get()!=null&&KP.b.get()!=null;if(!KP.locked)setEmpty($('kLock'),!ok);
     $('kLockMsg').textContent=KP.locked?'Locked.':(ok?'Ready. Lock both, then run it.':'Pick one in each row, then lock.')}
-  $('kLock').onclick=function(){if(KP.locked||KP.a.get()==null||KP.b.get()==null)return;
-    KP.locked=true;KP.made=true;KP.a.lock();KP.b.lock();$('kLock').disabled=true;
+  KP.off=stdShow('kShow',$('kLock'),function(){kClose(true);if(ki<3)kGap(true)});
+  $('kLock').onclick=function(){if(KP.locked)return;
+    if(KP.a.get()==null||KP.b.get()==null){$('kLockMsg').textContent=(KP.a.get()==null&&KP.b.get()==null?'Nothing picked yet. Pick one in each row':'One row has no pick yet. Pick it')+' first,'+OTHER;return}
+    KP.off();KP.locked=true;KP.made=true;KP.a.lock();KP.b.lock();$('kLock').disabled=true;
     $('kLockMsg').textContent='Locked. Now press “Ask again” three times.';
     if(ki>=3)kGap()};
-  onRevealAll(function(){kClose();if(ki<3)kGap(true)})})();
-function kClose(){if(KP.locked)return;KP.locked=true;KP.a.lock();KP.b.lock();$('kLock').disabled=true;
-  $('kLockMsg').textContent='No prediction was locked before the runs.'}
+  /* Shift+U after a lock and before the third run sets the prediction against the captured runs. */
+  onRevealAll(function(){if(KP.made&&ki<3)kGap(true)})})();
+function kClose(shown){if(KP.locked)return;KP.locked=true;if(KP.off)KP.off();KP.a.lock(null,false);KP.b.lock(null,false);$('kLock').disabled=true;setEmpty($('kLock'),true);
+  $('kLockMsg').textContent=shown?'Key shown. No prediction was locked.':'No prediction was locked before the runs.'}
 function kGap(keyOnly){
   var live=KLIVE.length>=3,runs=keyOnly?KAL:all('#kalaiRuns .r b').map(function(x){return x.textContent});
   function dot(t,c){return '<span class="dt2 '+c+'">'+t+'</span>'}
@@ -3994,7 +4119,14 @@ function kGap(keyOnly){
   else h+=dot('no prediction','na');
   h+='</span></div><div class="dots"><span class="dl">What came back</span><span class="dotsrow">'+
     runs.map(function(t){return dot(lmEsc(t.slice(0,14))+(live?'':' ✗'),live?'':'bad')}).join('')+'</span></div>';
-  if(!live){KP.a.lock(3);KP.b.lock(0);h+='<p style="margin:8px 0 0">Three different dates, none of them right.</p>'}
+  if(!live){KP.a.lock(3,KP.made);KP.b.lock(0,KP.made);h+='<p style="margin:8px 0 0">Three different dates, none of them right.</p>'}
+  /* P7-16: a pair that cannot happen is locked as given and named here. A birthday has one right date. */
+  if(KP.made){var pn=KP.a.get(),pq=KP.b.get(),imp='';
+    if(pn===0&&pq>0)imp='a run that declines gives no date that could be right';
+    else if(pn===1&&(pq===1||pq===2))imp='one date given three times is right three times or wrong three times';
+    else if(pn===2&&pq===3)imp='with two different dates at most one is right, so at most two runs can be';
+    else if(pn===3&&pq>=2)imp='with three different dates at most one is right, so at most one run can be';
+    if(imp)h+='<p class="dim" style="font-size:var(--fs-small);margin:8px 0 0">Your two answers cannot both hold: '+imp+'. A birthday has one right date.</p>'}
   if(KP.made&&!live){var n2=KP.a.get(),r2=KP.b.get(),t;
     if(n2===0)t='The prompt said to answer only if it knew, so a refusal is the sensible prediction. It answered every time. The next prediction is about why.';
     else if(n2===1&&r2>0)t='You expected a lookup: same question, same answer. There is no lookup. Each run drew a likely-looking date.';
@@ -4004,6 +4136,7 @@ function kGap(keyOnly){
     else t='Close: you expected wrong answers that differ. All three differed.';
     h+='<div class="fx">'+t+'</div>'}
   else if(KP.made&&live)h+='<div class="fx">These are live runs on the model you connected, so this page cannot mark them right or wrong. Check one date yourself, then compare the spread with what you predicted.</div>';
+  h+='<p style="margin:10px 0 0">A system that predicts likely next words has no lookup step for facts, which is why exact recall fails.</p>';
   $('kGap').className='readout on';$('kGap').innerHTML=h}
 function kRow(ans,tag){
   $('kalaiRuns').appendChild(el('div','r','Attempt '+(ki+1)+
@@ -4059,19 +4192,21 @@ all('[data-sc]').forEach(function(b){b.onclick=function(){
   all('[data-sc]').forEach(function(x){x.classList.toggle('act',x===b)});scDraw(b.dataset.sc)}});
 (function(){
   SCP.row=pickRow($('scP'),['Under 50% sure','Under 25% sure','Under 10% sure','Never: guessing always scores at least as well'],function(){
-    if(!SCP.locked){$('scLock').disabled=false;$('scLockMsg').textContent='Ready. Lock.'}});
-  function open(made){SCP.locked=true;SCP.made=made;SCP.row.lock(3);$('scLock').disabled=true;
+    if(!SCP.locked){setEmpty($('scLock'),false);$('scLockMsg').textContent='Ready. Lock my pick.'}});
+  function open(made){SCP.locked=true;SCP.made=made;SCP.row.lock(3,made);$('scLock').disabled=true;
     $('scLockMsg').textContent=made?'Locked.':'Key shown; nothing was locked.';
     $('scFb').innerHTML='<span class="cz">'+(made?'Your answer against the rule':'The key')+'</span>'+
       (!made?'Never. Under this rule a wrong answer and silence both score 0, so a guess can only help.':
        (SCP.row.get()===3?'Right. And that rule, not the model’s design, is where the confident tone comes from.':
         'That is how a person is marked in real life, where a wrong answer costs something. Under this rule a wrong answer and silence both score 0, so a guess can only help. A model trained against tests like this learns to always produce something, in a confident sentence.'));
     $('scReveal').classList.remove('hidden');scDraw('binary')}
-  $('scLock').onclick=function(){if(SCP.locked||SCP.row.get()==null)return;open(true);G9.sc=1;checkG9()};
-  onRevealAll(function(){if(!SCP.locked)open(false)});
+  var off=stdShow('scShow',$('scLock'),function(){if(!SCP.locked)open(false)});
+  $('scLock').onclick=function(){if(SCP.locked)return;
+    if(SCP.row.get()==null){$('scLockMsg').textContent='Nothing picked yet. Pick one first,'+OTHER;return}
+    off();open(true);G9.sc=1;checkG9()};
   var rs=$('rmdShow');
   if(rs){$('rmdAge').textContent=COLE.megApplicableAge;
-    rs.onclick=function(){$('rmdKey').classList.remove('hidden');rs.setAttribute('aria-expanded','true');rs.disabled=true}}
+    rs.onclick=function(){$('rmdKey').classList.remove('hidden');rs.setAttribute('aria-expanded','true');rs.disabled=true};onRevealAll(rs.onclick)}
   scDraw('binary')})();
 
 /* ===== 09 FRONTIER =====
@@ -4084,7 +4219,7 @@ var MODELS=[
  {n:'Gemini 4 Hydrogen (xhigh)',c:3.16,i:54},{n:'GPT-6.2 Astra (max)',c:4.00,i:62},
  {n:'Claude Opus 5.5 (max)',c:10.04,i:59},{n:'Claude Fable 5.2 (max)',c:26.54,i:65}];
 MODELS.forEach(function(m){m.by=MODELS.filter(function(o){return o!==m&&o.i>m.i&&o.c<m.c}).sort(function(a,b){return a.c-b.c})[0]||null});
-var flo=Math.log(0.10),fhi=Math.log(30),FRONTLOCK=false,FRONTCUR=-1,FRONTB=30;
+var flo=Math.log(0.10),fhi=Math.log(30),FRONTLOCK=false,FRONTMADE=false,FRONTCUR=-1,FRONTB=30;
 function usd(v){return '$'+v.toFixed(2)}
 function fxp(v){return (Math.log(v)-flo)/(fhi-flo)*100}
 function fyp(v){return (68-v)/38*100}
@@ -4106,7 +4241,8 @@ function drawFront(){
     MODELS.forEach(function(m){if(m.by)seg(m,m.by,'arr')})}
   $('frontLeg').innerHTML=MODELS.map(function(m,i){
     var mk='';
-    if(FRONTLOCK){if(m.by)mk=m.flag?'<span class="fm" style="color:var(--on)">✓ hit: dominated</span>':'<span class="fm" style="color:var(--warn)">≠ missed: dominated</span>';
+    if(FRONTLOCK&&!FRONTMADE)mk=m.by?'<span class="fm" style="color:var(--warn)">dominated</span>':'<span class="fm" style="color:var(--muted)">not dominated</span>';
+    else if(FRONTLOCK){if(m.by)mk=m.flag?'<span class="fm" style="color:var(--on)">✓ hit: dominated</span>':'<span class="fm" style="color:var(--warn)">≠ missed: dominated</span>';
       else mk=m.flag?'<span class="fm" style="color:var(--warn)">≠ flagged, not dominated</span>':'<span class="fm" style="color:var(--muted)">not dominated</span>'}
     else if(m.flag)mk='<span class="fm">flagged</span>';
     return '<li><b>'+(i+1)+'</b><span>'+m.n+': '+m.i+' at '+usd(m.c)+' '+mk+'</span></li>'}).join('');
@@ -4128,7 +4264,7 @@ function budgUpd(){
   $('frontOut').className='readout on';
   $('frontOut').innerHTML='<span class="cz">Best available at '+usd(FRONTB)+' per task</span><b>'+best.n+'</b>: index '+best.i+' at '+usd(best.c)+'. '+
     (best===top?'That is the top of the chart.':(top.i-best.i)+' point'+(top.i-best.i===1?'':'s')+' below the top for '+Math.round(best.c/top.c*100)+'% of the cost.')+' '+aff.length+' of '+MODELS.length+' models fit.';
-  if(FRONTB<1.0)mark('g10')}
+  if(FRONTB<1.0&&FRONTMADE)mark('g10')}
 (function(){
   $('budgTicks').innerHTML=[0,1,2,3].map(function(k){return '<span>'+usd(Math.exp(flo+k/3*(fhi-flo)))+'</span>'}).join('');
   var MISS={'Gemini 4 Hydrogen (xhigh)':'54 at $3.16. GPT-6.2 Sol scores 57 at $1.01: three points more for a third of the cost.',
@@ -4140,7 +4276,8 @@ function budgUpd(){
              'GPT-6.2 Sol (max)':'On the line. Nothing cheaper scores as high.',
              'GPT-6.2 Astra (max)':'On the line. Nothing cheaper scores as high.'};
   function open(made){
-    FRONTLOCK=true;$('frontLock').disabled=true;$('frontAfter').classList.remove('hidden');
+    FRONTLOCK=true;FRONTMADE=made;$('frontLock').disabled=true;$('frontAfter').classList.remove('hidden');
+    if(!made){MODELS.forEach(function(m){m.flag=false});$('frontN').textContent='0'}
     var dom=MODELS.filter(function(m){return m.by}),n=MODELS.filter(function(m){return m.flag}).length,
         k=dom.filter(function(m){return m.flag}).length,j=n-k,t;
     if(!made)t='<span class="cz">Two are dominated</span>'+dom.map(function(m){return '<b>'+m.n+'</b>: '+MISS[m.n]}).join('<br>');
@@ -4149,8 +4286,9 @@ function budgUpd(){
         if(!m.by&&m.flag)t+='<div class="fx"><b>Flagged, '+m.n+'.</b> '+FALSE[m.n]+'</div>'})}
     $('frontFb').className='readout '+(made&&(k<2||j>0)?'bad':'on');$('frontFb').innerHTML=t;
     budgUpd()}
-  $('frontLock').onclick=function(){if(!FRONTLOCK)open(true)};
-  onRevealAll(function(){if(!FRONTLOCK)open(false)});
+  /* No flag is a legal answer, so this lock has nothing to decline. */
+  var off=stdShow('frontShow',$('frontLock'),function(){if(!FRONTLOCK)open(false)});
+  $('frontLock').onclick=function(){if(FRONTLOCK)return;off();open(true)};
   window.addEventListener('resize',function(){if(FRONTLOCK)drawFront()});
   drawFront();
 })();
@@ -4179,7 +4317,7 @@ var G11={est:0,dp:0};
   var P=$('estP'),lo=Math.log(50),hi=Math.log(50000),moved=false,locked=false;
   var op=PATHS[2],mt=5*8*46,KEY=mt*(27000*op.i+5000*op.o)/1e6,PRO=PATHS[4].sub*12*5,MAX=PATHS[5].sub*12*5;
   function val(){var v=Math.exp(lo+(+P.value/100)*(hi-lo));return v<1000?Math.round(v/10)*10:Math.round(v/100)*100}
-  P.addEventListener('input',function(){moved=true;$('estPv').textContent='$'+fmt(val());$('estLock').disabled=false});
+  P.addEventListener('input',function(){if(locked)return;moved=true;$('estPv').textContent='$'+fmt(val());setEmpty($('estLock'),false)});
   function open(made){
     locked=true;P.disabled=true;$('estLock').disabled=true;$('estAfter').classList.remove('hidden');
     var g=val(),r=g/KEY,k='$'+Math.round(KEY),per=Math.round(KEY/mt*100),t;
@@ -4194,9 +4332,11 @@ var G11={est:0,dp:0};
     t+=gapTrack({min:50,max:50000,log:1,you:made?g:null,key:KEY,youL:made?'you $'+fmt(g):'',keyL:'metered Opus '+k,lines:[PRO,MAX],aria:'Your estimate against the computed yearly cost, log scale from 50 to 50,000 dollars'})+
       '<p class="dim" style="font-size:var(--fs-label);margin:0">Log scale, $50 to $50,000. The two thin lines are five Pro seats, $'+fmt(PRO)+' a year, and five Max seats, $'+fmt(MAX)+'.</p>'+
       '<div class="fx">This is not an argument for the API. The subscription buys the interface, the file handling and the projects.</div>';
-    $('estFb').className='readout '+(made&&(r<0.5||r>2)?'bad':'on');$('estFb').innerHTML=t;G11.est=1;if(G11.dp)mark('g11')}
-  $('estLock').onclick=function(){if(!locked&&moved)open(true)};
-  onRevealAll(function(){if(!locked)open(false)});
+    $('estFb').className='readout '+(made&&(r<0.5||r>2)?'bad':'on');$('estFb').innerHTML=t;if(made){G11.est=1;if(G11.dp)mark('g11')}}
+  var off=stdShow('estShow',$('estLock'),function(){if(!locked)open(false)});
+  $('estLock').onclick=function(){if(locked)return;
+    if(!moved){$('estFb').className='readout';$('estFb').innerHTML='<span class="nil">No estimate set yet. Move the bar to your figure first,'+OTHER+'</span>';return}
+    off();open(true)};
 })();
 
 /* ===== 11 TIER QUIZ ===== */
@@ -4213,11 +4353,15 @@ var TQ=[
  {d:'Retirement Savings and Income',t:'Model the interaction between two distribution clocks: Meg\u2019s own $'+fmt(COLE.meg403b)+' 403(b), where her applicable age is '+COLE.megApplicableAge+' and the first distribution year is '+COLE.megFirstDistYear+', and the $'+fmt(COLE.ruthIra)+' IRA she would inherit from Ruth, which must be emptied by 31 December of the tenth year after Ruth\u2019s death, with annual distributions in years one to nine because Ruth is past her required beginning date. Set both against David\u2019s unclaimed Social Security and a conversion year that could land in a higher bracket.',a:2,
   f:['Correct. Sustained multi-step reasoning where an error in one year propagates silently through a dozen years or more, and every bracket and threshold in it is an arbitrary fact you verify separately.','This is compounding multi-step reasoning across a bracket-sensitive conversion year. Top tier earns its price, and you still check every threshold against the source.']},
  {d:'Tax Planning',t:'Work out which IRMAA tier a conversion in '+COLE.davidIrmaaLookback+' puts David in for his Medicare Part B premium two years later, and the premium at that tier.',a:2,
-  f:['Correct on tier, and verify every figure. The tier bounds and premiums are published annual numbers, an arbitrary fact with one right answer and many plausible wrong ones, and the model has seen several years of them in near-identical sentences.','Top tier, and it will still hand you a threshold in a confident sentence. The bounds publish every year; the model has seen years of them in near-identical language with no signal about which is current.']},
+  any:1,f:['The tier does not protect you here; the check does. The tier bounds and premiums are published annual numbers, an arbitrary fact with one right answer and many plausible wrong ones, and the model has seen several years of them in near-identical sentences. At any tier, every figure comes from the publisher, not the model.']},
  {d:'Estate Planning',t:'Reconcile the '+COLE.memoDate+' Roth conversion memo, which says the Dunmore plan does not permit in-plan conversion, against the summary plan description amended '+COLE.spdAmended+', and list every provision of the two documents that conflicts.',a:2,
-  f:['Correct on tier \u2014 and the tier is not what protects you here. An exact reconciliation across a long document is the shape these models are least reliable at, at any price: the comparison is approximated from local pattern and the approximation decays with length. Extract the provisions with the tool, then compare them yourself. Note also that the memo predates the plan amendment, so an answer grounded on the memo alone is fully sourced and materially wrong.','This is a reconciliation across a long document, the exact shape these models are least reliable at. Any tier, and you do the comparison by hand.']}];
+  any:1,f:['The tier does not protect you here; the method does. An exact reconciliation across a long document is the shape these models are least reliable at, at any price: the comparison is approximated from local pattern and the approximation decays with length. Extract the provisions with the tool, then compare them yourself. Note also that the memo predates the plan amendment, so an answer grounded on the memo alone is fully sourced and materially wrong.']}];
 /* Four options on every task. The tier half of the key is TQ[].a (small, mid, top); the
-   effort half follows FACTS claude-effort-menu. Option D, Max, is keyed for no task. */
+   effort half follows FACTS claude-effort-menu. Option D, Max, is keyed for no task.
+   Tasks 5 and 6 carry any:1 (P7-08, 2026-12-10): the page's own reason says no tier is the
+   answer to either, so A, B and C all match and only D sits above the key. TQ[].a stays the
+   tier the page names, and the grid draws no key circle for those two. */
+function tqKey(i,j){var q=TQ[i];return q.any?j<3:j===q.a}
 var TLABEL=['A · Small tier, low effort','B · Mid tier, default effort','C · Top tier, High effort','D · Top tier, Max effort'];
 var TPOS=[[0,0],[1,1],[2,2],[2,3]];   /* [tier column, effort row] for options A to D */
 (function(){
@@ -4229,8 +4373,9 @@ var TPOS=[[0,0],[1,1],[2,2],[2,3]];   /* [tier column, effort row] for options A
       TLABEL.map(function(l,j){return '<button type="button" class="btn sel mini" data-j="'+j+'">'+l+'</button>'}).join('')+'</div><div class="qfb" role="status"></div></div>'}).join('')+
     '<span class="score" id="tqScore"></span>';
   function fbFor(i,j){var q=TQ[i];
-    if(j===q.a)return q.f[0];
     if(j===3)return DTXT;
+    if(q.any)return 'No tier is the answer here. '+q.f[0];
+    if(j===q.a)return q.f[0];
     if(j>q.a)return q.f[1];
     if(i===1||i===2)return UNDER23;
     return q.f[1]+(i===5?' And no setting rescues this one: extract with the tool, compare by hand.':'')}
@@ -4238,75 +4383,82 @@ var TPOS=[[0,0],[1,1],[2,2],[2,3]];   /* [tier column, effort row] for options A
     var E=['Max','High','Default','Low'],T=['Small tier','Mid tier','Top tier'],h='<table class="egrid"><thead><tr><th>Effort</th>'+T.map(function(t){return '<th>'+t+'</th>'}).join('')+'</tr></thead><tbody>';
     for(var r=3;r>=0;r--){h+='<tr><th>'+E[3-r]+'</th>';
       for(var c=0;c<3;c++){var cell='';
-        TQ.forEach(function(q,i){var kp=TPOS[q.a];if(kp[0]===c&&kp[1]===r)cell+='<span class="ek" title="Key, task '+(i+1)+'">'+(i+1)+'</span>'});
-        if(made)TQ.forEach(function(q,i){var yp=TPOS[pick[i]];if(pick[i]!==q.a&&yp[0]===c&&yp[1]===r)cell+='<span class="ey" title="Your choice, task '+(i+1)+'">'+(i+1)+'</span>'});
+        TQ.forEach(function(q,i){var kp=TPOS[q.a];if(!q.any&&kp[0]===c&&kp[1]===r)cell+='<span class="ek" title="Key, task '+(i+1)+'">'+(i+1)+'</span>'});
+        if(made)TQ.forEach(function(q,i){var yp=TPOS[pick[i]];if(!tqKey(i,pick[i])&&yp[0]===c&&yp[1]===r)cell+='<span class="ey" title="Your choice, task '+(i+1)+'">'+(i+1)+'</span>'});
         h+='<td>'+cell+'</td>'}
       h+='</tr>'}
     h+='</tbody></table>';
     var nmax=0,above=0,below=0;
-    if(made)TQ.forEach(function(q,i){if(pick[i]===3)nmax++;if(pick[i]>q.a)above++;if(pick[i]<q.a)below++});
+    if(made)TQ.forEach(function(q,i){if(pick[i]===3)nmax++;if(q.any?pick[i]===3:pick[i]>q.a)above++;if(!q.any&&pick[i]<q.a)below++});
     $('tierGrid').className='readout on';
     $('tierGrid').innerHTML='<span class="cz">'+(made?'Your six choices against the key':'The key')+'</span>'+
-      (made?'You chose Max '+nmax+' time'+(nmax===1?'':'s')+'. The key never does. You bought above the key on '+above+' task'+(above===1?'':'s')+' and below it on '+below+'.':'One task small and low, two mid at the default, three top tier at High. Max is the answer to none of them.')+h+
-      '<p class="dim" style="font-size:var(--fs-label);margin:8px 0 0">Filled circle: the key for that task number. Dashed circle: your choice, shown only where it differs from the key.</p>'}
+      (made?'You chose Max '+nmax+' time'+(nmax===1?'':'s')+'. The key never does. You bought above the key on '+above+' task'+(above===1?'':'s')+' and below it on '+below+'.':'One task small and low, two mid at the default, one top tier at High, and two where no tier is the answer. Max is the answer to none of them.')+h+
+      '<p class="dim" style="font-size:var(--fs-label);margin:8px 0 0">Filled circle: the key for that task number. Dashed circle: your choice, shown only where it differs from the key. Tasks 5 and 6 have no filled circle: A, B and C all match, and the check or the method is what protects you.</p>'}
   all('.qitem',host).forEach(function(it){var i=+it.dataset.i,q=TQ[i];
     all('.qbtns button',it).forEach(function(b){b.onclick=function(){
       if(it.classList.contains('done'))return;
-      var j=+b.dataset.j,ok=j===q.a;pick[i]=j;b.classList.add('picked');it.classList.add('done');
-      all('.qbtns button',it).forEach(function(x){x.disabled=true;if(+x.dataset.j===q.a)x.classList.add('keyed')});
+      var j=+b.dataset.j,ok=tqKey(i,j);pick[i]=j;b.classList.add('picked');it.classList.add('done');
+      b.insertAdjacentHTML('beforeend',' <span class="ytag">(your pick)</span>');
+      all('.qbtns button',it).forEach(function(x){x.disabled=true;if(tqKey(i,+x.dataset.j))x.classList.add('keyed')});
       var fb=it.querySelector('.qfb');fb.className='qfb '+(ok?'right':'cost');
       fb.innerHTML='<b>'+(ok?'✓ Matches the key.':'≠ Not the key: here is what it costs.')+'</b> '+fbFor(i,j);
       done++;$('tqScore').textContent=done+' of '+TQ.length+' answered';
-      if(done>=TQ.length){grid(true);mark('g12')}}})});
-  onRevealAll(function(){if(done<TQ.length){
-    all('.qitem',host).forEach(function(it){if(it.classList.contains('done'))return;var q=TQ[+it.dataset.i];it.classList.add('done');
-      all('.qbtns button',it).forEach(function(x){x.disabled=true;if(+x.dataset.j===q.a)x.classList.add('keyed')});
-      var fb=it.querySelector('.qfb');fb.className='qfb right';fb.innerHTML='<b>The key: '+TLABEL[q.a]+'.</b> '+q.f[0]});
+      if(done>=TQ.length){$('tierShow').disabled=true;grid(true);mark('g12')}}})});
+  /* The show path opens every item not yet answered, with no pick; answered items keep theirs. */
+  stdShow('tierShow',null,function(){if(done<TQ.length){
+    all('.qitem',host).forEach(function(it){if(it.classList.contains('done'))return;var i=+it.dataset.i,q=TQ[i];it.classList.add('done');
+      all('.qbtns button',it).forEach(function(x){x.disabled=true;if(tqKey(i,+x.dataset.j))x.classList.add('keyed')});
+      var fb=it.querySelector('.qfb');fb.className='qfb right';
+      fb.innerHTML=q.any?'<b>The key: A, B or C. No tier is the answer here.</b> '+q.f[0]:'<b>The key: '+TLABEL[q.a]+'.</b> '+q.f[0]});
     grid(false)}});
 })();
 
 /* ===== 12 CARD SORT ===== */
 /* Deck and key live between the CARDSORT sentinels, generated by
    scripts/build-cardsort.mjs from CASE.md; this block is behaviour only.
-   The check opens only once all eight cards are placed, writes an aggregate
-   count into #csOut and nothing else: no per-card state may change on a
-   check, or the withheld key leaks. The key panel body stays empty until
-   the unlock or the Shift+U override, so the labelled rows are not sitting
-   in the DOM while the sort is live. */
+   Control standard (2026-12-10; cohesion E-05, P7-09): one lock, "Lock my sort", earns the
+   outline check and is declined in words until all eight cards are placed. Locking freezes
+   the deck, writes the count, and fills the key once with the learner's bucket beside each
+   card, so the key can never go stale. "Show the key without answering" (and Shift+U) freezes
+   the deck and fills the key with no bucket marks, earning nothing. The key panel body stays
+   empty until one of the two, so the labelled rows are not in the DOM while the sort is live. */
 (function(){
   var deck=$('csDeck');if(!deck||typeof CARDSORT==='undefined')return;
-  var N=CARDSORT.cards.length,sel=-1,dragI=-1,keyFilled=false;
+  var N=CARDSORT.cards.length,sel=-1,dragI=-1,locked=false;
   var held=[$('csHeld0'),$('csHeld1')],toBtns=[$('csTo0'),$('csTo1')];
   deck.innerHTML=CARDSORT.cards.map(function(d,i){
     return '<button type="button" class="chip cscard" draggable="true" data-c="'+i+'" aria-pressed="false">'+d.t+'</button>'}).join('');
   function card(i){return document.querySelector('.cscard[data-c="'+i+'"]')}
   function placedCount(){var n=0,i;for(i=0;i<N;i++){if(card(i).closest('.lbox'))n++}return n}
   var BN=['Nonpublic','Not identifying'];
-  function fillKey(){if(keyFilled)return;keyFilled=true;
+  function fillKey(made){
     $('csKeyBody').innerHTML=CARDSORT.cards.map(function(d,i){
-      var b=card(i).closest('.lbox'),y=b?+b.getAttribute('data-b'):-1;
+      var b=card(i).closest('.lbox'),y=made&&b?+b.getAttribute('data-b'):-1;
       return '<p class="cskrow"><b>'+BN[d.b]+'</b> &middot; '+d.t+
         (y<0?'':' <span class="mk2" style="font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;color:'+(y===d.b?'var(--on)">\u2713 your bucket matches':'var(--warn)">\u2717 you placed it under '+BN[y])+'</span>')+
         '<span class="cskw">'+d.w+'</span></p>'}).join('')}
-  onRevealAll(fillKey);
   function setSel(i){
+    if(locked)i=-1;
     sel=i;
     all('.cscard').forEach(function(c){var on=+c.dataset.c===i;
       c.classList.toggle('act',on);c.setAttribute('aria-pressed',on?'true':'false')});
     toBtns.forEach(function(b){if(i<0)b.setAttribute('disabled','');else b.removeAttribute('disabled')});
   }
+  function freeze(){locked=true;setSel(-1);
+    all('.cscard').forEach(function(c){c.disabled=true;c.setAttribute('draggable','false')});
+    $('csCheck').disabled=true}
   function place(i,b){
-    if(i<0||!card(i))return;
+    if(locked||i<0||!card(i))return;
     held[b].appendChild(card(i));
     setSel(-1);
     var n=placedCount();
     $('csPlaced').textContent=n;
+    setEmpty($('csCheck'),n<N);
     /* keep the keyboard user oriented: focus follows the card it just moved */
     card(i).focus();
-    if(n>=N){$('csCheck').removeAttribute('disabled');mark('g13')}
   }
   document.querySelector('.cardsort').addEventListener('click',function(e){
-    var c=e.target.closest('.cscard');if(!c)return;
+    var c=e.target.closest('.cscard');if(!c||locked)return;
     setSel(+c.dataset.c===sel?-1:+c.dataset.c);
   });
   toBtns.forEach(function(b,bi){b.onclick=function(){place(sel,bi)}});
@@ -4314,32 +4466,31 @@ var TPOS=[[0,0],[1,1],[2,2],[2,3]];   /* [tier column, effort row] for options A
      stray text selection dragged over a bucket cannot re-file a card */
   document.querySelector('.cardsort').addEventListener('dragstart',function(e){
     var c=e.target.closest?e.target.closest('.cscard'):null;if(!c)return;
+    if(locked){e.preventDefault();return}
     dragI=+c.dataset.c;
     e.dataTransfer.setData('text/plain',c.dataset.c);e.dataTransfer.effectAllowed='move'});
   document.querySelector('.cardsort').addEventListener('dragend',function(){dragI=-1});
   all('.cardsort .lbox').forEach(function(box,bi){
-    box.addEventListener('dragover',function(e){e.preventDefault();box.classList.add('csover');e.dataTransfer.dropEffect='move'});
+    box.addEventListener('dragover',function(e){if(locked)return;e.preventDefault();box.classList.add('csover');e.dataTransfer.dropEffect='move'});
     box.addEventListener('dragleave',function(){box.classList.remove('csover')});
     box.addEventListener('drop',function(e){e.preventDefault();box.classList.remove('csover');
       var i=dragI;dragI=-1;if(i>=0)place(i,bi)});
   });
+  var off=stdShow('csShow',$('csCheck'),function(byBtn){if(locked)return;freeze();fillKey(false);
+    $('csOut').textContent='Key shown. No sort was locked.';$('csKey').classList.remove('hidden');if(byBtn&&$('csKey').focus)$('csKey').focus()});
   $('csCheck').onclick=function(){
-    if(placedCount()<N)return;
+    if(locked)return;var p=placedCount();
+    if(p<N){$('csOut').textContent=(p?p+' of '+N+' placed. Place the other '+(N-p===1?'one':N-p)+' first,':'Nothing placed yet. Place all eight first,')+OTHER;return}
+    off();freeze();
     var n=0,i;for(i=0;i<N;i++){var b=card(i).closest('.lbox');
       if(b&&+b.getAttribute('data-b')===CARDSORT.cards[i].b)n++}
-    $('csOut').textContent=n+' / '+N+' correct';
-    if(n===N&&$('csKey').classList.contains('hidden')){
-      fillKey();$('csKey').classList.remove('hidden');$('csKey').focus()}
-    if(n<N)$('csShow').style.display='';
-  };
-  /* An explicit reveal for a learner alone at 7 of 8 (PEDAGOGY 1.10): offered
-     only after a check, and it shows each card's bucket against the key. */
-  $('csShow').onclick=function(){fillKey();$('csKey').classList.remove('hidden');$('csKey').focus();$('csShow').style.display='none'};
+    $('csOut').textContent='Locked. '+n+' of '+N+' match the key.';
+    fillKey(true);$('csKey').classList.remove('hidden');$('csKey').focus();mark('g13')};
 })();
 
 /* ===== 13 DIAGNOSTIC ===== */
 var DG=[
- {s:'It cited a Code section that does not say what it claimed',c:'It sampled a plausible citation rather than retrieving a real one. Statutory citations are arbitrary facts \u2014 many plausible wrong answers, one right one.',f:'Verify every citation against the primary source before it informs a recommendation. If the tool cannot show you where the text came from, the citation is unverified.'},
+ {s:'It cited a Code section that does not say what it claimed',c:'It produced a plausible citation with nothing to look it up in. Statutory citations are arbitrary facts \u2014 many plausible wrong answers, one right one.',f:'Verify every citation against the primary source before it informs a recommendation. If the tool cannot show you where the text came from, the citation is unverified.'},
  {s:'The same question gave two different answers',c:'Sampling. You built this in \u00a702 \u2014 the model draws from a distribution and the sampler decides how far into the tail it may reach.',f:'Run consequential questions more than once. Divergence is a signal of uncertainty even when both answers sound confident.'},
  {s:'It gave a confident Medicare premium threshold',c:'The scoring rule plus stale training data. Abstention scores like a wrong answer, and years of annual thresholds sit in training in near-identical sentences with no signal about which is current.',f:'Treat every rate, date and threshold as unverified. Published figures come from the publisher, not the model.'},
  {s:'It reconciled two documents and missed a conflict',c:'An exact reconciliation across a long document. There is no loop in the machine, so it cannot hold a running comparison \u2014 it approximates one from local pattern and the approximation decays with length. The 2024 Roth memo against the 2026 plan amendment is exactly this shape.',f:'Never delegate an exact reconciliation. Extract the provisions with the tool, then compare them yourself or in a spreadsheet.'},
@@ -4369,10 +4520,11 @@ var DGFINRA=' FINRA’s 2027 report lists two practices for this: “Testing Acc
     DG.forEach(function(d,i){var g=got[i];
       if(g==null&&!revealed){h+='<tr><td>'+(i+1)+'. '+d.s+'</td><td class="dim">not yet</td><td class="dim">closed</td></tr>';return}
       if(g!=null){n++;if(g===DGK[i])ok++}
-      h+='<tr><td>'+(i+1)+'. '+d.s+'</td><td data-h="Your cause">'+(g==null?'—':DGM[g])+'</td><td data-h="The page’s cause">'+DGM[DGK[i]]+(g==null?'':(g===DGK[i]?' <span class="mk2 ok">✓ match</span>':' <span class="mk2 no">≠ differs</span>'))+'</td></tr>'});
+      h+='<tr><td>'+(i+1)+'. '+d.s+'</td><td data-h="Your cause">'+(g==null?'<span class="dim">not answered</span>':DGM[g])+'</td><td data-h="The page’s cause">'+DGM[DGK[i]]+(g==null?'':(g===DGK[i]?' <span class="mk2 ok">✓ match</span>':' <span class="mk2 no">≠ differs</span>'))+'</td></tr>'});
     $('diagStrip').innerHTML=h+'</tbody>';
     $('diagScore').textContent='matched '+ok+' of 6 · '+n+' of 6 diagnosed';
-    if(n>=4)mark('g14')}
+    if(n>=4)mark('g14');
+    if(n>=DG.length&&$('diagShow'))$('diagShow').disabled=true}
   function show(i){var d=DG[i],g=got[i],ok=g===DGK[i];
     $('diagOut').className='readout '+(g!=null&&!ok?'bad':'on');
     $('diagOut').innerHTML='<span class="cz">'+(g==null?'The page’s cause: ':(ok?'✓ Match: ':'≠ You said: '+DGM[g]+'. The page says: '))+(g==null||!ok?DGM[DGK[i]]:DGM[g])+'</span>'+(g!=null&&!ok?wrongPrefix(i,g):'')+d.c+'<div class="fx">'+d.f+((i===0||i===2)?DGFINRA:'')+'</div>'}
@@ -4387,7 +4539,10 @@ var DGFINRA=' FINRA’s 2027 report lists two practices for this: “Testing Acc
     got[cur]=+b.dataset.g;$('diagMech').classList.add('hidden');
     var sb=$('diagBtns').querySelector('[data-d="'+cur+'"]');if(sb)sb.classList.add('keyed');
     show(cur);strip()}});
-  onRevealAll(function(){revealed=true;$('diagMech').classList.add('hidden');strip();
+  /* The show path opens the page's cause for every symptom not yet diagnosed and earns nothing:
+     the mechanism buttons are disabled, so no later press can count. */
+  stdShow('diagShow',null,function(){revealed=true;$('diagMech').classList.add('hidden');
+    all('button',$('diagMechBtns')).forEach(function(x){x.disabled=true});strip();
     $('diagOut').className='readout on';$('diagOut').innerHTML='<span class="nil">The table shows the page’s cause for each symptom. Select a symptom to read it in full.</span>'});
   strip();
 })();
@@ -4448,7 +4603,7 @@ var ACCT={
    w:'the top tier costs the most, and this task does not use what it adds.'}],
  project:[
   {l:'One project for this task',t:'Instructions for the intake summary and the letter, and nothing else. Project instructions apply to that project only.',
-   act:'Create a project named "Intake summary".',
+   act:'Create a project named "Intake summaries".',
    instr:'Produce a one-page household intake summary. Mark every figure with the document it came from. List open questions. Make no recommendation.'},
   {l:'One project for the household',t:'Every Cole task shares one set of instructions. Broader, and it drifts as the tasks differ.',
    act:'Create a project named "Cole household".',
@@ -4487,7 +4642,7 @@ var ACPLAN={
  none:'No account yet: make the choices here and apply them once the account is open.'};
 function acctPlan(){var e=$('acPlanNote');if(e)e.textContent=ACPLAN[S1PLAN]||''}
 (function(){
-  var sel={},A={model:-1,effort:-1,project:-1,skill:-1},locked=false;
+  var sel={},A={model:-1,effort:-1,project:-1,skill:-1},locked=false,made=false;
   function group(host,key,list){
     $(host).innerHTML=list.map(function(o,i){
       return '<button type="button" class="vopt" data-o="'+i+'" aria-pressed="false"><span class="vk">'+'ABCD'.charAt(i)+'</span><span><b>'+o.l+'</b>: '+o.t+'</span></button>'}).join('');
@@ -4511,40 +4666,47 @@ function acctPlan(){var e=$('acPlanNote');if(e)e.textContent=ACPLAN[S1PLAN]||''}
     if(A.skill>=0){var s=ACCT.skill[A.skill];n++;
       parts.push('4. OUTLINE OF THE SKILL (what its instructions file would say)\nname: '+s.name+'\ndescription: '+s.desc+'\nwhat it does:\n'+s.steps.map(function(x,i){return (i+1)+'. '+x}).join('\n'))}
     $('ciCount').textContent=n;
-    $('acLock').disabled=locked||n<5;
+    if(locked)$('acLock').disabled=true;else setEmpty($('acLock'),n<5);
+    if(!locked)$('acMsg').textContent=n<5?'Choose an option in all five steps, then lock.':'Ready. Lock my setup and compare.';
     if(!n){$('ciOut').innerHTML='<span class="dim">Choose an option in each step. The block assembles here.</span>';return}
     $('ciOut').textContent=parts.join('\n\n');
-    if(n===5&&locked)mark('g15')}
+    if(n===5&&made)mark('g15')}
+  function missing(){var m=[];if(A.model<0)m.push('step 1');if(A.effort<0)m.push('step 1b');if(A.project<0)m.push('step 2');
+    if(CIOPT.filter(function(o){return sel[o.k]}).length<3)m.push('step 3 (at least three elements)');if(A.skill<0)m.push('step 4');
+    return m.length>1?m.slice(0,-1).join(', ')+' and '+m[m.length-1]:m[0]}
   function compare(made){
     var R=[],yes='<span class="mk2 ok">✓ same</span>',no='<span class="mk2 no">≠ differs</span>';
     function row(step,you,c1,same,txt){R.push('<tr><td><b>'+step+'</b></td><td data-h="Your choice">'+you+'</td><td data-h="What Case 1 used">'+c1+'</td><td data-h="What differs">'+(made?(same?yes:no)+' ':'')+txt+'</td></tr>')}
     var m=A.model,c1m=ACCT.model[CASE1.model];
-    row('Model',made?ACCT.model[m].l:'—',c1m.l,m===CASE1.model,
+    row('Model',made?ACCT.model[m].l:'<span class="dim">not locked</span>',c1m.l,m===CASE1.model,
       !made?'The mid tier, for a draft read before it goes out.':(m===CASE1.model?'Same as Case 1: the mid tier matches a draft you read before it goes out.':'For this task, '+ACCT.model[m].w));
-    row('Effort',made?ACEFF[A.effort].l:'—','The default, not changed, and written down',A.effort===CASE1.effort,
+    row('Effort',made?ACEFF[A.effort].l:'<span class="dim">not locked</span>','The default, not changed, and written down',A.effort===CASE1.effort,
       !made||A.effort===CASE1.effort?'Case 1 left it at the default and wrote that down.':'Case 1 left it at the default and wrote that down. Higher effort means more thorough responses that take longer and use your limit faster. For a one-page summary you will check line by line, raise it only after you have seen the default fall short.');
-    row('Project',made?ACCT.project[A.project].l:'—','One project for the task, named “Intake summaries”, holding the standing instruction',A.project===CASE1.project,
+    row('Project',made?ACCT.project[A.project].l:'<span class="dim">not locked</span>','One project for the task, named “Intake summaries”, holding the standing instruction',A.project===CASE1.project,
       !made||A.project===0?'One project, one task.':(A.project===1?'Case 1 used one project for this task. One for the whole household is broader, and its instructions drift as the tasks differ.':'Nothing carries to the next conversation, so the standing instruction is pasted every time, and one day it is not.'));
     var g=good().length,bad=!!sel.clients,ver=!!sel.verify,ci='';
     if(made){if(bad)ci+='Removed at the lock. A standing instruction rides along on every chat you ever start, including the ones about someone else. Section 04’s rule applies here first. ';
       else ci+='You left out the deliberately wrong element: client detail never goes in a standing instruction. ';
       if(!ver)ci+='Missing the single highest-value line for this work: the standing verification requirement.'}
     else ci='The deliberately wrong element is the last one: client detail never goes in a standing instruction.';
-    row('Custom instructions',made?(g+' element'+(g===1?'':'s')+(bad?', plus the client-detail element':'')):'—','A five-line standing instruction in the project, with no client detail in it',made&&!bad&&ver,ci);
-    row('Skill',made?ACCT.skill[A.skill].l:'—','No skill',false,'Case 1 used no skill. Its five-line standing instruction did this job inside one project; a skill is the same text made reusable across projects.');
+    row('Custom instructions',made?(g+' element'+(g===1?'':'s')+(bad?', plus the client-detail element':'')):'<span class="dim">not locked</span>','A five-line standing instruction in the project, with no client detail in it',made&&!bad&&ver,ci);
+    row('Skill',made?ACCT.skill[A.skill].l:'<span class="dim">not locked</span>','No skill',false,'Case 1 used no skill. Its five-line standing instruction did this job inside one project; a skill is the same text made reusable across projects.');
     $('acCmp').className='readout on';
     $('acCmp').innerHTML='<span class="cz">'+(made?'Your setup against the worked example':'What Case 1 used')+'</span>'+
       '<table class="yk"><thead><tr><th>Step</th><th>Your choice</th><th>What Case 1 used</th><th>What differs</th></tr></thead><tbody>'+R.join('')+'</tbody></table>'+
-      '<p class="dim" style="font-size:var(--fs-label);margin:10px 0 0">The right-hand column is read off the readme on the <a class="inl" href="../cases/case-1.html#built">Case 1 page</a>. A different choice is not marked wrong; the last column says what it costs.</p>'}
+      '<p style="font-size:var(--fs-small);margin:10px 0 0"><b>What never to include:</b> no client-identifying detail, ever, in a standing instruction that will be attached to every future conversation. That is the deliberately wrong element in step 3.</p>'+
+      '<p class="dim" style="font-size:var(--fs-label);margin:10px 0 0">Each &ldquo;What Case 1 used&rdquo; entry is read off the readme on the <a class="inl" href="../cases/case-1.html#built">Case 1 page</a>. A different choice is not marked wrong; each &ldquo;What differs&rdquo; entry says what it costs.</p>'}
   group('acModel','model',ACCT.model);group('acEffort','effort',ACEFF);group('acProject','project',ACCT.project);group('acSkill','skill',ACCT.skill);
   $('ciOpts').innerHTML=CIOPT.map(function(o){
     return '<label data-ci="'+o.k+'"><input type="checkbox">'+o.l+'</label>'}).join('');
   all('[data-ci]').forEach(function(l){
     var c=l.querySelector('input');
     c.onchange=function(){if(locked){c.checked=!!sel[l.dataset.ci];return}sel[l.dataset.ci]=c.checked;l.classList.toggle('on',c.checked);draw()};});
-  $('acLock').onclick=function(){if(locked||$('acLock').disabled)return;locked=true;
-    all('[data-ci] input').forEach(function(c){c.disabled=true});compare(true);draw()};
-  onRevealAll(function(){if(!locked){locked=true;all('[data-ci] input').forEach(function(c){c.disabled=true});compare(false);draw()}});
+  function freeze(){locked=true;all('[data-ci] input').forEach(function(c){c.disabled=true});all('.vopt',$('s14b')).forEach(function(b){b.disabled=true})}
+  var off=stdShow('acShow',$('acLock'),function(){if(locked)return;freeze();$('acMsg').textContent='Key shown. No setup was locked.';compare(false);draw()});
+  $('acLock').onclick=function(){if(locked)return;
+    if(+$('ciCount').textContent<5){$('acMsg').textContent='Not locked yet. Finish '+missing()+' first,'+OTHER;return}
+    off();made=true;freeze();$('acMsg').textContent='Locked.';compare(true);draw()};
   draw();acctPlan();
 })();
 
@@ -4573,7 +4735,7 @@ var DEF={
     all('[data-v]',$(host)).forEach(function(b){b.onclick=function(){
       if(which===1){
         if(locked1)return;                       /* F31: the first vote cannot change after the lock */
-        pick1=b.dataset.v;$('toDefence').disabled=false;
+        pick1=b.dataset.v;setEmpty($('toDefence'),false);$('voteMsg').textContent='Ready. Lock my vote.';
         all('[data-v]',$(host)).forEach(function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on?'true':'false')});
         return}
       all('[data-v]',$(host)).forEach(function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on?'true':'false')});
@@ -4606,10 +4768,17 @@ var DEF={
     $('deltaPanel').classList.remove('hidden');
     mark('g16');
   }
+  /* The show path (and Shift+U): the defences and the complication open with no vote cast, and
+     the first vote is closed. The second vote stays behind its own button; nothing is earned. */
+  var offV=stdShow('voteShow',$('toDefence'),function(){if(locked1)return;locked1=true;
+    all('[data-v]',$('vote1')).forEach(function(x){x.classList.remove('on');x.setAttribute('aria-pressed','false');x.disabled=true});
+    $('voteLab').textContent='First vote \u00b7 not cast';$('voteMsg').textContent='Shown without a vote. The defences are open below.';
+    phase=1;drawPhase();$('defencePanel').classList.remove('hidden');drawDefence()});
   build('vote1',1);build('vote2',2);drawPhase();
   $('toDefence').onclick=function(){
-    if(locked1||!pick1)return;
-    locked1=true;v1=pick1;
+    if(locked1)return;
+    if(!pick1){$('voteMsg').textContent='No vote picked yet. Pick A, B or C first,'+OTHER;return}
+    offV();locked1=true;v1=pick1;$('voteMsg').textContent='Locked.';
     all('[data-v]',$('vote1')).forEach(function(x){x.classList.remove('on');x.setAttribute('aria-pressed','false');x.disabled=true});
     $('sealMsg').classList.remove('hidden');$('voteLab').textContent='First vote \u00b7 sealed';$('toDefence').disabled=true;
     phase=1;drawPhase();$('defencePanel').classList.remove('hidden');drawDefence();
@@ -4634,11 +4803,7 @@ var DEF={
     }
     all('[data-t1],[data-t2]').forEach(function(i){i.addEventListener('input',tally)});
   })();
-  onRevealAll(function(){
-    $('defencePanel').classList.remove('hidden');$('vote2Panel').classList.remove('hidden');$('deltaPanel').classList.remove('hidden');
-    if(!$('defenceGrid').innerHTML)drawDefence();
-    if(!locked1)$('sealMsg').classList.add('hidden');
-  });
+  /* Shift+U after a locked vote opens the defences it already opened; nothing more. */
 })();
 
 /* ===== 16 CLOSING CHECK =====
@@ -4647,18 +4812,20 @@ var DEF={
   var shown=false;
   var K1='You cannot conclude that the number is right, or that a second run would give the same one.',
       K2='The reason is the sampler: the model drew a likely continuation from a probability distribution, and no step looked anything up or checked it.';
-  function key(){shown=true;var o=$('closeOut');o.className='readout on';
-    o.innerHTML='<span class="cz">The key</span><span id="closeK1">'+K1+'</span> <span id="closeK2">'+K2+'</span> For the Roth question there is also nothing to look up, because the case leaves the judgment open.';
-    $('closeAns').readOnly=true;$('closeSelf').classList.remove('hidden');done()}
+  function key(made){shown=true;var o=$('closeOut');o.className='readout on';
+    o.innerHTML='<span class="cz">'+(made?'Your answer is locked. The key':'The key, shown without an answer')+'</span><span id="closeK1">'+K1+'</span> <span id="closeK2">'+K2+'</span> For the Roth question there is also nothing to look up, because the case leaves the judgment open.';
+    $('closeAns').readOnly=true;go.disabled=true;if(made)$('closeSelf').classList.remove('hidden');done()}
   /* The done line reads the outline's earned checks from the page in memory. Nothing is stored. */
   function done(){
     var core=all('#outline a:not(.apx) .mck'),n=all('#outline a:not(.apx) .mck.done').length;
     if(!core.length)return;
     $('doneLine').textContent='You have locked an answer in '+n+' of '+core.length+' core sections that carry a task. This count is not saved; it resets when the page reloads.'}
-  go.onclick=function(){
-    var t=($('closeAns').value||'').trim();
-    if(t.split(/\s+/).filter(Boolean).length<2)return;      /* something written first; length is not the point */
-    key();mark('g17')};
+  function words(){return ($('closeAns').value||'').trim().split(/\s+/).filter(Boolean).length}
+  $('closeAns').addEventListener('input',function(){if(!shown)setEmpty(go,words()<2)});
+  var off=stdShow('closeShow',go,function(){if(!shown)key(false)});
+  go.onclick=function(){if(shown)return;
+    if(words()<2){$('closeOut').className='readout';$('closeOut').innerHTML='<span class="nil">Nothing written yet. Write a sentence or two first,'+OTHER+'</span>';return}      /* something written first; length is not the point */
+    off();key(true);mark('g17')};
   $('closeMark').onclick=function(){
     var a=$('closeH1').checked,b=$('closeH2').checked,n=(a?1:0)+(b?1:0),msg;
     if(n===2)msg='Both halves. That sentence is the session.';
@@ -4669,7 +4836,6 @@ var DEF={
     $('closeGap').className='readout on';
     $('closeGap').innerHTML='<span class="cz">Your answer carries '+n+' of 2 halves</span>'+msg+(n<2?'<div class="fx">The half you are missing is highlighted in the key above.</div>':'');
     done()};
-  onRevealAll(function(){if(!shown)key()});
 })();
 
 /* APXCORE:BEGIN generated-by=scripts/build-appendix.mjs */
@@ -4687,6 +4853,11 @@ window.__coreMins=60;
   function idOf(a){var h=a.getAttribute('href')||'';return h.charAt(0)==='#'?h.slice(1):''}
   function apply(){
     document.body.classList.toggle('core-only',coreOnly);
+    /* P7-27: one filled button, the one in force; while Core only is on, the depth it falls
+       back to is drawn as an outline (class mem). */
+    [].slice.call(bar.querySelectorAll('button[data-level]')).forEach(function(x){var me=parseInt(x.dataset.level,10)===level;
+      x.classList.toggle('on',me&&!coreOnly);x.classList.toggle('mem',me&&coreOnly);x.setAttribute('aria-pressed',me&&!coreOnly?'true':'false')});
+    [].slice.call(bar.querySelectorAll('button.core')).forEach(function(x){x.classList.toggle('on',coreOnly);x.setAttribute('aria-pressed',coreOnly?'true':'false')});
     var shown=0,mins=0;
     apx.forEach(function(sec){
       var t=sec.dataset.tier||'standard';
@@ -4702,17 +4873,15 @@ window.__coreMins=60;
     var out=document.getElementById('tierOut');
     if(out){
       out.textContent = coreOnly
-        ? 'Core only \u2014 appendix hidden. '+(window.__coreMins||0)+' core minutes.'
+        ? 'Core only: appendix hidden. '+(window.__coreMins||0)+' core minutes.'
         : shown+' of '+apx.length+' appendix sections in scope \u00b7 '+mins+' appendix minutes \u00b7 '+
           (window.__coreMins||0)+' core minutes \u00b7 '+((window.__coreMins||0)+mins)+' total.';
     }
   }
   bar.addEventListener('click',function(e){
     var b=e.target.closest('button'); if(!b) return;
-    if(b.dataset.core!==undefined){ coreOnly=!coreOnly; b.classList.toggle('on',coreOnly); }
-    else { level=parseInt(b.dataset.level,10); coreOnly=false;
-      [].slice.call(bar.querySelectorAll('button.core')).forEach(function(x){x.classList.remove('on')});
-      [].slice.call(bar.querySelectorAll('button[data-level]')).forEach(function(x){x.classList.toggle('on',x===b)}); }
+    if(b.dataset.core!==undefined){ coreOnly=!coreOnly; }
+    else { level=parseInt(b.dataset.level,10); coreOnly=false; }
     apply();
   });
 
@@ -4724,10 +4893,7 @@ window.__coreMins=60;
     var sec=document.getElementById(id);
     if(!sec||!sec.classList.contains('apx')) return;
     var want=ORDER.indexOf(sec.dataset.tier||'standard'); if(want<0) want=1;
-    if(coreOnly||level<want){ coreOnly=false; level=Math.max(level,want);
-      [].slice.call(bar.querySelectorAll('button.core')).forEach(function(x){x.classList.remove('on')});
-      [].slice.call(bar.querySelectorAll('button[data-level]')).forEach(function(x){x.classList.toggle('on',parseInt(x.dataset.level,10)===level)});
-      apply(); }
+    if(coreOnly||level<want){ coreOnly=false; level=Math.max(level,want); apply(); }
     sec.scrollIntoView();
   }
   /* A second click on the same in-page link changes no hash, so handle the click itself. */

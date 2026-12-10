@@ -263,7 +263,7 @@ figure_class:   vendor_policy
 recheck_before: every teaching of session-2 s0, the retrieval bridge (unnumbered)
 scope:          What the context window contains, how turns accumulate, that all of it is counted as input, and the vendor's statement that accuracy and recall degrade as the token count grows. The page gives the direction of the degradation and no threshold, turn count or rate. Also the history the page and its announcement posts give: 9K tokens in March 2023, 100K in May 2023, 200K in November 2023, one million by default on current models, about 555,000 words; and the sentence "As token count grows, accuracy and recall degrade, a phenomenon known as context rot."
 used_for.session-2: the retrieval bridge's context item, the definition of the window as all the text the model can reference when generating a response, the response itself included, and the two reasons behind its new-chat item
-used_for.session-1: the definition of the context window, all the text the model can reference when generating a response, the response itself included, which is not the box you type in (Appendix A2)
+used_for.session-1: the definition of the context window, all the text the model can reference when generating a response, the response itself included, which is not the box you type in (Appendix A2, the glossary card, and the opening recall, item 1: one window per chat)
 used_for.session-3: what the context window is, all the text the model can reference when generating a response, the response itself included, and that everything attached and the conversation so far counts, in Appendix C2
 last_retrieved.session-3: 2026-10-11
 figures.session-3: none typed; the bullet paraphrases the page's first sentence (FACTS context-window-definition, read in full 2026-10-11)
@@ -314,6 +314,7 @@ kind:           evidence
 moving_target:  false
 figure_class:   regulatory_date
 scope: The 2024 amendments, read in the Federal Register (89 FR 47688, published 3 June 2024) and the codified text: a written incident response program with three procedures, 17 CFR 248.30(a)(3); customer notice "as soon as practicable, but not later than 30 days, after becoming aware that unauthorized access to or use of customer information has occurred or is reasonably likely to have occurred", 248.30(a)(4)(iii); written policies and procedures reasonably designed to require oversight of service providers and to ensure they notify the covered institution "as soon as possible, but no later than 72 hours after becoming aware that a breach in security has occurred resulting in unauthorized access to a customer information system maintained by the service provider", 248.30(a)(5)(i); recordkeeping. The definition and scope limits of nonpublic personal information at 17 CFR 248.3. The release gives compliance periods of 18 and 24 months after publication; the calendar dates 3 December 2025 and 3 June 2026 are from the SEC compliance guide (src-regsp-guide).
+used_for.session-1: that nonpublic personal information is the client information Regulation S-P protects, named in the glossary with Session 4 as where the rule is taught (section 01)
 used_for.session-4: what counts as nonpublic personal information (section 02); that the firm oversees the vendor (Appendices D2 and D3); the written incident response program, the 30-day notice and the 72-hour policy sentence (sections 03 and 07)
 used_for.session-3: the privacy notice, the written incident response programme and the 30-day notification, named in Appendix C9 as obligations owed apart from any note-taker and taught in Session 4
 used_for.session-5: the firm's duty to oversee its service providers, which this lesson applies to an AI vendor under contract, behind the note-taker's Where answer (Appendix E10)
@@ -1250,7 +1251,7 @@ used_for.session-0.1: what custom instructions and project instructions are, whe
 last_retrieved.session-0.1: 2026-12-08
 figures.session-0.1: instructions "will be applied to all of your conversations with Claude", under "Instructions" (or "Instructions for Claude" in the older Settings layout); project instructions "only apply to chats within that project"; Free accounts can create five projects (read in full 2026-12-08, findings/P5-batch-1.md)
 used_for.session-2: Appendix B4, standing instructions as a source of run-to-run difference
-used_for.session-1: the opening recall, item 2: that custom instructions saved in Settings apply to every conversation on the account
+used_for.session-1: the opening recall, item 2: account instructions apply to every conversation and project instructions to one project; and section 05: where custom instructions are set, under Instructions (Instructions for Claude on the older Settings layout)
 ```
 
 ## src-tools3
@@ -2968,6 +2969,7 @@ recheck_before: the start of each term
 scope:          How a custom skill is added in Claude (package the skill folder as a ZIP file, then Customize > Skills, the + button, + Create skill, Upload a skill), that skills are available on Free, Pro, Max, Ultra, Team and Enterprise plans, and that they need code execution and file creation: Settings > Capabilities on Free, Pro, Max and Ultra, where the setting is "Code execution and file creation (called Create and edit files in the updated Settings layout)", and an organization policy under Organization settings > Plugins & skills on Team and Enterprise.
 used_for.session-0.1: how a custom skill is added (a ZIP of the skill folder), the plans that offer skills, and the code execution setting they need (section 06)
 last_retrieved.session-0.1: 2026-12-07
+used_for.session-1: how a skill is added (a ZIP of the skill folder), the plans that offer skills, and the code execution setting the upload needs (section 05)
 figures.session-0.1: none typed; the upload steps and the plan list restate the page (FACTS claude-skills-format, read in full 2026-10-11 and again 2026-10-13)
 ```
 
