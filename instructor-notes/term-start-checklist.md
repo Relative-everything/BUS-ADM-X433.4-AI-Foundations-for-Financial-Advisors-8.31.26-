@@ -80,3 +80,83 @@ D9); this file names the task, never the date.
 14. Whether the Fall 2026 corrections post (`instructor-notes/session-3-canvas-posts.md`
     Post 2) went up. Nothing follows from the answer; the 2027 run sheets carry
     every correction as a verified-facts card.
+
+## F. From the semester overhaul (instructor; a key or a file change is named where one is needed)
+
+Added from the overhaul's records in `docs/changes/2026-12-07-semester-overhaul/`
+(`pass-handbacks.md`, `browser-read-results.md`, `agent-brief-P8.md`). Items 15
+to 20 are week-before checks; items 21 to 24 are one sitting before Session 1.
+Where an item ends in a change to the repository, the register row it names
+holds that change.
+
+15. **Session 5's calendar.** The week before Session 5, read Anthropic's model
+    deprecations page and OpenAI's deprecations page against FACTS
+    `claude-model-lifecycle-table-2026-12`, `claude-model-ids-and-retirements`,
+    `claude-opus-4-5-retirement` and `openai-api-deprecations-early-2027`. The
+    page computes every status word and tense from one constant, `AS_OF` in
+    `session-5/index.html`, equal to the lifecycle record's `retrieved` date. If
+    a row moved, change the record, its `retrieved` date and `AS_OF` together in
+    one commit, then run
+    `node scripts/verify-facts.mjs --as-of <session date> --session 5`. Dates in
+    these records pass before and during the term. (Pass G call 12 and open item
+    8; `instructor-notes/session-5.md`, "Week-before checks specific to Session 5".)
+16. **Gemini 4 Argon.** FACTS `gemini-4-model-ids` quotes Google: "Effective
+    December 15, 2026, it will no longer be available to select in Google AI
+    Studio", and API requests to it route to Gemini 4 Carbon. Before Session 1,
+    re-read Google's models page, then bring the record and the Session 1
+    Appendix A7 rows that name the model (the three-board table and the sentence
+    under it, the chart) to what it says. (Pass C open item 9;
+    `instructor-notes/session-1.md` carries the same line.)
+17. **Captures that need an API key.** Run `scripts/recapture.mjs` from a
+    directory outside the repository (MAINTAINING "Re-capturing a model output")
+    for: Case 2's extracts e2 and e3 on the corrected pack (DW-240); Session 3's
+    three `sOff` examples on the prepared copy and the current prompt 1, and the
+    Case 3 captures (DW-248); Case 4's Pack B and Document 4C, then Pack B and
+    Pack C, then the check log, and capture a0 if its model and date stay
+    unknown (DW-257, DW-206); Case 5's one-pager at its next capture, with item
+    18's task. The baseline rows of Case 5's maintenance log stay as written:
+    they ran on a retired model and are a dated record (D-281). Relabel each
+    capture's model id and date as the helper prints them, and bring any task
+    built on the old capture to the new one.
+18. **Case 5's task, version 4.** At Case 5's next capture, send the task block
+    `#preTask` without the line `Address them as "you".`, so that the prompt and
+    the draft agree. Until that capture replaces it, `#preTask` stays verbatim:
+    it is the prompt sent for the 2026-10-12 capture (prompt sha256
+    a8d11455f8e1). (Instructor answers, item 4; D-285.)
+19. **The Session 1 console and temperature.** With the class key (item 7), send
+    a value from the Session 1 console's temperature slider to the default model
+    and note whether the model accepts it. The code path that drops
+    `temperature` for a model that refuses it (`lmSamplingOK`) has been read and
+    never run (browser-read queue, Part D; `findings/P7-session-1.md`). A change
+    goes into the `LM` fence source on Sessions 1 and 4 together, as in item 8.
+20. **FINRA on AI-generated records.** The week before Session 3, open FINRA's
+    Regulatory Notices past Notice 26-25 and check whether anything answers the
+    record-keeping questions Notices 25-07 and 26-14 asked. Session 3 Appendix C9
+    calls it an open question (DW-247; Pass E open item 2).
+21. **Instructor PDFs.** Before printing a teaching aid or the rule key, check
+    that its `.htm` and `.pdf` were re-exported from the rewritten `.md`
+    (`session-3-teaching-aid`, `session-4-rule-key`, `session-4-teaching-aid`,
+    `session-5-teaching-aid`; DW-244). If not, bring the `.htm` to the `.md` and
+    re-render as MAINTAINING "Re-rendering the instructor-note PDFs" says, or
+    print the `.md`.
+22. **Browser reads still open.** In
+    `docs/changes/2026-12-07-semester-overhaul/browser-read-results.md`, four
+    points need a signed-in account the browser chat could not use: C01, the
+    Customize and Plugins click path and its upload buttons; C02, the memory
+    click path and its on and off labels; C04, whether a Pro account's model
+    picker lists Fable (the read was on Max); C05, the label of the training
+    switch and which way a new account starts. A08 needs OWASP's 2026 report
+    PDF, for the 6,639 count against 7,714 collected. Add a result line for each;
+    the corrections go through the generators (DW-224). The documents for the
+    pre-term dump are the table "Documents the instructor will supply in the
+    pre-term dump" in `docs/deferred-work.md`, not this file (browser read A27).
+23. **Attestations.** `last_verified` is written only by a person at a terminal:
+    `node scripts/attest-verified.mjs --key <key> --date <date> --evidence "<what was read>"`,
+    which refuses to run without one. The overhaul read and quoted records
+    without attesting any. Start with `src-wiretap`, whose federal text was read
+    on govinfo (Pass E open item 12), then the records the browser reads
+    marked CONFIRMED in `browser-read-results.md`, then item 11's queue.
+24. **Session 0.1, section 06, timed.** On a clean account, work section 06
+    (Skills, the click-along that builds and uploads a skill) at a learner's pace
+    and compare the minutes with its chip. A different figure goes to the
+    register. (Pass B open item 4.)
