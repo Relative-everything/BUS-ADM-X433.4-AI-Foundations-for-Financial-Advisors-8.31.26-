@@ -2,7 +2,13 @@
 
 Read-only, 2026-12-10, branch `claude/semester-repo-overhaul-o2jcxo`. Session 4 and Case 4 were being edited during this read; Session 5, Case 4 and Case 5 content is not reviewed in depth. Line numbers are as read on 2026-12-10 and will drift on the in-flight pages.
 
-Status: IN PROGRESS. Sections are appended as each check completes.
+## Summary
+
+1. 60 findings: severity 1 (blocks a class) 0; severity 2 (wrong or misleading) 16; severity 3 (polish) 34; "expected until Pass F or G" 8; 2 rows record a clean result. All eleven pages and the hub load with no console error, no href points at a missing file, and no Cole figure in prose disagrees with CASE.md.
+2. The largest inconsistency is the reveal-all override: one-way on Sessions 0.1 and 1, absent on Session 2 and Cases 1 to 3, a toggle with a misleading label on Sessions 3, 4 and 5 (E-01, E-02). The lock family has four wordings and four behaviours on an incomplete answer (E-03, E-04). The outline check is sound everywhere: showing a key or pressing Shift+U earns nothing.
+3. The spiral breaks at two joins: Session 2's bridge tests content that is only in Session 1's appendix, and Session 1's closing handoff describes a section 05 that the rebuild replaced (B-01, B-02). Sessions 2 and 3 have no closing pointer to the next session (B-05).
+4. Three terms change meaning between pages (NPI, staged action against staged write, where the pseudonymization key lives: V-01 to V-03), and four appendix sections repeat an earlier page's exercise without adding to it (F-01 to F-04).
+5. The repository does not yet meet PEDAGOGY 1.8 from a folder: 26 directory hrefs and no lesson-to-hub link (G-02, G-03). The build spec for these and the hub is `../designs/P6-hub-and-shared.md`.
 
 ## Method
 
@@ -58,6 +64,7 @@ Counts against the cap of about 12 (PEDAGOGY 4): 0.1 twelve; S1 thirteen on the 
 | V-10 | 3 | S1 glossary heading 1595 | "the thirteen terms this session uses": seven of the thirteen are the setup page's (Token, Model tier, Effort, Context window, Project, Custom instructions, Skill), with three small wording differences (Context window "reply" against "response"; Effort; Skill without the folder). S2 and S3 say "adds". | lines 1597 to 1608 against `session-0.1` 2200 to 2215 | Mark the seven "from the setup page" and use the setup page's wording byte for byte; the new-term count for S1 is then six on the card. |
 | V-11 | 3 | S2 glossary 1602; S4 glossary 3889 | Approval point (a place in a task) and Approval setting (a product switch) are near-names for different things. No conflict, but S4 should say how they relate. | quoted in the table above | S4 row: "Approval setting: the product switch behind an approval point (Session 2) ...". For Pass F. |
 | V-12 | 3 | S1 appendix | Thirty appendix terms in eight section lines, against a cap of about 12 a session. Known to P1 (F19); the section-line device is good and S2 and S3 do not use it (S3 uses "Appendix terms" on the card; S2 has no appendix terms at all, pass D open item 8). | lines listed in the table | One device for appendix terms on all lessons: recommend S3's "Appendix terms" block on the card, each row tagged with its section. |
+| V-13 | 3 | `session-3/index.html` 1548 (and `session-4` 3876) | The glossary panel lacks `data-case-terms`, which Sessions 1 (1594) and 2 (1592) carry, so the Case facts panel on Session 3 has no Terms tab (tabs: Facts, Map, Sources). | Tab lists read in Chromium. | Add the attribute (P6 spec D7). |
 
 ## b. The spiral: bridges and closing pointers
 
@@ -123,6 +130,17 @@ Grep of every page's markup and script text (case fence and `COLE` constants exc
 | Captures | model `claude-sonnet-5-5`, captured 2026-10-12 | S1, S2, S3, all five cases | Agree. Case files are "as of 31 December 2026" with captures of 2026-10-12 (C2-10, open). |
 | Adviser adoption | 52.2% use; about 3% rely on a recommendation | S2 `#s9`, `#s12d` | Only page. |
 
+### c.2 Further page-text findings (found while checking c and d)
+
+| id | sev | where | finding | evidence | fix |
+|---|---|---|---|---|---|
+| C-11 | 2 | `session-3/index.html` 2473 | The course rule adds "Every exercise here runs on synthetic or fully de-identified facts." PEDAGOGY 1.4 is construction, not redaction, and the same session teaches that a file with a key is pseudonymized, not de-identified. The hub (1392) and Session 1 state the rule without that sentence. | Quoted line; README 123 has the same phrase (P1 H-12). | "Every exercise here runs on synthetic facts." One wording on hub, Session 1 and Session 3 (P6 spec D5). |
+| C-12 | 2 | `session-3/index.html` 2477 | A card labelled "Assignment" on a served page: "Three cited sources minimum, at least one scholarly." Assignment and requirement language (PEDAGOGY 1.12; open item F12 from Pass E). | Quoted line. | Instructor's decision already registered; listed here because Sessions 0.1 to 2 now disagree with it in kind (next row). |
+| C-13 | 3 | `session-0.1/index.html` 2104, 2112, 2113, 2304; `session-2/index.html` 2542 to 2546; `session-5/index.html` 3486 | The baseline minutes are called "Homework 1" on 0.1 and in Session 5's readme template, and "Your baseline" on Session 2. No served page says what Homework 1 is. | grep. | One name, "your baseline minutes", on all three; drop "Homework 1" from the 0.1 heading and core table. |
+| C-14 | 3 | `session-1/index.html` 1569 | The lede still reads "then price it against a real planning practice": pricing is appendix A7, and the practice is synthetic (P1 H-02, H-16). | Quoted line. | P6 spec D4. |
+| C-15 | 3 | `session-1/index.html` 2496 | Section 05 is titled "Four settings and one dial" and then gives five numbered steps. | Rendered section. | Either "Five steps: four settings and one dial" or number the dial as part of step 4. |
+
+
 ## d. The household in prose
 
 Method: every dollar figure, percentage and full date on a line that names a Cole, outside the CASE, SOURCES, READINGS and OUTLINE fences and the `COLE` constants, was looked up in `CASE.md` and `scripts/case-facts.json` (`house.js`); every miss was read by hand; 22 named facts were then spot-checked by string.
@@ -163,6 +181,7 @@ S4 and S5 (not rebuilt), for the later passes: Shift+U is a toggle, the label us
 | E-04 | 3 | all | Four wordings of the lock family and four behaviours on an incomplete answer (table). | `inter.js`, `inter2.js`. | See e.3. |
 | E-05 | 3 | S1 `#s13` | The outline check is earned by the first placement, not by the check; and the reveal gives "a count and nothing else". Every other rebuilt sort earns on the lock and shows the gap per card. | `data-commit` on "Place in:" buttons. | `data-commit` on "Check my work", renamed "Lock my sort". |
 | E-06 | 3 | 0.1, S1, S4, S5 | The Shift+U label is hidden at 390 px (0.1, S1) or until pressed (S4, S5); three punctuation forms (colon, dash, middle dot). The S1 dash is an em dash in served text. | `su.js`. | One string, always visible at 1280 px; at 390 px it may hide (no Shift key on a phone). |
+| E-07 | 3 | six lessons | Four top-bar forms. 0.1 (1077): "Start here · setup and click-along" plus a Case 1 link. S1 (1049): "Session 1 · Cole household". S2 (1120): "BUS ADM X433.4 · Session 2", no override label. S3, S4, S5 (1042, 3323, 2472): the generated outline bar with the override as a separate element. A reader moving between pages loses the course name on two of six and the session number on one. | Source lines named. | One left label, "BUS ADM X433.4 · Session N", linked to the hub; one override label (e.3). Instructor to confirm (P6 spec D1). |
 
 ### e.3 Recommended standard, and every place that changes
 
@@ -176,6 +195,32 @@ S4 and S5 (not rebuilt), for the later passes: Shift+U is a toggle, the label us
 | Shift+U | One-way on every lesson and case page; opens every key; earns no check; ignored while a text field or menu has focus; top-bar label "Shift+U: show every key", changing to "Every key shown"; visible at 1280 px. | S2 and the five case pages: add. S3, S4, S5: toggle to one-way. S1: dash to colon. S4, S5: label visible before the press. |
 | Outline check | Earned only by a trusted activation of the lock (`data-commit` on the lock button, `data-commit-needs` on its fields). | S1 `#s13`; S2's five older tasks (first press); audit S4 and S5 in Passes F and G. |
 
+## f. Progression
+
+### f.1 What holds
+
+The arc reads as one course: 0.1 the tool and its controls; Session 1 why a model predicts, what never goes in, your own account; Session 2 specifying work, delegation and approval points, checking a citation; Session 3 grounding in your own documents, the meeting record, preparing a client file; Session 4 rules, client data, attacks, the record; Session 5 maintenance and the project. The PEDAGOGY 3.6 ladder (why in Session 1, how often in Session 3, what it costs in Session 4) is intact on the rebuilt pages. Every rebuilt core section opens with a commitment and each lesson opens on its case.
+
+### f.2 Findings
+
+| id | sev | where | finding | evidence | fix |
+|---|---|---|---|---|---|
+| F-01 | 2 | S2 B5 (`session-2/index.html` about 2097) against S1 A4 (`session-1/index.html` about 1997) | The same exercise twice: estimate how often a small model closes a parenthesis illegally, same Wolfram example, same 15% key. A learner who did A4 already holds the answer when B5 asks for a commitment. | Section text dumps `f_session-1_index.txt`, `v_s2.txt`. | Keep it in Session 1 (it explains the mechanism). In B5 ask the next question: given 15% on a counting task, which of three advisor tasks carries the same risk. |
+| F-02 | 3 | S2 B1 against S1 `#s2`; S2 B4 against S1 `#s2` and A6 | Next-token bars and the temperature panel are rebuilt on Session 2 with no new claim; B4 teaches a setting both pages say the app does not expose. | Same dumps. | B1 and B4 open with one retrieval line naming Session 1 and go straight to what is new (prompt wording moves the distribution), or are cut. |
+| F-03 | 3 | S3 C1 against S1 A3 | The meaning-space picture is taught twice from the start. | `v_s3.txt`. | C1 opens "Session 1, appendix A3, placed words in a space; here whole passages are placed", and drops the re-introduction. |
+| F-04 | 3 | S1 A7 against S2 B8 | Both use the Artificial Analysis frontier data. B8 adds cost per task against cost per token, so it is a partial repeat. | Section c table. | B8 names A7 in its first line and starts from the per-task question. |
+| F-05 | 2 | S1 `#s13`, S2 2593, S3 | Prerequisite taught late: the learner sorts "what never goes in" in Session 1 and Session 2's readme template tells them to "remove or pseudonymize" fields, but pseudonymization (PEDAGOGY 1.13) is first explained in Session 3. NPI is a sort bucket in Session 1 with no meaning given (V-01). | grep: no "pseudonym" on Session 1; first on Session 2 at 2593. | One sentence in Session 1 `#s13` ("swapping names for codes is pseudonymizing, and the file is still client data while the key exists; Session 3 does it") and a glossary row. |
+| F-06 | 2 | 0.1 `#s9` 2113 to S1 | 0.1 says of the timing guess "the distance between the guess and the clock is the first thing Session 1 uses". Session 1 never mentions the baseline or the guess (0 matches for "baseline"); Session 2 section 07 is where it returns. 0.1 1613 says "Session 1 prices each of these", which is appendix A7. | grep on `session-1/index.html`. | 0.1: "Session 2 asks for this number when you start your project." and "Session 1's appendix prices each of these". |
+| F-07 | 3 | S1, S2, S3 | "Standing instruction" is used before it is defined (V-07); the MCP pointer to Session 5 has no landing (B-07, expected until Pass G); prompt injection is pointed forward from 0.1 and Session 3 to Session 4, which is the right place. | Sections a and b. | As in V-07 and B-07. |
+
+### f.3 The three weakest joins
+
+1. **Session 1 to Session 2.** The handoff at the end of Session 1 describes the old section 05 (B-02); Session 2's bridge items 1 and 2 can only be answered from Session 1's appendix (B-01); and Session 2's first three appendix sections restart Session 1's mechanism (F-01, F-02). A learner who did only the core of Session 1 meets a quiz on what they were told was optional.
+2. **Session 3 to Session 4.** Rebuilt Session 3 has no closing pointer (B-05); Session 4's bridge is still the old multiple-choice form; Case 4 still states 72 hours as the vendor's duty and "de-identified" where Session 3 now says pseudonymized (C-09, V-03). Most of this is expected until Pass F, which should be given this list.
+3. **Session 0.1 to Session 1.** Two promises 0.1 makes about Session 1 are not kept in its core (F-06), and Session 1's bridge item 1 is described as feeding appendix A2.
+
+A fourth, smaller: Session 2 to Session 3 has no closing pointer either (B-05), though Session 3's bridge does reach back correctly.
+
 ## g. Links
 
 `links.js` resolved 318 relative hrefs in `index.html`, `changelog/index.html`, `README.md`, the six lessons and the five case pages, with anchors checked against static ids and, for generated ids, in Chromium.
@@ -187,3 +232,20 @@ S4 and S5 (not rebuilt), for the later passes: Shift+U is a toggle, the label us
 | G-03 | 2 | six lessons | No lesson links to the hub (P1 H-05, still reproduces). Lesson-to-lesson links: 0.1 to S1, S1 to 0.1, S3 to S2 (`#s12`, `#s9`); S2, S4 and S5 link to no other lesson. | grep counts | Part 2 item 3. |
 | G-04 | 3 | S2 | Links to `../cases/case-1.html` as well as Case 2 (the readme comparison in `#s12`): correct, and the only cross-case link in a lesson. | grep | none |
 
+## Expected until Pass F or G (do not fix on the rebuilt pages)
+
+- Session 4 still prices Fable 5.1 at $10 and $50 (C-01); Case tier tables omit the top tier (C-02, all five cases, fix in the generator or with F and G).
+- Case 4 and Session 5 state retention as a conditional 30 days where 0.1 states the plan-specific rule (C-03, C-06).
+- Case 4 states "Regulation S-P's 72 hours" as the vendor's duty (C-09); Session 4 and Case 4 use "de-identified" where Session 3 teaches pseudonymized (V-03, C-07, C-08).
+- Sessions 4 and 5: Shift+U toggles, the label is invisible until pressed and uses a middle dot (E-02, E-06); no "Back to the core" links yet; bridge in the old form.
+- The MCP pointer from Session 3 to Session 5 has no landing (B-07).
+- `docs/design/meridian/test-outline.mjs` crashes in its Session 4 named steps while that page is in flight (P6 spec A3).
+
+## Not checked
+
+- Cases 1 to 3 and the appendix sections of Sessions 2 and 3 were read through extracts and section heads, not end to end.
+- Sessions 4 and 5 and Cases 4 and 5 were not reviewed; their line numbers above will drift.
+- Answer keys were not re-derived, wrong-answer feedback was not judged for correctness, and no tax or regulatory statement was checked against its source.
+- Keyboard-only operation, screen-reader output, Safari, Firefox and a real phone. All measurements are headless Chromium at 1280 px and 390 px.
+- The pre-push gate and the skill validators were not run (read-only task; only `test-outline.mjs` and my own scripts ran). Scripts and dumps are in `/tmp/claude-0/s/941159040808/scratchpad/p7-coh/`.
+- H-20 (map text past its box) and H-23 (new-tab view at 390 px) from P1 were not re-measured.

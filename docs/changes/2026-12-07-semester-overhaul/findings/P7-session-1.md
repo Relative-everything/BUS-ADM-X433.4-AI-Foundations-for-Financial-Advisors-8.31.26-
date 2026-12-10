@@ -1,10 +1,14 @@
 # P7 independent review: session-1/index.html, cases/case-1.html, instructor-notes/session-1*.md
 
-Read-only review, 2026-12-10. IN PROGRESS: this file is appended as checks finish.
+Read-only review, 2026-12-10, of the pages Pass C rebuilt (working tree at commit bcafac2). Nothing in the repository was changed except this file. Line numbers are those of the files on that date.
 
 ## Summary
 
-(written last)
+- Severity 1 (blocks class): 0. Severity 2 (wrong or misleading): 4 (P7-01, P7-02, P7-13, P7-23). Severity 3 (polish): 25.
+- The rebuild holds up in the browser. All 18 lesson tasks and all 6 case tasks lock, no reveal shows before its lock, every reveal sets the learner's answer beside the key, a second lock is refused, and every control works from the keyboard with a visible focus ring. Both pages ran with 0 console errors, 0 storage writes, no request beyond Google Fonts and no page-level sideways scroll at 1280 and 390 px. The lesson is fully usable with no key connected.
+- Every answer key I re-derived agrees with the page (the 24 keys are listed in the learner-run table). Two keys have more than one defensible answer (A9 tasks 5 and 6, P7-08) and one feedback line contradicts itself (A10 symptom 1, P7-06). Every chipped sentence the pass added or changed matches its FACTS record; the only stale facts are in the lesson footer (P7-01).
+- The four severity-2 items: the footer still gives the July and October read dates; the planted defective element in section 05 has no footer label (PEDAGOGY 1.5); the Case 1 flag task's answer can be read on the route the task itself sends the learner down; the Case 1 page still prints 25 minutes after four tasks were added (about 40 is honest).
+- P1 closure: of 46 lesson findings, 26 confirmed closed, 9 open or partly open (F11, F19, F20, F21, F33, F39, F44, F45, F46), 11 not re-tested. Of 16 case findings, 4 confirmed closed, 11 open or partly open, 1 not re-tested. The instructor notes match the page except for one control that no longer exists and one stale fact-card line (P7-24 to P7-26).
 
 ## Findings
 
@@ -32,3 +36,67 @@ Read-only review, 2026-12-10. IN PROGRESS: this file is appended as checks finis
 | P7-20 | 3 | session-1, 15 of 18 tasks | Only s1 (`data-bo` "Show the answer"), sCase (`#caseSkip`) and s13 (`#csShow`) carry an on-screen "show without answering" control. The other fifteen open only by Shift+U, which a phone has no way to send, and the hint naming Shift+U is in the page header only (P1 F46). Every one of the fifteen can still be locked with any answer, so nothing is gated. | DOM scan for skip buttons; shiftu run | Either add a ghost "Show the answer" button to each task shell or say in the header that any answer may be locked. |
 | P7-21 | 3 | session-1 s14b compare note at 390 px | The note after lock says "right-hand column" / "last column" while the comparison table is stacked into cards at 390 px, so there is no right-hand column. | shots/wrong-s14b tiles | "the 'Case 1 used' line". |
 | P7-22 | 3 | session-1 A9 at 390 and 1280 | After lock the learner's own pick is distinguished from the other two options only by not being faded; with a wrong pick the correct option is outlined green and the learner's pick has no mark. | shots/wrong-s12 tiles | Add a "(your pick)" tag, as the s2 chart already does. |
+| P7-23 | 2 | cases/case-1.html header L1441 and section eyebrows (3, 7, 5, 6, 3, 1 min) | The page still says "25 minutes, then Session 1", the figure P1 confirmed before Pass C added four tasks. Section 3 is printed at 5 min and now holds a task that itself says "about 4 minutes" plus 1,478 words of documents and check log (7.4 min at 200 wpm). Section 4 is printed at 6 min and holds 1,859 words outside its closed `<details>` (9.3 min) plus a matcher labelled "about 2 minutes", and the task sends the learner into the 975-word intake pack. Section 6 is printed at 1 min and holds 577 words and a written task. An honest total is about 38 to 40 minutes. | Word counts by script (text of each `<section>`, closed `<details>` excluded); the task labels at L1496, L1535, L1640 | Reprint the eyebrows (about 3, 7, 11, 11, 3, 4) and the header total (about 40 minutes), or cut the check log from section 3's default-open view and say which parts are reference. Then update the "opened before class" assumption in `instructor-notes/session-1.md`. |
+| P7-24 | 3 | instructor-notes/session-1.md L42 (run order, s2 row) | "Then the log-log switch. If the clock is short, drop the log-log switch." Section 02 has no such control. Its controls are "Lock both", the six-token build, "Start over", T = 0 / 0.8 / 1.6 and "Generate 40 tokens". "log-log" appears on the page only as an A6 term. | grep of L1775-1838; button list by script | Delete both sentences. |
+| P7-25 | 3 | instructor-notes/session-1.md L131 (fact card) | The card's line for `claude-consumer-retention` reads "with it off, a deleted conversation is removed from back-end storage within 30 days". The record now reads "a conversation the person deletes is removed from back-end storage within 30 days, whichever way the setting is". The card says it was "rewritten from the registry on 2026-12-09" and is one record behind. The case page (L1788) matches the record. | FACTS.json value against L131 | Regenerate the card line. |
+| P7-26 | 3 | instructor-notes/session-1.md L9, L40, L43, L179 | Small mismatches with the page. (a) L9 "There is no retrieval bridge in Session 1" while the s1 row describes four recall questions from the setup page and the page marks that panel `data-comp="retrieval-bridge"`. (b) The Component column names s1 and s9 "work-along-gate"; the page has `retrieval-bridge` and `prediction-commit`. (c) L179 "the A7 chart row for [Gemini 4 Argon]": Argon is in the three-board table and the sentence under it, not in the chart. (d) L107 handoff repeats "prompt construction is the only control", see P7-15. | Read of the notes against `data-comp` values and A7 | Reword the four lines. |
+| P7-27 | 3 | session-1 `#tierbar` at load | With the page freshly opened in Core only, two depth buttons are drawn filled: "+ Standard" (class `on`, amber) and "Core only" (teal). A learner cannot tell which is in force. Residue of P1 F33. | shots/tierbar-load.png; classes read by script | Fill only the button in force; show the remembered tier as an outline. |
+| P7-28 | 3 | session-1 new label text | Seven more em dashes than at ac034d1 (61 against 54 by grep). New ones in learner-facing labels: "To explore &mdash; paste any text of your own ..." (A2) and "Place a word first &mdash; hand-constructed illustration" (A3); the rest are empty-cell placeholders in the s14b and A10 comparison tables. `verify-editorial` A8/A9 pass, so the baseline was moved or the regions are exempt. | `git show ac034d1:session-1/index.html \| grep -c`; added-line scan | Colon or middle dot in the two labels. |
+| P7-29 | 3 | cases/case-1.html L1553 against CASE.md L211 | P1 C1-02 is still open: CASE.md C.3.5 says the stale beneficiary form "is the fact Session 1's intake summary misses", and Document 3A states it in its open items. The served page is self-consistent; the contradiction is with the instructor-owned case file. | grep | Instructor decision: amend the CASE.md sentence. |
+
+## Learner run, per task
+
+Headless Chromium through Playwright, `file://`, 1280 x 800 and 390 x 844. Each task was run three ways: right answers, wrong answers, and show-without-answering (the on-screen control where one exists, otherwise Shift+U). "Gap" means the reveal shows the learner's own answer beside the key. Keyboard means reached by Tab and operated by Enter, Space or arrow keys with a visible focus outline.
+
+### session-1/index.html
+
+| task | section | key re-derived | locks | reveal hidden until lock | gap shown | wrong feedback | keyboard | second lock / empty lock / show without answering |
+|---|---|---|---|---|---|---|---|---|
+| t-s1 | s1 four recall questions | restates the setup page; no scored key | yes | yes | yes | n/a (write then compare) | yes | refused / "Show the answer" per question / on-screen |
+| t-case | sCase rank and place | lead facts 1, 3, 4; Meg 38, David 72 | yes | yes | yes, markers drawn with distance in points | specific | yes, focus moves to the reveal | refused / lock disabled until complete / `#caseSkip` on-screen |
+| t-s2 | 02 two predictions | Meg ranks first; Dorothy is true in the file | yes | yes | yes | specific | yes | refused / disabled until both picked / Shift+U only |
+| t-s3 | A1 estimate | 3 words (40,000^2 = 1.6 billion pairs is under about 400 billion words; 40,000^3 is not) | yes | yes | yes | specific | yes | refused / n/a / Shift+U only |
+| t-s5 | A2 sort eight cards | 5 inside the window, 3 outside | yes | yes | yes | specific per card | yes | refused / disabled until all placed / Shift+U only |
+| t-s6 | A3 place a word | irrevocable sits 22.6 units from revocable | yes | yes | yes | specific | yes, chart points focusable | refused / n/a / Shift+U only; `.talk` gives the placement away before lock (P7-04) |
+| t-s7 | A4 slider | 15% | yes | yes | yes | specific | yes, lockable at 0 via Home | refused / n/a / Shift+U only |
+| t-s4 | A5 three guesses and a form | only the quadratic reaches the target (floors 0.0533, 0.0035, 0.4141) | yes | yes | yes | specific | yes | refused / untouched sliders accepted (P1 F44) / Shift+U only; answers readable before lock (P7-05) |
+| t-s8 | A6 seven controls | keys [0,2,0,2,0,2,1] | yes | yes | yes | specific | yes | refused / disabled until all picked / Shift+U only |
+| t-s9 | 03 three dates, then scoring | 3 different dates, 0 right; binary scoring never rewards "I don't know"; crossover at 50% | yes (two locks) | yes | yes | specific | yes | refused / disabled until picked / Shift+U only; impossible pairs accepted (P7-16) |
+| t-s10 | A7 dominated models | Gemini 4 Hydrogen and Claude Opus 5.5; Terra is best under $1.00 | yes | yes | yes | specific | yes, points focusable | refused / zero flags allowed by design / Shift+U only |
+| t-s11 | A8 estimate | $383 a year (1,840 x $0.208); Pro seat $1,200; crossover at 26 meetings | yes | yes | yes, on a log bar | specific | yes | refused / n/a / Shift+U only |
+| t-s12 | A9 six tier-and-effort picks | [0,1,1,2,2,2] | yes, one pick each | yes | weak: the learner's pick is not marked (P7-22) | specific; tasks 5 and 6 arguable (P7-08) | yes | refused / n/a / Shift+U only |
+| t-s13 | 04 eight cards, two buckets | [1,0,1,0,0,1,0,1] | yes ("Check my work") | yes | count first, then key | count only, by design | yes, focus follows the card | re-sort allowed after the key opens and the key rows go stale (P7-09) / "Show the key" after a check |
+| t-s14 | A10 six symptoms | [1,0,1,2,3,4] | yes | yes | yes, table of your cause against the page's | specific; symptom 1 contradicts itself (P7-06) | yes | refused / n/a / Shift+U only |
+| t-s14b | 05 five steps | Sonnet 5.5, default effort, one project; planted element "clients" | yes | yes | yes, row by row against the Case 1 readme | specific | yes | refused / lock allowed with partial setup, shown as dashes / Shift+U only; `.talk` names the planted element (P7-03) |
+| t-s14c | 06 vote, defence, re-vote | no key, by design | yes, first vote cannot change | defences hidden until the vote | first and second vote side by side | n/a | yes | refused / n/a / Shift+U opens the defence grid |
+| t-s15 | 07 closing check | two halves: cannot conclude right or repeatable; the sampler | yes | yes | self-mark against the key | n/a (self-mark) | yes | refused / empty lock does nothing, with a static prompt / Shift+U only |
+
+After a full right-answer run the outline shows 18 of 18 ticked and the close reports 8 of 8 core sections. After Shift+U alone it reports 0 of 8, and the live-console body stays closed with "NOT CONNECTED" and no request sent.
+
+### cases/case-1.html
+
+| task | section | key re-derived | locks | reveal hidden until lock | gap shown | wrong feedback | keyboard | second lock / empty lock / show without answering |
+|---|---|---|---|---|---|---|---|---|
+| t-brief | 1 pre-tax share | 70.3% (1,720,000 / 2,446,000) | yes | yes | yes | specific | yes | refused / n/a / `#briefSkip` |
+| t-case | 2 rank and place | same as the lesson | yes | yes | yes | specific | yes | refused / disabled until complete / `#caseSkip` |
+| t-flag | 3 twelve statements | one wrong: "15 years / 13 years" (file: 14 and 12) | yes | flag marks, fixes and log column hidden until lock | yes, a "You" column beside each result | specific | yes | refused / clean page allowed / `#flagSkip`; answer readable on the task's route (P7-13) |
+| t-lines | 4 five failures to five lines | [2,3,4,0,5]; one reading, not confirmed by the instructor (Pass C handback) | yes | `#siReveal` hidden until lock | yes | specific | yes | refused / disabled until five picked / `#siSkip` |
+| t-check | 5 which check | option C | yes, on first pick | yes | yes | specific | yes | refused / n/a / none (P7-14) |
+| t-next | 6 one line to bring | no key; model answer | yes | yes | your line beside the model line, HTML escaped | n/a | yes | refused / needs text / none (P7-14) |
+
+## P1 closure
+
+Lesson (P1-session-1.md). Confirmed closed: F01, F03, F04, F05, F06, F07, F12, F13, F15, F17, F18, F22, F23 (reframed), F24, F26, F29, F30, F31, F32, F34, F35, F36, F37, F40, F41, F43, plus the "Submit" wording of F44 and the tally labels of F46. Open or partly open: F11 (footer dates, P7-01), F19 (appendix terms are now defined per section; "sampler" is in the glossary entry; not every core term re-counted), F20 (chart text 5.4 to 8.3 px at 390 px), F21 ("graded" in the LMBOX fence), F33 (P7-27), F39 (P7-18), F44 (untouched sliders still accepted in A5), F45 (P7-18), F46 (Shift+U has no phone equivalent, P7-20). Not re-tested: F02, F25, F27, F28, F38 (chip letters follow the source record; two FACTS records still differ from their chip letter by design of that rule), and the remaining polish rows not named here.
+
+Case (P1-case-1.md). Confirmed closed: C1-05, C1-08, C1-11, C1-16. Open or partly open: C1-01 (P7-19), C1-02 (P7-29), C1-03 (terms; not re-counted, the brief now glosses some), C1-04 (map labels at 390 px, generated fence), C1-06 (undecided, per the handback), C1-07, C1-10 ("Compare your reasons with the reasons above" now has a reason box to refer to; "above" still points at the reveal), C1-12 (P7-14), C1-13, C1-14, C1-15. Not re-tested: C1-09.
+
+## What could not be checked, and why
+
+- The live console with a key: not tested, by instruction. Checked only that the page works without one and sends nothing. The code path that drops `temperature` for models that refuse it (`lmSamplingOK`) was read, not run.
+- External links and whether each cited page still says what its record says: this review compared the page with FACTS.json and SOURCES.md only, as the brief directs.
+- Drag and drop in s13 and A2: cards were moved by click and by keyboard only.
+- Screen readers, print layout, and real touch devices: not available. Tap-target sizes were measured, not touched.
+- 390 px screenshots were taken for every section; I looked at sCase, s2, s9, A7, A9, s14b and the case brief, deliverable, check and next sections. The A1, A3, A5, A6, A8, A10, s13, s14c and s15 tiles were not all viewed.
+- The case page's header tabs extend past the 390 px viewport (to x = 611); whether the strip scrolls by touch was not confirmed.
+- Legal and tax statements in A9 task 4 (the ten-year rule wording) and the IRMAA gloss were not checked against any record, because FACTS holds none for them; they need the instructor's read under PEDAGOGY 1.3.
+- The matcher key in Case 1 section 4 is one reading of five lines; the Pass C handback already lists it as unconfirmed.
