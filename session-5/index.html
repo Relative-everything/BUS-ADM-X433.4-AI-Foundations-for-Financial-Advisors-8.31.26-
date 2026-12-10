@@ -2616,6 +2616,30 @@ dl.gloss dd{margin:2px 0 0;font-size:var(--fs-small);line-height:1.5;color:var(-
 #s1 .s1-gkt tr.you td{background:var(--gold-bg);font-weight:600}
 #s1 .s1-explore{margin:12px 0 0}
 #s1 .s1-explore label{display:flex;justify-content:space-between;gap:10px;font-size:var(--fs-small)}
+/* s5 (Pass G): the clock against the feeling, as four rows on one HTML axis; the six effort bars */
+.s5ax{margin:10px 0 0}
+.s5ax .axr{display:grid;grid-template-columns:190px minmax(0,1fr) 92px;gap:2px 10px;align-items:center;padding:6px 0;border-top:1px solid var(--line);font-size:var(--fs-small);line-height:1.4}
+.s5ax .axr .al{min-width:0;overflow-wrap:anywhere}
+.s5ax .axr .av{font-family:var(--font-code);font-weight:600;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.s5ax .axt{position:relative;height:18px;min-width:0}
+.s5ax .axt::before{content:"";position:absolute;left:0;right:0;top:8px;height:2px;background:var(--line)}
+.s5ax .axt .z{position:absolute;left:40%;top:0;bottom:0;width:0;border-left:1.5px solid var(--ink)}
+.s5ax .axt .b{position:absolute;top:5px;height:8px;background:var(--on);border-radius:2px}
+.s5ax .axt .b.neg{background:var(--warn)}
+.s5ax .axt .b.ghost{background:none;border:1.5px dashed var(--muted)}
+.s5ax .axt .b.you{background:var(--gold)}
+.s5ax .axr.you{background:var(--gold-bg)}
+.s5ax .axr.clock .al{font-weight:600}
+.s5ax .axends{display:flex;justify-content:space-between;font-family:var(--font-code);font-size:var(--fs-label);color:var(--muted);padding:2px 102px 0 200px}
+@media(max-width:640px){.s5ax .axr{grid-template-columns:minmax(0,1fr) 92px}.s5ax .axr .al{grid-column:1/-1}.s5ax .axends{padding:2px 102px 0 0}}
+#s5 .s5-ctxcap{font-size:var(--fs-small);line-height:1.5;max-width:74ch;margin:8px 0 0}
+#s5 .s5-dated{border-left:3px solid var(--gold);padding:2px 0 2px 12px;font-size:var(--fs-small);line-height:1.55;max-width:74ch;margin:12px 0 0}
+#s5 details.s5-more{margin:12px 0 0}
+#s5 details.s5-more summary{cursor:pointer;font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600}
+#s5 #s8Pick .pk{text-align:left}
+#s5 .s8-opt{margin:16px 0 0;border-top:1px solid var(--line);padding-top:12px}
+#s5 .s5-gut{margin:0 0 12px}
+#s5 .s5-gut label{font-size:var(--fs-small);font-weight:600}
 </style></head>
 <body>
 <div id="topbar" data-outline-bar></div>
@@ -3779,52 +3803,62 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <section class="slide" id="s5" data-nav="Measure it">
   <div class="eyebrow"><span>03 &middot; Measure it</span><span class="mins">5 min</span></div>
   <h2>Felt Faster Is Not Faster</h2>
-  <p class="big">Four trials timed people with and without AI, and one survey asked 319 workers when they still think critically with it. Guess each result, lock it, then see it. Then time your own task instead of feeling it.</p>
+  <p class="big">People cannot feel whether AI made them faster. Only a clock and a baseline can say. A baseline is the time the task took you before. Guess what one clock said, then what one survey found, then put numbers on a task of your own.</p>
 
   <div class="panel" data-task="t-s5" data-comp="estimate-then-reveal">
     <span class="do">Do this now: 2 minutes</span>
-    <h4>Four Trials: Guess the Time Saving</h4>
-    <p class="hint">How much faster were people with AI, on average across these four trials? Drag, lock, reveal.</p>
-    <label class="fl" for="s5Guess">Your guess: <span id="s5GuessVal">30</span><span id="s5GuessUnit">% faster</span></label>
-    <input type="range" id="s5Guess" min="-30" max="60" step="5" value="30" aria-valuetext="30% faster" aria-describedby="s5GuessHint">
+    <h4>The Clock Against the Feeling</h4>
+    <p class="hint" style="max-width:74ch">In early 2025, sixteen experienced software developers did 246 of their own tasks. A coin flip decided, task by task, whether AI was allowed. Afterwards they said AI had made them about 20% faster. What did the clock say? Drag, lock, reveal.</p>
+    <label class="fl" for="s5Guess">Your guess: <span id="s5GuessVal">0</span><span id="s5GuessUnit">%, no change</span></label>
+    <input type="range" id="s5Guess" min="-40" max="60" step="1" value="0" aria-valuetext="no change" aria-describedby="s5GuessHint">
     <span class="hint s5-rangehint" id="s5GuessHint">The label reads slower when you drag below zero.</span>
-    <div class="row"><button class="btn" id="s5Lock" type="button" data-commit>Lock my guess</button><button class="btn ghost" id="s5Reveal" type="button" disabled>Reveal the four trials</button></div>
-    <div id="s5Fig" class="s5-fig"></div>
-    <div class="row s5-rows" id="s5Rows" role="group" aria-label="Read one trial against your guess"></div>
-    <div id="s5Out" class="mpanel" aria-live="polite"><span class="hd">Result</span><span class="nil">Drag to your guess, lock it, then reveal.</span></div>
-    <div id="s5Key" class="mpanel keyhide" style="display:none"></div>
+    <div class="row"><button class="btn" id="s5Lock" type="button" data-empty data-commit>Lock my guess</button><button class="btn ghost mini" id="s5Show" type="button">Show the result without guessing</button></div>
+    <p id="s5Msg" class="dim cmsg" role="status" aria-live="polite">Move the slider to your guess first. Zero is a guess too: move it and bring it back.</p>
+    <div id="s5Rev" class="keyhide" style="display:none" tabindex="-1">
+      <div id="s5Ax" class="s5ax"></div>
+      <div id="s5Out" class="mpanel has" aria-live="polite"></div>
+      <p class="s5-dated"><b>Read the date on this one.</b> The study ran in early 2025. METR, the group that ran it, now labels it: &ldquo;These results are out of date.&rdquo; Its follow-up of 24 February 2026 reports, for developers from the first study who came back, &ldquo;a speedup of -18% with a confidence interval between -38% and +9%&rdquo;, and for newly recruited developers -4%, between -15% and +9%. Both ranges include zero, and METR says the newer data give &ldquo;an unreliable signal&rdquo; <span class="conf m" data-src="src-metr-2025">M</span>. This section uses the one thing the first study measured that the others did not: the distance between what people believed and what the clock said.</p>
+      <span class="plab" style="margin-top:16px">Three other trials, each with its own measure</span>
+      <div id="s5Ctx" class="hbplot" style="padding:4px 0 0"></div>
+      <p class="s5-ctxcap">Four studies, four different measures. There is no average. Writing and consulting got faster, support handled more per hour, expert coding got slower, and none were planning tasks.</p>
+      <details class="s5-more"><summary>What each trial measured</summary><div id="s5Key"></div></details>
+    </div>
   </div>
 
-  <div class="panel" data-task="t-s8" data-comp="commit-first-mcq" data-commit-in="button.btn.sel.mini">
+  <div class="panel" data-task="t-s8" data-comp="distribution-picker">
     <span class="do">Then this: 2 minutes</span>
-    <h4>Predict the Paper Before You See It</h4>
-    <p class="hint">The assigned paper asked 319 knowledge workers when they still think critically with AI. Pick one answer to each question. Your pick locks, then the paper answers.</p>
-    <div class="quiz s8-quiz" id="s8Quiz"></div>
-    <span class="score" id="s8Score" aria-live="polite"></span>
-
-    <div id="s8Beat2" class="s8-beat2" hidden>
-      <h4>Set Your Two Confidences</h4>
-      <p class="hint">Move both sliders. The marker shows where the survey&rsquo;s pattern puts you.</p>
-      <div class="sliders s8-sl">
-        <div class="sl">
-          <label class="fl" for="s8Tool">How much do you trust the tool for this task? <span class="s8-n"><span id="s8ToolVal">5</span> of 10</span></label>
-          <input type="range" id="s8Tool" min="0" max="10" step="1" value="5" aria-valuetext="5 of 10">
+    <h4>Where Did the Effort Stay?</h4>
+    <p class="hint" style="max-width:74ch">The assigned paper asked 319 knowledge workers about six kinds of thinking. For each example of their own AI use, they said whether using AI meant less effort on that kind. One of the six had far fewer &ldquo;less effort&rdquo; answers than the rest. Pick it, lock, and see the six bars.</p>
+    <div id="s8Pick" class="pkrow" role="group" aria-label="Six kinds of thinking. Pick the one with the fewest less-effort answers."></div>
+    <div class="row"><button class="btn" id="s8Lock" type="button" data-empty data-commit>Lock my pick</button><button class="btn ghost mini" id="s8Show" type="button">Show the six bars without picking</button></div>
+    <p id="s8Msg" class="dim cmsg" role="status" aria-live="polite">Pick one of the six.</p>
+    <div id="s8Rev" class="keyhide" style="display:none" tabindex="-1">
+      <span class="plab" style="margin-top:12px">Share of examples reporting less effort with the tool</span>
+      <div id="s8Bars" class="hbplot" style="padding:4px 0 0"></div>
+      <div id="s8Out" class="mpanel has" aria-live="polite"></div>
+      <p class="s5-ctxcap">The same survey: the more a worker trusted the tool, the less critical thinking they reported (minus 0.69). The more they trusted themselves, the more (plus 0.26) <span class="conf h" data-src="src-lee-cognitive" data-fact="lee-2025-critical-thinking">H</span>. Self-reported, one survey at one time.</p>
+      <div id="s8Beat2" class="s8-opt">
+        <span class="plab">Optional reading &middot; set your two confidences</span>
+        <div class="sliders s8-sl">
+          <div class="sl">
+            <label class="fl" for="s8Tool">How much do you trust the tool for this task? <span class="s8-n"><span id="s8ToolVal">5</span> of 10</span></label>
+            <input type="range" id="s8Tool" min="0" max="10" step="1" value="5" aria-valuetext="5 of 10">
+          </div>
+          <div class="sl">
+            <label class="fl" for="s8Self">How confident are you doing it yourself? <span class="s8-n"><span id="s8SelfVal">5</span> of 10</span></label>
+            <input type="range" id="s8Self" min="0" max="10" step="1" value="5" aria-valuetext="5 of 10">
+          </div>
         </div>
-        <div class="sl">
-          <label class="fl" for="s8Self">How confident are you doing it yourself? <span class="s8-n"><span id="s8SelfVal">5</span> of 10</span></label>
-          <input type="range" id="s8Self" min="0" max="10" step="1" value="5" aria-valuetext="5 of 10">
-        </div>
+        <div id="s8Read" class="mpanel" aria-live="polite"><span class="hd">Where the survey&rsquo;s pattern puts you</span><span class="nil">Move either slider. This is a reading, not a score.</span></div>
       </div>
-      <div id="s8Fig" class="s8-fig"></div>
-      <p class="s8-cap">The bars are the paper&rsquo;s numbers. The marker is a reading, not a score.</p>
-      <div id="s8Out" class="mpanel" aria-live="polite"><span class="hd">Where the survey puts you</span><span class="nil">Move either slider: the marker and this reading follow.</span></div>
     </div>
   </div>
 
   <div class="panel">
     <span class="do">Then this: 1 minute</span>
     <h4>Time One Task of Your Own</h4>
-    <p class="hint">Keep the default or use your best estimate of the minutes without AI. Checking means opening the source behind each answer; the record is what Session 4 asked you to keep.</p>
+    <p class="hint">Type your gut figure first. Then set the four sliders: keep the default or use your best estimate of the minutes without AI. Checking means opening the source behind each answer. The record is the one Session 4 asked you to keep.</p>
+    <div class="numrow s5-gut"><label for="s5Gut">Your gut figure first: minutes saved per task</label><input type="number" id="s5Gut" min="-240" max="240" step="1" inputmode="numeric"></div>
     <div class="s5-mywrap"><div id="s5Mine" class="sliders"></div><div id="s5MyFig" class="s5-myfig"></div></div>
     <div id="s5MyOut" class="mpanel"></div>
     <p id="s5MySay" class="s5-sr" aria-live="polite"></p>
@@ -3832,16 +3866,16 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   </div>
 
   <ul class="pts">
-    <li><b>Four trials, four answers.</b> Writing 40% faster, consulting 25% faster, support 14% more per hour, coding 19% slower. None were planning tasks, and the one that measured feeling found it wrong <span class="conf m" data-src="src-metr-2025">M</span>.</li>
-    <li><b>Inside and outside the frontier.</b> The same consultants who gained 25% inside the model&rsquo;s reach were 19 points worse outside it, and could not tell which side they were on <span class="conf m" data-src="src-dellacqua">M</span>.</li>
+    <li><b>Four trials, four measures.</b> Writing time fell about 40% <span class="conf m" data-src="src-noy-zhang">M</span>. Consulting tasks were finished 25.1% more quickly <span class="conf m" data-src="src-dellacqua">M</span>. Support agents resolved 14% more issues an hour <span class="conf m" data-src="src-brynjolfsson">M</span>. Experienced developers took 19% longer, in a study run in early 2025 that its authors now call out of date <span class="conf m" data-src="src-metr-2025">M</span>. None were planning tasks.</li>
+    <li><b>Inside and outside the frontier.</b> The frontier is the edge of what the model does well. On 18 tasks inside it, people with AI completed 12.2% more tasks and did them 25.1% more quickly. On one task chosen to be outside it, they were 19% less likely to produce correct solutions <span class="conf m" data-src="src-dellacqua">M</span>.</li>
     <li><b>Trust cuts checking.</b> In a survey of 319 workers and 936 examples, confidence in the tool went with less critical thinking (minus 0.69) and confidence in yourself with more (plus 0.26) <span class="conf h" data-src="src-lee-cognitive" data-fact="lee-2025-critical-thinking">H</span>.</li>
     <li><b>The work moved; it did not vanish.</b> From gathering to verifying, from solving to integrating, from doing to stewarding <span class="conf h" data-src="src-lee-cognitive" data-fact="lee-2025-critical-thinking">H</span>.</li>
     <li><b>The baseline is the denominator.</b> Without the minutes it took you before, every saving is a feeling.</li>
   </ul>
 
-  <p class="src">Noy and Zhang (2023), Science <span class="conf m" data-src="src-noy-zhang">M</span>. Dell&rsquo;Acqua and colleagues (2023), Harvard Business School working paper <span class="conf m" data-src="src-dellacqua">M</span>. Brynjolfsson, Li and Raymond (2025), Quarterly Journal of Economics <span class="conf m" data-src="src-brynjolfsson">M</span>. METR (2025), Measuring the impact of early-2025 AI on experienced open-source developer productivity <span class="conf m" data-src="src-metr-2025">M</span>. All four reached through consistent secondary reports; none opened directly. Lee, Sarkar, Tankelevitch, Drosos, Rintel, Banks and Wilson (2025), CHI: the survey design, the coefficients in Table 4, the effort shares and the three shifts; opened in full <span class="conf h" data-src="src-lee-cognitive" data-fact="lee-2025-critical-thinking">H</span>. Self-reported and cross-sectional (one survey, at one time): it measures what workers said, not whether they were right. Your task&rsquo;s starting values are examples <span class="conf l" data-src="src-case">L</span>.</p>
+  <p class="src">Noy and Zhang (2023), Science, reached through consistent secondary reports <span class="conf m" data-src="src-noy-zhang">M</span>. Dell&rsquo;Acqua and colleagues (2023), Harvard Business School Working Paper 24-013: the abstract, read 8 December 2026 <span class="conf m" data-src="src-dellacqua">M</span>. Brynjolfsson, Li and Raymond (2023), NBER Working Paper 31161: the abstract, read 7 December 2026 <span class="conf m" data-src="src-brynjolfsson">M</span>. METR (2025), Measuring the impact of early-2025 AI on experienced open-source developer productivity, read 8 December 2026 with its own out-of-date notice and its follow-up of 24 February 2026 <span class="conf m" data-src="src-metr-2025">M</span>. Lee, Sarkar, Tankelevitch, Drosos, Rintel, Banks and Wilson (2025), CHI: the survey design, the coefficients in Table 4, the effort shares and the three shifts; opened in full <span class="conf h" data-src="src-lee-cognitive" data-fact="lee-2025-critical-thinking">H</span>. Self-reported and cross-sectional (one survey, at one time): it measures what workers said, not whether they were right. Your task&rsquo;s starting values are examples <span class="conf l" data-src="src-case">L</span>.</p>
 
-  <div class="check" data-gate="g6"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Lock a guess and reveal the four trials, answer both questions about the paper, then enter one task of your own.</div></div>
+  <div class="check" data-gate="g6"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Lock a guess against the clock, lock a pick on the six kinds of thinking, then put one task of your own on the sliders.</div></div>
 </section>
 
 <section class="slide" id="s7" data-nav="What stays human">
@@ -3877,10 +3911,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <ul class="pts">
     <li><b>Draft is not decide.</b> The four tool moments all end with you reading the draft before it moves; the four human moments have nothing to draft.</li>
     <li><b>Why clients leave.</b> Advice quality and the relationship, 32% and 21%, not returns, 11% <span class="conf m" data-src="src-morningstar-fired">M</span>.</li>
-    <li><b>The profession agrees.</b> Counselling, values and biases are a tested domain of the CFP exam <span class="conf m" data-src="src-cfp-psychology">M</span>.</li>
+    <li><b>The profession agrees.</b> Counselling, values and biases are a tested domain of the exam for the CFP (Certified Financial Planner) mark <span class="conf m" data-src="src-cfp-psychology">M</span>.</li>
   </ul>
 
-  <p class="src">Lamas and Labotka, Morningstar, Why do investors fire their financial advisor? as reported <span class="conf m" data-src="src-morningstar-fired">M</span>. Kinniry and colleagues (2022), Putting a value on your value, Vanguard, as reported <span class="conf m" data-src="src-vanguard-alpha">M</span>. CFP Board (2021), Psychology of Financial Planning added to the exam, as reported <span class="conf m" data-src="src-cfp-psychology">M</span>. The eight moments are written from the course&rsquo;s synthetic meeting excerpt <span class="conf l" data-src="src-case">L</span>.</p>
+  <p class="deeper">Going deeper: drafting like the four tool moments is now sold as a product. One vendor&rsquo;s adviser plugin drafts notes, emails and updates to the client-records system, and holds each until you approve it <span class="conf h" data-src="src-claude-financial-advisors" data-fact="claude-for-financial-advisors">H</span>. <a href="#s6">Appendix E10</a> runs it through the same four questions as every other tool.</p>
+
+  <p class="src">Lamas and Labotka, Morningstar, Why do investors fire their financial advisor? 184 investors <span class="conf m" data-src="src-morningstar-fired">M</span>. Kinniry and colleagues (2022), Putting a value on your value, Vanguard, as reported <span class="conf m" data-src="src-vanguard-alpha">M</span>. CFP Board (2021), Principal Knowledge Topics: Psychology of Financial Planning, 7% of the exam from March 2022 <span class="conf m" data-src="src-cfp-psychology">M</span>. The eight moments are written from the course&rsquo;s synthetic meeting excerpt <span class="conf l" data-src="src-case">L</span>.</p>
 
   <div class="check" data-gate="g8"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Place all eight moments, then rank the six reasons and lock.</div></div>
 </section>
@@ -4031,15 +4067,43 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   <ul class="pts">
     <li><b>Both cases have evidence,</b> and the strongest number on each side comes from the same survey.</li>
-    <li><b>The judgment is not a pan.</b> Whether the analysis is right stays yours when a tool wrote it; the survey suggests trusting the tool is exactly when checking drops <span class="conf h" data-src="src-lee-cognitive">H</span>.</li>
+    <li><b>The judgment is not a pan.</b> Whether the analysis is right stays yours when a tool wrote it; the survey suggests trusting the tool is exactly when checking drops <span class="conf h" data-src="src-lee-cognitive" data-fact="lee-2025-critical-thinking">H</span>.</li>
     <li><b>A discussion&rsquo;s output</b> is the sentence you can now say to a client about what you do that the tool does not.</li>
   </ul>
 
-  <p class="src">Lamas and Labotka, Morningstar, as reported <span class="conf m" data-src="src-morningstar-fired">M</span>. Kinniry and colleagues (2022), Vanguard, as reported <span class="conf m" data-src="src-vanguard-alpha">M</span>. Dell&rsquo;Acqua and colleagues (2023), as reported <span class="conf m" data-src="src-dellacqua">M</span>. Lee and colleagues (2025), CHI, opened in full <span class="conf h" data-src="src-lee-cognitive">H</span>. The scale is constructed <span class="conf l" data-src="src-case">L</span>.</p>
+  <p class="src">Lamas and Labotka, Morningstar, as reported <span class="conf m" data-src="src-morningstar-fired">M</span>. Kinniry and colleagues (2022), Vanguard, as reported <span class="conf m" data-src="src-vanguard-alpha">M</span>. Dell&rsquo;Acqua and colleagues (2023), as reported <span class="conf m" data-src="src-dellacqua">M</span>. Lee and colleagues (2025), CHI, opened in full <span class="conf h" data-src="src-lee-cognitive" data-fact="lee-2025-critical-thinking">H</span>. The scale is constructed <span class="conf l" data-src="src-case">L</span>.</p>
 
-  <div class="talk"><span class="th">Closing check</span><div class="sE5-gates"><span class="sE5-gate"><b>1 Explain</b>What is the workflow made of?</span><span class="sE5-gate"><b>2 Break</b>Which input breaks it?</span><span class="sE5-gate"><b>3 Improve</b>What change can you defend?</span><span class="sE5-gate"><b>4 Keep</b>What stays yours?</span></div>Answer all four for the workflow you presented, or for one of your own.</div>
+  <div class="panel" id="e5Done">
+    <span class="do">Last step: 2 minutes</span>
+    <h4>You Are Done With the Core When</h4>
+    <p class="hint" style="max-width:74ch">The core rows in the outline show a check, and you have typed one sentence below: what do you do for a client that the tool does not? Nothing you type is stored or sent.</p>
+    <label class="fl" for="e5Say">Your sentence</label>
+    <textarea id="e5Say" rows="2" style="min-height:58px"></textarea>
+    <div class="row"><button class="btn" id="e5SayGo" type="button" data-empty>Hold it up to three tests</button><button class="btn ghost mini" id="e5SayShow" type="button">Show the three tests without a sentence</button></div>
+    <p id="e5SayMsg" class="dim cmsg" role="status" aria-live="polite">Type one sentence first.</p>
+    <div id="e5SayRev" class="keyhide" style="display:none">
+      <p id="e5SayEcho" class="s5-dated" style="display:none"></p>
+      <span class="plab" style="margin-top:12px">Tick each test your sentence passes. You are the marker.</span>
+      <label class="selfck"><input type="checkbox">It names a judgment, not a task. &ldquo;I decide whether the conversion fits your year&rdquo; passes. &ldquo;I run the numbers&rdquo; does not.</label>
+      <label class="selfck"><input type="checkbox">It says what you check before anything reaches the client.</label>
+      <label class="selfck"><input type="checkbox">A client would understand it with no term explained.</label>
+      <p id="e5SayOut" class="fbk" aria-live="polite"></p>
+    </div>
+  </div>
 
-  <!-- READINGS:BEGIN s6 -->
+  <div class="card" id="e5Back">
+    <span class="num">Five sessions, one workflow</span>
+    <p style="max-width:74ch">The course started with how the tool works and ended with a workflow someone else can run. Each session left one habit, and this session used all four of the earlier ones.</p>
+    <ul class="pts" style="margin-top:8px">
+      <li><b>Session 1, sampling.</b> The same question can return a different answer on each run, so one answer is a draft, not a fact.</li>
+      <li><b>Session 2, the prompt.</b> Say who the tool is writing as, the task, the context and the format, and say what done looks like.</li>
+      <li><b>Session 3, grounding.</b> Put the source in front of the tool, then open the source yourself and check its date.</li>
+      <li><b>Session 4, the record.</b> Keep the prompt as sent, the model and setting, the source quoted, and who decided and when.</li>
+      <li><b>Session 5, the handoff.</b> Write it so a stranger can run it cold, give it a model gate and a scorecard, and time it with a clock.</li>
+    </ul>
+    <p class="dim" style="max-width:74ch">The model you used this term will be replaced. The five habits do not depend on which one answers.</p>
+  </div>
+
 <!-- generated by scripts/build-readings.mjs from docs/next-term/readings.json · 0 item(s) · do not edit between the sentinels -->
 <div class="card" data-readings="s6">
   <span class="num">Reading after the course</span>
@@ -4476,10 +4540,10 @@ function tween(ms,step,done){
  window.requestAnimationFrame(f);
  return {stop:function(){stopped=true}};
 }
-var S5STATE={s5:null,s3:null,s4:null,trials:0,paper:0,gates:{}};
-/* s5 holds three tasks (the four trials, the paper, your own task) and one work-along cue, g6: it completes when the
-   trials are revealed and both questions about the paper are answered. */
-function s5Gate(){if(S5STATE.trials&&S5STATE.paper&&typeof mark==='function')mark('g6')}
+var S5STATE={s5:null,s3:null,s4:null,trials:0,paper:0,mine:0,gates:{}};
+/* s5 holds three tasks (the clock, the six bars, your own task) and one work-along cue, g6: it completes when a guess
+   and a pick are both locked and the own-task panel has been used (F25). A show-without-answering press sets none of them. */
+function s5Gate(){if(S5STATE.trials&&S5STATE.paper&&S5STATE.mine&&typeof mark==='function')mark('g6')}
 
 /* ---------- rail + instructor override ---------- */
 var secs=[].slice.call(document.querySelectorAll('section.slide')),rail=$('rail');
@@ -7418,217 +7482,80 @@ REVEALS.push(function(){
 /* ----- section s5 ----- */
 try{
 (function(){
-/* ================= s5 · four trials, one axis (estimate-then-reveal) =================
-   Harvest: lock, then see the gap, and the gold dashed guess marker from session-4 s6
-   (100 memos); the halo text and the built-once, updated-in-place SVG from the same
-   block. New here: a horizontal axis with zero as "no change", four bars that grow from
-   zero in a stagger inside one tween, a rust bar left of zero, a ghost bar and a tick for
-   what the METR developers believed and expected, and four trial buttons that set the
-   locked guess against one trial at a time. Every node is built once and then updated
-   (attributes, classes, textContent), so the CSS transitions play. */
-var gi=$('s5Guess'),gv=$('s5GuessVal'),gu=$('s5GuessUnit'),lockB=$('s5Lock'),revB=$('s5Reveal'),
-    figHost=$('s5Fig'),rowsHost=$('s5Rows'),out=$('s5Out'),key=$('s5Key');
-if(!gi||!gv||!gu||!lockB||!revB||!figHost||!out)return;
-
+/* ================= s5 · the clock against the feeling (estimate-then-reveal; rebuilt in Pass G) =================
+   One checkable number: METR's early-2025 trial, 19% longer with AI, against the developers' forecast (+24)
+   and belief (+20). The learner drags a guess, locks, and sees four rows on one HTML axis with the
+   distance in points. The other three trials sit below as context, each with its own measure; no
+   average is offered, because the four measure different things (F28). */
+var gi=$('s5Guess'),gv=$('s5GuessVal'),gu=$('s5GuessUnit'),lockB=$('s5Lock'),showB=$('s5Show'),msg=$('s5Msg'),
+    rev=$('s5Rev'),ax=$('s5Ax'),out=$('s5Out'),ctx=$('s5Ctx'),key=$('s5Key');
+if(!gi||!gv||!gu||!lockB||!rev||!ax||!out)return;
 var MINUS='−',MID=' · ';
-/* the four trials: v is where the bar ends on the axis; line is the one fact sentence */
 var TRIALS=[
- {k:'noy',b:'Noy and Zhang',rl:'Noy and Zhang (2023)'+MID+'writing',v:40,vl:'+40% time saved',src:'src-noy-zhang',
+ {k:'noy',b:'Noy and Zhang',rl:'Noy and Zhang (2023)'+MID+'writing',v:40,vl:'about 40% less time',ml:'professional writing, minutes taken',src:'src-noy-zhang',
   line:'Noy and Zhang (2023), 453 professionals, writing tasks, ChatGPT: time down about 40%, rated quality up about 18%',
   spec:[['Task','mid-level professional writing: a press release, a short report, an analysis plan, a delicate email, matched to each person’s occupation'],['People','453 college-educated professionals: marketers, grant writers, consultants, data analysts, human-resource staff, managers'],['Tool','ChatGPT, given to half of them at random for the second of two tasks'],['Measured','minutes taken, and quality rated blind by professionals in the same occupations'],['Who gained most','the weaker writers: the gap between stronger and weaker narrowed']]},
- {k:'dell',b:'Dell’Acqua',rl:'Dell’Acqua and colleagues (2023)'+MID+'consulting',v:25.1,vl:'+25.1% faster',src:'src-dellacqua',
-  line:'Dell’Acqua and colleagues (2023), 758 consultants, GPT-4: inside the model’s frontier 12.2% more tasks done, 25.1% faster, over 40% higher rated quality; on a task outside the frontier, 19 percentage points less likely to be correct',
+ {k:'dell',b:'Dell’Acqua',rl:'Dell’Acqua and colleagues (2023)'+MID+'consulting',v:25.1,vl:'25.1% more quickly',ml:'consulting tasks, speed',src:'src-dellacqua',
+  line:'Dell’Acqua and colleagues (2023), 758 knowledge workers, GPT-4: on 18 tasks inside the model’s frontier, 12.2% more tasks completed and 25.1% more quickly; on one task chosen to be outside it, 19% less likely to produce correct solutions',
   spec:[['Task','inside the frontier, 18 consulting tasks around a new footwear product: ideas, segments, a memo, marketing copy; outside it, one brand recommendation that needed interview notes and a spreadsheet read together'],['People','758 Boston Consulting Group consultants, about 7% of the firm'],['Tool','GPT-4, with or without a short prompting overview, against a group with no AI'],['Measured','tasks completed, speed, and quality rated by people'],['Who gained most','inside the frontier, the below-average consultants: 43% higher quality against 17% for the above-average']]},
- {k:'bryn',b:'Brynjolfsson',rl:'Brynjolfsson, Li and Raymond (2025)'+MID+'support',v:14,vl:'+14% more per hour',src:'src-brynjolfsson',
+ {k:'bryn',b:'Brynjolfsson',rl:'Brynjolfsson, Li and Raymond (2025)'+MID+'support',v:14,vl:'14% more per hour',ml:'customer support, issues resolved per hour',src:'src-brynjolfsson',
   line:'Brynjolfsson, Li and Raymond (2025), 5,179 support agents: 14% more issues resolved per hour on average, 34% for the least experienced, little for the most',
   spec:[['Task','live text-chat support for a software firm’s small-business customers'],['People','5,179 customer-support agents at one Fortune 500 software company, the tool rolled out in stages'],['Tool','a generative-AI assistant that suggested replies and documentation links the agent could use or ignore'],['Measured','issues resolved per hour, with customer sentiment and staff turnover alongside'],['Who gained most','the least experienced agents, 34%; the most experienced, little or nothing']]},
  {k:'metr',b:'METR',rl:'METR (2025)'+MID+'coding',v:-19,vl:MINUS+'19% slower',src:'src-metr-2025',
-  line:'METR (2025), 16 experienced developers, 246 real tasks: 19% slower with AI; they expected to be 24% faster and afterwards believed they had been about 20% faster',
+  line:'METR (2025), 16 experienced developers, 246 real tasks, early 2025: 19% longer with AI; they expected to be 24% faster and afterwards believed they had been about 20% faster',
   spec:[['Task','real issues from their own open-source repositories: bug fixes, features, refactors'],['People','16 experienced developers, each years into the repository they worked on'],['Tool','mainly Cursor Pro with Claude 3.5 and 3.7 Sonnet, in early 2025; a coin flip per task said whether AI was allowed'],['Measured','time to finish each of 246 tasks, against the developers’ own forecasts before and their beliefs after'],['Who gained most','nobody: measured 19% slower; believed 20% faster afterwards']]}
 ];
-/* the attribute is assembled in two pieces so the static key scan reads only literal keys */
 function chip(src){return '<span class="conf m" data-src='+'"'+src+'">M</span>'}
-
-var locked=null,revealed=false,sel=-1,tw=null;
-function setCls(e,c){if(e.getAttribute('class')!==c)e.setAttribute('class',c)}
-function num(v){return String(Math.round(v*10)/10)}
+var CLOCK=TRIALS[3].v,FORE=24,BELIEF=20,LO=-40,HI=60,touched=false;
 function gword(g){return g>0?g+'% faster':(g<0?(-g)+'% slower':'no change')}
 function unit(g){return g>0?'% faster':(g<0?'% slower':'%, no change')}
-function guessNow(){var x=parseInt(gi.value,10);if(!(x===x))x=30;return locked!==null?locked:x}
+function guessNow(){var x=parseInt(gi.value,10);if(!(x===x))x=0;return x}
 function showGuess(g){gv.textContent=String(Math.abs(g));gu.textContent=unit(g);gi.setAttribute('aria-valuetext',gword(g))}
-
-/* ---- the chart: 600 by 330, one axis from 30% slower to 60% faster ---- */
-var W=600,X0=40,PX=6,AX=288,TOP=42,RY=[44,102,160,218],BH=22;
-function X(v){return X0+(v+30)*PX}
-var ZX=X(0);
-var s=svgRoot(figHost,W,330,'','s5-chart','img');
-svt(s,8,18,'Four trials: time with AI against time without','s5-fttl');
-var t;
-for(t=-30;t<=60;t+=10){
-  if(t!==0)sv('line',{'class':'s5-grd',x1:X(t),x2:X(t),y1:TOP,y2:AX},s);
-  svt(s,X(t),304,(t>0?'+':(t<0?MINUS:''))+Math.abs(t)+'%','s5-tlab','middle');
-}
-sv('line',{'class':'s5-zero',x1:ZX,x2:ZX,y1:TOP,y2:AX},s);
-sv('line',{'class':'s5-axis',x1:X0,x2:X(60),y1:AX,y2:AX},s);
-svt(s,X0,320,'← slower with AI','s5-dir','start');
-svt(s,ZX,320,'no change','s5-dir','middle');
-svt(s,X(60),320,'faster with AI →','s5-dir','end');
-
-var rlab=[],bars=[],vals=[];
-TRIALS.forEach(function(tr,i){
-  var ry=RY[i];
-  rlab.push(svt(s,X0,ry+12,tr.rl,'s5-rlab','start'));
-  var b=sv('rect',{'class':'s5-bar gone'+(tr.v<0?' neg':''),x:ZX,y:ry+20,width:0,height:BH,rx:2},s);
-  bars.push(b);
-  var vx=tr.v>=0?X(tr.v)+6:X(tr.v)-6;
-  vals.push(svt(s,vx,ry+36,'','s5-val s5-fade gone'+(tr.v<0?' neg':''),tr.v>=0?'start':'end'));
-});
-/* Dell'Acqua footnote: a rust marker under the bar, not on the axis scale (it is points of correctness, not time) */
-var fnBox=sv('rect',{'class':'s5-fnbox s5-fade gone',x:X0,y:RY[1]+47,width:8,height:8},s);
-var fnTxt=svt(s,X0+13,RY[1]+55,MINUS+'19 points outside the frontier','s5-note s5-fade gone','start');
-/* METR: what they believed (ghost bar to +20) and what they expected (tick at +24) */
-var ghost=sv('rect',{'class':'s5-ghost s5-fade gone',x:ZX,y:RY[3]+20,width:20*PX,height:BH,rx:2},s);
-var tick=sv('line',{'class':'s5-tick s5-fade gone',x1:X(24),x2:X(24),y1:RY[3]+16,y2:RY[3]+46},s);
-var note1=svt(s,X(24)+10,RY[3]+29,'what they believed: about +20','s5-note s5-fade gone','start');
-var note2=svt(s,X(24)+10,RY[3]+41,'what they expected: +24','s5-note s5-fade gone','start');
-/* the guess: a gold dashed line with a tag at the top and a dot on the axis */
-var gline=sv('line',{'class':'s5-guess',x1:ZX,x2:ZX,y1:TOP,y2:AX},s);
-var gdot=sv('circle',{'class':'s5-gdot',cx:ZX,cy:AX,r:4.5},s);
-var gtag=svt(s,ZX,38,'','s5-gtag','middle');
-
-function paintGuess(){
-  var g=guessNow(),x=X(g);
-  gline.setAttribute('x1',x);gline.setAttribute('x2',x);gdot.setAttribute('cx',x);
-  gtag.setAttribute('x',x+(x<150?6:(x>450?-6:0)));
-  gtag.setAttribute('text-anchor',x<150?'start':(x>450?'end':'middle'));
-  gtag.textContent=(locked!==null?'your guess: ':'guess: ')+gword(g);
-  setCls(gline,'s5-guess'+(locked!==null?' locked':''));
-}
-function paintBars(k){
-  TRIALS.forEach(function(tr,i){
-    var ki=Math.max(0,Math.min(1,(k-i*0.12)/0.64)),w=Math.abs(tr.v)*PX*ki;
-    var b=bars[i];
-    b.setAttribute('width',Math.round(w*10)/10);
-    b.setAttribute('x',tr.v>=0?ZX:Math.round((ZX-w)*10)/10);
-    setCls(vals[i],'s5-val s5-fade'+(tr.v<0?' neg':'')+(ki>0.95?'':' gone'));
-  });
-}
-function paintSel(){
-  TRIALS.forEach(function(tr,i){
-    var on=sel===i,dim=sel>=0&&!on;
-    setCls(bars[i],'s5-bar'+(tr.v<0?' neg':'')+(revealed?'':' gone')+(on?' cur':'')+(dim?' dim':''));
-    setCls(rlab[i],'s5-rlab'+(revealed?' on':'')+(on?' cur':''));
-  });
-  trialBtns.forEach(function(b,i){b.classList.toggle('act',sel===i);b.setAttribute('aria-pressed',sel===i?'true':'false')});
-}
-function labels(){
-  var g=guessNow(),gl=locked!==null?'Your guess, '+gword(g)+', is the gold dashed line.':'The gold dashed line is at '+gword(g)+', not locked.';
-  if(!revealed){s.setAttribute('aria-label','Empty chart from 30% slower to 60% faster, zero marked no change. '+gl);return}
-  var parts=TRIALS.map(function(tr){return tr.rl+' '+tr.vl});
-  s.setAttribute('aria-label','Four trials on one axis: '+parts.join('; ')+'. Beside METR a ghost bar at plus 20, what they believed, and a tick at plus 24, what they expected. Under Dell’Acqua: 19 points less likely to be correct outside the frontier. '+gl);
-}
-
-/* ---- the four trial buttons under the chart, live after the reveal ---- */
-var trialBtns=[];
-if(rowsHost){
-  var lab=document.createElement('span');lab.className='ctl';lab.textContent='Read one trial:';rowsHost.appendChild(lab);
-  TRIALS.forEach(function(tr,i){
-    var b=document.createElement('button');b.type='button';b.className='btn sel mini';b.textContent=tr.b;
-    b.setAttribute('aria-pressed','false');b.disabled=true;
-    b.onclick=function(){try{pickTrial(i)}catch(e){}};
-    rowsHost.appendChild(b);trialBtns.push(b);
-  });
-}
-function pickTrial(i){
-  if(!revealed)return;
-  sel=sel===i?-1:i;
-  paintSel();readReveal();labels();
-}
-
-/* ---- readouts ---- */
-function compareLine(g){
-  var above=0;TRIALS.forEach(function(tr){if(g>tr.v)above++});
-  var w=above===4?'above all four trials':(above===0?'below all four trials':'above '+above+' of the four trials and below the other '+(4-above));
-  return '<b>Your guess: '+gword(g)+'</b>, '+w+'.';
-}
-function readReveal(){
-  var g=guessNow();
-  var o='<span class="hd">The four trials</span>'+compareLine(g)+
-    ' From 40% faster to 19% slower: there is no one number, and none of these were planning tasks '+chip('src-noy-zhang')+' '+chip('src-metr-2025')+'.'+
-    '<br>The developers believed they were about 20% faster. They were 19% slower. The gap between felt and timed is the reason to time it '+chip('src-metr-2025')+'.';
-  if(sel>=0){
-    var tr=TRIALS[sel],d=Math.round((g-tr.v)*10)/10,a=Math.abs(d);
-    o+='<br><br><span class="hd">'+esc(tr.b)+'</span>'+esc(tr.line)+' '+chip(tr.src)+'. '+
-      (d===0?'<span class="good">Your guess matched its bar.</span>':'Your guess sits <b>'+num(a)+' points '+(d>0?'above':'below')+'</b> its bar.')+specHtml(tr);
-  }else o+='<br><span class="dim">Click a trial under the chart to set your guess against it.</span>';
-  out.className='mpanel has';out.innerHTML=o;
-}
-/* what each trial measured: task, people, tool, measure, who gained most (as reported; the records carry each line) */
+function seg(v,cls){var a=Math.min(0,v),w=Math.abs(v);return '<span class="b '+cls+'" style="left:'+(a-LO)+'%;width:'+Math.max(w,0.8)+'%"></span>'}
+function row(lab,v,cls,rc){return '<div class="axr'+(rc?' '+rc:'')+'"><span class="al">'+lab+'</span><span class="axt" aria-hidden="true"><span class="z"></span>'+seg(v,cls)+'</span><span class="av">'+esc(gword(v))+'</span></div>'}
 function specHtml(tr){
   if(!tr.spec)return '';
   var h='<ul class="s5-spec">';
-  tr.spec.forEach(function(p){h+='<li><b>'+esc(p[0])+'</b>'+esc(p[1])+'</li>'});
+  tr.spec.forEach(function(q){h+='<li><b>'+esc(q[0])+'</b>'+esc(q[1])+'</li>'});
   return h+'</ul>';
 }
-function renderKey(){
-  if(!key)return;
-  var o='<span class="hd">Key · the four trials, and what each measured</span>';
-  TRIALS.forEach(function(tr){o+='<div class="s5-kline">'+esc(tr.line)+' '+chip(tr.src)+'.'+specHtml(tr)+'</div>'});
-  key.innerHTML=o;
-}
-
-/* ---- controls ---- */
-gi.oninput=function(){
-  try{
-    if(locked!==null){gi.value=String(locked);return}
-    var g=guessNow();
-    showGuess(g);
-    paintGuess();labels();
-  }catch(e){}
-};
-lockB.onclick=function(){
-  try{
-    if(locked!==null)return;
-    var hadFocus=document.activeElement===lockB;
-    locked=guessNow();gi.disabled=true;lockB.disabled=true;lockB.setAttribute('aria-disabled','true');
-    revB.disabled=false;
-    if(hadFocus)try{revB.focus({preventScroll:true})}catch(e){}
-    paintGuess();labels();
-    out.className='mpanel';out.innerHTML='<span class="hd">Your guess</span>'+gword(locked)+', locked. Now reveal the four trials.';
-  }catch(e){}
-};
-function doReveal(animate){
-  if(revealed)return;
-  revealed=true;revB.disabled=true;revB.setAttribute('aria-disabled','true');
-  TRIALS.forEach(function(tr,i){vals[i].textContent=tr.vl});
-  paintSel();
-  function fin(){
-    paintBars(1);
-    [fnBox,fnTxt,ghost,tick,note1,note2].forEach(function(e){setCls(e,e.getAttribute('class').replace(' gone',''))});
-    trialBtns.forEach(function(b){b.disabled=false});
+function reveal(ans){
+  var g=guessNow(),h='';
+  gi.disabled=true;
+  h+=row('What they forecast before',FORE,'ghost');
+  h+=row('What they believed afterwards',BELIEF,'ghost');
+  h+=row('What the clock said',CLOCK,'neg','clock');
+  if(ans)h+=row('Your guess',g,'you','you');
+  h+='<div class="axends" aria-hidden="true"><span>40% slower</span><span>no change</span><span>60% faster</span></div>';
+  ax.innerHTML=h;
+  ax.setAttribute('role','img');
+  ax.setAttribute('aria-label','One axis from 40% slower to 60% faster. Forecast before: 24% faster. Belief afterwards: 20% faster. The clock: 19% slower.'+(ans?' Your guess: '+gword(g)+'.':''));
+  var o='<span class="hd">'+(ans?'Your guess against the clock':'The clock, with no guess locked')+'</span>';
+  if(ans){
+    var d=Math.abs(g-CLOCK);
+    o+='<span class="'+(d===0?'good':'kw')+'">You said '+esc(gword(g))+'. The clock said 19% slower: '+plural(d,'point')+' away. The developers’ own belief was '+(BELIEF-CLOCK)+' points away, after doing the work '+chip('src-metr-2025')+'.</span>';
+    o+='<span class="kw">'+(g>=15?'You are where the developers were, and they had just done the tasks. The feeling survived the experience.':(g>=0?'Cautious, and still the wrong sign. Almost nobody guesses slower, including the people it happened to.':'Right sign. Notice what you used: suspicion, not a measurement. Your own task needs a clock as well.'))+'</span>';
+  }else o+='<span class="kw">The clock said 19% slower. The developers forecast 24% faster and afterwards believed 20% faster: their belief was '+(BELIEF-CLOCK)+' points from the clock, after doing the work '+chip('src-metr-2025')+'.</span>';
+  out.innerHTML=o;
+  if(ctx){
+    var c='';
+    TRIALS.slice(0,3).forEach(function(tr){
+      c+='<div class="hbrow"><span class="hbl"><b>'+esc(tr.b)+'</b>'+MID+esc(tr.ml)+' '+chip(tr.src)+'</span><span class="hbt"><i style="width:'+Math.round(tr.v/60*100)+'%"></i></span><span class="hbv">'+(tr.v===25.1?'25.1%':(tr.v+'%'))+'</span></div>';
+    });
+    ctx.innerHTML=c;
   }
-  if(tw)tw.stop();
-  if(!animate||reduced()){fin()}
-  else{paintBars(0);tw=tween(1500,paintBars,fin)}
-  readReveal();renderKey();if(key)key.style.display='block';
-  labels();
-  S5STATE.trials=1;s5Gate();
+  if(key){
+    var k='';
+    TRIALS.forEach(function(tr){k+='<div class="s5-kline">'+esc(tr.line)+' '+chip(tr.src)+'.'+specHtml(tr)+'</div>'});
+    key.innerHTML=k;
+  }
+  rev.style.display='block';
+  if(ans){S5STATE.trials=1;s5Gate()}
 }
-revB.onclick=function(){
-  try{
-    if(locked===null){out.className='mpanel';out.innerHTML='<span class="hd">Your guess</span><span class="flag">Lock a guess first.</span> The trials mean more once you have committed.';return}
-    doReveal(true);
-  }catch(e){}
-};
-
-REVEALS.push(function(){
-  if(locked===null){locked=guessNow();gi.value=String(locked);gi.disabled=true;lockB.disabled=true;lockB.setAttribute('aria-disabled','true');showGuess(locked)}
-  if(!revealed)doReveal(false);
-  paintGuess();labels();
-  if(typeof mark==='function')mark('g6');
-});
-
-showGuess(guessNow());paintGuess();paintBars(0);paintSel();labels();
+gi.addEventListener('input',function(){try{touched=true;showGuess(guessNow());wl.upd();if(msg&&!wl.done())msg.textContent='Your guess: '+gword(guessNow())+'. Lock it to see the clock.'}catch(e){}});
+gi.addEventListener('change',function(){try{touched=true;showGuess(guessNow());wl.upd()}catch(e){}});
+var wl=wireLock({lock:lockB,show:showB,msg:msg,empty:function(){return !touched},emptyMsg:'Move the slider to your guess first, or use the other button to see the result without guessing.',reveal:reveal});
+showGuess(guessNow());
 })();
 
 (function(){
@@ -7643,7 +7570,9 @@ var MINE=[
  {k:'check',l:'Minutes to check the answers and write the record',h:'',u:'minutes',min:0,max:90,v:20},
  {k:'per',l:'Times a month you do it',h:'',u:'times a month',min:1,max:30,v:8}
 ];
-var host=$('s5Mine'),fig=$('s5MyFig'),out=$('s5MyOut'),say=$('s5MySay');if(!host||!fig||!out)return;
+var host=$('s5Mine'),fig=$('s5MyFig'),out=$('s5MyOut'),say=$('s5MySay'),gut=$('s5Gut');if(!host||!fig||!out)return;
+function used(){if(typeof S5STATE==='object'&&S5STATE&&!S5STATE.mine){S5STATE.mine=1;s5Gate()}}
+if(gut)gut.addEventListener('input',function(){try{used();draw()}catch(e){}});
 var v={},sayT=null,said='';
 var TICK='✓',CROSS='✗',TIMES='×';
 
@@ -7703,6 +7632,8 @@ function draw(quiet){
   if(save>0)o+='<span class="good"><b>Saves '+save+' minutes a time</b></span>, '+hrs(save,v.per)+' a month at '+v.per+' a month.';
   else if(save===0)o+='<span class="flag"><b>Breaks even.</b></span> Checking and the record ate the whole saving.';
   else o+='<span class="flag"><b>Costs '+(-save)+' more minutes a time</b></span>, '+hrs(-save,v.per)+' more a month than doing it without AI.';
+  var gq=gut?parseFloat(gut.value):NaN;
+  if(gq===gq)o+='<br><b>You felt '+gq+'. Your own inputs say '+save+'.</b>';
   o+='<br>Checking and the record are '+v.check+' of your '+tot+' minutes with AI. Change the first slider and watch the saving move: that number is the one you have never timed.';
   out.className='mpanel'+(save>0?' has':'');out.innerHTML=o;
   /* the visible readout updates on every tick; the screen-reader line waits for the hand to stop */
@@ -7726,7 +7657,7 @@ MINE.forEach(function(c){
       var x=parseInt(inp.value,10);if(!(x===x))x=c.v;
       v[c.k]=x;var vs=$('s5mv_'+c.k);if(vs)vs.textContent=String(x);
       inp.setAttribute('aria-valuetext',x+' '+c.u);
-      draw();
+      used();draw();
     }catch(e){}
   };
 });
@@ -7736,166 +7667,59 @@ draw(true);
 /* ----- the folded s8 task, now inside section s5 ----- */
 try{
 (function(){
-/* ================= s5, second task (was section s8) · predict the paper, then see it =================
-   Folded into s5 in Phase 6b (P6 row 5, D-046): the ids s8Quiz, s8Tool and the rest, the s8- classes and the data-task t-s8
-   are kept so every handle stays stable. The seal-a-line and five-principles beat was dropped with the section; the
-   closing check moved to sE5.
-   Harvest: the two commits before any reveal and the side-by-side locked cards
-   from Session 4's D3 (sWS: mkQuiz-shaped qitems, aria-pressed, the rest closed),
-   and its stamp that lands on the card the moment the call locks (wsStamp: ink
-   while unjudged, teal or rust once judged); the slider-driven figure built once
-   and moved in place from Session 4's §06 pricer; the four-stop closing strip
-   from Session 4's §09 (s9gates, renamed). The figure is three bands: the paper's
-   two coefficients as horizontal bars, the six activities as a strip, and one
-   marker, you, on a line. Every input sets the figure, the aria-label and the
-   readout at once; motion is CSS transitions on transform and opacity only.
-   Nothing here measures layout. */
-var host=$('s8Quiz'),score=$('s8Score'),beat=$('s8Beat2'),fig=$('s8Fig'),out=$('s8Out');
-var tool=$('s8Tool'),me=$('s8Self'),toolV=$('s8ToolVal'),meV=$('s8SelfVal');
-if(!host||!beat||!fig||!out||!tool||!me)return;
-
-function guard(f){return function(){try{return f.apply(this,arguments)}catch(e){try{console.warn('s8:',e&&e.message)}catch(_){}}}}
-function revealOn(){return document.body.classList.contains('reveal')}
-function nextFrame(f){if(window.requestAnimationFrame&&!reduced())window.requestAnimationFrame(f);else f()}
-
-/* ---------- beat 1: two commits, locked on the first pick ---------- */
-var QUIZ=[
- {q:'In the survey, which predicted more critical thinking with AI?',
-  opts:[{k:'a',t:'Confidence in the tool'},{k:'b',t:'Confidence in yourself'},{k:'c',t:'Neither mattered'}],a:'b',
-  fb:{a:'Not quite: (b). The more people trusted the tool, the less critical thinking they reported (minus 0.69).',
-      b:'Right: self-confidence predicted more (plus 0.26); confidence in the tool predicted less (minus 0.69).',
-      c:'Not quite: (b). Both mattered, in opposite directions.'}},
- {q:'When the tool did the information gathering, where did the workers say their effort went?',
-  opts:[{k:'a',t:'Nowhere: it was saved'},{k:'b',t:'To verifying what the tool said'},{k:'c',t:'To writing longer prompts'}],a:'b',
-  fb:{a:'Not quite: (b). Less effort gathering, more effort checking: the work moved.',
-      b:'Right: from gathering to verification, from problem-solving to integrating the response, from doing the task to stewarding it.',
-      c:'Not quite: (b). Prompting was not where the effort went; verifying was.'}}
-];
-var opened=false;
-function openBeat2(){
- if(opened)return;opened=true;
- beat.hidden=false;
- /* the bars grow in from zero once the panel is on screen */
- nextFrame(function(){beat.classList.add('on');grow()});
+/* ================= s5, second task (t-s8) · where did the effort stay? (rebuilt in Pass G) =================
+   A distribution pick: six kinds of thinking from Lee and colleagues (2025), the learner picks the one with
+   the fewest "less effort" examples, locks, and sees the six bars with the pick outlined and the lowest
+   marked. The two coefficients follow as reveal text; the two confidence sliders stay as an optional reading.
+   The ids s8Tool, s8Self and the data-task t-s8 are kept. */
+var host=$('s8Pick'),lockB=$('s8Lock'),showB=$('s8Show'),msg=$('s8Msg'),rev=$('s8Rev'),bars=$('s8Bars'),out=$('s8Out');
+var tool=$('s8Tool'),me=$('s8Self'),toolV=$('s8ToolVal'),meV=$('s8SelfVal'),read=$('s8Read');
+if(!host||!lockB||!rev||!bars||!out)return;
+var ACT=[['Recalling facts','knowledge',72],['Understanding','comprehension',79],['Applying it','application',69],['Taking it apart','analysis',72],['Pulling it together','synthesis',76],['Judging the result','evaluation',55]];
+var LOW=0;ACT.forEach(function(a,i){if(a[2]<ACT[LOW][2])LOW=i});
+var H='<span class="conf h" data-src="src-lee-cognitive" data-fact="lee-2025-critical-thinking">H</span>';
+var pick=mkPick(host,ACT.map(function(a){return esc(a[0])+' ('+a[1]+')'}),{change:function(){wl.upd();if(msg)msg.textContent=pick.one()>=0?'Picked: '+ACT[pick.one()][0]+'. Lock it to see the six bars.':'Pick one of the six.'}});
+function reveal(ans){
+ var y=ans?pick.one():-1,h='';
+ pick.freeze([LOW],ans);
+ ACT.forEach(function(a,i){
+  h+='<div class="hbrow"><span class="hbl">'+esc(a[0])+' ('+a[1]+')'+(i===LOW?'<span class="tg2 k">lowest</span>':'')+(i===y?'<span class="tg2'+(i===LOW?' k':' w')+' y">your pick</span>':'')+'</span><span class="hbt"><i class="'+(i===LOW?'s':(i===y?'w':''))+'" style="width:'+a[2]+'%"></i></span><span class="hbv">'+a[2]+'%</span></div>';
+ });
+ bars.innerHTML=h;
+ bars.setAttribute('role','img');
+ bars.setAttribute('aria-label','Share of examples reporting less effort: '+ACT.map(function(a){return a[1]+' '+a[2]+' percent'}).join(', ')+'. Lowest: '+ACT[LOW][1]+'.'+(y>=0?' Your pick: '+ACT[y][1]+'.':''));
+ var o='<span class="hd">'+(ans?'Your pick against the six bars':'The six bars, with no pick locked')+'</span>';
+ if(ans){
+  var a=ACT[y],d=a[2]-ACT[LOW][2];
+  if(y===LOW)o+='<span class="good">You picked '+esc(a[0].toLowerCase())+', '+a[2]+'%: the lowest. Right. Judging whether the answer is good is the part that stayed '+H+'.</span>';
+  else{
+   o+='<span class="kw">You picked '+esc(a[0].toLowerCase())+', '+a[2]+'%: '+d+' points above the lowest '+H+'.</span>';
+   o+='<span class="kw">'+(y<=1?'A natural pick, since facts feel like work. Those are where the tool took the most effort away, 72% and 79%.':'Close in kind, but 69% to 76% still said less effort.')+' The lowest is judging the result, 55%.</span>';
+  }
+ }else o+='<span class="kw">The lowest is judging the result (evaluation), 55%. The other five run from 69% to 79% '+H+'.</span>';
+ o+='<span class="kw">The low bar is the adviser’s job description: deciding whether the answer is good enough to act on.</span>';
+ out.innerHTML=o;
+ rev.style.display='block';
+ if(ans){S5STATE.paper=1;s5Gate()}
 }
-mkQuiz(host,QUIZ,score,null,function(){
- S5STATE.paper=1;s5Gate();
- /* a keyboard user's focus is on a button that just closed: hand it to the first slider */
- var ae=document.activeElement,inQuiz=!!(ae&&host.contains(ae));
- openBeat2();
- if(inQuiz)try{tool.focus({preventScroll:true})}catch(e){}
-});
-
-/* the stamp that lands on a card the moment its answer locks (mkQuiz has already
-   run on the button; this listener sees the card after it). Right is teal and
-   solid, not quite is rust and dashed, and the glyph says which, so the card's
-   state is never colour alone. */
-host.addEventListener('click',guard(function(e){
- var t=e.target;
- while(t&&t!==host&&!(t.classList&&t.classList.contains('qitem')))t=t.parentNode;
- if(!t||t===host||!t.classList.contains('done')||t.classList.contains('s8-stamped'))return;
- var ok=!!t.querySelector('.qfb.right');
- t.classList.add('s8-stamped');t.classList.add(ok?'s8-ok':'s8-bad');
- var st=el('span','s8-stamp '+(ok?'ok':'bad'));
- st.setAttribute('aria-hidden','true');
- st.textContent=ok?'✓ Right':'✗ Not quite';
- t.appendChild(st);
- nextFrame(function(){st.classList.add('on')});
-}));
-
-/* ---------- the figure, built once ---------- */
-var W=560,H=300,X0=330,SC=170,CX=280,UNIT=22,LX=CX-10*UNIT,RX=CX+10*UNIT,LY=270;
-var ACT=[['knowledge',72],['comprehension',79],['application',69],['analysis',72],['synthesis',76],['evaluation',55]];
-var svg=svgRoot(fig,W,H,'','s8-svg','img');
-
-/* band A: the two coefficients from the paper */
-svt(svg,10,20,'Effect on critical thinking, from the survey','s8-t','start');
-sv('line',{x1:X0,y1:28,x2:X0,y2:96,'class':'s8-axis'},svg);
-var toolW=Math.round(0.69*SC),meW=Math.round(0.26*SC);
-var gTool=sv('g',{'class':'s8-bar s8-rust'},svg);
-var rTool=sv('rect',{x:X0-toolW,y:34,width:toolW,height:20,rx:3,'class':'s8-rect'},gTool);
-svt(gTool,X0-8,48,'minus 0.69','s8-v','end');
-svt(svg,10,48,'confidence in the tool','s8-l','start');
-var gMe=sv('g',{'class':'s8-bar s8-teal'},svg);
-var rMe=sv('rect',{x:X0,y:62,width:meW,height:20,rx:3,'class':'s8-rect'},gMe);
-svt(gMe,X0+meW+8,76,'plus 0.26','s8-v','start');
-svt(svg,10,76,'confidence in yourself','s8-l','start');
-svt(svg,X0-6,110,'less critical thinking','s8-s','end');
-svt(svg,X0+6,110,'more','s8-s','start');
-rTool.style.transform='scaleX(0)';rMe.style.transform='scaleX(0)';
-
-/* band B: the six activities, share of examples reporting less effort */
-svt(svg,10,134,'Examples reporting less effort with the tool, by activity','s8-t','start');
-var strip=sv('g',{'class':'s8-strip'},svg);
-ACT.forEach(function(a,i){
- var cx=10+i*90+45,h=Math.round(a[1]*0.62);
- var g=sv('g',{'class':'s8-act'},strip);
- sv('rect',{x:cx-26,y:204-h,width:52,height:h,rx:2},g);
- svt(g,cx,204-h-5,a[1]+'%','s8-pv','middle');
- svt(g,cx,218,a[0],'s8-pn','middle');
-});
-sv('line',{x1:10,y1:204,x2:550,y2:204,'class':'s8-base'},svg);
-
-/* band C: one marker, you, on a line (a reading, not a score) */
-svt(svg,CX,242,'Where the survey’s pattern puts you','s8-t','middle');
-sv('line',{x1:LX,y1:LY,x2:RX,y2:LY,'class':'s8-track'},svg);
-sv('line',{x1:CX,y1:LY-10,x2:CX,y2:LY+10,'class':'s8-mid'},svg);
-var fill=sv('rect',{x:CX,y:LY-5,width:UNIT,height:10,'class':'s8-fill'},svg);
-svt(svg,LX,292,'likely to skip the check','s8-s','start');
-svt(svg,RX,292,'likely to check','s8-s','end');
-var gYou=sv('g',{'class':'s8-you'},svg);
-sv('circle',{cx:CX,cy:LY,r:10,'class':'s8-dot'},gYou);
-var youT=svt(gYou,CX,LY-18,'you','s8-yl','middle');
-fill.style.transform='scaleX(0)';
-
-function grow(){rTool.style.transform='scaleX(1)';rMe.style.transform='scaleX(1)'}
-
-/* ---------- the reading ---------- */
-var READ={
- skip:'Trust in the tool high, confidence in yourself low: the survey’s pattern for the least checking. Session 4’s record and Session 3’s opened source are the habits that stand in for confidence.',
- check:'Confidence in yourself high, trust in the tool low: the survey’s pattern for the most checking. Keep the habit, and put the clock below on it so you know what it costs.',
- mid:'Both about even: the survey’s middle. The habits decide it: Session 4’s record and Session 3’s opened source, whichever way your trust moves.'
-};
-var ZONE={skip:'the least checking',check:'the most checking',mid:'the middle'};
-var WORD={skip:'skip',check:'check',mid:'even'};
-function num(e){var n=parseInt(e.value,10);if(!(n>=0))n=0;if(n>10)n=10;return n}
-function zone(d){return d<=-3?'skip':(d>=3?'check':'mid')}
-/* emphasis goes on the rectangles only (fill-opacity), never on a group that holds text: a group
-   opacity below 1 makes the browser raster the text in a layer, which is what blurred and fattened
-   the labels near the middle of the sliders (fixed 2026-10-04) */
-function op(e,v){var o=String(Math.round(v*100)/100);var rs=e.tagName==='rect'?[e]:[].slice.call(e.querySelectorAll('rect'));rs.forEach(function(r){r.style.fillOpacity=o})}
-var touched=false;
-
-function draw(){
- var t=num(tool),s=num(me),d=s-t,z=zone(d);
- if(toolV)toolV.textContent=String(t);
- if(meV)meV.textContent=String(s);
- tool.setAttribute('aria-valuetext',t+' of 10');me.setAttribute('aria-valuetext',s+' of 10');
- /* the marker and its fill */
- gYou.setAttribute('transform','translate('+(d*UNIT)+' 0)');
- fill.style.transform='scaleX('+d+')';
- /* the force each slider leans on: the matching bar comes forward, the strip follows trust in the tool */
- op(gTool,0.4+0.06*t);
- op(gMe,0.4+0.06*s);
- op(strip,0.35+0.065*t);
- svg.setAttribute('class','s8-svg s8-'+z);
- /* the marker carries its zone as a word, so position is never the only signal */
- youT.textContent='you · '+WORD[z];
- svg.setAttribute('aria-label','Figure. Two bars from the survey: confidence in the tool, minus 0.69, runs left towards less critical thinking; confidence in yourself, plus 0.26, runs right towards more. A strip of six activities shows the share of examples reporting less effort, 55 to 79 percent. On a line from likely to skip the check to likely to check, your marker sits at '+ZONE[z]+': tool '+t+' of 10, yourself '+s+' of 10.');
- if(touched||revealOn()){
-  out.className='mpanel has';
-  out.innerHTML='<span class="hd">Where the survey puts you</span>'+esc(READ[z])+
-   '<span class="s8-mpair">Tool '+t+' of 10 · Yourself '+s+' of 10 · a reading, not a score</span>';
- }
+var wl=wireLock({lock:lockB,show:showB,msg:msg,empty:function(){return pick.one()<0},emptyMsg:'Pick one of the six first, or use the other button to see the bars without picking.',reveal:reveal});
+/* ---------- the optional reading ---------- */
+if(tool&&me&&read){
+ var READ={
+  skip:'Trust in the tool high, confidence in yourself low: the survey’s pattern for the least checking. Session 4’s record and Session 3’s opened source are the habits that stand in for confidence.',
+  check:'Confidence in yourself high, trust in the tool low: the survey’s pattern for the most checking. Keep the habit, and put the clock below on it so you know what it costs.',
+  mid:'Both about even: the survey’s middle. The habits decide it: Session 4’s record and Session 3’s opened source, whichever way your trust moves.'
+ };
+ var num=function(e){var n=parseInt(e.value,10);if(!(n>=0))n=0;if(n>10)n=10;return n};
+ var draw=function(){
+  var t=num(tool),s=num(me),d=s-t,z=d<=-3?'skip':(d>=3?'check':'mid');
+  if(toolV)toolV.textContent=String(t);if(meV)meV.textContent=String(s);
+  tool.setAttribute('aria-valuetext',t+' of 10');me.setAttribute('aria-valuetext',s+' of 10');
+  read.className='mpanel has';
+  read.innerHTML='<span class="hd">Where the survey’s pattern puts you</span>'+esc(READ[z])+'<span class="s8-mpair">Tool '+t+' of 10 · Yourself '+s+' of 10 · a reading, not a score</span>';
+ };
+ [tool,me].forEach(function(e){e.addEventListener('input',function(){try{draw()}catch(x){}});e.addEventListener('change',function(){try{draw()}catch(x){}})});
 }
-function onSlide(){touched=true;draw()}
-tool.addEventListener('input',guard(onSlide));tool.addEventListener('change',guard(onSlide));
-me.addEventListener('input',guard(onSlide));me.addEventListener('change',guard(onSlide));
-draw();
-
-REVEALS.push(function(){
- openBeat2();grow();draw();
-});
 })();
 }catch(err){try{console.warn("section s8 failed:",err&&err.message)}catch(_){}}
 
@@ -8702,6 +8526,20 @@ if(RL&&RF&&RLOCK&&SB&&FO){
 }catch(err){try{console.warn("section s7 failed:",err&&err.message)}catch(_){}}
 /* ----- section sE5 ----- */
 try{
+/* the done line (Pass G): one sentence, held up to three self-ticked tests. Nothing is stored; the text stays in the box. */
+(function(){
+var ta=$('e5Say'),go=$('e5SayGo'),sh=$('e5SayShow'),msg=$('e5SayMsg'),rev=$('e5SayRev'),echo=$('e5SayEcho'),out=$('e5SayOut');
+if(!ta||!go||!rev)return;
+function val(){return (ta.value||'').replace(/\s+/g,' ').trim()}
+var wl=wireLock({lock:go,show:sh,msg:msg,empty:function(){return val().length<12},emptyMsg:'Type one full sentence first, or use the other button to see the three tests without one.',reveal:function(ans){
+ if(ans&&echo){ta.readOnly=true;echo.textContent='Your sentence: '+val();echo.style.display='block'}
+ rev.style.display='block';
+ var cbs=all('input[type=checkbox]',rev);
+ function upd(){var n=cbs.filter(function(c){return c.checked}).length;if(out)out.textContent=n===3?'Three of three. That is the sentence to say to a client.':(n?n+' of three. Rewrite the sentence until the other '+(3-n===1?'test passes':'two tests pass')+'.':'')}
+ cbs.forEach(function(c){c.addEventListener('change',upd)});
+}});
+ta.addEventListener('input',function(){wl.upd();if(msg&&!wl.done())msg.textContent=val().length<12?'Type one sentence first.':'Ready. Press the button to hold it up to three tests.'});
+})();
 (function(){
 /* ================= E5 · the scale: sealed vote, both cases, the complication, re-vote =================
    A balance with two pans, RELATIONSHIP and ANALYSIS STAYS YOURS. The first vote locks and
