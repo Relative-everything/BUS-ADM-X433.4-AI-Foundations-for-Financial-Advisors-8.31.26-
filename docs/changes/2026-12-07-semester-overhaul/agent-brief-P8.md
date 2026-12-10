@@ -52,3 +52,51 @@ pages; say so in your report.
 - The outline test `docs/design/meridian/test-outline.mjs` is part of your gate from now on.
 - Append a "## Pass H" (or the letter your prompt gives) section to progress.md and
   pass-handbacks.md. Hand back in the P4 format, plus the per-section minutes table.
+
+## Standing rules added by the coordinator, 2026-12-10 (binding on Passes H to L and later)
+
+1. **Commit trailers** are now these two lines (they replace the lines in agent-brief-P4.md):
+   `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>` and
+   `Claude-Session: https://claude.ai/code/session_01KcnosQP1Nxxhy7HyJCUjoC`.
+2. **Reference implementation of Decision 2** is `session-5/index.html` and `cases/case-5.html` as
+   rebuilt in Pass G. Copy its wording and mechanics exactly. Its Shift+U label (positioned over the
+   generated top bar from 860 px up, hidden below, where a phone has no Shift key) meets the
+   recommended standard in `findings/P7-cohesion.md` e.3 ("visible at 1280 px"). Do every change
+   that table lists for your pages.
+3. **Vocabulary**: apply the proposed fix of every row V-01 to V-13 in `findings/P7-cohesion.md` a.2
+   that names your pages. One term, one wording, across the semester; a later page marks a callback
+   with the session that taught it.
+4. **Bridges rest on prior core content.** PEDAGOGY 3.13 makes the appendix optional depth, so a
+   bridge item on appendix-only content tests what many learners never saw. Rewrite any bridge item
+   that rests on an appendix section to rest on that session's core, with the answer that page gives
+   today. Bridge format is pending the instructor (see "Instructor answers"); until answered, keep each
+   page's existing format.
+5. **Closing pointers**: each lesson ends with a pointer to what the next session actually opens with,
+   as that page is now (`findings/P7-cohesion.md` b.2).
+6. **Repeated appendix exercises** (`findings/P7-cohesion.md` f.2, F-01 to F-04): make the later
+   exercise build on the earlier one (cite the earlier result, then extend it), not restart it.
+7. **Assignment language**: CLAUDE.md bars grading, due-date, submission and LMS language on served
+   pages. Reword requirement language ("Three cited sources minimum", "Homework 1", "Assignment" card
+   headings, "Upload to the course site") to describe the work and good practice, with no requirement,
+   due date or submission step. Log each.
+8. **Case 4 naming**: PEDAGOGY 1.13 ("Teach pseudonymize, not anonymize ... student-facing materials
+   say so explicitly"). Rename "De-Identified" to "Pseudonymized" wherever Case 4's title is printed
+   on a page in your scope (list the hub card for the closing pass), unless the case's teaching point
+   depends on "de-identified" being the firm's own mistaken label; then keep it in quotation marks as
+   that label and say so on the page.
+9. **Break length**: PEDAGOGY section 4 disagrees with itself (the "Mid-session break" row says 10
+   minutes; the allocation row's rationale says "15 break"). Pending the instructor. Until answered,
+   make each page and its notes agree on 10, the figure in the break row.
+10. **Regulation S-P, 72 hours**: FACTS `reg-sp-compliance` closes the quotation early. The first pass
+    that touches it (Pass J) corrects the FACTS value to the clause as recorded in SOURCES
+    `src-regsp`, regenerates, and every page and note that quotes it follows.
+11. **Gate reds at your start**: if the gate is red when you start for a reason outside your scope,
+    record it, fix it only if it is trivial and mechanical, and report it. `test-editorial-regions` T7
+    may be red for any page whose em-dash count fell in an earlier pass; the coordinator re-records
+    those under the instructor's standing instruction. Never edit `scripts/editorial-baseline.json`.
+12. **Read this brief again before your final commit**: instructor answers are appended below while
+    passes run, and they override.
+
+## Instructor answers
+
+(none yet)
