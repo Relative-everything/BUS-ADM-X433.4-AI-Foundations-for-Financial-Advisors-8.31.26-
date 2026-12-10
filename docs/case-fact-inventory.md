@@ -22,12 +22,12 @@ occurrence does not follow fails the check. Everything else can.
 | | Total | Quantitative | Qualitative |
 |---|---:|---:|---:|
 | `INJECTED` | 2737 | 2044 | 693 |
-| `PINNED` | 7 | 7 | 0 |
-| `UNGUARDED` | 393 | 197 | 196 |
+| `PINNED` | 6 | 6 | 0 |
+| `UNGUARDED` | 394 | 198 | 196 |
 | **TOTAL** | **3137** | **2248** | **889** |
 
 **The number the unification rule moves is the quantitative `UNGUARDED` count:
-`197`.** A qualitative reference — "Meg", "CPC", "Illinois" — is already
+`198`.** A qualitative reference — "Meg", "CPC", "Illinois" — is already
 the target state under the rule *every quantitative case fact appears once,
 injected from `CASE.md`; every other reference to it is qualitative*, so a
 qualitative reference is not drift surface and removing one would be a loss.
@@ -41,20 +41,19 @@ qualitative reference is not drift surface and removing one would be a loss.
 | `session-2/index.html` | 60 | 24 |
 | `session-3/index.html` | 95 | 13 |
 | `session-4/index.html` | 58 | 26 |
-| `session-5/index.html` | 52 | 46 |
+| `session-5/index.html` | 53 | 47 |
 
 ## `UNGUARDED`, by region
 
 | Region | | Total | Quantitative |
 |---|---|---:|---:|
-| `R1` | body prose | 248 | 168 |
-| `R2` | script string literal | 130 | 22 |
-| `R4` | CSS | 5 | 5 |
+| `R1` | body prose | 247 | 167 |
+| `R2` | script string literal | 132 | 24 |
+| `R4` | CSS | 6 | 6 |
 | `R7` | footer source entry | 5 | 1 |
 | `R3` | attribute value | 4 | 0 |
-| `R8` | source note | 1 | 1 |
 
-**`R2` carries 22 of the 197 quantitative unguarded references, 11.2%** — answer
+**`R2` carries 24 of the 198 quantitative unguarded references, 12.1%** — answer
 keys, chart data arrays and JS feedback strings. They are inside `<script>`, so
 they are outside the injected span and outside the pins, and a student reads
 every one of them.
@@ -64,11 +63,11 @@ every one of them.
 | Class | Count |
 |---|---:|
 | `name` | 196 |
-| `money` | 83 |
-| `date` | 45 |
-| `age` | 38 |
+| `money` | 82 |
+| `date` | 48 |
+| `age` | 36 |
 | `pct` | 17 |
-| `count` | 14 |
+| `count` | 15 |
 
 ## `UNGUARDED`, by fact
 
@@ -79,25 +78,25 @@ every one of them.
 | `ryanShort` | 24 |
 | `ruthShort` | 22 |
 | `davidEmployerShort` | 20 |
-| `spdAmended` | 15 |
+| `spdAmended` | 17 |
 | `davidName` | 13 |
 | `megShort` | 12 |
-| `investable` | 12 |
 | `megApplicableAge` | 12 |
-| `riskGap` | 8 |
+| `investable` | 11 |
+| `riskGap` | 9 |
 | `dorothyName` | 8 |
 | `preTaxPct` | 6 |
-| `megRetireAge` | 6 |
 | `otherLiving` | 6 |
 | `davidEmployer` | 6 |
 | `preTaxTotal` | 5 |
-| `davidRetireAge` | 5 |
+| `megRetireAge` | 5 |
 | `megAge` | 5 |
 | `residenceTown` | 5 |
 | `mortgageMaturity` | 5 |
 | `memoDate` | 5 |
 | `david401kRoth` | 5 |
 | `ruthTown` | 5 |
+| `davidRetireAge` | 4 |
 | `wages` | 4 |
 | `mortgage` | 4 |
 | `dorothyDied` | 4 |
@@ -150,6 +149,7 @@ every one of them.
 | `megDob` | 1 |
 | `davidDob` | 1 |
 | `megTermLife` | 1 |
+| `davidNewsMonth` | 1 |
 
 ## Machinery
 
@@ -173,45 +173,45 @@ a round percentage — carries a context test, and a match that fails it is
 dropped. **The bias is deliberate and one-directional: this undercounts rather
 than inventing drift surface.**
 
-**1310 occurrence(s) declined.** `node scripts/case-inventory.mjs --misses` lists every one
+**1300 occurrence(s) declined.** `node scripts/case-inventory.mjs --misses` lists every one
 with the text around it, so the undercount can be judged rather than trusted.
 
 | Declined for | Count |
 |---|---:|
-| `ryanAge` | 497 |
-| `megRetireAge` | 155 |
+| `ryanAge` | 506 |
+| `megRetireAge` | 153 |
 | `davidRetireAge` | 104 |
 | `davidRiskScore` | 80 |
-| `riskGap` | 69 |
-| `emmaAge` | 57 |
-| `tomAge` | 48 |
-| `megAge` | 38 |
-| `marriedYears` | 35 |
-| `megRiskScore` | 30 |
-| `davidNewsMonth` | 26 |
-| `earlyReduction` | 19 |
+| `riskGap` | 68 |
+| `emmaAge` | 58 |
+| `tomAge` | 46 |
+| `megAge` | 40 |
+| `marriedYears` | 32 |
+| `megRiskScore` | 27 |
+| `davidNewsMonth` | 19 |
+| `delayedCredit` | 18 |
 | `megSs62` | 16 |
-| `delayedCredit` | 15 |
-| `rmdExciseTax` | 15 |
-| `davidLossTolerance` | 11 |
+| `earlyReduction` | 16 |
+| `rmdExciseTax` | 12 |
 | `asOfDate` | 10 |
 | `megApplicableAge` | 10 |
 | `umbrella` | 9 |
+| `davidLossTolerance` | 8 |
+| `davidAge` | 8 |
 | `megRoth` | 7 |
 | `propertyTax` | 7 |
 | `travel` | 7 |
 | `rmdExciseCorrected` | 7 |
-| `davidAge` | 7 |
 | `ipsEquity` | 7 |
 | `ruthShort` | 4 |
-| `ruthAge` | 4 |
+| `marginalRate` | 4 |
 | `megLossTolerance` | 3 |
 | `ryanShort` | 3 |
 | `tomShort` | 3 |
 | `ipsDate` | 2 |
 | `allocFixed` | 2 |
+| `ruthAge` | 2 |
 | `rothPct` | 2 |
-| `marginalRate` | 1 |
 
 ## Money figures in case context that `CASE.md` does not carry
 
@@ -224,8 +224,8 @@ with the text around it, so the undercount can be judged rather than trusted.
 | `session-3/index.html:1692` | UNGUARDED | $3,000 | s care team says she &ldquo;may need the assisted living wing within a year&rdquo;, about 〈$3,000〉 more a month, and &ldquo;she cannot carry that for  |
 | `session-3/index.html:3899` | UNGUARDED | $3,000 | KI=[ {t:'Meg’s mother’s care team says she may need assisted living within a year, about 〈$3,000〉 a month more than she pays now.',k:'in',w:'Meg’s fir |
 | `session-3/index.html:4027` | UNGUARDED | $3,000 | 's mother\'s care team says she may need the assisted living wing within a year, at about 〈$3,000〉 a month more than she pays now. The new summary pla |
-| `session-5/index.html:4237` | UNGUARDED | $3,000 | o name, no employer, no town. The one case figure it types is the meeting's own "about 〈$3,000〉 a month more" (CASE.md A.3, Part O), as spoken; the fi |
-| `session-5/index.html:4260` | UNGUARDED | $3,000 | e. The wife\u2019s mother may need assisted living within a year. The extra cost is about 〈$3,000〉 a month.', checks:'Verification: read the brief and |
+| `session-5/index.html:4655` | UNGUARDED | $3,000 | o name, no employer, no town. The one case figure it types is the meeting's own "about 〈$3,000〉 a month more" (CASE.md A.3, Part O), as spoken; the fi |
+| `session-5/index.html:4678` | UNGUARDED | $3,000 | e. The wife\u2019s mother may need assisted living within a year. The extra cost is about 〈$3,000〉 a month.', checks:'Verification: read the brief and |
 
 Checked against every keyed figure in `case-facts.json` and every value this
 inventory derives. A figure here is either a case fact `CASE.md` does not carry,
