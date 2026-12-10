@@ -42,7 +42,7 @@ All 25 were re-read against the files. `index.html` has not been edited since P1
 
 ### A1. `scripts/verify-migration.mjs`: stop scanning git-ignored folders (item vii)
 
-`.gitignore` lists `.verify-shots/`, `.scratch/` and `__pycache__/`. `walk()` (lines 37 to 44) skips only `.git` and `node_modules`, so checks 1, 2 and 3 read every PNG under `.verify-shots` as UTF-8 text, and check 2's `/\bOhio\b/gi` or check 3's `1202` can match chance bytes.
+`.gitignore` lists `.verify-shots/`, `.scratch/` and `__pycache__/`. `walk()` (lines 37 to 44) skips only `.git` and `node_modules`, so checks 1, 2 and 3 read every PNG under `.verify-shots` as UTF-8 text, and check 2's retired-state pattern or check 3's retired code-section number can match chance bytes.
 
 Find (line 39):
 
@@ -65,7 +65,7 @@ Second guard, same file, in the loop of checks 2 and 3 (line 356, after `if (isR
     if (/\.(png|jpe?g|gif|webp|pdf|zip|woff2?)$/i.test(r)) continue;   /* the FILENAME test above still applies */
 ```
 
-Check: `mkdir -p .verify-shots && printf 'Ohio 1202' > .verify-shots/x.png && node scripts/verify-migration.mjs` exits 0; remove the file after.
+Check: `mkdir -p .verify-shots && printf '<the retired state name and code-section number that checks 2 and 3 search for>' > .verify-shots/x.png && node scripts/verify-migration.mjs` exits 0; remove the file after.
 
 ### A2. `scripts/verify-facts.mjs`: a `data-fact-date` check (item viii)
 
