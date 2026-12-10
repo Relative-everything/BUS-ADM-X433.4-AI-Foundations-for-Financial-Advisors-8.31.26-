@@ -2261,7 +2261,7 @@ body:not(.reveal) #ovr{display:none}
 #sW1 #imgOut{margin-top:0}
 @media (min-width:900px){
   #sW1 .imstage{grid-template-columns:minmax(0,420px) minmax(0,1fr);grid-template-areas:"fig ctl" "fig out";grid-template-rows:auto 1fr;column-gap:26px;align-items:start}
-  #sW1 #imgFig{grid-area:fig}
+  #sW1 .imgwrap{grid-area:fig}
   #sW1 .imctl{grid-area:ctl}
   #sW1 #imgOut{grid-area:out}
 }
@@ -3241,11 +3241,12 @@ a.btn{text-decoration:none;display:inline-block}
 .fbk p{margin:8px 0 0;max-width:74ch;font-size:var(--fs-small)}
 .striplab{font-family:var(--font-ui);font-size:var(--fs-label);color:var(--muted);font-weight:600;margin:10px 0 3px;display:block}
 .strip{display:flex;gap:4px;margin:0 0 6px;flex-wrap:wrap}
-.strip .cell{flex:1 1 0;min-width:40px;text-align:center;font-family:var(--font-code);font-size:var(--fs-label);padding:6px 4px;border:1.5px solid var(--line);border-radius:var(--radius-sm);background:var(--card);line-height:1.3}
+.strip .cell{flex:1 1 0;min-width:40px;height:auto;width:auto;margin:0;vertical-align:top;text-align:center;font-family:var(--font-code);font-size:var(--fs-label);padding:6px 4px;border:1.5px solid var(--line);border-radius:var(--radius-sm);background:var(--card);line-height:1.3}
 .strip .cell small{display:block;font-family:var(--font-ui);font-size:.86em;color:inherit;font-weight:600}
 .strip .cell.k{background:var(--on-bg);border-color:var(--on);color:var(--on);font-weight:600}
 .strip .cell.y{box-shadow:0 0 0 2px var(--ink)}
 .strip .cell.w{border-color:var(--warn);border-style:dashed;color:var(--warn)}
+@media (max-width:480px){.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.strip .cell{min-width:0}}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 0}
 .two>div{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-md);padding:11px 13px;font-size:var(--fs-small);line-height:1.5;min-width:0;overflow-wrap:anywhere}
 .two>div.k{border-color:var(--on)}
@@ -3256,6 +3257,10 @@ a.btn{text-decoration:none;display:inline-block}
 .shown{display:block}
 .scrollx{overflow-x:auto;margin:14px 0}
 .scrollx>svg,.scrollx>figure,.scrollx>.wide{min-width:640px}
+/* P6 D6 (Pass K): the D2 ladder and the D8 image chart keep their viewBox widths on a phone and scroll */
+.scrollx>#ladFig{min-width:420px}
+.scrollx>#imgFig{min-width:380px}
+#s3 .s3ladwrap,#sW1 .imgwrap{margin:0;min-width:0}
 .ticks{display:flex;align-items:flex-end;gap:2px;height:64px;margin:0 0 6px;border-bottom:1px solid var(--line)}
 .ticks i{flex:1 1 0;min-width:2px;background:var(--chart-context);border-radius:2px 2px 0 0}
 .ticks i.k{background:var(--primary)}.ticks i.y{background:var(--warn);outline:2px solid var(--warn);outline-offset:1px}.ticks i.k.y{background:var(--primary)}
@@ -4130,20 +4135,20 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   section.apxdiv details[open] summary{margin-bottom:14px}
   </style>
   <details>
-  <summary><div class="eyebrow"><span>Appendix &middot; 10 optional sections</span><span class="mins">88 min</span></div></summary>
+  <summary><div class="eyebrow"><span>Appendix &middot; 10 optional sections</span><span class="mins">104 min</span></div></summary>
   <h2>Appendix contents</h2>
   <p>The 8 sections of the core session run in about 60 minutes. Each card names the core section its appendix section follows.</p>
   <div class="apxgrid">
-    <a class="apxcard" href="#sAnon"><span class="ac">D1 &middot; 12 min &middot; after &sect;02</span><b>Replace Details, Don't Just Delete Them</b></a>
-    <a class="apxcard" href="#s3"><span class="ac">D2 &middot; 6 min &middot; after &sect;02</span><b>Where Your Prompt Goes</b></a>
-    <a class="apxcard" href="#s4"><span class="ac">D3 &middot; 5 min &middot; after &sect;02</span><b>Six Locks Before Client Data Goes In</b></a>
-    <a class="apxcard" href="#s6"><span class="ac">D5 &middot; 5 min &middot; after &sect;04</span><b>What Checking Costs</b></a>
-    <a class="apxcard" href="#sWS"><span class="ac">D6 &middot; 13 min &middot; after &sect;04</span><b>When a Source Goes Stale</b></a>
-    <a class="apxcard" href="#sAud"><span class="ac">D7 &middot; 7 min &middot; after &sect;04</span><b>The Audit Trail for One AI-Assisted Deliverable</b></a>
+    <a class="apxcard" href="#sAnon"><span class="ac">D1 &middot; 13 min &middot; after &sect;02</span><b>Replace Details, Don't Just Delete Them</b></a>
+    <a class="apxcard" href="#s3"><span class="ac">D2 &middot; 12 min &middot; after &sect;02</span><b>Where Your Prompt Goes</b></a>
+    <a class="apxcard" href="#s4"><span class="ac">D3 &middot; 9 min &middot; after &sect;02</span><b>Six Locks Before Client Data Goes In</b></a>
+    <a class="apxcard" href="#s6"><span class="ac">D5 &middot; 7 min &middot; after &sect;04</span><b>What Checking Costs</b></a>
+    <a class="apxcard" href="#sWS"><span class="ac">D6 &middot; 12 min &middot; after &sect;04</span><b>When a Source Goes Stale</b></a>
+    <a class="apxcard" href="#sAud"><span class="ac">D7 &middot; 8 min &middot; after &sect;04</span><b>The Audit Trail for One AI-Assisted Deliverable</b></a>
     <a class="apxcard" href="#sW1"><span class="ac">D8 &middot; 14 min &middot; after &sect;04</span><b>How a Text Watermark Works</b></a>
-    <a class="apxcard" href="#sW2"><span class="ac">D9 &middot; 12 min &middot; after &sect;04</span><b>What a Watermark Can and Cannot Prove</b></a>
+    <a class="apxcard" href="#sW2"><span class="ac">D9 &middot; 11 min &middot; after &sect;04</span><b>What a Watermark Can and Cannot Prove</b></a>
     <a class="apxcard" href="#sDF"><span class="ac">D4 &middot; 4 min &middot; after &sect;05</span><b>Deepfake Callers and the Number on File</b></a>
-    <a class="apxcard" href="#sCR"><span class="ac">D10 &middot; 10 min &middot; after &sect;07</span><b>The Handoff Test</b></a>
+    <a class="apxcard" href="#sCR"><span class="ac">D10 &middot; 14 min &middot; after &sect;07</span><b>The Handoff Test</b></a>
   </div>
   </details>
 </section>
@@ -4214,8 +4219,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </section>
 
 <section class="slide apx" id="sAnon" data-nav="D1 &middot; Replace, don't delete" data-insert-after="s1" data-tier="foundational">
-  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>D1 &middot; Replace Details, Don't Just Delete Them</b><span>12 min &middot; foundational &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
-  <div class="eyebrow"><span>Appendix D1 &middot; De-identifying</span><span class="mins">12 min</span></div>
+  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>D1 &middot; Replace Details, Don't Just Delete Them</b><span>13 min &middot; foundational &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
+  <div class="eyebrow"><span>Appendix D1 &middot; De-identifying</span><span class="mins">13 min</span></div>
   <h2>Replace Details, Don't Just Delete Them</h2>
 
   <p class="backl"><a href="#s1">Back to section 02, the rules and client data</a></p>
@@ -4234,7 +4239,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <div class="s2fig"><div id="redFig2"></div><p class="s2fcap">People who fit: the counts are illustrative <span class="conf l" data-src="src-case">L</span></p></div>
     </div>
     <div id="redOut2" class="mpanel" aria-live="polite"></div>
-    <div class="row s2row"><button class="btn" id="redCopy2" type="button">Copy the clean note</button><button class="btn ghost mini" id="redShow2" type="button">Show every phrase without guessing</button><button class="btn ghost mini" id="redReset2" type="button">Start again</button><span id="redMsg2" class="dim cmsg" aria-live="polite"></span></div>
+    <div class="row s2row"><button class="btn" id="redCopy2" type="button">Copy the clean note</button><button class="btn ghost mini" id="redShow2" type="button">Show the key without answering</button><button class="btn ghost mini" id="redReset2" type="button">Start again</button><span id="redMsg2" class="dim cmsg" role="status" aria-live="polite"></span></div>
   </div>
 
   <div class="panel" data-task="t-sAnon" data-comp="two-bucket-sorter">
@@ -4261,6 +4266,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
           <div class="anStamps">
             <button type="button" class="btn" id="anonStampS" data-commit>&#10003; 1 &middot; Safe to paste</button>
             <button type="button" class="btn ghost anX" id="anonStampX" data-commit>&#10007; 2 &middot; Still gives her away</button>
+            <button type="button" class="btn ghost mini" id="anonShow">Show the key without answering</button>
             <button type="button" class="btn ghost mini" id="anonReset">Start again</button>
           </div>
         </div>
@@ -4282,8 +4288,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </section>
 
 <section class="slide apx" id="s3" data-nav="D2 &middot; The contract" data-insert-after="s1" data-tier="standard">
-  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>D2 &middot; Where Your Prompt Goes</b><span>6 min &middot; standard &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
-  <div class="eyebrow"><span>Appendix D2 &middot; The contract</span><span class="mins">6 min</span></div>
+  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>D2 &middot; Where Your Prompt Goes</b><span>12 min &middot; standard &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
+  <div class="eyebrow"><span>Appendix D2 &middot; The contract</span><span class="mins">12 min</span></div>
   <h2>Where Your Prompt Goes</h2>
 
   <p class="backl"><a href="#s1">Back to section 02, the rules and client data</a></p>
@@ -4294,7 +4300,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <h4>Guess Before You Look</h4>
     <p>You sign up for a personal plan and never open Settings. For how long may the vendor keep a chat you had today? Pick one length and lock it. One guess, four vendors.</p>
     <div id="s3Stops" class="pkrow" role="group" aria-label="Your guess: how long a chat is kept"></div>
-    <div class="row"><button class="btn" id="s3Lock" type="button" data-commit>Lock my guess</button><button class="btn ghost" id="s3Show" type="button">Show the four vendors without guessing</button><span id="s3Msg" class="dim cmsg" aria-live="polite"></span></div>
+    <div class="row"><button class="btn" id="s3Lock" type="button" data-commit>Lock my guess</button><button class="btn ghost" id="s3Show" type="button">Show the key without answering</button><span id="s3Msg" class="dim cmsg" role="status" aria-live="polite"></span></div>
     <div id="s3Gap" hidden>
       <p class="hint" style="margin-top:14px">Each line below is the vendor&rsquo;s own sentence, read on its page on 8 December 2026. No line here is marked right or wrong: the four do not share one answer, and one of them publishes none.</p>
       <div id="s3You"></div>
@@ -4335,7 +4341,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <h4>Personal or Firm Account: What Each Lock Adds</h4>
     <p class="hint">Click each step. Watch which column it lights, and what the door at the top does.</p>
     <div class="s3lad">
-      <div id="ladFig" class="s3ladfig"></div>
+      <div class="scrollx s3ladwrap"><div id="ladFig" class="s3ladfig"></div></div>
       <div class="s3ladside">
         <span class="plab">Six steps up, then the door</span>
         <div id="ladList" class="s3rungs" role="group" aria-label="Six steps, then the door"></div>
@@ -4360,8 +4366,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </section>
 
 <section class="slide apx" id="s4" data-nav="D3 &middot; Vetting a tool" data-insert-after="s1" data-tier="standard">
-  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>D3 &middot; Six Locks Before Client Data Goes In</b><span>5 min &middot; standard &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
-  <div class="eyebrow"><span>Appendix D3 &middot; Vendor oversight</span><span class="mins">5 min</span></div>
+  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>D3 &middot; Six Locks Before Client Data Goes In</b><span>9 min &middot; standard &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
+  <div class="eyebrow"><span>Appendix D3 &middot; Vendor oversight</span><span class="mins">9 min</span></div>
   <h2>Six Locks Before Client Data Goes In</h2>
 
   <p class="backl"><a href="#s1">Back to section 02, the rules and client data</a></p>
@@ -4370,9 +4376,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <div class="panel" data-task="t-s4" data-comp="builder-assembler">
     <span class="do">Do this first: 2 minutes</span>
     <h4>First, the Coles&rsquo; Firm</h4>
-    <p>Read <a class="inl" href="#docVendor">Document 4C</a>, the vendor paragraph the model drafted for the firm&rsquo;s file. For each lock, what does the paragraph give the firm? Answer all six, then check against 4C.</p>
+    <p>Read <a class="inl" href="#docVendor">Document 4C</a>, the vendor paragraph the model drafted for the firm&rsquo;s file. For each lock, what does the paragraph give the firm? Answer all six, then lock your six.</p>
     <div id="vcRows"></div>
-    <div class="row"><button class="btn" id="vCheck" type="button" data-commit>Check against 4C</button><button class="btn ghost" id="vcShow" type="button">Show the six answers without checking mine</button><span id="vcMsg" class="dim cmsg" aria-live="polite"></span></div>
+    <div class="row"><button class="btn" id="vCheck" type="button" data-commit>Lock my six</button><button class="btn ghost" id="vcShow" type="button">Show the key without answering</button><span id="vcMsg" class="dim cmsg" role="status" aria-live="polite"></span></div>
     <div id="vcKey" class="fbk" aria-live="polite"></div>
   </div>
 
@@ -4411,14 +4417,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   </div>
 
   <ul class="pts">
-    <li><b>Regulation S-P, 2024 amendments.</b> The duty sits with the firm. 17 CFR 248.30(a)(5)(i): its policies and procedures &ldquo;must be reasonably designed to ensure service providers take appropriate measures to&rdquo; notify the firm &ldquo;as soon as possible, but no later than 72 hours after becoming aware that a breach in security has occurred resulting in unauthorized access to a customer information system maintained by the service provider&rdquo;. Both compliance dates have passed, 3 December 2025 for larger entities and 3 June 2026 for smaller ones <span class="conf m" data-src="src-regsp-guide" data-fact="reg-sp-compliance">M</span>.</li>
+    <li><b>Regulation S-P, 2024 amendments.</b> The duty sits with the firm. 17 CFR 248.30(a)(5)(i): its policies and procedures &ldquo;must be reasonably designed to ensure service providers take appropriate measures to&rdquo; notify the firm &ldquo;as soon as possible, but no later than 72 hours after becoming aware that a breach in security has occurred resulting in unauthorized access to a customer information system maintained by the service provider&rdquo; <span class="conf h" data-src="src-regsp" data-fact="reg-sp-compliance">H</span>. Both compliance dates have passed, 3 December 2025 for larger entities and 3 June 2026 for smaller ones <span class="conf m" data-src="src-regsp-guide" data-fact="reg-sp-compliance">M</span>.</li>
     <li><b>CFP Board Standard A.14.</b> Take reasonable care when you select, use or recommend technology <span class="conf m" data-src="src-cfp-code">M</span>.</li>
     <li><b>A contract changes who your firm is to the vendor.</b> Without it you are a consumer with a click. With it the vendor is a company your firm has hired and can hold to a written term, which is what lock 4 asks the contract to carry. The firm, not the individual adviser, oversees the vendor.</li>
   </ul>
 
-  <p class="src">SEC (2024), Regulation S-P amendments and small entity compliance guide: service provider oversight, the 72-hour notice the firm&rsquo;s policies must secure from a service provider, and the compliance dates of 3 December 2025 and 3 June 2026 <span class="conf m" data-src="src-regsp-guide" data-fact="reg-sp-compliance">M</span>. CFP Board, Code of Ethics and Standards of Conduct, Standard A.14 <span class="conf m" data-src="src-cfp-code">M</span>. The six locks and which data needs which are this lesson&rsquo;s checklist; the first pass is keyed to Document 4C, a captured model draft <span class="conf l" data-src="src-case">L</span>. Anthropic, Commercial Terms of Service <span class="conf h" data-src="src-anthropic-terms">H</span>, Data Processing Addendum <span class="conf h" data-src="src-anthropic-dpa">H</span> and data retention policy <span class="conf h" data-src="src-anthropic-retention">H</span>: the six sentences in the contract view, verbatim or paraphrased as each is labelled.</p>
+  <p class="src">SEC (2024), Regulation S-P amendments, 17 CFR 248.30(a)(5)(i): service provider oversight and the 72-hour notice the firm&rsquo;s policies must secure from a service provider <span class="conf h" data-src="src-regsp" data-fact="reg-sp-compliance">H</span>; the small entity compliance guide for the compliance dates of 3 December 2025 and 3 June 2026 <span class="conf m" data-src="src-regsp-guide" data-fact="reg-sp-compliance">M</span>. CFP Board, Code of Ethics and Standards of Conduct, Standard A.14 <span class="conf m" data-src="src-cfp-code">M</span>. The six locks and which data needs which are this lesson&rsquo;s checklist; the first pass is keyed to Document 4C, a captured model draft <span class="conf l" data-src="src-case">L</span>. Anthropic, Commercial Terms of Service <span class="conf h" data-src="src-anthropic-terms">H</span>, Data Processing Addendum <span class="conf h" data-src="src-anthropic-dpa">H</span> and data retention policy <span class="conf h" data-src="src-anthropic-retention">H</span>: the six sentences in the contract view, verbatim or paraphrased as each is labelled.</p>
 
-  <div class="check" data-gate="g5"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Check the Coles&rsquo; firm against 4C, then answer the six for one tool you use.</div></div>
+  <div class="check" data-gate="g5"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Lock your six for the Coles&rsquo; firm against 4C, then answer the six for one tool you use.</div></div>
 
 </section>
 
@@ -4509,7 +4515,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
           <div class="bslot"><button class="lbox" type="button" data-k="no"><h4>B &middot; Could not</h4><p>Something needed is missing.</p></button><ul class="placed" data-k="no" aria-label="Tray B"></ul></div>
         </div>
         <div class="row" id="recCtl">
-          <button class="btn ghost mini" id="recAsk" type="button">Not sure? Show this one without filing it</button>
           <button class="btn" id="recCite" type="button" disabled>Last step &middot; Check record 6&rsquo;s citation</button>
           <button class="btn ghost mini" id="recShowAll" type="button">Show the key without answering</button>
         </div>
@@ -4599,8 +4604,8 @@ DECISION: (the person fills in, after reading: what they
 </section>
 
 <section class="slide apx" id="s6" data-nav="D5 &middot; What checking costs" data-insert-after="s7" data-tier="standard">
-  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>D5 &middot; What Checking Costs</b><span>5 min &middot; standard &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
-  <div class="eyebrow"><span>Appendix D5 &middot; The verification burden</span><span class="mins">5 min</span></div>
+  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>D5 &middot; What Checking Costs</b><span>7 min &middot; standard &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
+  <div class="eyebrow"><span>Appendix D5 &middot; The verification burden</span><span class="mins">7 min</span></div>
   <h2>What Checking Costs</h2>
   <p class="backl"><a href="#s7">Back to section 04, the record an examiner can re-check</a></p>
 
@@ -4612,7 +4617,7 @@ DECISION: (the person fills in, after reading: what they
     <p class="hint">Each memo rests on five answers from a research tool, each wrong 17% of the time, the best tool's rate in the Stanford test below. Nobody checks. How many of 100 memos carry at least one wrong answer?</p>
     <label class="fl" for="mmGuess">Your guess: <span id="mmGuessVal">20</span> of 100</label>
     <input type="range" id="mmGuess" min="0" max="100" value="20">
-    <div class="row"><button class="btn" id="mmLock" type="button" data-commit>Lock my guess</button><button class="btn ghost" id="mmRun" type="button">Run 100 memos</button><button class="btn ghost mini" id="mmSkip" type="button">Run without a guess</button><button class="btn ghost" id="mmCheck" type="button" disabled>Check every answer</button></div>
+    <div class="row"><button class="btn" id="mmLock" type="button" data-commit>Lock my guess</button><button class="btn ghost" id="mmRun" type="button">Run 100 memos</button><button class="btn ghost mini" id="mmSkip" type="button">Show the key without answering</button><button class="btn ghost" id="mmCheck" type="button" disabled>Check every answer</button></div>
     <div class="mmfig"><div id="mmGrid" class="mmgrid"></div><div id="mmSky"></div></div>
     <p class="cap" id="mmKey"><span class="kit"><i class="ksw" data-sw="clean"></i>one memo, a line per answer</span><span class="kit"><i class="ksw" data-sw="hit"></i>carries a wrong answer</span><span class="kit"><i class="ksw" data-sw="caught"></i>&#10003; caught by checking</span></p>
     <div id="mmOut" class="mpanel" aria-live="polite"><span class="hd">Result</span><span class="nil">Drag to your guess, lock it, then run.</span></div>
@@ -4640,8 +4645,8 @@ DECISION: (the person fills in, after reading: what they
 </section>
 
 <section class="slide apx" id="sWS" data-nav="D6 &middot; Source staleness" data-insert-after="s7" data-tier="standard">
-  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>D6 &middot; When a Source Goes Stale</b><span>13 min &middot; standard &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
-  <div class="eyebrow"><span>Appendix D6 &middot; Source staleness</span><span class="mins">13 min</span></div>
+  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>D6 &middot; When a Source Goes Stale</b><span>12 min &middot; standard &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
+  <div class="eyebrow"><span>Appendix D6 &middot; Source staleness</span><span class="mins">12 min</span></div>
   <h2>When a Source Goes Stale</h2>
   <p class="backl"><a href="#s7">Back to section 04, the record an examiner can re-check</a></p>
 
@@ -4652,7 +4657,7 @@ DECISION: (the person fills in, after reading: what they
     <h4>Still True of the Tool You Use?</h4>
     <p class="hint">Call both claims first. Then drag each one to now and watch what changes: the sentence, or the tool.</p>
     <div class="quiz" id="staleQuiz" style="margin:0;border:none;padding:0"></div>
-    <div class="row"><button class="btn ghost mini" id="staleShow" type="button">Show both at now without calling</button></div>
+    <div class="row"><button class="btn ghost mini" id="staleShow" type="button">Show the key without answering</button></div>
     <div id="staleKey" class="mpanel keyhide" style="display:none" aria-live="polite"></div>
   </div>
 
@@ -4679,8 +4684,8 @@ DECISION: (the person fills in, after reading: what they
 </section>
 
 <section class="slide apx" id="sAud" data-nav="D7 &middot; The audit trail" data-insert-after="s7" data-tier="standard">
-  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>D7 &middot; The Audit Trail for One AI-Assisted Deliverable</b><span>7 min &middot; standard &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
-  <div class="eyebrow"><span>Appendix D7 &middot; Audit trail</span><span class="mins">7 min</span></div>
+  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>D7 &middot; The Audit Trail for One AI-Assisted Deliverable</b><span>8 min &middot; standard &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
+  <div class="eyebrow"><span>Appendix D7 &middot; Audit trail</span><span class="mins">8 min</span></div>
   <h2>The Audit Trail for One AI-Assisted Deliverable</h2>
   <p class="backl"><a href="#s7">Back to section 04, the record an examiner can re-check</a></p>
 
@@ -4689,7 +4694,7 @@ DECISION: (the person fills in, after reading: what they
   <div class="panel" data-task="t-sAud" data-comp="builder-assembler">
     <span class="do">Do this now: 5 minutes</span>
     <h4>Assemble the Trail for the Coles&rsquo; Review Summary</h4>
-    <p class="hint">One deliverable: a summary of the Coles&rsquo; file, run on a pseudonymized copy. Pick one version of each line, then hand it to the reviewer. You get one hand-in before the stamps show. A reviewer can re-run a line, or has nothing to re-run.</p>
+    <p class="hint">One deliverable: a summary of the Coles&rsquo; file, run on a pseudonymized copy. Pick one version of each line, then lock your trail for the reviewer. You get one lock before the stamps show. A reviewer can re-run a line, or has nothing to re-run.</p>
     <div id="audOut" class="s9desk">
       <div class="s9head">
         <span class="s9banklab">Pick one per row</span>
@@ -4713,7 +4718,7 @@ DECISION: (the person fills in, after reading: what they
       </div>
     </div>
     <div id="audRead" class="mpanel" aria-live="polite"></div>
-    <div class="row" style="margin-top:12px"><button class="btn" id="audHand" type="button" data-commit>Hand it to the reviewer</button><button class="btn ghost" id="audShow" type="button">Show the reviewer&rsquo;s five without handing in</button><button class="btn ghost" id="audCopy" type="button">Copy the trail</button><span id="audMsg" class="dim cmsg" aria-live="polite"></span></div>
+    <div class="row" style="margin-top:12px"><button class="btn" id="audHand" type="button" data-commit>Lock my trail</button><button class="btn ghost" id="audShow" type="button">Show the key without answering</button><button class="btn ghost" id="audCopy" type="button">Copy the trail</button><span id="audMsg" class="dim cmsg" role="status" aria-live="polite"></span></div>
   </div>
 
   <ul class="pts">
@@ -4757,7 +4762,7 @@ DECISION: (the person fills in, after reading: what they
       <label for="tsP2"><span class="nb">2</span> Key B, a different key</label><input type="number" id="tsP2" min="0" max="24" step="1" inputmode="numeric" aria-label="Pin 2: your count of 24 with Key B">
       <label for="tsP3"><span class="nb">3</span> Key A, after a heavy rewrite</label><input type="number" id="tsP3" min="0" max="24" step="1" inputmode="numeric" aria-label="Pin 3: your count of 24 with Key A after a heavy rewrite">
     </div>
-    <div class="row"><button class="btn" id="tsLock" type="button" data-commit>Lock my three pins</button><button class="btn ghost" id="tsShow" type="button">Show the three counts without pins</button><span id="tsMsg" class="dim cmsg" aria-live="polite"></span></div>
+    <div class="row"><button class="btn" id="tsLock" type="button" data-commit>Lock my three pins</button><button class="btn ghost" id="tsShow" type="button">Show the key without answering</button><span id="tsMsg" class="dim cmsg" role="status" aria-live="polite"></span></div>
     <div id="tsAfter" hidden>
       <p class="tslegend" aria-hidden="true"><span class="tsd1"></span>the key gave this word a 1 <span class="tsd0"></span>a 0</p>
       <div class="tsSteps" role="list" aria-label="The three readings, in order">
@@ -4809,7 +4814,7 @@ DECISION: (the person fills in, after reading: what they
     <h4>Images Carry Two Kinds of Mark</h4>
     <p class="hint">One chart, two marks. Toggle each, then try to remove it.</p>
     <div class="imstage">
-      <div id="imgFig"></div>
+      <div class="scrollx imgwrap"><div id="imgFig"></div></div>
       <div class="imctl">
         <span class="plab">The two marks</span>
         <div class="row" role="group" aria-label="Which marks the image carries">
@@ -4848,8 +4853,8 @@ DECISION: (the person fills in, after reading: what they
 </section>
 
 <section class="slide apx" id="sW2" data-nav="D9 &middot; What a watermark proves" data-insert-after="s7" data-tier="advanced">
-  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>D9 &middot; What a Watermark Can and Cannot Prove</b><span>12 min &middot; advanced &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
-  <div class="eyebrow"><span>Appendix D9 &middot; Watermark limits</span><span class="mins">12 min</span></div>
+  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>D9 &middot; What a Watermark Can and Cannot Prove</b><span>11 min &middot; advanced &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
+  <div class="eyebrow"><span>Appendix D9 &middot; Watermark limits</span><span class="mins">11 min</span></div>
   <h2>What a Watermark Can and Cannot Prove</h2>
   <p class="backl"><a href="#s7">Back to section 04, the record an examiner can re-check</a></p>
 
@@ -4865,6 +4870,7 @@ DECISION: (the person fills in, after reading: what they
       <div id="entStage" class="stg" role="group" aria-label="The selected output, drawn as reels"></div>
     </div>
     <div id="entOut" class="mpanel" aria-live="polite"><span class="hd">Progress</span><span class="nil">Click an item, then its bucket.</span></div>
+    <div class="row"><button class="btn ghost mini" id="entShow" type="button">Show the key without answering</button></div>
     <div id="entKey" class="mpanel keyhide" style="display:none"></div>
   </div>
 
@@ -4993,7 +4999,7 @@ DECISION: (the person fills in, after reading: what they
         <div id="dfTile" class="s5figbox"></div>
         <p class="s5say" id="dfSay" aria-live="polite"></p>
         <div class="row" id="dfBtns" role="group" aria-label="What do you do?"></div>
-        <div class="row"><button class="btn ghost mini" id="dfShow" type="button">Show the answer without picking</button></div>
+        <div class="row"><button class="btn ghost mini" id="dfShow" type="button">Show the key without answering</button></div>
       </div>
       <div id="dfChan" class="s5figbox"></div>
     </div>
@@ -5182,15 +5188,15 @@ DECISION: (the person fills in, after reading: what they
 
   <p class="src">The six clauses and the closing-check key are constructed for this lesson <span class="conf l" data-src="src-case">L</span>. Clause 1: FINRA (2026), 2027 Annual Regulatory Oversight Report <span class="conf h" data-src="src-finra2027" data-fact="finra-2027-oversight-report">H</span>. Clauses 2 and 4: SEC, Regulation S-P, 17 CFR 248.3 and 248.30 <span class="conf h" data-src="src-regsp">H</span>, with the 30-day sentence in clause 4 quoted from 248.30(a)(4)(iii) <span class="conf h" data-src="src-regsp" data-fact="reg-sp-compliance">H</span>. Readings: Daly (2026) <span class="conf h" data-src="src-daly">H</span>; SEC fiscal year 2027 examination priorities <span class="conf h" data-src="src-secpri">H</span>. ISS Market Intelligence (2025), AI Adoption Set to Rise Amongst Advisors, the Advisor Pulse survey <span class="conf m" data-src="src-iss-ai-policy" data-fact="adoption-iss-policy">M</span>.</p>
 
-  <p class="goldptr">Next: Session 5, <i>Final Project and Advisor Use Case Deep Dive</i>, opens with four recall questions, one of them on the record from section 04, then Case 5: a client one-pager whose workflow has to survive a model change.</p>
+  <p class="goldptr">Next: Session 5, <i>Final Project and Advisor Use Case Deep Dive</i>. It opens with four recall questions, one from each session so far and one of them on the record from section 04, and then Case 5, the retirement-income one-pager that has to survive a model change.</p>
 
   <div class="check" data-gate="g10"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Flag the draft and lock it, then write your four lines.</div></div>
 
 </section>
 
 <section class="slide apx" id="sCR" data-nav="D10 &middot; Handoff test" data-insert-after="s9" data-tier="standard">
-  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>D10 &middot; The Handoff Test</b><span>10 min &middot; standard &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
-  <div class="eyebrow"><span>Appendix D10 &middot; The handoff test</span><span class="mins">10 min</span></div>
+  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>D10 &middot; The Handoff Test</b><span>14 min &middot; standard &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
+  <div class="eyebrow"><span>Appendix D10 &middot; The handoff test</span><span class="mins">14 min</span></div>
   <h2>The Handoff Test</h2>
   <p class="backl"><a href="#s9">Back to section 07, your firm&rsquo;s AI use policy</a></p>
 
@@ -5201,7 +5207,7 @@ DECISION: (the person fills in, after reading: what they
   <div class="panel" data-task="t-sCR" data-comp="symptom-diagnoser">
     <span class="do">Do this now: 8 minutes</span>
     <h4>Run a Package Cold</h4>
-    <p>Follow the readme.txt using only this card, and ask nobody. Mark every station where a stranger would stop. Then run the builder.</p>
+    <p>Follow the readme.txt using only this card, and ask nobody. Mark every station where a stranger would stop, then lock your marks and watch the builder run the same route.</p>
     <p style="margin:0 0 8px"><span class="sim">Sample package, gaps on purpose <span class="conf l" data-src="src-case">L</span></span></p>
     <div id="pkgText" class="pkg">
       <div class="pkghd"><b>HANDOFF PACKAGE</b>: Quarterly review email drafter <span class="pkgatt">In the .zip: readme.txt, workflow/prompt.txt</span></div>
@@ -5219,8 +5225,8 @@ DECISION: (the person fills in, after reading: what they
         <div id="stuckOut" class="mpanel" aria-live="polite"><span class="hd">Your marks</span><span class="nil">Click each station where a stranger would stop. Several may be marked.</span></div>
       </div>
       <div class="crcol">
-        <div class="row"><button class="btn" id="pkgLock" type="button" data-commit>Lock my marks and run the builder</button><button class="btn ghost mini" id="pkgGaps" type="button">Show the gaps without marking</button></div>
-        <p id="pkgMsg" class="dim cmsg" aria-live="polite"></p>
+        <div class="row"><button class="btn" id="pkgLock" type="button" data-commit>Lock my marks</button><button class="btn ghost mini" id="pkgGaps" type="button">Show the key without answering</button></div>
+        <p id="pkgMsg" class="dim cmsg" role="status" aria-live="polite"></p>
       </div>
     </div>
     <div id="pkgKey" class="mpanel keyhide" style="display:none" aria-live="polite"></div>
@@ -5261,19 +5267,19 @@ DECISION: (the person fills in, after reading: what they
       <tr><td>05 &middot; Hidden instructions</td><td>Hidden Instructions and an Assistant That Can Act</td><td class="n">6</td></tr>
       <tr><td>06 &middot; Discussion</td><td>Discussion: Does the Record Cost More Than the Tool Saves?</td><td class="n">15</td></tr>
       <tr><td>07 &middot; Your firm&rsquo;s policy</td><td>Your Firm's AI Use Policy</td><td class="n">3</td></tr>
-      <tr class="apxrow"><td>Appendix D1 &middot; De-identifying</td><td>Replace Details, Don't Just Delete Them</td><td class="n">12</td></tr>
-      <tr class="apxrow"><td>Appendix D2 &middot; The contract</td><td>Where Your Prompt Goes</td><td class="n">6</td></tr>
-      <tr class="apxrow"><td>Appendix D3 &middot; Vendor oversight</td><td>Six Locks Before Client Data Goes In</td><td class="n">5</td></tr>
-      <tr class="apxrow"><td>Appendix D5 &middot; The verification burden</td><td>What Checking Costs</td><td class="n">5</td></tr>
-      <tr class="apxrow"><td>Appendix D6 &middot; Source staleness</td><td>When a Source Goes Stale</td><td class="n">13</td></tr>
-      <tr class="apxrow"><td>Appendix D7 &middot; Audit trail</td><td>The Audit Trail for One AI-Assisted Deliverable</td><td class="n">7</td></tr>
+      <tr class="apxrow"><td>Appendix D1 &middot; De-identifying</td><td>Replace Details, Don't Just Delete Them</td><td class="n">13</td></tr>
+      <tr class="apxrow"><td>Appendix D2 &middot; The contract</td><td>Where Your Prompt Goes</td><td class="n">12</td></tr>
+      <tr class="apxrow"><td>Appendix D3 &middot; Vendor oversight</td><td>Six Locks Before Client Data Goes In</td><td class="n">9</td></tr>
+      <tr class="apxrow"><td>Appendix D5 &middot; The verification burden</td><td>What Checking Costs</td><td class="n">7</td></tr>
+      <tr class="apxrow"><td>Appendix D6 &middot; Source staleness</td><td>When a Source Goes Stale</td><td class="n">12</td></tr>
+      <tr class="apxrow"><td>Appendix D7 &middot; Audit trail</td><td>The Audit Trail for One AI-Assisted Deliverable</td><td class="n">8</td></tr>
       <tr class="apxrow"><td>Appendix D8 &middot; Watermarks</td><td>How a Text Watermark Works</td><td class="n">14</td></tr>
-      <tr class="apxrow"><td>Appendix D9 &middot; Watermark limits</td><td>What a Watermark Can and Cannot Prove</td><td class="n">12</td></tr>
+      <tr class="apxrow"><td>Appendix D9 &middot; Watermark limits</td><td>What a Watermark Can and Cannot Prove</td><td class="n">11</td></tr>
       <tr class="apxrow"><td>Appendix D4 &middot; Threats</td><td>Deepfake Callers and the Number on File</td><td class="n">4</td></tr>
-      <tr class="apxrow"><td>Appendix D10 &middot; The handoff test</td><td>The Handoff Test</td><td class="n">10</td></tr>
+      <tr class="apxrow"><td>Appendix D10 &middot; The handoff test</td><td>The Handoff Test</td><td class="n">14</td></tr>
       <tr class="nosum"><td>Break</td><td>Ten minutes, posted as a clock time</td><td class="n">10</td></tr>
       <tr class="nosum"><td>Reserve</td><td>Transitions and overrun, inside the 180-minute block</td><td class="n">15</td></tr>
-      <tr class="alloc"><td>Allocated</td><td>Core 60 + appendix 88; the core alone runs 60 minutes, and fits the hour</td><td class="n">148</td></tr>
+      <tr class="alloc"><td>Allocated</td><td>Core 60 + appendix 104; the core alone runs 60 minutes, and fits the hour</td><td class="n">164</td></tr>
     </tbody>
 <!-- APXBUDGET:END -->
   </table>
@@ -5284,7 +5290,7 @@ DECISION: (the person fills in, after reading: what they
     <p style="max-width:74ch;font-size:var(--fs-small)">Every external figure carries a confidence label. <strong>H</strong>: checked directly against the named source. <strong>M</strong>: reported by a secondary source, derived from a stated relationship, or taken from a summary of a page that could not be opened directly. <strong>L</strong>: an illustration constructed for this lesson, not a published figure.</p>
     <ol class="srcs">
 <!-- SOURCES:BEGIN v1 -->
-<!-- generated by scripts/inject-sources.mjs from SOURCES.md — sha256 f3042df48f655a04a0fb4a60ca6dfbc970ed7a8498e66f46ec4d3378a8242643 -->
+<!-- generated by scripts/inject-sources.mjs from SOURCES.md — sha256 14ae320907337c54af31b63006c2641778467eb8fbaba6bb1b896d2018929a33 -->
       <li id="src-sg-deepfake-2026">Ang, R. (2026, May 17). <em>Fake Zoom call with PM Wong: police release deepfake footage of scam that caused victim to hand over S$4.9 million</em>. Mothership.sg. <a href="https://mothership.sg/2026/05/pm-wong-zoom-deepfake-scam/">mothership.sg/2026/05/pm-wong-zoom-deepfake-scam</a> Retrieved 2026, December 8. Used for: the third case on the bill: a video call with deepfaked officials, at least S$4.9 million, shown in Singapore dollars and not drawn on the US dollar scale (Appendix D4). <span class="conf h" data-src="src-sg-deepfake-2026">H</span></li>
       <li id="src-pricing">Anthropic. <em>Pricing</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/about-claude/pricing">platform.claude.com/docs/en/about-claude/pricing</a> Retrieved 2026, October 11. Other sessions cite other retrievals of this page. Used for: the per-million-token API price of the smallest Claude model, $0.10 in and $0.50 out for a prompt up to 100K tokens, on the firm tag of the ladder (Appendix D2) and in the cost line under the live API box. <span class="conf h" data-src="src-pricing">H</span></li>
       <li id="src-context-windows">Anthropic. <em>Context windows</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">platform.claude.com</a> Retrieved 2026, December 7. Other sessions cite other retrievals of this page. Used for: the context-window card and the context-rot card in the then-and-now deck (Appendix D6). <span class="conf h" data-src="src-context-windows">H</span></li>
@@ -5365,7 +5371,7 @@ DECISION: (the person fills in, after reading: what they
       <li id="src-advisers-204-2" data-nochip="authority">U.S. Securities and Exchange Commission. <em>Books and records to be maintained by investment advisers, 17 CFR 275.204-2</em>. Code of Federal Regulations. <a href="https://www.ecfr.gov/current/title-17/chapter-II/part-275/section-275.204-2">ecfr.gov</a> Retrieved 2026, December 8. Used for: the rule behind the prompt-as-sent slot of the record (§04).</li>
       <li id="src-advisers-fiduciary" data-nochip="authority">U.S. Securities and Exchange Commission. (2019, June 5). <em>Commission Interpretation Regarding Standard of Conduct for Investment Advisers, Release IA-5248</em>. SEC. <a href="https://sec.gov/rules/interp/2019/ia-5248.pdf">sec.gov/rules/interp/2019/ia-5248.pdf</a> Used for: the sentence quoted beside slot 3 of the record, "An investment adviser must have a reasonable belief that the advice it provides is in the best interest of the client based on the client's objectives" (section 04); the step from that belief to keeping the quoted source is labelled on the page as the lesson's inference.</li>
       <li id="src-advisers-206-4-7" data-nochip="authority">U.S. Securities and Exchange Commission. <em>Compliance procedures and practices, 17 CFR 275.206(4)-7</em>. Code of Federal Regulations. <a href="https://www.ecfr.gov/current/title-17/chapter-II/part-275/section-275.206(4)-7">ecfr.gov</a> Used for: the rule behind the who-decided slot of the record and the annual review of the AI-use policy (§04).</li>
-      <li id="src-regsp-guide">U.S. Securities and Exchange Commission. (2024). <em>Enhancements to Regulation S-P: A Small Entity Compliance Guide</em>. SEC. <a href="https://www.sec.gov/files/rules/final/2024/regulation-s-p-small-entity-compliance-guide.pdf">sec.gov</a> Retrieved 2026, October 11. Used for: the 30-day customer notice, the 72-hour notice a service provider owes the firm, the written incident response programme and the compliance dates 3 December 2025 and 3 June 2026, so the rule is in force for every covered firm (Appendices D2 and D3, §07, §03). <span class="conf m" data-src="src-regsp-guide">M</span></li>
+      <li id="src-regsp-guide">U.S. Securities and Exchange Commission. (2024). <em>Enhancements to Regulation S-P: A Small Entity Compliance Guide</em>. SEC. <a href="https://www.sec.gov/files/rules/final/2024/regulation-s-p-small-entity-compliance-guide.pdf">sec.gov</a> Retrieved 2026, October 11. Used for: the compliance dates 3 December 2025 and 3 June 2026, so the rule is in force for every covered firm (§02 and §03, Appendices D2 and D3); the firm's 30 days counted from its own awareness, and the one way out of the customer notice, a finding of no substantial harm or inconvenience (§03); the absence of a 24-hour clock for telling a chief compliance officer (§01 and §03). <span class="conf m" data-src="src-regsp-guide">M</span></li>
       <li id="src-secpri">U.S. Securities and Exchange Commission, Division of Examinations. (2026, October 23). <em>Examination priorities: Fiscal year 2027, §VII</em>. SEC. <a href="https://www.sec.gov/files/2027-exam-priorities.pdf">sec.gov/files/2027-exam-priorities.pdf</a> Retrieved 2026, December 7. Used for: the fiscal 2027 examination priorities covering AI and Regulation S-P, which state that they have no legal force or effect (§02); that an AI use policy is an examination expectation named in no rule (Appendix D2, §04, §07); its line on AI-generated phishing and deepfake voice and video (Appendix D4). <span class="conf h" data-src="src-secpri">H</span></li>
       <li id="src-wolfram">Wolfram, S. (2023, February 14). <em>What is ChatGPT doing … and why does it work?</em> Stephen Wolfram Writings. <a href="https://writings.stephenwolfram.com/2023/02/what-is-chatgpt-doing-and-why-does-it-work/">writings.stephenwolfram.com</a> Retrieved 2026, December 7. Used for: the temperature passage in "It's Just Adding One Word at a Time" and the one-pass, no-loops description of the model (Appendix D6); also the assigned reading section on the reading card. <span class="conf h" data-src="src-wolfram">H</span></li>
       <li id="src-hallowell" data-nochip="fabricated" class="fab"><b>Not a real source.</b> <em>Hallowell v. Commissioner, T.C. Memo. 2023-217</em> was invented for the §04 exercise, where it is the case cited in record 6 and the answer key names it as invented.</li>
@@ -5978,12 +5984,12 @@ var BR4=[
       b:'Not quite: the key is (a). A wide margin reads like certainty; it measures shared wording, not correctness. Session 3, the retrieval section.',
       c:'Not quite: the key is (a). The ranker scores wording, not dates, and nothing in a superseded passage says it was replaced. Session 3, the retrieval section.',
       d:'Not quite: the key is (a). The margin is a gap between two retrieval scores, set before the model writes a word. Session 3, the retrieval section.'}},
- {q:'Before a client review goes into a tool, its confidences are withheld and marked, the names are swapped for labels, and the key to the labels stays in the file. What is the copy now?',
-  o:['Anonymized','Cleared to paste into any approved tool','No longer about the Coles','Pseudonymized'],a:'d',to:'02',
-  fb:{a:'Not quite: the key is (d). Anonymized would mean no key exists; here the key is kept in the file, so the swap can be reversed. Session 3, the client-review section.',
+ {q:'Before a client review goes into a tool, its confidences are withheld and marked, the names are swapped for labels, and the key to the labels is kept at the firm, out of the copy. What is the copy now?',
+  o:['Anonymized','Cleared to paste into any approved tool','No longer about the Coles','Pseudonymized'],a:'d',to:'01',
+  fb:{a:'Not quite: the key is (d). Anonymized would mean no key exists; here the key is kept at the firm, so the swap can be reversed. Session 3, the client-review section.',
       b:'Not quite: the key is (d). Preparing the copy does not clear it: your firm’s policy decides whether even this copy may leave. Session 3, the client-review section.',
       c:'Not quite: the key is (d). Labels in place of names do not change whose review it is: the copy is still not anonymous. Session 3, the client-review section.',
-      d:'Right. That is pseudonymizing, not anonymizing: the key exists. Case 4 in section 01 starts from a copy like this, and section 02 asks what in it still points to the client.'}},
+      d:'Right. That is pseudonymizing, not anonymizing: the key exists. Case 4 in section 01 starts from a copy like this and asks whether it can still point to one household.'}},
  {q:'Session 3 closed on one question: what could you open to check the tool’s output? For which of these Cole steps is the answer “nothing it can see”?',
   o:['The owner and the date on “pull the beneficiary form”','Whether David’s plan allows in-plan Roth conversion today','How much the Coles should convert, and in which years','None of them: the meeting covered all three'],a:'c',to:'04',
   fb:{a:'Not quite: the key is (c). A line in the transcript gives the owner and the date, in David’s words, so the tool can be checked against it. Session 3, the closing check.',
@@ -6007,7 +6013,7 @@ var BR4=[
   if(res.indexOf(null)>=0){g.textContent=n?'Answered '+n+' of 4. Nothing here is scored or kept.':'Nothing answered yet. Nothing here is scored or kept.';return}
   if(!n){g.textContent='Every key shown without an answer. Each one says where this session uses it.';return}
   var miss=[];res.forEach(function(r,i){if(r==='bad')miss.push(i)});
-  g.innerHTML='<b>'+right+' of '+n+' answered right.</b> '+(miss.length?miss.map(function(i){return 'Question '+(i+1)+' comes back in section '+BR4[i].to+'.'}).join(' '):'Sections 02 and 04 build on all four.')+' Nothing here is scored or kept.'}
+  g.innerHTML='<b>'+right+' of '+n+' answered right.</b> '+(miss.length?miss.map(function(i){return 'Question '+(i+1)+' comes back in section '+BR4[i].to+'.'}).join(' '):'Sections 01 and 04 build on all four.')+' Nothing here is scored or kept.'}
  function settle(i,pick){
   var it=BR4[i],q=host.querySelector('[data-bi="'+i+'"]');if(!q||q.classList.contains('done'))return;
   q.classList.add('done');
@@ -6274,14 +6280,7 @@ zb.onclick=function(){try{setZoom(zt?0:1)}catch(e){}};
 document.addEventListener('s4gate',function(){try{pills();tickLinks()}catch(e){}});
 
 REVEALS.push(function(){
- try{
-  seen=[1,1,1,1];setZoom(1,true);pick(3,true);
-  [].slice.call(document.querySelectorAll('#bridgeQuiz .qitem')).forEach(function(q,i){
-   if(q.classList.contains('done')||!BRIDGE[i])return;
-   [].slice.call(q.querySelectorAll('.qbtns button')).forEach(function(b){
-    if(b.getAttribute('data-k')===BRIDGE[i].a)b.classList.add('s0key')});
-  });
- }catch(e){}
+ try{seen=[1,1,1,1];setZoom(1,true);pick(3,true)}catch(e){}
 });
 })();
 }catch(err){try{console.warn("section s0 failed:",err&&err.message)}catch(_){}}
@@ -6433,7 +6432,7 @@ var RULES=[
   fb:{1:'Not here. It comes from the SEC and it is about AI, so it reads like a rule. Its own words: “no legal force or effect”. It tells you which existing duties examiners will test.',2:'Not here. A regulator wrote this, not a vendor.'}},
  {s:'FINRA Regulatory Notice 24-09 (2024)',c:C_2409,k:0,
   t:'“This Notice does not create new legal or regulatory requirements or new interpretations of existing requirements”',
-  fb:{1:'Not here. It is FINRA writing about AI, which sounds like a new rule. Read the card again: it says the existing rules apply, and that it creates none.',2:'Not here. A regulator wrote this, not a vendor.'}},
+  fb:{1:'Not here. It is FINRA writing about AI, which sounds like a new rule. Read the card again: it says it creates no new requirements and no new interpretations of existing ones.',2:'Not here. A regulator wrote this, not a vendor.'}},
  {s:'FINRA, 2027 Annual Regulatory Oversight Report (7 December 2026)',c:C_F27,k:0,
   t:'“FINRA rules are intended to be technologically neutral and to function dynamically with evolutions in technology and members’ processes. They apply when firms use AI just as they would with any other technology.”',
   fb:{1:'Not here. It is FINRA writing about AI, which sounds like a new rule. Read the card again: it says the existing rules apply to AI as to any other technology.',2:'Not here. A regulator wrote this, not a vendor.'}},
@@ -6973,7 +6972,7 @@ try{
     note='';draw(false);
   }
   REVEALS.push(showAll2);
-  if($('redShow2'))$('redShow2').onclick=showAll2;
+  if($('redShow2'))$('redShow2').onclick=function(){showing(showAll2)};
   draw(false);
 })();
 }catch(err){try{console.warn("section s2 failed:",err&&err.message)}catch(_){}}
@@ -7640,7 +7639,7 @@ try{
     cur=0;placed={};score=0;
     BK.forEach(function(k){var ul=UL[k.k];while(ul.firstChild)ul.removeChild(ul.firstChild)});
     chips.forEach(function(b,i){b.className='chip';b.textContent=(i+1)+' · '+CARDS[i].sh;b.setAttribute('aria-label',chipLabel(i));b.setAttribute('aria-pressed','false')});
-    stS.disabled=false;stX.disabled=false;$('anonDesk').classList.remove('fin');
+    stS.disabled=false;stX.disabled=false;$('anonDesk').classList.remove('fin');if($('anonShow'))$('anonShow').disabled=false;
     keyEl.className='mpanel keyhide';keyEl.innerHTML='';keyEl.removeAttribute('tabindex');keyEl.setAttribute('style','display:none');
     toks.forEach(function(t){t.classList.remove('on')});
     ['r','g','t'].forEach(function(k){REGS[k].classList.remove('seen');REGS[k].classList.remove('here')});
@@ -7651,13 +7650,18 @@ try{
   }
   if(stR)stR.onclick=restart;
 
-  REVEALS.push(function(){
+  function openKey(){
     fillKey();keyEl.style.display='block';
     toks.forEach(function(t){t.classList.add('on')});
     ['r','g','t'].forEach(function(k){REGS[k].classList.add('seen')});
     setZoom(3);
     say('Key open. Only the teal corner hides her and still helps the model.');
-  });
+  }
+  REVEALS.push(openKey);
+  /* show without answering (control standard): the key opens, the stamps stop, nothing is earned; Start again clears it */
+  var stShow=$('anonShow');
+  if(stShow)stShow.addEventListener('click',function(){if(stShow.disabled)return;stShow.disabled=true;
+    stS.disabled=true;stX.disabled=true;showing(openKey)});
 
   /* ---------- load ---------- */
   setZoom(1);
@@ -8011,10 +8015,10 @@ try{
     var gp=mkPick(gHost,STOPS.map(function(s){return s[0]}),{change:function(){gl.upd()}});
     function rel(g,v,eq,lo,hi){return g===v?eq:(g<v?lo:hi)}
     var gl=wireLock({lock:gLock,show:$('s3Show'),msg:$('s3Msg'),empty:function(){return gp.one()<0},
-      emptyMsg:'Pick a length first, or use the other button to see the four vendors without a guess.',
+      emptyMsg:'Pick a length first, or use the other button to see the key without answering.',
       reveal:function(ans){
         gp.freeze(null);gGap.hidden=false;
-        if(!ans){if($('s3Msg'))$('s3Msg').textContent='Shown without a locked guess.';return}
+        if(!ans){if($('s3Msg'))$('s3Msg').textContent='Key shown without an answer.';return}
         guessed=true;
         var s=STOPS[gp.one()],m=s[1],w=m>=1e9?100:Math.max(1,Math.round(m/120*100));
         gYou.innerHTML='<div class="hbrow"><span class="hbl"><b>Your guess: '+s[0]+'.</b></span><span class="hbt"><i class="s" style="width:'+w+'%;background:var(--gold)"></i></span><span class="hbv">you</span></div>';
@@ -8088,8 +8092,8 @@ try{
        stops:'learning of a breach from a client.',
        who:'your firm only.',
        pk:'no',p:'none promised to you.',pc:'✗ NONE PROMISED',pb:'YOU ✗',
-       f:'“within 48 hours” in the Data Processing Addendum. Regulation S-P asks that your firm’s policies be reasonably designed to ensure a service provider tells it “as soon as possible, but no later than 72 hours after becoming aware of a breach in security”.',fc:'✓ 48 HOURS',
-       chip:'<span class="conf h" data-src="src-anthropic-dpa">H</span> <span class="conf m" data-src="src-regsp-guide" data-fact="reg-sp-compliance">M</span>'}
+       f:'“within 48 hours” in the Data Processing Addendum. Regulation S-P asks that your firm’s policies be reasonably designed to ensure a service provider tells it “as soon as possible, but no later than 72 hours after becoming aware that a breach in security has occurred resulting in unauthorized access to a customer information system maintained by the service provider”.',fc:'✓ 48 HOURS',
+       chip:'<span class="conf h" data-src="src-anthropic-dpa">H</span> <span class="conf h" data-src="src-regsp" data-fact="reg-sp-compliance">H</span>'}
     ];
     var lBtns=[],seen=[false,false,false,false,false,false],climbT=[],i,cy;
     function nSeen(){var n=0,k;for(k=0;k<6;k++)if(seen[k])n++;return n}
@@ -8622,7 +8626,7 @@ var CL=[
  {s:'Anthropic may not train models on Customer Content from Services.',lab:'verbatim, Commercial Terms Section B',vb:true,chip:'<span class="conf h" data-src="src-anthropic-terms">H</span>'},
  {s:'Within thirty (30) days of termination or expiration of the Agreement, Anthropic will delete all copies of Customer Data; conversation content is not retained by default, 30 days on the covered models.',lab:'paraphrase of DPA Section H.1 plus the retention page',vb:false,chip:'<span class="conf h" data-src="src-anthropic-dpa">H</span> <span class="conf h" data-src="src-anthropic-retention" data-fact="claude-api-retention">H</span>'},
  {s:'Anthropic will notify Customer in writing without undue delay, but in any event within 48 hours, after becoming aware of any Security Breach.',lab:'verbatim, DPA Section G.1',vb:true,chip:'<span class="conf h" data-src="src-anthropic-dpa">H</span>',
-  more:'Anthropic’s DPA promises 48 hours. Regulation S-P asks that your firm’s policies be reasonably designed to ensure a service provider tells it “as soon as possible, but no later than 72 hours after becoming aware” of a breach <span class="conf m" data-src="src-regsp-guide" data-fact="reg-sp-compliance">M</span>.'},
+  more:'Anthropic’s DPA promises 48 hours. Regulation S-P asks that your firm’s policies be reasonably designed to ensure a service provider tells it “as soon as possible, but no later than 72 hours after becoming aware” of a breach <span class="conf h" data-src="src-regsp" data-fact="reg-sp-compliance">H</span>.'},
  {s:'Customer retains all rights to its Inputs and owns its Outputs; within thirty days of termination Anthropic will, if requested, return a copy of all Customer Data or provide self-service functionality to do the same.',lab:'paraphrase of Commercial Terms Section B and DPA H.1(a)',vb:false,chip:'<span class="conf h" data-src="src-anthropic-terms">H</span> <span class="conf h" data-src="src-anthropic-dpa">H</span>'},
  {s:'Upon Customer’s written request, and subject to the confidentiality obligations set forth in the Agreement, Anthropic will provide Customer with such audit reports or certificates applicable to the Services (e.g., SOC 2 report), to the extent available.',lab:'verbatim, DPA Section F.1',vb:true,chip:'<span class="conf h" data-src="src-anthropic-dpa">H</span>'}
 ];
@@ -8709,7 +8713,7 @@ var VCW=[
  'Not yet. The paragraph names a plan, which feels like a decision made. Its last sentence says the firm has not signed: “Before signing, get in writing that the firm is the Customer”.',
  'It is on paper already: the paragraph cites the clause, Section B. A published term you can point to shuts a lock; a salesperson’s answer does not.',
  'Not yet. The paragraph gives a figure, so it reads as settled. Read the verb: “get in writing”.',
- 'Not yet. The paragraph gives a figure, so it reads as settled. Read the verb: “get in writing”.',
+ 'Not yet. The addendum is a published clause, like Section B in lock 2, so “On paper” is a fair first read. The difference is where the paragraph puts it: it states Section B as a term that applies now, and it lists the 48 hours under “Before signing, get in writing”.',
  'The paragraph is silent here. The model answered the question it was asked and nothing more.',
  'The paragraph is silent here. The model answered the question it was asked and nothing more; on the case page the advisor adds the audit report by hand.'];
 var vcHost=$('vcRows'),vcLock=$('vCheck'),vcKey=$('vcKey'),vcP=[];
@@ -8723,14 +8727,14 @@ if(vcHost&&vcLock&&vcKey){
  });
  function vcN(){var n=0;vcP.forEach(function(x){if(x.one()>=0)n++});return n}
  var vl=wireLock({lock:vcLock,show:$('vcShow'),msg:$('vcMsg'),empty:function(){return vcN()<6},
-  emptyMsg:'Answer all six locks first, or use the other button to see the six answers.',
+  emptyMsg:'Answer all six locks first, or use the other button to see the key without answering.',
   reveal:function(ans){
    var hit=0,h='';
    VQ.forEach(function(v,i){
     var y=vcP[i].one(),ok=ans&&y===VCK[i];if(ok)hit++;
     vcP[i].freeze([VCK[i]],!!ans);
     h+='<div class="prow"><div class="'+(ans?(ok?'hit':'miss'):'')+'"><span class="tl2">Lock '+(i+1)+' · '+esc(v.l)+(ans?' · you: '+esc(VCO[y])+(ok?' ✓':' ✗'):'')+'</span><b>'+esc(VCO[VCK[i]])+'.</b> 4C: '+esc(VCQ[i])+'.</div><div>'+
-      (ans&&!ok?esc(VCW[i]):(i===1?'The one lock the paragraph shuts, by naming a published clause.':(i>3?'Nothing in the paragraph to hold against this lock.':'Listed as something to get, so it is not yet held.')))+'</div></div>';
+      (ans&&!ok?esc(VCW[i]):(i===1?'The one lock the paragraph shuts, by naming a published clause.':(i===3?'Listed under “Before signing, get in writing”, so it is not yet held, though the addendum is published. Lock 2 differs: the paragraph states Section B as a term that applies now.':(i>3?'Nothing in the paragraph to hold against this lock.':'Listed as something to get, so it is not yet held.'))))+'</div></div>';
    });
    h='<p><b>'+(ans?'You matched '+hit+' of 6.':'The six answers, from Document 4C.')+'</b> The Coles’ coded file, data class 2 in 4C, is card B below, and card B needs locks 1, 2 and 3. Lock 2 is shut; locks 1 and 3 are still to get in writing. So the answer for the firm today is not yet: 2 of the 3 locks this file needs are open.</p>'+h+
      '<p>Document 4C is a captured model draft, shown as captured <span class="conf l" data-src="src-case">L</span>. It lists personal plans as “Free, Pro, Max”; the pricing page now lists a fourth, Ultra <span class="conf h" data-src="src-claude-pricing" data-fact="claude-plans">H</span>. That is yours to catch, the same way the two silent locks are.</p>';
@@ -9354,7 +9358,7 @@ try{
     if(cAnim){cAnim.stop();cAnim=null}
     callState('c');tok.classList.add('on');tokAt(2,1);
   }
-  if(dShow)dShow.onclick=showCall;
+  if(dShow)dShow.onclick=function(){showing(showCall)};
   /* ---------- Shift+U: the call at its end state ---------- */
   REVEALS.push(function(){
     if(!opened)showCall();
@@ -9689,7 +9693,7 @@ try{
   function pv(q){var e=PI[q];if(!e||e.value==='')return null;var v=Math.round(+e.value);return (v>=0&&v<=24)?v:null}
   if(PI[0]&&$('tsLock')&&tsAfter){
     var pl=wireLock({lock:$('tsLock'),show:$('tsShow'),msg:$('tsMsg'),empty:function(){return pv(0)===null||pv(1)===null||pv(2)===null},
-      emptyMsg:'Give all three pins a whole number from 0 to 24, or use the other button to see the counts.',
+      emptyMsg:'Give all three pins a whole number from 0 to 24, or use the other button to see the key without answering.',
       reveal:function(ans){
         PI.forEach(function(e){e.disabled=true});
         tsAfter.hidden=false;
@@ -10015,13 +10019,13 @@ function place(i,b){
  if(count()===N){
   say(doneLine());
   if(typeof mark==='function')mark('ga2');
-  showKey();
+  showKey();if($('entShow'))$('entShow').disabled=true;
  }else say(restLine());
 }
-function showKey(){
+function showKey(force){
  if(!KEY)return;
  var all=count()===N;
- if(!all&&!document.body.classList.contains('reveal'))return;
+ if(!all&&!force&&!document.body.classList.contains('reveal'))return;
  var h='<span class="hd">Answer key</span>'+
   '<b>1 · Many ways to say it:</b> 1, 3, 5, 6 (the words in 5, not its number).<br>'+
   '<b>2 · One right answer:</b> 2, 4, 7, 8.<br>'+
@@ -10032,6 +10036,12 @@ function showKey(){
 /* load: item 1 preselected */
 sel=0;paintCtl();SHOW(0,false);
 say('0 of '+N+' placed. Item 1 is selected: click bucket 1 or 2.');
+/* show without answering (control standard): the key opens, the sort stops, nothing is earned */
+var entShow=$('entShow');
+if(entShow)entShow.addEventListener('click',function(){if(entShow.disabled)return;entShow.disabled=true;
+ var hd=entShow.closest('[data-commit-in]');if(hd)hd.setAttribute('data-empty','');
+ boxes.forEach(function(b){b.disabled=true});chips.forEach(function(c){if(placed[chips.indexOf(c)]===undefined)c.disabled=true});
+ showing(function(){showKey(true)});say(head()+' Key shown without an answer.')});
 
 /* ================= Beat 2: one paragraph, five histories ================= */
 var FIG=$('evFig'),STEPS=$('evSteps'),EO=$('evOut'),FR=$('evFileRow'),FB=$('evFile');
@@ -10368,7 +10378,7 @@ var skipped=false,skipB=$('mmSkip');
 if(skipB)skipB.onclick=function(){
   if(locked!==null||skipped)return;
   flush();skipped=true;gi.disabled=true;lockB.disabled=true;skipB.disabled=true;
-  doRun(true);
+  showing(function(){doRun(true)});
 };
 runB.onclick=function(){
   flush();
@@ -10409,12 +10419,12 @@ function step(d){
 
 REVEALS.push(function(){
   flush();
-  if(locked===null){locked=+gi.value||0;gi.disabled=true;lockB.disabled=true;gv.textContent=String(locked)}
+  /* the key without an answer: a guess the learner never locked is not drawn as theirs */
+  if(locked===null&&!skipped){skipped=true;gi.disabled=true;lockB.disabled=true;if(skipB)skipB.disabled=true}
   if(runs===0)doRun(false);
   else if(checked)readChecked();
   else readRun();
   paintGuess();paintState(n);labels();
-  if(typeof mark==='function')mark('g7');
 });
 
 paintGuess();paintState(0);
@@ -10871,7 +10881,7 @@ try{
   fillKey();key.className='mpanel has keyhide';key.style.display='block';
   var sb=$('staleShow');if(sb)sb.disabled=true;
  }
- var ssb=$('staleShow');if(ssb)ssb.addEventListener('click',showBoth);
+ var ssb=$('staleShow');if(ssb)ssb.addEventListener('click',function(){showing(showBoth)});
  REVEALS.push(function(){
   if(!revealOn())return;
   cards.forEach(function(c){
@@ -11493,7 +11503,7 @@ function coldRun(){
   setEmpty(lockB,true);
   lockB.addEventListener('click',function(){
    if(st.rev)return;
-   if(nMarks()===0){if(pmsg)pmsg.textContent='Mark at least one station first, or use the other button to see the gaps.';return}
+   if(nMarks()===0){if(pmsg)pmsg.textContent='Mark at least one station first, or use the other button to see the key without answering.';return}
    st.locked=true;lockB.disabled=true;if(gapsBtn)gapsBtn.disabled=true;
    if(pmsg)pmsg.textContent='Locked. Your marks cannot change now.';
    chips.forEach(function(c){c.classList.remove('act');c.setAttribute('aria-pressed','false')});
@@ -11507,8 +11517,8 @@ function coldRun(){
  }
  if(gapsBtn)gapsBtn.onclick=function(){
   var firstTime=!st.rev;
-  reveal();gapsBtn.disabled=true;
-  if(firstTime){if(pmsg)pmsg.textContent='Shown without locked marks.';out.className='mpanel';out.innerHTML='<span class="hd">The five gaps</span><span class="nil">Click any station to read what stops a stranger there.</span>'}
+  showing(reveal);gapsBtn.disabled=true;
+  if(firstTime){if(pmsg)pmsg.textContent='Key shown without an answer.';out.className='mpanel';out.innerHTML='<span class="hd">The five gaps</span><span class="nil">Click any station to read what stops a stranger there.</span>'}
   if(firstTime&&host&&window.innerWidth<700&&host.scrollIntoView){
    try{host.scrollIntoView({block:'start',behavior:reduced()?'auto':'smooth'})}catch(e){}
   }
@@ -12112,7 +12122,7 @@ function update(){
     if(cnt)cnt.innerHTML='<b>'+s.n+'</b> of '+N+' picked';
     if(big)big.hidden=true;
     read.className='mpanel';
-    read.innerHTML='<span class="hd">Reviewer</span>'+(s.n<N?'<span class="nil">'+s.n+' of '+N+' picked. The reviewer reads the trail when all five lines are in.</span>':'<span class="kw">Five of five picked. Hand it to the reviewer: the stamps show once.</span>')+(note?'<br><span class="flag">'+esc(note)+'</span>':'');
+    read.innerHTML='<span class="hd">Reviewer</span>'+(s.n<N?'<span class="nil">'+s.n+' of '+N+' picked. The reviewer reads the trail when all five lines are in.</span>':'<span class="kw">Five of five picked. Lock your trail: the reviewer’s stamps show once.</span>')+(note?'<br><span class="flag">'+esc(note)+'</span>':'');
     return;
   }
   if(tally){
@@ -12175,20 +12185,20 @@ function repaint(){for(var i=0;i<N;i++){setBtns(i);line(i)}update()}
 if(handB)handB.addEventListener('click',function(){
   if(handed)return;
   var s=stats();
-  if(s.n<N){note='Pick a version for each of the five lines first: '+(N-s.n)+' still empty.';update();return}
+  if(s.n<N){note='Pick a version for each of the five lines first: '+(N-s.n)+' still empty. Or use the other button to see the key without answering.';update();return}
   handed=true;first=s.k;note='';last=-1;handB.disabled=true;if(showB)showB.disabled=true;
-  if(msg)msg.textContent='Handed in. Swap any line the reviewer could not re-run.';
+  if(msg)msg.textContent='Locked. Swap any line the reviewer could not re-run.';
   repaint();
   if(typeof mark==='function')mark('gaud');
 });
 function showFive(){
   if(handed)return;
   handed=true;shownOnly=true;if(handB)handB.disabled=true;if(showB)showB.disabled=true;
-  if(msg)msg.textContent='Shown without a hand-in.';
+  if(msg)msg.textContent='Key shown without an answer.';
   for(var i=0;i<AUD.length;i++){for(var j=0;j<AUD[i].o.length;j++)if(AUD[i].o[j].g){pick[i]=j;break}}
   last=-1;note='';repaint();
 }
-if(showB)showB.addEventListener('click',showFive);
+if(showB)showB.addEventListener('click',function(){showing(showFive)});
 REVEALS.push(function(){
   if(!handed){handed=true;shownOnly=true;if(handB)handB.disabled=true;if(showB)showB.disabled=true}
   for(var i=0;i<AUD.length;i++){

@@ -137,17 +137,30 @@ for (const lesson of LESSONS) {
   await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); await page.waitForTimeout(150);
   if (SHOTS) await page.screenshot({ path: join(SHOTS, 'outline-session-2-commit.png') });
   await ctx.close(); }
-/* ---- Session 4 ---- */
+/* ---- Session 4 (Pass K; one control standard, instructor decision 2026-12-10) ---- */
 { const { ctx, page } = await open('session-4', 1440); const click = sel => page.locator(sel).first().click({ timeout: 5000 });
+  const cues = () => page.evaluate(() => document.querySelectorAll('.check.done').length);
+  const say = id => page.evaluate(id => document.getElementById(id).textContent, id);
   let r = await row(page, 'sCase'); ok(r && r.n === '0/1', 'session-4 start: case opener shows 0/1', JSON.stringify(r));
-  await page.keyboard.press('Shift+U'); await page.waitForTimeout(150); ok(await earned(page) === 0, 'session-4 C1 Shift+U (reveal all) alone earns nothing');
+  const vis = await page.evaluate(() => { const o = document.getElementById('ovr'), b = o.getBoundingClientRect(); return getComputedStyle(o).display !== 'none' && b.top < 46 && o.textContent; });
+  ok(vis === 'Shift+U: show every key', 'session-4 the override label is in the top bar before any press', String(vis));
+  await page.keyboard.press('Shift+U'); await page.waitForTimeout(200);
+  ok(await earned(page) === 0 && await cues() === 0, 'session-4 C1 Shift+U earns no check and ticks no work-along cue', (await cues()) + ' cue(s)');
+  const lab1 = await say('ovr'); await page.keyboard.press('Shift+U'); await page.waitForTimeout(100);
+  const lab2 = await page.evaluate(() => document.getElementById('ovr').textContent + '|' + document.body.classList.contains('reveal'));
+  ok(lab1 === 'Every key shown' && lab2 === 'Every key shown|true', 'session-4 Shift+U is one-way: a second press changes nothing', lab1 + ' / ' + lab2);
   await page.reload({ waitUntil: 'load' }); await page.waitForTimeout(200);
-  /* one option in each of the three questions, then the commit button */
+  await click('#c4Commit'); r = await row(page, 'sCase'); ok(r.n === '0/1' && /question 1/.test(await say('c4Msg')), 'session-4 C2 "Lock my three" on an empty case opener earns nothing and says what is missing', r.n + ' ' + await say('c4Msg'));
+  await click('#bridgeShow'); r = await row(page, 's0');
+  ok(r.n === '0/1' && await cues() === 0, 'session-4 C1 the bridge\'s "Show the key without answering" earns no check and no cue', r.n + ', ' + (await cues()) + ' cue(s)');
+  await click('#s1Show'); r = await row(page, 's1');
+  ok(r.n === '0/1' && await cues() === 0, 'session-4 C1 section 02\'s "Show the key without answering" earns no check and no cue', r.n + ', ' + (await cues()) + ' cue(s)');
+  /* one option in each of the two choice questions, a number and a unit for question 3, then the lock */
   const n = await page.evaluate(() => { const root = document.querySelector('[data-task="t-sCase"]'); const seen = new Set(); let i = 0; for (const b of root.querySelectorAll('button.vopt')) { if (!seen.has(b.parentElement)) { seen.add(b.parentElement); b.setAttribute('data-test-pick', i++); } } return i; });
   for (let i = 0; i < n; i++) await click('[data-test-pick="' + i + '"]');
   await page.fill('#c4N', '72'); await click('#c4Unit button.pk');
   r = await row(page, 'sCase'); ok(r.n === '0/1', 'session-4 choosing options before the commit button earns nothing', r.n + ' after ' + n + ' option click(s)');
-  await click('#c4Commit'); r = await row(page, 'sCase'); ok(r.n === '1/1' && /done/.test(r.cls), 'session-4 C3 "Commit all three answers" earns the check', r.n + ' ' + r.cls);
+  await click('#c4Commit'); r = await row(page, 'sCase'); ok(r.n === '1/1' && /done/.test(r.cls), 'session-4 C3 "Lock my three" earns the check', r.n + ' ' + r.cls);
   await page.locator('#tierbar [data-level="2"]').click(); await page.waitForTimeout(250);
   if (!(await row(page, 's6'))) { await page.locator('#tierbar [data-core]').click(); await page.waitForTimeout(250); }
   r = await row(page, 'sCase'); ok(r && r.n === '1/1', 'session-4 the earned check survives a change of appendix depth', JSON.stringify(r));

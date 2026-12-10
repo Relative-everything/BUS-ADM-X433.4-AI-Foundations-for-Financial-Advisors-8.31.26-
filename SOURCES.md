@@ -2615,9 +2615,9 @@ scope:          The compliance dates of the 2024 amendments, 3 December 2025 for
 used_for.session-3: the compliance dates, the 30-day customer notice and the 72-hour service-provider notice behind the written incident response programme (Appendix C9)
 last_retrieved.session-3: 2026-10-11
 figures.session-3: the two compliance dates, the 30-day and 72-hour clocks (FACTS reg-sp-compliance, read 2026-10-11)
-used_for.session-4: the 30-day customer notice, the 72-hour notice a service provider owes the firm, the written incident response programme and the compliance dates 3 December 2025 and 3 June 2026, so the rule is in force for every covered firm (Appendices D2 and D3, §07, §03)
+used_for.session-4: the compliance dates 3 December 2025 and 3 June 2026, so the rule is in force for every covered firm (§02 and §03, Appendices D2 and D3); the firm's 30 days counted from its own awareness, and the one way out of the customer notice, a finding of no substantial harm or inconvenience (§03); the absence of a 24-hour clock for telling a chief compliance officer (§01 and §03)
 last_retrieved.session-4: 2026-10-11
-figures.session-4: the 30-day and 72-hour clocks, the two compliance dates, and the absence of a 24-hour clock for telling a chief compliance officer (FACTS reg-sp-compliance, read 2026-10-11)
+figures.session-4: the two compliance dates, the 30-day clock counted from the firm's awareness, the no-substantial-harm finding, and the absence of a 24-hour clock for telling a chief compliance officer (FACTS reg-sp-compliance, read 2026-10-11)
 used_for.case-4: the 30-day customer notice, the 72-hour notice a service provider owes the firm and the absence of a 24-hour clock for the chief compliance officer, behind the third commit question, the timeline and the failure the check catches
 ```
 
