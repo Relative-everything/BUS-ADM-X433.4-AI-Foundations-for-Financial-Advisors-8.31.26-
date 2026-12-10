@@ -2056,6 +2056,9 @@ used_for.session-4: the grounding card in the then-and-now deck (Appendix D6)
 used_for.session-0.1: that MCP is the Model Context Protocol, an open standard for connecting AI assistants to the systems where data lives (section 05)
 last_retrieved.session-0.1: 2026-12-08
 figures.session-0.1: the name Model Context Protocol and its description as an open standard (FACTS mcp-name; the post read in full 2026-10-13)
+used_for.session-5: that MCP, the Model Context Protocol, is the open standard behind connectors (glossary, appendix terms; the landing for the pointer on the setup page)
+last_retrieved.session-5: 2026-12-08
+figures.session-5: the name Model Context Protocol and its description as an open standard (FACTS mcp-name)
 ```
 
 ## src-anthropic-agents

@@ -12,7 +12,7 @@
  *   O5  the page asked for nothing over the network
  *   O6  at 320 px the outline is a closed drawer, the page does not scroll sideways, and the Outline
  *       button opens it
- * On Sessions 2 and 4, named steps:
+ * On Sessions 2, 4 and 5, named steps:
  *   C1  a reveal control alone leaves its section's count at 0
  *   C2  a lock-and-reveal on an empty answer box leaves it at 0 (Session 2)
  *   C3  a commit moves the count to 1 and, when it is the section's only task, draws the done check
@@ -97,6 +97,7 @@ for (const lesson of LESSONS) {
   /* one option in each of the three questions, then the commit button */
   const n = await page.evaluate(() => { const root = document.querySelector('[data-task="t-sCase"]'); const seen = new Set(); let i = 0; for (const b of root.querySelectorAll('button.vopt')) { if (!seen.has(b.parentElement)) { seen.add(b.parentElement); b.setAttribute('data-test-pick', i++); } } return i; });
   for (let i = 0; i < n; i++) await click('[data-test-pick="' + i + '"]');
+  await page.fill('#c4N', '72'); await click('#c4Unit button.pk');
   r = await row(page, 'sCase'); ok(r.n === '0/1', 'session-4 choosing options before the commit button earns nothing', r.n + ' after ' + n + ' option click(s)');
   await click('#c4Commit'); r = await row(page, 'sCase'); ok(r.n === '1/1' && /done/.test(r.cls), 'session-4 C3 "Commit all three answers" earns the check', r.n + ' ' + r.cls);
   await page.locator('#tierbar [data-level="2"]').click(); await page.waitForTimeout(250);
@@ -109,6 +110,27 @@ for (const lesson of LESSONS) {
   await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); await page.waitForTimeout(150);
   if (SHOTS) await page.screenshot({ path: join(SHOTS, 'outline-session-4-commit.png') });
   const st = await storage(page); ok(!(st.ls + st.ss + st.ck + st.idb), 'session-4 storage still empty after commits', JSON.stringify(st));
+  await ctx.close(); }
+/* ---- Session 5 (rebuilt in Pass G; one control standard, instructor decision 2026-12-10) ---- */
+{ const { ctx, page } = await open('session-5', 1440); const click = sel => page.locator(sel).first().click({ timeout: 5000 });
+  const cues = () => page.evaluate(() => document.querySelectorAll('.check.done').length);
+  let r = await row(page, 'sCase'); ok(r && r.n === '0/1', 'session-5 start: case opener shows 0/1', JSON.stringify(r));
+  await page.keyboard.press('Shift+U'); await page.waitForTimeout(200);
+  ok(await earned(page) === 0 && await cues() === 0, 'session-5 C1 Shift+U earns no check and ticks no work-along cue', (await cues()) + ' cue(s)');
+  const lab1 = await page.evaluate(() => document.getElementById('ovr').textContent); await page.keyboard.press('Shift+U'); await page.waitForTimeout(100);
+  const lab2 = await page.evaluate(() => document.getElementById('ovr').textContent + '|' + document.body.classList.contains('reveal'));
+  ok(lab1 === 'Every key shown' && lab2 === 'Every key shown|true', 'session-5 Shift+U is one-way: a second press changes nothing', lab1 + ' / ' + lab2);
+  await page.reload({ waitUntil: 'load' }); await page.waitForTimeout(200);
+  const vis = await page.evaluate(() => { const o = document.getElementById('ovr'), b = o.getBoundingClientRect(); return getComputedStyle(o).display !== 'none' && b.top < 46 && o.textContent; });
+  ok(vis === 'Shift+U: show every key', 'session-5 the override label is in the top bar before any press', String(vis));
+  await click('#c5Commit'); r = await row(page, 'sCase'); ok(r.n === '0/1', 'session-5 C2 "Lock both" on an incomplete answer earns nothing and says what is missing', r.n + ' ' + await page.evaluate(() => document.getElementById('c5Msg').textContent));
+  await click('[data-cs="1"]'); await click('[data-cw="a"]'); r = await row(page, 'sCase'); ok(r.n === '0/1', 'session-5 choosing a step and a reason before the lock earns nothing', r.n);
+  await click('#c5Commit'); r = await row(page, 'sCase'); ok(r.n === '1/1' && /done/.test(r.cls), 'session-5 C3 "Lock both" earns the check', r.n + ' ' + r.cls);
+  await click('#s1Show'); r = await row(page, 's1'); ok(r.n === '0/1' && await cues() === 0, 'session-5 C1 "Show the key without answering" earns no check and no cue', r.n + ', ' + (await cues()) + ' cue(s) in all');
+  await page.locator('#s5Guess').focus(); await page.keyboard.press('ArrowLeft'); r = await row(page, 's5'); ok(r.n === '0/2', 'session-5 moving the guess slider, before the lock, earns nothing', r.n);
+  await click('#s5Lock'); r = await row(page, 's5'); ok(r.n === '1/2', 'session-5 C3 "Lock my guess" earns one of the section\'s two checks', r.n);
+  await click('#s8Show'); r = await row(page, 's5'); ok(r.n === '1/2', 'session-5 C1 showing the second key leaves the count at 1/2', r.n);
+  const st = await storage(page); ok(!(st.ls + st.ss + st.ck + st.idb), 'session-5 storage still empty after commits', JSON.stringify(st));
   await ctx.close(); }
 await browser.close();
 console.log('\nsummary: ' + (fail ? fail + ' failure(s)' : 'outline and earned checks behave as checkpoint 3 asks'));

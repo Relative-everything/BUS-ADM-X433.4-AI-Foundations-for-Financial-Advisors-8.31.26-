@@ -2669,6 +2669,21 @@ dl.gloss dd{margin:2px 0 0;font-size:var(--fs-small);line-height:1.5;color:var(-
 @media (max-width:760px){#sLib .sLib-ticks{grid-template-columns:minmax(0,1fr)}}
 #sLib .sLib-ticks .pk{display:block;width:100%;text-align:left;font-size:var(--fs-small);line-height:1.4}
 #sLib .sLib-ticks .pk b{font-family:var(--font-code);font-weight:600}
+/* Shift+U label: always on screen in the top bar from 860 px up (below that there is no room beside the title, and a phone has no Shift key) */
+@media (min-width:860px){body #ovr,body:not(.reveal) #ovr{display:block;position:fixed;top:9px;bottom:auto;right:112px;z-index:61;padding:4px 10px;font-size:12px;line-height:1.4;background:transparent;color:var(--chrome-muted);border-color:var(--chrome-muted)}}
+/* a table wider than its box says so, and its box is a tab stop (control standard, 2026-12-10) */
+.scrolls::before{content:"Wider than the screen: scroll sideways \2192";display:block;position:sticky;left:0;width:max-content;font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;color:var(--muted);margin:0 0 4px}
+.scrolls:focus-visible{outline:2.5px solid var(--on);outline-offset:2px}
+@media print{.scrolls::before{display:none}}
+/* closed folds: secondary steps and reference kept out of the timed core */
+details.fold{border:1px solid var(--line);border-radius:var(--radius-md);background:var(--card);margin:14px 0;padding:0}
+details.fold>summary{cursor:pointer;padding:12px 16px;font-family:var(--font-ui);font-weight:600;font-size:var(--fs-control);min-height:44px;display:flex;align-items:center;gap:8px}
+details.fold>summary small{font-weight:400;color:var(--muted)}
+details.fold[open]>summary{border-bottom:1px solid var(--line)}
+details.fold>.foldin{padding:14px 16px}
+details.fold>.foldin>.panel{border:0;padding:0;margin:0;background:transparent;box-shadow:none}
+/* tap targets: pick rows and mini buttons are at least 40 px high on a phone */
+@media (max-width:640px){.btn,.pk,.btn.mini,.btn.sel,.chip,.vopt,.lbox,.seg,.s6-chip,#tierbar button,#s7 .s7-ri button{min-height:40px}#s7 .s7-ri button{min-width:40px}details>summary{min-height:40px;display:flex;align-items:center}}
 #sLib .sLib-ticks .pk small{display:block;color:var(--muted);font-family:var(--font-reading);font-size:var(--fs-label);font-weight:400;line-height:1.4;margin-top:2px}
 #sLib .sLib-row.pred{stroke:var(--gold);stroke-width:2}
 #sLib .sLib-row.lit.pred{stroke:var(--gold);stroke-width:2}
@@ -2677,7 +2692,7 @@ dl.gloss dd{margin:2px 0 0;font-size:var(--fs-small);line-height:1.5;color:var(-
 <body>
 <div id="topbar" data-outline-bar></div>
 <nav id="rail" aria-label="Sections"></nav>
-<div id="ovr">Shift+U &middot; reveal all answer panels</div>
+<div id="ovr">Shift+U: show every key</div>
 <div class="topbar-case">
   <button id="caseBtn" class="casefab">Case facts</button>
 </div>
@@ -3150,10 +3165,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <span class="striplab">The five stops &middot; a tick or a cross lands as each answer locks</span>
     <div id="bridgeStrip"></div>
     <p class="gline" id="bridgeGap" aria-live="polite"></p>
-    <div class="row" style="margin-top:10px"><button type="button" class="btn ghost mini" id="bridgeShow">Show the answers without answering</button></div>
+    <div class="row" style="margin-top:10px"><button type="button" class="btn ghost mini" id="bridgeShow">Show the key without answering</button></div>
   </div>
 
-  <div class="panel s0-frame">
+  <div class="panel s0-frame" id="s0Frame">
     <span class="plab">Session 5&rsquo;s one thing</span>
     <h4>Five Sessions, One Judgment</h4>
     <p class="hint">The ring carries your four marks. Click a stop to read the habit behind it, starting with any you missed. Advance the model to see what changes in the middle and what does not.</p>
@@ -3171,11 +3186,16 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
           </div>
         </div>
       </div>
-      <div class="mpanel" id="s0Out" aria-live="polite"><span class="hd">Around the model</span><span class="nil">Answer the four questions above, then click a stop.</span></div>
+      <div class="mpanel" id="s0Out" aria-live="polite"><span class="hd">Around the model</span><span class="nil">Click a stop.</span></div>
     </div>
     <p class="hint" style="margin:12px 0 0">The ladder of the first four sessions ended at what an unchecked answer costs you. This session hands the whole ladder to a stranger, and asks who notices when the model itself changes.</p>
+  <ul class="pts" style="margin-top:12px">
+    <li><b>This session&rsquo;s four verbs.</b> Explain a workflow you did not build, break it on purpose, improve it in a way you can defend, and say what no tool can do.</li>
+    <li><b>Why a stranger.</b> The builder&rsquo;s memory fills every gap in the builder&rsquo;s own package. Only a cold run (a first run by someone who has only the written package) finds them.</li>
+  </ul>
   </div>
 
+  <details class="fold"><summary>The Coles, in two lines <small>(the client and what is new)</small></summary><div class="foldin">
   <div class="panel">
     <span class="plab">The Coles, in two lines</span>
     <ul class="pts" style="margin:0">
@@ -3184,18 +3204,18 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     </ul>
     <p class="hint" style="margin:12px 0 0">The Coles are synthetic: invented for this course, and not the data for your final project. The full file is behind Case facts, top right.</p>
   </div>
+  </div></details>
 
-  <ul class="pts">
-    <li><b>This session&rsquo;s four verbs.</b> Explain a workflow you did not build, break it on purpose, improve it in a way you can defend, and say what no tool can do.</li>
-    <li><b>Why a stranger.</b> The builder&rsquo;s memory fills every gap in the builder&rsquo;s own package. Only a cold run (a first run by someone who has only the written package) finds them.</li>
-  </ul>
 
+  <details class="fold"><summary>Part 2: the talk, the response and the package <small>(what you hand in and how the talk runs)</small></summary><div class="foldin">
   <div class="cards">
     <div class="card gold" style="grid-column:1/-1"><span class="num">Part 2</span><h4>The talk, the response and the package</h4><p>Part 2: you run the handoff package (the folder a builder gives a stranger so the stranger can run the workflow) that a classmate built, improve it, and give an 8-minute talk. The talk answers five questions: what it does and the problem it solves; the design choices (tool, model tier, meaning the size and price class of the model, prompt structure, verification); where it worked and where it broke, naming the input that broke it; what you changed and the re-run result; one thing you are taking into your own practice. There is no live demo, and slides are optional. The builder then has 2 minutes to respond, and then there are 3 minutes of questions. A Part 2 package holds four things: improved/ (the revised workflow), outputs/ (outputs from the original and from the improved version), changes.txt (what broke, the breaking input, the change, the re-run result) and transcripts/ (the chats you used to learn and improve it, plus your own Part 1 build transcript).</p></div>
   </div>
 
-  <div class="panel" id="gloss">
-    <span class="plab">Glossary &middot; the twelve terms this session adds</span>
+  </div></details>
+
+  <details class="fold" id="gloss"><summary>Glossary: the twelve terms this session adds <small>(each is also defined where it is first used)</small></summary><div class="foldin">
+  <div class="panel">
     <dl class="gloss">
       <div><dt>Model id</dt><dd>The exact name a request uses for one model, such as claude-sonnet-5-5. A nickname like &ldquo;the newest Sonnet&rdquo; names a different model next month.</dd></div>
       <div><dt>Deprecated</dt><dd>A vendor&rsquo;s word for a model that still answers and has a stop date set.</dd></div>
@@ -3215,7 +3235,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <dl class="gloss">
       <div><dt>readme.txt; selfcheck.txt</dt><dd>The one page a stranger reads first, and the builder&rsquo;s own record of a cold run (Appendix E7).</dd></div>
       <div><dt>Memory entry</dt><dd>Something an assistant has saved about you from earlier chats and brings into later ones (Appendix E6).</dd></div>
-      <div><dt>Connector; plugin</dt><dd>A connector lets an assistant read or act in another system. A plugin is a bundle of connectors and skills installed together (Appendix E10).</dd></div>
+      <div><dt>Connector; plugin</dt><dd>A connector lets an assistant read or act in another system. The standard behind connectors is MCP, the Model Context Protocol, an open standard for connecting assistants to the systems where data lives <span class="conf h" data-src="src-anthropic-mcp" data-fact="mcp-name">H</span>. A plugin is a bundle of connectors and skills installed together (Appendix E10).</dd></div>
       <div><dt>Approval hold</dt><dd>A draft the tool has prepared and will not send or save until a person approves it (Appendix E10).</dd></div>
       <div><dt>Open model&rsquo;s index</dt><dd>What a public AI search tool has gathered from public web pages (Appendix E10).</dd></div>
       <div><dt>Skill; skill description</dt><dd>A skill is a folder holding a file named SKILL.md that teaches an assistant one task. Its description says what it does and when to use it (Appendix E11).</dd></div>
@@ -3224,6 +3244,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     </dl>
     </div>
   </div>
+
+  </div></details>
 
   <p class="src">The five-session frame and the Coles are constructed for this course <span class="conf l" data-src="src-case">L</span>. The four bridge questions restate what Sessions 1 to 4 teach; question 2&rsquo;s four names are Google&rsquo;s <span class="conf h" data-src="src-google-ptcf">H</span>.</p>
 
@@ -3245,12 +3267,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div class="vote" id="c5Steps" role="group" aria-label="The five documented steps of the workflow. Pick the one you predict stopped first."></div>
     <h4 class="c5-q2">2. Why that step?</h4>
     <div class="vote" id="c5Why" role="group" aria-label="Four reasons. Pick the one that explains the first break."></div>
-    <div class="row c5-crow"><button type="button" class="btn" id="c5Commit" disabled data-commit>Commit both answers</button><button type="button" class="btn ghost mini" id="c5Skip">Show the answer without committing</button><span class="mono dim" id="c5Msg" role="status" aria-live="polite">Pick a step and a reason.</span></div>
+    <div class="row c5-crow"><button type="button" class="btn" id="c5Commit" data-empty data-commit>Lock both</button><button type="button" class="btn ghost mini" id="c5Skip">Show the key without answering</button><span class="mono dim" id="c5Msg" role="status" aria-live="polite">Pick a step and a reason.</span></div>
   </div>
 
   <div class="panel keyhide c5-reveal" id="c5Reveal" tabindex="-1" style="display:none">
     <span class="plab">The first break, on the five steps</span>
-    <div class="readout" id="c5Out"><span class="nil">Commit both answers first.</span></div>
+    <div class="readout" id="c5Out"><span class="nil">Lock both answers first.</span></div>
     <div id="c5Table"></div>
 
     <div class="c5b2" id="c5B2">
@@ -3258,7 +3280,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <h4>How Many of Eight Came Back in the Layout Asked For?</h4>
       <p class="hint" style="max-width:74ch">The firm did not wait. On 12 October 2026 it ran the same prompt eight times on the old model and eight times on the replacement. Every figure was right in all sixteen drafts. Of the eight drafts from the replacement, how many came back in the layout the prompt asked for? Pick a count, then lock.</p>
       <div class="pkrow" id="c5N" role="group" aria-label="How many of the eight replacement drafts kept the layout: pick 0 to 8"></div>
-      <div class="row"><button type="button" class="btn" id="c5Lock2">Lock my count</button><button type="button" class="btn ghost mini" id="c5Show2">Show the count without a guess</button><span class="mono dim" id="c5Msg2" role="status" aria-live="polite" style="font-size:var(--fs-label)"></span></div>
+      <div class="row"><button type="button" class="btn" id="c5Lock2">Lock my count</button><button type="button" class="btn ghost mini" id="c5Show2">Show the key without answering</button><span class="mono dim" id="c5Msg2" role="status" aria-live="polite" style="font-size:var(--fs-label)"></span></div>
       <div id="c5Out2" class="fbk" aria-live="polite"></div>
     </div>
 
@@ -3353,7 +3375,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   <p class="src">Anthropic, Model deprecations, platform.claude.com, read <span data-asof>7 December 2026</span>: the dates, and the sentence &ldquo;Requests to retired models fail.&rdquo; <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span>. OpenAI, Deprecations, read the same day <span class="conf h" data-src="src-openai-deprecations" data-fact="openai-api-deprecations-early-2027">H</span>. The firm&rsquo;s runs are dated 12 October 2026 and are the case file&rsquo;s own record. The Coles&rsquo; figures come from the case file, synthetic by construction. The workflow, its five steps and the one-pager it drafts are constructed for this lesson <span class="conf l" data-src="src-case">L</span>.</p>
 
-  <div class="check" data-gate="gCase"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Commit a step and a reason, then lock a count out of eight, and read each reveal against your own answer.</div></div>
+  <div class="check" data-gate="gCase"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Lock a step and a reason, then lock a count out of eight, and read each reveal against your own answer.</div></div>
 </section>
 
 <!-- APXPANEL:BEGIN generated-by=scripts/build-appendix.mjs -->
@@ -3366,20 +3388,20 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   section.apxdiv details[open] summary{margin-bottom:14px}
   </style>
   <details>
-  <summary><div class="eyebrow"><span>Appendix &middot; 10 optional sections</span><span class="mins">80 min</span></div></summary>
+  <summary><div class="eyebrow"><span>Appendix &middot; 10 optional sections</span><span class="mins">83 min</span></div></summary>
   <h2>Appendix contents</h2>
   <p>The 6 sections of the core session run in about 45 minutes. Each card names the core section its appendix section follows.</p>
   <div class="apxgrid">
-    <a class="apxcard" href="#sE3"><span class="ac">E3 &middot; 12 min &middot; after &sect;02</span><b>Five Ways It Broke, Sessions 1 to 5</b></a>
-    <a class="apxcard" href="#sE4"><span class="ac">E4 &middot; 10 min &middot; after &sect;02</span><b>The Builder's Two Minutes</b></a>
-    <a class="apxcard" href="#s2"><span class="ac">E7 &middot; 6 min &middot; after &sect;02</span><b>Read a Stranger's Package Like an Examiner</b></a>
+    <a class="apxcard" href="#sE3"><span class="ac">E3 &middot; 8 min &middot; after &sect;02</span><b>Five Ways It Broke, Sessions 1 to 5</b></a>
+    <a class="apxcard" href="#sE4"><span class="ac">E4 &middot; 7 min &middot; after &sect;02</span><b>The Builder's Two Minutes</b></a>
+    <a class="apxcard" href="#s2"><span class="ac">E7 &middot; 11 min &middot; after &sect;02</span><b>Read a Stranger's Package Like an Examiner</b></a>
     <a class="apxcard" href="#s3"><span class="ac">E8 &middot; 5 min &middot; after &sect;02</span><b>Six Inputs: Which Ones Break It?</b></a>
-    <a class="apxcard" href="#s4"><span class="ac">E9 &middot; 5 min &middot; after &sect;02</span><b>A Change You Can Defend</b></a>
-    <a class="apxcard" href="#sE2"><span class="ac">E2 &middot; 14 min &middot; after &sect;02</span><b>Write the Test Set Before the Model Changes</b></a>
-    <a class="apxcard" href="#sE6"><span class="ac">E6 &middot; 6 min &middot; after &sect;02</span><b>The Maintenance Log: Five Fields, One Row</b></a>
-    <a class="apxcard" href="#sE1"><span class="ac">E1 &middot; 12 min &middot; after &sect;02</span><b>Eight Minutes, Five Beats</b></a>
-    <a class="apxcard" href="#s6"><span class="ac">E10 &middot; 5 min &middot; after &sect;04</span><b>New Tools, the Same Four Questions</b></a>
-    <a class="apxcard" href="#sLib"><span class="ac">E11 &middot; 5 min &middot; after &sect;04</span><b>One Repository, Every Desk</b></a>
+    <a class="apxcard" href="#s4"><span class="ac">E9 &middot; 7 min &middot; after &sect;02</span><b>A Change You Can Defend</b></a>
+    <a class="apxcard" href="#sE2"><span class="ac">E2 &middot; 7 min &middot; after &sect;02</span><b>Write the Test Set Before the Model Changes</b></a>
+    <a class="apxcard" href="#sE6"><span class="ac">E6 &middot; 10 min &middot; after &sect;02</span><b>The Maintenance Log: Five Fields, One Row</b></a>
+    <a class="apxcard" href="#sE1"><span class="ac">E1 &middot; 11 min &middot; after &sect;02</span><b>Eight Minutes, Five Beats</b></a>
+    <a class="apxcard" href="#s6"><span class="ac">E10 &middot; 7 min &middot; after &sect;04</span><b>New Tools, the Same Four Questions</b></a>
+    <a class="apxcard" href="#sLib"><span class="ac">E11 &middot; 10 min &middot; after &sect;04</span><b>One Repository, Every Desk</b></a>
   </div>
   </details>
 </section>
@@ -3396,7 +3418,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <p class="hint" style="max-width:74ch">A firm lists the six places it uses an AI model. As of <span data-asof>7 December 2026</span>, tick every line whose model has stopped answering or has a published date on which it will. Then lock, and the vendors&rsquo; calendars answer.</p>
     <p class="s1-simrow"><span class="sim">The firm and its tool list are constructed for this lesson <span class="conf l" data-src="src-case">L</span>. Model ids and dates are the vendors&rsquo; own <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-lifecycle-table-2026-12">H</span> <span class="conf h" data-src="src-openai-deprecations" data-fact="openai-api-deprecations-early-2027">H</span></span></p>
     <div id="s1Lines" class="s1-lines" role="group" aria-label="Six lines of the firm&rsquo;s tool list. Tick each one whose model has stopped or has a published stop date."></div>
-    <div class="row"><button class="btn" id="s1Lock" type="button" data-empty data-commit>Lock my ticks</button><button class="btn sel mini" id="s1None" type="button" aria-pressed="false">None of them</button><button class="btn ghost mini" id="s1Show" type="button">Show the calendar without ticking</button></div>
+    <div class="row"><button class="btn" id="s1Lock" type="button" data-empty data-commit>Lock my ticks</button><button class="btn sel mini" id="s1None" type="button" aria-pressed="false">None of them</button><button class="btn ghost mini" id="s1Show" type="button">Show the key without answering</button></div>
     <p id="s1Msg" class="dim cmsg" role="status" aria-live="polite">Tick at least one line, or press None of them.</p>
     <div id="s1Rev" class="keyhide" style="display:none" tabindex="-1">
       <div id="s1Out" class="mpanel has" aria-live="polite"></div>
@@ -3418,8 +3440,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     </div>
   </div>
 
+  <details class="fold" id="s1Fold"><summary>Then, if there is time: build the gate and the scorecard <small>(a drag task and two notes)</small></summary><div class="foldin">
   <div class="panel s1-gatep">
-    <span class="do">Then this: 3 minutes</span>
+    <span class="do">Optional: 3 minutes</span>
     <h4>The Gate and the Scorecard</h4>
     <p class="hint">Drag one model gate and one quality rule onto the skill card, or click a rule and then its slot. Then press Advance the model four times and read what each step does to the skill.</p>
     <p class="s1-simrow"><span class="sim">The skill, the two later releases and every result are constructed for this lesson <span class="conf l" data-src="src-case">L</span></span></p>
@@ -3453,27 +3476,31 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div id="s1GFig" class="s1-gfig"></div>
     <div id="s1GOut" class="mpanel" aria-live="polite"><span class="hd">What happens</span><span class="nil">Fill both slots, then advance the model.</span></div>
     <div id="s1GKey" class="mpanel keyhide" style="display:none"></div>
-    <div class="row" style="margin-top:12px"><button class="btn ghost mini" id="s1Copy" type="button" disabled>Copy the two lines</button><span id="s1CopyMsg" class="dim cmsg" aria-live="polite"></span></div>
+    <div class="row" style="margin-top:12px"><button class="btn ghost mini" id="s1GShow" type="button">Show the key without answering</button><button class="btn ghost mini" id="s1Copy" type="button" disabled>Copy the two lines</button><span id="s1CopyMsg" class="dim cmsg" aria-live="polite"></span></div>
   </div>
+
+  <ul class="pts">
+    <li><b>A scorecard outlives a model.</b> &ldquo;Looks right&rdquo; compares the brief with your memory of the last one. Five named checks compare it with what right looks like, on any model, and tell you which check a new release broke.</li>
+    <li><b>The gate is a sentence you write into the skill.</b> A skill file has a model field, but it sets the model only when you run the skill by name. When the assistant applies the skill on its own, the session keeps its model <span class="conf h" data-src="src-claude-code-skills">H</span>. A firm can lock the list of models any session may use <span class="conf h" data-src="src-claude-code-settings">H</span>. So the gate here is an instruction in the skill&rsquo;s own text: check which model the session is on, and stop if it is not one of the two newest.</li>
+  </ul>
+  </div></details>
 
   <ul class="pts">
     <li><b>Three words.</b> Active: served, with a floor date it will not stop before. Deprecated: still answers, stop date set. Retired: requests fail <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-lifecycle-table-2026-12">H</span>.</li>
     <li><b>Notice is about two months.</b> Anthropic promises at least 60 days. Sonnet 4.5 got 61 and Opus 4.5 got 60 <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-lifecycle-table-2026-12">H</span>.</li>
     <li><b>Your vendors have calendars too.</b> Ask each one which model its tool runs on and where it publishes changes. OpenAI&rsquo;s list is public in the same way <span class="conf h" data-src="src-openai-deprecations" data-fact="openai-api-deprecations-early-2027">H</span>.</li>
-    <li><b>A scorecard outlives a model.</b> &ldquo;Looks right&rdquo; compares the brief with your memory of the last one. Five named checks compare it with what right looks like, on any model, and tell you which check a new release broke.</li>
-    <li><b>The gate is a sentence you write into the skill.</b> A skill file has a model field, but it sets the model only when you run the skill by name. When the assistant applies the skill on its own, the session keeps its model <span class="conf h" data-src="src-claude-code-skills">H</span>. A firm can lock the list of models any session may use <span class="conf h" data-src="src-claude-code-settings">H</span>. So the gate here is an instruction in the skill&rsquo;s own text: check which model the session is on, and stop if it is not one of the two newest.</li>
   </ul>
 
   <p class="deeper">Going deeper: <a href="#sE2">Appendix E2</a> writes the test set a scorecard runs on. <a href="#sE6">Appendix E6</a> keeps the log of each model change.</p>
 
   <p class="src">Anthropic, Model deprecations, platform.claude.com, read 7 December 2026: the lifecycle words, every date and the notice period <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-lifecycle-table-2026-12">H</span>. OpenAI, Deprecations, developers.openai.com, read 7 December 2026: the three shutdown dates <span class="conf h" data-src="src-openai-deprecations" data-fact="openai-api-deprecations-early-2027">H</span>. Claude Code documentation, Skills and Settings: a skill&rsquo;s model field and the managed list of available models <span class="conf h" data-src="src-claude-code-skills">H</span> <span class="conf h" data-src="src-claude-code-settings">H</span>. The firm, its tool list, the skill card and the two later releases are constructed for this lesson <span class="conf l" data-src="src-case">L</span>.</p>
 
-  <div class="check" data-gate="g2"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Lock your ticks on the six lines. Then fill both slots and advance the model four times.</div></div>
+  <div class="check" data-gate="g2"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Lock your ticks on the six lines.</div></div>
 </section>
 
 <section class="slide apx" id="sE3" data-nav="E3 &middot; Failure types" data-insert-after="s1" data-tier="foundational">
-  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>E3 &middot; Five Ways It Broke, Sessions 1 to 5</b><span>12 min &middot; foundational &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
-  <div class="eyebrow"><span>Appendix E3 &middot; Failure types</span><span class="mins">12 min</span></div>
+  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>E3 &middot; Five Ways It Broke, Sessions 1 to 5</b><span>8 min &middot; foundational &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
+  <div class="eyebrow"><span>Appendix E3 &middot; Failure types</span><span class="mins">8 min</span></div>
   <h2>Five Ways It Broke, Sessions 1 to 5</h2>
   <p class="backl"><a href="#s1">Back to section 02, the tools change</a></p>
 
@@ -3489,6 +3516,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         <div id="e3Fig" class="sE3-fig"></div>
         <div id="e3Boxes" class="boxes" role="group" aria-label="The five kinds"></div>
         <div id="e3Out" class="mpanel" aria-live="polite"><span class="hd">Progress</span><span class="nil">Click a failure, then the kind it is.</span></div>
+        <div class="row" style="margin-top:10px"><button class="btn ghost mini" id="e3Show" type="button">Show the key without answering</button><span id="e3ShowMsg" class="dim cmsg" role="status" aria-live="polite"></span></div>
       </div>
     </div>
     <div id="e3Key" class="mpanel keyhide" style="display:none"></div>
@@ -3506,8 +3534,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </section>
 
 <section class="slide apx" id="sE4" data-nav="E4 &middot; The builder's two minutes" data-insert-after="s1" data-tier="foundational">
-  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>E4 &middot; The Builder's Two Minutes</b><span>10 min &middot; foundational &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
-  <div class="eyebrow"><span>Appendix E4 &middot; The builder's turn</span><span class="mins">10 min</span></div>
+  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>E4 &middot; The Builder's Two Minutes</b><span>7 min &middot; foundational &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
+  <div class="eyebrow"><span>Appendix E4 &middot; The builder's turn</span><span class="mins">7 min</span></div>
   <h2>The Builder's Two Minutes</h2>
   <p class="backl"><a href="#s1">Back to section 02, the tools change</a></p>
 
@@ -3538,6 +3566,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
           <button class="btn sel mini" type="button" data-k="c" aria-pressed="false"><span class="sE4-bt">(c) My package failed them: it never said</span><span class="sE4-g" aria-hidden="true"></span></button>
         </div>
         <div class="row sE4-nextrow"><button class="btn" id="e4Next" type="button" style="display:none">Next sentence &#9656;</button><span class="sE4-tally" id="e4Tally" aria-live="polite">0 of 5 called</span></div>
+        <div class="row" style="margin-top:10px"><button class="btn ghost mini" id="e4Show" type="button">Show the key without answering</button><span id="e4ShowMsg" class="dim cmsg" role="status" aria-live="polite"></span></div>
         <div id="e4Out" class="mpanel" aria-live="polite"><span class="hd">Your call</span><span class="nil">Read sentence 1 against the package above. Then click (a), (b) or (c).</span></div>
       </div>
     </div>
@@ -3556,8 +3585,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </section>
 
 <section class="slide apx" id="s2" data-nav="E7 &middot; Explain it" data-insert-after="s1" data-tier="standard">
-  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>E7 &middot; Read a Stranger's Package Like an Examiner</b><span>6 min &middot; standard &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
-  <div class="eyebrow"><span>Appendix E7 &middot; Explain it</span><span class="mins">6 min</span></div>
+  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>E7 &middot; Read a Stranger's Package Like an Examiner</b><span>11 min &middot; standard &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
+  <div class="eyebrow"><span>Appendix E7 &middot; Explain it</span><span class="mins">11 min</span></div>
   <h2>Read a Stranger's Package Like an Examiner</h2>
   <p class="backl"><a href="#s1">Back to section 02, the tools change</a></p>
 
@@ -3586,6 +3615,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <div class="s2-figcol"><div id="s2Fig"></div></div>
     </div>
     <div id="s2Out" class="mpanel" aria-live="polite"><span class="hd">Progress</span><span class="nil">Click a phrase in the package to begin.</span></div>
+    <div class="row" style="margin-top:10px"><button class="btn ghost mini" id="s2Show" type="button">Show the key without answering</button><span id="s2ShowMsg" class="dim cmsg" role="status" aria-live="polite"></span></div>
     <div id="s2Key" class="mpanel keyhide" style="display:none"></div>
   </div>
 
@@ -3615,6 +3645,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <div class="s2-meter" id="s2Meter"></div>
     </div>
     <div id="s2PkOut" class="mpanel" aria-live="polite"><span class="hd">The stranger&rsquo;s first minute</span><span class="nil">Eight files to open before anything runs, in no order. Drag the first one.</span></div>
+    <div class="row" style="margin-top:10px"><button class="btn ghost mini" id="s2PkShow" type="button">Show the key without answering</button><span id="s2PkShowMsg" class="dim cmsg" role="status" aria-live="polite"></span></div>
     <div id="s2PkKey" class="mpanel keyhide" style="display:none"></div>
   </div>
 
@@ -3646,8 +3677,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <span class="plab s3-plab" id="s3InLab">Six inputs to the same prompt <span class="s3-count" id="s3Count" aria-live="polite">0 of up to 3 picked</span></span>
       <div id="s3Inputs" class="s3-tiles" role="group" aria-labelledby="s3InLab"></div>
       <div class="row s3-ctl">
-        <button class="btn" id="s3Lock" type="button" disabled data-commit>Lock my prediction</button>
+        <button class="btn" id="s3Lock" type="button" data-empty data-commit>Lock my prediction</button>
         <button class="btn ghost" id="s3Run" type="button" disabled>Run all six</button>
+        <button class="btn ghost mini" id="s3Show" type="button">Show the key without answering</button>
         <span class="sim">Simulated for this lesson <span class="conf l" data-src="src-case">L</span></span>
       </div>
       <div id="s3Fig" class="s3-figbox"></div>
@@ -3668,8 +3700,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </section>
 
 <section class="slide apx" id="s4" data-nav="E9 &middot; Improve it" data-insert-after="s1" data-tier="standard">
-  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>E9 &middot; A Change You Can Defend</b><span>5 min &middot; standard &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
-  <div class="eyebrow"><span>Appendix E9 &middot; Improve it</span><span class="mins">5 min</span></div>
+  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>E9 &middot; A Change You Can Defend</b><span>7 min &middot; standard &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
+  <div class="eyebrow"><span>Appendix E9 &middot; Improve it</span><span class="mins">7 min</span></div>
   <h2>A Change You Can Defend</h2>
   <p class="backl"><a href="#s1">Back to section 02, the tools change</a></p>
 
@@ -3693,6 +3725,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <div class="row"><button class="btn ghost mini" id="s4Again" type="button">Run it again</button></div>
     </div>
     <div id="s4Out" class="mpanel" aria-live="polite"><span class="hd">Re-run</span><span class="nil">3 of 6 inputs pass as the package stands. Pick a fix in any row: the board re-runs at once.</span></div>
+    <div class="row" style="margin-top:10px"><button class="btn ghost mini" id="s4Show" type="button">Show the key without answering</button></div>
     <div id="s4Key" class="mpanel keyhide" style="display:none"></div>
   </div>
 
@@ -3709,8 +3742,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </section>
 
 <section class="slide apx" id="sE2" data-nav="E2 &middot; The test set" data-insert-after="s1" data-tier="standard">
-  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>E2 &middot; Write the Test Set Before the Model Changes</b><span>14 min &middot; standard &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
-  <div class="eyebrow"><span>Appendix E2 &middot; Maintenance</span><span class="mins">14 min</span></div>
+  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>E2 &middot; Write the Test Set Before the Model Changes</b><span>7 min &middot; standard &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
+  <div class="eyebrow"><span>Appendix E2 &middot; Maintenance</span><span class="mins">7 min</span></div>
   <h2>Write the Test Set Before the Model Changes</h2>
   <p class="backl"><a href="#s1">Back to section 02, the tools change</a></p>
 
@@ -3723,7 +3756,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <p class="hint" style="max-width:74ch">The package under test is the one improved in <a href="#s4" class="glk">Appendix E9</a>, so each input has a known right answer.</p>
     <span class="sim">The six inputs and both models&rsquo; results are simulated for this lesson: no model runs here <span class="conf l" data-src="src-case">L</span></span>
     <div id="e2In" class="e2-in" role="group" aria-label="Six inputs. Tick the three you would keep as your test set."></div>
-    <div class="row"><button class="btn" id="e2LockSet" type="button" data-empty data-commit>Lock my three</button><button class="btn ghost mini" id="e2ShowSet" type="button">Show the run without picking a set</button></div>
+    <div class="row"><button class="btn" id="e2LockSet" type="button" data-empty data-commit>Lock my three</button><button class="btn ghost mini" id="e2ShowSet" type="button">Show the key without answering</button></div>
     <p id="e2Msg" class="dim cmsg" role="status" aria-live="polite">Tick three of the six.</p>
     <div id="e2Rev" class="keyhide" style="display:none" tabindex="-1">
       <span class="plab" style="margin-top:12px" id="e2MineLab">Your set, run on both models</span>
@@ -3761,8 +3794,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </section>
 
 <section class="slide apx" id="sE6" data-nav="E6 &middot; The maintenance log" data-insert-after="s1" data-tier="standard">
-  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>E6 &middot; The Maintenance Log: Five Fields, One Row</b><span>6 min &middot; standard &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
-  <div class="eyebrow"><span>Appendix E6 &middot; The log</span><span class="mins">6 min</span></div>
+  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>E6 &middot; The Maintenance Log: Five Fields, One Row</b><span>10 min &middot; standard &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
+  <div class="eyebrow"><span>Appendix E6 &middot; The log</span><span class="mins">10 min</span></div>
   <h2>The Maintenance Log: Five Fields, One Row</h2>
   <p class="backl"><a href="#s1">Back to section 02, the tools change</a></p>
 
@@ -3776,7 +3809,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div class="sE6-fields" id="e6Fields"></div>
     <span class="plab sE6-pl">The log row, as you have built it</span>
     <div class="sE6-row" id="e6Row" role="group" aria-label="The log row so far: five cells"></div>
-    <div class="row sE6-ctl"><button class="btn" id="e6Lock" type="button" disabled data-commit>Lock the row</button><button class="btn ghost mini" id="e6Show" type="button">Show the key without a row</button><span class="mono dim sE6-msg" id="e6Msg" role="status" aria-live="polite">Pick one entry for each of the five fields.</span></div>
+    <div class="row sE6-ctl"><button class="btn" id="e6Lock" type="button" data-empty data-commit>Lock my row</button><button class="btn ghost mini" id="e6Show" type="button">Show the key without answering</button><span class="mono dim sE6-msg" id="e6Msg" role="status" aria-live="polite">Pick one entry for each of the five fields.</span></div>
     <div id="e6Out" class="mpanel" aria-live="polite"><span class="hd">Your row</span><span class="nil">Build the row, then lock it.</span></div>
     <div id="e6Key" class="mpanel keyhide" style="display:none"></div>
   </div>
@@ -3787,7 +3820,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <p class="hint" style="max-width:74ch">Before the re-test, the builder opens the assistant&rsquo;s memory and finds five entries. Memory is what the assistant saves about you between chats. Put each entry where it belongs. Deleting the chat an entry came from does not delete the entry <span class="conf h" data-src="src-memory" data-fact="claude-memory">H</span>.</p>
     <p class="sE6-simrow"><span class="sim">The five entries are constructed for this lesson <span class="conf l" data-src="src-case">L</span></span></p>
     <div id="e6Mem"></div>
-    <div class="row"><button class="btn ghost mini" id="e6MemShow" type="button">Show the key without sorting</button><span id="e6MemMsg" class="dim cmsg" role="status" aria-live="polite">0 of 5 placed.</span></div>
+    <div class="row"><button class="btn ghost mini" id="e6MemShow" type="button">Show the key without answering</button><span id="e6MemMsg" class="dim cmsg" role="status" aria-live="polite">0 of 5 placed.</span></div>
     <p id="e6MemOut" class="fbk" aria-live="polite"></p>
     <span class="plab" style="margin-top:16px">The log template: one row per change, kept beside the test set</span>
     <pre class="sE6-tpl" id="e6Tpl" aria-label="The maintenance-log template, three rows"></pre>
@@ -3807,8 +3840,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </section>
 
 <section class="slide apx" id="sE1" data-nav="E1 &middot; Rehearsal" data-insert-after="s1" data-tier="standard">
-  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>E1 &middot; Eight Minutes, Five Beats</b><span>12 min &middot; standard &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
-  <div class="eyebrow"><span>Appendix E1 &middot; Rehearsal</span><span class="mins">12 min</span></div>
+  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>E1 &middot; Eight Minutes, Five Beats</b><span>11 min &middot; standard &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
+  <div class="eyebrow"><span>Appendix E1 &middot; Rehearsal</span><span class="mins">11 min</span></div>
   <h2>Eight Minutes, Five Beats</h2>
   <p class="backl"><a href="#s1">Back to section 02, the tools change</a></p>
   <p class="big">Presenting a classmate&rsquo;s workflow is five beats in eight minutes, one for each question the talk answers. Rehearse against a real clock and see where your minutes went.</p>
@@ -3826,6 +3859,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         <button class="btn" id="e1Start" type="button">Start the clock</button>
         <button class="btn ghost" id="e1Next" type="button" disabled aria-disabled="true">Next beat &#9656;</button>
         <button class="btn ghost mini" id="e1Reset" type="button">Start again</button>
+        <button class="btn ghost mini" id="e1Show" type="button">Show the key without answering</button>
       </div>
     </div>
     <div id="e1Fig" class="sE1-fig"></div>
@@ -3865,7 +3899,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <label class="fl" for="s5Guess">Your guess: <span id="s5GuessVal">0</span><span id="s5GuessUnit">%, no change</span></label>
     <input type="range" id="s5Guess" min="-40" max="60" step="1" value="0" aria-valuetext="no change" aria-describedby="s5GuessHint">
     <span class="hint s5-rangehint" id="s5GuessHint">The label reads slower when you drag below zero.</span>
-    <div class="row"><button class="btn" id="s5Lock" type="button" data-empty data-commit>Lock my guess</button><button class="btn ghost mini" id="s5Show" type="button">Show the result without guessing</button></div>
+    <div class="row"><button class="btn" id="s5Lock" type="button" data-empty data-commit>Lock my guess</button><button class="btn ghost mini" id="s5Show" type="button">Show the key without answering</button></div>
     <p id="s5Msg" class="dim cmsg" role="status" aria-live="polite">Move the slider to your guess first. Zero is a guess too: move it and bring it back.</p>
     <div id="s5Rev" class="keyhide" style="display:none" tabindex="-1">
       <div id="s5Ax" class="s5ax"></div>
@@ -3874,6 +3908,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <span class="plab" style="margin-top:16px">Three other trials, each with its own measure</span>
       <div id="s5Ctx" class="hbplot" style="padding:4px 0 0"></div>
       <p class="s5-ctxcap">Four studies, four different measures. There is no average. Writing and consulting got faster, support handled more per hour, expert coding got slower, and none were planning tasks.</p>
+      <ul class="pts" style="margin-top:12px">
+    <li><b>Four trials, four measures.</b> Writing time fell about 40% <span class="conf m" data-src="src-noy-zhang">M</span>. Consulting tasks were finished 25.1% more quickly <span class="conf m" data-src="src-dellacqua">M</span>. Support agents resolved 14% more issues an hour <span class="conf m" data-src="src-brynjolfsson">M</span>. Experienced developers took 19% longer, in a study run in early 2025 that its authors now call out of date <span class="conf m" data-src="src-metr-2025">M</span>. None were planning tasks.</li>
+    <li><b>Inside and outside the frontier.</b> The frontier is the edge of what the model does well. On 18 tasks inside it, people with AI completed 12.2% more tasks and did them 25.1% more quickly. On one task chosen to be outside it, they were 19% less likely to produce correct solutions <span class="conf m" data-src="src-dellacqua">M</span>.</li>
+      </ul>
       <details class="s5-more"><summary>What each trial measured</summary><div id="s5Key"></div></details>
     </div>
   </div>
@@ -3883,13 +3921,17 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <h4>Where Did the Effort Stay?</h4>
     <p class="hint" style="max-width:74ch">The assigned paper asked 319 knowledge workers about six kinds of thinking. For each example of their own AI use, they said whether using AI meant less effort on that kind. One of the six had far fewer &ldquo;less effort&rdquo; answers than the rest. Pick it, lock, and see the six bars.</p>
     <div id="s8Pick" class="pkrow" role="group" aria-label="Six kinds of thinking. Pick the one with the fewest less-effort answers."></div>
-    <div class="row"><button class="btn" id="s8Lock" type="button" data-empty data-commit>Lock my pick</button><button class="btn ghost mini" id="s8Show" type="button">Show the six bars without picking</button></div>
+    <div class="row"><button class="btn" id="s8Lock" type="button" data-empty data-commit>Lock my pick</button><button class="btn ghost mini" id="s8Show" type="button">Show the key without answering</button></div>
     <p id="s8Msg" class="dim cmsg" role="status" aria-live="polite">Pick one of the six.</p>
     <div id="s8Rev" class="keyhide" style="display:none" tabindex="-1">
       <span class="plab" style="margin-top:12px">Share of examples reporting less effort with the tool</span>
       <div id="s8Bars" class="hbplot" style="padding:4px 0 0"></div>
       <div id="s8Out" class="mpanel has" aria-live="polite"></div>
       <p class="s5-ctxcap">The same survey: the more a worker trusted the tool, the less critical thinking they reported (minus 0.69). The more they trusted themselves, the more (plus 0.26) <span class="conf h" data-src="src-lee-cognitive" data-fact="lee-2025-critical-thinking">H</span>. Self-reported, one survey at one time.</p>
+      <ul class="pts" style="margin-top:12px">
+    <li><b>Trust cuts checking.</b> In a survey of 319 workers and 936 examples, confidence in the tool went with less critical thinking (minus 0.69) and confidence in yourself with more (plus 0.26) <span class="conf h" data-src="src-lee-cognitive" data-fact="lee-2025-critical-thinking">H</span>.</li>
+    <li><b>The work moved; it did not vanish.</b> From gathering to verifying, from solving to integrating, from doing to stewarding <span class="conf h" data-src="src-lee-cognitive" data-fact="lee-2025-critical-thinking">H</span>.</li>
+      </ul>
       <div id="s8Beat2" class="s8-opt">
         <span class="plab">Optional reading &middot; set your two confidences</span>
         <div class="sliders s8-sl">
@@ -3907,8 +3949,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     </div>
   </div>
 
+  <details class="fold" id="s5Fold"><summary>Then, if there is time: time one task of your own <small>(four sliders and a clock)</small></summary><div class="foldin">
   <div class="panel">
-    <span class="do">Then this: 1 minute</span>
+    <span class="do">Optional: 1 minute</span>
     <h4>Time One Task of Your Own</h4>
     <p class="hint">Type your gut figure first. Then set the four sliders: keep the default or use your best estimate of the minutes without AI. Checking means opening the source behind each answer. The record is the one Session 4 asked you to keep.</p>
     <div class="numrow s5-gut"><label for="s5Gut">Your gut figure first: minutes saved per task</label><input type="number" id="s5Gut" min="-240" max="240" step="1" inputmode="numeric"></div>
@@ -3917,18 +3960,15 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <p id="s5MySay" class="s5-sr" aria-live="polite"></p>
     <p class="s5-after">Now stop estimating: time the next one with a clock.</p>
   </div>
+  </div></details>
 
   <ul class="pts">
-    <li><b>Four trials, four measures.</b> Writing time fell about 40% <span class="conf m" data-src="src-noy-zhang">M</span>. Consulting tasks were finished 25.1% more quickly <span class="conf m" data-src="src-dellacqua">M</span>. Support agents resolved 14% more issues an hour <span class="conf m" data-src="src-brynjolfsson">M</span>. Experienced developers took 19% longer, in a study run in early 2025 that its authors now call out of date <span class="conf m" data-src="src-metr-2025">M</span>. None were planning tasks.</li>
-    <li><b>Inside and outside the frontier.</b> The frontier is the edge of what the model does well. On 18 tasks inside it, people with AI completed 12.2% more tasks and did them 25.1% more quickly. On one task chosen to be outside it, they were 19% less likely to produce correct solutions <span class="conf m" data-src="src-dellacqua">M</span>.</li>
-    <li><b>Trust cuts checking.</b> In a survey of 319 workers and 936 examples, confidence in the tool went with less critical thinking (minus 0.69) and confidence in yourself with more (plus 0.26) <span class="conf h" data-src="src-lee-cognitive" data-fact="lee-2025-critical-thinking">H</span>.</li>
-    <li><b>The work moved; it did not vanish.</b> From gathering to verifying, from solving to integrating, from doing to stewarding <span class="conf h" data-src="src-lee-cognitive" data-fact="lee-2025-critical-thinking">H</span>.</li>
     <li><b>The baseline is the denominator.</b> Without the minutes it took you before, every saving is a feeling.</li>
   </ul>
 
   <p class="src">Noy and Zhang (2023), Science, reached through consistent secondary reports <span class="conf m" data-src="src-noy-zhang">M</span>. Dell&rsquo;Acqua and colleagues (2023), Harvard Business School Working Paper 24-013: the abstract, read 8 December 2026 <span class="conf m" data-src="src-dellacqua">M</span>. Brynjolfsson, Li and Raymond (2023), NBER Working Paper 31161: the abstract, read 7 December 2026 <span class="conf m" data-src="src-brynjolfsson">M</span>. METR (2025), Measuring the impact of early-2025 AI on experienced open-source developer productivity, read 8 December 2026 with its own out-of-date notice and its follow-up of 24 February 2026 <span class="conf m" data-src="src-metr-2025">M</span>. Lee, Sarkar, Tankelevitch, Drosos, Rintel, Banks and Wilson (2025), CHI: the survey design, the coefficients in Table 4, the effort shares and the three shifts; opened in full <span class="conf h" data-src="src-lee-cognitive" data-fact="lee-2025-critical-thinking">H</span>. Self-reported and cross-sectional (one survey, at one time): it measures what workers said, not whether they were right. Your task&rsquo;s starting values are examples <span class="conf l" data-src="src-case">L</span>.</p>
 
-  <div class="check" data-gate="g6"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Lock a guess against the clock, lock a pick on the six kinds of thinking, then put one task of your own on the sliders.</div></div>
+  <div class="check" data-gate="g6"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Lock a guess against the clock, then lock a pick on the six kinds of thinking.</div></div>
 </section>
 
 <section class="slide" id="s7" data-nav="What stays human">
@@ -3946,37 +3986,43 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <div id="s7Boxes" class="boxes"></div>
     </div>
     <div id="s7Out" class="mpanel" aria-live="polite"><span class="hd">The meeting</span><span class="nil">Click a moment, then the bucket it belongs in.</span></div>
+    <div class="row" style="margin-top:10px"><button class="btn ghost mini" id="s7KeyShow" type="button">Show the key without answering</button><span id="s7KeyMsg" class="dim cmsg" role="status" aria-live="polite"></span></div>
     <div id="s7Key" class="mpanel keyhide" style="display:none"></div>
   </div>
 
+  <details class="fold" id="s7Fold"><summary>Then, if there is time: rank the reasons clients leave <small>(a ranking and two notes)</small></summary><div class="foldin">
   <div class="panel s7-rank">
-    <span class="do">Then this: 2 minutes</span>
+    <span class="do">Optional: 2 minutes</span>
     <h4>Rank the Reasons Clients Leave</h4>
-    <p class="hint">Morningstar asked investors who had fired an adviser why. Drag the six reasons into the order you expect, most common first, or move them with the arrows. Lock, then see the survey&rsquo;s order.</p>
+    <p class="hint">Morningstar asked investors who had fired an adviser why. Drag the six reasons into the order you expect, most common first, or move them with the arrows. Lock to see the survey&rsquo;s order beside yours.</p>
     <div class="s7-rankgrid">
       <ol class="s7-ranklist" id="s7Rank" aria-label="Six reasons in your order, most common first. Drag a reason to reorder it, or use its up and down buttons."></ol>
       <div id="s7RankFig" class="s7-rankfig"></div>
     </div>
-    <div class="row s7-rankctl"><button class="btn" id="s7RankLock" type="button">Lock my order</button><button class="btn ghost" id="s7Show" type="button" disabled aria-disabled="true">Show the survey&rsquo;s order</button></div>
-    <div id="s7FactOut" class="mpanel" aria-live="polite"><span class="hd">What the surveys found</span><span class="nil">Order the six, lock, then reveal.</span></div>
+    <div class="row s7-rankctl"><button class="btn" id="s7RankLock" type="button">Lock my order</button><button class="btn ghost mini" id="s7Show" type="button">Show the key without answering</button></div>
+    <div id="s7FactOut" class="mpanel" aria-live="polite"><span class="hd">What the surveys found</span><span class="nil">Order the six, then lock.</span></div>
   </div>
 
   <ul class="pts">
-    <li><b>Draft is not decide.</b> The four tool moments all end with you reading the draft before it moves; the four human moments have nothing to draft.</li>
     <li><b>Why clients leave.</b> Advice quality and the relationship, 32% and 21%, not returns, 11% <span class="conf m" data-src="src-morningstar-fired">M</span>.</li>
     <li><b>The profession agrees.</b> Counselling, values and biases are a tested domain of the exam for the CFP (Certified Financial Planner) mark <span class="conf m" data-src="src-cfp-psychology">M</span>.</li>
+  </ul>
+  </div></details>
+
+  <ul class="pts">
+    <li><b>Draft is not decide.</b> The four tool moments all end with you reading the draft before it moves; the four human moments have nothing to draft.</li>
   </ul>
 
   <p class="deeper">Going deeper: drafting like the four tool moments is now sold as a product. One vendor&rsquo;s adviser plugin drafts notes, emails and updates to the client-records system, and holds each until you approve it <span class="conf h" data-src="src-claude-financial-advisors" data-fact="claude-for-financial-advisors">H</span>. <a href="#s6">Appendix E10</a> runs it through the same four questions as every other tool.</p>
 
   <p class="src">Labotka and Lamas (2023), Morningstar, Why do investors break up with their financial advisor? 184 investors <span class="conf m" data-src="src-morningstar-fired">M</span>. Kinniry and colleagues (2022), Putting a value on your value, Vanguard, as reported <span class="conf m" data-src="src-vanguard-alpha">M</span>. CFP Board (2021), Principal Knowledge Topics: Psychology of Financial Planning, 7% of the exam from March 2022 <span class="conf m" data-src="src-cfp-psychology">M</span>. The eight moments are written from the course&rsquo;s synthetic meeting excerpt <span class="conf l" data-src="src-case">L</span>.</p>
 
-  <div class="check" data-gate="g8"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Place all eight moments, then rank the six reasons and lock.</div></div>
+  <div class="check" data-gate="g8"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Place all eight moments.</div></div>
 </section>
 
 <section class="slide apx" id="s6" data-nav="E10 &middot; New tools" data-insert-after="s7" data-tier="advanced">
-  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>E10 &middot; New Tools, the Same Four Questions</b><span>5 min &middot; advanced &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
-  <div class="eyebrow"><span>Appendix E10 &middot; New tools</span><span class="mins">5 min</span></div>
+  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>E10 &middot; New Tools, the Same Four Questions</b><span>7 min &middot; advanced &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
+  <div class="eyebrow"><span>Appendix E10 &middot; New tools</span><span class="mins">7 min</span></div>
   <h2>New Tools, the Same Four Questions</h2>
   <p class="backl"><a href="#s7">Back to section 04, what stays human</a></p>
   <p class="big">Whatever the new tool is, the same four questions apply: what goes in, where it goes, how you check it, what you keep. A vendor&rsquo;s adviser plugin and a client&rsquo;s own linked assistant answer them very differently. Wire each tool to what it reads and where that goes, and the four answers write themselves.</p>
@@ -4015,7 +4061,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <div id="s6Out" class="mpanel" aria-live="polite"><span class="hd">The four questions</span><span class="nil">Nothing wired yet: 0 of 5 tools. Drag a chip onto a port.</span></div>
     </div>
     <div id="s6Key" class="mpanel keyhide" style="display:none"></div>
-    <div class="row" style="margin-top:10px"><button class="btn ghost mini" id="s6Show" type="button">Show the five wires without wiring</button></div>
+    <div class="row" style="margin-top:10px"><button class="btn ghost mini" id="s6Show" type="button">Show the key without answering</button></div>
   </div>
 
   <ul class="pts">
@@ -4031,8 +4077,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </section>
 
 <section class="slide apx" id="sLib" data-nav="E11 &middot; The firm's library" data-insert-after="s7" data-tier="advanced">
-  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>E11 &middot; One Repository, Every Desk</b><span>5 min &middot; advanced &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
-  <div class="eyebrow"><span>Appendix E11 &middot; The firm&rsquo;s library</span><span class="mins">5 min</span></div>
+  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>E11 &middot; One Repository, Every Desk</b><span>10 min &middot; advanced &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
+  <div class="eyebrow"><span>Appendix E11 &middot; The firm&rsquo;s library</span><span class="mins">10 min</span></div>
   <h2>One Repository, Every Desk</h2>
   <p class="backl"><a href="#s7">Back to section 04, what stays human</a></p>
   <p class="big">Your final project was one workflow in one person&rsquo;s hands. A firm keeps fifteen of them in one repository, approves which plugins and models every desk may use, pushes each update to every desk, and an adviser only ever types the question.</p>
@@ -4051,7 +4097,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     </div>
     <span class="plab">The eleven skills the firm wrote, each with its description. Tick the ones you expect to run.</span>
     <div id="libTicks" class="sLib-ticks" role="group" aria-label="Eleven skills, each with its description. Tick every one you expect to run on the chosen question."></div>
-    <div class="row"><button class="btn" id="libLock" type="button" data-empty data-commit>Lock my ticks and send</button><button class="btn ghost mini" id="libShow" type="button">Send without ticking</button></div>
+    <div class="row"><button class="btn" id="libLock" type="button" data-empty data-commit>Lock my ticks</button><button class="btn ghost mini" id="libShow" type="button">Show the key without answering</button></div>
     <p id="libMsg" class="dim cmsg" role="status" aria-live="polite">Pick or type a question, then tick at least one skill.</p>
     <div id="libFig" class="sLib-fig"></div>
     <div class="row sLib-ctl">
@@ -4076,6 +4122,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       </div>
     </div>
     <div id="libGovOut" class="mpanel" aria-live="polite"><span class="hd">The policy decides</span><span class="nil">Drag a proposal onto a place.</span></div>
+    <div class="row" style="margin-top:10px"><button class="btn ghost mini" id="libGovShow" type="button">Show the key without answering</button></div>
     <div id="libKey" class="mpanel keyhide" style="display:none"></div>
   </div>
 
@@ -4098,7 +4145,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <p class="big">Vote before you read a word of either case. Then the cases, one complication, and a second vote.</p>
 
   <div class="panel" data-task="t-sE5" data-comp="sealed-vote-debate" data-commit-in="button.btn.sel">
-    <span class="do">Do this now: 15 minutes, in four steps</span>
+    <span class="do">Do this now: 12 minutes, in four steps</span>
     <h4>1 &middot; Vote</h4>
     <p class="hint">Pick a, b, c or d. The pick locks, and it opens step 2.</p>
     <span class="qtext"><b>The proposition.</b> As the tool does more of the analysis, an adviser&rsquo;s value moves to the relationship.</span>
@@ -4106,6 +4153,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div class="sE5-stage">
       <div class="sE5-L">
         <div id="e5Vote1" class="sE5-vote" role="group" aria-label="First vote: it locks once cast"></div>
+        <div class="row" style="margin:8px 0 0"><button class="btn ghost mini" id="e5VoteShow" type="button">Show the key without answering</button><span id="e5VoteMsg" class="dim cmsg" role="status" aria-live="polite"></span></div>
         <div class="sE5-ends"><span class="ag">&#9664; agree: the relationship pan</span><span class="dg">disagree: the analysis pan &#9654;</span></div>
         <div id="e5Fig" class="sE5-fig"></div>
       </div>
@@ -4132,11 +4180,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     </div>
   </div>
 
+  <div id="e5After" class="keyhide" style="display:none">
   <ul class="pts">
     <li><b>Both cases have evidence,</b> and the strongest number on each side comes from the same survey.</li>
     <li><b>The judgment is not a pan.</b> Whether the analysis is right stays yours when a tool wrote it; the survey suggests trusting the tool is exactly when checking drops <span class="conf h" data-src="src-lee-cognitive" data-fact="lee-2025-critical-thinking">H</span>.</li>
     <li><b>A discussion&rsquo;s output</b> is the sentence you can now say to a client about what you do that the tool does not.</li>
   </ul>
+  </div>
 
   <p class="src">Labotka and Lamas (2023), Morningstar, read 7 December 2026 <span class="conf m" data-src="src-morningstar-fired">M</span>. Kinniry and colleagues (2022), Vanguard, as reported <span class="conf m" data-src="src-vanguard-alpha">M</span>. Dell&rsquo;Acqua and colleagues (2023), the working paper&rsquo;s abstract, read 8 December 2026 <span class="conf m" data-src="src-dellacqua">M</span>. Lee and colleagues (2025), CHI, opened in full <span class="conf h" data-src="src-lee-cognitive" data-fact="lee-2025-critical-thinking">H</span>. The scale is constructed <span class="conf l" data-src="src-case">L</span>.</p>
 
@@ -4146,7 +4196,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <p class="hint" style="max-width:74ch">The core rows in the outline show a check, and you have typed one sentence below: what do you do for a client that the tool does not? Nothing you type is stored or sent.</p>
     <label class="fl" for="e5Say">Your sentence</label>
     <textarea id="e5Say" rows="2" style="min-height:58px"></textarea>
-    <div class="row"><button class="btn" id="e5SayGo" type="button" data-empty>Hold it up to three tests</button><button class="btn ghost mini" id="e5SayShow" type="button">Show the three tests without a sentence</button></div>
+    <div class="row"><button class="btn" id="e5SayGo" type="button" data-empty>Lock and compare</button><button class="btn ghost mini" id="e5SayShow" type="button">Show the key without answering</button></div>
     <p id="e5SayMsg" class="dim cmsg" role="status" aria-live="polite">Type one sentence first.</p>
     <div id="e5SayRev" class="keyhide" style="display:none">
       <p id="e5SayEcho" class="s5-dated" style="display:none"></p>
@@ -4196,19 +4246,19 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <tr><td>03 &middot; Measure it</td><td>Felt Faster Is Not Faster</td><td class="n">5</td></tr>
       <tr><td>04 &middot; What stays human</td><td>The Cole Meeting: Eight Moments</td><td class="n">5</td></tr>
       <tr><td>05 &middot; Discussion</td><td>Discussion: As the Tool Does the Analysis, Does Your Value Move to the Relationship?</td><td class="n">15</td></tr>
-      <tr class="apxrow"><td>Appendix E3 &middot; Failure types</td><td>Five Ways It Broke, Sessions 1 to 5</td><td class="n">12</td></tr>
-      <tr class="apxrow"><td>Appendix E4 &middot; The builder's turn</td><td>The Builder's Two Minutes</td><td class="n">10</td></tr>
-      <tr class="apxrow"><td>Appendix E7 &middot; Explain it</td><td>Read a Stranger's Package Like an Examiner</td><td class="n">6</td></tr>
+      <tr class="apxrow"><td>Appendix E3 &middot; Failure types</td><td>Five Ways It Broke, Sessions 1 to 5</td><td class="n">8</td></tr>
+      <tr class="apxrow"><td>Appendix E4 &middot; The builder's turn</td><td>The Builder's Two Minutes</td><td class="n">7</td></tr>
+      <tr class="apxrow"><td>Appendix E7 &middot; Explain it</td><td>Read a Stranger's Package Like an Examiner</td><td class="n">11</td></tr>
       <tr class="apxrow"><td>Appendix E8 &middot; Break it</td><td>Six Inputs: Which Ones Break It?</td><td class="n">5</td></tr>
-      <tr class="apxrow"><td>Appendix E9 &middot; Improve it</td><td>A Change You Can Defend</td><td class="n">5</td></tr>
-      <tr class="apxrow"><td>Appendix E2 &middot; Maintenance</td><td>Write the Test Set Before the Model Changes</td><td class="n">14</td></tr>
-      <tr class="apxrow"><td>Appendix E6 &middot; The log</td><td>The Maintenance Log: Five Fields, One Row</td><td class="n">6</td></tr>
-      <tr class="apxrow"><td>Appendix E1 &middot; Rehearsal</td><td>Eight Minutes, Five Beats</td><td class="n">12</td></tr>
-      <tr class="apxrow"><td>Appendix E10 &middot; New tools</td><td>New Tools, the Same Four Questions</td><td class="n">5</td></tr>
-      <tr class="apxrow"><td>Appendix E11 &middot; The firm&rsquo;s library</td><td>One Repository, Every Desk</td><td class="n">5</td></tr>
+      <tr class="apxrow"><td>Appendix E9 &middot; Improve it</td><td>A Change You Can Defend</td><td class="n">7</td></tr>
+      <tr class="apxrow"><td>Appendix E2 &middot; Maintenance</td><td>Write the Test Set Before the Model Changes</td><td class="n">7</td></tr>
+      <tr class="apxrow"><td>Appendix E6 &middot; The log</td><td>The Maintenance Log: Five Fields, One Row</td><td class="n">10</td></tr>
+      <tr class="apxrow"><td>Appendix E1 &middot; Rehearsal</td><td>Eight Minutes, Five Beats</td><td class="n">11</td></tr>
+      <tr class="apxrow"><td>Appendix E10 &middot; New tools</td><td>New Tools, the Same Four Questions</td><td class="n">7</td></tr>
+      <tr class="apxrow"><td>Appendix E11 &middot; The firm&rsquo;s library</td><td>One Repository, Every Desk</td><td class="n">10</td></tr>
       <tr class="nosum"><td>Break</td><td>Posted as a clock time, not a duration</td><td class="n">15</td></tr>
       <tr class="nosum"><td>Reserve</td><td>Transitions and overrun, inside the 180-minute block</td><td class="n">15</td></tr>
-      <tr class="alloc"><td>Allocated</td><td>Core 45 + appendix 80; the core alone runs 45 minutes, and fits the hour</td><td class="n">125</td></tr>
+      <tr class="alloc"><td>Allocated</td><td>Core 45 + appendix 83; the core alone runs 45 minutes, and fits the hour</td><td class="n">128</td></tr>
     </tbody>
 <!-- APXBUDGET:END -->
   </table>
@@ -4219,10 +4269,11 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <p style="max-width:74ch;font-size:var(--fs-small)">Every external figure carries a confidence label. <strong>H</strong>: checked directly against the named source. <strong>M</strong>: reported by a secondary source, derived from a stated relationship, or taken from a summary of a page that could not be opened directly. <strong>L</strong>: an illustration constructed for this lesson, not a published figure.</p>
     <ol class="srcs">
 <!-- SOURCES:BEGIN v1 -->
-<!-- generated by scripts/inject-sources.mjs from SOURCES.md — sha256 f895e197b45a035143f971bdbf2c7d09b9b94828ffefb42ef0fe42a7276dda6f -->
+<!-- generated by scripts/inject-sources.mjs from SOURCES.md — sha256 093c90ce67c9ebfcfaddd1ed9fdf85534646c4d4c1b1dadc7a5f9c175f94eee6 -->
       <li id="src-investmentnews-t3-2026">Almazora, L. (2026, March 11). <em>AI moves from novelty to backbone as advisors reshape their fintech stacks</em>. InvestmentNews, reporting the 2026 T3 / Inside Information Software Survey. <a href="https://www.investmentnews.com/fintech/ai-moves-from-novelty-to-backbone-as-advisors-reshape-fintech-stacks/265643">investmentnews.com</a> Used for: that the survey tracked 14 note-taking tools, a category counted for the first time (Appendix E10). <span class="conf m" data-src="src-investmentnews-t3-2026">M</span></li>
       <li id="src-anthropic-terms">Anthropic. <em>Consumer Terms of Service, Commercial Terms of Service and Privacy Policy</em>. Anthropic, anthropic.com/legal. <a href="https://www.anthropic.com/legal/commercial-terms">anthropic.com/legal/commercial-terms</a> Retrieved 2026, October 27. Used for: the consumer training default behind the chat assistant's Where answer (Appendix E10). <span class="conf h" data-src="src-anthropic-terms">H</span></li>
       <li id="src-memory">Anthropic. <em>Use Claude's chat search and memory to build on previous context</em>. support.claude.com article 11817273. <a href="https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context">support.claude.com</a> Retrieved 2026, December 8. Used for: that deleting a chat leaves the memory entries made from it, behind the memory sorter (Appendix E6). <span class="conf h" data-src="src-memory">H</span></li>
+      <li id="src-anthropic-mcp">Anthropic. (2024, November 25). <em>Introducing the Model Context Protocol</em>. Anthropic. <a href="https://www.anthropic.com/news/model-context-protocol">anthropic.com/news/model-context-protocol</a> Retrieved 2026, December 8. Used for: that MCP, the Model Context Protocol, is the open standard behind connectors (glossary, appendix terms; the landing for the pointer on the setup page). <span class="conf h" data-src="src-anthropic-mcp">H</span></li>
       <li id="src-anthropic-deprecations">Anthropic. (2026, November 23). <em>Model deprecations</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/about-claude/model-deprecations">platform.claude.com/docs/en/about-claude/model-deprecations</a> Retrieved 2026, December 7. Other sessions cite other retrievals of this page. Used for: the two lifecycle words (deprecated, retired), the notice of at least 60 days, the sentence "Requests to retired models fail.", and the deprecation, retirement and not-sooner-than dates behind the Case 5 opener and its since-then lines (§01), the stop-date task, its calendar and the gate panel (§02), and the dated rows in Appendices E2 and E6. <span class="conf h" data-src="src-anthropic-deprecations">H</span></li>
       <li id="src-claude-code-skills">Anthropic. (2026). <em>Extend Claude with skills</em>. Claude Code documentation, code.claude.com. <a href="https://code.claude.com/docs/en/skills">code.claude.com/docs/en/skills</a> Retrieved 2026, October 27. Used for: that a skill is one described file, that the description is what triggers it, that an organisation can distribute skills centrally, and that a skill's model field sets the model only when the skill is run by name (§02 bullets; Appendix E11 One Repository, Every Desk). <span class="conf h" data-src="src-claude-code-skills">H</span></li>
       <li id="src-claude-code-marketplace">Anthropic. (2026). <em>Create a marketplace</em>. Claude Code documentation, code.claude.com. <a href="https://code.claude.com/docs/en/plugins/create-marketplace">code.claude.com/docs/en/plugins/create-marketplace</a> Retrieved 2026, October 27. Used for: the repository card in Appendix E11: one catalogue file, one git repository, the add-and-install step. <span class="conf h" data-src="src-claude-code-marketplace">H</span></li>
@@ -4288,7 +4339,7 @@ var REVEALS=[];
 function mkSorter(cfg){
  var L=cfg.list,B=cfg.boxes,O=cfg.out,K=cfg.key,items=cfg.items,bk=cfg.buckets;
  if(!L||!B||!O)return null;
- var sel=-1,placed={},score=0,lboxes=[];
+ var sel=-1,placed={},score=0,lboxes=[],auto={},nAuto=0;
  function nameOf(k){for(var i=0;i<bk.length;i++)if(bk[i].k===k)return (i+1)+' · '+bk[i].t;return k}
  function draw(){
   var done=Object.keys(placed).length;
@@ -4302,9 +4353,9 @@ function mkSorter(cfg){
   if(Object.keys(placed).length<items.length&&!document.body.classList.contains('reveal'))return;
   var h='<span class="hd">Answer key</span>';
   items.forEach(function(p,i){var got=placed[i],ok=got===p.k;
-   h+=(got!==undefined?(ok?'<span class="good">✓</span> ':'<span class="flag">✗</span> '):'· ')+(i+1)+'. '+esc(p.t)+': '+esc(nameOf(p.k))+
+   h+=(got!==undefined&&!auto[i]?(ok?'<span class="good">✓</span> ':'<span class="flag">✗</span> '):'· ')+(i+1)+'. '+esc(p.t)+': '+esc(nameOf(p.k))+
       '<br><span class="kw">'+esc(p.w)+'</span><br><br>'});
-  h+='<span class="hd">Score</span>'+score+' of '+items.length+(cfg.after?'<br><br>'+cfg.after:'');
+  h+='<span class="hd">Score</span>'+(nAuto===items.length?'Key shown without an answer.':score+' of '+(items.length-nAuto)+(nAuto?' placed by you; '+nAuto+' shown by the key':''))+(cfg.after?'<br><br>'+cfg.after:'');
   K.className='mpanel has keyhide';K.innerHTML=h;K.style.display='block';
  }
  function fire(i,k,ok){
@@ -4314,14 +4365,14 @@ function mkSorter(cfg){
   if(ev)try{L.dispatchEvent(ev)}catch(e3){}
  }
  /* one placement, by click or by drop */
- function placeItem(i,k){
+ function placeItem(i,k,byKey){
   if(i<0||i>=items.length||placed[i]!==undefined)return;
   var it=items[i],ok=it.k===k,ul=null;
   for(var j=0;j<lboxes.length;j++)if(lboxes[j].k===k)ul=lboxes[j].ul;
   if(!ul)return;
-  placed[i]=k;if(ok)score++;
-  var li=document.createElement('li');li.className=ok?'good':'flag';
-  li.innerHTML='<b>'+(ok?'✓':'✗')+'</b>'+(i+1)+'. '+esc(it.t)+'<span>'+(ok?'':'Belongs under “'+esc(nameOf(it.k))+'”. ')+esc(it.w)+'</span>';
+  placed[i]=k;if(byKey){auto[i]=1;nAuto++}else if(ok)score++;
+  var li=document.createElement('li');li.className=byKey?'':(ok?'good':'flag');
+  li.innerHTML='<b>'+(byKey?'·':ok?'✓':'✗')+'</b>'+(i+1)+'. '+esc(it.t)+'<span>'+(ok?'':'Belongs under “'+esc(nameOf(it.k))+'”. ')+esc(it.w)+'</span>';
   ul.appendChild(li);
   var ch=L.children[i];
   if(ch){ch.classList.remove('act');ch.classList.add('done');ch.setAttribute('aria-pressed','false')}
@@ -4347,8 +4398,11 @@ function mkSorter(cfg){
   targets:function(){return lboxes.map(function(b){return {el:b.el,data:b.k}})},
   onDrop:function(i,k){placeItem(i,k)}
  });
- draw();REVEALS.push(showKey);
- return {showKey:showKey,place:placeItem};
+ /* the show path: every unplaced item goes where it belongs, marked as shown, never by a scripted click */
+ function showAll(){items.forEach(function(p,i){if(placed[i]===undefined)placeItem(i,p.k,true)});showKey()}
+ draw();REVEALS.push(showAll);
+ if(cfg.show)mkShow(cfg.show,showAll,cfg.showMsg);
+ return {showKey:showKey,place:placeItem,showAll:showAll};
 }
 
 /* ===== shared quiz (family 3): options lock on the first pick; feedback is
@@ -4401,6 +4455,21 @@ function copyText(txt,msg){
    button opens the same key with no answer and earns no outline check; Shift+U
    opens it through REVEALS. data-empty tells the outline that a lock press on
    an empty answer is not a commit. State is in variables; nothing is stored. ===== */
+/* Control standard (instructor decision, 2026-12-10). A key opened without an answer earns nothing:
+   showing(fn) runs a reveal with the work-along cues switched off, and mkShow wires the one on-screen
+   control, "Show the key without answering", to it. Shift+U runs every REVEALS entry the same way. */
+/* every box on the page that can scroll sideways (tables and wide figures), found once after load */
+var SCROLLBOXES=null;
+function scrollers(){
+ if(!SCROLLBOXES){SCROLLBOXES=[].slice.call(document.querySelectorAll('.wrap div,.wrap pre,.wrap figure')).filter(function(e){var o=getComputedStyle(e).overflowX;return o==='auto'||o==='scroll'})}
+ SCROLLBOXES.forEach(function(w){
+  if(w.scrollWidth>w.clientWidth+1){w.classList.add('scrolls');w.setAttribute('tabindex','0');w.setAttribute('role','region');if(!w.getAttribute('aria-label')){w.setAttribute('aria-label','Scrolls sideways');w.setAttribute('data-sl','1')}}
+  else if(w.classList.contains('scrolls')){w.classList.remove('scrolls');w.removeAttribute('tabindex');w.removeAttribute('role');if(w.getAttribute('data-sl')){w.removeAttribute('aria-label');w.removeAttribute('data-sl')}}})}
+window.addEventListener('resize',scrollers);window.addEventListener('load',function(){setTimeout(scrollers,300)});
+document.addEventListener('toggle',function(){try{scrollers()}catch(e){}},true);
+document.addEventListener('click',function(){setTimeout(function(){try{scrollers()}catch(e){}},60)});
+function showing(fn){var was=window.__S5SHOW;window.__S5SHOW=1;try{fn()}catch(e){}window.__S5SHOW=was}
+function mkShow(btn,fn,msg){if(!btn)return;btn.addEventListener('click',function(){if(btn.disabled)return;showing(fn);btn.disabled=true;if(msg)msg.textContent='Key shown without an answer.'})}
 function setEmpty(btn,e){if(!btn)return;if(e)btn.setAttribute('data-empty','');else btn.removeAttribute('data-empty')}
 function mkPick(host,labels,opt){
  opt=opt||{};var on=[],frozen=false,btns=[];
@@ -4425,9 +4494,9 @@ function wireLock(cfg){
  function upd(){if(!done)setEmpty(cfg.lock,cfg.empty())}
  function go(ans){if(done)return;done=true;cfg.lock.disabled=true;if(cfg.show)cfg.show.disabled=true;
   if(cfg.msg)cfg.msg.textContent=ans?'Locked. Your answer cannot change now.':'Key shown without a locked answer.';
-  cfg.reveal(ans);if(ans&&cfg.gate&&typeof mark==='function')mark(cfg.gate)}
+  if(ans)cfg.reveal(ans);else showing(function(){cfg.reveal(false)});if(ans&&cfg.gate&&typeof mark==='function')mark(cfg.gate)}
  cfg.lock.addEventListener('click',function(){if(done)return;
-  if(cfg.empty()){if(cfg.msg)cfg.msg.textContent=cfg.emptyMsg||'Give an answer first, or use the other button to see the key without one.';return}
+  if(cfg.empty()){if(cfg.msg)cfg.msg.textContent=(typeof cfg.emptyMsg==='function'?cfg.emptyMsg():cfg.emptyMsg)||'Give an answer first, or use the other button to see the key without answering.';return}
   go(true)});
  if(cfg.show)cfg.show.addEventListener('click',function(){go(false)});
  REVEALS.push(function(){go(false)});
@@ -4613,7 +4682,7 @@ function tween(ms,step,done){
 var S5STATE={s5:null,s3:null,s4:null,trials:0,paper:0,mine:0,gates:{}};
 /* s5 holds three tasks (the clock, the six bars, your own task) and one work-along cue, g6: it completes when a guess
    and a pick are both locked and the own-task panel has been used (F25). A show-without-answering press sets none of them. */
-function s5Gate(){if(S5STATE.trials&&S5STATE.paper&&S5STATE.mine&&typeof mark==='function')mark('g6')}
+function s5Gate(){if(S5STATE.trials&&S5STATE.paper&&typeof mark==='function')mark('g6')}
 
 /* ---------- rail + instructor override ---------- */
 var secs=[].slice.call(document.querySelectorAll('section.slide')),rail=$('rail');
@@ -4634,19 +4703,14 @@ document.addEventListener('keydown',function(e){
   var ae=document.activeElement,tg=(ae&&ae.tagName)||'';
   if(tg==='TEXTAREA'||tg==='INPUT'||(ae&&ae.isContentEditable))return;
   if(e.shiftKey&&(e.key==='U'||e.key==='u')){
-    document.body.classList.toggle('reveal');
-    var on=document.body.classList.contains('reveal');
-    $('ovr').textContent=on?'Override on · all answers revealed':'Shift+U · reveal all answer panels';
-    /* switching the override off closes only what the override opened: an answer
-       panel the learner had already earned stays open */
-    [].slice.call(document.querySelectorAll('.keyhide')).forEach(function(el){
-      if(on){el.setAttribute('data-pre',el.style.display==='block'?'1':'0');el.style.display='block'}
-      else el.style.display=el.getAttribute('data-pre')==='1'?'block':'none';
-    });
-    if(on){
-      REVEALS.forEach(function(f){try{f()}catch(err){}});
-      [].slice.call(document.querySelectorAll('[data-gate]')).forEach(function(c){mark(c.dataset.gate)});
-    }
+    /* one-way: the first press opens every key and the label says so; a second press does nothing.
+       It earns no outline check and ticks no work-along cue (showing() switches the cues off). */
+    if(document.body.classList.contains('reveal'))return;
+    document.body.classList.add('reveal');
+    $('ovr').textContent='Every key shown';
+    [].slice.call(document.querySelectorAll('.keyhide')).forEach(function(el){el.style.display='block'});
+    [].slice.call(document.querySelectorAll('details.fold')).forEach(function(d){d.open=true});
+    REVEALS.forEach(function(f){showing(f)});
   }});
 /* ===== Session 5 shared data. ONE sample workflow runs through Appendices E7, E8 and E9 (the old §02 to §04)
    and Appendices E1, E2 and E4, so it is defined once, here, and every section reads it.
@@ -4734,9 +4798,8 @@ var S5FIXES=[
 /* ----- section s0 ----- */
 try{
 /* ================= s0 · Session 4 retrieval bridge, then the five-stop ring =================
-   Beat 1: three recall items from Session 4's core (the personal-plan training switch, the
-   trade-plus-town re-identification, the record an examiner can re-run). mkQuiz marks g1; the
-   figure never marks.
+   Beat 1: four recall items, one from each of Sessions 1 to 4 (Pass G). mkQuiz marks g1; the
+   figure never marks. The ring panel opens once the bridge is answered or shown.
    Beat 2: a box in the middle labelled with a model generation, inside a ring of five stops, one
    per session. "Advance the model" swaps the box (label, border, stamp, a small size tween); the
    ring never changes. Clicking a stop lights it, marks it seen and writes its principle, its
@@ -4805,6 +4868,7 @@ function bridgeStrip(){
 function bridgeGap(){
  var g=$('bridgeGap');if(!g)return;
  if(bm.indexOf(null)>=0){g.textContent='';return}
+ var fr=$('s0Frame');if(fr)fr.hidden=false;
  if(bm.indexOf('shown')>=0&&bm.indexOf('ok')<0&&bm.indexOf('bad')<0){g.textContent='Answers shown without a pick. Each stop on the ring below still says where its habit comes back in this session.';return}
  var right=bm.filter(function(x){return x==='ok'}).length,miss=[];
  bm.forEach(function(x,k){if(x==='bad')miss.push(k)});
@@ -4934,7 +4998,7 @@ function render(){
  var h='',fin=nSeen()===5;
  if(mode==='start'){
   out.className='mpanel';
-  out.innerHTML='<span class="hd">Around the model</span><span class="nil">Answer the four questions above, then click a stop.</span>';return;
+  out.innerHTML='<span class="hd">Around the model</span><span class="nil">Click a stop.</span>';return;
  }
  if(mode==='adv'){
   h='<span class="hd">Advance '+nAdv+' · in the middle: '+esc(GENS[gen])+'</span>';
@@ -4995,6 +5059,7 @@ REVEALS.push(function(){
  }catch(e){}
 });
 })();
+try{var s0fr=$('s0Frame');if(s0fr&&!document.body.classList.contains('reveal'))s0fr.hidden=true}catch(e0){}
 }catch(err){try{console.warn("section s0 failed:",err&&err.message)}catch(_){}}
 /* ----- section sCase ----- */
 try{
@@ -5037,8 +5102,8 @@ function paint(){
  all('[data-cs]',stepsEl).forEach(function(b){var on=(+b.getAttribute('data-cs')===pickS);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');if(locked)b.setAttribute('aria-disabled','true')});
  all('[data-cw]',whyEl).forEach(function(b){var on=(b.getAttribute('data-cw')===pickW);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');if(locked)b.setAttribute('aria-disabled','true')});
  var ready=pickS>=0&&pickW!==null;
- commit.disabled=locked||!ready;if(skip)skip.disabled=locked;
- if(!locked)msg.textContent=ready?'Ready. Commit both answers.':'Pick a step and a reason.';
+ commit.disabled=locked;setEmpty(commit,!ready);if(skip)skip.disabled=locked;
+ if(!locked)msg.textContent=ready?'Ready. Lock both.':'Pick a step and a reason.';
 }
 function table(committed){
  return STEPS.map(function(s,i){
@@ -5078,7 +5143,7 @@ function show(committed){
  out.className='readout on';out.innerHTML=d;
  tbl.innerHTML=table(committed);
  reveal.style.display='block';
- msg.textContent=committed?'Committed. The reveal is open below.':'Opened without committing.';
+ msg.textContent=committed?'Locked. Your answer cannot change now.':'Key shown without a locked answer.';
  paint();tally();
 }
 stepsEl.addEventListener('click',function(e){var b=e.target&&e.target.closest?e.target.closest('[data-cs]'):null;if(!b||locked)return;pickS=+b.getAttribute('data-cs');paint()});
@@ -5086,13 +5151,14 @@ whyEl.addEventListener('click',function(e){var b=e.target&&e.target.closest?e.ta
 all('input',tin).concat(tin2?all('input',tin2):[]).forEach(function(i){i.addEventListener('input',tally)});
 commit.onclick=function(){
  try{
-  if(locked||pickS<0||pickW===null)return;
+  if(locked)return;
+  if(pickS<0||pickW===null){msg.textContent=(pickS<0&&pickW===null?'Pick a step and a reason first':pickS<0?'Pick a step first: you have a reason':'Pick a reason first: you have a step')+', or use the other button to see the key without answering.';return}
   show(true);
   try{reveal.focus({preventScroll:true})}catch(e1){}
   try{if(reveal.scrollIntoView)reveal.scrollIntoView({block:'nearest'})}catch(e2){}
  }catch(e){}
 };
-if(skip)skip.onclick=function(){try{if(!locked)show(false)}catch(e){}};
+if(skip)skip.onclick=function(){try{if(!locked)showing(function(){show(false)})}catch(e){}};
 REVEALS.push(function(){try{if(!locked)show(false)}catch(e){}});
 
 /* ---- call 2: the count out of eight ---- */
@@ -5102,7 +5168,7 @@ var nPick=mkPick($('c5N'),nums,{change:function(){lk2.upd()}});
 function icons(ok,you){var h='<div class="icons" role="img" aria-label="'+ok+' of 8 drafts kept the layout'+(you>=0?'; your count was '+you:'')+'">';
  for(var i=0;i<8;i++)h+='<i class="'+(i<ok?'ok':'bad')+(you>=0&&i<you?' you':'')+'">'+(i<ok?'✓':'⚑')+'</i>';return h+'</div>'}
 var lk2=wireLock({lock:$('c5Lock2'),show:$('c5Show2'),msg:$('c5Msg2'),empty:function(){return nPick.one()<0},
- emptyMsg:'Pick a count from 0 to 8 first, or show the count without one.',
+ emptyMsg:'Pick a count from 0 to 8 first, or use the other button to see the key without answering.',
  reveal:function(ans){
   var g=ans?nPick.one():-1;nPick.freeze([NEW_OK],!!ans);
   var h='<span class="striplab">Replacement, same prompt'+(g>=0?' · the gold outline is your count':'')+'</span>'+icons(NEW_OK,g)+
@@ -5219,7 +5285,7 @@ function reveal(ans){
  out.innerHTML=h;
  rev.style.display='block';drawCal();
 }
-var wl=wireLock({lock:lock,show:showB,msg:msg,empty:function(){return !none&&pick.get().length===0},emptyMsg:'Tick at least one line or press None of them first, or use the other button to see the calendar without ticking.',reveal:reveal});
+var wl=wireLock({lock:lock,show:showB,msg:msg,empty:function(){return !none&&pick.get().length===0},emptyMsg:'Tick at least one line or press None of them first, or use the other button to see the key without answering.',reveal:reveal,gate:'g2'});
 })();
 /* ================= beat 2 · the gate and the scorecard =================
    Two slots on a skill card; five rules in a tray. A rule is placed by drag (mkDrag) or by
@@ -5411,7 +5477,7 @@ function advance(){
  locked=true;step++;
  hist[step]=outcome(slot.gate,slot.qual,step);
  paintTray();paintFig();readout('','');
- if(step===3){showKey();if(!gated2){gated2=true;if(typeof mark==='function')mark('g2')}}
+ if(step===3){showKey()}
 }
 function showKey(){
  if(!gkey)return;
@@ -5458,12 +5524,13 @@ if(typeof mkDrag==='function')mkDrag({
  onDrop:function(k,kind){place(k,kind)},
  onMiss:function(k){readout('Dropped outside the card: '+esc(RULE[k].s+' · '+RULE[k].t)+' is back in the tray.','kw')}
 });
-REVEALS.push(function(){
+function gShow(){
  try{
   if(step<3){resetAll();slot.gate='two';slot.qual='score';paintTray();while(step<3)advance()}
   showKey();
  }catch(e){}
-});
+}
+REVEALS.push(gShow);mkShow($('s1GShow'),gShow);
 paintTray();paintFig();readout('','');
 })();
 })();
@@ -5544,7 +5611,7 @@ var ROW='Input: ____ | Should return: ____ | Model and date: ____ | Result: ____
 var TPLTXT=[ROW,ROW,ROW].join('\n');
 if(TPL)TPL.textContent=TPLTXT;
 if(CP)CP.onclick=function(){try{copyText(TPLTXT,CPM)}catch(e){}};
-var wl=wireLock({lock:lock,show:showB,msg:msg,empty:function(){return pick.get().length!==3},emptyMsg:'Tick exactly three inputs first, or use the other button to see the run without picking a set.',reveal:reveal});
+var wl=wireLock({lock:lock,show:showB,msg:msg,empty:function(){return pick.get().length!==3},emptyMsg:'Tick exactly three inputs first, or use the other button to see the key without answering.',reveal:reveal});
 })();
 }catch(err){try{console.warn("section sE2 failed:",err&&err.message)}catch(_){}}
 /* ----- section sE6 ----- */
@@ -5609,8 +5676,8 @@ function paint(){
   if(!locked)cells[fi].className='sE6-cell'+(has?' set':'');
  });
  var n=nPicked();
- LOCK.disabled=locked||n<F.length;
- MSG.textContent=locked?'Locked. The key is below.':(n<F.length?n+' of '+F.length+' fields picked.':'All five picked. Lock the row.');
+ LOCK.disabled=locked;setEmpty(LOCK,n<F.length);
+ MSG.textContent=locked?(shownOnly?'Key shown without a locked answer.':'Locked. Your answer cannot change now.'):(n<F.length?n+' of '+F.length+' fields picked.':'All five picked. Lock the row.');
 }
 function choose(fi,oi){if(locked)return;pick[fi]=oi;paint()}
 function rightOf(f){for(var i=0;i<f.o.length;i++)if(f.o[i].ok)return f.o[i]; return f.o[0]}
@@ -5627,8 +5694,11 @@ function keyHtml(){
  return h+'</ul>';
 }
 function showKey(){if(KEY){KEY.innerHTML=keyHtml();KEY.style.display='block'}}
+var shownOnly=false;
 function lockRow(){
- if(locked||nPicked()<F.length)return;
+ if(locked)return;
+ if(nPicked()<F.length){var miss=[];F.forEach(function(f,fi){if(pick[fi]===undefined)miss.push(f.l)});
+  MSG.textContent='Pick an entry for '+miss.join(', ')+' first, or use the other button to see the key without answering.';return}
  locked=true;
  var right=0;
  F.forEach(function(f,fi){
@@ -5657,7 +5727,7 @@ if(TPL)TPL.textContent=TPLTXT;
 if(CP)CP.onclick=function(){try{copyText(TPLTXT,CPM)}catch(e){}};
 
 REVEALS.push(function(){try{showKey()}catch(e){}});
-if(SHOWK)SHOWK.onclick=function(){try{showKey();SHOWK.disabled=true;if(!locked)MSG.textContent='Key shown without a locked row.'}catch(e){}};
+if(SHOWK)SHOWK.onclick=function(){try{showKey();SHOWK.disabled=true;if(!locked){locked=true;shownOnly=true;paint()}}catch(e){}};
 paint();
 
 /* ---------- the memory review: five entries, three places (button rows; each press is judged at once) ---------- */
@@ -5700,7 +5770,7 @@ M.forEach(function(m,i){
  m.show=function(){if(done[i])return;done[i]=true;pk.freeze([m.k],false);w.textContent=Z[m.k]+'. '+m.w;placed++};
 });
 function showAll(){M.forEach(function(m){m.show()});if(msg)msg.textContent='Key shown.';if(out&&!out.textContent)out.textContent='2 rules were living in memory instead of the file.';if(showB)showB.disabled=true}
-if(showB)showB.onclick=function(){try{showAll()}catch(e){}};
+if(showB)showB.onclick=function(){try{showing(showAll)}catch(e){}};
 REVEALS.push(function(){try{showAll()}catch(e){}});
 })();
 })();
@@ -6023,12 +6093,13 @@ if(copyB)copyB.onclick=guard(function(){
  copyText(explText(true),msg);
 });
 
-REVEALS.push(function(){
+function s2Show(){
  phrases.forEach(function(ph){landCore(ph)});
  st.gap.tier=1;st.gap.data=1;st.sel=-1;st.miss='';st.acted=true;
  st.line='<span class="good">Everything placed.</span>';st.note='';
  finishIfFull();draw();
-});
+}
+REVEALS.push(s2Show);mkShow($('s2Show'),s2Show,$('s2ShowMsg'));
 draw();
 })();
 
@@ -6164,7 +6235,8 @@ if(typeof mkDrag==='function')mkDrag({
  onDrop:function(i,z){place(i,z)},
  onMiss:function(i){held=-1;paintZones();readout('Dropped outside the three places: '+esc(FILES[i].n)+' is back in the pile.','kw')}
 });
-REVEALS.push(function(){try{for(var i=0;i<N;i++)if(placed[i]===undefined)place(i,FILES[i].z);showKey()}catch(e){}});
+function pkShow(){try{for(var i=0;i<N;i++)if(placed[i]===undefined)place(i,FILES[i].z);showKey()}catch(e){}}
+REVEALS.push(pkShow);mkShow($('s2PkShow'),pkShow,$('s2PkShowMsg'));
 paintZones();paintMeter();readout('','');
 })();
 }catch(err){try{console.warn("section s2 failed:",err&&err.message)}catch(_){}}
@@ -6329,7 +6401,7 @@ function writeOut(){
   out.innerHTML='';out.appendChild(el('span','hd','Result'));
   var ids=pickIds(),n=ids.length;
   if(!ran){
-    if(!n)out.appendChild(txtSpan('nil','Tick up to three inputs, lock your prediction, then run all six.'));
+    if(!n)out.appendChild(txtSpan(needPick?'kw':'nil',needPick?'Tick at least one input first, or use the other button to see the key without answering.':'Tick up to three inputs, lock your prediction, then run all six.'));
     else if(!locked)out.appendChild(txtSpan('kw','You picked '+numList(ids)+'. Lock when you are sure, or change your mind first.'));
     else out.appendChild(txtSpan('kw','Locked on '+numList(ids)+'. Now run all six and watch the stamps land.'));
     if(refused){out.appendChild(document.createElement('br'));out.appendChild(txtSpan('flag','Three is the limit: unpick one before you pick another.'))}
@@ -6337,12 +6409,12 @@ function writeOut(){
   }
   if(!finished){out.appendChild(txtSpan('nil','Running all six. Watch each brief draw, then its stamp.'));out.className='mpanel';return}
   var t=tally();
-  out.appendChild(txtSpan('s3-sum',t.broke+' of '+N+' broke. You called '+t.called+' of '+t.broke+', '+plural(t.fa,'false alarm')+'.'));
+  out.appendChild(txtSpan('s3-sum',noPick?t.broke+' of '+N+' broke. Key shown without a prediction.':t.broke+' of '+N+' broke. You called '+t.called+' of '+t.broke+', '+plural(t.fa,'false alarm')+'.'));
   S5INPUTS.forEach(function(it,i){
     if(it.ok)return;
     var L=el('span','s3-line');
     L.appendChild(el('span','nb bad',String(i+1)));
-    var nm=el('b');nm.textContent=it.n+(picked[it.id]?' · called':' · missed');L.appendChild(nm);
+    var nm=el('b');nm.textContent=it.n+(noPick?'':(picked[it.id]?' · called':' · missed'));L.appendChild(nm);
     L.appendChild(txtSpan('s3-why',it.why));
     out.appendChild(L);
   });
@@ -6412,13 +6484,14 @@ function toggle(i){
   else{picked[id]=1;refused=false}
   paintPick(i);setCount();
   var n=pickIds().length;
-  lockB.disabled=!n;
-  if(n)lockB.removeAttribute('aria-disabled');else lockB.setAttribute('aria-disabled','true');
+  setEmpty(lockB,!n);
   setCap(n?n+' picked: '+numList(pickIds())+'. Lock, then run.':'Tick up to three inputs: a dashed ring marks each pick.');
   label();writeOut();
 }
+var noPick=false,needPick=false;
 function lock(){
-  if(locked||ran||!pickIds().length)return;
+  if(locked||ran)return;
+  if(!pickIds().length){needPick=true;writeOut();return}
   locked=true;refused=false;
   var hadF=document.activeElement===lockB;
   tiles.forEach(function(t){t.b.disabled=true;t.b.setAttribute('aria-disabled','true')});
@@ -6447,15 +6520,21 @@ lockB.addEventListener('click',function(){try{lock()}catch(err){try{console.warn
 runB.addEventListener('click',function(){try{run(false)}catch(err){try{console.warn('s3 run failed:',err&&err.message)}catch(_){}}});
 
 /* the instructor override: a learner's own picks are kept; with none, the three that break */
-REVEALS.push(function(){
+/* the show path: with picks, they are locked as they stand; with none, the six run with no prediction marked */
+function s3Show(){
   if(!ran){
-    if(!locked){if(!pickIds().length){toggle(1);toggle(3);toggle(4)}lock()}
+    if(!locked){
+      if(pickIds().length)lock();
+      else{noPick=true;locked=true;tiles.forEach(function(t){t.b.disabled=true;t.b.setAttribute('aria-disabled','true')});lockB.disabled=true;root.classList.add('locked')}
+    }
     run(true);
   }else if(!finished)finish();
   showKey();
-});
+}
+REVEALS.push(s3Show);
+(function(){var sb=$('s3Show');if(!sb)return;mkShow(sb,s3Show);lockB.addEventListener('click',function(){if(locked)sb.disabled=true})})();
 
-lockB.setAttribute('aria-disabled','true');runB.setAttribute('aria-disabled','true');
+setEmpty(lockB,true);runB.setAttribute('aria-disabled','true');
 setCount();setCap('Tick up to three inputs: a dashed ring marks each pick.');label();writeOut();buildKey();
 })();
 }catch(err){try{console.warn("section s3 failed:",err&&err.message)}catch(_){}}
@@ -6642,13 +6721,13 @@ function place(i,j){
 }
 function colClick(c,viaKey){
  var s=selIdx();if(s<0||n>=N)return;
- var lb=lanes()[c];if(!lb)return;
- lb.click();
+ var lb=lanes()[c];if(!lb||!BK[c]||!SORT)return;
+ SORT.place(s,BK[c].k);
  if(viaKey)focusNext(s);
 }
 
 /* ---------- the sorter, and the figure listening on it ---------- */
-mkSorter({list:L,boxes:B,out:O,key:K,items:ITEMS,buckets:BK,gate:'ga3',label:'Progress',after:AFTER});
+var SORT=mkSorter({list:L,boxes:B,out:O,key:K,items:ITEMS,buckets:BK,gate:'ga3',label:'Progress',after:AFTER,show:$('e3Show'),showMsg:$('e3ShowMsg')});
 syncChips();
 
 function up(e,c){while(e&&e!==B&&e!==L&&e!==document){if(e.classList&&e.classList.contains(c))return e;e=e.parentNode}return null}
@@ -6664,20 +6743,8 @@ L.addEventListener('sorter:placed',function(e){
 });
 paint();
 
-/* Shift+U: place every remaining failure where it belongs, through the sorter,
-   so the lanes, the key, the gate and the figure all reach their final state */
-REVEALS.push(function(){
- try{
-  if(!document.body.classList.contains('reveal'))return;
-  for(var i=0;i<N;i++){
-   if(placed[i]!==undefined)continue;
-   var ch=L.children[i];if(!ch||ch.disabled)continue;
-   ch.click();
-   var lb=lanes()[laneOf(ITEMS[i].k)];if(lb)lb.click();
-  }
-  paint();
- }catch(e){}
-});
+/* Shift+U and the show button: mkSorter's own show path places every remaining failure (no scripted click),
+   and the figure follows through sorter:placed */
 })();
 }catch(err){try{console.warn("section sE3 failed:",err&&err.message)}catch(_){}}
 /* ----- section s4 ----- */
@@ -6924,10 +6991,11 @@ rows.addEventListener('click',function(e){
   }catch(err){try{console.warn('s4 pick failed:',err&&err.message)}catch(_){}}
 });
 
-REVEALS.push(function(){
+function s4Show(){
   for(var i=0;i<N;i++){var f=S5FIXES[i];pick[f.k]='check';setBtns(i);verdict(i);var inp=inputFor(f.k);if(inp){tiles[inp.id].note='';setTile(inp.id,true,false)}}
   flagMsg='';update();
-});
+}
+REVEALS.push(s4Show);mkShow($('s4Show'),s4Show);
 
 update();
 })();
@@ -7126,7 +7194,7 @@ NX.onclick=function(){try{
 }catch(e){}};
 
 show(0);
-REVEALS.push(function(){
+function e4Show(){
  try{
   var guard=0;
   while(!done&&guard++<12){
@@ -7135,7 +7203,8 @@ REVEALS.push(function(){
   }
   showKey();
  }catch(e){}
-});
+}
+REVEALS.push(e4Show);mkShow($('e4Show'),e4Show,$('e4ShowMsg'));
 })();
 }catch(err){try{console.warn("section sE4 failed:",err&&err.message)}catch(_){}}
 /* ----- section sE1 ----- */
@@ -7401,8 +7470,8 @@ if(COPY){
  COPY.onclick=function(){try{copyText(outline,msg)}catch(e){}};
 }
 
-/* ---------- the override: fill the five bars with their planned values and write the summary ---------- */
-REVEALS.push(function(){
+/* ---------- the show path: fill the five bars with their planned values and write the summary ---------- */
+function e1Show(){
  try{
   if(finished)return;
   if(timer!==null){clearInterval(timer);timer=null}
@@ -7416,9 +7485,10 @@ REVEALS.push(function(){
   setBtn(START,false);
   cls(you,'sE1-you');cls(yout,'sE1-yout');
   finish('');
-  if(STAT){STAT.textContent='Override · the five beats as planned, '+mmss(TOTAL);STAT.className='sE1-stat'}
+  if(STAT){STAT.textContent='Shown without a run · the five beats as planned, '+mmss(TOTAL);STAT.className='sE1-stat'}
  }catch(e){}
-});
+}
+REVEALS.push(e1Show);mkShow($('e1Show'),e1Show);
 })();
 }catch(err){try{console.warn("section sE1 failed:",err&&err.message)}catch(_){}}
 /* ----- section s5 ----- */
@@ -7496,7 +7566,7 @@ function reveal(ans){
 }
 gi.addEventListener('input',function(){try{touched=true;showGuess(guessNow());wl.upd();if(msg&&!wl.done())msg.textContent='Your guess: '+gword(guessNow())+'. Lock it to see the clock.'}catch(e){}});
 gi.addEventListener('change',function(){try{touched=true;showGuess(guessNow());wl.upd()}catch(e){}});
-var wl=wireLock({lock:lockB,show:showB,msg:msg,empty:function(){return !touched},emptyMsg:'Move the slider to your guess first, or use the other button to see the result without guessing.',reveal:reveal});
+var wl=wireLock({lock:lockB,show:showB,msg:msg,empty:function(){return !touched},emptyMsg:'Move the slider to your guess first, or use the other button to see the key without answering.',reveal:reveal});
 showGuess(guessNow());
 })();
 
@@ -7644,7 +7714,7 @@ function reveal(ans){
  rev.style.display='block';
  if(ans){S5STATE.paper=1;s5Gate()}
 }
-var wl=wireLock({lock:lockB,show:showB,msg:msg,empty:function(){return pick.one()<0},emptyMsg:'Pick one of the six first, or use the other button to see the bars without picking.',reveal:reveal});
+var wl=wireLock({lock:lockB,show:showB,msg:msg,empty:function(){return pick.one()<0},emptyMsg:'Pick one of the six first, or use the other button to see the key without answering.',reveal:reveal});
 /* ---------- the optional reading ---------- */
 if(tool&&me&&read){
  var READ={
@@ -7871,7 +7941,7 @@ if(typeof mkDrag==='function')mkDrag({
 });
 function showAll(){rows.forEach(function(o,i){o.src=TOOLS[i].src;o.dst=TOOLS[i].dst});held=null;shown=true;paint();showTool(2);showKey()}
 var s6Show=$('s6Show');
-if(s6Show)s6Show.onclick=function(){try{showAll();s6Show.disabled=true}catch(e){}};
+if(s6Show)s6Show.onclick=function(){try{showing(showAll);s6Show.disabled=true}catch(e){}};
 REVEALS.push(function(){try{showAll()}catch(e){}});
 paint();
 })();
@@ -8127,7 +8197,7 @@ var NUMW=['No','One','Two','Three','Four'];
 function first(why){return String(why).split(', ')[0]}
 var wl=wireLock({lock:lockB,show:showB,msg:lmsg,
  empty:function(){return !qNow()||!tick.get().length},
- emptyMsg:'Pick or type a question and tick at least one skill, or use the other button to send without ticking.',
+ emptyMsg:function(){return (!qNow()?'Pick or type a question first':'Tick at least one skill first')+', or use the other button to see the key without answering.'},
  reveal:function(ans){
   var q=qNow();if(!q){q=PROMPTS[2];own.value=q}
   var R=route(q),ran={},ag=0;
@@ -8154,7 +8224,7 @@ var wl=wireLock({lock:lockB,show:showB,msg:lmsg,
  }});
 own.addEventListener('input',function(){chosen=-1;[].forEach.call(picks.querySelectorAll('.btn'),function(x){x.classList.remove('act');x.setAttribute('aria-pressed','false')});wl.upd();say()});
 send.addEventListener('click',function(){try{if(!wl.done())return;[].forEach.call(picks.querySelectorAll('.btn'),function(x){x.classList.remove('act');x.setAttribute('aria-pressed','false')});runQuestion(own.value,(sends+4)%DESKS)}catch(e){}});
-own.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();try{if(wl.done())send.click();else lockB.click()}catch(err){}}});
+own.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();try{if(wl.done())send.click();else if(lmsg)lmsg.textContent='Tick the skills you expect, then press Lock my ticks: the lock sends the question.'}catch(err){}}});
 push.addEventListener('click',function(){try{doPush()}catch(e){}});
 paintVer();
 svg.setAttribute('aria-label','The firm: a repository of fifteen skills and agents on the left, the managed policy and the assistant in the middle, six desks on the right. Nothing has been asked yet. Repository at v1.4; every desk at v1.4.');
@@ -8232,7 +8302,8 @@ if(!acc){pol.setAttribute('class','sLib-pol hit');later(function(){pol.setAttrib
   onMiss:function(i){gheld=-1;gpaint();gread('Dropped outside the firm: proposal '+(i+1)+' is back in the tray.','kw')}
  });
  gpaint();gread('','');
- REVEALS.push(function(){try{PROPS.forEach(function(p,i){if(gplaced[i]===undefined)gplace(i,p.ok)});gkey()}catch(e){}});
+ function govShow(){try{PROPS.forEach(function(p,i){if(gplaced[i]===undefined)gplace(i,p.ok)});gkey()}catch(e){}}
+ REVEALS.push(govShow);mkShow($('libGovShow'),govShow);
 }
 REVEALS.push(function(){
  try{
@@ -8368,7 +8439,7 @@ function place(i,k){
 }
 
 /* ---------- the sorter, and the figure listening on it ---------- */
-mkSorter({list:L,boxes:B,out:O,key:K,items:ITEMS,buckets:BK,gate:'g8',label:'The meeting',
+mkSorter({list:L,boxes:B,out:O,key:K,items:ITEMS,buckets:BK,gate:'g8',label:'The meeting',show:$('s7KeyShow'),showMsg:$('s7KeyMsg'),
  after:'Four of eight can be drafted. The four that cannot are the ones the client would name if asked why they stay.'});
 
 function up(e,c){while(e&&e!==B&&e!==L&&e!==document){if(e.classList&&e.classList.contains(c))return e;e=e.parentNode}return null}
@@ -8381,21 +8452,8 @@ L.addEventListener('sorter:placed',function(e){
  try{var d=e&&e.detail?e.detail:null;if(d)place(d.i,d.k)}catch(err){}
 });
 
-/* Shift+U: place every remaining moment where it belongs, through the sorter */
-REVEALS.push(function(){
- try{
-  for(var i=0;i<N;i++){
-   if(placed[i]!==undefined)continue;
-   var ch=L.children[i];if(!ch)continue;
-   ch.click();
-   var uls=B.querySelectorAll('ul.placed');
-   for(var j=0;j<uls.length;j++){
-    if(uls[j].getAttribute('data-k')===ITEMS[i].k){var lb=uls[j].parentNode.querySelector('.lbox');if(lb)lb.click();break}
-   }
-  }
-  if(rankReveal)rankReveal();
- }catch(e){}
-});
+/* Shift+U: the sorter's own show path has placed every moment (mkSorter registers it first); open the ranking's key too */
+REVEALS.push(function(){try{if(rankReveal)rankReveal()}catch(e){}});
 
 /* ---------- beat 2: rank the six reasons, then the survey's order (2026-10-04) ---------- */
 var RL=$('s7Rank'),RF=$('s7RankFig'),RLOCK=$('s7RankLock'),SB=$('s7Show'),FO=$('s7FactOut');
@@ -8487,39 +8545,36 @@ if(RL&&RF&&RLOCK&&SB&&FO){
    R.g.setAttribute('transform','translate(0 '+(RY0+i*RH+8)+')');
    R.bar.setAttribute('width',final?Math.round(BW*byK[k].p/32):0);
    R.pct.setAttribute('class','s7-rp'+(final?' show':''));
-   if(final){var y=yourRank[k],ok=(y===i+1);R.you.textContent='you said '+ordinal(y)+(ok?' ✓':'');R.you.setAttribute('class','s7-ryou show '+(ok?'ok':'off'))}
+   if(final&&yourRank[k]){var y=yourRank[k],ok=(y===i+1);R.you.textContent='you said '+ordinal(y)+(ok?' ✓':'');R.you.setAttribute('class','s7-ryou show '+(ok?'ok':'off'))}
    else R.you.setAttribute('class','s7-ryou');
   });
   fh.textContent=final?'THE SURVEY’S ORDER · SHARE OF RESPONSES':(rLocked?'YOUR ORDER · LOCKED':'YOUR ORDER · MOST COMMON FIRST');
-  if(final){var n=0;REASONS.forEach(function(r,i){if(yourRank[r.k]===i+1)n++});score.textContent=n+' of 6 in place';score.setAttribute('class','s7-rsc show')}
-  fs.setAttribute('aria-label',final?'The survey’s order with bars: '+REASONS.map(function(r){return r.t+' '+r.p+'%, you said '+ordinal(yourRank[r.k])}).join('; ')+'.':'Your order, most common first: '+ORDER.map(function(k,i){return (i+1)+' '+byK[k].t}).join('; ')+'.');
+  if(final&&yourRank.advice){var n=0;REASONS.forEach(function(r,i){if(yourRank[r.k]===i+1)n++});score.textContent=n+' of 6 in place';score.setAttribute('class','s7-rsc show')}
+  fs.setAttribute('aria-label',final?'The survey’s order with bars: '+REASONS.map(function(r){return r.t+' '+r.p+'%'+(yourRank[r.k]?', you said '+ordinal(yourRank[r.k]):'')}).join('; ')+'.':'Your order, most common first: '+ORDER.map(function(k,i){return (i+1)+' '+byK[k].t}).join('; ')+'.');
  }
  function ordinal(n){return n+(n===1?'st':(n===2?'nd':(n===3?'rd':'th')))}
  function lockOrder(){
   if(rLocked)return;
   rLocked=true;ORDER.forEach(function(k,i){yourRank[k]=i+1});
   RLOCK.disabled=true;RLOCK.setAttribute('aria-disabled','true');RLOCK.textContent='Locked';
-  SB.disabled=false;SB.removeAttribute('aria-disabled');
-  paintList();paintFig(false);
-  FO.className='mpanel';FO.innerHTML='<span class="hd">Locked</span>Your order is on the figure. Now show the survey’s.';
-  try{SB.focus({preventScroll:true})}catch(e){}
+  paintList();showFacts(true);
  }
- function showFacts(){
-  if(!rLocked||rShown)return;
-  rShown=true;SB.disabled=true;SB.setAttribute('aria-disabled','true');
+ function showFacts(ans){
+  if(rShown)return;
+  rShown=true;rLocked=true;SB.disabled=true;RLOCK.disabled=true;
   paintList();paintFig(true);
   var n=0;REASONS.forEach(function(r,i){if(yourRank[r.k]===i+1)n++});
-  var top2=(yourRank.advice<=2&&yourRank.rel<=2);
+  var top2=ans&&(yourRank.advice<=2&&yourRank.rel<=2);
   FO.className='mpanel has';
-  FO.innerHTML='<span class="hd">What the surveys found · '+n+' of 6 in place</span>'+
-   '<b>Morningstar.</b> Of 184 investors who fired an adviser, 32% named the quality of advice and services, 21% the relationship, 17% cost, 11% returns, 10% handling it alone, 9% communication '+CH.ms+'. '+(top2?'<span class="good">You put the advice and the relationship in the top two: so did they.</span>':'<span class="flag">The top two were the advice and the relationship, not returns or cost.</span>')+'<br>'+
+  FO.innerHTML='<span class="hd">What the surveys found'+(ans?' · '+n+' of 6 in place':' · no order locked')+'</span>'+
+   '<b>Morningstar.</b> Of 184 investors who fired an adviser, 32% named the quality of advice and services, 21% the relationship, 17% cost, 11% returns, 10% handling it alone, 9% communication '+CH.ms+'. '+(!ans?'':top2?'<span class="good">You put the advice and the relationship in the top two: so did they.</span>':'<span class="flag">The top two were the advice and the relationship, not returns or cost.</span>')+'<br>'+
    '<b>Vanguard.</b> Its framework puts an adviser’s potential value at about 3% a year, and behavioural coaching, keeping clients to the plan when markets frighten them, is one of its modules '+CH.vg+'.<br>'+
    '<b>CFP Board.</b> Psychology of Financial Planning is a principal knowledge domain, 7% of the exam since 2022 '+CH.cfp+'.<br><br>'+
    '<span class="good">A tool can draft toward the first reason. Only you hold the second.</span>';
  }
  RLOCK.addEventListener('click',function(){try{lockOrder()}catch(e){}});
- SB.addEventListener('click',function(){try{showFacts()}catch(e){}});
- rankReveal=function(){try{if(!rLocked)lockOrder();showFacts()}catch(e){}};
+ SB.addEventListener('click',function(){try{showFacts(false)}catch(e){}});
+ rankReveal=function(){try{showFacts(false)}catch(e){}};
  buildList();paintFig(false);
 }
 })();
@@ -8531,14 +8586,14 @@ try{
 var ta=$('e5Say'),go=$('e5SayGo'),sh=$('e5SayShow'),msg=$('e5SayMsg'),rev=$('e5SayRev'),echo=$('e5SayEcho'),out=$('e5SayOut');
 if(!ta||!go||!rev)return;
 function val(){return (ta.value||'').replace(/\s+/g,' ').trim()}
-var wl=wireLock({lock:go,show:sh,msg:msg,empty:function(){return val().length<12},emptyMsg:'Type one full sentence first, or use the other button to see the three tests without one.',reveal:function(ans){
+var wl=wireLock({lock:go,show:sh,msg:msg,empty:function(){return val().length<12},emptyMsg:'Type one full sentence first, or use the other button to see the key without answering.',reveal:function(ans){
  if(ans&&echo){ta.readOnly=true;echo.textContent='Your sentence: '+val();echo.style.display='block'}
  rev.style.display='block';
  var cbs=all('input[type=checkbox]',rev);
  function upd(){var n=cbs.filter(function(c){return c.checked}).length;if(out)out.textContent=n===3?'Three of three. That is the sentence to say to a client.':(n?n+' of three. Before you say it to a client, reword it until the other '+(3-n===1?'test passes':'two tests pass')+'.':'')}
  cbs.forEach(function(c){c.addEventListener('change',upd)});
 }});
-ta.addEventListener('input',function(){wl.upd();if(msg&&!wl.done())msg.textContent=val().length<12?'Type one sentence first.':'Ready. Press the button to hold it up to three tests.'});
+ta.addEventListener('input',function(){wl.upd();if(msg&&!wl.done())msg.textContent=val().length<12?'Type one sentence first.':'Ready. Lock it to hold it up to three tests.'});
 })();
 (function(){
 /* ================= E5 · the scale: sealed vote, both cases, the complication, re-vote =================
@@ -8631,6 +8686,7 @@ function buildVote(host,which,onPick){
     b.innerHTML='<b>'+o[0]+'</b>'+esc(o[1]);
     b.onclick=function(){
       if(vote[which]!==null)return;
+      if(which===0){var vs=$('e5VoteShow');if(vs)vs.disabled=true}
       vote[which]=o[0];
       all('button',host).forEach(function(x){var on=x===b;x.classList.toggle('act',on);x.setAttribute('aria-pressed',on?'true':'false');if(!on)x.setAttribute('aria-disabled','true')});
       onPick(o);
@@ -8653,13 +8709,14 @@ if(v2)buildVote(v2,1,function(o){
   cap.textContent='Two votes: '+a+' then '+b+(moved?'. The complication moved you.':'. The complication did not move you.');
   if(out2){out2.hidden=false;out2.className='mpanel has';
     out2.innerHTML='<span class="hd">Both votes</span>First: <b>'+esc(a)+'</b>. Second: <b>'+esc(b)+'</b>. '+(moved?'A changed vote is a finding: say which card or which line of the complication moved it.':'An unchanged vote is a finding too, if you can say what the complication did not move.')+'<br><br>The sentence to carry: what you do that the tool does not, said to a client in one line.';}
+  var af=$('e5After');if(af)af.style.display='block';
   if(typeof mark==='function')mark('ga5');
 });
 
 /* ---------- step 2: both cases ---------- */
 var casesDone=false,twistDone=false;
-function cases(){
-  if(casesDone||vote[0]===null)return;casesDone=true;
+function cases(force){
+  if(casesDone||(vote[0]===null&&force!==true))return;casesDone=true;
   var h='<span class="hd">Both cases</span>';
   CARDS.forEach(function(c,i){
     var fn=function(){pans[c.pan].n++;setWeight(i,true,pans[c.pan].n-1);tilt();reposition()};
@@ -8696,16 +8753,22 @@ function again(){
 if(bC)bC.onclick=cases;
 if(bT)bT.onclick=twist;
 if(bA)bA.onclick=again;
-REVEALS.push(function(){try{
-  if(vote[0]===null){var b=all('button',v1)[1];if(b)b.click()}
-  cases();twist();again();
-  if(vote[1]===null&&v2){var c=all('button',v2)[2];if(c)c.click()}
-}catch(e){}});
+/* the show path: both cases and the complication open with no vote cast; no vote is cast by script */
+function voteShow(){try{
+  if(vote[0]===null){vote[0]='';all('button',v1).forEach(function(x){x.setAttribute('aria-disabled','true')});
+   out1.className='mpanel has';out1.innerHTML='<span class="hd">Your first vote</span>No vote cast. Both cases and the complication are open below.';
+   cap.textContent='Shown without a vote.'}
+  cases(true);twist();
+  if(bA)bA.classList.add('hidden');
+  var af=$('e5After');if(af)af.style.display='block';
+}catch(e){}}
+REVEALS.push(voteShow);mkShow($('e5VoteShow'),voteShow,$('e5VoteMsg'));
 })();
 }catch(err){try{console.warn("section sE5 failed:",err&&err.message)}catch(_){}}
 /* ===== family 1: work-along gates, completion feedback only (pedagogy R10) ===== */
 var __done={};
 function mark(id){
+  if(window.__S5SHOW)return;
   if(__done[id])return; __done[id]=1;
   var c=document.querySelector('[data-gate="'+id+'"]');
   if(!c)return;

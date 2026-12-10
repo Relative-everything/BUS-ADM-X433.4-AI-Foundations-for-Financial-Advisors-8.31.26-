@@ -970,6 +970,15 @@ mark.cf-you{background:var(--gold-bg);box-shadow:inset 0 -2px 0 var(--gold);padd
 .ck6 li{display:flex;justify-content:space-between;gap:12px;border:1.5px solid var(--line);border-radius:var(--radius-sm);background:var(--card);padding:6px 10px;margin:0 0 5px;font-size:var(--fs-small)}
 .ck6 li span{font-family:var(--font-code);font-size:var(--fs-label);white-space:nowrap}
 .ck6 li.new{border:2px dashed var(--warn);background:var(--warn-bg);font-weight:600}
+/* a table wider than its box says so, and its box is a tab stop (control standard, 2026-12-10) */
+.cf-lw.scrolls::before,.cf-wrap.scrolls::before{content:"Wider than the screen: scroll this table sideways \2192";display:block;position:sticky;left:0;font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;color:var(--muted);margin:0 0 4px}
+.cf-lw.scrolls:focus-visible,.cf-wrap.scrolls:focus-visible{outline:2.5px solid var(--on);outline-offset:2px}
+@media print{.cf-lw.scrolls::before,.cf-wrap.scrolls::before{display:none}}
+/* Shift+U label in the top bar; tap targets on a phone */
+#topbar #ovr{font-family:var(--font-ui);font-size:12px;line-height:1.4;font-weight:600;border:1px solid var(--chrome-muted);border-radius:var(--radius-md);padding:4px 10px;white-space:nowrap}
+@media (max-width:860px){#topbar #ovr{display:none}}
+@media (max-width:640px){.btn,.pk,.btn.mini,.vopt{min-height:40px}}
+@media print{#topbar #ovr{display:none}}
 .nxline{width:100%;max-width:640px;font-family:var(--font-reading);font-size:var(--fs-control);min-height:44px;padding:8px 10px;border:1.5px solid var(--line);border-radius:var(--radius-sm);background:var(--card);color:var(--ink)}
 .nxline:focus-visible{outline:2.5px solid var(--on);outline-offset:2px}
 pre.nxmodel{margin:10px 0;white-space:pre-wrap}
@@ -980,6 +989,7 @@ pre.nxmodel{margin:10px 0;white-space:pre-wrap}
 <div id="topbar">
   <span class="ttl">Case File 5 &middot; Cole household</span>
   <div id="ptrack"></div>
+  <span id="ovr">Shift+U: show every key</span>
   <a class="casebtn" href="../session-5/index.html#sCase">Session 5</a>
   <button id="caseBtn">Case facts</button>
 </div>
@@ -1431,7 +1441,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <div><dt>Clients</dt><dd>Meg and David Cole</dd></div>
       <div><dt>File as of</dt><dd>31 December 2026</dd></div>
       <div><dt>Paychecks stop</dt><dd>Mid-2028 and late 2029</dd></div>
-      <div><dt>This file</dt><dd>25 minutes, then Session 5</dd></div>
+      <div><dt>This file</dt><dd>33 minutes, then Session 5</dd></div>
     </dl>
     <nav class="cf-tabs" aria-label="Sections of this case file">
       <a href="#brief"><b>1</b>Brief</a>
@@ -1455,11 +1465,11 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <p>The drafting follows a five-step workflow the firm wrote down in one file, named SKILL.md, with an AI model at steps 2 and 3. The workflow was written and tested on the model <span class="mono">claude-sonnet-4-5-20250929</span>. That string is a model id, the exact name a program uses to ask for one model. On 30 September 2026 Anthropic announced that the model would be retired <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span>. The vendor&rsquo;s page has two words for what follows. Deprecated means the model still answers and has a stop date. Retired means requests to it fail <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span>.</p>
 
   <div class="panel" style="background:var(--gold-bg);border-color:var(--attention-line)" data-task="t-brief" data-comp="estimate-then-reveal">
-    <span class="plab" style="color:var(--gold)">Commit first &middot; guessing wrong is the design</span>
+    <span class="plab" style="color:var(--gold)">Commit first &middot; 1 minute &middot; guessing wrong is the design</span>
     <h4 style="margin:4px 0 8px">How many days&rsquo; notice did the firm get? Drag to your guess and lock it. Guessing wrong is the design.</h4>
     <div class="rngrow"><label for="brDay">Your guess: <span id="brVal">not set</span></label>
     <input type="range" id="brDay" min="0" max="365" step="1" value="0" aria-valuetext="not set"></div>
-    <div class="row" style="margin-top:8px"><button type="button" class="btn" id="brLock" data-empty>Lock my guess</button><button type="button" class="btn ghost mini" id="brShow">Show the notice without guessing</button><span class="cmsg" id="brMsg" role="status" aria-live="polite">Move the slider to your guess first.</span></div>
+    <div class="row" style="margin-top:8px"><button type="button" class="btn" id="brLock" data-empty>Lock my guess</button><button type="button" class="btn ghost mini" id="brShow">Show the key without answering</button><span class="cmsg" id="brMsg" role="status" aria-live="polite">Move the slider to your guess first.</span></div>
     <div id="brRev" class="hidden" tabindex="-1">
       <div id="brBar"></div>
       <div id="brOut" class="fbk" aria-live="polite"></div>
@@ -1487,23 +1497,23 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <!-- 2 -->
 <section class="slide" id="commit" data-nav="Your call">
  <div class="body">
-  <div class="eyebrow"><span>2 &middot; Your call first</span><span class="mins">7 min</span></div>
+  <div class="eyebrow"><span>2 &middot; Your call first</span><span class="mins">6 min</span></div>
   <h2>Predict the First Break</h2>
   <p class="big">Before the finished documents open, make two calls about the workflow below: which step stopped first and why, then one count. A wrong guess followed by the answer is remembered better than the answer alone, so guessing wrong is the design. Nothing you enter is saved or sent.</p>
 
   <div class="panel" style="background:var(--gold-bg);border-color:var(--attention-line)" data-task="t-case" data-comp="prediction-commit">
-    <span class="plab" style="color:var(--gold)">Commit before the finished version opens &middot; guessing wrong is the design</span>
+    <span class="plab" style="color:var(--gold)">Commit before the finished version opens &middot; 4 minutes, two calls &middot; guessing wrong is the design</span>
     <span class="plab">The documented workflow &middot; five steps, constructed for this case file</span>
     <h4 style="margin:4px 0 8px">1. On 30 November 2026 the model was retired. Which step of the workflow, as it was written, stopped first?</h4>
     <div class="vote" id="c5Steps" role="group" aria-label="The five documented steps of the workflow. Pick the one you predict stopped first."></div>
     <h4 style="margin:18px 0 8px">2. Why that step?</h4>
     <div class="vote" id="c5Why" role="group" aria-label="Four reasons. Pick the one that explains the first break."></div>
-    <div class="row" style="margin-top:12px"><button type="button" class="btn" id="c5Commit" disabled>Commit both answers</button><button type="button" class="btn ghost mini" id="c5Skip">Show the answer without committing</button><span class="mono dim" id="c5Msg" role="status" aria-live="polite" style="font-size:var(--fs-label)">Pick a step and a reason.</span></div>
+    <div class="row" style="margin-top:12px"><button type="button" class="btn" id="c5Commit" data-empty>Lock both</button><button type="button" class="btn ghost mini" id="c5Skip">Show the key without answering</button><span class="mono dim" id="c5Msg" role="status" aria-live="polite" style="font-size:var(--fs-label)">Pick a step and a reason.</span></div>
   </div>
 
   <div class="panel hidden" id="c5Reveal" tabindex="-1" role="region" aria-label="The reveal">
     <span class="plab">The first break, on the five steps</span>
-    <div class="readout" id="c5Out"><span class="nil">Commit both answers first.</span></div>
+    <div class="readout" id="c5Out"><span class="nil">Lock both answers first.</span></div>
     <div id="c5Table" style="margin-top:12px"></div>
 
     <div class="c5b2" id="c5B2">
@@ -1511,14 +1521,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <h4 style="margin:4px 0 8px">How Many of Eight Came Back in the Layout Asked For?</h4>
       <p class="tkh">The firm did not wait. On 12 October 2026 it ran the same prompt eight times on the old model and eight times on the replacement. Every figure was right in all sixteen drafts. Of the eight drafts from the replacement, how many came back in the layout the prompt asked for? Pick a count, then lock.</p>
       <div class="pkrow" id="c5N" role="group" aria-label="How many of the eight replacement drafts kept the layout: pick 0 to 8"></div>
-      <div class="row"><button type="button" class="btn" id="c5Lock2" data-empty>Lock my count</button><button type="button" class="btn ghost mini" id="c5Show2">Show the count without a guess</button><span class="cmsg" id="c5Msg2" role="status" aria-live="polite"></span></div>
+      <div class="row"><button type="button" class="btn" id="c5Lock2" data-empty>Lock my count</button><button type="button" class="btn ghost mini" id="c5Show2">Show the key without answering</button><span class="cmsg" id="c5Msg2" role="status" aria-live="polite"></span></div>
       <div id="c5Out2" class="fbk" aria-live="polite"></div>
     </div>
   </div>
 
   <p>Compare your reason with the reasons above, not just your pick. Two of the four reasons are true of the steps that break second, and a true reason for the wrong step is the usual way to lose this one.</p>
 
-  <div class="check" data-gate="gcommit"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Commit a step and a reason, then lock a count out of eight, and read each reveal against your own answer.</div></div>
+  <div class="check" data-gate="gcommit"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Lock a step and a reason, then lock a count out of eight, and read each reveal against your own answer.</div></div>
   <span class="src">Anthropic, Model deprecations, platform.claude.com, read 7 December 2026: the dates, and the sentence &ldquo;Requests to retired models fail.&rdquo; <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span> The firm&rsquo;s runs are dated 12 October 2026. The workflow and its five steps are constructed for this case file, and the counts in the reveal are rows 1 and 2 of Document 5B, which opens next. <span class="conf l" data-src="src-case">L</span></span>
  </div>
 </section>
@@ -1526,7 +1536,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <!-- 3 -->
 <section class="slide" id="deliverable" data-nav="Deliverable">
  <div class="body">
-  <div class="eyebrow"><span>3 &middot; The finished deliverable</span><span class="mins">5 min</span></div>
+  <div class="eyebrow"><span>3 &middot; The finished deliverable</span><span class="mins">8 min</span></div>
   <h2>The One-Pager and the Log</h2>
   <p class="big noprint">Two documents. Document 5A is the one-pager, drafted by claude-sonnet-5-5 from the household file shown under How it was built and checked by the advisor against the case file. Document 5B is the log that records what the tests showed when the model behind the workflow changed. Both are synthetic. The model&rsquo;s text in 5A is pasted exactly as it came back; markdown marks became formatting and nothing else changed. Where the draft says &ldquo;tax character&rdquo; it means how an account is taxed when money comes out: pre-tax, Roth or taxable.</p>
   <p class="cf-legend noprint">A flag would mark a figure that disagrees with the case file. This draft has none. The failure this case caught was in the layout, not in a number.</p>
@@ -1547,10 +1557,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   </article>
 
   <div class="panel noprint" style="background:var(--gold-bg);border-color:var(--attention-line)" data-task="t-flag" data-comp="click-document-set" id="dlvPanel">
-    <span class="plab" style="color:var(--gold)">Commit first &middot; read Document 5A again before you pick</span>
+    <span class="plab" style="color:var(--gold)">Commit first &middot; 2 minutes &middot; read Document 5A again before you pick</span>
     <h4 style="margin:4px 0 8px">The task gave the model seven instructions about form. The draft above passed all five checks, and it breaks one of the seven. Read Document 5A again, click the instruction it does not follow, and lock.</h4>
     <div class="pkrow col" id="dlvSeven" role="group" aria-label="Seven instructions from the task. Pick the one Document 5A does not follow."></div>
-    <div class="row"><button type="button" class="btn" id="dlvLock" data-empty>Lock my pick</button><button type="button" class="btn ghost mini" id="dlvShow">Show the one without picking</button><span class="cmsg" id="dlvMsg" role="status" aria-live="polite">Pick one of the seven.</span></div>
+    <div class="row"><button type="button" class="btn" id="dlvLock" data-empty>Lock my pick</button><button type="button" class="btn ghost mini" id="dlvShow">Show the key without answering</button><span class="cmsg" id="dlvMsg" role="status" aria-live="polite">Pick one of the seven.</span></div>
     <div id="dlvOut" class="fbk" aria-live="polite"></div>
   </div>
   <div class="check noprint" data-gate="gdeliv"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Pick the instruction Document 5A does not follow, lock, and read the draft again with the marks on.</div></div>
@@ -1602,7 +1612,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <!-- 4 -->
 <section class="slide" id="built" data-nav="How it was built">
  <div class="body">
-  <div class="eyebrow"><span>4 &middot; How it was built</span><span class="mins">6 min</span></div>
+  <div class="eyebrow"><span>4 &middot; How it was built</span><span class="mins">12 min</span></div>
   <h2>The Workflow, the Prompts, the Checks and the Failure</h2>
   <p class="big">One prompt produced the one-pager. The log records four rounds of eight drafts each, put through five checks, when the model line changed. A script or a person ran every check against the case file.</p>
 
@@ -1713,10 +1723,10 @@ End with one sentence, not a heading, saying that this page decides nothing abou
   <span class="mono dim cf-pre-note" id="copyMsg" role="status" aria-live="polite"></span>
 
   <div class="panel" style="background:var(--gold-bg);border-color:var(--attention-line)" data-task="t-cost" data-comp="estimate-then-reveal">
-    <span class="plab" style="color:var(--gold)">Commit first &middot; guessing wrong is the design</span>
+    <span class="plab" style="color:var(--gold)">Commit first &middot; 1 minute &middot; guessing wrong is the design</span>
     <h4 style="margin:4px 0 8px">Getting from 1 of 8 to 8 of 8 took 24 drafts on the replacement model. What did those 24 drafts cost in model fees? Pick a point on the scale and lock.</h4>
     <div class="pkrow" id="bltScale" role="group" aria-label="Nine amounts from 1 cent to 150 dollars, each about three times the one before. Pick one."></div>
-    <div class="row"><button type="button" class="btn" id="bltLock" data-empty>Lock my pick</button><button type="button" class="btn ghost mini" id="bltShow">Show the fee without guessing</button><span class="cmsg" id="bltMsg" role="status" aria-live="polite">Pick an amount.</span></div>
+    <div class="row"><button type="button" class="btn" id="bltLock" data-empty>Lock my pick</button><button type="button" class="btn ghost mini" id="bltShow">Show the key without answering</button><span class="cmsg" id="bltMsg" role="status" aria-live="polite">Pick an amount.</span></div>
     <div id="bltOut" class="fbk" aria-live="polite"></div>
   </div>
   <div class="check" data-gate="gbuilt"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Lock an amount for the 24 drafts, then read the cost table against it.</div></div>
@@ -1773,13 +1783,13 @@ End with one sentence, not a heading, saying that this page decides nothing abou
 <!-- 5 -->
 <section class="slide" id="check" data-nav="Check">
  <div class="body">
-  <div class="eyebrow"><span>5 &middot; Check yourself</span><span class="mins">3 min</span></div>
+  <div class="eyebrow"><span>5 &middot; Check yourself</span><span class="mins">2 min</span></div>
   <h2>What Goes in the Next Row?</h2>
   <p class="big">Row 3 of the log says: prompt v2, one added sentence, 4 of 8 drafts pass. Choose what the advisor does next, then read why.</p>
   <div class="panel" data-task="t-check" data-comp="commit-first-mcq">
-    <span class="plab">Pick one, then read the answer &middot; one attempt</span>
+    <span class="plab">Pick one, then read the answer &middot; 1 minute &middot; one attempt</span>
     <div class="vote" id="chkVote" role="group" aria-label="Four possible next steps"></div>
-    <div class="row" style="margin-top:10px"><button type="button" class="btn ghost mini" id="chkShow">Show the answer without picking</button></div>
+    <div class="row" style="margin-top:10px"><button type="button" class="btn ghost mini" id="chkShow">Show the key without answering</button></div>
     <div class="readout" id="chkOut" role="status" aria-live="polite"><span class="nil">Pick a next step first.</span></div>
   </div>
   <div class="check" data-gate="gcheck"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Pick a next step and read the answer.</div></div>
@@ -1789,14 +1799,14 @@ End with one sentence, not a heading, saying that this page decides nothing abou
 <!-- 6 -->
 <section class="slide" id="next" data-nav="Continue">
  <div class="body">
-  <div class="eyebrow"><span>6 &middot; Continue to the lesson</span><span class="mins">1 min</span></div>
+  <div class="eyebrow"><span>6 &middot; Continue to the lesson</span><span class="mins">2 min</span></div>
   <h2>On to Session 5</h2>
   <p class="big">The lesson opens on this same question and then builds the two lines that let a skill outlive the model it was written on: a gate on which models may run it, and a score a draft must reach before it ships.</p>
   <div class="panel" style="background:var(--gold-bg);border-color:var(--attention-line)" data-task="t-next" data-comp="commit-first-checklist">
-    <span class="plab" style="color:var(--gold)">Write first &middot; then set it against the firm&rsquo;s lines</span>
+    <span class="plab" style="color:var(--gold)">Write first &middot; 1 minute &middot; then set it against the firm&rsquo;s lines</span>
     <h4 style="margin:4px 0 8px"><label for="nxLine">Before you go: think of one AI workflow you use. Type the one line you would add to its notes tonight. Nothing you type is saved or sent.</label></h4>
     <input type="text" class="nxline" id="nxLine" autocomplete="off" maxlength="240">
-    <div class="row" style="margin-top:10px"><button type="button" class="btn" id="nxShow" disabled>Show the firm&rsquo;s two lines</button><button type="button" class="btn ghost mini" id="nxSkip">Show them without writing a line</button><span class="cmsg" id="nxMsg" role="status" aria-live="polite">Type a line first.</span></div>
+    <div class="row" style="margin-top:10px"><button type="button" class="btn" id="nxShow" data-empty>Lock and compare</button><button type="button" class="btn ghost mini" id="nxSkip">Show the key without answering</button><span class="cmsg" id="nxMsg" role="status" aria-live="polite">Type a line first.</span></div>
     <div id="nxRev" class="hidden" tabindex="-1">
       <span class="plab" style="margin-top:14px">The MODEL block in the firm&rsquo;s workflow file</span>
       <pre class="nxmodel" id="nxModel"></pre>
@@ -1846,6 +1856,7 @@ function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').repl
 
 /* Tables wider than their box scroll sideways; a scroller is a tab stop only while it scrolls. */
 function scrollers(){all('.cf-lw,.cf-wrap').forEach(function(w){
+  w.classList.toggle('scrolls',w.scrollWidth>w.clientWidth+1);
   if(w.scrollWidth>w.clientWidth+1){w.setAttribute('tabindex','0');w.setAttribute('role','region');
     if(!w.getAttribute('aria-label'))w.setAttribute('aria-label','Table, scrolls sideways')}
   else{w.removeAttribute('tabindex');w.removeAttribute('role')}})}
@@ -1865,7 +1876,24 @@ if('IntersectionObserver' in window){
     if(e.isIntersecting)current(secs.indexOf(e.target))})},{rootMargin:'-45% 0px -45% 0px'});
   secs.forEach(function(s){io.observe(s)})}
 current(0);scrollers();
-function mark(id){if(done[id])return;done[id]=1;
+/* Control standard (instructor decision, 2026-12-10). A key opened without an answer earns nothing: showing(fn)
+   runs a reveal with the work-along cues switched off. Shift+U runs every REVEALS entry that way, once. */
+var REVEALS=[];
+function showing(fn){var was=window.__C5SHOW;window.__C5SHOW=1;try{fn()}catch(e){}window.__C5SHOW=was}
+document.addEventListener('keydown',function(e){
+  var ae=document.activeElement,tg=(ae&&ae.tagName)||'';
+  if(tg==='TEXTAREA'||tg==='INPUT'||tg==='SELECT'||(ae&&ae.isContentEditable))return;
+  if(e.shiftKey&&(e.key==='U'||e.key==='u')){
+    if(document.body.classList.contains('reveal'))return;
+    document.body.classList.add('reveal');
+    var o=$('ovr');if(o)o.textContent='Every key shown';
+    all('details').forEach(function(d){if(d.classList.contains('cf-det'))d.open=true});
+    REVEALS.forEach(function(f){showing(f)});
+    setTimeout(function(){try{scrollers()}catch(e2){}},60);
+  }});
+document.addEventListener('toggle',function(){try{scrollers()}catch(e){}},true);
+document.addEventListener('click',function(){setTimeout(function(){try{scrollers()}catch(e){}},60)});
+function mark(id){if(window.__C5SHOW)return;if(done[id])return;done[id]=1;
   var c=document.querySelector('[data-gate="'+id+'"]');
   if(c){c.classList.add('done');var m=c.querySelector('.mk');if(m)m.textContent='✓';
     var i=secs.indexOf(c.closest('section.slide'));if(pips[i])pips[i].classList.add('done')}}
@@ -1893,12 +1921,13 @@ function wireLock(cfg){
  var done=false;
  function upd(){if(!done)setEmpty(cfg.lock,cfg.empty())}
  function go(ans){if(done)return;done=true;cfg.lock.disabled=true;if(cfg.show)cfg.show.disabled=true;
-  if(cfg.msg)cfg.msg.textContent=ans?'Locked. Your answer cannot change now.':'Shown without a locked answer.';
-  cfg.reveal(ans);if(ans&&cfg.gate)mark(cfg.gate)}
+  if(cfg.msg)cfg.msg.textContent=ans?'Locked. Your answer cannot change now.':'Key shown without a locked answer.';
+  if(ans)cfg.reveal(ans);else showing(function(){cfg.reveal(false)});if(ans&&cfg.gate)mark(cfg.gate)}
  cfg.lock.addEventListener('click',function(){if(done)return;
-  if(cfg.empty()){if(cfg.msg)cfg.msg.textContent=cfg.emptyMsg||'Give an answer first, or use the other button to see the answer without one.';return}
+  if(cfg.empty()){if(cfg.msg)cfg.msg.textContent=cfg.emptyMsg||'Give an answer first, or use the other button to see the key without answering.';return}
   go(true)});
  if(cfg.show)cfg.show.addEventListener('click',function(){go(false)});
+ REVEALS.push(function(){go(false)});
  upd();
  return {upd:upd,done:function(){return done}};
 }
@@ -1917,7 +1946,7 @@ function dnum(iso){var q=iso.split('-');return Math.round(Date.UTC(+q[0],+q[1]-1
   function pct(n){return (Math.max(0,Math.min(MAX,n))/MAX*100).toFixed(2)+'%'}
   sl.addEventListener('input',function(){touched=true;var g=+sl.value;if(val)val.textContent=g+(g===1?' day':' days');sl.setAttribute('aria-valuetext',g+' days');wl.upd();if(msg&&!wl.done())msg.textContent='Lock it when it is your guess.'});
   var wl=wireLock({lock:lock,show:show,msg:msg,gate:'gbrief',empty:function(){return !touched},
-   emptyMsg:'Move the slider to your guess first, or show the notice without one.',
+   emptyMsg:'Move the slider to your guess first, or use the other button to see the key without answering.',
    reveal:function(ans){
     var g=ans?+sl.value:-1;sl.disabled=true;
     bar.innerHTML='<div class="brbar" role="img" aria-label="A bar from 0 to 365 days. The firm tested on day '+TEST+'. The model was retired on day '+NOTICE+'.'+(g>=0?' Your guess was '+g+' days.':'')+'">'+
@@ -1977,8 +2006,8 @@ var TRUTH=1,WHYOK='a';
     all('[data-cs]',stepsEl).forEach(function(b){var on=(+b.getAttribute('data-cs')===pickS);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');if(locked)b.setAttribute('aria-disabled','true')});
     all('[data-cw]',whyEl).forEach(function(b){var on=(b.getAttribute('data-cw')===pickW);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');if(locked)b.setAttribute('aria-disabled','true')});
     var ready=pickS>=0&&pickW!==null;
-    commit.disabled=locked||!ready;if(skip)skip.disabled=locked;
-    if(!locked)msg.textContent=ready?'Ready. Commit both answers.':'Pick a step and a reason.';
+    commit.disabled=locked;setEmpty(commit,!ready);if(skip)skip.disabled=locked;
+    if(!locked)msg.textContent=ready?'Ready. Lock both.':'Pick a step and a reason.';
   }
   function table(committed){
     return STEPS.map(function(s,i){
@@ -2008,15 +2037,18 @@ var TRUTH=1,WHYOK='a';
     out.className='readout on';out.innerHTML=d;
     tbl.innerHTML=table(committed);
     reveal.classList.remove('hidden');
-    msg.textContent=committed?'Committed. The reveal is open below.':'Opened without committing.';
+    msg.textContent=committed?'Locked. Your answer cannot change now.':'Key shown without a locked answer.';
     paint();
     try{reveal.focus({preventScroll:true})}catch(e1){}
     try{if(reveal.scrollIntoView)reveal.scrollIntoView({block:'nearest'})}catch(e2){}
   }
   stepsEl.addEventListener('click',function(e){var b=e.target&&e.target.closest?e.target.closest('[data-cs]'):null;if(!b||locked)return;pickS=+b.getAttribute('data-cs');paint()});
   whyEl.addEventListener('click',function(e){var b=e.target&&e.target.closest?e.target.closest('[data-cw]'):null;if(!b||locked)return;pickW=b.getAttribute('data-cw');paint()});
-  commit.onclick=function(){if(locked||pickS<0||pickW===null)return;show(true)};
-  if(skip)skip.onclick=function(){if(!locked)show(false)};
+  commit.onclick=function(){if(locked)return;
+    if(pickS<0||pickW===null){msg.textContent=(pickS<0&&pickW===null?'Pick a step and a reason first':pickS<0?'Pick a step first: you have a reason':'Pick a reason first: you have a step')+', or use the other button to see the key without answering.';return}
+    show(true)};
+  if(skip)skip.onclick=function(){if(!locked)showing(function(){show(false)})};
+  REVEALS.push(function(){if(!locked)show(false)});
 
   /* ---- call 2: the count out of eight ---- */
   var NEW_OK=1,OLD_OK=6,nHost=$('c5N'),o2=$('c5Out2');
@@ -2026,7 +2058,7 @@ var TRUTH=1,WHYOK='a';
     var icons=function(ok,you){var h='<div class="icons" role="img" aria-label="'+ok+' of 8 drafts kept the layout'+(you>=0?'; your count was '+you:'')+'">';
       for(var i=0;i<8;i++)h+='<i class="'+(i<ok?'ok':'bad')+(you>=0&&i<you?' you':'')+'">'+(i<ok?'✓':'⚑')+'</i>';return h+'</div>'};
     var lk2=wireLock({lock:$('c5Lock2'),show:$('c5Show2'),msg:$('c5Msg2'),gate:'gcommit',empty:function(){return nPick.one()<0},
-      emptyMsg:'Pick a count from 0 to 8 first, or show the count without one.',
+      emptyMsg:'Pick a count from 0 to 8 first, or use the other button to see the key without answering.',
       reveal:function(ans){
         var g=ans?nPick.one():-1;nPick.freeze([NEW_OK],!!ans);
         var h='<span class="striplab">Replacement, same prompt'+(g>=0?' · the gold outline is your count':'')+'</span>'+icons(NEW_OK,g)+
@@ -2074,7 +2106,7 @@ var TRUTH=1,WHYOK='a';
     return c;
   }
   var wl=wireLock({lock:lock,show:show,msg:msg,gate:'gdeliv',empty:function(){return pick.one()<0},
-   emptyMsg:'Pick one of the seven first, or show the one without picking.',
+   emptyMsg:'Pick one of the seven first, or use the other button to see the key without answering.',
    reveal:function(ans){
     var g=ans?pick.one():-1;pick.freeze([TRUE],!!ans);
     var c=hilite(),h='';
@@ -2124,7 +2156,7 @@ document.addEventListener('click',function(e){
   var STOPS=[0.01,0.05,0.15,0.5,1.5,5,15,50,150],LAB=['1 cent','5 cents','15 cents','50 cents','$1.50','$5','$15','$50','$150'],TRUE=2;
   var pick=mkPick(host,LAB,{change:function(){wl.upd();if(msg&&!wl.done())msg.textContent='Lock it when it is your pick.'}});
   var wl=wireLock({lock:lock,show:show,msg:msg,gate:'gbuilt',empty:function(){return pick.one()<0},
-   emptyMsg:'Pick an amount first, or show the fee without guessing.',
+   emptyMsg:'Pick an amount first, or use the other button to see the key without answering.',
    reveal:function(ans){
     var g=ans?pick.one():-1;pick.freeze([TRUE],!!ans);
     var h='';
@@ -2147,7 +2179,7 @@ document.addEventListener('click',function(e){
   if(!inp||!show||!rev||!model||!ticks||!out)return;
   var T=['Names a model by its id','Names a date','Names a test to run before that date'],done=false,pick=null,wrote=false;
   function has(){return inp.value.replace(/\s+/g,'').length>0}
-  inp.addEventListener('input',function(){if(done)return;show.disabled=!has();if(msg)msg.textContent=has()?'Now open the firm’s lines.':'Type a line first.'});
+  inp.addEventListener('input',function(){if(done)return;setEmpty(show,!has());if(msg)msg.textContent=has()?'Ready. Lock it to compare with the firm’s lines.':'Type a line first.'});
   function count(){
     if(!wrote){out.innerHTML='';return}
     var on=pick.get(),miss=T.filter(function(_,i){return on.indexOf(i)<0}).map(function(s){return s.charAt(0).toLowerCase()+s.slice(1)});
@@ -2162,11 +2194,12 @@ document.addEventListener('click',function(e){
     pick=mkPick(ticks,T,{multi:true,change:count});
     if(!w){pick.freeze(null);if(ask)ask.textContent='Three things the firm’s lines do.'}
     rev.classList.remove('hidden');count();
-    if(msg)msg.textContent=w?'Your line is fixed. Tick what it already does.':'Shown without a line of your own.';
+    if(msg)msg.textContent=w?'Locked. Your line cannot change now. Tick what it already does.':'Key shown without a locked answer.';
     if(w)mark('gnext');
   }
-  show.onclick=function(){if(has())open(true)};
-  if(skip)skip.onclick=function(){open(false)};
+  show.onclick=function(){if(done)return;if(!has()){if(msg)msg.textContent='Type a line first, or use the other button to see the key without answering.';return}open(true)};
+  if(skip)skip.onclick=function(){showing(function(){open(false)})};
+  REVEALS.push(function(){open(false)});
 })();
 
 /* ===== 5 check yourself: commit-first-mcq ===== */
@@ -2189,7 +2222,7 @@ var CHKOK=1;
     picked=true;if(sh)sh.disabled=true;
     all('[data-ck]',host).forEach(function(x){x.setAttribute('aria-disabled','true')});
     var out=$('chkOut');
-    if(i<0){out.className='readout on';out.innerHTML='<span class="cz">The answer, shown without a pick</span>The next row is B. '+CHK[CHKOK].f;return}
+    if(i<0){out.className='readout on';out.innerHTML='<span class="cz">Key shown without an answer</span>The next row is B. '+CHK[CHKOK].f;return}
     var ok=i===CHKOK;
     out.className='readout '+(ok?'on':'bad');
     out.innerHTML='<span class="cz">'+(ok?'Right':'Not this one')+'</span>'+CHK[i].f+
@@ -2201,7 +2234,8 @@ var CHKOK=1;
     all('[data-ck]',host).forEach(function(x){var on=x===b;
       x.classList.toggle('on',on);x.setAttribute('aria-pressed',on?'true':'false')});
     fin(i)});
-  if(sh)sh.onclick=function(){if(!picked)fin(-1)};
+  if(sh)sh.onclick=function(){if(!picked)showing(function(){fin(-1)})};
+  REVEALS.push(function(){if(!picked)fin(-1)});
 })();
 })();
 </script>

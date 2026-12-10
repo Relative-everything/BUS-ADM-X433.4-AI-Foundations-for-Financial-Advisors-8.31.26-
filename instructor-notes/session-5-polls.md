@@ -10,7 +10,7 @@ Four polls, one in each middle core section, each launched before the on-page st
 - **Rule:** Type the five counts into the tally boxes under the reveal. If more than half pick 3 or 4, ask one of them what they would have seen on 1 December before revealing: the loud break comes first. If more than half pick 2, reveal at once and give the saved time to the second call (the count out of eight, in chat: the answer is 1 of 8, and 6 of 8 on the old model). Otherwise reveal and move on.
 
 ## Poll 2
-- **Section:** `s1` (section 02), opens its second panel, The Gate and the Scorecard. **Format:** multi-select. **Zoom:** Multiple choice, select all, five answers, anonymous.
+- **Section:** `s1` (section 02), opens its second panel, The Gate and the Scorecard (a closed panel under the first task; open it on the shared screen). **Format:** multi-select. **Zoom:** Multiple choice, select all, five answers, anonymous.
 - **Question:** A skill was tested on one model. Select every line that lets it outlive that model.
 - **Options:** A Run only on the model the builder tested on / B Run only on the two newest Sonnet models the vendor still serves; otherwise stop and say which / C Run on whatever model the app picks / D Read the result; if it looks right, ship it / E Score against five named checks; ship at 5 of 5, otherwise hold and name the failed check.
 - **Expected:** B and E. A fails once its model is retired and says nothing until then (FACTS:claude-model-ids-and-retirements, H); C runs on a model nothing recorded; D compares the result with memory of the last one. The page's key table: only B with 2 fails on no step and ships no change unseen (the skill and the later models are constructed, L).
@@ -24,7 +24,7 @@ Four polls, one in each middle core section, each launched before the on-page st
 - **Rule:** Everyone then locks their own guess on the page. If more than half said faster, read the belief (20% faster) before the clock (19% slower): the room is where the developers were. If more than half said slower, ask one how they knew, then read the date paragraph. Either way land on the gap between belief and clock, not on the direction.
 
 ## Poll 4
-- **Section:** `s7` (section 04), opens its second panel, Rank the Reasons. **Format:** short answer. **Zoom:** Short answer, anonymous.
+- **Section:** `s7` (section 04), opens its second panel, Rank the Reasons (a closed panel under the sorter; open it on the shared screen). **Format:** short answer. **Zoom:** Short answer, anonymous.
 - **Question:** In a word or a short phrase: what is the most common reason investors give for firing their adviser?
 - **Expected:** Quality of the advice and services 32%; then the relationship 21%, cost 17%, returns 11%, handling it alone 10%, communication 9% (Labotka and Lamas, Morningstar, 184 investors who had fired an adviser; src-morningstar-fired, M).
 - **Rule:** Read three answers aloud and sort the rest: advice or service, relationship or trust, cost or returns. If more than half are cost or returns, give the rank its two minutes and let the order do the work ("returns is fourth, at 11%"). If more than half are advice or relationship, lock the rank in one minute and give the saved minute to the discussion.
