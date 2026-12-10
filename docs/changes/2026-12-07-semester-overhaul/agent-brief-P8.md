@@ -99,4 +99,26 @@ pages; say so in your report.
 
 ## Instructor answers
 
-(none yet)
+Given by question tool on 2026-12-10. These override the standing rules above where they differ.
+
+1. **Break: 10 minutes** on every page and every note (replaces the "until answered" part of standing
+   rule 9). The correction to PEDAGOGY section 4's allocation-row rationale is proposed at handback.
+2. **Bridges: multiple choice on every bridge, Sessions 1 to 5** (Sessions 1, 2 and 3 convert from
+   free recall; Sessions 4 and 5 align). Reference component: the Session 5 bridge as Pass G built it.
+   Four items (PEDAGOGY section 4), each one pick among four options resting on that session's CORE
+   (standing rule 4), with the answer that page gives. Every wrong option is a diagnostic distractor:
+   it names a specific, plausible misconception, and its feedback says which and points to where the
+   earlier page teaches it. The reveal shows the learner's pick beside the key, per the control
+   standard. Each item is written so it can also run as a live poll; the instructor notes give each
+   bridge a poll line with a decision rule in the form PEDAGOGY's poll section uses.
+3. **Task count: keep one commit-then-reveal task per section.** Do not merge or remove tasks to reach
+   PEDAGOGY section 4's 13 to 15 band; the coordinator proposes the band amendment at handback.
+4. **Case 5, form of address: the third person is accepted.** The task block `#preTask` in
+   `cases/case-5.html` is the prompt as sent for the 2026-10-12 capture (prompt sha256
+   a8d11455f8e1), so it stays verbatim: editing it would misstate what the model was asked. Pass L
+   instead: removes the learner task "find the instruction the draft breaks" with its lock, reveal,
+   outline and cue wiring; rewrites the "form of address" bullet and every other place that calls the
+   third person a miss so the case records that the reviewer accepted the draft as written in the
+   third person although the task asked for "you"; regenerates the lesson's copy; updates the
+   instructor notes. The coordinator adds the week-before item: the next capture uses a task version 4
+   without "Address them as 'you'", so prompt and draft agree.
