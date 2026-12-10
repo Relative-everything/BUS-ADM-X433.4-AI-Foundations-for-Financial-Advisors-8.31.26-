@@ -151,7 +151,8 @@ for (const rel of LESSONS) {
   } else {
     say(!!(ovr.label && /shift\s*\+?\s*u/i.test(ovr.label)),
         `13  Shift+U override visibly labelled${ovr.id ? ` (#${ovr.id})` : ''}: "${ovr.label}"`);
-    say(after.hidden < ovr.hidden || /revealed/i.test(after.ovrText),
+    /* the label after the press is "Every key shown" under the 2026-12-10 control standard; older pages still say "revealed" */
+    say(after.hidden < ovr.hidden || /revealed|every key shown/i.test(after.ovrText),
         `13  Shift+U reveals (.hidden ${ovr.hidden} -> ${after.hidden}, badge "${after.ovrText.trim()}")`);
   }
   say(!after.bothPanels, `13  Shift+U does not reveal both case tabs at once`);
