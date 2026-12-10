@@ -1032,6 +1032,13 @@ body.core-only section.apx{display:none}
 #tierbar button.mem{border-color:var(--gold);color:var(--gold)}
 .scrolls::before{content:"Wider than the screen: scroll sideways \2192";display:block;position:sticky;left:0;width:max-content;font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;color:var(--muted);margin:0 0 4px}
 .scrolls:focus-visible{outline:2.5px solid var(--on);outline-offset:2px}
+/* The four older appendix charts keep their size on a phone and scroll sideways (P6 D6). */
+.scrollx{overflow-x:auto;margin:14px 0}
+.scrollx>svg,.scrollx>figure,.scrollx>.wide{min-width:640px}
+/* #fitCh is drawn at 460 and shares a row with its controls above 880 px (a 449 px column at 1280),
+   so it keeps its natural 460 only where the row stacks. */
+.scrollx>#fitCh{min-width:0}
+@media(max-width:880px){.scrollx>#fitCh{min-width:460px}}
 @media (max-width:640px){
   .btn,.btn.mini,.vopt,.chip,.drow,#tierbar button,#caseBtn,#topbar .casebtn,#outlineToggle,.cscard{min-height:40px}
   .fsc .fpt{width:40px;height:40px;margin:-20px 0 0 -20px}
@@ -1886,7 +1893,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div class="slab"><span>Sequence length, n words</span><b id="nLab">2</b></div>
     <input type="range" id="nSlide" min="1" max="8" value="2" step="1" aria-label="Sequence length in words">
     <div class="ticks"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
-    <svg class="ch" id="wallCh" viewBox="0 0 700 220" style="margin-top:16px" role="img" aria-label="Possible sequences of one to eight words against the text Wolfram counts. The bars pass the line at three words."></svg>
+    <div class="scrollx"><svg class="ch" id="wallCh" viewBox="0 0 700 220" style="margin-top:16px" role="img" aria-label="Possible sequences of one to eight words against the text Wolfram counts. The bars pass the line at three words."></svg></div>
     <div class="readout" id="wallOut"></div>
   </div>
   </div>
@@ -1997,7 +2004,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <div class="chartbox" data-task="t-s6" data-comp="click-map-explorer">
     <span class="plab">Place a word first: hand-constructed illustration, not a real projection <span class="tsecs">about 45 seconds</span></span>
     <p style="margin-top:0">This layout puts words close together when they turn up in the same kinds of sentence. &ldquo;Revocable&rdquo; is marked. Where does &ldquo;irrevocable&rdquo; go? Click the map to place it, then lock. (Keyboard: choose a region from the list below.)</p>
-    <svg class="ch" id="embCh" viewBox="0 0 700 400" role="img" aria-label="Two-dimensional word layout. Animals lower left, machines upper left, birds upper right, vegetables lower right, planning terms in the middle."></svg>
+    <div class="scrollx"><svg class="ch" id="embCh" viewBox="0 0 700 400" role="img" aria-label="Two-dimensional word layout. Animals lower left, machines upper left, birds upper right, vegetables lower right, planning terms in the middle."></svg></div>
     <div id="embPre" role="group" aria-label="Where to place irrevocable"></div>
     <div class="row"><button type="button" class="btn" id="embLock" data-empty data-commit>Lock my placement</button><button type="button" class="btn ghost mini" id="embShow">Show the key without answering</button></div>
     <div class="readout" id="embFb" role="status" aria-live="polite"><span class="nil">Place the word by where you think it belongs. There is no trick in the map.</span></div>
@@ -2088,7 +2095,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <button class="btn sel mini" data-mf="sin">a + b/x + c&thinsp;sin(x)</button>
     </div>
     <div class="fitgrid">
-      <svg class="ch" id="fitCh" viewBox="0 0 460 290" role="img" aria-label="Fall time against floor with fitted curve"></svg>
+      <div class="scrollx"><svg class="ch" id="fitCh" viewBox="0 0 460 290" role="img" aria-label="Fall time against floor with fitted curve"></svg></div>
       <div>
         <div id="fitKnobs"></div>
         <div class="slab" style="margin-top:16px"><span>Loss</span><b id="lossVal">&mdash;</b></div>
@@ -2155,7 +2162,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <button class="btn sel mini act" data-ax="lin">Linear axes</button>
       <button class="btn sel mini" data-ax="log">Log&ndash;log axes</button>
     </div>
-    <svg class="ch" id="plCh" viewBox="0 0 700 290" role="img" aria-label="Rank against probability"></svg>
+    <div class="scrollx"><svg class="ch" id="plCh" viewBox="0 0 700 290" role="img" aria-label="Rank against probability"></svg></div>
     <div class="readout" id="plOut"><span class="nil">Switch the axes.</span></div>
     <p style="margin-bottom:0"><span class="sim">Illustrative curve: constructed, not a measurement</span></p>
   </div>
@@ -2477,7 +2484,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   <div class="panel" style="border-color:var(--on);border-width:2px">
     <span class="plab">Course rule</span>
-    <p class="big" style="margin:0">No real client data or personally identifying information enters any AI tool at any point in this course &mdash; including the build transcript.</p>
+    <p class="big" style="margin:0">No real client data or personally identifying information enters any AI tool at any point in this course, including the record of how you built your project.</p>
   </div>
 
   <div class="check" data-gate="g13"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Sort all eight, then name which of the three landmines would be hardest to notice yourself mid-draft.</div></div>
@@ -2761,7 +2768,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <p style="font-size:var(--fs-small);margin-top:26px">Confidence labels: <span class="lgd h">H</span> directly verified against the cited source. <span class="lgd m">M</span> reported by a secondary source or derived from a stated relationship. <span class="lgd l">L</span> illustrative construction, not a published figure.</p>
   </div>
 
-  <p class="stamp">Last updated 2026-12-10. <a href="../changelog/">What changed</a></p>
+  <p class="stamp">Last updated 2026-12-10. <a href="../changelog/index.html">What changed</a> &middot; <a href="../index.html">Course hub</a></p>
 </footer>
 
 </div>
@@ -3103,7 +3110,7 @@ function stdShow(id,lock,open){var b=$(id);if(!b)return function(){};
 var OTHER=' or use the other button to see the key without answering.';
 function setEmpty(b,empty){if(!b)return;if(empty)b.setAttribute('data-empty','');else b.removeAttribute('data-empty')}
 /* A box wider than its space says so and is a tab stop while it scrolls. */
-function scrollers(){all('table.dt,.egrid').forEach(function(w){
+function scrollers(){all('table.dt,.egrid,.scrollx').forEach(function(w){
   if(w.offsetParent!==null&&w.scrollWidth>w.clientWidth+1&&/auto|scroll/.test(getComputedStyle(w).overflowX)){w.classList.add('scrolls');w.setAttribute('tabindex','0');w.setAttribute('role','region');if(!w.getAttribute('aria-label')){w.setAttribute('aria-label','Scrolls sideways');w.setAttribute('data-sl','1')}}
   else if(w.classList.contains('scrolls')){w.classList.remove('scrolls');w.removeAttribute('tabindex');w.removeAttribute('role');if(w.getAttribute('data-sl')){w.removeAttribute('aria-label');w.removeAttribute('data-sl')}}})}
 window.addEventListener('resize',scrollers);
