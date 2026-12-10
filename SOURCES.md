@@ -142,7 +142,7 @@ used_for.case-1: the household, the intake pack, the two drafts and every figure
 used_for.case-3: the household, the six-turn transcript and the three passages cut from it before it reached the tool, the two prompts and the checked list, the model's task list and email, the advisor's corrected versions, the seventeen statements checked against the turns, the second-look prompt, the six comparison rows and the five sentences in the check, all written for this page and synthetic
 used_for.case-2: the household facts behind the page, the exercise draft's four statements, the advisor's log, the pack and the prompts, all written for this page and synthetic
 used_for.case-4: the household, the review prep note, its de-identified copy and key, the three packs, the vendor and incident scenarios and every figure checked against the case file, all written for this page and synthetic
-used_for.case-5: the household file read from Parts C, D and F, the five-step workflow and its SKILL.md, the one-pager, the four log rows and the counts in them, the ten statements checked, the seven task instructions and the sixth check of the flag task, the cost estimate for the 24 drafts and the four next-step options in the check, all written for this page and synthetic
+used_for.case-5: the household file read from Parts C, D and F, the five-step workflow and its SKILL.md, the one-pager, the four log rows and the counts in them, the ten statements checked, the cost estimate for the 24 drafts and the four next-step options in the check, all written for this page and synthetic
 ```
 
 ## src-aa

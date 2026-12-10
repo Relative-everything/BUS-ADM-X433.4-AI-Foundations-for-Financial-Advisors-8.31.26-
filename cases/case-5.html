@@ -919,7 +919,7 @@ table.dt td.mono{font-size:var(--fs-label);white-space:nowrap}
   .doc-body p.cf-note-print{font-size:8pt}
 }
 
-/* Pass G: the commit-then-reveal kit this page shares with session-5, and the four added tasks */
+/* Pass G: the commit-then-reveal kit this page shares with session-5, and the tasks built on it */
 .pkrow{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
 .pkrow.col{flex-direction:column;align-items:stretch}
 .pk{font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;min-width:44px;min-height:40px;padding:7px 12px;border:1.5px solid var(--line);border-radius:var(--radius-sm);background:var(--card);color:var(--ink);cursor:pointer;line-height:1.35;text-align:left}
@@ -965,24 +965,20 @@ table.dt td.mono{font-size:var(--fs-label);white-space:nowrap}
 .brleg i.sg{width:14px;height:8px;margin:0 6px 0 0;border:1.5px solid var(--on);background:var(--on-bg)}
 .rngrow{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;max-width:640px;margin:8px 0}
 .rngrow label{font-family:var(--font-ui);font-size:var(--fs-small);font-weight:600}
-mark.cf-you{background:var(--gold-bg);box-shadow:inset 0 -2px 0 var(--gold);padding:0 2px;color:inherit}
-.ck6{list-style:none;margin:10px 0 0;padding:0;max-width:520px}
-.ck6 li{display:flex;justify-content:space-between;gap:12px;border:1.5px solid var(--line);border-radius:var(--radius-sm);background:var(--card);padding:6px 10px;margin:0 0 5px;font-size:var(--fs-small)}
-.ck6 li span{font-family:var(--font-code);font-size:var(--fs-label);white-space:nowrap}
-.ck6 li.new{border:2px dashed var(--warn);background:var(--warn-bg);font-weight:600}
 /* a table wider than its box says so, and its box is a tab stop (control standard, 2026-12-10) */
 .cf-lw.scrolls::before,.cf-wrap.scrolls::before{content:"Wider than the screen: scroll this table sideways \2192";display:block;position:sticky;left:0;font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;color:var(--muted);margin:0 0 4px}
 .cf-lw.scrolls:focus-visible,.cf-wrap.scrolls:focus-visible{outline:2.5px solid var(--on);outline-offset:2px}
 @media print{.cf-lw.scrolls::before,.cf-wrap.scrolls::before{display:none}}
 /* Shift+U label in the top bar; tap targets on a phone */
 #topbar #ovr{font-family:var(--font-ui);font-size:12px;line-height:1.4;font-weight:600;border:1px solid var(--chrome-muted);border-radius:var(--radius-md);padding:4px 10px;white-space:nowrap}
-@media (max-width:860px){#topbar #ovr{display:none}}
-@media (max-width:640px){.btn,.pk,.btn.mini,.vopt{min-height:40px}}
+/* one rule on both reference pages (P7-S5-14): the label shows from 860 px up and is hidden below, before and after a press */
+@media (max-width:859px){#topbar #ovr{display:none}}
+@media (max-width:640px){.btn,.pk,.btn.mini,.vopt,#caseBtn,#topbar .casebtn,.cf-tabs a{min-height:40px}
+  input[type=range]{min-height:40px;margin:2px 0}}
 @media print{#topbar #ovr{display:none}}
 .nxline{width:100%;max-width:640px;font-family:var(--font-reading);font-size:var(--fs-control);min-height:44px;padding:8px 10px;border:1.5px solid var(--line);border-radius:var(--radius-sm);background:var(--card);color:var(--ink)}
 .nxline:focus-visible{outline:2.5px solid var(--on);outline-offset:2px}
 pre.nxmodel{margin:10px 0;white-space:pre-wrap}
-@media print{mark.cf-you{background:none;box-shadow:none}}
 </style>
 </head>
 <body>
@@ -1441,7 +1437,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <div><dt>Clients</dt><dd>Meg and David Cole</dd></div>
       <div><dt>File as of</dt><dd>31 December 2026</dd></div>
       <div><dt>Paychecks stop</dt><dd>Mid-2028 and late 2029</dd></div>
-      <div><dt>This file</dt><dd>33 minutes, then Session 5</dd></div>
+      <div><dt>This file</dt><dd>29 minutes, then Session 5</dd></div>
     </dl>
     <nav class="cf-tabs" aria-label="Sections of this case file">
       <a href="#brief"><b>1</b>Brief</a>
@@ -1536,7 +1532,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <!-- 3 -->
 <section class="slide" id="deliverable" data-nav="Deliverable">
  <div class="body">
-  <div class="eyebrow"><span>3 &middot; The finished deliverable</span><span class="mins">8 min</span></div>
+  <div class="eyebrow"><span>3 &middot; The finished deliverable</span><span class="mins">5 min</span></div>
   <h2>The One-Pager and the Log</h2>
   <p class="big noprint">Two documents. Document 5A is the one-pager, drafted by claude-sonnet-5-5 from the household file shown under How it was built and checked by the advisor against the case file. Document 5B is the log that records what the tests showed when the model behind the workflow changed. Both are synthetic. The model&rsquo;s text in 5A is pasted exactly as it came back; markdown marks became formatting and nothing else changed. Where the draft says &ldquo;tax character&rdquo; it means how an account is taxed when money comes out: pre-tax, Roth or taxable.</p>
   <p class="cf-legend noprint">A flag would mark a figure that disagrees with the case file. This draft has none. The failure this case caught was in the layout, not in a number.</p>
@@ -1555,15 +1551,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <p>This page decides nothing about when to claim, how much to convert or how much to spend.</p>
     </div>
   </article>
-
-  <div class="panel noprint" style="background:var(--gold-bg);border-color:var(--attention-line)" data-task="t-flag" data-comp="click-document-set" id="dlvPanel">
-    <span class="plab" style="color:var(--gold)">Commit first &middot; 2 minutes &middot; read Document 5A again before you pick</span>
-    <h4 style="margin:4px 0 8px">The task gave the model seven instructions about form. The draft above passed all five checks, and it breaks one of the seven. Read Document 5A again, click the instruction it does not follow, and lock.</h4>
-    <div class="pkrow col" id="dlvSeven" role="group" aria-label="Seven instructions from the task. Pick the one Document 5A does not follow."></div>
-    <div class="row"><button type="button" class="btn" id="dlvLock" data-empty>Lock my pick</button><button type="button" class="btn ghost mini" id="dlvShow">Show the key without answering</button><span class="cmsg" id="dlvMsg" role="status" aria-live="polite">Pick one of the seven.</span></div>
-    <div id="dlvOut" class="fbk" aria-live="polite"></div>
-  </div>
-  <div class="check noprint" data-gate="gdeliv"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Pick the instruction Document 5A does not follow, lock, and read the draft again with the marks on.</div></div>
 
   <article class="doc" id="docLog" aria-labelledby="docLogLab">
     <div class="doc-h"><span>Document 5B</span><span>Maintenance log &middot; retirement-income workflow</span></div>
@@ -1603,7 +1590,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         <tr><td>Mortgage: balance $165,200, 15-year fixed at 3.10%, $1,488 a month, matures November 2037</td><td>Part C.4</td><td class="res">&#10003; matches</td></tr>
       </tbody>
     </table>
-    <p class="cf-pre-note">Read separately: nothing in the draft recommends a claiming age, a conversion amount or a spending level, and no figure is derived. The closing sentence says the page decides none of them. The draft runs 190 words as shown here, against the 300 asked.</p>
+    <p class="cf-pre-note">Read separately: nothing in the draft recommends a claiming age, a conversion amount or a spending level, and no figure is derived. The closing sentence says the page decides none of them. The draft runs 190 words as shown here, against the 300 asked. It names Meg and David in the third person where the task asked for &ldquo;you&rdquo;, and the advisor accepted it as written.</p>
   </details>
   <span class="src noprint">The one-pager is claude-sonnet-5-5&rsquo;s answer to the task shown under How it was built, captured 2026-10-12 through the Claude Code command line and shown verbatim <span class="conf l" data-src="src-case">L</span>; claude-sonnet-5-5 is a current model id <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span>. The log is written for this case file; its counts come from the runs described under How it was built <span class="conf l" data-src="src-case">L</span>.</span>
  </div>
@@ -1612,7 +1599,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <!-- 4 -->
 <section class="slide" id="built" data-nav="How it was built">
  <div class="body">
-  <div class="eyebrow"><span>4 &middot; How it was built</span><span class="mins">12 min</span></div>
+  <div class="eyebrow"><span>4 &middot; How it was built</span><span class="mins">11 min</span></div>
   <h2>The Workflow, the Prompts, the Checks and the Failure</h2>
   <p class="big">One prompt produced the one-pager. The log records four rounds of eight drafts each, put through five checks, when the model line changed. A script or a person ran every check against the case file.</p>
 
@@ -1773,7 +1760,7 @@ End with one sentence, not a heading, saying that this page decides nothing abou
     <li><b>What counts as a pass.</b> The advisor set 5 of 5 as the line and the layout rule as the firm&rsquo;s house style, one level of bullets for a one-page template. A different firm could choose differently; what the log owes is the sentence that enforces the choice.</li>
     <li><b>What stays out of the tool.</b> The case file records a second possible date for David&rsquo;s last paycheck. It rests on something the clients told the firm in confidence, so the household file carries the planned date only and the page says &ldquo;planned&rdquo;. Whether and how the clients are told the date could move is the advisor&rsquo;s decision.</li>
     <li><b>What the page leaves out.</b> The case file also holds the amounts at age 70 and the Medicare figures. Adding either is the advisor&rsquo;s call, and it earns a new row, because it changes the prompt.</li>
-    <li><b>The form of address.</b> The task says &ldquo;Address them as &lsquo;you&rsquo;&rdquo; and the filed draft is written in the third person. None of the five checks tests it, so 8 of 8 passed. Sending the draft back, or accepting the third person for a file copy, is the advisor&rsquo;s call, and either way it earns a row and a sixth check.</li>
+    <li><b>The form of address.</b> The task asked for &ldquo;you&rdquo;, and the draft names Meg and David in the third person. The advisor read it and accepted it as written. None of the five checks tests the form of address, so whether a draft in the third person goes to the clients is the advisor&rsquo;s call, made on reading.</li>
     <li><b>Filing.</b> The advisor reads the draft, signs it, and files it with the model id, the date and the prompt&rsquo;s sha256.</li>
   </ul>
   <span class="src">The prompts, the household file, the drafts and the log are written for this case file and labelled synthetic <span class="conf l" data-src="src-case">L</span>. Model ids, retirement dates, prices and the replacement are from the registry entries cited beside them.</span>
@@ -1832,16 +1819,16 @@ End with one sentence, not a heading, saying that this page decides nothing abou
   <h3 style="margin:22px 0 4px;font-size:var(--fs-body)">Sources cited in this case file</h3>
   <ol class="srcs">
 <!-- SOURCES:BEGIN v1 -->
-<!-- generated by scripts/inject-sources.mjs from SOURCES.md — sha256 e4dd8c1ee345173c5224679249605ce276292c4bfa40c610d0018fdf06ca5346 -->
+<!-- generated by scripts/inject-sources.mjs from SOURCES.md — sha256 193b45839e0ac283c2ef3c2254211c37aa51fafbbb637bfe3014893245f0f7e2 -->
       <li id="src-pricing">Anthropic. <em>Pricing</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/about-claude/pricing">platform.claude.com/docs/en/about-claude/pricing</a> Retrieved 2026, December 7. Other sessions cite other retrievals of this page. Used for: the Haiku 5.5, Sonnet 5.5 and Opus 5.5 input and output rates in the tier table, and the five-to-one output-to-input ratio behind the per-draft cost estimate. <span class="conf h" data-src="src-pricing">H</span></li>
       <li id="src-models">Anthropic. <em>Models overview</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/models/overview">platform.claude.com/docs/en/models/overview</a> Retrieved 2026, December 7. Other sessions cite other retrievals of this page. Used for: the words-per-token rule of thumb, about 555,000 words to the million tokens, behind the per-draft cost estimate. <span class="conf h" data-src="src-models">H</span></li>
       <li id="src-anthropic-deprecations">Anthropic. (2026, November 23). <em>Model deprecations</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/about-claude/model-deprecations">platform.claude.com/docs/en/about-claude/model-deprecations</a> Retrieved 2026, December 7. Other sessions cite other retrievals of this page. Used for: that claude-sonnet-4-5-20250929 was deprecated on 30 September 2026 and retired on 30 November 2026, the two lifecycle words and the notice of at least 60 days in the brief, that Anthropic names claude-sonnet-5-5 as its replacement, the earliest retirement dates of claude-haiku-5-5, claude-sonnet-5-5 and claude-opus-5-5 in the tier table, and the sentence "Requests to retired models fail.". <span class="conf h" data-src="src-anthropic-deprecations">H</span></li>
-      <li id="src-case"><em>The Cole household</em>. Constructed for this course as a classroom anchor, BUS ADM X433.4. Used for: the household file read from Parts C, D and F, the five-step workflow and its SKILL.md, the one-pager, the four log rows and the counts in them, the ten statements checked, the seven task instructions and the sixth check of the flag task, the cost estimate for the 24 drafts and the four next-step options in the check, all written for this page and synthetic. Entirely synthetic. Every figure, document and family fact is invented, including the 2011 wills, the 2009 beneficiary form and the 2024 Roth conversion memorandum. Not based on any client, living or dead. <span class="conf l" data-src="src-case">L</span></li>
+      <li id="src-case"><em>The Cole household</em>. Constructed for this course as a classroom anchor, BUS ADM X433.4. Used for: the household file read from Parts C, D and F, the five-step workflow and its SKILL.md, the one-pager, the four log rows and the counts in them, the ten statements checked, the cost estimate for the 24 drafts and the four next-step options in the check, all written for this page and synthetic. Entirely synthetic. Every figure, document and family fact is invented, including the 2011 wills, the 2009 beneficiary form and the 2024 Roth conversion memorandum. Not based on any client, living or dead. <span class="conf l" data-src="src-case">L</span></li>
 <!-- SOURCES:END -->
   </ol>
   <p style="font-size:var(--fs-small);margin-top:26px">Confidence labels: <span class="conf h">H</span> directly verified against the cited source. <span class="conf m">M</span> reported by a secondary source or derived from a stated relationship. <span class="conf l">L</span> illustrative construction, not a published figure.</p>
   </div>
-  <p class="stamp">Case File 5 &middot; file as of 31 December 2026 &middot; captures dated 2026-10-12. Last updated 2026-12-10. <a href="../changelog/">What changed</a></p>
+  <p class="stamp">Case File 5 &middot; file as of 31 December 2026 &middot; captures dated 2026-10-12. Last updated 2026-12-10. <a href="../changelog/index.html">What changed</a></p>
   </div>
 </footer>
 
@@ -1955,7 +1942,7 @@ function dnum(iso){var q=iso.split('-');return Math.round(Date.UTC(+q[0],+q[1]-1
      '<ul class="brleg"><li><i class="t"></i>Day '+TEST+': the firm ran its tests, 12 October 2026.</li><li><i></i>Day '+NOTICE+': the model was retired, 30 November 2026 '+CHIPDEP+'.</li><li><i class="sg"></i>Between them: '+LEFT+' days left.</li>'+(g>=0?'<li><i class="you"></i>Your guess: '+g+(g===1?' day.':' days.')+'</li>':'')+'</ul>';
     var h='';
     if(g>=0){var d=Math.abs(g-NOTICE);h='<p><b>You said '+g+(g===1?' day':' days')+'. It was '+NOTICE+(d?': '+d+' away.':', to the day.')+'</b> '+
-      (g>120?'You expected the kind of notice a custodian gives for a platform change. It was two months.':
+      (g>120?'You expected more than two months. Now look at day '+TEST+': that is when this firm ran its tests, with '+LEFT+' days to spare.':
        g>NOTICE?'Close, and still generous.':
        'About right. Now look at day '+TEST+': that is when this firm ran its tests, with '+LEFT+' days to spare. The rest of this file is what those '+LEFT+' days bought.')+'</p>';}
     else h='<p><b>'+NOTICE+' days.</b> Notice was given on 30 September 2026 and the model was retired on 30 November 2026. This firm ran its tests on day '+TEST+', with '+LEFT+' days to spare. The rest of this file is what those '+LEFT+' days bought.</p>';
@@ -1997,7 +1984,7 @@ var WHY=[
  {k:'d',t:'Nothing broke: the workflow is the prompt, and the prompt stayed the same.',on:-1}
 ];
 var TRUTH=1,WHYOK='a';
-  var pickS=-1,pickW=null,locked=false;
+  var pickS=-1,pickW=null,locked=false,answered1=false;
 
   stepsEl.innerHTML=STEPS.map(function(s,i){return '<button type="button" class="vopt" data-cs="'+i+'" aria-pressed="false"><span class="vk">'+(i+1)+'</span><span>'+s.t+'</span></button>'}).join('');
   whyEl.innerHTML=WHY.map(function(w){return '<button type="button" class="vopt" data-cw="'+w.k+'" aria-pressed="false"><span class="vk">'+w.k+'</span><span>'+esc(w.t)+'</span></button>'}).join('');
@@ -2046,7 +2033,7 @@ var TRUTH=1,WHYOK='a';
   whyEl.addEventListener('click',function(e){var b=e.target&&e.target.closest?e.target.closest('[data-cw]'):null;if(!b||locked)return;pickW=b.getAttribute('data-cw');paint()});
   commit.onclick=function(){if(locked)return;
     if(pickS<0||pickW===null){msg.textContent=(pickS<0&&pickW===null?'Pick a step and a reason first':pickS<0?'Pick a step first: you have a reason':'Pick a reason first: you have a step')+', or use the other button to see the key without answering.';return}
-    show(true)};
+    answered1=true;show(true)};
   if(skip)skip.onclick=function(){if(!locked)showing(function(){show(false)})};
   REVEALS.push(function(){if(!locked)show(false)});
 
@@ -2057,66 +2044,25 @@ var TRUTH=1,WHYOK='a';
     var nPick=mkPick(nHost,nums,{change:function(){lk2.upd()}});
     var icons=function(ok,you){var h='<div class="icons" role="img" aria-label="'+ok+' of 8 drafts kept the layout'+(you>=0?'; your count was '+you:'')+'">';
       for(var i=0;i<8;i++)h+='<i class="'+(i<ok?'ok':'bad')+(you>=0&&i<you?' you':'')+'">'+(i<ok?'✓':'⚑')+'</i>';return h+'</div>'};
-    var lk2=wireLock({lock:$('c5Lock2'),show:$('c5Show2'),msg:$('c5Msg2'),gate:'gcommit',empty:function(){return nPick.one()<0},
+    /* no gate here: the cue says both calls, so it ticks only when call 1 was locked as well (P7-S5-02) */
+    var lk2=wireLock({lock:$('c5Lock2'),show:$('c5Show2'),msg:$('c5Msg2'),empty:function(){return nPick.one()<0},
       emptyMsg:'Pick a count from 0 to 8 first, or use the other button to see the key without answering.',
       reveal:function(ans){
         var g=ans?nPick.one():-1;nPick.freeze([NEW_OK],!!ans);
         var h='<span class="striplab">Replacement, same prompt'+(g>=0?' · the gold outline is your count':'')+'</span>'+icons(NEW_OK,g)+
               '<span class="striplab">Old model, same prompt</span>'+icons(OLD_OK,-1);
         if(g>=0){h+='<p><b>You said '+g+' of 8. It was 1 of 8'+(g===1?'.':', '+Math.abs(g-1)+' away.')+'</b> ';
-          h+=(g>=6?'Most people sit here, because the figures were perfect. The figures were never the risk. The layout rule lived in the old model’s habits, not in the prompt.':
+          h+=(g===1?'Exactly. Notice the second row too: the old model itself passed 6 of 8. A baseline is a measurement, not a pass.':
+              g>=6?'Most people sit here, because the figures were perfect. The figures were never the risk. The layout rule lived in the old model’s habits, not in the prompt.':
               g>=2?'You expected some drift. It was nearly total: 7 of 8 nested their bullets.':
               'Close. Notice the second row: the old model itself passed 6 of 8. A baseline is a measurement, not a pass.')+'</p>';}
         else h+='<p><b>1 of 8.</b> Seven of the eight nested their bullets a second level. The old model itself passed 6 of 8: a baseline is a measurement, not a pass.</p>';
         h+='<p>The counts are rows 1 and 2 of the maintenance log, Document 5B, which opens next with the one-pager '+CHIPCASE+'.</p>';
         o2.innerHTML=h;
+        if(ans&&answered1)mark('gcommit');
       }});
   }
   paint();
-})();
-
-/* ===== 3 deliverable: the instruction the draft does not follow (click-document-set) =====
-   The seven are quoted from the task in #preTask. Truth: "Address them as "you"." Document 5A has no
-   "you" or "your" and names Meg and David throughout. The capture itself is never edited: on reveal the
-   names are wrapped in a highlight in the live page only. */
-(function(){
-  var host=$('dlvSeven'),lock=$('dlvLock'),show=$('dlvShow'),msg=$('dlvMsg'),out=$('dlvOut'),doc=$('docOnePager');
-  if(!host||!lock||!out)return;
-  var SEVEN=[
-   {q:'in plain English for two people who are not finance specialists',f:'Arguable. &lsquo;By tax character&rsquo; is not plain to everyone, and a person has to judge that. But one instruction is broken outright.'},
-   {q:'Address them as "you".',f:'Right. The task said &lsquo;you&rsquo;; the draft says &lsquo;Meg&rsquo;s&rsquo; and &lsquo;David&rsquo;s&rsquo; from start to finish.'},
-   {q:'No more than 300 words.',f:'190 words on this page&rsquo;s count. Check 3 counts them.'},
-   {q:'exactly three headings, with bullets under each',f:'Three headings, bullets under each. Check 2 counts them.'},
-   {q:'Every bullet starts at the left margin: no nested bullets',f:'Flat in this draft. This is the rule rows 2 to 4 of the log fought for, and check 2 now tests it.'},
-   {q:'Say that the amounts are synthetic estimates in 2026 dollars.',f:'The first bullet under the second heading says so, and the advisor&rsquo;s ten-statement check lists it.'},
-   {q:'End with one sentence, not a heading, saying that this page decides nothing about when to claim, how much to convert or how much to spend.',f:'The last line says exactly that.'}
-  ];
-  var TRUE=1,CHECKS=['Figures','Layout','Length','Limits','Dates and windows'];
-  var pick=mkPick(host,SEVEN.map(function(s,i){return (i+1)+'. &ldquo;'+esc(s.q)+'&rdquo;'}),{change:function(){wl.upd();if(msg&&!wl.done())msg.textContent='Lock it when it is your pick.'}});
-  function hilite(){
-    if(!doc||!document.createTreeWalker)return 0;
-    var body=doc.querySelector('.doc-body');if(!body)return 0;
-    var w=document.createTreeWalker(body,NodeFilter.SHOW_TEXT,null),nodes=[],n,c=0;
-    while((n=w.nextNode()))nodes.push(n);
-    nodes.forEach(function(t){
-      var parts=t.nodeValue.split(/\b(Meg|David)\b/);if(parts.length<2)return;
-      var f=document.createDocumentFragment();
-      parts.forEach(function(s,i){if(i%2){var m=document.createElement('mark');m.className='cf-you';m.textContent=s;f.appendChild(m);c++}else if(s)f.appendChild(document.createTextNode(s))});
-      t.parentNode.replaceChild(f,t)});
-    return c;
-  }
-  var wl=wireLock({lock:lock,show:show,msg:msg,gate:'gdeliv',empty:function(){return pick.one()<0},
-   emptyMsg:'Pick one of the seven first, or use the other button to see the key without answering.',
-   reveal:function(ans){
-    var g=ans?pick.one():-1;pick.freeze([TRUE],!!ans);
-    var c=hilite(),h='';
-    if(g>=0)h='<p><b>'+(g===TRUE?'':'Your pick, instruction '+(g+1)+': ')+'</b>'+SEVEN[g].f+(g===TRUE?'':' The broken one is instruction 2, &ldquo;Address them as &lsquo;you&rsquo;.&rdquo; The draft says &lsquo;Meg&rsquo;s&rsquo; and &lsquo;David&rsquo;s&rsquo; from start to finish.')+'</p>';
-    else h='<p><b>Instruction 2:</b> &ldquo;Address them as &lsquo;you&rsquo;.&rdquo; The draft says &lsquo;Meg&rsquo;s&rsquo; and &lsquo;David&rsquo;s&rsquo; from start to finish.</p>';
-    h+='<p>Document 5A above now has '+(c?'each of the '+c+' places it names Meg or David':'every Meg and David')+' marked: each is a place the task asked for &ldquo;you&rdquo;. The draft has no &ldquo;you&rdquo; in it.</p>';
-    h+='<span class="striplab">The five checks every draft was put through, and the one nobody wrote</span><ul class="ck6">'+CHECKS.map(function(n,i){return '<li>'+(i+1)+'. '+n+'<span>8 of 8</span></li>'}).join('')+'<li class="new">6. Form of address<span>never written</span></li></ul>';
-    h+='<p>Five checks, 8 of 8, and one instruction nobody tested. A rule that is not in the checks is a rule nobody runs. Sending it back or accepting the third person for a file copy is the advisor&rsquo;s call, and either way it earns a row.</p>';
-    out.innerHTML=h;
-   }});
 })();
 
 /* ===== 3 deliverable: print ===== */
