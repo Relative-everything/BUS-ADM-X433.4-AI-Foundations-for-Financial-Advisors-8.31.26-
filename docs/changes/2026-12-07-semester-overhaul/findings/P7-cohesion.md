@@ -4,3 +4,186 @@ Read-only, 2026-12-10, branch `claude/semester-repo-overhaul-o2jcxo`. Session 4 
 
 Status: IN PROGRESS. Sections are appended as each check completes.
 
+## Method
+
+- Every page rendered in headless Chromium (`chromium.launch()`, `file://`); section text dumped per section; Sessions 0.1 and 1 read in full, Sessions 2 and 3 read in full for core sections and at the head of each appendix section, the three case pages read through targeted extracts (deliverables, logs, glossary, keys). Scripts are in `/tmp/claude-0/s/941159040808/scratchpad/p7-coh/` (`dump.js`, `inter.js`, `inter2.js`, `su.js`, `links.js`, `house.js`, `turn.js`).
+- Line numbers are source lines of the file named, as read on 2026-12-10.
+- Severity: 1 blocks a class, 2 wrong or misleading, 3 polish. "Expected" means a disagreement with a page Pass F or G has not rebuilt yet.
+
+## a. Vocabulary
+
+### a.1 Terms each page defines
+
+Glossary cards (G) and inline or per-section term lines (I). Case pages 1 to 3 carry no glossary card (the Terms tab of the case panel is generated; C1-03 is still open).
+
+| Term | 0.1 | S1 | S2 | S3 | S4 (in flight) |
+|---|---|---|---|---|---|
+| Token | G `session-0.1` 2200 to 2215; I s1 1721 | G 1597 | | | |
+| Context window | G; I s1 | G 1605; I A2 1946 | | G appendix terms 1568 | |
+| Model tier | G; I s1 1732 | G 1603 | | | |
+| Effort | G; I s1 | G 1604; I s14b | | | |
+| Project | G; I s2 | G 1606 | | | |
+| Custom instructions | G; I s3 | G 1607 | | | |
+| Skill | G; I s6 | G 1608 | | | |
+| Web search, Research, Incognito chat, Memory | G | | | | |
+| Connector | G; I s5 ("reach ... read its data and take actions in it") | | | G 1562 ("lets an assistant read a system such as the CRM") | |
+| Next-token prediction, Probability distribution, Sampling (sampler), Temperature, Hallucination | | G 1598 to 1602 | | | |
+| NPI | | G 1609 ("Client information that never enters a third-party AI tool in this course") | | | G 3879 ("the client information Regulation S-P protects") |
+| API | | I s2; I A6 2101 | | | |
+| Required minimum distribution | | I s9 ("the withdrawals the tax code forces from pre-tax retirement accounts") | G 1596; I s10 | | |
+| N-gram, Corpus; Tokenizer, System prompt, Extended thinking, Tool definitions; Embedding, Vector; Transformer, Attention head, Weights, Feed-forward; Loss function, Monte Carlo; Top K, Top P, Log-log axes, Power law; Intelligence Index, Dominated, Frontier, Bradley-Terry score, Prompt caching, Batch API; IRMAA | | I, one "terms for this section" line per appendix section: 1837, 1904, 1961, 1993, 2042, 2101, 2265, 2398 | | | |
+| In-plan Roth conversion, Applicable age, Summary plan description, Authority (law and guidance), P.T.C.F, Done, Delegation brief, Approval point, Staged action, Fabrication, Misgrounding, The four checks | | | G 1595 to 1606 | | |
+| Duty of care | | used undefined, A2 1915, 1942 | I s9 2228 | | |
+| Superseded | | | I s10 type 03, 2381 | G 1557 | |
+| Zero-shot, one-shot, few-shot | | | I B6 | | |
+| Grounding (RAG), Passage, Index, Ranking and retriever, Margin, Embedding, Extraction, Standing instruction, Source line, Pseudonymize, Staged write | | | | G 1551 to 1562 | |
+| Meaning space and nearest neighbour, Context engineering, Fine-tuning, Basis entry, One-party consent, Litigation hold and discoverable, Incident response programme | | | | G appendix terms 1567 to 1574 | |
+| Pseudonymized, Anonymized, The key, Covered institution, Service provider, Incident response program, CCO, Usage policy, Prompt injection, Approval setting, Record block; appendix: PII and de-identified, DPA, Zero data retention, Audit report and SSO, Statistical watermark, SynthID and C2PA, Deepfake, Least privilege, Audit trail | | | | | G 3879 to 3903 |
+
+Counts against the cap of about 12 (PEDAGOGY 4): 0.1 twelve; S1 thirteen on the card plus 30 appendix terms in eight section lines; S2 twelve (three rows hold two terms); S3 twelve rows holding 14 terms plus eight appendix rows; S4 twelve plus nine appendix rows.
+
+### a.2 Findings
+
+| id | sev | where | what | evidence | proposed fix |
+|---|---|---|---|---|---|
+| V-01 | 2 | S1 glossary 1609 against S4 glossary 3879 | NPI is defined two ways. Session 1 gives a course rule, not a meaning; Session 4 gives the Regulation S-P meaning. A learner sorts eight cards into "Nonpublic personal information" in S1 section 04 with no definition of the category. | S1: "Client information that never enters a third-party AI tool in this course." S4: "Nonpublic personal information, the client information Regulation S-P protects." | S1 row: "Client information that is not public. Regulation S-P is the rule that protects it (Session 4). In this course none of it enters a third-party AI tool." |
+| V-02 | 2 | S2 glossary 1603; S3 glossary 1562 | Two names for one thing: "staged action" (S2) and "staged write" (S3). S3 lists it among "the twelve terms this session adds". | S2: "Something the tool has prepared and is holding for your approval; nothing has left yet." S3: "A staged write is a change it prepares and holds until you approve it." | Keep "staged action" as the term. S3 row: "Connector; staged action (Session 2) ... A staged write is a staged action on a record." |
+| V-03 | 2 | S3 glossary 1561; S4 glossary 3880 to 3882 | Pseudonymize is worded so that the two pages can be read as disagreeing on where the key lives. | S3: "Swap names for labels and keep the key in the file." S4: "The key ... stays with the firm and never goes into a prompt." "In the file" can be read as the file that is pasted. | S3: "Swap names for labels and keep the key at the firm, out of anything you paste." S4 already says "codes"; choose "labels" or "codes" for both. |
+| V-04 | 3 | S3 appendix terms 1574; S4 glossary 3885 | Incident response programme (S3, British spelling, paraphrase) and program (S4, the rule's words) are two definitions of one term. | S3: "written plan for detecting, containing and reporting unauthorised access". S4 quotes "reasonably designed to detect, respond to, and recover from unauthorized access to or use of customer information". | S3 appendix row takes the rule's quotation and spelling, or is cut and points at Session 4. |
+| V-05 | 3 | S1 A3 1961; S3 glossary 1556 | Embedding defined twice, differently, and S3 lists it as a term the session "adds". | S1: "the position a model gives a word, set by the sentences the word turns up in"; Vector: "the list of numbers that records that position". S3: "An array of numbers standing for a piece of text". | S3 row: "Embedding (Session 1, A3): ..." with one wording. Suggested: "The list of numbers a model gives a piece of text; text used in similar ways gets similar numbers." |
+| V-06 | 3 | S2 s10 2381; S3 glossary 1557 | Superseded is taught in S2 core (failure type 03) and listed in S3 as a term the session adds. Meanings agree. | S2: "Correct when issued, changed since." S3: "Replaced by a later document. Nothing in the old passage says so." | S3 row gains "(Session 2, type 03)"; it then counts as a callback, not a new term. |
+| V-07 | 3 | S1 A2 1946 and 3698; S2 B4 2050 and bridge 3673; Case 1 1626 (ten uses); S3 glossary 1559 | "Standing instruction(s)" is used on four earlier pages before S3 defines it. S1's own glossary defines Custom instructions as "Standing text", and S1's source line has to explain that "your standing instructions" stands for the system prompt. | S1 1946: "In the sort, 'your standing instructions' stands for what the definition calls the system prompt." | Add to the S1 Custom instructions row: "Also called standing instructions." S3 row then reads as a callback. |
+| V-08 | 3 | S1 A2 1915, 1942 | "Duty of care" used twice with no gloss; S2 s9 2228 glosses it ("the standard of care you owe the client"). | S1: "Your duty of care is the constraint." | Gloss at S1 1915. |
+| V-09 | 3 | 0.1 s5 and glossary; S3 glossary 1562 | Connector narrows between pages: reach and act (0.1) against read (S3). The 0.1 point that a connector can change data is the one S3's staged write depends on. | 0.1: "read its data and take actions in it". S3: "lets an assistant read a system such as the CRM". | S3: "A connector lets an assistant reach a system such as the CRM, to read it and, if allowed, to change it." |
+| V-10 | 3 | S1 glossary heading 1595 | "the thirteen terms this session uses": seven of the thirteen are the setup page's (Token, Model tier, Effort, Context window, Project, Custom instructions, Skill), with three small wording differences (Context window "reply" against "response"; Effort; Skill without the folder). S2 and S3 say "adds". | lines 1597 to 1608 against `session-0.1` 2200 to 2215 | Mark the seven "from the setup page" and use the setup page's wording byte for byte; the new-term count for S1 is then six on the card. |
+| V-11 | 3 | S2 glossary 1602; S4 glossary 3889 | Approval point (a place in a task) and Approval setting (a product switch) are near-names for different things. No conflict, but S4 should say how they relate. | quoted in the table above | S4 row: "Approval setting: the product switch behind an approval point (Session 2) ...". For Pass F. |
+| V-12 | 3 | S1 appendix | Thirty appendix terms in eight section lines, against a cap of about 12 a session. Known to P1 (F19); the section-line device is good and S2 and S3 do not use it (S3 uses "Appendix terms" on the card; S2 has no appendix terms at all, pass D open item 8). | lines listed in the table | One device for appendix terms on all lessons: recommend S3's "Appendix terms" block on the card, each row tagged with its section. |
+
+## b. The spiral: bridges and closing pointers
+
+### b.1 Bridge items against the page they name
+
+| Bridge | Item | Taught where | Same answer? |
+|---|---|---|---|
+| S1 `#s1` (`BR1`, 3110 to 3123) | 1 new chat starts with | 0.1 s1 (sorter and 1721) | Yes. |
+| | 2 custom instructions, which chats, what never | 0.1 s3 | Yes. |
+| | 3 connector reach | 0.1 s5 | Yes. |
+| | 4 incognito | 0.1 s7 | Yes ("30 days by default"). |
+| S2 `#s0` (3668 to 3680) | 1 output against input price, about five times; "a token is a bit over half a word" | S1 A7 price table and A2 (1.8 tokens a word), both appendix | Yes on the figures, but see B-01. |
+| | 2 the box you type in against the context window | S1 A2 1946 (appendix); 0.1 s1 (core) | Yes, but see B-01. |
+| | 3 three facts held in confidence | S1 `#s13` core | Yes (David's employer, Ruth's loan to Tom, Emma's debt; CASE.md 523 to 525). |
+| | 4 which rung, and why a fluent answer is wrong | S1 `#s9` core 2249 area | Yes. |
+| S3 `#s1` (2736 to 2800) | 1 order of the four checks (C, A, D, B) | S2 `#s10` core | Yes: existence, text, currency, applicability. |
+| | 2 one of the three confidences | S1 `#s13` | Yes. |
+| | 3 what a confident tone tells you | S1 `#s9` | Yes; the key quotes S1 word for word ("Confident tone is not a claim about confidence. It is the output of the scoring rule."). |
+| | 4 steps the key left with you (2, 4, 6) | S2 `#s9` | Yes against the S2 key; S2's prose under the key says "Steps 2 and 4 stay with you" and treats step 6 separately (B-04). |
+| S4 `#s0` (in flight) | four lettered questions "From Session 2", "From Session 3" | not reviewed in depth | Old multiple-choice form ("Say a letter for each, then click it"); differs from the three rebuilt bridges. For Pass F. |
+
+### b.2 Findings
+
+| id | sev | where | what | evidence | proposed fix |
+|---|---|---|---|---|---|
+| B-01 | 2 | S2 `#s0` items 1 and 2 (3668, 3671) | Two of four bridge items say "Session 1" taught something that is only in Session 1's appendix (A2, A7, A8), hidden at the default depth. A core-only learner never met the output-to-input price ratio or "the box you type in" in Session 1. PEDAGOGY 3.13 makes the bridge core; the plan's cohesion test is "a learner who does only core meets every idea before it is used". | S1 core sections are s1, sCase, s2, s9, s13, s14b, s14c, s15; "five times" appears in A7 (price table note), A8 and the A10 diagnoser; "It is not the box you type in" is A2 line 1946. | Item 2: attribute to the setup page ("The setup page showed one window per chat ...") which is core for everyone. Item 1: either move one sentence and the four-row price table into S1 `#s14b` step 1 (where the tiers are already named), or replace the item with a core S1 idea (for example the scoring rule: when does "I don't know" beat a guess). |
+| B-02 | 2 | S1 `#s15` 2617 "Handoff to Session 2" | The closing pointer contradicts the rebuilt Session 1 and under-describes Session 2. | "Session 1 explained why the machine produces what it produces and gave you no way to change it ... prompt construction is the only control you have that operates before the sampler ever runs." S1 `#s14b` has the learner set the model, effort, a project, custom instructions and a skill. S2 opens on Case 2 (a wrong citation), then prompts, then what a tool may do unasked, then the four checks. | "Session 1 explained why the machine writes a fluent answer that can be wrong, and set up your account. Session 2 starts from one such answer in a client email: you write the request so the answer can be checked, decide what a tool may do without you, and run four checks on a citation." |
+| B-03 | 3 | S1 `#s1` status strip and source line 1591 | Item 1's result is labelled "feeds A2", an appendix section hidden by default; the source line names five topics for four items. | "1 · Not marked feeds A2"; "what a chat window holds, custom instructions, memory, connectors and incognito chats". | Item 1 feeds section 05 (your own account); drop "memory" from the list or fold it into item 1's wording. |
+| B-04 | 3 | S2 `#s9` prose under the key; S3 bridge item 4 | S2 says "Steps 2 and 4 stay with you" and then treats step 6 as "the card that moved"; its key and S3's bridge put 2, 4 and 6 under "Yours". | S3 2738: "steps 2, 4 and 6 sit under 'Yours. The tool stays out'". | S2 prose: "Steps 2, 4 and 6 stay with you. Two and four always did; six is the one that moved." |
+| B-05 | 3 | S2 and S3 closes | Neither has a "next" pointer in its closing section; the forward link is only in the opening objective (S2) or lede (S3) and the reading card. S1 has one (wrong, B-02); 0.1 has one (right). | S2 `#s12`, S3 `#s16` text. | One sentence at the end of each close. S2: "Session 3 hands the model your own documents and measures how often it is still wrong." S3: "Session 4 prices one wrong answer: the rules, the data, and the record you keep." |
+| B-06 | 3 | 0.1 `#s9` 2104 to 2113 against S1 | "the distance between the guess and the clock is the first thing Session 1 uses". Session 1 never uses the baseline; Session 2 `#s12` does ("as recorded on your worksheet"). | No "baseline" or "worksheet" in S1's rendered text. | "is what Session 2 starts your project from". |
+| B-07 | 3 | 0.1 `#s5` 1937 | "(The standard behind connectors is called MCP ...; Session 5 returns to it.)" Session 5 has no "MCP" or "Model Context Protocol" anywhere. | grep count 0 in `session-5/index.html`. | Expected until Pass G: either Session 5 `sLib` or `s6` names it, or the setup page drops the pointer. |
+| B-08 | 3 | 0.1 `#s1` 1732 and 1613 | "Session 1 prices all four" tiers. The pricing is A7 and A8 (appendix); S1 core names the tiers in `#s14b` and states no price. | S1 text. | "Session 1's appendix prices all four." or see B-01's fix. |
+| B-09 | 3 | S3 `#s13` (C10) 2372 | "Reverse prompting, from Session 2": in the rebuilt S2 that is appendix B7. Appendix to appendix, so no core learner is stranded, but the pointer should say so. | S2 section list. | "from Session 2, appendix B7". |
+
+The declared ladder (PEDAGOGY 3.6) is stated consistently on all four rebuilt lessons: 0.1 s0 and s11, S1 `#s9`, S2 objective, S3 lede. PEDAGOGY 3.4 reach is met: S2 reaches one session back, S3 two.
+
+## c. Cross-page facts
+
+Grep of every page's markup and script text (case fence and `COLE` constants excluded). "Agree" rows are listed so the later passes can be checked against the same strings.
+
+| Fact | Rebuilt pages say | Where | Disagreement |
+|---|---|---|---|
+| Current Claude models | Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5 | 0.1 1621; S1 A2, A7, s14b; S2 B8 | **C-01 (expected, Pass F):** S4 12170 holds `'fable-5-1':{name:'Claude Fable 5.1',inp:10,out:50` against Fable 5.2 at $8 / $40 on S1 and S2. **C-02 (sev 3):** the tier table on Cases 1 to 5 lists three tiers (Haiku 5.5, Sonnet 5.5, Opus 5.5) and never names Fable, while S1 `#s14b` calls Opus "the upper tier" and Fable "the top tier". |
+| API prices per million tokens | Haiku $0.10 / $0.50 (over 100K: $0.50 / $2.50), Sonnet $2 / $10, Opus $4 / $20, Fable $8 / $40 | S1 A7; S2 B8 3042; Case 1 tier table; S4 12164 to 12168 | Agree except C-01. |
+| Plans | Pro $20 or $17 annual; Max $100; Ultra $200; Team Standard $25 ($20 annual), Premium $125 ($100); Enterprise $20 a seat billed annually plus usage | 0.1 1568 to 1572; S1 2318, 2384; S4 4033, 4307; Case 4 1732, 2218 | Agree. **C-03 (expected, Pass F):** Case 4 1733 lists "Claude personal plans (Free, Pro, Max)" without Ultra. |
+| Which plan lists which model | 0.1 1621: "all four to Max and Ultra". S1 2503: "Max, Ultra and Team Premium carry Fable at half of the weekly limits". | | **C-04 (sev 3):** the two sentences are compatible but S1 adds a limit and a plan the setup page does not state; check both against FACTS `claude-plans` and use one sentence. |
+| Custom instructions path | 0.1 s3: Settings, then "Instructions for Claude". S1 2531: "Settings > Profile". | | **C-05 (sev 3):** two paths for one setting. S1 also says "the path here was accurate when this section was last revised". Use the setup page's wording on both. |
+| Consumer retention | Deleted chat removed within 30 days, whatever the training setting; with the setting on, de-identified data up to 5 years; flagged content 2 years; safety scores 7 years; incognito 30 days by default | 0.1 1637 to 1650, 2026; S1 2689, 3123; Case 1 1788, 1988 | **C-06 (expected, Pass F and G):** S5 4348, 4349, 7597 "keeps a copy up to five years if you let it train on your chats and 30 days if you do not"; Case 4 1733 "with it off, a deleted conversation ..."; both carry the conditional wording Pass B removed. **C-07 (expected, Pass F):** Case 4 and S4 4033 "the pack does not say whether it starts on or off" against 0.1 1628 "On these plans it is on unless you turn it off". |
+| Context window | up to 1M tokens on the current models | 0.1 1721; S1 1939 to 1946; S2 3672; S3 1889 | Agree. |
+| Sampling parameters | removed in API version 2026-10-21; Claude 4.7 and later | S1 s2, A6; S2 B4 | Agree. S4 5383 comment says "from Opus 4.7 on" (in a fence). |
+| Age-73 cohort | "born in 1951 through 1958"; 1959 reserved; 75 for births on or after 1 January 1960 | S2 1786 to 1808; Case 2 1519 to 1539 | Agree; the capture's "1951 to 1959" is flagged on both. No other page states the cohort. |
+| First RMD years | David 2042, Meg 2043; age 75 | S1 sCase and s9; S2; Case 2 | Agree with CASE.md F.1. |
+| Magesh et al. | 17% to 33%; 202 queries; March to May 2024; GPT-4 43% (read from a figure); JELS 22(2) | S2 2369; S3 1496, 1920, 1924; S4 4579, 4583 | Agree. S4 adds page "216" and calls the 43% "per question ... H" where S3 chips it M as read from a figure: **C-08 (expected, Pass F).** |
+| Dahl et al. | 58% to 88%, more than 800,000 queries | S2 2369 | Only page. |
+| Regulation S-P | 30 days "after becoming aware that unauthorized access to or use of customer information has occurred or is reasonably likely to have occurred"; 72 hours is what the firm's policies must ensure of service providers | S3 2337, 2340; S4 4368, 4424, 11850 | S3 and the in-flight S4 agree. **C-09 (expected, Pass F):** Case 4 1618 and 1636 still state "Regulation S-P's 72 hours" as the vendor's own duty ("Vendor notifies the firm within 72 hours"). |
+| Reg S-P compliance dates | 3 December 2025 larger, 3 June 2026 smaller | S3 2337; S4 4368, 4373, 4424; Case 4 1744 | Agree ("firms" on S3, "entities" on S4: use the rule's word). |
+| FINRA notices | 24-09 (27 June 2024, no new obligations, not rescinded); 25-07 (14 April 2025); 26-14 (9 July 2026); index read through 26-25 (30 November 2026); 2027 oversight report 7 December 2026 | S1 2456 to 2487, 2565; S3 2319; S4 4154, 4163, 6333 | Agree. |
+| Vendor usage policy | effective 12 November 2026 | S1 2566; S4 4163, 6342 | Agree. |
+| SEC priorities | FY2027, released 23 October 2026, "no legal force or effect" | S3 2494; S4 4154 | Agree. |
+| Leaderboards | AA index 5.0.2: Fable 65, Astra 62, Neon 62, Carbon 60, Opus 59; cost per task Fable $26.54, Opus $10.04, Sonnet $10.02, Astra $4.00, Sol $1.01, Terra $0.96, Haiku $0.41. LiveBench release 2026-11-06. Arena board 22 November 2026. | S1 A7 2282 to 2331, 4085; S2 B8 3042, 2311 | S1 and S2 agree figure for figure. **C-10 (sev 2):** S1's own footer, line 2671, still says "The frontier scatter reflects Artificial Analysis data pulled on 17 and 24 July 2026, the leaderboard snapshots were read on 11 October 2026, and Claude pricing is as of 11 October 2026", against the December chart, boards and prices in A7 and the "read 7 December 2026" on S2 2303. |
+| Read dates | 0.1: "read 7 December 2026" twice (1575, 2350). S2 B8: "read 7 December 2026". S1: "the read date is in the source list". | | Three conventions. See Part 2 item viii. |
+| Captures | model `claude-sonnet-5-5`, captured 2026-10-12 | S1, S2, S3, all five cases | Agree. Case files are "as of 31 December 2026" with captures of 2026-10-12 (C2-10, open). |
+| Adviser adoption | 52.2% use; about 3% rely on a recommendation | S2 `#s9`, `#s12d` | Only page. |
+
+## d. The household in prose
+
+Method: every dollar figure, percentage and full date on a line that names a Cole, outside the CASE, SOURCES, READINGS and OUTLINE fences and the `COLE` constants, was looked up in `CASE.md` and `scripts/case-facts.json` (`house.js`); every miss was read by hand; 22 named facts were then spot-checked by string.
+
+| id | sev | where | what | evidence | proposed fix |
+|---|---|---|---|---|---|
+| D-01 | none | all seven rebuilt pages | No prose figure disagrees with CASE.md. The misses were derived arithmetic that checks (25% of $2,446,000 = $611,500; 108,000 of 1,000,000 = 10.8%), ISO-against-long date forms (15 April 2008, 8 January 2019, 20 June 2015 = CASE.md 466 to 470), page-illustration figures (91% and 76%), or non-household data. | `house.js` output | none |
+| D-02 | 3 | Case 1 1772, 2330, 2364 | The page counts "about 2.5% of investable assets" as a restatement error "where the file says 2%". $60,500 / $2,446,000 is 2.47%; the capture's figure is the closer one and CASE.md 426 prints the rounded "2%". | CASE.md 184 and 426 | Say "the file prints 2%; 2.47% rounds to either, and the point is that the summary changed a figure it was told to copy". Or carry 2.5% in CASE.md and regenerate. Instructor's call. |
+| D-03 | 3 | S1 `#s13` | "married 29 years" is right for 2026 (14 June 1997) and will read 30 from June 2027; the case is "as of 31 December 2026", so it holds for the 2027 term. | CASE.md | none; noted for the next case revision. |
+
+Spot-checked and matching: Dorothy Cole died 9 March 2021; $7,900 and $4,650; 16.8% ($60,500 of $360,000); Tom Alder as guardian; $150,000 memo; Ruth's $190,000 IRA and $10,847 2026 distribution; $25,000 loan in 2024; Emma's $14,000; $500,000 term to 2030; wills of 17 May 2011 (Whitfield Law Group); memo of 3 October 2024; plan amendment 1 January 2026; ages, stop dates and first-distribution years.
+
+## e. Interaction patterns (measured in Chromium, 1280 px; label visibility also at 390 px)
+
+### e.1 What each page does
+
+| | 0.1 | S1 | S2 | S3 | Cases 1, 2 | Case 3 |
+|---|---|---|---|---|---|---|
+| Lock button wording | "Lock my prediction", "Lock my guess" (2), "Lock both", "Lock my ticks"; also "Check my work", "Check against the key", "Check my four", "Check the grid", "Check my twelve", "Show the four answers" | "Lock both" (2), "Lock my guess", "Lock my sort and check it" (2), "Lock my placement", "Lock my flags", bare "Lock" (3), "Commit both answers", "Lock my setup and compare with Case 1", "Lock it in — open defence", "Compare with the key" | "Lock my pick", "Lock my six", "Lock my marks", "Lock my ticks", "Lock my number" (2), "Lock my order", "Lock my call and open the key", "Lock and show the key", "Lock and show what it asked", "Lock and compare" (2); also "Check my assignment", "Check my three" | "Lock my ..." on 12 tasks, "Lock both", "Lock both and run the ranker", "Lock and compare", "Lock and show the prepared copy", "Lock my four answers and open the keys" | "Lock", "Lock my five lines", "Compare with two from this file" (Case 1); "Lock my six", "Lock my ticks", "Lock and compare" (Case 2) | "Lock my order", "Lock my list and open the comparison", "Lock my marks", "Lock my four", "Lock and compare" |
+| Lock on an incomplete answer | Enabled; first press asks ("... or press Check again to see the key as it stands"), second press opens the key (sets). Sliders and sorters disabled until placed. | Disabled until complete (15 of 16 commit buttons disabled at load). | Disabled until complete; tick-and-lock tasks accept an empty lock as "none". | Enabled; declines with a message that names the other button ("... first, or use the other button to see the figure without one"). | Disabled until complete | Enabled; declines, names the other button |
+| Show-without-answering control | None. The second press of the lock button does this job. | None on 17 of 18 tasks. Case opener only: "Show the answer without committing". Bridge: "Show the answer" per item. | On every rebuilt lock: "Show the key without answering / sorting / committing / placing / marking", "Show the answer without picking", "Show the figure without estimating", "Show the finding without estimating", "Show the measured order without ranking", and nine more objects. Five older tasks (cups, zero-shot, B9, citation triage, sealed vote) have none. | On 17 of 20 tasks, same grammar: "Show the keys without answering", "Show the ranking without picking", "Show the figure without a number", ... | "Show the share without estimating", "Show the answer without committing", "Show the answers without matching" (Case 1); "Show the key without sorting", "Show what it did without ticking", "Show the line without writing" (Case 2) | "Show the file's order without answering" and four more |
+| After show-without | n/a | lock and show both disabled | lock and show both disabled; no outline check | same | same | same |
+| Skip control | none | none | none ("Reveal all four" on the bridge) | none | none by that name (pass C calls the show buttons "skip") | none |
+| Gap display | Three-column tables ("You predicted / Your screen shows / Your plan usually shows"; "You said / The connector gives"), a ten-stop ladder with the guess and the key marked, per-row feedback under each sorter card, self-marks ("Had it / Had part of it / Missed it") | Markers on score tracks, dot rows, a chart with "your guess" drawn, a grid of six choices against the key, a count only on the s13 sort ("The check reports a count and nothing else") | `gapTrack` number line with a band (17 to 33), "Your order against the measured one", "You matched 3 of 8" with dashed outlines on missed lines, "Press what your answer said" ticks on the bridge | Strips of numbered cells, the key's filled and yours ringed; two-column "Your line / The key"; a typed number drawn on an HTML chart | Marks on score tracks (1); flag list against the advisor's flags (1, 2); "You called 2 of 7" (2) | Strips and three-way marks |
+| Shift+U | One-way. Label "Shift+U: reveal all answer panels" becomes "All revealed". Opens keyed feedback (+5,400 visible characters), earns no check, second press does nothing. Label hidden at 390 px. | One-way, same behaviour (+15,200 characters). Label uses a dash: "Shift+U — reveal all answer panels". Hidden at 390 px. | **None.** No label, no handler; the key does nothing. | **Toggle.** Label becomes "Override on: all answers revealed"; second press restores "Shift+U: reveal all answer panels" and hides some panels (35,050 to 32,085 visible characters) while the rebuilt keys stay open, so the label then says nothing is revealed when most keys are. Label visible at 390 px. | none | none |
+| Outline check earned by | A trusted click on a `[data-commit]` control with its `data-commit-needs` fields filled (shared `outline.js`, v2). Show-without, Shift+U and script clicks earn nothing. 14 tasks. | Same script. One exception in what counts as the commit: on `#s13` the `data-commit` attribute is on the two "Place in:" buttons, so the first card placed earns the section's check, before "Check my work". 8 core tasks at the default depth, 18 with the appendix open. | Same script; 22 tasks. `t-s9` earns on the lock; the five older tasks earn on the first press. | Same script; 18 tasks earn, 0 on the show-without path. | No outline on case pages. | No outline. |
+| Appendix depth buttons | none (no appendix) | Foundational, + Standard, + Advanced, Core only | same four | three (Advanced removed, F17) | n/a | n/a |
+
+S4 and S5 (not rebuilt), for the later passes: Shift+U is a toggle, the label uses a middle dot ("Shift+U · reveal all answer panels") and is not visible until the override is on, at 1280 px or 390 px.
+
+### e.2 Findings
+
+| id | sev | where | what | evidence | proposed fix |
+|---|---|---|---|---|---|
+| E-01 | 2 | S2, Cases 1 to 3 | No Shift+U. PEDAGOGY 1.10 ("the labeled Shift+U override") and 4 ("Instructor override: Shift+U, one-way, labeled in the top bar: findable by a substitute") require it. On S2 the five older tasks also have no show-without control, so their keys cannot be opened without answering. | `su.js`: visible characters 21,575 before and after; no `#ovr`. Pass D judgment 5 records the choice. | Restore the handler and the label on S2; on case pages either add it or record the exception in DECISIONS. |
+| E-02 | 2 | S3 (and S4, S5) | Shift+U is a toggle; PEDAGOGY 4 says one-way. On S3 the second press leaves most keys open and resets the label. | `su.js` figures above. | One-way everywhere; label "All revealed" after the press. |
+| E-03 | 2 | S1 | 17 of 18 tasks have no way to see the key without answering except Shift+U, and the lock is disabled until the answer is complete. That is the nearest thing to gating among the four pages (PEDAGOGY 1.10: "Components commit and reveal; they never block"). | `inter2.js`: `lockDisabledAtLoad:true` on 13 tasks, no show control. | Add the S2 and S3 control to each S1 lock. |
+| E-04 | 3 | all | Four wordings of the lock family and four behaviours on an incomplete answer (table). | `inter.js`, `inter2.js`. | See e.3. |
+| E-05 | 3 | S1 `#s13` | The outline check is earned by the first placement, not by the check; and the reveal gives "a count and nothing else". Every other rebuilt sort earns on the lock and shows the gap per card. | `data-commit` on "Place in:" buttons. | `data-commit` on "Check my work", renamed "Lock my sort". |
+| E-06 | 3 | 0.1, S1, S4, S5 | The Shift+U label is hidden at 390 px (0.1, S1) or until pressed (S4, S5); three punctuation forms (colon, dash, middle dot). The S1 dash is an em dash in served text. | `su.js`. | One string, always visible at 1280 px; at 390 px it may hide (no Shift key on a phone). |
+
+### e.3 Recommended standard, and every place that changes
+
+| Element | Standard | Changes needed |
+|---|---|---|
+| Lock button | "Lock my [noun]" where the learner made one thing (guess, number, order, marks, ticks, sort, pick); "Lock both" for exactly two; "Lock and compare" where the answer is free text read against a model line. Never "Check", "Commit" or bare "Lock". | 0.1: "Check my work" to "Lock my sort"; "Check against the key" to "Lock my sort"; "Check my four" to "Lock my four"; "Check the grid" to "Lock my grid"; "Check my twelve" to "Lock my twelve"; "Show the four answers" to "Lock and compare". S1: bare "Lock" (A4, A5, A8) to "Lock my number", "Lock my pick", "Lock my estimate"; "Commit both answers" to "Lock both"; "Lock my sort and check it" to "Lock my sort"; "Lock it in — open defence" to "Lock my vote"; "Compare with the key" to "Lock and compare"; s13 "Check my work" to "Lock my sort". S2: "Check my assignment" to "Lock my assignment"; "Check my three" to "Lock my three"; "Lock my call and open the key" to "Lock my call"; "Lock and show the key" to "Lock my sort"; "Lock and show what it asked" to "Lock my number". S3: "Lock both and run the ranker" to "Lock both"; "Lock my four answers and open the keys" to "Lock my four"; "Lock my list and open the comparison" to "Lock my list"; "Lock and show the prepared copy" to "Lock my marks". Case 1: "Lock" to "Lock my estimate"; "Compare with two from this file" to "Lock and compare". Case 3: "Lock my list and open the comparison" to "Lock my list". |
+| Incomplete answer | S3's behaviour: the lock is always enabled; an incomplete press declines in a `role="status"` line that says what is missing and names the other button. Tick sets may lock empty where "none" is an answer. (Disabled buttons give a keyboard or screen-reader user no reason; the two-press rule hides the show path.) | 0.1: all set tasks (replace the two-press rule with a show button) and the disabled sliders and sorters. S1: all 13 disabled locks. S2: the 11 disabled locks. Cases 1 and 2: the disabled locks. |
+| Show-without-answering | One button beside every lock: "Show the key without answering". One string, no per-task object. It opens the key, disables both buttons, earns no check. | 0.1: add to all 12 locks. S1: add to 17 tasks; sCase "Show the answer without committing" and the bridge's four "Show the answer" to the standard string. S2: 16 variant strings to the standard; add to the five older tasks. S3: 17 variants to the standard; add to `t-s2`, `t-sPol`, `t-s15` or record why not. Cases: 14 variants to the standard; add to `t-flag`, `t-check` (Case 1), `t-deliv`, `t-check` (Case 2). |
+| Skip | No separate control and no use of the word; the show button is the skip. | S2 bridge "Reveal all four": keep as a convenience, reword "Show all four keys without answering". |
+| Gap display | Always the learner's answer beside the key in one element, by kind: number or estimate on one track with both markers (S2 `gapTrack`); order, pick-several and flags as S3's strip (key filled, yours ringed); sorts as per-card "you / key" rows; free text as S3's two columns "Your line / The key" with one self-mark. A count alone is not a gap. | S1 `#s13` (count only), S1 A10 diagnoser (table is fine; add the ring), S2 sealed votes (fine), 0.1 recall close (already two-column). |
+| Shift+U | One-way on every lesson and case page; opens every key; earns no check; ignored while a text field or menu has focus; top-bar label "Shift+U: show every key", changing to "Every key shown"; visible at 1280 px. | S2 and the five case pages: add. S3, S4, S5: toggle to one-way. S1: dash to colon. S4, S5: label visible before the press. |
+| Outline check | Earned only by a trusted activation of the lock (`data-commit` on the lock button, `data-commit-needs` on its fields). | S1 `#s13`; S2's five older tasks (first press); audit S4 and S5 in Passes F and G. |
+
+## g. Links
+
+`links.js` resolved 318 relative hrefs in `index.html`, `changelog/index.html`, `README.md`, the six lessons and the five case pages, with anchors checked against static ids and, for generated ids, in Chromium.
+
+| id | sev | where | what | evidence | proposed fix |
+|---|---|---|---|---|---|
+| G-01 | none | all | No href points at a missing file. No anchor is missing at run time. The five `#turn-N` anchors that Session 3 (1661 to 1701) and Case 3 (1622 to 1749) link to are not in the static markup; the page script creates them, and `cases/case-3.html#turn-4` scrolls to a visible `LI` (`turn.js`). | scripts | none |
+| G-02 | 2 | hub 1330 to 1375, 1406; README 95 to 100, 156; every lesson and case footer (`../changelog/`); changelog 839 (`../`) | 26 directory hrefs. From a folder or thumb drive they open a directory listing (PEDAGOGY 1.8). P1 H-04, still reproduces, and it is wider than P1 listed: all eleven lesson and case footers carry `../changelog/`. | list in the scratchpad output | Part 2 item 2. |
+| G-03 | 2 | six lessons | No lesson links to the hub (P1 H-05, still reproduces). Lesson-to-lesson links: 0.1 to S1, S1 to 0.1, S3 to S2 (`#s12`, `#s9`); S2, S4 and S5 link to no other lesson. | grep counts | Part 2 item 3. |
+| G-04 | 3 | S2 | Links to `../cases/case-1.html` as well as Case 2 (the readme comparison in `#s12`): correct, and the only cross-case link in a lesson. | grep | none |
+
