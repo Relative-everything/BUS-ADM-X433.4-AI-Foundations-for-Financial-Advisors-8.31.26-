@@ -1,0 +1,54 @@
+# Phase 8 brief: fix pass from the independent reviews (single editor at a time)
+
+Everything in agent-brief-P4.md applies (rules 1 to 10, the gate, the trailer lines, small
+labelled commits, `git add` on your own paths only). Read it first. This brief adds the fix
+scope and two instructor decisions taken by question tool on 2026-12-10.
+
+Inputs: the P7 findings file for your pages; findings/P7-cohesion.md (rows that name your
+pages, and section e, the control standard); pass-handbacks.md for your pages.
+
+Fix every severity 2 row. Fix every severity 3 row that is a page defect you can reproduce;
+list (do not fix) rows that need an instructor ruling, an API key, or a shared generator the
+closing pass owns (case-map SVG, hub, README, CLAUDE.md, MAINTAINING.md).
+
+## Decision 1: cut to fit the core (instructor, 2026-12-10)
+
+Core minutes stay at the PEDAGOGY section 4 targets (about 60; Session 5 about 45; Session 0.1
+is a setup page whose printed total must be honest). Do not raise a core chip to match the
+work. Instead move work out of the timed core until it fits, measured the reviewers' way:
+visible words outside closed details at 200 words a minute, plus each task's stated time.
+Nothing is deleted. In order of preference: (1) prose that explains the key moves inside the
+reveal (it is then read after the commit, and only the part the learner needs); (2) secondary
+steps, extra examples and copyable artefacts go into a closed details element labelled by what
+it holds; (3) a whole secondary activity moves to the appendix with a back-link. A safety
+warning stays visible. Report per section: words visible before and after, task minutes, and
+the measured total. Appendix sections and case pages are not cut: reprint their chips and
+totals to the measured figure, and update every place the total is printed (header, budget
+table, instructor notes, hub card if it prints one; list hub changes for the closing pass).
+
+## Decision 2: one control standard everywhere (instructor, 2026-12-10)
+
+Apply P7-cohesion section e's recommended standard on every task of every lesson and case page
+in your scope:
+- One lock wording and one behaviour on an incomplete answer (the lock names what is missing;
+  it does not silently stay disabled).
+- An on-screen "Show without answering" control on every task; it opens the key for good and
+  earns no outline check and no work-along cue.
+- Shift+U: one-way (never toggles off), with a permanent label in the top bar, on all six
+  lessons; added to the five case pages with the same behaviour. It earns no outline check and
+  ticks no cue.
+- A commit made through any on-page route (a timeline pin, a list, a button) earns its check;
+  nothing calls `.click()` by script on a commit control.
+- No reveal table hides a column inside an unmarked scrolling box at 390 px: stack the rows
+  under about 600 px, or give the wrapper a visible cue and `tabindex="0"`.
+- Tap targets at least 40 px high at 390 px on pick rows and mini buttons.
+If a shared style or script fence must change to do this, change its source and regenerate all
+pages; say so in your report.
+
+## Also
+
+- Regulatory quotations are fixed only to the text recorded in SOURCES.md, FACTS or a findings
+  file; sentences around a quotation are cut back to what the quotation says.
+- The outline test `docs/design/meridian/test-outline.mjs` is part of your gate from now on.
+- Append a "## Pass H" (or the letter your prompt gives) section to progress.md and
+  pass-handbacks.md. Hand back in the P4 format, plus the per-section minutes table.
