@@ -27,7 +27,7 @@ never-fabricate rule exists to prevent.
 | `last_verified` **EMPTY** | **170** |
 | `last_verified` populated | 1 |
 | `last_verified` *not applicable* (synthetic or fabricated) | 3 |
-| References standing behind an EMPTY `last_verified` | **766** of 906 |
+| References standing behind an EMPTY `last_verified` | **768** of 908 |
 | Moving targets | 82 |
 | Lock | notarised, digest `44f57a496211058e` |
 
@@ -49,26 +49,26 @@ Each one cites the evidence in the repository that records the confirmation.
 | 2 | `src-anthropic-deprecations` | Model deprecations | **EMPTY** | 2026-12-07 | 82 | yes | case-1 `#deliverable`×3 · case-1 `#built`×2 · case-2 `#deliverable`×2 · case-2 `#built`×2 · case-3 `#deliverable`×5 · case-3 `#built`×2 · case-4 `#deliverable`×4 · case-4 `#built`×3 · case-5 `#brief`×3 · case-5 `#commit` · case-5 `#deliverable`×4 · case-5 `#built`×5 · case-5 `#next`×3 · S0.1 `#s0` · S1 `#s1` · S1 `#sCase`×2 · S1 `#s2` · S1 `#s8`×3 · S1 `#s10` · S2 `#sCase` · S2 `#s3`×3 · S2 `#s8` · S3 `#sCase`×2 · S3 `#sOff` · S4 `#sCase`×3 · S4 `#sWS` · S4 `#sCR` · S5 `#sCase`×5 · S5 `#s1`×5 · S5 `#sE2`×2 · S5 `#sE6`×4 · S5 `#sE5`×5 |
 | 3 | `src-pricing` | Pricing | **EMPTY** | 2026-12-07 | 39 | yes | case-1 `#built`×5 · case-2 `#built`×4 · case-3 `#built`×4 · case-4 `#built`×4 · case-5 `#built`×4 · S1 `#s5`×2 · S1 `#s10`×2 · S1 `#s11`×3 · S1 `#s15`×4 · S2 `#s0` · S2 `#s5` · S4 `#s3` · S4 `#sCR`×4 |
 | 4 | `src-wolfram` | What is ChatGPT doing … and why does it work? | **2026-08-23** | 2026-12-07 | 30 | no | S0.1 `#s11` · S1 `#s2` · S1 `#s3`×3 · S1 `#s5` · S1 `#s4` · S1 `#s15` · S2 `#s0` · S2 `#s1`×2 · S2 `#s2`×2 · S2 `#s3`×2 · S2 `#s4` · S2 `#s12`×2 · S3 `#s2`×4 · S3 `#s7`×2 · S3 `#s16` · S4 `#sWS` · S4 `#s9` · S4 `#sCR` · S5 `#sE3`×2 |
-| 5 | `src-regsp-guide` | Enhancements to Regulation S-P: A Small Entity Compliance Guide | **EMPTY** | 2026-12-07 | 27 | no | case-4 `#deliverable`×3 · case-4 `#built`×2 · case-4 `#next` · S3 `#sPol`×2 · S4 `#sCase` · S4 `#s1` · S4 `#s4`×2 · S4 `#sRSP`×7 · S4 `#s9` · S4 `#sCR`×7 |
+| 5 | `src-regsp` | Regulation S-P: Privacy of consumer financial information and safeguarding customer information, 2024 amendments | **EMPTY** | 2026-12-08 | 27 | no | case-4 `#deliverable` · case-4 `#built` · case-4 `#next`×2 · S1 `#s1` · S3 `#sPol` · S4 `#sCase` · S4 `#s1`×3 · S4 `#s4`×2 · S4 `#sRSP`×4 · S4 `#s9`×2 · S4 `#sCR`×8 · S5 `#s6` |
 | 6 | `src-anthropic-terms` | Consumer Terms of Service, Commercial Terms of Service and Privacy Policy | **EMPTY** | 2026-10-27 | 20 | yes | case-4 `#next` · S0.1 `#s0` · S1 `#(footer)` · S4 `#(footer)` · S4 `#s3`×6 · S4 `#s4`×2 · S4 `#sCR`×7 · S5 `#s6` |
 | 7 | `src-claude-pricing` | Plans and pricing | **EMPTY** | 2026-12-07 | 19 | yes | case-1 `#built` · case-4 `#built` · case-4 `#next` · S0.1 `#s0`×6 · S1 `#s10` · S1 `#s11` · S1 `#s14b` · S4 `#(footer)` · S4 `#s3`×4 · S4 `#sCR`×2 |
 | 8 | `src-claude-marks` | How Claude marks AI-generated content | **EMPTY** | 2026-12-07 | 18 | yes | S4 `#sW1`×6 · S4 `#sW2`×6 · S4 `#sCR`×6 |
 | 9 | `src-context-windows` | Context windows | **EMPTY** | 2026-12-07 | 15 | yes | S0.1 `#s1`×3 · S0.1 `#s10` · S1 `#s1`×2 · S1 `#s5`×3 · S2 `#s0` · S2 `#s3` · S3 `#sRag`×2 · S4 `#sWS` · S4 `#sCR` |
-| 10 | `src-secpri` | Examination priorities: Fiscal year 2027, §VII | **EMPTY** | 2026-12-07 | 15 | no | S3 `#sPol` · S3 `#s16` · S4 `#s1`×3 · S4 `#s7` · S4 `#sAud`×2 · S4 `#sDF` · S4 `#s9`×2 · S4 `#sCR`×4 |
-| 11 | `src-claude-privacy-training` | Is my data used for model training? | **EMPTY** | 2026-12-08 | 14 | yes | case-1 `#built` · case-4 `#next` · S0.1 `#s0`×3 · S0.1 `#s8` · S0.1 `#s11`×2 · S4 `#s3`×3 · S4 `#sCR`×3 |
-| 12 | `src-magesh` | Hallucination-free? Assessing the reliability of leading AI legal research tools | **EMPTY** | **none** | 14 | no | S2 `#s10`×2 · S3 `#s1` · S3 `#s6`×3 · S3 `#s15` · S3 `#s16`×2 · S4 `#s6`×3 · S4 `#sCR` · S5 `#sE3` |
-| 13 | `src-memory` | Use Claude's chat search and memory to build on previous context | **EMPTY** | 2026-12-08 | 14 | yes | S0.1 `#s1`×2 · S0.1 `#s7` · S0.1 `#s8`×5 · S0.1 `#s11` · S1 `#s1` · S2 `#s3` · S4 `#sCR` · S5 `#sE6`×2 |
-| 14 | `src-anthropic-dpa` | Data Processing Addendum | **EMPTY** | 2026-10-27 | 13 | yes | case-4 `#built` · case-4 `#next` · S4 `#s3`×2 · S4 `#s4`×2 · S4 `#sCR`×7 |
-| 15 | `src-finra2027` | 2027 FINRA Annual Regulatory Oversight Report: Artificial Intelligence, continuing and emerging trends | **EMPTY** | 2026-12-07 | 13 | no | S1 `#s14`×2 · S1 `#s15` · S4 `#s1` · S4 `#s7`×2 · S4 `#sAud`×2 · S4 `#s5`×2 · S4 `#s9` · S4 `#sCR`×2 |
-| 16 | `src-models` | Models overview | **EMPTY** | 2026-12-07 | 12 | yes | case-1 `#built` · case-2 `#built` · case-3 `#built` · case-4 `#built` · case-5 `#built` · S0.1 `#s1` · S1 `#s5` · S2 `#s0` · S2 `#s3` · S3 `#sRag`×2 · S4 `#sCR` |
-| 17 | `src-regsp` | Regulation S-P: Privacy of consumer financial information and safeguarding customer information, 2024 amendments | **EMPTY** | 2026-12-08 | 12 | no | case-4 `#next`×2 · S1 `#s1` · S3 `#sPol` · S4 `#s1`×3 · S4 `#s9` · S4 `#sCR`×3 · S5 `#s6` |
+| 10 | `src-regsp-guide` | Enhancements to Regulation S-P: A Small Entity Compliance Guide | **EMPTY** | 2026-12-07 | 15 | no | case-4 `#deliverable`×2 · case-4 `#built` · case-4 `#next` · S3 `#sPol`×2 · S4 `#s1` · S4 `#s4`×2 · S4 `#sRSP`×3 · S4 `#sCR`×3 |
+| 11 | `src-secpri` | Examination priorities: Fiscal year 2027, §VII | **EMPTY** | 2026-12-07 | 15 | no | S3 `#sPol` · S3 `#s16` · S4 `#s1`×3 · S4 `#s7` · S4 `#sAud`×2 · S4 `#sDF` · S4 `#s9`×2 · S4 `#sCR`×4 |
+| 12 | `src-claude-privacy-training` | Is my data used for model training? | **EMPTY** | 2026-12-08 | 14 | yes | case-1 `#built` · case-4 `#next` · S0.1 `#s0`×3 · S0.1 `#s8` · S0.1 `#s11`×2 · S4 `#s3`×3 · S4 `#sCR`×3 |
+| 13 | `src-magesh` | Hallucination-free? Assessing the reliability of leading AI legal research tools | **EMPTY** | **none** | 14 | no | S2 `#s10`×2 · S3 `#s1` · S3 `#s6`×3 · S3 `#s15` · S3 `#s16`×2 · S4 `#s6`×3 · S4 `#sCR` · S5 `#sE3` |
+| 14 | `src-memory` | Use Claude's chat search and memory to build on previous context | **EMPTY** | 2026-12-08 | 14 | yes | S0.1 `#s1`×2 · S0.1 `#s7` · S0.1 `#s8`×5 · S0.1 `#s11` · S1 `#s1` · S2 `#s3` · S4 `#sCR` · S5 `#sE6`×2 |
+| 15 | `src-anthropic-dpa` | Data Processing Addendum | **EMPTY** | 2026-10-27 | 13 | yes | case-4 `#built` · case-4 `#next` · S4 `#s3`×2 · S4 `#s4`×2 · S4 `#sCR`×7 |
+| 16 | `src-finra2027` | 2027 FINRA Annual Regulatory Oversight Report: Artificial Intelligence, continuing and emerging trends | **EMPTY** | 2026-12-07 | 13 | no | S1 `#s14`×2 · S1 `#s15` · S4 `#s1` · S4 `#s7`×2 · S4 `#sAud`×2 · S4 `#s5`×2 · S4 `#s9` · S4 `#sCR`×2 |
+| 17 | `src-models` | Models overview | **EMPTY** | 2026-12-07 | 12 | yes | case-1 `#built` · case-2 `#built` · case-3 `#built` · case-4 `#built` · case-5 `#built` · S0.1 `#s1` · S1 `#s5` · S2 `#s0` · S2 `#s3` · S3 `#sRag`×2 · S4 `#sCR` |
 | 18 | `src-td10001` | Required Minimum Distributions, T.D. 10001, 89 FR 58886 (final regulations under IRC § 401(a)(9)) | **EMPTY** | 2026-11-29 | 12 | no | case-2 `#brief` · case-2 `#deliverable`×3 · case-2 `#built`×2 · case-2 `#next` · S2 `#sCase`×3 · S2 `#s12`×2 |
 | 19 | `src-effort` | Change the model, effort, and thinking settings | **EMPTY** | 2026-10-27 | 9 | yes | S0.1 `#s1` · S0.1 `#s10` · S1 `#s1` · S1 `#s12`×2 · S1 `#s14b` · S4 `#sWS` · S4 `#sCR`×2 |
-| 20 | `src-finra2409` | Regulatory Notice 24-09 | **EMPTY** | 2026-12-07 | 9 | no | S1 `#s14` · S1 `#s14c` · S4 `#s1`×2 · S4 `#s7` · S4 `#s9` · S4 `#sCR`×3 |
-| 21 | `src-lee-cognitive` | The impact of generative AI on critical thinking: Self-reported reductions in cognitive effort and confidence effects from a survey of knowledge workers | **EMPTY** | 2026-12-07 | 9 | no | S3 `#s15` · S4 `#s9` · S5 `#s5`×4 · S5 `#sE5`×3 |
-| 22 | `src-personalization` | Understanding Claude's personalization features | **EMPTY** | 2026-10-27 | 9 | yes | S0.1 `#s1`×2 · S0.1 `#s2`×2 · S0.1 `#s3` · S0.1 `#s11` · S1 `#s1` · S1 `#s14b` · S2 `#s3` |
-| 23 | `src-anthropic-retention` | API and data retention | **EMPTY** | 2026-12-07 | 8 | yes | S1 `#(footer)` · S4 `#(footer)` · S4 `#s3`×2 · S4 `#s4` · S4 `#sCR`×3 |
-| 24 | `src-claude-incognito` | Use incognito chats | **EMPTY** | 2026-10-27 | 8 | yes | S0.1 `#s7`×5 · S0.1 `#s8`×2 · S1 `#s1` |
+| 20 | `src-lee-cognitive` | The impact of generative AI on critical thinking: Self-reported reductions in cognitive effort and confidence effects from a survey of knowledge workers | **EMPTY** | 2026-12-07 | 9 | no | S3 `#s15` · S4 `#s9` · S5 `#s5`×4 · S5 `#sE5`×3 |
+| 21 | `src-personalization` | Understanding Claude's personalization features | **EMPTY** | 2026-10-27 | 9 | yes | S0.1 `#s1`×2 · S0.1 `#s2`×2 · S0.1 `#s3` · S0.1 `#s11` · S1 `#s1` · S1 `#s14b` · S2 `#s3` |
+| 22 | `src-anthropic-retention` | API and data retention | **EMPTY** | 2026-12-07 | 8 | yes | S1 `#(footer)` · S4 `#(footer)` · S4 `#s3`×2 · S4 `#s4` · S4 `#sCR`×3 |
+| 23 | `src-claude-incognito` | Use incognito chats | **EMPTY** | 2026-10-27 | 8 | yes | S0.1 `#s7`×5 · S0.1 `#s8`×2 · S1 `#s1` |
+| 24 | `src-finra2409` | Regulatory Notice 24-09 | **EMPTY** | 2026-12-07 | 8 | no | S1 `#s14` · S1 `#s14c` · S4 `#s1`×2 · S4 `#s7` · S4 `#sCR`×3 |
 | 25 | `src-kitces-notetakers` | Best AI notetakers for financial advisor meetings: Adoption, satisfaction, and trends | **EMPTY** | 2026-12-07 | 8 | no | S2 `#s12` · S3 `#s9` · S3 `#s10`×2 · S3 `#s11`×4 |
 | 26 | `src-openai-data` | How your data is used to improve model performance | **EMPTY** | 2026-12-08 | 8 | yes | case-4 `#next` · S1 `#s10` · S4 `#s3`×5 · S4 `#sCR` |
 | 27 | `src-t3-survey` | 2026 T3/Inside Information Software Survey | **EMPTY** | 2026-12-07 | 8 | no | S2 `#s9` · S2 `#s12d` · S3 `#s10` · S3 `#s11`×3 · S5 `#s6`×2 |
@@ -231,11 +231,12 @@ Each one cites the evidence in the repository that records the confirmation.
 | `src-anthropic-deprecations` | https://platform.claude.com/docs/en/about-claude/model-deprecations |
 | `src-pricing` | https://platform.claude.com/docs/en/about-claude/pricing |
 | `src-wolfram` | https://writings.stephenwolfram.com/2023/02/what-is-chatgpt-doing-and-why-does-it-work/ |
-| `src-regsp-guide` | https://www.sec.gov/files/rules/final/2024/regulation-s-p-small-entity-compliance-guide.pdf |
+| `src-regsp` | https://www.federalregister.gov/documents/2024/06/03/2024-11116/regulation-s-p-privacy-of-consumer-financial-information-and-safeguarding-customer-information |
 | `src-anthropic-terms` | https://www.anthropic.com/legal/commercial-terms |
 | `src-claude-pricing` | https://claude.com/pricing |
 | `src-claude-marks` | https://support.claude.com/en/articles/16266773-how-claude-marks-ai-generated-content |
 | `src-context-windows` | https://platform.claude.com/docs/en/build-with-claude/context-windows |
+| `src-regsp-guide` | https://www.sec.gov/files/rules/final/2024/regulation-s-p-small-entity-compliance-guide.pdf |
 | `src-secpri` | https://www.sec.gov/files/2027-exam-priorities.pdf |
 | `src-claude-privacy-training` | https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training |
 | `src-magesh` | https://onlinelibrary.wiley.com/doi/10.1111/jels.12413 |
@@ -243,14 +244,13 @@ Each one cites the evidence in the repository that records the confirmation.
 | `src-anthropic-dpa` | https://www.anthropic.com/legal/data-processing-addendum |
 | `src-finra2027` | https://www.finra.org/rules-guidance/guidance/reports/2027-finra-annual-regulatory-oversight-report/ai |
 | `src-models` | https://platform.claude.com/docs/en/models/overview |
-| `src-regsp` | https://www.federalregister.gov/documents/2024/06/03/2024-11116/regulation-s-p-privacy-of-consumer-financial-information-and-safeguarding-customer-information |
 | `src-td10001` | https://www.govinfo.gov/content/pkg/FR-2024-07-19/html/2024-14542.htm |
 | `src-effort` | https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings |
-| `src-finra2409` | https://www.finra.org/rules-guidance/notices/24-09 |
 | `src-lee-cognitive` | https://www.microsoft.com/en-us/research/wp-content/uploads/2025/01/lee_2025_ai_critical_thinking_survey.pdf |
 | `src-personalization` | https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features |
 | `src-anthropic-retention` | https://platform.claude.com/docs/en/manage-claude/api-and-data-retention |
 | `src-claude-incognito` | https://support.claude.com/en/articles/12260368-use-incognito-chats |
+| `src-finra2409` | https://www.finra.org/rules-guidance/notices/24-09 |
 | `src-kitces-notetakers` | https://www.kitces.com/blog/ai-notetakers-client-meeting-for-financial-advisors-adoption-satisfaction-trends-research-productivity/ |
 | `src-openai-data` | https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance |
 | `src-t3-survey` | https://t3technologyhub.com/wp-content/uploads/2026/03/2026-T3_Inside-Information-Software-Survey.pdf |
@@ -422,9 +422,9 @@ Fetched in full 2026-08-25 for Phase 3.5, and again in full 2026-09-13 for the s
 
 Audit 2026-11-29: host not reachable from this build and not re-searched, being a stable identifier (DOI, statute, regulation, government or archive publication, or a fixed video); last confirmed 2026-10-27. Audit 2026-12-07: the essay page answered a plain fetch by the registry pass once the host was allowed (HTTP 200): title, "February 14, 2023" and the section list ("It's Just Adding One Word at a Time" onward) match the record. Audit 2026-12-08 (semester overhaul, Chrome read, browser-read-results A23): the essay text was compared against the pages' quotations; Session 3 Appendix C4 misquoted one sentence, which reads "It can "integrate" it only if it's basically riding in a fairly simple way on top of the framework it already has." The page now carries that wording.
 
-### `src-regsp-guide`
+### `src-regsp`
 
-sec.gov is unreachable from the build container (FACTS reg-sp-compliance, 2026-10-11). Every figure comes from sec.gov snippets of the compliance guide, fact sheet 34-100155 and the press release, corroborated by law-firm summaries. The two negatives, no SEC notification and no 24-hour clock to the chief compliance officer, rest on their absence from the primary text plus secondary statements. Both compliance dates have passed, so the rule is in force for every covered firm. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Undated staff guide under /rules/final/2024/; the 72-hour clock should be cited to the adopting release (src-regsp). Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Audit 2026-12-07: (semester overhaul, Phase 2 research) the guide PDF was downloaded and read in full: "Larger entities must comply with the amendments by December 3, 2025 ... while smaller entities must comply with the amendments by June 3, 2026". The per-lesson pulls keep their dates because the page wording they support is being corrected to the rule text in a later pass (FACTS reg-sp-compliance).
+Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Adopted 16 May 2024; published 3 June 2024 at 89 FR 47688. Link filled with the Federal Register document. Audit 2026-11-29: host not reachable from this build and not re-searched, being a stable identifier (DOI, statute, regulation, government or archive publication, or a fixed video); last confirmed 2026-10-27. Audit 2026-12-07: (semester overhaul, Phase 2 research) the same final rule was read in full on govinfo.gov (89 FR 47688, https://www.govinfo.gov/content/pkg/FR-2024-06-03/html/2024-11116.htm), not at this record's federalregister.gov link, whose full-text pages redirect to a host the build cannot reach; no retrieval date is written for a different URL. 17 CFR 248.30(a)(4)(iii) and (a)(5)(i) are quoted in FACTS reg-sp-compliance. Audit 2026-12-09 (semester overhaul, Pass F, Session 4 rebuild): rule text read 2026-12-08 on govinfo and the Federal Register API (findings/P5-batch-4.md). Scope rewritten to the quoted text: the 72 hours is what the firm's policies must be reasonably designed to ensure of a service provider, not a duty the rule places on the vendor directly.
 
 ### `src-anthropic-terms`
 
@@ -441,6 +441,10 @@ Opened directly on 2026-09-25 and again, in full, on 2026-09-27, together with t
 ### `src-context-windows`
 
 Fetched in full 2026-09-13 for the session-2 retrieval bridge. Three sentences carry the lesson's claims. On contents, everything in the request counts toward the context window, the system prompt, every message including tool results, images and documents, and the tool definitions. On accumulation, each turn's input phase contains all previous conversation history plus the current user message, and previous turns are preserved completely. On degradation, as token count grows, accuracy and recall degrade, a phenomenon the page names context rot. The page adds that chat interfaces such as claude.ai can manage the window on a rolling first-in, first-out basis. Merged on 2026-10-27 with src-anthropic-context, a second record of this same page that session-4 cited: its 2026-09-27 read opened the 100K (11 May 2023) and 200K (21 November 2023) announcements and the 1M announcement of 12 August 2025, now at claude.com/blog/1m-context; the 100K post writes 9K, not 9,000. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-07: (semester overhaul, Phase 2 research) page read in full; the definition is unchanged and the page now names context rot (FACTS context-window-definition). Audit 2026-12-08: (semester overhaul, pass B, Session 0.1 rebuild) last_retrieved.session-0.1 moved to 2026-12-07: page read in full 2026-12-07 (findings/P2-anthropic.md A17); the Session 0.1 definition is unchanged.
+
+### `src-regsp-guide`
+
+sec.gov is unreachable from the build container (FACTS reg-sp-compliance, 2026-10-11). Every figure comes from sec.gov snippets of the compliance guide, fact sheet 34-100155 and the press release, corroborated by law-firm summaries. The two negatives, no SEC notification and no 24-hour clock to the chief compliance officer, rest on their absence from the primary text plus secondary statements. Both compliance dates have passed, so the rule is in force for every covered firm. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Undated staff guide under /rules/final/2024/; the 72-hour clock should be cited to the adopting release (src-regsp). Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Audit 2026-12-07: (semester overhaul, Phase 2 research) the guide PDF was downloaded and read in full: "Larger entities must comply with the amendments by December 3, 2025 ... while smaller entities must comply with the amendments by June 3, 2026". The per-lesson pulls keep their dates because the page wording they support is being corrected to the rule text in a later pass (FACTS reg-sp-compliance).
 
 ### `src-secpri`
 
@@ -470,10 +474,6 @@ Added 2026-12-07 from the semester overhaul's Phase 2 research (the AI topic and
 
 Re-fetched 2026-09-13 at the page's current address for session-2 §01. Every Claude model ID is a pinned snapshot, including the dateless IDs from the 4.6 generation on; Fable 5.1 is the current flagship at $10 / $50 per MTok and Fable 5 is listed as a legacy model, still available. Audit 2026-10-27 (fetched in full): verified with corrections. Until this audit the scope named Haiku 4.5 at 200K as the fourth current model; the page now lists Haiku 5.5 at 1M and Haiku 4.5 among the legacy models. Same page as src-anthropic-models-overview (that record's address redirects here); the two records are not merged because the other one is cited only by session-5, which this pass does not touch. Audit 2026-11-14 (fetched in full): Claude Fable 5.2 (claude-fable-5-2, not sooner than 9 November 2027) replaced Fable 5.1 as the first of the four latest models; 1M context and 128K output on all four. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-07: (semester overhaul, Phase 2 research) models overview read in full; 1M context and 128K output unchanged for the four current models (FACTS claude-context-window). Audit 2026-12-08: (semester overhaul, pass B, Session 0.1 rebuild) last_retrieved.session-0.1 moved to 2026-12-07: models overview read in full 2026-12-07 (findings/P2-anthropic.md A8); 1M context unchanged.
 
-### `src-regsp`
-
-Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Adopted 16 May 2024; published 3 June 2024 at 89 FR 47688. Link filled with the Federal Register document. Audit 2026-11-29: host not reachable from this build and not re-searched, being a stable identifier (DOI, statute, regulation, government or archive publication, or a fixed video); last confirmed 2026-10-27. Audit 2026-12-07: (semester overhaul, Phase 2 research) the same final rule was read in full on govinfo.gov (89 FR 47688, https://www.govinfo.gov/content/pkg/FR-2024-06-03/html/2024-11116.htm), not at this record's federalregister.gov link, whose full-text pages redirect to a host the build cannot reach; no retrieval date is written for a different URL. 17 CFR 248.30(a)(4)(iii) and (a)(5)(i) are quoted in FACTS reg-sp-compliance. Audit 2026-12-09 (semester overhaul, Pass F, Session 4 rebuild): rule text read 2026-12-08 on govinfo and the Federal Register API (findings/P5-batch-4.md). Scope rewritten to the quoted text: the 72 hours is what the firm's policies must be reasonably designed to ensure of a service provider, not a duty the rule places on the vendor directly.
-
 ### `src-td10001`
 
 Verified 2026-10-12 from the GovInfo Federal Register listing, the IRS newsroom release (IR-2024-190) and the Journal of Accountancy report found by web search: issued 18 July 2024, published 19 July 2024, effective 17 September 2024, applying to calendar years beginning on or after 1 January 2025; companion proposed regulations REG-103529-23 issued the same day. The GovInfo page itself was not fetched from the build container. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Audit 2026-11-14 (govinfo text fetched and read): "(iv) Employees born in 1951 through 1958 ... the applicable age is age 73; (v) [Reserved] (vi) Employees born after 1959 ... the applicable age is age 75", with a footnote that section 107 is ambiguous for people born in 1959. The two Case 2 commentary sentences that said 1951 to 1959 now say 1951 to 1958 and that 1959 is open; the exercise email itself still says 1951 to 1959. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record).
@@ -481,10 +481,6 @@ Verified 2026-10-12 from the GovInfo Federal Register listing, the IRS newsroom 
 ### `src-effort`
 
 Audit 2026-10-27 (fetched in full): verified with corrections. All six claims in scope are live, including the five effort levels, xhigh on Opus 4.7 and later, and that thinking cannot be switched off on Opus 5. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-07: (semester overhaul, Phase 2 research) article read in full, and its markdown again by the registry pass: five levels (Low, Medium, High, Extra high, Max); "Low and Medium work well for routine tasks and stretch your usage further"; "High offers the best overall balance of quality and speed"; thinking cannot be turned off on six named models (FACTS claude-effort-menu). last_retrieved is not advanced because the pages that cite this record have not been checked against the new text. Audit 2026-12-08: (semester overhaul, pass B, Session 0.1 rebuild) article read in full by the source re-read (findings/P5-batch-3.md): confirmed. Session 0.1 section 01 now names effort as a control in the model menu, from "The model menu next to the send button controls three settings: which Claude model you're chatting with, how much effort it puts into each response, and whether it uses thinking." and "Higher effort means more thorough responses, but they take longer and use more tokens, so you'll reach your usage limits faster." (both quoted in FACTS claude-effort-menu and findings/P2-practice-shifts.md F14).
-
-### `src-finra2409`
-
-Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Audit 2026-12-07: (semester overhaul, Phase 2 research) Notice page read through the fetch tool: dated June 27, 2024, no banner of rescission; the 2027 FINRA oversight report, published the same day, lists it as a current resource (FACTS finra-24-09-status).
 
 ### `src-lee-cognitive`
 
@@ -501,6 +497,10 @@ Opened directly on 2026-09-27, with the Help Center articles on custom retention
 ### `src-claude-incognito`
 
 Fetched in full on 2026-10-13 (the page reads "Updated over a week ago" and carries no publication date). Audit 2026-10-27 (fetched in full): verified. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-08: (semester overhaul, pass B, Session 0.1 rebuild) last_retrieved.session-0.1 moved to 2026-12-08: article read in full 2026-12-08 (findings/P5-batch-4.md): confirmed.
+
+### `src-finra2409`
+
+Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Audit 2026-12-07: (semester overhaul, Phase 2 research) Notice page read through the fetch tool: dated June 27, 2024, no banner of rescission; the 2027 FINRA oversight report, published the same day, lists it as a current resource (FACTS finra-24-09-status).
 
 ### `src-kitces-notetakers`
 
