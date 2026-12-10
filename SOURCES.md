@@ -316,7 +316,7 @@ figure_class:   regulatory_date
 scope: The 2024 amendments, read in the Federal Register (89 FR 47688, published 3 June 2024) and the codified text: a written incident response program with three procedures, 17 CFR 248.30(a)(3); customer notice "as soon as practicable, but not later than 30 days, after becoming aware that unauthorized access to or use of customer information has occurred or is reasonably likely to have occurred", 248.30(a)(4)(iii); written policies and procedures reasonably designed to require oversight of service providers and to ensure they notify the covered institution "as soon as possible, but no later than 72 hours after becoming aware that a breach in security has occurred resulting in unauthorized access to a customer information system maintained by the service provider", 248.30(a)(5)(i); recordkeeping. The definition and scope limits of nonpublic personal information at 17 CFR 248.3. The release gives compliance periods of 18 and 24 months after publication; the calendar dates 3 December 2025 and 3 June 2026 are from the SEC compliance guide (src-regsp-guide).
 used_for.session-1: that nonpublic personal information is the client information Regulation S-P protects, named in the glossary with Session 4 as where the rule is taught (section 01)
 used_for.session-4: what counts as nonpublic personal information (section 02); that the firm oversees the vendor (Appendices D2 and D3); the written incident response program, the 30-day notice and the 72-hour policy sentence (sections 03 and 07)
-used_for.session-3: the privacy notice, the written incident response programme and the 30-day notification, named in Appendix C9 as obligations owed apart from any note-taker and taught in Session 4
+used_for.session-3: the privacy notice, and the rule text quoted in Appendix C9 as obligations owed apart from any note-taker and taught in Session 4: the written incident response program, 17 CFR 248.30(a)(3); the 30-day customer notice and the Attorney General's delay, 248.30(a)(4)(iii); the 72-hour sentence the firm's policies must secure from a service provider, 248.30(a)(5)(i)
 used_for.session-5: the firm's duty to oversee its service providers, which this lesson applies to an AI vendor under contract, behind the note-taker's Where answer (Appendix E10)
 used_for.case-4: the two quoted sentences, 17 CFR 248.30(a)(4)(iii) and 248.30(a)(5)(i), and the written incident response program at 248.30(a)(3), behind questions 3a and 3b, the basis sort on Document 4D and the three closing numbers
 ```
@@ -726,7 +726,7 @@ moving_target:  false
 scope:          FINRA's July 2026 request for comment on modernising Rule 2210. A proposal, creating no obligation; it restates that members are responsible for their communications whether a human or AI generated them.
 used_for.session-4: that members answer for their communications whether a human or AI wrote them, named beside Notice 24-09 on the §02 source line
 last_retrieved.session-4: 2026-11-14
-used_for.session-3: the second of FINRA's two open questions about records of automatically generated communications (Appendix C9)
+used_for.session-3: its question on "supervising and recordkeeping communications that are primarily factual in nature and automatically generated without human intervention", which Appendix C9 reads as one that would cover an AI meeting summary
 last_retrieved.session-3: 2026-12-07
 ```
 
@@ -747,7 +747,7 @@ moving_target:  true
 figure_class:   regulatory_date
 recheck_before: every teaching of session-3 Appendix C9
 scope:          FINRA's April 2025 request for comment, which asks members about recordkeeping for AI-generated communications and names AI-generated transcripts and summaries of meetings. A question, not an answer: FINRA had published no rule or guidance settling it in its notices index through Notice 26-25 (30 November 2026).
-used_for.session-3: the first of FINRA's two open questions about records of AI-generated transcripts and summaries (Appendix C9)
+used_for.session-3: its question on members' recordkeeping challenges with AI-generated communications, which names "AI-generated transcripts or summaries of meetings" (Appendix C9)
 last_retrieved.session-3: 2026-12-07
 ```
 
@@ -2612,7 +2612,7 @@ moving_target:  false
 figure_class:   regulatory_date
 recheck_before: any teaching of session-3 Appendix C9, session-4 §03 and Appendix D3
 scope:          The compliance dates of the 2024 amendments, 3 December 2025 for larger entities and 3 June 2026 for smaller entities; the written incident response program; customer notice as soon as practicable and no later than 30 days after the firm becomes aware of unauthorized access to or use of customer information; and the 72-hour notice a service provider owes the firm.
-used_for.session-3: the compliance dates, the 30-day customer notice and the 72-hour service-provider notice behind the written incident response programme (Appendix C9)
+used_for.session-3: the compliance dates, and the condition that no customer notice is needed where, after a reasonable investigation, the firm determines the information has not been and is not reasonably likely to be used in a manner that would result in substantial harm or inconvenience (Appendix C9)
 last_retrieved.session-3: 2026-10-11
 figures.session-3: the two compliance dates, the 30-day and 72-hour clocks (FACTS reg-sp-compliance, read 2026-10-11)
 used_for.session-4: the 30-day customer notice, the 72-hour notice a service provider owes the firm, the written incident response programme and the compliance dates 3 December 2025 and 3 June 2026, so the rule is in force for every covered firm (Appendices D2 and D3, §07, §03)
@@ -3314,6 +3314,8 @@ kind:           evidence
 moving_target:  false
 scope:          The AI topic of FINRA's 2027 report: a quarter of member firms report using generative AI; effective practices for privacy, hallucination, vendor AI and AI agents; Notice 24-09 listed as a current resource. FINRA regulates broker-dealers, so for an RIA-only adviser this is a practice reference.
 used_for.session-1: the 25 percent adoption sentence, the agent risk list and the two hallucination practices quoted in Appendix A10, and that the report lists Notice 24-09 as a current resource
+used_for.session-3: that FINRA rules "apply when firms use AI just as they would with any other technology", and "Data Retention Controls", quoted in Appendix C9, where the report's AI and books-and-records topics are said to name no note-taker
+last_retrieved.session-3: 2026-12-07
 used_for.session-4: the sentence that FINRA rules apply to AI as to any other technology, and that FINRA is assessing whether further rulemaking or guidance is required (section 02); "Maintaining Detailed Activity Records" (section 04 and Appendix D7); the three effective practices for AI agents quoted in section 05
 last_retrieved.session-4: 2026-12-07
 ```
