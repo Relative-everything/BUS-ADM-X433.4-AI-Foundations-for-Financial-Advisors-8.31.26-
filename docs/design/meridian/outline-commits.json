@@ -3,10 +3,10 @@
  "session-0.1/index.html": {
   "t-plan": {"in": "#planSel"}, "t-picker": {"in": "#pickLock"}, "t-privacy": {"in": "#privLock"},
   "t-newchat": {"in": "#ncCheck"}, "t-project": {"in": ".vopt"}, "t-instructions": {"in": "#ciCheck"},
-  "t-search": {"in": "#srLock", "needs": "input"}, "t-connectors": {"in": "#cnLock"}, "t-skills": {"in": "#skCheck"},
+  "t-search": {"in": "#srLock"}, "t-connectors": {"in": "#cnLock"}, "t-skills": {"in": "#skCheck"},
   "t-incognito": {"in": ".vopt"}, "t-memory": {"in": "#mmCheck"},
-  "t-baseline": {"in": "#blLock", "needs": "textarea,input[type=text]"},
-  "t-vocab": {"in": "#vocabGo", "needs": "select"}, "t-ready": {"in": "#rdShow", "needs": "textarea"}
+  "t-baseline": {"in": "#blLock"},
+  "t-vocab": {"in": "#vocabGo"}, "t-ready": {"in": "#rdShow"}
  },
  "session-1/index.html": {
   "t-s1": {"in": "button.btn.ghost", "needs": "textarea"}, "t-case": {"in": "#caseCommit"}, "t-s2": {"in": "#s2lock"}, "t-s3": {"in": "#wallLock"}, "t-s5": {"in": "#cwLock"},

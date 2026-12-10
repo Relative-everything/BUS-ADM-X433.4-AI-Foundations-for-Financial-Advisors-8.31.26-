@@ -897,7 +897,7 @@ ol.steps code,p code,.copybox code{font-family:var(--font-code);font-size:.86em;
 /* ---- predict, then reveal ---- */
 .pred .qtext{font-size:var(--fs-control);margin:0 0 12px;display:block;line-height:1.45}
 .pred .vopt[aria-pressed="false"]{opacity:1}
-.pred.locked .vopt:not(.on){opacity:.45;cursor:default}
+.pred.locked .vopt:not(.on){opacity:.75;cursor:default}
 .pred.locked .vopt:not(.on):hover{border-color:var(--line)}
 .pred .predhint{font-size:var(--fs-small);color:var(--muted);margin:10px 0 0}
 .readout p{margin:0 0 8px;max-width:none}
@@ -1071,13 +1071,35 @@ ul.status .cmark{display:inline-block;min-width:1.2em}
   .band i{margin-left:0;flex-basis:100%}
   .vopt{flex-wrap:wrap}.vopt .ktag{margin-left:0;flex-basis:100%;text-align:left;padding-left:0}
 }
+/* Control standard (instructor decision, 2026-12-10): reference panels, the wide-box cue, phone tap targets, stacked reveal tables */
+details.refd{margin:14px 0;border:1px solid var(--line);border-radius:var(--radius-md);background:var(--card);padding:4px 14px}
+details.refd>summary{cursor:pointer;font-family:var(--font-ui);font-size:var(--fs-control);font-weight:600;padding:9px 0;min-height:40px}
+details.refd>summary:focus-visible{outline:2.5px solid var(--on);outline-offset:2px}
+details.refd[open]{padding-bottom:12px}
+.scrolls::before{content:"Wider than the screen: scroll sideways \2192";display:block;position:sticky;left:0;width:max-content;font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;color:var(--muted);margin:0 0 4px}
+.scrolls:focus-visible{outline:2.5px solid var(--on);outline-offset:2px}
+.ritual>.plab{display:block;margin-bottom:10px}
+@media (max-width:640px){
+  .btn,.btn.mini,.cb,.vopt,.dline,.selfmark .btn,#topbar .casebtn,#topbar #caseBtn,#outlineToggle{min-height:40px}
+  .ci label{min-height:40px;align-items:center}
+  .reread{display:inline-block;padding:10px 0}
+  .gapwrap table,table.tgrid{min-width:0}
+  table.gap thead,table.tgrid thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  table.gap,table.gap tbody,table.gap tr,table.gap td,table.tgrid,table.tgrid tbody,table.tgrid tr,table.tgrid th[scope=row],table.tgrid td{display:block;width:auto;max-width:none}
+  table.gap tr,table.tgrid tr{border:1.5px solid var(--line);border-radius:var(--radius-sm);margin:0 0 8px;padding:6px 10px;background:var(--card)}
+  table.gap tr.diff{background:var(--warn-bg)}
+  table.gap td,table.tgrid td,table.tgrid th[scope=row]{border:0;padding:4px 0}
+  table.gap td[data-th]::before{content:attr(data-th) ": ";font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;color:var(--muted)}
+  table.tgrid td[data-th]::before{content:attr(data-th);display:block;font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;color:var(--muted);margin:4px 0}
+}
+@media print{.scrolls::before{display:none}details.refd>summary{display:none}}
 </style>
 </head>
 <body>
 <div id="topbar">
   <span class="ttl">Start here &middot; setup and click-along</span>
   <div id="ptrack"></div>
-  <span id="ovr" class="mono">Shift+U: reveal all answer panels</span>
+  <span id="ovr" class="mono">Shift+U: show every key</span>
   <a class="casebtn" href="../cases/case-1.html">Case 1</a>
   <button id="caseBtn">Case facts</button>
 </div>
@@ -1533,17 +1555,17 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
      screen and with the plan chosen in Task 1; Task 3 is an estimate on a time ladder.
      ================================================================== -->
 <section class="slide" id="s0" data-nav="What you need">
-  <div class="eyebrow"><span>00 &middot; Start here</span><span class="mins">5 min</span></div>
+  <div class="eyebrow"><span>00 &middot; Start here</span><span class="mins">8 min</span></div>
   <h1>Start here: setup and click-along</h1>
   <p class="lede">Set up your own paid Claude account, then click through every menu you will use in Sessions 1 to 5.</p>
 
-  <p class="big">This page takes about an hour, at your own pace, in your own account, plus one task of your own that you time by hand in section 09. Each section is one question to answer first, then one small task, with its minutes on the label. Nothing here is recorded, so copy out anything you want to keep.</p>
+  <p class="big">This page takes about 80 minutes, at your own pace, in your own account, plus one task of your own that you time by hand in section 09. Each section is one question to answer first, then one small task in your account, and each label says how long it takes. Nothing here is recorded, so copy out anything you want to keep.</p>
 
   <div class="talk"><span class="th">How to work through it</span>
   <ul>
     <li>Keep your Claude account open in a second tab and move between the two.</li>
     <li>Take the sections in any order. Nothing locks. The arrow keys step from section to section, and each Work along cue turns green when its task is done.</li>
-    <li>Every section opens with a question. Answer it before you read on. A wrong guess is intended: it is the quickest way to find out what a setting does, and the page shows you the distance between your answer and the product&rsquo;s.</li>
+    <li>Every section opens with a question. Answer it before you read on. A wrong guess is intended: it is the quickest way to find out what a setting does, and the page shows you the distance between your answer and the product&rsquo;s. Every question also has a <b>Show the key without answering</b> button, so nothing here can hold you up.</li>
     <li>Put no real client information into any of it. The starter text on this page is synthetic, and so is the household behind the Case facts button.</li>
     <li>This page forgets everything when it reloads: the green cues, your answers, the numbers you typed. Keep the tab open, and write down what you want to keep.</li>
   </ul></div>
@@ -1554,13 +1576,15 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <li>the course project from section 02 exists in that account;</li>
     <li>your baseline minutes from section 09 are written down somewhere other than this page.</li>
   </ul>
-  <p style="margin:10px 0 0">If you have 25 minutes, not 60: sections 00, 02, 03, 09 and 11 are the ones Session 1 leans on.</p></div>
+  <p style="margin:10px 0 0">If you have 32 minutes, not 80: sections 00, 02, 03, 09 and 11 are the ones Session 1 leans on.</p></div>
 
   <p><b>Every control on this page answers one question, how far does this reach and how long does it last: one chat, one project, your whole account, the vendor&rsquo;s storage.</b> Session 1 explains why the model behind the controls behaves as it does, Session 3 measures how often it goes wrong, and Session 4 prices what that costs you.</p>
 
   <h2 style="margin-top:46px">What you need</h2>
   <p class="big">A paid Claude plan, Pro or higher, signed in on the computer you will use for the course. The free plan is below the minimum.</p>
 
+  <details class="refd">
+  <summary>Plan prices, and what each plan means for this course</summary>
   <table class="dt tight">
     <thead><tr><th>Plan</th><th>Price</th><th>For this course</th></tr></thead>
     <tbody>
@@ -1573,16 +1597,17 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     </tbody>
   </table>
   <span class="src"><b>Anthropic, Claude plans and pricing</b>, claude.com/pricing, read <span data-fact-date="claude-plans">7 December 2026</span>. First-party. Prices move without notice, so your plan page is the authority. <span class="conf h" data-src="src-claude-pricing" data-fact="claude-plans">H</span></span>
+  </details>
 
   <div class="panel" data-task="t-plan" data-comp="self-report">
-    <span class="plab">Task 1 &middot; your plan</span>
+    <span class="plab">Task 1 &middot; your plan &middot; about 1 minute</span>
     <label class="qtext" for="planSel">Open your Claude account and choose the plan it shows.</label>
     <select id="planSel" class="sel" data-commit><option value="">Choose your plan</option><option value="free">Free</option><option value="pro">Pro</option><option value="max">Max</option><option value="ultra">Ultra</option><option value="team">Team</option><option value="ent">Enterprise</option><option value="none">No account yet</option></select>
     <p class="dim" id="planOut" role="status" aria-live="polite" style="font-size:var(--fs-small);margin:12px 0 0">Choose a plan and this line tells you what it means for the steps below.</p>
   </div>
 
   <div class="panel" data-task="t-picker" data-comp="commit-first-checklist">
-    <span class="plab">Task 2 &middot; the model picker</span>
+    <span class="plab">Task 2 &middot; the model picker &middot; about 2 minutes</span>
     <p class="qtext">Before you open it: which of these four model families do you expect your plan to let you choose? Tick your prediction and lock it. A wrong guess is the point: plans differ more than people expect.</p>
     <div class="ci small" id="pickPred" role="group" aria-label="Model families you expect your plan to offer">
       <label><input type="checkbox" value="fable"> Fable</label>
@@ -1591,7 +1616,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <label><input type="checkbox" value="haiku"> Haiku</label>
       <label><input type="checkbox" value="none"> None of these</label>
     </div>
-    <div class="row"><button type="button" class="btn" id="pickLock" data-commit>Lock my prediction</button><span class="dim" id="pickHint" role="status" aria-live="polite" style="font-size:var(--fs-small)"></span></div>
+    <div class="row"><button type="button" class="btn" id="pickLock" data-commit>Lock my prediction</button><button type="button" class="btn ghost mini" id="pickShow">Show the key without answering</button><span class="dim" id="pickHint" role="status" aria-live="polite" style="font-size:var(--fs-small)"></span></div>
     <div class="hidden" id="pickStage2">
       <p class="qtext" style="margin-top:18px">Now open a new chat and click the model name beside the message box. Tick what the menu actually lists.</p>
       <div class="ci small" id="pickSeen" role="group" aria-label="Model families your menu lists">
@@ -1609,14 +1634,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         <tbody></tbody>
       </table></div>
       <p id="pickScore" class="score"></p>
-      <p data-pick="over" class="hidden">You expected more than your plan lists. That is the common direction: the newest model gets the publicity, and the plan table decides who gets the model.</p>
-      <p data-pick="under" class="hidden">Your plan lists more than you expected. Session 1 prices each of these, so you will know what choosing the larger one costs.</p>
+      <p data-pick="over" class="hidden">You expected more than your screen lists. That is a common direction: the newest model gets the publicity, and the plan table decides who gets the model.</p>
+      <p data-pick="under" class="hidden">Your screen lists more than you expected. Session 1&rsquo;s appendix prices each of these, so you will know what choosing the larger one costs.</p>
       <p data-pick="match3" class="hidden">Your prediction, your screen and the plan table agree.</p>
       <p data-pick="match2" class="hidden">Your prediction and your screen agree.</p>
       <p data-pick="planbad" class="hidden">Your screen and the plan table disagree. The screen wins. Model lists change often; write down what you see and the date.</p>
       <!-- CLAIM weight=aside resolve="one clause from claude.com/pricing or a Claude Help Center article saying what a usage credit is and whether it is bought, then into FACTS claude-plans" candidate="claude.com/pricing" confidence=low -->
-      <p data-pick="credits" class="hidden">Fable on a Pro plan runs on usage credits. <span class="conf h" data-src="src-claude-pricing" data-fact="claude-plans">H</span> What a usage credit is, and whether it is bought, is not in this course&rsquo;s records: [UNVERIFIED, needs source]. Your plan page is the authority.</p>
-      <p data-pick="nolist" class="hidden">This page has no model list for Team or Enterprise plans, because an administrator can change it. Your screen is the record.</p>
+      <p data-pick="credits" class="hidden">Fable on a Pro plan runs on usage credits. <span class="conf h" data-src="src-claude-pricing" data-fact="claude-plans">H</span> What a usage credit is, and whether it is bought: [UNVERIFIED, needs source]. Read it on your plan page before you choose Fable.</p>
+      <p data-pick="nolist" class="hidden">On a Team or Enterprise plan your organization decides which models you see, so your screen is the record.</p>
       <p data-pick="noplan" class="hidden">Choose your plan in Task 1 and press Compare again to see the third column.</p>
       <p>The four current models are Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5. <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span> The plan table gives Sonnet and Haiku to Free; Opus, Sonnet and Haiku to Pro, with Fable through usage credits; and all four to Max and Ultra. <span class="conf h" data-src="src-claude-pricing" data-fact="claude-plans">H</span></p>
       <p class="dim" style="font-size:var(--fs-small)">Model names change often. If your menu shows names this page does not, the names on your screen win.</p>
@@ -1624,20 +1649,20 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   </div>
 
   <div class="panel" data-task="t-privacy" data-comp="estimate-then-reveal" id="privPred">
-    <span class="plab">Task 3 &middot; the data setting</span>
-    <p style="margin-top:0">Free, Pro, Max and Ultra accounts carry a setting called <b>Help improve Claude</b>. It decides whether Anthropic may use your chats to train future models. <span class="conf h" data-src="src-anthropic-terms">H</span> On these plans it is on unless you turn it off. <span class="conf h" data-src="src-claude-pricing" data-fact="claude-plans">H</span> Open your Privacy Settings now and read how yours is set. On Team and Enterprise plans the plan table lists no model training on your content by default, so this switch is not yours to set. <span class="conf h" data-src="src-claude-pricing" data-fact="claude-plans">H</span></p>
-    <label class="qtext" for="privRange">You turn Help improve Claude off, then delete a conversation. Within how long is it removed from Anthropic&rsquo;s storage? Move the marker to your best guess, then lock it.</label>
+    <span class="plab">Task 3 &middot; the data setting &middot; about 2 minutes</span>
+    <p style="margin-top:0">Free, Pro, Max and Ultra accounts carry a model training setting, and on these plans it is on unless you turn it off. <span class="conf h" data-src="src-claude-pricing" data-fact="claude-plans">H</span> The setting is called <b>Help improve Claude</b>. <span class="conf m" data-src="src-claude-privacy-training" data-fact="claude-consumer-retention">M</span> It decides whether Anthropic may use your chats to train its models, and you change it in your Privacy Settings. <span class="conf h" data-src="src-anthropic-terms">H</span> Open your Privacy Settings now and read how yours is set. On Team and Enterprise plans the plan table lists no model training on your content by default, so this switch is not yours to set. <span class="conf h" data-src="src-claude-pricing" data-fact="claude-plans">H</span></p>
+    <label class="qtext" for="privRange">You delete a conversation. Within how long is it removed from Anthropic&rsquo;s storage? Move the marker to your best guess, then lock it.</label>
     <div class="est">
       <input type="range" id="privRange" class="unset" min="0" max="9" step="1" value="0" aria-describedby="privNow">
       <div class="estends"><span>1 hour</span><span>10 years</span></div>
       <p class="estnow" id="privNow" role="status" aria-live="polite">No guess yet. Ten stops, from 1 hour to 10 years.</p>
     </div>
-    <div class="row"><button type="button" class="btn" id="privLock" disabled data-commit>Lock my guess</button></div>
+    <div class="row"><button type="button" class="btn" id="privLock" data-empty data-commit>Lock my guess</button><button type="button" class="btn ghost mini" id="privShow">Show the key without answering</button></div>
     <div class="readout hidden" id="privOut" aria-live="polite">
       <p data-priv="short" class="hidden"><b>Shorter than the stated bound.</b> Delete feels instant because the chat leaves your screen at once. Behind the screen, a deleted conversation is removed from storage within 30 days.</p>
       <p data-priv="right" class="hidden"><b>Right:</b> within 30 days.</p>
       <p data-priv="long" class="hidden"><b>Longer than the stated bound for this case, which is 30 days.</b> Your instinct that things are kept for a long time is right for the other marks on the line.</p>
-      <p data-priv="other" class="hidden"><b>That is the right size for a different case on this line.</b> The case you were asked about, setting off and chat deleted, is within 30 days.</p>
+      <p data-priv="other" class="hidden"><b>That is the right size for a different case on this line.</b> The case you were asked about, a chat you deleted, is within 30 days.</p>
       <p data-priv="over" class="hidden"><b>Longer than any figure the vendor states.</b> The longest on this line is seven years, for the safety scores given to a flagged chat.</p>
       <p id="privGap" class="score"></p>
       <ol class="ladder" id="privLadder" aria-label="How long things are kept, shortest at the top">
@@ -1671,17 +1696,17 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
      record is re-read (PEDAGOGY section 8).
      ================================================================== -->
 <section class="slide" id="s1" data-nav="New chat">
-  <div class="eyebrow"><span>01 &middot; Click-along</span><span class="mins">5 min</span></div>
-  <h2>New chat and the model picker</h2>
+  <div class="eyebrow"><span>01 &middot; Click-along</span><span class="mins">7 min</span></div>
+  <h2>New chat</h2>
 
   <div class="panel" data-task="t-newchat" data-comp="two-bucket-sorter" id="ncPanel">
-    <span class="plab">Sort first</span>
-    <p class="qtext">You finish one piece of work and click New chat. Six things were true a minute ago. Which of them come into the new chat with you, and which stay behind? Place all six, then check. This is a guess on purpose: the next seven sections are the explanation.</p>
+    <span class="plab">Sort first &middot; about 2 minutes</span>
+    <p class="qtext">You finish one piece of work and click New chat. Six things were true a minute ago. Which of them come into the new chat with you, and which stay behind? Place all six, then lock. This is a guess on purpose: the next seven sections are the explanation.</p>
     <div class="cgrid" id="ncGrid">
       <div class="cq" data-key="out">
-        <p class="ctext">The ten messages you and Claude exchanged in the last chat.</p>
-        <div class="cbtns" role="group" aria-label="The ten messages from the last chat"><button type="button" class="cb" data-v="in" aria-pressed="false">Comes into the new chat</button><button type="button" class="cb" data-v="out" aria-pressed="false">Stays behind</button></div>
-        <div class="cres hidden"><span class="cmark"></span> <span class="hidden" data-miss="in">A natural guess if you think of Claude as one continuous assistant. It is one window per chat. </span>Each chat has its own <b>context window</b>: all the text Claude can reference when it writes a reply, the reply included. Those ten messages are in the other window. <span class="conf h" data-src="src-context-windows" data-fact="context-window-definition">H</span></div>
+        <p class="ctext">The ten messages you and Claude exchanged in the last chat, with <b>Search and reference chats</b> switched off.</p>
+        <div class="cbtns" role="group" aria-label="The ten messages from the last chat, with chat search off"><button type="button" class="cb" data-v="in" aria-pressed="false">Comes into the new chat</button><button type="button" class="cb" data-v="out" aria-pressed="false">Stays behind</button></div>
+        <div class="cres hidden"><span class="cmark"></span> <span class="hidden" data-miss="in">A natural guess if you think of Claude as one continuous assistant. It is one window per chat. </span>Each chat has its own <b>context window</b>: all the text Claude can reference when it writes a reply, the reply included. Those ten messages are in the other window. <span class="conf h" data-src="src-context-windows" data-fact="context-window-definition">H</span> The condition matters: on a paid plan, with the chat search switch on, Claude can look up past chats from a new one. <span class="conf h" data-src="src-memory">H</span> Section 08 shows you the switch.</div>
       </div>
       <div class="cq" data-key="out">
         <p class="ctext">The PDF you attached in the last chat.</p>
@@ -1706,10 +1731,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <div class="cq" data-key="out">
         <p class="ctext">A correction you typed halfway through the last chat (&ldquo;shorter, please&rdquo;), with memory off.</p>
         <div class="cbtns" role="group" aria-label="A correction typed in the last chat, with memory off"><button type="button" class="cb" data-v="in" aria-pressed="false">Comes into the new chat</button><button type="button" class="cb" data-v="out" aria-pressed="false">Stays behind</button></div>
-        <div class="cres hidden"><span class="cmark"></span> <span class="hidden" data-miss="in">The usual slip, and the one that causes the most repeated corrections. </span>It felt like teaching Claude. It was a line of text in one window. To make a preference last, it goes into your instructions.</div>
+        <div class="cres hidden"><span class="cmark"></span> <span class="hidden" data-miss="in">A usual slip, and one that leads to typing the same correction again. </span>It felt like teaching Claude. It was a line of text in one window. To make a preference last, it goes into your instructions.</div>
       </div>
     </div>
-    <div class="row"><button type="button" class="btn" id="ncCheck" disabled data-commit>Check my work</button><span class="dim" id="ncHint" role="status" aria-live="polite" style="font-size:var(--fs-small)">0 of 6 placed.</span></div>
+    <div class="row"><button type="button" class="btn" id="ncCheck" data-empty data-commit>Lock my sort</button><button type="button" class="btn ghost mini" id="ncShow">Show the key without answering</button><span class="dim" id="ncHint" role="status" aria-live="polite" style="font-size:var(--fs-small)">0 of 6 placed.</span></div>
     <div class="readout hidden" id="ncOut" aria-live="polite">
       <p class="score" id="ncScore"></p>
       <div class="bands" role="img" aria-label="Three levels: your account holds instructions and memory; a project holds its instructions; one chat holds its messages and files">
@@ -1723,31 +1748,32 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     </div>
   </div>
 
-  <h3 class="stepsh">Do it</h3>
+  <h3 class="stepsh">Do it &middot; about 3 minutes</h3>
   <ol class="steps">
     <li>Select <b>New chat</b>.</li>
     <li>Click the model name beside the message box. The menu holds three settings: the model, the <b>effort</b> (how thorough each reply is; higher effort is slower and uses your limits faster), and thinking. <span class="conf h" data-src="src-effort" data-fact="claude-effort-menu">H</span> Leave effort where it is and choose the Sonnet model.</li>
     <li>Send: <code>In two sentences, what is a context window?</code></li>
     <li>Start another new chat, choose the Haiku model, and send the same line.</li>
-    <li>Compare the two answers. Sonnet and Haiku are two <b>model tiers</b>: a tier is a size and price level within one vendor&rsquo;s models. Session 1 prices all four.</li>
+    <li>Compare the two answers. Sonnet and Haiku are two <b>model tiers</b>: a tier is a size and price level within one vendor&rsquo;s models. Session 1&rsquo;s appendix prices all four.</li>
   </ol>
 
   <div class="check" data-gate="g1"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Done when you have two answers to the same line, one from each model.<div class="row" style="margin-top:10px"><button type="button" class="btn mini ghost" data-done="g1">I did this</button></div></div></div>
 </section>
 
 <section class="slide" id="s2" data-nav="Projects">
-  <div class="eyebrow"><span>02 &middot; Click-along</span><span class="mins">5 min</span></div>
+  <div class="eyebrow"><span>02 &middot; Click-along</span><span class="mins">6 min</span></div>
   <h2>Projects</h2>
 
   <div class="panel pred" data-task="t-project" data-comp="prediction-commit" data-commit-in=".vopt">
-    <span class="plab">Predict first</span>
+    <span class="plab">Predict first &middot; about 1 minute</span>
     <span class="qtext">An adviser creates a project and names it &ldquo;Synthetic data only: stop if anything looks real&rdquo;. She leaves the project instructions empty. Inside the project she asks: &ldquo;What rule applies to this chat?&rdquo; What does Claude say?</span>
     <div class="vote" role="group" aria-label="What Claude says about the rule">
       <button type="button" class="vopt" data-k="a" aria-pressed="false"><span class="vk">A</span><span>It states the rule in the project&rsquo;s name.</span></button>
       <button type="button" class="vopt" data-k="b" data-key="1" aria-pressed="false"><span class="vk">B</span><span>It finds no project rule. It reads the project&rsquo;s instructions, not its name.</span></button>
       <button type="button" class="vopt" data-k="c" aria-pressed="false"><span class="vk">C</span><span>It states the rule, and so does every other chat on her account.</span></button>
     </div>
-    <p class="predhint">Pick one; it locks on your first click.</p>
+    <p class="predhint" role="status" aria-live="polite">Pick one; it locks on your first click.</p>
+    <div class="row"><button type="button" class="btn ghost mini predshow">Show the key without answering</button></div>
     <div class="readout hidden" aria-live="polite">
       <div data-fb="a" class="hidden"><p><b>A fair guess:</b> the name is at the top of her screen in every chat. It is on her screen, not in Claude&rsquo;s window. Claude does not see a project&rsquo;s name or description, so a rule written there binds nobody. <span class="conf h" data-src="src-claude-projects">H</span></p></div>
       <div data-fb="b" class="hidden"><p><b>Right.</b> The instructions are the only part of a project Claude reads, and it uses them in every chat inside that project. <span class="conf h" data-src="src-claude-projects">H</span></p></div>
@@ -1763,7 +1789,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     </div>
   </div>
 
-  <h3 class="stepsh">Do it, and watch the prediction happen</h3>
+  <h3 class="stepsh">Do it, and watch the prediction happen &middot; about 4 minutes</h3>
   <ol class="steps">
     <li>Open <b>Projects</b> from the left side of your account, or go to <code>claude.ai/projects</code>.</li>
     <li>Click <b>+ New Project</b>.</li>
@@ -1781,51 +1807,51 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </section>
 
 <section class="slide" id="s3" data-nav="Instructions">
-  <div class="eyebrow"><span>03 &middot; Click-along</span><span class="mins">6 min</span></div>
+  <div class="eyebrow"><span>03 &middot; Click-along</span><span class="mins">8 min</span></div>
   <h2>Custom instructions</h2>
 
   <div class="panel" data-task="t-instructions" data-comp="multi-column-sorter" id="ciPanel">
-    <span class="plab">Sort first</span>
+    <span class="plab">Sort first &middot; about 2 minutes</span>
     <p class="dim" style="margin-top:0;font-size:var(--fs-small)">A constructed draft, written for this exercise with lines that do not belong. The household named in it is the course&rsquo;s synthetic Cole household.</p>
-    <p class="qtext">An adviser pasted these seven lines into Instructions for Claude, the setting that applies to her whole account. Decide where each line should live. You can disagree with the key afterwards; two of these are judgment calls.</p>
+    <p class="qtext">An adviser pasted these seven lines into Instructions for Claude, the setting that applies to her whole account. Decide where each line should live, then lock. You can disagree with the key afterwards: where a line lives is partly a judgment call, and the key gives its reason for each one.</p>
     <div class="cgrid" id="ciGrid">
       <div class="cq" data-key="acct">
         <p class="ctext mono">Give the answer first, then the reasoning.</p>
         <div class="cbtns" role="group" aria-label="Line 1"><button type="button" class="cb" data-v="acct" aria-pressed="false">Account instructions: every chat</button><button type="button" class="cb" data-v="proj" aria-pressed="false">A project&rsquo;s instructions: one body of work</button><button type="button" class="cb" data-v="none" aria-pressed="false">Not in any instructions</button></div>
-        <div class="cres hidden"><span class="cmark"></span> <span class="hidden" data-miss="proj">It would work there, for that project only. These are true of how you want every answer written, so they earn the account level.</span><span class="hidden" data-miss="none">Nothing in this line identifies anyone, and it describes how you always want to be answered. It is exactly what the account level is for.</span></div>
+        <div class="cres hidden"><span class="cmark"></span> <span class="hidden" data-hit>It describes how you want every answer written, and it names no one.</span><span class="hidden" data-miss="proj">It would work there, for that project only. These are true of how you want every answer written, so they earn the account level.</span><span class="hidden" data-miss="none">Nothing in this line identifies anyone, and it describes how you always want to be answered. It is exactly what the account level is for.</span></div>
       </div>
       <div class="cq" data-key="acct">
         <p class="ctext mono">Define a technical term the first time you use it.</p>
         <div class="cbtns" role="group" aria-label="Line 2"><button type="button" class="cb" data-v="acct" aria-pressed="false">Account instructions: every chat</button><button type="button" class="cb" data-v="proj" aria-pressed="false">A project&rsquo;s instructions: one body of work</button><button type="button" class="cb" data-v="none" aria-pressed="false">Not in any instructions</button></div>
-        <div class="cres hidden"><span class="cmark"></span> <span class="hidden" data-miss="proj">It would work there, for that project only. These are true of how you want every answer written, so they earn the account level.</span><span class="hidden" data-miss="none">Nothing in this line identifies anyone, and it describes how you always want to be answered. It is exactly what the account level is for.</span></div>
+        <div class="cres hidden"><span class="cmark"></span> <span class="hidden" data-hit>It describes how you want every answer written, and it names no one.</span><span class="hidden" data-miss="proj">It would work there, for that project only. These are true of how you want every answer written, so they earn the account level.</span><span class="hidden" data-miss="none">Nothing in this line identifies anyone, and it describes how you always want to be answered. It is exactly what the account level is for.</span></div>
       </div>
       <div class="cq" data-key="none">
         <p class="ctext mono">My client Meg Cole prefers a phone call to email.</p>
         <div class="cbtns" role="group" aria-label="Line 3"><button type="button" class="cb" data-v="acct" aria-pressed="false">Account instructions: every chat</button><button type="button" class="cb" data-v="proj" aria-pressed="false">A project&rsquo;s instructions: one body of work</button><button type="button" class="cb" data-v="none" aria-pressed="false">Not in any instructions</button></div>
-        <div class="cres hidden"><span class="cmark"></span> <span class="hidden" data-miss="acct">This is the mistake the section exists to prevent. Account instructions are added to every chat, including the ones you have forgotten about. A client&rsquo;s name or account number would ride along into all of them.</span><span class="hidden" data-miss="proj">Closer, and still no. A project narrows who sees a rule; it does not make a consumer account a place for client identifiers. Your firm&rsquo;s policy decides that, before any vendor setting does.</span></div>
+        <div class="cres hidden"><span class="cmark"></span> <span class="hidden" data-hit>It identifies a client. That stays out of every instruction box.</span><span class="hidden" data-miss="acct">This is the mistake the section exists to prevent. Account instructions are added to every chat, including the ones you have forgotten about. A client&rsquo;s name or account number would ride along into all of them.</span><span class="hidden" data-miss="proj">Closer, and still no. A project narrows who sees a rule; it does not make a consumer account a place for client identifiers. Your firm&rsquo;s policy decides that, before any vendor setting does.</span></div>
       </div>
       <div class="cq" data-key="proj">
         <p class="ctext mono">For the Roth conversion memo, show each step of the arithmetic on its own line.</p>
         <div class="cbtns" role="group" aria-label="Line 4"><button type="button" class="cb" data-v="acct" aria-pressed="false">Account instructions: every chat</button><button type="button" class="cb" data-v="proj" aria-pressed="false">A project&rsquo;s instructions: one body of work</button><button type="button" class="cb" data-v="none" aria-pressed="false">Not in any instructions</button></div>
-        <div class="cres hidden"><span class="cmark"></span> <span class="hidden" data-miss="acct">It reads like a preference, and it is one task&rsquo;s rule. Saved account-wide, your next question about a restaurant gets arithmetic on separate lines, or comes back as an agenda.</span><span class="hidden" data-miss="none">It is a good instruction. It is just local: it belongs with the body of work it describes.</span></div>
+        <div class="cres hidden"><span class="cmark"></span> <span class="hidden" data-hit>It is the rule of one body of work, so it lives with that work.</span><span class="hidden" data-miss="acct">It names one memo, so saved account-wide it would do no harm. It would still be one task&rsquo;s rule carried into every chat you start, and the account box is for what is true of all your work.</span><span class="hidden" data-miss="none">It is a good instruction. It is just local: it belongs with the body of work it describes.</span></div>
       </div>
       <div class="cq" data-key="acct">
         <p class="ctext mono">Never invent a source, figure or citation.</p>
         <div class="cbtns" role="group" aria-label="Line 5"><button type="button" class="cb" data-v="acct" aria-pressed="false">Account instructions: every chat</button><button type="button" class="cb" data-v="proj" aria-pressed="false">A project&rsquo;s instructions: one body of work</button><button type="button" class="cb" data-v="none" aria-pressed="false">Not in any instructions</button></div>
-        <div class="cres hidden"><span class="cmark"></span> <span class="hidden" data-miss="proj">It would work there, for that project only. These are true of how you want every answer written, so they earn the account level.</span><span class="hidden" data-miss="none">Nothing in this line identifies anyone, and it describes how you always want to be answered. It is exactly what the account level is for.</span></div>
+        <div class="cres hidden"><span class="cmark"></span> <span class="hidden" data-hit>It describes how you want every answer written, and it names no one.</span><span class="hidden" data-miss="proj">It would work there, for that project only. These are true of how you want every answer written, so they earn the account level.</span><span class="hidden" data-miss="none">Nothing in this line identifies anyone, and it describes how you always want to be answered. It is exactly what the account level is for.</span></div>
       </div>
       <div class="cq" data-key="none">
         <p class="ctext mono">The Coles&rsquo; joint brokerage account number is [number].</p>
         <div class="cbtns" role="group" aria-label="Line 6"><button type="button" class="cb" data-v="acct" aria-pressed="false">Account instructions: every chat</button><button type="button" class="cb" data-v="proj" aria-pressed="false">A project&rsquo;s instructions: one body of work</button><button type="button" class="cb" data-v="none" aria-pressed="false">Not in any instructions</button></div>
-        <div class="cres hidden"><span class="cmark"></span> <span class="hidden" data-miss="acct">This is the mistake the section exists to prevent. Account instructions are added to every chat, including the ones you have forgotten about. A client&rsquo;s name or account number would ride along into all of them.</span><span class="hidden" data-miss="proj">Closer, and still no. A project narrows who sees a rule; it does not make a consumer account a place for client identifiers. Your firm&rsquo;s policy decides that, before any vendor setting does.</span></div>
+        <div class="cres hidden"><span class="cmark"></span> <span class="hidden" data-hit>It identifies a client. That stays out of every instruction box.</span><span class="hidden" data-miss="acct">This is the mistake the section exists to prevent. Account instructions are added to every chat, including the ones you have forgotten about. A client&rsquo;s name or account number would ride along into all of them.</span><span class="hidden" data-miss="proj">Closer, and still no. A project narrows who sees a rule; it does not make a consumer account a place for client identifiers. Your firm&rsquo;s policy decides that, before any vendor setting does.</span></div>
       </div>
       <div class="cq" data-key="proj">
         <p class="ctext mono">Write every answer as a one-page meeting agenda.</p>
         <div class="cbtns" role="group" aria-label="Line 7"><button type="button" class="cb" data-v="acct" aria-pressed="false">Account instructions: every chat</button><button type="button" class="cb" data-v="proj" aria-pressed="false">A project&rsquo;s instructions: one body of work</button><button type="button" class="cb" data-v="none" aria-pressed="false">Not in any instructions</button></div>
-        <div class="cres hidden"><span class="cmark"></span> <span class="hidden" data-miss="acct">It reads like a preference, and it is one task&rsquo;s rule. Saved account-wide, your next question about a restaurant gets arithmetic on separate lines, or comes back as an agenda.</span><span class="hidden" data-miss="none">It is a good instruction. It is just local: it belongs with the body of work it describes.</span></div>
+        <div class="cres hidden"><span class="cmark"></span> <span class="hidden" data-hit>It is the rule of one body of work, so it lives with that work.</span><span class="hidden" data-miss="acct">It reads like a preference, and it is one task&rsquo;s rule. Saved account-wide, your next question about a restaurant comes back as an agenda.</span><span class="hidden" data-miss="none">It is a good instruction. It is just local: it belongs with the body of work it describes.</span></div>
       </div>
     </div>
-    <div class="row"><button type="button" class="btn" id="ciCheck" disabled data-commit>Check against the key</button><span class="dim" id="ciHint" role="status" aria-live="polite" style="font-size:var(--fs-small)">0 of 7 placed.</span></div>
+    <div class="row"><button type="button" class="btn" id="ciCheck" data-empty data-commit>Lock my sort</button><button type="button" class="btn ghost mini" id="ciShow">Show the key without answering</button><span class="dim" id="ciHint" role="status" aria-live="polite" style="font-size:var(--fs-small)">0 of 7 placed.</span></div>
     <div class="readout hidden" id="ciOut" aria-live="polite">
       <p class="score" id="ciScore"></p>
       <p>The key keeps three lines at the account level, sends two to a project and keeps two out of every instruction box. The three kept lines are in the starter set below, marked, so the lines you just judged are the ones you are about to paste.</p>
@@ -1836,7 +1862,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     </div>
   </div>
 
-  <h3 class="stepsh">Do it</h3>
+  <h3 class="stepsh">Do it &middot; about 4 minutes</h3>
   <ol class="steps">
     <li>Click your initials in the lower-left corner and choose <b>Settings</b>.</li>
     <li>Find <b>Instructions for Claude</b>. If you already have instructions there, copy them somewhere safe first, then add the starter set below them.</li>
@@ -1853,19 +1879,19 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </section>
 
 <section class="slide" id="s4" data-nav="Search">
-  <div class="eyebrow"><span>04 &middot; Click-along</span><span class="mins">5 min</span></div>
+  <div class="eyebrow"><span>04 &middot; Click-along</span><span class="mins">6 min</span></div>
   <h2>Search and research</h2>
 
   <div class="panel" data-task="t-search" data-comp="estimate-then-reveal" id="srPanel">
-    <span class="plab">Estimate first</span>
+    <span class="plab">Estimate first &middot; about 1 minute</span>
     <p class="qtext">Claude can go beyond what it already knows by searching the web. Count each search it runs, and each page it opens, as one step. Here are two requests an adviser might send. Before you send either: how many steps do you expect each to take? Enter a number for each and lock them.</p>
-    <p style="margin-top:0"><b>Request 1:</b> &ldquo;What is the current federal funds target range?&rdquo; (the interest-rate range the Federal Reserve sets)<br><b>Request 2:</b> &ldquo;Compare three ways to sequence withdrawals in retirement and summarize the trade-offs.&rdquo;</p>
+    <p style="margin-top:0"><b>Request 1:</b> &ldquo;What is the current federal funds target range?&rdquo; (the interest-rate range the Federal Reserve sets)<br><b>Request 2</b>, sent with Research switched on: &ldquo;Compare three ways to sequence withdrawals in retirement and summarize the trade-offs.&rdquo;</p>
     <div id="srStage" class="row">
       <label class="rlab2" for="srG1">Steps for request 1</label>
       <input type="text" id="srG1" inputmode="numeric" maxlength="2" style="width:70px" autocomplete="off">
       <label class="rlab2" for="srG2">Steps for request 2</label>
       <input type="text" id="srG2" inputmode="numeric" maxlength="2" style="width:70px" autocomplete="off">
-      <button type="button" class="btn" id="srLock" data-commit data-commit-needs="input">Lock both</button>
+      <button type="button" class="btn" id="srLock" data-empty data-commit>Lock both</button><button type="button" class="btn ghost mini" id="srShow">Show the key without answering</button>
     </div>
     <p class="dim" id="srHint" role="status" aria-live="polite" style="font-size:var(--fs-small);margin:8px 0 0">Whole numbers from 0 to 99. A wrong guess is the design.</p>
     <div class="readout hidden" id="srOut" aria-live="polite">
@@ -1885,7 +1911,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     </div>
   </div>
 
-  <h3 class="stepsh">Do it</h3>
+  <h3 class="stepsh">Do it &middot; about 4 minutes</h3>
   <ol class="steps">
     <li>Start a new chat. If your screen has a <b>Web search</b> switch (in the <b>+</b> menu on many screens), turn it on. On the newer layout there is no switch: Claude searches the web when it helps. <span class="conf h" data-src="src-claude-web-search">H</span></li>
     <li>Send request 1, word for word.</li>
@@ -1898,11 +1924,11 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </section>
 
 <section class="slide" id="s5" data-nav="Connectors">
-  <div class="eyebrow"><span>05 &middot; Click-along</span><span class="mins">4 min</span></div>
+  <div class="eyebrow"><span>05 &middot; Click-along</span><span class="mins">6 min</span></div>
   <h2>Connectors</h2>
 
   <div class="panel" data-task="t-connectors" data-comp="commit-first-checklist" id="cnPanel">
-    <span class="plab">Tick first</span>
+    <span class="plab">Tick first &middot; about 1 minute</span>
     <p class="qtext">An adviser connects Claude to her firm&rsquo;s file storage for one reason: she wants a summary of the meeting notes in the Cole household&rsquo;s folder. Tick everything Claude can now reach. The household is the course&rsquo;s synthetic one.</p>
     <div class="ci" id="cnBoxes" role="group" aria-label="What Claude can now reach">
       <label><input type="checkbox" data-i="0"> The Cole folder she asked about.</label>
@@ -1910,29 +1936,29 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <label><input type="checkbox" data-i="2"> The firm&rsquo;s shared templates folder, which her login can open.</label>
       <label><input type="checkbox" data-i="3"> The partners-only folder her login cannot open.</label>
       <label><input type="checkbox" data-i="4"> A file a colleague attached to a chat in his own account.</label>
-      <label><input type="checkbox" data-i="5"> The ability to change or delete files, wherever her login can.</label>
+      <label><input type="checkbox" data-i="5"> Possibly, the ability to change or delete files, wherever her login can.</label>
     </div>
-    <div class="row"><button type="button" class="btn" id="cnLock" data-commit>Lock my ticks</button><span class="dim" id="cnHint" role="status" aria-live="polite" style="font-size:var(--fs-small)">A wrong tick is the design.</span></div>
+    <div class="row"><button type="button" class="btn" id="cnLock" data-commit>Lock my ticks</button><button type="button" class="btn ghost mini" id="cnShow">Show the key without answering</button><span class="dim" id="cnHint" role="status" aria-live="polite" style="font-size:var(--fs-small)">A wrong tick is the design.</span></div>
     <div class="readout hidden" id="cnOut" aria-live="polite">
       <div class="bars2" id="cnBars" role="img" aria-label="How many of the six you gave Claude, against the four the connector gives"></div>
       <p class="score" id="cnScore"></p>
       <div class="gapwrap"><table class="dt tight gap" id="cnTable">
         <thead><tr><th>In the firm&rsquo;s storage</th><th>You said</th><th>The connector gives</th></tr></thead>
         <tbody>
-          <tr data-key="1"><td>The Cole folder she asked about</td><td class="you"></td><td>Reaches</td></tr>
-          <tr data-key="1"><td>Every other client folder her login can open</td><td class="you"></td><td>Reaches</td></tr>
-          <tr data-key="1"><td>The shared templates folder</td><td class="you"></td><td>Reaches</td></tr>
-          <tr data-key="0"><td>The partners-only folder her login cannot open</td><td class="you"></td><td>Does not</td></tr>
-          <tr data-key="0"><td>A file in a colleague&rsquo;s chat</td><td class="you"></td><td>Does not</td></tr>
-          <tr data-key="1"><td>Changing or deleting files, where her login can</td><td class="you"></td><td>Reaches, potentially</td></tr>
+          <tr data-key="1"><td>The Cole folder she asked about</td><td class="you" data-th="You said"></td><td data-th="The connector gives">Reaches</td></tr>
+          <tr data-key="1"><td>Every other client folder her login can open</td><td class="you" data-th="You said"></td><td data-th="The connector gives">Reaches</td></tr>
+          <tr data-key="1"><td>The shared templates folder</td><td class="you" data-th="You said"></td><td data-th="The connector gives">Reaches</td></tr>
+          <tr data-key="0"><td>The partners-only folder her login cannot open</td><td class="you" data-th="You said"></td><td data-th="The connector gives">Does not</td></tr>
+          <tr data-key="0"><td>A file in a colleague&rsquo;s chat</td><td class="you" data-th="You said"></td><td data-th="The connector gives">Does not</td></tr>
+          <tr data-key="1"><td>Changing or deleting files, where her login can</td><td class="you" data-th="You said"></td><td data-th="The connector gives">Reaches, potentially</td></tr>
         </tbody>
       </table></div>
-      <p data-cn="only1" class="hidden">This is the most common picture, and the one to unlearn: Claude gets what I asked about. A connector is not scoped by your question. Claude inherits your permissions in that service, so it can reach what you can reach.</p>
+      <p data-cn="only1" class="hidden">This is a common picture, and the one to unlearn: Claude gets what I asked about. A connector is not scoped by your question. Claude inherits your permissions in that service, so it can reach what you can reach.</p>
       <p data-cn="i3" class="hidden">The partners-only folder: not beyond her. Claude inherits her permissions and no more, so the folder her login cannot open stays closed.</p>
       <p data-cn="i4" class="hidden">The colleague&rsquo;s file: it is in someone else&rsquo;s chat, not in the storage service. A connector reaches into the service, and only as her.</p>
       <p data-cn="i5" class="hidden">Changing files: reading is half of it. Connecting gives Claude permission to access and potentially to change data in that service.</p>
       <p data-cn="i12" class="hidden">The other folders: her question was about one folder. Her permission covers every folder her login can open, and the connector follows the permission.</p>
-      <p data-cn="all" class="hidden">Right, all six. Her question was about one folder. Her permission was about all of them.</p>
+      <p data-cn="all" class="hidden">Right on all six rows: four reached, two not. Her question was about one folder. Her permission was about all of them.</p>
       <div class="fx">
         <p>A <b>connector</b> lets Claude reach an app or service you already use, read its data and take actions in it. Claude inherits your permissions in that service: it can reach what you can reach, and connecting grants it permission to access and potentially change data there. <span class="conf h" data-src="src-claude-connectors">H</span> (The standard behind connectors is called MCP, the Model Context Protocol; Session 5 returns to it. <span class="conf h" data-src="src-anthropic-mcp" data-fact="mcp-name">H</span>)</p>
         <p>The reason for the rule below is not only what Claude could read. A document or an email can contain text written to instruct an assistant, and an assistant that can both read it and act in your systems can be steered by it. <span class="conf h" data-src="src-anthropic-cowork-safely">H</span> Session 4 takes this apart.</p>
@@ -1942,7 +1968,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   <div class="rnote warn"><span class="rh">Do not connect a work system in this course</span>Not your email, your client database, the portal of the firm that holds your clients&rsquo; assets, or your firm&rsquo;s file storage. Whether a work system may ever be connected is your firm&rsquo;s decision, in writing, before it is yours.</div>
 
-  <h3 class="stepsh">Look, do not connect</h3>
+  <h3 class="stepsh">Look, do not connect &middot; about 3 minutes</h3>
   <ol class="steps">
     <li>Open <b>Plugins</b> in the left sidebar and filter the list to connectors. On an account that has not been moved yet, the same entry is still called <b>Customize</b> and has a <b>Connectors</b> tab. The change is arriving plan by plan, so which label you see depends on your account. <span class="conf h" data-src="src-claude-plugins-page">H</span> <span class="conf h" data-src="src-directory">H</span></li>
     <li>Browse the catalog and open the page of any one connector. Read what it can read and what it can write.</li>
@@ -1954,16 +1980,16 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </section>
 
 <section class="slide" id="s6" data-nav="Skills">
-  <div class="eyebrow"><span>06 &middot; Click-along</span><span class="mins">6 min</span></div>
+  <div class="eyebrow"><span>06 &middot; Click-along</span><span class="mins">13 min</span></div>
   <h2>Skills</h2>
   <p class="big">A <b>skill</b> is a saved set of instructions that Claude loads when a task calls for it. It lives in a folder, and the format has a few fixed rules. <span class="conf h" data-src="src-agent-skills">H</span></p>
 
   <div class="panel" data-task="t-skills" data-comp="click-document-set" id="skPanel">
-    <span class="plab">Find the faults first</span>
+    <span class="plab">Find the faults first &middot; about 2 minutes</span>
     <p class="dim" style="margin-top:0;font-size:var(--fs-small)">A deliberately defective skill, built for this exercise.</p>
-    <p class="qtext">A colleague sends you a skill that will not upload, and when she gets it in, Claude never uses it. Four of these seven lines are the reason. Mark the four, then check. The rules you need are two sentences long and you have not been told them yet: guess.</p>
+    <p class="qtext">A colleague sends you a skill that will not upload, and when she gets it in, Claude never uses it. Four of these seven lines are the reason. Mark the four, then lock. The rules you need are two sentences long and you have not been told them yet: guess.</p>
     <div class="docset" id="skDoc" role="group" aria-label="The seven lines of the defective skill">
-      <div class="dl" data-key="1"><button type="button" class="dline" aria-pressed="false"><code>Folder: Plain English Summary &nbsp; File inside it: skill.docx</code></button><div class="dres hidden"><span class="cmark"></span> <span class="dfix">The format wants one file with one exact name, SKILL.md, saved as plain text. A Word file is the commonest way this fails, because double-clicking a new file opens Word. <span class="conf h" data-src="src-agent-skills">H</span></span></div></div>
+      <div class="dl" data-key="1"><button type="button" class="dline" aria-pressed="false"><code>Folder: Plain English Summary &nbsp; File inside it: skill.docx</code></button><div class="dres hidden"><span class="cmark"></span> <span class="dfix">The format wants one file with one exact name, SKILL.md. <span class="conf h" data-src="src-agent-skills">H</span> Save it as plain text: a Word file under any name is not that file.</span></div></div>
       <div class="dl" data-key="1"><button type="button" class="dline" aria-pressed="false"><code>name: Plain English Summary</code></button><div class="dres hidden"><span class="cmark"></span> <span class="dfix">The name takes lowercase letters, numbers and hyphens only, 64 characters at most. &ldquo;Plain English Summary&rdquo; has capitals and spaces. The fix is plain-english-summary. <span class="conf h" data-src="src-agent-skills">H</span></span></div></div>
       <div class="dl" data-key="1"><button type="button" class="dline" aria-pressed="false"><code>description: Summarizes things.</code></button><div class="dres hidden"><span class="cmark"></span> <span class="dfix">This is the one that uploads fine and then never runs. The description has to say what the skill does and when to use it, because it is what Claude reads to decide whether to load the skill. &ldquo;Summarizes things&rdquo; does not say when. Compare the sample below: it names the requests that should trigger it. <span class="conf h" data-src="src-agent-skills">H</span></span></div></div>
       <div class="dl" data-key="0"><button type="button" class="dline" aria-pressed="false"><code># Plain-English summary</code></button><div class="dres hidden"><span class="cmark"></span> <span class="dfix">This line is sound. The instructions under the heading can be ordinary numbered steps; the fixed rules are all in the first few lines and in how the folder is packaged.</span></div></div>
@@ -1971,7 +1997,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <div class="dl" data-key="0"><button type="button" class="dline" aria-pressed="false"><code>2. Write one paragraph of about 100 words for a reader with no finance background.</code></button><div class="dres hidden"><span class="cmark"></span> <span class="dfix">This line is sound. The instructions under the heading can be ordinary numbered steps; the fixed rules are all in the first few lines and in how the folder is packaged.</span></div></div>
       <div class="dl" data-key="1"><button type="button" class="dline" aria-pressed="false"><code>Packaged as: skill.docx on its own, compressed to skill.zip</code></button><div class="dres hidden"><span class="cmark"></span> <span class="dfix">The ZIP has to contain the folder, with SKILL.md inside it. Zipping the file on its own leaves out the folder the format expects. <span class="conf h" data-src="src-claude-skills-use" data-fact="claude-skills-format">H</span></span></div></div>
     </div>
-    <div class="row"><button type="button" class="btn" id="skCheck" data-commit>Check my four</button><span class="dim" id="skHint" role="status" aria-live="polite" style="font-size:var(--fs-small)">0 lines marked.</span></div>
+    <div class="row"><button type="button" class="btn" id="skCheck" data-commit>Lock my four</button><button type="button" class="btn ghost mini" id="skShow">Show the key without answering</button><span class="dim" id="skHint" role="status" aria-live="polite" style="font-size:var(--fs-small)">0 lines marked.</span></div>
     <div class="readout hidden" id="skOut" aria-live="polite">
       <p class="score" id="skScore"></p>
       <p>The working version is the sample in step 3 below. Read the two side by side: the file name, the name line, the description line and the packaging are the four places a skill fails, and the four places the seven steps below can go wrong.</p>
@@ -1980,7 +2006,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   <p>Skills are available on Free, Pro, Max, Ultra, Team and Enterprise, and they need the <b>Code execution and file creation</b> setting on: under Settings, then Capabilities, on a personal plan, where the same switch is called <b>Create and edit files</b> on accounts with the updated Settings layout. On Team and Enterprise it is a setting your administrator controls, not you. <span class="conf h" data-src="src-claude-skills-use" data-fact="claude-skills-format">H</span></p>
 
-  <h3 class="stepsh">Do it: a skill of your own, in seven steps</h3>
+  <h3 class="stepsh">Do it: a skill of your own, in seven steps &middot; about 8 minutes</h3>
   <ol class="steps">
     <li>Check that <b>Code execution and file creation</b> (or <b>Create and edit files</b>) is on under Settings, then Capabilities. On a Team or Enterprise plan your administrator sets it; if it is off, read the steps and skip the upload.</li>
     <li>On your computer, make a folder named <code>plain-english-summary</code>.</li>
@@ -2000,7 +2026,7 @@ description: Rewrites a pasted passage as a plain-English summary for a client. 
   <div class="copyrow"><button type="button" class="btn ghost mini" data-copy="skillText">Copy the sample</button><span class="cmsg" id="skillTextMsg" role="status" aria-live="polite"></span></div>
   <ol class="steps" start="4">
     <li>Compress the folder into a ZIP file: right-click it and choose Compress (Mac), or Send to and then Compressed (zipped) folder (Windows). The folder, with <code>SKILL.md</code> inside it, goes into the ZIP.</li>
-    <li>In Claude, open <b>Plugins</b> in the left sidebar and filter the list to skills. <span class="conf h" data-src="src-claude-plugins-page">H</span> On an account that has not been moved yet, open <b>Customize</b>, then <b>Skills</b>; there the upload is under the <b>+</b> button: <b>+ Create skill</b>, then <b>Upload a skill</b>. <span class="conf h" data-src="src-claude-skills-use" data-fact="claude-skills-format">H</span> This page holds no record of the button names on the Plugins layout, so look for the same upload there and follow your screen. Pick your ZIP.</li>
+    <li>In Claude, open <b>Plugins</b> in the left sidebar and filter the list to skills. <span class="conf h" data-src="src-claude-plugins-page">H</span> On an account that has not been moved yet, open <b>Customize</b>, then <b>Skills</b>; there the upload is under the <b>+</b> button: <b>+ Create skill</b>, then <b>Upload a skill</b>. <span class="conf h" data-src="src-claude-skills-use" data-fact="claude-skills-format">H</span> On the Plugins layout the buttons may be named differently: look for the same upload there and follow your screen. Pick your ZIP.</li>
     <li>The skill appears in your skills list. Make sure it is toggled on.</li>
     <li>In a new chat, paste two synthetic sentences and send: <code>Give me a client-friendly summary.</code> Claude should use the skill, because the request matches its description.</li>
   </ol>
@@ -2014,18 +2040,19 @@ description: Rewrites a pasted passage as a plain-English summary for a client. 
   <p class="big">Claude has a ghost icon at the upper right of a new chat. It opens an <b>incognito chat</b>. <span class="conf h" data-src="src-claude-incognito">H</span> Before you read what that means, say what you think it means.</p>
 
   <div class="panel pred" data-task="t-incognito" data-comp="prediction-commit" id="incPred" data-commit-in=".vopt">
-    <span class="plab">Predict first</span>
+    <span class="plab">Predict first &middot; about 1 minute</span>
     <span class="qtext">Which statement about an incognito chat is true?</span>
     <div class="vote" role="group" aria-label="Which statement about incognito chats is true">
       <button type="button" class="vopt" data-k="a" aria-pressed="false"><span class="vk">A</span><span>It is deleted everywhere the moment you close it.</span></button>
       <button type="button" class="vopt" data-k="b" data-key="1" aria-pressed="false"><span class="vk">B</span><span>It stays out of your history and memory, but it is retained for a period.</span></button>
       <button type="button" class="vopt" data-k="c" aria-pressed="false"><span class="vk">C</span><span>It is invisible to your organization on every plan.</span></button>
     </div>
-    <p class="predhint">Pick one; it locks on your first click.</p>
+    <p class="predhint" role="status" aria-live="polite">Pick one; it locks on your first click.</p>
+    <div class="row"><button type="button" class="btn ghost mini predshow">Show the key without answering</button></div>
     <div class="readout hidden" aria-live="polite">
       <div data-fb="a" class="hidden"><p><b>Not quite.</b> The word promises it, and a browser&rsquo;s private window trained us to expect it. Closing ends the chat for you, and it cannot be reopened. It is still retained: 30 days by default. <span class="conf h" data-src="src-claude-incognito">H</span></p></div>
       <div data-fb="b" class="hidden"><p><b>Right.</b> It leaves your history and your memory, not the storage behind them. Incognito chats are retained for 30 days by default. <span class="conf h" data-src="src-claude-incognito">H</span></p></div>
-      <div data-fb="c" class="hidden"><p><b>Not quite.</b> On a personal plan nobody else was ever looking. On a firm plan somebody is. On Team and Enterprise plans, incognito chats are included in the organization&rsquo;s data exports and follow its retention policy. <span class="conf h" data-src="src-claude-incognito">H</span> <span class="conf h" data-src="src-memory">H</span></p></div>
+      <div data-fb="c" class="hidden"><p><b>Not quite.</b> On a personal plan there is no organization to see it. On a firm plan there is. On Team and Enterprise plans, incognito chats are included in the organization&rsquo;s data exports and follow its retention policy. <span class="conf h" data-src="src-claude-incognito">H</span> <span class="conf h" data-src="src-memory">H</span></p></div>
       <div class="fx">
         <ol class="ladder small" aria-label="How long an incognito chat is kept, against section 00">
           <li><span class="lstop">At once</span><span class="lmarks"><span class="lm" id="incA">Statement A: deleted the moment you close it. Nothing on this line sits here.</span></span></li>
@@ -2039,7 +2066,7 @@ description: Rewrites a pasted passage as a plain-English summary for a client. 
 
   <div class="rnote warn"><span class="rh">Incognito is not a client-data setting</span>The course rule holds in every chat, incognito or not: no real client information goes into any AI tool. Your firm&rsquo;s policy, not a chat mode, decides what client information may go into a tool.</div>
 
-  <h3 class="stepsh">Do it</h3>
+  <h3 class="stepsh">Do it &middot; about 2 minutes</h3>
   <ol class="steps">
     <li>Start a new chat outside any project.</li>
     <li>Click the ghost icon at the upper right. A black border and an <b>Incognito chat</b> label show that the mode is on.</li>
@@ -2052,32 +2079,32 @@ description: Rewrites a pasted passage as a plain-English summary for a client. 
 </section>
 
 <section class="slide" id="s8" data-nav="Memory">
-  <div class="eyebrow"><span>08 &middot; Click-along</span><span class="mins">4 min</span></div>
+  <div class="eyebrow"><span>08 &middot; Click-along</span><span class="mins">7 min</span></div>
   <h2>Memory</h2>
   <p class="big"><b>Memory</b> lets Claude carry context from earlier chats into new ones. It saves a set of topics as you chat, and you can read, edit and delete each one in Settings. <span class="conf h" data-src="src-memory" data-fact="claude-memory">H</span></p>
 
   <div class="panel" data-task="t-memory" data-comp="truth-grid" id="mmPanel">
-    <span class="plab">Fill the grid first</span>
-    <p class="qtext">Four chats. For each one, answer two questions: is it still in your chat history, and can something from it be sitting in Claude&rsquo;s memory? Fill all eight cells, then check. Two of them surprise most people.</p>
+    <span class="plab">Fill the grid first &middot; about 2 minutes</span>
+    <p class="qtext">Four chats. For each one, answer two questions: is it still in your chat history, and can something from it be sitting in Claude&rsquo;s memory? Fill all eight cells, then lock. Expect a surprise or two.</p>
     <div class="gapwrap"><table class="dt tight tgrid" id="mmGrid">
       <thead><tr><th>Chat</th><th>Still in your history?</th><th>Can it have left something in memory?</th></tr></thead>
       <tbody>
         <tr><th scope="row">An ordinary chat, memory on.</th>
-          <td class="cq" data-key="y"><div class="cbtns" role="group" aria-label="Ordinary chat: still in your history?"><button type="button" class="cb" data-v="y" aria-pressed="false">Yes</button><button type="button" class="cb" data-v="n" aria-pressed="false">No</button></div><div class="cres hidden"><span class="cmark"></span> <span class="hidden" data-miss="n">With memory on, an ordinary chat is the default case: kept in your history, and open to memory.</span></div></td>
-          <td class="cq" data-key="y"><div class="cbtns" role="group" aria-label="Ordinary chat: can it have left something in memory?"><button type="button" class="cb" data-v="y" aria-pressed="false">Yes</button><button type="button" class="cb" data-v="n" aria-pressed="false">No</button></div><div class="cres hidden"><span class="cmark"></span> <span class="hidden" data-miss="n">With memory on, an ordinary chat is the default case: kept in your history, and open to memory.</span></div></td></tr>
+          <td class="cq" data-key="y" data-th="Still in your history?"><div class="cbtns" role="group" aria-label="Ordinary chat: still in your history?"><button type="button" class="cb" data-v="y" aria-pressed="false">Yes</button><button type="button" class="cb" data-v="n" aria-pressed="false">No</button></div><div class="cres hidden"><span class="cmark"></span> <span class="hidden" data-miss="n">With memory on, an ordinary chat is the default case: kept in your history, and open to memory.</span></div></td>
+          <td class="cq" data-key="y" data-th="Can it have left something in memory?"><div class="cbtns" role="group" aria-label="Ordinary chat: can it have left something in memory?"><button type="button" class="cb" data-v="y" aria-pressed="false">Yes</button><button type="button" class="cb" data-v="n" aria-pressed="false">No</button></div><div class="cres hidden"><span class="cmark"></span> <span class="hidden" data-miss="n">With memory on, an ordinary chat is the default case: kept in your history, and open to memory.</span></div></td></tr>
         <tr><th scope="row">A chat started with Memory switched off in the + menu.</th>
-          <td class="cq" data-key="y"><div class="cbtns" role="group" aria-label="Memory switched off for the chat: still in your history?"><button type="button" class="cb" data-v="y" aria-pressed="false">Yes</button><button type="button" class="cb" data-v="n" aria-pressed="false">No</button></div><div class="cres hidden"><span class="cmark"></span> <span class="hidden" data-miss="n">Switching memory off for one chat changes what Claude draws on and adds to. The chat itself is kept like any other.</span></div></td>
-          <td class="cq" data-key="n"><div class="cbtns" role="group" aria-label="Memory switched off for the chat: can it have left something in memory?"><button type="button" class="cb" data-v="y" aria-pressed="false">Yes</button><button type="button" class="cb" data-v="n" aria-pressed="false">No</button></div><div class="cres hidden"><span class="cmark"></span> <span class="hidden" data-miss="y">That is what the switch prevents. It has to be set before the first message; it cannot be changed once the chat starts.</span></div></td></tr>
+          <td class="cq" data-key="y" data-th="Still in your history?"><div class="cbtns" role="group" aria-label="Memory switched off for the chat: still in your history?"><button type="button" class="cb" data-v="y" aria-pressed="false">Yes</button><button type="button" class="cb" data-v="n" aria-pressed="false">No</button></div><div class="cres hidden"><span class="cmark"></span> <span class="hidden" data-miss="n">Switching memory off for one chat changes what Claude draws on and adds to. The chat itself is kept like any other.</span></div></td>
+          <td class="cq" data-key="n" data-th="Can it have left something in memory?"><div class="cbtns" role="group" aria-label="Memory switched off for the chat: can it have left something in memory?"><button type="button" class="cb" data-v="y" aria-pressed="false">Yes</button><button type="button" class="cb" data-v="n" aria-pressed="false">No</button></div><div class="cres hidden"><span class="cmark"></span> <span class="hidden" data-miss="y">That is what the switch prevents. It has to be set before the first message; it cannot be changed once the chat starts.</span></div></td></tr>
         <tr><th scope="row">An incognito chat.</th>
-          <td class="cq" data-key="n"><div class="cbtns" role="group" aria-label="Incognito chat: still in your history?"><button type="button" class="cb" data-v="y" aria-pressed="false">Yes</button><button type="button" class="cb" data-v="n" aria-pressed="false">No</button></div><div class="cres hidden"><span class="cmark"></span> <span class="hidden" data-miss="y">An incognito chat is saved to neither. That is all it does: section 07.</span></div></td>
-          <td class="cq" data-key="n"><div class="cbtns" role="group" aria-label="Incognito chat: can it have left something in memory?"><button type="button" class="cb" data-v="y" aria-pressed="false">Yes</button><button type="button" class="cb" data-v="n" aria-pressed="false">No</button></div><div class="cres hidden"><span class="cmark"></span> <span class="hidden" data-miss="y">An incognito chat is saved to neither. That is all it does: section 07.</span></div></td></tr>
+          <td class="cq" data-key="n" data-th="Still in your history?"><div class="cbtns" role="group" aria-label="Incognito chat: still in your history?"><button type="button" class="cb" data-v="y" aria-pressed="false">Yes</button><button type="button" class="cb" data-v="n" aria-pressed="false">No</button></div><div class="cres hidden"><span class="cmark"></span> <span class="hidden" data-miss="y">An incognito chat is saved to neither. That is all it does: section 07.</span></div></td>
+          <td class="cq" data-key="n" data-th="Can it have left something in memory?"><div class="cbtns" role="group" aria-label="Incognito chat: can it have left something in memory?"><button type="button" class="cb" data-v="y" aria-pressed="false">Yes</button><button type="button" class="cb" data-v="n" aria-pressed="false">No</button></div><div class="cres hidden"><span class="cmark"></span> <span class="hidden" data-miss="y">An incognito chat is saved to neither. That is all it does: section 07.</span></div></td></tr>
         <tr><th scope="row">An ordinary chat, memory on, that you deleted afterwards.</th>
-          <td class="cq" data-key="n"><div class="cbtns" role="group" aria-label="Deleted chat: still in your history?"><button type="button" class="cb" data-v="y" aria-pressed="false">Yes</button><button type="button" class="cb" data-v="n" aria-pressed="false">No</button></div><div class="cres hidden"><span class="cmark"></span> <span class="hidden" data-miss="y">Deleted means gone from your list.</span></div></td>
-          <td class="cq" data-key="y"><div class="cbtns" role="group" aria-label="Deleted chat: can it have left something in memory?"><button type="button" class="cb" data-v="y" aria-pressed="false">Yes</button><button type="button" class="cb" data-v="n" aria-pressed="false">No</button></div><div class="cres hidden"><span class="cmark"></span> <span class="hidden" data-miss="n">The surprise in this section. Deleting a chat does not remove the memory entries made from it. They are deleted one by one, in Settings.</span></div></td></tr>
-        <tr class="fixedrow hidden" id="mmFixed"><th scope="row">And on the vendor&rsquo;s side, for all four</th><td colspan="2">Kept for a period. An incognito chat is retained for 30 days by default; <span class="conf h" data-src="src-claude-incognito">H</span> a deleted chat is removed from storage within 30 days. <span class="conf m" data-src="src-claude-privacy-training" data-fact="claude-consumer-retention">M</span> None of the four is a client-data setting.</td></tr>
+          <td class="cq" data-key="n" data-th="Still in your history?"><div class="cbtns" role="group" aria-label="Deleted chat: still in your history?"><button type="button" class="cb" data-v="y" aria-pressed="false">Yes</button><button type="button" class="cb" data-v="n" aria-pressed="false">No</button></div><div class="cres hidden"><span class="cmark"></span> <span class="hidden" data-miss="y">Deleted means gone from your list.</span></div></td>
+          <td class="cq" data-key="y" data-th="Can it have left something in memory?"><div class="cbtns" role="group" aria-label="Deleted chat: can it have left something in memory?"><button type="button" class="cb" data-v="y" aria-pressed="false">Yes</button><button type="button" class="cb" data-v="n" aria-pressed="false">No</button></div><div class="cres hidden"><span class="cmark"></span> <span class="hidden" data-miss="n">The surprise in this section. Deleting a chat does not remove the memory entries made from it. They are deleted one by one, in Settings.</span></div></td></tr>
+        <tr class="fixedrow hidden" id="mmFixed"><th scope="row">And on the vendor&rsquo;s side</th><td colspan="2">Still held. The two ordinary chats were never deleted. An incognito chat is retained for 30 days by default; <span class="conf h" data-src="src-claude-incognito">H</span> a deleted chat is removed from storage within 30 days. <span class="conf m" data-src="src-claude-privacy-training" data-fact="claude-consumer-retention">M</span> None of the four is a client-data setting.</td></tr>
       </tbody>
     </table></div>
-    <div class="row"><button type="button" class="btn" id="mmCheck" data-commit>Check the grid</button><span class="dim" id="mmHint" role="status" aria-live="polite" style="font-size:var(--fs-small)">0 of 8 cells filled.</span></div>
+    <div class="row"><button type="button" class="btn" id="mmCheck" data-empty data-commit>Lock my grid</button><button type="button" class="btn ghost mini" id="mmShow">Show the key without answering</button><span class="dim" id="mmHint" role="status" aria-live="polite" style="font-size:var(--fs-small)">0 of 8 cells filled.</span></div>
     <div class="readout hidden" id="mmOut" aria-live="polite">
       <p class="score" id="mmScore"></p>
       <p>History and memory are two separate switches. The key rests on four sentences of the memory and incognito articles: memory saves as you chat; a chat with Memory off in the + menu stays in your history; an incognito chat is saved to neither; and deleting a conversation does not remove the memory entries made from it. <span class="conf h" data-src="src-memory" data-fact="claude-memory">H</span> <span class="conf h" data-src="src-claude-incognito">H</span></p>
@@ -2088,7 +2115,7 @@ description: Rewrites a pasted passage as a plain-English summary for a client. 
     </div>
   </div>
 
-  <h3 class="stepsh">Do it</h3>
+  <h3 class="stepsh">Do it &middot; about 3 minutes</h3>
   <ol class="steps">
     <li>Open <b>Settings</b>, then <b>Your Claude</b>. On the older Settings layout the same controls are under <b>Memory</b>. Which one you see depends on your account. <span class="conf h" data-src="src-memory">H</span></li>
     <li>Find the two switches, <b>Generate memory from chats</b> and <b>Search and reference chats</b>. Leave both as they are.</li>
@@ -2101,16 +2128,16 @@ description: Rewrites a pasted passage as a plain-English summary for a client. 
 </section>
 
 <!-- ==================================================================
-     SECTION 9. Baseline timing worksheet for Homework 1, 6 min, plus the
+     SECTION 9. Baseline timing worksheet, plus the
      reader's own task. The page stores nothing. The reader locks a guess,
      times the task by hand, records the clock, and copies the line out.
      Two locks since 2026-12-07, so the guess cannot be edited after the
      clock stops. The worksheet prints on its own.
      ================================================================== -->
 <section class="slide" id="s9" data-nav="Baseline">
-  <div class="eyebrow"><span>09 &middot; Worksheet</span><span class="mins">6 min</span><span class="minsx">plus your own task</span></div>
-  <h2>Baseline timing worksheet for Homework 1</h2>
-  <p class="big">Homework 1 asks for one number: how many minutes a task you do every week takes you by hand today. Measure it now, before AI touches the task, because a baseline rebuilt from memory later is a guess. Write your guess down first: the distance between the guess and the clock is the first thing Session 1 uses.</p>
+  <div class="eyebrow"><span>09 &middot; Worksheet</span><span class="mins">5 min</span><span class="minsx">plus your own task</span></div>
+  <h2>Baseline timing worksheet</h2>
+  <p class="big">One number from this page is used again: how many minutes a task you do every week takes you by hand today. Measure it now, before AI touches the task, because a baseline rebuilt from memory later is a guess. Session 2 asks for this number when you start your final project. Write your guess down first, so you can see the distance between the guess and the clock.</p>
 
   <ol class="steps">
     <li>Pick one recurring task with a clear start and a clear finish, such as the summary email after a review meeting, a meeting agenda or a risk-questionnaire write-up.</li>
@@ -2120,13 +2147,14 @@ description: Rewrites a pasted passage as a plain-English summary for a client. 
   </ol>
 
   <div class="ritual" data-task="t-baseline" data-comp="timed-ritual">
+    <span class="plab">Choose, guess and record &middot; about 3 minutes, plus your own task</span>
     <div id="blStage1">
       <label class="rlab" for="blTask">One recurring task you do by hand today</label>
       <textarea id="blTask" placeholder="For example: the summary email after a review meeting."></textarea>
       <div class="row" style="margin-top:14px">
         <label class="rlab" for="blGuess" style="margin:0">My guess, in minutes</label>
         <input type="text" id="blGuess" inputmode="decimal" placeholder="20" style="width:90px" autocomplete="off">
-        <button type="button" class="btn" id="blLock" data-commit data-commit-needs="textarea,input[type=text]">Lock my guess</button>
+        <button type="button" class="btn" id="blLock" data-empty data-commit>Lock my guess</button>
       </div>
     </div>
     <div class="rout" id="blMsg1" role="status" aria-live="polite"><span class="rnil">Name the task and guess its minutes, then lock. The guess cannot be changed after the lock.</span></div>
@@ -2142,9 +2170,10 @@ description: Rewrites a pasted passage as a plain-English summary for a client. 
     <div class="rout" id="blMsg" role="status" aria-live="polite"><span class="rnil">The clock goes here after the task: minutes by hand and what it produced.</span></div>
   </div>
 
-  <div class="rnote"><span class="rh">This page stores nothing</span>Copy the line it gives you into your own notes, or print the worksheet below and fill it in by hand.</div>
+  <div class="rnote"><span class="rh">This page stores nothing</span>Copy the line it gives you into your own notes, or open the printable worksheet below and fill it in by hand.</div>
 
-  <h3>Printable worksheet</h3>
+  <details class="refd" id="wsDet">
+  <summary>Printable worksheet: seven lines to fill in by hand</summary>
   <table class="wsheet">
     <thead><tr><th>Field</th><th>Your entry</th></tr></thead>
     <tbody>
@@ -2158,18 +2187,19 @@ description: Rewrites a pasted passage as a plain-English summary for a client. 
     </tbody>
   </table>
   <div class="row noprint"><button type="button" class="btn ghost mini" id="printWs">Print the worksheet</button></div>
+  </details>
 
   <div class="check" data-gate="g9"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Done when the clock&rsquo;s minutes are recorded here and written down outside this page. The outline check for this section is earned earlier, when the guess is locked.</div></div>
 </section>
 
 <section class="slide" id="s10" data-nav="Vocabulary">
-  <div class="eyebrow"><span>10 &middot; Vocabulary</span><span class="mins">4 min</span></div>
+  <div class="eyebrow"><span>10 &middot; Vocabulary</span><span class="mins">5 min</span></div>
   <h2>Vocabulary card</h2>
-  <p class="big">Twelve names for twelve things you have now operated. The test is not whether a word looks familiar. It is whether you can pick the right one when a situation calls for it.</p>
+  <p class="big">Twelve names for twelve things you have now met. The test is not whether a word looks familiar. It is whether you can pick the right one when a situation calls for it.</p>
 
   <div class="panel" data-task="t-vocab" data-comp="term-matcher" id="vcPanel">
-    <span class="plab">Match first, then the card opens</span>
-    <p class="qtext">Twelve situations from an adviser&rsquo;s week. Pick the term each one describes. A term can be used more than once if you think so; in the key each is used exactly once. Then check: the card opens with your misses marked.</p>
+    <span class="plab">Match first, then the card opens &middot; about 2 minutes</span>
+    <p class="qtext">Twelve situations from an adviser&rsquo;s week. Pick the term each one describes. A term can be used more than once if you think so; in the key each is used exactly once. Then lock: the card opens with your misses marked.</p>
     <ol class="match" id="vcList">
       <li data-key="cw"><label for="vc0">A 40-page plan document, your question and Claude&rsquo;s answer all have to fit inside this at once.</label><select id="vc0" class="sel vsel"></select><div class="cres hidden"></div></li>
       <li data-key="tk"><label for="vc1">The unit that limit is counted in: a word, or a piece of one.</label><select id="vc1" class="sel vsel"></select><div class="cres hidden"></div></li>
@@ -2184,7 +2214,7 @@ description: Rewrites a pasted passage as a plain-English summary for a client. 
       <li data-key="ic"><label for="vc10">A chat that stays out of your history and your memory, and is still retained for 30 days by default.</label><select id="vc10" class="sel vsel"></select><div class="cres hidden"></div></li>
       <li data-key="mm"><label for="vc11">The reason a new chat can already know something you said last week.</label><select id="vc11" class="sel vsel"></select><div class="cres hidden"></div></li>
     </ol>
-    <div class="row"><button type="button" class="btn" id="vocabGo" data-commit data-commit-needs="select">Check my twelve</button><span class="dim" id="vocabCount" role="status" aria-live="polite" style="font-size:var(--fs-small)">0 of 12 chosen.</span></div>
+    <div class="row"><button type="button" class="btn" id="vocabGo" data-empty data-commit>Lock my twelve</button><button type="button" class="btn ghost mini" id="vcShow">Show the key without answering</button><span class="dim" id="vocabCount" role="status" aria-live="polite" style="font-size:var(--fs-small)">0 of 12 chosen.</span></div>
     <div class="hidden" id="vocabCard">
       <div class="segbar" id="vcBar" role="img" aria-label="Twelve rows, right or missed"></div>
       <p class="score" id="vcScore"></p>
@@ -2223,17 +2253,17 @@ description: Rewrites a pasted passage as a plain-English summary for a client. 
     </div>
   </div>
 
-  <div class="check" data-gate="g10"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Done when your twelve picks are checked and you have reread the terms the card marks.</div></div>
+  <div class="check" data-gate="g10"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Done when your twelve picks are locked and you have reread the terms the card marks.</div></div>
 </section>
 
 <section class="slide" id="s11" data-nav="Close">
-  <div class="eyebrow"><span>11 &middot; Close</span><span class="mins">3 min</span></div>
+  <div class="eyebrow"><span>11 &middot; Close</span><span class="mins">5 min</span></div>
   <h2>What to have ready</h2>
   <p class="big">You are ready for Session 1 when three things exist outside this page, and when you can say, without looking, where a rule goes and what a connector gives away.</p>
 
   <div class="panel" data-task="t-ready" data-comp="retrieval-bridge" id="rdPanel">
-    <span class="plab">Four questions, from memory</span>
-    <p class="qtext">Four questions from earlier on this page. One line each, from memory, no scrolling back. Then show the answers and mark yourself. Getting one wrong here is cheaper than getting it wrong in Session 1.</p>
+    <span class="plab">Four questions, from memory &middot; about 3 minutes</span>
+    <p class="qtext">Four questions from earlier on this page. One line each, from memory, no scrolling back. Then lock, read each model answer beside your own, and mark yourself. Getting one wrong here is cheaper than getting it wrong in Session 1.</p>
     <ol class="bridge" id="rdList">
       <li data-sec="s3"><label for="rd0">You want one rule to reach every chat you ever start, and another to reach only your coursework chats. Where does each one go?</label><textarea id="rd0" rows="2"></textarea>
         <div class="bans hidden"><p><b>Model answer.</b> The first goes in Instructions for Claude, the account setting. The second goes in the project&rsquo;s instructions. Not in the project&rsquo;s name: Claude does not read that. <span class="conf h" data-src="src-personalization">H</span> <span class="conf h" data-src="src-claude-projects">H</span></p><div class="row selfmark" role="group" aria-label="Mark your answer to question 1"><button type="button" class="btn mini sel" data-m="2">Had it</button><button type="button" class="btn mini sel" data-m="1">Had part of it</button><button type="button" class="btn mini sel" data-m="0">Missed it</button><a class="hidden reread" href="#s3">Reread section 03</a></div></div></li>
@@ -2244,7 +2274,7 @@ description: Rewrites a pasted passage as a plain-English summary for a client. 
       <li data-sec="s4"><label for="rd3">Claude gives you a figure with a link beside it. What has to happen before that link counts as evidence?</label><textarea id="rd3" rows="2"></textarea>
         <div class="bans hidden"><p><b>Model answer.</b> You open it and check that the page says what Claude says it says.</p><div class="row selfmark" role="group" aria-label="Mark your answer to question 4"><button type="button" class="btn mini sel" data-m="2">Had it</button><button type="button" class="btn mini sel" data-m="1">Had part of it</button><button type="button" class="btn mini sel" data-m="0">Missed it</button><a class="hidden reread" href="#s4">Reread section 04</a></div></div></li>
     </ol>
-    <div class="row"><button type="button" class="btn" id="rdShow" data-commit data-commit-needs="textarea">Show the four answers</button><span class="dim" id="rdHint" role="status" aria-live="polite" style="font-size:var(--fs-small)">0 of 4 written.</span></div>
+    <div class="row"><button type="button" class="btn" id="rdShow" data-empty data-commit>Lock and compare</button><button type="button" class="btn ghost mini" id="rdSkip">Show the key without answering</button><span class="dim" id="rdHint" role="status" aria-live="polite" style="font-size:var(--fs-small)">0 of 4 written.</span></div>
     <div class="hidden" id="rdOut">
       <div class="segbar" id="rdBar" role="img" aria-label="Your four self-marks"></div>
       <p class="score" id="rdScore">Mark each answer against its model line.</p>
@@ -2266,7 +2296,7 @@ description: Rewrites a pasted passage as a plain-English summary for a client. 
 
   <p><b>Every control on this page answered one question, how far does this reach and how long does it last: one chat, one project, your whole account, the vendor&rsquo;s storage.</b> Session 1 explains why the model behind the controls behaves as it does, Session 3 measures how often it goes wrong, and Session 4 prices what that costs you.</p>
 
-  <div class="check" data-gate="g11"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Done when the four answers are shown and marked. Then open Case 1.</div></div>
+  <div class="check" data-gate="g11"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Done when your four answers are locked and marked. Then open Case 1.</div></div>
 
 <!-- READINGS:BEGIN s1 -->
 <!-- generated by scripts/build-readings.mjs from docs/next-term/readings.json · 4 item(s) · status tentative · do not edit between the sentinels -->
@@ -2292,19 +2322,19 @@ description: Rewrites a pasted passage as a plain-English summary for a client. 
     <table class="tbudget" data-timing>
       <thead><tr><th>Section</th><th>Title</th><th>Min</th></tr></thead>
       <tbody>
-        <tr><td>00 &middot; Start here</td><td>What you need: the plan, the model picker, the data setting</td><td class="n">5</td></tr>
-        <tr><td>01 &middot; Click-along</td><td>New chat and the model picker</td><td class="n">5</td></tr>
-        <tr><td>02 &middot; Click-along</td><td>Projects</td><td class="n">5</td></tr>
-        <tr><td>03 &middot; Click-along</td><td>Custom instructions</td><td class="n">6</td></tr>
-        <tr><td>04 &middot; Click-along</td><td>Search and research</td><td class="n">5</td></tr>
-        <tr><td>05 &middot; Click-along</td><td>Connectors</td><td class="n">4</td></tr>
-        <tr><td>06 &middot; Click-along</td><td>Skills</td><td class="n">6</td></tr>
+        <tr><td>00 &middot; Start here</td><td>What you need: the plan, the model picker, the data setting</td><td class="n">8</td></tr>
+        <tr><td>01 &middot; Click-along</td><td>New chat</td><td class="n">7</td></tr>
+        <tr><td>02 &middot; Click-along</td><td>Projects</td><td class="n">6</td></tr>
+        <tr><td>03 &middot; Click-along</td><td>Custom instructions</td><td class="n">8</td></tr>
+        <tr><td>04 &middot; Click-along</td><td>Search and research</td><td class="n">6</td></tr>
+        <tr><td>05 &middot; Click-along</td><td>Connectors</td><td class="n">6</td></tr>
+        <tr><td>06 &middot; Click-along</td><td>Skills</td><td class="n">13</td></tr>
         <tr><td>07 &middot; Click-along</td><td>Incognito</td><td class="n">4</td></tr>
-        <tr><td>08 &middot; Click-along</td><td>Memory</td><td class="n">4</td></tr>
-        <tr><td>09 &middot; Worksheet</td><td>Baseline timing worksheet for Homework 1</td><td class="n">6</td></tr>
-        <tr><td>10 &middot; Vocabulary</td><td>Vocabulary card</td><td class="n">4</td></tr>
-        <tr><td>11 &middot; Close</td><td>What to have ready</td><td class="n">3</td></tr>
-        <tr class="alloc"><td>Allocated</td><td>Self-paced, so there is no break and no reserve</td><td class="n">57</td></tr>
+        <tr><td>08 &middot; Click-along</td><td>Memory</td><td class="n">7</td></tr>
+        <tr><td>09 &middot; Worksheet</td><td>Baseline timing worksheet</td><td class="n">5</td></tr>
+        <tr><td>10 &middot; Vocabulary</td><td>Vocabulary card</td><td class="n">5</td></tr>
+        <tr><td>11 &middot; Close</td><td>What to have ready</td><td class="n">5</td></tr>
+        <tr class="alloc"><td>Allocated</td><td>Self-paced, so there is no break and no reserve. Your own timed task in section 09 is extra</td><td class="n">80</td></tr>
       </tbody>
     </table>
   </details>
@@ -2349,7 +2379,7 @@ description: Rewrites a pasted passage as a plain-English summary for a client. 
     </div>
     <p style="font-size:var(--fs-label)"><b>Check every price, plan feature and setting against your own screen.</b> The plan, price, model and data-setting facts on this page were read on <span data-fact-date="claude-plans">7 December 2026</span>, and the menu steps were read in the Claude Help Center on 7 and 8 December 2026. Menus move, and your screen wins.</p>
 
-    <p class="stamp">Last updated 2026-12-10. <a href="../changelog/">What changed</a></p>
+    <p class="stamp">Last updated 2026-12-10. <a href="../changelog/index.html">What changed</a> &middot; <a href="../index.html">Course hub</a></p>
   </div>
 </footer>
 <script>
@@ -2371,18 +2401,34 @@ var secs=all('section.slide'),rail=$('rail'),done={};
 secs.forEach(function(s){var b=el('button',null,'<span class="pip"></span><span class="lbl">'+s.dataset.nav+'</span>');
   b.onclick=function(){s.scrollIntoView()};rail.appendChild(b)});
 var pips=all('button',rail);
-function mark(id){if(done[id])return;done[id]=1;
+/* Control standard (instructor decision, 2026-12-10). A key opened without an answer earns nothing:
+   showing(fn) runs a reveal with the work-along cues switched off, and stdShow wires the one
+   "Show the key without answering" button beside a lock. Shift+U presses every one of them, once. */
+var SHOWING=0;
+function showing(fn){SHOWING++;try{fn()}catch(err){}SHOWING--}
+function mark(id){if(SHOWING)return;if(done[id])return;done[id]=1;
   var c=document.querySelector('[data-gate="'+id+'"]');
   if(c){c.classList.add('done');var m=c.querySelector('.mk');if(m)m.textContent='✓';
     var i=secs.indexOf(c.closest('section.slide'));if(pips[i])pips[i].classList.add('done')}}
 var REVEALERS=[];
 function onRevealAll(fn){REVEALERS.push(fn)}
+function stdShow(id,lock,open){var b=$(id);if(!b)return function(){};
+  function go(){if(b.disabled)return;b.disabled=true;if(lock){lock.disabled=true;lock.setAttribute('data-empty','')}showing(open)}
+  b.addEventListener('click',go);onRevealAll(go);
+  return function(){b.disabled=true}}
+var OTHER=' or use the other button to see the key without answering.';
+/* A box wider than its space says so and is a tab stop while it scrolls. */
+function scrollers(){all('.gapwrap,.copybox').forEach(function(w){
+  if(w.scrollWidth>w.clientWidth+1){w.classList.add('scrolls');w.setAttribute('tabindex','0');w.setAttribute('role','region');if(!w.getAttribute('aria-label')){w.setAttribute('aria-label','Scrolls sideways');w.setAttribute('data-sl','1')}}
+  else if(w.classList.contains('scrolls')){w.classList.remove('scrolls');w.removeAttribute('tabindex');w.removeAttribute('role');if(w.getAttribute('data-sl')){w.removeAttribute('aria-label');w.removeAttribute('data-sl')}}})}
+window.addEventListener('resize',scrollers);
+document.addEventListener('click',function(){window.setTimeout(scrollers,60)});
 /* Rail highlight follows scroll. */
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){
   if(e.isIntersecting){var i=secs.indexOf(e.target);pips.forEach(function(p,j){p.classList.toggle('on',j===i)})}})},
   {rootMargin:'-45% 0px -45% 0px'});secs.forEach(function(s){io.observe(s)})}
 /* Keyboard: arrows step sections; Shift+U is the labelled one-way instructor
-   override that marks every gate and runs every registered revealer. */
+   override. It runs every registered revealer and marks no cue. */
 document.addEventListener('keydown',function(e){
   /* DW-064. No key bound here fires while a typing surface has focus. The guard
      used to sit below the Shift+U block, so it protected the arrow keys and never
@@ -2393,10 +2439,14 @@ document.addEventListener('keydown',function(e){
   var ae=document.activeElement,tg=(ae&&ae.tagName)||'';
   if(tg==='TEXTAREA'||tg==='INPUT'||tg==='SELECT'||(ae&&ae.isContentEditable))return;
   if(e.shiftKey&&(e.key==='U'||e.key==='u')){
-    all('[data-gate]').forEach(function(c){mark(c.dataset.gate)});
-    all('.hidden').forEach(function(x){x.classList.remove('hidden')});
+    /* One-way. It opens every key the way the on-screen show buttons do: no cue turns green,
+       no outline check is earned, and a second press does nothing. */
+    if(document.body.classList.contains('reveal'))return;
+    document.body.classList.add('reveal');
     REVEALERS.forEach(function(f){try{f()}catch(err){}});
-    $('ovr').textContent='All revealed';return}
+    $('ovr').textContent='Every key shown';window.setTimeout(scrollers,60);return}
+  /* An arrow pressed on a control inside a task belongs to that control, not to the page. */
+  if(tg==='BUTTON'&&ae.closest&&ae.closest('[data-task],.check'))return;
   /* Escape is the case dialog's, and the dialog's own generated controller
      handles it. It used to be swallowed here, before the controller existed. */
   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
@@ -2419,8 +2469,8 @@ function plural(n,w){return n+' '+w+(n===1?'':'s')}
    locks the panel and opens its readout: the feedback written for the option
    chosen, and the shared block (.fx). The keyed option (data-key) and the
    reader's own are both labelled in words, so a wrong pick sees the right one.
-   Shift+U strips .hidden page-wide, so each panel registers a revealer that
-   puts back everything except the keyed feedback. Nothing is stored. */
+   The show button (and Shift+U) paints the key with no answer of the reader's
+   and sets data-empty on the panel, so a later click earns nothing. Nothing is stored. */
 all('.pred').forEach(function(p){
   var opts=all('.vopt',p),out=p.querySelector('.readout'),hint=p.querySelector('.predhint'),picked=null,keyK=null;
   opts.forEach(function(o){if(o.hasAttribute('data-key'))keyK=o.getAttribute('data-k')});
@@ -2436,11 +2486,16 @@ all('.pred').forEach(function(p){
     all('.readers li',p).forEach(function(li){var em=li.querySelector('em');
       if(em)show(em,!!k&&(' '+(li.getAttribute('data-rel')||'')+' ').indexOf(' '+k+' ')>=0)});
     show(out,true)}
+  var sb=p.querySelector('.predshow');
   opts.forEach(function(b){b.addEventListener('click',function(){
     if(picked||p.classList.contains('locked'))return;picked=b.getAttribute('data-k');
-    paint(picked);
+    paint(picked);if(sb)sb.disabled=true;
     if(hint)hint.textContent=picked===keyK?'Locked.':'Locked. A wrong guess was the design.'})});
-  onRevealAll(function(){paint(picked);if(hint&&!picked)hint.textContent='Key shown.'});
+  function open(){if(picked||p.classList.contains('locked'))return;
+    p.setAttribute('data-empty','');paint(null);if(sb)sb.disabled=true;
+    if(hint)hint.textContent='Key shown. No answer was locked.'}
+  if(sb)sb.addEventListener('click',function(){showing(open)});
+  onRevealAll(function(){showing(open)});
 });
 
 /* ===== "I did this": the task happens in the reader's own account, so the
@@ -2454,21 +2509,19 @@ all('[data-done]').forEach(function(b){b.addEventListener('click',function(){
     o.textContent=o===b?(all('[data-done="'+id+'"]').length>1?o.getAttribute('data-lab')+' ✓':'Done ✓'):o.getAttribute('data-lab');
     var n=o.getAttribute('data-obs');if(n)show($(n),o===b)});
   if(id==='g2')stRefresh()})});
-onRevealAll(function(){all('[data-obs]').forEach(function(o){show($(o.getAttribute('data-obs')),o.getAttribute('aria-pressed')==='true')})});
 
 /* ===== Choice rows (sections 01, 03, 08). Each .cq holds one statement and two
    or three bucket buttons; data-key names the keyed bucket. The answer lives in
-   a variable. needAll: the check stays disabled until every row is placed.
-   Otherwise the first press on an incomplete set asks once, the second shows
-   the key, and data-empty tells the outline that nothing was committed while no
-   row is placed. Feedback is static markup: the engine only shows it. ===== */
+   a variable. The lock is always live: on an incomplete set it declines, says how
+   many are missing and names the other button, and data-empty tells the outline
+   that nothing was committed. The show button draws the key beside whatever was
+   placed. Feedback is static markup: the engine only shows it. ===== */
 function choiceGrid(cfg){
   var root=$(cfg.root);if(!root)return;
-  var qs=all('.cq',root),ans=[],checked=false,asked=false,go=$(cfg.check),hint=$(cfg.hint);
+  var qs=all('.cq',root),ans=[],checked=false,go=$(cfg.check),hint=$(cfg.hint);
   function count(){var n=0;for(var i=0;i<qs.length;i++)if(ans[i])n++;return n}
-  function upd(){var n=count();hint.textContent=n+' of '+qs.length+' '+cfg.unit+'.';asked=false;
-    if(cfg.needAll)go.disabled=n<qs.length;
-    else if(n===0)go.setAttribute('data-empty','');else go.removeAttribute('data-empty')}
+  function upd(){var n=count();hint.textContent=n+' of '+qs.length+' '+cfg.unit+'.';
+    if(n<qs.length)go.setAttribute('data-empty','');else go.removeAttribute('data-empty')}
   qs.forEach(function(q,i){all('.cb',q).forEach(function(b){b.addEventListener('click',function(){
     if(checked)return;ans[i]=b.getAttribute('data-v');
     all('.cb',q).forEach(function(o){o.setAttribute('aria-pressed',o===b?'true':'false')});upd()})})});
@@ -2479,26 +2532,27 @@ function choiceGrid(cfg){
       mk.className='cmark'+(a?(ok?' ok':' no'):'');
       mk.textContent=!a?'Key: '+cfg.names[key]+'.':ok?'✓ Right: '+cfg.names[key]+'.':'✗ You: '+cfg.names[a]+'. Key: '+cfg.names[key]+'.';
       all('[data-miss]',res).forEach(function(m){show(m,!!a&&!ok&&m.getAttribute('data-miss')===a)});
+      all('[data-hit]',res).forEach(function(m){show(m,!a||ok)});
       show(res,true)});
     checked=true;go.disabled=true;
-    $(cfg.score).textContent=n?cfg.line(right,qs.length,n):'Key shown. Nothing was placed.';
-    hint.textContent=n?'Checked.':'Key shown.';
+    $(cfg.score).textContent=n===qs.length?cfg.line(right,qs.length):n?'Key shown. '+n+' of '+qs.length+' were '+cfg.unit.replace('cells ','')+', and '+right+' of those match the key.':'Key shown. Nothing was '+cfg.unit.replace('cells ','')+'.';
+    hint.textContent=SHOWING?'Key shown.':'Locked.';
     show($(cfg.out),true);if(cfg.after)cfg.after()}
-  go.addEventListener('click',function(){if(checked)return;var n=count();
-    if(cfg.needAll&&n<qs.length)return;
-    if(n<qs.length&&!asked){asked=true;hint.textContent=n+' of '+qs.length+' '+cfg.unit+'. Fill the rest, or press Check again to see the key as it stands.';return}
-    render()});
-  onRevealAll(render);upd()}
-choiceGrid({root:'ncGrid',check:'ncCheck',hint:'ncHint',out:'ncOut',score:'ncScore',unit:'placed',needAll:true,
+  var off=stdShow(cfg.show,go,render);
+  go.addEventListener('click',function(){if(checked)return;var n=count(),m=qs.length-n;
+    if(m){hint.textContent=n+' of '+qs.length+' '+cfg.unit+'. '+cfg.need+' the other '+(m===1?'one':m)+','+OTHER;return}
+    off();render()});
+  upd()}
+choiceGrid({root:'ncGrid',check:'ncCheck',show:'ncShow',hint:'ncHint',out:'ncOut',score:'ncScore',unit:'placed',need:'Place',
   names:{'in':'comes into the new chat','out':'stays behind'},
   line:function(r,t){return r+' of '+t+' placed where the product puts them.'}});
-choiceGrid({root:'ciGrid',check:'ciCheck',hint:'ciHint',out:'ciOut',score:'ciScore',unit:'placed',needAll:true,
+choiceGrid({root:'ciGrid',check:'ciCheck',show:'ciShow',hint:'ciHint',out:'ciOut',score:'ciScore',unit:'placed',need:'Place',
   names:{acct:'account instructions',proj:'a project’s instructions',none:'not in any instructions'},
   line:function(r,t){return r+' of '+t+' match the key.'},
   after:function(){var s=$('starterText');if(s)s.classList.add('showkept')}});
-choiceGrid({root:'mmGrid',check:'mmCheck',hint:'mmHint',out:'mmOut',score:'mmScore',unit:'cells filled',needAll:false,
+choiceGrid({root:'mmGrid',check:'mmCheck',show:'mmShow',hint:'mmHint',out:'mmOut',score:'mmScore',unit:'cells filled',need:'Fill',
   names:{y:'yes',n:'no'},
-  line:function(r,t,n){return r+' of '+t+' cells match the key'+(n<t?', with '+(t-n)+' left empty.':'.')},
+  line:function(r,t){return r+' of '+t+' cells match the key.'},
   after:function(){show($('mmFixed'),true)}});
 
 /* ===== Section 0: three small tasks, one cue ===== */
@@ -2515,7 +2569,8 @@ var pickRedo=null;
     team:'Team works. Some switches below belong to your organization&rsquo;s administrator, and each section says where that changes a step.',
     ent:'Enterprise works. Some switches below belong to your organization&rsquo;s administrator, and each section says where that changes a step.',
     none:'Open an account at claude.ai, choose Pro or higher, and come back to this step.'};
-  sel.addEventListener('change',function(){stRefresh();if(pickRedo)pickRedo();if(!sel.value)return;
+  var BLANK=o.innerHTML;
+  sel.addEventListener('change',function(){stRefresh();if(pickRedo)pickRedo();if(!sel.value){o.innerHTML=BLANK;return}
     o.innerHTML=LINE[sel.value];s0step('plan')});
 })();
 
@@ -2531,9 +2586,11 @@ var pickRedo=null;
     if(c.checked)all('#'+id+' input').forEach(function(o){if(o!==c&&(c.value==='none'||o.value==='none')){o.checked=false;o.parentNode.classList.remove('on')}});
     if(id==='pickPred'){if(read(id))lock.removeAttribute('data-empty');else lock.setAttribute('data-empty','')}})})}
   excl('pickPred');excl('pickSeen');lock.setAttribute('data-empty','');
+  var off=stdShow('pickShow',lock,function(){all('#pickPred input').forEach(function(c){c.disabled=true});
+    $('pickHint').textContent='Key shown. No prediction was locked.';show($('pickStage2'),true);render()});
   lock.addEventListener('click',function(){if(pred)return;var g=read('pickPred');
-    if(!g){$('pickHint').textContent='Tick your prediction first. If you expect none of the four, tick None of these.';return}
-    pred=g;lock.disabled=true;all('#pickPred input').forEach(function(c){c.disabled=true});
+    if(!g){$('pickHint').textContent='Nothing is ticked yet. Tick your prediction (None of these is an answer),'+OTHER;return}
+    off();pred=g;lock.disabled=true;all('#pickPred input').forEach(function(c){c.disabled=true});
     $('pickHint').textContent='Locked.';show($('pickStage2'),true)});
   function yn(g,k){return g?(g[k]?'Yes':'No'):'Not answered'}
   function render(){
@@ -2544,7 +2601,7 @@ var pickRedo=null;
       if(ex){pc=ex[k]?'Yes':(plan==='pro'&&k==='fable'?'With usage credits':'No');
         if(seen&&!!ex[k]!==!!s&&!(plan==='pro'&&k==='fable'))planok=false}
       else pc=(plan==='team'||plan==='ent')?'No list on this page':'Choose your plan in Task 1';
-      h+='<tr'+(diff?' class="diff"':'')+'><td><b>'+f[1]+'</b></td><td>'+yn(pred,k)+'</td><td>'+yn(seen,k)+(diff?' <span class="dtag">differs</span>':'')+'</td><td>'+pc+'</td></tr>'});
+      h+='<tr'+(diff?' class="diff"':'')+'><td><b>'+f[1]+'</b></td><td data-th="You predicted">'+yn(pred,k)+'</td><td data-th="Your screen shows">'+yn(seen,k)+(diff?' <span class="dtag">differs</span>':'')+'</td><td data-th="'+$('pickPlanHead').textContent+'">'+pc+'</td></tr>'});
     tb.innerHTML=h;
     var both=!!(pred&&seen);
     $('pickScore').textContent=both?'Your prediction matched your screen on '+match+' of 4 families.':'';
@@ -2558,7 +2615,6 @@ var pickRedo=null;
     seen=g;$('pickHint2').textContent='Compared. Change a tick or your plan and press Compare again if you need to.';
     render();s0step('pick')});
   pickRedo=function(){if(seen)render()};
-  onRevealAll(function(){show($('pickStage2'),true);render()});
 })();
 
 /* Task 3: an estimate on ten stops, then the ladder. The key is stop 3, 30 days: FACTS
@@ -2569,7 +2625,7 @@ var pickRedo=null;
   /* How many times the guess and the 30-day bound differ, with a month counted
      as 30 days and a year as twelve months; exact only for the first two. */
   var TIMES=[720,30,4,1,3,12,24,60,84,120],KEY=3,set=false,locked=false;
-  function touch(){if(locked)return;set=true;r.classList.remove('unset');lock.disabled=false;
+  function touch(){if(locked||r.disabled)return;set=true;r.classList.remove('unset');lock.removeAttribute('data-empty');
     $('privNow').textContent='Your guess: within '+STOP[+r.value]+'.'}
   ['input','change','pointerdown','keydown'].forEach(function(ev){r.addEventListener(ev,function(e){
     if(ev==='keydown'&&!/^(Arrow|Home|End|Page)/.test(e.key))return;
@@ -2587,8 +2643,10 @@ var pickRedo=null;
       li.classList.toggle('span',locked&&g!==KEY&&s>Math.min(g,KEY)&&s<Math.max(g,KEY));
       if(locked&&s===g){var m=el('span','lm you','\u25B2 Your guess');var box=li.querySelector('.lmarks');box.insertBefore(m,box.firstChild)}});
     show($('privOut'),true)}
-  lock.addEventListener('click',function(){if(locked||!set)return;locked=true;r.disabled=true;lock.disabled=true;render();s0step('priv')});
-  onRevealAll(render);
+  var off=stdShow('privShow',lock,function(){r.disabled=true;$('privNow').textContent='Key shown. No guess was locked.';render()});
+  lock.addEventListener('click',function(){if(locked)return;
+    if(!set){$('privNow').textContent='No guess yet. Move the marker to a stop first,'+OTHER;return}
+    off();locked=true;r.disabled=true;lock.disabled=true;render();s0step('priv')});
 })();
 
 /* ===== Section 4: two counts, locked together, then the vendor's two ranges
@@ -2614,16 +2672,19 @@ var pickRedo=null;
     all('[data-sr1]').forEach(function(p){show(p,p.getAttribute('data-sr1')===k1)});
     all('[data-sr2]').forEach(function(p){var k=p.getAttribute('data-sr2');show(p,k==='flat'?flat:k===k2)});
     show($('srOut'),true)}
+  ['srG1','srG2'].forEach(function(id){$(id).addEventListener('input',function(){
+    if(num('srG1')===null||num('srG2')===null)lock.setAttribute('data-empty','');else lock.removeAttribute('data-empty')})});
+  var off=stdShow('srShow',lock,function(){$('srG1').disabled=true;$('srG2').disabled=true;$('srHint').textContent='Key shown. No guess was locked.';render()});
   lock.addEventListener('click',function(){if(locked)return;var a=num('srG1'),b=num('srG2');
-    if(a===null||b===null){$('srHint').textContent='Enter a whole number from 0 to 99 in both boxes, then lock.';return}
-    g1=a;g2=b;locked=true;$('srG1').disabled=true;$('srG2').disabled=true;lock.disabled=true;
+    if(a===null||b===null){$('srHint').textContent=(a===null&&b===null?'Both boxes need':a===null?'The box for request 1 needs':'The box for request 2 needs')+' a whole number from 0 to 99. Enter it,'+OTHER;return}
+    off();g1=a;g2=b;locked=true;$('srG1').disabled=true;$('srG2').disabled=true;lock.disabled=true;
     $('srHint').textContent='Locked.';render()});
   $('srSeenGo').addEventListener('click',function(){var v=num('srSeen'),m=$('srSeenMsg');
     if(v===null){m.textContent='Enter a whole number from 0 to 99.';return}
     seen=v;
     if(locked){render();m.textContent='Added: '+plural(v,'step')+' on your screen against your guess of '+g1+'.'}
+    else if(lock.disabled){render();m.textContent='Added: '+plural(v,'step')+' on your screen.'}
     else m.textContent='Noted: '+v+'. It joins the scale when your two guesses are locked.'});
-  onRevealAll(render);
 })();
 
 /* ===== Section 5: tick what the connector reaches, lock, then the table.
@@ -2648,22 +2709,22 @@ var pickRedo=null;
     var st={only1:only1,i3:!!g[3],i4:!!g[4],i5:!!got&&!g[5],i12:!!got&&!only1&&(!g[1]||!g[2]),all:!!got&&right===6};
     all('[data-cn]').forEach(function(p){show(p,!!st[p.getAttribute('data-cn')])});
     show($('cnOut'),true)}
+  var off=stdShow('cnShow',lock,function(){boxes.forEach(function(c){c.disabled=true});$('cnHint').textContent='Key shown. No ticks were locked.';render()});
   lock.addEventListener('click',function(){if(locked)return;
-    if(!n()){$('cnHint').textContent='Tick what you think Claude can reach, then lock.';return}
-    locked=true;got=boxes.map(function(c){return c.checked});
+    if(!n()){$('cnHint').textContent='Nothing is ticked yet. Tick what you think Claude can reach,'+OTHER;return}
+    off();locked=true;got=boxes.map(function(c){return c.checked});
     boxes.forEach(function(c){c.disabled=true});lock.disabled=true;$('cnHint').textContent='Locked.';render()});
-  onRevealAll(render);
 })();
 
 /* ===== Section 6: mark the faulty lines of a defective skill, then check.
    data-key="1" marks a faulty line; the rules are in src-agent-skills and
    FACTS claude-skills-format. ===== */
 (function(){var go=$('skCheck');if(!go)return;
-  var ls=all('#skDoc .dl'),checked=false,asked=false;
+  var ls=all('#skDoc .dl'),checked=false;
   function on(d){return d.querySelector('.dline').getAttribute('aria-pressed')==='true'}
   function n(){return ls.filter(on).length}
   ls.forEach(function(d){var b=d.querySelector('.dline');b.addEventListener('click',function(){
-    if(checked)return;b.setAttribute('aria-pressed',on(d)?'false':'true');asked=false;
+    if(checked)return;b.setAttribute('aria-pressed',on(d)?'false':'true');
     if(n())go.removeAttribute('data-empty');else go.setAttribute('data-empty','');
     $('skHint').textContent=plural(n(),'line')+' marked.'})});
   go.setAttribute('data-empty','');
@@ -2676,11 +2737,11 @@ var pickRedo=null;
       show(d.querySelector('.dres'),true)});
     checked=true;go.disabled=true;
     $('skScore').textContent=any?'You found '+found+' of 4 and flagged '+plural(wrong,'sound line')+'.':'Key shown. No line was marked.';
-    $('skHint').textContent=any?'Checked.':'Key shown.';show($('skOut'),true)}
+    $('skHint').textContent=SHOWING?'Key shown.':'Locked.';show($('skOut'),true)}
+  var off=stdShow('skShow',go,render);
   go.addEventListener('click',function(){if(checked)return;
-    if(!n()&&!asked){asked=true;$('skHint').textContent='Mark the lines you think are faults first, or press Check again to see the key.';return}
-    render()});
-  onRevealAll(render);
+    if(!n()){$('skHint').textContent='No line is marked yet. Mark the lines you think are faults,'+OTHER;return}
+    off();render()});
 })();
 
 /* ===== Copy buttons: select the text, try the copy command, say what happened.
@@ -2701,12 +2762,14 @@ var BL={guess:null,mins:null};
   function num(id){var v=$(id).value.replace(/^\s+|\s+$/g,'');if(!/^\d{1,4}([.,]\d)?$/.test(v))return null;
     var n=parseFloat(v.replace(',','.'));return isFinite(n)&&n>0?n:null}
   var task='';
+  ['blTask','blGuess'].forEach(function(id){$(id).addEventListener('input',function(){
+    if(!$('blTask').value.replace(/\s+/g,'')||num('blGuess')===null)lock.setAttribute('data-empty','');else lock.removeAttribute('data-empty')})});
   lock.addEventListener('click',function(){if(BL.guess!==null)return;var m=$('blMsg1'),t=$('blTask').value.replace(/\s+/g,' ').replace(/^ | $/g,''),g=num('blGuess');
-    if(!t){m.innerHTML='<span class="rnil">Name the task first, in one line.</span>';return}
+    if(!t){m.innerHTML='<span class="rnil">The task line is empty. Name the task first, in one line. This section has no key to show: the answer is your own clock.</span>';return}
     if(g===null){m.innerHTML='<span class="rnil">Enter minutes as a number, for example 35.</span>';return}
     task=t;BL.guess=g;$('blTask').readOnly=true;$('blGuess').readOnly=true;lock.disabled=true;
     m.className='rout on';
-    m.innerHTML='Locked: '+esc(mn(g))+' for &ldquo;'+esc(t)+'&rdquo;. Now do the task by hand with a timer. The six minutes on this section cover choosing and recording. The task itself adds its own length, on top of this page&rsquo;s hour: do it now, or carry on and come back. Keep this tab open; the page forgets on reload, so the guess is also worth writing on paper.';
+    m.innerHTML='Locked: '+esc(mn(g))+' for &ldquo;'+esc(t)+'&rdquo;. Now do the task by hand with a timer. The minutes on this section cover choosing and recording. The task itself adds its own length, on top of this page&rsquo;s stated time: do it now, or carry on and come back. Keep this tab open; the page forgets on reload, so the guess is also worth writing on paper.';
     $('blStage2').classList.remove('off');$('blMin').disabled=false;$('blOut').disabled=false;go.disabled=false;
     $('blMsg').innerHTML='<span class="rnil">Guess locked. Enter the clock&rsquo;s minutes and what the task produced, then record.</span>';
     stRefresh()});
@@ -2728,6 +2791,7 @@ var BL={guess:null,mins:null};
     mark('g9');stRefresh()});
   var pb=$('printWs');
   if(pb)pb.addEventListener('click',function(){
+    var wd=$('wsDet');if(wd)wd.open=true;
     document.body.classList.add('pw');
     try{window.print()}catch(err){}
     document.body.classList.remove('pw')});
@@ -2739,10 +2803,11 @@ var BL={guess:null,mins:null};
 (function(){var go=$('vocabGo');if(!go)return;
   var TERM={cw:'Context window',tk:'Token',mt:'Model tier',ef:'Effort',pj:'Project',ci:'Custom instructions',ws:'Web search',rs:'Research',cn:'Connector',sk:'Skill',ic:'Incognito chat',mm:'Memory'};
   var order=Object.keys(TERM).sort(function(a,b){return TERM[a]<TERM[b]?-1:1});
-  var rows=all('#vcList li'),sels=all('#vcList select'),checked=false,asked=false;
+  var rows=all('#vcList li'),sels=all('#vcList select'),checked=false;
   sels.forEach(function(s){var h='<option value="">Choose a term</option>';
     order.forEach(function(k){h+='<option value="'+k+'">'+TERM[k]+'</option>'});s.innerHTML=h;
-    s.addEventListener('change',function(){asked=false;$('vocabCount').textContent=n()+' of 12 chosen.'})});
+    s.addEventListener('change',function(){$('vocabCount').textContent=n()+' of 12 chosen.';
+      if(n()<12)go.setAttribute('data-empty','');else go.removeAttribute('data-empty')})});
   function n(){return sels.filter(function(s){return s.value}).length}
   function render(){var right=0,any=n()>0,bar='',miss={},pairs={};
     rows.forEach(function(li,i){var key=li.getAttribute('data-key'),a=sels[i].value,ok=a===key,res=li.querySelector('.cres');
@@ -2753,18 +2818,18 @@ var BL={guess:null,mins:null};
       bar+='<span class="'+(!any?'':ok?'ok':'no')+'" title="Row '+(i+1)+'">'+(!any?(i+1):ok?'✓':'✗')+'</span>'});
     checked=true;go.disabled=true;
     $('vcBar').innerHTML=bar;$('vcBar').setAttribute('aria-label',any?right+' of 12 rows right':'Twelve rows, key shown');
-    $('vcScore').textContent=any?right+' of 12. '+(right===12?'Every term matched its situation.':'The terms you missed are marked on the card and listed first.'):'Key shown. No term was chosen.';
+    $('vcScore').textContent=!any?'Key shown. No term was chosen.':SHOWING?'Key shown. '+n()+' of 12 were chosen, and '+right+' of those match the key.':right+' of 12. '+(right===12?'Every term matched its situation.':'The terms you missed are marked on the card and listed first.');
     all('#vcSwaps p').forEach(function(p){var s=p.getAttribute('data-swap').split(' ');
       show(p,any&&!!(pairs[s[0]+' '+s[1]]||pairs[s[1]+' '+s[0]]))});
     var gl=$('vcGloss');
     all('div[data-t]',gl).forEach(function(d){var u=any&&!!miss[d.getAttribute('data-t')];d.classList.toggle('unk',u)});
     if(any)all('div.unk',gl).reverse().forEach(function(d){gl.insertBefore(d,gl.firstChild)});
-    $('vocabCount').textContent=any?'Checked.':'Key shown.';
-    show($('vocabCard'),true);if(any)mark('g10')}
+    $('vocabCount').textContent=SHOWING?'Key shown.':'Locked.';
+    show($('vocabCard'),true);mark('g10')}
+  var off=stdShow('vcShow',go,render);
   go.addEventListener('click',function(){if(checked)return;var k=n();
-    if(k<12&&!asked){asked=true;$('vocabCount').textContent=k+' of 12 chosen. Choose the rest, or press Check again to see the key as it stands.';return}
-    render()});
-  onRevealAll(render);
+    if(k<12){$('vocabCount').textContent=k+' of 12 chosen. Choose the other '+(12-k===1?'one':12-k)+','+OTHER;return}
+    off();render()});
 })();
 
 /* ===== Section 11: four lines from memory, then the model answers and a
@@ -2778,9 +2843,10 @@ function stRefresh(){var sp=$('stPlan');if(!sp)return;
   put($('stProj'),done.g2?'✓':'·','Project created in section 02: '+(done.g2?'marked done.':'not marked.'));
   put($('stBase'),BL.mins!==null?'✓':'·','Baseline recorded in section 09: '+(BL.mins!==null?(Math.round(BL.mins*10)/10)+' min.':BL.guess!==null?'guess locked, task still to time.':'not started.'))}
 (function(){var go=$('rdShow');if(!go)return;
-  var items=all('#rdList li'),tas=all('#rdList textarea'),shown=false,asked=false,marks=[];
+  var items=all('#rdList li'),tas=all('#rdList textarea'),shown=false,marks=[];
   function n(){return tas.filter(function(t){return t.value.replace(/\s+/g,'')}).length}
-  tas.forEach(function(t){t.addEventListener('input',function(){asked=false;if(!shown)$('rdHint').textContent=n()+' of 4 written.'})});
+  tas.forEach(function(t){t.addEventListener('input',function(){if(!shown)$('rdHint').textContent=n()+' of 4 written.';
+    if(n()<4)go.setAttribute('data-empty','');else go.removeAttribute('data-empty')})});
   function bar(){var h='',k=0,LAB=['✗ Missed','Part','✓ Had it'],CL=['no','part','ok'];
     for(var i=0;i<4;i++){var m=marks[i];if(m!=null)k++;h+='<span class="'+(m==null?'':CL[m])+'">'+(m==null?(i+1):LAB[m])+'</span>'}
     $('rdBar').innerHTML=h;
@@ -2789,17 +2855,17 @@ function stRefresh(){var sp=$('stPlan');if(!sp)return;
   function render(){shown=true;go.disabled=true;
     tas.forEach(function(t){t.readOnly=true});
     items.forEach(function(li,i){show(li.querySelector('.bans'),true);show(li.querySelector('.reread'),marks[i]===0)});
-    $('rdHint').textContent='Answers shown.';show($('rdOut'),true);bar();mark('g11')}
+    $('rdHint').textContent=SHOWING?'Key shown.':'Locked. Mark each answer against its model line.';show($('rdOut'),true);bar();mark('g11')}
   items.forEach(function(li,i){all('.selfmark button',li).forEach(function(b){b.addEventListener('click',function(){
     marks[i]=+b.getAttribute('data-m');
     all('.selfmark button',li).forEach(function(o){var on=o===b;o.classList.toggle('act',on);o.setAttribute('aria-pressed',on?'true':'false')});
     show(li.querySelector('.reread'),marks[i]===0);bar()})})});
+  var off=stdShow('rdSkip',go,render);
   go.addEventListener('click',function(){if(shown)return;var k=n();
-    if(k<4&&!asked){asked=true;$('rdHint').textContent=k+' of 4 written. Write the rest, or press Show again to see the answers as they stand.';return}
-    render()});
-  onRevealAll(render);
+    if(k<4){$('rdHint').textContent=k+' of 4 written. Write the other '+(4-k===1?'one':4-k)+','+OTHER;return}
+    off();render()});
 })();
-onRevealAll(stRefresh);stRefresh();
+stRefresh();scrollers();
 
 /* ===== Labelled checkboxes read as selected without relying on colour alone ===== */
 all('.ci label').forEach(function(l){var c=l.querySelector('input');if(!c)return;
