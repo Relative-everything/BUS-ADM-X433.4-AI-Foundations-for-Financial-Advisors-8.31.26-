@@ -5316,7 +5316,7 @@ DECISION: (the person fills in, after reading: what they
     <p style="font-size:var(--fs-small)">One citation in the Sources tab, marked <b>Not a real source</b>, was invented for the section 04 exercise.</p>
 
   <p style="font-size:var(--fs-small)">The Cole household is synthetic and constructed for this course as a classroom anchor only. No real client data appears anywhere in this document. Figures that move &mdash; model prices, capability benchmarks, regulatory dates &mdash; carry an as-of date where they appear. Verify every benchmark, price and compliance date against the primary source before relying on it outside this classroom.</p>
-  <p class="stamp">Last updated 2026-12-09. <a href="../changelog/">What changed</a></p>
+  <p class="stamp">Last updated 2026-12-10. <a href="../changelog/">What changed</a></p>
 
   </div>
 </footer>
@@ -7127,7 +7127,7 @@ EV.forEach(function(e,i){
 var clkHost=$('clkFig'),clkOut=$('clkOut'),clkRng=$('clkDay'),clkNum=$('clkNum');
 var CK=null,ckDay=0,ctw=null;
 var CLK=[
- {name:'SERVICE PROVIDER TO YOUR FIRM · 72 HOURS, IN YOUR FIRM’S POLICIES',end:3},
+ {name:'SERVICE PROVIDER TO YOUR FIRM · 72 HOURS, IN YOUR FIRM’S POLICIES',nar:'PROVIDER TO FIRM · 72 H, IN POLICIES',end:3},
  {name:'YOUR FIRM TO CLIENTS · 30 DAYS',end:30}];
 var CLK_ARIA='Two clock bars on a day axis from 0 to 45, with a moving day line. 72 hours, service provider to your firm. 30 days, your firm to clients.';
 function clkBuild(b){
@@ -7148,7 +7148,7 @@ function clkBuild(b){
  /* two rows */
  var rows=CLK.map(function(c,i){
   var r=ROWS[i],endX=X(c.end);
-  svt(svg,L,r.ly,c.name,'rtx clab');
+  svt(svg,L,r.ly,(nar&&c.nar)?c.nar:c.name,'rtx clab');
   var g=sv('g',null,svg);
   sv('rect',{x:X(0),y:r.by,width:endX-X(0),height:20,rx:4,'class':'cbar'},g);
   var fill=sv('rect',{x:X(0),y:r.by,width:0,height:20,rx:4,'class':'cfill'},g);
