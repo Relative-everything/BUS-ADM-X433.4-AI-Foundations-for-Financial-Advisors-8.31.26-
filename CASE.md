@@ -604,6 +604,7 @@ The balance sheet by owner and the clock table render as HTML tables below each 
 ```html
 <!-- CASE:FLOWCHART cole-household v5.0 -->
 <div class="cole-flow" style="background:#E4DFD6;padding:16px;border-radius:8px;overflow-x:auto">
+<p class="cf-hint" style="margin:0 0 10px;font:13px/1.45 Helvetica,Arial,sans-serif;color:#5B534A">On a narrow screen, scroll each sheet sideways. Show detail opens the figures behind each sheet as tables.</p>
 <style>
 /* Cole household map and timeline v5.0, self-contained, no external assets */
 .cf-box{fill:#FBF9F4;stroke:#2B2620;stroke-width:1.2}
@@ -619,11 +620,11 @@ The balance sheet by owner and the clock table render as HTML tables below each 
 .cf-win{fill:#D9E8D5;stroke:#2F6B3A;stroke-width:1}
 .cf-tick{stroke:#2B2620;stroke-width:1}
 </style>
-<div style="width: 100%; max-width: 720px; margin: 0 auto; box-shadow: rgba(30, 26, 18, 0.18) 0px 2px 18px;"><svg viewBox="0 0 720 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t1 d1" style="width: 100%; height: auto; display: block; font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif; background:#FFFFFF">
+<div style="width: 100%; min-width: 720px; max-width: 720px; margin: 0 auto; box-shadow: rgba(30, 26, 18, 0.18) 0px 2px 18px;"><svg viewBox="0 0 720 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t1 d1" style="width: 100%; height: auto; display: block; font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif; background:#FFFFFF">
   <title id="t1">Sheet 1: the Cole household map, accounts by owner and tax character, and who each account passes to</title>
   <desc id="d1">Meg Cole, 58, and David Cole, 59, are at the top of the sheet. Below Meg sit her 403(b) of 420,000 dollars, pre-tax, passing to David, and her Roth IRA of 65,000 dollars. Below David sit his 401(k) of 1,150,000 dollars, mostly pre-tax, passing to Meg; his Roth IRA of 70,000 dollars; and his rollover IRA of 210,000 dollars, pre-tax, whose beneficiary form still names his mother Dorothy Cole, who died in 2021, with no contingent, so it would pay to his estate. Between the spouses sit the joint accounts: the brokerage account of 360,000 dollars with an employer stock position, the cash reserve, the health savings account and the 529 plan for Ryan, and the Naperville house with its mortgage. Across the bottom are the children Emma and Ryan and Meg's mother Ruth Alder, whose traditional IRA names Meg as beneficiary. Investable assets total 2,446,000 dollars, seventy percent of it pre-tax.</desc>
   <text class="cf-h" x="20" y="28">The household map, 31 December 2026</text>
-  <text class="cf-s" x="20" y="44">Boxes: amber = pre-tax, green = Roth, blue = taxable or other. Arrows = who the account passes to.</text>
+  <text class="cf-s" x="20" y="44">Boxes: amber = pre-tax, green = Roth, blue = taxable or other. Lines do not show who inherits.</text>
   <rect class="cf-box" x="40" y="62" width="190" height="44" rx="6"/>
   <text class="cf-t" x="52" y="80">Meg Cole, 58</text>
   <text class="cf-s" x="52" y="96">Nurse manager · retires 2028</text>
@@ -637,13 +638,13 @@ The balance sheet by owner and the clock table render as HTML tables below each 
   <text class="cf-t" x="52" y="203">Roth IRA · $65,000</text>
   <text class="cf-s" x="52" y="218">to David; contingent Emma, Ryan</text>
   <rect class="cf-pre" x="490" y="130" width="190" height="46" rx="6"/>
-  <text class="cf-t" x="502" y="149">401(k) · $1,150,000 · pre-tax</text>
+  <text class="cf-t" x="502" y="149">401(k) · $1,150,000</text>
   <text class="cf-s" x="502" y="166">to Meg; in-plan Roth allowed</text>
   <rect class="cf-roth" x="490" y="186" width="190" height="40" rx="6"/>
   <text class="cf-t" x="502" y="203">Roth IRA · $70,000</text>
   <text class="cf-s" x="502" y="218">to Meg; no contingent</text>
   <rect class="cf-flag" x="490" y="236" width="190" height="52" rx="6"/>
-  <text class="cf-t" x="502" y="255">Rollover IRA · $210,000 · pre-tax</text>
+  <text class="cf-t" x="502" y="255">Rollover IRA · $210,000</text>
   <text class="cf-s" x="502" y="270">beneficiary: Dorothy Cole (d. 2021)</text>
   <text class="cf-s" x="502" y="283">no contingent → pays to the estate</text>
   <rect class="cf-tax" x="250" y="130" width="220" height="46" rx="6"/>
@@ -675,14 +676,14 @@ The balance sheet by owner and the clock table render as HTML tables below each 
   <text class="cf-s" x="432" y="379">her IRA names Meg · ten-year rule on her death</text>
   <rect class="cf-box" x="40" y="420" width="640" height="110" rx="6"/>
   <text class="cf-h" x="52" y="444">Investable assets $2,446,000</text>
-  <rect class="cf-pre" x="52" y="456" width="434" height="22"/>
-  <rect class="cf-roth" x="486" y="456" width="49" height="22"/>
-  <rect class="cf-tax" x="535" y="456" width="133" height="22"/>
+  <rect class="cf-pre" x="52" y="456" width="433" height="22"/>
+  <rect class="cf-roth" x="485" y="456" width="49" height="22"/>
+  <rect class="cf-tax" x="534" y="456" width="134" height="22"/>
   <text class="cf-s" x="52" y="496">pre-tax 70.3% · Roth 8.0% · taxable, HSA and 529 21.7%</text>
   <text class="cf-s" x="52" y="516">Every pre-tax dollar is ordinary income to someone, in some year. The question is whose, and when.</text>
 </svg></div>
 <!-- SHEET-BREAK -->
-<div style="width: 100%; max-width: 720px; margin: 24px auto 0; box-shadow: rgba(30, 26, 18, 0.18) 0px 2px 18px;"><svg viewBox="0 0 720 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t2 d2" style="width: 100%; height: auto; display: block; font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif; background:#FFFFFF">
+<div style="width: 100%; min-width: 720px; max-width: 720px; margin: 24px auto 0; box-shadow: rgba(30, 26, 18, 0.18) 0px 2px 18px;"><svg viewBox="0 0 720 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t2 d2" style="width: 100%; height: auto; display: block; font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif; background:#FFFFFF">
   <title id="t2">Sheet 2: the timeline from 2026 to 2044, one bar per spouse, with the Roth conversion window between the last paycheck and the first required minimum distribution</title>
   <desc id="d2">Two horizontal bars run from 2026 on the left to 2044 on the right. Meg's bar: last paycheck in 2028 at age 60; Social Security earliest at 62 in 2030, full retirement age 67 in 2035, maximum at 70 in 2038; Medicare at 65 in 2033, with premiums for that year set by 2031 income; first required minimum distribution in 2043 at age 75. David's bar: last paycheck in 2029 at age 62, or earlier if his position is eliminated; Social Security earliest at 62 in 2029, full retirement age 67 in 2034, maximum at 70 in 2037; Medicare at 65 in 2032, with premiums set by 2030 income; first required minimum distribution in 2042 at age 75. The green band on each bar marks the Roth conversion window: the calendar years with no wages and no required distributions, 2029 to 2042 for Meg and 2030 to 2041 for David. A note reads: Medicare premiums look back two years, so a conversion in 2030 shows up in David's 2032 premium.</desc>
   <text class="cf-h" x="20" y="28">The timeline, 2026 to 2044</text>
@@ -707,10 +708,11 @@ The balance sheet by owner and the clock table render as HTML tables below each 
   <text class="cf-s" x="262" y="290">Medicare 2032 (65) · looks back to 2030</text>
   <text class="cf-s" x="350" y="304">SS full 2034 (67) · max 2037 (70)</text>
   <text class="cf-s" x="560" y="202">first RMD 2042 (75)</text>
-  <rect class="cf-box" x="40" y="320" width="640" height="76" rx="6"/>
+  <rect class="cf-box" x="40" y="320" width="640" height="88" rx="6"/>
   <text class="cf-t" x="52" y="344">Two clocks that do not line up</text>
   <text class="cf-s" x="52" y="362">Medicare premiums for a year are set by income two years earlier, so a conversion in 2030 reaches David's 2032 premium.</text>
-  <text class="cf-s" x="52" y="378">Illinois does not tax retirement income, conversions included. The federal bracket does. Nothing here says how much to convert.</text>
+  <text class="cf-s" x="52" y="378">Illinois does not tax retirement income, conversions included.</text>
+  <text class="cf-s" x="52" y="394">The federal bracket does. Nothing here says how much to convert.</text>
 </svg></div>
 </div>
 <!-- CASE:FLOWCHART END -->
