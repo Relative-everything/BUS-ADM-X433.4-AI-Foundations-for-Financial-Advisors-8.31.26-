@@ -5,7 +5,7 @@
  * facts/FACTS.json is the single source of truth for volatile facts: model
  * names, prices, plan features, leaderboard figures, regulation dates. This
  * script fails when a served page or an instructor note disagrees with it in
- * one of three ways:
+ * one of four ways:
  *
  *   (a) a RETIRED VALUE appears. Each record carries retired_values, strings
  *       that must not appear anywhere a reader sees. A hit is a defect wherever
@@ -28,12 +28,17 @@
  *       instructor note cites one as FACTS:<id>. A dangling id is a chip
  *       pointing at nothing, the same defect class verify-sources.mjs catches
  *       for data-src.
+ *   (d) an element carrying data-fact-date="<id>" must show that record's
+ *       retrieved date, written as YYYY-MM-DD, "7 December 2026" or
+ *       "December 7, 2026". A page that prints when a fact was read marks the
+ *       date this way, so the printed date and the record cannot drift apart.
+ *       The id must exist, as in (c).
  *
  * Scope: index.html, session-* /index.html, cases/*.html (when present),
  * instructor-notes/*.md and *.htm. CHANGELOG.md, changelog/, audit/ and docs/
  * are the record of what was retired and are never scanned.
  *
- *   node scripts/verify-facts.mjs                    # exit 1 on any (a) or (c); (b)-high is ADVISE
+ *   node scripts/verify-facts.mjs                    # exit 1 on any (a), (c) or (d); (b)-high is ADVISE
  *   node scripts/verify-facts.mjs --report           # list everything, exit 0
  *   node scripts/verify-facts.mjs --as-of 2027-01-25 # the week-before ritual: (b)-high is a hard FAIL
  *   node scripts/verify-facts.mjs --session 4        # session-4, cases/case-4, its notes; (b)-high hard
@@ -98,7 +103,7 @@ if (sessionArg) {
                               new RegExp(`^instructor-notes/session-${n.replace('.', '\\.')}(\\b|[-.])`).test(f));
 }
 
-/* ---- the three checks -------------------------------------------------------- */
+/* ---- the four checks --------------------------------------------------------- */
 const asOf = asOfArg ? new Date(asOfArg + 'T00:00:00Z') : new Date();
 if (Number.isNaN(asOf.getTime())) { console.error(`FAIL  --as-of ${asOfArg} is not a date`); process.exit(1); }
 const dayMs = 86400000;
@@ -110,6 +115,11 @@ const danglingIds = [];   // (c)
 const staleHigh = [];     // (b) fails
 const staleOther = [];    // (b) reported
 const citedIds = new Set();
+const dateMismatch = [];  // (d)
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August',
+                'September', 'October', 'November', 'December'];
+const dateForms = (iso) => { const [y, m, d] = iso.split('-').map(Number);
+  return [iso, `${d} ${MONTHS[m - 1]} ${y}`, `${MONTHS[m - 1]} ${d}, ${y}`]; };
 
 for (const rel of FILES) {
   const t = readFileSync(join(REPO, rel), 'utf8');
@@ -127,6 +137,17 @@ for (const rel of FILES) {
     for (const id of m[1].split(/\s+/)) {
       citedIds.add(id);
       if (!ids.has(id)) danglingIds.push(`${rel}:${lineOf(t, m.index)}  cites FACTS id "${id}", which does not exist`);
+    }
+  }
+  if (/\.html?$/.test(rel)) {
+    const fd = /<([a-z]+)\b[^>]*\bdata-fact-date="([^"]+)"[^>]*>([\s\S]*?)<\/\1>/g;
+    while ((m = fd.exec(t))) {
+      const id = m[2].trim();
+      const shown = m[3].replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+      const r = FACTS.find((x) => x.id === id);
+      citedIds.add(id);
+      if (!r) { danglingIds.push(`${rel}:${lineOf(t, m.index)}  data-fact-date names FACTS id "${id}", which does not exist`); continue; }
+      if (!dateForms(r.retrieved).includes(shown)) dateMismatch.push(`${rel}:${lineOf(t, m.index)}  [${id}] page shows "${shown}", record retrieved ${r.retrieved}`);
     }
   }
 }
@@ -153,10 +174,11 @@ say(retiredHits.length === 0, '(a) retired values absent from served pages and i
 say(staleHigh.length === 0, `(b) high-volatility records inside their re-verify window${RITUAL ? '' : ' (advisory between rituals; hard with --as-of or --session)'}`, staleHigh, !RITUAL);
 if (staleOther.length) { console.log(`info  (b) medium/low-volatility records past their window, reported only  (${staleOther.length})`); for (const l of staleOther) console.log('        ' + l); }
 say(danglingIds.length === 0, '(c) every cited FACTS id exists', danglingIds);
+say(dateMismatch.length === 0, '(d) every data-fact-date equals its record\'s retrieved date', dateMismatch);
 const uncited = FACTS.filter((r) => !citedIds.has(r.id)).map((r) => r.id);
 if (REPORT) { console.log(`info  records never cited by a scanned file  (${uncited.length})`); for (const l of uncited) console.log('        ' + l); }
 
-const fails = shapeProblems.length + retiredHits.length + (RITUAL ? staleHigh.length : 0) + danglingIds.length;
+const fails = shapeProblems.length + retiredHits.length + (RITUAL ? staleHigh.length : 0) + danglingIds.length + dateMismatch.length;
 console.log(`\nsummary: ${fails === 0 ? 'clean' : fails + ' failure line(s)'}${REPORT ? ' (--report: exit 0)' : ''}`
   + `${!RITUAL && staleHigh.length ? `; ${staleHigh.length} high-volatility record(s) past their window, advisory until --as-of or --session names the ritual` : ''}`);
 process.exit(REPORT ? 0 : (fails ? 1 : 0));

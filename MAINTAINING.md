@@ -187,12 +187,13 @@ volatility, a re-verify window and the retired strings that must not appear on a
 served page. `scripts/verify-facts.mjs` fails on (a) any retired string in the
 hub, a lesson, a case page or an instructor note, (b) a high-volatility record
 whose `retrieved` date is older than its window relative to `--as-of` (14 days
-for `each-session`, 180 for `term-start`), and (c) a `data-fact="<id>"` chip or a
-`FACTS:<id>` note citing an id the registry does not hold. `--report` lists
+for `each-session`, 180 for `term-start`), (c) a `data-fact="<id>"` chip or a
+`FACTS:<id>` note citing an id the registry does not hold, and (d) an element marked
+`data-fact-date="<id>"` whose text is not that record's `retrieved` date. `--report` lists
 everything and exits 0; `--session N` narrows the scope to one session's files.
 
 ```bash
-node scripts/verify-facts.mjs                       # the gate: exit 1 on a, b or c
+node scripts/verify-facts.mjs                       # the gate: exit 1 on a, c or d; on b too with --as-of or --session
 node scripts/verify-facts.mjs --report              # every hit, exit 0
 node facts/build-facts-md.mjs                       # FACTS.json -> FACTS.md (generated; never hand-edit FACTS.md)
 node facts/build-facts-md.mjs --check               # exit 1 if FACTS.md is stale
@@ -1135,6 +1136,11 @@ and neither substitutes for the other.
 |---|---|---|
 | `last_verified` | **The instructor read the source** and confirmed this repository's claims about it are still accurate. A human attestation. | **The instructor, and nothing else.** |
 | `last_retrieved` | A machine fetched the source. Records **when**, and never that anything is accurate. | Any re-pull. This is what *"update all live data points"* advances. |
+
+The FACTS registry's `retrieved` is the same kind of date as `last_retrieved`, and a
+page that prints it marks it `<span data-fact-date="<id>">7 December 2026</span>`, so
+that `verify-facts.mjs` check (d) fails whenever the printed date and the record's
+`retrieved` differ.
 
 **`last_verified` is EMPTY almost everywhere and that is the honest state.** It
 is not a backlog of missing data; it is the measurement. A populated
