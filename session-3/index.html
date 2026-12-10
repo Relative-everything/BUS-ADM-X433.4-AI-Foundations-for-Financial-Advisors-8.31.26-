@@ -978,6 +978,8 @@ table.c3tab b.flag{color:var(--warn)}
 .shown{display:block}
 .scrollx{overflow-x:auto;margin:14px 0}
 .scrollx>svg,.scrollx>figure,.scrollx>.wide{min-width:640px}
+/* the three figures with the smallest labels scroll at their full 720 px width (P6 D6 item 4) */
+.scrollx>.wide.full{min-width:720px}
 .ticks{display:flex;align-items:flex-end;gap:2px;height:64px;margin:0 0 6px;border-bottom:1px solid var(--line)}
 .ticks i{flex:1 1 0;min-width:2px;background:var(--chart-context);border-radius:2px 2px 0 0}
 .ticks i.k{background:var(--primary)}.ticks i.y{background:var(--warn);outline:2px solid var(--warn);outline-offset:1px}.ticks i.k.y{background:var(--primary)}
@@ -1036,12 +1038,38 @@ dl.gloss dd{margin:2px 0 0;font-size:var(--fs-small);line-height:1.5;color:var(-
 ol.fails{margin:8px 0 14px;padding-left:22px;font-size:var(--fs-small);line-height:1.5;max-width:74ch}
 ol.fails li{margin:5px 0}
 table.c3tab td .pkrow{margin:0}
-table.c3tab td .pk{min-height:34px;padding:5px 9px;width:100%}
+table.c3tab td .pk{min-height:40px;padding:5px 9px;width:100%}
+/* Control standard (instructor decision, 2026-12-10), copied from Session 5 (Pass G).
+   Shift+U label: in the top bar from 860 px up; below that it shows only once the override is on
+   (a phone has no Shift key). */
+body:not(.reveal) #ovr{display:none}
+@media (max-width:640px){body.reveal #ovr{bottom:60px;right:10px;max-width:calc(100vw - 20px)}}
+@media (min-width:860px){body #ovr,body:not(.reveal) #ovr{display:block;position:fixed;top:9px;bottom:auto;right:112px;z-index:61;padding:4px 10px;font-size:12px;line-height:1.4;background:transparent;color:var(--chrome-muted);border-color:var(--chrome-muted)}}
+/* a box wider than the screen says so, and is a tab stop */
+.scrolls::before{content:"Wider than the screen: scroll sideways \2192";display:block;position:sticky;left:0;width:max-content;font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;color:var(--muted);margin:0 0 4px}
+.scrolls:focus-visible{outline:2.5px solid var(--on);outline-offset:2px}
+@media print{.scrolls::before{display:none}}
+/* the case opener's finished deliverable scrolls inside its own box on a phone, as on the case page (F09, S3-P7-17) */
+@media(max-width:480px){#sCase .dlv .doc-body{overflow-x:auto}#sCase .dlv table.cf-log{display:block;overflow-x:auto}}
+/* closed folds: secondary steps and reference kept out of the timed core (Decision 1) */
+details.fold{border:1px solid var(--line);border-radius:var(--radius-md);background:var(--card);margin:14px 0;padding:0}
+details.fold>summary{cursor:pointer;padding:12px 16px;font-family:var(--font-ui);font-weight:600;font-size:var(--fs-control);min-height:44px;display:flex;align-items:center;gap:8px}
+details.fold>summary small{font-weight:400;color:var(--muted)}
+details.fold[open]>summary{border-bottom:1px solid var(--line)}
+details.fold>.foldin{padding:14px 16px}
+details.fold>.foldin>.panel{border:0;padding:0;margin:0;background:transparent;box-shadow:none}
+/* a one-pick item shows the pick beside the key: a wrong pick turns rust with a cross, the key is ringed with a tick */
+.qbtns button.qkey{outline:2px dashed var(--on);outline-offset:2px;opacity:1;color:var(--on)}
+.qbtns button.qkey::after,.qbtns button.qok::after{content:" \2713"}
+.qbtns button.qbad{background:var(--warn);border-color:var(--warn);color:var(--on-primary);opacity:1}
+.qbtns button.qbad::after{content:" \2717"}
+/* tap targets: pick rows and mini buttons are at least 40 px high on a phone */
+@media (max-width:640px){.btn,.pk,.btn.mini,.btn.sel,.chip,.lbox,#tierbar button,.ntstage .btn{min-height:40px}details>summary{min-height:40px;display:flex;align-items:center}}
 </style></head>
 <body>
 <div id="topbar" data-outline-bar></div>
 <nav id="rail" aria-label="Sections"></nav>
-<div id="ovr">Shift+U: reveal all answer panels</div>
+<div id="ovr">Shift+U: show every key</div>
 <div class="topbar-case">
   <button id="caseBtn" class="casefab">Case facts</button>
 </div>
@@ -1497,9 +1525,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <div class="panel pace"><div id="paceOut"></div>
   <div id="tierbar">
     <span class="tl">Appendix depth</span>
-    <button data-level="0">Foundational</button>
-    <button data-level="1" class="on">+ Standard</button>
-    <button class="core on" data-core>Core only</button>
+    <button type="button" data-level="0" aria-pressed="false">Foundational</button>
+    <button type="button" data-level="1" aria-pressed="false">+ Standard</button>
+    <button type="button" class="core on" data-core aria-pressed="true">Core only</button>
   </div>
 </div>
 
@@ -1517,35 +1545,18 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <p style="margin:12px 0 0;font-size:var(--fs-small)">You are done with the core when the outline shows 8 of 8 and you have written the two lines in section 07.</p>
   </div>
 
-  <div class="panel" id="bridge" data-task="t-s1" data-comp="retrieval-bridge">
-    <span class="do">Retrieval bridge: 7 minutes</span>
-    <h4>Four From Sessions 1 and 2, No Notes</h4>
-    <p class="hint">Answer all four before any key opens. A wrong answer you committed to is worth more here than a right one you looked up. Nothing is kept.</p>
-    <div class="bq">
-      <p class="bqq" id="br1Q"><b>1.</b> Session 2 gave four checks for a citation. Click them in the order you would run them. Click a placed check to start the order again.</p>
-      <div id="bridgeList" class="chiplist" role="group" aria-labelledby="br1Q"></div>
-      <div id="br1" class="fbk" role="status" aria-live="polite"></div>
-    </div>
-    <div class="bq">
-      <label class="bqq" for="br2In"><b>2.</b> Session 1 sorted eight Cole facts and three of them never go into a third-party tool. Name any one of the three.</label>
-      <input type="text" id="br2In" autocomplete="off">
-      <div id="br2" class="fbk"></div>
-    </div>
-    <div class="bq">
-      <label class="bqq" for="br3In"><b>3.</b> A model gives David's required-distribution age in one confident sentence. What does the confident tone tell you about whether the age is right?</label>
-      <input type="text" id="br3In" autocomplete="off">
-      <div id="br3" class="fbk"></div>
-    </div>
-    <div class="bq">
-      <p class="bqq" id="br4Q"><b>4.</b> Session 2 sorted the seven planning steps into three piles: the tool does it, the tool prepares it for your approval, and yours. Click every step that key left with you.</p>
-      <div id="br4Pick" class="pkrow col" role="group" aria-labelledby="br4Q"></div>
-      <div id="br4" class="fbk"></div>
-    </div>
-    <div class="row" style="margin-top:16px"><button type="button" class="btn" id="brLock" data-commit>Lock my four answers and open the keys</button><button type="button" class="btn ghost mini" id="brShow">Show the keys without answering</button><span class="mono dim" id="brMsg" role="status" aria-live="polite" style="font-size:var(--fs-label)"></span></div>
-    <p id="brSum" role="status" aria-live="polite" style="font-size:var(--fs-small);margin:12px 0 0"></p>
+  <div class="panel" id="bridge" data-task="t-s1" data-comp="retrieval-bridge" data-commit-in="#brLock">
+    <span class="do">Retrieval bridge: 4 minutes</span>
+    <h4>Four Questions From Session 2, No Notes</h4>
+    <p class="hint">One pick each. Say a letter, then click it: the answer locks and its feedback opens, with your pick beside the key. A wrong pick names the part of Session 2 to look at again.</p>
+    <div class="quiz" id="bridgeQuiz" style="margin:0;border:none;padding:0"></div>
+    <span class="score" id="bridgeScore" aria-live="polite"></span>
+    <span class="striplab">The four items &middot; a tick or a cross lands as each answer locks</span>
+    <div id="bridgeStrip"></div>
+    <p class="gline" id="bridgeGap" role="status" aria-live="polite"></p>
   </div>
 
-  <div class="panel" id="gloss">
+  <div class="panel" id="gloss" data-case-terms>
     <span class="plab">Glossary &middot; the twelve terms this session adds</span>
     <dl class="gloss">
       <div><dt>Grounding (RAG)</dt><dd>The model answers from documents you supply instead of from memory. Also called retrieval-augmented generation.</dd></div>
@@ -1601,7 +1612,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <textarea id="c3List" placeholder="1. What, owner, date (turn 5)" aria-describedby="c3Msg"></textarea>
     <p class="bqq" id="c3NQ" style="margin-top:14px">Before you lock: in how many of the six turns is there something you would cut before pasting the transcript into any tool?</p>
     <div id="c3N" class="pkrow" role="group" aria-labelledby="c3NQ"></div>
-    <div class="row" style="margin-top:12px"><button type="button" class="btn" id="c3Lock" disabled data-commit data-commit-needs="textarea">Lock my list and open the comparison</button><button type="button" class="btn ghost mini" id="c3Show">Show the comparison without writing</button><span class="mono dim" id="c3Msg" role="status" aria-live="polite" style="font-size:var(--fs-label)">Write at least one line to lock.</span></div>
+    <div class="row" style="margin-top:12px"><button type="button" class="btn" id="c3Lock" data-empty data-commit data-commit-needs="textarea">Lock my list</button><button type="button" class="btn ghost mini" id="c3Show">Show the key without answering</button><span class="mono dim" id="c3Msg" role="status" aria-live="polite" style="font-size:var(--fs-label)">Write at least one line to lock.</span></div>
     </div>
   </div>
 
@@ -1768,9 +1779,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div id="ppList" class="pkrow col" role="group" aria-label="The ten documents; choose two"></div>
     <div class="row" style="margin-top:10px">
       <button class="btn" id="pairLock" type="button" data-commit>Lock my pair</button>
-      <button class="btn ghost" id="pairShow" type="button">Show the ranking without answering</button>
+      <button class="btn ghost" id="pairShow" type="button">Show the key without answering</button>
     </div>
-    <p class="fbk" id="pairMsg" aria-live="polite"></p>
+    <p class="fbk" id="pairMsg" role="status" aria-live="polite"></p>
     <div id="pairOut" class="mpanel" aria-live="polite"><span class="hd">The 45 pairs, ranked</span><span class="nil">Appears when you lock a pair.</span></div>
     <p class="hint" style="margin-top:10px">This ranker counts shared words. A real embedding index is looser: it would also treat &ldquo;permit&rdquo; and &ldquo;permitted&rdquo; as neighbours, which pulls these two documents closer still. <span class="conf l" data-src="src-wolfram">L, design judgement</span></p>
   </div>
@@ -1789,7 +1800,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <h4>The Space Itself, Then the Map</h4>
     <p class="hint">Terms from the Cole file, placed by the company they keep. Drag the space to turn it, or focus it and use the arrow keys. Four pairs are marked: try to find an angle that separates them. Then flatten it and choose any term on the map: its three nearest neighbours light up with measured distances.</p>
     <p style="margin:0 0 8px"><span class="sim">Illustrative: 3 of 12,288 dimensions; coordinates assigned, not learned</span></p>
-    <div class="scrollx"><div id="cubeWrap" class="wide"></div></div>
+    <div class="scrollx"><div id="cubeWrap" class="wide full"></div></div>
     <div class="row" style="margin-top:12px">
       <button class="btn" id="cubeFlat" type="button">Flatten it to the map below</button>
       <button class="btn ghost" id="cubeSpin" type="button">Stop turning</button>
@@ -1797,6 +1808,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div id="cubeOut" class="mpanel"><span class="hd">The four marked pairs</span><span class="nil">Turn the space, then flatten it.</span></div>
     <div class="scrollx"><div id="mapWrap" class="wide"></div></div>
     <div id="mapOut" class="mpanel" aria-live="polite"><span class="hd">Nearest neighbours</span><span class="nil">Choose a term on the map.</span></div>
+    <div class="row" style="margin-top:10px"><button type="button" class="btn ghost mini" id="s2Show">Show the key without answering</button><span class="mono dim" id="s2Msg" role="status" aria-live="polite" style="font-size:var(--fs-label)"></span></div>
   </div>
 
   <div class="check" data-gate="g2"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Choose at least four terms on the map.</div></div>
@@ -1831,7 +1843,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div id="qShould" class="pkrow" role="group" aria-labelledby="qShouldL"></div>
     <span class="striplab" id="qWillL">Will rank first</span>
     <div id="qWill" class="pkrow" role="group" aria-labelledby="qWillL"></div>
-    <div class="row" style="margin-top:12px"><button type="button" class="btn" id="qLock" data-commit>Lock both and run the ranker</button><button type="button" class="btn ghost mini" id="qShow">Show the ranking without picking</button><span class="mono dim" id="qMsg" role="status" aria-live="polite" style="font-size:var(--fs-label)"></span></div>
+    <div class="row" style="margin-top:12px"><button type="button" class="btn" id="qLock" data-commit>Lock both</button><button type="button" class="btn ghost mini" id="qShow">Show the key without answering</button><span class="mono dim" id="qMsg" role="status" aria-live="polite" style="font-size:var(--fs-label)"></span></div>
     <div id="qRes" tabindex="-1" style="display:none"></div>
     <div id="qLab" style="display:none">
       <h4 style="margin-top:22px">Now Fix the Question</h4>
@@ -1908,7 +1920,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div id="grFields">
       <label class="fl" for="grNum">Your number, out of 100</label>
       <div class="numrow"><input type="number" id="grNum" min="0" max="100" step="1" inputmode="numeric"><input type="range" id="grSl" min="0" max="100" step="1" value="50" aria-label="Your number, as a slider"></div>
-      <div class="row" style="margin-top:10px"><button type="button" class="btn" id="grLock" data-commit data-commit-needs="input[type=number]">Lock my number</button><button type="button" class="btn ghost mini" id="grShow">Show the figures without a number</button><span class="mono dim" id="grMsg" role="status" aria-live="polite" style="font-size:var(--fs-label)"></span></div>
+      <div class="row" style="margin-top:10px"><button type="button" class="btn" id="grLock" data-commit data-commit-needs="input[type=number]">Lock my number</button><button type="button" class="btn ghost mini" id="grShow">Show the key without answering</button><span class="mono dim" id="grMsg" role="status" aria-live="polite" style="font-size:var(--fs-label)"></span></div>
     </div>
     <div id="grKey" class="fbk" tabindex="-1" role="status" aria-live="polite"></div>
   </div>
@@ -1945,9 +1957,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div id="ppAreas" class="ckgrid" role="group" aria-label="Areas to prepare questions on"></div>
     <div class="row">
       <button class="btn" id="ppLock" type="button" data-commit>Lock my areas</button>
-      <button class="btn ghost" id="ppShow" type="button">Show what came up without answering</button>
+      <button class="btn ghost" id="ppShow" type="button">Show the key without answering</button>
     </div>
-    <p class="fbk" id="ppLMsg" aria-live="polite"></p>
+    <p class="fbk" id="ppLMsg" role="status" aria-live="polite"></p>
     <div id="ppKey" class="mpanel" aria-live="polite"><span class="hd">Notes, your list, the meeting</span><span class="nil">Appears when you lock your areas.</span></div>
 
     <h4 style="margin-top:22px">Build the Prep Prompt</h4>
@@ -1984,7 +1996,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div class="quiz panel" id="tuneWrap" style="margin:0;border:none;padding:0"></div>
     <h4 style="margin-top:22px">The Beneficiary Form Is Replaced on Tuesday</h4>
     <p style="margin:0 0 8px"><span class="sim">A hypothetical week; the replacement beneficiary form is not in the Cole file (the form on file is dated 11 May 2009)</span></p>
-    <div class="scrollx"><div id="tunWrap" class="wide"></div></div>
+    <div class="scrollx"><div id="tunWrap" class="wide full"></div></div>
     <div class="pkrow" role="group" aria-label="Day shown in the figure">
       <button class="pk wait" id="tunD0" type="button" aria-pressed="false" disabled>Monday</button>
       <button class="pk wait" id="tunD1" type="button" aria-pressed="false" disabled>Tuesday</button>
@@ -2019,9 +2031,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div id="chRows"></div>
     <div class="row" style="margin-top:10px">
       <button class="btn" id="chLock" type="button" data-commit>Lock my five</button>
-      <button class="btn ghost" id="chShow" type="button">Show who notices without answering</button>
+      <button class="btn ghost" id="chShow" type="button">Show the key without answering</button>
     </div>
-    <p class="fbk" id="chMsg" aria-live="polite"></p>
+    <p class="fbk" id="chMsg" role="status" aria-live="polite"></p>
     <div id="chTally" class="fbk" aria-live="polite"></div>
     <div class="scrollx"><div id="chainWrap" class="wide"></div></div>
     <div id="chainOut" class="mpanel" aria-live="polite"><span class="hd">The stage</span><span class="nil">After you lock, choose a stage on the chain: what the tool does, the check before it moves on, what skipping costs.</span></div>
@@ -2075,7 +2087,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     </ol>
     <span class="striplab" id="siRulesL">Five rules: pick three</span>
     <div id="siRules" class="pkrow col sirules" role="group" aria-labelledby="siRulesL"></div>
-    <div class="row" style="margin-top:12px"><button type="button" class="btn" id="siLock" data-commit>Lock my three</button><button type="button" class="btn ghost mini" id="siShow">Show the coverage without picking</button><span class="mono dim" id="siMsg" role="status" aria-live="polite" style="font-size:var(--fs-label)">0 of 3 picked.</span></div>
+    <div class="row" style="margin-top:12px"><button type="button" class="btn" id="siLock" data-commit>Lock my three</button><button type="button" class="btn ghost mini" id="siShow">Show the key without answering</button><span class="mono dim" id="siMsg" role="status" aria-live="polite" style="font-size:var(--fs-label)">0 of 3 picked.</span></div>
     <div id="siOut" class="fbk" tabindex="-1" role="status" aria-live="polite"></div>
   </div>
 
@@ -2100,7 +2112,7 @@ If a heading has nothing under it, write "none".</pre>
       <span id="mtgExcerpt" style="font-family:'Source Serif 4',serif;font-size:var(--fs-control);line-height:1.6;display:block"></span>
     </div>
     <p style="margin:14px 0 8px"><span class="sim">Stage outputs written for this lesson, illustrative</span></p>
-    <div class="scrollx"><div id="ntFunnel" class="wide"></div></div>
+    <div class="scrollx"><div id="ntFunnel" class="wide full"></div></div>
     <div id="ntStages"></div>
   </div>
 
@@ -2129,9 +2141,9 @@ If a heading has nothing under it, write "none".</pre>
     <div id="chkDoc"></div>
     <div class="row" style="margin-top:10px">
       <button class="btn" id="chkLock" type="button" data-commit>Lock my marks</button>
-      <button class="btn ghost" id="chkShow" type="button">Show the key without marking</button>
+      <button class="btn ghost" id="chkShow" type="button">Show the key without answering</button>
     </div>
-    <p class="fbk" id="chkMsg" aria-live="polite"></p>
+    <p class="fbk" id="chkMsg" role="status" aria-live="polite"></p>
     <div id="chkOut" class="mpanel" aria-live="polite"><span class="hd">Your marks against the transcript</span><span class="nil">Appears when you lock your marks.</span></div>
   </div>
 
@@ -2156,9 +2168,9 @@ If a heading has nothing under it, write "none".</pre>
     <div id="adFields">
       <label class="fl" for="adNum">Your number, out of 100</label>
       <div class="numrow"><input type="number" id="adNum" min="0" max="100" step="1" inputmode="numeric"></div>
-      <div class="row" style="margin-top:10px"><button type="button" class="btn" id="adLock" data-commit data-commit-needs="input[type=number]">Lock my number</button><button type="button" class="btn ghost" id="adShow">Show the figure without a number</button></div>
+      <div class="row" style="margin-top:10px"><button type="button" class="btn" id="adLock" data-commit data-commit-needs="input[type=number]">Lock my number</button><button type="button" class="btn ghost" id="adShow">Show the key without answering</button></div>
     </div>
-    <p class="fbk" id="adMsg" aria-live="polite"></p>
+    <p class="fbk" id="adMsg" role="status" aria-live="polite"></p>
     <div id="adKey" class="fbk" tabindex="-1" aria-live="polite"></div>
     <div id="adFig" style="display:none">
       <div class="fig">
@@ -2205,7 +2217,7 @@ If a heading has nothing under it, write "none".</pre>
     <div id="prepList" role="group" aria-label="The ten statements of the file copy"></div>
     <p class="bqq" id="prepNQ" style="margin-top:14px">With a real client, would you also swap the names for labels before pasting?</p>
     <div id="prepNames" class="pkrow" role="group" aria-labelledby="prepNQ"></div>
-    <div class="row" style="margin-top:12px"><button type="button" class="btn" id="prepLock" data-commit>Lock and show the prepared copy</button><button type="button" class="btn ghost mini" id="prepShow">Show the prepared copy without answering</button><span class="mono dim" id="prepMsg" role="status" aria-live="polite" style="font-size:var(--fs-label)"></span></div>
+    <div class="row" style="margin-top:12px"><button type="button" class="btn" id="prepLock" data-commit>Lock my marks</button><button type="button" class="btn ghost mini" id="prepShow">Show the key without answering</button><span class="mono dim" id="prepMsg" role="status" aria-live="polite" style="font-size:var(--fs-label)"></span></div>
     <div id="prepOut" class="fbk" tabindex="-1" role="status" aria-live="polite"></div>
   </div>
 
@@ -2310,9 +2322,9 @@ Add nothing that is not in the summary. Where the summary says "none", say so.</
     </div>
     <div class="row" style="margin-top:10px">
       <button class="btn" id="polLock" type="button" data-commit>Lock both</button>
-      <button class="btn ghost" id="polShow" type="button">Show both answers without choosing</button>
+      <button class="btn ghost" id="polShow" type="button">Show the key without answering</button>
     </div>
-    <p class="fbk" id="polMsg" aria-live="polite"></p>
+    <p class="fbk" id="polMsg" role="status" aria-live="polite"></p>
     <div id="polQOut" class="mpanel" aria-live="polite"><span class="hd">Your two answers</span><span class="nil">Appears when you lock both.</span></div>
   </div>
 
@@ -2326,6 +2338,7 @@ Add nothing that is not in the summary. Where the summary says "none", say so.</
     <p class="hint">Choose each page. Every one is something a firm writes once and keeps, not something the tool provides.</p>
     <div class="scrollx"><div id="polWrap" class="wide"></div></div>
     <div id="polOut" class="mpanel" aria-live="polite"><span class="hd">What it has to say</span><span class="nil">Choose a page.</span></div>
+    <div class="row" style="margin-top:10px"><button type="button" class="btn ghost mini" id="polDShow">Show the key without answering</button><span class="mono dim" id="polDMsg" role="status" aria-live="polite" style="font-size:var(--fs-label)"></span></div>
   </div>
 
   <div class="check" data-gate="g9c"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Open all six pages. Say which one your firm could produce now.</div></div>
@@ -2431,6 +2444,7 @@ then a list of every element where my answer was thin.</pre>
     <div id="defence" class="mpanel keyhide" style="display:none"></div>
     <div class="row" id="revoteBtns" style="margin-top:16px"></div>
     <div id="revoteOut" class="mpanel keyhide" style="display:none"></div>
+    <div class="row" style="margin-top:10px"><button type="button" class="btn ghost mini" id="voteShow">Show the key without answering</button><span class="mono dim" id="voteMsg" role="status" aria-live="polite" style="font-size:var(--fs-label)"></span></div>
   </div>
 
   <p class="src">Magesh et al. (2025) report that the tools tested made claims not supported by the sources they cited, the failure a reader who trusts the citation will not catch <span class="conf h" data-src="src-magesh">H</span>. Lee, H.-P., Sarkar, A., Tankelevitch, L., Drosos, I., Rintel, S., Banks, R., &amp; Wilson, N. (2025), <em>The Impact of Generative AI on Critical Thinking</em>, Microsoft Research / CHI 2025, characterised here only by its title claim of self-reported reductions in cognitive effort <span class="conf m" data-src="src-lee-cognitive">M, full findings not re-verified</span>.</p>
@@ -2585,6 +2599,24 @@ var n0=function(x){return Math.round(x).toLocaleString('en-US')};
    page's §02 pair sorter at 765dff3, extended for JN-027. Every sorter
    registers its key with REVEALS so the Shift+U override opens it. ===== */
 var REVEALS=[];
+/* Control standard (instructor decision, 2026-12-10), as Session 5 has it. showing(fn) runs a reveal
+   with the work-along cues switched off; every "Show the key without answering" button and Shift+U
+   run their reveals that way, so a key opened without an answer earns no cue and no outline check. */
+var SHOWING=0;
+function showing(fn){SHOWING++;try{fn()}catch(err){}SHOWING--}
+/* after a lock or a show button, the pressed button is disabled and focus would fall to the page top;
+   move it to the reveal instead (S3-P7-21) */
+function focusOn(el){if(!el)return;if(!el.hasAttribute('tabindex'))el.setAttribute('tabindex','-1');try{el.focus()}catch(err){}}
+/* a box wider than the screen says so and is a tab stop (control standard); checked on load, resize and every click */
+var SCROLLBOXES=null;
+function scrollers(){
+ if(!SCROLLBOXES){SCROLLBOXES=[].slice.call(document.querySelectorAll('.scrollx,.c3wrap,.dlv .doc-body,.dlv table.cf-log'))}
+ SCROLLBOXES.forEach(function(w){
+  if(w.offsetParent!==null&&w.scrollWidth>w.clientWidth+1){w.classList.add('scrolls');w.setAttribute('tabindex','0');w.setAttribute('role','region');if(!w.getAttribute('aria-label')){w.setAttribute('aria-label','Scrolls sideways');w.setAttribute('data-sl','1')}}
+  else if(w.classList.contains('scrolls')){w.classList.remove('scrolls');w.removeAttribute('tabindex');w.removeAttribute('role');if(w.getAttribute('data-sl')){w.removeAttribute('aria-label');w.removeAttribute('data-sl')}}})}
+window.addEventListener('resize',scrollers);window.addEventListener('load',function(){setTimeout(scrollers,300)});
+document.addEventListener('toggle',function(){try{scrollers()}catch(err){}},true);
+document.addEventListener('click',function(){setTimeout(function(){try{scrollers()}catch(err){}},60)});
 function mkSorter(cfg){
  var L=cfg.list,B=cfg.boxes,O=cfg.out,K=cfg.key,items=cfg.items,bk=cfg.buckets;
  var sel=-1,placed={},score=0;
@@ -2630,8 +2662,8 @@ function mkSorter(cfg){
   slot.appendChild(b);slot.appendChild(ul);B.appendChild(slot)});
  draw();REVEALS.push(showKey);
  /* the key is never held behind the sort: this opens it with nothing placed, and marks no gate */
- if(K&&K.parentNode){var sb=document.createElement('button');sb.type='button';sb.className='btn ghost';sb.textContent=cfg.showLabel||'Show the key without sorting';
-  sb.style.marginTop='10px';sb.onclick=function(){forced=true;showKey();sb.disabled=true};K.parentNode.insertBefore(sb,K)}
+ if(K&&K.parentNode){var sb=document.createElement('button');sb.type='button';sb.className='btn ghost';sb.textContent='Show the key without answering';
+  sb.style.marginTop='10px';sb.onclick=function(){forced=true;showing(showKey);sb.disabled=true;focusOn(K)};K.parentNode.insertBefore(sb,K)}
  return {showKey:showKey};
 }
 
@@ -2649,7 +2681,8 @@ function mkQuiz(host,items,scoreEl,gate,cb){
    b.onclick=function(){
     if(d.classList.contains('done'))return;
     var k=b.dataset.k,ok=(k===it.a);
-    b.classList.add('picked');b.classList.add('act');
+    b.classList.add('picked');b.classList.add('act');b.classList.add(ok?'qok':'qbad');
+    if(!ok)[].slice.call(d.querySelectorAll('.qbtns button')).forEach(function(x){if(x.dataset.k===it.a)x.classList.add('qkey')});
     var fb=d.querySelector('.qfb');fb.className='qfb '+(ok?'right':'wrong');fb.innerHTML=esc(it.fb[k]);
     d.classList.add('done');done++;if(ok)right++;
     if(scoreEl)scoreEl.textContent=done+' of '+items.length+' answered \u00b7 '+right+' correct';
@@ -2662,11 +2695,12 @@ function mkQuiz(host,items,scoreEl,gate,cb){
  /* the answers are never held behind a pick: this opens each unanswered item's answer, and marks no gate */
  function showAll(){[].slice.call(host.querySelectorAll('.qitem')).forEach(function(d,i){if(d.classList.contains('done'))return;
    var it=items[i],fb=d.querySelector('.qfb'),lab='';it.opts.forEach(function(o,j){if(o.k===it.a)lab='('+String.fromCharCode(97+j)+') '+o.t});
-   fb.className='qfb';fb.innerHTML='<b>Answer: '+esc(lab)+'</b><br>'+esc(it.fb[it.a]);d.classList.add('done');
-   [].slice.call(d.querySelectorAll('.qbtns button')).forEach(function(b){b.disabled=true})});
+   fb.className='qfb';fb.innerHTML='<b>Shown without an answer. Answer: '+esc(lab)+'</b><br>'+esc(it.fb[it.a]);d.classList.add('done');
+   [].slice.call(d.querySelectorAll('.qbtns button')).forEach(function(b){b.disabled=true;if(b.dataset.k===it.a)b.classList.add('qkey')})});
   sh.disabled=true;if(cb)cb(null,null)}
- var sh=document.createElement('button');sh.type='button';sh.className='btn ghost';sh.textContent=items.length>1?'Show the answers without choosing':'Show the answer without choosing';
- sh.style.marginTop='10px';sh.onclick=showAll;host.appendChild(sh);REVEALS.push(showAll);
+ var sh=document.createElement('button');sh.type='button';sh.className='btn ghost';sh.textContent='Show the key without answering';
+ sh.style.marginTop='10px';sh.onclick=function(){showing(showAll);var f=host.querySelector('.qfb');if(f)focusOn(f)};host.appendChild(sh);REVEALS.push(showAll);
+ return {showAll:showAll};
 }
 
 /* ===== commit-then-reveal kit (semester overhaul, Pass E). Every rebuilt task
@@ -2694,18 +2728,20 @@ function mkPick(host,labels,opt){
 /* cells: [{t:'2',s:'key',c:'k y'}]; k = the key (filled, labelled), y = yours (ringed, labelled), w = yours and not the key */
 function strip(cells){return '<div class="strip">'+cells.map(function(c){return '<span class="cell'+(c.c?' '+c.c:'')+'">'+c.t+(c.s?'<small>'+c.s+'</small>':'')+'</span>'}).join('')+'</div>'}
 function wireLock(cfg){
- var done=false;
+ var done=false,answered=false;
  function upd(){if(!done)setEmpty(cfg.lock,cfg.empty())}
- function go(ans){if(done)return;done=true;cfg.lock.disabled=true;if(cfg.show)cfg.show.disabled=true;
-  if(cfg.msg)cfg.msg.textContent=ans?'Locked. Your answer cannot change now.':'Key shown without a locked answer.';
-  cfg.reveal(ans);if(ans&&cfg.gate&&typeof mark==='function')mark(cfg.gate)}
+ function go(ans){if(done)return;done=true;answered=!!ans;cfg.lock.disabled=true;if(cfg.show)cfg.show.disabled=true;
+  if(cfg.msg)cfg.msg.textContent=ans?'Locked. Your answer cannot change now.':'Key shown without an answer.';
+  if(ans)cfg.reveal(true);else showing(function(){cfg.reveal(false)});
+  if(ans&&cfg.gate&&typeof mark==='function')mark(cfg.gate)}
+ function land(){focusOn(cfg.out||cfg.msg)}
  cfg.lock.addEventListener('click',function(){if(done)return;
-  if(cfg.empty()){if(cfg.msg)cfg.msg.textContent=cfg.emptyMsg||'Give an answer first, or use the other button to see the key without one.';return}
-  go(true)});
- if(cfg.show)cfg.show.addEventListener('click',function(){go(false)});
+  if(cfg.empty()){if(cfg.msg)cfg.msg.textContent=cfg.emptyMsg||'Give an answer first, or use the other button to see the key without answering.';return}
+  go(true);land()});
+ if(cfg.show)cfg.show.addEventListener('click',function(){go(false);land()});
  REVEALS.push(function(){go(false)});
  upd();
- return {upd:upd,done:function(){return done}};
+ return {upd:upd,done:function(){return done},answered:function(){return answered}};
 }
 
 /* ---------- rail + instructor override ---------- */
@@ -2725,92 +2761,75 @@ document.addEventListener('keydown',function(e){
      this the override fired from inside a text box, and a capital U revealed
      every withheld panel. */
   var ae=document.activeElement,tg=(ae&&ae.tagName)||'';
-  if(tg==='TEXTAREA'||tg==='INPUT'||(ae&&ae.isContentEditable))return;
+  if(tg==='TEXTAREA'||tg==='INPUT'||tg==='SELECT'||(ae&&ae.isContentEditable))return;
   if(e.shiftKey&&(e.key==='U'||e.key==='u')){
-    document.body.classList.toggle('reveal');
-    var on=document.body.classList.contains('reveal');
-    $('ovr').textContent=on?'Override on: all answers revealed':'Shift+U: reveal all answer panels';
-    [].slice.call(document.querySelectorAll('.keyhide')).forEach(function(el){el.style.display=on?'block':'none'});
-    if(on){REVEALS.forEach(function(f){f()});}
+    /* one-way: the first press opens every key and the label says so; a second press does nothing.
+       It earns no outline check and ticks no work-along cue (showing() switches the cues off). */
+    if(document.body.classList.contains('reveal'))return;
+    document.body.classList.add('reveal');
+    $('ovr').textContent='Every key shown';
+    [].slice.call(document.querySelectorAll('.keyhide')).forEach(function(el){el.style.display='block'});
+    [].slice.call(document.querySelectorAll('details.fold')).forEach(function(d){d.open=true});
+    REVEALS.forEach(function(f){showing(f)});
+    window.setTimeout(scrollers,60);
   }});
 
-/* ================= 1. Retrieval bridge: four items, Sessions 1 and 2 ================= */
-/* Item 1 is displayed in a fixed scrambled order with a letter each. k is the
-   correct rank. Item 4's key is Session 2's seven-step sort as that page now
-   keys it: steps 2, 4 and 6 sit under "Yours. The tool stays out". */
+/* ================= 1. Retrieval bridge: four one-pick items on Session 2's core ================= */
+/* Instructor answer 2 (2026-12-10): four items, one pick among four, each resting on Session 2's
+   CORE as it stood at 959e338, with the answer that page gives; every wrong option names a
+   misconception and points to where Session 2 teaches it. The component is the Session 5 bridge
+   (Pass G): the page's mkQuiz locks an item on the first pick and shows the pick beside the key.
+   Anchors, all Session 2 core: item 1 the glossary row "Done" and the prompt workshop (#s6b);
+   item 2 the glossary rows "Staged action" and "Approval point" and the delegation brief (#sDel);
+   item 3 the glossary rows "Fabrication" and "Misgrounding" and the four failure types (#s10);
+   item 4 the glossary row "The four checks" and "The verification order" (#s10). Keys b, d, a, c. */
 var BRIDGE=[
- {l:'A',t:'Confirm it says what the model says it says.',k:2,w:'A real authority attached to a claim it does not support is the failure Magesh et al. measured, and it is invisible to anyone who stops at step one.'},
- {l:'B',t:'Confirm it applies to these facts.',k:4,w:'Last because it is the most expensive and requires the other three to have passed: there is no point asking whether an authority fits these facts until you know it exists, says what is claimed and is still in force.'},
- {l:'C',t:'Confirm the authority exists at all.',k:1,w:'Nothing downstream matters if the citation is invented. This is the cheapest check and the one most often skipped because the citation looks well formed.'},
- {l:'D',t:'Confirm it is still current.',k:3,w:'Supersession is silent. A correct reading of a superseded source produces a confident wrong answer with a verifiable citation. This is the check this session is about: the Cole file will hand you a real, correctly read memo that was true when it was written and has since been replaced.'}
+ {q:'1. Session 2 added a fifth part to the four parts of a prompt in Google’s frame (persona, task, context, format). What does the fifth part state?',
+  opts:[{k:'a',t:'Who the model should act as.'},{k:'b',t:'What must be true before the model stops.'},{k:'c',t:'The shape of the answer: its length, headings and bullets.'},{k:'d',t:'The documents the model works from.'}],a:'b',
+  fb:{a:'Not quite: (b). That is the persona, one of Google’s four: it sets a voice and says nothing about when the work is finished. The fifth part is Done. Session 2’s prompt workshop, “Building Prompts Against P.T.C.F”.',
+      b:'Right. Done is the course’s fifth part: what must be true before the model stops, written so you can check it. Section 04’s note-taker instruction ends on one: “If a heading has nothing under it, write “none”.”',
+      c:'Not quite: (b). That is format, the usual mix-up: a summary can meet every format rule and still drop an action item. Done says what must be true of the content. Session 2’s prompt workshop, “Building Prompts Against P.T.C.F”.',
+      d:'Not quite: (b). That is context, one of Google’s four: what the model reads. It does not say when the work is finished. Session 2’s prompt workshop, “Building Prompts Against P.T.C.F”.'}},
+ {q:'2. An assistant has drafted the Coles’ recap email and saved it in your drafts folder. Nothing has been sent; it waits for your approval. What does Session 2 call the saved draft?',
+  opts:[{k:'a',t:'An approval point.'},{k:'b',t:'A delegation brief.'},{k:'c',t:'An implemented step.'},{k:'d',t:'A staged action.'}],a:'d',
+  fb:{a:'Not quite: (d). The mix-up is the place for the thing: an approval point is where the task must stop and ask, and the draft is what the tool holds there. Session 2’s delegation brief names both.',
+      b:'Not quite: (d). The brief is the assignment written before the tool starts: the result, the reader, what it works from, what done means, where it must stop and ask, and what it reports. Session 2’s delegation brief.',
+      c:'Not quite: (d). Nothing has left, so nothing is implemented: the tool prepared it and a person still has to release it. Session 2’s delegation brief.',
+      d:'Right. Prepared and held for your approval; nothing has left yet. This session’s glossary uses the same term for a change to a client record that a connector prepares and holds until you approve it.'}},
+ {q:'3. A draft cites a real IRS publication. The page it cites does not say what the draft says it says. Which of Session 2’s failure types is this?',
+  opts:[{k:'a',t:'Misgrounding.'},{k:'b',t:'Fabrication.'},{k:'c',t:'Superseded.'},{k:'d',t:'Cited as law, but only guidance.'}],a:'a',
+  fb:{a:'Right. Real, retrievable, and it does not support the sentence attached to it. Only reading the passage catches it: Session 2’s second check, text.',
+      b:'Not quite: (a). Fabrication is an authority that does not exist. This one exists, so an existence search passes it. Session 2’s verification section, “Four failure types”.',
+      c:'Not quite: (a). Superseded means correct when issued and changed since; this page never said what the draft claims. Session 2’s verification section, “Four failure types”. This session is about the superseded kind.',
+      d:'Not quite: (a). That failure has the right figure with the wrong weight: guidance presented as if it were the statute. Here the page does not say it at all. Session 2’s verification section, “Four failure types”.'}},
+ {q:'4. A plan memo in the Coles’ file exists, and the passage a draft quotes from it says what the draft says. Of Session 2’s four checks, which comes next?',
+  opts:[{k:'a',t:'Applicability: does it reach the Coles’ facts?'},{k:'b',t:'Existence again, in a second copy.'},{k:'c',t:'Currency: is it still operative?'},{k:'d',t:'None: a real source, quoted accurately, has passed.'}],a:'c',
+  fb:{a:'Not quite: (c). Applicability is the question you care about, so it is the one people jump to. Session 2 runs it last, because it is wasted on a source that is no longer in force. Session 2’s verification section, “The verification order”.',
+      b:'Not quite: (c). Existence is settled once the memo is open in front of you, and a second copy is no newer than the first. Session 2: existence is “the floor of verification and never the ceiling”.',
+      c:'Right. Existence, text, currency, applicability, in that order, each worth running only if the one before it passed. This session turns on the third: a real memo, quoted accurately, that a later document replaced.',
+      d:'Not quite: (c). Two checks remain. A source can be real, quoted accurately and out of date: Session 2’s third failure type, superseded, “correct when issued, changed since”.'}}
 ];
 (function(){
- var L=$('bridgeList'),ord=[],I2=$('br2In'),I3=$('br3In'),GO=$('brLock'),SUM=$('brSum'),lk;
- if(!L||!GO)return;
- var S7=['Understanding the client’s circumstances','Identifying and selecting goals','Analysing the current course and alternatives','Developing the recommendation','Presenting the recommendation','Implementing','Monitoring and updating'];
- var K4=[1,3,5];
- var P4=mkPick($('br4Pick'),S7.map(function(s,i){return 'Step '+(i+1)+' · '+esc(s)}),{multi:true,change:function(){lk.upd()}});
- function chips(){BRIDGE.forEach(function(a,i){var pos=ord.indexOf(i),c=L.children[i];
-   c.classList.toggle('act',pos>=0);c.setAttribute('aria-pressed',pos>=0?'true':'false');
-   c.firstChild.textContent=(pos>=0?(pos+1)+'. ':'')+a.l+' · '+a.t});
-  if(!lk||!lk.done())$('br1').textContent=ord.length?ord.length+' of 4 placed.':''}
- BRIDGE.forEach(function(a,i){
-  var b=document.createElement('button');b.className='chip';b.type='button';
-  b.appendChild(document.createTextNode(a.l+' · '+a.t));
-  b.onclick=function(){if(lk.done())return;var p=ord.indexOf(i);if(p>=0){ord=[]}else{ord.push(i)}chips();lk.upd()};
-  L.appendChild(b)});
- function empty(){return ord.length<4&&!I2.value.trim()&&!I3.value.trim()&&!P4.get().length}
- var ok=[false,false,false,false];
- function sum(){SUM.innerHTML='<b>'+ok.filter(Boolean).length+' of 4 as the key has them.</b> Items 2 and 3 count from your own ticks.'}
- function reveal(ans){
-  [].slice.call(L.children).forEach(function(c){c.disabled=true});I2.readOnly=true;I3.readOnly=true;
-  /* item 1 */
-  var has1=ans&&ord.length===4,h='';
-  var keyOrd=BRIDGE.map(function(a,i){return i}).sort(function(x,y){return BRIDGE[x].k-BRIDGE[y].k});
-  if(has1){
-   var right=ord.every(function(idx,pos){return BRIDGE[idx].k===pos+1});ok[0]=right;
-   h+='<span class="striplab">Yours</span>'+strip(ord.map(function(idx,pos){var r=BRIDGE[idx].k===pos+1;return {t:BRIDGE[idx].l+(r?' ✓':' ✗'),s:r?'in place':'out of place',c:r?'k':'w'}}));
-   h+='<span class="striplab">The order</span>'+strip(keyOrd.map(function(idx){return {t:BRIDGE[idx].l,c:'k'}}));
-   if(right){h+='<p><span class="good">Correct order, 4 of 4.</span> Exists, says what the model says, still current, applies to these facts. Each check is only worth running if the one before it passed.</p>'}
-   else{h+='<p>You ran '+ord.map(function(idx){return BRIDGE[idx].l}).join(', ')+'. The order is C, A, D, B: exists, says what the model says, still current, applies to these facts. People most often put B first, because “does it apply” is the question they care about. It is last because it costs the most and is wasted if the source is invented.</p>';
-    ord.forEach(function(idx,pos){if(BRIDGE[idx].k!==pos+1)h+='<p><b>'+BRIDGE[idx].l+' belongs at '+BRIDGE[idx].k+'.</b> '+esc(BRIDGE[idx].w)+'</p>'})}
-  }else{
-   h+='<span class="striplab">The order'+(ans?' (you left this one blank)':'')+'</span>'+strip(keyOrd.map(function(idx){return {t:BRIDGE[idx].l,c:'k'}}));
-   h+='<p>C, A, D, B: exists, says what the model says, still current, applies to these facts. “Does it apply” is last because it costs the most and is wasted if the source is invented.</p>';
-  }
-  $('br1').innerHTML=h;
-  /* item 2 */
-  var three=['David’s employer is weighing a sale of his division','Ruth’s '+COLEm('ruthLoanToTom')+' loan to Tom','Emma’s about '+COLEm('emmaDebt')+' of card debt'];
-  var mine2=ans&&I2.value.trim();
-  h='<div class="two"><div><span class="tl2">Your line</span>'+(mine2?esc(I2.value.trim()):'<span class="nil">left blank</span>')+'</div><div class="k"><span class="tl2">The three, from the case file</span>'+three.map(esc).join('<br>')+'</div></div>';
-  three.forEach(function(t,i){h+='<label class="selfck"><input type="checkbox" class="br2t"> Mine was this one: '+esc(t)+'</label>'});
-  h+='<p>Two of these three are said aloud in the meeting you are about to read. Watch for them.</p><p id="br2None">If you named a balance or an account number, that is also private, but it is not what Session 1 called a landmine: these three are facts a client or an employer asked to keep back.</p>';
-  $('br2').innerHTML=h;
-  var t2=[].slice.call($('br2').querySelectorAll('.br2t'));
-  t2.forEach(function(c){c.addEventListener('change',function(){var any=t2.some(function(x){return x.checked});ok[1]=any;$('br2None').style.display=any?'none':'';sum()})});
-  /* item 3 */
-  var mine3=ans&&I3.value.trim();
-  h='<div class="two"><div><span class="tl2">Your line</span>'+(mine3?esc(I3.value.trim()):'<span class="nil">left blank</span>')+'</div><div class="k"><span class="tl2">The key</span>Nothing. Session 1: “Confident tone is not a claim about confidence. It is the output of the scoring rule.” A system that predicts likely next words has no lookup step for facts.</div></div>';
-  h+='<label class="selfck"><input type="checkbox" id="br3t"> My answer said the tone carries no information.</label>';
-  h+='<p id="br3None">Most people write “it is probably right” or “it has seen the rule many times”. Seeing a rule many times in several versions is the problem: it cannot signal which version applies.</p>';
-  $('br3').innerHTML=h;
-  $('br3t').addEventListener('change',function(){ok[2]=this.checked;$('br3None').style.display=this.checked?'none':'';sum()});
-  /* item 4 */
-  var g=ans?P4.get():[];P4.freeze(K4,ans);
-  ok[3]=g.length===3&&g.every(function(x,i){return x===K4[i]});
-  h='<span class="striplab">Seven steps: the key’s three are filled'+(g.length?', yours are ringed':'')+'</span>'+strip(S7.map(function(s,i){var k=K4.indexOf(i)>=0,y=g.indexOf(i)>=0;return {t:String(i+1),s:(k?'key':'')+(k&&y?', ':'')+(y?'you':''),c:(k?'k':'')+(y?' y':'')+(y&&!k?' w':'')}}));
-  if(ok[3]){h+='<p><span class="good">All three.</span> Step 2 is finding out what the client actually wants, step 4 is the recommendation your credential attaches to, and step 6 is the one that moved once a tool could press the button: the tool prepares, a person releases.</p>'}
-  else{h+='<p>'+(g.length?'You kept '+g.map(function(x){return x+1}).join(', ')+'. ':'')+'The key keeps 2 (finding out what the client actually wants), 4 (the recommendation your credential attaches to) and 6 (submitting an election that cannot be undone: the tool prepares it and a person releases it).'+
-    (g.indexOf(6)>=0?' Monitoring feels like yours, and the decision in it is, but the Session 2 key gave the January recompute to the tool, with you reading its report.':'')+
-    (g.indexOf(0)>=0?' Step 1 in that key is prepared by the tool and approved by you; it is not a fixed “yours”.':'')+
-    (g.indexOf(4)>=0?' Step 5 splits: the tool drafts the email and you approve it before it leaves, so the key files it under “prepares”.':'')+
-    (g.indexOf(2)>=0?' Step 3, comparing two documents already on file, is the work the key hands to the tool.':'')+'</p>'}
-  $('br4').innerHTML=h;
-  sum();
+ var host=$('bridgeQuiz');if(!host)return;
+ var bm=[null,null,null,null];
+ var NAME=['Done','Staged action','Misgrounding','Currency next'];
+ var WHERE=[['Session 2’s prompt workshop','../session-2/index.html#s6b'],['Session 2’s delegation brief','../session-2/index.html#sDel'],['Session 2’s four failure types','../session-2/index.html#s10'],['Session 2’s four checks','../session-2/index.html#s10']];
+ function paint(){
+  var e=$('bridgeStrip');if(e)e.innerHTML=strip(NAME.map(function(w,k){var m=bm[k];
+   return {t:(k+1)+' '+w+(m==='ok'?' ✓':m==='bad'?' ✗':''),s:m==='ok'?'right':m==='bad'?'missed':m==='shown'?'shown':'not yet',c:m==='ok'?'k':m==='bad'?'w':''}}));
+  var g=$('bridgeGap');if(!g)return;
+  if(bm.indexOf(null)>=0){g.textContent='';return}
+  if(bm.indexOf('ok')<0&&bm.indexOf('bad')<0){g.textContent='Keys shown without a pick. Each item’s feedback names the part of Session 2 it comes from.';return}
+  var right=bm.filter(function(x){return x==='ok'}).length,miss=[];
+  bm.forEach(function(x,k){if(x==='bad')miss.push(k)});
+  g.innerHTML='<b>'+right+' of 4.</b> '+(miss.length?'Look again at '+miss.map(function(k){return '<a href="'+WHERE[k][1]+'">'+esc(WHERE[k][0])+'</a> (item '+(k+1)+')'}).join(', ')+'.':'The fourth, currency, is the check the Cole file is about to test.');
  }
- lk=wireLock({lock:GO,show:$('brShow'),msg:$('brMsg'),empty:empty,reveal:reveal,emptyMsg:'Answer at least one of the four first, or use the other button to see the keys without answering.'});
- [I2,I3].forEach(function(x){x.addEventListener('input',function(){lk.upd()})});
- chips();
+ /* cb(k,it) after a pick; cb(null,null) after the show button or Shift+U: unanswered items read "shown" */
+ mkQuiz(host,BRIDGE,$('bridgeScore'),null,function(k,it){
+  if(it){var i=BRIDGE.indexOf(it);if(i>=0&&bm[i]===null)bm[i]=(k===it.a?'ok':'bad')}
+  else bm=bm.map(function(x){return x===null?'shown':x});
+  paint()});
+ paint();
 })();
 
 /* ================= 1b. Case 3 opener: log the action items, give a count, lock, then compare ================= */
@@ -2848,22 +2867,23 @@ var BRIDGE=[
  }
  function open(ans){
   if(done)return;done=true;TA.readOnly=true;GO.disabled=true;$('c3Show').disabled=true;
-  MS.textContent=ans?'Locked. Your list cannot change now. Read the comparison below.':'Comparison shown without a locked list.';
+  MS.textContent=ans?'Locked. Your list cannot change now. Read the comparison below.':'Key shown without an answer.';
   count(ans);R.style.display='block';tally();
  }
  TA.addEventListener('input',function(){
   if(done)return;
   var has=TA.value.replace(/\s+/g,'').length>0;
-  GO.disabled=!has;
+  setEmpty(GO,!has);
   MS.textContent=has?'Ready. Pick a count if you have not, then press the button.':'Write at least one line to lock.';
  });
  GO.addEventListener('click',function(){
-  if(done||GO.disabled)return;
+  if(done)return;
+  if(!TA.value.replace(/\s+/g,'').length){MS.textContent='Write at least one line first, or use the other button to see the key without answering.';return}
   open(true);
-  try{R.focus()}catch(e){}
+  focusOn(R);
   if(typeof mark==='function')mark('gCase');
  });
- $('c3Show').addEventListener('click',function(){open(false);try{R.focus()}catch(e){}});
+ $('c3Show').addEventListener('click',function(){showing(function(){open(false)});focusOn(R)});
  REVEALS.push(function(){open(false)});
 })();
 
@@ -2899,7 +2919,7 @@ var BRIDGE=[
    d:'Deciding this once, in writing, is cheaper than deciding it in the moment. The reading tells firms to set clear rules for high-stakes meetings. Internal argument reads differently a year later than it did in the room.',
    miss:'The decision gets made by whoever clicks first.'}
  ];
- var VW=720,VH=300,open=[],cur=-1;
+ var VW=720,VH=300,open=[],cur=-1,allShown=false;
  DOCS.forEach(function(){open.push(false)});
  function draw(){
   var s='<svg viewBox="0 0 '+VW+' '+VH+'" role="img" aria-label="Six documents a firm writes and keeps before an AI note-taker is used in client meetings. Choose each page to read what it must contain.">';
@@ -2939,9 +2959,16 @@ var BRIDGE=[
         '<br><br><span class="flag">Missing: '+esc(d.miss)+'</span>';
   if(n===DOCS.length)h+='<br><br><span class="good">All six open. Not one of them is something a vendor can hand you. The tool is a purchase; these are the firm’s own record of how it is used.</span>';
   O.className='mpanel has';O.innerHTML=h;
-  if(n===DOCS.length&&typeof mark==='function')mark('g9c');
+  if(n===DOCS.length&&!allShown&&typeof mark==='function')mark('g9c');
  }
  draw();
+ /* the explorer's key: all six pages at once, without choosing them */
+ function showDocs(){if(allShown)return;allShown=true;DOCS.forEach(function(d,i){open[i]=true});cur=-1;draw();
+  var O=$('polOut');O.className='mpanel has';
+  O.innerHTML='<span class="hd">All six pages</span>'+DOCS.map(function(d){return '<b>'+esc(d.t)+'.</b> '+esc(d.s)+'<br>'+esc(d.d)+'<br><span class="flag">Missing: '+esc(d.miss)+'</span>'}).join('<br><br>');
+  var b=$('polDShow');if(b)b.disabled=true;var m=$('polDMsg');if(m)m.textContent='Key shown without an answer.'}
+ var PDS=$('polDShow');if(PDS)PDS.addEventListener('click',function(){showing(showDocs);focusOn($('polOut'))});
+ REVEALS.push(showDocs);
 
  /* the commit: two questions on one lock. Key 1 is d (FACTS finra-ai-records-open); key 2 is the retention page. */
  var A=$('polA'),B=$('polB'); if(!A||!B) return;
@@ -2962,8 +2989,8 @@ var BRIDGE=[
   h+='<p style="margin:8px 0 0">'+(ans?(b===KB?'<span class="good">\u2713 Yes.</span> It is the one page that turns an open regulatory question into a decided firm practice.':'<span class="flag">\u2717</span> '+esc(DOCS[b].t)+' matters, and it does not say how long a transcript is kept or who may delete it. The retention rule does. If the vendor deletes on its own schedule and your policy is silent, the vendor has made your firm\u2019s decision.'):'The retention rule that names these records. It is the one page that turns an open regulatory question into a decided firm practice.')+'</p>';
   var O=$('polQOut');O.className='mpanel has';O.innerHTML=h;
  }
- lk=wireLock({lock:$('polLock'),show:$('polShow'),msg:$('polMsg'),empty:function(){return PA.one()<0||PB.one()<0},
-  emptyMsg:'Answer both questions first, or use the other button to see both answers without choosing.',reveal:reveal});
+ lk=wireLock({lock:$('polLock'),show:$('polShow'),msg:$('polMsg'),out:$('polQOut'),empty:function(){return PA.one()<0||PB.one()<0},
+  emptyMsg:'Answer both questions first, or use the other button to see the key without answering.',reveal:reveal});
 })();
 
 /* ================= 2. Meaning space map (Cole vocabulary) ================= */
@@ -3185,8 +3212,16 @@ var CSNOTE={
   h+='<br>'+(flag?'<span class="flag">Confusable pair. '+CSNOTE[a.cs]+'</span>'
     :'<span class="good">No confusable pair in the top three for this term.</span>');
   O.className='mpanel has';O.innerHTML=h;
-  seen[i]=1;if(Object.keys(seen).length>=4&&typeof mark==='function')mark('g2');
+  seen[i]=1;if(Object.keys(seen).length>=4&&!s2shown&&typeof mark==='function')mark('g2');
  }
+ /* the explorer's key: the four marked pairs and why a retriever cannot tell them apart */
+ var s2shown=false;
+ function s2key(){if(s2shown)return;s2shown=true;
+  var NAMES={conv:'in-plan Roth conversion / IRA Roth conversion',ben:'primary / contingent beneficiary',care:'independent / assisted living',wolf:'alligator / crocodile'};
+  O.className='mpanel has';O.innerHTML='<span class="hd">The four marked pairs</span>'+['conv','ben','care','wolf'].map(function(k){return '<b>'+esc(NAMES[k])+'.</b> '+CSNOTE[k]}).join('<br><br>');
+  var b=$('s2Show');if(b)b.disabled=true;var m=$('s2Msg');if(m)m.textContent='Key shown without an answer.'}
+ var S2B=$('s2Show');if(S2B)S2B.addEventListener('click',function(){showing(s2key);focusOn(O)});
+ REVEALS.push(s2key);
  [].slice.call(W.querySelectorAll('.mp')).forEach(function(g){
   g.addEventListener('click',function(){pick(parseInt(g.dataset.i,10))});
   g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(parseInt(g.dataset.i,10))}});
@@ -3267,8 +3302,8 @@ function rank(q){var qv=vec(q);
   h+='<details style="margin-top:12px"><summary>Six more pairs that sound alike: five from this file, one from Wolfram</summary><dl class="gloss">'+PAIRS.map(function(p){return '<dt>'+esc(p.t)+'</dt><dd>'+esc(p.w)+'</dd>'}).join('')+'</dl></details>';
   O.className='mpanel has';O.innerHTML=h;
  }
- var lk=wireLock({lock:$('pairLock'),show:$('pairShow'),msg:$('pairMsg'),gate:'g3',
-  empty:function(){return P.get().length!==2},emptyMsg:'Choose two documents first, or use the other button to see the ranking without a pick.',reveal:reveal});
+ var lk=wireLock({lock:$('pairLock'),show:$('pairShow'),msg:$('pairMsg'),out:$('pairOut'),gate:'g3',
+  empty:function(){return P.get().length!==2},emptyMsg:'Choose two documents first, or use the other button to see the key without answering.',reveal:reveal});
 })();
 var PRESET=[
  {q:'does the dunmore 401k permit a roth conversion',l:'Does the Dunmore 401(k) permit a Roth conversion?',v:'fail',
@@ -3309,11 +3344,13 @@ var PRESET=[
   else if(s===top)fb='A fair choice on its face: the memo is the only document whose whole subject is the Roth conversion, and the ranker agrees with you, '+a+' to '+b+'. It was written on 3 October 2024. The plan description was amended on '+esc(COLEv('spdAmended'))+' and says the opposite. The memo was true when written.';
   else if(s==='D1')fb='The 2025 review notes mention that the conversion was deferred, and say nothing about what the plan allows. They rank third, at '+d1+'. The plan’s own description, D3, is the document that can answer this.';
   else fb='That passage scores '+sc(r,s)+' against this question. The governing document is D3, the plan description as amended on '+esc(COLEv('spdAmended'))+'; the ranker puts the 2024 memo first, '+a+' to '+b+'.';
+  /* the second pick gets its own clause when the first was not the governing document */
+  if(ans&&s!==GOV)fb+=(w===top?' Your pick for first place was right: the memo.':' Your pick for first place, '+w+', scores '+sc(r,w)+'; the memo, '+top+', ranked first.');
   RES.innerHTML=h+'<p class="fbk shown">'+fb+'</p>';RES.style.display='block';LAB.style.display='block';
   if(ans){try{RES.focus()}catch(e){}}
  }
- lk=wireLock({lock:$('qLock'),show:$('qShow'),msg:$('qMsg'),gate:'g4',reveal:reveal,
-  empty:function(){return PS.one()<0||PW.one()<0},emptyMsg:'Pick one passage in each row first, or use the other button to see the ranking without picking.'});
+ lk=wireLock({lock:$('qLock'),show:$('qShow'),msg:$('qMsg'),out:$('qRes'),gate:'g4',reveal:reveal,
+  empty:function(){return PS.one()<0||PW.one()<0},emptyMsg:'Pick one passage in each row first, or use the other button to see the key without answering.'});
  function ranked(q,r){
   var h='<span class="hd">Query: '+esc(q)+'</span>';
   r.slice(0,4).forEach(function(x,i){
@@ -3444,8 +3481,8 @@ drawHall();
   drawHall(n===null?undefined:n);
   if(ans){try{K.focus()}catch(e){}}
  }
- lk=wireLock({lock:$('grLock'),show:$('grShow'),msg:$('grMsg'),gate:'g5',reveal:reveal,
-  empty:function(){return val()===null},emptyMsg:'Type a whole number from 0 to 100 first, or use the other button to see the figures without one.'});
+ lk=wireLock({lock:$('grLock'),show:$('grShow'),msg:$('grMsg'),out:$('grKey'),gate:'g5',reveal:reveal,
+  empty:function(){return val()===null},emptyMsg:'Type a whole number from 0 to 100 first, or use the other button to see the key without answering.'});
 })();
 
 /* ================= 8. Grounding compared with fine-tuning: the Tuesday test ================= */
@@ -3547,7 +3584,7 @@ var CHAIN=[
   c.skip.forEach(function(d){s+='· '+esc(d)+'<br>'});
   s+='<br><span class="hd">First seen by a person</span>'+(c.v.indexOf('Never')===0?'<span class="flag">':'<span class="good">')+esc(c.v)+'</span>';
   O.className='mpanel has';O.innerHTML=s;
-  if(Object.keys(seen).length===CHAIN.length&&typeof mark==='function')mark('g7');
+  if(Object.keys(seen).length===CHAIN.length&&lk&&lk.answered()&&typeof mark==='function')mark('g7');
  }
  draw();
  /* the commit: who notices first, five stages, locked together */
@@ -3571,8 +3608,8 @@ var CHAIN=[
   shown=true;draw();
   O.innerHTML='<span class="hd">The stage</span><span class="nil">Choose a stage on the chain: what the tool does, the check before it moves on, what skipping costs.</span>';
  }
- lk=wireLock({lock:$('chLock'),show:$('chShow'),msg:$('chMsg'),empty:function(){return PK.some(function(p){return p.one()<0})},
-  emptyMsg:'Choose one for each of the five stages first, or use the other button to see who notices without answering.',reveal:reveal});
+ lk=wireLock({lock:$('chLock'),show:$('chShow'),msg:$('chMsg'),out:$('chTally'),empty:function(){return PK.some(function(p){return p.one()<0})},
+  emptyMsg:'Choose one for each of the five stages first, or use the other button to see the key without answering.',reveal:reveal});
 })();
 
 /* ================= 9c. The intake questionnaire: a prep prompt built from areas ================= */
@@ -3592,7 +3629,7 @@ var CHAIN=[
    'Before you draft, ask me up to five questions about the meeting that would change the list.\n'+
    'Do not invent any fact about the people in the meeting; leave a blank where one is needed.\n'+
    'Format: one heading per area, the questions as a numbered list, the documents as a checklist.';
-  if(typeof mark==='function')mark('ga2');
+  if(lk&&lk.answered()&&typeof mark==='function')mark('ga2');
  }
  MEET.forEach(function(m){var b=document.createElement('button');b.className='btn sel mini';b.type='button';b.textContent=m.t;
   b.onclick=function(){meet=m;[].slice.call(M.children).forEach(function(c){c.classList.toggle('act',c===b)});build()};M.appendChild(b)});
@@ -3620,8 +3657,9 @@ var CHAIN=[
   h+='</div>';
   if(ans)BOX.forEach(function(x,i){if(g.indexOf(i)<0){x.l.classList.add('came');x.l.title='Came up in the meeting'}});
   $('ppKey').className='mpanel has';$('ppKey').innerHTML=h;
+  if(ans&&meet&&AREAS.filter(function(a){return on[a]}).length>=2&&typeof mark==='function')mark('ga2');
  }
- lk=wireLock({lock:$('ppLock'),show:$('ppShow'),msg:$('ppLMsg'),empty:function(){return ticks().length===0},emptyMsg:'Tick at least one area first, or use the other button to see what came up without a list.',reveal:reveal});
+ lk=wireLock({lock:$('ppLock'),show:$('ppShow'),msg:$('ppLMsg'),out:$('ppKey'),empty:function(){return ticks().length===0},emptyMsg:'Tick at least one area first, or use the other button to see the key without answering.',reveal:reveal});
  B.onclick=function(){
   var txt=O.textContent;
   function ok(){MS.textContent='Copied.';setTimeout(function(){MS.textContent=''},2500)}
@@ -3814,8 +3852,8 @@ var SIFAIL=['ranked by priority','“this week” became “Fri 10/16”','two t
   h+='<span class="striplab">The instruction as filed on the Case 3 page, all five'+(ans?'; yours are marked':'')+'</span><ol class="fails">'+SIRULES.map(function(t,i){return '<li>'+(mine.indexOf(i+1)>=0?'<b>● yours.</b> ':'')+esc(t)+'</li>'}).join('')+'</ol>';
   O.innerHTML=h;if(ans){try{O.focus()}catch(e){}}
  }
- lk=wireLock({lock:$('siLock'),show:$('siShow'),msg:M,gate:'g8',reveal:reveal,
-  empty:function(){return P.get().length!==3},emptyMsg:'Pick exactly three rules first, or use the other button to see the coverage without picking.'});
+ lk=wireLock({lock:$('siLock'),show:$('siShow'),msg:M,out:O,gate:'g8',reveal:reveal,
+  empty:function(){return P.get().length!==3},emptyMsg:'Pick exactly three rules first, or use the other button to see the key without answering.'});
 })();
 /* ---- the four stages as a funnel: six turns in, five out ----------------
    The syllabus writes this bullet as an arrow diagram. Drawn as one, the
@@ -3937,8 +3975,8 @@ var CHKI=[
   h+='<p style="margin:10px 0 0">'+(ans?'<b>Caught '+caught+' of 2, flagged '+stand+' that stand'+'.</b> ':'')+'<span class="good">Both planted errors are plausible, short and confident. That is what a summariser\u2019s mistakes look like, and why the check is against the transcript and not against your memory of the meeting.</span></p>';
   O.className='mpanel has';O.innerHTML=h;
  }
- lk=wireLock({lock:$('chkLock'),show:$('chkShow'),msg:$('chkMsg'),gate:'ga6',empty:empty,
-  emptyMsg:'Flag at least one line and give each flagged line a turn, or use the other button to see the key without marking.',reveal:reveal});
+ lk=wireLock({lock:$('chkLock'),show:$('chkShow'),msg:$('chkMsg'),out:O,gate:'ga6',empty:empty,
+  emptyMsg:'Flag at least one line and give each flagged line a turn, or use the other button to see the key without answering.',reveal:reveal});
 })();
 
 /* ================= 10b. Prepare the summary before it goes in ================= */
@@ -4003,8 +4041,8 @@ function prepText(){
   var S=$('sumBlock');if(S)S.innerHTML=esc(prepText()).replace(/\n/g,'<br>');
   if(ans){try{O.focus()}catch(e){}}
  }
- lk=wireLock({lock:$('prepLock'),show:$('prepShow'),msg:$('prepMsg'),gate:'g9b',reveal:reveal,
-  empty:function(){return NM.one()<0},emptyMsg:'Answer the question about names first (flagging no statement is allowed), or use the other button to see the prepared copy without answering.'});
+ lk=wireLock({lock:$('prepLock'),show:$('prepShow'),msg:$('prepMsg'),out:O,gate:'g9b',reveal:reveal,
+  empty:function(){return NM.one()<0},emptyMsg:'Answer the question about names first (flagging no statement is allowed), or use the other button to see the key without answering.'});
 })();
 
 /* ===== 10d. The section 05 run: three prompts, each copied together with the prepared copy ===== */
@@ -4110,8 +4148,8 @@ var OFFEX=[
   $('adFig').style.display='block';
   if(ans){try{K.focus()}catch(e){}}
  }
- lk=wireLock({lock:$('adLock'),show:$('adShow'),msg:$('adMsg'),gate:'ga3',reveal:reveal,empty:function(){return val()===null},
-  emptyMsg:'Type a number from 0 to 100 first, or use the other button to see the figure without one.'});
+ lk=wireLock({lock:$('adLock'),show:$('adShow'),msg:$('adMsg'),out:K,gate:'ga3',reveal:reveal,empty:function(){return val()===null},
+  emptyMsg:'Type a number from 0 to 100 first, or use the other button to see the key without answering.'});
 })();
 
 /* ================= 12. What goes into the tool ================= */
@@ -4175,9 +4213,10 @@ var VOTES=[{k:'more',t:'I check more'},{k:'same',t:'I check the same'},{k:'less'
 var v1=null,v2=null;
 /* The complication's three figures are read from the live ranker, so they cannot drift from Part O. */
 var S2R=(function(){var r=rank(PRESET[0].q);return {a:n1(r[0].s*100),b:n1(r[1].s*100),m:n1((r[0].s-r[1].s)/r[0].s*100)}})();
+var vShown=false;
 function showDefence(){
  var D=$('defence');if(!D)return;
- if(v1===null&&!document.body.classList.contains('reveal'))return;
+ if(v1===null&&!vShown)return;
  D.className='mpanel has keyhide';
  D.innerHTML='<span class="hd">The case for each side</span>'+
   '<span class="good">If you voted "check more":</span> a citation converts an unfalsifiable claim into a falsifiable one. Before grounding you could only assess plausibility. Now you can open the document. That is what section 02 showed: opening the top passage put a date on the memo, '+COLEv('memoDate')+', and a reader who knew the plan had been amended since could see it was out of date.<br><br>'+
@@ -4188,7 +4227,7 @@ function showDefence(){
 }
 function showRevote(){
  var R=$('revoteOut');if(!R)return;
- if(v2===null&&!document.body.classList.contains('reveal'))return;
+ if(v2===null&&!vShown)return;
  var moved=(v1!==null&&v2!==null&&v1!==v2);
  var h='<span class="hd">Your delta</span>';
  if(v1===null||v2===null){h+='<span class="nil">Both votes required to compute a delta.</span>'}
@@ -4205,7 +4244,7 @@ function showRevote(){
   var b=document.createElement('button');b.className='btn sel mini';b.type='button';b.textContent=v.t;
   b.onclick=function(){
    if(v1!==null)return;
-   v1=i;
+   v1=i;var vs=$('voteShow');if(vs)vs.disabled=true;
    [].slice.call(B.children).forEach(function(c,j){c.classList.toggle('act',j===i);if(j!==i)c.classList.add('done')});
    O.className='mpanel has';
    O.innerHTML='<span class="hd">Vote one, locked</span>'+esc(v.t)+'<br><span style="color:var(--muted)">Locked. You cannot change this one. Read the case for each side below, then re-vote.</span>';
@@ -4223,7 +4262,12 @@ function showRevote(){
   RB.appendChild(b)});
 })();
 
-REVEALS.push(showDefence,showRevote);
+/* the key without a vote: both sides and the complication open, the votes close, nothing is ticked */
+function voteKey(){if(vShown)return;vShown=true;
+ [].slice.call(document.querySelectorAll('#voteBtns button,#revoteBtns button')).forEach(function(b){b.disabled=true});
+ showDefence();showRevote();var vs=$('voteShow');if(vs)vs.disabled=true;var m=$('voteMsg');if(m)m.textContent='Key shown without an answer.'}
+(function(){var vs=$('voteShow');if(vs)vs.addEventListener('click',function(){showing(voteKey);focusOn($('defence'))})})();
+REVEALS.push(voteKey);
 /* ================= 16a. Closing check: hand it over, or keep it ================= */
 /* Three Cole steps against one question (what could you open to check the
    tool's output), then two written lines. Keys: step 1 a line in the transcript
@@ -4257,7 +4301,7 @@ REVEALS.push(showDefence,showRevote);
   O.innerHTML=h;
   if(ans){$('clT0').addEventListener('change',function(){$('clNone').style.display=this.checked?'none':''});try{O.focus()}catch(e){}}
  }
- lk=wireLock({lock:$('clGo'),show:$('clShow'),msg:$('clMsg'),gate:'g12',reveal:reveal,
+ lk=wireLock({lock:$('clGo'),show:$('clShow'),msg:$('clMsg'),out:O,gate:'g12',reveal:reveal,
   empty:function(){return !B0.value.trim()||!B1.value.trim()},emptyMsg:'Write both lines first (the three picks can be left blank), or use the other button to see the key without answering.'});
  [B0,B1].forEach(function(x){x.addEventListener('input',function(){lk.upd()})});
 })();
@@ -4304,22 +4348,15 @@ var CKL=[
 /* ===== family 1: work-along gates — completion feedback only (pedagogy R10) ===== */
 var __done={};
 function mark(id){
+  if(SHOWING)return;
   if(__done[id])return; __done[id]=1;
   var c=document.querySelector('[data-gate="'+id+'"]');
   if(!c)return;
   c.classList.add('done');
   var m=c.querySelector('.mk'); if(m)m.textContent='\u2713';
 }
-document.addEventListener('keydown',function(e){
-  /* DW-064. No key bound here fires while a typing surface has focus. Without
-     this the override fired from inside a text box, and a capital U revealed
-     every withheld panel. */
-  var ae=document.activeElement,tg=(ae&&ae.tagName)||'';
-  if(tg==='TEXTAREA'||tg==='INPUT'||(ae&&ae.isContentEditable))return;
-  if(e.shiftKey&&(e.key==='U'||e.key==='u')){
-    [].slice.call(document.querySelectorAll('[data-gate]')).forEach(function(c){mark(c.dataset.gate)});
-  }
-});
+/* Shift+U used to tick every work-along cue here. Under the control standard it ticks none: the
+   one handler above opens the keys through showing(), and mark() returns while it runs. */
 
 /* APXCORE:BEGIN generated-by=scripts/build-appendix.mjs */
 window.__coreMins=61;
@@ -4349,13 +4386,15 @@ window.__coreMins=61;
     })}
     sync(cards);
   }
+  /* one pressed state: Core only, or one depth (S3-P7-19) */
+  function paintBar(){[].slice.call(bar.querySelectorAll('button')).forEach(function(x){
+    var on=x.dataset.core!==undefined?coreOnly:(!coreOnly&&parseInt(x.dataset.level,10)===level);
+    x.classList.toggle('on',on);x.setAttribute('aria-pressed',on?'true':'false')})}
   bar.addEventListener('click',function(e){
     var b=e.target.closest('button'); if(!b) return;
-    if(b.dataset.core!==undefined){ coreOnly=!coreOnly; b.classList.toggle('on',coreOnly); }
-    else { level=parseInt(b.dataset.level,10); coreOnly=false;
-      [].slice.call(bar.querySelectorAll('button.core')).forEach(function(x){x.classList.remove('on')});
-      [].slice.call(bar.querySelectorAll('button[data-level]')).forEach(function(x){x.classList.toggle('on',x===b)}); }
-    apply();
+    if(b.dataset.core!==undefined){ coreOnly=!coreOnly; }
+    else { level=parseInt(b.dataset.level,10); coreOnly=false; }
+    paintBar();apply();
   });
 
   /* A link from another lesson can target an appendix section by id. The
@@ -4366,7 +4405,7 @@ window.__coreMins=61;
     var sec=document.getElementById(id);
     if(!sec||!sec.classList.contains('apx')) return;
     var want=ORDER.indexOf(sec.dataset.tier||'standard'); if(want<0) want=1;
-    if(coreOnly||level<want){ coreOnly=false; level=Math.max(level,want); apply(); }
+    if(coreOnly||level<want){ coreOnly=false; level=Math.max(level,want); paintBar(); apply(); }
     sec.scrollIntoView();
   }
   apply();
