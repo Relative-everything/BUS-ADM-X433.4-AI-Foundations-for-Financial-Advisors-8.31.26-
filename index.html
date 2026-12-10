@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BUS ADM X433.4 — AI Foundations for Financial Advisors</title>
+<title>BUS ADM X433.4: AI Foundations for Financial Advisors</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -810,7 +810,12 @@ table.ctab td,table.ctab th{padding:7px 10px 7px 0}
 /* ===== generated case block, injected by scripts/inject-case.mjs =====
    Layout only. Every figure inside the sentinels comes from CASE.md through
    scripts/case-facts.json; nothing here is a case fact. */
-#caseBtn.casefab{position:fixed;right:14px;bottom:56px;z-index:60}
+/* The hub has no top bar, so its Case facts button floats: top right, where the page's top
+   padding is empty at load (at the bottom it covered the first card at 390 and 1024 px), and
+   gone while the panel it opens is open, whose own Close buttons close it. Print hides it
+   through the generated rule. */
+#caseBtn.casefab{position:fixed;right:14px;top:14px;z-index:60}
+#caseBtn.casefab[aria-expanded="true"]{display:none}
 .case-tabs{display:flex;gap:6px;margin:0 0 16px;border-bottom:1px solid var(--line)}
 .case-tab{font-family:var(--font-ui);font-size:var(--fs-label);
   background:none;border:none;border-bottom:2px solid transparent;
@@ -852,12 +857,6 @@ a.sx:focus-visible{outline:2.5px solid var(--on);outline-offset:3px}
 .sx p{font-size:var(--fs-small);line-height:1.5;color:var(--muted);margin:6px 0 0;max-width:60ch}
 .sessions.cases a.sx.cx{border-left:6px solid #6b1f2a}
 .sx.cx .no{color:#6b1f2a}
-
-.sx.soon{opacity:.55;pointer-events:none;border-style:dashed}
-
-.tag{font-family:var(--font-ui);font-size:var(--fs-label);
-  padding:3px 8px;border-radius:var(--radius-sm);font-weight:600;background:var(--on-bg);color:var(--on)}
-.tag.soon{background:var(--off-bg);color:var(--muted)}
 
 .note{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-md);padding:20px 24px;margin:24px 0}
 .note.on{border-color:var(--on);background:var(--on-bg)}
@@ -1312,83 +1311,81 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </script>
 <!-- CASE:END cole-household -->
 
-  <p class="case-dnote">Every tax and legal characterisation attached to this case is posed in the lessons as a question to verify against primary authority, not as a holding. The four figures labelled [L] are the weakest in the case file.</p>
+  <p class="case-dnote">Every tax and legal characterisation attached to this case is posed in the lessons as a question to verify against primary authority, not as a holding.</p>
   <div class="row" style="margin-top:18px"><button class="btn ghost" id="caseClose">Close</button></div>
 </div></div>
-<!-- The dialog controller used to be here, in six hand-written copies. It is
-     generated into the CASE span above now, so all six files run one
-     implementation: focus trapped while open, returned on close, the page
-     behind it hidden from a screen reader, and the second affordance that opens
-     the same content in its own tab. Edit scripts/inject-case.mjs. -->
+<!-- The case panel's controller is generated into the CASE span above by
+     scripts/inject-case.mjs. It is a side panel, not a dialog: focus is not
+     trapped, and the page behind it stays readable. Edit the generator. -->
 <div class="wrap">
 
   <div class="eyebrow">UC Berkeley Extension</div>
   <h1>AI Foundations for Financial Advisors</h1>
-  <p class="lede">BUS ADM X433.4 &mdash; five sessions building from next-token prediction to a deployed workflow you can defend to a regulator, plus a self-paced setup page to start with.</p>
+  <p class="lede">BUS ADM X433.4. Five sessions, from how a language model produces an answer to a workflow of your own that you can hand to a colleague and explain to an examiner, plus a self-paced setup page to do first.</p>
 
-  <p>Each lesson has a core of about an hour and an optional appendix. A control at the top of each lesson sets how much of the appendix shows.</p>
+  <p>Do the setup page first: it has no appendix. Each session page then has a core of about an hour and an optional appendix, and a control at the top of the page sets how much of the appendix shows. In every section you commit to an answer before the page shows its own. Nothing you type is saved, so copy out what you want to keep.</p>
 
   <h2>Sessions</h2>
   <div class="sessions">
 
-    <a class="sx" href="session-0.1/">
+    <a class="sx" href="session-0.1/index.html">
       <div class="top">
-        <span class="no">Start here</span><span class="tag">Published</span>
+        <span class="no">Start here</span>
         <span class="dt">Self-paced &middot; about an hour</span>
       </div>
-      <h3>Start here: setup</h3>
-      <p>Set up your own paid Claude account and click through every menu you will use: the model picker, projects, custom instructions, search and research, connectors, skills, incognito and memory. A baseline timing worksheet and a twelve-term vocabulary card come with it.</p>
+      <h3>Start here: setup and click-along</h3>
+      <p>Set up your own paid Claude account and click through every menu you will use: the model picker and effort, projects, custom instructions, search and research, connectors, skills, incognito and memory. Each section opens with a question to answer first. A baseline timing worksheet and a twelve-term vocabulary card come with it.</p>
     </a>
 
-    <a class="sx" href="session-1/">
+    <a class="sx" href="session-1/index.html">
       <div class="top">
-        <span class="no">Session 1</span><span class="tag">Published</span>
+        <span class="no">Session 1</span>
         <span class="dt">First meeting</span>
       </div>
       <h3>Prediction, Model Tiers, and the Cost of Using Them</h3>
-      <p>Build next-token prediction by hand, then price it against a real planning practice. Sampling, embeddings, the counting failure, and the nine sampler controls.</p>
+      <p>Why a model writes a fluent answer that can be wrong. You rank the facts of a client intake before the finished summary opens, build a sentence one word at a time, ask one question three times, sort what never goes into a tool, set up your own account for the case task, and argue whether a client must be told. The appendix goes further into the mechanism, the model tiers and what a practice pays.</p>
     </a>
 
-    <a class="sx" href="session-2/">
+    <a class="sx" href="session-2/index.html">
       <div class="top">
-        <span class="no">Session 2</span><span class="tag">Published</span>
+        <span class="no">Session 2</span>
         <span class="dt">Second meeting</span>
       </div>
       <h3>Practical AI Usage in Daily Advisory Workflows</h3>
-      <p>Prompting patterns, role framing, and where these tools earn their keep inside the work you already do.</p>
+      <p>Writing a request whose answer can be checked. You find the wrong citation in a client email, mark up an old prompt before it runs on a current model, draw the line on what a tool may do without you across the seven steps of the planning process, build a delegation brief with its approval points, and run four checks on a citation.</p>
     </a>
 
-    <a class="sx" href="session-3/">
+    <a class="sx" href="session-3/index.html">
       <div class="top">
-        <span class="no">Session 3</span><span class="tag">Published</span>
+        <span class="no">Session 3</span>
         <span class="dt">Third meeting</span>
       </div>
       <h3>Gathering and Documenting Client Information</h3>
-      <p>Discovery, note-taking tools, retrieval, and documenting what the tool did so the file stands up later.</p>
+      <p>Handing the model your own documents, and measuring what that fixes and what it does not. You list a meeting&rsquo;s follow-up tasks from its transcript, see how retrieval picks a passage and when it picks the wrong one, set the standing instruction for a note-taker, and prepare a meeting summary so that what was said in confidence never reaches the tool.</p>
     </a>
 
-    <a class="sx" href="session-4/">
+    <a class="sx" href="session-4/index.html">
       <div class="top">
-        <span class="no">Session 4</span><span class="tag">Published</span>
-        <span class="dt">Date to be confirmed</span>
+        <span class="no">Session 4</span>
+        <span class="dt">Fourth meeting</span>
       </div>
       <h3>Compliance, Security and Responsible Use</h3>
-      <p>Supervision, retention, vendor obligations, and the failure modes that turn into enforcement.</p>
+      <p>The rules that bind you and the client data they protect. You test whether a client file with its names replaced still points to one household, find the moment a leak starts the notice clock, judge which records an examiner can re-check, meet an instruction hidden in an email an assistant reads, and mark the clauses of a draft AI use policy that an examiner could not check.</p>
     </a>
 
-    <a class="sx" href="session-5/">
+    <a class="sx" href="session-5/index.html">
       <div class="top">
-        <span class="no">Session 5</span><span class="tag">Published</span>
+        <span class="no">Session 5</span>
         <span class="dt">Final meeting</span>
       </div>
       <h3>Final Project and Advisor Use Case Deep Dive</h3>
-      <p>The tools change; the judgment does not. Explain a stranger&rsquo;s workflow, break it, improve it, measure it, see how a firm runs fifteen of them from one repository, and name what stays human.</p>
+      <p>What you do when the model under your workflow is retired. You find the step that stopped when a client one-pager&rsquo;s model was retired, check a firm&rsquo;s tool list against the vendors&rsquo; retirement dates, set a clock against the feeling of working faster, sort the moments of a client meeting into what a tool can draft and what only you can do, and weigh whether your value moves to the relationship. The meeting also holds the final project talks; the appendix has you explain, break and improve a stranger&rsquo;s workflow.</p>
     </a>
 
   </div>
 
   <h2>Case files</h2>
-  <p class="dim" style="font-size:var(--fs-small);margin:-6px 0 14px">One case file per session, opened before class: a finished advisor deliverable set up as a problem, your call first, then how it was built. Every figure is synthetic (the Cole household).</p>
+  <p class="dim" style="font-size:var(--fs-small);margin:-6px 0 14px">One case file per session, worked before the lesson: a finished advisor deliverable set up as a problem, your call first, then how it was built. Every figure is synthetic (the Cole household).</p>
   <div class="sessions cases">
     <a class="sx cx" href="cases/case-1.html"><div class="top"><span class="no">Case 1</span><span class="dt">Open before Session 1</span></div><h3>Intake Summary and Risk-Profile Letter</h3></a>
     <a class="sx cx" href="cases/case-2.html"><div class="top"><span class="no">Case 2</span><span class="dt">Open before Session 2</span></div><h3>Roth Conversion Email and Citation Log</h3></a>
@@ -1399,15 +1396,15 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   <h2>Course rule on client data</h2>
   <div class="note">
-    <p><b>No real client data or personally identifying information enters any AI tool at any point in this course</b> &mdash; including the build transcript.</p>
+    <p><b>No real client data or personally identifying information enters any AI tool at any point in this course</b>, including the record of how you built your project.</p>
     <p class="dim" style="font-size:var(--fs-small)">Every client example in these lessons uses one synthetic household, the Cole case, constructed for this course. No real client data appears anywhere on this site.</p>
   </div>
 
   <footer>
-    <p>BUS ADM X433.4 &mdash; AI Foundations for Financial Advisors &middot; UC Berkeley Extension &middot; Instructor: Jared Winkers</p>
+    <p>BUS ADM X433.4: AI Foundations for Financial Advisors &middot; UC Berkeley Extension &middot; Instructor: Jared Winkers</p>
     <p>Capability and pricing figures reflect published data as of the date noted in each lesson. Verify every benchmark and price before relying on it.</p>
   
-  <p class="stamp">Last updated 2026-12-10. <a href="changelog/">What changed</a></p>
+  <p class="stamp">Last updated 2026-12-10. <a href="changelog/index.html">What changed</a></p>
 </footer>
 
 </div>
