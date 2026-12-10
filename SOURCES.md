@@ -317,6 +317,7 @@ scope: The 2024 amendments, read in the Federal Register (89 FR 47688, published
 used_for.session-4: what counts as nonpublic personal information (section 02); that the firm oversees the vendor (Appendices D2 and D3); the written incident response program, the 30-day notice and the 72-hour policy sentence (sections 03 and 07)
 used_for.session-3: the privacy notice, the written incident response programme and the 30-day notification, named in Appendix C9 as obligations owed apart from any note-taker and taught in Session 4
 used_for.session-5: the service-provider reading behind the Where question for a note-taker or a CRM automation (Appendix E10)
+used_for.case-4: the two quoted sentences, 17 CFR 248.30(a)(4)(iii) and 248.30(a)(5)(i), and the written incident response program at 248.30(a)(3), behind questions 3a and 3b, the basis sort on Document 4D and the three closing numbers
 ```
 
 ## src-secpri
@@ -1111,7 +1112,7 @@ retrieval_note: Opened directly on 2026-09-27: the Commercial Terms (effective 1
 used_for.session-4: the consumer training clause and its opt-out, and the business plans' exclusion from training (Appendices D2 and D3), and the Commercial Terms' exclusion of training behind a Claude API key in the Live API box (above section 00)
 used_for.session-1: the Commercial Terms' exclusion of training behind a Claude API key, in the live model console (above §01)
 used_for.session-5: the consumer training default behind the chat assistant's Where answer (Appendix E10)
-used_for.case-4: the consumer training default and the business plans' exclusion from training under the Commercial Terms, behind the second commit question and the vendor table
+used_for.case-4: the consumer training clause and its opt-out, and the business plans' exclusion from training under the Commercial Terms, behind the second commit question and the vendor table
 used_for.session-0.1: where the model training setting sits, in your Privacy Settings, and that it applies to Free, Pro and Max accounts and not to Team or Enterprise (section 00)
 last_retrieved.session-0.1: 2026-10-13
 figures.session-0.1: the setting is changed in Privacy Settings; the update applies to Free, Pro and Max and not to services under the Commercial Terms (the 28 August 2025 news post, read in full 2026-10-13); no default stated
@@ -1374,7 +1375,7 @@ figure_class:   vendor_policy
 recheck_before: every teaching of session-4 Appendix D2
 scope: "Your content is not human reviewed or otherwise used for Generative AI model training outside your domain without permission."; "Workspace does not use customer data for training models without customer's prior permission or instruction."; "User prompts are considered customer data under the Cloud Data Processing Addendum."
 used_for.session-4: Workspace prompts not used to train models and not reviewed by humans (Appendix D2)
-used_for.case-4: Workspace prompts not used to train models and not reviewed by humans, in the vendor table of the reveal
+used_for.case-4: Workspace content not human reviewed and not used for model training outside the customer's domain without permission, in the vendor table of the reveal
 ```
 
 ## src-deepseek
@@ -1918,8 +1919,8 @@ link:           https://www.ilga.gov/Documents/legislation/ilcs/documents/081505
 published:      not applicable
 last_retrieved: [UNVERIFIED, needs source]
 last_verified:
-retrieval_note: NOT RETRIEVED. ilga.gov is egress-blocked from this build environment (2026-09-27). The statutory wording in scope appears in search snippets of the statute and of Justia, the Illinois Attorney General's guidance page and a Hogan Lovells summary, all consistent. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Audit 2026-11-29: host not reachable from this build and not re-searched, being a stable identifier (DOI, statute, regulation, government or archive publication, or a fixed video); last confirmed 2026-10-27.
-confidence:     H
+retrieval_note: NOT RETRIEVED. ilga.gov is egress-blocked from this build environment (2026-09-27). The statutory wording in scope appears in search snippets of the statute and of Justia, the Illinois Attorney General's guidance page and a Hogan Lovells summary, all consistent. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Audit 2026-11-29: host not reachable from this build and not re-searched, being a stable identifier (DOI, statute, regulation, government or archive publication, or a fixed video); last confirmed 2026-10-27. Audit 2026-12-10 (semester overhaul, Pass F): findings/P5-batch-3.md could not reach ilga.gov, so no build has read the statute; confidence lowered from H to M until 815 ILCS 530/10 is read and the quoted phrase and the section carrying the Attorney General threshold are confirmed.
+confidence: M
 kind:           authority
 moving_target:  false
 scope:          Notice to affected Illinois residents "in the most expedient time possible and without unreasonable delay"; notice to the Attorney General when more than 500 Illinois residents are affected by a single breach.
@@ -2874,7 +2875,7 @@ used_for.session-5: the five-year and 30-day retention under the training settin
 last_retrieved.session-5: 2026-10-11
 figures.session-5: up to five years with the training setting on, 30 days with it off (FACTS claude-consumer-retention, from primary-domain snippets read 2026-10-11); no default stated
 used_for.case-1: that a conversation the person deletes is removed from back-end storage within 30 days, and that with the training setting on de-identified data may be kept up to five years, beside the readme’s data-handling note
-used_for.case-4: how long a personal Claude plan keeps conversations under the training setting, in the vendor table of the reveal and behind the vendor paragraph
+used_for.case-4: how long a personal Claude plan keeps conversations: up to five years, de-identified, where training is allowed, and 30 days after a conversation is deleted, in the vendor table of the reveal and behind the vendor paragraph
 used_for.session-0.1: what the Help improve Claude setting means on a personal plan: up to five years with it on, 30 days with it off, and the three named exceptions (section 00); also the Session 1 assigned reading on the reading card
 last_retrieved.session-0.1: 2026-12-08
 figures.session-0.1: up to five years with the setting on, within 30 days with it off, exceptions of two, seven and five years (FACTS claude-consumer-retention, from primary-domain snippets read 2026-10-11); no default stated
