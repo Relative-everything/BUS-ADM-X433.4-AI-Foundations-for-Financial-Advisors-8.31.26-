@@ -1,12 +1,16 @@
-# P7 findings: session-2/index.html, cases/case-2.html, instructor-notes/session-2*.md
+# P7 review: Session 2 and Case 2
 
-Independent read-only review, 2026-12-10, of Pass D (head read: aa10f33 for the two pages).
-IN PROGRESS: this file is written early and appended to; the summary is filled in last.
+Reviewer: independent read-only pass, 2026-12-10. Pages: `session-2/index.html`, `cases/case-2.html`, `instructor-notes/session-2.md`, `instructor-notes/session-2-polls.md`. Nothing else in the repository was changed; no generator was run; no writing git command was run.
 
-## Summary
+STATUS: DRAFT IN PROGRESS. Rows below are confirmed unless marked "(code read, not yet run)". Summary and counts are written last.
 
-(pending)
+## Findings (draft, being appended)
 
-## Findings
-
-(pending)
+| id | sev | where | what | evidence | proposed fix |
+|---|---|---|---|---|---|
+| S2-01 | 2 | session-2 `sDel`, report task (`#rpList`, DBRP feedback line 3 and line 6) | The report feedback tells every learner "Your assignment said to stop and ask" and "this is the approval points being honoured", whatever the learner set. On the wrong path the learner's own brief reads "Change an authority, or add one: go ahead" and "Send the email: go ahead" and the feedback still says the assignment said to stop. | Browser run 1280 wrong: `#dbBrief` shows all five approval points "go ahead"; `#rpList` row 3 feedback: "A fix you did not ask for, with an authority that is not in the pack. Your assignment said to stop and ask." Same text on the show-without-answering path. | Branch the two strings on the learner's setting: "Your assignment let it go ahead here; the key stops it" when the point was set to go ahead. |
+| S2-02 | 2 | session-2 `s12d` discussion card (line about 2511) | Leftover reference: the card says section 05 timed a check on one question; the timed live run moved to appendix B9 in this pass, and the instructor notes say so ("The live run now sits in appendix B9"). | Page text "§05 timed it on one question"; notes item 6. | Point at B9, or drop the clause. |
+| S2-03 | 3 | session-2 `sDel` `#dbGo` | Pressing "check" with every slot empty earns the outline activity ("Delegation brief 1/1") while the page says "Nothing is marked yet". The show-without-answering path therefore reports 6 of 22 done, including this one. | Browser run, all six runs: `emptyCheck` = "Still empty: RESULT, READER, WORKS FROM, DONE, REPORT, APPROVAL POINTS. Fill every slot, then check. Nothing is marked yet."; outline row immediately "Delegation brief 1/1". | Earn the check only when the check actually marks. |
+| S2-04 | 3 | instructor-notes/session-2.md, item 5 | Notes say "an empty slot is named, not blocked". The page blocks: nothing is marked until every slot is filled. | Same browser evidence as S2-03. | Change the note to "named, and the check waits until all are filled". |
+| S2-05 | 2 | instructor-notes/session-2.md, header and poll map | Minutes disagree with the page. Notes: "Core runs 63 of the 150 allocated minutes" and "Break, 10 minutes". Page budget: Break 15, Allocated 147 ("Core 63 + appendix 84"). | Page lines 2651 and 2653; notes line 3 and the "Poll map" paragraph. | Decide the break (PEDAGOGY §4 says 10) and make page and notes agree; fix the 150. |
+| S2-06 | 3 | instructor-notes/session-2.md, item 2 | Control name wrong: notes say press "Draw the room"; the button is "Draw the spread" (`#ceRoomGo`). Header still says "rebuilt on 2026-10-13 ... after Phases 6b and 9". | Page line 1851. | Rename in the note; redate the header. |

@@ -2558,6 +2558,25 @@ dl.gloss dd{margin:2px 0 0;font-size:var(--fs-small);line-height:1.5;color:var(-
 .stmt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;font-family:var(--font-reading);font-size:var(--fs-control);line-height:1.5;font-weight:400;margin:0 0 6px}
 .stmt b{font-family:var(--font-code);flex:none}
 .stmt[aria-pressed=true]::before{content:"\2691\00a0";flex:none}
+/* ===== Pass G (semester overhaul): Session 5 rebuilt sections. Each rule is scoped to its section id. ===== */
+.asofline{font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;color:var(--muted)}
+.gline{font-size:var(--fs-small);line-height:1.55;margin:10px 0 0;max-width:74ch}
+.gline:empty{display:none}
+.icons{display:flex;gap:5px;flex-wrap:wrap;margin:2px 0 8px}
+.icons i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:30px;height:34px;border:1.5px solid var(--line);border-radius:var(--radius-sm);background:var(--card);font-family:var(--font-code);font-size:var(--fs-label);font-weight:600}
+.icons i.ok{border-color:var(--on);color:var(--on);background:var(--on-bg)}
+.icons i.bad{border-color:var(--warn);color:var(--warn);border-style:dashed}
+.icons i.you{box-shadow:0 0 0 2.5px var(--gold)}
+.rowcard{border:1.5px solid var(--line);border-radius:var(--radius-md);background:var(--card);padding:9px 12px;margin:0 0 7px;font-size:var(--fs-small);line-height:1.5;min-width:0;overflow-wrap:anywhere}
+.rowcard.first{border-color:var(--warn);background:var(--warn-bg)}
+.rowcard.you{box-shadow:0 0 0 2.5px var(--gold)}
+.rowcard .rh{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;margin:0 0 3px}
+.rowcard p{margin:4px 0 0;max-width:none;font-size:var(--fs-small)}
+#s0 .s0-stop .s0-bm.bad{fill:var(--warn)}
+#s0 .s0obj{border-left:4px solid var(--gold);padding:2px 0 2px 14px;margin:14px 0}
+#sCase .c5b2{margin-top:18px;padding-top:14px;border-top:1px dashed var(--line)}
+#sCase .c5since{margin:16px 0 0}
+#sCase .c5since li{margin:5px 0}
 </style></head>
 <body>
 <div id="topbar" data-outline-bar></div>
@@ -3024,24 +3043,29 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   </div>
 </div>
 
+  <p class="big s0obj"><b>Objective.</b> By the end of this session you can take an AI workflow you did not build and say four things about it: what it is made of, which input breaks it, what change you can defend, and which written test will notice when the model under it changes.</p>
+
   <div class="panel" data-task="t-s0" data-comp="retrieval-bridge" data-commit-in="button.btn.sel">
-    <span class="do">Retrieval bridge: 3 minutes</span>
-    <h4>Session 4 Recall: Three Questions</h4>
-    <p class="hint">No notes. Say a letter for each, then click it. The answer locks.</p>
+    <span class="do">Retrieval bridge: 4 minutes</span>
+    <h4>Four Sessions, Four Questions</h4>
+    <p class="hint">No notes. One question from each session so far. Say a letter, then click it. The answer locks, and its stop on the ring lights. Getting one wrong is the point: it tells you which habit to rehearse in this session.</p>
     <div class="quiz" id="bridgeQuiz" style="margin:0;border:none;padding:0"></div>
     <span class="score" id="bridgeScore" aria-live="polite"></span>
+    <span class="striplab">The five stops &middot; a tick or a cross lands as each answer locks</span>
+    <div id="bridgeStrip"></div>
+    <p class="gline" id="bridgeGap" aria-live="polite"></p>
+    <div class="row" style="margin-top:10px"><button type="button" class="btn ghost mini" id="bridgeShow">Show the answers without answering</button></div>
   </div>
 
   <div class="panel s0-frame">
     <span class="plab">Session 5&rsquo;s one thing</span>
-    <span class="do">Do this now: 2 minutes</span>
     <h4>Five Sessions, One Judgment</h4>
-    <p class="hint">Press Advance the model a few times, then click each of the five stops.</p>
+    <p class="hint">The ring carries your four marks. Click a stop to read the habit behind it, starting with any you missed. Advance the model to see what changes in the middle and what does not.</p>
     <div class="s0-stage">
       <div class="s0-figcol">
         <div id="s0Fig" class="s0-fig"></div>
         <div class="row s0-ctl">
-          <button type="button" class="btn" id="s0Adv">Advance the model</button>
+          <button type="button" class="btn ghost" id="s0Adv">Advance the model</button>
           <div class="row s0-stops" id="s0Stops" role="group" aria-label="The five stops around the model">
             <button type="button" class="btn sel mini" data-k="0" aria-pressed="false">1 Predicts</button>
             <button type="button" class="btn sel mini" data-k="1" aria-pressed="false">2 Shape it</button>
@@ -3051,31 +3075,63 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
           </div>
         </div>
       </div>
-      <div class="mpanel" id="s0Out" aria-live="polite"><span class="hd">Around the model</span><span class="nil">Press Advance the model, then click a stop.</span></div>
+      <div class="mpanel" id="s0Out" aria-live="polite"><span class="hd">Around the model</span><span class="nil">Answer the four questions above, then click a stop.</span></div>
     </div>
+    <p class="hint" style="margin:12px 0 0">The ladder of the first four sessions ended at what an unchecked answer costs you. This session hands the whole ladder to a stranger, and asks who notices when the model itself changes.</p>
   </div>
 
   <div class="panel">
     <span class="plab">The Coles, in two lines</span>
     <ul class="pts" style="margin:0">
       <li><b>The client.</b> Meg Cole, 58, a nurse manager, and her husband David, 59, a mechanical engineer, plan to stop work at 60 and 62. They hold $2,446,000 of investable assets.</li>
-      <li><b>What is new.</b> David&rsquo;s plan now allows an in-plan Roth conversion that the prior adviser&rsquo;s 2024 memo said it did not. The open question is how much to convert, and when.</li>
+      <li><b>What is new.</b> David&rsquo;s plan now allows an in-plan Roth conversion (moving pre-tax money to Roth inside the employer plan) that the prior adviser&rsquo;s 2024 memo said it did not. The open question is how much to convert, and when.</li>
     </ul>
     <p class="hint" style="margin:12px 0 0">The Coles are synthetic: invented for this course, and not the data for your final project. The full file is behind Case facts, top right.</p>
   </div>
 
   <ul class="pts">
     <li><b>This session&rsquo;s four verbs.</b> Explain a workflow you did not build, break it on purpose, improve it in a way you can defend, and say what no tool can do.</li>
-    <li><b>Why a stranger.</b> The builder&rsquo;s memory fills every gap in the builder&rsquo;s own package. Only a cold run finds them (Session 4&rsquo;s handoff test).</li>
+    <li><b>Why a stranger.</b> The builder&rsquo;s memory fills every gap in the builder&rsquo;s own package. Only a cold run (a first run by someone who has only the written package) finds them.</li>
   </ul>
 
   <div class="cards">
-    <div class="card gold" style="grid-column:1/-1"><span class="num">Part 2</span><h4>The talk, the response and the package</h4><p>Part 2: you run the package a classmate built, improve it, and give an 8-minute talk. The talk answers five questions: what it does and the problem it solves; the design choices (tool, model tier, prompt structure, verification); where it worked and where it broke, naming the input that broke it; what you changed and the re-run result; one thing you are taking into your own practice. There is no live demo, and slides are optional. The builder then has 2 minutes to respond, and then there are 3 minutes of questions. Your Part 2 package is also one .zip file: improved/ (the revised workflow), outputs/ (outputs from the original and from the improved version), changes.txt (what broke, the breaking input, the change, the re-run result) and transcripts/ (the chats you used to learn and improve it, plus your own Part 1 build transcript).</p></div>
+    <div class="card gold" style="grid-column:1/-1"><span class="num">Part 2</span><h4>The talk, the response and the package</h4><p>Part 2: you run the handoff package (the folder a builder gives a stranger so the stranger can run the workflow) that a classmate built, improve it, and give an 8-minute talk. The talk answers five questions: what it does and the problem it solves; the design choices (tool, model tier, meaning the size and price class of the model, prompt structure, verification); where it worked and where it broke, naming the input that broke it; what you changed and the re-run result; one thing you are taking into your own practice. There is no live demo, and slides are optional. The builder then has 2 minutes to respond, and then there are 3 minutes of questions. A Part 2 package holds four things: improved/ (the revised workflow), outputs/ (outputs from the original and from the improved version), changes.txt (what broke, the breaking input, the change, the re-run result) and transcripts/ (the chats you used to learn and improve it, plus your own Part 1 build transcript).</p></div>
   </div>
 
-  <p class="src">The five-session frame and the Coles are constructed for this course <span class="conf l" data-src="src-case">L</span>. Question 1&rsquo;s retention figures: Anthropic, Is my data used for model training? <span class="conf m" data-src="src-claude-privacy-training" data-fact="claude-consumer-retention">M</span>.</p>
+  <div class="panel" id="gloss">
+    <span class="plab">Glossary &middot; the twelve terms this session adds</span>
+    <dl class="gloss">
+      <div><dt>Model id</dt><dd>The exact name a request uses for one model, such as claude-sonnet-5-5. A nickname like &ldquo;the newest Sonnet&rdquo; names a different model next month.</dd></div>
+      <div><dt>Deprecated</dt><dd>A vendor&rsquo;s word for a model that still answers and has a stop date set.</dd></div>
+      <div><dt>Retired</dt><dd>A model that no longer answers. Requests to it fail.</dd></div>
+      <div><dt>Not-sooner-than date</dt><dd>A floor the vendor prints beside an active model: it will not stop before that date. It is not a stop date.</dd></div>
+      <div><dt>Model gate</dt><dd>A line in a workflow that says which models may run it, and tells the runner to stop on any other.</dd></div>
+      <div><dt>Scorecard</dt><dd>A short list of named checks a draft must pass before it ships, in place of &ldquo;looks right&rdquo;.</dd></div>
+      <div><dt>Baseline</dt><dd>What the workflow produced before a change, measured and written down, so there is something to compare with.</dd></div>
+      <div><dt>Test set</dt><dd>A few inputs whose right answers you already know, kept so they can be run again after any change.</dd></div>
+      <div><dt>Maintenance log</dt><dd>One row per change to a workflow: the date, the model, what changed, the fix, and the re-test result.</dd></div>
+      <div><dt>Handoff package</dt><dd>The folder a builder gives a stranger: the instructions, the workflow files, sample inputs and the builder&rsquo;s own check.</dd></div>
+      <div><dt>Cold run</dt><dd>A first run by someone who has only the written package and none of the builder&rsquo;s memory.</dd></div>
+      <div><dt>Frontier</dt><dd>The uneven edge of what a model does well. A task inside it goes faster with the tool; a similar-looking task outside it goes worse.</dd></div>
+    </dl>
+    <div class="apxonly">
+    <span class="plab" style="margin-top:16px">Appendix terms</span>
+    <dl class="gloss">
+      <div><dt>readme.txt; selfcheck.txt</dt><dd>The one page a stranger reads first, and the builder&rsquo;s own record of a cold run (Appendix E7).</dd></div>
+      <div><dt>Memory entry</dt><dd>Something an assistant has saved about you from earlier chats and brings into later ones (Appendix E6).</dd></div>
+      <div><dt>Connector; plugin</dt><dd>A connector lets an assistant read or act in another system. A plugin is a bundle of connectors and skills installed together (Appendix E10).</dd></div>
+      <div><dt>Approval hold</dt><dd>A draft the tool has prepared and will not send or save until a person approves it (Appendix E10).</dd></div>
+      <div><dt>Open model&rsquo;s index</dt><dd>What a public AI search tool has gathered from public web pages (Appendix E10).</dd></div>
+      <div><dt>Skill; skill description</dt><dd>A skill is a folder holding a file named SKILL.md that teaches an assistant one task. Its description says what it does and when to use it (Appendix E11).</dd></div>
+      <div><dt>Repository; pull request</dt><dd>A repository is a shared, versioned folder of files. A pull request is a proposed change that someone else must read and approve (Appendix E11).</dd></div>
+      <div><dt>Marketplace; managed settings; allow-list</dt><dd>A marketplace is a repository that lists plugins. Managed settings are settings an organisation sets for every machine. An allow-list names what is permitted and refuses the rest (Appendix E11).</dd></div>
+    </dl>
+    </div>
+  </div>
 
-  <div class="check" data-gate="g1"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Answer all three recall questions.</div></div>
+  <p class="src">The five-session frame and the Coles are constructed for this course <span class="conf l" data-src="src-case">L</span>. The four bridge questions restate what Sessions 1 to 4 teach; question 2&rsquo;s four names are Google&rsquo;s <span class="conf h" data-src="src-google-ptcf">H</span>.</p>
+
+  <div class="check" data-gate="g1"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Answer all four recall questions, then read the stop you missed.</div></div>
 
 </section>
 
@@ -4196,6 +4252,55 @@ function wireLock(cfg){
  return {upd:upd,done:function(){return done}};
 }
 
+/* ===== as-of kit (Pass G). One constant, AS_OF, equal to the `retrieved` date of FACTS
+   claude-model-lifecycle-table-2026-12 (the week-before re-read moves both together). Every status
+   and tense on a date-bearing line is computed from the row's dates against it; nothing says "today". ===== */
+var AS_OF='2026-12-07';
+var MONL=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function dnum(iso){var q=iso.split('-');return Math.round(Date.UTC(+q[0],+q[1]-1,+q[2])/86400000)}
+function dlong(iso){var q=iso.split('-');return (+q[2])+' '+MONL[+q[1]-1]+' '+q[0]}
+function dpast(iso){return dnum(iso)<=dnum(AS_OF)}
+function tns(iso,fut,pst){return dpast(iso)?pst:fut}
+function ddist(iso){var n=dnum(iso)-dnum(AS_OF),a=Math.abs(n);return n===0?'on the day this was read':(n>0?'in '+a+' day'+(a===1?'':'s'):a+' day'+(a===1?'':'s')+' ago')}
+function plural(n,w){return n+' '+w+(n===1?'':'s')}
+all('[data-asof]').forEach(function(e){e.textContent=dlong(AS_OF)});
+/* Rows of Anthropic's lifecycle table as FACTS claude-model-lifecycle-table-2026-12 holds them, and the three
+   OpenAI API shutdown groups of FACTS openai-api-deprecations-early-2027. f = the not-sooner-than date of an
+   Active row; dep and ret = the deprecation and retirement dates of a row that has them. */
+var LIFE=[
+ {id:'claude-3-7-sonnet-20250219',l:'Sonnet 3.7',dep:'2025-10-28',ret:'2026-02-19'},
+ {id:'claude-3-5-haiku-20241022',l:'Haiku 3.5',dep:'2025-12-19',ret:'2026-02-19'},
+ {id:'claude-3-haiku-20240307',l:'Haiku 3',dep:'2026-02-19',ret:'2026-04-20'},
+ {id:'claude-sonnet-4-20250514',l:'Sonnet 4',dep:'2026-04-14',ret:'2026-06-15'},
+ {id:'claude-opus-4-20250514',l:'Opus 4',dep:'2026-04-14',ret:'2026-06-15'},
+ {id:'claude-opus-4-1-20250805',l:'Opus 4.1',dep:'2026-06-05',ret:'2026-08-05'},
+ {id:'claude-sonnet-4-5-20250929',l:'Sonnet 4.5',dep:'2026-09-30',ret:'2026-11-30'},
+ {id:'claude-opus-4-5-20251101',l:'Opus 4.5',dep:'2026-11-23',ret:'2027-01-22'},
+ {id:'claude-haiku-4-5-20251001',l:'Haiku 4.5',f:'2026-10-15'},
+ {id:'claude-opus-4-6',l:'Opus 4.6',f:'2027-02-05'},
+ {id:'claude-sonnet-4-6',l:'Sonnet 4.6',f:'2027-02-17'},
+ {id:'claude-opus-4-7',l:'Opus 4.7',f:'2027-04-16'},
+ {id:'claude-opus-4-8',l:'Opus 4.8',f:'2027-05-28'},
+ {id:'claude-fable-5',l:'Fable 5',f:'2027-06-09'},
+ {id:'claude-sonnet-5',l:'Sonnet 5',f:'2027-06-30'},
+ {id:'claude-opus-5',l:'Opus 5',f:'2027-07-24'},
+ {id:'claude-fable-5-1',l:'Fable 5.1',f:'2027-09-01'},
+ {id:'claude-opus-5-5',l:'Opus 5.5',f:'2027-09-22'},
+ {id:'claude-sonnet-5-5',l:'Sonnet 5.5',f:'2027-09-28'},
+ {id:'claude-haiku-5-5',l:'Haiku 5.5',f:'2027-10-07'},
+ {id:'claude-fable-5-2',l:'Fable 5.2',f:'2027-11-09'}
+];
+var OAI=[
+ {l:'GPT-5 family, o3 and o3-pro',ids:['gpt-5','o3'],ret:'2026-12-11'},
+ {l:'GPT-4o and GPT-4o mini',ids:['gpt-4o-2024-11-20','gpt-4o-2024-08-06'],ret:'2027-01-14'},
+ {l:'whisper-1 and the GPT-4o transcription models',ids:['whisper-1'],ret:'2027-02-26'}
+];
+function lifeRow(id){for(var i=0;i<LIFE.length;i++)if(LIFE[i].id===id)return LIFE[i];return null}
+function lifeState(r){return r.ret?(dpast(r.ret)?'Retired':'Deprecated'):'Active'}
+var CHIPDEP='<span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-lifecycle-table-2026-12">H</span>';
+var CHIPOAI='<span class="conf h" data-src="src-openai-deprecations" data-fact="openai-api-deprecations-early-2027">H</span>';
+var CHIPCASE='<span class="conf l" data-src="src-case">L</span>';
+
 /* ===== shared drag kit, 2026-10-04. Pointer Events, so one code path serves mouse, pen and
    touch; HTML5 drag-and-drop is not used (no touch, no styled ghost). Every beat that drags also
    keeps the course's click-this-then-click-that path, and both call the beat's own place(); the
@@ -4471,26 +4576,54 @@ try{
  }catch(e){}
 })();
 
-/* ---- beat 1: the bridge ---- */
+/* ---- beat 1: the bridge. One item per session, keys a, c, b, c (Pass G). Each lock marks the
+   matching stop on the strip and on the ring below; bm[k] is 'ok', 'bad' or 'shown'. ---- */
+var bm=[null,null,null,null];
+var BSTOP=['Predicts','Shape it','Reads your file','Answer for it','Hand it over'];
+var BQ=['what would make this answer wrong?','what did I leave out of the ask?','did I open the source?','could an examiner re-check this?'];
+var BUSE=['Appendices E8 and E3','Appendices E7 and E9','Appendices E10 and E3','Appendices E8 and E10'];
 var BRIDGE=[
- {q:'1. Your firm signed nothing: you clicked Accept on a personal plan. What can happen to what you type?',
-  opts:[{k:'x',t:'It is deleted when the chat ends.'},{k:'r',t:'Your click is the contract: it may be used for training and kept, at some vendors for years, unless you switch training off.'},{k:'y',t:'Nothing is kept on a personal plan.'}],a:'r',
-  fb:{x:'Not quite: (b). Session 4, §03: the plan changes the contract, not the model. On a personal plan your chats may be used for training unless you switch that off, and Claude keeps a copy up to five years if you let it train on your chats and 30 days if you do not.',
-      r:'Right: the plan buys the contract, not the model. At Claude, a personal plan keeps chats up to five years if you let it train on them and 30 days if you do not.',
-      y:'Not quite: (b). The personal plan is the one your firm never signed; the switch is yours to find.'}},
- {q:'2. Her name and her employer’s name are gone from the prompt. What can still point to her?',
-  opts:[{k:'x',t:'Nothing: without a name she is anonymous.'},{k:'r',t:'Her job and her town together.'},{k:'y',t:'Only her account number.'}],a:'r',
-  fb:{x:'Not quite: (b). A job plus a town found her in Session 4 with no name at all.',
-      r:'Right: a nurse manager at one town’s hospital system is a handful of people, and she is one of them. Facts that are not names add up.',
-      y:'Not quite: (b). An account number is one identifier; a job and a town together are another.'}},
- {q:'3. An examiner asks to re-check a memo a year on. Which record lets them?',
-  opts:[{k:'x',t:'A CRM note: used AI to draft; reviewed and sent.'},{k:'r',t:'The answer itself, with the model and setting, the date, who prepared it, and what you decided.'},{k:'y',t:'A summary of the answer in your own words.'}],a:'r',
-  fb:{x:'Not quite: (b). The note says AI was used; it lets nobody re-run anything.',
-      r:'Right: complete is not correct, but it can be re-checked. A summary repeats your reading of it.',
-      y:'Not quite: (b). If the model misread the clause, your summary repeats its error.'}}
+ {q:'1. Session 1. You ask an assistant the same question three times and get three different dates. What does that tell you?',
+  opts:[{k:'a',t:'Each run draws a new answer. Nothing was wrong with the question.'},{k:'b',t:'The question was badly worded. A clearer one returns one date.'},{k:'c',t:'The tool is faulty. A working one repeats itself.'}],a:'a',
+  fb:{a:'Right. That is why one clean answer proves little, and why the log in this session counts eight drafts, not one.',
+      b:'Not quite: (a). Reasonable, because Session 2 showed that the ask shapes the answer. A clearer ask narrows the spread; it does not remove it. Each run still draws.',
+      c:'Not quite: (a). Nothing is broken. The model predicts the next word and draws from the likely ones, so two runs can differ.'}},
+ {q:'2. Session 2. A prompt reads: “You are a CFP professional (a certified financial planner). Write a one-page meeting brief. Plain English, under 250 words.” Which of the four parts Google’s frame names is missing?',
+  opts:[{k:'a',t:'Persona'},{k:'b',t:'Task'},{k:'c',t:'Context'},{k:'d',t:'Format'}],a:'c',
+  fb:{a:'Not quite: (c). “You are a CFP professional” is the persona.',
+      b:'Not quite: (c). “Write a one-page meeting brief” is the task.',
+      c:'Right. Nothing tells the model what to read, so it writes from what a client usually looks like. Session 2’s fifth row, what counts as done, is missing as well.',
+      d:'Not quite: (c). “Plain English, under 250 words” is the format. People pick this because format is the part most often forgotten; here it is the context that is gone.'}},
+ {q:'3. Session 3. A grounded answer quotes the Coles’ 2024 memo word for word, with a citation: David’s plan does not allow an in-plan Roth conversion. The plan description amended 1 January 2026 says it does. What catches the error?',
+  opts:[{k:'a',t:'The citation. A quoted source means the answer is supported.'},{k:'b',t:'A person who opens the source and checks its date against the current plan.'},{k:'c',t:'The tool. It flags a document that has been superseded.'}],a:'b',
+  fb:{a:'Not quite: (b). The quote was real and the citation was right. The document was out of date. A citation tells you where to look, not that the answer holds.',
+      b:'Right. Fully cited, correctly quoted, wrong.',
+      c:'Not quite: (b). It gave no error message. The tool found the nearest passage, and the nearest passage was two years old.'}},
+ {q:'4. Session 4. An examiner asks to re-check a memo a year on. Which record lets them?',
+  opts:[{k:'a',t:'A note in the CRM (the client-relationship system): used AI to draft; reviewed and sent.'},{k:'b',t:'A summary of the answer in your own words.'},{k:'c',t:'The prompt as sent and the answer, with the model and setting, the source quoted, and who decided and when.'}],a:'c',
+  fb:{a:'Not quite: (c). The note says AI was used; it lets nobody re-run anything.',
+      b:'Not quite: (c). If the model misread the clause, your summary repeats its error.',
+      c:'Right: complete is not correct, but it can be re-checked. A summary repeats your reading of it.'}}
 ];
+var ringMark=function(){};
+function bridgeStrip(){
+ var e=$('bridgeStrip');if(!e)return;
+ e.innerHTML=strip(BSTOP.map(function(w,k){
+  if(k===4)return {t:'5 '+w,s:'this session'};
+  var m=bm[k];return {t:(k+1)+' '+w+(m==='ok'?' ✓':m==='bad'?' ✗':''),s:m==='ok'?'right':m==='bad'?'missed':m==='shown'?'shown':'not yet',c:m==='ok'?'k':m==='bad'?'w':''}}));
+ try{ringMark()}catch(e1){}
+}
+function bridgeGap(){
+ var g=$('bridgeGap');if(!g)return;
+ if(bm.indexOf(null)>=0){g.textContent='';return}
+ if(bm.indexOf('shown')>=0&&bm.indexOf('ok')<0&&bm.indexOf('bad')<0){g.textContent='Answers shown without a pick. Each stop on the ring below still says where its habit comes back in this session.';return}
+ var right=bm.filter(function(x){return x==='ok'}).length,miss=[];
+ bm.forEach(function(x,k){if(x==='bad')miss.push(k)});
+ g.innerHTML='<b>'+right+' of 4.</b> '+(miss.length?miss.map(function(k){return 'The stop you missed is '+(k+1)+', '+esc(BSTOP[k])+'. Its question, “'+esc(BQ[k])+'”, comes back in '+BUSE[k]+'.'}).join(' '):'This session asks whether a stranger could do the same with your package.');
+}
 if($('bridgeQuiz'))mkQuiz($('bridgeQuiz'),BRIDGE,$('bridgeScore'),'g1');
-/* after the answer locks: a wrong pick turns rust with a cross, and the right option is shown with a tick */
+bridgeStrip();
+/* after the answer locks: a wrong pick turns rust with a cross, the right option is shown with a tick, and the stop is marked */
 [].slice.call(document.querySelectorAll('#bridgeQuiz .qitem')).forEach(function(q,i){
  if(!BRIDGE[i])return;
  [].slice.call(q.querySelectorAll('.qbtns button')).forEach(function(b){
@@ -4501,9 +4634,18 @@ if($('bridgeQuiz'))mkQuiz($('bridgeQuiz'),BRIDGE,$('bridgeScore'),'g1');
    b.classList.add(ok?'s0ok':'s0bad');
    if(!ok)[].slice.call(q.querySelectorAll('.qbtns button')).forEach(function(x){
     if(x.getAttribute('data-k')===BRIDGE[i].a)x.classList.add('s0key')});
+   bm[i]=ok?'ok':'bad';bridgeStrip();bridgeGap();
   }catch(e){}});
  });
 });
+(function(){var sb=$('bridgeShow');if(!sb)return;
+ function showAll(){[].slice.call(document.querySelectorAll('#bridgeQuiz .qitem')).forEach(function(q,i){
+   if(q.classList.contains('done')||!BRIDGE[i])return;q.classList.add('done');q.setAttribute('data-s0','1');
+   [].slice.call(q.querySelectorAll('.qbtns button')).forEach(function(x){x.setAttribute('aria-disabled','true');
+     if(x.getAttribute('data-k')===BRIDGE[i].a)x.classList.add('s0key')});
+   var fb=q.querySelector('.qfb');fb.className='qfb';fb.textContent='Shown without an answer. '+BRIDGE[i].fb[BRIDGE[i].a];bm[i]='shown'});
+  sb.disabled=true;bridgeStrip();bridgeGap()}
+ sb.onclick=showAll;REVEALS.push(showAll)})();
 
 /* ---- beat 2: the ring ---- */
 var host=$('s0Fig'),out=$('s0Out'),adv=$('s0Adv'),sg=$('s0Stops');
@@ -4552,9 +4694,11 @@ var stops=POS.map(function(p,k){
  svt(g,p[0],p[1]+7,String(k+1),'s0-num','middle');
  svt(g,p[0]+p[2],p[1]+p[3],STOPS[k].w,'s0-lab','middle');
  var tk=svt(g,p[0]+16,p[1]-14,'','s0-tick','middle');
+ var bk=svt(g,p[0]-18,p[1]-14,'','s0-tick s0-bm','middle');
  g.addEventListener('click',function(){try{pick(k)}catch(e){}});
- return {g:g,tk:tk};
+ return {g:g,tk:tk,bk:bk};
 });
+ringMark=function(){for(var k=0;k<4;k++){stops[k].bk.textContent=bm[k]==='ok'?'✓':bm[k]==='bad'?'✗':'';stops[k].bk.setAttribute('class','s0-tick s0-bm'+(bm[k]==='bad'?' bad':''))}};
 var foot=svt(svg,12,322,'','s0-foot');
 
 function placeBox(w,h){
@@ -4582,7 +4726,7 @@ function paintStops(){
  var fin=nSeen()===5;
  for(var k=0;k<5;k++){
   stops[k].g.setAttribute('class','s0-stop'+(seen[k]?' seen':'')+(k===cur?' cur':''));
-  stops[k].tk.textContent=seen[k]?'✓':'';
+  stops[k].tk.textContent='';
   spokes[k].setAttribute('class','s0-spoke'+(seen[k]?' seen':'')+(k===cur?' cur':''));
  }
  ring.setAttribute('class','s0-ring'+(fin?' fin':''));
@@ -4601,7 +4745,7 @@ function render(){
  var h='',fin=nSeen()===5;
  if(mode==='start'){
   out.className='mpanel';
-  out.innerHTML='<span class="hd">Around the model</span><span class="nil">Press Advance the model, then click a stop.</span>';return;
+  out.innerHTML='<span class="hd">Around the model</span><span class="nil">Answer the four questions above, then click a stop.</span>';return;
  }
  if(mode==='adv'){
   h='<span class="hd">Advance '+nAdv+' · in the middle: '+esc(GENS[gen])+'</span>';
