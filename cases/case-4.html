@@ -971,6 +971,45 @@ a.btn{text-decoration:none;display:inline-block}
 .cf-quote .cf-flag,.cf-quote .cf-fix{white-space:normal}
 .cf-quote .cf-fix{display:inline-block;margin-top:5px}
 .readout .stats{margin:10px 0 12px}
+
+/* Pass F: the six tasks (number and unit, calendar strip, basis sort, failure hunt, three numbers) */
+.numrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
+.numrow input[type=number],.n3 input[type=number]{font-family:var(--font-code);font-size:var(--fs-body);width:6.5em;min-height:44px;padding:6px 10px;border:1.5px solid var(--line);border-radius:var(--radius-sm);background:var(--card);color:var(--ink)}
+.numrow input:focus-visible,.n3 input:focus-visible,.cal button:focus-visible{outline:2.5px solid var(--on);outline-offset:2px}
+.n3{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 14px;align-items:center;margin:8px 0}
+.n3 label{font-size:var(--fs-control);line-height:1.45}
+.hbrow{display:grid;grid-template-columns:minmax(0,1fr) 76px;gap:2px 8px;align-items:center;margin:0 0 9px}
+.hbrow .hbl{grid-column:1/-1;font-family:var(--font-ui);font-size:var(--fs-small);line-height:1.4}
+.hbrow .hbt{height:16px;border-bottom:1px solid var(--line)}
+.hbrow .hbt i{display:block;height:100%;min-width:2px;background:var(--chart-context);border-radius:0 var(--radius-sm) var(--radius-sm) 0}
+.hbrow .hbt i.s{background:var(--on)}
+.hbrow .hbt i.w{background:repeating-linear-gradient(135deg,var(--warn) 0 5px,transparent 5px 9px);border:1px solid var(--warn)}
+.hbrow .hbv{font-family:var(--font-ui);font-size:var(--fs-small);font-weight:600;font-variant-numeric:tabular-nums}
+.striplab{font-family:var(--font-ui);font-size:var(--fs-label);color:var(--muted);font-weight:600;margin:10px 0 3px;display:block}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:8px 0;max-width:580px}
+.cal .ch{font-family:var(--font-ui);font-size:var(--fs-label);color:var(--muted);text-align:center}
+.cal button{font-family:var(--font-code);font-size:var(--fs-label);min-height:52px;padding:3px 1px;border:1.5px solid var(--line);border-radius:var(--radius-sm);background:var(--card);color:var(--ink);cursor:pointer;line-height:1.25;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.cal button:hover{border-color:var(--off)}
+.cal button i{font-style:normal;font-family:var(--font-ui);font-weight:600;color:var(--case-accent);white-space:nowrap}
+.cal button[aria-pressed=true]{border-color:var(--on);background:var(--on-bg);box-shadow:inset 0 0 0 1.5px var(--on);font-weight:700}
+.cal button:disabled{cursor:default;color:var(--ink)}
+.cal button.btw{background:var(--gold-bg);border-style:dashed}
+.cal button.key{outline:2.5px dashed var(--on);outline-offset:1px}
+.cal button.key i,.cal button[aria-pressed=true] i{color:var(--on)}
+.jt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 4px}
+.jt div{border:1.5px solid var(--line);border-radius:var(--radius-sm);padding:8px 10px;font-size:var(--fs-small);line-height:1.4;background:var(--card)}
+.jt div b{display:block;font-family:var(--font-ui);font-size:var(--fs-label);margin-top:4px}
+.jt div.no{border:3px double var(--warn)}
+.jt div.no b{color:var(--warn)}
+.jt div.you{outline:2.5px solid var(--on);outline-offset:2px}
+.jt div em{display:block;font-style:normal;font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;color:var(--on)}
+.vopt .res{display:block;font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;margin-top:3px}
+.vopt .res.ok{color:var(--on)}.vopt .res.no{color:var(--warn)}
+.vopt:disabled{cursor:default;color:var(--ink)}
+.covnote{border:1.5px dashed var(--line);border-radius:var(--radius-md);padding:14px 16px;color:var(--muted);font-family:var(--font-ui);font-size:var(--fs-small);margin:8px 0}
+.fbl{margin:8px 0 0;padding-left:20px;font-size:var(--fs-small);line-height:1.5}
+.fbl li{margin:0 0 6px}
+@media(max-width:640px){.jt{grid-template-columns:repeat(2,minmax(0,1fr))}.n3{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1423,12 +1462,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <div class="wrap cf-band-in">
     <p class="cf-kicker"><span class="cf-stamp">Case file 4</span><span class="cf-hh">The Cole household &middot; Naperville, Illinois</span></p>
     <h1>De-Identified File, Vendor Decision and <span style="white-space:nowrap">Breach Timeline</span></h1>
-    <p class="cf-sub">Three documents for the advisor to check: the client file with every identifier replaced and the key kept offline, one paragraph on which AI plan may see which data, and the timeline for the day a vendor leaks it.</p>
+    <p class="cf-sub">Four documents for the advisor to check: the client file with every identifier replaced, its key kept offline, one paragraph on which AI plan may see which data, and the timeline for the day a vendor leaks it.</p>
     <dl class="cf-meta">
       <div><dt>Clients</dt><dd>Meg and David Cole</dd></div>
       <div><dt>File as of</dt><dd>31 December 2026</dd></div>
       <div><dt>The task</dt><dd>Preparing the annual review</dd></div>
-      <div><dt>This file</dt><dd>26 minutes, then Session 4</dd></div>
+      <div><dt>This file</dt><dd>30 minutes, then Session 4</dd></div>
     </dl>
     <nav class="cf-tabs" aria-label="Sections of this case file">
       <a href="#brief"><b>1</b>Brief</a>
@@ -1446,9 +1485,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <!-- 1 -->
 <section class="slide" id="brief" data-nav="Brief">
  <div class="body">
-  <div class="eyebrow"><span>1 &middot; Case brief</span><span class="mins">3 min</span></div>
+  <div class="eyebrow"><span>1 &middot; Case brief</span><span class="mins">4 min</span></div>
   <h2>The Coles Before Their Annual Review</h2>
-  <p class="big">Meg and David Cole are both W-2 earners in their late fifties. Meg, 58, is a nurse manager at a hospital system; David, 59, is a senior mechanical engineer at a manufacturer. They live in Naperville, Illinois, and hold $2,446,000 of investable assets, 70.3% of it in pre-tax accounts. Emma, 21, graduates in 2027, Ryan, 16, starts college in 2029, and Meg&rsquo;s mother, Ruth, 83, lives in a senior community in Wheaton. The firm has held their file since January 2026, and their first annual review is next.</p>
+  <p class="big">Meg and David Cole are both W-2 earners in their late fifties. Meg, 58, is a nurse manager at a hospital system; David, 59, is a senior mechanical engineer at a manufacturer. They live in Naperville, Illinois, and hold $2,446,000 of investable assets, 70.3% of it in pre-tax accounts. Emma, 21, graduates in 2027, Ryan, 16, starts college in 2029, and Meg&rsquo;s mother, Ruth, 83, lives in a senior community in Wheaton. The firm has held their file since January 2026, and their next review is ahead.</p>
   <p>The firm wants an AI tool&rsquo;s help preparing the agenda and talking points for that review. The file holds more than names: both employers, a daughter&rsquo;s graduation month, a mother&rsquo;s named community, and three things the clients told the firm in confidence. Before any of it goes near a tool there are three questions: what has to change, which plan may see what is left, and what happens if the vendor leaks it.</p>
 
   <h3>What the advisor needs</h3>
@@ -1457,7 +1496,20 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <li><b>A one-paragraph vendor decision</b>: which plan may see which kind of data.</li>
     <li><b>A breach-response timeline</b>: who does what, and by when, if the vendor leaks the file.</li>
   </ol>
-  <p>The note, the paragraph and the timeline are drafted with an AI model and checked by the advisor before anyone else sees them. The replacement is not: it is done with a table and a find-and-replace on the advisor&rsquo;s own machine, before any model sees the file. This file shows the finished set, how it was built, and what a first plain request got wrong.</p>
+
+  <div class="panel" style="background:var(--gold-bg);border-color:var(--attention-line)" data-task="t-brief" data-comp="commit-first-mcq">
+    <span class="plab" style="color:var(--gold)">Commit first &middot; guessing wrong is the design</span>
+    <h4 style="margin:4px 0 8px">Four jobs stand between the Coles&rsquo; file and a tool. Which one should no model do? Pick the job, then the reason.</h4>
+    <div class="vote" id="bjJob" role="group" aria-label="The job no model should do. Pick one."></div>
+    <h4 style="margin:16px 0 8px">The reason</h4>
+    <div class="vote" id="bjWhy" role="group" aria-label="The reason. Picking one locks your answer."></div>
+    <div class="row" style="margin-top:12px"><button type="button" class="btn ghost mini" id="bjShow">Show the answer without picking</button><span class="mono dim" id="bjMsg" role="status" aria-live="polite" style="font-size:var(--fs-label)">Pick the job and the reason.</span></div>
+    <div class="readout" id="bjOut"><span class="nil">Pick the job and the reason first.</span></div>
+    <div id="bjAfter">
+      <p style="margin:12px 0 0">The note, the paragraph and the timeline are drafted with an AI model and checked by the advisor before anyone else sees them. The replacement is not: it is done with a table and a find-and-replace on the advisor&rsquo;s own machine, before any model sees the file. This file shows the finished set, how it was built, and what a first plain request got wrong.</p>
+    </div>
+  </div>
+  <div class="check" data-gate="gbrief"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Pick the job and the reason.</div></div>
 
   <div class="panel">
     <span class="plab">Case facts</span>
@@ -1493,11 +1545,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <p class="dim" style="font-size:var(--fs-small);margin:0 0 4px">For each kind of data, pick the widest set of plans it may go to. &ldquo;No tool&rdquo; means it goes to none.</p>
     <div class="mx" id="cMx"></div>
 
-    <h4 style="margin:18px 0 8px">3a. A vendor your firm contracts with leaks the file. How long does the vendor have to tell your firm?</h4>
-    <div class="vote" id="cQ3" role="group" aria-label="Question 3a. How long does the vendor have to tell your firm? Pick one."></div>
+    <h4 style="margin:18px 0 8px">3a. A vendor your firm contracts with has a breach that reaches your file. Regulation S-P, the SEC&rsquo;s rule on safeguarding customer information (17 CFR 248), says your firm&rsquo;s policies must be designed so the vendor tells the firm within how long? Type a number and pick the unit.</h4>
+    <div class="numrow" id="cQ3"><input type="number" id="cN3" min="1" max="999" step="1" inputmode="numeric" aria-label="Question 3a. Your number, 1 to 999"><div class="vote hz" id="cU3" role="group" aria-label="Question 3a. The unit for your number" style="flex:1 1 220px;max-width:340px"></div></div>
 
     <h4 style="margin:18px 0 8px">3b. Day 0 is Tuesday 9 March 2027, 2:00 pm: the vendor finds that an outsider read your firm&rsquo;s workspace. On Day 1, Wednesday 10 March, 9:00 am, it emails your managing partner. What is the latest date the rule allows for telling each affected client?</h4>
-    <div class="vote" id="cQ4" role="group" aria-label="Question 3b. The latest date the rule allows for telling each affected client. Pick one."></div>
+    <p class="dim" style="font-size:var(--fs-small);margin:0 0 4px">Pick one day. The strip runs from Monday 8 March to Friday 16 April 2027, a week to a row; Day 0 and Day 1 are marked.</p>
+    <div class="cal" id="cCal" role="group" aria-label="Question 3b. The latest date the rule allows for telling each affected client. One button per day, Monday 8 March to Friday 16 April 2027. Pick one."></div>
+    <p class="dim mono" style="font-size:var(--fs-label);margin:0">your date: <b id="cCalSay">none yet</b></p>
 
     <div class="row" style="margin-top:14px"><button type="button" class="btn" id="caseCommit" disabled>Commit all my calls</button><button type="button" class="btn ghost" id="caseSkip">Show the answers without committing</button><span class="mono dim" id="caseMsg" role="status" aria-live="polite" style="font-size:var(--fs-label)">Mark at least one phrase, then answer 1b to 3b.</span></div>
   </div>
@@ -1521,7 +1575,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <!-- 3 -->
 <section class="slide" id="deliverable" data-nav="Deliverable">
  <div class="body">
-  <div class="eyebrow"><span>3 &middot; The finished deliverable</span><span class="mins">5 min</span></div>
+  <div class="eyebrow"><span>3 &middot; The finished deliverable</span><span class="mins">6 min</span></div>
   <h2>The File, the Key, the Decision and the Timeline</h2>
   <p class="big noprint">Four documents. The file and the key come from a replacement table; claude-sonnet-5-5 drafted the note, the vendor paragraph and the timeline from the packs in section 4; the advisor checked all four against the case file and the registry. Every model text is pasted exactly as it came back; markdown marks became formatting, and the only additions are the flag marks.</p>
   <p class="cf-legend noprint"><span class="cf-flag">flagged</span><span class="cf-fix">case file: correct figure</span> A flag marks a figure that disagrees with the case file. The correction stands beside it. None of the three model texts below needed one; the failures are in section 4.</p>
@@ -1565,6 +1619,15 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     </div>
   </article>
 
+  <div class="panel noprint" style="background:var(--gold-bg);border-color:var(--attention-line)" data-task="t-basis" data-comp="multi-column-sorter" id="bsPanel">
+    <span class="plab" style="color:var(--gold)">Sort before Document 4D opens &middot; guessing wrong is the design</span>
+    <h4 style="margin:4px 0 8px">Document 4D is the timeline for a tabletop, a rehearsal of an incident on paper. It gives every row a basis, and it is covered below. Sort six of its rows: does each rest on the rule, on the firm&rsquo;s own policy, or on the scenario? Then uncover the document.</h4>
+    <p class="dim" style="font-size:var(--fs-small);margin:0 0 4px">Each row is the &ldquo;What&rdquo; of one line of the timeline, shortened only where &hellip; shows. CCO is the firm&rsquo;s chief compliance officer.</p>
+    <div class="mx" id="bsRows"></div>
+    <div class="row" style="margin-top:12px"><button type="button" class="btn" id="bsLock" disabled>Lock my six and uncover Document 4D</button><button type="button" class="btn ghost mini" id="bsShow">Uncover Document 4D without sorting</button><span class="mono dim" id="bsMsg" role="status" aria-live="polite" style="font-size:var(--fs-label)">Sorted 0 of 6.</span></div>
+    <div class="readout" id="bsOut"><span class="nil">Sort the six rows first.</span></div>
+  </div>
+
   <article class="doc" id="docTimeline" aria-labelledby="docTlLab">
     <div class="doc-h"><span>Document 4D</span><span>Breach-response timeline &middot; tabletop &middot; for the firm&rsquo;s incident response program</span></div>
     <div class="doc-label" id="docTlLab"><span class="sim">Synthetic &middot; AI-assisted</span><span title="prompt sha256 ff7f767e826b">model claude-sonnet-5-5 · captured 2026-10-12</span> <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span></div>
@@ -1574,6 +1637,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <p><strong>Not settled by the pack:</strong> The pack doesn't say whether the pseudonymized file counts as "customer information" that triggers client notice, what the 72-hour period counts from, or whether the firm is a larger or smaller entity.</p>
     </div>
   </article>
+  <p class="cf-pre-note noprint" id="bsAdv"><b>Advisor&rsquo;s line on Document 4D.</b> Both compliance dates have passed, so the size question in the last line is moot <span class="conf m" data-src="src-regsp-guide" data-fact="reg-sp-compliance">M</span>.</p>
+  <div class="check noprint" data-gate="gdeliv"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Sort the six rows, lock them, and read Document 4D against your sort.</div></div>
 
   <details class="cf-det noprint" open>
     <summary>What the advisor checked: 14 statements, none flagged</summary>
@@ -1605,7 +1670,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <!-- 4 -->
 <section class="slide" id="built" data-nav="How it was built">
  <div class="body">
-  <div class="eyebrow"><span>4 &middot; How it was built</span><span class="mins">6 min</span></div>
+  <div class="eyebrow"><span>4 &middot; How it was built</span><span class="mins">7 min</span></div>
   <h2>The Prompts, the Model, the Checks and the Failure</h2>
   <p class="big">A replacement table and three prompts produced the four documents. The replacement ran on the advisor&rsquo;s own machine, each prompt carried only the facts its task needed, and every check was run by a person against the case file and the registry.</p>
 
@@ -1615,7 +1680,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <p>The advisor writes the key first: a table of every identifier in the note and the code or the wording that stands in for it. Document 4B is that table. A find-and-replace applies it to a copy of the note, and the three confidences are cut out and replaced by a one-line pointer. The original and the key never enter a tool. Asking a model to do the replacement would mean sending it the original first, which is the step the replacement exists to avoid. The CFP Board&rsquo;s guide asks for the same order: pseudonyms, and confidential information removed, before upload <span class="conf m" data-src="src-cfp-genai" data-fact="cfp-genai-guide">M</span>.</p>
 
   <h3>The prompts</h3>
-  <p>Each capture was one message: the standing instruction, then a pack of the facts that task needed, then one task. The note-and-check prompt hashes to <span class="mono">22ed6c0532c7</span>, the vendor prompt to <span class="mono">a83f5a03f045</span> and the timeline prompt to <span class="mono">ff7f767e826b</span>. The command-line capture added one line of its own, telling the model to reply in the chat and use no tools; that line is not part of the workflow.</p>
+  <p>Each capture was one message: the standing instruction, then a pack of the facts that task needed, then one task. The note-and-check prompt hashes to <span class="mono">22ed6c0532c7</span> (a hash is a short fingerprint of the exact text, so a changed prompt shows), the vendor prompt to <span class="mono">a83f5a03f045</span> and the timeline prompt to <span class="mono">ff7f767e826b</span>. The command-line capture added one line of its own, telling the model to reply in the chat and use no tools; that line is not part of the workflow.</p>
 
   <div class="cf-copy">
     <div class="cf-copybar"><span class="plab" id="lblStanding">Standing instruction &middot; goes at the top of every task</span><button type="button" class="btn ghost mini" data-copy="preStanding" aria-describedby="lblStanding">Copy</button></div>
@@ -1716,7 +1781,7 @@ Write the timeline as a table with the columns When, Who acts, What, Basis. Basi
       <tr><td>Opus 5.5</td><td class="mono">claude-opus-5-5</td><td class="n">$4 / $20 <span class="conf h" data-src="src-pricing" data-fact="claude-api-price-opus-5-5">H</span></td><td class="n">about $0.055</td></tr>
     </tbody>
   </table>
-  <p class="cf-pre-note">Estimate: about 2,700 tokens in and 2,200 out across the three captures, counting words at roughly 555,000 to the million tokens <span class="conf h" data-src="src-models" data-fact="claude-context-window">H</span>, then 2,700 &times; the input rate plus 2,200 &times; the output rate. Output costs five times input on every listed model <span class="conf h" data-src="src-pricing" data-fact="claude-output-input-ratio">H</span>, so here the 2,200 output tokens cost more than the 2,700 input tokens. The id claude-sonnet-5-5 has an earliest retirement date of 2027-09-28 <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span>; these captures are re-run before then.</p>
+  <p class="cf-pre-note">Estimate: about 2,700 tokens (the word-pieces a model counts and is billed by) in and 2,200 out across the three captures, counting words at roughly 555,000 to the million tokens <span class="conf h" data-src="src-models" data-fact="claude-context-window">H</span>, then 2,700 &times; the input rate plus 2,200 &times; the output rate. Output costs five times input on every listed model <span class="conf h" data-src="src-pricing" data-fact="claude-output-input-ratio">H</span>, so here the 2,200 output tokens cost more than the 2,700 input tokens. The id claude-sonnet-5-5 has an earliest retirement date of 2027-09-28 <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span>; these captures are re-run before then.</p>
 
   <h3>The checks that were run</h3>
   <ol class="cf-steps">
@@ -1724,7 +1789,7 @@ Write the timeline as a table with the columns When, Who acts, What, Basis. Basi
     <li><b>The key.</b> Each of the nineteen replaced or generalized fields has one row in Document 4B, and 4A holds its replacement and no trace of its original.</li>
     <li><b>Figures.</b> A script pulled every dollar amount, percentage and year from 4A, 4C and 4D and looked each up in the case file or the pack. Everything traced, except the date arithmetic the task asked the model to show, which check 4 recomputes. The three balances add to $1,720,000, which is 70.3% of $2,446,000 (Part C.1).</li>
     <li><b>Dates.</b> Recomputed by calendar: Tuesday 9 March 2027, 2:00 pm, plus 72 hours is Friday 12 March, 2:00 pm; Tuesday 2:00 pm to Wednesday 9:00 am is 19 hours; Wednesday 10 March plus 30 days is Friday 9 April 2027. All three match Document 4D.</li>
-    <li><b>Sources of claims.</b> Every sentence about a rule, a price, a setting or where something is kept traced to a line of the pack. This is the step that caught the failure below.</li>
+    <li><b>Sources of claims.</b> Every sentence about a rule, a price, a setting or where something is kept traced to a line of the pack.</li>
     <li><b>Basis.</b> Every row of the timeline names its basis. The row for the chief compliance officer says it is the firm&rsquo;s policy and that the rule sets no clock for it, as the registry says <span class="conf m" data-src="src-regsp-guide" data-fact="reg-sp-compliance">M</span>.</li>
     <li><b>Confidences.</b> Searched all four documents for the three confidences and for the names inside them: none present. The only mention is the pointer, &ldquo;Three confidences are held in the client file.&rdquo;</li>
     <li><b>Length.</b> The note runs 59 words against 90 allowed. The vendor paragraph runs 174 words against 130 to 180.</li>
@@ -1752,13 +1817,26 @@ Write the timeline as a table with the columns When, Who acts, What, Basis. Basi
     <p class="cf-pre-note">The model read only Pack A, so it could not test any phrase against outside records. It named five groups of phrases that, taken together, could still point to one household, ranked from strongest to weakest: the two jobs, the location, the stop years with the birth decade, the beneficiary form with its death, and the exact balances. Each came with a trim and a note on whether the review still works after it. It also named, without listing them, the marriage length and the children&rsquo;s stages.</p>
   </details>
 
+  <div class="panel" style="background:var(--gold-bg);border-color:var(--attention-line)" data-task="t-fail" data-comp="symptom-diagnoser">
+    <span class="plab" style="color:var(--gold)">Find the failure before it is shown &middot; guessing wrong is the design</span>
+    <h4 style="margin:4px 0 8px">1. The first plain request for the note did not say where the key is kept. Four sentences from what came back are below. Mark each one that states something the request never gave.</h4>
+    <p class="dim" style="font-size:var(--fs-small);margin:0 0 4px">The sentences are the model&rsquo;s own words (<span title="prompt sha256 08a099cc3f45">capture a1, claude-sonnet-5-5, 2026-10-12</span>). Select a sentence to mark it, and again to unmark it.</p>
+    <div class="vote" id="flSent" role="group" aria-label="Four sentences from the plain draft. Mark each one that states something the request never gave."></div>
+    <h4 style="margin:16px 0 8px">2. Which of the eight checks above would catch it?</h4>
+    <div class="vote hz" id="flChk" role="group" aria-label="The eight checks. Pick the one that would catch it."></div>
+    <div class="row" style="margin-top:12px"><button type="button" class="btn" id="flLock" disabled>Commit both</button><button type="button" class="btn ghost mini" id="flShow">Show the failure without answering</button><span class="mono dim" id="flMsg" role="status" aria-live="polite" style="font-size:var(--fs-label)">Mark at least one sentence and pick one check.</span></div>
+    <div class="readout" id="flOut"><span class="nil">Commit both answers first.</span></div>
+  </div>
+  <div id="flReveal">
   <h3>The one failure, and how it was caught</h3>
   <div class="cf-quote"><span class="qh">From the first plain request for the note &middot; <span title="prompt sha256 08a099cc3f45">capture a1, claude-sonnet-5-5, 2026-10-12</span></span>&hellip; Names and employers have been replaced with labels (Client A, Employer A, and so on). &hellip; <span class="cf-flag">The key linking the labels to real people sits in the client file.</span><span class="cf-fix">not in the request: the key is kept offline, outside any tool</span> Share this extract only with the planning team &hellip; <span class="cf-flag">The file says confidences are held in the client file, so the labels can be reversed.</span><span class="cf-fix">what the file says: the confidences are held there, not the key</span></div>
   <p>The request never said where the key is. The model supplied a place, and it read the file&rsquo;s line about the confidences as a line about the key. It matters because &ldquo;pseudonymized&rdquo; stands on one fact: the key is somewhere the tool, and everyone who holds the file, cannot reach. A note that puts the key beside the file tells the next reader the opposite. Asking the model whether it was sure would not have caught this, because the sentence is fluent and the rest of the note reads as careful.</p>
   <p><b>How it was caught:</b> check 5, by tracing each sentence about where something is kept to a line of the request. <b>What changed:</b> Task A now says where the key is and requires the note to say so, and items 2 and 4 of the standing instruction forbid supplying a fact or describing a document beyond the pack. Re-run with the pack (<span title="prompt sha256 22ed6c0532c7">capture a2, claude-sonnet-5-5, 2026-10-12</span>), the note read &ldquo;The key that turns the codes back into names is kept by the firm, offline, outside any AI tool.&rdquo;</p>
+  </div>
+  <div class="check" data-gate="gbuilt"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Mark the sentences, pick the check, commit both, and read the failure against your marks.</div></div>
   <h4 style="margin:22px 0 8px">Also hit</h4>
   <ul class="cf-steps">
-    <li>The timeline, asked plainly (<span title="prompt sha256 bc67f165d528">capture c1, claude-sonnet-5-5, 2026-10-12</span>), dated its first limit &ldquo;By Sat 13 Mar (72 hours)&rdquo;, counting from the day the firm was told. The vendor&rsquo;s 72 hours run from the vendor&rsquo;s own awareness, not the firm&rsquo;s <span class="conf m" data-src="src-regsp-guide" data-fact="reg-sp-compliance">M</span>. Beside the rule&rsquo;s two clocks it also set an insurer&rsquo;s &ldquo;24&ndash;72 hours&rdquo; and cited a second regime, GDPR Art. 33, none of it in any pack. A reader could not tell which dates were rule and which were guesses. Task C asks for a basis on every row.</li>
+    <li>The timeline, asked plainly (<span title="prompt sha256 bc67f165d528">capture c1, claude-sonnet-5-5, 2026-10-12</span>), dated its first limit &ldquo;By Sat 13 Mar (72 hours)&rdquo;, counting from the day the firm was told. The vendor&rsquo;s 72 hours run from the vendor&rsquo;s own awareness, not the firm&rsquo;s <span class="conf m" data-src="src-regsp-guide" data-fact="reg-sp-compliance">M</span>. Beside the rule&rsquo;s two clocks it also set an insurer&rsquo;s &ldquo;24&ndash;72 hours&rdquo; and cited a second regime, GDPR Art. 33 (an article of the European Union&rsquo;s data-protection regulation), none of it in any pack. A reader could not tell which dates were rule and which were guesses. Task C asks for a basis on every row.</li>
     <li>The vendor question, asked plainly (<span title="prompt sha256 4471cff7f07d">capture b1, claude-sonnet-5-5, 2026-10-12</span>), returned a checklist, not a decision: no plan chosen, no price, nothing on which data may go where. It named three vendors&rsquo; business plans from memory and said itself that it was not certain of today&rsquo;s plan details. Pack B holds only what the registry holds.</li>
     <li>The note (a1) and the timeline (c1) each remarked that the file&rsquo;s as-of date was later than &ldquo;today&rdquo;, because the model used the machine&rsquo;s clock. Item 5 of the standing instruction sets the date.</li>
     <li>The first draft of the extract said David&rsquo;s 401(k) held $1,150,000, the plan total with $60,000 of Roth, beside a pre-tax share of 70.3%. The model&rsquo;s residual check (<span title="prompt sha256 c9f75f9efe0b">capture a0</span>) found that the three balances it listed added to $1,780,000, which is 72.8% of $2,446,000, and declined to reconcile them. It was right to stop: the fault was in the extract, not the model. The advisor restated the 401(k) as $1,090,000 pre-tax (Part C.3.3), and the balances now add to $1,720,000.</li>
@@ -1787,6 +1865,7 @@ Write the timeline as a table with the columns When, Who acts, What, Basis. Basi
   <div class="panel" data-task="t-check" data-comp="commit-first-mcq">
     <span class="plab">Pick one, then read the answer</span>
     <div class="vote" id="chkVote" role="group" aria-label="Four sentences about the key"></div>
+    <div class="row" style="margin-top:4px"><button type="button" class="btn ghost mini" id="chkShow">Show the answer without picking</button></div>
     <div class="readout" id="chkOut" role="status" aria-live="polite"><span class="nil">Pick a sentence first.</span></div>
   </div>
   <div class="check" data-gate="gcheck"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Pick a sentence and read the answer.</div></div>
@@ -1796,9 +1875,22 @@ Write the timeline as a table with the columns When, Who acts, What, Basis. Basi
 <!-- 6 -->
 <section class="slide" id="next" data-nav="Continue">
  <div class="body">
-  <div class="eyebrow"><span>6 &middot; Continue to the lesson</span><span class="mins">1 min</span></div>
+  <div class="eyebrow"><span>6 &middot; Continue to the lesson</span><span class="mins">2 min</span></div>
   <h2>On to Session 4</h2>
   <p class="big">The lesson opens on these same three questions and then teaches the method behind the finished set: what counts as client data in a prompt, when the clock starts, and what you keep.</p>
+  <div class="panel" style="background:var(--gold-bg);border-color:var(--attention-line)" data-task="t-three" data-comp="estimate-then-reveal">
+    <span class="plab" style="color:var(--gold)">Three numbers from memory</span>
+    <h4 style="margin:4px 0 8px">Before you go, without scrolling up. Type three numbers, then check them.</h4>
+    <div class="n3">
+      <label for="n3a">1. Hours: the vendor&rsquo;s outer limit to tell the firm.</label><input type="number" id="n3a" min="0" max="9999" step="1" inputmode="numeric">
+      <label for="n3b">2. Days: the firm&rsquo;s outer limit to tell each affected client, from becoming aware.</label><input type="number" id="n3b" min="0" max="9999" step="1" inputmode="numeric">
+      <label for="n3c">3. Of the note&rsquo;s 27 phrases, how many had to change or leave?</label><input type="number" id="n3c" min="0" max="9999" step="1" inputmode="numeric">
+    </div>
+    <div class="row" style="margin-top:12px"><button type="button" class="btn" id="n3Go" disabled>Check my three</button><button type="button" class="btn ghost mini" id="n3Show">Show the three without typing</button><span class="mono dim" id="n3Msg" role="status" aria-live="polite" style="font-size:var(--fs-label)">Type all three numbers.</span></div>
+    <div class="readout" id="n3Out"><span class="nil">Type your three numbers first.</span></div>
+  </div>
+  <div class="check" data-gate="gnext"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Type the three numbers and check them.</div></div>
+  <p><b>You are done with this page when you have committed in sections 1 to 5 and checked these three.</b></p>
   <p>Your answers here are not carried over. The lesson asks again, and they can change.</p>
   <div class="cf-go"><a class="btn" href="../session-4/index.html#sCase">Continue to Session 4</a></div>
   <p><a class="inl" href="../index.html">Back to the course hub</a></p>
@@ -1875,8 +1967,9 @@ if(bo)bo.onclick=function(){var b=$('caseBtn');if(b)b.click()};
 
 /* ===== 2 your call first: mark the note, pick the plan, name the clock =====
    prediction-commit with a hotspot note. The three questions of the Session 4 opener
-   (#sCase) are 1b, 2a and 3a, with the same options and the same answers; 1a, 2b and 3b
-   are the case page's own. The commit locks on the button; the reveal can also be opened
+   (#sCase) are 1b, 2a and 3a, with the same options and the same answers (3a is a typed
+   number and a unit in both); 1a, 2b and 3b are the case page's own, and 3b is a date
+   picked on a calendar strip, so no answer can be had by position. The commit locks on the button; the reveal can also be opened
    without a commit. Case figures are read from COLE. Nothing is stored. */
 (function(){
   var host=$('hsDoc');if(!host)return;
@@ -1892,6 +1985,7 @@ if(bo)bo.onclick=function(){var b=$('caseBtn');if(b)b.click()};
    gemw:'<span class="conf m" data-src="src-gemini-workspace">M</span>',
    dpa:'<span class="conf h" data-src="src-anthropic-dpa">H</span>',
    rsp:'<span class="conf m" data-src="src-regsp-guide" data-fact="reg-sp-compliance">M</span>',
+   rule:'<span class="conf h" data-src="src-regsp">H</span>',
    cfp:'<span class="conf m" data-src="src-cfp-genai" data-fact="cfp-genai-guide">M</span>',
    L:'<span class="conf l" data-src="src-case">L</span>'};
 
@@ -1951,31 +2045,42 @@ if(bo)bo.onclick=function(){var b=$('caseBtn');if(b)b.click()};
   $('hsTotal').textContent=TOTAL;
   /* the lesson's three questions (1b, 2a, 3a, same options, same answers) and the page's own 3b */
   var Q=[
-   {id:'cQ1',name:'1b. Can what is left still point to one household?',truth:'B',
-    opts:[['A','No. With the names gone, nobody can tell who it is.'],
-          ['B','Yes. The jobs, the town, the marriage and the family still add up to one household.'],
-          ['C','Only if the three confidences stay in the file.']],
-    why:function(){return 'The combination carries no name and still points to one household: a nurse manager at a hospital system in the '+esc(COLEv('residenceTown'))+' area and a senior mechanical engineer at a manufacturer, married '+esc(COLEn('marriedYears'))+' years, with a daughter graduating in 2027 and a mother in a '+esc(COLEv('ruthTown'))+' senior community '+CH.L+'. So the finished file is pseudonymized, not anonymized: codes replace the identifiers, the key that turns them back stays with the firm, and the file is still treated as client data. Option C mixes two problems: the confidences leave the file for their own reason, in row 4 below.'}},
+   {id:'cQ1',name:'1b. Can what is left still point to one household?',truth:'C',
+    opts:[['A','Only if the three confidences stay in the file.'],
+          ['B','No. With the names gone, nobody can tell who it is.'],
+          ['C','Yes. The jobs, the town, the marriage and the family still add up to one household.']],
+    fb:{A:'It is a fair instinct: the confidences are the most private lines in the file. But they leave for their own reason, because they were told in confidence. Take them out and the jobs, the town and the family still point to one household. ',
+        B:'Most people equate identity with a name. '},
+    why:function(){return 'The combination carries no name and still points to one household: a nurse manager at a hospital system in the '+esc(COLEv('residenceTown'))+' area and a senior mechanical engineer at a manufacturer, married '+esc(COLEn('marriedYears'))+' years, with a daughter graduating in 2027 and a mother in a '+esc(COLEv('ruthTown'))+' senior community '+CH.L+'. So the finished file is pseudonymized, not anonymized: codes replace the identifiers, the key that turns them back stays with the firm, and the file is still treated as client data. Option A mixes two problems: the confidences leave the file for their own reason, in row 4 below.'}},
    {id:'cQ2',name:'2a. What does the business plan add?',truth:'B',
     opts:[['A','A smarter model.'],
           ['B','A contract: your firm signs, training is excluded, and retention is in writing.'],
           ['C','A guarantee that nothing can leak.']],
-    why:function(){return 'The plan buys the contract, not the model. At Claude, a business plan is terms your firm signs, with training excluded and retention set in writing; a personal plan is a click, with training on unless you switch it off '+CH.terms+'. A contract also makes the vendor your firm’s service provider, which is why question 3a has an answer.'}},
-   {id:'cQ3',name:'3a. How long does the vendor have to tell your firm?',truth:'B',
-    opts:[['A','24 hours.'],['B','72 hours.'],['C','30 days.']],
-    why:function(){return 'Regulation S-P requires a service provider to notify the firm within 72 hours of becoming aware of a breach. The firm then owes each affected client notice as soon as practicable, and no later than 30 days after the firm becomes aware '+CH.rsp+'. The rule sets no 24-hour clock for telling a chief compliance officer: that window is your firm’s own choice '+CH.rsp+'.'}},
-   {id:'cQ4',name:'3b. The latest date the rule allows for telling each affected client',truth:'B',
-    opts:[['A','Thursday 8 April 2027: 30 days after the vendor found the leak (Day 0).'],
-          ['B','Friday 9 April 2027: 30 days after the vendor told your firm (Day 1).'],
-          ['C','Sunday 11 April 2027: 30 days after the vendor’s 72 hours ran out.']],
-    why:function(){return 'The 30 days run from the day the firm becomes aware '+CH.rsp+'. In this scenario that is Wednesday 10 March 2027, 9:00 am, when the vendor’s email arrives '+CH.L+'. 10 March plus 21 days is 31 March, and plus 9 more is 9 April. Option A counts from the vendor’s Day 0: a cautious internal target, but not the rule’s date. Option C counts from the end of the vendor’s 72 hours, which is a different party’s clock. Each clock runs from its holder’s own awareness.'}}];
-  var ans={cQ1:null,cQ2:null,cQ3:null,cQ4:null};
+    fb:{A:'The model is the same on both plans. ',C:'No contract promises that; a contract says who answers when something does leak. '},
+    why:function(){return 'The plan buys the contract, not the model. At Claude, a business plan is terms your firm signs, with training excluded and retention set in writing '+CH.terms+'; a personal plan is a click, and its chats may be used for training unless you opt out '+CH.terms+'. The table below shows the same split at two other vendors. A signed contract is also where a firm puts what it requires of a vendor, which is why question 3a has an answer.'}}];
+  var R72='&ldquo;Provide notification to the covered institution as soon as possible, but no later than 72 hours after becoming aware that a breach in security has occurred resulting in unauthorized access to a customer information system maintained by the service provider.&rdquo;';
+  var R30='&ldquo;as soon as practicable, but not later than 30 days, after becoming aware that unauthorized access to or use of customer information has occurred or is reasonably likely to have occurred&rdquo;';
+  /* 3a: a number and a unit. 3b: one day on a strip, Monday 8 March to Friday 16 April 2027. */
+  var nIn=$('cN3'),uHost=$('cU3'),cal=$('cCal'),unit=-1,day=-1;
+  var WD=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],MO=['January','February','March','April'];
+  var NDAYS=40,D0=1,D1=2,V72=4,KEYDAY=32;
+  function dt(i){var d=new Date(Date.UTC(2027,2,8+i));return {wd:WD[i%7],d:d.getUTCDate(),m:MO[d.getUTCMonth()]}}
+  function fmt(i){var x=dt(i);return x.wd+' '+x.d+' '+x.m+' 2027'}
+  function hours(){var v=Math.floor(parseFloat(nIn.value));if(!(v>=1&&v<=999)||unit<0)return null;return unit===0?v:v*24}
+  function said(){var v=Math.floor(parseFloat(nIn.value));return v+' '+(unit===0?(v===1?'hour':'hours'):(v===1?'day':'days'))}
+  uHost.innerHTML=['hours','days'].map(function(u,i){return '<button type="button" class="vopt" data-u="'+i+'" aria-pressed="false"><span>'+u+'</span></button>'}).join('');
+  (function(){
+    var h=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(function(w){return '<span class="ch" aria-hidden="true">'+w+'</span>'}).join('');
+    for(var i=0;i<NDAYS;i++){var x=dt(i),tag=i===D0?'Day 0':i===D1?'Day 1':'';
+      h+='<button type="button" data-d="'+i+'" aria-pressed="false" aria-label="'+fmt(i)+(tag?', '+tag:'')+'"><span>'+x.d+((i===0||x.d===1)?' '+x.m.slice(0,3):'')+'</span><i>'+tag+'</i></button>'}
+    cal.innerHTML=h})();
+  var ans={cQ1:null,cQ2:null};
   /* 2b: four kinds of data, three answers each */
   var MX=[
    {q:'A general question with no client facts in it',truth:'any',
     why:'Nothing about a client is in it, so the plan changes nothing about what leaves the firm.'},
    {q:'The pseudonymized note: codes for names, generalized details, balances kept',truth:'signed',
-    why:'Still client data: the details together can point to one household (1b). A contract your firm signs is what excludes training, sets retention in writing and makes the vendor your service provider.'},
+    why:'Still client data: the details together can point to one household (1b). A contract your firm signs is what excludes training, sets retention in writing and gives the firm a written term to hold the vendor to.'},
    {q:'The same note before anything is replaced: names, employers, the town',truth:'none',
     why:'The task needs none of those names. Strip them first, and it becomes row 2. The CFP Board’s guide asks for pseudonyms and for confidential information to come out before upload '+CH.cfp+'.'},
    {q:'The three things the clients told you in confidence',truth:'none',
@@ -1989,7 +2094,7 @@ if(bo)bo.onclick=function(){var b=$('caseBtn');if(b)b.click()};
     return '<div class="mrow"><span class="mq" id="mq'+i+'">Row '+(i+1)+'. '+esc(r.q)+'</span><div class="vote hz" role="group" aria-labelledby="mq'+i+'" data-row="'+i+'">'+
       MOPT.map(function(o){return '<button type="button" class="vopt" data-m="'+o[0]+'" aria-pressed="false"><span>'+esc(o[1])+'</span></button>'}).join('')+'</div></div>'}).join('');
   function nMarked(){var n=0;for(var k in marked)if(marked[k])n++;return n}
-  function nAns(){var n=0;Q.forEach(function(q){if(ans[q.id])n++});mans.forEach(function(a){if(a)n++});return n}
+  function nAns(){var n=0;Q.forEach(function(q){if(ans[q.id])n++});mans.forEach(function(a){if(a)n++});if(hours()!==null)n++;if(day>=0)n++;return n}
   function paint(){
     btns.forEach(function(b){var on=!!marked[b.getAttribute('data-k')];
       b.setAttribute('aria-pressed',on?'true':'false')});
@@ -1998,14 +2103,19 @@ if(bo)bo.onclick=function(){var b=$('caseBtn');if(b)b.click()};
     all('#cMx [data-row]').forEach(function(g){var i=+g.getAttribute('data-row');
       all('button[data-m]',g).forEach(function(b){var on=b.getAttribute('data-m')===mans[i];
         b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')})});
+    all('button[data-u]',uHost).forEach(function(b){var on=+b.getAttribute('data-u')===unit;
+      b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});
+    all('button[data-d]',cal).forEach(function(b){b.setAttribute('aria-pressed',+b.getAttribute('data-d')===day?'true':'false')});
+    $('cCalSay').textContent=day>=0?fmt(day):'none yet';
     $('hsCount').textContent=nMarked();
     var a=nAns(),ready=nMarked()>0&&a===8;
     $('caseCommit').disabled=locked||!ready;
     $('caseMsg').textContent=locked?'Done. The reveal is open below.':(ready?'Ready. Commit all your calls.':
-      'Marked '+nMarked()+' phrase'+(nMarked()===1?'':'s')+'. Answered '+a+' of 8 questions (1b, 2a, four rows in 2b, 3a, 3b).')}
+      'Marked '+nMarked()+' phrase'+(nMarked()===1?'':'s')+'. Answered '+a+' of 8 questions (1b, 2a, four rows in 2b, 3a, 3b). 3a takes a number from 1 to 999 and a unit; 3b takes one day.')}
   function lockAll(){
     locked=true;host.classList.add('locked');
     all('#commit .vopt').forEach(function(b){b.disabled=true});
+    nIn.disabled=true;all('button[data-d]',cal).forEach(function(b){b.disabled=true});
     btns.forEach(function(b){b.disabled=true});
     $('caseSkip').disabled=true}
   host.addEventListener('click',function(e){
@@ -2014,9 +2124,55 @@ if(bo)bo.onclick=function(){var b=$('caseBtn');if(b)b.click()};
   Q.forEach(function(q){$(q.id).addEventListener('click',function(e){
     var b=e.target.closest?e.target.closest('button[data-k]'):null;if(!b||locked)return;
     ans[q.id]=b.getAttribute('data-k');paint()})});
+  nIn.addEventListener('input',function(){if(!locked)paint()});
+  uHost.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('button[data-u]'):null;if(!b||locked)return;unit=+b.getAttribute('data-u');paint()});
+  cal.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('button[data-d]'):null;if(!b||locked)return;day=+b.getAttribute('data-d');paint()});
   $('cMx').addEventListener('click',function(e){
     var b=e.target.closest?e.target.closest('button[data-m]'):null;if(!b||locked)return;
     var g=b.closest('[data-row]');mans[+g.getAttribute('data-row')]=b.getAttribute('data-m');paint()});
+
+  /* 3a: four bars on one log scale, 1 hour to 60 days, as in the lesson's opener */
+  function lw(h){return Math.max(2,Math.min(100,Math.log(h)/Math.log(1440)*100)).toFixed(1)}
+  function hb(label,h,val,cls){return '<div class="hbrow"><span class="hbl">'+label+'</span><span class="hbt"><i'+(cls?' class="'+cls+'"':'')+' style="width:'+lw(h)+'%"></i></span><span class="hbv">'+val+'</span></div>'}
+  function q3a(committed){
+    var h=committed?hours():null,t='<span class="cz">3a. How long for the vendor to tell the firm?</span>';
+    if(h!==null){
+      var d=h-72,dist=d===0?'on the rule’s figure':(Math.abs(d)<72?Math.abs(d)+' hours ':(Math.round(Math.abs(d)/24*10)/10)+' days ')+(d<0?'short of it':'past it');
+      t+='Your answer, '+esc(said())+': <b>'+(h===72?'right.':'not this time.')+'</b> ';
+      if(h===24)t+='A plain request for this timeline made the same move: the model set an insurer’s “24–72 hours” beside the rule (capture c1, in section 4). The quoted text gives one figure for the vendor, 72 hours. ';
+      else if(h<72)t+='Tighter than the rule’s outer limit, and a firm may contract for it: Document 4C notes the 48 hours in one vendor’s addendum. The rule’s own figure is 72. ';
+      else if(h===720)t+='That is the other clock, the firm’s own, to clients. Two parties, two clocks. ';
+      else if(h>72)t+='The quoted text says “no later than 72 hours”. ';
+      t+='<div style="margin:10px 0 4px">'+hb('Yours: '+esc(said())+', '+dist,h,esc(said()),h===72?'s':'w')+
+        hb('One vendor’s addendum (Document 4C)',48,'48 hours','')+hb('The rule: vendor to firm',72,'72 hours','s')+hb('The rule: firm to clients',720,'30 days','s')+
+        '<span class="striplab">One scale for all four bars, 1 hour to 60 days, each step a multiple.</span></div>';
+    }else{
+      t+='<div style="margin:10px 0 4px">'+hb('One vendor’s addendum (Document 4C)',48,'48 hours','')+hb('The rule: vendor to firm',72,'72 hours','s')+hb('The rule: firm to clients',720,'30 days','s')+'</div>';
+    }
+    t+='<b>The answer is 72 hours.</b> The rule’s words, 17 CFR 248.30(a)(5)(i): '+R72+' '+CH.rule+' The sentence sits in what your firm’s policies and procedures &ldquo;must be reasonably designed to ensure&rdquo; of its service providers (the rule’s term; this case treats an AI vendor under contract as one). The firm then has its own clock to clients: '+R30+' '+CH.rule+'. The rule sets no 24-hour clock for telling a chief compliance officer (CCO): that window is your firm’s own choice '+CH.rsp+'. One vendor’s Data Processing Addendum, the contract annex on how it handles data, promises written notice within 48 hours '+CH.dpa+'.';
+    return t}
+  function q3b(committed){
+    var t='<span class="cz">3b. The latest date the rule allows for telling each affected client</span>';
+    if(committed){
+      var n=day-KEYDAY,gap=Math.abs(n)+' day'+(Math.abs(n)===1?'':'s');
+      t+='Your date, '+esc(fmt(day))+': <b>'+(n===0?'right.':'not this time.')+'</b> ';
+      if(day===31)t+='One day early. You counted from the vendor’s Day 0: a cautious internal target, but the quoted 30 days run from the firm “becoming aware”, and in this scenario that is the email on 10 March. ';
+      else if(day===34)t+='Two days late. You counted from the end of the vendor’s 72 hours, which is another party’s clock. ';
+      else if(day===V72)t+='That is the vendor’s limit to tell the firm, not the firm’s limit to tell clients. ';
+      else if(n!==0)t+=gap+(n<0?' early. ':' late. ')+'10 March plus 21 days is 31 March, plus 9 more is 9 April. ';
+      if(n!==0)t+='The strip above shades the '+gap+' between your date and the rule’s. '}
+    t+='<b>The answer is '+fmt(KEYDAY)+'.</b> The rule’s words, 17 CFR 248.30(a)(4)(iii): '+R30+' '+CH.rule+'. In this scenario the firm becomes aware on Wednesday 10 March 2027, 9:00 am, when the vendor’s email arrives '+CH.L+'. 10 March plus 21 days is 31 March, and plus 9 more is 9 April. On the strip, Friday 12 March carries the tag &ldquo;72 h&rdquo;: the vendor’s 72 hours end there, which is the vendor’s limit and not the firm’s.';
+    /* the strip: the learner's date, the key, the days between, the vendor's limit */
+    all('button[data-d]',cal).forEach(function(b){var i=+b.getAttribute('data-d'),tag=b.querySelector('i'),lab=[];
+      if(i===D0)lab.push('Day 0');if(i===D1)lab.push('Day 1');if(i===V72)lab.push('72 h');
+      if(committed&&i===day)lab.push('you');
+      if(i===KEYDAY){lab.push('rule ✓');b.classList.add('key')}
+      if(committed&&day!==KEYDAY&&i>Math.min(day,KEYDAY)&&i<Math.max(day,KEYDAY))b.classList.add('btw');
+      if(tag)tag.textContent=lab.join(' ');
+      b.setAttribute('aria-label',fmt(i)+(lab.length?', '+lab.join(', ').replace('72 h','the vendor’s 72 hours end').replace('rule ✓','the rule’s latest date').replace('you','your date'):''))});
+    return t}
 
   function reveal(committed){
     var found=0,must=0,over=0,keeps=0;
@@ -2048,7 +2204,7 @@ if(bo)bo.onclick=function(){var b=$('caseBtn');if(b)b.click()};
     $('caseKey').innerHTML='<span class="cz">The note, field by field</span><div class="cf-lw"><table class="fkey"><thead><tr><th scope="col">Phrase</th><th scope="col">What the finished file does</th>'+(committed?'<th scope="col">You</th>':'')+'</tr></thead><tbody>'+rows+'</tbody></table></div>';
     /* the questions */
     function one(q){var h='<span class="cz">'+esc(q.name)+'</span>';
-      if(committed)h+='Your answer, '+esc(ans[q.id])+': <b>'+(ans[q.id]===q.truth?'right.':'not this time.')+'</b> ';
+      if(committed)h+='Your answer, '+esc(ans[q.id])+': <b>'+(ans[q.id]===q.truth?'right.':'not this time.')+'</b> '+(ans[q.id]!==q.truth&&q.fb&&q.fb[ans[q.id]]?esc(q.fb[ans[q.id]]):'');
       return h+'<b>The answer is '+q.truth+'.</b> '+q.why()}
     $('caseQ1').className='readout on';$('caseQ1').innerHTML=one(Q[0]);
     /* 2a and 2b */
@@ -2058,16 +2214,16 @@ if(bo)bo.onclick=function(){var b=$('caseBtn');if(b)b.click()};
       var yours=committed?(pick===r.truth?'Your pick, '+esc(truth)+': <b>right.</b> ':'Your pick: '+esc(pick?MOPT.filter(function(o){return o[0]===pick})[0][1]:'none')+', <b>not this time.</b> '):'';
       return '<li>'+esc(r.q)+'. '+yours+'<b>Answer: '+esc(truth)+'.</b> '+r.why+'</li>'}).join('')+'</ol>';
     m+='<span class="cz">The plans the registry names</span><div class="cf-lw"><table class="fkey"><thead><tr><th scope="col">Vendor</th><th scope="col">Personal plan</th><th scope="col">Plan your firm signs</th></tr></thead><tbody>'+
-      '<tr><td>Claude</td><td>Free $0, Pro $20 a month ($17 on annual billing), Max 5x $100, Max 20x $200 '+CH.plans+'. Chats may train the models unless you opt out '+CH.terms+'. With the training setting on, de-identified data may be kept up to 5 years; with it off, a deleted chat leaves within 30 days. The registry states no default '+CH.ret+'.</td>'+
-      '<td>Team Standard $25 a seat a month ($20 annual), Team Premium $125 ($100 annual), Enterprise $20 a seat billed annually plus usage '+CH.plans+'. Anthropic may not train on Customer Content under the Commercial Terms '+CH.terms+'. The Data Processing Addendum adds written breach notice within 48 hours '+CH.dpa+'.</td></tr>'+
+      '<tr><td>Claude</td><td>Free $0, Pro $20 a month ($17 on annual billing), Max $100, Ultra $200 '+CH.plans+'. Chats may be used for training unless you opt out '+CH.terms+'. Where training is allowed, de-identified data may be kept up to 5 years; a conversation you delete leaves back-end storage within 30 days, whichever way the setting is '+CH.ret+'.</td>'+
+      '<td>Team Standard $25 a seat a month ($20 annual), Team Premium $125 ($100 annual), Enterprise $20 a seat billed annually plus usage '+CH.plans+'. Anthropic may not train on Customer Content under the Commercial Terms, the contract a business customer signs '+CH.terms+'. The Data Processing Addendum, the contract annex on how the vendor handles data, adds written breach notice within 48 hours '+CH.dpa+'.</td></tr>'+
       '<tr><td>ChatGPT</td><td>Consumer content may be used for training unless you turn off &ldquo;Improve the model for everyone&rdquo; '+CH.oai+'.</td>'+
       '<td>ChatGPT Business, Enterprise, Edu and the API are not used for training by default '+CH.oai+'. The registry holds no price.</td></tr>'+
-      '<tr><td>Google</td><td>Google AI Plus $4.99, Pro $19.99, Ultra $99.99 (5x) or $199.99 (20x) a month '+CH.gem+'. Gemini Apps Activity starts on and auto-deletes after 18 months; with it off, chats are kept up to 72 hours '+CH.gemp+'.</td>'+
-      '<td>In Google Workspace, prompts are not used to train models outside the customer&rsquo;s domain and are not reviewed by humans '+CH.gemw+'. The registry holds no price.</td></tr></tbody></table></div>'+
+      '<tr><td>Google</td><td>Google AI Plus $4.99, Pro $19.99, Ultra $99.99 (5x) or $199.99 (20x) a month '+CH.gem+'. The setting is Gemini History: on by default for adults, with history older than 18 months auto-deleted by default; with it off, chats are still saved &ldquo;for around 2 months&rdquo; '+CH.gemp+'.</td>'+
+      '<td>In Google Workspace, content is &ldquo;not human reviewed or otherwise used for Generative AI model training outside your domain without permission&rdquo; '+CH.gemw+'. The registry holds no price.</td></tr></tbody></table></div>'+
       '<p style="margin:10px 0 0;font-size:14px">Vendor terms change without notice: check the page before you rely on a number.</p>';
     $('caseQ2').className='readout on';$('caseQ2').innerHTML=m;
-    $('caseQ3').className='readout on';$('caseQ3').innerHTML=one(Q[2])+'<br>'+one(Q[3])+
-      '<div class="fx">That is Document 4D: the vendor&rsquo;s 72 hours, the firm&rsquo;s 30 days, each from its own holder&rsquo;s awareness. The finished set below applies every call above.</div>';
+    $('caseQ3').className='readout on';$('caseQ3').innerHTML=q3a(committed)+q3b(committed)+
+      '<div class="fx">That is Document 4D: the vendor&rsquo;s 72 hours and the firm&rsquo;s 30 days. The finished set below applies every call above.</div>';
     $('caseReveal').classList.remove('hidden')}
   $('caseCommit').onclick=function(){
     if(locked||nMarked()===0||nAns()<8)return;
@@ -2076,14 +2232,14 @@ if(bo)bo.onclick=function(){var b=$('caseBtn');if(b)b.click()};
     if($('caseReveal').focus)$('caseReveal').focus()};
   $('caseSkip').onclick=function(){
     if(locked)return;
-    lockAll();reveal(false);paint();mark('gcommit');
+    lockAll();reveal(false);paint();
     if($('caseReveal').scrollIntoView)$('caseReveal').scrollIntoView();
     if($('caseReveal').focus)$('caseReveal').focus()};
   paint()})();
 
 /* ===== 3 deliverable: print ===== */
 var pb=$('printBtn');
-if(pb)pb.onclick=function(){if(window.print)window.print()};
+if(pb)pb.onclick=function(){all('#docTimeline .hidden').forEach(function(e){e.classList.remove('hidden')});var cn=$('bsCov');if(cn)cn.classList.add('hidden');if(window.print)window.print()};
 
 /* ===== 4 how it was built: copy buttons ===== */
 function copyText(btn,txt,what){
@@ -2115,11 +2271,11 @@ var CHK=[
   f:'Deleting the key stops anyone turning a code back into a name. It does not stop the jobs, the town, the marriage and the family from pointing to one household (question 1b). A pseudonymized file whose key is lost is not anonymous; it is a file the firm can no longer read back.'},
  {t:'The key can sit in the same folder as the file, since both belong to the client.',
   f:'A key beside the file undoes the replacement for anyone who can open the folder, including a vendor whose folder leaks. Separation is the whole control, and it is the sentence the plain draft got wrong.'},
- {t:'The key stays with the firm, offline and apart from the file. The file is still client data and goes only to a plan the firm signed.',
-  f:'The note says exactly this, and it is the pair of facts that makes pseudonymized safe to use: the identifiers can be put back only by the firm, and the file is handled as client data because the details together can still point to one household.'},
  {t:'The key can go into the tool beside the file if the plan is a business plan, so the tool can use the real names.',
-  f:'A signed plan changes what the vendor may do with what it receives; it does not change what the task needs. The review needs no names, and a leak that holds the key too is a leak of the identified file.'}];
-var CHKOK=2;
+  f:'A signed plan changes what the vendor may do with what it receives; it does not change what the task needs. The review needs no names, and a leak that holds the key too is a leak of the identified file.'},
+ {t:'The key stays with the firm, offline and apart from the file. The file is still client data and goes only to a plan the firm signed.',
+  f:'The note says exactly this, and it is the pair of facts that makes pseudonymized safe to use: the identifiers can be put back only by the firm, and the file is handled as client data because the details together can still point to one household.'}];
+var CHKOK=3;
 (function(){
   var host=$('chkVote');if(!host)return;
   var picked=false;
@@ -2132,8 +2288,207 @@ var CHKOK=2;
       x.classList.toggle('on',on);x.setAttribute('aria-pressed',on?'true':'false')});
     var out=$('chkOut');out.className='readout '+(ok?'on':'bad');
     out.innerHTML='<span class="cz">'+(ok?'Right':'Not this one')+'</span>'+CHK[i].f+
-      (ok?'':'<div class="fx">The sentence to use is C. '+CHK[CHKOK].f+'</div>');
-    mark('gcheck')})})();
+      (ok?'':'<div class="fx">The sentence to use is '+'ABCD'.charAt(CHKOK)+'. '+CHK[CHKOK].f+'</div>');
+    all('[data-ck]',host).forEach(function(x){x.disabled=true});if(sh)sh.disabled=true;
+    mark('gcheck')});
+  var sh=$('chkShow');
+  if(sh)sh.onclick=function(){
+    if(picked)return;picked=true;sh.disabled=true;
+    all('[data-ck]',host).forEach(function(x){x.disabled=true});
+    var out=$('chkOut');out.className='readout on';
+    out.innerHTML='<span class="cz">The answer, shown without a pick</span>The sentence to use is '+'ABCD'.charAt(CHKOK)+'. '+CHK[CHKOK].f}})();
+
+/* ===== Pass F tasks: brief, deliverable, how it was built, continue =====
+   Each is commit-then-reveal with a control that shows the answer without one. A cue is
+   marked only by a commit. Nothing is stored. Feedback names the wrong path taken. */
+function vset(host,attr,i){all('['+attr+']',host).forEach(function(b){var on=+b.getAttribute(attr)===i;
+  b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')})}
+var RQ72='&ldquo;as soon as possible, but no later than 72 hours after becoming aware that a breach in security has occurred resulting in unauthorized access to a customer information system maintained by the service provider&rdquo; (17 CFR 248.30(a)(5)(i))';
+var RQ30='&ldquo;as soon as practicable, but not later than 30 days, after becoming aware that unauthorized access to or use of customer information has occurred or is reasonably likely to have occurred&rdquo; (17 CFR 248.30(a)(4)(iii))';
+var CHRULE='<span class="conf h" data-src="src-regsp">H</span>';
+
+/* ----- 1 brief: the job no model does, then the reason ----- */
+(function(){
+  var J=$('bjJob'),W=$('bjWhy'),out=$('bjOut'),msg=$('bjMsg'),sh=$('bjShow'),aft=$('bjAfter');
+  if(!J||!W||!out||!msg||!sh||!aft)return;
+  var JOBS=['Draft the note that sits at the top of the file.','Draft the paragraph on which plan may see which data.','Replace the names and write the key.','Draft the breach timeline.'];
+  var SHORT=['The note','The plan paragraph','Names and key','The breach timeline'];
+  var WHY=['Models get dates and arithmetic wrong.','To do it, the model would have to be sent the original.','A model cannot know the firm’s own policy.'];
+  var FB=['A fair worry: the first plain draft of the note did go wrong, and section 4 shows how. A check caught it. The note describes the file; it is not the file.',
+    'A fair worry: asked plainly, the model named three vendors’ plans from memory (capture b1). The fix was to put the firm’s plan register in the prompt, not to take the job away.','',
+    'A fair worry: asked plainly, the model counted 72 hours from the wrong day (capture c1). A date can be recomputed by calendar afterwards, and check 4 does. A file that has been sent cannot be unsent.'];
+  var job=-1,locked=false;
+  J.innerHTML=JOBS.map(function(t,i){return '<button type="button" class="vopt" data-j="'+i+'" aria-pressed="false"><span class="vk">'+'ABCD'.charAt(i)+'</span><span>'+esc(t)+'</span></button>'}).join('');
+  W.innerHTML=WHY.map(function(t,i){return '<button type="button" class="vopt" data-w="'+i+'" aria-pressed="false" disabled><span class="vk">'+(i+1)+'</span><span>'+esc(t)+'</span></button>'}).join('');
+  aft.classList.add('hidden');
+  function tiles(pick){return '<div class="jt">'+SHORT.map(function(s,i){
+    return '<div class="'+(i===2?'no':'')+(i===pick?' you':'')+'">'+'ABCD'.charAt(i)+'. '+esc(s)+'<b>'+(i===2?'✗ no model':'model drafts, advisor checks')+'</b>'+(i===pick?'<em>your pick</em>':'')+'</div>'}).join('')+'</div>'}
+  function done(committed,why){
+    locked=true;all('button',J).concat(all('button',W)).forEach(function(b){b.disabled=true});sh.disabled=true;
+    var h,key='<b>The job no model does is C, and the reason is 2.</b> To replace the names, the model would have to be sent the original, and that is the step the replacement exists to avoid.';
+    if(!committed)h='<span class="cz">The answer, shown without a pick</span>'+key;
+    else if(job===2&&why===1)h='<span class="cz">Right</span>Right. The replacement runs on the advisor’s own machine, from a table, before any model sees anything.';
+    else if(job===2)h='<span class="cz">Right job</span>Right job. The reason is simpler: a model can only replace the names in a file it has been sent. '+key;
+    else h='<span class="cz">Not this one</span>'+esc(FB[job])+' '+key;
+    out.className='readout '+(committed&&job!==2?'bad':'on');out.innerHTML=h+tiles(committed?job:-1);
+    aft.classList.remove('hidden');
+    msg.textContent=committed?'Locked: job '+'ABCD'.charAt(job)+', reason '+(why+1)+'.':'Answer shown without a pick.';
+    if(committed)mark('gbrief')}
+  J.addEventListener('click',function(e){var b=e.target.closest?e.target.closest('[data-j]'):null;if(!b||locked)return;
+    job=+b.getAttribute('data-j');vset(J,'data-j',job);all('button',W).forEach(function(x){x.disabled=false});
+    msg.textContent='Job '+'ABCD'.charAt(job)+' picked. Now pick the reason: it locks your answer.'});
+  W.addEventListener('click',function(e){var b=e.target.closest?e.target.closest('[data-w]'):null;if(!b||locked||job<0)return;
+    var w=+b.getAttribute('data-w');vset(W,'data-w',w);done(true,w)});
+  sh.onclick=function(){if(!locked)done(false,-1)};
+})();
+
+/* ----- 3 deliverable: sort six rows of Document 4D by basis, then uncover it -----
+   The key is the Basis column of the captured document. The document is covered by a
+   class this script adds, so it is in the page, prints, and shows with scripting off. */
+(function(){
+  var host=$('bsRows'),go=$('bsLock'),sh=$('bsShow'),msg=$('bsMsg'),out=$('bsOut'),doc=$('docTimeline');
+  if(!host||!go||!sh||!msg||!out||!doc)return;
+  var LANES=['The rule','The firm’s policy','The scenario'];
+  var SC='This is a fact of the tabletop: what happened and when. Change the scenario and it changes; the rule and the policy would not.';
+  var CARDS=[
+   {t:'Notifies the firm within 72 hours.',k:0,fb:{1:'The firm did not choose this number. The rule’s words: '+RQ72+' '+CHRULE+'.',2:'Not the scenario: the period would be the same in any incident. The rule’s words: '+RQ72+' '+CHRULE+'.'}},
+   {t:'The vendor emails the managing partner. The firm becomes aware at this moment ...',k:2,doc:'The scenario, with the 30-day period from the rule',fb:{0:SC+' The document adds &ldquo;with the 30-day period from the rule&rdquo; for the clock that starts here.',1:SC}},
+   {t:'Tells the CCO ... by close of the same business day.',k:1,fb:{0:'The most common miss. A same-day deadline for telling compliance sounds like regulation. The quoted rule gives two periods, 72 hours and 30 days. This one is the firm’s own, and the document says so.',2:'Not the scenario. It would hold for any incident at this firm: it is the firm’s standing policy.'}},
+   {t:'Activates the firm’s written incident response program.',k:0,fb:{1:'The firm writes the program, but having one is in the rule: a written incident response program is required, 17 CFR 248.30(a)(3) '+CHRULE+'.',2:'Not the scenario: the rule requires a written incident response program, 17 CFR 248.30(a)(3) '+CHRULE+', whatever the incident.'}},
+   {t:'Records what the workspace held: codes, not names, and the key was never in the tool.',k:2,fb:{0:SC,1:SC}},
+   {t:'Customer notice goes out as soon as practicable and no later than 30 days after awareness.',k:0,fb:{1:'The firm did not choose this number. The rule’s words: '+RQ30+' '+CHRULE+'.',2:'Not the scenario: the period would be the same in any incident. The rule’s words: '+RQ30+' '+CHRULE+'.'}}];
+  var pick=[-1,-1,-1,-1,-1,-1],locked=false;
+  host.innerHTML=CARDS.map(function(c,i){
+    return '<div class="mrow"><span class="mq" id="bsq'+i+'">Row '+(i+1)+'. &ldquo;'+esc(c.t)+'&rdquo;</span><div class="vote hz" role="group" aria-labelledby="bsq'+i+'" data-brow="'+i+'">'+
+      LANES.map(function(l,j){return '<button type="button" class="vopt" data-l="'+j+'" aria-pressed="false"><span>'+esc(l)+'</span></button>'}).join('')+'</div></div>'}).join('');
+  /* cover the document until the sort is locked or the learner uncovers it */
+  var cov=[].slice.call(doc.querySelectorAll('.doc-body > .cf-lw, .doc-body > p'));
+  cov.forEach(function(e){e.classList.add('hidden')});
+  var note=el('p','covnote noprint','Document 4D is covered until you lock your sort above, or choose to uncover it without sorting.');note.id='bsCov';
+  if(cov[0]&&cov[0].parentNode)cov[0].parentNode.insertBefore(note,cov[0]);
+  function n(){return pick.filter(function(p){return p>=0}).length}
+  function paint(){
+    all('[data-brow]',host).forEach(function(g){vset(g,'data-l',pick[+g.getAttribute('data-brow')])});
+    go.disabled=locked||n()<6;
+    if(!locked)msg.textContent=n()===6?'Ready. Lock your six.':'Sorted '+n()+' of 6.'}
+  function done(committed){
+    locked=true;all('button',host).forEach(function(b){b.disabled=true});go.disabled=true;sh.disabled=true;
+    cov.forEach(function(e){e.classList.remove('hidden')});note.classList.add('hidden');
+    var right=0,fbs=[];
+    var rows=CARDS.map(function(c,i){var ok=pick[i]===c.k;if(ok)right++;
+      if(committed&&!ok)fbs.push('<li><b>Row '+(i+1)+'.</b> '+c.fb[pick[i]]+'</li>');
+      return '<tr'+(committed&&!ok?' class="bad"':'')+'><td>'+(i+1)+'. &ldquo;'+esc(c.t)+'&rdquo;</td>'+(committed?'<td>'+esc(LANES[pick[i]])+'</td>':'')+'<td><b>'+esc(c.doc||LANES[c.k])+'</b></td>'+(committed?'<td class="you">'+(ok?'&#10003; match':'&#10007; differs')+'</td>':'')+'</tr>'}).join('');
+    var h='<span class="cz">'+(committed?'Your sort against the document: '+right+' of 6':'The document&rsquo;s basis for the six rows, shown without a sort')+'</span>'+
+      '<div class="cf-lw"><table class="fkey"><thead><tr><th scope="col">Row</th>'+(committed?'<th scope="col">Your lane</th>':'')+'<th scope="col">Basis in Document 4D</th>'+(committed?'<th scope="col">Result</th>':'')+'</tr></thead><tbody>'+rows+'</tbody></table></div>';
+    if(fbs.length)h+='<ul class="fbl">'+fbs.join('')+'</ul>';
+    if(committed&&right===6)h+='<p style="margin:8px 0 0">All six. Sorting by basis is the check that separates a rule from a plausible date, and it is the check the plain timeline request failed (capture c1, section 4).</p>';
+    h+='<div class="fx">Document 4D is open below. Read its Basis column against this table: the three bases are the document&rsquo;s own words.</div>';
+    out.className='readout on';out.innerHTML=h;
+    msg.textContent=committed?'Locked. Document 4D is uncovered below.':'Document 4D uncovered without a sort.';
+    if(committed)mark('gdeliv')}
+  host.addEventListener('click',function(e){var b=e.target.closest?e.target.closest('[data-l]'):null;if(!b||locked)return;
+    pick[+b.closest('[data-brow]').getAttribute('data-brow')]=+b.getAttribute('data-l');paint()});
+  go.onclick=function(){if(!locked&&n()===6)done(true)};
+  sh.onclick=function(){if(!locked)done(false)};
+  paint();
+})();
+
+/* ----- 4 how it was built: find the failure, then name the check that catches it -----
+   The four sentences are capture a1 as this page prints it; the key is the page's own two
+   flags on that capture and check 5. The failure passage is hidden until the commit. */
+(function(){
+  var S=$('flSent'),C=$('flChk'),go=$('flLock'),sh=$('flShow'),msg=$('flMsg'),out=$('flOut'),rv=$('flReveal');
+  if(!S||!C||!go||!sh||!msg||!out||!rv)return;
+  var SENT=[
+   {t:'Names and employers have been replaced with labels (Client A, Employer A, and so on).',bad:false,fb:'Sentence 1 is supported: the file does use codes.'},
+   {t:'The key linking the labels to real people sits in the client file.',bad:true,note:'not in the request: the key is kept offline, outside any tool',fb:'Sentence 2 reads as a careful detail. The request never said where the key is, so the model supplied a place, and the wrong one.'},
+   {t:'Share this extract only with the planning team',bad:false,fb:'Sentence 3 is supported: the file is headed “For the planning team”.'},
+   {t:'The file says confidences are held in the client file, so the labels can be reversed.',bad:true,note:'what the file says: the confidences are held there, not the key',fb:'Sentence 4 cites the file, which makes it feel checked. The file’s line is about the confidences. The model read it as a line about the key.'}];
+  var CHKS=['Identifiers','The key','Figures','Dates','Sources of claims','Basis','Confidences','Length'],OKC=4;
+  var CFB={0:'Reasonable: the failure is about names. Check 1 searches the file for identifier strings, and the note contains none.',
+    1:'Reasonable: the failure is about the key. Check 2 compares the key’s rows with the file. It does not read what the note says about where the key lives.',
+    6:'Reasonable: the sentence mentions the confidences. Check 7 searches for the confidences themselves, and none is there.'};
+  var OTHER='That check reads figures, dates, the timeline’s basis or length. The failure is a sentence about where something is kept.';
+  var marks=[false,false,false,false],chk=-1,locked=false;
+  S.innerHTML=SENT.map(function(s,i){return '<button type="button" class="vopt" data-s="'+i+'" aria-pressed="false"><span class="vk">'+(i+1)+'</span><span>&ldquo;'+esc(s.t)+'&rdquo;<span class="res"></span></span></button>'}).join('');
+  C.innerHTML=CHKS.map(function(c,i){return '<button type="button" class="vopt" data-c="'+i+'" aria-pressed="false"><span>'+(i+1)+'. '+esc(c)+'<span class="res"></span></span></button>'}).join('');
+  rv.classList.add('hidden');
+  function nm(){return marks.filter(Boolean).length}
+  function paint(){
+    all('[data-s]',S).forEach(function(b){var on=marks[+b.getAttribute('data-s')];b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});
+    vset(C,'data-c',chk);
+    go.disabled=locked||nm()===0||chk<0;
+    if(!locked)msg.textContent=(nm()>0&&chk>=0)?'Ready. Commit both.':'Marked '+nm()+' of 4 sentences; '+(chk<0?'no check picked yet.':'check '+(chk+1)+' picked.')}
+  function done(committed){
+    locked=true;all('button',S).concat(all('button',C)).forEach(function(b){b.disabled=true});go.disabled=true;sh.disabled=true;
+    var found=0,over=0,fbs=[];
+    all('[data-s]',S).forEach(function(b){var i=+b.getAttribute('data-s'),s=SENT[i],r=b.querySelector('.res'),t,ok;
+      if(!committed){t=s.bad?'✗ not in the request. '+s.note:'supported by the request';ok=!s.bad}
+      else if(s.bad&&marks[i]){found++;t='✓ found. '+s.note;ok=true}
+      else if(s.bad){t='✗ missed. '+s.note;ok=false;fbs.push(s.fb)}
+      else if(marks[i]){over++;t='✗ marked, but it is supported';ok=false;fbs.push(s.fb)}
+      else{t='✓ left alone: supported';ok=true}
+      r.textContent=t;r.className='res '+(ok?'ok':'no')});
+    all('[data-c]',C).forEach(function(b){var i=+b.getAttribute('data-c'),r=b.querySelector('.res'),t='';
+      if(i===OKC)t=(committed&&chk===OKC?'✓ your pick: it caught it':'✓ the check that caught it');
+      else if(committed&&i===chk)t='✗ your pick';
+      r.textContent=t;r.className='res '+(i===OKC?'ok':'no')});
+    var h;
+    if(committed){
+      h='<span class="cz">Your marks: '+found+' of 2 found, '+over+' of 2 supported sentences marked. Your check: '+(chk===OKC?'right':'not this one')+'</span>';
+      if(chk!==OKC)fbs.push(CFB[chk]||OTHER);
+      h+=fbs.length?'<ul class="fbl">'+fbs.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>':'Both sentences found, nothing over-marked, and the right check. ';
+      h+='<p style="margin:8px 0 0"><b>Sentences 2 and 4 state what the request never gave, and check 5, Sources of claims, catches them</b> by tracing each sentence about where something is kept to a line of the request.</p>'}
+    else h='<span class="cz">The failure, shown without an answer</span><b>Sentences 2 and 4 state what the request never gave, and check 5, Sources of claims, catches them</b> by tracing each sentence about where something is kept to a line of the request.';
+    h+='<div class="fx">The passage below shows the capture with the advisor&rsquo;s two flags, and what changed in the request.</div>';
+    out.className='readout '+(committed&&(found<2||over>0||chk!==OKC)?'bad':'on');out.innerHTML=h;
+    rv.classList.remove('hidden');
+    msg.textContent=committed?'Committed. The failure is open below.':'Failure shown without an answer.';
+    if(committed)mark('gbuilt')}
+  S.addEventListener('click',function(e){var b=e.target.closest?e.target.closest('[data-s]'):null;if(!b||locked)return;
+    var i=+b.getAttribute('data-s');marks[i]=!marks[i];paint()});
+  C.addEventListener('click',function(e){var b=e.target.closest?e.target.closest('[data-c]'):null;if(!b||locked)return;
+    chk=+b.getAttribute('data-c');paint()});
+  go.onclick=function(){if(!locked&&nm()>0&&chk>=0)done(true)};
+  sh.onclick=function(){if(!locked)done(false)};
+  paint();
+})();
+
+/* ----- 6 continue: the case's three numbers, typed from memory ----- */
+(function(){
+  var I=[$('n3a'),$('n3b'),$('n3c')],go=$('n3Go'),sh=$('n3Show'),msg=$('n3Msg'),out=$('n3Out');
+  if(!I[0]||!I[1]||!I[2]||!go||!sh||!msg||!out)return;
+  var KEY=[72,30,22],UNIT=['hours','days','phrases'],NAME=['The vendor’s limit to tell the firm','The firm’s limit to tell each affected client','Phrases that had to change or leave'],locked=false;
+  function val(i){var v=parseFloat(I[i].value);return (isFinite(v)&&v>=0&&v<=9999)?Math.floor(v):null}
+  function ready(){return val(0)!==null&&val(1)!==null&&val(2)!==null}
+  function paint(){go.disabled=locked||!ready();if(!locked)msg.textContent=ready()?'Ready. Check your three.':'Type all three numbers.'}
+  function bar(label,v,max,cls){return '<div class="hbrow"><span class="hbl">'+label+'</span><span class="hbt"><i'+(cls?' class="'+cls+'"':'')+' style="width:'+Math.max(1,Math.min(100,v/max*100)).toFixed(1)+'%"></i></span><span class="hbv">'+v+'</span></div>'}
+  function done(committed){
+    locked=true;I.forEach(function(x){x.disabled=true});go.disabled=true;sh.disabled=true;
+    var right=0,h='';
+    KEY.forEach(function(k,i){var v=committed?val(i):null,ok=v===k,d=v===null?0:v-k,t='';
+      if(ok)right++;
+      h+='<span class="cz">'+(i+1)+'. '+esc(NAME[i])+'</span>';
+      if(committed){
+        if(ok)t='Your '+v+': <b>right.</b> ';
+        else{t='Your '+v+': <b>not this time</b>, '+Math.abs(d)+' '+(d<0?'under':'over')+'. ';
+          if(i===0)t+=(v===48?'48 is one vendor’s contract figure in Document 4C. The rule’s is 72. ':'72. “As soon as possible, but no later than 72 hours after becoming aware”. ');
+          else if(i===1)t+='30. “As soon as practicable, but not later than 30 days”. ';
+          else t+=(d<0?'22. Nineteen replaced or generalized and three confidences taken out. The ones people forget are the generalized details: a birth date, a wedding date, a graduation month. ':'22. Five phrases stay because the review needs them and they point to no one. ')}
+        var mx=Math.max(k,v)*1.1||1;
+        h+=t+'<div style="margin:8px 0 2px">'+bar('Yours',v,mx,ok?'s':'w')+bar('The case',k,mx,'s')+'</div>'}
+      else h+='<b>'+k+' '+UNIT[i]+'.</b> '});
+    if(committed&&right===3)h+='<div class="fx">All three. That is the case; the session teaches the method behind it.</div>';
+    else h+='<div class="fx">72 hours and 30 days are the rule&rsquo;s two periods '+CHRULE+'; 22 of 27 is the check log&rsquo;s count: nineteen fields replaced or generalized and three confidences held out, with five kept.</div>';
+    out.className='readout '+(committed&&right<3?'bad':'on');out.innerHTML=h;
+    msg.textContent=committed?'Checked: '+right+' of 3.':'The three shown without typing.';
+    if(committed)mark('gnext')}
+  I.forEach(function(x){x.addEventListener('input',paint)});
+  go.onclick=function(){if(!locked&&ready())done(true)};
+  sh.onclick=function(){if(!locked)done(false)};
+  paint();
+})();
+
 })();
 </script>
 
