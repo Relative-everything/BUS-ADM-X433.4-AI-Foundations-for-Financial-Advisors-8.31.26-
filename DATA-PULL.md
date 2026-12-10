@@ -8,8 +8,8 @@ set rather than a reconciliation between two files that will drift the way the
 appendix index drifted. Every row below is derived from a `moving_target` record
 in `SOURCES.md` and from the chips the corpus actually carries.
 
-**82 of 174 works are moving targets, feeding 455 of
-906 references.**
+**82 of 174 works are moving targets, feeding 456 of
+907 references.**
 
 
 ---
@@ -67,8 +67,8 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** |
 | Re-check before | every teaching of session-1 Appendix A2, Appendix A7 and Appendix A8 |
-| References | 39 |
-| Feeds | case-1 `#built` ×5 · case-2 `#built` ×4 · case-3 `#built` ×4 · case-4 `#built` ×4 · case-5 `#built` ×4 · S1 `#s5` ×2 · S1 `#s10` ×2 · S1 `#s11` ×3 · S1 `#s15` ×4 · S2 `#s0` · S2 `#s5` · S4 `#s3` · S4 `#sCR` ×4 |
+| References | 40 |
+| Feeds | case-1 `#built` ×6 · case-2 `#built` ×4 · case-3 `#built` ×4 · case-4 `#built` ×4 · case-5 `#built` ×4 · S1 `#s5` ×2 · S1 `#s10` ×2 · S1 `#s11` ×3 · S1 `#s15` ×4 · S2 `#s0` · S2 `#s5` · S4 `#s3` · S4 `#sCR` ×4 |
 
 **Registered retrievals**
 
@@ -1328,13 +1328,13 @@ wrong when they go stale.
 | S3 | — | 0 |
 | S4 | `Fable 5`, `Opus 4.7`, `Opus 5`, `Sonnet 5` | 7 |
 | S5 | `Fable 5`, `Haiku 4.5`, `Opus 4.7`, `Opus 4.8`, `Opus 5`, `Sonnet 5` | 29 |
-| case-1 | `Opus 5`, `Sonnet 5` | 10 |
+| case-1 | `Fable 5`, `Opus 5`, `Sonnet 5` | 13 |
 | case-2 | `Opus 5`, `Sonnet 5` | 7 |
 | case-3 | `Opus 5`, `Sonnet 5` | 7 |
 | case-4 | `Opus 5`, `Sonnet 5` | 7 |
 | case-5 | `Opus 5`, `Sonnet 5` | 8 |
 
-**158 occurrences across 11 lessons.** This count is read off
+**161 occurrences across 11 lessons.** This count is read off
 the corpus on every run, so it cannot go stale the way a typed one would.
 
 

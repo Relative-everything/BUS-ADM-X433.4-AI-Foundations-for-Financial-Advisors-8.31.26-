@@ -238,7 +238,7 @@ figures.session-2: the published rates behind the blended token price at a 3:1 i
 used_for.session-4: the per-million-token API price of the smallest Claude model, $0.10 in and $0.50 out for a prompt up to 100K tokens, on the firm tag of the ladder (Appendix D2) and in the cost line under the live API box
 last_retrieved.session-4: 2026-10-11
 figures.session-4: input $0.10 and output $0.50 per million tokens for prompts up to 100K tokens, output at five times input (FACTS claude-api-price-haiku-5-5 and claude-output-input-ratio, read in full 2026-10-11)
-used_for.case-1: the Haiku 5.5, Sonnet 5.5 and Opus 5.5 input and output rates in the tier table, and the five-to-one output-to-input ratio behind the cost estimate for the two drafts
+used_for.case-1: the Haiku 5.5, Sonnet 5.5, Opus 5.5 and Fable 5.2 input and output rates in the tier table, and the five-to-one output-to-input ratio behind the cost estimate for the two drafts
 used_for.case-3: the Haiku 5.5, Sonnet 5.5 and Opus 5.5 input and output rates in the tier table, and the five-to-one output-to-input ratio behind the cost estimate for the two drafts
 used_for.case-2: the Haiku 5.5, Sonnet 5.5 and Opus 5.5 input and output rates, and the five-to-one output-to-input ratio, behind the cost estimate for the three captures
 used_for.case-4: the Haiku 5.5, Sonnet 5.5 and Opus 5.5 input and output rates, and the five-to-one output-to-input ratio, behind the cost estimate for the three captures
