@@ -4219,7 +4219,7 @@ var BSQ=[
   $('dLock1').onclick=function(){if(v1!==null||shown)return;
     if(p1.get()===null){say('dVote1Out','No side picked yet. Pick one first,'+OTHER);return}
     off();v1=p1.get();p1.seal();$('dLock1').disabled=true;
-    $('dVote1Out').className='out has';$('dVote1Out').textContent='Locked. The distribution stays hidden until after the re-vote. Nothing you hear in the next eleven minutes can change this vote, which is the point of locking it.';openPhases()};
+    $('dVote1Out').className='out has';$('dVote1Out').textContent='Locked. The distribution stays hidden until after the re-vote. Nothing you hear in the next ten minutes can change this vote, which is the point of locking it.';openPhases()};
   $('dLock2').onclick=function(){if(v2!==null)return;
     if(p2.get()===null){say('dVote2Out','No side picked yet. Pick one, then lock.');return}
     v2=p2.get();p2.seal();$('dLock2').disabled=true;var o=$('dVote2Out');o.className='out has';
