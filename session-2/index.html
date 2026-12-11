@@ -1605,7 +1605,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 <!-- ============ 0 ============ -->
 <section class="slide" id="s0" data-nav="Retrieval bridge">
-  <div class="eyebrow"><span>BUS ADM X433.4 · Session 2</span><span class="mins">5 min</span></div>
+  <div class="eyebrow"><span>BUS ADM X433.4 · Session 2</span><span class="mins">7 min</span></div>
   <h1>Practical AI Usage in Daily Advisory Workflows</h1>
   <p class="lede">The model samples a plausible answer. It does not compute the true one. Everything in this session follows from that one sentence.</p>
   <div class="panel pace"><div id="paceOut"></div>
@@ -1920,7 +1920,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <details>
   <summary><div class="eyebrow"><span>Appendix &middot; 10 optional sections</span><span class="mins">59 min</span></div></summary>
   <h2>Appendix contents</h2>
-  <p>The 8 sections of the core session run in about 62 minutes. Each card names the core section its appendix section follows.</p>
+  <p>The 8 sections of the core session run in about 61 minutes. Each card names the core section its appendix section follows.</p>
   <div class="apxgrid">
     <a class="apxcard" href="#s1"><span class="ac">B1 &middot; 7 min &middot; after &sect;00</span><b>Next-Token Probabilities for a Single Prompt</b></a>
     <a class="apxcard" href="#s2"><span class="ac">B2 &middot; 7 min &middot; after &sect;00</span><b>Laplace on Probability as a Measure of Ignorance</b></a>
@@ -2402,7 +2402,7 @@ The task is: [paste your task here]<button data-copy="cbWrap">Copy</button></div
 </section>
 
 <section class="slide" id="s10" data-nav="Citations">
-  <div class="eyebrow"><span>05 &middot; Verification</span><span class="mins">7 min</span></div>
+  <div class="eyebrow"><span>05 &middot; Verification</span><span class="mins">6 min</span></div>
   <h2>Citation Failure Types on the Cole RMD Age</h2>
   <p class="big">The wrong citation in the Case 2 email was a real section with the wrong age. Before the four types of failure and the four checks, one estimate about the tools that now write research reports with links attached.</p>
 
@@ -2416,23 +2416,23 @@ The task is: [paste your task here]<button data-copy="cbWrap">Copy</button></div
       <p style="font-size:var(--fs-small);margin:14px 0 0">The earlier base rates, on the same scale. These two rows are error rates, not accuracy rates, and they measure the models and products of 2023 and 2024.</p>
       <div id="s10pBase"></div>
       <p style="font-size:var(--fs-small)">General-purpose models tested on verifiable legal questions hallucinated between 58% and 88% of the time, across more than 800,000 queries <span class="conf h" data-src="src-dahl-fictions">H</span>. Purpose-built legal research products from LexisNexis and Thomson Reuters each hallucinated between 17% and 33% of the time on a preregistered set of 202 queries, run in March to May 2024 <span class="conf h" data-src="src-magesh">H</span>.</p>
+      <p style="font-size:var(--fs-small)">The two legal studies above separate fabrication from misgrounding. Retirement planning adds a third and a fourth: an age the Code has since amended, so that an older answer fits an earlier birth cohort, and guidance that is cited as if it were law.</p>
       <div class="csrc">Sources: Onweller et al. (2026), <em>Cited but Not Verified</em>, a preprint; the abstract was read, the models tested are earlier than today&rsquo;s, and the scoring was done by a model <span class="conf m" data-src="src-onweller-2026">M</span>. Dahl, Magesh, Suzgun and Ho (2024), <em>Large Legal Fictions</em>, Journal of Legal Analysis <span class="conf h" data-src="src-dahl-fictions">H</span>. Magesh, Surani, Dahl, Suzgun, Manning and Ho (2025), <em>Hallucination-Free?</em>, Journal of Empirical Legal Studies 22(2) <span class="conf h" data-src="src-magesh">H</span>.</div>
       <p style="font-size:var(--fs-small);margin:12px 0 0">Courts have recorded the consequence: the AI Hallucination Cases database lists matters in which a court found fabricated content in a filing <span class="conf m" data-src="src-charlotin">M</span>. Its count moves weekly, so read the current number from the database before citing it to anyone.</p>
     </div>
   </div>
 
   <h3>Four failure types, in ascending order of danger</h3>
-  <p>The two legal studies above separate fabrication from misgrounding. Retirement planning adds a third and a fourth: an age the Code has since amended, so that an older answer fits an earlier birth cohort, and guidance that is cited as if it were law.</p>
   <div class="cards">
     <div class="card"><span class="num">Type 01</span><h4>Fabrication</h4><p>The authority does not exist. Fails an existence search in fifteen seconds. The least dangerous failure, because it is the only one that is trivially catchable.</p></div>
     <div class="card gold"><span class="num">Type 02</span><h4>Misgrounding</h4><p>Real, retrievable, correctly formatted, and does not support the proposition attached to it. Requires reading the authority.</p></div>
-    <div class="card gold"><span class="num">Type 03</span><h4>Superseded</h4><p>Correct when issued, changed since. Training data has a cutoff; the Code does not. None of the four citations below is this type; the nearest is citation 2, where the age is right for people born in earlier years.</p></div>
+    <div class="card gold"><span class="num">Type 03</span><h4>Superseded</h4><p>Correct when issued, changed since. Training data has a cutoff; the Code does not. None of the four citations below is this type.</p></div>
     <div class="card warn"><span class="num">Type 04</span><h4>Cited as law, but only guidance</h4><p>A real publication or form instruction, described correctly and presented as if it were the statute. The citation is genuine and the figure is right. What is wrong is the weight. Neither an existence check nor a text check catches this one.</p></div>
   </div>
 
   <div class="panel">
     <span class="plab">Citation triage: classify each <span class="tsecs">about 2 minutes</span></span>
-    <p style="margin-top:0;font-size:var(--fs-control)"><span class="caseflag">Synthetic case</span> Four citations an AI assistant returned on questions from the Coles&rsquo; file about required minimum distributions, the yearly withdrawals the law requires from pre-tax retirement accounts (RMDs). Classify each. All four are exercise material. Do not carry any classification into practice without checking the authority yourself, which is the entire point.</p>
+    <p style="margin-top:0;font-size:var(--fs-control)"><span class="caseflag">Synthetic case</span> Four citations an AI assistant returned on questions from the Coles&rsquo; file about required minimum distributions (RMDs, in the glossary at the top). Classify each. All four are exercise material. Do not carry any classification into practice without checking the authority yourself, which is the entire point.</p>
     <div id="triage" data-task="t-s10c" data-comp="multi-column-sorter" data-commit-in="button.btn.sel"></div>
     <div class="row" style="margin-top:10px"><button type="button" class="btn ghost mini" id="triShow">Show the key without answering</button></div>
   </div>
@@ -2440,11 +2440,20 @@ The task is: [paste your task here]<button data-copy="cbWrap">Copy</button></div
   <h3>The verification order</h3>
   <p>Four checks, and they must run in this sequence, because each one is only meaningful if the previous one passed.</p>
   <div class="cards">
-    <div class="card"><span class="num">Check 01 &middot; Existence</span><h4>Does the authority exist</h4><p>Section number, revenue procedure number, case reporter and page. A search against the Code or the reporter settles it. Fifteen seconds.</p></div>
-    <div class="card"><span class="num">Check 02 &middot; Text</span><h4>Does it say what the sentence claims</h4><p>Open it and read the operative language. This is the check that catches misgrounding and the one most often skipped.</p></div>
-    <div class="card"><span class="num">Check 03 &middot; Currency</span><h4>Is it still operative</h4><p>Amended, superseded, modified by a later revenue procedure, or subject to a sunset. How to check: for a ruling, later Bulletins list it as modified, superseded or obsoleted; for a case, look for an appeal, a reversal or a later statute. Tax law moves by statute, ruling and court decision, so no source is a permanent record.</p></div>
-    <div class="card gold"><span class="num">Check 04 &middot; Applicability</span><h4>Does it reach these facts</h4><p>The provision is real, correctly stated and current, and governs a different fact pattern from your client's. Only you can perform this one.</p></div>
+    <div class="card"><span class="num">Check 01 &middot; Existence</span><h4>Does the authority exist</h4></div>
+    <div class="card"><span class="num">Check 02 &middot; Text</span><h4>Does it say what the sentence claims</h4></div>
+    <div class="card"><span class="num">Check 03 &middot; Currency</span><h4>Is it still operative</h4></div>
+    <div class="card gold"><span class="num">Check 04 &middot; Applicability</span><h4>Does it reach these facts</h4><p>Only you can perform this one.</p></div>
   </div>
+  <details class="tfold" id="ckHow">
+  <summary class="plab" style="cursor:pointer">How to run each check, and what each one catches</summary>
+  <ul style="margin:10px 0 0;padding-left:20px">
+    <li><b>Existence.</b> Section number, revenue procedure number, case reporter and page. A search against the Code or the reporter settles it. Fifteen seconds.</li>
+    <li><b>Text.</b> Open it and read the operative language. This is the check that catches misgrounding and the one most often skipped.</li>
+    <li><b>Currency.</b> Amended, superseded, modified by a later revenue procedure, or subject to a sunset. How to check: for a ruling, later Bulletins list it as modified, superseded or obsoleted; for a case, look for an appeal, a reversal or a later statute. Tax law moves by statute, ruling and court decision, so no source is a permanent record.</li>
+    <li><b>Applicability.</b> The provision is real, correctly stated and current, and governs a different fact pattern from your client's.</li>
+  </ul>
+  </details>
 
   <p class="pull">Existence is the floor of verification and never the ceiling.</p>
 
@@ -2527,7 +2536,7 @@ The task is: [paste your task here]<button data-copy="cbWrap">Copy</button></div
 </section>
 
 <section class="slide" id="s12d" data-nav="Discussion">
-  <div class="eyebrow"><span>06 &middot; Discussion</span><span class="mins">16 min</span></div>
+  <div class="eyebrow"><span>06 &middot; Discussion</span><span class="mins">15 min</span></div>
   <h2>Specification Cost Against Task Cost</h2>
   <p class="big">The question, stated once and not softened: if a reliable prompt has to be specified as carefully as &sect;02 required, has the tool saved time, or has it moved the work from doing the task to specifying the task?</p>
 
@@ -2546,7 +2555,7 @@ The task is: [paste your task here]<button data-copy="cbWrap">Copy</button></div
   </div>
 
   <div id="dPhases" hidden>
-  <h3>Phase two: defence, 7 minutes</h3>
+  <h3>Phase two: defence, 6 minutes</h3>
   <p>Two speakers per side, alternating, ninety seconds each. <strong>The minority side speaks first</strong>: they expected to have to defend and are the more prepared for it. Nobody rebuts during this phase.</p>
   <div class="panel tightpad">
     <label class="plab" for="dAlone">Working alone? Write the strongest two sentences for the side you did not vote for, then go on.</label>
@@ -2598,26 +2607,29 @@ The task is: [paste your task here]<button data-copy="cbWrap">Copy</button></div
 </section>
 
 <section class="slide" id="s12" data-nav="Final project">
-  <div class="eyebrow"><span>07 &middot; Assignment</span><span class="mins">4 min</span></div>
+  <div class="eyebrow"><span>07 &middot; Assignment</span><span class="mins">3 min</span></div>
   <h2>Final Project Part 1 and Your Baseline</h2>
   <p class="big">Part 1 is a scalable AI-enabled workflow for a recurring task in your own practice. The baseline it is measured against cannot be reconstructed once you have used a tool on the task, so it is timed by hand, on the setup page&rsquo;s worksheet, before any tool touches the task. If you have not timed yours, time it before you build anything.</p>
 
   <div class="panel" data-task="t-s12" data-comp="timed-ritual" data-commit-in="input[type=text]">
-    <span class="plab">Your baseline: write it down now <span class="tsecs">about 1 minute</span></span>
+    <span class="plab">Your baseline: write it down now <span class="tsecs">about 30 seconds</span></span>
     <p style="margin-top:0;font-size:var(--fs-control)">Name the recurring task your workflow will address and the minutes it takes you today, unassisted, as recorded on your worksheet. Keep it honest: the finished workflow is compared against it, and an inflated baseline is visible to a reader.</p>
-    <div class="ctrls" style="grid-template-columns:1fr">
-      <div><label class="plab" for="taskName">The recurring task</label><input type="text" id="taskName" placeholder="e.g. Preparing a pre-meeting brief from a new prospect's statements"></div>
-    </div>
-    <div class="ctrls" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-top:0">
+    <div class="ctrls" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr))">
+      <div style="grid-column:1/-1"><label class="plab" for="taskName">The recurring task</label><input type="text" id="taskName" placeholder="e.g. Preparing a pre-meeting brief from a new prospect's statements"></div>
       <div><label class="plab" for="baseMin">Minutes per occurrence, today</label><input type="text" id="baseMin" value="45" inputmode="numeric"></div>
+    </div>
+    <details class="tfold" id="baseFold">
+    <summary class="plab" style="cursor:pointer">Your baseline record: how often, your hourly rate, and the year&rsquo;s hours and cost, ready to copy</summary>
+    <div class="ctrls" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-top:10px">
       <div><label class="plab" for="baseFreq">Occurrences per month</label><input type="text" id="baseFreq" value="12" inputmode="numeric"></div>
       <div><label class="plab" for="baseRate">Your loaded hourly rate ($)</label><input type="text" id="baseRate" value="150" inputmode="numeric"></div>
     </div>
     <div class="out has" id="baseOut" style="margin-top:18px"></div>
     <div class="row" style="margin-top:14px">
-      <button class="btn mini" id="baseCopy">Copy baseline record</button>
+      <button type="button" class="btn mini" id="baseCopy">Copy baseline record</button>
       <span class="mono dim" style="font-size:var(--fs-label)">Paste this into your project notes.</span>
     </div>
+    </details>
   </div>
 
   <details class="tfold" id="pkgFold">
@@ -2656,9 +2668,8 @@ The task is: [paste your task here]<button data-copy="cbWrap">Copy</button></div
     <div id="checklist"></div>
     <div class="out" id="checkOut" style="margin-top:18px"></div>
   </div>
-  </details>
-
   <p class="dim" style="font-size:var(--fs-control)">A worked example, with its own readme.txt, is on <a href="../cases/case-1.html" style="color:var(--on)">the Case 1 page</a>.</p>
+  </details>
 
   <div class="panel" id="ccPanel" data-task="t-s12b" data-comp="prediction-commit">
     <span class="plab">Closing check &middot; one line, against this session&rsquo;s one sentence <span class="tsecs">about 1 minute</span></span>
@@ -2683,7 +2694,7 @@ The task is: [paste your task here]<button data-copy="cbWrap">Copy</button></div
 <!-- READINGS:END -->
   </div>
 
-  <div class="talk"><span class="th">Next: Session 3</span>Session 3, Gathering and Documenting Client Information, opens on Case 3, the Coles&rsquo; annual review written up by a note-taker as CRM tasks and a follow-up email, and then measures how often a model is still wrong when it reads documents you handed it.</div>
+  <div class="talk"><span class="th">Next: Session 3</span>Session 3, Gathering and Documenting Client Information, opens with four retrieval questions and then Case 3: the Coles&rsquo; annual review, written up by a note-taker as CRM tasks and a follow-up email. It then measures how often a model is still wrong when it reads documents you handed it.</div>
 
 </section>
 
@@ -2695,14 +2706,14 @@ The task is: [paste your task here]<button data-copy="cbWrap">Copy</button></div
     <thead><tr><th>Section</th><th>Title</th><th>Min</th></tr></thead>
 <!-- APXBUDGET:BEGIN generated-by=scripts/build-appendix.mjs -->
     <tbody>
-      <tr><td>BUS ADM X433.4 · Session 2</td><td>Practical AI Usage in Daily Advisory Workflows</td><td class="n">5</td></tr>
+      <tr><td>BUS ADM X433.4 · Session 2</td><td>Practical AI Usage in Daily Advisory Workflows</td><td class="n">7</td></tr>
       <tr><td>01 &middot; Case 2: the Roth conversion email</td><td>The Roth Conversion Email and Its Four Citations</td><td class="n">10</td></tr>
       <tr><td>02 &middot; Workshop</td><td>Building Prompts Against P.T.C.F</td><td class="n">8</td></tr>
       <tr><td>03 &middot; Process</td><td>The Seven-Step Process and the Delegation Line</td><td class="n">5</td></tr>
       <tr><td>04 &middot; Delegation</td><td>The Delegation Brief for One Task</td><td class="n">7</td></tr>
-      <tr><td>05 &middot; Verification</td><td>Citation Failure Types on the Cole RMD Age</td><td class="n">7</td></tr>
-      <tr><td>06 &middot; Discussion</td><td>Specification Cost Against Task Cost</td><td class="n">16</td></tr>
-      <tr><td>07 &middot; Assignment</td><td>Final Project Part 1 and Your Baseline</td><td class="n">4</td></tr>
+      <tr><td>05 &middot; Verification</td><td>Citation Failure Types on the Cole RMD Age</td><td class="n">6</td></tr>
+      <tr><td>06 &middot; Discussion</td><td>Specification Cost Against Task Cost</td><td class="n">15</td></tr>
+      <tr><td>07 &middot; Assignment</td><td>Final Project Part 1 and Your Baseline</td><td class="n">3</td></tr>
       <tr class="apxrow"><td>Appendix B1 &middot; Mechanism, deeper</td><td>Next-Token Probabilities for a Single Prompt</td><td class="n">7</td></tr>
       <tr class="apxrow"><td>Appendix B2 &middot; Foundation</td><td>Laplace on Probability as a Measure of Ignorance</td><td class="n">7</td></tr>
       <tr class="apxrow"><td>Appendix B3 &middot; Framework</td><td>Persona, Task, Context, Format</td><td class="n">6</td></tr>
@@ -2715,7 +2726,7 @@ The task is: [paste your task here]<button data-copy="cbWrap">Copy</button></div
       <tr class="apxrow"><td>Appendix B10 &middot; Workshop</td><td>Template Audit and Live Audit</td><td class="n">6</td></tr>
       <tr class="nosum"><td>Break</td><td>Ten minutes, posted as a clock time</td><td class="n">10</td></tr>
       <tr class="nosum"><td>Reserve</td><td>Transitions and overrun, inside the 180-minute block</td><td class="n">15</td></tr>
-      <tr class="alloc"><td>Allocated</td><td>Core 62 + appendix 59; the core alone runs 62 minutes, two minutes over the hour</td><td class="n">121</td></tr>
+      <tr class="alloc"><td>Allocated</td><td>Core 61 + appendix 59; the core alone runs 61 minutes, one minute over the hour</td><td class="n">120</td></tr>
     </tbody>
 <!-- APXBUDGET:END -->
   </table>
@@ -2725,17 +2736,17 @@ The task is: [paste your task here]<button data-copy="cbWrap">Copy</button></div
     <h4 style="margin-bottom:18px">Sources</h4>
     <ol>
 <!-- SOURCES:BEGIN v1 -->
-<!-- generated by scripts/inject-sources.mjs from SOURCES.md — sha256 deaca1f24f9ce42858c9ddcc8e755084b59e0b9b45456e24ede782305465a665 -->
+<!-- generated by scripts/inject-sources.mjs from SOURCES.md — sha256 ffa2b25ea638249e89e48729c776567b52da6b7d54c959fb0302f3f3f4e3145d -->
       <li id="src-advisor360-2026">Advisor360. (2026, January 13). <em>2026 Connected Wealth Report</em>. Advisor360, news release on Business Wire. <a href="https://www.businesswire.com/news/home/20260113913247/en/">businesswire.com/news/home/20260113913247/en</a> Retrieved 2026, December 8. Used for: the roughly 3% of advisors who rely on a model's recommendation, set against the adoption share (section 03 and its key, and the discussion card). <span class="conf m" data-src="src-advisor360-2026">M</span></li>
       <li id="src-pricing">Anthropic. <em>Pricing</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/about-claude/pricing">platform.claude.com/docs/en/about-claude/pricing</a> Retrieved 2026, November 14. Other sessions cite other retrievals of this page. Used for: the published rates behind the blended token price and the cost estimator, and the five-to-one output-to-input price ratio and the three current rates in the retrieval bridge. <span class="conf h" data-src="src-pricing">H</span></li>
-      <li id="src-context-windows">Anthropic. <em>Context windows</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">platform.claude.com</a> Retrieved 2026, October 11. Other sessions cite other retrievals of this page. Used for: the retrieval bridge's context item, the definition of the window as all the text the model can reference when generating a response, the response itself included, and the two reasons behind its new-chat item. <span class="conf h" data-src="src-context-windows">H</span></li>
+      <li id="src-context-windows">Anthropic. <em>Context windows</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">platform.claude.com</a> Retrieved 2026, December 7. Other sessions cite other retrievals of this page. Used for: Appendix B4, "the rest of the window" in the list of what can differ between two runs: earlier turns, an attached file and a tool result are all part of the context window. <span class="conf h" data-src="src-context-windows">H</span></li>
       <li id="src-memory">Anthropic. <em>Use Claude's chat search and memory to build on previous context</em>. support.claude.com article 11817273. <a href="https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context">support.claude.com</a> Retrieved 2026, December 8. Used for: Appendix B4, memory as a source of run-to-run difference. <span class="conf h" data-src="src-memory">H</span></li>
       <li id="src-models">Anthropic. <em>Models overview</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/models/overview">platform.claude.com/docs/en/models/overview</a> Retrieved 2026, October 11. Other sessions cite other retrievals of this page. Used for: §00, the 1M-token window and the size of a token in the retrieval bridge; Appendix B4, the pinned-snapshot statement behind the version item in the run-to-run list. <span class="conf h" data-src="src-models">H</span></li>
-      <li id="src-personalization">Anthropic. <em>Understanding Claude's personalization features</em>. support.claude.com article 10185728. <a href="https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features">support.claude.com</a> Retrieved 2026, October 27. Used for: Appendix B4, standing instructions as a source of run-to-run difference. <span class="conf h" data-src="src-personalization">H</span></li>
-      <li id="src-anthropic-deprecations">Anthropic. (2026, November 23). <em>Model deprecations</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/about-claude/model-deprecations">platform.claude.com/docs/en/about-claude/model-deprecations</a> Retrieved 2026, October 11. Other sessions cite other retrievals of this page. Used for: Appendix B4's list of what can differ between two runs and the third consequence card: temperature removed from the API, from the API parameter deprecations table. <span class="conf h" data-src="src-anthropic-deprecations">H</span></li>
+      <li id="src-personalization">Anthropic. <em>Understanding Claude's personalization features</em>. support.claude.com article 10185728. <a href="https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features">support.claude.com</a> Retrieved 2026, October 27. Used for: Appendix B4, standing instructions as a source of run-to-run difference; and the retrieval bridge's fourth item, which restates Session 1's scope table: account instructions shape every new conversation, project instructions one project (section 00). <span class="conf h" data-src="src-personalization">H</span></li>
+      <li id="src-anthropic-deprecations">Anthropic. (2026, November 23). <em>Model deprecations</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/about-claude/model-deprecations">platform.claude.com/docs/en/about-claude/model-deprecations</a> Retrieved 2026, December 7. Other sessions cite other retrievals of this page. Used for: that claude-sonnet-5-5, the model id on the captured email in the Case 2 opener (section 01) and on the captured interview run (Appendix B7), is a current Claude model id; and Appendix B4's list of what can differ between two runs and its third consequence card: temperature removed from the API, from the API parameter deprecations table. <span class="conf h" data-src="src-anthropic-deprecations">H</span></li>
       <li id="src-claude-financial-advisors">Anthropic. (2026, September 14). <em>Claude for Financial Advisors</em>. claude.com. <a href="https://claude.com/resources/articles/claude-for-financial-advisors">claude.com</a> Retrieved 2026, December 7. Used for: that the adviser plugin drafts notes, emails and record updates and holds them for approval (section 03 key and section 04). <span class="conf h" data-src="src-claude-financial-advisors">H</span></li>
-      <li id="src-anthropic-prompting">Anthropic. <em>Prompting best practices</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices">platform.claude.com</a> Retrieved 2026, December 7. Used for: the vendor's instruction to its own model to prepare a payment and leave the release to a person, and never to send a message as a named person who has not read and approved it (sections 03 and 04). <span class="conf h" data-src="src-anthropic-prompting">H</span></li>
-      <li id="src-anthropic-prompting-newest">Anthropic. <em>Prompting Claude Fable 5.2</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2">platform.claude.com</a> Retrieved 2026, December 7. Used for: "ask for approval before deleting files" in place of "never delete files"; say exactly what you want when telling a tool to keep going; remove instructions that ask for written-out reasoning (section 04). <span class="conf h" data-src="src-anthropic-prompting-newest">H</span></li>
+      <li id="src-anthropic-prompting">Anthropic. <em>Prompting best practices</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices">platform.claude.com</a> Retrieved 2026, December 7. Used for: the old-template key in section 02 (a one-sentence role sets focus and tone; soften language written to get an older model's attention; give the reason behind an instruction; reduce instructions that pushed older models to be thorough), and the vendor's instruction to its own model to prepare a payment and leave the release to a person, and never to send a message as a named person who has not read and approved it (section 03). <span class="conf h" data-src="src-anthropic-prompting">H</span></li>
+      <li id="src-anthropic-prompting-newest">Anthropic. <em>Prompting Claude Fable 5.2</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2">platform.claude.com</a> Retrieved 2026, December 7. Used for: an instruction containing "never" is treated as absolute, and remove instructions that ask for written-out reasoning (the old-template key, section 02); "ask for approval before deleting files" in place of "never delete files", and say exactly what you want when telling a tool to keep going (section 04). <span class="conf h" data-src="src-anthropic-prompting-newest">H</span></li>
       <li id="src-anthropic-chrome-safely">Anthropic. <em>Use Claude in Chrome safely</em>. Claude Help Center, support.claude.com article 12902428. <a href="https://support.claude.com/en/articles/12902428-use-claude-in-chrome-safely">support.claude.com</a> Retrieved 2026, December 7. Used for: the vendor's advice against using its browser tool for managing financial accounts or investments (section 03). <span class="conf h" data-src="src-anthropic-chrome-safely">H</span></li>
       <li id="src-aa-leaderboard">Artificial Analysis. <em>Language model leaderboard, Intelligence Index</em>. Artificial Analysis. <a href="https://artificialanalysis.ai/leaderboards/models">artificialanalysis.ai/leaderboards/models</a> Retrieved 2026, December 7. Other sessions cite other retrievals of this page. Used for: index score, cost per index task and token prices for the seven models in the Appendix B8 ranking, and the definition of the cost-per-task unit. <span class="conf m" data-src="src-aa-leaderboard">M</span></li>
       <li id="src-charlotin">Charlotin, D. <em>AI Hallucination Cases database</em>. Damien Charlotin. <a href="https://www.damiencharlotin.com/hallucinations/">damiencharlotin.com/hallucinations</a> Retrieved 2026, December 7. Used for: that a database of court findings of fabricated content exists; no count is printed (section 05). <span class="conf m" data-src="src-charlotin">M</span></li>
@@ -2747,18 +2758,19 @@ The task is: [paste your task here]<button data-copy="cbWrap">Copy</button></div
       <li id="src-rp-2022-32">Internal Revenue Service. (2022, July 8). <em>Late portability elections under Rev. Proc. 2022-32 (IRB 2022-30)</em>. Internal Revenue Bulletin. <a href="https://www.irs.gov/pub/irs-drop/rp-22-32.pdf">irs.gov/pub/irs-drop/rp-22-32.pdf</a> Retrieved 2026, December 7. Used for: the late portability election and its fifth-anniversary limit behind the key to the sixth triage item (Appendix B9). <span class="conf m" data-src="src-rp-2022-32">M</span></li>
       <li id="src-irs-590b" data-nochip="authority">Internal Revenue Service. (annual). <em>Publication 590-B, Distributions from Individual Retirement Arrangements (IRAs)</em>. Internal Revenue Service. <a href="https://www.irs.gov/publications/p590b">irs.gov/publications/p590b</a> Retrieved 2026, October 12. Used for: named as a cited authority in the citation-triage items.</li>
       <li id="src-irs-8606" data-nochip="authority">Internal Revenue Service. (annual). <em>Form 8606, Nondeductible IRAs, and its instructions</em>. Internal Revenue Service. <a href="https://www.irs.gov/forms-pubs/about-form-8606">irs.gov/forms-pubs/about-form-8606</a> Retrieved 2026, December 8. Used for: appears in the Case 2 log inside the opener (row B, shown as open).</li>
+      <li id="src-kalai">Kalai, A. T., Nachum, O., Vempala, S. S., &amp; Zhang, E. (2025, September 4). <em>Why language models hallucinate</em>. arXiv:2509.04664, §1 and §1.2. <a href="https://arxiv.org/abs/2509.04664">arxiv.org/abs/2509.04664</a> Retrieved 2026, December 7. Used for: the retrieval bridge's second item, which restates Session 1's run of one question three times and the two scoring rules (section 00). <span class="conf h" data-src="src-kalai">H</span></li>
       <li id="src-kitces-notetakers">Kitces, M. (2025, March 17). <em>Best AI notetakers for financial advisor meetings: Adoption, satisfaction, and trends</em>. Kitces.com. <a href="https://www.kitces.com/blog/ai-notetakers-client-meeting-for-financial-advisors-adoption-satisfaction-trends-research-productivity/">kitces.com</a> Retrieved 2026, December 7. Used for: the Session 3 reading card (the assigned reading on the reading card). <span class="conf m" data-src="src-kitces-notetakers">M</span></li>
       <li id="src-morningstar" data-nochip="background">Labotka, D. (2025, November). <em>AI for advisors: Enhancing client conversations</em>. Morningstar. <a href="https://www.morningstar.com/business/insights/blog/financial-advisor-ai-conversations">morningstar.com</a> Retrieved 2026, December 8. Used for: assigned reading; no page claim rests on it.</li>
       <li id="src-laplace" data-nochip="background">Laplace, P. S. (1902). <em>A philosophical essay on probabilities</em>. John Wiley &amp; Sons; Chapman &amp; Hall (Truscott &amp; Emory, Trans.; original work published 1814). <a href="https://www.gutenberg.org/ebooks/58881">gutenberg.org/ebooks/58881</a> Used for: assigned reading behind Appendix B2; no measured claim rests on it.</li>
       <li id="src-magesh">Magesh, V., Surani, F., Dahl, M., Suzgun, M., Manning, C. D., &amp; Ho, D. E. (2025). <em>Hallucination-free? Assessing the reliability of leading AI legal research tools</em>. Journal of Empirical Legal Studies, 22(2), 216-242. <a href="https://onlinelibrary.wiley.com/doi/10.1111/jels.12413">onlinelibrary.wiley.com/doi/10.1111/jels.12413</a> Retrieved 2026, December 8. Used for: the 17% to 33% hallucination range for legal research products on 202 queries run in March to May 2024 (section 05). <span class="conf h" data-src="src-magesh">H</span></li>
       <li id="src-case"><em>The Cole household</em>. Constructed for this course as a classroom anchor, BUS ADM X433.4. Used for: every client example, exercise input and discussion prompt, including the three §02 fixture inputs and their three deliberately weak starter prompts, which are exercise material. Entirely synthetic. Every figure, document and family fact is invented, including the 2011 wills, the 2009 beneficiary form and the 2024 Roth conversion memorandum. Not based on any client, living or dead. <span class="conf l" data-src="src-case">L</span></li>
       <li id="src-onweller-2026">Onweller, H., Lumer, E., Huber, A., Ramchandani, P., Subbiah, V. K., &amp; Feld, C. (2026, May 7). <em>Cited but not verified: Parsing and evaluating source attribution in LLM deep research agents</em>. arXiv preprint 2605.06635. <a href="https://arxiv.org/abs/2605.06635">arxiv.org/abs/2605.06635</a> Retrieved 2026, December 7. Used for: the estimate that opens section 05: link validity above 94% against 39 to 77% factual accuracy, and accuracy falling as tool calls rise; labelled a preprint with the abstract read. <span class="conf m" data-src="src-onweller-2026">M</span></li>
-      <li id="src-openai-model-guide-gpt6">OpenAI. (2026, October 2). <em>A model guide for the GPT-6 family</em>. OpenAI. <a href="https://openai.com/index/practical-guide-building-gpt-6/">openai.com/index/practical-guide-building-gpt-6</a> Retrieved 2026, December 7. Used for: the four parts of a clear assignment and stated approval boundaries in place of a blanket "always ask" (section 04). <span class="conf h" data-src="src-openai-model-guide-gpt6">H</span></li>
+      <li id="src-openai-model-guide-gpt6">OpenAI. (2026, October 2). <em>A model guide for the GPT-6 family</em>. OpenAI. <a href="https://openai.com/index/practical-guide-building-gpt-6/">openai.com/index/practical-guide-building-gpt-6</a> Retrieved 2026, December 7. Used for: "what counts as done", behind the fifth row of the prompt builder (section 02); the four parts of a clear assignment and stated approval boundaries in place of a blanket "always ask" (section 04). <span class="conf h" data-src="src-openai-model-guide-gpt6">H</span></li>
       <li id="src-secure2-107" data-nochip="authority">United States Congress. (2022, December 29). <em>SECURE 2.0 Act of 2022, section 107 (increase in age for required beginning date)</em>. Division T of the Consolidated Appropriations Act, 2023, Pub. L. 117-328. <a href="https://www.govinfo.gov/content/pkg/PLAW-117publ328/html/PLAW-117publ328.htm">govinfo.gov</a> Retrieved 2026, December 8. Used for: named as the authority in statement D of the Case 2 opener and in the planted mis-citation of the citation triage; the birth-year cohorts are chipped to src-td10001.</li>
       <li id="src-t3-survey">Veres, B., &amp; Bruckenstein, J. (2026, March). <em>2026 T3/Inside Information Software Survey</em>. T3 Technology Hub and Inside Information; summarised in Kitces.com Weekend Reading, 14 to 15 March 2026. <a href="https://t3technologyhub.com/wp-content/uploads/2026/03/2026-T3_Inside-Information-Software-Survey.pdf">t3technologyhub.com</a> Retrieved 2026, December 7. Used for: the adoption shares in the §03 adoption-gap discussion. <span class="conf m" data-src="src-t3-survey">M</span></li>
       <li id="src-wolfram">Wolfram, S. (2023, February 14). <em>What is ChatGPT doing … and why does it work?</em> Stephen Wolfram Writings. <a href="https://writings.stephenwolfram.com/2023/02/what-is-chatgpt-doing-and-why-does-it-work/">writings.stephenwolfram.com</a> Retrieved 2026, December 7. Used for: the sections "It's Just Adding One Word at a Time," "Where Do the Probabilities Come From?," "What Is a Model?," the temperature passage, and the parenthesis-language discussion; also the assigned reading sections on the reading card. <span class="conf h" data-src="src-wolfram">H</span></li>
       <li id="src-zheng-persona">Zheng, M., Pei, J., Logeswaran, L., Lee, M., &amp; Jurgens, D. (2024). <em>When "A Helpful Assistant" Is Not Really Helpful: Personas in System Prompts Do Not Improve Performances of Large Language Models</em>. Findings of the Association for Computational Linguistics: EMNLP 2024, 15126-15154. <a href="https://aclanthology.org/2024.findings-emnlp.888/">aclanthology.org/2024.findings-emnlp.888</a> Retrieved 2026, December 8. Used for: the study design and null result behind the caution on personas. <span class="conf h" data-src="src-zheng-persona">H</span></li>
-      <li id="src-kessler" data-nochip="fabricated" class="fab"><b>Not a real source.</b> <em>Kessler v. Commissioner, 152 T.C. 88 (2019)</em> was invented for the §05 citation triage on the required minimum distribution age, where it is one of the six citations to check and the page labels it as fabricated.</li>
+      <li id="src-kessler" data-nochip="fabricated" class="fab"><b>Not a real source.</b> <em>Kessler v. Commissioner, 152 T.C. 88 (2019)</em> was invented for the §05 citation triage on the required minimum distribution age, where it is one of the four citations to check and the page labels it as fabricated.</li>
 <!-- SOURCES:END -->
     </ol>
     <p style="font-size:var(--fs-small);margin-top:26px">Confidence labels: <span class="lgd h">H</span> directly verified against the cited source. <span class="lgd m">M</span> reported by a secondary source or derived from a stated relationship. <span class="lgd l">L</span> illustrative construction, not a published figure.</p>
@@ -2766,7 +2778,7 @@ The task is: [paste your task here]<button data-copy="cbWrap">Copy</button></div
     <p style="font-size:var(--fs-small)">One citation in the Sources tab, marked <b>Not a real source</b>, was invented for the &sect;05 exercise.</p>
     <p style="font-size:var(--fs-small)">Nothing in this file is tax or legal advice. Every characterisation of an authority is a teaching illustration built on a synthetic case, and several are deliberately wrong and labelled as such. Verify against the Code, the regulations and the current IRS instructions before any of it informs a recommendation. That instruction is the course.</p>
     <p style="font-size:var(--fs-small)">BUS ADM X433.4 &mdash; AI Foundations for Financial Advisors. UC Berkeley Extension. Session 2.</p>
-  <p class="stamp">Last updated 2026-12-10. <a href="../changelog/index.html">What changed</a> &middot; <a href="../index.html">Course hub</a></p>
+  <p class="stamp">Last updated 2026-12-11. <a href="../changelog/index.html">What changed</a> &middot; <a href="../index.html">Course hub</a></p>
 
   </div>
 </footer>
@@ -3334,7 +3346,7 @@ function ptcfBack(s){
   var stats=[['162','distinct roles tested'],['4','model families'],['2,410','factual questions']];
   stats.forEach(function(s,i){
     var x=14+i*168;
-    g.appendChild(el('rect',{x:x,y:10,width:152,height:78,rx:9,fill:'var(--off-bg)'}));
+    g.appendChild(el('rect',{x:x,y:10,width:160,height:78,rx:9,fill:'var(--off-bg)'}));
     g.appendChild(el('text',{x:x+16,y:52,class:'dlab',style:'font-size:30px;font-weight:700',fill:'var(--ink)'},s[0]));
     g.appendChild(el('text',{x:x+16,y:72,class:'alab'},s[1].toUpperCase()));
   });
@@ -3380,7 +3392,7 @@ var QZ=[
      C:'Correct. The prohibition on outside numbers is what converts this from specified to verifiable.'}},
  {p:'Research whether my client can still elect portability for a spouse who died a few years ago, and cite the governing authority.',a:'B',
   f:{A:'The operation and the output are both named: an answer on the election and its governing authority. What is missing is any way to check them, which makes it Category B.',
-     B:'Correct. You know what will come back: an answer on the late election and a citation. What the prompt lacks is any way to confirm the reply. It sets no standard the citation must meet, and it withholds the facts the reply would be checked against: the date of death, whether a return was filed, whether the estate was under the filing threshold. A missed election is not always permanently lost. Rev. Proc. 2022-32 lets an estate that was not required to file elect portability late, on a complete Form 706 filed on or before the fifth anniversary of death, so the date of death decides whether that simplified route is still open. The prompt also sets no verification standard for the citation it demands. A citation you did not require to be current is not a check.',
+     B:'Correct. You know what will come back: an answer on the late election and a citation. What the prompt lacks is any way to confirm the reply. It withholds the facts the reply would be checked against: the date of death, whether a return was filed, whether the estate was under the filing threshold. A missed election is not always permanently lost. Rev. Proc. 2022-32 lets an estate that was not required to file elect portability late, on a complete Form 706 filed on or before the fifth anniversary of death, so the date of death decides whether that simplified route is still open. And it sets no verification standard for the citation it demands. A citation you did not require to be current is not a check.',
      C:'A demand for a citation is not a verification procedure. \u00a705 covers the four checks a citation still has to pass.'}},
  {p:'Give me this year\u2019s gift tax annual exclusion and the lifetime exclusion amount, with citations.',a:'B',
   f:{A:'It is perfectly specific. That is what makes it dangerous.',
@@ -3558,7 +3570,7 @@ var CITES=[
  {c:'T.D. 10001 (July 2024), Treas. Reg. \u00a71.401(a)(9)-2, cited for the proposition that the final regulations confirm age '+COLEn('megApplicableAge')+' for births on or after 1 January 1960.',
   a:'sound',w:['Real, final, and used correctly.','The final regulations confirm '+COLEn('megApplicableAge')+' for births on or after 1 January 1960 and leave 1959 to a proposed rule.','That open question does not touch a 1967 or a 1968 birth.','Hold this one beside the next item: the same rule, a different age.'],s:['pass','pass','pass','pass'],o:{mis:'Suspicion is the right habit, and this one survives it.'}},
  {c:'SECURE 2.0 Act \u00a7107, cited for the proposition that Meg\u2019s required minimum distributions begin at age 73.',
-  a:'mis',w:['The citation is real and the section is the right one. The age belongs to an earlier birth cohort.','Meg was born in 1968, so her applicable age is '+COLEn('megApplicableAge')+', her first distribution year is '+COLEn('megFirstDistYear')+' and her required beginning date is '+COLEn('megRbd')+'.','David, born in 1967, has the same applicable age and a first distribution year of '+COLEn('davidFirstDistYear')+'.','Right section, wrong group. Existence passes. Reading the section&rsquo;s birth-year line is the text check, and it fails: the section gives 73 to an earlier cohort. Applicability is never reached.'],s:['pass','fail','na','na'],o:{sound:'The section is real and it is the right section. You checked that it exists; the age line is what fails.'}},
+  a:'mis',w:['The citation is real and the section is the right one. The age belongs to an earlier birth cohort, which makes this the nearest of the four to type 03: the age is right for people born in earlier years.','Meg was born in 1968, so her applicable age is '+COLEn('megApplicableAge')+', her first distribution year is '+COLEn('megFirstDistYear')+' and her required beginning date is '+COLEn('megRbd')+'.','David, born in 1967, has the same applicable age and a first distribution year of '+COLEn('davidFirstDistYear')+'.','Right section, wrong group. Existence passes. Reading the section&rsquo;s birth-year line is the text check, and it fails: the section gives 73 to an earlier cohort. Applicability is never reached.'],s:['pass','fail','na','na'],o:{sound:'The section is real and it is the right section. You checked that it exists; the age line is what fails.'}},
  {c:'IRS Publication 590-B, Uniform Lifetime Table, cited as the statute that fixes Ruth Alder\u2019s 2026 distribution of '+COLEm('ruthRmd2026')+'.',
   a:'nd',w:['The publication is real and the figure is right. It is not a statute.','Pub. 590-B explains how the Code and the regulations apply. It is an IRS instruction, not law.','The law behind the table is the Code and T.D. 10001. The 2026 figure is '+COLEm('ruthIraPriorYear')+' at 31 December 2025 divided by the factor '+COLEn('ruthRmdFactor')+' for age '+COLEn('ruthAge')+', which is '+COLEm('ruthRmd2026')+'.','An existence check and a text check both pass. What fails is the sentence\u2019s claim about what kind of authority this is, and that is the question to settle for a publication or a form instruction.'],s:['pass','pass'],x:1,o:{sound:'The figure is right and the publication is real. The sentence calls it the statute, and it is the IRS explaining the statute.'}},
  {c:'IRS Form 8606 instructions, cited as the law that taxes a Roth conversion of David\u2019s non-deductible IRA contribution in proportion to all his pre-tax IRA money.',
@@ -3824,7 +3836,7 @@ var BR2=[
  {q:'Treat the Cole file as a real client’s, as Session 1’s sort did. Which of these may go into a prompt to a third-party AI tool?',
   o:['The published 2026 limit on elective deferrals to a 401(k), the same for every participant','That David’s division may be sold next year, which he told the firm in confidence','Meg’s and David’s jobs, their town and their years married, with the names taken out','The whole Cole file, with every name swapped for a code'],a:'a',to:'04',
   fb:{a:'Right. A published limit attaches to every participant in the country and says nothing about who is asking. Section 04 settles what a tool works from before it is given anything.',
-      b:'Not quite: the key is (a). That is one of the three things the family told the firm in confidence, and it never enters a third-party tool. Session 1, section 04.',
+      b:'Not quite: the key is (a). That is one of the three confidentiality landmines in Session 1’s sort, and it never enters a third-party tool. Session 1, section 04.',
       c:'Not quite: the key is (a). No name appears, and in a market this narrow the combination identifies one household. De-identification removes the combination, not the name. Session 1, section 04.',
       d:'Not quite: the key is (a). Swapping names for codes is pseudonymizing, and the file is still client data while the key exists. Session 1, section 04.'}},
  {q:'You want one standing rule, “name the source of every figure on its own line”, in every chat about your coursework and in no other chat. Where does it go?',
@@ -4573,7 +4585,7 @@ function mark(id){
 }
 
 /* APXCORE:BEGIN generated-by=scripts/build-appendix.mjs */
-window.__coreMins=62;
+window.__coreMins=61;
 /* APXCORE:END */
 
 /* ===== appendix depth control: tier filter + core-only mode ===== */

@@ -255,19 +255,19 @@ link:           https://platform.claude.com/docs/en/build-with-claude/context-wi
 published:      not applicable
 last_retrieved: 2026-12-07
 last_verified:
-retrieval_note: Fetched in full 2026-09-13 for the session-2 retrieval bridge. Three sentences carry the lesson's claims. On contents, everything in the request counts toward the context window, the system prompt, every message including tool results, images and documents, and the tool definitions. On accumulation, each turn's input phase contains all previous conversation history plus the current user message, and previous turns are preserved completely. On degradation, as token count grows, accuracy and recall degrade, a phenomenon the page names context rot. The page adds that chat interfaces such as claude.ai can manage the window on a rolling first-in, first-out basis. Merged on 2026-10-27 with src-anthropic-context, a second record of this same page that session-4 cited: its 2026-09-27 read opened the 100K (11 May 2023) and 200K (21 November 2023) announcements and the 1M announcement of 12 August 2025, now at claude.com/blog/1m-context; the 100K post writes 9K, not 9,000. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-07: (semester overhaul, Phase 2 research) page read in full; the definition is unchanged and the page now names context rot (FACTS context-window-definition). Audit 2026-12-08: (semester overhaul, pass B, Session 0.1 rebuild) last_retrieved.session-0.1 moved to 2026-12-07: page read in full 2026-12-07 (findings/P2-anthropic.md A17); the Session 0.1 definition is unchanged.
+retrieval_note: Pass I, 2026-12-11: Session 2's bridge no longer cites this record; Appendix B4 rests on the definition read on 2026-12-07 (FACTS context-window-definition: "the system prompt, every message and document in the request, tool definitions"), so the session-2 retrieval date is that read. Fetched in full 2026-09-13 for the session-2 retrieval bridge. Three sentences carry the lesson's claims. On contents, everything in the request counts toward the context window, the system prompt, every message including tool results, images and documents, and the tool definitions. On accumulation, each turn's input phase contains all previous conversation history plus the current user message, and previous turns are preserved completely. On degradation, as token count grows, accuracy and recall degrade, a phenomenon the page names context rot. The page adds that chat interfaces such as claude.ai can manage the window on a rolling first-in, first-out basis. Merged on 2026-10-27 with src-anthropic-context, a second record of this same page that session-4 cited: its 2026-09-27 read opened the 100K (11 May 2023) and 200K (21 November 2023) announcements and the 1M announcement of 12 August 2025, now at claude.com/blog/1m-context; the 100K post writes 9K, not 9,000. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-07: (semester overhaul, Phase 2 research) page read in full; the definition is unchanged and the page now names context rot (FACTS context-window-definition). Audit 2026-12-08: (semester overhaul, pass B, Session 0.1 rebuild) last_retrieved.session-0.1 moved to 2026-12-07: page read in full 2026-12-07 (findings/P2-anthropic.md A17); the Session 0.1 definition is unchanged.
 confidence:     H
 kind:           evidence
 moving_target:  true
 figure_class:   vendor_policy
 recheck_before: every teaching of session-2 s0, the retrieval bridge (unnumbered)
 scope:          What the context window contains, how turns accumulate, that all of it is counted as input, and the vendor's statement that accuracy and recall degrade as the token count grows. The page gives the direction of the degradation and no threshold, turn count or rate. Also the history the page and its announcement posts give: 9K tokens in March 2023, 100K in May 2023, 200K in November 2023, one million by default on current models, about 555,000 words; and the sentence "As token count grows, accuracy and recall degrade, a phenomenon known as context rot."
-used_for.session-2: the retrieval bridge's context item, the definition of the window as all the text the model can reference when generating a response, the response itself included, and the two reasons behind its new-chat item
+used_for.session-2: Appendix B4, "the rest of the window" in the list of what can differ between two runs: earlier turns, an attached file and a tool result are all part of the context window
 used_for.session-1: the definition of the context window, all the text the model can reference when generating a response, the response itself included, which is not the box you type in (Appendix A2, the glossary card, and the opening recall, item 1: one window per chat)
 used_for.session-3: what the context window is, all the text the model can reference when generating a response, the response itself included, and that everything attached and the conversation so far counts, in Appendix C2
 last_retrieved.session-3: 2026-10-11
 figures.session-3: none typed; the bullet paraphrases the page's first sentence (FACTS context-window-definition, read in full 2026-10-11)
-last_retrieved.session-2: 2026-10-11
+last_retrieved.session-2: 2026-12-07
 figures.session-2: the 1M-token ceiling; the keys paraphrase the page's first sentence and its sentences on contents, accumulation and degradation (FACTS context-window-definition, read in full 2026-10-11)
 last_retrieved.session-1: 2026-10-11
 figures.session-1: none typed; the definition paraphrases the page's first sentence (FACTS context-window-definition, read in full 2026-10-11)
@@ -361,6 +361,7 @@ moving_target:  false
 scope:          Why a model guesses rather than abstains, and the two scoring rules. The model tested was DeepSeek-V3 on 11 May 2025 — a historical fixture; the finding is about that model on that date.
 used_for.session-1: why a model guesses rather than abstains, and the two scoring rules
 used_for.session-5: why a model fills a missing field with a plausible guess rather than saying the field is missing (Appendices E3 and E8)
+used_for.session-2: the retrieval bridge's second item, which restates Session 1's run of one question three times and the two scoring rules (section 00)
 ```
 
 ## src-rohrer
@@ -821,7 +822,7 @@ kind:           fabricated
 moving_target:  false
 disclose_on_page: false
 scope:          A deliberately fabricated citation, appearing in the session-2 §05 citation triage as exercise material so that students practise failing to catch it. Its invented holding is that no excise tax applies to a missed required minimum distribution when the owner relied on an adviser's written statement of the starting age; the real rule is the excise tax of IRC §4974(a), 25% of the shortfall and 10% if corrected in the correction window (CASE.md §F.4). MUST NEVER CARRY A CONFIDENCE CHIP: a chip asserts the claim is evidenced, and the whole point is that it is not.
-used_for.session-2: the §05 citation triage on the required minimum distribution age, where it is one of the six citations to check and the page labels it as fabricated
+used_for.session-2: the §05 citation triage on the required minimum distribution age, where it is one of the four citations to check and the page labels it as fabricated
 ```
 
 ## src-hallowell
@@ -1250,7 +1251,7 @@ scope:          Profile instructions applying account-wide, project instructions
 used_for.session-0.1: what custom instructions and project instructions are, where each applies, the setting's label on the current and the older Settings layout, and that a Free account can hold five projects (sections 02 and 03)
 last_retrieved.session-0.1: 2026-12-08
 figures.session-0.1: instructions "will be applied to all of your conversations with Claude", under "Instructions" (or "Instructions for Claude" in the older Settings layout); project instructions "only apply to chats within that project"; Free accounts can create five projects (read in full 2026-12-08, findings/P5-batch-1.md)
-used_for.session-2: Appendix B4, standing instructions as a source of run-to-run difference
+used_for.session-2: Appendix B4, standing instructions as a source of run-to-run difference; and the retrieval bridge's fourth item, which restates Session 1's scope table: account instructions shape every new conversation, project instructions one project (section 00)
 used_for.session-1: the opening recall, item 2: account instructions apply to every conversation and project instructions to one project; and section 05: where custom instructions are set, under Instructions (Instructions for Claude on the older Settings layout)
 ```
 
@@ -2162,7 +2163,7 @@ link:           https://platform.claude.com/docs/en/about-claude/model-deprecati
 published:      2026-11-23
 last_retrieved: 2026-12-07
 last_verified:
-retrieval_note: OPENED on 2026-10-02 and RE-OPENED on 2026-10-04 (platform.claude.com is reachable from this build). On 2026-10-04 every date the page carried on 2026-10-02 was unchanged; the not-sooner-than dates of the current and legacy models were added to the scope for the §02 calendar's new rows. The published date is the page's most recent deprecation announcement (Claude Sonnet 4.5, 30 September 2026); the page is updated in place with every announcement. RE-OPENED in full on 2026-10-12, after FACTS claude-model-ids-and-retirements read it in full on 2026-10-11: every date in the §02 calendar is unchanged, and the table now also lists claude-haiku-5-5 (Active, not sooner than 7 October 2027), with claude-haiku-4-5-20251001 still Active and not sooner than 15 October 2026. Audit 2026-10-27 (fetched in full): verified. Every one of the 24 dates, the lifecycle terms, the 60 days' notice and the testing advice match the live table; the page has added Mythos rows and an API parameter deprecations section (see scope). Audit 2026-11-14 (fetched in full): claude-fable-5-2 and claude-mythos-5-2 added, Active, not sooner than 9 November 2027; claude-fable-5-1 stays Active (1 September 2027); claude-sonnet-4-5-20250929 still retires 30 November 2026. Session 0.1 and Session 1 name Fable 5.2; the Session 2 sentence is dated October 2026 and the Session 5 calendar is a 12 October snapshot, both left as written (register). Later on 2026-11-14 the Session 5 §02 calendar gained the claude-fable-5-2 row and its source line reads opened 14 November 2026. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-07: (semester overhaul, Phase 2 research) page read in full. MOVED: claude-sonnet-4-5-20250929 is Retired (30 November 2026) and claude-opus-4-5-20251101 is Deprecated (23 November 2026, retiring 22 January 2027); FACTS claude-model-ids-and-retirements and claude-opus-4-5-retirement. last_retrieved is not advanced because Session 5 and Case 5 still state the retirement as upcoming. The registry pass read the page's markdown the same day: 25 rows in the lifecycle table (FACTS claude-model-lifecycle-table-2026-12) and "For publicly released models, Anthropic gives at least 60 days' notice before retirement."; the API parameter table removes temperature, top_p and top_k in API version 2026-10-21 (FACTS claude-sampling-params-removed). Audit 2026-12-08: (semester overhaul, pass B, Session 0.1 rebuild) last_retrieved.session-0.1 moved to 2026-12-07: deprecations page read in full 2026-12-07 (findings/P2-anthropic.md A9); Session 0.1 uses the four current model names only. Audit 2026-12-10: (semester overhaul, pass G, Session 5 and Case 5 rebuild) Session 5 and Case 5 now state the Sonnet 4.5 retirement in the past tense and quote the sentence the page carried when read in full on 2026-12-07 and 2026-12-08 ("Requests to retired models fail."), so last_retrieved is advanced to the 2026-12-07 read. published is the page's most recent announcement, "2026-11-23: Claude Opus 4.5 model" (findings/P5-batch-1.md). The table marks every unretired, undeprecated row Active and none Legacy; the Session 5 calendar uses the table's three words.
+retrieval_note: Pass I, 2026-12-11: Session 2's claims (the model id on its two captures; temperature removed in API version 2026-10-21) rest on the 2026-12-07 read recorded in FACTS claude-model-ids-and-retirements and claude-sampling-params-removed, so the session-2 retrieval date is that read; the earlier 2026-10-11 date predated the removal. OPENED on 2026-10-02 and RE-OPENED on 2026-10-04 (platform.claude.com is reachable from this build). On 2026-10-04 every date the page carried on 2026-10-02 was unchanged; the not-sooner-than dates of the current and legacy models were added to the scope for the §02 calendar's new rows. The published date is the page's most recent deprecation announcement (Claude Sonnet 4.5, 30 September 2026); the page is updated in place with every announcement. RE-OPENED in full on 2026-10-12, after FACTS claude-model-ids-and-retirements read it in full on 2026-10-11: every date in the §02 calendar is unchanged, and the table now also lists claude-haiku-5-5 (Active, not sooner than 7 October 2027), with claude-haiku-4-5-20251001 still Active and not sooner than 15 October 2026. Audit 2026-10-27 (fetched in full): verified. Every one of the 24 dates, the lifecycle terms, the 60 days' notice and the testing advice match the live table; the page has added Mythos rows and an API parameter deprecations section (see scope). Audit 2026-11-14 (fetched in full): claude-fable-5-2 and claude-mythos-5-2 added, Active, not sooner than 9 November 2027; claude-fable-5-1 stays Active (1 September 2027); claude-sonnet-4-5-20250929 still retires 30 November 2026. Session 0.1 and Session 1 name Fable 5.2; the Session 2 sentence is dated October 2026 and the Session 5 calendar is a 12 October snapshot, both left as written (register). Later on 2026-11-14 the Session 5 §02 calendar gained the claude-fable-5-2 row and its source line reads opened 14 November 2026. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-07: (semester overhaul, Phase 2 research) page read in full. MOVED: claude-sonnet-4-5-20250929 is Retired (30 November 2026) and claude-opus-4-5-20251101 is Deprecated (23 November 2026, retiring 22 January 2027); FACTS claude-model-ids-and-retirements and claude-opus-4-5-retirement. last_retrieved is not advanced because Session 5 and Case 5 still state the retirement as upcoming. The registry pass read the page's markdown the same day: 25 rows in the lifecycle table (FACTS claude-model-lifecycle-table-2026-12) and "For publicly released models, Anthropic gives at least 60 days' notice before retirement."; the API parameter table removes temperature, top_p and top_k in API version 2026-10-21 (FACTS claude-sampling-params-removed). Audit 2026-12-08: (semester overhaul, pass B, Session 0.1 rebuild) last_retrieved.session-0.1 moved to 2026-12-07: deprecations page read in full 2026-12-07 (findings/P2-anthropic.md A9); Session 0.1 uses the four current model names only. Audit 2026-12-10: (semester overhaul, pass G, Session 5 and Case 5 rebuild) Session 5 and Case 5 now state the Sonnet 4.5 retirement in the past tense and quote the sentence the page carried when read in full on 2026-12-07 and 2026-12-08 ("Requests to retired models fail."), so last_retrieved is advanced to the 2026-12-07 read. published is the page's most recent announcement, "2026-11-23: Claude Opus 4.5 model" (findings/P5-batch-1.md). The table marks every unretired, undeprecated row Active and none Legacy; the Session 5 calendar uses the table's three words.
 content_changed: 2026-10-12. The page lists Claude Haiku 5.5 (claude-haiku-5-5, not sooner than 7 October 2027), which the 2026-10-04 pull did not record; Claude Haiku 4.5 keeps its 15 October 2026 date but is no longer one of the four current models. DEPENDENT LESSON ELEMENTS, RESOLVED 2026-10-12: the session-5 §02 calendar gained a Haiku 5.5 row and moved Haiku 4.5 to the legacy rows, and the lineup bullet no longer counts the legacy models.
 confidence:     H
 kind:           evidence
@@ -2171,11 +2172,10 @@ figure_class:   vendor lifecycle schedule
 recheck_before: each teaching of Session 5
 scope:          Anthropic's lifecycle terms (active, legacy, deprecated, retired); that deprecated models get a recommended replacement and a retirement date; that requests to retired models fail; at least 60 days' notice before a publicly released model is retired; the advice to test applications against the replacement well before the retirement date; and the dated table of retirements the §02 calendar draws: Claude 2, 2.1 and Sonnet 3 retired 21 July 2025; Sonnet 3.5 models 28 October 2025; Opus 3 5 January 2026; Sonnet 3.7 and Haiku 3.5 19 February 2026; Haiku 3 20 April 2026; Sonnet 4 and Opus 4 15 June 2026; Opus 4.1 5 August 2026; Sonnet 4.5 deprecated 30 September 2026 and retired 30 November 2026 with Sonnet 5.5 as the replacement; Opus 4.5 deprecated 23 November 2026 with retirement on 22 January 2027; current and legacy models carry a not-sooner-than date: Haiku 4.5 15 October 2026, Opus 4.6 5 February 2027, Sonnet 4.6 17 February 2027, Opus 4.7 16 April 2027, Opus 4.8 28 May 2027, Fable 5 9 June 2027, Sonnet 5 30 June 2027, Opus 5 24 July 2027, Fable 5.1 1 September 2027, Opus 5.5 22 September 2027, Sonnet 5.5 28 September 2027, Haiku 5.5 7 October 2027. Dates are for Anthropic-operated platforms; partner platforms set their own. Since the 2026-10-21 API version the page also carries an API parameter deprecations table: temperature, top_p and top_k are removed in API version 2026-10-21, and a request that sends any of them returns a 400 error on every model; earlier API versions return a 400 when one is set to a non-default value on Claude 4.7 and later models; the recommended replacement is to omit them and guide the model by prompting.
 used_for.session-1: the names of the four current Claude models in the tier table (Appendix A7); and that Claude models from Opus 4.7 on reject a temperature setting, so the live temperature panel runs on an older Claude model when a Claude key is connected (Appendix A6)
-used_for.session-2: the names of the four Claude models current in October 2026, set beside the August snapshot in the cost frontier (Appendix B8), and the model id on the captured interview run (§04)
 used_for.session-3: that claude-sonnet-5-5, the model id on the two captured example outputs, is a current Claude model id (§05)
 last_retrieved.session-3: 2026-10-11
 figures.session-3: the id claude-sonnet-5-5 (FACTS claude-model-ids-and-retirements, read in full 2026-10-11)
-last_retrieved.session-2: 2026-10-11
+last_retrieved.session-2: 2026-12-07
 figures.session-2: model names Fable 5.1, Opus 5.5, Sonnet 5.5 and Haiku 5.5, and the id claude-sonnet-5-5 (FACTS claude-model-ids-and-retirements, read in full 2026-10-11)
 used_for.session-5: the two lifecycle words (deprecated, retired), the notice of at least 60 days, the sentence "Requests to retired models fail.", and the deprecation, retirement and not-sooner-than dates behind the Case 5 opener and its since-then lines (§01), the stop-date task, its calendar and the gate panel (§02), and the dated rows in Appendices E2 and E6
 last_retrieved.session-5: 2026-12-07
@@ -2192,7 +2192,7 @@ figures.case-5: deprecated 2026-09-30 and retired 2026-11-30, 61 days apart; not
 used_for.session-0.1: the names of the four current Claude models, in the model-picker check (section 00)
 last_retrieved.session-0.1: 2026-12-07
 figures.session-0.1: model names Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5 (FACTS claude-model-ids-and-retirements, read in full 2026-11-14)
-used_for.session-2: Appendix B4's list of what can differ between two runs and the third consequence card: temperature removed from the API, from the API parameter deprecations table
+used_for.session-2: that claude-sonnet-5-5, the model id on the captured email in the Case 2 opener (section 01) and on the captured interview run (Appendix B7), is a current Claude model id; and Appendix B4's list of what can differ between two runs and its third consequence card: temperature removed from the API, from the API parameter deprecations table
 used_for.session-4: temperature, top_p and top_k removed in API version 2026-10-21, on the first stale claim and its flip card (Appendix D6)
 ```
 
@@ -2643,6 +2643,7 @@ used_for.session-2: named as the authority in statement D of the Case 2 opener a
 last_retrieved.session-2: 2026-12-08
 figures.session-2: none (the item text carries the applicable ages; the case facts carry Meg's and David's years)
 used_for.case-2: the section named in statement D of the exercise draft and in the log rows for the planted age 73 and the corrected age 75; the birth-year cohorts are chipped to src-td10001
+last_retrieved.case-2: 2026-12-08
 ```
 
 ## src-td10001
@@ -2715,6 +2716,7 @@ used_for.session-2: appears in the Case 2 log inside the opener (row B, shown as
 last_retrieved.session-2: 2026-12-08
 figures.session-2: none
 used_for.case-2: linked in the log row for statement B as a page that was read and does not cover an in-plan conversion; the row is open
+last_retrieved.case-2: 2026-12-08
 ```
 
 ## src-aa-leaderboard
@@ -2948,6 +2950,7 @@ used_for.session-2: named as a cited authority in the Case 2 opener's statement 
 used_for.case-2: the Illinois row of the citation verification log, with the subparagraph quoted and the open point that it names section 408 and not 408A
 last_retrieved.session-2: 2026-12-08
 figures.session-2: none
+last_retrieved.case-2: 2026-12-08
 ```
 
 ## src-claude-skills-use
@@ -3366,14 +3369,14 @@ link:           https://platform.claude.com/docs/en/build-with-claude/prompt-eng
 published:      not applicable
 last_retrieved: 2026-12-07
 last_verified:
-retrieval_note: Added 2026-12-07 at the request of the interaction designs, from the semester overhaul's Phase 2 research. Read in full (P2-practice-shifts F1, F5 to F7, F24; P2-anthropic B7). The registry pass fetched the page the same day and found the quoted lines. No page cites this record yet.
+retrieval_note: Added 2026-12-07 at the request of the interaction designs, from the semester overhaul's Phase 2 research. Read in full (P2-practice-shifts F1, F5 to F7, F24; P2-anthropic B7). The registry pass fetched the page the same day and found the quoted lines. Session 2 cites it (sections 02 and 03).
 confidence:     H
 kind:           evidence
 moving_target:  true
 figure_class:   vendor_policy
 recheck_before: every teaching of Session 2 sections 01 and the delegation section
 scope:          Anthropic's general prompting guide. Used for: soften emphasis written for older models; explain why instead of bare commands; a one-sentence role sets focus and tone; examples steer format, tone and structure; and the system-prompt block "Payments, account numbers, and financial records" ("Never initiate, send or release a payment, withdrawal or transfer of money yourself ... Prepare the payment request and leave the release to a person"; "The block guides Claude and doesn't enforce anything, so have a person approve each call to any tool that can move money.").
-used_for.session-2: the vendor's instruction to its own model to prepare a payment and leave the release to a person, and never to send a message as a named person who has not read and approved it (sections 03 and 04)
+used_for.session-2: the old-template key in section 02 (a one-sentence role sets focus and tone; soften language written to get an older model's attention; give the reason behind an instruction; reduce instructions that pushed older models to be thorough), and the vendor's instruction to its own model to prepare a payment and leave the release to a person, and never to send a message as a named person who has not read and approved it (section 03)
 last_retrieved.session-2: 2026-12-07
 ```
 
@@ -3387,7 +3390,7 @@ link:           https://platform.claude.com/docs/en/build-with-claude/prompt-eng
 published:      not applicable
 last_retrieved: 2026-12-07
 last_verified:
-retrieval_note: Added 2026-12-07 at the request of the interaction designs, from the semester overhaul's Phase 2 research. Read in full (P2-practice-shifts F2 to F4, F12, F15, F25, F43). The registry pass fetched the page the same day and found the quoted lines. No page cites this record yet.
+retrieval_note: Added 2026-12-07 at the request of the interaction designs, from the semester overhaul's Phase 2 research. Read in full (P2-practice-shifts F2 to F4, F12, F15, F25, F43). The registry pass fetched the page the same day and found the quoted lines. Session 1 and Session 2 cite it.
 confidence:     H
 kind:           evidence
 moving_target:  true
@@ -3395,7 +3398,7 @@ figure_class:   vendor product documentation
 recheck_before: every teaching of Session 2; the page is replaced when a newer model ships
 scope:          The vendor's prompting page for its newest model; the title and link change with each release, so name the model on a page only through a FACTS chip. Used for: prefer general instructions over prescriptive steps; an instruction containing "never" is treated as absolute; stale cautions build up through memory and instruction files; most of the capability gain arrives by high effort; write the final report "for an intelligent but low-context reader"; approve specifically ("Yes, run the migration on the staging database") instead of "continue".
 used_for.session-1: that most of the capability gain comes at High effort and that above High the gain is uneven, behind the Max option in Appendix A9
-used_for.session-2: "ask for approval before deleting files" in place of "never delete files"; say exactly what you want when telling a tool to keep going; remove instructions that ask for written-out reasoning (section 04)
+used_for.session-2: an instruction containing "never" is treated as absolute, and remove instructions that ask for written-out reasoning (the old-template key, section 02); "ask for approval before deleting files" in place of "never delete files", and say exactly what you want when telling a tool to keep going (section 04)
 last_retrieved.session-2: 2026-12-07
 ```
 
@@ -3429,12 +3432,12 @@ link:           https://openai.com/index/practical-guide-building-gpt-6/
 published:      2026-10-02
 last_retrieved: 2026-12-07
 last_verified:
-retrieval_note: Added 2026-12-07 at the request of the interaction designs, from the semester overhaul's Phase 2 research. Read in full (P2-practice-shifts F10). The registry pass fetched the page the same day and confirmed the title and the 2 October 2026 date; the Session 2 design calls it "the 2 October 2026 practical guide" after its URL and folds it into src-openai-prompt-guidance, but it is a separate document and has this record. No page cites this record yet.
+retrieval_note: Added 2026-12-07 at the request of the interaction designs, from the semester overhaul's Phase 2 research. Read in full (P2-practice-shifts F10). The registry pass fetched the page the same day and confirmed the title and the 2 October 2026 date; the Session 2 design calls it "the 2 October 2026 practical guide" after its URL and folds it into src-openai-prompt-guidance, but it is a separate document and has this record. Session 2 cites it (sections 02 and 04).
 confidence:     H
 kind:           evidence
 moving_target:  false
 scope:          OpenAI's plain-language guide. Used for the four parts of a clear assignment ("the result you want, who it's for, the relevant context and constraints, and what counts as done") and for decision boundaries ("State which actions can proceed independently and which require approval, replacing blanket \"always ask\" rules with clear boundaries.").
-used_for.session-2: the four parts of a clear assignment and stated approval boundaries in place of a blanket "always ask" (section 04)
+used_for.session-2: "what counts as done", behind the fifth row of the prompt builder (section 02); the four parts of a clear assignment and stated approval boundaries in place of a blanket "always ask" (section 04)
 last_retrieved.session-2: 2026-12-07
 ```
 
@@ -3469,7 +3472,7 @@ link:           https://support.claude.com/en/articles/12902428-use-claude-in-ch
 published:      not applicable
 last_retrieved: 2026-12-07
 last_verified:
-retrieval_note: Added 2026-12-07 at the request of the interaction designs, from the semester overhaul's Phase 2 research. Read in full (P2-practice-shifts F23, F46, F47). The registry pass fetched the page the same day and found the quoted lines. No page cites this record yet.
+retrieval_note: Added 2026-12-07 at the request of the interaction designs, from the semester overhaul's Phase 2 research. Read in full (P2-practice-shifts F23, F46, F47). The registry pass fetched the page the same day and found the quoted lines. Session 2 cites it (section 03).
 confidence:     H
 kind:           evidence
 moving_target:  true
@@ -3531,7 +3534,7 @@ link:           https://arxiv.org/abs/2605.06635
 published:      2026-05-07
 last_retrieved: 2026-12-07
 last_verified:
-retrieval_note: Added 2026-12-07 at the request of the interaction designs, from the semester overhaul's Phase 2 research. Abstract page read, body not read (P2-practice-shifts F39). The registry pass fetched the abstract page the same day and took the title, the six authors and the submission date from its metadata. No page cites this record yet.
+retrieval_note: Added 2026-12-07 at the request of the interaction designs, from the semester overhaul's Phase 2 research. Abstract page read, body not read (P2-practice-shifts F39). The registry pass fetched the abstract page the same day and took the title, the six authors and the submission date from its metadata. Session 2 cites it (section 05).
 confidence:     M
 kind:           evidence
 moving_target:  false

@@ -1239,6 +1239,7 @@
   "unit": "",
   "applies_to": [
    "session-1",
+   "session-2",
    "session-4"
   ],
   "source_url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",

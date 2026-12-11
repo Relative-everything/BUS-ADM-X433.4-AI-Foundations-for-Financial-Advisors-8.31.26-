@@ -57,13 +57,13 @@ the corpus on every run.
 
 *An answer key or the correctness of an exercise depends on it. A student is marked right or wrong by it.*
 
-### 1. `session-2/index.html:4198` · script · **[UNVERIFIED, needs source]**
+### 1. `session-2/index.html:4363` · script · **[UNVERIFIED, needs source]**
 
 > <b>B</b> matches the case file and the plan description, and nobody has read its two sections against their text, so it is unverified, not shown wrong and not shown right: [UNVERIFIED, needs source].
 
 | | |
 |---|---|
-| File and line | `session-2/index.html:4198` |
+| File and line | `session-2/index.html:4363` |
 | Section | *not derivable: a script literal renders wherever the code puts it* |
 | Region | R2: script string literal |
 | Marker | **[UNVERIFIED, needs source]** |
@@ -74,13 +74,13 @@ the corpus on every run.
 
 *A work-along gate or an interaction is built on it. The room does something because of it.*
 
-### 2. `session-2/index.html:1805` · `#sCase` · **[UNVERIFIED, needs source]**
+### 2. `session-2/index.html:1853` · `#sCase` · **[UNVERIFIED, needs source]**
 
 > Neither section has been read against its text: [UNVERIFIED, needs source].
 
 | | |
 |---|---|
-| File and line | `session-2/index.html:1805` |
+| File and line | `session-2/index.html:1853` |
 | Section | `#sCase` (`core`) |
 | Region | R1: body prose |
 | Marker | **[UNVERIFIED, needs source]** |
