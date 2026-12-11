@@ -57,7 +57,8 @@ D9); this file names the task, never the date.
     the row, then `node scripts/build-readings.mjs && node scripts/inject-sources.mjs`.
 11. **Sources.** Work `docs/source-verification-queue.md` from the top: open the
     source, confirm the figures the record's `used_for` names, then
-    `node scripts/attest-verified.mjs <key>` at the terminal. The figures the
+    `node scripts/attest-verified.mjs --key <key> --date <date> --evidence "<what was read>"`
+    at the terminal (item 23 says why it must be a person). The figures the
     build could not reach and should be read first: Wolfram's *information content*
     quotation and the 400,000-weights passage (Session 1 and 2; also repair the
     flattened inner quotation marks at `session-1` A2 and take the span out of
@@ -84,8 +85,9 @@ D9); this file names the task, never the date.
 ## F. From the semester overhaul (instructor; a key or a file change is named where one is needed)
 
 Added from the overhaul's records in `docs/changes/2026-12-07-semester-overhaul/`
-(`pass-handbacks.md`, `browser-read-results.md`, `agent-brief-P8.md`). Items 15
-to 20 are week-before checks; items 21 to 24 are one sitting before Session 1.
+(`pass-handbacks.md`, `browser-read-results.md`, `agent-brief-P8.md`). Items 15,
+16 and 20 are week-before checks; items 17 to 19 run when a key or a capture
+allows; items 21 to 24 are one sitting before Session 1.
 Where an item ends in a change to the repository, the register row it names
 holds that change.
 
@@ -103,10 +105,13 @@ holds that change.
 16. **Gemini 4 Argon.** FACTS `gemini-4-model-ids` quotes Google: "Effective
     December 15, 2026, it will no longer be available to select in Google AI
     Studio", and API requests to it route to Gemini 4 Carbon. Before Session 1,
-    re-read Google's models page, then bring the record and the Session 1
-    Appendix A7 rows that name the model (the three-board table and the sentence
-    under it, the chart) to what it says. (Pass C open item 9;
-    `instructor-notes/session-1.md` carries the same line.)
+    re-read Google's models page, then bring the record and every place that
+    names the model to what it says: the Session 1 Appendix A7 three-board table
+    and the sentence under it; the source records `src-arena-board` and
+    `src-gemini-models` (the footers regenerate from them); and FACTS
+    `leaderboard-snapshot-arena`, `leaderboard-snapshot-aa` and
+    `aa-frontier-scatter-2026-12`. The A7 chart plots no Argon point. (Pass C
+    open item 9; `instructor-notes/session-1.md` carries the same line.)
 17. **Captures that need an API key.** Run `scripts/recapture.mjs` from a
     directory outside the repository (MAINTAINING "Re-capturing a model output")
     for: Case 2's extracts e2 and e3 on the corrected pack (DW-240); Session 3's

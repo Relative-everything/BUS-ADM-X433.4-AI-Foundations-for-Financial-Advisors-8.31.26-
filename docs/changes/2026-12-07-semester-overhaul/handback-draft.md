@@ -37,7 +37,10 @@ record it comes from.
   figures D-102 already weighed.
 - The usage-credit clause and the Team and Enterprise model lists (browser read
   A07) and the Illinois statute (browser read B31) were answered by the browser
-  reads; applying them is DW-224's work, not a question.
+  reads; applying them is DW-224's work, not a question. For the Illinois record
+  the step is in DW-245: after Pass K merges, `src-il-pipa` goes back to H with
+  B31's retrieval note, and Case 4's chip with it (D-251 lowered it on a premise
+  B31 had already answered).
 
 ### Session 0.1
 
@@ -74,7 +77,7 @@ been timed on a clean account. These are checklist items 22 and 24.
   either draft referred to anything the pack does not hold".
 - Evidence: the advisor's log marks the row "matches"; the standing instruction says
   "The file draws no conclusion, and neither do you" (P1 C1-06).
-- Record: Pass C calls 4, open item 3 (`c712890`).
+- Record: Pass C call 4 and open item 3 (`c712890`).
 
 **1.3 Is the Case 1 matcher key right for cards 1, 2 and 4?** (DW-233)
 - Question: in `#built` ("which standing line answers which failure"), card 1 (the
@@ -155,13 +158,14 @@ been timed on a clean account. These are checklist items 22 and 24.
   is the law itself ..."; "Required minimum distribution: the yearly withdrawals the
   law requires from pre-tax retirement accounts"); the portability and gift-tax
   triage items, which lost their dated wording.
-- Record: Pass D tax list (`b0f2f9a`).
+- Record: Pass D tax list (`b0f2f9a`, extended in `d294b9a` with the B10 cards and
+  the glossary rows).
 
 **2.4 Session 2's appendix terms: a second glossary, or are twelve enough?** (DW-242)
 - Question: the glossary card holds twelve terms; the appendix vocabulary the design
   listed for an appendix glossary is on no card.
 - Options: build an appendix glossary; or record that twelve are enough.
-- Record: Pass D call 16 and open item 8 (`b0f2f9a`).
+- Record: Pass D call 16 and open item 8 (`d294b9a`).
 
 ### Session 3 and Case 3
 
@@ -286,7 +290,11 @@ been timed on a clean account. These are checklist items 22 and 24.
   service-provider sentences; the `s1` cards in the texts' own words; Daly's speech
   quoted; the NPI definition; `s7`'s FINRA 2027 activity-records sentence and the
   SEC's 2019 duty of care, with the step to keeping the quoted source labelled the
-  lesson's inference; `s5`'s prompt-injection sentence; Case 4's Illinois chip at M.
+  lesson's inference; `s5`'s prompt-injection sentence.
+- Not asked: Case 4's Illinois chip, which Pass F lowered to M (D-251). Browser read
+  B31 read 815 ILCS 530/10(a) and (e)(2) on ilga.gov on 2026-12-08 and found both
+  verbatim ("Record H confirmed"); after Pass K merges, the integrator restores
+  `src-il-pipa` to H with B31's retrieval note and moves the chip with it (DW-245).
 - The four still unverified: the two negatives (no SEC notice; no 24-hour clock for a
   chief compliance officer), which rest on absence in the text; the five-year and
   three-year retention sentence under Rule 204-2, FINRA Rule 4511 and Rule 17a-4 in
@@ -424,8 +432,15 @@ Section 13.1 entry, either draft:
 
 What follows in the repository if adopted: the reserve row and the map line in
 `scripts/build-appendix.mjs` (15 and 25 now) are set to the adopted figures and the
-budget tables regenerated on Sessions 2 to 5; the run sheets and teaching aids that
-still print a 15-minute break follow.
+budget tables regenerated on Sessions 2 to 5. Only the reserve figures wait on the
+draft. The break does not: answer 1 already requires "10 minutes on every page and
+every note" (D-282), and since `8b03e1f` the minutes table on every session page
+prints 10. The run sheets and teaching aids that still print or budget 15 move to 10
+now, in the passes that hold them (J, K and L). At `4476b2e` they are
+`instructor-notes/session-3.md` and `session-3-teaching-aid.md`, which say the page
+budgets 15 and ask you to choose; `session-4.md`, whose "the page's minutes table adds
+a 15-minute break" has been false since `8b03e1f`; `session-4-teaching-aid.md`;
+`session-5.md`; and `session-5-teaching-aid.md` (verifier residual P9-D-08).
 
 ### B. The interaction band
 
