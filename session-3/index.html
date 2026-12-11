@@ -871,6 +871,8 @@ label.fl{font-family:var(--font-display);font-weight:600;font-size:var(--fs-cont
 
 .chip{width:100%}
 .chip.done{opacity:.5}
+.sorter .chip:disabled,.sorter .lbox:disabled{cursor:default}
+.sorter .chip:disabled:not(.done){opacity:.5}
 @media(max-width:880px){}
 .lbox{border:1px solid var(--line);border-radius:var(--radius-md);padding:15px 17px;background:var(--card);transition:.25s;cursor:pointer;text-align:left;width:100%;font-family:inherit;color:inherit}
 .lbox:hover{border-color:var(--off)}
@@ -2646,51 +2648,70 @@ document.addEventListener('toggle',function(){try{scrollers()}catch(err){}},true
 document.addEventListener('click',function(){setTimeout(function(){try{scrollers()}catch(err){}},60)});
 function mkSorter(cfg){
  var L=cfg.list,B=cfg.boxes,O=cfg.out,K=cfg.key,items=cfg.items,bk=cfg.buckets;
- var sel=-1,placed={},score=0;
+ var sel=-1,placed={},score=0,shown=false,lboxes=[],sb=null,H=L.closest?L.closest('[data-commit-in]'):null;
  /* Chips and buckets are numbered in the render only, so a room can commit in
     aloud with two digits (item, bucket) before anyone clicks. Data is untouched. */
  function nameOf(k){for(var i=0;i<bk.length;i++)if(bk[i].k===k)return (i+1)+' \u00b7 '+bk[i].t;return k}
  /* An item may carry s, its source line (a transcript turn, or none). It is shown with
     the answer, never on the chip, so it cannot hint at the bucket. */
  function srcSpan(p){return p.s===undefined?'':'<span class="srcl">'+esc(cfg.srcLabel||'Source line')+': '+esc(p.s)+'</span>'}
+ /* The outline counts a bucket press only while an item is in hand, and nothing
+    once the key is shown (Session 5's sorter, P7-S5-01): data-empty on each bucket
+    and, once shown, on the task's commit holder. */
+ function hold(){lboxes.forEach(function(b){setEmpty(b,shown||sel<0)});setEmpty(H,shown)}
  function draw(){
   var done=Object.keys(placed).length;
-  O.className='mpanel'+(done?' has':'');
-  O.innerHTML='<span class="hd">'+esc(cfg.label||'Progress')+'</span>'+done+' of '+items.length+' placed'+(done?' \u00b7 '+score+' right':'')+'.'+
+  O.className='mpanel'+(done||shown?' has':'');
+  O.innerHTML='<span class="hd">'+esc(cfg.label||'Progress')+'</span>'+
+   (shown?(done?done+' of '+items.length+' placed by you \u00b7 '+score+' right. The key below shows the other '+(items.length-done)+'.':'Key shown without an answer. The key is below.'):
+   done+' of '+items.length+' placed'+(done?' \u00b7 '+score+' right':'')+'.'+
    (sel>=0?'<br><span class="good">Selected: '+(sel+1)+'. '+esc(items[sel].t)+'<br>Now click the bucket it belongs in.</span>':
-    (done<items.length?'<br>Click an item, then the bucket it belongs in.':'<br><span class="good">All placed. The key is below.</span>'));
+    (done<items.length?'<br>Click an item, then the bucket it belongs in.':'<br><span class="good">All placed. The key is below.</span>')));
+  hold();
  }
- var forced=false;
  function showKey(){
   if(!K)return;
-  if(Object.keys(placed).length<items.length&&!forced&&!document.body.classList.contains('reveal'))return;
+  var n=Object.keys(placed).length;
+  if(n<items.length&&!shown&&!document.body.classList.contains('reveal'))return;
   var h='<span class="hd">Answer key</span>';
   items.forEach(function(p,i){var got=placed[i],ok=got===p.k;
    h+=(got!==undefined?(ok?'<span class="good">\u2713</span> ':'<span class="flag">\u2717</span> '):'\u00b7 ')+(i+1)+'. '+esc(p.t)+': '+esc(nameOf(p.k))+
       '<br><span style="color:var(--muted)">'+esc(p.w)+'</span>'+(p.s!==undefined?'<br><span class="good">'+esc(cfg.srcLabel||'Source line')+': '+esc(p.s)+'</span>':'')+'<br><br>'});
-  h+='<span class="hd">Score</span>'+score+' of '+items.length+(cfg.after?'<br><br>'+cfg.after:'');
+  h+='<span class="hd">Score</span>'+(n?score+' of '+n+(n<items.length?' placed by you':''):'Key shown without an answer.')+(cfg.after?'<br><br>'+cfg.after:'');
   K.className='mpanel has keyhide';K.innerHTML=h;K.style.display='block';
  }
+ /* The show button and Shift+U: the key opens, the sort closes for good, and
+    nothing is scored or earned (SHOWING holds any cue). A finished sort only
+    retires the button. */
+ function showAll(){
+  if(shown)return;
+  if(Object.keys(placed).length===items.length){if(sb)sb.disabled=true;showKey();return}
+  shown=true;sel=-1;
+  [].slice.call(L.children).forEach(function(c){c.classList.remove('act');c.disabled=true});
+  lboxes.forEach(function(b){b.disabled=true});
+  if(sb)sb.disabled=true;
+  draw();showKey()}
  items.forEach(function(p,i){var b=document.createElement('button');b.className='chip';b.type='button';b.textContent=(i+1)+'. '+p.t;
-  b.onclick=function(){if(placed[i]!==undefined)return;sel=i;
+  b.onclick=function(){if(shown||placed[i]!==undefined)return;sel=i;
    [].slice.call(L.children).forEach(function(c,j){c.classList.toggle('act',j===i)});draw()};
   L.appendChild(b)});
  bk.forEach(function(k,j){var slot=document.createElement('div');slot.className='bslot';
   var b=document.createElement('button');b.className='lbox';b.type='button';b.innerHTML='<h4>'+(j+1)+' \u00b7 '+esc(k.t)+'</h4><p>'+esc(k.d)+'</p>';
   var ul=document.createElement('ul');ul.className='placed';ul.setAttribute('data-k',k.k);
   b.onclick=function(){
-   if(sel<0)return;var it=items[sel],ok=it.k===k.k;placed[sel]=k.k;if(ok)score++;
+   if(shown||sel<0)return;var it=items[sel],ok=it.k===k.k;placed[sel]=k.k;if(ok)score++;
    var li=document.createElement('li');li.className=ok?'good':'flag';
    li.innerHTML='<b>'+(ok?'\u2713':'\u2717')+'</b>'+(sel+1)+'. '+esc(it.t)+'<span>'+(ok?'':'Belongs under \u201c'+esc(nameOf(it.k))+'\u201d. ')+esc(it.w)+'</span>'+srcSpan(it);
    ul.appendChild(li);
    L.children[sel].classList.remove('act');L.children[sel].classList.add('done');sel=-1;draw();
-   if(Object.keys(placed).length===items.length){showKey();if(cfg.gate&&typeof mark==='function')mark(cfg.gate)}
+   if(Object.keys(placed).length===items.length){if(sb)sb.disabled=true;showKey();if(cfg.gate&&typeof mark==='function')mark(cfg.gate)}
   };
+  lboxes.push(b);
   slot.appendChild(b);slot.appendChild(ul);B.appendChild(slot)});
- draw();REVEALS.push(showKey);
  /* the key is never held behind the sort: this opens it with nothing placed, and marks no gate */
- if(K&&K.parentNode){var sb=document.createElement('button');sb.type='button';sb.className='btn ghost';sb.textContent='Show the key without answering';
-  sb.style.marginTop='10px';sb.onclick=function(){forced=true;showing(showKey);sb.disabled=true;focusOn(K)};K.parentNode.insertBefore(sb,K)}
+ if(K&&K.parentNode){sb=document.createElement('button');sb.type='button';sb.className='btn ghost';sb.textContent='Show the key without answering';
+  sb.style.marginTop='10px';sb.onclick=function(){showing(showAll);focusOn(K)};K.parentNode.insertBefore(sb,K)}
+ draw();REVEALS.push(showAll);
  return {showKey:showKey};
 }
 

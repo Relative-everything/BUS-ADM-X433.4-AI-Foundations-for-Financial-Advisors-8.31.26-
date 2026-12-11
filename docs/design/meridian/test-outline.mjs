@@ -157,6 +157,12 @@ for (const lesson of LESSONS) {
   await click('#grLock'); r = await row(page, 's6'); ok(r.n === '0/1' && /first/.test(await say('grMsg')), 'session-3 C2 "Lock my number" on an empty box earns nothing and says what is missing', r.n + ' ' + await say('grMsg'));
   await page.fill('#grNum', '20'); await click('#grLock'); r = await row(page, 's6'); ok(r.n === '1/1' && /done/.test(r.cls), 'session-3 C3 "Lock my number" earns the check', r.n + ' ' + r.cls);
   await click('#bridgeQuiz button.btn.sel'); r = await row(page, 's1'); ok(r.n === '1/1' && /done/.test(r.cls), 'session-3 C3 a bridge pick earns the bridge\'s check', r.n + ' ' + r.cls);
+  await click('#tierbar [data-level="1"]'); await page.waitForTimeout(150);
+  await click('#ragBoxes .lbox'); r = await row(page, 'sRag'); ok(r && r.n === '0/1', 'session-3 C2 a sorter bucket pressed with no item in hand earns nothing', r && r.n);
+  const c2 = await cues(); await click('[data-task="t-sRag"] button:has-text("Show the key without answering")');
+  const closed = await page.evaluate(() => [...document.querySelectorAll('#ragList .chip, #ragBoxes .lbox')].every(b => b.disabled));
+  r = await row(page, 'sRag'); ok(r.n === '0/1' && closed && await cues() === c2, 'session-3 C1 the sorter\'s "Show the key without answering" earns nothing and closes the sort for good', r.n + ', closed ' + closed);
+  await click('#docList .chip'); await click('#docBoxes .lbox'); r = await row(page, 's13'); ok(r && r.n === '1/1', 'session-3 C3 a sorter bucket pressed with an item in hand earns the check', r && r.n);
   const st = await storage(page); ok(!(st.ls + st.ss + st.ck + st.idb), 'session-3 storage still empty after commits', JSON.stringify(st));
   await ctx.close(); }
 /* ---- Session 4 ---- */

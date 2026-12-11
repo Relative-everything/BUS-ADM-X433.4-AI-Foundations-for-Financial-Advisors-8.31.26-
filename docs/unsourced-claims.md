@@ -91,13 +91,13 @@ the corpus on every run.
 
 *A standalone factual claim in prose. A reader could repeat it to a client.*
 
-### 3. `session-3/index.html:2347` · `#sPol` · **[UNVERIFIED, needs source]**
+### 3. `session-3/index.html:2349` · `#sPol` · **[UNVERIFIED, needs source]**
 
 > Whether the SEC&rsquo;s books-and-records rule for registered investment advisers treats a note-taker&rsquo;s transcript or summary as a required record was not read for this page [UNVERIFIED, needs source].
 
 | | |
 |---|---|
-| File and line | `session-3/index.html:2347` |
+| File and line | `session-3/index.html:2349` |
 | Section | `#sPol` (`standard`) |
 | Region | R1: body prose |
 | Marker | **[UNVERIFIED, needs source]** |
