@@ -1885,7 +1885,7 @@ svg [data-drop].drop-over{stroke:var(--on);stroke-width:3;fill:var(--on-bg)}
 
 /* ---- the clock strip: digits and status on the left, the three buttons on the right; one column under 560 ---- */
 #sE1 .sE1-top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 26px;align-items:center;margin:6px 0 12px}
-@media (max-width:560px){#sE1 .sE1-top{grid-template-columns:1fr}}
+@media (max-width:640px){#sE1 .sE1-top{grid-template-columns:1fr}}
 #sE1 .sE1-clockbox{display:flex;flex-direction:column;gap:4px;min-width:0}
 #sE1 .sE1-clock{font-family:var(--font-ui);font-size:clamp(var(--fs-section),5.2vw,var(--fs-title));font-weight:600;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums;transition:color .3s}
 #sE1 .sE1-clock.past{color:var(--warn)}
@@ -2715,14 +2715,15 @@ details.fold>.foldin>.panel{border:0;padding:0;margin:0;background:transparent;b
 @media (max-width:600px){
  #s0 .s0-fig,#sE3 .sE3-fig,#sE4 .sE4-fig,#s2 #s2Fig,#s2 .s2-meter,#s4 .s4-fig,#sE1 .sE1-fig,#s7 .s7-fig,#s7 .s7-rankfig{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
  #s0 .s0-fig svg{min-width:430px}
- #sE3 .sE3-fig svg,#sE4 .sE4-fig svg,#s2 #s2Fig svg,#s4 .s4-fig svg{min-width:342px}
+ #sE3 .sE3-fig svg,#sE4 .sE4-fig svg,#s4 .s4-fig svg{min-width:342px}
+ #s2 #s2Fig svg{min-width:344px}
  #s2 .s2-meter svg{min-width:504px}
  #sE1 .sE1-fig svg{min-width:450px}
  #s7 .s7-fig svg,#s7 .s7-rankfig svg{min-width:380px}
  #s1 .s1-gfig svg{min-width:600px}
- #s6 .s6-fig svg{min-width:680px}
+ #s6 .s6-fig svg{min-width:690px}
  #sLib .sLib-fig svg{min-width:816px}
- #sE5 .sE5-fig svg{min-width:570px}
+ #sE5 .sE5-fig svg{min-width:620px}
 }
 </style></head>
 <body>
@@ -6265,7 +6266,8 @@ function paintMeter(){
 function paintZones(){
  for(var z in ZONES){var Z=ZONES[z],c=count(z);Z.el.classList.toggle('has',c>0);Z.el.classList.toggle('ready',held>=0);
   Z.el.setAttribute('aria-label',Z.n+': '+(c?c+' placed.':'empty.')+(held>=0?' Click to place '+FILES[held].n+' here.':''))}
- chips.forEach(function(b,i){b.setAttribute('aria-pressed',held===i?'true':'false');b.classList.toggle('gone',placed[i]!==undefined)});
+ chips.forEach(function(b,i){var g=placed[i]!==undefined;b.setAttribute('aria-pressed',held===i?'true':'false');b.classList.toggle('gone',g);
+  b.tabIndex=g?-1:0;if(g)b.setAttribute('aria-hidden','true');else b.removeAttribute('aria-hidden')});   /* a placed file collapses out of the tray: out of the tab order too */
  if(looseN)looseN.textContent=String(N-nPlaced());
 }
 function readout(line,cls){
