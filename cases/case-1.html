@@ -2011,7 +2011,7 @@ real client data.</pre>
     <input type="text" class="nxin" id="nxIn" maxlength="200" autocomplete="off" aria-label="One number in a document you produce that a model could compute correctly and still get wrong">
     <p class="cf-pre-note">No client name or figure. The kind of number is enough.</p>
     <div class="row"><button type="button" class="btn" id="nxGo" data-empty data-commit data-commit-needs="input">Lock and compare</button><button type="button" class="btn ghost mini" id="nxShow">Show the key without answering</button></div>
-    <div class="readout" id="nxOut" role="status" aria-live="polite"><span class="nil">Write one line first. Two examples from the Cole file appear beside it.</span></div>
+    <div class="readout" id="nxOut" role="status" aria-live="polite"><span class="nil">Write one line first. An example from the Cole file appears beside it.</span></div>
   </div>
   <p>Your answers here are not carried over. The lesson asks again, and they can change.</p>
   <div class="cf-go"><a class="btn" href="../session-1/index.html#sCase">Continue to Session 1</a></div>
@@ -2440,17 +2440,19 @@ document.addEventListener('click',function(e){
     off();reveal(true)}})();
 
 /* ===== 6 continue: one line to carry into the lesson (write-then-compare) =====
-   The line stays on this page in memory only. The two examples are not a key. */
+   The line stays on this page in memory only. The Cole example is not a key. The Dunmore
+   slip is not used here: it is the right quantity recomputed where the file's figure
+   should have been copied, a different error from the one this task asks for, and the
+   section 4 matcher already teaches it. */
 (function(){
   var inp=$('nxIn'),go=$('nxGo'),out=$('nxOut');if(!inp||!go)return;
   var shown=false;
   inp.addEventListener('input',function(){if(!shown)setEmpty(go,inp.value.trim().length<3)});
-  function usd(n){return '$'+Number(n).toLocaleString('en-US')}
-  function cole(){return '<b>From the Cole file:</b> a count of years written as a subtraction (15 where the file’s window is '+COLE.megWindowYears+'). And a figure worked out again instead of copied: the file gives the Dunmore stock as '+COLE.allocEspp+'% of investable assets, and the first draft made it “about 2.5%”. '+usd(COLE.esppValue)+' of '+usd(COLE.investable)+' is '+(COLE.esppValue/COLE.investable*100).toFixed(2)+'%, so the arithmetic was sound; the figure was no longer the file’s.'}
+  function cole(){return '<b>From the Cole file:</b> a count of years written as a subtraction (15 where the file’s window is '+COLE.megWindowYears+').'}
   function show(made){shown=true;inp.readOnly=true;go.disabled=true;out.className='readout on';
     if(!made){out.innerHTML='<span class="cz">Key shown without an answer</span><p style="margin:0">'+cole()+'</p>';return}
     var safe=inp.value.trim().replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-    out.innerHTML='<span class="cz">Yours, beside two from the Cole file</span>'+
+    out.innerHTML='<span class="cz">Yours, beside one from the Cole file</span>'+
       '<p style="margin:0 0 6px"><b>Yours:</b> '+safe+'</p>'+
       '<p style="margin:0 0 6px">'+cole()+'</p>'+
       '<label style="display:block;margin:8px 0 0"><input type="checkbox" id="nxSame"> Mine is the same kind of error: right arithmetic, wrong quantity.</label>'+

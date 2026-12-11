@@ -82,7 +82,10 @@ for (const lesson of LESSONS) {
   await click('#srLock'); r = await row(page, 's4'); ok(r.n === '0/1', 'session-0.1 C2 "Lock both" on two empty boxes earns nothing and says what is missing', r.n + ' ' + await page.evaluate(() => document.getElementById('srHint').textContent));
   await page.fill('#srG1', '2'); await page.fill('#srG2', '6'); r = await row(page, 's4'); ok(r.n === '0/1', 'session-0.1 typing the two guesses, before the lock, earns nothing', r.n);
   await click('#srLock'); r = await row(page, 's4'); ok(r.n === '1/1' && /done/.test(r.cls), 'session-0.1 C3 "Lock both" earns the check', r.n + ' ' + r.cls);
-  await click('#mmGrid .cb'); await click('#mmCheck'); r = await row(page, 's8'); ok(r.n === '0/1', 'session-0.1 C2 "Lock my grid" on one cell of eight earns nothing', r.n);
+  const say = id => page.evaluate(id => document.getElementById(id).textContent, id);
+  await click('#mmCheck'); r = await row(page, 's8'); ok(r.n === '0/1' && /^No cell filled yet\. Fill all eight first, or use the other button/.test(await say('mmHint')), 'session-0.1 C2 "Lock my grid" with no cell filled earns nothing and asks for all eight (Pass RH, H-V07)', r.n + ' ' + await say('mmHint'));
+  await click('#mmGrid .cb'); await click('#mmCheck'); r = await row(page, 's8'); ok(r.n === '0/1' && /^1 of 8 cells filled\. Fill the other 7 first, or use the other button/.test(await say('mmHint')), 'session-0.1 C2 "Lock my grid" on one cell of eight earns nothing and names the other seven', r.n + ' ' + await say('mmHint'));
+  await click('#ncCheck'); r = await row(page, 's1'); ok(r.n === '0/1' && /^Nothing placed yet\. Place all six first, or use the other button/.test(await say('ncHint')), 'session-0.1 C2 "Lock my sort" with nothing placed earns nothing and asks for all six (Pass RH, H-V07)', r.n + ' ' + await say('ncHint'));
   await click('#ncShow'); r = await row(page, 's1'); ok(r.n === '0/1' && await cues() === 0, 'session-0.1 C1 "Show the key without answering" earns no check and no cue', r.n + ', ' + (await cues()) + ' cue(s) in all');
   const st = await storage(page); ok(!(st.ls + st.ss + st.ck + st.idb), 'session-0.1 storage still empty after commits', JSON.stringify(st));
   await ctx.close(); }
