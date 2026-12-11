@@ -178,6 +178,15 @@ for (const lesson of LESSONS) {
   await page.locator('#s5Guess').focus(); await page.keyboard.press('ArrowLeft'); r = await row(page, 's5'); ok(r.n === '0/2', 'session-5 moving the guess slider, before the lock, earns nothing', r.n);
   await click('#s5Lock'); r = await row(page, 's5'); ok(r.n === '1/2', 'session-5 C3 "Lock my guess" earns one of the section\'s two checks', r.n);
   await click('#s8Show'); r = await row(page, 's5'); ok(r.n === '1/2', 'session-5 C1 showing the second key leaves the count at 1/2', r.n);
+  /* Pass L: the bridge's first click locks its item; an empty bucket earns nothing; the discussion's second vote waits for step 4, and a vote cast after the show path earns nothing */
+  await click('#bridgeQuiz .qitem[data-bi="0"] button[data-k="b"]');
+  const bl = await page.evaluate(() => { const q = document.querySelector('#bridgeQuiz .qitem[data-bi="0"]'); return [...q.querySelectorAll('button')].every(b => b.disabled) + '|' + [...q.querySelectorAll('button.picked')].map(b => b.getAttribute('data-k')).join(''); });
+  r = await row(page, 's0'); ok(bl === 'true|b' && r.n === '1/1', 'session-5 C3 the bridge\'s first click locks the item and earns the check', bl + ' ' + r.n);
+  await click('#s7Boxes .lbox'); r = await row(page, 's7'); ok(r.n === '0/1', 'session-5 C2 a bucket clicked with no moment chosen earns nothing', r.n);
+  const v2 = await page.evaluate(() => { const v = document.getElementById('e5Vote2'); return v.offsetParent === null && getComputedStyle(v).display === 'none'; });
+  ok(v2, 'session-5 the discussion\'s second vote is hidden until step 4');
+  const c0 = await cues(); await click('#e5VoteShow'); await click('#e5Vote2 button'); r = await row(page, 'sE5');
+  ok(r.n === '0/1' && await cues() === c0, 'session-5 C1 the discussion\'s show path earns nothing, and a vote cast after it earns no check and no cue', r.n + ', ' + (await cues()) + ' cue(s)');
   const st = await storage(page); ok(!(st.ls + st.ss + st.ck + st.idb), 'session-5 storage still empty after commits', JSON.stringify(st));
   await ctx.close(); }
 await browser.close();
