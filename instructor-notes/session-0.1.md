@@ -25,7 +25,7 @@ Each student sets up their own paid Claude account and clicks through every menu
 
 The minutes are measured, not estimated: the words visible at load outside closed panels at 200 words a minute, plus the minutes each task and each step list states on the page (instructor decision of 2026-12-10). They sum to 80.1. The student's own timed task in section 09 is extra.
 
-The page's intro names a 32-minute path for a student short of time: sections 00, 02, 03, 09 and 11.
+The page's intro names a 51-minute path for a student short of time: sections 00, 01, 02, 03, 05, 07 and 08, the ones Session 1 leans on (its four bridge items point back to 01, 02, 03, 05, 07 and 08, and the work along needs the account from 00), and 09, the baseline Session 2 asks for. The 51 is those sections' minutes: 9, 7, 6, 8, 6, 4, 7 and 4. If Session 1's bridge changes, re-derive the path.
 
 The last section carries the reading card for Session 1, which is generated from `docs/next-term/readings.json`; change the file and re-run `scripts/build-readings.mjs`, never the page.
 
