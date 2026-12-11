@@ -151,7 +151,9 @@ export function buildBlock() {
   L.push("#caseModal .case-sources li{font-size:13px;line-height:1.5;margin:0 0 8px;overflow-wrap:anywhere}");
   L.push("#caseModal .case-sources a{color:var(--on)}");
   L.push("@media(min-width:1280px){body.case-docked{padding-right:min(420px,94vw)}}");
-  L.push("@media print{#caseModal,#caseModal.open{display:none}body.case-docked{padding-right:0}}");
+  /* Print gives a clean copy: the panel and its button stay off paper on every page,
+     whether the button floats or sits in a bar (hub H-22). */
+  L.push("@media print{#caseModal,#caseModal.open{display:none}#caseBtn{display:none!important}body.case-docked{padding-right:0}}");
   L.push('</style>');
   L.push('<div class="case-gen">');
   L.push('  <div class="case-actions">');
@@ -376,6 +378,13 @@ export function buildBlock() {
   L.push("      '.case-standalone{max-width:900px;margin:0 auto;background:var(--card);'+");
   L.push("      'border-radius:14px;padding:30px 34px}'+");
   L.push("      '.case-panel{display:block}'+");
+  /* A phone keeps the new tab inside its width (hub H-23): the 34px and 20px
+     paddings, and the dates table's unbreakable cells, left the page 440px wide
+     in a 390px viewport. Narrower paddings, cells that may wrap, and a detail
+     table that scrolls inside its own box if it is still too wide. It follows
+     the rules it narrows, so it wins the cascade. */
+  L.push("      '@media(max-width:480px){body{padding:16px 8px}.case-standalone{padding:14px 12px}'+");
+  L.push("      '.case-detail{overflow-x:auto}.case-detail .case-num{white-space:normal}}'+");
   L.push("      '</style></head><body><main class=\"case-standalone\">'+");
   L.push("      '<h2 style=\"margin-bottom:6px\">The Cole Household</h2>'+");
   L.push("      '<p class=\"case-lede\">Synthetic case, classroom anchor only.</p>'+");

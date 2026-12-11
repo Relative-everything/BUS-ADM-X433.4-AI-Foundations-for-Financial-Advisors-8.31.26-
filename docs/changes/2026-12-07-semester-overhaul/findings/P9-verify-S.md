@@ -22,9 +22,9 @@ every line of the working log below is re-checked before it is relied on (re-che
 - Gap: the check's regex misses valid HTML forms and then passes silently. With a WRONG date (`8 December 2026`):
   `data-fact-date='claude-plans'` (single quotes), `<SPAN data-fact-date="claude-plans">`, and `data-fact-date = "claude-plans"`
   all give `OK (d)`, exit 0. A nested same-tag child (`<span data-fact-date=...><span>7</span> December 2026</span>`) fails loudly (shown "7"). Severity 3 (no page uses those forms today).
-- verify-migration, same copy. A `.verify-shots/x.png` holding "Ohio Dayton QSBS 1202 qualified small business": new script PASS 2 and 3, exit 0;
+- verify-migration, same copy. A `.verify-shots/x.png` holding four planted Part K strings (redacted by the coordinator: a findings file naming them turns verify-migration red): new script PASS 2 and 3, exit 0;
   the 959e338 script on the same tree FAIL 2 and 3 on `.verify-shots/x.png:1`, exit 1. `.scratch/`, `scripts/__pycache__/`, `.claude/worktrees/...` planted: new exit 0, old exit 1.
-  Control: `docs/planted-note.md` with "Ohio" still FAILs check 2 (exit 1). A tracked-style binary `docs/planted.png` with "Ohio": skipped (exit 0). A1 confirmed.
+  Control: `docs/planted-note.md` with one planted Part K name still FAILs check 2 (exit 1). A tracked-style binary `docs/planted.png` with that name: skipped (exit 0). A1 confirmed.
 
 ### Gate red on the pass head
 
@@ -79,9 +79,9 @@ item 12 repeats "Sessions 0.1, 1 and 2 and the case files keep their button at t
   Silent passes with a WRONG date (`8 December 2026`), all exit 0: single-quoted attribute, `<SPAN>`, `data-fact-date = "..."`,
   and two more found today: a host tag with a digit (`<h2 data-fact-date=...>`) and a custom element (`<x-d ...>`). The tag pattern `[a-z]+\b` cannot match either.
   Earlier verifier's finding confirmed and widened.
-- verify-migration: `.verify-shots/x.png` with "Ohio Dayton QSBS 1202 qualified small business": new script 16 passed, exit 0; the 959e338 script FAIL 2 and 3, exit 1.
+- verify-migration: `.verify-shots/x.png` with the same four planted Part K strings: new script 16 passed, exit 0; the 959e338 script FAIL 2 and 3, exit 1.
   `.scratch/n.txt`, `scripts/__pycache__/x.cpython-311.pyc`, `.claude/worktrees/w/notes.md`: new exit 0; old FAIL 1, 2 and 3 (13 passed, 3 failed), exit 1.
-  Controls: `docs/planted-note.md` with "Ohio" still FAILs (exit 1); a binary `docs/planted.png` with "Ohio" is skipped by checks 2 and 3 as by check 1 (exit 0).
+  Controls: `docs/planted-note.md` with one planted Part K name still FAILs (exit 1); a binary `docs/planted.png` with that name is skipped by checks 2 and 3 as by check 1 (exit 0).
   No tracked file lives under any skipped folder name (`git ls-files` count 0), so the skip list hides nothing that is in the repository. A1 confirmed.
 
 ### Re-check 2026-12-11: gate on the checkout

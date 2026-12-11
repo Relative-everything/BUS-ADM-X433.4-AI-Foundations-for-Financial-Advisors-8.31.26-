@@ -45,7 +45,7 @@ for (let n = 1; n <= 5; n++) {
 /* 3. hub: setup first, five case cards */
 {
   const t = read('index.html');
-  const first = t.indexOf('href="session-0.1/"'), s1 = t.indexOf('href="session-1/"');
+  const first = t.indexOf('href="session-0.1/index.html"'), s1 = t.indexOf('href="session-1/index.html"');
   check(first >= 0 && first < s1, 'hub lists the setup page before Session 1');
   check([1, 2, 3, 4, 5].every((n) => t.includes(`href="cases/case-${n}.html"`)), 'hub lists all five case pages');
 }

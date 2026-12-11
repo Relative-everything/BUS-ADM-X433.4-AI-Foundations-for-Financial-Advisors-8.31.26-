@@ -57,13 +57,13 @@ the corpus on every run.
 
 *An answer key or the correctness of an exercise depends on it. A student is marked right or wrong by it.*
 
-### 1. `session-2/index.html:4198` · script · **[UNVERIFIED, needs source]**
+### 1. `session-2/index.html:4202` · script · **[UNVERIFIED, needs source]**
 
 > <b>B</b> matches the case file and the plan description, and nobody has read its two sections against their text, so it is unverified, not shown wrong and not shown right: [UNVERIFIED, needs source].
 
 | | |
 |---|---|
-| File and line | `session-2/index.html:4198` |
+| File and line | `session-2/index.html:4202` |
 | Section | *not derivable: a script literal renders wherever the code puts it* |
 | Region | R2: script string literal |
 | Marker | **[UNVERIFIED, needs source]** |
@@ -74,13 +74,13 @@ the corpus on every run.
 
 *A work-along gate or an interaction is built on it. The room does something because of it.*
 
-### 2. `session-2/index.html:1805` · `#sCase` · **[UNVERIFIED, needs source]**
+### 2. `session-2/index.html:1809` · `#sCase` · **[UNVERIFIED, needs source]**
 
 > Neither section has been read against its text: [UNVERIFIED, needs source].
 
 | | |
 |---|---|
-| File and line | `session-2/index.html:1805` |
+| File and line | `session-2/index.html:1809` |
 | Section | `#sCase` (`core`) |
 | Region | R1: body prose |
 | Marker | **[UNVERIFIED, needs source]** |
@@ -91,26 +91,26 @@ the corpus on every run.
 
 *A standalone factual claim in prose. A reader could repeat it to a client.*
 
-### 3. `session-3/index.html:2320` · `#sPol` · **[UNVERIFIED, needs source]**
+### 3. `session-3/index.html:2324` · `#sPol` · **[UNVERIFIED, needs source]**
 
 > Whether the SEC&rsquo;s books-and-records rule for registered investment advisers treats a note-taker&rsquo;s transcript or summary as a required record was not read for this page [UNVERIFIED, needs source].
 
 | | |
 |---|---|
-| File and line | `session-3/index.html:2320` |
+| File and line | `session-3/index.html:2324` |
 | Section | `#sPol` (`standard`) |
 | Region | R1: body prose |
 | Marker | **[UNVERIFIED, needs source]** |
 | What would resolve it | Does SEC Rule 204-2 under the Advisers Act (17 CFR 275.204-2), or any SEC staff statement, say whether an AI note-taker's transcript or summary of a client meeting is a record a registered investment adviser must keep, and for how long? Read the rule text and any staff FAQ or risk alert and record the wording. |
 | Candidate source | *none* |
 
-### 4. `session-4/index.html:4258` · `#s3` · **[UNVERIFIED, needs source]**
+### 4. `session-4/index.html:4262` · `#s3` · **[UNVERIFIED, needs source]**
 
 > The app available since 18 August 2026 gives no keeping period on the pages read: [UNVERIFIED, needs source].
 
 | | |
 |---|---|
-| File and line | `session-4/index.html:4258` |
+| File and line | `session-4/index.html:4262` |
 | Section | `#s3` (`standard`) |
 | Region | R1: body prose |
 | Marker | **[UNVERIFIED, needs source]** |
@@ -121,13 +121,13 @@ the corpus on every run.
 
 *A passing remark. Nothing else on the page leans on it.*
 
-### 5. `session-0.1/index.html:1643` · `#s0` · **[UNVERIFIED, needs source]**
+### 5. `session-0.1/index.html:1647` · `#s0` · **[UNVERIFIED, needs source]**
 
 > H What a usage credit is, and whether it is bought: [UNVERIFIED, needs source].
 
 | | |
 |---|---|
-| File and line | `session-0.1/index.html:1643` |
+| File and line | `session-0.1/index.html:1647` |
 | Section | `#s0` (`core`) |
 | Region | R1: body prose |
 | Marker | **[UNVERIFIED, needs source]** |
