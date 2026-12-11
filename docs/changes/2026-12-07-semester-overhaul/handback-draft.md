@@ -7,13 +7,17 @@ amendments to `PEDAGOGY.md` that the instructor's answers of 2026-12-10 call for
 PEDAGOGY is the instructor's file, so they are text to adopt, rewrite or refuse,
 not edits.
 
-Sources: `pass-handbacks.md` (Passes B to G), `progress.md`, `agent-brief-P8.md`
-("Decision 1", "Decision 2", "Instructor answers"), `browser-read-results.md` and
-the Phase 7 reviews in `findings/P7-*.md`, all in this folder. The fix passes H to
-L and the hub and shared-files pass were still running when this was written;
-their hand-backs are not in it, and some questions below may be settled or sharpened
-by what they record. Each question names its register row in
-`docs/deferred-work.md` where it has one.
+Sources: `pass-handbacks.md` (Passes B to H), `passes/pass-S-handback.md` (the hub
+and shared files), `progress.md`, `agent-brief-P8.md` ("Decision 1", "Decision 2",
+"Instructor answers"), `browser-read-results.md`, the Phase 7 reviews in
+`findings/P7-*.md` and the verifications of Passes H and S in
+`findings/P9-verify-H.md` and `findings/P9-verify-S.md`, all in this folder. The
+questions from Passes H and S were added on 2026-12-11 by the records pass RD, after
+both had merged (`4476b2e`). The fix passes I to L, and the passes that take up the
+verifiers' residuals on Passes H and S, were still running then; their hand-backs
+are not in it, and some questions below may be settled or sharpened by what they
+record. Each question names its register row in `docs/deferred-work.md` where it has
+one.
 
 ## Part 1. Questions for the instructor, by page
 
@@ -29,22 +33,75 @@ record it comes from.
   PEDAGOGY wording is Part 2, B.
 - Case 5's form of address: the third person is accepted and `#preTask` stays
   verbatim (answer 4, D-285); the version 4 task is checklist item 18.
-- Cut to fit the core (D-260) and one control standard (D-261).
-- Em-dash baselines lowered for this overhaul only (D-220; DW-225 to DW-227).
-- Case 1's planted failure left as is (D-165, DW-218).
+- Cut to fit the core (D-260) and one control standard (D-261). The standard also
+  puts Shift+U on the case pages, which the hub and shared-files spec had listed as a
+  question (Pass S open item 13).
+- Em-dash baselines lowered for this overhaul only (D-220; DW-225 to DW-227, and
+  DW-271 for Session 1's second lowering, which Pass H open item 12 asked for).
+- Case 1's planted failure left as is (D-165, DW-218). Pass H open item 6 asks again
+  whether to re-capture a summary that misses the stale beneficiary form or to reword
+  `CASE.md` C.3.5 and PEDAGOGY 5.7; D-165 answered it for this overhaul, and DW-218
+  keeps the choice open for later.
+- Session 1's console sentence "Nothing is graded on it and nothing breaks without
+  it.": accepted as-is by the instructor on 2026-08-27 (DW-048, closed). Pass H open
+  item 11 names it again; its other half, the readings card, is question 3.4.
 - Session 5's Brynjolfsson figures: NBER kept (D-102). Browser read A27 raised it
   again after reading the QJE article (5,172 agents, 15%); nothing new beyond the
   figures D-102 already weighed.
-- The usage-credit clause and the Team and Enterprise model lists (browser read
-  A07) and the Illinois statute (browser read B31) were answered by the browser
-  reads; applying them is DW-224's work, not a question.
+- The Team and Enterprise model lists (browser read A07) and the Illinois statute
+  (browser read B31) were answered by the browser reads; applying them is DW-224's
+  work, not a question. For the Illinois record the step is in DW-245: after Pass K
+  merges, `src-il-pipa` goes back to H with B31's retrieval note, and Case 4's chip
+  with it (D-251 lowered it on a premise B31 had already answered). A07 also read
+  what a usage credit is; Pass H left that clause a visible gap and asks whether a
+  live read should supply it, so it is question 0.1.1.
 
 ### Session 0.1
 
-No open question in the records. Three reads need a signed-in person: the training
-switch's label and starting position (C05), the Customize, Plugins and memory click
-paths (C01, C02), and whether a Pro picker lists Fable (C04); section 06 has never
-been timed on a clean account. These are checklist items 22 and 24.
+**0.1.1 What a usage credit is: may browser read A07 supply it, or does it wait for a live read?**
+- Question, as Pass H put it: "may the next live read of claude.com/pricing supply
+  the clause for FACTS `claude-plans`?" Browser read A07 quoted the clause on
+  2026-12-08, so the choice is whether that read stands in for the live one.
+- Options: (a) take the clause from A07 into FACTS `claude-plans` with its read date,
+  and replace the gap on the page (DW-224's work); (b) keep the gap until the
+  live-account sitting, checklist item 25.
+- Evidence: section 00 Task 2 prints "What a usage credit is, and whether it is
+  bought: [UNVERIFIED, needs source]", with its row in the unsourced register,
+  because no source record or FACTS record holds the clause (Pass H call 6). The
+  page's claim note says what resolves it: "one clause from claude.com/pricing or a
+  Claude Help Center article saying what a usage credit is and whether it is bought,
+  then into FACTS claude-plans". A07 quotes the pricing page's FAQ, "on paid plans,
+  turn on usage credits to keep working at standard API rates", and the Help Center
+  article: "Usage credits allow individuals subscribed to paid Claude plans (Pro,
+  Max, and Ultra) to continue using Claude after reaching their included usage
+  limits." and "Usage credits are charged separately from your paid Claude
+  subscription and appear as additional charges on your bill."
+- Record: Pass H call 6 and open item 9 (`dbcbbe3`); Pass B open item 1 (`c712890`);
+  browser read A07; `findings/P9-verify-D.md`, cross-pass notes.
+
+**0.1.2 Custom skills on Free: keep "Free" in section 06 until a live read?** (DW-274)
+- Question, as Pass H put it: "`src-agent-skills` lists custom skill upload on Pro,
+  Max, Ultra, Team and Enterprise; `src-claude-skills-use` adds Free; the page says
+  Free. Question: settle on a live read, and until then keep Free?"
+- Options: yes, Free stays until an upload is tried on a Free account (checklist
+  item 26); or no, and section 06 follows `src-agent-skills` until then.
+- Evidence: `src-agent-skills` says custom skills upload on "Pro, Max, Ultra, Team,
+  and Enterprise plans with code execution enabled"; `src-claude-skills-use` says
+  that skills are available on Free as well; section 06 says "Skills are available on
+  Free, Pro, Max, Ultra, Team and Enterprise". The Phase 7 review: "settle Free on the
+  next read" (P7-25). The documentation pass found the record's Ultra half done and
+  raised nothing for Free.
+- Record: Pass H open item 10 and proposed row 3 (`dbcbbe3`);
+  `findings/P7-session-0.1.md` P7-25; `findings/P9-verify-D.md`, cross-pass notes.
+
+Reads, not questions. Three need a signed-in person: the training switch's label and
+starting position (C05), the Customize, Plugins and memory click paths (C01, C02),
+and whether a Pro picker lists Fable (C04). Section 06 has never been timed on a
+clean account. The interface labels no record holds, which Pass H listed in the notes
+for a live read, are DW-275. These are checklist items 22, 24 and 25. Pass H's
+vendor-policy sentences in sections 00, 07 and 08 each rest on the record that holds
+its part (Pass H legal sentences 4 and 5); the one at M, that the setting is called
+Help improve Claude, waits on C05.
 
 ### Session 1 and Case 1
 
@@ -63,7 +120,8 @@ been timed on a clean account. These are checklist items 22 and 24.
   deduct, or claim; or preparing a tax return for them to sign or file." The page
   script says "which of them the vendor's definition covers is a reading of a
   contract, and the instructor owns that answer".
-- Record: Pass C call 13 and open item 2 (`c712890`).
+- Record: Pass C call 13 and open item 2 (`c712890`); carried as Pass H open item 2
+  (`dbcbbe3`).
 
 **1.2 Is Case 1's "would fall on the household" a second finding?** (DW-232)
 - Question: the captured summary says "so any gap in Ruth's savings would fall on
@@ -74,7 +132,8 @@ been timed on a clean account. These are checklist items 22 and 24.
   either draft referred to anything the pack does not hold".
 - Evidence: the advisor's log marks the row "matches"; the standing instruction says
   "The file draws no conclusion, and neither do you" (P1 C1-06).
-- Record: Pass C calls 4, open item 3 (`c712890`).
+- Record: Pass C call 4 and open item 3 (`c712890`); carried as Pass H open item 5
+  (`dbcbbe3`).
 
 **1.3 Is the Case 1 matcher key right for cards 1, 2 and 4?** (DW-233)
 - Question: in `#built` ("which standing line answers which failure"), card 1 (the
@@ -84,18 +143,30 @@ been timed on a clean account. These are checklist items 22 and 24.
 - Options: confirm; or name the line for each card that is wrong.
 - Evidence: the script calls the key "one reading of the five numbered lines against
   that account", and card 1's own feedback says Line 1 "covers this in spirit".
-- Record: Pass C call 3 and open item 4 (`c712890`).
+- Record: Pass C call 3 and open item 4 (`c712890`); carried as Pass H open item 3
+  (`dbcbbe3`).
 
-**1.4 Case 1's "about 2.5%" against the file's "2%".** (cohesion D-02)
-- Question: the page counts the summary's "about 2.5% of investable assets" as a
-  restatement error "where the file says 2%"; by the case's own figures the share is
-  2.47%, so the capture's figure is the closer one.
-- Options: (a) reword: "the file prints 2%; 2.47% rounds to either, and the point
-  is that the summary changed a figure it was told to copy"; (b) carry 2.5% in
-  `CASE.md` and regenerate.
-- Evidence: `CASE.md` prints the rounded "2%" (cohesion D-02).
-- Record: `findings/P7-cohesion.md` D-02 ("Instructor's call"). Pass H was handed
-  the cohesion rows for Case 1; read its hand-back before asking.
+**1.4 Case 1's "about 2.5%" against the file's "2%": does Pass H's rewording stand?** (cohesion D-02)
+- Question: the page counted the summary's "about 2.5% of investable assets" as a
+  restatement error "where the file says 2%", although by the case's own figures the
+  share is 2.47%, so the capture's figure is the closer one. Pass H took the reword
+  route (call 17). The account of the first runs now says "The draft's figure is the
+  more precise of the two; the slip is that it worked out again a figure the file
+  already states"; matcher card 4's feedback says "a figure was recomputed when it
+  should have been copied"; and the section 6 key says "a figure worked out again
+  instead of copied ... $60,500 of $2,446,000 is 2.47%, so the arithmetic was sound;
+  the figure was no longer the file's." Do you accept that reading?
+- Options: (a) keep Pass H's wording; (b) carry 2.5% in `CASE.md` and regenerate, so
+  that the summary's figure is no longer a slip.
+- Evidence: `CASE.md` prints the rounded "2%" (cohesion D-02). The verifier found
+  that the section 6 key's Dunmore line no longer fits its task, which asks for a
+  number "a model could compute correctly and still get wrong, because it computed
+  the wrong thing", or its checkbox, "Mine is the same kind of error: right
+  arithmetic, wrong quantity": the Dunmore figure is the right quantity, recomputed
+  where it should have been copied. The fix it proposes presents the line as a second
+  kind of error, or drops it from that key (H-V05, not applied at `4476b2e`).
+- Record: `findings/P7-cohesion.md` D-02 ("Instructor's call"); Pass H call 17
+  (`dbcbbe3`), applied in `ce84af8` (D-301); `findings/P9-verify-H.md` H-V05.
 
 **1.5 Is Case 1's timeline right?** (DW-235, C1-07)
 - Question: the brief says "Intake meeting: January 2026", the file and the letter
@@ -120,7 +191,52 @@ been timed on a clean account. These are checklist items 22 and 24.
   no record backs.
 - Options for A9: a source record for each, or the sentence rewritten or cut.
 - Record: Pass C legal list (`c712890`); `findings/P7-session-1.md`, "What could not
-  be checked".
+  be checked"; the IRMAA gloss carried as Pass H open item 4 (`dbcbbe3`), unchanged.
+
+**1.7 Session 1 A10: use the FINRA rule table, or keep the matcher as the diagnostic?** (DW-272)
+- Question, as Pass H put it: "add one rule-matching item per FINRA row and teach
+  mechanism 4, or keep the matcher as the session's diagnostic and retitle the task
+  block to say so?"
+- Options: (a) one rule-matching item per FINRA row, with mechanism 4 taught on the
+  page; (b) the matcher kept as the session's diagnostic, its task block retitled to
+  say so. The Phase 7 review adds: "accept and say so in the design".
+- Evidence: the section is titled "Existing FINRA Rules as Applied to AI"; its one
+  task reads "Pick a symptom, then pick the mechanism from this session that explains
+  it", and nothing asks the learner to do anything with the rule table, the SEC
+  settlements or the 2027 report. Mechanism 4, "It was trained to produce a coherent
+  story", is taught in no section of the page (P7-07).
+- Record: Pass H open item 1 and proposed row 1 (`dbcbbe3`);
+  `findings/P7-session-1.md` P7-07.
+
+**1.8 Session 1's gloss of nonpublic personal information.** (DW-273)
+- Question, as Pass H put it: "is 'Client information that is not public' the gloss
+  you want for Session 1, given that the record quotes none of 17 CFR 248.3? If not,
+  which words of 248.3 should SOURCES quote?"
+- Options: keep the gloss; or name the words of 248.3, which go into `src-regsp`
+  after a read, and the gloss follows them.
+- Evidence: the glossary row, the wording cohesion V-01 proposed, reads "Client
+  information that is not public. Regulation S-P is the rule that protects it
+  (Session 4). In this course none of it enters a third-party AI tool.", with chip H
+  on `src-regsp`. The record's scope names "The definition and scope limits of
+  nonpublic personal information at 17 CFR 248.3" and quotes none of it; Session 4
+  quotes one clause, "the fact that an individual is or has been one of your
+  customers". Pass H wrote one other gloss of law with no primary text quoted: A2's
+  "Your duty of care, the standard of care you owe the client, is the constraint.",
+  Session 2's wording at its section 9 (cohesion V-08).
+- Record: Pass H legal sentences 1 and 2, open item 7 and proposed row 2
+  (`dbcbbe3`); `findings/P7-cohesion.md` V-01 and V-08.
+
+**1.9 Session 1's title: keep "the Cost of Using Them"?** (DW-276)
+- Question, as Pass H put it: "keep the title (it is the hub card's and the notes'),
+  or rename the session everywhere it is printed?"
+- Options: keep it; or rename it, and the new title goes to the page's title, h1
+  and minutes table, the hub card, README's table and the notes.
+- Evidence: the title and h1 read "Prediction, Model Tiers, and the Cost of Using
+  Them"; the core holds no pricing, and cost is in appendix A2, A7 and A8. The Phase
+  7 review raised the lede and the h1 together (P7-15); Pass H brought the lede to
+  the P6 wording and kept the h1 and the title (D-297).
+- Record: Pass H open item 8 and proposed row 6 (`dbcbbe3`);
+  `findings/P7-session-1.md` P7-15.
 
 ### Session 2 and Case 2
 
@@ -155,13 +271,14 @@ been timed on a clean account. These are checklist items 22 and 24.
   is the law itself ..."; "Required minimum distribution: the yearly withdrawals the
   law requires from pre-tax retirement accounts"); the portability and gift-tax
   triage items, which lost their dated wording.
-- Record: Pass D tax list (`b0f2f9a`).
+- Record: Pass D tax list (`b0f2f9a`, extended in `d294b9a` with the B10 cards and
+  the glossary rows).
 
 **2.4 Session 2's appendix terms: a second glossary, or are twelve enough?** (DW-242)
 - Question: the glossary card holds twelve terms; the appendix vocabulary the design
   listed for an appendix glossary is on no card.
 - Options: build an appendix glossary; or record that twelve are enough.
-- Record: Pass D call 16 and open item 8 (`b0f2f9a`).
+- Record: Pass D call 16 and open item 8 (`d294b9a`).
 
 ### Session 3 and Case 3
 
@@ -201,7 +318,8 @@ been timed on a clean account. These are checklist items 22 and 24.
 - Question: change the readings source for every lesson, or leave it?
 - Options: reword the line in `docs/next-term/readings.json` and regenerate; or
   leave it. The status half is checklist item 10.
-- Record: Pass E open item 6 (`b2e419b`); P1 F31, F45.
+- Record: Pass E open item 6 (`b2e419b`); P1 F31, F45; Pass H open item 11 for
+  Session 1's "(watch before class; optional)" (`dbcbbe3`).
 
 **3.5 Build the FINRA Notice 24-10 item in C8?** (DW-251)
 - Question: build it in place of the fourth quiz item?
@@ -286,7 +404,11 @@ been timed on a clean account. These are checklist items 22 and 24.
   service-provider sentences; the `s1` cards in the texts' own words; Daly's speech
   quoted; the NPI definition; `s7`'s FINRA 2027 activity-records sentence and the
   SEC's 2019 duty of care, with the step to keeping the quoted source labelled the
-  lesson's inference; `s5`'s prompt-injection sentence; Case 4's Illinois chip at M.
+  lesson's inference; `s5`'s prompt-injection sentence.
+- Not asked: Case 4's Illinois chip, which Pass F lowered to M (D-251). Browser read
+  B31 read 815 ILCS 530/10(a) and (e)(2) on ilga.gov on 2026-12-08 and found both
+  verbatim ("Record H confirmed"); after Pass K merges, the integrator restores
+  `src-il-pipa` to H with B31's retrieval note and moves the chip with it (DW-245).
 - The four still unverified: the two negatives (no SEC notice; no 24-hour clock for a
   chief compliance officer), which rest on absence in the text; the five-year and
   three-year retention sentence under Rule 204-2, FINRA Rule 4511 and Rule 17a-4 in
@@ -363,14 +485,78 @@ been timed on a clean account. These are checklist items 22 and 24.
 - Record: Pass D call 12 and open item 10; Pass F call 14 and open item 8; Pass G
   calls 13 and 15 and open item 6.
 
-**6.2 One top-bar label on every lesson?** (cohesion E-07)
+**6.2 One left-hand top-bar label on every lesson?** (cohesion E-07)
 - Question: the six lessons use four top-bar forms; the cohesion read proposes one
   left label, "BUS ADM X433.4 · Session N", linked to the hub, and one override label.
-- Options: confirm; or keep the per-page forms.
-- Record: `findings/P7-cohesion.md` E-07 ("Instructor to confirm (P6 spec D1)"); the
-  hub and shared-files pass holds the spec.
+  Decision 2 (D-261) settled the override label: Shift+U one-way, labelled in the top
+  bar, in Pass G's wording (standing rule 2). The left-hand label is still open: at
+  `4476b2e` Session 0.1 prints "Start here · setup and click-along", Session 1
+  "Session 1 · Cole household", Session 2 "BUS ADM X433.4 · Session 2", and Sessions 3
+  to 5 the generated outline bar.
+- Options: confirm the one left label; or keep the per-page forms.
+- Record: `findings/P7-cohesion.md` E-07 ("Instructor to confirm (P6 spec D1)");
+  `designs/P6-hub-and-shared.md` D1 and F4. Pass S left Part D to the page passes,
+  and its open item 13 counts "top-bar label, one form" among the spec items Decision
+  2 and standing rule 2 decided, which holds for the override label only; Pass H left
+  E-07 for the instructor (`findings/P9-verify-H.md`).
 
 **6.3 The two PEDAGOGY amendments.** (DW-266) Part 2.
+
+**6.4 Which base measures the room left in the 24% bracket?** (DW-279)
+- Question, as Pass S put it: "Is the room left in the 24% bracket for a 2026
+  conversion measured from the Coles' taxable income ($240,870, leaving $162,680, as
+  `CASE.md` prints) or from their ordinary income ($236,770, leaving $166,780, the
+  base `CASE.md` §E.3 uses to place them in the bracket)? The difference is the $4,100
+  of qualified dividends."
+- Options: (a) taxable income, and the printed $162,680 stands; (b) ordinary income,
+  and `CASE.md` §E.3 and the generated Facts tab on all twelve pages move to $166,780.
+- Evidence: `CASE.md` §E.3: "24% on the next $25,370 of ordinary income ($6,089); 15%
+  on $4,100 of qualified dividends ($615). Marginal rate **24%**; the 24% bracket has
+  $162,680 of room above them"; Part M: "the 24% bracket starts at $211,400 and
+  $236,770 of ordinary income lands $25,370 inside it". It is a tax characterisation,
+  so Pass S changed no figure.
+- Record: Pass S open item 1 and proposed row 3 (`f160635`); P1 hub finding H-09.
+
+**6.5 The household map's three lines to the bottom row: keep or delete?** (DW-281)
+- Question, as Pass S put it: "On the household map, three lines run from Meg's Roth
+  IRA, David's rollover IRA and the house down to the row of Emma, Ryan and Ruth. The
+  legend now says 'Lines do not show who inherits.' Keep the three lines, or delete
+  them?"
+- Options: keep them, under the present legend; or delete them in `CASE.md` Part L
+  (`M135 226 L135 330`, `M585 288 L585 330`, `M360 288 L360 330`) and regenerate the
+  CASE fence on all twelve pages.
+- Evidence: the spec's legend, "Lines group the accounts by owner; who each account
+  passes to is written in its box", misdescribed these three lines, so Pass S wrote
+  the present one; each box already names who the account passes to (D-308).
+- Record: Pass S call 5, open item 2 and proposed row 5 (`f160635`).
+
+**6.6 PEDAGOGY 1.8(b): one live-console host, or two?** (DW-280)
+- Question, as Pass S put it: "PEDAGOGY 1.8(b) ratifies one live-console host,
+  `generativelanguage.googleapis.com`; README, MAINTAINING and Sessions 1 and 4 also
+  send to `api.anthropic.com` with a Claude key. Amend 1.8(b) to name both hosts, or
+  take the Claude key path out of the two consoles?"
+- Options: (a) amend 1.8(b) to name both hosts, in the form Part 2 follows; (b) take
+  the Claude key path out of the two consoles (the `LM` fences, byte-paired between
+  Sessions 1 and 4) and out of README and MAINTAINING.
+- Evidence: PEDAGOGY 1.8: "Two ratified exceptions, and no others", of which "(b) the
+  optional live-model console (`generativelanguage.googleapis.com`), runtime only,
+  only in the sessions MAINTAINING.md names, only after a reader pastes their own
+  key". MAINTAINING's table of hosts lists `api.anthropic.com` for Sessions 1 and 4,
+  "Runtime only, and only after a reader pastes their own Claude API key".
+- Record: Pass S open item 3 and proposed row 4 (`f160635`);
+  `designs/P6-hub-and-shared.md` F4.
+
+**6.7 Does the per-section commit floor reach the hub?** (DW-282)
+- Question, as Pass S put it: "The hub is an index and carries no commit-then-reveal
+  task (P6 spec C9). Confirm that the per-section commit floor (D-160) applies to
+  lessons and case pages and not to the hub?"
+- Options: confirm, and the confirmation is recorded in `DECISIONS.md`; or ask for a
+  hub task.
+- Evidence: the first review of the hub: "The hub is an index page, so the per-section
+  floor in PEDAGOGY §4 may not be meant to apply; that is a call for the instructor."
+  D-160 sets the floor "in every section". Pass S left the hub an index (D-319): every
+  page it lists carries the floor, and a hub task would repeat a lesson's opener.
+- Record: Pass S open item 4 (`f160635`); `findings/P1-hub.md`.
 
 ## Part 2. Proposed PEDAGOGY amendments (drafted, not applied)
 
@@ -424,8 +610,15 @@ Section 13.1 entry, either draft:
 
 What follows in the repository if adopted: the reserve row and the map line in
 `scripts/build-appendix.mjs` (15 and 25 now) are set to the adopted figures and the
-budget tables regenerated on Sessions 2 to 5; the run sheets and teaching aids that
-still print a 15-minute break follow.
+budget tables regenerated on Sessions 2 to 5. Only the reserve figures wait on the
+draft. The break does not: answer 1 already requires "10 minutes on every page and
+every note" (D-282), and since `8b03e1f` the minutes table on every session page
+prints 10. The run sheets and teaching aids that still print or budget 15 move to 10
+now, in the passes that hold them (J, K and L). At `4476b2e` they are
+`instructor-notes/session-3.md` and `session-3-teaching-aid.md`, which say the page
+budgets 15 and ask you to choose; `session-4.md`, whose "the page's minutes table adds
+a 15-minute break" has been false since `8b03e1f`; `session-4-teaching-aid.md`;
+`session-5.md`; and `session-5-teaching-aid.md` (verifier residual P9-D-08).
 
 ### B. The interaction band
 
@@ -478,4 +671,5 @@ row:
 
 A third amendment may follow question 5.2 (the Session 5 bridge's minutes and reach);
 it is not drafted here because the instructor has not chosen between amending the
-bridge row and rebuilding the bridge.
+bridge row and rebuilding the bridge. Question 6.6 (the console hosts in section
+1.8(b)) may lead to another; it is not drafted either, for the same reason.

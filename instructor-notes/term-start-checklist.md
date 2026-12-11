@@ -57,7 +57,8 @@ D9); this file names the task, never the date.
     the row, then `node scripts/build-readings.mjs && node scripts/inject-sources.mjs`.
 11. **Sources.** Work `docs/source-verification-queue.md` from the top: open the
     source, confirm the figures the record's `used_for` names, then
-    `node scripts/attest-verified.mjs <key>` at the terminal. The figures the
+    `node scripts/attest-verified.mjs --key <key> --date <date> --evidence "<what was read>"`
+    at the terminal (item 23 says why it must be a person). The figures the
     build could not reach and should be read first: Wolfram's *information content*
     quotation and the 400,000-weights passage (Session 1 and 2; also repair the
     flattened inner quotation marks at `session-1` A2 and take the span out of
@@ -84,8 +85,10 @@ D9); this file names the task, never the date.
 ## F. From the semester overhaul (instructor; a key or a file change is named where one is needed)
 
 Added from the overhaul's records in `docs/changes/2026-12-07-semester-overhaul/`
-(`pass-handbacks.md`, `browser-read-results.md`, `agent-brief-P8.md`). Items 15
-to 20 are week-before checks; items 21 to 24 are one sitting before Session 1.
+(`pass-handbacks.md`, `passes/pass-S-handback.md`, `browser-read-results.md`,
+`agent-brief-P8.md`). Items 15, 16, 20, 27 and 31 are week-before checks; items
+17 to 19 run when a key or a capture allows; items 21 to 26 and 28 to 30 are one
+sitting before Session 1, and items 22, 25 and 26 need a signed-in Claude account.
 Where an item ends in a change to the repository, the register row it names
 holds that change.
 
@@ -103,10 +106,13 @@ holds that change.
 16. **Gemini 4 Argon.** FACTS `gemini-4-model-ids` quotes Google: "Effective
     December 15, 2026, it will no longer be available to select in Google AI
     Studio", and API requests to it route to Gemini 4 Carbon. Before Session 1,
-    re-read Google's models page, then bring the record and the Session 1
-    Appendix A7 rows that name the model (the three-board table and the sentence
-    under it, the chart) to what it says. (Pass C open item 9;
-    `instructor-notes/session-1.md` carries the same line.)
+    re-read Google's models page, then bring the record and every place that
+    names the model to what it says: the Session 1 Appendix A7 three-board table
+    and the sentence under it; the source records `src-arena-board` and
+    `src-gemini-models` (the footers regenerate from them); and FACTS
+    `leaderboard-snapshot-arena`, `leaderboard-snapshot-aa` and
+    `aa-frontier-scatter-2026-12`. The A7 chart plots no Argon point. (Pass C
+    open item 9; `instructor-notes/session-1.md` carries the same line.)
 17. **Captures that need an API key.** Run `scripts/recapture.mjs` from a
     directory outside the repository (MAINTAINING "Re-capturing a model output")
     for: Case 2's extracts e2 and e3 on the corrected pack (DW-240); Session 3's
@@ -160,3 +166,58 @@ holds that change.
     (Skills, the click-along that builds and uploads a skill) at a learner's pace
     and compare the minutes with its chip. A different figure goes to the
     register. (Pass B open item 4.)
+25. **Session 0.1 on a live account.** On a Pro account, and on a Team account
+    if one is at hand, read every label `instructor-notes/session-0.1.md` lists
+    under "Read these on a live account the week before", among them whether a
+    Pro account shows "Project coordinator" when a project is created and what a
+    project in the new version looks like; item 22's C01, C02 and C04 are on the
+    same list. Read the usage-credit clause on claude.com/pricing in the same
+    sitting: browser read A07 quoted what a usage credit is from the pricing
+    page's FAQ and the Help Center article on usage credits on 2026-12-08, and
+    hand-back question 0.1.1 asks whether that read may stand in for this one.
+    Then put the clause into FACTS `claude-plans` with its `retrieved` date and
+    regenerate `FACTS.md`, replace the visible gap in section 00 Task 2 ("What a
+    usage credit is, and whether it is bought") and run
+    `node scripts/build-unsourced.mjs`, and bring every label the screen
+    contradicts to the screen, on the page and in the notes (DW-275, DW-224).
+    (Pass H open item 9 and proposed checklist item 1.)
+26. **Custom skills on Free.** In the same sitting, check on a Free account
+    whether a custom skill can be uploaded. `src-agent-skills` says custom skills
+    upload on "Pro, Max, Ultra, Team, and Enterprise plans with code execution
+    enabled"; `src-claude-skills-use` says skills are available on Free as well;
+    Session 0.1 section 06 says "Skills are available on Free, Pro, Max, Ultra,
+    Team and Enterprise". Bring the record the screen contradicts, and the page
+    if it names Free wrongly, to the screen (DW-274). (Pass H open item 10 and
+    proposed checklist item 2.)
+27. **Case 1's tier table.** The week before Session 1, with item 12: the
+    `--session 1` run reads `cases/case-1.html`, whose tier table cites the four
+    API price records (`claude-api-price-haiku-5-5`, `-sonnet-5-5`, `-opus-5-5`
+    and `-fable-5-2`), but none of them names `case-1` in `applies_to`, so the
+    ritual's sweep of the pages a record names passes over the case. If a price
+    moved, change its row, its "Both drafts, estimated" figure and the sentence
+    above the table ("about ten cents or less on any tier") in the commit that
+    changes the record. The Fable 5.2 row prints "$8 / $40" and "about $0.10",
+    for about 4,700 tokens in and 1,600 out (D-301). (Pass H proposed checklist
+    item 3.)
+28. **The hub on a phone.** Open the published hub at phone width. At load the
+    Case facts button sits top right and covers no text, and it hides while its
+    panel is open. Open Case facts, then Map: each sheet keeps its drawn width
+    of 720 px and scrolls sideways inside the panel, under the line "On a narrow
+    screen, scroll each sheet sideways."; "Open in a new tab" fits the screen.
+    Print preview the hub: no Case facts button on paper. While the page
+    scrolls, text passes under the button (DW-286). (Pass S proposed checklist
+    item 1.)
+29. **The map in Helvetica Neue.** On a Mac or an iPhone, open Case facts, then
+    Map, and check that no label runs past its box. The sheets name Helvetica
+    Neue first; the build measured another face, in which the tightest label,
+    "independent living, Wheaton · Meg holds her POA", ended 1.4 units inside
+    its box. A label that runs past goes to the register; the fix is made in
+    `CASE.md` Part L and regenerated into the CASE fence of all twelve pages.
+    (Pass S open item 11 and proposed checklist item 2.)
+30. **From a folder.** Unzip the repository, open `index.html` from the folder
+    and click the hub's twelve links (the setup page, the five sessions, the
+    five case files and the changelog): each opens a page, none a directory
+    listing. (Pass S proposed checklist item 3.)
+31. **The hub's cards.** The week before Session 1, read the six session cards
+    on the hub against the pages as merged; each describes its core as it stood
+    at `959e338` (DW-285). (Pass S open item 10 and proposed checklist item 4.)
