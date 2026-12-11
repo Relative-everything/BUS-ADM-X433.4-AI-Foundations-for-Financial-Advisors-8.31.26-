@@ -22,4 +22,5 @@ Branch `overhaul/pass-RD`, from 4476b2e (the documentation pass, Pass H and Pass
 
 | What | Where | Commit |
 |---|---|---|
-| The eleven residuals, as above. Fast gate as green as at 4476b2e. | `docs/deferred-work.md`, `docs/next-term/DECISIONS.md`, `instructor-notes/term-start-checklist.md`, `handback-draft.md`, this file | this commit |
+| The eleven residuals, as above. Fast gate as green as at 4476b2e. | `docs/deferred-work.md`, `docs/next-term/DECISIONS.md`, `instructor-notes/term-start-checklist.md`, `handback-draft.md`, this file | 529072a |
+| DECISIONS D-286 to D-319: one entry per judgment call in Pass H's hand-back (calls 1 to 9 and 11 to 18; call 10, the break, is D-282) and per judgment call or drafted entry in Pass S's (calls and drafted entries on one choice merged into one entry: 17 entries). Each cites its call and the commits that applied it; verifier findings that bear on a call are named beside it. Nothing is attributed to the instructor beyond what the records say (D-261, D-283, D-284). | `docs/next-term/DECISIONS.md`, this file | this commit |
