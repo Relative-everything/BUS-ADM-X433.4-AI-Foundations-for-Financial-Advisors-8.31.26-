@@ -1,6 +1,6 @@
 # Session 4 rule key and companion reference, 2027 term
 
-Plain text, rewritten on 2026-12-10 to the rebuilt page. `session-4-rule-key.pdf` and `.htm` predate this rewrite: they still show the nine-item sorter and the old answers, and must be re-exported from this text before they are printed. Page 1 is the run of show, built from `session-4.md` (the run sheet, which stays the full version); its marks are elapsed minutes, not clock times, and do not count the break. Page 2 is the key to the six texts of section 02. Every quotation on page 2 is copied from the page, which quotes the source; nothing here is written from memory. Nothing in this file addresses a learner.
+Plain text, rewritten on 2026-12-10 to the rebuilt page. `session-4-rule-key.pdf` and `.htm` predate this rewrite: they still show the nine-item sorter and the old answers, and must be re-exported from this text before they are printed. Page 1 is the run of show, built from `session-4.md` (the run sheet, which stays the full version); its marks are elapsed minutes, not clock times, and do not count the break. Page 2 is the key to the six texts of section 02. Every quotation on page 2 is copied from the page, which quotes the source; nothing here is written from memory. Nothing in this file addresses a learner. Revised again on 2026-12-10 in the fix pass (Pass K): the bridge is four multiple-choice items keyed b, a, d, c; every task has a lock and a "Show the key without answering" button; the break is 10 minutes; the appendix minutes are the December 2026 measure; the 72-hour sentence is in the rule's words.
 
 ASK = say it, count four, then answer it yourself. The answer follows each step in bold. GATE = asked and answered, never skipped. Steps never dropped: 2, 4, 6, 8, 12, 14.
 
@@ -10,26 +10,26 @@ ASK = say it, count four, then answer it yourself. The answer follows each step 
 
 1. **0:00 Zoom.** OPEN. "Setup questions at the break, not now." Case 4 and Session 4 tabs up, Core only.
 2. **0:01 §00.** OBJECTIVE. Read "Session 4's one thing." Four stops: **In · Where · Check · Keep.** Non-advisors: "any recurring task at work."
-3. **0:03 §00.** BRIDGE. Four letters, said aloud, then click. **c · a · b · c** Then **Zoom out**: the model inside four stops.
-4. **0:07 §01.** CASE 4. Silent commit, two letters and a number in chat, the reveal. **C · B · 72 hours** "Pseudonymized, not anonymized." Read the rule's sentence off the reveal. The case link is for anyone who skipped the page.
-5. **0:17 §02.** POLL 1. ASK In how many of six texts is the SEC or FINRA setting a new AI requirement? Lock the guess, sort. Lanes **1 = cards 1-3 · 2 = cards 4-5 · 3 = card 6** Page's count **0 of these six** (waits on your confirmation). **Page 2.** Then GATE "Name and employer gone. Can someone still find her?" **A, yes.** Meter to No: **9 of 9**. Copy to chat.
+3. **0:03 §00.** BRIDGE. Four multiple-choice questions on Session 3's core; a letter said aloud, then clicked, and the first click locks. **b · a · d · c** A wrong letter's feedback names the Session 3 section that teaches it. Optional bridge poll in the polls file. Then **Zoom out**: the model inside four stops.
+4. **0:07 §01.** CASE 4. Silent picks, two letters and a number in chat, **Lock my three**, the reveal. **C · B · 72 hours** "Pseudonymized, not anonymized." Read the rule's sentence off the reveal. The case link is for anyone who skipped the page.
+5. **0:17 §02.** POLL 1. ASK, as the page words it: "In how many is the SEC or FINRA setting a new requirement for AI?" (of the six texts). **Lock my guess**, sort. Lanes **1 = cards 1-3 · 2 = cards 4-5 · 3 = card 6** Page's count: in **0 of these six** is the SEC or FINRA setting a new requirement for AI (waits on your confirmation). A guess of 1 gets card 4's reason; 2 or more, cards 5 and 6. **Page 2.** Then GATE "Name and employer gone. Can someone still find her?" **A, yes.** Meter to No: **9 of 9**. Copy to chat.
 6. **0:23 §03.** POLL 3 Which moment started the 30 days? **No event is marked right or wrong.** Dates: event 1 Day 30 · events 2 and 3 Day 33 · event 4 Day 39 · event 5 Day 51. Key the counts in. Then the two clocks: Day 3, Day 30. Then the story.
-7. **0:34 Break.** BREAK, 15 minutes, as the page's minutes table has it. Post "back at" a clock time, in their zone.
+7. **0:34 Break.** BREAK, 10 minutes, as the page's minutes table has it. Post "back at" a clock time, in their zone.
 
 **After the break · marks do not count the break**
 
 8. **0:34 §04.** GATE Record 3: "Could an examiner re-check it?" **No: a summary repeats its error** 1-4 B, 5-6 A. Record 6 **NOT FOUND** "Complete is not correct."
-9. **0:39 §05.** HIDDEN INSTRUCTIONS. Three switches, a prediction a to d, run. Email on, folder on: send off **(a)** · ask each time **(b)** · always allow **(c)**, three files out. Email or folder off **(d)**. Run twice. X-ray email 3.
-10. **0:45 D5.** If taken: ASK Of 100 memos, how many carry a wrong answer? **about 61**. Run it before the discussion: its minutes load the scale.
-11. **0:50 D7.** If taken: the five-line trail, handed in; the page counts the lines a reviewer could re-run.
-12. **0:57 §06.** DISCUSSION. "Does the record cost more than the tool saves?" Smallest Poll 3 group first, by name, 90 s. Once per workflow: **saves 41 · tips at 3** Vote again; say nothing about the delta.
-13. **1:12 §07.** POLL 4 Share of RIAs with no written AI policy? **78%** (FACTS:adoption-iss-policy) Flag the draft: vague **1, 2, 4, 6**; checkable **3, 5**. Copy the six checkable clauses.
-14. **1:14 §07.** CLOSING CHECK, written on the page: one line each for In, Where, Check, Keep, then compare with the key. Read three aloud from chat. No "keep"? Say so, kindly; name §04. **Do not skip.**
-15. **1:15 Zoom.** APPENDIX AND RESERVE. The core is done at 60 minutes plus D5 and D7. "What do you want to see?" D1 (12, Poll 2), D2 (6), D3 (5), D4 (4), D6 (13), D8 (14), D9 (12), D10 (10).
+9. **0:39 §05.** HIDDEN INSTRUCTIONS. Three switches, a prediction a to d, **Lock my settings**: it runs. Email on, folder on: send off **(a)** · ask each time **(b)** · always allow **(c)**, three files out. Email or folder off **(d)**. Run twice. X-ray email 3.
+10. **0:45 D5.** If taken, 7 minutes: ASK Of 100 memos, how many carry a wrong answer? **about 61**. Run it before the discussion: its minutes load the scale.
+11. **0:52 D7.** If taken, 8 minutes: the five-line trail, **Lock my trail**; the page counts the lines a reviewer could re-run.
+12. **1:00 §06.** DISCUSSION. "Does the record cost more than the tool saves?" Smallest Poll 3 group first, by name, 90 s. Once per workflow: **saves 41 · tips at 3** Vote again; say nothing about the delta.
+13. **1:15 §07.** POLL 4 Share of RIAs with no written AI policy? **78%** (FACTS:adoption-iss-policy) Flag the draft, **Lock my flags**: vague **1, 2, 4, 6**; checkable **3, 5**. Copy the six checkable clauses.
+14. **1:17 §07.** CLOSING CHECK, written on the page: one line each for In, Where, Check, Keep, then **Lock and compare**. Read three aloud from chat. No "keep"? Say so, kindly; name §04. **Do not skip.**
+15. **1:18 Zoom.** APPENDIX AND RESERVE. The core is done at 60 minutes plus D5 and D7. "What do you want to see?" D1 (13, Poll 2), D2 (12), D3 (9), D4 (4), D6 (12), D8 (14), D9 (11), D10 (14): more than the time left, so choose.
 
 **Setup before class:** **Tab 1** Session 4, Core only, at §00; **Tab 2** Case 4; **Polls** four built · Poll 3 not anonymous · Poll 2 only if D1 is taken; **Chat lines** case commit, break, closing · speaker labels on.
 
-**Checkpoints:** **0:17** case opener done; **0:34** break started; **0:57** discussion begun; **1:14** closing check
+**Checkpoints:** **0:17** case opener done; **0:34** break started; **1:00** discussion begun; **1:17** closing check
 **After:** Transcript, chat, polls: 24 h
 
 **Drop order if late:** 1 D7 · 2 D5 · 3 the story · 4 the §04 record-block copy · 5 the §00 tour
@@ -59,7 +59,7 @@ The guess: in how many of the six is the SEC or FINRA setting a new requirement 
 **Also on the page, under the lanes.** The SEC withdrew its 2023 predictive data analytics proposal on 12 June 2025 (FACTS:sec-pda-withdrawal). The SEC fined two advisers $225,000 and $175,000 for claiming AI they did not use (FACTS:sec-ai-washing-enforcement). Regulation S-P's definition of nonpublic personal information reaches "the fact that an individual is or has been one of your customers". The CFP Board's guide says pseudonyms for names, and confidential details stripped before upload (FACTS:cfp-genai-guide).
 
 **If you are asked.**
-- "Does the vendor owe the 72 hours?" Read the rule's sentence: the firm's policies and procedures must be "reasonably designed to ensure service providers" notify the firm "as soon as possible, but no later than 72 hours after becoming aware of a breach in security" (FACTS:reg-sp-compliance). The duty in the rule is the firm's; the vendor's promise is in the contract. One vendor's addendum promises 48 hours.
+- "Does the vendor owe the 72 hours?" Read the rule's sentence, 17 CFR 248.30(a)(5)(i): the firm's policies and procedures "must be reasonably designed to ensure service providers take appropriate measures to" notify the firm "as soon as possible, but no later than 72 hours after becoming aware that a breach in security has occurred resulting in unauthorized access to a customer information system maintained by the service provider" (FACTS:reg-sp-compliance). The duty in the rule is the firm's; the vendor's promise is in the contract. One vendor's addendum promises 48 hours.
 - "Is there a 24-hour clock for telling the chief compliance officer?" The rule sets none; that window is the firm's own choice (FACTS:reg-sp-compliance).
 - "Does a rule require an AI use policy?" No rule names one (FACTS:ai-policy-requirement).
 - "Who can read Claude's text mark?" Say only what the facts card says (FACTS:claude-text-watermark).
