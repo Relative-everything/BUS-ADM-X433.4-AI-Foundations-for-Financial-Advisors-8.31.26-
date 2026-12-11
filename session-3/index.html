@@ -980,7 +980,7 @@ table.c3tab b.flag{color:var(--warn)}
 .shown{display:block}
 .scrollx{overflow-x:auto;margin:14px 0}
 .scrollx>svg,.scrollx>figure,.scrollx>.wide{min-width:640px}
-/* the three figures with the smallest labels scroll at their full 720 px width (P6 D6 item 4) */
+/* the four figures with the smallest labels scroll at their full 720 px width (P6 D6 item 4; the six documents added in Pass J, S3-P7-18) */
 .scrollx>.wide.full{min-width:720px}
 .ticks{display:flex;align-items:flex-end;gap:2px;height:64px;margin:0 0 6px;border-bottom:1px solid var(--line)}
 .ticks i{flex:1 1 0;min-width:2px;background:var(--chart-context);border-radius:2px 2px 0 0}
@@ -1008,9 +1008,10 @@ dl.gloss dd{margin:2px 0 0;font-size:var(--fs-small);line-height:1.5;color:var(-
 .hbyou{position:absolute;top:16px;bottom:22px;width:0;border-left:3px solid var(--ink);z-index:2}
 .hbyou span{position:absolute;bottom:-22px;left:0;transform:translateX(-50%);font-family:var(--font-ui);font-size:var(--fs-label);font-weight:700;color:var(--ink);white-space:nowrap;background:var(--surface);padding:0 4px}
 .hbyou.lo span{transform:none}.hbyou.hi span{transform:translateX(-100%)}
-.hbrow{display:grid;grid-template-columns:minmax(0,1fr) 54px;gap:2px 8px;align-items:center;margin:0 0 9px;position:relative;z-index:1}
-.hbrow .hbl{grid-column:1/-1;font-family:var(--font-ui);font-size:var(--fs-small);line-height:1.4}
-.hbrow .hbt{height:16px;border-bottom:1px solid var(--line)}
+/* Rows make no stacking context: the band sits under the bars, the learner's line over them, and each row label over both on its own background, so neither runs through a label (S3-P7-18). */
+.hbrow{display:grid;grid-template-columns:minmax(0,1fr) 54px;gap:2px 8px;align-items:center;margin:0 0 9px;position:relative}
+.hbrow .hbl{grid-column:1/-1;justify-self:start;position:relative;z-index:3;background:var(--surface);padding-right:6px;font-family:var(--font-ui);font-size:var(--fs-small);line-height:1.4}
+.hbrow .hbt{height:16px;border-bottom:1px solid var(--line);position:relative;z-index:1}
 .hbrow .hbt i{display:block;height:100%;min-width:2px;background:var(--chart-context);border-radius:0 var(--radius-sm) var(--radius-sm) 0}
 .hbrow .hbt i.s{background:var(--primary)}.hbrow .hbt i.w{background:var(--warn)}
 .hbrow .hbv{font-family:var(--font-ui);font-size:var(--fs-small);font-weight:600;font-variant-numeric:tabular-nums}
@@ -2350,7 +2351,7 @@ Add nothing that is not in the summary. Where the summary says "none", say so.</
     <span class="do">Explore: 3 minutes, no check</span>
     <h4>The Six Documents</h4>
     <p class="hint">Choose each page. Every one is something a firm writes once and keeps, not something the tool provides.</p>
-    <div class="scrollx"><div id="polWrap" class="wide"></div></div>
+    <div class="scrollx"><div id="polWrap" class="wide full"></div></div>
     <div id="polOut" class="mpanel" aria-live="polite"><span class="hd">What it has to say</span><span class="nil">Choose a page.</span></div>
     <div class="row" style="margin-top:10px"><button type="button" class="btn ghost mini" id="polDShow">Show the key without answering</button><span class="mono dim" id="polDMsg" role="status" aria-live="polite" style="font-size:var(--fs-label)"></span></div>
   </div>
@@ -3922,7 +3923,7 @@ var SIFAIL=['ranked by priority','“this week” became “Fri 10/16”','two t
   var s='',bw=w||13,g=5,tot=n*bw+(n-1)*g,sx=x+(BW-tot)/2;
   for(var k=0;k<n;k++){
    s+='<rect x="'+(sx+k*(bw+g))+'" y="'+y+'" width="'+bw+'" height="9" rx="1.5" fill="'+col+'"/>';
-   if(lab)s+='<text x="'+(sx+k*(bw+g)+bw/2)+'" y="'+(y-4)+'" text-anchor="middle" class="chartlab" style="font-size:8.5px">'+(k+1)+'</text>';
+   if(lab)s+='<text x="'+(sx+k*(bw+g)+bw/2)+'" y="'+(y-4)+'" text-anchor="middle" class="chartlab" style="font-size:10px">'+(k+1)+'</text>';
   }
   return s;
  }
