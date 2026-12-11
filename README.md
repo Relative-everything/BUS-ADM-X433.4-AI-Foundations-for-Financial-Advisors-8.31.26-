@@ -75,10 +75,11 @@ Three things worth knowing before you use it:
   the sequencing is the point, and a wrong answer you committed to beats a
   right one you read. A second button on each task that has a key shows the
   key without an answer; using it skips the part that does the teaching.
-- Each session splits into a **core** of about an hour that always runs, and an
-  **appendix** of optional depth; the setup page has no appendix. Gold links in
-  the core point down to the appendix material that belongs at that moment, and
-  every appendix section links back to where it came from.
+- Each session splits into a **core** of about an hour (about 45 minutes in
+  Session 5) that always runs, and an **appendix** of optional depth; the
+  setup page has no appendix. Gold links in the core point down to the
+  appendix material that belongs at that moment, and every appendix section
+  links back to where it came from.
 - A control at the top of each lesson filters the appendix by depth
   (foundational, standard and, where a lesson has it, advanced) or hides it
   entirely for the short version.

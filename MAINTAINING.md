@@ -104,11 +104,12 @@ With the interactive-lesson-builder skill installed, run all three from the
 skill root. All must exit 0.
 
 ```bash
-python3 scripts/validate_lesson.py <repo>/session-N/index.html \
+python3 scripts/validate_lesson.py <repo>/session-N/index.html --minutes M \
   --case Cole --purge "Okonkwo,Reyes,Adaeze,Ilesanmi" \
   --require-timing --require-tagging
-python3 scripts/validate_lesson.py <repo>/session-5/index.html --minutes 125 ...   # Session 5 is 125 allocated
-python3 scripts/validate_lesson.py <repo>/session-0.1/index.html --minutes 80 ...  # the setup page is 80, self-paced
+# M is the figure in the Allocated row of the page's minutes table, core plus
+# appendix. On 2026-12-11: session-0.1 80 (self-paced, no appendix),
+# session-1 102, session-2 120, session-3 131, session-4 164, session-5 128.
 NODE_PATH=$(npm root -g) node scripts/validate_dom.js <repo>/session-N/index.html  # DOM mode needs jsdom resolvable from the skill's directory; without it the script runs static-only and says so
 python3 scripts/restyle_sweep.py <repo> --assets <repo>/docs/design/meridian/assets   # WRITE the fence, from the repository's style sheets (see "Shared styling")
 ```
@@ -136,7 +137,7 @@ regressions:
 | V2 *external request outside the fonts exception* | every page, one per footer citation link | the regex matches `<a href>`, which makes no request | skill |
 | V6 *distinct interactions (band 13-15)* | every lesson (17 to 22) | PEDAGOGY §4 uncaps the appendix; the band assumed a 150-minute flat page | skill, or a repo profile |
 | V6 *same component type in consecutive sections* | session-0.1 (prediction-commit), session-2 (builder-assembler, work-along-gate) | accepted as shipped 2026-10-27 (DW-094); pedagogy s3.5 says flag, not fix | nothing |
-| V5 timing | session-0.1 and session-5 without the `--minutes` flags above | the validator assumes 150 | the flags |
+| V5 timing | a lesson run without `--minutes` set to its Allocated row (above) | the validator assumes 150; no lesson allocates 150, because PEDAGOGY §4 leaves the appendix uncapped and §15 item 2 leaves the core-sum rule open | the flag, or a core-sum rule in the skill |
 | V4 *.conf chip(s) without data-src* | session-1 (3), session-2 (2) | the chips carry `data-fact` (a FACTS record) and no `data-src`; the validator predates FACTS | skill |
 | V8 *Shift+U override missing* and the DOM-mode Shift+U line, `#pnum` | session-2 | removed by instruction (DW-116); the label is `#ovr` elsewhere (DW-112) | skill |
 | C2 em-dash INFO count | every page | counts the raw file and prints *policy unratified*; EDITORIAL D1 ratified it | skill |
@@ -1042,12 +1043,14 @@ instructor's decision until the instructor revisits it.)
 > 2026-08-27 the instructor decided that Session 5 was a student presentation
 > meeting and no `session-5/index.html` was owed. **On 2026-10-02 the instructor
 > asked for the page** (kickoff in `docs/changes/2026-10-02-session-5-build/`),
-> and the later decision supersedes the earlier one: Session 5 is built at about
+> and the later decision supersedes the earlier one: Session 5 was built at about
 > 83% of the other sessions' allocated minutes (59 core + 66 appendix = 125,
 > after the 2026-10-04 interactivity pass added §07, the firm's skill library)
-> because student presentations shorten the class, and its logistics live in
-> `instructor-notes/session-5.md`, not on the page. No further session is owed;
-> the steps below are the record of how a session is added.
+> because student presentations shorten the class. Under PEDAGOGY v2.0 the
+> shortening sits in the core, about 45 minutes against about 60 (§4); on
+> 2026-12-11 the page allocates 128 (core 45 + appendix 83). Its logistics live
+> in `instructor-notes/session-5.md`, not on the page. No further session is
+> owed; the steps below are the record of how a session is added.
 
 1. Create `session-N/index.html`.
 2. Add a card in `index.html`, copying an existing one and removing the `soon`
