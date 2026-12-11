@@ -1621,7 +1621,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </div>
 
   <div class="talk"><span class="th">Objective</span>By the end of this session you can name what you cannot conclude from a fluent, confident model answer, and the part of the machine that is the reason. You work in your own account, not on a demo. Core is eight sections. The outline ticks each one when you lock an answer in it.</div>
-
+  <p class="dim" style="font-size:var(--fs-small);margin:10px 0 0"><b>Case facts</b> holds this session&rsquo;s terms (Terms tab) and every source (Sources tab). Beside a claim, <span class="lgd h">H</span> means checked against the cited source, <span class="lgd m">M</span> from a secondary source or a stated relationship, <span class="lgd l">L</span> an illustrative construction, such as the Cole household.</p>
   <div class="panel" id="bridge1" data-task="t-s1" data-comp="retrieval-bridge" data-commit-in="button.btn.sel">
     <span class="plab">Four questions from the setup page <span class="tsecs">about 1 minute</span></span>
     <p style="margin-top:6px">One pick each. Your first click locks the answer and opens the key beside it, so guess: a wrong pick you committed to is remembered better than a right answer you looked up.</p>
@@ -1832,6 +1832,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div class="readout hidden" id="s2fb"></div>
     <div class="hidden" id="s2build">
       <span class="plab" style="margin-top:18px">Now build the sentence: choose a candidate to add it as the next word, six times</span>
+      <p style="margin:6px 0 10px;font-size:var(--fs-small)">The model&rsquo;s one operation is <b>next-token prediction</b>: it scores every candidate for the next token, given the text so far. Each bar below is one candidate&rsquo;s chance. The whole ranked list, every candidate with its chance, is a <b>probability distribution</b>. Picking one word from it is the selection step, called <b>sampling</b>, and the part that picks is the <b>sampler</b>. In this build, you are the sampler.</p>
       <div class="sampler" id="s2samp"></div>
       <div class="dist" id="s2dist"></div>
       <div class="row"><button type="button" class="btn ghost mini" id="s2reset">Start over</button><span class="dim mono" style="font-size:var(--fs-label)">placed: <b id="s2count">0</b> of 6</span></div>
@@ -1840,12 +1841,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     </div>
   </div>
 
-  <p>You just did what the model does: pick one word at a time, never revising an earlier one. The path that takes the top word every time reads as a confident sentence about David&rsquo;s rollover IRA, and it is false.</p>
-
   <h3>Distinct Tokens and Repetition at Three Temperatures</h3>
   <div class="wolf"><span class="wh">From the assigned reading, section "It's Just Adding One Word at a Time"</span>Always picking the highest-ranked word gives "a very 'flat' essay, that never seems to 'show any creativity' (and even sometimes repeats word for word)." A temperature of <b>0.8</b> "seems best" for essays &mdash; and "there's no 'theory' being used here; it's just a matter of what's been found to work in practice."</div>
 
-  <p>Temperature is the setting behind that passage: it decides how often the selection step picks below the top-ranked word. It was a developer&rsquo;s setting, reached through the API [application programming interface, the route software uses to call a model], and no chat app offered it. On the current Claude models you cannot set it at all: the newest version of that interface answers a request that sets it with an error <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-sampling-params-removed">H</span>, and OpenAI tells developers to omit it on its newest models <span class="conf h" data-src="src-openai-prompt-guidance" data-fact="openai-sampling-params-unsupported">H</span>. The buttons below show what the setting did. The setting you do hold is effort, in section 05.</p>
+  <p>Temperature is the setting behind that passage: it decides how often the selection step (the sampler) picks below the top-ranked word. It was a developer&rsquo;s setting, reached through the API [application programming interface, the route software uses to call a model], and no chat app offered it. On the current Claude models you cannot set it at all: the newest version of that interface answers a request that sets it with an error <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-sampling-params-removed">H</span>, and OpenAI tells developers to omit it on its newest models <span class="conf h" data-src="src-openai-prompt-guidance" data-fact="openai-sampling-params-unsupported">H</span>. The buttons below show what the setting did. The setting you do hold is effort, in section 05.</p>
 
   <div class="panel">
     <span class="plab">Explore &middot; an illustration, not a task</span>
@@ -3477,10 +3476,15 @@ function s2paths(mine){
   function row(lab,ix,tag,cls){var p=s2prod(ix);
     return '<p class="gtcap" style="margin-top:12px"><b>'+lab+'</b> <span class="mk2">'+tag+'</span><br>“'+s2sent(ix)+'”</p>'+
       '<div class="hbar '+cls+'"><span>chance of this exact sentence</span><span class="hb"><span style="width:'+w(p)+'%"></span></span><span class="hv">'+s2pct(p)+'</span></div>'}
+  /* WA-08 (2026-12-11): this paragraph sat in the open flow under the unlocked prediction and
+     gave the key away; it now appears only here, after the build or the key. It keeps "never
+     revising", which Session 2's bridge rests on. "You just did" only when six words were placed. */
+  var built=mine&&s2idx.length===S2.length;
   var h='<span class="cz">Three paths through the same six choices</span>'+
+    '<p style="margin:0">'+(built?'You just did what the model does: pick':'This is what the model does: it picks')+' one word at a time, never revising an earlier one. The path that takes the top word every time reads as a confident sentence about David’s rollover IRA, and it is false.</p>'+
     row('The path that takes the top word every time',top,'False in the file','bad')+
     row('The true sentence',S2TRUE,'True in the file','');
-  if(mine&&s2idx.length===S2.length){var n=0;s2idx.forEach(function(k,r){if(k===S2TRUE[r])n++});
+  if(built){var n=0;s2idx.forEach(function(k,r){if(k===S2TRUE[r])n++});
     h+=row('Your path',s2idx,n===6?'True in the file':'Matches the true sentence on '+n+' of 6 words','you')}
   h+='<div class="fx">In this illustration the confident false sentence is about '+Math.round(pt/pr)+' times as likely as the true one. Nothing in the process checked which was which.</div>'+
     '<p class="dim" style="font-size:var(--fs-label);margin:8px 0 0">The bar is on a log scale: each step of equal length is ten times less likely. The weights are this page’s illustration, not a measurement of any model.</p>';
