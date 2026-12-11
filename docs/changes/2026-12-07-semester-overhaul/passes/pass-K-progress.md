@@ -1,7 +1,7 @@
 # Pass K progress: fix pass for Session 4 and Case 4
 
 Rows in the shape of `progress.md`, for the integrator to copy under its own heading. Branch
-`overhaul/pass-K`, from `959e338`. Nothing was pushed. The two commits marked WIP were made when
+`overhaul/pass-K`, from `959e338`. Nothing was pushed. The three commits marked WIP were made when
 the editor stopped at a usage limit; each was reviewed and finished by the commit named after it.
 
 ## Pass K: fix pass for Session 4 and Case 4
@@ -16,7 +16,9 @@ the editor stopped at a usage limit; each was reviewed and finished by the commi
 | Session 4's two folded second beats labelled "Then, if there is time" with an "Optional" timer; closing pointer trimmed. Case 4 pack labels say pseudonymized, with a note that the packs as sent say de-identified. Instructor notes finished: run sheet, rule key and teaching aid at core 60, appendix 104, break 10; the "0 of these six" key states the page's exact question; Shift+U warning; polls file gains the optional bridge poll (keys b, a, d, c) with its decision rule (S4-P7-23). | `session-4/index.html`, `cases/case-4.html`, `instructor-notes/session-4*.md` | f24f1e2 (finishes WIP 2c981c4) |
 | Worktree move: the branch was held by the stale worktree `wf_3a92f334-e94-1`; the pass resumed in `wf_e523d3cb-f9c-1` with `git checkout --ignore-other-worktrees overhaul/pass-K` at 9f3af39, tree clean. No other branch or worktree was touched. | `.claude/worktrees/wf_e523d3cb-f9c-1` | 9f3af39 (WIP, reviewed in e54f680) |
 | WIP 9f3af39 reviewed and kept: 40 px targets under 640 px for phrase buttons, the D5 slider and D10 tick labels (Session 4) and phrase buttons, tabs and pick buttons (Case 4); D1's Start again after Shift+U, D9's spent sorter, D5's run cue only after a lock, D6's Shift+U; Case 4's checker names the pick; outline step for Shift+U spending D1, D6 and D9. Then D5's lock declines until the slider moves, as Session 5's does (S4-P7-20); D2's personal-plan line and D3's row B say pseudonymized and agree with Case 4 2b; notes for D5. | `session-4/index.html`, `docs/design/meridian/test-outline.mjs`, `instructor-notes/session-4.md`, `instructor-notes/session-4-teaching-aid.md` | e54f680 |
-| Records: this progress file and the hand-back. | `passes/pass-K-progress.md`, `passes/pass-K-handback.md` | the records commit |
+| Records: this progress file and the hand-back. | `passes/pass-K-progress.md`, `passes/pass-K-handback.md` | 4ce62fd |
+| Session 4 says codes throughout, as Pass J's Session 3 now does (V-03; Pass J's hand-back asks for it): the glossary drops "(Session 3 calls them labels)", and bridge item 3's stem, its option (c) feedback and the bridge poll say codes. | `session-4/index.html`, `instructor-notes/session-4-polls.md` | bd2005a |
+| Records brought up to date for bd2005a: judgment calls 6 and 10, the cross-pass reading of Pass J's branch, the learner run. | `passes/pass-K-progress.md`, `passes/pass-K-handback.md` | the commit after bd2005a |
 
 Minutes at the Decision 1 measure (visible words outside closed details at load, at 200 words a
 minute, plus each task's stated minutes; headless Chromium at 1280 px), before at `959e338` and

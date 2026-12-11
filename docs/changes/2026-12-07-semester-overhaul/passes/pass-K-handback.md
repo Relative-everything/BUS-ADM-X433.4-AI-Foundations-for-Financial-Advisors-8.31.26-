@@ -1,10 +1,10 @@
 # Pass K hand-back: fix pass for Session 4 and Case 4
 
-Branch `overhaul/pass-K`, from `959e338`; page work ends at `e54f680`, these records in the commit
-after it. Nothing pushed. Worktree `wf_e523d3cb-f9c-1` (the branch was held by the stale worktree
-`wf_3a92f334-e94-1` and was checked out here with `--ignore-other-worktrees`).
+Branch `overhaul/pass-K`, from `959e338`; page work ends at `bd2005a`, these records in the commit
+after it (first committed at `4ce62fd`). Nothing pushed. Worktree `wf_e523d3cb-f9c-1` (the branch was
+held by the stale worktree `wf_3a92f334-e94-1` and was checked out here with `--ignore-other-worktrees`).
 
-Gate at `e54f680`, full run with `verify-browser`: every script exits 0 except `verify-stamps`,
+Gate at `bd2005a`, full run with `verify-browser`: every script exits 0 except `verify-stamps`,
 red on one line, `STALE index.html 2026-11-29, want 2026-12-10 (last commit)`. The hub's stamp goes
 stale because this pass changed the Case 4 card title on `index.html` (5e2a0ce, the one line the
 prompt allows) and may not touch the stamp; the hub pass restamps it on merge. `verify-browser`
@@ -16,13 +16,14 @@ prompt allows) and may not touch the stamp; the hub pass restamps it on merge. `
 S4-P7-01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 16, 17, 18, 19, 20 (D5 fixed; D1 and
 D9 accepted, judgment call 1), 21 (the comment and the zoom line; the Live API note is open
 item 6), 22, 23. Cohesion S4-01, S4-02, S4-03 (settled by instructor answer 2), S4-04, S4-05,
-S4-06, S4-07, V-11, and the e.3 standard on both pages. P6 shared items D1 (footer links), D6
-(`#ladFig` 420 px and `#imgFig` 380 px in marked scroll boxes) and D7 (`data-case-terms`). Break 10
-on the page and in every note; "Upload to the course site" and "the assignment" are gone from
-`sCR` and `s9`.
+S4-06, S4-07, V-11, V-03 on the Session 4 side (judgment call 6), and the e.3 standard on both
+pages. P6 shared items D1 (footer links), D6 (`#ladFig` 420 px and `#imgFig` 380 px in marked
+scroll boxes) and D7 (`data-case-terms`). Break 10 on the page and in every note; "Upload to the
+course site" and "the assignment" are gone from `sCR` and `s9`.
 
 Left: S4-P7-15 (the breach-clock start event is the instructor's key (c); the section stays
-lock-then-compare and marks no event right or wrong), V-03 in part (judgment call 6).
+lock-then-compare and marks no event right or wrong); S4-P7-21's Live API note (open item 6);
+V-03's Session 3 side, which is Pass J's.
 
 ## Judgment calls
 
@@ -43,11 +44,12 @@ lock-then-compare and marks no event right or wrong), V-03 in part (judgment cal
    measure totals 100.9. The budget table prints core 60 + appendix 104 = 164, break 10, reserve 15:
    nine minutes over the 180-minute block if every appendix section were taken, which the notes
    say.
-6. V-03: Session 4 and Case 4 keep "codes", because Case 4's constructed documents (Document 4A's
-   note, the deliverable copy) say codes and are not edited; the glossary row marks the callback,
-   "Names and details swapped for codes (Session 3 calls them labels)". Session 3's "keep the key
-   in the file" is Pass J's to change; Session 4's bridge item 3 already says the key is kept at
-   the firm, out of the copy.
+6. V-03: Session 4 and Case 4 say "codes", as Session 4 did at `959e338` and as Case 4's constructed
+   documents (Document 4A's note, the deliverable copy) do. Pass J moved Session 3 to codes, with the
+   key "kept at the firm, out of anything you paste" (`a70e946`, read on its branch at `f65c0c9`,
+   whose hand-back asks Session 4 for this), so `bd2005a` drops the glossary's "(Session 3 calls them
+   labels)", and bridge item 3, its option (c) feedback and the bridge poll say codes. Each reads true
+   whether or not Pass J lands first.
 7. D2's personal-plan line said "public or de-identified prompts only (section 02)", which
    contradicts Case 4's question 2b (a pseudonymized note goes only into a plan the firm signed)
    and D3's own row B (a contract, no training and retention in writing). It now reads "prompts
@@ -60,9 +62,9 @@ lock-then-compare and marks no event right or wrong), V-03 in part (judgment cal
    inline, so a sentence's lines are taller on a phone; the reveal's tags sit after each phrase,
    not inside it (S4-P7-19's other fix).
 10. The bridge stays multiple choice (instructor answer 2; settles S4-03). Item 3's stem follows
-    Session 3's core section 05 ("In the files you already use") except where the key is kept:
-    Session 3 at `959e338` says "kept in the file", the stem says "kept at the firm, out of the
-    copy", the V-03 fix, which Pass J owns on Session 3.
+    Session 3's core section 05 ("In the files you already use") as Pass J leaves it: codes, with the
+    key "kept at the firm, out of the copy". At `959e338` Session 3 says labels and "kept in the
+    file", the wording V-03 changes on Session 3.
 11. The `LMBOX-S4` console fence was not edited (live-console fences are outside this pass), so its
     note still says "the clean Prompt D from §03"; the code comment outside the fence now says §02.
 
@@ -192,9 +194,18 @@ measured 71.1 before, 60.8 after (chips 60 both); appendix 100.8 and 100.9 measu
   is pseudonymizing, not anonymizing: the key exists") and the glossary row Pseudonymize, not the
   no-paste passage; item 4, the closing check "Hand It Over, or Keep It", step 3 keyed "Nothing it
   can see". None rests on `s6`, the no-paste passage or `s10`'s copyable instruction.
-- Session 5's bridge at `959e338` rests on Session 4's record (item 4: the prompt as sent, the model
-  and setting, the source quoted, who decided and when) and on the four stops. Both are still core
-  (`s7`, `s0`) and not renamed: no impact.
+- Pass J's branch at `f65c0c9` (read with `git show`; nothing checked out): the four anchors are
+  still in Session 3's core (`s10`, `s4`, `sOff`, and `s16`, now titled "Close"), with the glossary
+  rows Extraction, Margin, Superseded and Pseudonymize, and "That is pseudonymizing, not anonymizing:
+  the key exists" now prints in section 05's reveal. Session 3 says codes from `a70e946`, which
+  `bd2005a` follows (judgment call 6). Its handoff, "It opens with four questions on this session,
+  then Case 4: the Coles' file and the breach clock", matches Session 4's opening: the bridge headed
+  "Session 3 Recall: Four Questions", then the Case 4 opener "The Client File, Pseudonymized, and the
+  Breach Clock".
+- Session 5's bridge, at `959e338` and on Pass L's branch at `6504047`, rests on Session 4's
+  section 04, "The Record an Examiner Can Re-Check" (the prompt as sent, the model and setting, the
+  source quoted, who decided and when), and on the four stops. Both are still core (`s7`, `s0`) and
+  not renamed: no impact.
 - Closing pointer: "Next: Session 5, Final Project and Advisor Use Case Deep Dive. It opens with
   recall questions on the sessions so far, then Case 5: the one-pager that has to survive a model
   change." Session 5's opening is unchanged by this pass.
@@ -209,6 +220,8 @@ only after its lock and shows the learner's answer beside the key; show controls
 no outline check and no cue. Keyboard, both pages at both widths with every fold open: 0 controls
 not reached by Tab, 0 reached without a visible focus mark; Session 4's case opener (32 Tab presses)
 and Case 4's three-number lock (3 of 3, 163 presses) done by keyboard alone, each earning its row.
+These runs were at `e54f680`; after `bd2005a` (wording only) Session 4's right and wrong paths at
+1280 were run again: 0 failures.
 
 ## Changelog paragraph
 
