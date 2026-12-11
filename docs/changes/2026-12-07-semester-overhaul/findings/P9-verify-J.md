@@ -7,6 +7,10 @@ Status: in progress. A second verifier took over on 2026-12-11 after the first s
 limit; it re-created the detached checkout at f65c0c9, re-ran the gate and is completing checks 1 to 7.
 Scratch for this run: `/tmp/claude-0/s/941159040808/scratchpad/p9-J/`.
 
+A third verifier took over on 2026-12-11 (evening) after the second also stopped at a usage limit. It
+re-created the detached checkout at f65c0c9, re-runs the gate, re-checks every interim finding below and
+completes checks 1 to 7. Its scratch: `/tmp/claude-0/s/941159040808/scratchpad/p9-J/v3/`.
+
 ## Gate (check 7), run on the detached checkout at f65c0c9
 
 `gate-any.sh` from the checkout, 2 min 26 s. One non-zero exit:
@@ -30,6 +34,13 @@ Every other check exits 0: `verify-browser` "0 failure(s)", `docs/next-term/chec
 Session 3 steps (bridge pick earns, empty list lock and empty number lock earn nothing and say what is
 missing, show earns nothing, Shift+U one-way and earns nothing, label in the top bar before any press,
 sorter empty bucket earns nothing, sorter show closes the sort). `git status --short` empty after the run.
+
+Re-run by the third verifier (log times 19:25 to 19:27, 2 min 19 s, checkout re-created at f65c0c9): one
+non-zero exit, `RC=1 test-editorial-regions`, failing line `FAIL  T7   R11 exclusion reproduces the recorded A9
+baseline exactly` / `session-3: classifier gives 0/0, baseline records 1/0`, "summary: 8 passed, 1 failed".
+`verify-browser` "summary: 0 failure(s)", `docs/next-term/checks.mjs` "summary: 0 failure(s)", `test-outline.mjs`
+108 PASS and "summary: outline and earned checks behave as checkpoint 3 asks" (Session 3 steps at log lines
+22 to 28 and 72 to 86). `git status --short` empty after the run.
 
 
 ## Interim findings (second verifier, written before checks 1 and 5 finish; the final table below supersedes this list)

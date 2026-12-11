@@ -7,6 +7,8 @@ Severity: 1 blocks a learner alone; 2 wrong or misleading; 3 friction or polish.
 
 Status: IN PROGRESS (written as the walk proceeds).
 
+Resumed 2026-12-11 by a second reviewer after the first stopped at a usage limit. Worktree removed with --force and re-created detached at 8832580 ("HEAD is now at 8832580 Overhaul: merge Pass K (Session 4 and Case 4) at cd09ab6"). Re-check of WB-01 to WB-12: every quoted string is on the page at 8832580 at the line given (WB-09's fold heading is line 2651, not 2650), and each still reproduces. The ids WB-01 to WB-12 are kept as they are, because the RI pass works from them; new findings start at WB-13. WB-12 is the Case 2 instance of WC-01 (P9-walk-C, the same two edits on every case page); it stays listed for owner I.
+
 ## Working log
 
 ### Case 2 (1280), first pass, read in full and every task done (`walk-B/js/c2run.js`, results `walk-B/c2-run-1280.md`; branches `walk-B/c2-branches.md`)
