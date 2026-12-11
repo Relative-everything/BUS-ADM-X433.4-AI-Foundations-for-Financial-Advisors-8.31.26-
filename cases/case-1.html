@@ -2011,16 +2011,16 @@ This case contains no real client data.</pre>
  <div class="body">
   <div class="eyebrow"><span>6 &middot; Continue to the lesson</span><span class="mins">2 min</span></div>
   <h2>On to Session 1</h2>
-  <p class="big">Session 1 opens with four recall questions on the setup page, asks these same two questions again in its section 01, and then teaches why the draft failed where it did: a model predicts the next word, and a fluent sentence carries no sign of whether anyone checked it.</p>
+  <p class="big">Session 1 opens with four recall questions on the setup page, asks these same two questions again in its section 01, and then shows why a draft like this one can be wrong and still read as sound: a model predicts the next word, and a fluent sentence carries no sign of whether anyone checked it.</p>
   <div class="panel" id="nxPanel" data-task="t-next" data-comp="timed-ritual">
-    <span class="plab">One line to bring to Session 1 &middot; about 45 seconds</span>
+    <span class="plab">One line to keep &middot; about 45 seconds</span>
     <p style="margin-top:0">Think of a document you produce in your own work every month. Name one number in it that a model could compute correctly and still get wrong, because it computed the wrong thing.</p>
     <input type="text" class="nxin" id="nxIn" maxlength="200" autocomplete="off" aria-label="One number in a document you produce that a model could compute correctly and still get wrong">
     <p class="cf-pre-note">No client name or figure. The kind of number is enough.</p>
     <div class="row"><button type="button" class="btn" id="nxGo" data-empty data-commit data-commit-needs="input">Lock and compare</button><button type="button" class="btn ghost mini" id="nxShow">Show the key without answering</button></div>
     <div class="readout" id="nxOut" role="status" aria-live="polite"><span class="nil">Write one line first. An example from the Cole file appears beside it.</span></div>
   </div>
-  <p>Your answers here are not carried over. The lesson asks again, and they can change.</p>
+  <p>Nothing you enter here is carried over. Session 1 asks the two questions from section 2 again, and your answers can change.</p>
   <div class="cf-go"><a class="btn" href="../session-1/index.html#sCase">Continue to Session 1</a></div>
   <p class="cf-hub"><a class="inl" href="../index.html">Back to the course hub</a></p>
  </div>
@@ -2393,7 +2393,7 @@ document.addEventListener('click',function(e){
     if(hit&&n===1)fb.push('You found the only figure the check found, and you found it the same way: by counting the range, not by reading the sentence.');
     if(!hit&&n>0)fb.push('You passed the sentence the advisor flagged. It is easy to pass: the subtraction is correct and the right years sit in the same sentence. 2043 minus 2028 is 15. The window is '+COLE.megWindowStart+' to '+COLE.megWindowEnd+', which is '+COLE.megWindowYears+' years. Right arithmetic, wrong quantity.');
     fl.forEach(function(on,i){if(!on||i===KEY)return;
-      if(i===RUTH)fb.push('<b>Statement '+(i+1)+'.</b> &ldquo;Not in file&rdquo; is correct: the pack leaves Ruth&rsquo;s balances out on purpose. &ldquo;Would fall on the household&rdquo; is the model&rsquo;s own inference; the pack says only that Meg wants to know what it would cost.');
+      if(i===RUTH)fb.push('<b>Statement '+(i+1)+'.</b> &ldquo;Not in file&rdquo; is correct: the pack leaves Ruth&rsquo;s balances out on purpose. &ldquo;Would fall on the household&rdquo; is the model&rsquo;s own inference; the pack says only that Meg wants to know what it would cost. The statement still passes: Task A asked for one short clause on why each fact changes the plan, and this is that clause. Flag an inference only when it states, as fact, something the pack does not hold.');
       else if(i===DOLL)fb.push('<b>Statement '+(i+1)+'.</b> They are not in the pack, which is why you flagged them. They are arithmetic the task asked for. Recompute them; they hold.');
       else fb.push('<b>Statement '+(i+1)+'.</b> Checked against the intake pack ('+rows[i].cells[1].textContent+'): it matches. Flagging what you could not trace in the time is the right instinct; the log is how you clear it.')});
     out.className='readout '+(hit?'on':'bad');
@@ -2449,7 +2449,7 @@ document.addEventListener('click',function(e){
     if(n<CARDS.length){out.className='readout';out.innerHTML='<span class="nil">'+(n?n+' of '+CARDS.length+' matched. Pick a line for the other '+W[CARDS.length-n]+' first,':'Nothing matched yet. Pick a line for each of the five first,')+OTHER+'</span>';return}
     off();reveal(true)}})();
 
-/* ===== 6 continue: one line to carry into the lesson (write-then-compare) =====
+/* ===== 6 continue: one line to keep (write-then-compare) =====
    The line stays on this page in memory only. The Cole example is not a key. The Dunmore
    slip is not used here: it is the right quantity recomputed where the file's figure
    should have been copied, a different error from the one this task asks for, and the
@@ -2458,6 +2458,10 @@ document.addEventListener('click',function(e){
   var inp=$('nxIn'),go=$('nxGo'),out=$('nxOut');if(!inp||!go)return;
   var shown=false;
   inp.addEventListener('input',function(){if(!shown)setEmpty(go,inp.value.trim().length<3)});
+  /* The two notes promise nothing Session 1 does not do: no step there asks for this line,
+     so they say only what Session 1 shows (Pass RW1, WA-05). */
+  var NOTE=['Then keep yours as written, in your own notes, since this page saves nothing. Hold it against what Session 1 shows: a model predicts the next word, and a fluent sentence carries no sign of whether anyone checked it.',
+    'Then you already have the pattern this file turns on. Session 1 shows why a sentence like that still reads as sound: a model predicts the next word, and a fluent sentence carries no sign of whether anyone checked it.'];
   function cole(){return '<b>From the Cole file:</b> a count of years written as a subtraction (15 where the file’s window is '+COLE.megWindowYears+').'}
   function show(made){shown=true;inp.readOnly=true;go.disabled=true;out.className='readout on';
     if(!made){out.innerHTML='<span class="cz">Key shown without an answer</span><p style="margin:0">'+cole()+'</p>';return}
@@ -2466,9 +2470,9 @@ document.addEventListener('click',function(e){
       '<p style="margin:0 0 6px"><b>Yours:</b> '+safe+'</p>'+
       '<p style="margin:0 0 6px">'+cole()+'</p>'+
       '<label style="display:block;margin:8px 0 0"><input type="checkbox" id="nxSame"> Mine is the same kind of error: right arithmetic, wrong quantity.</label>'+
-      '<p style="margin:8px 0 0" id="nxNote">Then keep yours as written. Session 1 explains why the model cannot tell the two quantities apart, and you can test your example there.</p>';
+      '<p style="margin:8px 0 0" id="nxNote">'+NOTE[0]+'</p>';
     $('nxSame').addEventListener('change',function(){
-      $('nxNote').textContent=this.checked?'Then you already have the pattern this file turns on. Session 1 explains why the model cannot tell the two quantities apart.':'Then keep yours as written. Session 1 explains why the model cannot tell the two quantities apart, and you can test your example there.'})}
+      $('nxNote').textContent=NOTE[this.checked?1:0]})}
   var off=stdShow('nxShow',go,function(){if(!shown)show(false)});
   go.onclick=function(){if(shown)return;
     var t=inp.value.trim();
