@@ -32,7 +32,7 @@
  "session-4/index.html": {
   "t-s0": {"in": "button.btn.sel"}, "t-sCase": {"in": "#c4Commit"}, "t-s1": {"in": "#s1Lock"},
   "t-sAnon": {"in": "#anonStampS,#anonStampX"}, "t-s3": {"in": "#s3Lock"},
-  "t-s4": {"in": "#vCheck"}, "t-sRSP": {"in": "#rspList button"}, "t-s7": {"in": ".lbox"},
+  "t-s4": {"in": "#vCheck"}, "t-sRSP": {"in": "#rspList button,#rspFig g.pin"}, "t-s7": {"in": ".lbox"},
   "t-s5": {"in": "#injLock"},
   "t-sDF": {"in": "#dfBtns button"}, "t-s6": {"in": "#mmLock"}, "t-sWS": {"in": "button.btn.sel.mini"},
   "t-sAud": {"in": "#audHand"}, "t-sW1": {"in": "#tsLock"}, "t-sW2": {"in": ".lbox"}, "t-sD": {"in": ".sdv"}, "t-s9": {"in": "#polStamp"},

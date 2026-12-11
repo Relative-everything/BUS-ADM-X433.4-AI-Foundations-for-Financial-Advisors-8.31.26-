@@ -141,7 +141,7 @@ used_for.session-5: the sample meeting-prep package and its six inputs (Appendic
 used_for.case-1: the household, the intake pack, the two drafts and every figure checked against the case file, all written for this page and synthetic
 used_for.case-3: the household, the six-turn transcript and the three passages cut from it before it reached the tool, the two prompts and the checked list, the model's task list and email, the advisor's corrected versions, the seventeen statements checked against the turns, the second-look prompt, the six comparison rows and the five sentences in the check, all written for this page and synthetic
 used_for.case-2: the household facts behind the page, the exercise draft's four statements, the advisor's log, the pack and the prompts, all written for this page and synthetic
-used_for.case-4: the household, the review prep note, its de-identified copy and key, the three packs, the vendor and incident scenarios and every figure checked against the case file, all written for this page and synthetic
+used_for.case-4: the household, the review prep note, its pseudonymized copy and key, the three packs, the vendor and incident scenarios and every figure checked against the case file, all written for this page and synthetic
 used_for.case-5: the household file read from Parts C, D and F, the five-step workflow and its SKILL.md, the one-pager, the four log rows and the counts in them, the ten statements checked, the seven task instructions and the sixth check of the flag task, the cost estimate for the 24 drafts and the four next-step options in the check, all written for this page and synthetic
 ```
 
@@ -318,7 +318,7 @@ used_for.session-1: that nonpublic personal information is the client informatio
 used_for.session-4: what counts as nonpublic personal information (section 02); that the firm oversees the vendor (Appendices D2 and D3); the written incident response program, the 30-day notice and the 72-hour policy sentence (sections 03 and 07)
 used_for.session-3: the privacy notice, and the rule text quoted in Appendix C9 as obligations owed apart from any note-taker and taught in Session 4: the written incident response program, 17 CFR 248.30(a)(3); the 30-day customer notice and the Attorney General's delay, 248.30(a)(4)(iii); the 72-hour sentence the firm's policies must secure from a service provider, 248.30(a)(5)(i)
 used_for.session-5: the firm's duty to oversee its service providers, which this lesson applies to an AI vendor under contract, behind the note-taker's Where answer (Appendix E10)
-used_for.case-4: the two quoted sentences, 17 CFR 248.30(a)(4)(iii) and 248.30(a)(5)(i), and the written incident response program at 248.30(a)(3), behind questions 3a and 3b, the basis sort on Document 4D and the three closing numbers
+used_for.case-4: the two quoted sentences, 17 CFR 248.30(a)(4)(iii) and 248.30(a)(5)(i), and the written incident response program at 248.30(a)(3), behind questions 3a and 3b, the basis sort on Document 4D, the check-log note and the capture c1 line on when the 72 hours count, and the three closing numbers
 ```
 
 ## src-secpri
@@ -2615,10 +2615,10 @@ scope:          The compliance dates of the 2024 amendments, 3 December 2025 for
 used_for.session-3: the compliance dates, and the condition that no customer notice is needed where, after a reasonable investigation, the firm determines the information has not been and is not reasonably likely to be used in a manner that would result in substantial harm or inconvenience (Appendix C9)
 last_retrieved.session-3: 2026-10-11
 figures.session-3: the two compliance dates, the 30-day and 72-hour clocks (FACTS reg-sp-compliance, read 2026-10-11)
-used_for.session-4: the 30-day customer notice, the 72-hour notice a service provider owes the firm, the written incident response programme and the compliance dates 3 December 2025 and 3 June 2026, so the rule is in force for every covered firm (Appendices D2 and D3, §07, §03)
+used_for.session-4: the compliance dates 3 December 2025 and 3 June 2026, so the rule is in force for every covered firm (§02 and §03, Appendices D2 and D3); the firm's 30 days counted from its own awareness, and the one way out of the customer notice, a finding of no substantial harm or inconvenience (§03); the absence of a 24-hour clock for telling a chief compliance officer (§01 and §03)
 last_retrieved.session-4: 2026-10-11
-figures.session-4: the 30-day and 72-hour clocks, the two compliance dates, and the absence of a 24-hour clock for telling a chief compliance officer (FACTS reg-sp-compliance, read 2026-10-11)
-used_for.case-4: the 30-day customer notice, the 72-hour notice a service provider owes the firm and the absence of a 24-hour clock for the chief compliance officer, behind the third commit question, the timeline and the failure the check catches
+figures.session-4: the two compliance dates, the 30-day clock counted from the firm's awareness, the no-substantial-harm finding, and the absence of a 24-hour clock for telling a chief compliance officer (FACTS reg-sp-compliance, read 2026-10-11)
+used_for.case-4: the compliance dates behind the advisor's line on Document 4D, the absence of a 24-hour clock for the chief compliance officer behind question 3a's reveal and check 6, and the registry entry the timeline's two clocks were read from
 ```
 
 ## src-secure2-107

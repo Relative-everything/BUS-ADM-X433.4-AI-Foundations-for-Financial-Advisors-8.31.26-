@@ -104,13 +104,13 @@ the corpus on every run.
 | What would resolve it | Does SEC Rule 204-2 under the Advisers Act (17 CFR 275.204-2), or any SEC staff statement, say whether an AI note-taker's transcript or summary of a client meeting is a record a registered investment adviser must keep, and for how long? Read the rule text and any staff FAQ or risk alert and record the wording. |
 | Candidate source | *none* |
 
-### 4. `session-4/index.html:4262` · `#s3` · **[UNVERIFIED, needs source]**
+### 4. `session-4/index.html:4314` · `#s3` · **[UNVERIFIED, needs source]**
 
 > The app available since 18 August 2026 gives no keeping period on the pages read: [UNVERIFIED, needs source].
 
 | | |
 |---|---|
-| File and line | `session-4/index.html:4262` |
+| File and line | `session-4/index.html:4314` |
 | Section | `#s3` (`standard`) |
 | Region | R1: body prose |
 | Marker | **[UNVERIFIED, needs source]** |
