@@ -120,9 +120,10 @@ Decision 2's Shift+U entry (spec F3) is the instructor's decision of 2026-12-10 
   title, the lede or the footer.
 - **The case map** is drawn at full size in the Case facts panel: on a phone each sheet
   scrolls sideways, with a line that says so, and its labels read at 10.5 to 14 px (they were
-  4.3 to 5.7). The legend no longer says the lines show who inherits; two account labels and
-  the Illinois note fit inside their boxes; the bar's seams close. No case figure changed.
-  "Open in a new tab" fits a phone, and print hides the Case facts button on every page.
+  4.3 to 5.7). The legend no longer says the lines show who inherits; the rollover IRA label
+  and the Illinois note now fit inside their boxes; the bar's widths are re-rounded to the
+  shares. No case figure changed. "Open in a new tab" fits a phone, and print hides the Case
+  facts button on every page.
 - **The changelog page** links back to the hub's file and drops a sentence addressed to a
   maintainer.
 
@@ -130,9 +131,15 @@ Decision 2's Shift+U entry (spec F3) is the instructor's decision of 2026-12-10 
 
 - `verify-migration` skips folders git ignores and tracked binaries; `verify-facts` checks
   that every date marked `data-fact-date` matches its record's retrieved date.
-- README, the Meridian row in CLAUDE.md and MAINTAINING (the gate list gains
-  `docs/design/meridian/test-outline.mjs`; a note on the map's sheets) now match the site.
+- README, the Meridian row in CLAUDE.md and MAINTAINING are updated (the gate list gains
+  `docs/design/meridian/test-outline.mjs`; a note on the map's sheets).
 ```
+
+Corrected in place on 2026-12-11 by the records pass RD, as `findings/P9-verify-S.md` S-07
+asks: the bar had no seams (its widths are re-rounded to the shares, 433, 49 and 134); at
+959e338 only the rollover IRA label and the Illinois note ran past their boxes, since the
+401(k) label fit; and "now match the site" did not hold at this pass's head (S-02, S-04, S-08).
+The paragraph as `changelog-draft.md` carries it leaves out the Tooling part.
 
 ### Checks at the end of the pass
 
