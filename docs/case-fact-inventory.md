@@ -173,12 +173,12 @@ a round percentage — carries a context test, and a match that fails it is
 dropped. **The bias is deliberate and one-directional: this undercounts rather
 than inventing drift surface.**
 
-**1296 occurrence(s) declined.** `node scripts/case-inventory.mjs --misses` lists every one
+**1298 occurrence(s) declined.** `node scripts/case-inventory.mjs --misses` lists every one
 with the text around it, so the undercount can be judged rather than trusted.
 
 | Declined for | Count |
 |---|---:|
-| `ryanAge` | 502 |
+| `ryanAge` | 503 |
 | `megRetireAge` | 151 |
 | `davidRetireAge` | 104 |
 | `davidRiskScore` | 80 |
@@ -194,8 +194,8 @@ with the text around it, so the undercount can be judged rather than trusted.
 | `earlyReduction` | 16 |
 | `rmdExciseTax` | 12 |
 | `asOfDate` | 10 |
+| `davidAge` | 10 |
 | `megApplicableAge` | 10 |
-| `davidAge` | 9 |
 | `umbrella` | 8 |
 | `davidLossTolerance` | 8 |
 | `megRoth` | 7 |

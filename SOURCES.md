@@ -230,11 +230,11 @@ figure_class:   price
 recheck_before: every teaching of session-1 Appendix A2, Appendix A7 and Appendix A8
 scope:          Per-token input and output rates by model, cache-hit and batch discounts.
 used_for.session-1: per-token rates for the four current Claude models, the five-to-one output-to-input price ratio, cache and batch discounts, and the Cole document-pass arithmetic
-used_for.session-2: the published rates behind the blended token price and the cost estimator, and the five-to-one output-to-input price ratio and the three current rates in the retrieval bridge
+used_for.session-2: the published Sonnet 5.5, Opus 5.5 and Fable 5.2 input and output rates behind the cost estimator in Appendix B8
 last_retrieved.session-1: 2026-11-14
 figures.session-1: per-token input and output rates for Haiku 5.5 (tiered at 100K tokens), Sonnet 5.5, Opus 5.5 and Fable 5.2 ($8 in, $40 out); output at five times input on every listed model; cache-read multipliers (0.1x default, 0.05x Opus 5.5 and Sonnet 5.5, 0.025x Fable 5.2), cache-write multipliers and the 50% Batch API discount; all from FACTS claude-api-price-* , claude-output-input-ratio and claude-cache-and-batch-pricing, read in full 2026-10-11
 last_retrieved.session-2: 2026-11-14
-figures.session-2: the published rates behind the blended token price at a 3:1 input-to-output ratio; the Sonnet 5.5, Opus 5.5 and Fable 5.2 input and output rates in the cost estimator and the retrieval bridge, and output at five times input (FACTS claude-api-price-sonnet-5-5, claude-api-price-opus-5-5, claude-api-price-fable-5-2 and claude-output-input-ratio, read in full 2026-10-11)
+figures.session-2: the Sonnet 5.5, Opus 5.5 and Fable 5.2 input and output rates in the Appendix B8 cost estimator, $2 / $10, $4 / $20 and $8 / $40 per million tokens (FACTS claude-api-price-sonnet-5-5, claude-api-price-opus-5-5 and claude-api-price-fable-5-2; the estimator moved to Fable 5.2 on the 2026-11-14 full read)
 used_for.session-4: the per-million-token API price of the smallest Claude model, $0.10 in and $0.50 out for a prompt up to 100K tokens, on the firm tag of the ladder (Appendix D2) and in the cost line under the live API box
 last_retrieved.session-4: 2026-10-11
 figures.session-4: input $0.10 and output $0.50 per million tokens for prompts up to 100K tokens, output at five times input (FACTS claude-api-price-haiku-5-5 and claude-output-input-ratio, read in full 2026-10-11)
@@ -260,7 +260,7 @@ confidence:     H
 kind:           evidence
 moving_target:  true
 figure_class:   vendor_policy
-recheck_before: every teaching of session-2 s0, the retrieval bridge (unnumbered)
+recheck_before: every teaching of session-2 Appendix B4
 scope:          What the context window contains, how turns accumulate, that all of it is counted as input, and the vendor's statement that accuracy and recall degrade as the token count grows. The page gives the direction of the degradation and no threshold, turn count or rate. Also the history the page and its announcement posts give: 9K tokens in March 2023, 100K in May 2023, 200K in November 2023, one million by default on current models, about 555,000 words; and the sentence "As token count grows, accuracy and recall degrade, a phenomenon known as context rot."
 used_for.session-2: Appendix B4, "the rest of the window" in the list of what can differ between two runs: earlier turns, an attached file and a tool result are all part of the context window
 used_for.session-1: the definition of the context window, all the text the model can reference when generating a response, the response itself included, which is not the box you type in (Appendix A2, the glossary card, and the opening recall, item 1: one window per chat)
@@ -268,7 +268,7 @@ used_for.session-3: what the context window is, all the text the model can refer
 last_retrieved.session-3: 2026-10-11
 figures.session-3: none typed; the bullet paraphrases the page's first sentence (FACTS context-window-definition, read in full 2026-10-11)
 last_retrieved.session-2: 2026-12-07
-figures.session-2: the 1M-token ceiling; the keys paraphrase the page's first sentence and its sentences on contents, accumulation and degradation (FACTS context-window-definition, read in full 2026-10-11)
+figures.session-2: none typed; Appendix B4 paraphrases the page's sentence on what the window contains: earlier turns, an attached file and a tool result (FACTS context-window-definition, read in full 2026-12-07)
 last_retrieved.session-1: 2026-10-11
 figures.session-1: none typed; the definition paraphrases the page's first sentence (FACTS context-window-definition, read in full 2026-10-11)
 used_for.session-0.1: the definition of the context window, all the text the model can reference when generating a response, the response itself included, in section 01 and on the vocabulary card
@@ -361,7 +361,7 @@ moving_target:  false
 scope:          Why a model guesses rather than abstains, and the two scoring rules. The model tested was DeepSeek-V3 on 11 May 2025 — a historical fixture; the finding is about that model on that date.
 used_for.session-1: why a model guesses rather than abstains, and the two scoring rules
 used_for.session-5: why a model fills a missing field with a plausible guess rather than saying the field is missing (Appendices E3 and E8)
-used_for.session-2: the retrieval bridge's second item, which restates Session 1's run of one question three times and the two scoring rules (section 00)
+used_for.session-2: the retrieval bridge's second item, which restates Session 1's run of one question three times and its line that a confident tone is the output of the scoring rule (section 00)
 ```
 
 ## src-rohrer
@@ -1212,9 +1212,9 @@ scope:          The four current models (Claude Fable 5.2, Opus 5.5, Sonnet 5.5 
 used_for.session-0.1: the 1M-token context window of the current Claude models (section 01)
 last_retrieved.session-0.1: 2026-12-07
 figures.session-0.1: 1M tokens of context on the current Claude models (FACTS claude-context-window, read in full 2026-10-11)
-used_for.session-2: §00, the 1M-token window and the size of a token in the retrieval bridge; Appendix B4, the pinned-snapshot statement behind the version item in the run-to-run list
+used_for.session-2: Appendix B4, the pinned-snapshot statement behind the version item in the run-to-run list
 last_retrieved.session-2: 2026-10-11
-figures.session-2: 1M tokens of context on the current Claude models, and 1M tokens as roughly 555,000 English words on the current tokenizer (FACTS claude-context-window, read in full 2026-10-11)
+figures.session-2: none typed; the version item paraphrases the page's statement that every model ID is a pinned snapshot
 used_for.session-1: the 1M-token context window of the current Claude models (Appendix A2)
 used_for.session-3: the 1M-token context window of the current Claude models, beside the 200,000-token rule of thumb from 2024 (Appendix C2)
 last_retrieved.session-3: 2026-10-11
