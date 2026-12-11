@@ -23,8 +23,8 @@ occurrence does not follow fails the check. Everything else can.
 |---|---:|---:|---:|
 | `INJECTED` | 2737 | 2044 | 693 |
 | `PINNED` | 6 | 6 | 0 |
-| `UNGUARDED` | 389 | 197 | 192 |
-| **TOTAL** | **3132** | **2247** | **885** |
+| `UNGUARDED` | 390 | 197 | 193 |
+| **TOTAL** | **3133** | **2247** | **886** |
 
 **The number the unification rule moves is the quantitative `UNGUARDED` count:
 `197`.** A qualitative reference — "Meg", "CPC", "Illinois" — is already
@@ -38,7 +38,7 @@ qualitative reference is not drift surface and removing one would be a loss.
 |---|---:|---:|
 | `session-0.1/index.html` | 1 | 0 |
 | `session-1/index.html` | 127 | 88 |
-| `session-2/index.html` | 55 | 23 |
+| `session-2/index.html` | 56 | 23 |
 | `session-3/index.html` | 95 | 13 |
 | `session-4/index.html` | 58 | 26 |
 | `session-5/index.html` | 53 | 47 |
@@ -47,7 +47,7 @@ qualitative reference is not drift surface and removing one would be a loss.
 
 | Region | | Total | Quantitative |
 |---|---|---:|---:|
-| `R1` | body prose | 247 | 167 |
+| `R1` | body prose | 248 | 167 |
 | `R2` | script string literal | 127 | 23 |
 | `R4` | CSS | 6 | 6 |
 | `R7` | footer source entry | 5 | 1 |
@@ -62,7 +62,7 @@ every one of them.
 
 | Class | Count |
 |---|---:|
-| `name` | 192 |
+| `name` | 193 |
 | `money` | 81 |
 | `date` | 48 |
 | `age` | 36 |
@@ -74,7 +74,7 @@ every one of them.
 | Fact | Count |
 |---|---:|
 | `emmaShort` | 35 |
-| `domicile` | 30 |
+| `domicile` | 31 |
 | `ryanShort` | 24 |
 | `ruthShort` | 22 |
 | `davidEmployerShort` | 20 |

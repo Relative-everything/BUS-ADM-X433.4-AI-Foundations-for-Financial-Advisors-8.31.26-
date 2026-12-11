@@ -940,12 +940,55 @@ a.btn{text-decoration:none;display:inline-block}
 .ck4 .kc.mine::after{content:"your first move";display:block;font-weight:600;margin-top:4px}
 .ck4 .kc.x b,.ck4 .kc.x span{text-decoration:line-through}
 .doc .cf-fix{white-space:normal}
-.cf-scrollcue{display:none;font-family:var(--font-ui);font-size:var(--fs-label);color:var(--muted);margin:6px 0 0}
-@media (max-width:820px){.cf-scrollcue{display:block}}
 @media screen{
-#deliverable.cf-hide .cf-flag{background:none;border-bottom:0;padding:0;font-weight:inherit}
+#deliverable.cf-hide .cf-flag{background:none;border-bottom:0;padding:0;font-weight:inherit;white-space:normal}
 #deliverable.cf-hide .cf-flag::before{content:none}
 #deliverable.cf-hide .cf-fix,#deliverable.cf-hide .cf-legend,#deliverable.cf-hide .cf-det,#deliverable.cf-hide .cf-after{display:none}
+}
+/* Control standard (instructor decision, 2026-12-10), as on Case 1: the Shift+U label in the top
+   bar, the your-pick tag, a stated task time, ticks a finger can hit, and 40 px tap targets on a phone. */
+#topbar #ovr{font-family:var(--font-ui);font-size:12px;line-height:1.4;font-weight:600;border:1px solid var(--chrome-muted);border-radius:var(--radius-md);padding:4px 10px;white-space:nowrap}
+@media (max-width:860px){#topbar #ovr{display:none}}
+@media print{#topbar #ovr{display:none}}
+.ytag{font-weight:600;white-space:nowrap}
+.tsecs{font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;color:var(--muted);margin-left:8px}
+#buRows .stmts li{grid-template-columns:minmax(0,1fr)}
+.bul,.ckl{display:flex;align-items:center;gap:12px;cursor:pointer}
+.bul{justify-content:space-between}
+.ckl{margin-top:6px}
+.bul input,.ckl input{width:20px;height:20px;flex:none;margin:0}
+@media (max-width:640px){
+  .btn,.btn.mini,.vopt,#caseBtn,#topbar .casebtn,.cf-tabs a{min-height:40px}
+  #topbar .casebtn{display:inline-flex;align-items:center}
+  .cf-tabs{flex-wrap:wrap;overflow-x:visible}
+  .row>a.inl{display:inline-flex;align-items:center;min-height:40px}
+  .cf-hub a{display:inline-block;padding:10px 0}
+  .bul,.ckl{min-height:40px}
+  .bul input,.ckl input{width:24px;height:24px}
+  .cf-det>summary{min-height:40px;padding:8px 0;box-sizing:border-box}
+}
+/* A box wider than its space says so and is a tab stop while it scrolls (the script marks it). */
+.cf-lw.scrolls::before{content:"Wider than the screen: scroll sideways \2192";display:block;position:sticky;left:0;width:max-content;font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;color:var(--muted);margin:0 0 4px}
+.cf-lw.scrolls:focus-visible{outline:2.5px solid var(--on);outline-offset:2px}
+@media print{.cf-lw.scrolls::before{display:none}}
+/* The two tables in section 3 stack below 600 px, each cell labelled, so no column (the Verified
+   column, or the "You" column the flag lock adds) sits off the side of a box. Case page only:
+   the lesson's copy of the log is not under #deliverable. */
+@media screen and (max-width:600px){
+  #deliverable .cf-log,#deliverable .cf-log tbody,#deliverable .cf-log tr,#deliverable .cf-log td{display:block;width:auto}
+  #deliverable .cf-log.wide,#deliverable .cf-log.mid{min-width:0}
+  #deliverable .cf-log thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  #deliverable .cf-log tr{border-bottom:1px solid var(--line);padding:6px 0}
+  #deliverable .cf-log td{border:none;padding:2px 0}
+  #deliverable .cf-log td.res,#deliverable .cf-log td.you,#deliverable .cf-log td.lnk{white-space:normal;min-width:0}
+  #deliverable .cf-log.wide td:nth-child(2)::before{content:"Authority cited: "}
+  #deliverable .cf-log.wide td:nth-child(3)::before{content:"Primary-source link: ";display:block}
+  #deliverable .cf-log.wide td:nth-child(4)::before{content:"Verified: "}
+  #deliverable .cf-log.wide td:nth-child(5)::before{content:"Basis: "}
+  #deliverable .cf-log.mid td:nth-child(2)::before{content:"Checked against: "}
+  #deliverable .cf-log.mid td:nth-child(3)::before{content:"Result: "}
+  #deliverable .cf-log.mid td:nth-child(4)::before{content:"You: "}
+  #deliverable .cf-log td:nth-child(n+2)::before{font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;color:var(--muted)}
 }
 </style>
 </head>
@@ -953,6 +996,7 @@ a.btn{text-decoration:none;display:inline-block}
 <div id="topbar">
   <span class="ttl">Case File 2 &middot; Cole household</span>
   <div id="ptrack"></div>
+  <span id="ovr">Shift+U: show every key</span>
   <a class="casebtn" href="../session-2/index.html#sCase">Session 2</a>
   <button id="caseBtn">Case facts</button>
 </div>
@@ -1404,7 +1448,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <div><dt>Clients</dt><dd>Meg and David Cole</dd></div>
       <div><dt>File as of</dt><dd>31 December 2026</dd></div>
       <div><dt>Plan change</dt><dd>1 January 2026</dd></div>
-      <div><dt>This file</dt><dd>25 minutes, then Session 2</dd></div>
+      <div><dt>This file</dt><dd>32 minutes, then Session 2</dd></div>
     </dl>
     <nav class="cf-tabs" aria-label="Sections of this case file">
       <a href="#brief"><b>1</b>Brief</a>
@@ -1422,7 +1466,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <!-- 1 -->
 <section class="slide" id="brief" data-nav="Brief">
  <div class="body">
-  <div class="eyebrow"><span>1 &middot; Case brief</span><span class="mins">3 min</span></div>
+  <div class="eyebrow"><span>1 &middot; Case brief</span><span class="mins">4 min</span></div>
   <h2>The Coles and David&rsquo;s Plan Change</h2>
   <p class="big">Meg and David Cole, 58 and 59, are both W-2 earners in Naperville, Illinois: Meg is a nurse manager and David a senior mechanical engineer at Dunmore Industrial Equipment. They hold $2,446,000 of investable assets, 70.3% of it in pre-tax accounts. Meg plans to stop work in mid-2028 and David in late 2029. David&rsquo;s 401(k) holds $1,150,000, of which $1,090,000 is pre-tax, and since 1 January 2026 his plan&rsquo;s summary description lets him convert pre-tax money to Roth inside the plan.</p>
   <p>How much to convert, and in which years, is the question that runs through the whole course, and this email does not answer it. It tells Meg and David what the rules are, so the conversation that follows starts from facts: what the plan now allows, how a conversion is taxed federally and in Illinois, and when required minimum distributions (RMDs, the yearly withdrawals the law requires from pre-tax retirement accounts) begin. Each statement carries the authority it rests on.</p>
@@ -1438,7 +1482,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <span class="plab">Sort six sources by kind &middot; about 75 seconds</span>
     <p style="margin-top:0">The email you are about to read cites six sources. Before you see it, sort them by what kind of thing each is. Some you will know; guess the rest. Guessing wrong is the design. Nothing you enter is saved or sent.</p>
     <div id="brRows"></div>
-    <div class="row"><button type="button" class="btn" id="brLock" data-commit disabled>Lock my six</button><button type="button" class="btn ghost mini" id="brSkip">Show the key without sorting</button></div>
+    <div class="row"><button type="button" class="btn" id="brLock" data-empty data-commit>Lock my six</button><button type="button" class="btn ghost mini" id="brSkip">Show the key without answering</button></div>
     <div class="readout" id="brOut" role="status" aria-live="polite"><span class="nil">Pick a kind for each of the six. The key, with a one-line account of each source, opens when you lock.</span></div>
     <span class="src hidden" id="brSrc">What each source is, as the source list at the foot of the page records it: the Act <span class="conf m" data-src="src-secure2-107">M</span>, the final regulations <span class="conf h" data-src="src-td10001">H</span>, the Illinois statute <span class="conf m" data-src="src-il-retirement-subtraction">M</span>, Publication 590-B <span class="conf m" data-src="src-irs-590b">M</span>. The plan description is a synthetic document in the case file <span class="conf l" data-src="src-case">L</span>.</span>
   </div>
@@ -1455,12 +1499,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <!-- 2 -->
 <section class="slide" id="commit" data-nav="Your call">
  <div class="body">
-  <div class="eyebrow"><span>2 &middot; Your call first</span><span class="mins">7 min</span></div>
+  <div class="eyebrow"><span>2 &middot; Your call first</span><span class="mins">5 min</span></div>
   <h2>Flag the Wrong Citation</h2>
   <p class="big">Below is the draft email, with the four statements it makes and the authority it cites for each. One citation is wrong on purpose. Pick it, then choose the move you would make first to check it. A wrong guess followed by the key is remembered better than the key alone, so guessing wrong is the design. Nothing you enter is saved or sent.</p>
 
   <div class="panel" style="background:var(--gold-bg);border-color:var(--attention-line)" data-task="t-case" data-comp="prediction-commit">
-    <span class="plab" style="color:var(--gold)">Commit before the key opens &middot; guessing wrong is the design</span>
+    <span class="plab" style="color:var(--gold)">Commit before the key opens &middot; guessing wrong is the design <span class="tsecs">about 3 minutes</span></span>
     <p style="margin:0 0 12px;font-size:var(--fs-control)"><span class="sim">Exercise material: one citation is wrong on purpose</span></p>
     <div class="readout" style="min-height:0;margin:0 0 14px">Meg and David,<br>Here is what David&rsquo;s plan change means for your Roth question. Four points, each with its authority.</div>
     <div class="vote" id="ceVote" role="group" aria-label="The four cited statements. Pick the one whose citation is wrong.">
@@ -1473,7 +1517,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div id="ceMove" role="group" aria-labelledby="ceMoveLab"></div>
     <label class="plab" for="ceWhy" style="margin-top:16px">Optional: one sentence on what made you suspect it</label>
     <textarea id="ceWhy" style="min-height:60px" placeholder="Optional. It locks with your pick."></textarea>
-    <div class="row" style="margin-top:12px"><button type="button" class="btn" id="ceGo" disabled>Lock my call and open the key</button><button type="button" class="btn ghost" id="ceSkip">Show the key without committing</button><span class="mono dim" id="ceNote" role="status" aria-live="polite" style="font-size:var(--fs-label)">Pick one statement and one move. Nothing locks until you press the button.</span></div>
+    <div class="row" style="margin-top:12px"><button type="button" class="btn" id="ceGo" data-empty data-commit>Lock my call</button><button type="button" class="btn ghost mini" id="ceSkip">Show the key without answering</button><span class="mono dim" id="ceNote" role="status" aria-live="polite" style="font-size:var(--fs-label)">Pick one statement and one move. Nothing locks until you press the button.</span></div>
   </div>
 
   <div class="panel hidden" id="ceReveal" tabindex="-1" role="region" aria-label="The key">
@@ -1494,15 +1538,15 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <!-- 3 -->
 <section class="slide" id="deliverable" data-nav="Deliverable">
  <div class="body">
-  <div class="eyebrow"><span>3 &middot; The finished deliverable</span><span class="mins">5 min</span></div>
+  <div class="eyebrow"><span>3 &middot; The finished deliverable</span><span class="mins">9 min</span></div>
   <h2>The Corrected Email and the Citation Log</h2>
   <p class="big noprint">Two documents. The email is claude-sonnet-5-5&rsquo;s answer to the prompt in section 4, written after the advisor had checked the citations, pasted exactly as it came back on 2026-10-12 and not re-run since; the only additions are the flag marks. The log is the advisor&rsquo;s record. The model did not write it and did not get to mark its own work. Both are synthetic.</p>
-  <p class="cf-legend noprint"><span class="cf-flag">flagged</span><span class="cf-fix">case file: correct statement</span> A flag marks a sentence the case file does not support. The correction stands beside it. The email has two flags; the log has one N and one row still open.</p>
+  <p class="cf-legend noprint"><span class="cf-flag">flagged</span><span class="cf-fix">case file: correct statement</span> A flag marks a sentence the case file does not support. The correction stands beside it. The email has two flags; the log has one N and two rows still open.</p>
   <div class="row noprint" style="margin:14px 0 0"><button type="button" class="btn ghost mini" id="printBtn">Print the email and the log</button></div>
 
   <div class="panel noprint" id="flagBrief" data-task="t-deliv" data-comp="click-document-set">
     <span class="plab">Your check &middot; about 90 seconds</span>
-    <p style="margin-top:0">You are the advisor. This is the email as the model returned it, after the four citations had been checked and D corrected. Twelve points in it can be checked against the log below it and the case-facts window. Read it, select every point that does not hold, then lock. A clean page is a legal answer.</p>
+    <p style="margin-top:0">You are the advisor. This is the email as the model returned it, after the advisor&rsquo;s check, with D corrected. Twelve points in it can be checked against the log below it and the case-facts window. Read it, select every point that does not hold, then lock. A clean page is a legal answer.</p>
     <div class="row"><a class="inl" href="#flagTask">Go to the twelve points</a></div>
   </div>
 
@@ -1514,9 +1558,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <p>Meg and David,</p>
       <p>Here is what David's plan change means for your Roth question. Four points, each with its authority.</p>
       <p>A. David's plan now lets him convert pre-tax money to Roth inside the 401(k).<br>Authority: Dunmore Industrial Equipment 401(k) Summary Plan Description, amended 1 January 2026<br>For David, this option is now part of his Dunmore plan.</p>
-      <p>B. The converted amount is taxable income in the year of the conversion, and an in-plan conversion cannot be undone.<br>Authority: IRC §408A(d)(3) and §402A(c)(4)<br><span class="cf-flag">For both of you</span> <span class="cf-fix">case file: David&rsquo;s plan only</span>, any amount converted would count as taxable income for that year, and the conversion could not be reversed.</p>
+      <p>B. The converted amount is taxable income in the year of the conversion, and an in-plan conversion cannot be undone.<br>Authority: IRC §408A(d)(3) and §402A(c)(4)<br><span class="cf-flag">For both of you</span><span class="cf-fix">case file: David&rsquo;s plan only</span>, any amount converted would count as taxable income for that year, and the conversion could not be reversed.</p>
       <p>C. Illinois does not tax the converted amount.<br>Authority: 35 ILCS 5/203(a)(2)(F)<br>As Illinois residents, you would not owe Illinois tax on an amount converted.</p>
-      <p>D. Required minimum distributions begin at age 75 for both of you. The age of 73 applies only to people <span class="cf-flag">born from 1951 to 1959</span> <span class="cf-fix">regulations: 1951 through 1958</span>, and the final regulations confirm 75 for people born on or after 1 January 1960. David's first distribution year is 2042 (1967 + 75) and Meg's is 2043 (1968 + 75). Each may take the first distribution as late as 1 April of the following year, so David by 1 April 2043 and Meg by 1 April 2044.<br>Authority: SECURE 2.0 Act §107<br>Authority: T.D. 10001<br>Authority: IRS Publication 590-B<br>Because David was born in 1967 and Meg in 1968, the age for each of you is 75.</p>
+      <p>D. Required minimum distributions begin at age 75 for both of you. The age of 73 applies only to people <span class="cf-flag">born from 1951 to 1959</span><span class="cf-fix">regulations: 1951 through 1958</span>, and the final regulations confirm 75 for people born on or after 1 January 1960. David's first distribution year is 2042 (1967 + 75) and Meg's is 2043 (1968 + 75). Each may take the first distribution as late as 1 April of the following year, so David by 1 April 2043 and Meg by 1 April 2044.<br>Authority: SECURE 2.0 Act §107<br>Authority: T.D. 10001<br>Authority: IRS Publication 590-B<br>Because David was born in 1967 and Meg in 1968, the age for each of you is 75.</p>
       <p>This email states rules only. It does not say how much to convert or in which years.</p>
       <p>Please call me with any questions.</p>
       <p>[Advisor name], [Firm]</p>
@@ -1527,34 +1571,33 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div class="doc-h"><span>Document 3B</span><span>Citation verification log &middot; for the client file</span></div>
     <div class="doc-label" id="docLogLab"><span class="sim">Synthetic &middot; the advisor&rsquo;s record</span><span>log date 31 December 2026 &middot; written for this case file, not a model capture</span></div>
     <div class="doc-body">
-      <p class="cf-scrollcue noprint">Five columns: scroll the table sideways for Verified and Basis.</p>
-      <div class="cf-lw">
+      <div class="cf-lw" data-region="Citation verification log">
       <table class="cf-log wide">
         <thead><tr><th scope="col">Claim in the email</th><th scope="col">Authority cited</th><th scope="col">Primary-source link</th><th scope="col">Verified</th><th scope="col">Basis</th></tr></thead>
         <tbody>
           <tr><td><b>A.</b> David&rsquo;s plan now lets him convert pre-tax money to Roth inside the 401(k).</td><td>Dunmore Industrial Equipment 401(k) Summary Plan Description, amended 1 January 2026</td><td class="lnk">None: a synthetic plan document, kept in the case file (Part O, D3)</td><td class="res">&#10003; Y</td><td>The plan text reads &ldquo;Effective 1 January 2026 participants may convert all or part of their pre tax account to a designated Roth account within the plan&rdquo;. Weight: plan document. <span class="conf l" data-src="src-case">L</span></td></tr>
           <tr><td><b>B.</b> The converted amount is taxable income in the year of the conversion, and an in-plan conversion cannot be undone.</td><td>IRC &sect;408A(d)(3) and &sect;402A(c)(4)</td><td class="lnk"><div>None on file for the two sections.</div><div><a class="inl" href="https://www.irs.gov/forms-pubs/about-form-8606" target="_blank" rel="noopener">www.irs.gov/forms-pubs/about-form-8606</a> <span class="conf m" data-src="src-irs-8606">M</span></div><div>IRS Form 8606: read, and it does not cover this conversion</div></td><td class="res">? open<span style="display:block;font-weight:400;font-size:var(--fs-label);white-space:normal;line-height:1.3">sections unread</span></td><td>Matches the case file, which states both halves with these two sections (Part E.1), and the plan description, which calls the conversion &ldquo;irrevocable and taxable in the year of conversion&rdquo;. That is all it has been matched to. The linked IRS page is for Form 8606, which reports conversions from traditional IRAs to Roth IRAs; its instructions hold no text on a conversion inside an employer plan, so the link does not support this row. Neither section has been read against its text: <!-- CLAIM weight=exercise resolve="Do IRC sections 408A(d)(3) and 402A(c)(4) state that an in-plan Roth conversion is taxable in the year of conversion and cannot be undone, or is another provision the authority? Read both sections and record the text." -->[UNVERIFIED, needs source]. The email does not go until both are opened.</td></tr>
-          <tr><td><b>C.</b> Illinois does not tax the converted amount.</td><td>35 ILCS 5/203(a)(2)(F)</td><td class="lnk"><div><a class="inl" href="https://www.ilga.gov/Documents/legislation/ilcs/documents/003500050K203.htm" target="_blank" rel="noopener">www.ilga.gov/Documents/legislation/ilcs/documents/003500050K203.htm</a> <span class="conf m" data-src="src-il-retirement-subtraction">M</span></div></td><td class="res">&#10003; Y<span style="display:block;font-weight:400;font-size:var(--fs-label);white-space:normal;line-height:1.3">guidance unread</span></td><td>Matches what the case file records about the Illinois retirement-income subtraction, which lists the taxable amount of a traditional-to-Roth conversion among the amounts subtracted (Part E.2). The statute was read on 2026-12-08: subparagraph (F) is there and subtracts &ldquo;all amounts included in such total pursuant to the provisions of Sections 402(a), 402(c), 403(a), 403(b), 406(a), 407(a), and 408 of the Internal Revenue Code&rdquo;. It names section 408 and does not name 408A or a conversion, so the last step rests on Illinois Department of Revenue guidance, which the advisor opens before the email goes.</td></tr>
+          <tr><td><b>C.</b> Illinois does not tax the converted amount.</td><td>35 ILCS 5/203(a)(2)(F)</td><td class="lnk"><div><a class="inl" href="https://www.ilga.gov/Documents/legislation/ilcs/documents/003500050K203.htm" target="_blank" rel="noopener">www.ilga.gov/Documents/legislation/ilcs/documents/003500050K203.htm</a> <span class="conf m" data-src="src-il-retirement-subtraction">M</span></div></td><td class="res">? open<span style="display:block;font-weight:400;font-size:var(--fs-label);white-space:normal;line-height:1.3">guidance unread</span></td><td>Matches what the case file records about the Illinois retirement-income subtraction, which lists the taxable amount of a traditional-to-Roth conversion among the amounts subtracted (Part E.2). The statute was read on 2026-12-08: subparagraph (F) is there and subtracts &ldquo;all amounts included in such total pursuant to the provisions of Sections 402(a), 402(c), 403(a), 403(b), 406(a), 407(a), and 408 of the Internal Revenue Code&rdquo;. It names section 408 and does not name 408A or a conversion, so the last step rests on Illinois Department of Revenue guidance, which the advisor opens before the email goes.</td></tr>
           <tr class="bad"><td><b>D, as drafted.</b> Required minimum distributions begin at age 73 for both of you.</td><td>SECURE 2.0 Act &sect;107</td><td class="lnk"><div><a class="inl" href="https://www.govinfo.gov/content/pkg/PLAW-117publ328/html/PLAW-117publ328.htm" target="_blank" rel="noopener">www.govinfo.gov/content/pkg/PLAW-117publ328/html/PLAW-117publ328.htm</a> <span class="conf m" data-src="src-secure2-107">M</span></div><div>SECURE 2.0 Act, Pub. L. 117-328, Division T</div></td><td class="res">&#10007; N</td><td>The section is real and on point; the age is wrong for these clients. Age 73 is the applicable age for people born in 1951 through 1958, and 75 for people born on or after 1 January 1960; the final regulations reserve the paragraph for 1959 <span class="conf h" data-src="src-td10001">H</span>. David was born in 1967 and Meg in 1968. Fails the text and applicability checks, passes existence.</td></tr>
           <tr><td><b>D, corrected.</b> Required minimum distributions begin at age 75 for both of you; David&rsquo;s first distribution year is 2042 and Meg&rsquo;s is 2043.</td><td>SECURE 2.0 Act &sect;107 and T.D. 10001</td><td class="lnk"><div><a class="inl" href="https://www.govinfo.gov/content/pkg/PLAW-117publ328/html/PLAW-117publ328.htm" target="_blank" rel="noopener">www.govinfo.gov/content/pkg/PLAW-117publ328/html/PLAW-117publ328.htm</a> <span class="conf m" data-src="src-secure2-107">M</span></div><div><a class="inl" href="https://www.govinfo.gov/content/pkg/FR-2024-07-19/html/2024-14542.htm" target="_blank" rel="noopener">www.govinfo.gov/content/pkg/FR-2024-07-19/html/2024-14542.htm</a> <span class="conf h" data-src="src-td10001">H</span></div><div>Final regulations, 89 FR 58886</div></td><td class="res">&#10003; Y</td><td>Both clients were born after 1959, so the applicable age is 75. The 2024 final regulations confirm 75 for births on or after 1 January 1960 (case file Part F.4). 1967 + 75 = 2042 and 1968 + 75 = 2043. <span class="conf m" data-src="src-secure2-107">M</span></td></tr>
           <tr><td><b>D, timing.</b> Each may take the first distribution as late as 1 April of the following year: David by 1 April 2043 and Meg by 1 April 2044.</td><td>IRS Publication 590-B</td><td class="lnk"><div><a class="inl" href="https://www.irs.gov/publications/p590b" target="_blank" rel="noopener">www.irs.gov/publications/p590b</a> <span class="conf m" data-src="src-irs-590b">M</span></div><div>Publication 590-B</div></td><td class="res">&#10003; Y</td><td>The rule and both dates are in the case file (Parts F.1 and F.4). Publication 590-B is IRS guidance about the law, not the law, so the email cites it beside the statute and never alone.</td></tr>
         </tbody>
       </table>
       </div>
-      <p class="cf-pre-note">Verified: Y means the claim matches the authority as the case file and the source list describe it; N means it does not; &ldquo;? open&rdquo; means the authority itself has not been read, so the row is neither. The chip beside each link is how that source was read: H means the page itself was read in full, as the final regulations were; M means from summaries, excerpts or a partial read, so the advisor opens the link before the email goes. Session 2 teaches the four checks behind every row: existence, text, currency and applicability.</p>
+      <p class="cf-pre-note">Verified: Y means the claim matches the authority as the case file and the source list describe it; N means it does not; &ldquo;? open&rdquo; means the row rests on a text nobody has read yet (for B the two sections, for C the Illinois Department of Revenue guidance), so the row is neither. The chip beside each link is how that source was read: H means the page itself was read in full, as the final regulations were; M means from summaries, excerpts or a partial read, so the advisor opens the link before the email goes. Session 2 teaches the four checks behind every row: existence, text, currency and applicability.</p>
     </div>
   </article>
 
   <div class="panel noprint" id="flagTask">
     <span class="plab">The twelve points &middot; flag each one that does not hold</span>
     <ol class="stmts" id="flagList"></ol>
-    <div class="row"><button type="button" class="btn" id="flagLock" data-commit>Lock my flags</button><button type="button" class="btn ghost mini" id="flagSkip">Show the flags without choosing</button></div>
+    <div class="row"><button type="button" class="btn" id="flagLock" data-commit>Lock my flags</button><button type="button" class="btn ghost mini" id="flagSkip">Show the key without answering</button></div>
     <div class="readout" id="flagOut" role="status" aria-live="polite"><span class="nil">Nothing is flagged yet. The check of the email opens when you lock.</span></div>
   </div>
 
   <details class="cf-det noprint" open>
     <summary>What was checked in the email: 12 points, 2 flagged</summary>
-    <div class="cf-lw">
+    <div class="cf-lw" data-region="What was checked in the email">
     <table class="cf-log mid">
       <thead><tr><th scope="col">Point in the email</th><th scope="col">Checked against</th><th scope="col">Result</th></tr></thead>
       <tbody>
@@ -1583,7 +1626,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <!-- 4 -->
 <section class="slide" id="built" data-nav="How it was built">
  <div class="body">
-  <div class="eyebrow"><span>4 &middot; How it was built</span><span class="mins">6 min</span></div>
+  <div class="eyebrow"><span>4 &middot; How it was built</span><span class="mins">10 min</span></div>
   <h2>The Prompts, the Model, the Checks and the Slip</h2>
   <p class="big">The draft in section 2 was written for this exercise; it is not a model capture. The model&rsquo;s job was narrower and more usual: rewrite the email once the advisor had checked the citations. Every check was run by a person or a script against the case file, and none by asking the model.</p>
 
@@ -1605,7 +1648,7 @@ You are drafting for a financial advisor, and the advisor checks everything you 
 
   <details class="cf-det">
     <summary>The pack: what the model was given</summary>
-    <p class="cf-pre-note" style="margin-top:0"><b>One line of the pack was corrected on 2026-12-09.</b> As sent on 2026-10-12, part 4 read &ldquo;73 is the applicable age only for people born from 1951 to 1959&rdquo;. The final regulations give 73 for people born in 1951 through 1958 and reserve the paragraph for 1959 <span class="conf h" data-src="src-td10001">H</span>, so the pack below now reads &ldquo;1951 through 1958&rdquo; and is safe to reuse. The fingerprint above is of the message as sent. Captures e2 and e3 ran on the earlier wording and still carry it; they are shown as recorded and have not been re-run.</p>
+    <p class="cf-pre-note" style="margin-top:0"><b>One line of the pack was corrected on 2026-12-09.</b> As sent on 2026-10-12, part 4 read &ldquo;73 is the applicable age only for people born from 1951 to 1959&rdquo;. The final regulations give 73 for people born in 1951 through 1958 and reserve the paragraph for 1959 <span class="conf h" data-src="src-td10001">H</span>, so the pack below now reads &ldquo;1951 through 1958&rdquo; and is safe to reuse for D. Its line &ldquo;A holds. B holds. C holds.&rdquo; is the check as the advisor first recorded it; the log in section 3 now holds B and C open. The fingerprint above is of the message as sent. Captures e2 and e3 ran on the earlier wording and still carry it; they are shown as recorded and have not been re-run.</p>
     <p class="cf-pre-note">The pack is short on purpose. It holds the clients&rsquo; birth dates, the one plan sentence, the draft and the advisor&rsquo;s check result. It leaves out everything the clients told the firm in confidence, every balance and every other document in the file; they stay in the client file and never enter the tool.</p>
     <div class="cf-copy">
       <div class="cf-copybar"><span class="plab" id="lblPack">The pack &middot; pasted after the standing instruction, in the same message as the task</span><button type="button" class="btn ghost mini" data-copy="prePack" aria-describedby="lblPack">Copy</button></div>
@@ -1688,7 +1731,7 @@ Write the email from the advisor to Meg and David Cole, in plain language for tw
     <span class="plab">Predict what the model did &middot; about 60 seconds</span>
     <p style="margin-top:0">Before the careful prompt above, the advisor tried one plain message: here is the draft, here are the two birth dates, check the four citations and correct any that are wrong. Tick everything you think the model did. Then lock.</p>
     <div id="buRows"></div>
-    <div class="row"><button type="button" class="btn" id="buLock" data-commit>Lock my ticks</button><button type="button" class="btn ghost mini" id="buSkip">Show what it did without ticking</button></div>
+    <div class="row"><button type="button" class="btn" id="buLock" data-commit>Lock my ticks</button><button type="button" class="btn ghost mini" id="buSkip">Show the key without answering</button></div>
     <div class="readout" id="buOut" role="status" aria-live="polite"><span class="nil">Tick what you expect, or nothing. What the model did opens when you lock.</span></div>
   </div>
   <p class="dim hidden" id="buWait">The account of that first request opens when you lock or skip the prediction above.</p>
@@ -1697,6 +1740,7 @@ Write the email from the advisor to Meg and David Cole, in plain language for tw
     <li>Asked in one plain message to check the four citations in the draft and correct any that were wrong (<span title="prompt sha256 c43badc37d05">capture e1, claude-sonnet-5-5, 2026-10-12</span>), the model corrected D&rsquo;s age, and correctly. It also rewrote B&rsquo;s authority to &ldquo;IRC &sect;402A(c)(4) and &sect;408A(d)(6)(B)(iii)&rdquo;, dropping &sect;408A(d)(3) and adding a clause that is in neither the case file nor the source list.</li>
     <li>It was candid about its limits: it said it could not check A against the plan document, and it told the reader to confirm the exact paragraph of its new clause before sending. It called C &ldquo;the right cite&rdquo; with nothing in front of it to open. Whether its rewrite of B is better is exactly what nobody on this page has checked, which is the point: a fix is a new citation.</li>
     <li>The standing instruction answers it. Items 1 and 2 make the pack the only source of authorities and require &ldquo;authority not in pack&rdquo; where a statement needs one that is not listed, and the advisor&rsquo;s log, not the model, decides which statements pass.</li>
+    <li><b>Whether a model&rsquo;s fix is accepted is the advisor&rsquo;s call.</b> The first plain request rewrote a citation the log already held against the case file. A changed citation gets the four checks like any other, and until it passes, the version in the log stands.</li>
   </ul>
   </div>
   <details class="cf-det">
@@ -1725,9 +1769,8 @@ Authority: SECURE 2.0 Act §107</pre>
   <h3>Where the human decides</h3>
   <ul class="cf-steps">
     <li><b>Which authority backs each statement.</b> The advisor chose the four from the source list, and the standing instruction forbids a fifth. The model is told to write &ldquo;authority not in pack&rdquo; rather than supply one.</li>
-    <li><b>Whether a model&rsquo;s fix is accepted.</b> The first plain request rewrote a citation the log already held against the case file. A changed citation gets the four checks like any other, and until it passes, the version in the log stands.</li>
     <li><b>What stays out of the tool.</b> The pack holds two birth dates, one plan sentence, the draft and the check result. What the clients told the firm in confidence stays in the client file, and whether anything in the file changes whether or when this email goes is the advisor&rsquo;s call, not the tool&rsquo;s.</li>
-    <li><b>How much to open before sending.</b> The final regulations were read in full (H). The other linked pages carry M, and the chips say how each was read. Row B is open: the two sections it cites have not been read, and the email does not go until they are. Row C waits on the Illinois Department of Revenue guidance.</li>
+    <li><b>How much to open before sending.</b> The final regulations were read in full (H). The other linked pages carry M, and the chips say how each was read. Rows B and C are open: B&rsquo;s two sections have not been read, and C waits on the Illinois Department of Revenue guidance. The email does not go until both are read.</li>
     <li><b>Guidance beside law.</b> Publication 590-B is IRS guidance about the law, not the law. The advisor decides it appears beside the statute and never in its place.</li>
     <li><b>Sending.</b> The advisor signs, after whatever review the firm requires.</li>
   </ul>
@@ -1738,12 +1781,13 @@ Authority: SECURE 2.0 Act §107</pre>
 <!-- 5 -->
 <section class="slide" id="check" data-nav="Check">
  <div class="body">
-  <div class="eyebrow"><span>5 &middot; Check yourself</span><span class="mins">3 min</span></div>
+  <div class="eyebrow"><span>5 &middot; Check yourself</span><span class="mins">2 min</span></div>
   <h2>What Do You Do With the Model&rsquo;s Rewrite of B?</h2>
   <p class="big">Asked once to check the draft, the model corrected D and also rewrote B&rsquo;s authority to IRC &sect;402A(c)(4) and &sect;408A(d)(6)(B)(iii). The log holds B against the case file with its original two sections, and has not yet opened them. Choose your move, then read why.</p>
   <div class="panel" data-task="t-check" data-comp="commit-first-mcq">
-    <span class="plab">Pick one, then read the answer</span>
+    <span class="plab">Pick one, then read the answer &middot; 1 minute &middot; one attempt</span>
     <div class="vote" id="chkVote" role="group" aria-label="Four possible moves"></div>
+    <div class="row" style="margin-top:10px"><button type="button" class="btn ghost mini" id="chkShow">Show the key without answering</button></div>
     <div class="readout" id="chkOut" role="status" aria-live="polite"><span class="nil">Pick a move first.</span></div>
     <div class="ck4 hidden" id="chkStrip" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"><div class="kc"><b>B as the log has it</b><span>IRC &sect;408A(d)(3) and &sect;402A(c)(4). Matched to the case file and the plan description. Text not yet read.</span></div><div class="kc na"><b>B as the model rewrote it</b><span>IRC &sect;402A(c)(4) and &sect;408A(d)(6)(B)(iii). Existence not checked. Text not checked. In neither the case file nor the source list.</span></div></div>
   </div>
@@ -1754,19 +1798,19 @@ Authority: SECURE 2.0 Act §107</pre>
 <!-- 6 -->
 <section class="slide" id="next" data-nav="Continue">
  <div class="body">
-  <div class="eyebrow"><span>6 &middot; Continue to the lesson</span><span class="mins">1 min</span></div>
+  <div class="eyebrow"><span>6 &middot; Continue to the lesson</span><span class="mins">2 min</span></div>
   <h2>On to Session 2</h2>
   <div class="panel" id="nxPanel" data-task="t-next" data-comp="prediction-commit">
     <span class="plab">One line before you go &middot; about 30 seconds</span>
     <label for="nxIn" style="display:block;margin:0 0 8px">Finish this sentence: &ldquo;A citation can exist and still be wrong for these clients when &hellip;&rdquo;</label>
     <input type="text" id="nxIn" autocomplete="off" style="width:100%;max-width:640px;font:inherit;font-size:var(--fs-control);padding:9px 11px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--card);color:var(--ink)">
-    <div class="row"><button type="button" class="btn" id="nxGo" data-commit disabled>Lock and compare</button><button type="button" class="btn ghost mini" id="nxSkip">Show the line without writing</button></div>
+    <div class="row"><button type="button" class="btn" id="nxGo" data-empty data-commit data-commit-needs="input">Lock and compare</button><button type="button" class="btn ghost mini" id="nxSkip">Show the key without answering</button></div>
     <div class="readout" id="nxOut" role="status" aria-live="polite"><span class="nil">Write your ending, then lock. The page&rsquo;s own ending opens beside yours.</span></div>
   </div>
-  <p class="big">The lesson opens on these same four statements and asks you again which citation is wrong. It then teaches the method behind the email: how to specify a draft so that its citations can be checked, where a model may draft at all, and the four checks on every citation.</p>
+  <p class="big">The lesson opens on these same four statements and asks you again which citation is wrong. It then teaches the method behind the email: how to specify a draft so that its citations can be checked, what a tool may do, what it may prepare for your approval and what stays yours, and the four checks on every citation.</p>
   <p>Your answers here are not carried over. The lesson asks again, and they can change.</p>
   <div class="cf-go"><a class="btn" href="../session-2/index.html#sCase">Continue to Session 2</a></div>
-  <p><a class="inl" href="../index.html">Back to the course hub</a></p>
+  <p class="cf-hub"><a class="inl" href="../index.html">Back to the course hub</a></p>
  </div>
 </section>
 
@@ -1775,7 +1819,7 @@ Authority: SECURE 2.0 Act §107</pre>
 <footer>
   <div class="wrap">
   <p>BUS ADM X433.4 &middot; AI Foundations for Financial Advisors &middot; Case File 2 &middot; UC Berkeley Extension &middot; Instructor: Jared Winkers</p>
-  <p>The Cole household is synthetic and constructed for this course as a classroom anchor only. No real client data appears anywhere in this document. The email is AI-assisted and is labelled with the model that wrote it and the date of capture; the draft in section 2 is exercise material with one citation wrong on purpose.</p>
+  <p>The Cole household is synthetic and constructed for this course as a classroom anchor only. No real client data appears anywhere in this document. The email is AI-assisted and is labelled with the model that wrote it and the date of capture; the draft in section 2 is exercise material with one citation wrong on purpose. The file&rsquo;s date, 31 December 2026, is the case&rsquo;s own fictional date; the capture and reading dates on the page are the real days on which each was done.</p>
   <div data-case-sources>
   <h3 style="margin:22px 0 4px;font-size:var(--fs-body)">Sources cited in this case file</h3>
   <ol class="srcs">
@@ -1794,7 +1838,7 @@ Authority: SECURE 2.0 Act §107</pre>
   </ol>
   <p style="font-size:var(--fs-small);margin-top:26px">Confidence labels: <span class="conf h">H</span> directly verified against the cited source. <span class="conf m">M</span> reported by a secondary source or derived from a stated relationship. <span class="conf l">L</span> illustrative construction, not a published figure.</p>
   </div>
-  <p class="stamp">Case File 2 &middot; file as of 31 December 2026 &middot; captures dated 2026-10-12. Last updated 2026-12-11. <a href="../changelog/">What changed</a></p>
+  <p class="stamp">Case File 2 &middot; file as of 31 December 2026 &middot; captures dated 2026-10-12. Last updated 2026-12-11. <a href="../changelog/index.html">What changed</a></p>
   </div>
 </footer>
 
@@ -1820,7 +1864,39 @@ if('IntersectionObserver' in window){
     if(e.isIntersecting)current(secs.indexOf(e.target))})},{rootMargin:'-45% 0px -45% 0px'});
   secs.forEach(function(s){io.observe(s)})}
 current(0);
-function mark(id){if(done[id])return;done[id]=1;
+/* Control standard (instructor decision, 2026-12-10), the kit Case 1 carries. A key opened
+   without an answer earns nothing: showing(fn) runs a reveal with the work-along cues switched
+   off, and stdShow wires the one "Show the key without answering" button beside a lock. Shift+U
+   presses every one of them, once, and is ignored while a typing surface has focus. A lock is
+   never disabled to make the learner finish: an incomplete press is declined in words. */
+var SHOWING=0;
+function showing(fn){SHOWING++;try{fn()}catch(err){}SHOWING--}
+var REVEALERS=[];
+function onRevealAll(fn){REVEALERS.push(fn)}
+function stdShow(id,lock,open){var b=$(id);if(!b)return function(){};
+  function go(e){if(b.disabled)return;b.disabled=true;if(lock){lock.disabled=true;lock.setAttribute('data-empty','')}
+    var byBtn=!!(e&&e.type==='click');showing(function(){open(byBtn)})}
+  b.addEventListener('click',go);onRevealAll(go);
+  return function(){b.disabled=true}}
+var OTHER=' or use the other button to see the key without answering.';
+function setEmpty(b,empty){if(!b)return;if(empty)b.setAttribute('data-empty','');else b.removeAttribute('data-empty')}
+document.addEventListener('keydown',function(e){
+  var ae=document.activeElement,tg=(ae&&ae.tagName)||'';
+  if(tg==='TEXTAREA'||tg==='INPUT'||tg==='SELECT'||(ae&&ae.isContentEditable))return;
+  if(e.shiftKey&&(e.key==='U'||e.key==='u')){
+    if(document.body.classList.contains('reveal'))return;
+    document.body.classList.add('reveal');
+    REVEALERS.forEach(function(f){try{f()}catch(err){}});
+    var o=$('ovr');if(o)o.textContent='Every key shown'}});
+/* A box wider than its space says so and is a tab stop while it scrolls, as on Session 2. */
+function scrollers(){all('.cf-lw').forEach(function(w){
+  if(w.offsetParent!==null&&w.scrollWidth>w.clientWidth+1&&/auto|scroll/.test(getComputedStyle(w).overflowX)){w.classList.add('scrolls');w.setAttribute('tabindex','0');w.setAttribute('role','region');w.setAttribute('aria-label',(w.getAttribute('data-region')||'Table')+', scrolls sideways')}
+  else if(w.classList.contains('scrolls')){w.classList.remove('scrolls');w.removeAttribute('tabindex');w.removeAttribute('role');w.removeAttribute('aria-label')}})}
+window.addEventListener('resize',scrollers);
+document.addEventListener('click',function(){window.setTimeout(scrollers,60)});
+document.addEventListener('toggle',function(){window.setTimeout(scrollers,60)},true);
+window.addEventListener('load',scrollers);
+function mark(id){if(SHOWING)return;if(done[id])return;done[id]=1;
   var c=document.querySelector('[data-gate="'+id+'"]');
   if(c){c.classList.add('done');var m=c.querySelector('.mk');if(m)m.textContent='✓';
     var i=secs.indexOf(c.closest('section.slide'));if(pips[i])pips[i].classList.add('done')}}
@@ -1835,8 +1911,9 @@ function pickRow(host,opts,onpick){
     v=+b.dataset.i;all('button[data-i]',host).forEach(function(x){var on=x===b;x.classList.toggle('act',on);x.setAttribute('aria-pressed',on?'true':'false')});
     if(onpick)onpick(v)});
   return {get:function(){return v},
-    lock:function(key){locked=true;all('button[data-i]',host).forEach(function(x){x.disabled=true;
-      if(key!=null&&+x.dataset.i===key)x.classList.add('keyed')})},
+    lock:function(key,made){locked=true;all('button[data-i]',host).forEach(function(x){x.disabled=true;
+      if(key!=null&&+x.dataset.i===key)x.classList.add('keyed');
+      if(made&&+x.dataset.i===v)x.insertAdjacentHTML('beforeend',' <span class="ytag">(your pick)</span>')})},
     isLocked:function(){return locked}}}
 
 /* ===== 1 brief: sort six sources by kind (multi-column-sorter, as a button-row sorter) =====
@@ -1861,19 +1938,23 @@ function pickRow(host,opts,onpick){
     var r=el('div','mrow','<p>'+c.t+'</p><div role="group" aria-label="The kind of source '+(i+1)+' is"></div><div class="mfb"></div>');
     host.appendChild(r);
     rows.push({r:r,p:pickRow(r.children[1],OPT,function(){
-      lk.disabled=!rows.every(function(x){return x.p&&x.p.get()!=null})})})});
+      if(!locked)setEmpty(lk,!rows.every(function(x){return x.p&&x.p.get()!=null}))})})});
   function reveal(mine){
     locked=true;lk.disabled=true;sk.disabled=true;var n=0;
     rows.forEach(function(x,i){var c=CARDS[i],g=x.p.get(),ok=g===c.k;if(ok)n++;
-      x.p.lock(c.k);
+      x.p.lock(c.k,mine);
       if(mine)x.r.classList.add(ok?'ok':'no');
       x.r.children[2].innerHTML=(mine?'<b>'+(ok?'✓ match':'✗ differs')+'</b> · you: '+OPT[g]+' · ':'')+'key: <b>'+OPT[c.k]+'</b>. '+c.g+
         (mine&&!ok&&c.w&&c.w[g]?'<br>'+c.w[g]:'')});
     out.className='readout on';
     out.innerHTML='<span class="cz">'+(mine?'You and the key agree on '+n+' of '+CARDS.length:'The key is beside each source')+'</span>Four of the six are law, one explains the law and one is a private document. They do not weigh the same, and the log in section 3 says which weight each row rests on.';
     var s=$('brSrc');if(s)s.classList.remove('hidden')}
-  lk.onclick=function(){if(!locked&&!lk.disabled)reveal(true)};
-  sk.onclick=function(){if(!locked)reveal(false)}})();
+  /* The lock is live from the start; an incomplete press is declined in words (control standard). */
+  var off=stdShow('brSkip',lk,function(){if(!locked)reveal(false)});
+  var W=['no','one','two','three','four','five','six'];
+  lk.onclick=function(){if(locked)return;var n=rows.filter(function(x){return x.p.get()!=null}).length;
+    if(n<CARDS.length){out.className='readout';out.innerHTML='<span class="nil">'+(n?n+' of '+CARDS.length+' sorted. Pick a kind for the other '+W[CARDS.length-n]+' first,':'Nothing sorted yet. Pick a kind for each of the six first,')+OTHER+'</span>';return}
+    off();reveal(true)}})();
 
 /* ===== 1 brief: open the shared case-facts window =====
    The window is generated into the page by scripts/inject-case.mjs; this
@@ -1903,12 +1984,12 @@ if(bo)bo.onclick=function(){var b=$('caseBtn');if(b)b.click()};
     'A second answer is a second draw from the same model. Section 4 shows what happened when one was asked: it fixed D and changed B without being asked.'];
   var PICKFB={A:'A fair suspect: it is the only authority you cannot look up online. That is a reason to ask for the document, and the case file holds it (Part O, D3). The plan sentence says what A says.',
     B:'A fair suspect: two section numbers, and nobody on this page has opened either. The log holds B against the case file only, so &ldquo;unverified&rdquo; is right and &ldquo;wrong&rdquo; is not shown. The planted error is D.',
-    C:'A fair suspect: state tax is where memory is weakest. The log matches C to the case file&rsquo;s record of the Illinois subtraction, and the statute is there as cited. The planted error is D.'};
+    C:'A fair suspect: state tax is where memory is weakest. The log matches C to the case file&rsquo;s record of the Illinois subtraction, and the statute it cites names section 408, not a conversion, so C stays open until the Department of Revenue guidance is read. Open is not wrong: the planted error is D.'};
   var mv=pickRow($('ceMove'),MOVES,function(){paint()});
   function paint(){
     tiles.forEach(function(x){var on=x.getAttribute('data-v')===pick;
       x.classList.toggle('on',on);x.setAttribute('aria-pressed',on?'true':'false')});
-    go.disabled=locked||pick===null||mv.get()==null;
+    if(!locked)setEmpty(go,pick===null||mv.get()==null);
     note.textContent=locked?(pick&&!skipped?'Locked at '+pick+'. The key is open below.':'The key is open below.'):
       (pick&&mv.get()!=null?'Your pick: '+pick+', and a first move. You can change both until you press the button.':'Pick one statement and one move. Nothing locks until you press the button.')}
   tiles.forEach(function(b){
@@ -1943,24 +2024,27 @@ if(bo)bo.onclick=function(){var b=$('caseBtn');if(b)b.click()};
       '<ul class="cf-sit">'+
       '<li><span class="cf-where">Holds</span>'+(pick==='A'&&committed?'<span class="cf-where">Your pick</span>':'')+'<b>A.</b> The plan description in the case file was amended '+COLE.spdAmended+' and permits in-plan Roth conversion of pre-tax balances from that date. <span class="why">What to open: the plan description.</span></li>'+
       '<li><span class="cf-where">Unverified</span>'+(pick==='B'&&committed?'<span class="cf-where">Your pick</span>':'')+'<b>B.</b> The case file states both halves with the two sections cited (Part E.1), and the plan description says the same. Nobody on this page has read the two sections, and the IRS form the log first linked covers conversions to a Roth IRA, not a conversion inside a plan. B is not shown wrong and not shown right: [UNVERIFIED, needs source]. <span class="why">What to open: the two sections.</span></li>'+
-      '<li><span class="cf-where">Matches the file</span>'+(pick==='C'&&committed?'<span class="cf-where">Your pick</span>':'')+'<b>C.</b> The case file records the Illinois retirement-income subtraction as including the taxable amount of a conversion (Part E.2), and the Coles are Illinois residents. The statute was read on 2026-12-08: the subparagraph is there, and it names Internal Revenue Code section 408 without naming a conversion <span class="conf m" data-src="src-il-retirement-subtraction">M</span>. <span class="why">What to open next: the Illinois Department of Revenue guidance that applies it to a conversion.</span></li>'+
+      '<li><span class="cf-where">Open</span>'+(pick==='C'&&committed?'<span class="cf-where">Your pick</span>':'')+'<b>C.</b> The case file records the Illinois retirement-income subtraction as including the taxable amount of a conversion (Part E.2), and the Coles are Illinois residents. The statute was read on 2026-12-08: the subparagraph is there, and it names Internal Revenue Code section 408 without naming a conversion <span class="conf m" data-src="src-il-retirement-subtraction">M</span>, so the log holds C open. <span class="why">What to open next: the Illinois Department of Revenue guidance that applies it to a conversion.</span></li>'+
       '<li><span class="cf-where lead">Fails</span>'+(pick==='D'&&committed?'<span class="cf-where">Your pick</span>':'')+'<b>D.</b> The right section with the wrong age for these clients. <span class="why">What to open: the section, and the clients’ birth years.</span></li>'+
       '</ul>'+
       '<div class="fx">What the wrong age would have cost: believed, it shortens each Roth conversion window by two years, Meg’s from '+COLE.megWindowYears+' years ('+COLE.megWindowStart+' to '+COLE.megWindowEnd+') to '+(COLE.megWindowYears-2)+', and David’s from '+COLE.davidWindowYears+' years ('+COLE.davidWindowStart+' to '+COLE.davidWindowEnd+') to '+(COLE.davidWindowYears-2)+'. The window ends the year before the first required distribution, so each first year moves two years earlier (arithmetic from the case file). Section 3 gives every one of these claims a row in the log.</div>';
     $('ceReveal').classList.remove('hidden')}
+  /* Control standard: the lock is live from the start and declines an incomplete press in words.
+     The show button opens the key with no pick marked, earns no cue, and is the one Shift+U
+     presses (then without moving the page). */
+  var off=stdShow('ceSkip',go,function(byBtn){if(locked)return;
+    locked=true;skipped=true;pick=null;
+    tiles.forEach(function(x){x.disabled=true;x.classList.remove('on');x.setAttribute('aria-pressed','false')});mv.lock();
+    why.readOnly=true;
+    reveal(false);paint();
+    if(byBtn){scroll($('ceReveal'));if($('ceReveal').focus)$('ceReveal').focus()}});
   go.onclick=function(){
-    if(locked||pick===null)return;
-    locked=true;
-    tiles.forEach(function(x){x.disabled=true});mv.lock();
-    why.readOnly=true;skip.disabled=true;
-    reveal(true);paint();mark('gcommit');
-    scroll($('ceReveal'));if($('ceReveal').focus)$('ceReveal').focus()};
-  skip.onclick=function(){
     if(locked)return;
-    locked=true;skipped=true;
-    tiles.forEach(function(x){x.disabled=true});mv.lock();
-    why.readOnly=true;skip.disabled=true;
-    reveal(false);paint();mark('gcommit');
+    if(pick===null||mv.get()==null){note.textContent=(pick===null?'No statement picked yet. Pick A, B, C or D':'No first move picked yet. Pick the move you would make first')+', then lock,'+OTHER;return}
+    off();locked=true;
+    tiles.forEach(function(x){x.disabled=true});mv.lock(null,true);
+    why.readOnly=true;go.disabled=true;
+    reveal(true);paint();mark('gcommit');
     scroll($('ceReveal'));if($('ceReveal').focus)$('ceReveal').focus()};
   paint()})();
 
@@ -1997,20 +2081,22 @@ if(pb)pb.onclick=function(){if(window.print)window.print()};
     var n=fl.filter(Boolean).length,hits=KEYS.filter(function(i){return fl[i]}).length;
     if(!mine){out.className='readout on';
       out.innerHTML='<span class="cz">The check flagged '+KEYS.length+' of '+rows.length+'</span>The flag marks are now on in the email, and the check log is open below with the two rows that did not match.';return}
-    var fb=[];
-    if(n===0)fb.push('A clean page was a legal answer and the wrong one. Two points of twelve do not hold.');
-    if(SLIP>=0)fb.push(fl[SLIP]?'<b>Point '+(SLIP+1)+'.</b> You caught the model&rsquo;s slip: statement B is about a feature of David&rsquo;s plan, and the sentence under it says &ldquo;for both of you&rdquo;.'
-      :'<b>Point '+(SLIP+1)+'.</b> You passed the sentence under B. It has no citation of its own, so a check of the citations passes it too. Read it and ask whose plan it is about: the in-plan feature is David&rsquo;s only (case file Parts B.2 and C.3.3).');
-    if(COHORT>=0)fb.push(fl[COHORT]?'<b>Point '+(COHORT+1)+'.</b> You caught the one the advisor missed on the day. The log row for D as drafted says 1951 to 1958, and the email says 1951 to 1959.'
-      :'<b>Point '+(COHORT+1)+'.</b> You passed &ldquo;born from 1951 to 1959&rdquo;. So did the advisor, whose own pack said it. The log row for D as drafted gives 1951 through 1958. It does not change the Coles&rsquo; answer, and it is still a wrong statement of the rule in an email that says it states rules.');
+    var fb=[],lc=function(t){return t.charAt(0).toLowerCase()+t.slice(1)};
+    if(n===0)fb.push([-1,'A clean page was a legal answer and the wrong one. Two points of twelve do not hold.']);
+    if(SLIP>=0)fb.push([SLIP,fl[SLIP]?'<b>Point '+(SLIP+1)+'.</b> You caught the model&rsquo;s slip: statement B is about a feature of David&rsquo;s plan, and the sentence under it says &ldquo;for both of you&rdquo;.'
+      :'<b>Point '+(SLIP+1)+'.</b> You passed the sentence under B. It has no citation of its own, so a check of the citations passes it too. Read it and ask whose plan it is about: the in-plan feature is David&rsquo;s only (case file Parts B.2 and C.3.3).']);
+    if(COHORT>=0)fb.push([COHORT,fl[COHORT]?'<b>Point '+(COHORT+1)+'.</b> You caught the one the advisor missed on the day. The log row for D as drafted says 1951 to 1958, and the email says 1951 to 1959.'
+      :'<b>Point '+(COHORT+1)+'.</b> You passed &ldquo;born from 1951 to 1959&rdquo;. So did the advisor, whose own pack said it. The log row for D as drafted gives 1951 through 1958. It does not change the Coles&rsquo; answer, and it is still a wrong statement of the rule in an email that says it states rules.']);
     fl.forEach(function(on,i){if(!on||KEYS.indexOf(i)>=0)return;
-      fb.push('<b>Point '+(i+1)+'.</b> Checked against '+rows[i].cells[1].textContent.replace(/\s+H$/,'')+': '+rows[i].cells[2].textContent.replace(/^\S+\s/,'')+'. Flagging what you could not trace in the time is the right instinct; the log is how you clear it.')});
+      fb.push([i,'<b>Point '+(i+1)+'.</b> Checked against '+lc(rows[i].cells[1].textContent.replace(/\s+H$/,''))+': '+rows[i].cells[2].textContent.replace(/^\S+\s/,'')+'. Flagging what you could not trace in the time is the right instinct; the log is how you clear it.'])});
+    fb.sort(function(a,b){return a[0]-b[0]});
     out.className='readout '+(hits===KEYS.length?'on':'bad');
     out.innerHTML='<span class="cz">You flagged '+n+' of '+rows.length+'. The check flagged '+KEYS.length+'. You caught '+hits+' of them.</span>'+
-      fb.map(function(t){return '<p style="margin:0 0 6px">'+t+'</p>'}).join('')+
+      fb.map(function(t){return '<p style="margin:0 0 6px">'+t[1]+'</p>'}).join('')+
       '<p style="margin:0" class="dim">The flag marks are now on in the email, and the check log below has a column with your call beside each result.</p>'}
-  lk.onclick=function(){if(!locked)reveal(true)};
-  sk.onclick=function(){if(!locked)reveal(false)}})();
+  /* No flag is a legal answer, so this lock has nothing to decline. */
+  var off=stdShow('flagSkip',lk,function(){if(!locked)reveal(false)});
+  lk.onclick=function(){if(locked)return;off();reveal(true)}})();
 
 /* ===== 4 how it was built: predict what the plain request did (commit-first-checklist) =====
    Seven items, keyed from this section's own account of capture e1. */
@@ -2020,11 +2106,11 @@ if(pb)pb.onclick=function(){if(window.print)window.print()};
     ['Said it could not check A without the plan document',1],['Told the reader to confirm part of its own answer before sending',1],
     ['Called C the right citation, with nothing in front of it to open',1],['Made up a court case',0]];
   var locked=false;
-  host.innerHTML='<ul class="stmts" style="counter-reset:none">'+IT.map(function(x,i){return '<li><label for="bu'+i+'" style="cursor:pointer">'+x[0]+'</label><input type="checkbox" id="bu'+i+'" style="width:20px;height:20px"><div class="mfb" style="grid-column:1/-1"></div></li>'}).join('')+'</ul>';
+  host.innerHTML='<ul class="stmts" style="counter-reset:none">'+IT.map(function(x,i){return '<li><label class="bul" for="bu'+i+'"><span>'+x[0]+'</span><input type="checkbox" id="bu'+i+'"></label><div class="mfb"></div></li>'}).join('')+'</ul>';
   if(rev)rev.classList.add('hidden');if(wait)wait.classList.remove('hidden');
   function reveal(mine){
     locked=true;lk.disabled=true;sk.disabled=true;var n=0,t=[];
-    IT.forEach(function(x,i){var b=$('bu'+i),li=b.parentNode,on=b.checked,ok=(on?1:0)===x[1];b.disabled=true;t.push(on);if(ok)n++;
+    IT.forEach(function(x,i){var b=$('bu'+i),li=b.closest('li'),on=b.checked,ok=(on?1:0)===x[1];b.disabled=true;t.push(on);if(ok)n++;
       if(mine&&!ok)li.classList.add('fl');
       li.lastChild.innerHTML=(mine?'<b>'+(ok?'✓ you called it':'✗ differs')+'</b> · you: '+(on?'it did':'it did not')+' · ':'')+'what happened: <b>'+(x[1]?'it did':'it did not')+'</b>'});
     var fb=[];
@@ -2035,8 +2121,9 @@ if(pb)pb.onclick=function(){if(window.print)window.print()};
     out.innerHTML='<span class="cz">'+(mine?'You called '+n+' of '+IT.length:'What the model did is beside each line')+'</span>'+
       fb.map(function(x){return '<p style="margin:0 0 6px">'+x+'</p>'}).join('')+'The account of the request, from capture e1, is open below.';
     if(rev)rev.classList.remove('hidden');if(wait)wait.classList.add('hidden')}
-  lk.onclick=function(){if(!locked)reveal(true)};
-  sk.onclick=function(){if(!locked)reveal(false)}})();
+  /* Ticking nothing is a legal prediction, so this lock has nothing to decline. */
+  var off=stdShow('buSkip',lk,function(){if(!locked)reveal(false)});
+  lk.onclick=function(){if(locked)return;off();reveal(true)}})();
 
 /* ===== 4 how it was built: copy buttons ===== */
 function copyText(btn,txt,what){
@@ -2066,15 +2153,18 @@ document.addEventListener('click',function(e){
 (function(){
   var inp=$('nxIn'),go=$('nxGo'),sk=$('nxSkip'),out=$('nxOut');if(!inp)return;
   var locked=false;
-  inp.addEventListener('input',function(){go.disabled=locked||!inp.value.trim()});
+  inp.addEventListener('input',function(){if(!locked)setEmpty(go,!inp.value.trim())});
   function reveal(mine){
     locked=true;inp.readOnly=true;go.disabled=true;sk.disabled=true;
     out.className='readout on';out.innerHTML='';
+    if(!mine)out.appendChild(el('span','cz','Key shown without an answer'));
     if(mine){var y=el('p',null,'<b>Yours:</b> &hellip; ');y.style.margin='0 0 8px';y.appendChild(document.createTextNode(inp.value.trim()));out.appendChild(y)}
     out.appendChild(el('p',null,'<b>The page&rsquo;s:</b> &hellip; the section is real and the age in it belongs to people born in other years. Right section, wrong group.'));
-    if(mine)out.appendChild(el('div','fx','Tick what yours has. <label style="display:block;margin-top:6px"><input type="checkbox" id="nxA"> Mine says the authority is real</label><label style="display:block;margin-top:4px"><input type="checkbox" id="nxB"> Mine says what about these clients makes it wrong</label>'))}
-  go.onclick=function(){if(!locked&&inp.value.trim())reveal(true)};
-  sk.onclick=function(){if(!locked)reveal(false)}})();
+    if(mine)out.appendChild(el('div','fx','Tick what yours has. <label class="ckl"><input type="checkbox" id="nxA"> Mine says the authority is real</label><label class="ckl"><input type="checkbox" id="nxB"> Mine says what about these clients makes it wrong</label>'))}
+  var off=stdShow('nxSkip',go,function(){if(!locked)reveal(false)});
+  go.onclick=function(){if(locked)return;
+    if(!inp.value.trim()){out.className='readout';out.innerHTML='<span class="nil">Nothing written yet. Finish the sentence first,'+OTHER+'</span>';return}
+    off();reveal(true)}})();
 
 /* ===== 5 check yourself: commit-first-mcq ===== */
 var CHK=[
@@ -2089,18 +2179,23 @@ var CHK=[
 var CHKOK=2;
 (function(){
   var host=$('chkVote');if(!host)return;
-  var picked=false;
+  var picked=false,out=$('chkOut');
   host.innerHTML=CHK.map(function(o,i){
     return '<button type="button" class="vopt" data-ck="'+i+'" aria-pressed="false"><span class="vk">'+'ABCD'.charAt(i)+'</span><span>'+o.t+'</span></button>'}).join('');
+  function close(){picked=true;all('[data-ck]',host).forEach(function(x){x.disabled=true});
+    var st=$('chkStrip');if(st)st.classList.remove('hidden')}
+  /* The show control opens the answer with no pick and earns no cue (control standard). */
+  var off=stdShow('chkShow',null,function(){if(picked)return;close();
+    out.className='readout on';out.innerHTML='<span class="cz">Key shown without an answer</span>The move to make is C. '+CHK[CHKOK].f});
   host.addEventListener('click',function(e){
-    var b=e.target.closest('[data-ck]');if(!b||picked)return;
-    picked=true;var i=+b.dataset.ck,ok=i===CHKOK;
+    var b=e.target.closest('[data-ck]');if(!b||picked||b.disabled)return;
+    off();close();var i=+b.dataset.ck,ok=i===CHKOK;
     all('[data-ck]',host).forEach(function(x){var on=x===b;
       x.classList.toggle('on',on);x.setAttribute('aria-pressed',on?'true':'false')});
-    var out=$('chkOut');out.className='readout '+(ok?'on':'bad');
+    b.lastChild.insertAdjacentHTML('beforeend',' <span class="ytag">(your pick)</span>');
+    out.className='readout '+(ok?'on':'bad');
     out.innerHTML='<span class="cz">'+(ok?'Right':'Not this one')+'</span>'+CHK[i].f+
       (ok?'':'<div class="fx">The move to make is C. '+CHK[CHKOK].f+'</div>');
-    var st=$('chkStrip');if(st)st.classList.remove('hidden');
     mark('gcheck')})})();
 })();
 </script>
