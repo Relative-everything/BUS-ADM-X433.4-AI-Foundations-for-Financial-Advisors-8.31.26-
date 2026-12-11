@@ -32,7 +32,9 @@
  *       retrieved date, written as YYYY-MM-DD, "7 December 2026" or
  *       "December 7, 2026". A page that prints when a fact was read marks the
  *       date this way, so the printed date and the record cannot drift apart.
- *       The id must exist, as in (c).
+ *       The id must exist, as in (c). Any tag (h2, a custom element), either
+ *       case, either quote or none, spaces around "=": all are read, and a
+ *       data-fact-date the check cannot read is a failure, never a silent pass.
  *
  * Scope: index.html, session-* /index.html, cases/*.html (when present),
  * instructor-notes/*.md and *.htm. CHANGELOG.md, changelog/, audit/ and docs/
@@ -109,6 +111,19 @@ if (Number.isNaN(asOf.getTime())) { console.error(`FAIL  --as-of ${asOfArg} is n
 const dayMs = 86400000;
 const lineOf = (t, i) => t.slice(0, i).split('\n').length;
 const ctx = (t, i, len) => t.slice(Math.max(0, i - 50), i + len + 50).replace(/\s+/g, ' ').trim();
+/* The content of the element whose start tag <tag ...> ends at `from`: up to the
+   close tag that matches it, counting nested start and close tags of the same
+   name (either case). null when no close tag matches. */
+function elementText(t, tag, from) {
+  const rx = new RegExp(`<(/?)${tag}(?=[\\s/>])[^>]*>`, 'gi');
+  rx.lastIndex = from;
+  let depth = 1, x;
+  while ((x = rx.exec(t))) {
+    if (!x[1]) depth++;
+    else if (--depth === 0) return t.slice(from, x.index);
+  }
+  return null;
+}
 
 const retiredHits = [];   // (a)
 const danglingIds = [];   // (c)
@@ -140,14 +155,30 @@ for (const rel of FILES) {
     }
   }
   if (/\.html?$/.test(rel)) {
-    const fd = /<([a-z]+)\b[^>]*\bdata-fact-date="([^"]+)"[^>]*>([\s\S]*?)<\/\1>/g;
+    /* (d) reads the element in any form HTML allows: a tag name in either case,
+       with digits or hyphens (h2, a custom element); the attribute name in either
+       case; the value in double quotes, single quotes or none; spaces around "=".
+       The element's text runs to the close tag that matches it, nested tags of
+       the same name counted, so a child element cannot cut the date short. */
+    const fd = /<([a-z][a-z0-9-]*)(?=[\s/>])[^>]*?(?<![\w-])(data-fact-date)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))[^>]*>/dgi;
+    const read = new Set();
     while ((m = fd.exec(t))) {
-      const id = m[2].trim();
-      const shown = m[3].replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+      read.add(m.indices[2][0]);
+      const id = (m[3] ?? m[4] ?? m[5]).trim();
+      const inner = elementText(t, m[1], fd.lastIndex);
       const r = FACTS.find((x) => x.id === id);
       citedIds.add(id);
       if (!r) { danglingIds.push(`${rel}:${lineOf(t, m.index)}  data-fact-date names FACTS id "${id}", which does not exist`); continue; }
+      if (inner === null) { dateMismatch.push(`${rel}:${lineOf(t, m.index)}  [${id}] <${m[1]}> carrying data-fact-date has no close tag, so no date to compare`); continue; }
+      const shown = inner.replace(/<[^>]+>/g, '').replace(/&nbsp;|&#160;|&#[xX]0*[aA]0;/g, ' ').replace(/\s+/g, ' ').trim();
       if (!dateForms(r.retrieved).includes(shown)) dateMismatch.push(`${rel}:${lineOf(t, m.index)}  [${id}] page shows "${shown}", record retrieved ${r.retrieved}`);
+    }
+    /* The count guard: every data-fact-date in the file must be one of the
+       elements read above. One this check cannot read (no value, a start tag
+       it cannot parse, the name outside a tag) fails here, never passes. */
+    const named = [...t.matchAll(/(?<![\w-])data-fact-date(?![\w-])/gi)];
+    if (named.length !== read.size) {
+      for (const x of named) if (!read.has(x.index)) dateMismatch.push(`${rel}:${lineOf(t, x.index)}  data-fact-date that check (d) cannot read (${named.length} in the file, ${read.size} read)  ...${ctx(t, x.index, 14)}...`);
     }
   }
 }
