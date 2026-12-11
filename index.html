@@ -820,10 +820,12 @@ table.ctab td,table.ctab th{padding:7px 10px 7px 0}
    so there it is 40px tall and sits in a strip of page ground with a 1px line under it: text
    scrolls under the whole strip, never under the button alone, and the page's top padding
    keeps the strip clear at load. The panel opens over the strip; scroll-padding keeps
-   keyboard focus below it; the rules are screen-only, so print draws neither. */
+   keyboard focus below it; the rules are screen-only, so print draws neither. The strip
+   hangs off the page's own .wrap, not body: "Open in a new tab" copies this page's style
+   sheets into a page that has a body but no button and no .wrap, and must get no strip. */
 @media screen and (max-width:480px){
 html{scroll-padding-top:60px}
-body::before{content:"";position:fixed;top:0;left:0;right:0;height:52px;box-sizing:border-box;
+#caseBtn.casefab~.wrap::before{content:"";position:fixed;top:0;left:0;right:0;height:52px;box-sizing:border-box;
   background:var(--page);border-bottom:1px solid var(--line);z-index:54}
 #caseBtn.casefab{top:6px;min-height:40px}
 }
