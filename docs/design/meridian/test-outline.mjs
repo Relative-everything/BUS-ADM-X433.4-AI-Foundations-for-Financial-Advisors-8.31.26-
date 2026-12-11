@@ -166,6 +166,7 @@ for (const lesson of LESSONS) {
   r = await row(page, 'sCase'); ok(r && r.n === '1/1', 'session-4 the earned check survives a change of appendix depth', JSON.stringify(r));
   r = await row(page, 's6'); ok(!!r && r.n === '0/1', 'session-4 the estimate section is listed at full depth, 0/1', JSON.stringify(r));
   await page.evaluate(() => { for (const id of ['mmRun', 'mmCheck']) { const b = document.getElementById(id); if (b) b.click(); } }); r = await row(page, 's6'); ok(r.n === '0/1', 'session-4 C1 a reveal fired by script earns nothing', r.n);
+  await click('#mmLock'); r = await row(page, 's6'); ok(r.n === '0/1' && /Move the slider/.test(await say('mmOut')), 'session-4 C2 "Lock my guess" before the slider has moved earns nothing and says what is missing', r.n + ' ' + (await say('mmOut')).slice(0, 60));
   await page.locator('#mmGuess').focus(); await page.keyboard.press('ArrowRight'); r = await row(page, 's6'); ok(r.n === '0/1', 'session-4 moving the guess slider, before the lock, earns nothing', r.n);
   await click('#mmLock'); r = await row(page, 's6'); ok(r.n === '1/1', 'session-4 C3 "Lock my guess" earns the check', r.n);
   await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); await page.waitForTimeout(150);

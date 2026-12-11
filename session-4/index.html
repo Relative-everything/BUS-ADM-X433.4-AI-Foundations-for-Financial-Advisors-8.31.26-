@@ -8199,14 +8199,14 @@ try{
         '<br><b>Who has it:</b> '+esc(r.who)+
         '<br><span class="'+(r.pk==='if'?'cond':'flag')+'">Personal: '+esc(r.p)+'</span>'+
         '<br><span class="good">Firm: '+esc(r.f)+'</span> '+r.chip+
-        '<br><span class="dim">'+n+' of 6 steps seen.'+(n===6?' The firm door opens: client data possible once Appendix D3’s six answers are on paper. Personal: public or de-identified prompts only (section 02).':' Climb on: '+(6-n)+' to go.')+'</span>';
+        '<br><span class="dim">'+n+' of 6 steps seen.'+(n===6?' The firm door opens: client data possible once Appendix D3’s six answers are on paper. Personal: prompts with nothing about a client only (section 02).':' Climb on: '+(6-n)+' to go.')+'</span>';
       lOut.className='mpanel has';lOut.innerHTML=h;
     }
     function seeDoor(){
       var n=nSeen(),all=n===6;
       dBtn.setAttribute('aria-pressed','true');
       var h='<span class="hd">7 · Client file may go in?</span>'+
-        '<span class="flag">Personal: not for client files. No rule names the tool, but Regulation S-P safeguards, recordkeeping and your firm’s policy make it untenable. Public or de-identified prompts only (section 02).</span> <span class="conf m" data-src="src-regsp-guide" data-fact="reg-sp-compliance">M</span> <span class="conf m" data-src="src-secpri" data-fact="ai-policy-requirement">M</span><br>'+
+        '<span class="flag">Personal: not for client files. No rule names the tool, but Regulation S-P safeguards, recordkeeping and your firm’s policy make it untenable. Prompts with nothing about a client only (section 02).</span> <span class="conf m" data-src="src-regsp-guide" data-fact="reg-sp-compliance">M</span> <span class="conf m" data-src="src-secpri" data-fact="ai-policy-requirement">M</span><br>'+
         (all?'<span class="good">Firm: client data possible once Appendix D3’s six answers are on paper.</span><br><span class="dim">Same model on both sides. The plan bought the contract, and the contract opens the door.</span>':
           '<span class="dim">Firm: shut until all six steps are seen, '+n+' of 6 so far. Same model on both sides; the plan buys the contract.</span>');
       lOut.className='mpanel has';lOut.innerHTML=h;
@@ -8276,7 +8276,7 @@ var VQ=[
 ];
 var VPAY=[
  {k:'A',t:'Public',need:[],nd:'needs none',na:'no locks',d:'nothing about a client.'},
- {k:'B',t:'De-identified',need:[0,1,2],nd:'needs 1, 2, 3',na:'locks 1, 2 and 3',d:'names and details replaced, as in section 02.'},
+ {k:'B',t:'Pseudonymized',need:[0,1,2],nd:'needs 1, 2, 3',na:'locks 1, 2 and 3',d:'names and details replaced, as in section 02.'},
  {k:'C',t:'Client file',need:[0,1,2,3,4,5],nd:'needs all 6',na:'all 6 locks',d:'statements, estate documents, meeting notes.'}
 ];
 var pay=$('vPay'),rows=$('vRows'),out=$('vOut'),host=$('vSafe'),mail=$('vMail');
@@ -10161,6 +10161,8 @@ var RNAME={'0.17':'best with documents','0.33':'worst with documents','0.43':'no
 var MINUS='−',TICK='✓';
 
 var locked=null,p=0.17,n=5,runs=0,u=null,checked=false,timers=[],laidWide=false;
+/* the slider starts at 20, so a lock earns only once the learner has moved it (the Session 5 rule) */
+var touched=false;
 function isRev(){return document.body.classList.contains('reveal')}
 function wrongAt(m,k){return !!u&&u[m*10+k]<p}
 function counts(k){if(!u)return 0;var h=0,m,j;for(m=0;m<100;m++){for(j=0;j<k;j++){if(u[m*10+j]<p){h++;break}}}return h}
@@ -10355,12 +10357,14 @@ function later(ms,f){timers.push(setTimeout(function(){try{f()}catch(e){}},ms))}
 gi.oninput=function(){
   if(locked!==null){gi.value=String(locked);return}
   flush();
+  touched=true;setEmpty(lockB,false);
   gv.textContent=String(+gi.value||0);
   paintGuess();labels();
 };
 lockB.onclick=function(){
   flush();
   if(locked!==null)return;
+  if(!touched){out.className='mpanel';out.innerHTML='<span class="hd">Your guess</span><span class="flag">Move the slider to your guess first,</span> or use the other button to see the key without answering. Twenty is a guess too: move it and bring it back.';return}
   var hadFocus=document.activeElement===lockB;
   locked=+gi.value||0;gi.disabled=true;lockB.disabled=true;
   if(hadFocus)try{runB.focus({preventScroll:true})}catch(e){}
@@ -10431,6 +10435,7 @@ REVEALS.push(function(){
   paintGuess();paintState(n);labels();
 });
 
+setEmpty(lockB,true);
 paintGuess();paintState(0);
 })();
 
@@ -12285,7 +12290,7 @@ window.__coreMins=60;
       rate of the Claude model that answered (a model the table does not know
       prices at the Haiku floor) so the room sees tokens become dollars.
    3  Appendix D2's ladder panel: a pointer to the box, its live status, and a button
-      that loads the clean Prompt D from §03.
+      that loads the clean Prompt D from §02.
    Nothing here stores anything, and nothing runs unless a reader presses a
    button. The default prompt is the clean Prompt D: synthetic, and already
    on this page. Plain ES5. */
