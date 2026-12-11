@@ -168,7 +168,9 @@ export function buildBlock() {
   L.push(indent(extract, 4));
   L.push('  </div>');
   L.push('  <div class="case-panel case-off" role="tabpanel" id="casePanelStruct" aria-labelledby="caseTabStruct" tabindex="0">');
-  L.push('    <p class="case-h">The household map and the timeline. Sheet 1 is who owns what and who each account passes to; Sheet 2 is the clocks from 2026 to 2044 with the Roth conversion window marked. Show detail opens the balance sheet by owner and the table of dates behind the bars.</p>');
+  /* What Show detail opens is said once, by the map's hint (CASE.md Part L),
+     just below the button; this line said it a second time (P9 S-06). */
+  L.push('    <p class="case-h">The household map and the timeline. Sheet 1 is who owns what and who each account passes to; Sheet 2 is the clocks from 2026 to 2044 with the Roth conversion window marked.</p>');
   L.push('    <div class="case-dtl"><button type="button" class="case-dtl-btn" id="caseDetailBtn" aria-expanded="false" aria-controls="caseDetail1 caseDetail2">Show detail</button></div>');
   L.push(indent(sheets[0].trim(), 4));
   L.push(indent(D1.join('\n'), 4));
@@ -367,6 +369,16 @@ export function buildBlock() {
   L.push('       stays visible. */');
   L.push("    n=copy.querySelectorAll('.case-detail');");
   L.push("    for(i=0;i<n.length;i++)n[i].className='case-detail';");
+  /* P9 S-06: the new tab had dropped the control and kept the map hint's
+     sentence that names it. */
+  L.push('    /* A sentence that points at the Show detail control goes with the');
+  L.push('       control, since the detail is already open here: the map hint');
+  L.push('       keeps its first sentence. A paragraph with nothing left goes too. */');
+  L.push("    n=copy.querySelectorAll('p');");
+  L.push("    for(i=0;i<n.length;i++){if(n[i].textContent.indexOf('Show detail')<0)continue;");
+  L.push("      var s=n[i].textContent.match(/[^.]+\\.?/g)||[],k=[],j;");
+  L.push("      for(j=0;j<s.length;j++)if(s[j].indexOf('Show detail')<0&&/\\S/.test(s[j]))k.push(s[j].replace(/^\\s+|\\s+$/g,''));");
+  L.push("      if(k.length)n[i].textContent=k.join(' ');else n[i].parentNode.removeChild(n[i])}");
   L.push("    n=copy.querySelectorAll('script');");
   L.push('    for(i=0;i<n.length;i++)n[i].parentNode.removeChild(n[i]);');
   L.push("    var css='',sheets=document.querySelectorAll('style');");

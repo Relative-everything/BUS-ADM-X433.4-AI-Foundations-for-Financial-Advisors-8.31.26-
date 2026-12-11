@@ -173,7 +173,7 @@ a round percentage — carries a context test, and a match that fails it is
 dropped. **The bias is deliberate and one-directional: this undercounts rather
 than inventing drift surface.**
 
-**1313 occurrence(s) declined.** `node scripts/case-inventory.mjs --misses` lists every one
+**1306 occurrence(s) declined.** `node scripts/case-inventory.mjs --misses` lists every one
 with the text around it, so the undercount can be judged rather than trusted.
 
 | Declined for | Count |
@@ -192,12 +192,12 @@ with the text around it, so the undercount can be judged rather than trusted.
 | `delayedCredit` | 18 |
 | `megSs62` | 16 |
 | `earlyReduction` | 16 |
-| `davidAge` | 15 |
 | `rmdExciseTax` | 12 |
 | `asOfDate` | 10 |
 | `megApplicableAge` | 10 |
 | `umbrella` | 9 |
 | `davidLossTolerance` | 8 |
+| `davidAge` | 8 |
 | `megRoth` | 7 |
 | `propertyTax` | 7 |
 | `travel` | 7 |
@@ -217,15 +217,15 @@ with the text around it, so the undercount can be judged rather than trusted.
 
 | File:line | Guard | Figure | Context |
 |---|---|---|---|
-| `session-1/index.html:1744` | UNGUARDED | $244,600 | le total of $2,446,000, not forecasts:</p> <ul><li>Meg's 10%: $2,446,000 × 0.10 = 〈$244,600〉</li><li>David's 25%: $2,446,000 × 0.25 = $611,500</li></u |
-| `session-1/index.html:1744` | UNGUARDED | $611,500 | <ul><li>Meg's 10%: $2,446,000 × 0.10 = $244,600</li><li>David's 25%: $2,446,000 × 0.25 = 〈$611,500〉</li></ul> <h4 class="doc-sec">How we will reconcil |
-| `session-1/index.html:1770` | UNGUARDED | $244,600 | t</td><td>Part G.1</td><td class="res">&#10003; matches</td></tr> <tr><td>Letter: 〈$244,600〉 is 10% of $2,446,000 and $611,500 is 25%</td><td>Recomput |
-| `session-1/index.html:1770` | UNGUARDED | $611,500 | res">&#10003; matches</td></tr> <tr><td>Letter: $244,600 is 10% of $2,446,000 and 〈$611,500〉 is 25%</td><td>Recomputed by hand</td><td class="res">&#1 |
-| `session-3/index.html:1696` | UNGUARDED | $3,000 | s care team says she &ldquo;may need the assisted living wing within a year&rdquo;, about 〈$3,000〉 more a month, and &ldquo;she cannot carry that for  |
-| `session-3/index.html:3903` | UNGUARDED | $3,000 | KI=[ {t:'Meg’s mother’s care team says she may need assisted living within a year, about 〈$3,000〉 a month more than she pays now.',k:'in',w:'Meg’s fir |
-| `session-3/index.html:4031` | UNGUARDED | $3,000 | 's mother\'s care team says she may need the assisted living wing within a year, at about 〈$3,000〉 a month more than she pays now. The new summary pla |
-| `session-5/index.html:4723` | UNGUARDED | $3,000 | o name, no employer, no town. The one case figure it types is the meeting's own "about 〈$3,000〉 a month more" (CASE.md A.3, Part O), as spoken; the fi |
-| `session-5/index.html:4746` | UNGUARDED | $3,000 | e. The wife\u2019s mother may need assisted living within a year. The extra cost is about 〈$3,000〉 a month.', checks:'Verification: read the brief and |
+| `session-1/index.html:1752` | UNGUARDED | $244,600 | le total of $2,446,000, not forecasts:</p> <ul><li>Meg's 10%: $2,446,000 × 0.10 = 〈$244,600〉</li><li>David's 25%: $2,446,000 × 0.25 = $611,500</li></u |
+| `session-1/index.html:1752` | UNGUARDED | $611,500 | <ul><li>Meg's 10%: $2,446,000 × 0.10 = $244,600</li><li>David's 25%: $2,446,000 × 0.25 = 〈$611,500〉</li></ul> <h4 class="doc-sec">How we will reconcil |
+| `session-1/index.html:1778` | UNGUARDED | $244,600 | t</td><td>Part G.1</td><td class="res">&#10003; matches</td></tr> <tr><td>Letter: 〈$244,600〉 is 10% of $2,446,000 and $611,500 is 25%</td><td>Recomput |
+| `session-1/index.html:1778` | UNGUARDED | $611,500 | res">&#10003; matches</td></tr> <tr><td>Letter: $244,600 is 10% of $2,446,000 and 〈$611,500〉 is 25%</td><td>Recomputed by hand</td><td class="res">&#1 |
+| `session-3/index.html:1704` | UNGUARDED | $3,000 | s care team says she &ldquo;may need the assisted living wing within a year&rdquo;, about 〈$3,000〉 more a month, and &ldquo;she cannot carry that for  |
+| `session-3/index.html:3911` | UNGUARDED | $3,000 | KI=[ {t:'Meg’s mother’s care team says she may need assisted living within a year, about 〈$3,000〉 a month more than she pays now.',k:'in',w:'Meg’s fir |
+| `session-3/index.html:4039` | UNGUARDED | $3,000 | 's mother\'s care team says she may need the assisted living wing within a year, at about 〈$3,000〉 a month more than she pays now. The new summary pla |
+| `session-5/index.html:4731` | UNGUARDED | $3,000 | o name, no employer, no town. The one case figure it types is the meeting's own "about 〈$3,000〉 a month more" (CASE.md A.3, Part O), as spoken; the fi |
+| `session-5/index.html:4754` | UNGUARDED | $3,000 | e. The wife\u2019s mother may need assisted living within a year. The extra cost is about 〈$3,000〉 a month.', checks:'Verification: read the brief and |
 
 Checked against every keyed figure in `case-facts.json` and every value this
 inventory derives. A figure here is either a case fact `CASE.md` does not carry,
