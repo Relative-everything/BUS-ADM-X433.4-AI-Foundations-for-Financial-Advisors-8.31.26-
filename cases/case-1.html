@@ -2011,7 +2011,7 @@ This case contains no real client data.</pre>
  <div class="body">
   <div class="eyebrow"><span>6 &middot; Continue to the lesson</span><span class="mins">2 min</span></div>
   <h2>On to Session 1</h2>
-  <p class="big">Session 1 opens with four recall questions on the setup page, asks these same two questions again in its section 01, and then shows why a draft like this one can be wrong and still read as sound: a model predicts the next word, and a fluent sentence carries no sign of whether anyone checked it.</p>
+  <p class="big">Session 1 opens with four recall questions on the setup page, asks the two questions from section 2 again in its section 01, and then shows why a draft like this one can be wrong and still read as sound: a model predicts the next word, and a fluent sentence carries no sign of whether anyone checked it.</p>
   <div class="panel" id="nxPanel" data-task="t-next" data-comp="timed-ritual">
     <span class="plab">One line to keep &middot; about 45 seconds</span>
     <p style="margin-top:0">Think of a document you produce in your own work every month. Name one number in it that a model could compute correctly and still get wrong, because it computed the wrong thing.</p>
@@ -2020,7 +2020,7 @@ This case contains no real client data.</pre>
     <div class="row"><button type="button" class="btn" id="nxGo" data-empty data-commit data-commit-needs="input">Lock and compare</button><button type="button" class="btn ghost mini" id="nxShow">Show the key without answering</button></div>
     <div class="readout" id="nxOut" role="status" aria-live="polite"><span class="nil">Write one line first. An example from the Cole file appears beside it.</span></div>
   </div>
-  <p>Nothing you enter here is carried over. Session 1 asks the two questions from section 2 again, and your answers can change.</p>
+  <p>Nothing you enter here is carried over, so your answers to section 2 can change when Session 1 asks again.</p>
   <div class="cf-go"><a class="btn" href="../session-1/index.html#sCase">Continue to Session 1</a></div>
   <p class="cf-hub"><a class="inl" href="../index.html">Back to the course hub</a></p>
  </div>
@@ -2459,9 +2459,9 @@ document.addEventListener('click',function(e){
   var shown=false;
   inp.addEventListener('input',function(){if(!shown)setEmpty(go,inp.value.trim().length<3)});
   /* The two notes promise nothing Session 1 does not do: no step there asks for this line,
-     so they say only what Session 1 shows (Pass RW1, WA-05). */
-  var NOTE=['Then keep yours as written, in your own notes, since this page saves nothing. Hold it against what Session 1 shows: a model predicts the next word, and a fluent sentence carries no sign of whether anyone checked it.',
-    'Then you already have the pattern this file turns on. Session 1 shows why a sentence like that still reads as sound: a model predicts the next word, and a fluent sentence carries no sign of whether anyone checked it.'];
+     so they say so, and say only what Session 1 shows (Pass RW1, WA-05). */
+  var NOTE=['Then keep yours as written, in your own notes: this page saves nothing, and Session 1 does not ask for it. Session 1 shows why a draft that gets that number wrong can still read as sound.',
+    'Then you already have the pattern this file turns on. Keep it in your own notes: this page saves nothing, and Session 1 does not ask for it. Session 1 shows why a draft that gets that number wrong can still read as sound.'];
   function cole(){return '<b>From the Cole file:</b> a count of years written as a subtraction (15 where the file’s window is '+COLE.megWindowYears+').'}
   function show(made){shown=true;inp.readOnly=true;go.disabled=true;out.className='readout on';
     if(!made){out.innerHTML='<span class="cz">Key shown without an answer</span><p style="margin:0">'+cole()+'</p>';return}
