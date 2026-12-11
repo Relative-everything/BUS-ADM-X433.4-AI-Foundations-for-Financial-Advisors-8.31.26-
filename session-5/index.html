@@ -807,6 +807,10 @@ table.ctab td,table.ctab th{padding:7px 10px 7px 0}
 .rout .rnil{color:var(--muted)}
 .rout .rfx{margin-top:9px;padding-top:9px;border-top:1px solid var(--line);color:var(--muted);font-size:var(--fs-small)}
 /* STYLE:END */
+/* the bridge's options go dead once an item settles; the pick and the key stay readable (Pass L) */
+#s0 #bridgeQuiz .qbtns button:disabled{cursor:default}
+#s0 #bridgeQuiz .qbtns button.picked:disabled,#s0 #bridgeQuiz .qbtns button.s0key:disabled{opacity:1}
+#s0 #bridgeQuiz .ytag{font-weight:600}
 /* ===== generated case block, injected by scripts/inject-case.mjs =====
    Layout only. Every figure inside the sentinels comes from CASE.md through
    scripts/case-facts.json; nothing here is a case fact. */
@@ -3161,7 +3165,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <div class="panel" data-task="t-s0" data-comp="retrieval-bridge" data-commit-in="button.btn.sel">
     <span class="do">Retrieval bridge: 4 minutes</span>
     <h4>Four Sessions, Four Questions</h4>
-    <p class="hint">No notes. One question from each session so far. Say a letter, then click it. The answer locks, and its stop on the ring lights. Getting one wrong is the point: it tells you which habit to rehearse in this session.</p>
+    <p class="hint">No notes. One question from each session so far, four options each. Your first click locks the answer and opens the key beside it, and its stop on the ring lights. Guess: a wrong pick you committed to tells you which habit to rehearse in this session.</p>
     <div class="quiz" id="bridgeQuiz" style="margin:0;border:none;padding:0"></div>
     <span class="score" id="bridgeScore" aria-live="polite"></span>
     <span class="striplab">The five stops &middot; a tick or a cross lands as each answer locks</span>
@@ -4815,7 +4819,7 @@ try{
 /* ================= s0 · Session 4 retrieval bridge, then the five-stop ring =================
    Beat 1: four recall items, one from each of Sessions 1 to 4 (Pass G). mkQuiz marks g1; the
    figure never marks. The ring panel opens once the bridge is answered or shown.
-   Beat 2: a box in the middle labelled with a model generation, inside a ring of five stops, one
+   Beat 2: a box in the middle labelled with a model release, inside a ring of five stops, one
    per session. "Advance the model" swaps the box (label, border, stamp, a small size tween); the
    ring never changes. Clicking a stop lights it, marks it seen and writes its principle, its
    question and where this page uses it. The SVG is built once and updated in place.
@@ -4843,77 +4847,94 @@ try{
  }catch(e){}
 })();
 
-/* ---- beat 1: the bridge. One item per session, keys a, c, b, c (Pass G). Each lock marks the
-   matching stop on the strip and on the ring below; bm[k] is 'ok', 'bad' or 'shown'. ---- */
+/* ---- beat 1: the bridge (Pass L, instructor answer 2). Four items, one per session, four options each, keys a, c, b, c.
+   Each item rests on that session's core as of 959e338: Session 1 section 03 (The Same Question, Asked Three Times)
+   and section 02; Session 2 section 02 (Building Prompts Against P.T.C.F); Session 3 section 03 (What Grounding
+   Fixes, and What It Does Not); Session 4 section 04 (The Record an Examiner Can Re-Check). Every wrong option names
+   a misconception and points to where the earlier page teaches it; every key says where this session's core uses
+   it. The first click locks the item: the options go dead, the pick stays beside the key. The same four run as polls
+   (instructor-notes/session-5-polls.md). Nothing is scored or kept. bm[k] is 'ok', 'bad' or 'shown'. ---- */
 var bm=[null,null,null,null];
 var BSTOP=['Predicts','Shape it','Reads your file','Answer for it','Hand it over'];
 var BQ=['what would make this answer wrong?','what did I leave out of the ask?','did I open the source?','could an examiner re-check this?'];
-var BUSE=['Appendices E8 and E3','Appendices E7 and E9','Appendices E10 and E3','Appendices E8 and E10'];
+var BSEC=['01','01','02','01'];
 var BRIDGE=[
- {q:'1. Session 1. You ask an assistant the same question three times and get three different dates. What does that tell you?',
-  opts:[{k:'a',t:'Each run draws a new answer. Nothing was wrong with the question.'},{k:'b',t:'The question was badly worded. A clearer one returns one date.'},{k:'c',t:'The tool is faulty. A working one repeats itself.'}],a:'a',
-  fb:{a:'Right. That is why one clean answer proves little, and why the log in this session counts eight drafts, not one.',
-      b:'Not quite: (a). Reasonable, because Session 2 showed that the ask shapes the answer. A clearer ask narrows the spread; it does not remove it. Each run still draws.',
-      c:'Not quite: (a). Nothing is broken. The model predicts the next word and draws from the likely ones, so two runs can differ.'}},
- {q:'2. Session 2. A prompt reads: “You are a CFP professional (a certified financial planner). Write a one-page meeting brief. Plain English, under 250 words.” Which of the four parts Google’s frame names is missing?',
-  opts:[{k:'a',t:'Persona'},{k:'b',t:'Task'},{k:'c',t:'Context'},{k:'d',t:'Format'}],a:'c',
-  fb:{a:'Not quite: (c). “You are a CFP professional” is the persona.',
-      b:'Not quite: (c). “Write a one-page meeting brief” is the task.',
-      c:'Right. Nothing tells the model what to read, so it writes from what a client usually looks like. Session 2’s fifth row, what counts as done, is missing as well.',
-      d:'Not quite: (c). “Plain English, under 250 words” is the format. People pick this because format is the part most often forgotten; here it is the context that is gone.'}},
- {q:'3. Session 3. A grounded answer quotes the Coles’ 2024 memo word for word, with a citation: David’s plan does not allow an in-plan Roth conversion. The plan description amended 1 January 2026 says it does. What catches the error?',
-  opts:[{k:'a',t:'The citation. A quoted source means the answer is supported.'},{k:'b',t:'A person who opens the source and checks its date against the current plan.'},{k:'c',t:'The tool. It flags a document that has been superseded.'}],a:'b',
-  fb:{a:'Not quite: (b). The quote was real and the citation was right. The document was out of date. A citation tells you where to look, not that the answer holds.',
-      b:'Right. Fully cited, correctly quoted, wrong.',
-      c:'Not quite: (b). It gave no error message. The tool found the nearest passage, and the nearest passage was two years old.'}},
- {q:'4. Session 4. An examiner asks to re-check a memo a year on. Which record lets them?',
-  opts:[{k:'a',t:'A note in the CRM (the client-relationship system): used AI to draft; reviewed and sent.'},{k:'b',t:'A summary of the answer in your own words.'},{k:'c',t:'The prompt as sent and the answer, with the model and setting, the source quoted, and who decided and when.'}],a:'c',
-  fb:{a:'Not quite: (c). The note says AI was used; it lets nobody re-run anything.',
-      b:'Not quite: (c). If the model misread the clause, your summary repeats its error.',
-      c:'Right: complete is not correct, but it can be re-checked. A summary repeats your reading of it.'}}
+ {q:'Session 1. One factual question, sent to a model three times, brings back three different dates, though the prompt said to answer only if it knew. What does that tell you?',
+  o:['Each run draws an answer from a spread of plausible ones, and no step checks the draw.','The prompt was badly worded: a clearer one returns the one right date.','Ask a fourth time: the date that comes back twice is the right one.','The tool is faulty: a working model gives the same answer every time.'],a:'a',
+  fb:{a:'Right. Each run draws from a spread of plausible answers and nothing checks the draw, so one clean answer proves little. Section 01 of this session counts eight drafts of one prompt, not one.',
+      b:'Not quite: the key is (a). The prompt already said to answer only if it knew, and the three dates still differed. A clearer ask can narrow the spread; it does not stop the draw. Session 1, section 03 (The Same Question, Asked Three Times).',
+      c:'Not quite: the key is (a). Two runs that agree are two draws from the same spread, and nothing checked either; all three dates in Session 1 were wrong. Session 1, section 03 (The Same Question, Asked Three Times).',
+      d:'Not quite: the key is (a). Nothing is broken: after the model ranks the candidates, a selection step picks one, and it does not always pick the top. Session 1, section 02 (Candidate Rankings and the Selection Step).'}},
+ {q:'Session 2. A prompt reads: “You are a CFP professional (a certified financial planner). Write a one-page meeting brief. Plain English, under 250 words.” Which of the four parts in Google’s frame is missing?',
+  o:['Persona','Task','Context','Format'],a:'c',
+  fb:{a:'Not quite: the key is (c). “You are a CFP professional” is the persona, and it is there. A persona says who is writing, not what to read. Session 2, section 02 (Building Prompts Against P.T.C.F).',
+      b:'Not quite: the key is (c). “Write a one-page meeting brief” is the task, and it is there. Naming the job does not hand over the material. Session 2, section 02 (Building Prompts Against P.T.C.F).',
+      c:'Right. Nothing tells the model what to read, so it guesses from what a client usually looks like. In section 01 of this session, step 1 of the workflow pastes the household’s figures into the prompt: that is the context. Session 2’s fifth part, what counts as done, is missing too.',
+      d:'Not quite: the key is (c). “Plain English, under 250 words” is the format, and it is there. A length and a register are not the client’s facts. Session 2, section 02 (Building Prompts Against P.T.C.F).'}},
+ {q:'Session 3. A grounded answer quotes the Coles’ 2024 memo word for word, with a citation: David’s plan does not allow an in-plan Roth conversion. The plan description amended 1 January 2026 says it does. What catches the error?',
+  o:['The citation: a quoted source means the answer is supported.','A person who knows the plan changed, and checks the source’s date against the current plan.','The tool: a grounded tool flags a document that has been superseded.','A second run: if the answer comes back the same, it holds.'],a:'b',
+  fb:{a:'Not quite: the key is (b). The quote was real and the citation was right; the memo was out of date. A citation tells you where to look, not that the answer holds. Session 3, section 03 (What Grounding Fixes, and What It Does Not).',
+      b:'Right. Fully cited, correctly quoted, wrong, and no error message. Section 02 of this session has you read the vendors’ own calendars as of a stated date for the same reason.',
+      c:'Not quite: the key is (b). There was no error message. The tool returned the passage it found, and nothing in that passage said the plan had changed. Session 3, section 03 (What Grounding Fixes, and What It Does Not).',
+      d:'Not quite: the key is (b). A second run reads the same 2024 memo; an answer that agrees with itself has not been checked against the plan. Session 3, section 03 (What Grounding Fixes, and What It Does Not).'}},
+ {q:'Session 4. An examiner asks to re-check a memo a year on. Which record lets them?',
+  o:['A note in the CRM (the client-relationship system): “Used AI to draft; reviewed and sent.”','A summary of the answer in your own words.','The prompt as sent and the answer, with the model and setting, the source quoted, and who decided and when.','The prompt alone: run it again and the same answer comes back.'],a:'c',
+  fb:{a:'Not quite: the key is (c). The note says AI was used; it lets nobody re-run or re-check anything, because three of the four things a re-check needs are missing. Session 4, section 04 (The Record an Examiner Can Re-Check).',
+      b:'Not quite: the key is (c). A summary repeats your reading of the answer: if the model misread the clause, so does the summary. Session 4, section 04 (The Record an Examiner Can Re-Check).',
+      c:'Right. Complete is not the same as correct, but it can be re-checked. Section 01 of this session opens Document 5B, the maintenance log, whose rows are kept so that someone who was not there can re-check them.',
+      d:'Not quite: the key is (c). The same prompt gives different text each run, so the file keeps the answer and what someone needs to re-check it. Session 4, section 04 (The Record an Examiner Can Re-Check).'}}
 ];
 var ringMark=function(){};
 function bridgeStrip(){
  var e=$('bridgeStrip');if(!e)return;
  e.innerHTML=strip(BSTOP.map(function(w,k){
   if(k===4)return {t:'5 '+w,s:'this session'};
-  var m=bm[k];return {t:(k+1)+' '+w+(m==='ok'?' ✓':m==='bad'?' ✗':''),s:m==='ok'?'right':m==='bad'?'missed':m==='shown'?'shown':'not yet',c:m==='ok'?'k':m==='bad'?'w':''}}));
+  var m=bm[k];return {t:(k+1)+' '+w+(m==='ok'?' ✓':m==='bad'?' ✗':''),s:(m==='ok'?'right':m==='bad'?'missed':m==='shown'?'shown':'not yet')+' · used in §'+BSEC[k],c:m==='ok'?'k':m==='bad'?'w':''}}));
  try{ringMark()}catch(e1){}
 }
 function bridgeGap(){
  var g=$('bridgeGap');if(!g)return;
- if(bm.indexOf(null)>=0){g.textContent='';return}
+ var n=bm.filter(function(x){return x==='ok'||x==='bad'}).length,right=bm.filter(function(x){return x==='ok'}).length;
+ if(bm.indexOf(null)>=0){g.textContent=n?'Answered '+n+' of 4. Nothing here is scored or kept.':'';return}
  var fr=$('s0Frame');if(fr)fr.hidden=false;
- if(bm.indexOf('shown')>=0&&bm.indexOf('ok')<0&&bm.indexOf('bad')<0){g.textContent='Answers shown without a pick. Each stop on the ring below still says where its habit comes back in this session.';return}
- var right=bm.filter(function(x){return x==='ok'}).length,miss=[];
- bm.forEach(function(x,k){if(x==='bad')miss.push(k)});
- g.innerHTML='<b>'+right+' of 4.</b> '+(miss.length?miss.map(function(k){return 'The stop you missed is '+(k+1)+', '+esc(BSTOP[k])+'. Its question, “'+esc(BQ[k])+'”, comes back in '+BUSE[k]+'.'}).join(' '):'This session asks whether a stranger could do the same with your package.');
+ if(!n){g.textContent='Every key shown without an answer. Each one says where this session uses it. Nothing here is scored or kept.';return}
+ var miss=[];bm.forEach(function(x,k){if(x==='bad')miss.push(k)});
+ g.innerHTML='<b>'+right+' of '+n+' answered right.</b> '+(miss.length?miss.map(function(k){return 'Question '+(k+1)+' is stop '+(k+1)+', '+esc(BSTOP[k])+': “'+esc(BQ[k])+'” comes back in section '+BSEC[k]+'.'}).join(' '):'This session asks whether a stranger could do the same with your package.')+' Nothing here is scored or kept.';
 }
-if($('bridgeQuiz'))mkQuiz($('bridgeQuiz'),BRIDGE,$('bridgeScore'),'g1');
+/* one item settles once: by the learner's pick, or by the show path with no pick */
+function bridgeSettle(i,pick){
+ var it=BRIDGE[i],q=document.querySelector('#bridgeQuiz .qitem[data-bi="'+i+'"]');if(!it||!q||q.classList.contains('done'))return;
+ q.classList.add('done');
+ all('.qbtns button',q).forEach(function(b){var k=b.getAttribute('data-k');b.disabled=true;
+  if(k===pick){b.classList.add('picked');b.classList.add('act');b.classList.add(k===it.a?'s0ok':'s0bad');b.setAttribute('aria-pressed','true');b.insertAdjacentHTML('beforeend',' <span class="ytag">(your pick)</span>')}
+  else if(k===it.a)b.classList.add('s0key')});
+ var fb=q.querySelector('.qfb');
+ if(pick==null){bm[i]='shown';fb.className='qfb';fb.innerHTML='<b>Shown without an answer. The key is ('+it.a+').</b> '+esc(it.fb[it.a].replace(/^Right\.\s*/,''))}
+ else{bm[i]=pick===it.a?'ok':'bad';fb.className='qfb '+(pick===it.a?'right':'wrong');fb.innerHTML=esc(it.fb[pick])}
+ var sc=$('bridgeScore'),done=bm.filter(function(x){return x!==null}).length,ok=bm.filter(function(x){return x==='ok'}).length,shn=bm.filter(function(x){return x==='shown'}).length;
+ if(sc)sc.textContent=done+' of 4 settled · '+(done>shn?ok+' right':'none answered')+(shn?' · '+shn+' shown by the key':'');
+ bridgeStrip();bridgeGap();
+ if(bm.indexOf(null)<0){var sb=$('bridgeShow');if(sb)sb.disabled=true;
+  if(bm.indexOf('shown')<0&&typeof mark==='function')mark('g1')}
+}
+(function(){
+ var host=$('bridgeQuiz');if(!host)return;
+ host.innerHTML=BRIDGE.map(function(it,i){
+  return '<div class="qitem" data-bi="'+i+'"><span class="qtext" id="brq'+i+'"><b>'+(i+1)+'.</b> '+esc(it.q)+'</span>'+
+   '<div class="row qbtns" role="group" aria-labelledby="brq'+i+'">'+it.o.map(function(t,j){var k='abcd'.charAt(j);
+    return '<button type="button" class="btn sel mini" aria-pressed="false" data-k="'+k+'">('+k+') '+esc(t)+'</button>'}).join('')+'</div>'+
+   '<div class="qfb" role="status" aria-live="polite"></div></div>'}).join('');
+ host.addEventListener('click',function(e){try{var b=e.target&&e.target.closest?e.target.closest('.qbtns button'):null;if(!b||b.disabled)return;
+  bridgeSettle(+b.closest('.qitem').getAttribute('data-bi'),b.getAttribute('data-k'));
+  if(e.detail===0){var nx=host.querySelector('.qitem:not(.done) .qbtns button');if(nx)nx.focus()}}catch(err){}});
+ var sc=$('bridgeScore');if(sc)sc.textContent='0 of 4 settled';
+})();
 bridgeStrip();
-/* after the answer locks: a wrong pick turns rust with a cross, the right option is shown with a tick, and the stop is marked */
-[].slice.call(document.querySelectorAll('#bridgeQuiz .qitem')).forEach(function(q,i){
- if(!BRIDGE[i])return;
- [].slice.call(q.querySelectorAll('.qbtns button')).forEach(function(b){
-  b.addEventListener('click',function(){try{
-   if(!b.classList.contains('picked')||q.getAttribute('data-s0')==='1')return;
-   q.setAttribute('data-s0','1');
-   var ok=b.getAttribute('data-k')===BRIDGE[i].a;
-   b.classList.add(ok?'s0ok':'s0bad');
-   if(!ok)[].slice.call(q.querySelectorAll('.qbtns button')).forEach(function(x){
-    if(x.getAttribute('data-k')===BRIDGE[i].a)x.classList.add('s0key')});
-   bm[i]=ok?'ok':'bad';bridgeStrip();bridgeGap();
-  }catch(e){}});
- });
-});
-(function(){var sb=$('bridgeShow');if(!sb)return;
- function showAll(){[].slice.call(document.querySelectorAll('#bridgeQuiz .qitem')).forEach(function(q,i){
-   if(q.classList.contains('done')||!BRIDGE[i])return;q.classList.add('done');q.setAttribute('data-s0','1');
-   [].slice.call(q.querySelectorAll('.qbtns button')).forEach(function(x){x.setAttribute('aria-disabled','true');
-     if(x.getAttribute('data-k')===BRIDGE[i].a)x.classList.add('s0key')});
-   var fb=q.querySelector('.qfb');fb.className='qfb';fb.textContent='Shown without an answer. '+BRIDGE[i].fb[BRIDGE[i].a];bm[i]='shown'});
-  sb.disabled=true;bridgeStrip();bridgeGap()}
- sb.onclick=showAll;REVEALS.push(showAll)})();
+/* the show path: every unsettled item shows its key with no pick, through showing(), so nothing is earned */
+(function(){
+ function showAll(){BRIDGE.forEach(function(_,i){bridgeSettle(i,null)})}
+ mkShow($('bridgeShow'),showAll);REVEALS.push(showAll);
+})();
 
 /* ---- beat 2: the ring ---- */
 var host=$('s0Fig'),out=$('s0Out'),adv=$('s0Adv'),sg=$('s0Stops');
@@ -4927,14 +4948,14 @@ var STOPS=[
  {w:'Hand it over',ses:'Session 5',p:'A workflow is finished when a stranger can run it and you can measure the result.',q:'where does a stranger stop first?',use:null}
 ];
 var GENS=['a 2023 model','a 2025 model','a 2026 model','the next one'];
-var STAMPS=['GEN 1','GEN 2','GEN 3','GEN ?'];
+var STAMPS=['R1','R2','R3','R?'];
 var BW=[170,184,198,212],BH=[72,80,88,96];
 var CX=310,CY=165;
 /* five stops on an ellipse, starting at the top and going clockwise; label offsets per stop */
 var POS=[[310,57,0,-33],[531,132,0,40],[446,252,0,40],[174,252,0,40],[89,132,0,40]];
 var ONE='Session 5’s one thing: take any AI workflow, yours or a stranger’s, and do four things with it: explain it, break it, improve it, and say what stays yours.';
 var FIRST='The box changed. The ring did not: those five are yours whichever model is in the middle.';
-var LBL='A box in the middle, labelled with a model generation, inside a ring of five stops: 1 Predicts, 2 Shape it, 3 Reads your file, 4 Answer for it, 5 Hand it over. Advancing the model changes the box; the ring does not change.';
+var LBL='A box in the middle, labelled with a model release, inside a ring of five stops: 1 Predicts, 2 Shape it, 3 Reads your file, 4 Answer for it, 5 Hand it over. Advancing the model changes the box; the ring does not change.';
 
 var gen=0,nAdv=0,cur=-1,seen=[0,0,0,0,0],run=null,mode='start',cw=BW[0],ch=BH[0];
 
@@ -8035,7 +8056,7 @@ var LIB=[
  {n:'compliance-check',d:'Reads any outgoing text for promises, performance claims and missing disclosures before it leaves.',kw:['email','letter','post','send','compliance','approve','marketing','claim','guarantee','performance','recap']},
  {n:'limits-lookup',d:'Current-year contribution limits, deadlines and required minimums, each with its dated source.',kw:['limit','limits','contribution','contributions','rmd','401','401k','ira','roth','cutoff','2026','2027','catch'],cites:true},
  {n:'trust-reader',d:'Summarises a trust or will by provision, quoting the page each point comes from.',kw:['trust','trusts','a will','the will','wills','estate','provision','provisions','trustee','document','beneficiary','beneficiaries'],cites:true},
- {n:'tax-memo',d:'A research memo on one tax question, on the two newest model generations only, scored against a five-check scorecard.',kw:['tax','memo','basis','gain','deduction','section','capital','loss'],cites:true},
+ {n:'tax-memo',d:'A research memo on one tax question, on the two newest model releases only, scored against a five-check scorecard.',kw:['tax','memo','basis','gain','deduction','section','capital','loss'],cites:true},
  {n:'paperwork-checklist',d:'The forms and signatures an account opening or transfer needs, in order.',kw:['open','account','transfer','form','forms','paperwork','acat','signature']},
  {n:'prospect-dossier',d:'What is public about a named prospect, every line cited, nothing inferred.',kw:['prospect','dossier','background','who is','research','logistics','company'],cites:true},
  {n:'fee-explainer',d:'Explains a fee, a benchmark or a performance line in plain words for one client.',kw:['fee','fees','cost','explain','benchmark','performance','why'],cites:true},
