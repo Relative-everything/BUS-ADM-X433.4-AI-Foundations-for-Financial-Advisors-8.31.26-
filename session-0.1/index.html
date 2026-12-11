@@ -2423,6 +2423,8 @@ function stdShow(id,lock,open){var b=$(id);if(!b)return function(){};
   b.addEventListener('click',go);onRevealAll(go);
   return function(){b.disabled=true}}
 var OTHER=' or use the other button to see the key without answering.';
+/* Number words for an empty lock's decline: "Nothing placed yet. Place all six first," */
+var NUMW=['no','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'];
 /* A box wider than its space says so and is a tab stop while it scrolls. */
 function scrollers(){all('.gapwrap,.copybox').forEach(function(w){
   if(w.scrollWidth>w.clientWidth+1){w.classList.add('scrolls');w.setAttribute('tabindex','0');w.setAttribute('role','region');if(!w.getAttribute('aria-label')){w.setAttribute('aria-label','Scrolls sideways');w.setAttribute('data-sl','1')}}
@@ -2546,17 +2548,17 @@ function choiceGrid(cfg){
     show($(cfg.out),true);if(cfg.after)cfg.after()}
   var off=stdShow(cfg.show,go,render);
   go.addEventListener('click',function(){if(checked)return;var n=count(),m=qs.length-n;
-    if(m){hint.textContent=n+' of '+qs.length+' '+cfg.unit+'. '+cfg.need+' the other '+(m===1?'one':m)+','+OTHER;return}
+    if(m){hint.textContent=(n?n+' of '+qs.length+' '+cfg.unit+'. '+cfg.need+' the other '+(m===1?'one':m)+' first,':cfg.none+' '+cfg.need+' all '+NUMW[qs.length]+' first,')+OTHER;return}
     off();render()});
   upd()}
-choiceGrid({root:'ncGrid',check:'ncCheck',show:'ncShow',hint:'ncHint',out:'ncOut',score:'ncScore',unit:'placed',need:'Place',
+choiceGrid({root:'ncGrid',check:'ncCheck',show:'ncShow',hint:'ncHint',out:'ncOut',score:'ncScore',unit:'placed',need:'Place',none:'Nothing placed yet.',
   names:{'in':'comes into the new chat','out':'stays behind'},
   line:function(r,t){return r+' of '+t+' placed where the product puts them.'}});
-choiceGrid({root:'ciGrid',check:'ciCheck',show:'ciShow',hint:'ciHint',out:'ciOut',score:'ciScore',unit:'placed',need:'Place',
+choiceGrid({root:'ciGrid',check:'ciCheck',show:'ciShow',hint:'ciHint',out:'ciOut',score:'ciScore',unit:'placed',need:'Place',none:'Nothing placed yet.',
   names:{acct:'account instructions',proj:'a project’s instructions',none:'not in any instructions'},
   line:function(r,t){return r+' of '+t+' match the key.'},
   after:function(){var s=$('starterText');if(s)s.classList.add('showkept')}});
-choiceGrid({root:'mmGrid',check:'mmCheck',show:'mmShow',hint:'mmHint',out:'mmOut',score:'mmScore',unit:'cells filled',need:'Fill',
+choiceGrid({root:'mmGrid',check:'mmCheck',show:'mmShow',hint:'mmHint',out:'mmOut',score:'mmScore',unit:'cells filled',need:'Fill',none:'No cell filled yet.',
   names:{y:'yes',n:'no'},
   line:function(r,t){return r+' of '+t+' cells match the key.'},
   after:function(){show($('mmFixed'),true)}});
@@ -2835,7 +2837,7 @@ var BL={guess:null,mins:null};
     show($('vocabCard'),true);mark('g10')}
   var off=stdShow('vcShow',go,render);
   go.addEventListener('click',function(){if(checked)return;var k=n();
-    if(k<12){$('vocabCount').textContent=k+' of 12 chosen. Choose the other '+(12-k===1?'one':12-k)+','+OTHER;return}
+    if(k<12){$('vocabCount').textContent=(k?k+' of 12 chosen. Choose the other '+(12-k===1?'one':12-k)+' first,':'Nothing chosen yet. Choose all twelve first,')+OTHER;return}
     off();render()});
 })();
 
@@ -2869,7 +2871,7 @@ function stRefresh(){var sp=$('stPlan');if(!sp)return;
     show(li.querySelector('.reread'),marks[i]===0);bar()})})});
   var off=stdShow('rdSkip',go,render);
   go.addEventListener('click',function(){if(shown)return;var k=n();
-    if(k<4){$('rdHint').textContent=k+' of 4 written. Write the other '+(4-k===1?'one':4-k)+','+OTHER;return}
+    if(k<4){$('rdHint').textContent=(k?k+' of 4 written. Write the other '+(4-k===1?'one':4-k)+' first,':'Nothing written yet. Write all four first,')+OTHER;return}
     off();render()});
 })();
 stRefresh();scrollers();
