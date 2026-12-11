@@ -2284,6 +2284,7 @@ svg [data-drop].drop-over{stroke:var(--on);stroke-width:3;fill:var(--on-bg)}
 @media (max-width:860px){#sE5 .sE5-stage{grid-template-columns:1fr}}
 #sE5 .sE5-L,#sE5 .sE5-R{min-width:0}
 #sE5 .sE5-vote{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#sE5 .sE5-vote[hidden]{display:none}   /* Pass L: the second vote opens at step 4 (or after the key), not at load */
 @media (max-width:560px){#sE5 .sE5-vote{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #sE5 .sE5-vote .btn{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;text-transform:none;letter-spacing:0;font-size:var(--fs-label);padding:9px 10px;line-height:1.3}
 #sE5 .sE5-vote .btn b{font-family:var(--font-ui);font-size:var(--fs-label);color:var(--muted);font-weight:600}
@@ -2702,6 +2703,8 @@ details.fold>.foldin>.panel{border:0;padding:0;margin:0;background:transparent;b
    follows Case 5, one breakpoint: shown from 860 px up, never below, pressed or not (a phone has no Shift key) */
 @media (max-width:640px){input[type=range]{min-height:40px;margin:2px 0}#caseBtn,#topbar .casebtn{min-height:40px}}
 @media (max-width:859px){body #ovr,body.reveal #ovr{display:none}}
+/* the label is a screen control: never printed, whatever the width (the rule above it at 860 px up would otherwise win) */
+@media print{body #ovr,body.reveal #ovr,body:not(.reveal) #ovr{display:none}}
 /* P7-S5-15: under 480 px the bridge strip wraps to rows of two, so no stop label breaks word by word */
 @media (max-width:480px){#bridgeStrip .strip .cell{flex:1 1 40%;min-width:128px}}
 /* P7-S5-35: under 480 px a placed file's name takes its own line and the note wraps under it */
@@ -3192,7 +3195,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <div class="panel" data-task="t-s0" data-comp="retrieval-bridge" data-commit-in="button.btn.sel">
     <span class="do">Retrieval bridge: 4 minutes</span>
     <h4>Four Sessions, Four Questions</h4>
-    <p class="hint">No notes. One question from each session so far, four options each. Your first click locks the answer and opens the key beside it, and its stop on the ring lights. Guess: a wrong pick you committed to tells you which habit to rehearse in this session.</p>
+    <p class="hint">No notes. One question from each session so far. Your first click locks the answer, opens its key and lights its stop on the ring. Guess if unsure: a wrong pick shows which habit to rehearse.</p>
     <div class="quiz" id="bridgeQuiz" style="margin:0;border:none;padding:0"></div>
     <span class="score" id="bridgeScore" aria-live="polite"></span>
     <span class="striplab">The five stops &middot; a tick or a cross lands as each answer locks</span>
@@ -3223,7 +3226,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     </div>
     <p class="hint" style="margin:12px 0 0">The ladder of the first four sessions ended at what an unchecked answer costs you. This session hands the whole ladder to a stranger, and asks who notices when the model itself changes.</p>
   <ul class="pts" style="margin-top:12px">
-    <li><b>This session&rsquo;s four verbs.</b> Explain what a workflow is made of, break it on purpose, improve it in a way you can defend, and say what stays yours. Each talk tonight does all four with a workflow its presenter did not build.</li>
+    <li><b>This session&rsquo;s four verbs.</b> Explain what a workflow is made of, break it on purpose, improve it in a way you can defend, and say what stays yours. Each talk in this session does all four with a workflow its presenter did not build.</li>
     <li><b>Why a stranger.</b> The builder&rsquo;s memory fills every gap in the builder&rsquo;s own package. Only a cold run (a first run by someone who has only the written package) finds them.</li>
   </ul>
   </div>
@@ -3282,7 +3285,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   <p class="src">The five-session frame and the Coles are constructed for this course <span class="conf l" data-src="src-case">L</span>. The four bridge questions restate what Sessions 1 to 4 teach; question 2&rsquo;s four names are Google&rsquo;s <span class="conf h" data-src="src-google-ptcf">H</span>.</p>
 
-  <div class="check" data-gate="g1"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Answer all four recall questions, then read the stop you missed.</div></div>
+  <div class="check" data-gate="g1"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Answer all four recall questions.</div></div>
 
 </section>
 
@@ -3923,7 +3926,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <section class="slide" id="s5" data-nav="Measure it">
   <div class="eyebrow"><span>03 &middot; Measure it</span><span class="mins">6 min</span></div>
   <h2>Felt Faster Is Not Faster</h2>
-  <p class="big">People cannot feel whether AI made them faster. Only a clock and a baseline can say. A baseline is the time the task took you before. Guess what one clock said, then what one survey found, then put numbers on a task of your own.</p>
+  <p class="big">People cannot feel whether AI made them faster. Only a clock and a baseline can say; a baseline is the time the task took you before. Guess what one clock said, then what one survey found.</p>
 
   <div class="panel" data-task="t-s5" data-comp="estimate-then-reveal">
     <span class="do">Do this now: 2 minutes</span>
@@ -3942,6 +3945,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <div id="s5Ctx" class="hbplot" style="padding:4px 0 0"></div>
       <p class="s5-ctxcap">Four studies, four different measures. There is no average. Writing and consulting got faster, support handled more per hour, expert coding got slower, and none were planning tasks.</p>
       <ul class="pts" style="margin-top:12px">
+    <li><b>The baseline is the denominator.</b> Without the minutes it took you before, every saving is a feeling.</li>
     <li><b>Four trials, four measures.</b> Writing time fell about 40% <span class="conf m" data-src="src-noy-zhang">M</span>. Consulting tasks were finished 25.1% more quickly <span class="conf m" data-src="src-dellacqua">M</span>. Support agents resolved 14% more issues an hour <span class="conf m" data-src="src-brynjolfsson">M</span>. Experienced developers took 19% longer, in a study run in early 2025 that its authors now call out of date <span class="conf m" data-src="src-metr-2025">M</span>. None were planning tasks.</li>
     <li><b>Inside and outside the frontier.</b> The frontier is the edge of what the model does well. On 18 tasks inside it, people with AI completed 12.2% more tasks and did them 25.1% more quickly. On one task chosen to be outside it, they were 19% less likely to produce correct solutions <span class="conf m" data-src="src-dellacqua">M</span>.</li>
       </ul>
@@ -3952,7 +3956,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <div class="panel" data-task="t-s8" data-comp="distribution-picker">
     <span class="do">Then this: 2 minutes</span>
     <h4>Where Did the Effort Stay?</h4>
-    <p class="hint" style="max-width:74ch">Lee and colleagues asked 319 knowledge workers about six kinds of thinking. For each example of their own AI use, they said whether using AI meant less effort on that kind. One of the six had far fewer &ldquo;less effort&rdquo; answers than the rest. Pick it, lock, and see the six bars.</p>
+    <p class="hint" style="max-width:74ch">Lee and colleagues asked 319 knowledge workers about six kinds of thinking: for each example of their own AI use, did AI mean less effort on that kind? One of the six had far fewer &ldquo;less effort&rdquo; answers than the rest. Pick it and lock.</p>
     <div id="s8Pick" class="pkrow" role="group" aria-label="Six kinds of thinking. Pick the one with the fewest less-effort answers."></div>
     <div class="row"><button class="btn" id="s8Lock" type="button" data-empty data-commit>Lock my pick</button><button class="btn ghost mini" id="s8Show" type="button">Show the key without answering</button></div>
     <p id="s8Msg" class="dim cmsg" role="status" aria-live="polite">Pick one of the six.</p>
@@ -3994,10 +3998,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <p class="s5-after">Now stop estimating: time the next one with a clock.</p>
   </div>
   </div></details>
-
-  <ul class="pts">
-    <li><b>The baseline is the denominator.</b> Without the minutes it took you before, every saving is a feeling.</li>
-  </ul>
 
   <p class="src">Noy and Zhang (2023), Science, reached through consistent secondary reports <span class="conf m" data-src="src-noy-zhang">M</span>. Dell&rsquo;Acqua and colleagues (2023), Harvard Business School Working Paper 24-013: the abstract, read 8 December 2026 <span class="conf m" data-src="src-dellacqua">M</span>. Brynjolfsson, Li and Raymond (2023), NBER Working Paper 31161: the abstract, read 7 December 2026 <span class="conf m" data-src="src-brynjolfsson">M</span>. METR (2025), Measuring the impact of early-2025 AI on experienced open-source developer productivity, read 8 December 2026 with its own out-of-date notice and its follow-up of 24 February 2026 <span class="conf m" data-src="src-metr-2025">M</span>. Lee, Sarkar, Tankelevitch, Drosos, Rintel, Banks and Wilson (2025), CHI: the survey design, the coefficients in Table 4, the effort shares and the three shifts; opened in full <span class="conf h" data-src="src-lee-cognitive" data-fact="lee-2025-critical-thinking">H</span>. Self-reported and cross-sectional (one survey, at one time): it measures what workers said, not whether they were right. Your task&rsquo;s starting values are examples <span class="conf l" data-src="src-case">L</span>.</p>
 
@@ -4241,8 +4241,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     </div>
   </div>
 
-  <div class="card" id="e5Back">
-    <span class="num">Five sessions, one workflow</span>
+  <details class="fold" id="e5BackFold"><summary>Five sessions, one workflow <small>(the habit each session left)</small></summary><div class="foldin">
+  <div class="panel" id="e5Back">
+    <span class="plab">Five sessions, one workflow</span>
     <p style="max-width:74ch">The course started with how the tool works and ended with a workflow someone else can run. Each session left one habit, and this session used all four of the earlier ones.</p>
     <ul class="pts" style="margin-top:8px">
       <li><b>Session 1, sampling.</b> The same question can return a different answer on each run, so one answer is a draft, not a fact.</li>
@@ -4253,6 +4254,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     </ul>
     <p class="dim" style="max-width:74ch">The model you used this term will be replaced. The five habits do not depend on which one answers.</p>
   </div>
+  </div></details>
 
   <!-- READINGS:BEGIN s6 -->
 <!-- generated by scripts/build-readings.mjs from docs/next-term/readings.json · 0 item(s) · do not edit between the sentinels -->
@@ -8794,7 +8796,7 @@ function reposition(){
 }
 
 /* ---------- votes ---------- */
-var vote=[null,null];
+var vote=[null,null],keyShown=false;
 function buildVote(host,which,onPick){
   OPTS.forEach(function(o){
     var b=document.createElement('button');b.type='button';b.className='btn sel';b.setAttribute('aria-pressed','false');
@@ -8831,7 +8833,7 @@ if(v2)buildVote(v2,1,function(o){
   if(out2){out2.hidden=false;out2.className='mpanel has';
     out2.innerHTML='<span class="hd">Both votes</span>First: <b>'+esc(a)+'</b>. Second: <b>'+esc(b)+'</b>. '+(moved?'A changed vote is a finding: say which card or which line of the complication moved it.':'An unchanged vote is a finding too, if you can say what the complication did not move.')+'<br><br>The sentence to carry: what you do that the tool does not, said to a client in one line.';}
   var af=$('e5After');if(af)af.style.display='block';
-  if(typeof mark==='function')mark('ga5');
+  if(!keyShown&&typeof mark==='function')mark('ga5');   /* a second vote cast after the key was shown (the button or Shift+U) earns no cue */
 });
 
 /* ---------- step 2: both cases ---------- */
@@ -8876,12 +8878,14 @@ if(bT)bT.onclick=twist;
 if(bA)bA.onclick=again;
 /* the show path: both cases and the complication open with no vote cast; no vote is cast by script */
 function voteShow(){try{
+  keyShown=true;
   setEmpty(v1.closest?v1.closest('[data-task]'):null,true);
   if(vote[0]===null){vote[0]='';all('button',v1).forEach(function(x){x.setAttribute('aria-disabled','true')});
    out1.className='mpanel has';out1.innerHTML='<span class="hd">Your first vote</span>No vote cast. Both cases and the complication are open below.';
    cap.textContent='Shown without a vote.'}
   cases(true);twist();
   if(bA)bA.classList.add('hidden');
+  if(v2)v2.hidden=false;
   var af=$('e5After');if(af)af.style.display='block';
 }catch(e){}}
 REVEALS.push(voteShow);mkShow($('e5VoteShow'),voteShow,$('e5VoteMsg'));
