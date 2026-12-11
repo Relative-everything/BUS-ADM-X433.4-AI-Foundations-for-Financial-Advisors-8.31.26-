@@ -1,0 +1,7 @@
+## Pass RH: residual fixes for Session 0.1, Session 1 and Case 1
+
+Branch `overhaul/pass-RH`, from 4476b2e (Passes H, S and the documentation pass merged). Work list: the Pass H residuals in `findings/P9-verify-H.md` that touch these three pages (H-V01, H-V03 to H-V07); H-V02 belongs to Pass RS and H-V08 to Pass RD. The branch already existed at 4476b2e, held by the stale worktree `.claude/worktrees/wf_57dc16ab-520-1` with no commits and no uncommitted edits to this pass's files; this editor checked it out in `.claude/worktrees/wf_227638a4-c65-1` (`--ignore-other-worktrees`). The fast gate was green at 4476b2e before the first edit.
+
+| What | Where | Commit |
+|---|---|---|
+| H-V01. The short path in section 00 named sections 00, 02, 03, 09 and 11 as "the ones Session 1 leans on"; Session 1's four bridge items point back to setup sections 01 and 02 (item 1), 03 and 08 (item 2), 05 (item 3), 07 and 08 (item 4). It now reads "If you have 51 minutes, not 80: sections 00, 01, 02, 03, 05, 07 and 08 are the ones Session 1 leans on, and 09 is the one Session 2 asks for", the sum of the page's chips (9+7+6+8+6+4+7+4 = 51; those sections measure 51.0). Session 2 asks for the section 09 baseline at 4476b2e and on `overhaul/pass-I`. Notes line 28 says the same and how the path was derived. Section 00 re-measured: 705 to 716 visible words, 8.5 to 8.6 minutes, chip 9 kept; page 80.1 measured, 80 printed. | `session-0.1/index.html`, `instructor-notes/session-0.1.md` | 658ac23 |
