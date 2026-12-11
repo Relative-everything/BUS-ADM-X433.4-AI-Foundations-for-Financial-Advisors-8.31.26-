@@ -5,7 +5,7 @@ the next run overwrites it.** To change an entry, change `SOURCES.md`. To change
 a reference count, change where the corpus cites the source — the counts here are
 read off the chips, never typed.
 
-**174 works, 907 references across 11 lessons.** 158 are
+**174 works, 909 references across 11 lessons.** 158 are
 cited by at least one claim; 16 are listed by a lesson without carrying a
 chip, and the reason each is exempt — or is not — is in the second table.
 
@@ -2808,8 +2808,8 @@ Images that look benign at full size reveal an instruction once the AI platform 
 | Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **12** |
-| Cited in | case-4 `#next` ×2 · S1 `#s1` · S3 `#sPol` · S4 `#s1` ×3 · S4 `#s9` · S4 `#sCR` ×3 · S5 `#s6` |
+| **Total references** | **13** |
+| Cited in | case-4 `#next` ×2 · S1 `#s1` · S1 `#s13` · S3 `#sPol` · S4 `#s1` ×3 · S4 `#s9` · S4 `#sCR` ×3 · S5 `#s6` |
 
 The 2024 amendments, read in the Federal Register (89 FR 47688, published 3 June 2024) and the codified text: a written incident response program with three procedures, 17 CFR 248.30(a)(3); customer notice "as soon as practicable, but not later than 30 days, after becoming aware that unauthorized access to or use of customer information has occurred or is reasonably likely to have occurred", 248.30(a)(4)(iii); written policies and procedures reasonably designed to require oversight of service providers and to ensure they notify the covered institution "as soon as possible, but no later than 72 hours after becoming aware that a breach in security has occurred resulting in unauthorized access to a customer information system maintained by the service provider", 248.30(a)(5)(i); recordkeeping. The definition and scope limits of nonpublic personal information at 17 CFR 248.3. The release gives compliance periods of 18 and 24 months after publication; the calendar dates 3 December 2025 and 3 June 2026 are from the SEC compliance guide (src-regsp-guide).
 
@@ -2941,8 +2941,8 @@ The compliance dates of the 2024 amendments, 3 December 2025 for larger entities
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **15** |
-| Cited in | S3 `#sPol` · S3 `#s16` · S4 `#s1` ×3 · S4 `#s7` · S4 `#sAud` ×2 · S4 `#sDF` · S4 `#s9` ×2 · S4 `#sCR` ×4 |
+| **Total references** | **16** |
+| Cited in | S1 `#s13` · S3 `#sPol` · S3 `#s16` · S4 `#s1` ×3 · S4 `#s7` · S4 `#sAud` ×2 · S4 `#sDF` · S4 `#s9` ×2 · S4 `#sCR` ×4 |
 
 §VII, Risk Areas Impacting Various Market Participants. A.1 cybersecurity, including ransomware, data loss prevention, incident response and third-party service providers; A.2 emerging financial technology, where the document calls AI "super intelligence (SI)": preparation for SI-related cyberattacks such as SI-generated phishing and synthetic or deepfake voice and video, policies and procedures relating to monitoring SI, and whether representations are fair and accurate; A.3 Regulation S-ID and Regulation S-P, including customer notification procedures and oversight of service providers under the amended rule. The disclaimer page states the document "has no legal force or effect".
 
