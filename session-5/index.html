@@ -1505,6 +1505,7 @@ svg [data-drop].drop-over{stroke:var(--on);stroke-width:3;fill:var(--on-bg)}
 #s3 .s3-tile.s3-miss{background:var(--card);border:1.5px dashed var(--warn);color:var(--warn)}
 #s3 .s3-tile.s3-pass{background:var(--card);color:var(--muted)}
 #s3 .s3-tile.s3-pass .s3-tag{color:var(--on)}
+#s3 .s3-tile.s3-broke{background:var(--card);border:1.5px solid var(--warn);color:var(--warn)}
 
 /* the figure */
 #s3 .s3-fig{width:100%;height:auto;display:block;margin-top:4px}
@@ -1908,6 +1909,7 @@ svg [data-drop].drop-over{stroke:var(--on);stroke-width:3;fill:var(--on-bg)}
 #sE1 .sE1-act.ok{fill:var(--on)}
 #sE1 .sE1-act.under{fill:var(--gold)}
 #sE1 .sE1-act.over{fill:var(--warn)}
+#sE1 .sE1-act.plan{fill:var(--off);opacity:.55}
 #sE1 .sE1-dv{font-family:var(--font-code);font-weight:700;font-size:13px;paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
 #sE1 .sE1-dv.ok{fill:var(--on)}
 #sE1 .sE1-dv.under{fill:var(--gold)}
@@ -3284,7 +3286,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <div id="c5Out2" class="fbk" aria-live="polite"></div>
     </div>
 
-    <span class="plab c5-tl">The room, in a live session &middot; type the poll counts for call 1 and call 2</span>
+    <span class="plab c5-tl">Counts from a group, if you have them &middot; type them in for call 1 and call 2</span>
     <div class="row c5-tally" id="c5TallyIn"></div>
     <div class="dist" id="c5TallyBars"></div>
     <div class="row c5-tally" id="c5TallyIn2"></div>
@@ -3469,7 +3471,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       </div>
     </div>
     <div class="row s1-advrow">
-      <button class="btn" id="s1Adv" type="button" disabled aria-disabled="true">Advance the model &#9656;</button>
+      <button class="btn" id="s1Adv" type="button">Advance the model &#9656;</button>
       <span class="s1-genlab" id="s1GenLab" aria-live="polite">Both slots are empty.</span>
       <button class="btn ghost mini" id="s1Reset" type="button">Start again</button>
     </div>
@@ -3506,7 +3508,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   <p class="big">Every failure this course showed you is one of five kinds. Sort ten of them, and you have a diagnosis sheet for any workflow.</p>
 
-  <div class="panel" data-task="t-sE3" data-comp="multi-column-sorter" data-commit-in=".lbox,.sE3-col">
+  <div class="panel" data-task="t-sE3" data-comp="multi-column-sorter" data-commit-in=".lbox,.sE3-col,[data-dropped]">
     <span class="do">Do this now: 6 minutes</span>
     <h4>Ten Failures, Five Kinds</h4>
     <p class="hint">Click a failure, then the kind it is. Each lands with a tick or a cross and a one-line why.</p>
@@ -3561,7 +3563,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       </div>
       <div class="sE4-side">
         <div class="sE4-calls" id="e4Calls" role="group" aria-label="Your call on this sentence">
-          <button class="btn sel mini" type="button" data-k="a" aria-pressed="false"><span class="sE4-bt">(a) Understood: that is how I built it</span><span class="sE4-g" aria-hidden="true"></span></button>
+          <button class="btn sel mini" type="button" data-k="a" aria-pressed="false"><span class="sE4-bt">(a) Understood: they read it right, or improved it</span><span class="sE4-g" aria-hidden="true"></span></button>
           <button class="btn sel mini" type="button" data-k="b" aria-pressed="false"><span class="sE4-bt">(b) Missed: the package says otherwise</span><span class="sE4-g" aria-hidden="true"></span></button>
           <button class="btn sel mini" type="button" data-k="c" aria-pressed="false"><span class="sE4-bt">(c) My package failed them: it never said</span><span class="sE4-g" aria-hidden="true"></span></button>
         </div>
@@ -3594,7 +3596,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   <p class="dim" style="font-size:var(--fs-control)"><b>What a handoff package holds.</b> The Part 1 handoff package is one .zip file. It holds readme.txt, the workflow/ folder, the samples/ folder and selfcheck.txt. The readme.txt is plain text with twelve headings, in this order: TASK; WHO RUNS IT; TOOL, PLAN, MODEL, EFFORT SETTING; SETUP STEPS (numbered); INPUTS (the format, and where the sample inputs are); HOW TO RUN (the exact starter prompt); EXPECTED OUTPUT; VERIFICATION STEPS; WHERE A HUMAN MUST DECIDE; TWO FAILURE MODES YOU HIT; BASELINE VS AI TIME (baseline from your worksheet); DATA-HANDLING NOTE (the fields to remove or pseudonymize before real use). The workflow/ folder holds the skill .zip, or the prompt files and project instructions as .txt, plus any supporting files. The samples/ folder holds synthetic inputs for at least two different clients, and the output each one produced. The selfcheck.txt is your own cold run: a fresh chat or project with memory off, following only readme.txt, both samples run, every link opened, and the result of each check. The build transcript is not in this package; it goes with Part 2.</p>
 
-  <div class="panel" data-task="t-s2" data-comp="click-map-explorer">
+  <div class="panel" data-task="t-s2" data-comp="click-map-explorer" data-commit-in=".s2-slot">
     <span class="do">Do this now: 3 minutes</span>
     <h4>Tag the Five Design Choices</h4>
     <p class="hint">Click a phrase in the package, then the design choice it belongs to. Two slots will stay empty.</p>
@@ -3658,7 +3660,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   <p class="src">Google (2024), Prompting guide 101: the Persona, Task, Context, Format names <span class="conf h" data-src="src-google-ptcf">H</span>. The package is constructed for this lesson, with its gaps on purpose <span class="conf l" data-src="src-case">L</span>.</p>
 
-  <div class="check" data-gate="g3"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Place every phrase, copy the four-line explanation, then sort the eight loose files.</div></div>
+  <div class="check" data-gate="g3"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Place every phrase and check both empty slots, then sort the eight loose files.</div></div>
 </section>
 
 <section class="slide apx" id="s3" data-nav="E8 &middot; Break it" data-insert-after="s1" data-tier="standard">
@@ -3857,7 +3859,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       </div>
       <div class="row sE1-ctl" role="group" aria-label="Clock controls">
         <button class="btn" id="e1Start" type="button">Start the clock</button>
-        <button class="btn ghost" id="e1Next" type="button" disabled aria-disabled="true">Next beat &#9656;</button>
+        <button class="btn ghost" id="e1Next" type="button" disabled aria-disabled="true" data-commit>Next beat &#9656;</button>
         <button class="btn ghost mini" id="e1Reset" type="button">Start again</button>
         <button class="btn ghost mini" id="e1Show" type="button">Show the key without answering</button>
       </div>
@@ -3976,7 +3978,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <h2>The Cole Meeting: Eight Moments</h2>
   <p class="big">Eight moments from one client meeting. A tool can draft some of them. The ones it cannot are where the relationship is made or lost.</p>
 
-  <div class="panel" data-task="t-s7" data-comp="two-bucket-sorter" data-commit-in=".lbox">
+  <div class="panel" data-task="t-s7" data-comp="two-bucket-sorter" data-commit-in=".lbox,[data-dropped]">
     <span class="do">Do this now: 3 minutes</span>
     <h4>Tool, or Only You?</h4>
     <p class="hint">Click a moment, then the bucket. The meeting on the right fills in as you go. Or drag the moment onto its bucket.</p>
@@ -4027,7 +4029,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <p class="backl"><a href="#s7">Back to section 04, what stays human</a></p>
   <p class="big">Whatever the new tool is, the same four questions apply: what goes in, where it goes, how you check it, what you keep. A vendor&rsquo;s adviser plugin and a client&rsquo;s own linked assistant answer them very differently. Wire each tool to what it reads and where that goes, and the four answers write themselves.</p>
 
-  <div class="panel" data-task="t-s6" data-comp="builder-assembler" data-commit-in=".s6-chip.dst,.s6-port.dst">
+  <div class="panel" data-task="t-s6" data-comp="builder-assembler" data-commit-in=".s6-port,[data-dropped]">
     <span class="do">Do this now: 4 minutes</span>
     <h4>Wire the Desk</h4>
     <p class="hint">For each tool, drag what it reads onto its left port and where that goes onto its right port. Or click a chip, then a port. A right pair lights the wire and writes the four answers; a wrong pair bounces with a why.</p>
@@ -4309,7 +4311,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     </div>
 
   <p style="font-size:var(--fs-small)">The Cole household is synthetic and constructed for this course as a classroom anchor only. No real client data appears anywhere in this document. Figures that move &mdash; model prices, capability benchmarks, regulatory dates &mdash; carry an as-of date where they appear. Verify every benchmark, price and compliance date against the primary source before relying on it outside this classroom.</p>
-  <p class="stamp">Last updated 2026-12-10. <a href="../changelog/">What changed</a></p>
+  <p class="stamp">Last updated 2026-12-11. <a href="../changelog/index.html">What changed</a> &middot; <a href="../index.html">Course hub</a></p>
 
   </div>
 </footer>
@@ -4339,14 +4341,19 @@ var REVEALS=[];
 function mkSorter(cfg){
  var L=cfg.list,B=cfg.boxes,O=cfg.out,K=cfg.key,items=cfg.items,bk=cfg.buckets;
  if(!L||!B||!O)return null;
- var sel=-1,placed={},score=0,lboxes=[],auto={},nAuto=0;
+ var sel=-1,placed={},score=0,lboxes=[],auto={},nAuto=0,shown=false,H=L.closest?L.closest('[data-commit-in]'):null;
+ /* the outline counts a bucket press only while an item is in hand, and nothing once the key is shown (P7-S5-01) */
+ function hold(){lboxes.forEach(function(b){setEmpty(b.el,shown||sel<0)});setEmpty(H,shown)}
  function nameOf(k){for(var i=0;i<bk.length;i++)if(bk[i].k===k)return (i+1)+' · '+bk[i].t;return k}
  function draw(){
   var done=Object.keys(placed).length;
   O.className='mpanel'+(done?' has':'');
-  O.innerHTML='<span class="hd">'+esc(cfg.label||'Progress')+'</span>'+done+' of '+items.length+' placed'+(done?' · '+score+' right':'')+'.'+
+  var mine=done-nAuto;
+  /* the show path does not score a blank: items the key placed are counted apart (P7-S5-34) */
+  O.innerHTML='<span class="hd">'+esc(cfg.label||'Progress')+'</span>'+(nAuto?(mine?mine+' placed by you · '+score+' right · ':'')+nAuto+' shown by the key':done+' of '+items.length+' placed'+(done?' · '+score+' right':''))+'.'+
    (sel>=0?'<br><span class="good">Selected: '+(sel+1)+'. '+esc(items[sel].t)+'</span><br><span class="good">Now click the bucket it belongs in, or drag the item onto it.</span>':
-    (done<items.length?'<br>Click an item, then the bucket it belongs in, or drag it there.':'<br><span class="good">All placed. The key is below.</span>'));
+    (done<items.length?'<br>Click an item, then the bucket it belongs in, or drag it there.':'<br><span class="good">'+(nAuto?'The key is below.':'All placed. The key is below.')+'</span>'));
+  hold();
  }
  function showKey(){
   if(!K)return;
@@ -4358,10 +4365,10 @@ function mkSorter(cfg){
   h+='<span class="hd">Score</span>'+(nAuto===items.length?'Key shown without an answer.':score+' of '+(items.length-nAuto)+(nAuto?' placed by you; '+nAuto+' shown by the key':''))+(cfg.after?'<br><br>'+cfg.after:'');
   K.className='mpanel has keyhide';K.innerHTML=h;K.style.display='block';
  }
- function fire(i,k,ok){
+ function fire(i,k,ok,by){
   var ev=null;
-  try{ev=new CustomEvent('sorter:placed',{bubbles:false,detail:{i:i,k:k,ok:ok}})}
-  catch(e){try{ev=document.createEvent('CustomEvent');ev.initCustomEvent('sorter:placed',false,false,{i:i,k:k,ok:ok})}catch(e2){ev=null}}
+  try{ev=new CustomEvent('sorter:placed',{bubbles:false,detail:{i:i,k:k,ok:ok,by:!!by}})}
+  catch(e){try{ev=document.createEvent('CustomEvent');ev.initCustomEvent('sorter:placed',false,false,{i:i,k:k,ok:ok,by:!!by})}catch(e2){ev=null}}
   if(ev)try{L.dispatchEvent(ev)}catch(e3){}
  }
  /* one placement, by click or by drop */
@@ -4378,7 +4385,7 @@ function mkSorter(cfg){
   if(ch){ch.classList.remove('act');ch.classList.add('done');ch.setAttribute('aria-pressed','false')}
   if(sel===i)sel=-1;
   draw();
-  fire(i,k,ok);
+  fire(i,k,ok,byKey);
   if(Object.keys(placed).length===items.length){showKey();if(cfg.gate&&typeof mark==='function')mark(cfg.gate)}
  }
  items.forEach(function(p,i){var b=document.createElement('button');b.className='chip';b.type='button';b.textContent=(i+1)+'. '+p.t;
@@ -4396,10 +4403,10 @@ function mkSorter(cfg){
   root:L,
   item:function(t){var c=t&&t.closest?t.closest('.chip[data-drag]'):null;if(!c||c.parentNode!==L)return null;var i=[].slice.call(L.children).indexOf(c);return (i>=0&&placed[i]===undefined)?{el:c,data:i}:null},
   targets:function(){return lboxes.map(function(b){return {el:b.el,data:b.k}})},
-  onDrop:function(i,k){placeItem(i,k)}
+  onDrop:function(i,k){placeItem(i,k)},commit:true
  });
  /* the show path: every unplaced item goes where it belongs, marked as shown, never by a scripted click */
- function showAll(){items.forEach(function(p,i){if(placed[i]===undefined)placeItem(i,p.k,true)});showKey()}
+ function showAll(){shown=true;items.forEach(function(p,i){if(placed[i]===undefined)placeItem(i,p.k,true)});hold();showKey()}
  draw();REVEALS.push(showAll);
  if(cfg.show)mkShow(cfg.show,showAll,cfg.showMsg);
  return {showKey:showKey,place:placeItem,showAll:showAll};
@@ -4558,8 +4565,11 @@ var CHIPCASE='<span class="conf l" data-src="src-case">L</span>';
    keeps the course's click-this-then-click-that path, and both call the beat's own place(); the
    kit never judges anything. In jsdom there are no rectangles and no pointer events, so the DOM
    checks drive the click path and the Chromium click-through drives one real drag per beat.
-   mkDrag({root, item(target)->{el,data}|null, targets()->[{el,data}], onDrop(itemData,targetData,itemEl,targetEl), onMiss(itemData)})
-   Items carry data-drag; targets carry data-drop; the hovered target carries .drop-over. ===== */
+   mkDrag({root, item(target)->{el,data}|null, targets()->[{el,data}], onDrop(itemData,targetData,itemEl,targetEl), onMiss(itemData), commit})
+   Items carry data-drag; targets carry data-drop; the hovered target carries .drop-over. Where the drop answers
+   the task (commit: true, and onDrop does not return false), the dropped item carries data-dropped until the
+   click a browser fires after a mouse drop has passed the outline, which listens on the section: so a mouse drop
+   earns the task's check as a click on the bucket does (Pass L). A touch drop fires no click and earns none. ===== */
 function mkDrag(cfg){
  var root=cfg.root;if(!root||!root.addEventListener)return null;
  var cur=null,ghost=null,over=null,tg=[],suppress=0;
@@ -4626,13 +4636,16 @@ function mkDrag(cfg){
    var it=cur,t=over;
    suppress=Date.now();   /* only the click the browser fires right after this drop is swallowed */
    cleanup();
-   if(t){try{cfg.onDrop(it.data,t.data,it.el,t.el)}catch(err){try{console.warn('drop failed:',err&&err.message)}catch(_){}}}
+   if(t){var r;try{r=cfg.onDrop(it.data,t.data,it.el,t.el)}catch(err){r=false;try{console.warn('drop failed:',err&&err.message)}catch(_){}}
+    if(cfg.commit&&r!==false&&it.el&&it.el.setAttribute){var de=it.el;de.setAttribute('data-dropped','');setTimeout(function(){de.removeAttribute('data-dropped')},400)}}
    else if(cfg.onMiss){try{cfg.onMiss(it.data,it.el)}catch(err2){}}
   }catch(err3){cleanup()}
  }
  function onCancel(){cleanup()}
- /* the click a browser fires after a completed drag would re-select the item: swallow that one */
- document.addEventListener('click',function(e){var t=suppress;suppress=0;if(t&&Date.now()-t<400){e.stopPropagation();e.preventDefault()}},true);
+ /* the click a browser fires after a completed drag would re-select the item: swallow that one, on the root,
+    after the outline (on the section, above it) has seen it */
+ root.addEventListener('click',function(e){var t=suppress;suppress=0;if(t&&Date.now()-t<400){e.stopPropagation();e.preventDefault();
+   var d=e.target&&e.target.closest?e.target.closest('[data-dropped]'):null;if(d)d.removeAttribute('data-dropped')}},true);
  root.addEventListener('pointerdown',onDown);
  return {cancel:cleanup};
 }
@@ -4701,7 +4714,7 @@ document.addEventListener('keydown',function(e){
      this the override fired from inside a text box, and a capital U revealed
      every withheld panel. */
   var ae=document.activeElement,tg=(ae&&ae.tagName)||'';
-  if(tg==='TEXTAREA'||tg==='INPUT'||(ae&&ae.isContentEditable))return;
+  if(tg==='TEXTAREA'||tg==='INPUT'||tg==='SELECT'||(ae&&ae.isContentEditable))return;
   if(e.shiftKey&&(e.key==='U'||e.key==='u')){
     /* one-way: the first press opens every key and the label says so; a second press does nothing.
        It earns no outline check and ticks no work-along cue (showing() switches the cues off). */
@@ -4709,8 +4722,10 @@ document.addEventListener('keydown',function(e){
     document.body.classList.add('reveal');
     $('ovr').textContent='Every key shown';
     [].slice.call(document.querySelectorAll('.keyhide')).forEach(function(el){el.style.display='block'});
-    [].slice.call(document.querySelectorAll('details.fold')).forEach(function(d){d.open=true});
+    [].slice.call(document.querySelectorAll('details.fold,details.s5-more,details.cf-det')).forEach(function(d){d.open=true});
     REVEALS.forEach(function(f){showing(f)});
+    /* the per-task "Show the key without answering" controls have nothing left to show: they go dead with the locks */
+    [].slice.call(document.querySelectorAll('button[id$="Show"],button[id$="Show2"]')).forEach(function(b){b.disabled=true});
   }});
 /* ===== Session 5 shared data. ONE sample workflow runs through Appendices E7, E8 and E9 (the old §02 to §04)
    and Appendices E1, E2 and E4, so it is defined once, here, and every section reads it.
@@ -5090,13 +5105,13 @@ var WHY=[
  {k:'d',t:'Nothing broke: the workflow is the prompt, and the prompt stayed the same.',on:-1}
 ];
 var TRUTH=1,WHYOK='a';
-var pickS=-1,pickW=null,locked=false;
+var pickS=-1,pickW=null,locked=false,answered1=false;   /* gCase needs both calls answered, as Case 5 does (P7-S5-02) */
 
 stepsEl.innerHTML=STEPS.map(function(s,i){return '<button type="button" class="vopt" data-cs="'+i+'" aria-pressed="false"><span class="vk">'+(i+1)+'</span><span>'+s.t+'</span></button>'}).join('');
 whyEl.innerHTML=WHY.map(function(w){return '<button type="button" class="vopt" data-cw="'+w.k+'" aria-pressed="false"><span class="vk">'+w.k+'</span><span>'+esc(w.t)+'</span></button>'}).join('');
-tin.innerHTML=STEPS.map(function(_,i){return '<label class="mono dim">Step '+(i+1)+' <input type="text" inputmode="numeric" id="c5Ct'+i+'" placeholder="0" aria-label="Poll count for step '+(i+1)+'"></label>'}).join('');
+tin.innerHTML=STEPS.map(function(_,i){return '<label class="mono dim">Step '+(i+1)+' <input type="text" inputmode="numeric" id="c5Ct'+i+'" placeholder="0" aria-label="Group count for step '+(i+1)+'"></label>'}).join('');
 var BANDS=['0 to 2','3 to 5','6 to 8'];
-if(tin2)tin2.innerHTML=BANDS.map(function(b,i){return '<label class="mono dim">'+b+' of 8 <input type="text" inputmode="numeric" id="c5Cb'+i+'" placeholder="0" aria-label="Poll count for a guess of '+b+' of 8"></label>'}).join('');
+if(tin2)tin2.innerHTML=BANDS.map(function(b,i){return '<label class="mono dim">'+b+' of 8 <input type="text" inputmode="numeric" id="c5Cb'+i+'" placeholder="0" aria-label="Group count for a guess of '+b+' of 8"></label>'}).join('');
 
 function paint(){
  all('[data-cs]',stepsEl).forEach(function(b){var on=(+b.getAttribute('data-cs')===pickS);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');if(locked)b.setAttribute('aria-disabled','true')});
@@ -5137,7 +5152,7 @@ function tally(){
   return '<div class="drow'+(i===0?' keep':'')+'"><span>'+b+(i===0?' · holds 1':'')+'</span><span class="dbar"><span style="width:'+q.toFixed(1)+'%"></span></span><span class="pv">'+q.toFixed(0)+'%</span></div>'}).join(''):'';
 }
 function show(committed){
- locked=true;
+ locked=true;answered1=!!committed;
  var d=committed?'<span class="cz">Your commitment · step '+(pickS+1)+', reason '+esc(pickW)+'</span>'+say():'<span class="cz">Opened without committing</span>Step 2 stopped first, for reason a.';
  d+='<div class="fx">The loud break is the cheap one: an error names itself. The quiet ones cannot be seen by reading the page, so what the firm writes down has to name the model, the date and the test.</div>';
  out.className='readout on';out.innerHTML=d;
@@ -5176,11 +5191,12 @@ var lk2=wireLock({lock:$('c5Lock2'),show:$('c5Show2'),msg:$('c5Msg2'),empty:func
   if(g>=0){h+='<p><b>You said '+g+' of 8. It was 1 of 8'+(g===1?'.':', '+Math.abs(g-1)+' away.')+'</b> ';
    h+=(g>=6?'Most people sit here, because the figures were perfect. The figures were never the risk. The layout rule lived in the old model’s habits, not in the prompt.':
        g>=2?'You expected some drift. It was nearly total: 7 of 8 nested their bullets.':
+       g===1?'Exactly. Notice the second row too: the old model itself passed 6 of 8. A baseline is a measurement, not a pass.':
        'Close. Notice the second row: the old model itself passed 6 of 8. A baseline is a measurement, not a pass.')+'</p>';}
   else h+='<p><b>1 of 8.</b> Seven of the eight nested their bullets a second level. The old model itself passed 6 of 8: a baseline is a measurement, not a pass.</p>';
   h+='<p>The counts are rows 1 and 2 of the maintenance log, Document 5B, which opens next with the one-pager '+CHIPCASE+'.</p>';
   $('c5Out2').innerHTML=h;
-  if(ans&&typeof mark==='function')mark('gCase');
+  if(ans&&answered1&&typeof mark==='function')mark('gCase');
  }});
 /* ---- since then: three lines generated from the FACTS rows against AS_OF ---- */
 (function(){var e=$('c5Since');if(!e)return;
@@ -5318,10 +5334,10 @@ function outcome(g,q,i){
  var changed=false;
  if(g==='pin'){
   o.model='Sonnet 4.5';
-  if(i===0){o.run='runs';o.gateStamp='RUNS';o.gate='Sonnet 4.5 had '+LEFT+' days left '+H1+'. The pin did not know that.'}
-  else{o.run='fail';o.gateStamp='FAILS';o.gate=(i===1?'Sonnet 4.5 retired on 30 November 2026. ':'')+FAILQ+' '+H1+'. The skill is dead until someone edits it, and the pin never said so.'}
+  if(i===0){o.run='runs';o.gateStamp='RUNS';o.gate='Sonnet 4.5 had '+LEFT+' days left '+H1+'. The gate did not know that.'}
+  else{o.run='fail';o.gateStamp='FAILS';o.gate=(i===1?'Sonnet 4.5 retired on 30 November 2026. ':'')+FAILQ+' '+H1+'. The skill is dead until someone edits it, and the gate never said so.'}
  }else if(g==='two'){
-  if(i===0){o.run='stop';o.model='Sonnet 4.5';o.gateStamp='STOPPED';o.gate='The session is on Sonnet 4.5, the model the builder tested on. The two newest Sonnet models on the list that day are '+STEPS[0].newest+' '+H1+', so the gate stops and says so. You move the pin to Sonnet 5.5: one change, once, before anything ships.'}
+  if(i===0){o.run='stop';o.model='Sonnet 4.5';o.gateStamp='STOPPED';o.gate='The session is on Sonnet 4.5, the model the builder tested on. The two newest Sonnet models on the list that day are '+STEPS[0].newest+' '+H1+', so the gate stops and says so. You move the session to Sonnet 5.5: one change, once, before anything ships.'}
   else if(i===1){o.run='runs';o.model='Sonnet 5.5';o.gateStamp='RUNS';o.gate='Sonnet 5.5 is one of the two newest '+H1+'. The gate lets it through; Sonnet 4.5’s retirement passed without touching this skill.'}
   else if(i===2){o.run='runs';o.model='Sonnet 5.5';o.gateStamp='RUNS';o.gate='A new release is on the list. Sonnet 5.5 is still one of the two newest, so the skill keeps running while you test the next one.'}
   else{o.run='stop';o.model='the next Sonnet';o.gateStamp='STOPPED';o.gate='Sonnet 5.5 has dropped out of the two newest. The gate stops, names the next Sonnet, and you re-approve it after a test: once per release, never by surprise.';changed=true}
@@ -5372,7 +5388,7 @@ var cols=STEPS.map(function(s,i){
 });
 
 /* ---------- state ---------- */
-var held=null,slot={gate:null,qual:null},step=-1,locked=false,hist=[],gated2=false;
+var held=null,slot={gate:null,qual:null},step=-1,locked=false,hist=[],gShown=false;
 function ruleBtn(k){var b=null;all('.s1-rule',gatesEl).concat(all('.s1-rule',qualsEl)).forEach(function(x){if(x.getAttribute('data-k')===k)b=x});return b}
 function allRules(){return all('.s1-rule',gatesEl).concat(all('.s1-rule',qualsEl))}
 function slotEl(kind){return kind==='gate'?slotG:slotQ}
@@ -5392,11 +5408,11 @@ function paintTray(){
   el.setAttribute('aria-label',(kind==='gate'?'Model gate slot':'Quality rule slot')+(k?', holding '+RULE[k].s+', '+RULE[k].t+'.':', empty. Click a rule first, then click here, or drag it here.'));
  });
  var both=!!slot.gate&&!!slot.qual;
- adv.disabled=!both||step>=3;
+ /* the run control stays live and answers an incomplete card (P7-S5-11); it goes dead after four steps or the shown key */
+ adv.disabled=gShown||step>=3;
  if(adv.disabled)adv.setAttribute('aria-disabled','true');else adv.removeAttribute('aria-disabled');
- if(step>=3)adv.textContent='All four steps run';
+ adv.textContent=step>=3?'All four steps run':'Advance the model ▸';
  if(copyB)copyB.disabled=!both;
- else adv.textContent='Advance the model ▸';
  if(genLab)genLab.textContent=!both?(slot.gate||slot.qual?'One slot filled.':'Both slots are empty.'):(step<0?'Ready: '+RULE[slot.gate].s+' with '+RULE[slot.qual].s+'. Press Advance the model.':(step>=3?'Done: '+RULE[slot.gate].s+' with '+RULE[slot.qual].s+'. Start again to try another pair.':'Step '+(step+1)+' of 4: '+STEPS[step].lab+'.'));
 }
 function paintFig(){
@@ -5473,7 +5489,8 @@ function pickRule(k){
  else readout('','');
 }
 function advance(){
- if(!slot.gate||!slot.qual||step>=3)return;
+ if(gShown||step>=3)return;
+ if(!slot.gate||!slot.qual){readout((!slot.gate&&!slot.qual?'Both slots are empty':!slot.gate?'The model gate slot is empty':'The quality rule slot is empty')+'. Put a rule in each slot, then advance the model.','kw');return}
  locked=true;step++;
  hist[step]=outcome(slot.gate,slot.qual,step);
  paintTray();paintFig();readout('','');
@@ -5486,11 +5503,12 @@ function showKey(){
  [['pin','looks'],['pin','score'],['any','looks'],['any','score'],['two','looks'],['two','score']].forEach(function(p){
   var f=0,st=0,ho=0,si=0;
   for(var i=0;i<4;i++){var o=outcome(p[0],p[1],i);if(o.run==='fail')f++;if(o.run==='stop')st++;if(o.ship==='hold')ho++;if(o.ship==='unchecked'&&/table/.test(o.shipTxt))si++}
-  var me=(slot.gate===p[0]&&slot.qual===p[1]);if(me){mineSi=si;mineF=f}
+  var me=step>=3&&(slot.gate===p[0]&&slot.qual===p[1]);if(me){mineSi=si;mineF=f}
   h+='<tr'+(me?' class="you"':'')+'><td>'+RULE[p[0]].s+' + '+RULE[p[1]].s+(me?' · your pair':'')+'</td><td>'+f+'</td><td>'+st+'</td><td>'+ho+'</td><td>'+si+'</td></tr>';
  });
  h+='</tbody></table>';
- if(mineSi>=0)h+='<span class="'+(mineSi||mineF?'flag':'good')+'">Your pair '+(mineF?'failed outright on '+plural(mineF,'step')+' and ':'')+'shipped '+(mineSi===0?'no change':plural(mineSi,'change'))+' nobody saw. B with 2 failed on none and shipped none.</span>';
+ if(mineSi>=0)h+='<span class="'+(mineSi||mineF?'flag':'good')+'">Your pair '+(mineF?'failed outright on '+plural(mineF,'step')+' and ':'')+'shipped '+(mineSi===0?'no change':plural(mineSi,'change'))+' nobody saw. B with 2 failed on none and shipped none.</span> ';
+ else if(gShown)h+='<span class="kw">'+(slot.gate&&slot.qual?'Key shown before your pair ran all four steps.':'Key shown without a pair chosen.')+'</span> ';
  h+='<span class="kw">B with 2 is the only row with nothing failed and nothing shipped unseen. The stops are the feature: once per release, you re-test and re-approve.</span>';
  gkey.className='mpanel has keyhide';gkey.innerHTML=h;gkey.style.display='block';
 }
@@ -5524,10 +5542,11 @@ if(typeof mkDrag==='function')mkDrag({
  onDrop:function(k,kind){place(k,kind)},
  onMiss:function(k){readout('Dropped outside the card: '+esc(RULE[k].s+' · '+RULE[k].t)+' is back in the tray.','kw')}
 });
+/* the show path draws the key table and leaves the card as the learner left it: no pair is placed or run for them (P7-S5-03) */
 function gShow(){
  try{
-  if(step<3){resetAll();slot.gate='two';slot.qual='score';paintTray();while(step<3)advance()}
-  showKey();
+  if(gShown)return;
+  gShown=true;held=null;paintTray();showKey();
  }catch(e){}
 }
 REVEALS.push(gShow);mkShow($('s1GShow'),gShow);
@@ -5652,6 +5671,8 @@ var F=[
   {t:'Re-ran all six inputs in a new chat with memory off: 6 of 6 matched',ok:true,w:'It names what ran, how many matched, and the condition. With memory on, the test passes on what the assistant remembers about you, which the next runner’s account does not have.'}]}
 ];
 var pick={},locked=false,cells=[];
+/* ga6 names two things, the locked row and the five memory entries, so it ticks when the learner has done both (P7-S5-10) */
+var G6={row:false,mem:false};function tryGa6(){if(G6.row&&G6.mem&&typeof mark==='function')mark('ga6')}
 F.forEach(function(f,fi){
  var box=document.createElement('div');box.className='sE6-f';
  box.innerHTML='<span class="sE6-fl">'+(fi+1)+' · '+esc(f.l)+'</span>';
@@ -5715,8 +5736,8 @@ function lockRow(){
  o+=right===F.length?'<span class="good">All five.</span> A stranger can line up the date, re-run the two ids, reproduce the input, apply the words and check the count.':
    (F.length-right)+' field'+(F.length-right===1?'':'s')+' could not be acted on by someone who was not there. The key below says which, and what to write instead.';
  OUT.className='mpanel has';OUT.innerHTML=o;
- showKey();paint();
- if(typeof mark==='function')mark('ga6');
+ showKey();if(SHOWK)SHOWK.disabled=true;paint();
+ G6.row=true;tryGa6();
 }
 LOCK.onclick=function(){try{lockRow()}catch(e){}};
 
@@ -5726,8 +5747,10 @@ var TPLTXT=['Date | Model id, from and to | Change observed: input and result | 
 if(TPL)TPL.textContent=TPLTXT;
 if(CP)CP.onclick=function(){try{copyText(TPLTXT,CPM)}catch(e){}};
 
-REVEALS.push(function(){try{showKey()}catch(e){}});
-if(SHOWK)SHOWK.onclick=function(){try{showKey();SHOWK.disabled=true;if(!locked){locked=true;shownOnly=true;paint()}}catch(e){}};
+/* the show path, from the button or from Shift+U: the key opens, the lock and the show go dead, nothing is earned */
+function showOnly(){showKey();if(SHOWK)SHOWK.disabled=true;if(!locked){locked=true;shownOnly=true;paint()}}
+REVEALS.push(function(){try{showOnly()}catch(e){}});
+if(SHOWK)SHOWK.onclick=function(){try{showing(showOnly)}catch(e){}};
 paint();
 
 /* ---------- the memory review: five entries, three places (button rows; each press is judged at once) ---------- */
@@ -5748,11 +5771,12 @@ function wrong(i,z){
  if(z===2)return 'Delete it, yes, after the rule is written into the file. Otherwise the fix is lost.';
  return 'This one must not travel with the package.';
 }
-var placed=0,right=0,done=[];
+var placed=0,right=0,done=[],keyed=0;
 function finish(){
  if(msg)msg.textContent=placed+' of '+M.length+' placed.';
  if(placed===M.length&&out)out.textContent=(right?right+' of '+M.length+' placed where they belong. ':'')+'2 rules were living in memory instead of the file.';
  if(placed===M.length&&showB)showB.disabled=true;
+ if(placed===M.length&&!keyed){G6.mem=true;tryGa6()}
 }
 M.forEach(function(m,i){
  var card=el('div','e6m');
@@ -5767,9 +5791,9 @@ M.forEach(function(m,i){
   w.innerHTML='<b class="'+(ok?'good':'flag')+'">'+(ok?'✓ ':'✗ ')+'</b>'+esc(ok?m.w:wrong(i,z)+' It belongs under “'+Z[m.k]+'”. '+m.w);
   finish();
  }});
- m.show=function(){if(done[i])return;done[i]=true;pk.freeze([m.k],false);w.textContent=Z[m.k]+'. '+m.w;placed++};
+ m.show=function(){if(done[i])return;done[i]=true;pk.freeze([m.k],false);w.textContent=Z[m.k]+'. '+m.w;placed++;keyed++};
 });
-function showAll(){M.forEach(function(m){m.show()});if(msg)msg.textContent='Key shown.';if(out&&!out.textContent)out.textContent='2 rules were living in memory instead of the file.';if(showB)showB.disabled=true}
+function showAll(){M.forEach(function(m){m.show()});if(msg)msg.textContent='Key shown without an answer.';if(out&&!out.textContent)out.textContent='2 rules were living in memory instead of the file.';if(showB)showB.disabled=true}
 if(showB)showB.onclick=function(){try{showing(showAll)}catch(e){}};
 REVEALS.push(function(){try{showAll()}catch(e){}});
 })();
@@ -5777,6 +5801,8 @@ REVEALS.push(function(){try{showAll()}catch(e){}});
 }catch(err){try{console.warn("section sE6 failed:",err&&err.message)}catch(_){}}
 /* ----- section s2 ----- */
 try{
+/* g3 names beat 1 and the file sort, so it ticks when the learner has finished both (P7-S5-10) */
+var S2G={b1:false,pk:false};function tryG3(){if(S2G.b1&&S2G.pk&&typeof mark==='function')mark('g3')}
 (function(){
 /* ================= s2 · read a stranger's package like an examiner =================
    Harvest: the package card from Session 4's §08 handoff test (pkg, pfile, ptab),
@@ -5790,6 +5816,8 @@ var readme=$('s2Readme'),prom=$('s2Prompt'),samp=$('s2Sample'),board=$('s2Board'
 var expl=$('s2Expl'),copyB=$('s2Copy'),msg=$('s2Msg'),nameEl=$('s2PkgName'),attEl=$('s2PkgAtt');
 if(!P||!readme||!prom||!board||!fig||!out)return;
 if(!P.readme||P.readme.length<3||!P.prompt||!P.checks||!P.choices||P.choices.length!==5)return;
+/* the outline counts a slot press only with a phrase in hand, and nothing once the key is shown (P7-S5-09) */
+var HOLD2=board.closest?board.closest('[data-task]'):null;
 
 function guard(f){return function(){try{return f.apply(this,arguments)}catch(e){try{console.warn('s2:',e&&e.message)}catch(_){}}}}
 function cls(el,name,on){if(!el)return;if(on)el.classList.add(name);else el.classList.remove(name)}
@@ -5855,7 +5883,7 @@ P.choices.forEach(function(c,i){
 });
 
 /* ---------- state ---------- */
-var st={sel:-1,placed:0,sub:{},gap:{},misses:0,miss:'',done:false,line:'',note:'',acted:false};
+var st={sel:-1,placed:0,sub:{},gap:{},misses:0,miss:'',done:false,line:'',note:'',acted:false,shown:false,mine:0};
 function gaps(){return (st.gap.tier?1:0)+(st.gap.data?1:0)}
 function isFull(){return st.placed===TOTAL&&!!st.gap.tier&&!!st.gap.data}
 function subCount(){var k=0;PARTS.forEach(function(p){if(st.sub[p])k++});return k}
@@ -5900,6 +5928,7 @@ function gotHtml(S){
 }
 function draw(){
  var n=st.placed,g=gaps(),full=isFull(),inHand=st.sel>=0;
+ setEmpty(HOLD2,!inHand||st.shown);
  phrases.forEach(function(ph){
   cls(ph.el,'act',st.sel===ph.i);cls(ph.el,'done',ph.placed);
   ph.el.setAttribute('aria-pressed',st.sel===ph.i?'true':'false');
@@ -5959,7 +5988,11 @@ function draw(){
 function readout(){
  if(!st.acted)return;
  var n=st.placed,g=gaps(),full=isFull(),h;
- if(full){
+ if(st.shown){
+  h='<span class="hd">Key shown'+(st.mine?' · '+st.mine+' of '+TOTAL+' placed by you before it':'')+'</span>'+
+   (st.mine?'':'Key shown without an answer. ')+'Three choices are in the package: the tool (half: no plan named), the prompt (complete), the check (weak). Two are not: the model tier and the data rule. Those two are the first questions for the builder, written on the figure.'+
+   '<br><span class="kw">The four-line explanation below is ready to copy.</span>';
+ }else if(full){
   h='<span class="hd">Done · all five choices read</span>'+
    '<span class="good">Every phrase is placed and both empty slots are checked.</span> Three choices are in the package: the tool (half: no plan named), the prompt (complete), the check (weak). Two are not: the model tier and the data rule. Those two are your first questions for the builder, written on the figure.'+
    (st.misses?'<br><span class="kw">'+st.misses+(st.misses===1?' bounce':' bounces')+' on the way; each why line said where the phrase belonged.</span>':'')+
@@ -5989,6 +6022,9 @@ function showKey(){
   h+='<b>'+(i+1)+' · '+esc(c.n)+'</b> <span class="s5stamp '+(SC[c.state]||'gap')+'">'+stLabel+'</span><br><span class="kw">'+esc(c.why)+'</span><br><br>';
  });
  h+='Two questions for the builder: which model and tier did you test it on, and what do I remove from a real note before I paste it?';
+ /* the bounce stays; beside the key, where each phrase you placed went first when it bounced (P7-S5-13) */
+ var fm=phrases.filter(function(p){return p.first});
+ if(fm.length)h+='<br><br><span class="hd">Where your phrases went first</span>'+fm.map(function(p){return '“'+esc(trunc(p.t,48))+'” went to '+esc(CH[p.first].n)+' first; it belongs under '+esc(CH[SLOT_OF[p.k]].n)+'.'}).join('<br>');
  key.className='mpanel has keyhide';key.innerHTML=h;key.style.display='block';
 }
 var bt=null;
@@ -6003,7 +6039,7 @@ function bounce(k){
 function finishIfFull(){
  if(!isFull()||st.done)return;
  st.done=true;showKey();
- if(typeof mark==='function')mark('g3');
+ if(!st.shown){S2G.b1=true;tryG3()}
 }
 
 /* ---------- the clicks ---------- */
@@ -6038,7 +6074,7 @@ function pickSlot(k){
  if(c.state==='none'){
   st.gap[k]=1;
   if(st.sel>=0){
-   var ph0=phrases[st.sel];st.misses++;st.miss=k;
+   var ph0=phrases[st.sel];st.misses++;st.miss=k;if(!ph0.first)ph0.first=k;
    st.line='<span class="flag">✗</span> That line '+NAMES[ph0.k]+', not '+ASKS[k]+'. Nothing in the package names this. Slot stays empty.';
    st.note='Your phrase is still in hand: click the choice it belongs to.';
    draw();bounce(k);
@@ -6074,7 +6110,7 @@ function pickSlot(k){
   st.note=nextNote();
   draw();finishIfFull();if(isFull())draw();
  }else{
-  st.misses++;st.miss=k;
+  st.misses++;st.miss=k;if(!ph.first)ph.first=k;
   st.line='<span class="flag">✗</span> That line '+NAMES[ph.k]+', not '+ASKS[k]+'.';
   st.note='Still in hand. Try another choice.';
   draw();bounce(k);
@@ -6094,9 +6130,11 @@ if(copyB)copyB.onclick=guard(function(){
 });
 
 function s2Show(){
+ if(st.shown)return;
+ st.shown=true;st.mine=st.placed;
  phrases.forEach(function(ph){landCore(ph)});
  st.gap.tier=1;st.gap.data=1;st.sel=-1;st.miss='';st.acted=true;
- st.line='<span class="good">Everything placed.</span>';st.note='';
+ st.line='';st.note='';
  finishIfFull();draw();
 }
 REVEALS.push(s2Show);mkShow($('s2Show'),s2Show,$('s2ShowMsg'));
@@ -6124,7 +6162,7 @@ var FILES=[
  {n:'Email: “let me know if you have questions”',ext:'MSG',cls:'msg',z:'out',as:'',why:'A message to one person is not part of the package. The stranger does not have your inbox, and the package has to work without it.',wrong:{readme:'A note to one reader is not the readme.txt; the readme.txt has to answer the questions before they are asked.',zip:'An email in the zip is noise a stranger opens before the prompt.'}},
  {n:'Link to my chat conversation',ext:'URL',cls:'msg',z:'out',as:'',why:'A link to a live chat opens on your account, or not at all, and it changes after you send it. The prompt goes in workflow/prompt.txt instead.',wrong:{readme:'The readme.txt is a page, not a link that may not open.',zip:'A link is not a file; a stranger offline has nothing.'}}
 ];
-var N=FILES.length,placed={},misses=0,held=-1,promptParts=0,chips=[];
+var N=FILES.length,placed={},misses=0,held=-1,promptParts=0,chips=[],firstMiss={},pkShown=false,pkMine=0;
 /* ---------- the chips ---------- */
 FILES.forEach(function(f,i){
  var b=document.createElement('button');b.type='button';b.className='s2-file';b.setAttribute('data-drag','');b.setAttribute('aria-pressed','false');b.setAttribute('data-i',String(i));
@@ -6181,39 +6219,41 @@ function paintZones(){
  if(looseN)looseN.textContent=String(N-nPlaced());
 }
 function readout(line,cls){
- var n=nPlaced(),h='<span class="hd">The stranger’s first minute · '+n+' of '+N+' placed'+(misses?' · '+misses+(misses===1?' bounce':' bounces'):'')+'</span>';
+ var n=nPlaced(),h='<span class="hd">The stranger’s first minute · '+(pkShown?(pkMine?pkMine+' of '+N+' placed by you · '+(N-pkMine)+' shown by the key':'key shown'):n+' of '+N+' placed')+(misses?' · '+misses+(misses===1?' bounce':' bounces'):'')+'</span>';
  if(line)h+='<span class="'+(cls||'kw')+'">'+line+'</span>';
- if(n===N)h+='<br><span class="good">Done. Before: eight files and no first one. After: a readme.txt that says what to open next, and one .zip whose files are named for what they are. The handoff test (Session 4) is passed or failed in that first minute.</span>';
+ if(pkShown)h+='<span class="kw">'+(pkMine?'Key shown for the files you had not placed.':'Key shown without an answer.')+' The key below says where each file goes.</span>';
+ else if(n===N)h+='<br><span class="good">Done. Before: eight files and no first one. After: a readme.txt that says what to open next, and one .zip whose files are named for what they are. The handoff test (Session 4) is passed or failed in that first minute.</span>';
  out.className='mpanel'+(n?' has':'');out.innerHTML=h;
 }
 function showKey(){
  if(!key)return;
  var h='<span class="hd">Key · where each file goes</span>';
- FILES.forEach(function(f,i){h+='<b>'+(i+1)+' · '+esc(f.n)+'</b> → '+esc(f.z==='out'?'not in the package':ZONES[f.z].n+(f.as?' as '+f.as:''))+'<br><span class="kw">'+esc(f.why)+'</span><br><br>'});
+ FILES.forEach(function(f,i){h+='<b>'+(i+1)+' · '+esc(f.n)+'</b> → '+esc(f.z==='out'?'not in the package':ZONES[f.z].n+(f.as?' as '+f.as:''))+(firstMiss[i]!==undefined?' <span class="flag">· you tried '+esc(ZONES[firstMiss[i]].n)+' first</span>':'')+'<br><span class="kw">'+esc(f.why)+'</span><br><br>'});
  h+='One readme.txt, one .zip, nothing loose: the package a stranger can run.';
  key.className='mpanel has keyhide';key.innerHTML=h;key.style.display='block';
 }
 function bounce(z){var el=ZONES[z].el;el.classList.remove('miss');setTimeout(function(){el.classList.add('miss')},10);setTimeout(function(){el.classList.remove('miss')},500)}
-function place(i,z){
+function place(i,z,byKey){
  if(i<0||i>=N||placed[i]!==undefined||!ZONES[z])return false;
  var f=FILES[i];
- if(f.z!==z){misses++;bounce(z);held=i;paintZones();readout('✗ '+esc(f.n)+': '+esc(f.wrong[z]||'Not there.')+' Still in hand.','flag');return false}
+ if(f.z!==z){misses++;if(firstMiss[i]===undefined)firstMiss[i]=z;bounce(z);held=i;paintZones();readout('✗ '+esc(f.n)+': '+esc(f.wrong[z]||'Not there.')+' Still in hand.','flag');return false}
  placed[i]=z;held=-1;
  var ul=ZONES[z].ul;
  if(f.merge){
   promptParts++;
   var li=ul.querySelector('li[data-merge="prompt"]');
-  if(!li){li=document.createElement('li');li.setAttribute('data-merge','prompt');li.innerHTML='<b>✓</b><span class="s2-nm"></span><span class="s2-was"></span>';ul.appendChild(li)}
+  if(!li){li=document.createElement('li');li.setAttribute('data-merge','prompt');li.innerHTML='<b>'+(byKey?'·':'✓')+'</b><span class="s2-nm"></span><span class="s2-was"></span>';ul.appendChild(li)}
   li.querySelector('.s2-nm').textContent=f.as;
   li.querySelector('.s2-was').textContent=promptParts===1?'from Prompt 1.pdf':'from '+promptParts+' PDFs, in order';
  }else{
   var li2=document.createElement('li');
-  li2.innerHTML='<b>✓</b><span class="s2-nm">'+esc(f.as||f.n)+'</span>'+(f.as?'<span class="s2-was">was '+esc(f.n)+'</span>':'')+(f.tag?'<span class="s2-tag">'+esc(f.tag)+'</span>':'');
+  li2.innerHTML='<b>'+(byKey?'·':'✓')+'</b><span class="s2-nm">'+esc(f.as||f.n)+'</span>'+(f.as?'<span class="s2-was">was '+esc(f.n)+'</span>':'')+(f.tag?'<span class="s2-tag">'+esc(f.tag)+'</span>':'');
   ul.appendChild(li2);
  }
  paintZones();paintMeter();
+ if(byKey)return true;
  readout('✓ '+esc(f.n)+(f.as?' → '+esc(f.as):' → left out')+'. '+esc(f.why),'good');
- if(nPlaced()===N)showKey();
+ if(nPlaced()===N){showKey();if(!pkShown){S2G.pk=true;tryG3()}}
  return true;
 }
 function pick(i){
@@ -6235,7 +6275,8 @@ if(typeof mkDrag==='function')mkDrag({
  onDrop:function(i,z){place(i,z)},
  onMiss:function(i){held=-1;paintZones();readout('Dropped outside the three places: '+esc(FILES[i].n)+' is back in the pile.','kw')}
 });
-function pkShow(){try{for(var i=0;i<N;i++)if(placed[i]===undefined)place(i,FILES[i].z);showKey()}catch(e){}}
+/* the show path places the rest marked "·", writes its own line, and earns nothing (P7-S5-13) */
+function pkShow(){try{if(pkShown)return;pkShown=true;pkMine=nPlaced();held=-1;for(var i=0;i<N;i++)if(placed[i]===undefined)place(i,FILES[i].z,true);showKey();readout('','')}catch(e){}}
 REVEALS.push(pkShow);mkShow($('s2PkShow'),pkShow,$('s2PkShowMsg'));
 paintZones();paintMeter();readout('','');
 })();
@@ -6369,7 +6410,7 @@ function setCap(t,k){cap.textContent=t;cap.classList.toggle('ok',k==='ok');cap.c
 function label(){
   var t=tally(),ids=pickIds(),s='Six inputs to the same prompt, each on a conveyor to its brief. ';
   if(ids.length)s+='Your picks, ringed: '+numList(ids)+'. ';
-  if(finished)s+=t.broke+' of '+N+' broke: inputs '+numList(brokeIds())+'. You called '+t.called+' of '+t.broke+' and raised '+plural(t.fa,'false alarm')+'.';
+  if(finished)s+=t.broke+' of '+N+' broke: inputs '+numList(brokeIds())+'. '+(noPick?'Key shown without a prediction.':'You called '+t.called+' of '+t.broke+' and raised '+plural(t.fa,'false alarm')+'.');
   else if(ran)s+='Running the six.';
   else s+=locked?'Locked. Run all six.':'Nothing has run yet.';
   root.setAttribute('aria-label',s);
@@ -6386,9 +6427,9 @@ function setCount(){
   countEl.classList.toggle('full',n>=MAX&&!locked);
 }
 function judgeTile(i){
-  var it=S5INPUTS[i],t=tiles[i],v=verdict(it);
+  var it=S5INPUTS[i],t=tiles[i],v=noPick?(it.ok?'pass':'broke'):verdict(it);
   t.b.classList.add('judged');t.b.classList.add('s3-'+v);
-  t.nb.className='nb';t.tg.textContent=TAG[v];
+  t.nb.className='nb';t.tg.textContent=noPick?(it.ok?'✓ passed':'✗ broke'):TAG[v];
 }
 function appendBrief(host,it){
   var o=String(it.out),bs=it.bad?o.indexOf(it.bad):-1;
@@ -6414,7 +6455,7 @@ function writeOut(){
     if(it.ok)return;
     var L=el('span','s3-line');
     L.appendChild(el('span','nb bad',String(i+1)));
-    var nm=el('b');nm.textContent=it.n+(noPick?'':(picked[it.id]?' · called':' · missed'));L.appendChild(nm);
+    var nm=el('b');nm.textContent=it.n+(noPick?'':(picked[it.id]?' · called':' · missed'));L.appendChild(nm);L.appendChild(document.createTextNode(' '));
     L.appendChild(txtSpan('s3-why',it.why));
     out.appendChild(L);
   });
@@ -6470,7 +6511,8 @@ function finish(){
   if(anim){anim.stop();anim=null}
   for(var i=0;i<N;i++){if(!rows[i].done){drawRow(i,1);land(i)}}
   var t=tally();
-  setCap(t.broke+' of '+N+' broke. Called '+t.called+', '+plural(t.fa,'false alarm')+', missed '+t.miss+'.',(t.called===t.broke&&t.fa===0)?'ok':'bad');
+  if(noPick)setCap(t.broke+' of '+N+' broke. Key shown without a prediction.');
+  else setCap(t.broke+' of '+N+' broke. Called '+t.called+', '+plural(t.fa,'false alarm')+', missed '+t.miss+'.',(t.called===t.broke&&t.fa===0)?'ok':'bad');
   root.classList.add('finished');
   label();writeOut();showKey();
 }
@@ -6507,7 +6549,7 @@ function run(instant){
   ran=true;
   runB.setAttribute('aria-disabled','true');runB.textContent='Ran all six';
   var t=tally();
-  if(typeof S5STATE==='object'&&S5STATE)S5STATE.s3={broke:brokeIds(),called:t.called,picks:pickIds()};
+  if(typeof S5STATE==='object'&&S5STATE)S5STATE.s3={broke:brokeIds(),called:t.called,picks:pickIds(),shown:noPick};
   if(typeof mark==='function')mark('g4');
   root.classList.add('ran');label();writeOut();
   if(instant){finish();return}
@@ -6519,13 +6561,13 @@ function run(instant){
 lockB.addEventListener('click',function(){try{lock()}catch(err){try{console.warn('s3 lock failed:',err&&err.message)}catch(_){}}});
 runB.addEventListener('click',function(){try{run(false)}catch(err){try{console.warn('s3 run failed:',err&&err.message)}catch(_){}}});
 
-/* the instructor override: a learner's own picks are kept; with none, the three that break */
-/* the show path: with picks, they are locked as they stand; with none, the six run with no prediction marked */
+/* the show path (the button or Shift+U): a locked prediction is kept and run; picks that were never locked are
+   set aside, so the six run with no prediction marked and nothing is graded (P7-S5-34) */
 function s3Show(){
   if(!ran){
     if(!locked){
-      if(pickIds().length)lock();
-      else{noPick=true;locked=true;tiles.forEach(function(t){t.b.disabled=true;t.b.setAttribute('aria-disabled','true')});lockB.disabled=true;root.classList.add('locked')}
+      picked={};for(var i=0;i<N;i++)paintPick(i);
+      noPick=true;locked=true;tiles.forEach(function(t){t.b.disabled=true;t.b.setAttribute('aria-disabled','true')});lockB.disabled=true;root.classList.add('locked');setCount();
     }
     run(true);
   }else if(!finished)finish();
@@ -6636,7 +6678,8 @@ ITEMS.forEach(function(it,i){
 var cap=svt(svg,W/2,254,'0 of '+N+' placed · 0 right','sE3-cap','middle');
 
 /* ---------- state ---------- */
-var placed={},n=0,right=0;
+var placed={},n=0,right=0,nk=0;
+function tally(){return nk?((n-nk)?(n-nk)+' placed by you · '+right+' right · ':'')+nk+' shown by the key':n+' of '+N+' placed · '+right+' right'}
 
 function laneItems(j){
  var a=order[j];
@@ -6649,7 +6692,7 @@ function laneRight(j){var c=0;order[j].forEach(function(i){if(ITEMS[i].k===BK[j]
 function ariaText(s){
  var lab='Five columns, one per kind, as a tally. ';
  BK.forEach(function(b,j){lab+='Kind '+(j+1)+', '+b.t+', holds '+laneItems(j)+(order[j].length?', '+laneRight(j)+' right':'')+'. '});
- lab+=n+' of '+N+' placed, '+right+' right.';
+ lab+=tally().replace(/ · /g,', ')+'.';
  if(s>=0&&n<N)lab+=' Item '+(s+1)+' is selected: click its kind.';
  if(n===N)lab+=' All ten placed; the key is below.';
  return lab;
@@ -6659,13 +6702,13 @@ function paint(){
  cols.forEach(function(r,c){
   tog(r,'sE3-ready',armed);
   r.setAttribute('tabindex',armed?'0':'-1');
-  r.setAttribute('aria-disabled',armed?'false':'true');
+  r.setAttribute('aria-disabled',armed?'false':'true');setEmpty(r,!armed);
   tog(nbs[c],'sE3-ready',armed&&!order[c].length);
  });
  lanes().forEach(function(b){tog(b,'sE3-ready',armed)});
  hd.textContent=armed?'ITEM '+(s+1)+' · CLICK ITS KIND':(n===N?'ALL TEN PLACED':'ONE COLUMN PER KIND');
  tog(hd,'sE3-sel',armed);
- cap.textContent=n+' of '+N+' placed · '+right+' right';
+ cap.textContent=tally();
  svg.setAttribute('aria-label',ariaText(s));
 }
 function syncChips(){
@@ -6691,32 +6734,33 @@ function dropIn(i){
  b.style.transition='';
  b.style.transform='';
 }
-function chipDone(i,ok,j,tj){
+function chipDone(i,ok,j,tj,by){
  var c=L.children[i];if(!c)return;
- c.disabled=true;c.classList.remove('act');c.classList.add('done');c.setAttribute('aria-pressed','false');
+ /* disabled a moment later, so the click a browser fires after a mouse drop still reaches the outline */
+ setTimeout(function(){c.disabled=true},0);c.classList.remove('act');c.classList.add('done');c.setAttribute('aria-pressed','false');
  if(c.querySelector('.sE3-tag'))return;
  var s=document.createElement('span');
- s.className='sE3-tag '+(ok?'sE3-ok':'sE3-bad');
- s.textContent=ok?'✓ in '+(j+1):'✗ in '+(j+1)+', is '+(tj+1);
+ s.className='sE3-tag '+(by?'':ok?'sE3-ok':'sE3-bad');
+ s.textContent=by?'· in '+(j+1):ok?'✓ in '+(j+1):'✗ in '+(j+1)+', is '+(tj+1);
  c.appendChild(s);
 }
 function focusNext(i){
  var ch=chips();
- for(var k=1;k<=ch.length;k++){var c=ch[(i+k)%ch.length];if(c&&!c.disabled){try{c.focus({preventScroll:true})}catch(e){}return}}
+ for(var k=1;k<=ch.length;k++){var c=ch[(i+k)%ch.length];if(c&&!c.disabled&&!c.classList.contains('done')){try{c.focus({preventScroll:true})}catch(e){}return}}
  try{if(K&&K.style.display==='block')K.setAttribute('tabindex','-1')}catch(e){}
 }
-function place(i,j){
+function place(i,j,by){
  if(i<0||i>=N||j<0||j>=NB||placed[i]!==undefined)return;
  var it=ITEMS[i],tj=laneOf(it.k),ok=(j===tj);
- placed[i]=j;n++;if(ok)right++;order[j].push(i);
+ placed[i]=j;n++;if(by)nk++;else if(ok)right++;order[j].push(i);
  var Bk=blk[i];
  Bk.g.setAttribute('class','sE3-blk '+(ok?'sE3-ok':'sE3-bad'));
- Bk.t2.textContent=ok?'✓':'✗ →'+(tj+1);
+ Bk.t2.textContent=by?'·':ok?'✓':'✗ →'+(tj+1);
  layoutLane(j);
  if(!reduced())dropIn(i);
  cns[j].textContent=String(order[j].length);tog(cns[j],'sE3-lit',true);
  tog(nbs[j],'sE3-lit',true);tog(nts[j],'sE3-lit',true);
- chipDone(i,ok,j,tj);
+ chipDone(i,ok,j,tj,by);
  paint();
 }
 function colClick(c,viaKey){
@@ -6738,7 +6782,7 @@ L.addEventListener('sorter:placed',function(e){
  try{
   var d=e&&e.detail?e.detail:null;if(!d)return;
   var j=laneOf(d.k);if(j<0)return;
-  place(d.i,j);
+  place(d.i,j,d.by);
  }catch(err){}
 });
 paint();
@@ -6768,7 +6812,7 @@ var N=S5FIXES.length,ALL=S5INPUTS.length;
    Vague a / checkable b in row 1, the reverse in row 2, row 1's order again in
    row 3, so the learner reads both before picking. */
 var ORDER=[['vague','wrong','check'],['check','vague','wrong'],['wrong','check','vague']];
-var pick={},flagMsg='';
+var pick={},flagMsg='',shown=false,byKey={};
 var W=360,TW=170,TH=118,GAP=10,TOP=32,TROWS=Math.ceil(ALL/2),H=TOP+TROWS*TH+(TROWS-1)*GAP+8;
 
 function inputFor(k){for(var i=0;i<ALL;i++)if(S5INPUTS[i].fix===k)return S5INPUTS[i];return null}
@@ -6957,22 +7001,24 @@ function update(){
   if(!n){h+='<span class="nil">'+pc+' of '+ALL+' inputs pass as the package stands. Pick a fix in any row: the board re-runs at once.</span>'}
   else{
     var s3=(typeof S5STATE==='object'&&S5STATE&&S5STATE.s3)?S5STATE.s3:null;
-    if(s3&&typeof s3.called==='number'&&s3.called===s3.called)h+='<span class="kw">You found '+s3.called+' of the three in Appendix E8.</span><br>';
+    if(s3&&!s3.shown&&typeof s3.called==='number'&&s3.called===s3.called)h+='<span class="kw">You found '+s3.called+' of the three in Appendix E8.</span><br>';
     if(allOk)h+='<span class="good">'+pc+' of '+ALL+'. Each change names a word a reader can search for, or a step a runner can tick.</span>';
     else h+='<span class="kw">'+pc+' of '+ALL+' inputs pass.</span>';
     for(i=0;i<N;i++){var f=S5FIXES[i],p=pick[f.k];if(!p)continue;var ok=p==='check';
-      h+='<br>'+(ok?'<span class="good">'+(i+1)+' ✓</span>':'<span class="flag">'+(i+1)+' ✗</span>')+' '+esc(f.title)+': option '+optLetter(i)+', '+(ok?'checkable':(p==='wrong'?'specific, still wrong':'too vague'))+'. <span class="kw">'+esc(ok?f.whyCheck:(p==='wrong'?f.whyWrong:f.whyVague))+'</span>'}
-    if(n===N&&!allOk){var vr=vagueRows();h+='<br><span class="flag">'+(vr.length===1?'Row '+vr[0]+' still fails: try another option.':'Rows '+listJoin(vr)+' still fail: try another option in each.')+'</span>'}
+      h+='<br>'+(byKey[f.k]?'<span>'+(i+1)+' ·</span>':ok?'<span class="good">'+(i+1)+' ✓</span>':'<span class="flag">'+(i+1)+' ✗</span>')+' '+esc(f.title)+': option '+optLetter(i)+', '+(ok?'checkable':(p==='wrong'?'specific, still wrong':'too vague'))+(byKey[f.k]?', shown by the key':'')+'. <span class="kw">'+esc(ok?f.whyCheck:(p==='wrong'?f.whyWrong:f.whyVague))+'</span>'}
+    if(shown){var nk=0;for(i=0;i<N;i++)if(byKey[S5FIXES[i].k])nk++;h+='<br><span class="kw">'+(nk===N?'Key shown without an answer.':'Key shown for the '+(nk===1?'row':'rows')+' you had not picked; your picks stay as you left them.')+' The key below has the checkable fix for each row.</span>'}
+    else if(n===N&&!allOk){var vr=vagueRows();h+='<br><span class="flag">'+(vr.length===1?'Row '+vr[0]+' still fails: try another option.':'Rows '+listJoin(vr)+' still fail: try another option in each.')+'</span>'}
     else if(n<N)h+='<br><span class="kw">'+(N-n)+' row'+(N-n>1?'s':'')+' still to pick.</span>';
   }
   if(flagMsg)h+='<br><span class="flag">'+esc(flagMsg)+'</span>';
   out.className='mpanel'+(allOk?' has':'');out.innerHTML=h;
   if(allOk){if(flowWrap&&flowWrap.hidden)runFlow()}else hideFlow();
-  if(typeof S5STATE==='object'&&S5STATE){var cp={};for(var k in pick)if(Object.prototype.hasOwnProperty.call(pick,k))cp[k]=pick[k];S5STATE.s4={picks:cp,pass:pc,done:n===N}}
-  if(n===N){showKey();if(typeof mark==='function')mark('g5')}
+  if(typeof S5STATE==='object'&&S5STATE){var cp={};for(var k in pick)if(Object.prototype.hasOwnProperty.call(pick,k))cp[k]=pick[k];S5STATE.s4={picks:cp,pass:pc,done:n===N,shown:shown}}
+  if(n===N){showKey();if(!shown&&typeof mark==='function')mark('g5')}
 }
 
 function choose(k,kind){
+  if(shown)return;   /* after the key is shown a press changes nothing and earns nothing (P7-S5-01) */
   var i=-1;for(var j=0;j<N;j++)if(S5FIXES[j].k===k)i=j;
   if(i<0)return;
   var isCheck=kind==='check';
@@ -6992,7 +7038,10 @@ rows.addEventListener('click',function(e){
 });
 
 function s4Show(){
-  for(var i=0;i<N;i++){var f=S5FIXES[i];pick[f.k]='check';setBtns(i);verdict(i);var inp=inputFor(f.k);if(inp){tiles[inp.id].note='';setTile(inp.id,true,false)}}
+  if(shown)return;
+  shown=true;setEmpty(rows.closest?rows.closest('[data-task]'):null,true);
+  for(var i=0;i<N;i++){var f=S5FIXES[i];if(pick[f.k])continue;byKey[f.k]=1;pick[f.k]='check';setBtns(i);verdict(i);var inp=inputFor(f.k);if(inp){tiles[inp.id].note='';setTile(inp.id,true,false)}}
+  all('button[data-k]',rows).forEach(function(b){b.setAttribute('aria-disabled','true')});
   flagMsg='';update();
 }
 REVEALS.push(s4Show);mkShow($('s4Show'),s4Show);
@@ -7051,9 +7100,9 @@ var SENT=[
  {t:'It is meant for any client meeting, including prospects.',a:'c',
   w:'The readme.txt never says whom it is for. If the scope is in your head, it is not in the package.',ev:EV4},
  {t:'I changed the readme.txt so the client’s name is replaced before the paste, and I rejected any brief with an eight-digit number.',a:'a',
-  w:'A change you can defend: a step and a test. The right response is to adopt it.',ev:EV5}
+  w:'A change you can defend: a step and a test. The package you handed over did not have it; they improved it, and the right response is to adopt it.',ev:EV5,evl:'Their change'}
 ];
-var OPT={a:'(a) Understood: that is how I built it',b:'(b) Missed: the package says otherwise',c:'(c) My package failed them: it never said'};
+var OPT={a:'(a) Understood: they read it right, or improved it',b:'(b) Missed: the package says otherwise',c:'(c) My package failed them: it never said'};
 var TRUTH={a:'understood',b:'missed',c:'package gap'};
 var BINS=[{k:'a',t:'Understood'},{k:'b',t:'Missed'},{k:'c',t:'Package gap'}];
 var CLOSE='Two of five were your package’s fault, not the presenter’s. A runner who cannot run it from the documents has found a gap in the package, and that is the result.';
@@ -7152,7 +7201,7 @@ function sayCall(i){
  var c=calls[i],s=SENT[i];if(!c)return;
  var v=c.how==='you'?(c.ok?'<span class="good">✓ '+esc(label(c.k))+'. Right.</span>':'<span class="flag">✗ You said '+esc(label(c.k))+'. It is '+esc(label(s.a))+'.</span>'):'· The key calls it '+esc(label(s.a))+'.';
  var h='<span class="hd">Sentence '+(i+1)+' of 5 · '+esc(TRUTH[s.a])+' · '+mmss(SEC*(i+1))+' on the clock</span><span class="sE4-q">“'+esc(s.t)+'”</span><br>'+v+'<br>'+esc(s.w);
- if(s.ev)h+='<span class="sE4-pk"><b>In the package:</b> '+esc(s.ev)+'</span>';
+ if(s.ev)h+='<span class="sE4-pk"><b>'+(s.evl||'In the package')+':</b> '+esc(s.ev)+'</span>';
  if(i<4)h+='<br>Next sentence ▸ brings up sentence '+(i+2)+'.';
  else h+='<span class="sE4-close">'+esc(CLOSE)+'</span>'+score();
  O.className='mpanel has';O.innerHTML=h;
@@ -7290,6 +7339,7 @@ var running=false,ticking=false,finished=false,stopped=false,startAt=0,beat=-1,a
 function ariaText(){
  var s='Five beats on a line from 0:00 to '+mmss(CAP)+': the plan in grey, laid end to end, with a marker at '+mmss(TOTAL)+'; your beats in colour as the clock runs.';
  if(!running&&!finished)return s+' Not started.';
+ if(shownPlan)return s+' Shown without a run: the five beats as planned, '+mmss(TOTAL)+' in all.';
  var parts=[];
  for(var j=0;j<N;j++)if(done[j]){var A=whole(done[j].a);parts.push('Beat '+(j+1)+': '+mmss(A)+' against '+mmss(BEATS[j].p)+', '+VWORD(done[j].v))}
  if(parts.length)s+=' '+parts.join('. ')+'.';
@@ -7363,7 +7413,13 @@ function introLine(j){
  s+='<br>Press Next beat when you move on.';
  return s;
 }
+var shownPlan=false;
 function summary(){
+ if(shownPlan){
+  var pl=[];for(var q=0;q<N;q++)pl.push((q+1)+' · '+mmss(BEATS[q].p));
+  O.className='mpanel has';O.innerHTML='<span class="hd">The plan, shown without a run</span><b>The plan: '+mmss(TOTAL)+'</b><br><span class="kw">Beats: '+pl.join(', ')+'.</span><br><span class="good">'+KEYLINE+'</span>';
+  return;
+ }
  var T=totalSec(),dT=T-TOTAL,vT=verdict(T,TOTAL);
  var mo=-1,mu=-1,j,d;
  for(j=0;j<N;j++){if(!done[j])continue;d=whole(done[j].a)-BEATS[j].p;
@@ -7390,7 +7446,7 @@ function finish(line){
  you.setAttribute('x1',String(X(Math.min(CAP,T))));you.setAttribute('x2',String(X(Math.min(CAP,T))));yout.setAttribute('x',String(X(Math.min(CAP,T))));
  summary();
  svg.setAttribute('aria-label',ariaText());
- if(typeof mark==='function')mark('ga1');
+ if(!shownPlan&&typeof mark==='function')mark('ga1');
 }
 
 /* ---------- the three controls ---------- */
@@ -7475,16 +7531,17 @@ function e1Show(){
  try{
   if(finished)return;
   if(timer!==null){clearInterval(timer);timer=null}
-  running=false;ticking=false;stopped=false;acc=0;done=[];
+  running=false;ticking=false;stopped=false;acc=0;done=[];shownPlan=true;
   clearRows();
   var j;
-  for(j=0;j<N;j++)freeze(j,BEATS[j].p,true);
+  /* the bars take the plan in a neutral colour, with no verdict and no "you" line: nobody ran the clock */
+  for(j=0;j<N;j++){freeze(j,BEATS[j].p,true);cls(act[j],'sE1-act plan');dv[j].textContent='';lab2[j].textContent='plan '+mmss(BEATS[j].p);cls(numc[j],'sE1-num');cls(numt[j],'sE1-numt')}
   acc=TOTAL;
   var step=function(k){for(var q=0;q<N;q++)act[q].setAttribute('width',String(Math.max(2,num(BEATS[q].p*K*k))))};
   if(reduced())step(1);else tw=tween(700,step,function(){tw=null});
-  setBtn(START,false);
-  cls(you,'sE1-you');cls(yout,'sE1-yout');
+  setBtn(START,false);setBtn(RESET,false);
   finish('');
+  CLK.textContent='0:00';CLK.className='sE1-clock mono';
   if(STAT){STAT.textContent='Shown without a run · the five beats as planned, '+mmss(TOTAL);STAT.className='sE1-stat'}
  }catch(e){}
 }
@@ -7843,7 +7900,7 @@ var stops=[0,1,2,3].map(stopG),timers=[];
 function stopPos(i){var cy=ty(i)+BH/2;return [[LX+LW+25,cy],[TX+TW+25,cy],[TX+12,cy+30],[TX+82,cy+30]]}
 
 /* ---------- state ---------- */
-var held=null,cur=-1,gated=false,bounces=0,miscontract=0,shown=false;
+var held=null,cur=-1,gated=false,bounces=0,miscontract=0,shown=false,HOLD6=srcTray.closest?srcTray.closest('[data-task]'):null;
 function wired(i){return rows[i].src===TOOLS[i].src&&rows[i].dst===TOOLS[i].dst}
 function nWired(){var n=0;for(var i=0;i<N;i++)if(wired(i))n++;return n}
 function portLabel(o,kind){
@@ -7853,6 +7910,7 @@ function portLabel(o,kind){
  p.t1.setAttribute('class','s6-portt'+(v?' on':''));p.t2.setAttribute('class','s6-portt'+(v?' on':''));
  p.r.setAttribute('class','s6-port '+kind+(v?' filled':'')+(held&&held.kind===kind&&!v?' ready':''));
  p.r.setAttribute('aria-pressed',v?'true':'false');
+ setEmpty(p.r,!held||shown||wired(o.i));   /* the outline counts a port press only when it places a chip (P7-S5-01) */
  p.r.setAttribute('aria-label','Tool '+(o.i+1)+', '+TOOLS[o.i].n+', '+(kind==='src'?'left port, what it reads':'right port, where it goes')+': '+(v?name:'empty')+'.'+(held&&held.kind===kind?' Click to place '+(kind==='src'?SRCN[held.k]:DSTN[held.k])+' here.':''));
 }
 function paint(){
@@ -7936,10 +7994,11 @@ if(typeof mkDrag==='function')mkDrag({
  root:srcTray.parentNode.parentNode,
  item:function(t){var b=t&&t.closest?t.closest('.s6-chip[data-drag]'):null;if(!b)return null;return {el:b,data:{kind:b.getAttribute('data-kind'),k:b.getAttribute('data-k')}}},
  targets:function(){var a=[];rows.forEach(function(o,i){a.push({el:o.pL.r,data:{i:i,kind:'src'}});a.push({el:o.pR.r,data:{i:i,kind:'dst'}})});return a},
- onDrop:function(d,t){if(d.kind!==t.kind){bounce(t.i,t.kind);readout('✗ '+esc(d.kind==='src'?SRCN[d.k]:DSTN[d.k])+' is '+(d.kind==='src'?'something a tool reads: it goes on a left port.':'a place data goes: it goes on a right port.'),'flag');return}place(t.i,t.kind,d.k)},
+ commit:true,
+ onDrop:function(d,t){if(shown)return false;if(wired(t.i)){place(t.i,t.kind,d.k);return false}if(d.kind!==t.kind){bounce(t.i,t.kind);readout('✗ '+esc(d.kind==='src'?SRCN[d.k]:DSTN[d.k])+' is '+(d.kind==='src'?'something a tool reads: it goes on a left port.':'a place data goes: it goes on a right port.'),'flag');return}place(t.i,t.kind,d.k)},
  onMiss:function(d){held=null;paint();readout('Dropped off the desk: '+esc(d.kind==='src'?SRCN[d.k]:DSTN[d.k])+' is back in its tray.','kw')}
 });
-function showAll(){rows.forEach(function(o,i){o.src=TOOLS[i].src;o.dst=TOOLS[i].dst});held=null;shown=true;paint();showTool(2);showKey()}
+function showAll(){if(shown)return;rows.forEach(function(o,i){o.src=TOOLS[i].src;o.dst=TOOLS[i].dst});held=null;shown=true;setEmpty(HOLD6,true);paint();showTool(2);showKey()}
 var s6Show=$('s6Show');
 if(s6Show)s6Show.onclick=function(){try{showing(showAll);s6Show.disabled=true}catch(e){}};
 REVEALS.push(function(){try{showAll()}catch(e){}});
@@ -8191,8 +8250,9 @@ PROMPTS.forEach(function(q,i){
 var SK=[];LIB.forEach(function(sk,i){if(!sk.a)SK.push(i)});
 var chosen=-1;
 function qNow(){return String(own.value||'').replace(/\s+/g,' ').replace(/^\s+|\s+$/g,'')}
-function say(){if(!lmsg||wl.done())return;var n=tick.get().length;lmsg.textContent=!qNow()?'Pick or type a question first.':(n?plural(n,'skill')+' ticked. Lock to send the question.':'Tick every skill you expect to run.')}
-var tick=mkPick(ticks,SK.map(function(i){return '<b>'+esc(LIB[i].n)+'</b><small>'+esc(LIB[i].d)+'</small>'}),{multi:true,change:function(){wl.upd();say()}});
+function say(){if(!lmsg||wl.done())return;var g=tick.get(),n=g.length,nn=g.indexOf(NONE)>=0;lmsg.textContent=!qNow()?'Pick or type a question first.':(n?(nn&&n===1?'No skill is your call.':plural(n-(nn?1:0),'skill')+' ticked'+(nn?', and No skill':'')+'.')+' Lock to send the question.':'Tick every skill you expect to run, or No skill.')}
+var NONE=SK.length;   /* the last tick: no skill runs on this question (P7-S5-25) */
+var tick=mkPick(ticks,SK.map(function(i){return '<b>'+esc(LIB[i].n)+'</b><small>'+esc(LIB[i].d)+'</small>'}).concat(['<b>No skill</b><small>Nothing in the question matches what any description says it is for.</small>']),{multi:true,change:function(){wl.upd();say()}});
 var NUMW=['No','One','Two','Three','Four'];
 function first(why){return String(why).split(', ')[0]}
 var wl=wireLock({lock:lockB,show:showB,msg:lmsg,
@@ -8212,9 +8272,12 @@ var wl=wireLock({lock:lockB,show:showB,msg:lmsg,
    else if(r){h+='<span class="ln">'+n+': ran. The question says &lsquo;'+w+'&rsquo;, and its description covers that. Nobody asked for it by name.</span>'}
    else if(y){h+='<span class="ln"><span class="tg2 w">did not run</span> '+n+': did not run. Nothing in the question matches what its description says it is for.</span>'}
   });
-  if(!t)h+='<span class="ln">No skill ran: nothing in the question matches any description. The assistant answers plainly.</span>';
+  var none=mine.indexOf(NONE)>=0;
+  if(!t){keyIx.push(NONE);h+='<span class="ln">'+(none?'<span class="tg2 k">called</span> ':'')+'No skill ran: nothing in the question matches any description. The assistant answers plainly.</span>'}
+  else if(none)h+='<span class="ln"><span class="tg2 w">did not hold</span> <b>No skill</b>: '+plural(t,'skill')+' ran on this question.</span>';
   h+='<span class="ln">'+(NUMW[ag]||ag)+' more ran that you could not tick: the gatekeeper first, the record-writer last. The firm decided those, not the adviser.</span>';
-  if(ans)h='<p><b>You called '+c+' of '+t+'; '+m+' ran that you did not expect.</b> The gold outlines in the repository are your ticks; the filled rows are what ran.</p>'+h;
+  if(ans&&!t)h='<p><b>'+(none?'You called it: no skill ran.':'No skill ran on this question.')+'</b> The gold outlines in the repository are your ticks; nothing filled, because nothing matched.</p>'+h;
+  else if(ans)h='<p><b>You called '+c+' of '+t+'; '+m+' ran that you did not expect.</b> The gold outlines in the repository are your ticks; the filled rows are what ran.</p>'+h;
   else h='<p><b>'+plural(t,'skill')+' ran on this question.</b> No ticks were locked, so there is nothing to compare.</p>'+h;
   tick.freeze(keyIx,ans);
   if(fb)fb.innerHTML=h;
@@ -8251,7 +8314,7 @@ if(props&&pRepo&&pPol&&pDesk&&gout){
       policy:'The policy says where a desk may install from. It does not read a skill. Reading it is the pull request’s job.'}}
  ];
  var NP=PROPS.length;
- var gheld=-1,gplaced={},gm=0;
+ var gheld=-1,gplaced={},gm=0,gfirst={},gKeyed=0;
  PROPS.forEach(function(p,i){
   var b=document.createElement('button');b.type='button';b.className='sLib-prop';b.setAttribute('data-drag','');b.setAttribute('aria-pressed','false');b.setAttribute('data-i',String(i));
   b.innerHTML='<b>'+(i+1)+'</b><span>'+esc(p.t)+'</span>';
@@ -8269,10 +8332,11 @@ if(props&&pRepo&&pPol&&pDesk&&gout){
   gout.className='mpanel'+(n?' has':'');gout.innerHTML=h;
  }
  function gbounce(k){var el=PLACES[k];el.classList.remove('miss');setTimeout(function(){el.classList.add('miss')},10);setTimeout(function(){el.classList.remove('miss')},500)}
- function gplace(i,k){
+ function gplace(i,k,byKey){
   if(gplaced[i]!==undefined)return false;
+  if(byKey)gKeyed++;
   var p=PROPS[i],ok=(p.ok===k),acc=(p.ok==='repo');   /* one right place each (Pass G) */
-  if(!ok){gm++;gbounce(k);gheld=i;gpaint();gread('✗ '+esc(p.t)+' → '+esc(k==='repo'?'the repository':(k==='policy'?'the policy':'a desk'))+'. '+p.v[k]+' Still in hand.','no');return false}
+  if(!ok){gm++;if(gfirst[i]===undefined)gfirst[i]=k;gbounce(k);gheld=i;gpaint();gread('✗ '+esc(p.t)+' → '+esc(k==='repo'?'the repository':(k==='policy'?'the policy':'a desk'))+'. '+p.v[k]+' Still in hand.','no');return false}
   gplaced[i]=k;gheld=-1;gpaint();
   var el=PLACES[k];el.classList.remove('ok');el.classList.remove('no');el.classList.add(acc?'ok':'no');
   if(i===0&&!newRow){   /* the new skill gets its own sixteenth row; no existing row is written over (Pass G, F35) */
@@ -8282,14 +8346,16 @@ if(props&&pRepo&&pPol&&pDesk&&gout){
    newRow.v=svt(svg,RX+RW-14,ny+11.5,'v0.1 · review','sLib-rv new','end');
   }
 if(!acc){pol.setAttribute('class','sLib-pol hit');later(function(){pol.setAttribute('class','sLib-pol')},700)}
-  gread((acc?'✓ ':'✗ refused: ')+esc(p.t)+' → '+esc(k==='repo'?'the repository':(k==='policy'?'the policy':'a desk'))+'. '+p.v[k],acc?'ok':'no');
-  if(Object.keys(gplaced).length===NP){gkey();placedAll=true;gate()}
+  if(!byKey)gread((acc?'✓ ':'✗ refused: ')+esc(p.t)+' → '+esc(k==='repo'?'the repository':(k==='policy'?'the policy':'a desk'))+'. '+p.v[k],acc?'ok':'no');
+  /* gl counts the four proposals only when the learner placed every one (P7-S5-02) */
+  if(Object.keys(gplaced).length===NP){gkey();if(!gKeyed){placedAll=true;gate()}}
   return true;
  }
  function gkey(){
   if(!key)return;
   var h='<span class="hd">Key · the four proposals</span>';
-  PROPS.forEach(function(p,i){h+='<b>'+(i+1)+' · '+esc(p.t)+'</b><br><span class="kw">'+p.v[p.ok]+'</span><br><br>'});
+  var PN={repo:'the repository',policy:'the policy',desk:'a desk'};
+  PROPS.forEach(function(p,i){h+='<b>'+(i+1)+' · '+esc(p.t)+'</b> → '+PN[p.ok]+(gfirst[i]!==undefined?' <span class="flag">· you tried '+PN[gfirst[i]]+' first</span>':'')+'<br><span class="kw">'+p.v[p.ok]+'</span><br><br>'});
   h+='The skills a firm runs are code in a repository, reviewed like code and shipped like code. The adviser’s part is the question.';
   key.className='mpanel has keyhide';key.innerHTML=h;key.style.display='block';
  }
@@ -8302,7 +8368,8 @@ if(!acc){pol.setAttribute('class','sLib-pol hit');later(function(){pol.setAttrib
   onMiss:function(i){gheld=-1;gpaint();gread('Dropped outside the firm: proposal '+(i+1)+' is back in the tray.','kw')}
  });
  gpaint();gread('','');
- function govShow(){try{PROPS.forEach(function(p,i){if(gplaced[i]===undefined)gplace(i,p.ok)});gkey()}catch(e){}}
+ function govShow(){try{var mine=Object.keys(gplaced).length;if(mine===NP)return;gheld=-1;PROPS.forEach(function(p,i){if(gplaced[i]===undefined)gplace(i,p.ok,true)});gkey();
+  gread(mine?'Key shown for the '+(NP-mine===1?'proposal':'proposals')+' you had not placed.':'Key shown without an answer.','kw')}catch(e){}}
  REVEALS.push(govShow);mkShow($('libGovShow'),govShow);
 }
 REVEALS.push(function(){
@@ -8492,7 +8559,7 @@ if(RL&&RF&&RLOCK&&SB&&FO){
    var up=li.querySelector('[data-mv="-1"]'),dn=li.querySelector('[data-mv="1"]');
    up.disabled=rLocked||i===0;dn.disabled=rLocked||i===ORDER.length-1;
    li.setAttribute('aria-label',(i+1)+' of 6: '+byK[k].t+(rLocked?' (locked)':''));
-   if(rShown){var want=REASONS.map(function(r){return r.k}).indexOf(k);li.classList.toggle('ok',want===i);li.classList.toggle('off',want!==i)}
+   if(rShown){var want=REASONS.map(function(r){return r.k}).indexOf(k),mine=!!yourRank.advice;li.classList.toggle('ok',mine&&want===i);li.classList.toggle('off',mine&&want!==i)}
   });
   RL.setAttribute('aria-label','Six reasons in your order, most common first: '+ORDER.map(function(k,i){return (i+1)+' '+byK[k].t}).join('; ')+'.'+(rLocked?' Locked.':' Drag a reason to reorder it, or use its up and down buttons.'));
  }
@@ -8705,6 +8772,12 @@ buildVote(v1,0,function(o){
 if(v2)buildVote(v2,1,function(o){
   pointer(ptr2,ptr2t,o);
   var a=vote[0],b=o[0];
+  if(!a){   /* the key was shown with no first vote: one vote, nothing to compare, no cue */
+   cap.textContent='One vote, cast after the key: '+b+'.';
+   if(out2){out2.hidden=false;out2.className='mpanel has';out2.innerHTML='<span class="hd">Your vote</span>After the key: <b>'+esc(b)+'</b>. No first vote was cast, so there is no change to read.'}
+   var af0=$('e5After');if(af0)af0.style.display='block';
+   return;
+  }
   var moved=a!==b;
   cap.textContent='Two votes: '+a+' then '+b+(moved?'. The complication moved you.':'. The complication did not move you.');
   if(out2){out2.hidden=false;out2.className='mpanel has';
@@ -8755,6 +8828,7 @@ if(bT)bT.onclick=twist;
 if(bA)bA.onclick=again;
 /* the show path: both cases and the complication open with no vote cast; no vote is cast by script */
 function voteShow(){try{
+  setEmpty(v1.closest?v1.closest('[data-task]'):null,true);
   if(vote[0]===null){vote[0]='';all('button',v1).forEach(function(x){x.setAttribute('aria-disabled','true')});
    out1.className='mpanel has';out1.innerHTML='<span class="hd">Your first vote</span>No vote cast. Both cases and the complication are open below.';
    cap.textContent='Shown without a vote.'}
