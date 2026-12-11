@@ -31,3 +31,11 @@ Session 3 steps (bridge pick earns, empty list lock and empty number lock earn n
 missing, show earns nothing, Shift+U one-way and earns nothing, label in the top bar before any press,
 sorter empty bucket earns nothing, sorter show closes the sort). `git status --short` empty after the run.
 
+
+## Interim findings (second verifier, written before checks 1 and 5 finish; the final table below supersedes this list)
+
+- J-V01, sev 2: C9 question 1's key is printed on screen before the lock. Lede, `session-3/index.html:2327`: "no FINRA notice through 30 November 2026 answers it"; the paragraph straight under the task panel, line 2348, visible at load: "No rule or guidance answering either appears in its notices through Notice 26-25 ... it says FINRA rules “apply when firms use AI just as they would with any other technology”", which is key d's second half and rules out option c; question 2's stem, line 2337: "If no rule decides it, your firm does." The pass added the lede clause and the 2027-report sentence and rewrote key d to "No period for AI summaries; FINRA says its rules apply to AI use" (line 3029).
+- J-V02, sev 3: three Case 3 decline lines describe the other button in their own words, not the reference string (`cases/case-3.html:2079, 2227, 2251`).
+- J-V03, sev 3: the Session 3 `#sCase` lock accepts a list without the question's pick (line 2894 `data-commit-needs="textarea"`, line 2917 "No pick given."); Case 3's `t-case` declines the same half-answer.
+- J-V04, sev 3: the C1 map's 18 term buttons (`#s2 g.mp`, role=button) are 12 to 22 px tall at 390 and at 1280, against the claim "targets under 40 px at 390: zero".
+- J-V05, sev 3, pre-existing: C7 asks the learner to predict the 2026 adoption figure ("Type the number you expect, out of 100", line 2182) after core section 04 printed it (line 2083, "42.9% of respondents to the March 2026 T3 survey"); the same at 959e338.
