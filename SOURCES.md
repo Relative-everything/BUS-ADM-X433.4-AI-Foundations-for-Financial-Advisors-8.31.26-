@@ -2664,6 +2664,7 @@ moving_target:  false
 figure_class:   none
 recheck_before: any teaching of session-2 §05
 scope:          The 2024 final regulations on required minimum distributions, Treas. Reg. §§ 1.401(a)(9)-1 to -9; named as a citation inside the session-2 citation-triage items.
+used_for.session-1: the reason behind the case file's figure in section 03's planning version: the applicable age the final regulations set for births on or after 1 January 1960, and the age of 73 they set for births 1951 through 1958
 used_for.session-2: the applicable ages by birth year in the Case 2 opener key (73 for births 1951 through 1958, the 1959 paragraph reserved, 75 for births on or after 1 January 1960), and the sound citation in the triage
 last_retrieved.session-2: 2026-11-29
 figures.session-2: none

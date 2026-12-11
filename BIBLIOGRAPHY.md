@@ -5,7 +5,7 @@ the next run overwrites it.** To change an entry, change `SOURCES.md`. To change
 a reference count, change where the corpus cites the source — the counts here are
 read off the chips, never typed.
 
-**174 works, 909 references across 11 lessons.** 158 are
+**174 works, 910 references across 11 lessons.** 158 are
 cited by at least one claim; 16 are listed by a lesson without carrying a
 chip, and the reason each is exempt — or is not — is in the second table.
 
@@ -1535,8 +1535,8 @@ NARROW. Speaking of a hypothetical "fund- or adviser-provided AI agent" that ans
 | Last retrieved | 2026-11-29 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **12** |
-| Cited in | case-2 `#brief` · case-2 `#deliverable` ×3 · case-2 `#built` ×2 · case-2 `#next` · S2 `#sCase` ×3 · S2 `#s12` ×2 |
+| **Total references** | **13** |
+| Cited in | case-2 `#brief` · case-2 `#deliverable` ×3 · case-2 `#built` ×2 · case-2 `#next` · S1 `#s9` · S2 `#sCase` ×3 · S2 `#s12` ×2 |
 
 The 2024 final regulations on required minimum distributions, Treas. Reg. §§ 1.401(a)(9)-1 to -9; named as a citation inside the session-2 citation-triage items.
 

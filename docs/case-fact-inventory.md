@@ -180,13 +180,13 @@ with the text around it, so the undercount can be judged rather than trusted.
 |---|---:|
 | `ryanAge` | 517 |
 | `megRetireAge` | 152 |
-| `davidRetireAge` | 105 |
+| `davidRetireAge` | 104 |
 | `davidRiskScore` | 80 |
 | `riskGap` | 69 |
 | `emmaAge` | 57 |
 | `tomAge` | 47 |
 | `megAge` | 39 |
-| `marriedYears` | 33 |
+| `marriedYears` | 34 |
 | `megRiskScore` | 20 |
 | `davidNewsMonth` | 19 |
 | `delayedCredit` | 18 |
