@@ -171,6 +171,17 @@ for (const lesson of LESSONS) {
   await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); await page.waitForTimeout(150);
   if (SHOTS) await page.screenshot({ path: join(SHOTS, 'outline-session-4-commit.png') });
   const st = await storage(page); ok(!(st.ls + st.ss + st.ck + st.idb), 'session-4 storage still empty after commits', JSON.stringify(st));
+  /* Pass K: Shift+U spends what it opens, as each show control does: the stamp desk, the two claims and the sorter
+     stop taking answers, and a memo run after it ticks no cue */
+  await page.reload({ waitUntil: 'load' }); await page.waitForTimeout(200);
+  await page.locator('#tierbar [data-level="2"]').click(); await page.waitForTimeout(250);
+  if (!(await row(page, 's6'))) { await page.locator('#tierbar [data-core]').click(); await page.waitForTimeout(250); }
+  await page.keyboard.press('Shift+U'); await page.waitForTimeout(300);
+  const spent = await page.evaluate(() => [...document.querySelectorAll('#anonStampS, #anonStampX, [data-task="t-sWS"] .qbtns button, [data-task="t-sW2"] .lbox')].map(b => b.disabled));
+  ok(spent.length > 6 && spent.every(Boolean), 'session-4 C1 Shift+U spends the stamp desk, the two claims and the sorter', spent.filter(Boolean).length + ' of ' + spent.length + ' controls spent');
+  for (const sel of ['#anonStampS', '[data-task="t-sWS"] .qbtns button', '[data-task="t-sW2"] .lbox', '#mmRun']) await page.locator(sel).first().click({ timeout: 3000, force: true }).catch(() => {});
+  await page.waitForTimeout(150);
+  ok(await earned(page) === 0 && await cues() === 0, 'session-4 C1 after Shift+U a real press on a stamp, a claim, a bucket or the memo run earns nothing', (await earned(page)) + ' check(s), ' + (await cues()) + ' cue(s)');
   await ctx.close(); }
 /* ---- Session 5 (rebuilt in Pass G; one control standard, instructor decision 2026-12-10) ---- */
 { const { ctx, page } = await open('session-5', 1440); const click = sel => page.locator(sel).first().click({ timeout: 5000 });

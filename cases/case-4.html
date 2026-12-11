@@ -1018,7 +1018,9 @@ a.btn{text-decoration:none;display:inline-block}
 .cf-lw.scrolls::before{content:"Wider than the screen: scroll this table sideways \2192";display:block;position:sticky;left:0;font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;color:var(--muted);margin:0 0 4px}
 .cf-lw.scrolls:focus-visible{outline:2.5px solid var(--on);outline-offset:2px}
 @media print{.cf-lw.scrolls::before{display:none}}
-@media (max-width:640px){.btn,.pk,.btn.mini,.vopt{min-height:40px}}
+/* tap targets on a phone (control standard): buttons, phrase marks, the case-facts button and the
+   file tabs are at least 40 px high; the tabs wrap rather than scroll sideways, as on cases/case-1.html */
+@media (max-width:640px){.btn,.pk,.btn.mini,.vopt,.fld,#caseBtn,.cf-tabs a{min-height:40px}.cf-tabs{flex-wrap:wrap;overflow-x:visible}}
 </style>
 </head>
 <body>
@@ -2339,7 +2341,7 @@ var CHKOK=3;
     all('[data-ck]',host).forEach(function(x){var on=x===b;
       x.classList.toggle('on',on);x.setAttribute('aria-pressed',on?'true':'false')});
     var out=$('chkOut');out.className='readout '+(ok?'on':'bad');
-    out.innerHTML='<span class="cz">'+(ok?'Right':'Not this one')+'</span>'+CHK[i].f+
+    out.innerHTML='<span class="cz">'+(ok?'Right':'Not this one')+'</span>Your pick: '+'ABCD'.charAt(i)+'. '+CHK[i].f+
       (ok?'':'<div class="fx">The sentence to use is '+'ABCD'.charAt(CHKOK)+'. '+CHK[CHKOK].f+'</div>');
     all('[data-ck]',host).forEach(function(x){x.disabled=true});if(sh)sh.disabled=true;
     mark('gcheck')});

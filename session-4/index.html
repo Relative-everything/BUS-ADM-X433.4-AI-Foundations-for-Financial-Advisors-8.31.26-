@@ -3339,8 +3339,8 @@ details.fold[open]>summary{border-bottom:1px solid var(--line)}
 details.fold>.foldin{padding:14px 16px}
 details.fold>.foldin>.panel{border:0;padding:0;margin:0;background:transparent;box-shadow:none}
 details.fold>.foldin>ul.pts{margin:0}
-/* tap targets: pick rows and mini buttons are at least 40 px high on a phone */
-@media (max-width:640px){.btn,.pk,.btn.mini,.btn.sel,.chip,.vopt,.lbox,.sdv,.stmt,#tierbar button,#s0Doors button{min-height:40px}details>summary{min-height:40px;display:flex;align-items:center}}
+/* tap targets: pick rows, mini buttons, phrase buttons, sliders and ticks are at least 40 px high on a phone */
+@media (max-width:640px){.btn,.pk,.btn.mini,.btn.sel,.chip,.vopt,.lbox,.sdv,.stmt,#tierbar button,#s0Doors button,.redact .seg,#sD .sdpill,#caseBtn,#outlineToggle{min-height:40px}details>summary{min-height:40px;display:flex;align-items:center}input[type=range]{min-height:40px}#s9 .s9ticks label{min-height:40px;align-items:center}}
 /* the retrieval bridge: the key marked, your pick labelled beside it */
 #bridge4 .qbtns .btn{text-transform:none;letter-spacing:0;text-align:left;line-height:1.4}
 #bridge4 .qfb:empty{display:none}
@@ -7648,7 +7648,7 @@ try{
     setZoom(1);
     renderDesk();syncChips();
   }
-  if(stR)stR.onclick=restart;
+  if(stR)stR.onclick=function(){restart();if(document.body.classList.contains('reveal'))showing(showNoAnswer)};
 
   function openKey(){
     fillKey();keyEl.style.display='block';
@@ -7657,11 +7657,12 @@ try{
     setZoom(3);
     say('Key open. Only the teal corner hides her and still helps the model.');
   }
-  REVEALS.push(openKey);
-  /* show without answering (control standard): the key opens, the stamps stop, nothing is earned; Start again clears it */
+  /* show without answering (control standard): the key opens, the stamps stop, nothing is earned; Start again clears it.
+     Shift+U takes the same path, and once every key is shown Start again leaves the stamps spent. */
   var stShow=$('anonShow');
-  if(stShow)stShow.addEventListener('click',function(){if(stShow.disabled)return;stShow.disabled=true;
-    stS.disabled=true;stX.disabled=true;showing(openKey)});
+  function showNoAnswer(){if(stShow)stShow.disabled=true;stS.disabled=true;stX.disabled=true;openKey()}
+  REVEALS.push(showNoAnswer);
+  if(stShow)stShow.addEventListener('click',function(){if(stShow.disabled)return;showing(showNoAnswer)});
 
   /* ---------- load ---------- */
   setZoom(1);
@@ -10038,9 +10039,10 @@ sel=0;paintCtl();SHOW(0,false);
 say('0 of '+N+' placed. Item 1 is selected: click bucket 1 or 2.');
 /* show without answering (control standard): the key opens, the sort stops, nothing is earned */
 var entShow=$('entShow');
-if(entShow)entShow.addEventListener('click',function(){if(entShow.disabled)return;entShow.disabled=true;
- var hd=entShow.closest('[data-commit-in]');if(hd)hd.setAttribute('data-empty','');
- boxes.forEach(function(b){b.disabled=true});chips.forEach(function(c){if(placed[chips.indexOf(c)]===undefined)c.disabled=true});
+function spendSort(){if(entShow)entShow.disabled=true;
+ var hd=entShow&&entShow.closest('[data-commit-in]');if(hd)hd.setAttribute('data-empty','');
+ boxes.forEach(function(b){b.disabled=true});chips.forEach(function(c){if(placed[chips.indexOf(c)]===undefined)c.disabled=true})}
+if(entShow)entShow.addEventListener('click',function(){if(entShow.disabled)return;spendSort();
  showing(function(){showKey(true)});say(head()+' Key shown without an answer.')});
 
 /* ================= Beat 2: one paragraph, five histories ================= */
@@ -10126,6 +10128,8 @@ function file(f){
 set(0);
 
 REVEALS.push(function(){
+ /* Shift+U spends an unfinished sort, as the show control does (control standard) */
+ if(count()<N)spendSort();
  showKey();
  if(placed[cur]===undefined)SHOW(cur,true,'Key: bucket '+(ITEMS[cur].k+1),'p-key');
  set(4);file('c');
@@ -10368,7 +10372,7 @@ function doRun(animate){
   resetCheck();ctlState();
   runB.textContent='Run 100 new memos';
   readRun();
-  if(locked!==null||isRev()){if(typeof mark==='function')mark('g7')}
+  if(locked!==null){if(typeof mark==='function')mark('g7')}
   labels();
   if(!animate||reduced()){paintState(n);return}
   paintState(0);
@@ -10882,16 +10886,8 @@ try{
   var sb=$('staleShow');if(sb)sb.disabled=true;
  }
  var ssb=$('staleShow');if(ssb)ssb.addEventListener('click',function(){showing(showBoth)});
- REVEALS.push(function(){
-  if(!revealOn())return;
-  cards.forEach(function(c){
-   levers(c,true);stopAll(c);nudgeOff(c);
-   c.t=1;c.rng.value='100';c.rng.setAttribute('aria-valuetext','Now');draw(c);
-   arrive(c,'now');
-   c.f.end();draw(c);slam(c,true);
-  });
-  fillKey();key.className='mpanel has keyhide';key.style.display='block';
- });
+ /* Shift+U takes the same path as the show control, so a call not yet made is spent (control standard) */
+ REVEALS.push(function(){if(!revealOn())return;showBoth()});
 })();
 
 /* ---------- the then-versus-now deck: eight flip cards ----------
