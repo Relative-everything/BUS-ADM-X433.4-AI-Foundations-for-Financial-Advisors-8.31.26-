@@ -1704,10 +1704,10 @@ You are drafting for a financial advisor, and the advisor checks everything you 
   </div>
 
   <details class="cf-det">
-    <summary>The three packs: the de-identified file, the plan register and the rule with its scenario</summary>
-    <p class="cf-pre-note" style="margin-top:0">Each pack holds only what its task needs. None holds the key, the original note or any of the three confidences. Where a task needs something the pack lacks, the standing instruction tells the model to write &ldquo;not in pack&rdquo;.</p>
+    <summary>The three packs: the pseudonymized file, the plan register and the rule with its scenario</summary>
+    <p class="cf-pre-note" style="margin-top:0">Each pack holds only what its task needs. None holds the key, the original note or any of the three confidences. Where a task needs something the pack lacks, the standing instruction tells the model to write &ldquo;not in pack&rdquo;. The packs are shown as they were sent, so Pack A and Task A still call the file de-identified; this course says pseudonymized, because the key exists.</p>
     <div class="cf-copy">
-      <div class="cf-copybar"><span class="plab" id="lblPackA">Pack A &middot; the de-identified file and its codes</span><button type="button" class="btn ghost mini" data-copy="prePackA" aria-describedby="lblPackA">Copy</button></div>
+      <div class="cf-copybar"><span class="plab" id="lblPackA">Pack A &middot; the pseudonymized file and its codes</span><button type="button" class="btn ghost mini" data-copy="prePackA" aria-describedby="lblPackA">Copy</button></div>
       <pre id="prePackA" tabindex="0">PACK. Synthetic household for BUS ADM X433.4. File as of 31 December 2026.
 
 THE DE-IDENTIFIED FILE
@@ -1938,7 +1938,7 @@ Write the timeline as a table with the columns When, Who acts, What, Basis. Basi
   </ol>
   <p style="font-size:var(--fs-small);margin-top:26px">Confidence labels: <span class="conf h">H</span> directly verified against the cited source. <span class="conf m">M</span> reported by a secondary source or derived from a stated relationship. <span class="conf l">L</span> illustrative construction, not a published figure.</p>
   </div>
-  <p class="stamp">Case File 4 &middot; file as of 31 December 2026 &middot; captures dated 2026-10-12. Last updated 2026-12-10. <a href="../changelog/index.html">What changed</a></p>
+  <p class="stamp">Case File 4 &middot; file as of 31 December 2026 &middot; captures dated 2026-10-12. Last updated 2026-12-11. <a href="../changelog/index.html">What changed</a></p>
   </div>
 </footer>
 
@@ -2540,8 +2540,8 @@ var CHRULE='<span class="conf h" data-src="src-regsp">H</span>';
       if(committed){
         if(ok)t='Your '+v+': <b>right.</b> ';
         else{t='Your '+v+': <b>not this time</b>, '+Math.abs(d)+' '+(d<0?'under':'over')+'. ';
-          if(i===0)t+=(v===48?'48 is one vendor’s contract figure in Document 4C. The rule’s is 72. ':'72. “As soon as possible, but no later than 72 hours after becoming aware”. ');
-          else if(i===1)t+='30. “As soon as practicable, but not later than 30 days”. ';
+          if(i===0)t+=(v===48?'48 is one vendor’s contract figure in Document 4C. The rule’s is 72. ':'72: the rule’s words, “as soon as possible, but no later than 72 hours after becoming aware”. ');
+          else if(i===1)t+='30: the rule’s words, “as soon as practicable, but not later than 30 days”. ';
           else t+=(d<0?'22. Nineteen replaced or generalized and three confidences taken out. The ones people forget are the generalized details: a birth date, a wedding date, a graduation month. ':'22. Five phrases stay because the review needs them and they point to no one. ')}
         var mx=Math.max(k,v)*1.1||1;
         h+=t+'<div style="margin:8px 0 2px">'+bar('Yours',v,mx,ok?'s':'w')+bar('The case',k,mx,'s')+'</div>'}
