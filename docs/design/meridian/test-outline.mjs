@@ -12,7 +12,7 @@
  *   O5  the page asked for nothing over the network
  *   O6  at 320 px the outline is a closed drawer, the page does not scroll sideways, and the Outline
  *       button opens it
- * On Sessions 0.1, 1, 2, 4 and 5, named steps:
+ * On Sessions 0.1, 1, 2, 3, 4 and 5, named steps:
  *   C1  a reveal control alone leaves its section's count at 0
  *   C2  a lock-and-reveal on an empty answer box leaves it at 0 (Session 2)
  *   C3  a commit moves the count to 1 and, when it is the section's only task, draws the done check
@@ -136,6 +136,28 @@ for (const lesson of LESSONS) {
   r = await row(page, 's0'); ok(r.n === '1/1', 'session-2 the earned check survives a change of appendix depth', r.n);
   await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); await page.waitForTimeout(150);
   if (SHOTS) await page.screenshot({ path: join(SHOTS, 'outline-session-2-commit.png') });
+  await ctx.close(); }
+/* ---- Session 3 (Pass J; one control standard, instructor decision 2026-12-10) ---- */
+{ const { ctx, page } = await open('session-3', 1440); const click = sel => page.locator(sel).first().click({ timeout: 5000 });
+  const cues = () => page.evaluate(() => document.querySelectorAll('.check.done').length);
+  const say = id => page.evaluate(id => document.getElementById(id).textContent, id);
+  let r = await row(page, 'sCase'); ok(r && r.n === '0/1', 'session-3 start: case opener shows 0/1', JSON.stringify(r));
+  await page.keyboard.press('Shift+U'); await page.waitForTimeout(200);
+  ok(await earned(page) === 0 && await cues() === 0, 'session-3 C1 Shift+U earns no check and ticks no work-along cue', (await cues()) + ' cue(s)');
+  const lab1 = await say('ovr'); await page.keyboard.press('Shift+U'); await page.waitForTimeout(100);
+  const lab2 = await page.evaluate(() => document.getElementById('ovr').textContent + '|' + document.body.classList.contains('reveal'));
+  ok(lab1 === 'Every key shown' && lab2 === 'Every key shown|true', 'session-3 Shift+U is one-way: a second press changes nothing', lab1 + ' / ' + lab2);
+  await page.reload({ waitUntil: 'load' }); await page.waitForTimeout(200);
+  const vis = await page.evaluate(() => { const o = document.getElementById('ovr'), b = o.getBoundingClientRect(); return getComputedStyle(o).display !== 'none' && b.top < 46 && o.textContent; });
+  ok(vis === 'Shift+U: show every key', 'session-3 the override label is in the top bar before any press', String(vis));
+  await click('#c3Lock'); r = await row(page, 'sCase'); ok(r.n === '0/1' && /Write at least one line/.test(await say('c3Msg')), 'session-3 C2 "Lock my list" on an empty list earns nothing and says what is missing', r.n + ' ' + await say('c3Msg'));
+  await page.fill('#c3List', '1. Re-run the conversion analysis, the Advisor (turn 4)'); r = await row(page, 'sCase'); ok(r.n === '0/1', 'session-3 writing the list, before the lock, earns nothing', r.n);
+  await click('#c3Lock'); r = await row(page, 'sCase'); ok(r.n === '1/1' && /done/.test(r.cls), 'session-3 C3 "Lock my list" earns the check', r.n + ' ' + r.cls);
+  const c0 = await cues(); await click('#qShow'); r = await row(page, 's4'); ok(r.n === '0/1' && await cues() === c0, 'session-3 C1 "Show the key without answering" earns no check and no cue', r.n + ', ' + (await cues()) + ' cue(s) in all');
+  await click('#grLock'); r = await row(page, 's6'); ok(r.n === '0/1' && /first/.test(await say('grMsg')), 'session-3 C2 "Lock my number" on an empty box earns nothing and says what is missing', r.n + ' ' + await say('grMsg'));
+  await page.fill('#grNum', '20'); await click('#grLock'); r = await row(page, 's6'); ok(r.n === '1/1' && /done/.test(r.cls), 'session-3 C3 "Lock my number" earns the check', r.n + ' ' + r.cls);
+  await click('#bridgeQuiz button.btn.sel'); r = await row(page, 's1'); ok(r.n === '1/1' && /done/.test(r.cls), 'session-3 C3 a bridge pick earns the bridge\'s check', r.n + ' ' + r.cls);
+  const st = await storage(page); ok(!(st.ls + st.ss + st.ck + st.idb), 'session-3 storage still empty after commits', JSON.stringify(st));
   await ctx.close(); }
 /* ---- Session 4 ---- */
 { const { ctx, page } = await open('session-4', 1440); const click = sel => page.locator(sel).first().click({ timeout: 5000 });
