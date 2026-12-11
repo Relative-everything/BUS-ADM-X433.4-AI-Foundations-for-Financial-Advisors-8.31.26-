@@ -816,6 +816,17 @@ table.ctab td,table.ctab th{padding:7px 10px 7px 0}
    through the generated rule. */
 #caseBtn.casefab{position:fixed;right:14px;top:14px;z-index:60}
 #caseBtn.casefab[aria-expanded="true"]{display:none}
+/* Under 480px the floating button lay over part of a line of text at most scroll positions,
+   so there it is 40px tall and sits in a strip of page ground with a 1px line under it: text
+   scrolls under the whole strip, never under the button alone, and the page's top padding
+   keeps the strip clear at load. The panel opens over the strip; scroll-padding keeps
+   keyboard focus below it; the rules are screen-only, so print draws neither. */
+@media screen and (max-width:480px){
+html{scroll-padding-top:60px}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:52px;box-sizing:border-box;
+  background:var(--page);border-bottom:1px solid var(--line);z-index:54}
+#caseBtn.casefab{top:6px;min-height:40px}
+}
 .case-tabs{display:flex;gap:6px;margin:0 0 16px;border-bottom:1px solid var(--line)}
 .case-tab{font-family:var(--font-ui);font-size:var(--fs-label);
   background:none;border:none;border-bottom:2px solid transparent;
