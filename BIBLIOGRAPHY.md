@@ -91,8 +91,8 @@ In the 2026 survey, AI note-taking appeared as a tracked category for the first 
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **40** |
-| Cited in | case-1 `#built` ×6 · case-2 `#built` ×4 · case-3 `#built` ×4 · case-4 `#built` ×4 · case-5 `#built` ×4 · S1 `#s5` ×2 · S1 `#s10` ×2 · S1 `#s11` ×3 · S1 `#s15` ×4 · S2 `#s0` · S2 `#s5` · S4 `#s3` · S4 `#sCR` ×4 |
+| **Total references** | **39** |
+| Cited in | case-1 `#built` ×6 · case-2 `#built` ×4 · case-3 `#built` ×4 · case-4 `#built` ×4 · case-5 `#built` ×4 · S1 `#s5` ×2 · S1 `#s10` ×2 · S1 `#s11` ×3 · S1 `#s15` ×4 · S2 `#s5` · S4 `#s3` · S4 `#sCR` ×4 |
 
 Per-token input and output rates by model, cache-hit and batch discounts.
 
@@ -110,8 +110,8 @@ Per-token input and output rates by model, cache-hit and batch discounts.
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **15** |
-| Cited in | S0.1 `#s1` ×3 · S0.1 `#s10` · S1 `#s1` ×2 · S1 `#s5` ×3 · S2 `#s0` · S2 `#s3` · S3 `#sRag` ×2 · S4 `#sWS` · S4 `#sCR` |
+| **Total references** | **14** |
+| Cited in | S0.1 `#s1` ×3 · S0.1 `#s10` · S1 `#s1` ×2 · S1 `#s5` ×3 · S2 `#s3` · S3 `#sRag` ×2 · S4 `#sWS` · S4 `#sCR` |
 
 What the context window contains, how turns accumulate, that all of it is counted as input, and the vendor's statement that accuracy and recall degrade as the token count grows. The page gives the direction of the degradation and no threshold, turn count or rate. Also the history the page and its announcement posts give: 9K tokens in March 2023, 100K in May 2023, 200K in November 2023, one million by default on current models, about 555,000 words; and the sentence "As token count grows, accuracy and recall degrade, a phenomenon known as context rot."
 
@@ -243,8 +243,8 @@ Memory "is on by default for Free, Pro, Max, and Ultra plans on the web, Claude 
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **12** |
-| Cited in | case-1 `#built` · case-2 `#built` · case-3 `#built` · case-4 `#built` · case-5 `#built` · S0.1 `#s1` · S1 `#s5` · S2 `#s0` · S2 `#s3` · S3 `#sRag` ×2 · S4 `#sCR` |
+| **Total references** | **11** |
+| Cited in | case-1 `#built` · case-2 `#built` · case-3 `#built` · case-4 `#built` · case-5 `#built` · S0.1 `#s1` · S1 `#s5` · S2 `#s3` · S3 `#sRag` ×2 · S4 `#sCR` |
 
 The four current models (Claude Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5), each with a 1M context window; which models carry adaptive against extended thinking, and effort defaults; that every model ID is a pinned snapshot; about 555,000 words to the million tokens. The comparison table also carries each model's price per MTok and a reliable knowledge cutoff of June 2026; neither figure is quoted from this record in any lesson.
 
@@ -262,8 +262,8 @@ The four current models (Claude Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5), 
 | Last retrieved | 2026-10-27 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **9** |
-| Cited in | S0.1 `#s1` ×2 · S0.1 `#s2` ×2 · S0.1 `#s3` · S0.1 `#s11` · S1 `#s1` · S1 `#s14b` · S2 `#s3` |
+| **Total references** | **10** |
+| Cited in | S0.1 `#s1` ×2 · S0.1 `#s2` ×2 · S0.1 `#s3` · S0.1 `#s11` · S1 `#s1` · S1 `#s14b` · S2 `#s0` · S2 `#s3` |
 
 Profile instructions applying account-wide, project instructions, skills as a separate mechanism, and five projects on the free plan.
 
@@ -2162,8 +2162,8 @@ ISS survey, n = 466, fielded June 2025: 48% of U.S. advisors use AI in their wor
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **5** |
-| Cited in | S1 `#s9` · S5 `#sE3` ×2 · S5 `#s3` ×2 |
+| **Total references** | **6** |
+| Cited in | S1 `#s9` · S2 `#s0` · S5 `#sE3` ×2 · S5 `#s3` ×2 |
 
 Why a model guesses rather than abstains, and the two scoring rules. The model tested was DeepSeek-V3 on 11 May 2025 — a historical fixture; the finding is about that model on that date.
 
@@ -2998,8 +2998,8 @@ n = 2,906 advisors, 95% at fee-only RIA or dually registered firms. 52.2% using 
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **2026-08-23** |
 | Confidence | H |
-| **Total references** | **30** |
-| Cited in | S0.1 `#s11` · S1 `#s2` · S1 `#s3` ×3 · S1 `#s5` · S1 `#s4` · S1 `#s15` · S2 `#s0` · S2 `#s1` ×2 · S2 `#s2` ×2 · S2 `#s3` ×2 · S2 `#s4` · S2 `#s12` ×2 · S3 `#s2` ×4 · S3 `#s7` ×2 · S3 `#s16` · S4 `#sWS` · S4 `#s9` · S4 `#sCR` · S5 `#sE3` ×2 |
+| **Total references** | **31** |
+| Cited in | S0.1 `#s11` · S1 `#s2` · S1 `#s3` ×3 · S1 `#s5` · S1 `#s4` · S1 `#s15` · S2 `#s0` · S2 `#s1` ×2 · S2 `#s2` ×2 · S2 `#s3` ×2 · S2 `#s4` ×2 · S2 `#s12` ×2 · S3 `#s2` ×4 · S3 `#s7` ×2 · S3 `#s16` · S4 `#sWS` · S4 `#s9` · S4 `#sCR` · S5 `#sE3` ×2 |
 
 The mechanism of next-token prediction, the temperature passage, tokenisation and the GPT-2 token values, embeddings and vector lengths, the parenthesis-counting limit, and the brain-scale comparison. A February 2023 essay describing a 2020-era model; three of its structural claims are stale and session-4 Appendix D6 is about exactly that.
 

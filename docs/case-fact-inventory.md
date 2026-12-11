@@ -23,11 +23,11 @@ occurrence does not follow fails the check. Everything else can.
 |---|---:|---:|---:|
 | `INJECTED` | 2737 | 2044 | 693 |
 | `PINNED` | 6 | 6 | 0 |
-| `UNGUARDED` | 394 | 198 | 196 |
-| **TOTAL** | **3137** | **2248** | **889** |
+| `UNGUARDED` | 390 | 197 | 193 |
+| **TOTAL** | **3133** | **2247** | **886** |
 
 **The number the unification rule moves is the quantitative `UNGUARDED` count:
-`198`.** A qualitative reference — "Meg", "CPC", "Illinois" — is already
+`197`.** A qualitative reference — "Meg", "CPC", "Illinois" — is already
 the target state under the rule *every quantitative case fact appears once,
 injected from `CASE.md`; every other reference to it is qualitative*, so a
 qualitative reference is not drift surface and removing one would be a loss.
@@ -38,7 +38,7 @@ qualitative reference is not drift surface and removing one would be a loss.
 |---|---:|---:|
 | `session-0.1/index.html` | 1 | 0 |
 | `session-1/index.html` | 127 | 88 |
-| `session-2/index.html` | 60 | 24 |
+| `session-2/index.html` | 56 | 23 |
 | `session-3/index.html` | 95 | 13 |
 | `session-4/index.html` | 58 | 26 |
 | `session-5/index.html` | 53 | 47 |
@@ -47,13 +47,13 @@ qualitative reference is not drift surface and removing one would be a loss.
 
 | Region | | Total | Quantitative |
 |---|---|---:|---:|
-| `R1` | body prose | 247 | 167 |
-| `R2` | script string literal | 132 | 24 |
+| `R1` | body prose | 248 | 167 |
+| `R2` | script string literal | 127 | 23 |
 | `R4` | CSS | 6 | 6 |
 | `R7` | footer source entry | 5 | 1 |
 | `R3` | attribute value | 4 | 0 |
 
-**`R2` carries 24 of the 198 quantitative unguarded references, 12.1%** — answer
+**`R2` carries 23 of the 197 quantitative unguarded references, 11.7%** — answer
 keys, chart data arrays and JS feedback strings. They are inside `<script>`, so
 they are outside the injected span and outside the pins, and a student reads
 every one of them.
@@ -62,8 +62,8 @@ every one of them.
 
 | Class | Count |
 |---|---:|
-| `name` | 196 |
-| `money` | 82 |
+| `name` | 193 |
+| `money` | 81 |
 | `date` | 48 |
 | `age` | 36 |
 | `pct` | 17 |
@@ -73,8 +73,8 @@ every one of them.
 
 | Fact | Count |
 |---|---:|
-| `emmaShort` | 37 |
-| `domicile` | 30 |
+| `emmaShort` | 35 |
+| `domicile` | 31 |
 | `ryanShort` | 24 |
 | `ruthShort` | 22 |
 | `davidEmployerShort` | 20 |
@@ -103,7 +103,6 @@ every one of them.
 | `rolloverFormDate` | 4 |
 | `megLossTolerance` | 4 |
 | `davidLossTolerance` | 4 |
-| `tomShort` | 4 |
 | `asOfDate` | 3 |
 | `davidAge` | 3 |
 | `marriedDate` | 3 |
@@ -125,8 +124,8 @@ every one of them.
 | `ipsDate` | 2 |
 | `estateCounsel` | 2 |
 | `willsDate` | 2 |
-| `pcPremiums` | 2 |
 | `priorAdviser` | 2 |
+| `tomShort` | 2 |
 | `megEmployer` | 2 |
 | `meg403b` | 2 |
 | `david401kPre` | 2 |
@@ -141,6 +140,7 @@ every one of them.
 | `ruthAge` | 1 |
 | `emmaAge` | 1 |
 | `travelBudget` | 1 |
+| `pcPremiums` | 1 |
 | `esppPct` | 1 |
 | `brokerage` | 1 |
 | `emmaDebt` | 1 |
@@ -173,42 +173,42 @@ a round percentage — carries a context test, and a match that fails it is
 dropped. **The bias is deliberate and one-directional: this undercounts rather
 than inventing drift surface.**
 
-**1313 occurrence(s) declined.** `node scripts/case-inventory.mjs --misses` lists every one
+**1305 occurrence(s) declined.** `node scripts/case-inventory.mjs --misses` lists every one
 with the text around it, so the undercount can be judged rather than trusted.
 
 | Declined for | Count |
 |---|---:|
-| `ryanAge` | 517 |
-| `megRetireAge` | 152 |
+| `ryanAge` | 510 |
+| `megRetireAge` | 151 |
 | `davidRetireAge` | 104 |
 | `davidRiskScore` | 80 |
 | `riskGap` | 69 |
 | `emmaAge` | 57 |
 | `tomAge` | 47 |
-| `megAge` | 40 |
+| `megAge` | 41 |
 | `marriedYears` | 32 |
 | `megRiskScore` | 20 |
 | `davidNewsMonth` | 19 |
 | `delayedCredit` | 18 |
+| `davidAge` | 17 |
 | `megSs62` | 16 |
 | `earlyReduction` | 16 |
-| `davidAge` | 15 |
 | `rmdExciseTax` | 12 |
 | `asOfDate` | 10 |
 | `megApplicableAge` | 10 |
-| `umbrella` | 9 |
+| `umbrella` | 8 |
 | `davidLossTolerance` | 8 |
 | `megRoth` | 7 |
 | `propertyTax` | 7 |
 | `travel` | 7 |
 | `rmdExciseCorrected` | 7 |
 | `ipsEquity` | 7 |
-| `ruthShort` | 4 |
 | `ruthAge` | 4 |
 | `marginalRate` | 4 |
 | `megLossTolerance` | 3 |
 | `ryanShort` | 3 |
 | `tomShort` | 3 |
+| `ruthShort` | 2 |
 | `ipsDate` | 2 |
 | `allocFixed` | 2 |
 | `rothPct` | 2 |

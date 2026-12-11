@@ -14,7 +14,7 @@
  *       button opens it
  * On Sessions 0.1, 1, 2, 4 and 5, named steps:
  *   C1  a reveal control alone leaves its section's count at 0
- *   C2  a lock-and-reveal on an empty answer box leaves it at 0 (Session 2)
+ *   C2  a lock on an empty or incomplete answer leaves it at 0 and says what is missing
  *   C3  a commit moves the count to 1 and, when it is the section's only task, draws the done check
  * Exit 1 on any failure.
  */
@@ -115,25 +115,35 @@ for (const lesson of LESSONS) {
   await click('#brQuiz button.btn.sel'); r = await row(page, 's1'); ok(r.n === '1/1' && /done/.test(r.cls), 'session-1 C3 a bridge pick earns the bridge\'s check', r.n + ' ' + r.cls);
   const st = await storage(page); ok(!(st.ls + st.ss + st.ck + st.idb), 'session-1 storage still empty after commits', JSON.stringify(st));
   await ctx.close(); }
-/* ---- Session 2 ---- */
+/* ---- Session 2 (Pass I; one control standard, instructor decision 2026-12-10) ---- */
 { const { ctx, page } = await open('session-2', 1440); const click = sel => page.locator(sel).first().click({ timeout: 5000 });
+  const cues = () => page.evaluate(() => document.querySelectorAll('.check.done').length);
+  const say = id => page.evaluate(id => document.getElementById(id).textContent, id);
   let r = await row(page, 's0'); ok(r && r.n === '0/1', 'session-2 start: retrieval bridge shows 0/1', JSON.stringify(r));
-  await click('#bridge button.btn.ghost'); r = await row(page, 's0'); ok(r.n === '0/1', 'session-2 C2 lock-and-reveal on an empty box is not a commit', r.n);
+  await page.keyboard.press('Shift+U'); await page.waitForTimeout(200);
+  ok(await earned(page) === 0 && await cues() === 0, 'session-2 C1 Shift+U earns no check and ticks no work-along cue', (await cues()) + ' cue(s)');
+  const lab1 = await say('ovr'); await page.keyboard.press('Shift+U'); await page.waitForTimeout(100);
+  const lab2 = await page.evaluate(() => document.getElementById('ovr').textContent + '|' + document.body.classList.contains('reveal'));
+  ok(lab1 === 'Every key shown' && lab2 === 'Every key shown|true', 'session-2 Shift+U is one-way: a second press changes nothing', lab1 + ' / ' + lab2);
   await page.reload({ waitUntil: 'load' }); await page.waitForTimeout(200);
-  await page.locator('#bridge textarea').first().fill('Output costs more than input, roughly five times.');
-  r = await row(page, 's0'); ok(r.n === '0/1', 'session-2 typing alone, before the lock, earns nothing', r.n);
-  await click('#bridge button.btn.ghost'); r = await row(page, 's0'); ok(r.n === '1/1' && /done/.test(r.cls), 'session-2 C3 an answer typed and locked earns the check', r.n + ' ' + r.cls);
-  await page.evaluate(() => document.querySelector('#bridge button.btn.ghost').click()); 
+  const vis = await page.evaluate(() => { const o = document.getElementById('ovr'), b = o.getBoundingClientRect(); return getComputedStyle(o).display !== 'none' && b.top < 46 && o.textContent; });
+  ok(vis === 'Shift+U: show every key', 'session-2 the override label is in the top bar before any press', String(vis));
+  await click('#brShow'); r = await row(page, 's0');
+  const brOff = await page.evaluate(() => [...document.querySelectorAll('#brQuiz button.btn.sel')].every(b => b.disabled));
+  ok(r.n === '0/1' && await cues() === 0 && brOff, 'session-2 C1 the bridge\'s "Show the key without answering" earns no check and no cue, and disables the options', r.n + ', options disabled: ' + brOff);
+  await click('#dbGo'); r = await row(page, 'sDel'); ok(r.n === '0/1' && /Still empty/.test(await say('dbOut')), 'session-2 C2 "Lock my assignment" with every slot empty earns nothing and says what is missing', r.n + ' ' + await say('dbOut'));
+  await click('#ccLock'); r = await row(page, 's12'); ok(r.n.startsWith('0/') && /Nothing written/.test(await say('ccOut')), 'session-2 C2 "Lock and compare" on an empty closing check earns nothing and says what is missing', r.n + ' ' + await say('ccOut'));
+  await page.fill('#ccIn', 'The RMD age in a client letter; I read the section on its birth-year line before it goes out.');
+  r = await row(page, 's12'); ok(r.n.startsWith('0/'), 'session-2 typing the closing line, before the lock, earns nothing', r.n);
+  await click('#ccLock'); r = await row(page, 's12'); ok(r.n.startsWith('1/'), 'session-2 C3 "Lock and compare" on a written closing line earns its check', r.n);
+  await click('#dShow'); r = await row(page, 's12d'); ok(r.n === '0/1' && await page.evaluate(() => !document.getElementById('dPhases').hidden), 'session-2 C1 the vote\'s "Show the key without answering" opens the phases and earns nothing', r.n);
+  await page.reload({ waitUntil: 'load' }); await page.waitForTimeout(200);
+  await click('#brQuiz button.btn.sel'); r = await row(page, 's0'); ok(r.n === '1/1' && /done/.test(r.cls), 'session-2 C3 a bridge pick earns the bridge\'s check', r.n + ' ' + r.cls);
   await page.locator('#tierbar [data-level="2"]').click(); await page.waitForTimeout(250);
-  if (!(await row(page, 's9'))) { await page.locator('#tierbar [data-core]').click(); await page.waitForTimeout(250); }
-  ok(!!(await row(page, 's9')), 'session-2 appendix sections are listed at full depth');
-  /* the first enabled reveal or show button in a section that has a check to earn and has not earned it */
-  const rv = await page.evaluate(() => { for (const a of document.querySelectorAll('#outline a')) { if (!/^0\//.test(a.children[2].textContent)) continue; const s = document.getElementById(a.getAttribute('href').slice(1));
-      for (const b of s.querySelectorAll('button')) { if (b.disabled || b.offsetParent === null || !/^(reveal|show)\b/i.test(b.textContent.trim())) continue; if (b.closest('[data-commit]')) continue; const h = b.closest('[data-commit-in]'); if (h && b.matches(h.getAttribute('data-commit-in'))) continue;
-        b.setAttribute('data-test-reveal', '1'); return { id: s.id, text: b.textContent.trim() }; } } return null; });
-  if (!rv) console.log('note  session-2 has no other reveal button that is enabled before its commit (the page disables them); C2 above is its reveal-alone case');
-  if (rv) { await click('[data-test-reveal]'); r = await row(page, rv.id); ok(r.n.startsWith('0/'), 'session-2 C1 "' + rv.text + '" alone earns nothing', rv.id + ' ' + r.n); }
+  if (!(await row(page, 's1'))) { await page.locator('#tierbar [data-core]').click(); await page.waitForTimeout(250); }
+  ok(!!(await row(page, 's1')), 'session-2 appendix sections are listed at full depth');
   r = await row(page, 's0'); ok(r.n === '1/1', 'session-2 the earned check survives a change of appendix depth', r.n);
+  const st = await storage(page); ok(!(st.ls + st.ss + st.ck + st.idb), 'session-2 storage still empty after commits', JSON.stringify(st));
   await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); await page.waitForTimeout(150);
   if (SHOTS) await page.screenshot({ path: join(SHOTS, 'outline-session-2-commit.png') });
   await ctx.close(); }
