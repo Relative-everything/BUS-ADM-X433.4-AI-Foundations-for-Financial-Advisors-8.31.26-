@@ -1008,7 +1008,7 @@ a.btn{text-decoration:none;display:inline-block}
   #deliverable .cf-log tr{border-bottom:1px solid var(--line);padding:6px 0}
   #deliverable .cf-log td{border:none;padding:2px 0}
   #deliverable .cf-log td.res,#deliverable .cf-log td.you{white-space:normal}
-  #deliverable .cf-log td:nth-child(2)::before{content:"Case file: "}
+  #deliverable .cf-log td:nth-child(2)::before{content:"Intake pack: "}
   #deliverable .cf-log td:nth-child(3)::before{content:"Result: "}
   #deliverable .cf-log td:nth-child(4)::before{content:"You: "}
   #deliverable .cf-log td:nth-child(n+2)::before{font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;color:var(--muted)}
@@ -1518,7 +1518,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <p style="margin-top:0">Every fact in the household is in the case-facts window, the same one the lessons carry: family, accounts, documents, the clocks and the questionnaire. It opens over this page and closes on Escape.</p>
     <div class="row"><button type="button" class="btn ghost" id="briefOpen">Open the case facts</button><span class="dim mono" style="font-size:var(--fs-label)">Its Facts tab lists both questionnaire scores. Make your calls in step 2 first.</span></div>
   </div>
-  <span class="src">The Cole household is synthetic: every person, employer, account and document in it is invented, and the model drafts below are labelled as AI-assisted. Household facts: Cole case file, Parts A to H. <span class="conf l" data-src="src-case">L</span></span>
+  <span class="src">The Cole household is synthetic: every person, employer, account and document in it is invented, and the model drafts below are labelled as AI-assisted. Household facts: the intake pack in section 4. <span class="conf l" data-src="src-case">L</span></span>
  </div>
 </section>
 
@@ -1555,7 +1555,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <p>There is no single correct three. The summary&rsquo;s lead is the advisor&rsquo;s call, made on one test: does the fact change what the plan has to do, or only what has to be fixed? When the reveal opens, compare your reason with the reason it gives for each fact, not just your list.</p>
 
   <div class="check" data-gate="gcommit"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Rank three facts, place both markers, lock both, and read each marker against the file&rsquo;s score.</div></div>
-  <span class="src">Every fact above is in the Cole case file (Parts A, C, F, G and H), synthetic by construction. <span class="conf l" data-src="src-case">L</span></span>
+  <span class="src">Every fact above is in the intake pack in section 4, synthetic by construction. <span class="conf l" data-src="src-case">L</span></span>
  </div>
 </section>
 
@@ -1627,21 +1627,22 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   <details class="cf-det noprint" open>
     <summary>What the advisor checked: 12 statements, 1 flagged (both figures in lead fact 2)</summary>
+    <p class="cf-pre-note">The letters A to H are the sections of the intake pack, the file the model was given. The pack is printed in full in <a class="inl" href="#built">Case 1, section 4</a>.</p>
     <table class="cf-log">
-      <thead><tr><th scope="col">Statement in the draft</th><th scope="col">Case file</th><th scope="col">Result</th></tr></thead>
+      <thead><tr><th scope="col">Statement in the draft</th><th scope="col">Intake pack</th><th scope="col">Result</th></tr></thead>
       <tbody>
-        <tr><td>Pre-tax $1,720,000, which is 70.3% of $2,446,000, and the table by tax character with its five shares</td><td>Part C.1</td><td class="res">&#10003; matches</td></tr>
-        <tr><td>Stop dates (mid-2028 at 60; late 2029 at 62), first required distributions (2043 and 2042) and the windows (2029 to 2042, 2030 to 2041, joint 2030 to 2041)</td><td>Parts A.1, F.1</td><td class="res">&#10003; matches</td></tr>
-        <tr class="bad"><td>&ldquo;15 years&rdquo; for Meg and &ldquo;13 years&rdquo; for David</td><td>Part F.1: 14 years (2029 to 2042) and 12 years (2030 to 2041)</td><td class="res">&#9873; does not match</td></tr>
-        <tr><td>Ruth: $4,650 a month now; $7,900 base for assisted living; no long-term care cover for either spouse</td><td>Parts A.3, H.3</td><td class="res">&#10003; matches</td></tr>
-        <tr><td>Household line: married 14 June 1997, Naperville, Emma and Ryan, wages $330,000, net worth $2,920,800, mortgage $165,200 at 3.10% to November 2037</td><td>Parts A.1, A.2, A.4, B.3, C.1, C.4</td><td class="res">&#10003; matches</td></tr>
-        <tr><td>The five goals, in the clients&rsquo; order</td><td>Part A.6</td><td class="res">&#10003; matches</td></tr>
-        <tr><td>Policy statement of September 2024 names only David&rsquo;s profile and was not re-signed; wills and powers of attorney of 17 May 2011 (Whitfield Law Group), David&rsquo;s successor agent died, no trust</td><td>Parts G.3, H.1, A.5</td><td class="res">&#10003; matches</td></tr>
-        <tr><td>Designations: rollover IRA names Dorothy Cole (died 9 March 2021; form 11 May 2009), no contingent; Roth IRA (15 April 2008) and HSA (8 January 2019) no contingent; 403(b) names &ldquo;my children&rdquo; (3 October 2012)</td><td>Parts C.3.5, H.2</td><td class="res">&#10003; matches</td></tr>
-        <tr><td>Memo of 3 October 2024 against the plan description amended 1 January 2026; group life and disability end with the job; Meg&rsquo;s level term ends 2030</td><td>Parts H.1.8, B.2, H.3</td><td class="res">&#10003; matches</td></tr>
-        <tr><td>Letter: scores 38 and 72, bands, loss limits 10% and 25%, 34 points apart</td><td>Part G.1</td><td class="res">&#10003; matches</td></tr>
+        <tr><td>Pre-tax $1,720,000, which is 70.3% of $2,446,000, and the table by tax character with its five shares</td><td>D. Balance sheet</td><td class="res">&#10003; matches</td></tr>
+        <tr><td>Stop dates (mid-2028 at 60; late 2029 at 62), first required distributions (2043 and 2042) and the windows (2029 to 2042, 2030 to 2041, joint 2030 to 2041)</td><td>A. Household; E. Retirement clocks</td><td class="res">&#10003; matches</td></tr>
+        <tr class="bad"><td>&ldquo;15 years&rdquo; for Meg and &ldquo;13 years&rdquo; for David</td><td>E. Retirement clocks: 14 years (2029 to 2042) and 12 years (2030 to 2041)</td><td class="res">&#9873; does not match</td></tr>
+        <tr><td>Ruth: $4,650 a month now; $7,900 base for assisted living; no long-term care cover for either spouse</td><td>A. Household; H. Documents, designations and insurance</td><td class="res">&#10003; matches</td></tr>
+        <tr><td>Household line: married 14 June 1997, Naperville, Emma and Ryan, wages $330,000, net worth $2,920,800, mortgage $165,200 at 3.10% to November 2037</td><td>A. Household; C. Income; D. Balance sheet</td><td class="res">&#10003; matches</td></tr>
+        <tr><td>The five goals, in the clients&rsquo; order</td><td>B. Goals</td><td class="res">&#10003; matches</td></tr>
+        <tr><td>Policy statement of September 2024 names only David&rsquo;s profile and was not re-signed; wills and powers of attorney of 17 May 2011 (Whitfield Law Group), David&rsquo;s successor agent died, no trust</td><td>G. Allocation and policy; H. Documents, designations and insurance</td><td class="res">&#10003; matches</td></tr>
+        <tr><td>Designations: rollover IRA names Dorothy Cole (died 9 March 2021; form 11 May 2009), no contingent; Roth IRA (15 April 2008) and HSA (8 January 2019) no contingent; 403(b) names &ldquo;my children&rdquo; (3 October 2012)</td><td>H. Documents, designations and insurance</td><td class="res">&#10003; matches</td></tr>
+        <tr><td>Memo of 3 October 2024 against the plan description amended 1 January 2026; group life and disability end with the job; Meg&rsquo;s level term ends 2030</td><td>H. Documents, designations and insurance</td><td class="res">&#10003; matches</td></tr>
+        <tr><td>Letter: scores 38 and 72, bands, loss limits 10% and 25%, 34 points apart</td><td>F. Risk questionnaire</td><td class="res">&#10003; matches</td></tr>
         <tr><td>Letter: $244,600 is 10% of $2,446,000 and $611,500 is 25%</td><td>Recomputed by hand</td><td class="res">&#10003; matches</td></tr>
-        <tr><td>Letter: both quotations, word for word</td><td>Part G.1</td><td class="res">&#10003; matches</td></tr>
+        <tr><td>Letter: both quotations, word for word</td><td>F. Risk questionnaire</td><td class="res">&#10003; matches</td></tr>
       </tbody>
     </table>
     <p class="cf-pre-note">Length, checked separately: the summary runs about 480 words plus its table against the 350 asked, and it holds one printed page only at 9-point type, so the advisor trims it. The letter is 339 words against about 350.</p>
@@ -1808,7 +1809,7 @@ Write a letter from the advisor to Meg and David Cole, in plain language for two
   <div id="siReveal" class="hidden">
   <h3>The one failure, and how it was caught</h3>
   <div class="cf-quote"><span class="qh">From the summary &middot; Document 3A, lead fact 2</span>&hellip; That is 2043 &minus; 2028 = <span class="cf-flag">15 years</span><span class="cf-fix">case file: 14 years</span> for Meg and 2042 &minus; 2029 = <span class="cf-flag">13 years</span><span class="cf-fix">case file: 12 years</span> for David, which sets the length of the conversion window (file: Meg 2029 to 2042, David 2030 to 2041, joint 2030 to 2041).</div>
-  <p>The model subtracted two years. The case file counts the window as the years with no wages and no required distribution, both ends included: 2029 to 2042 is 14 years and 2030 to 2041 is 12 (Part F.1). The arithmetic was right and the quantity was wrong, and the range quoted at the end of the sentence was correct, which is why the sentence reads as sound. Asking the model whether it was sure would not have caught this, because its own parenthesis already holds the right years.</p>
+  <p>The model subtracted two years. The case file counts the window as the years with no wages and no required distribution, both ends included: 2029 to 2042 is 14 years and 2030 to 2041 is 12 (intake pack, section E). The arithmetic was right and the quantity was wrong, and the range quoted at the end of the sentence was correct, which is why the sentence reads as sound. Asking the model whether it was sure would not have caught this, because its own parenthesis already holds the right years.</p>
   <p><b>How it was caught:</b> check 3, by counting. <b>What changed:</b> the prompt had asked for &ldquo;the years between each last paycheck and the first required distribution&rdquo;, which invites a subtraction. Item 2 of Task A now asks for &ldquo;the Roth conversion window for each spouse exactly as the file states it&rdquo;. Re-run with that change (<span title="prompt sha256 19cd9b7a3cb6">capture a3, claude-sonnet-5-5, 2026-10-12</span>), the lead fact read &ldquo;The Roth conversion window is Meg 2029 to 2042 and David 2030 to 2041&rdquo;. The readme below carries the changed line.</p>
   <h4 style="margin:22px 0 8px">Also hit, on the first plain requests</h4>
   <ul class="cf-steps">
@@ -2344,7 +2345,7 @@ document.addEventListener('click',function(e){
     off();reveal(true)}})();
 
 /* ===== 3 deliverable: flag the statements before the advisor's flags show (click-document-set) =====
-   The twelve statements, the key row and each Part reference are read from the
+   The twelve statements, the key row and each pack reference are read from the
    check log already on the page, so nothing is typed twice. Until the lock, the
    flag marks, the legend and the log are hidden by a class this script sets;
    with no script they show as before. */
@@ -2385,7 +2386,7 @@ document.addEventListener('click',function(e){
     fl.forEach(function(on,i){if(!on||i===KEY)return;
       if(i===RUTH)fb.push('<b>Statement '+(i+1)+'.</b> &ldquo;Not in file&rdquo; is correct: the pack leaves Ruth&rsquo;s balances out on purpose. &ldquo;Would fall on the household&rdquo; is the model&rsquo;s own inference; the pack says only that Meg wants to know what it would cost.');
       else if(i===DOLL)fb.push('<b>Statement '+(i+1)+'.</b> They are not in the pack, which is why you flagged them. They are arithmetic the task asked for. Recompute them; they hold.');
-      else fb.push('<b>Statement '+(i+1)+'.</b> Checked against '+rows[i].cells[1].textContent+': it matches. Flagging what you could not trace in the time is the right instinct; the log is how you clear it.')});
+      else fb.push('<b>Statement '+(i+1)+'.</b> Checked against the intake pack ('+rows[i].cells[1].textContent+'): it matches. Flagging what you could not trace in the time is the right instinct; the log is how you clear it.')});
     out.className='readout '+(hit?'on':'bad');
     out.innerHTML='<span class="cz">You flagged '+n+' of '+rows.length+'. The advisor&rsquo;s check flagged 1. '+(hit?'You caught it.':'You passed it.')+'</span>'+
       fb.map(function(t){return '<p style="margin:0 0 6px">'+t+'</p>'}).join('')+
