@@ -23,7 +23,7 @@
   "t-s12c": {"in": "#rmLock", "needs": "textarea"}, "t-s12b": {"in": "#ccLock"}
  },
  "session-3/index.html": {
-  "t-s1": {"in": "#brLock"}, "t-sCase": {"in": "#c3Lock", "needs": "textarea"}, "t-s2": null, "t-s3": {"in": "#pairLock"},
+  "t-s1": {"in": "button.btn.sel"}, "t-sCase": {"in": "#c3Lock", "needs": "textarea"}, "t-s2": null, "t-s3": {"in": "#pairLock"},
   "t-s4": {"in": "#qLock"}, "t-sRag": {"in": ".lbox"}, "t-s6": {"in": "#grLock", "needs": "input[type=number]"}, "t-sPrep": {"in": "#ppLock"},
   "t-s7": {"in": "button.btn.sel"}, "t-s9": {"in": "#chLock"}, "t-s10": {"in": "#siLock"}, "t-sChk": {"in": "#chkLock"}, "t-s11": {"in": "#adLock", "needs": "input[type=number]"},
   "t-sOff": {"in": "#prepLock"}, "t-s12": {"in": "button.btn.sel"}, "t-sPolQ": {"in": "#polLock"}, "t-sPol": null,

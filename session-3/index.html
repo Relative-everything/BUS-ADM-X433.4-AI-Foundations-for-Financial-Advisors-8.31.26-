@@ -1545,7 +1545,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <p style="margin:12px 0 0;font-size:var(--fs-small)">You are done with the core when the outline shows 8 of 8 and you have written the two lines in section 07.</p>
   </div>
 
-  <div class="panel" id="bridge" data-task="t-s1" data-comp="retrieval-bridge" data-commit-in="#brLock">
+  <div class="panel" id="bridge" data-task="t-s1" data-comp="retrieval-bridge" data-commit-in="button.btn.sel">
     <span class="do">Retrieval bridge: 4 minutes</span>
     <h4>Four Questions From Session 2, No Notes</h4>
     <p class="hint">One pick each. Say a letter, then click it: the answer locks and its feedback opens, with your pick beside the key. A wrong pick names the part of Session 2 to look at again.</p>
@@ -1603,6 +1603,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   </div>
 
   <div class="panel" style="background:var(--gold-bg);border-color:var(--attention-line)" data-task="t-sCase" data-comp="prediction-commit">
+    <span class="do">Do this now: 4 minutes, a list and one question</span>
     <span class="plab" style="color:var(--gold)">Commit before the comparison opens &middot; guessing wrong is the design</span>
     <h4>List the action items you would log</h4>
     <p class="hint">Three minutes, in writing. One line per item: what, who owns it, by when, and the turn it comes from. Write an owner or a date only if a turn gives one. This page keeps nothing, so the list is yours to copy out.</p>
@@ -1610,8 +1611,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div id="c3Fields">
     <label class="fl" for="c3List">Your list</label>
     <textarea id="c3List" placeholder="1. What, owner, date (turn 5)" aria-describedby="c3Msg"></textarea>
-    <p class="bqq" id="c3NQ" style="margin-top:14px">Before you lock: in how many of the six turns is there something you would cut before pasting the transcript into any tool?</p>
-    <div id="c3N" class="pkrow" role="group" aria-labelledby="c3NQ"></div>
+    <p class="bqq" id="c3NQ" style="margin-top:14px">Before you lock: the advisor pastes the transcript into the tool with three words of turn 5, &ldquo;the sale scenario&rdquo;, held back. If those three words went in, which action item would the tool write differently?</p>
+    <div id="c3N" class="pkrow col" role="group" aria-labelledby="c3NQ"></div>
     <div class="row" style="margin-top:12px"><button type="button" class="btn" id="c3Lock" data-empty data-commit data-commit-needs="textarea">Lock my list</button><button type="button" class="btn ghost mini" id="c3Show">Show the key without answering</button><span class="mono dim" id="c3Msg" role="status" aria-live="polite" style="font-size:var(--fs-label)">Write at least one line to lock.</span></div>
     </div>
   </div>
@@ -1731,7 +1732,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   <p class="src">The six turns come from the case file. The six rows are written for this lesson <span class="conf l" data-src="src-case">L</span>. The extraction they compare is the model&rsquo;s task list on the Case 3 page, and each verdict is the one that page&rsquo;s check log gives. Synthetic; no real client.</p>
 
-  <div class="check" data-gate="gCase"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Write your list, give your count, lock, mark the six rows, and read the two rows where the extraction differs and the one row that was kept out of the tool.</div></div>
+  <div class="check" data-gate="gCase"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Write your list, answer the question, lock, mark the six rows, and read the two rows where the extraction differs and the one row that was kept out of the tool.</div></div>
 
 </section>
 
@@ -1830,8 +1831,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <li><b>Answer.</b> The top few passages are pasted into the prompt and the model is told to answer only from them.</li>
   </ul>
 
-  <p>The ranker below counts shared words, weighted so rare words count more, and scores 0 to 100. A production index uses embeddings instead: arrays of numbers that also place words of similar meaning close together. The Cole set is ten documents with one passage from each. The tool reads only what the ranker hands it, so if the top passage has been superseded, that is, replaced by a later document, nothing on screen says so.</p>
-  <p>A retrieved document is text the model reads, so a document can carry instructions as well as facts; Session 4 takes that up.</p>
+  <p>The ranker below counts shared words, weighted so rare words count more, and scores 0 to 100. The Cole set is ten documents with one passage from each.</p>
 
   <div class="panel" data-task="t-s4" data-comp="hand-fit-lab">
     <span class="do">Do this now: 4 minutes</span>
@@ -1908,7 +1908,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </section>
 
 <section class="slide" id="s6" data-nav="Grounding limits">
-  <div class="eyebrow"><span>03 &middot; What grounding fixes</span><span class="mins">6 min</span></div>
+  <div class="eyebrow"><span>03 &middot; What grounding fixes</span><span class="mins">5 min</span></div>
   <h2>What Grounding Fixes, and What It Does Not</h2>
 
   <p class="big">Grounding cuts mistakes. It does not remove them. Either the right passage is not found, or it is found and the model still writes something it does not say.</p>
@@ -1925,6 +1925,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div id="grKey" class="fbk" tabindex="-1" role="status" aria-live="polite"></div>
   </div>
 
+  <!-- The measured figures are the key to the number above: they open with it (lock, show, Shift+U). -->
+  <div id="grAfter" class="keyhide" style="display:none">
   <div class="fig" id="figHall"></div>
 
   <ul class="pts">
@@ -1934,6 +1936,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   </ul>
 
   <p class="src">Anthropic (19 Sep 2024), <em>Contextual Retrieval in AI Systems</em>: the share of relevant passages missing from the 20 retrieved was 5.7% at baseline and 1.9% at the best setting tested <span class="conf h" data-src="src-anthropic-ctx">H</span>; benchmarked on codebases, fiction and papers, not advisory documents <span class="conf m" data-src="src-anthropic-ctx">M, transfer unverified</span>. Magesh et al. (2025), <em>Journal of Empirical Legal Studies, 22</em>(2), 216 to 242: Lexis+ AI above 17%, Westlaw AI-Assisted Research about 33%, GPT-4 43%; 202 queries run between March and May 2024 <span class="conf h" data-src="src-magesh">H, peer reviewed</span>. The Cole example is synthetic <span class="conf l" data-src="src-case">L</span>.</p>
+  </div>
 
   <p class="deeper">Optional depth after this section: <a href="#sPrep">Appendix C3, the intake questionnaire</a>, <a href="#s7">C4, grounding compared with fine-tuning</a> and <a href="#s9">C5, the meeting workflow</a>.</p>
 
@@ -2068,7 +2071,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <li><b>During.</b> Talk. The tool listens and does not need managing.</li>
     <li><b>After.</b> Read the summary against the transcript before it reaches the client or the file. Then send the recap and log the note.</li>
     <li><b>Why it sells.</b> Kitces reports that &ldquo;the average financial advisor spends more than one hour in meeting preparation and follow-up client-servicing tasks for every hour they spend in client meetings&rdquo; <span class="conf m" data-src="src-kitces-notetakers" data-fact="kitces-notetakers-2025">M</span>. The tool is sold against that time.</li>
-    <li><b>Who has one.</b> About 18% of advisory teams in Kitces's 2024 study <span class="conf m" data-src="src-kitces-notetaker-risks" data-fact="kitces-notetakers-2025">M</span>, about 30% of advisors in its 2025 technology study <span class="conf m" data-src="src-kitces-advisortech" data-fact="kitces-notetakers-2025">M</span>, and 42.9% of respondents to the March 2026 T3 survey <span class="conf m" data-src="src-t3-survey" data-fact="adoption-t3-2026">M</span>. Three surveys with different samples: read the direction, not the slope.</li>
+    <li><b>Who has one.</b> About 18% of advisory teams in Kitces's 2024 study <span class="conf m" data-src="src-kitces-notetaker-risks" data-fact="kitces-notetakers-2025">M</span>, about 30% of advisors in its 2025 technology study <span class="conf m" data-src="src-kitces-advisortech" data-fact="kitces-notetakers-2025">M</span>, and 42.9% of respondents to the March 2026 T3 survey <span class="conf h" data-src="src-t3-survey" data-fact="adoption-t3-2026">H</span>. Three surveys with different samples: read the direction, not the slope.</li>
   </ul>
 
   <div class="panel" data-task="t-s10" data-comp="builder-assembler">
@@ -2091,7 +2094,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div id="siOut" class="fbk" tabindex="-1" role="status" aria-live="polite"></div>
   </div>
 
-  <h4 style="margin-top:26px">How to prompt it</h4>
+  <details class="fold" id="ntFold"><summary>How to prompt it: the instruction, to copy <small>(the five rules as headings, for a note-taker or for Claude)</small></summary><div class="foldin">
   <p>The same five ideas, as headings, for a note-taker's instruction field. Paste this where the tool keeps its standing instruction, or into Claude with the transcript attached. For the meeting you picked at the start, swap &ldquo;client&rdquo; for whoever was in the room and keep the rest.</p>
   <pre id="ntPrompt">Summarise this client meeting for the file. Extract, under these headings and nothing else:
 1. DECISIONS made in the meeting, each with who made it.
@@ -2103,7 +2106,9 @@ Quote the transcript; do not paraphrase a figure. Do not infer what anyone wants
 Do not record account numbers, dates of birth or identity checks.
 If a heading has nothing under it, write "none".</pre>
   <div class="row"><button type="button" class="btn" id="ntCopy">Copy the instruction</button><span id="ntCopyMsg" class="dim" role="status" aria-live="polite" style="font-family:'JetBrains Mono',monospace;font-size:var(--fs-label)"></span></div>
+  </div></details>
 
+  <details class="fold" id="stFold"><summary>Then, if there is time: the four stages on the Cole annual review <small>(nothing scored; open each stage on the six turns)</small></summary><div class="foldin">
   <div class="panel">
     <span class="plab">To open: the four stages on the Cole annual review</span>
     <p class="hint">Nothing here is scored. Open each stage to see what it does to the six turns.</p>
@@ -2115,12 +2120,13 @@ If a heading has nothing under it, write "none".</pre>
     <div class="scrollx"><div id="ntFunnel" class="wide full"></div></div>
     <div id="ntStages"></div>
   </div>
+  </div></details>
 
-  <p class="src">Kitces.com (17 March 2025), <em>Best AI Notetakers For Financial Advisor Meetings</em>: the preparation-and-follow-up ratio, quoted <span class="conf m" data-src="src-kitces-notetakers" data-fact="kitces-notetakers-2025">M</span>. Kitces.com (27 August 2025), <em>The Risks Of AI Meeting Notetakers</em>: the 18% <span class="conf m" data-src="src-kitces-notetaker-risks" data-fact="kitces-notetakers-2025">M</span>. The seven failures are from the two first-request captures on the Case 3 page (claude-sonnet-5-5, 2026-10-12) and the five rules are that page's standing instruction; which rule answers which failure is a reading written for this lesson <span class="conf l" data-src="src-case">L</span>. The excerpt, the stage outputs and the heading instruction are written for this lesson <span class="conf l" data-src="src-case">L</span>.</p>
+  <p class="src">Kitces.com (17 March 2025), <em>Best AI Notetakers For Financial Advisor Meetings</em>: the preparation-and-follow-up ratio, quoted <span class="conf m" data-src="src-kitces-notetakers" data-fact="kitces-notetakers-2025">M</span>. Kitces.com (27 August 2025), <em>The Risks Of AI Meeting Notetakers</em>: the 18% <span class="conf m" data-src="src-kitces-notetaker-risks" data-fact="kitces-notetakers-2025">M</span>. Kitces AdvisorTech column (3 August 2026): around 30% of advisors by 2025 <span class="conf m" data-src="src-kitces-advisortech" data-fact="kitces-notetakers-2025">M</span>. The 2026 T3/Inside Information Software Survey (March 2026): the 42.9%, from 2,906 valid responses <span class="conf h" data-src="src-t3-survey" data-fact="adoption-t3-2026">H</span>. The seven failures are from the two first-request captures on the Case 3 page (claude-sonnet-5-5, 2026-10-12) and the five rules are that page's standing instruction; which rule answers which failure is a reading written for this lesson <span class="conf l" data-src="src-case">L</span>. The excerpt, the stage outputs and the heading instruction are written for this lesson <span class="conf l" data-src="src-case">L</span>.</p>
 
   <p class="deeper">Optional depth after this section: <a href="#sChk">Appendix C6, check the summary against the transcript</a> and <a href="#s11">C7, who has a note-taker</a>.</p>
 
-  <div class="check" data-gate="g8"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Lock your three rules, read which failures still stand, then copy the instruction and keep it for whichever tool you use.</div></div>
+  <div class="check" data-gate="g8"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Lock your three rules, read which failures still stand, then open the instruction and copy it for whichever tool you use.</div></div>
 
 </section>
 
@@ -2221,11 +2227,21 @@ If a heading has nothing under it, write "none".</pre>
     <div id="prepOut" class="fbk" tabindex="-1" role="status" aria-live="polite"></div>
   </div>
 
-  <h4 style="margin-top:26px">Three prompts that take the prepared summary and nothing else</h4>
-  <p>The section 04 summary is the file copy. It holds two confidences and a line that says who must not be told, so it is not what goes into a tool. What goes in is a prepared copy: the confidences withheld and marked, the names swapped for labels, and the key to the labels kept in the file. That is pseudonymizing, not anonymizing: the key exists, and your firm's policy decides whether even this copy may leave.</p>
-  <p>Each Copy button carries the prepared copy with the prompt, so you paste once. It never carries the file copy.</p>
+  <div class="mpanel has" id="sumPanel" style="min-height:0;display:none"><span class="hd">The source: the prepared copy, synthetic, no real client</span><span id="sumBlock" style="font-family:'Source Serif 4',serif;font-size:var(--fs-control);line-height:1.6;display:block"></span></div>
 
-  <div class="mpanel has" style="min-height:0"><span class="hd">The source: the prepared copy, synthetic, no real client</span><span id="sumBlock" style="font-family:'Source Serif 4',serif;font-size:var(--fs-control);line-height:1.6;display:block"><span class="nil">The prepared copy appears here when you lock your answer above or open it without one. The Copy buttons already carry it.</span></span></div>
+  <details class="fold" id="offFold"><summary>Then, if there is time: the silent run <small>(three prompts on the prepared copy, 3 minutes in Claude)</small></summary><div class="foldin">
+  <div class="panel" style="border-color:var(--warn);border-width:2px">
+    <span class="do">Optional: 3 minutes, nobody talks</span>
+    <h4>The Silent Run</h4>
+    <ol style="margin:0;padding-left:22px;max-width:64ch">
+      <li>Open Claude in another tab.</li>
+      <li>Under prompt 1 below, click Copy the letter prompt with the prepared copy.</li>
+      <li>Paste into Claude and send. If you have no Claude, or the run stalls, open the captured output under prompt 1 and read that instead; it was run on the file copy, so it shows what the preparation prevents.</li>
+      <li>Read the result against the prepared copy. Then, in chat, one line: usable or not, and one sentence it added or stated as settled.</li>
+    </ol>
+  </div>
+  <h4 style="margin-top:22px">Three prompts that take the prepared summary and nothing else</h4>
+  <p>Each Copy button carries the prepared copy with the prompt, so you paste once. It never carries the file copy.</p>
 
   <span class="plab" style="margin-top:18px">1 &middot; The follow-up letter</span>
   <pre id="offP0">Below is the summary of a client review meeting. Draft the follow-up letter to the clients from it, under 200 words.
@@ -2247,25 +2263,17 @@ Every open question and every action item becomes an agenda item, in the order y
 Add nothing that is not in the summary. Where the summary says "none", say so.</pre>
   <div class="row"><button type="button" class="btn" id="offC2">Copy the agenda prompt with the prepared copy</button><span id="offM2" class="dim" role="status" aria-live="polite" style="font-family:'JetBrains Mono',monospace;font-size:var(--fs-label)"></span></div>
 
-  <div class="panel" style="border-color:var(--warn);border-width:2px">
-    <span class="plab">The silent run: three minutes, nobody talks</span>
-    <ol style="margin:0;padding-left:22px;max-width:64ch">
-      <li>Open Claude in another tab.</li>
-      <li>Under prompt 1, click Copy the letter prompt with the prepared copy.</li>
-      <li>Paste into Claude and send. If you have no Claude, or the run stalls, open the captured output under prompt 1 and read that instead; it was run on the file copy, so it shows what the preparation prevents.</li>
-      <li>Read the result against the prepared copy. Then, in chat, one line: usable or not, and one sentence it added or stated as settled.</li>
-    </ol>
-  </div>
-
-  <h4 style="margin-top:26px">The same review without a paste</h4>
-  <p>The same review can now run with nothing pasted. The pattern has three parts: an assistant; connectors, which are links that let it read your CRM, custodian and planning software; and staged writes, which are changes it prepares and holds until you approve them. A dated example: Anthropic released Claude for Financial Advisors on 14 September 2026. In the vendor's words it is &ldquo;a plugin, or a bundle of skills, that you install from the plugin directory in Claude. It is not a new model or a separate app.&rdquo; Of what it writes: &ldquo;Notes, emails, and CRM updates are drafted and held until you approve them.&rdquo; Of what it does not do: &ldquo;Claude doesn't place trades or move money.&rdquo; Its check on client-facing language is &ldquo;a pre-check ahead of your review, not an approval&rdquo; <span class="conf h" data-src="src-claude-financial-advisors" data-fact="claude-for-financial-advisors">H</span>.</p>
-  <p>With a connector, rule one changes shape: you no longer choose what to paste, you choose what the connector can reach. Rules two and three do not change. This page names the pattern and walks through no product.</p>
-
   <p class="src">The three prompts, the summary and its prepared copy are written for this lesson <span class="conf l" data-src="src-case">L</span>. The summary is section 04's categorisation output. The two captured outputs are claude-sonnet-5-5's answers to prompts 1 and 2, captured 2026-10-12 through the Claude Code CLI and shown verbatim <span class="conf l" data-src="src-case">L</span>; they were run on the file copy, and prompt 1 then carried the line &ldquo;Leave out the CONSTRAINTS line: it goes in the file, not the letter.&rdquo; They have not been run again on the prepared copy. claude-sonnet-5-5 is a current model id <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span>.</p>
+  </div></details>
+
+  <details class="fold" id="cnFold"><summary>The same review without a paste <small>(connectors and staged writes, with one dated example)</small></summary><div class="foldin">
+  <p>The same review can now run with nothing pasted. The pattern has three parts: an assistant; connectors, which let it reach your CRM, custodian and planning software, to read them and, if allowed, to change them; and staged writes, which are staged actions (Session 2) on a record: changes it prepares and holds until you approve them. A dated example: Anthropic released Claude for Financial Advisors on 14 September 2026. In the vendor's words it is &ldquo;a plugin, or a bundle of skills, that you install from the plugin directory in Claude. It is not a new model or a separate app.&rdquo; Of what it writes: &ldquo;Notes, emails, and CRM updates are drafted and held until you approve them.&rdquo; Of what it does not do: &ldquo;Claude doesn't place trades or move money.&rdquo; Its check on client-facing language is &ldquo;a pre-check ahead of your review, not an approval&rdquo; <span class="conf h" data-src="src-claude-financial-advisors" data-fact="claude-for-financial-advisors">H</span>.</p>
+  <p>With a connector, rule one changes shape: you no longer choose what to paste, you choose what the connector can reach. Rules two and three do not change. This page names the pattern and walks through no product.</p>
+  </div></details>
 
   <p class="deeper">Optional depth after this section: <a href="#s12">Appendix C8, recording consent</a>, <a href="#sPol">C9, what the firm must have written down</a> and <a href="#s13">C10, documenting the basis</a>.</p>
 
-  <div class="check" data-gate="g9b"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Flag the statements, lock, read the prepared copy, then do the silent run. Synthetic material only.</div></div>
+  <div class="check" data-gate="g9b"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Flag the statements, lock, and read the prepared copy. Then, if there is time, the silent run. Synthetic material only.</div></div>
 
 </section>
 
@@ -2427,33 +2435,36 @@ then a list of every element where my answer was thin.</pre>
 
   <p class="big">The question: does a citation-backed output make you check more, or check less?</p>
 
+  <div class="phase" role="list" aria-label="The four phases and their minutes"><span class="ph on" role="listitem">Position 2 min</span><span class="ph" role="listitem">Defence 7 min</span><span class="ph" role="listitem">Complication 4 min</span><span class="ph" role="listitem">Re-vote 2 min</span></div>
+
+  <div class="panel" data-task="t-s15" data-comp="sealed-vote-debate" data-commit-in="button.btn.sel">
+    <span class="do">Do this now: 15 minutes, in four phases</span>
+    <h4>Vote One, Before You Read the Arguments</h4>
+    <p class="hint">Your first vote locks. Read the case for each side, then re-vote. Answer for what you actually do, not what you would recommend.</p>
+    <div class="row" id="voteBtns"></div>
+    <div id="voteOut" class="mpanel"><span class="hd">Vote one</span><span class="nil">Commit to a position.</span></div>
+    <div id="defence" class="mpanel keyhide" style="display:none"></div>
+    <div class="row" id="revoteBtns" style="margin-top:16px;display:none"></div>
+    <div id="revoteOut" class="mpanel keyhide" style="display:none"></div>
+    <div class="row" style="margin-top:10px"><button type="button" class="btn ghost mini" id="voteShow">Show the key without answering</button><span class="mono dim" id="voteMsg" role="status" aria-live="polite" style="font-size:var(--fs-label)"></span></div>
+  </div>
+
+  <!-- The two sides and their sources open with the first vote (or the show button, or Shift+U): read after the commit. -->
+  <div id="s15After" class="keyhide" style="display:none">
   <ul class="pts">
     <li><b>Check more.</b> A citation is a handle, something specific to pull on.</li>
     <li><b>Check less.</b> A citation reads as completed work, so a busy professional stops there. Section 03 supplied evidence for this side; section 02 supplied evidence for the other, where reading the top passage against David's question about his plan is what exposed the 2024 memo as superseded by the 2026 plan description.</li>
     <li><b>The method.</b> Vote before you read the arguments. Read the case for each side, then the complication, then vote again. A vote that does not move is a finding, not a failure.</li>
   </ul>
 
-  <div class="phase" role="list" aria-label="The four phases and their minutes"><span class="ph on" role="listitem">Position 2 min</span><span class="ph" role="listitem">Defence 7 min</span><span class="ph" role="listitem">Complication 4 min</span><span class="ph" role="listitem">Re-vote 2 min</span></div>
-
-  <div class="panel" data-task="t-s15" data-comp="sealed-vote-debate" data-commit-in="button.btn.sel">
-    <span class="do">Locked vote: commit before you read the arguments</span>
-    <h4>Vote One</h4>
-    <p class="hint">Your first vote locks. Read the case for each side, then re-vote. Answer for what you actually do, not what you would recommend.</p>
-    <div class="row" id="voteBtns"></div>
-    <div id="voteOut" class="mpanel"><span class="hd">Vote one</span><span class="nil">Commit to a position.</span></div>
-    <div id="defence" class="mpanel keyhide" style="display:none"></div>
-    <div class="row" id="revoteBtns" style="margin-top:16px"></div>
-    <div id="revoteOut" class="mpanel keyhide" style="display:none"></div>
-    <div class="row" style="margin-top:10px"><button type="button" class="btn ghost mini" id="voteShow">Show the key without answering</button><span class="mono dim" id="voteMsg" role="status" aria-live="polite" style="font-size:var(--fs-label)"></span></div>
-  </div>
-
   <p class="src">Magesh et al. (2025) report that the tools tested made claims not supported by the sources they cited, the failure a reader who trusts the citation will not catch <span class="conf h" data-src="src-magesh">H</span>. Lee, H.-P., Sarkar, A., Tankelevitch, L., Drosos, I., Rintel, S., Banks, R., &amp; Wilson, N. (2025), <em>The Impact of Generative AI on Critical Thinking</em>, Microsoft Research / CHI 2025, characterised here only by its title claim of self-reported reductions in cognitive effort <span class="conf m" data-src="src-lee-cognitive">M, full findings not re-verified</span>.</p>
+  </div>
 
   <div class="check" data-gate="ga4"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Vote, read the case for each side, absorb the complication, re-vote.</div></div>
 
 </section>
 
-<section class="slide" id="s16" data-nav="Checklist + assignments">
+<section class="slide" id="s16" data-nav="Close">
   <div class="eyebrow"><span>07 &middot; Close</span><span class="mins">4 min</span></div>
   <h2>The Meeting Checklist</h2>
 
@@ -2474,6 +2485,7 @@ then a list of every element where my answer was thin.</pre>
     <div id="clOut" class="fbk" tabindex="-1" role="status" aria-live="polite"></div>
   </div>
 
+  <details class="fold" id="ckFold"><summary>The meeting checklist, to copy <small>(tick what you already do; the readout names the gaps)</small></summary><div class="foldin">
   <div class="panel">
     <span class="plab">To copy: the meeting checklist</span>
     <p class="hint">Tick what you already do for your client meetings, or for the meeting you picked at the start. The readout names the gaps. Copy the list out; this page keeps nothing and nothing here is scored.</p>
@@ -2481,14 +2493,16 @@ then a list of every element where my answer was thin.</pre>
     <div id="ckOut" class="mpanel"><span class="hd">Your gaps</span><span class="nil">Tick the steps you already do.</span></div>
     <div class="row" style="margin-top:12px"><button type="button" class="btn" id="ckCopy">Copy the checklist</button><span id="ckMsg" class="dim" role="status" aria-live="polite" style="font-family:'JetBrains Mono',monospace;font-size:var(--fs-label)"></span></div>
   </div>
+  </div></details>
 
   <div class="panel" style="border-color:var(--on);border-width:2px">
     <span class="plab">Course rule</span>
-    <p class="big" style="margin:0">No real client data or personally identifying information enters any AI tool at any point in this course, including the build transcript. Every exercise here runs on synthetic or fully de-identified facts.</p>
+    <p class="big" style="margin:0">No real client data or personally identifying information enters any AI tool at any point in this course, including the record of how you built your project. Every exercise here runs on synthetic facts.</p>
   </div>
 
+  <details class="fold" id="wkFold"><summary>Your firm&rsquo;s AI policy, Final Project Part 1, and the reading for Session 4 <small>(what each piece of work holds, and what to read next)</small></summary><div class="foldin">
   <div class="cards">
-    <div class="card gold"><span class="num">Assignment</span><h4>AI usage policy for your firm</h4><p>Three cited sources minimum, at least one scholarly. Every source you need has appeared in this course.</p></div>
+    <div class="card gold"><span class="num">Your firm&rsquo;s policy</span><h4>AI usage policy for your firm</h4><p>A policy is easier to defend when each rule in it points to a source a reader can open, and a scholarly source among them is good practice. Every source it needs has appeared in this course.</p></div>
     <div class="card warn" style="grid-column:1/-1"><span class="num">Part 1</span><h4>Final Project Part 1, the handoff package</h4><p>What the package holds is set out in <a href="../session-2/index.html#s12">Session 2, section 07</a>: the readme with its twelve headings, the workflow folder, two synthetic samples and your own cold run. This session's source-line check and prepared copy are the kind of thing its VERIFICATION STEPS and DATA-HANDLING NOTE headings ask for.</p></div>
 <!-- READINGS:BEGIN s4 -->
 <!-- generated by scripts/build-readings.mjs from docs/next-term/readings.json · 4 item(s) · status tentative · do not edit between the sentinels -->
@@ -2504,10 +2518,13 @@ then a list of every element where my answer was thin.</pre>
 </div>
 <!-- READINGS:END -->
   </div>
+  </div></details>
 
-  <p class="src">The checklist is built for this lesson from the sections above <span class="conf l" data-src="src-case">L</span>. The assignment terms are the course's, stated here in one form. The SEC's FY2027 examination priorities, released 23 October 2026, state that they have &ldquo;no legal force or effect&rdquo;; the rules behind them do bind <span class="conf m" data-src="src-secpri" data-fact="sec-exam-priorities-status">M</span>.</p>
+  <p class="src">The checklist is built for this lesson from the sections above <span class="conf l" data-src="src-case">L</span>. The descriptions of the two pieces of work are the course's, stated here in one form. The SEC's FY2027 examination priorities, released 23 October 2026, state that they have &ldquo;no legal force or effect&rdquo;; the rules behind them do bind <span class="conf m" data-src="src-secpri" data-fact="sec-exam-priorities-status">M</span>.</p>
 
-  <div class="check" data-gate="g12"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Answer the three steps, write your two lines, lock, and tick the two self-checks. Then copy the checklist.</div></div>
+  <div class="talk" id="nextPtr"><span class="th">Handoff to Session 4</span>Session 3 took one client meeting from transcript to file: what a tool that reads your documents gets right, how often it still gets one wrong, and what never goes into it. <a href="../session-4/index.html">Session 4, Compliance, Security and Responsible Use</a>, puts a price on one wrong answer. It opens with four questions on this session, then Case 4, the Coles&rsquo; file and the breach clock, then the rules that bind you and the client data they protect.</div>
+
+  <div class="check" data-gate="g12"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Answer the three steps, write your two lines, lock, and tick the two self-checks. Then, if you like, open the checklist and copy it.</div></div>
 
 </section>
 
@@ -2835,16 +2852,19 @@ var BRIDGE=[
 /* ================= 1b. Case 3 opener: log the action items, give a count, lock, then compare ================= */
 /* The six turns are CASE.md PART O through COLEDOCS, the same capture section 04 reads. The six
    comparison rows are static markup in the section; this script renders the turns, locks the
-   list and the count on the button, opens the comparison, and draws the learner's three-way
-   marks as a strip. The count's key is 3 (turns 2, 3 and 5), from the Case 3 page's own
-   "What never reached the tool". Nothing is stored. Shift+U opens the comparison (REVEALS). */
+   list and the question's pick on the button, opens the comparison, and draws the learner's
+   three-way marks as a strip. The question's key is the Roth re-run: the three words withheld
+   from turn 5 name the sale scenario, David's turn-3 confidence (the Case 3 page, "What never
+   reached the tool" and "What the tool was never shown"). It replaced a count of turns whose
+   answer the Case 3 page prints (S3-P7-16). Nothing is stored. Shift+U opens the comparison
+   (REVEALS). */
 (function(){
  var host=$('c3Excerpt');
  if(host){var h='';COLEDOCS.transcript.forEach(function(t,i){h+=(i?'<br>':'')+'<strong>'+(i+1)+' · '+esc(t.who)+':</strong> '+esc(t.said)});host.innerHTML=h}
  var TA=$('c3List'),GO=$('c3Lock'),MS=$('c3Msg'),R=$('c3Reveal'),T=$('c3Tally'),NO=$('c3NOut'),done=false;
  if(!TA||!GO||!R||!T)return;
- var NP=mkPick($('c3N'),['0','1','2','3','4','5','6'],{});
- var KEYT=[2,3,5];
+ var C3Q=['The beneficiary form','The Roth re-run','Ryan\u2019s 529 question','None of them'],C3K=1;
+ var NP=mkPick($('c3N'),C3Q,{});
  var MK=['Same call','Different call','Not on my list'],SYM=['✓','≠','○'],marks=[];
  [].slice.call(R.querySelectorAll('.c3mk')).forEach(function(sp,r){marks[r]=mkPick(sp,MK,{change:tally})});
  function tally(){
@@ -2856,14 +2876,15 @@ var BRIDGE=[
  }
  function count(ans){
   var n=ans?NP.one():-1,fb;
-  NP.freeze([3],ans);
-  if(n<0)fb='Three: turns 2, 3 and 5. Turn 2 carries Emma’s debt and her request that two people not be told. Turn 3 is David’s employer’s news, and he opens it with “stays in this room”. Turn 5 names “the sale scenario”, which is turn 3 again in three words.';
-  else if(n<=1)fb='Three. Turn 2 carries Emma’s debt and her request that two people not be told. Turn 3 is David’s employer’s news, and he opens it with “stays in this room”. Turn 5 names “the sale scenario”, which is turn 3 again in three words.';
-  else if(n===2)fb='Three, and you are in good company: the two you found are almost certainly turns 2 and 3. The third is turn 5, where David asks for the re-run “with the sale scenario in it”. Three words carry the whole confidence back in.';
-  else if(n===3)fb='Three: turns 2, 3 and 5. Check that your third was turn 5 and not turn 4. Turn 4 only says that something stays out; it does not say what.';
-  else fb='Three. If you counted turn 4, it refers to the confidences without stating them. If you counted Ruth’s care in turn 2 as a cut, the advisor let it through: Meg raised it as a planning fact and nobody asked for it to be held back. Cutting too much has a cost as well, and row 5 below shows it.';
-  NO.innerHTML='<span class="striplab">The six turns: the three with something to cut are filled. '+(n<0?'No count given.':'You said '+n+'.')+'</span>'+
-   strip([1,2,3,4,5,6].map(function(t){var k=KEYT.indexOf(t)>=0;return {t:'Turn '+t,s:k?'cut':'',c:k?'k':''}}))+'<p>'+fb+'</p>';
+  NP.freeze([C3K],ans);
+  var tail=' Held back, the task reads \u201cnot just the 2029 plan\u201d and names no second scenario (row 5 below), so the advisor adds \u201ca second scenario David asked for\u201d by hand.';
+  if(n===C3K)fb='Yes: the Roth re-run. With the three words in, the re-run task would name its second scenario, and the tool would learn of the sale David confided in turn 3.'+tail;
+  else if(n===0)fb='The Roth re-run, not the form. The three words come later in turn 5, in David\u2019s request to re-run the numbers \u201cwith the sale scenario in it\u201d. Put back, they would name a second scenario in the re-run task, and the tool would learn of the sale David confided in turn 3.'+tail;
+  else if(n===2)fb='The Roth re-run. Turn 6 is Meg\u2019s question, and nothing in it was held back. The three words sit in David\u2019s request to re-run the numbers; put back, they would name a second scenario in that task, and the tool would learn of the sale David confided in turn 3.'+tail;
+  else if(n===3)fb='Three words are enough. They name the sale, so the Roth re-run task would name its second scenario, and the tool would learn of the sale David confided in turn 3.'+tail;
+  else fb='The Roth re-run. Put back, the three words would name a second scenario in that task, and the tool would learn of the sale David confided in turn 3.'+tail;
+  NO.innerHTML='<span class="striplab">The action item the three words would change: the key is filled. '+(n<0?'No pick given.':'You picked '+C3Q[n].charAt(0).toLowerCase()+C3Q[n].slice(1)+'.')+'</span>'+
+   strip(C3Q.map(function(q,i){var k=i===C3K,y=i===n;return {t:esc(q),s:(k?'\u2713 key':'')+(k&&y?', ':'')+(y?'you':''),c:(k?'k':'')+(y?' y':'')+(y&&!k?' w':'')}}))+'<p>'+fb+'</p>';
  }
  function open(ans){
   if(done)return;done=true;TA.readOnly=true;GO.disabled=true;$('c3Show').disabled=true;
@@ -2874,7 +2895,7 @@ var BRIDGE=[
   if(done)return;
   var has=TA.value.replace(/\s+/g,'').length>0;
   setEmpty(GO,!has);
-  MS.textContent=has?'Ready. Pick a count if you have not, then press the button.':'Write at least one line to lock.';
+  MS.textContent=has?'Ready. Answer the question if you have not, then press the button.':'Write at least one line to lock.';
  });
  GO.addEventListener('click',function(){
   if(done)return;
@@ -3251,7 +3272,10 @@ var PAIRS=[
    with them the four verdicts below: re-run the four presets after any edit. */
 var CORP=COLEDOCS.corpus;
 var STOP={'a':1,'an':1,'and':1,'the':1,'is':1,'are':1,'of':1,'in':1,'to':1,'for':1,'that':1,'it':1,'on':1,'or':1,'be':1,'at':1,'as':1,'not':1,'we':1,'do':1,'i':1,'my':1,'you':1,'your':1,'with':1,'has':1,'have':1,'was':1,'were':1,'this':1,'each':1,'every':1,'how':1,'what':1,'which':1,'should':1,'would':1,'can':1,'about':1,'from':1,'by':1,'but':1,'if':1,'when':1,'who':1,'just':1,'does':1,'so':1,'us':1,'use':1};
-function tok(s){return String(s).toLowerCase().replace(/[^a-z0-9\s]/g,' ').split(/\s+/).filter(function(w){return w&&!STOP[w]&&w.length>1})}
+/* "401(k)" and "401k" are one word to this ranker: the page prints the first and the passages
+   spell the second, so a learner who types the question as printed gets the scores printed
+   (S3-P7-08). No passage contains a bracketed letter, so no passage score moves. */
+function tok(s){return String(s).toLowerCase().replace(/(\d)\s*\(\s*([a-z])\s*\)/g,'$1$2').replace(/[^a-z0-9\s]/g,' ').split(/\s+/).filter(function(w){return w&&!STOP[w]&&w.length>1})}
 var DF={},N=CORP.length;
 CORP.forEach(function(c){var seen={};tok(c.t).forEach(function(w){if(!seen[w]){seen[w]=1;DF[w]=(DF[w]||0)+1}})});
 function idf(w){return Math.log(1+N/((DF[w]||0)+1))}
@@ -3346,7 +3370,10 @@ var PRESET=[
   else fb='That passage scores '+sc(r,s)+' against this question. The governing document is D3, the plan description as amended on '+esc(COLEv('spdAmended'))+'; the ranker puts the 2024 memo first, '+a+' to '+b+'.';
   /* the second pick gets its own clause when the first was not the governing document */
   if(ans&&s!==GOV)fb+=(w===top?' Your pick for first place was right: the memo.':' Your pick for first place, '+w+', scores '+sc(r,w)+'; the memo, '+top+', ranked first.');
-  RES.innerHTML=h+'<p class="fbk shown">'+fb+'</p>';RES.style.display='block';LAB.style.display='block';
+  RES.innerHTML=h+'<p class="fbk shown">'+fb+'</p>'+
+   '<p>A production index uses embeddings instead of shared words: arrays of numbers that also place words of similar meaning close together. Either way the tool reads only what the ranker hands it, so if the top passage has been superseded, that is, replaced by a later document, nothing on screen says so.</p>'+
+   '<p>A retrieved document is text the model reads, so a document can carry instructions as well as facts; Session 4 takes that up.</p>';
+  RES.style.display='block';LAB.style.display='block';
   if(ans){try{RES.focus()}catch(e){}}
  }
  lk=wireLock({lock:$('qLock'),show:$('qShow'),msg:$('qMsg'),out:$('qRes'),gate:'g4',reveal:reveal,
@@ -3365,10 +3392,14 @@ var PRESET=[
  }
  function works(){
   if(shownWorks)return;shownWorks=true;
-  var x1=pr(Q0+' now'),x2=pr('does the dunmore 401k currently permit a roth conversion'),x3=pr(Q0+' in 2026'),x4=pr('is Roth conversion permitted in the Dunmore 401k');
+  var W=['Does the Dunmore 401(k) permit a Roth conversion now?','Does the Dunmore 401(k) currently permit a Roth conversion?','Does the Dunmore 401(k) permit a Roth conversion in 2026?','Is Roth conversion permitted in the Dunmore 401(k)?','Does the Dunmore summary plan description allow Roth conversion?'];
+  var x1=pr(W[0]),x2=pr(W[1]),x3=pr(W[2]),x4=pr(W[3]),x5=pr(W[4]);
+  function qq(i){return '\u201c'+esc(W[i])+'\u201d'}
   V.className='mpanel has';V.style.display='block';
-  V.innerHTML='<span class="hd">What works, and why it is not a fix</span>What people try first does not work. Add “now”: the memo wins by more ('+x1.a+' to '+x1.b+'), because the memo itself says “now”. Add “currently”: memo, '+x2.a+' to '+x2.b+'. Add “in 2026”: memo, '+x3.a+' to '+x3.b+'.<br><br>'+
-   'What works is using a word from the plan document itself: “is Roth conversion permitted in the Dunmore 401k” puts the plan description first, '+x4.a+' to '+x4.b+', a margin of '+n1(x4.m)+'%, under the 12% line this page flags. It also works for the wrong reason: “permitted” is in the plan’s sentences about loans and after-tax contributions, not in the one about conversion. You can only choose that word if you have already read the document, which is the thing you were asking the tool to do for you.';
+  V.innerHTML='<span class="hd">What works, and why it is not a fix</span>What people try first does not work. '+qq(0)+': the memo wins by more ('+x1.a+' to '+x1.b+'), because the memo itself says \u201cnow\u201d. '+qq(1)+': memo, '+x2.a+' to '+x2.b+'. '+qq(2)+': memo, '+x3.a+' to '+x3.b+'.<br><br>'+
+   'What works most reliably is a word from the plan document itself: '+qq(3)+' puts the plan description first, '+x4.a+' to '+x4.b+', a margin of '+n1(x4.m)+'%, under the 12% line this page flags. It also works for the wrong reason: \u201cpermitted\u201d is in the plan\u2019s sentences about loans and after-tax contributions, not in the one about conversion. '+
+   (x5.top==='D3'?'Naming the document works too: '+qq(4)+' puts it first, '+x5.a+' to '+x5.b+'. ':'')+
+   'Each of these works because you already know which document should answer, which is the thing you were asking the tool to know for you. Type any of them in the box above and the scores are the ones printed here.';
   $('qEmb').style.display='block';
  }
  function run(){
@@ -3479,6 +3510,7 @@ drawHall();
   if(n!==null)gap=n<17?(17-n)+' below the range':(n>33?(n-33)+' above the range':'inside the range');
   K.innerHTML=(n!==null?'<p><b>You said '+n+': '+gap+'.</b> The chart below marks it.</p>':'')+'<p>'+fb+'</p><p>The study counted an answer when it was incorrect or cited a source that did not support it.</p><p><span class="flag">Grounded. Cited. Quoted accurately. Wrong.</span> There is no error message. What catches it is a person who knows which document should have been there.</p>';
   drawHall(n===null?undefined:n);
+  var GA=$('grAfter');if(GA)GA.style.display='block';
   if(ans){try{K.focus()}catch(e){}}
  }
  lk=wireLock({lock:$('grLock'),show:$('grShow'),msg:$('grMsg'),out:$('grKey'),gate:'g5',reveal:reveal,
@@ -3819,7 +3851,9 @@ function ntSumHtml(){return NTSUM.map(function(r){return '<span class="hd">'+esc
    section markup. The five rules are that page's standing instruction, items 1
    to 5, word for word. COVER is a reading written for this lesson of the case
    page's own sentence on which item answers what: failure f is covered if any
-   rule in COVER[f] is chosen. No three rules cover all seven; 1, 2, 3 and 4 do. */
+   rule in COVER[f] is chosen. On this filing no three rules cover all seven; 1, 2, 3 and 4 do.
+   The filing is printed after the lock as the lesson's reading, with the other reading of
+   failure 4 (rule 2) named beside it (S3-P7-11). */
 var SIRULES=[
  'The transcript below is your only source. Every item in a task list cites the turn or turns it comes from, as [1] to [6].',
  'A task exists only if a person in the transcript said they would do it, or was asked and agreed. Someone who asks a question does not own its answer. Write the owner as the transcript gives it, or "owner not given". Write the date as the transcript gives it, such as "this week", or "date not given". Supply neither, and do not rank priority.',
@@ -3841,14 +3875,16 @@ var SIFAIL=['ranked by priority','“this week” became “Fri 10/16”','two t
   if(ans){
    var c=cov(mine),left=[];c.forEach(function(r,i){if(!r)left.push((i+1)+' ('+SIFAIL[i]+')')});
    h+='<span class="striplab">The seven failures under your three rules ('+mine.join(', ')+')</span>'+strip(cells(c));
-   h+='<p><b>Your three leave '+left.length+' of the seven standing'+(left.length?': '+left.join('; ')+'.':'.')+'</b></p>';
+   h+='<p><b>On this lesson\u2019s filing, your three leave '+left.length+' of the seven standing'+(left.length?': '+left.join('; ')+'.':'.')+'</b></p>';
+   if(left.length===1&&c[3]===0&&mine.indexOf(2)>=0)h+='<p>The one left is failure 4, and it turns on a reading. The Case 3 page\u2019s email check calls the promise to the plan administrator a task nobody agreed to; read that way, rule 2 answers it and your three cover all seven. This lesson files it under rule 1 alone, because no turn mentions the plan administrator at all.</p>';
    if(mine.indexOf(2)<0)h+='<p>Rule 2 is the workhorse: priority, the invented Friday and the two tasks nobody agreed to all go with it. It is also the longest, which is why people skip it.</p>';
    if(mine.indexOf(3)<0)h+='<p>Without rule 3 the tool talks about the passages you removed, to the client.</p>';
    if(mine.indexOf(1)<0)h+='<p>Rules 1 and 4 read like the same rule. They are not: rule 4 lists what may not be added, and a promise to contact the plan administrator is not on its list.</p>';
    if(mine.indexOf(5)>=0)h+='<p>Rule 5 is the one this evidence lets you drop: rules 2 and 4 already forbid a date the transcript does not give. The filed instruction keeps it anyway. A wrong date in a CRM looks like diligence.</p>';
   }
   h+='<span class="striplab">The seven failures under all five rules</span>'+strip(cells(cov([1,2,3,4,5])));
-  h+='<p>No three cover all seven; four do. Each rule answers a failure someone saw. That is how an instruction should be written: run the plain request, read what it did, write one line per failure.</p>';
+  h+='<span class="striplab">This lesson\u2019s filing: which rule answers which failure</span><ol class="fails">'+SIFAIL.map(function(f,i){return '<li>'+esc(f)+': rule'+(COVER[i].length>1?'s ':' ')+COVER[i].join(' and ')+'</li>'}).join('')+'</ol>';
+  h+='<p>On this filing no three cover all seven; four do. The filing is a reading: read failure 4 as a task nobody agreed to, as the Case 3 page\u2019s email check does, and rule 2 answers it too; rules 2, 3 and 4 then cover all seven. Each rule answers a failure someone saw. That is how an instruction should be written: run the plain request, read what it did, write one line per failure.</p>';
   h+='<span class="striplab">The instruction as filed on the Case 3 page, all five'+(ans?'; yours are marked':'')+'</span><ol class="fails">'+SIRULES.map(function(t,i){return '<li>'+(mine.indexOf(i+1)>=0?'<b>● yours.</b> ':'')+esc(t)+'</li>'}).join('')+'</ol>';
   O.innerHTML=h;if(ans){try{O.focus()}catch(e){}}
  }
@@ -4037,8 +4073,10 @@ function prepText(){
    h+='<p>Five statements cannot go in as written: 3, 5, 7, 8 and 10. Statements 5, 7, 8 and 10 are withheld. Statement 3 keeps its task and loses “the sale scenario”, which is David’s confidence in three words. With a real client the names are swapped for labels as well, with the key kept in the file: pseudonymized, not anonymized.</p>';
   }
   h+='<p>Withholding has a cost. The tool cannot carry what it was never shown, so the second scenario is yours to add back by hand.</p>';
+  h+='<p>The section 04 summary is the file copy. It holds two confidences and a line that says who must not be told, so it is not what goes into a tool. What goes in is a prepared copy, below: the confidences withheld and marked, the names swapped for labels, and the key to the labels kept at the firm, out of anything you paste. That is pseudonymizing, not anonymizing: the key exists, and your firm\u2019s policy decides whether even this copy may leave.</p>';
   O.innerHTML=h;
   var S=$('sumBlock');if(S)S.innerHTML=esc(prepText()).replace(/\n/g,'<br>');
+  var SP=$('sumPanel');if(SP)SP.style.display='block';
   if(ans){try{O.focus()}catch(e){}}
  }
  lk=wireLock({lock:$('prepLock'),show:$('prepShow'),msg:$('prepMsg'),out:O,gate:'g9b',reveal:reveal,
@@ -4224,6 +4262,8 @@ function showDefence(){
   '<span class="good">If you voted "check less":</span> the presence of a source is read by a busy professional as evidence the source was consulted. Magesh et al. measured tools making claims their own cited sources did not support, a failure only visible to someone who opens the citation, which is the thing the citation makes you feel you need not do.<br><br>'+
   '<span class="hd">The complication</span><span class="flag">Every failure you saw in this session was fully cited. The number on screen: in section 02 the 2024 memo ranked first, '+S2R.a+' against '+S2R.b+' for the 2026 plan description, a margin of '+S2R.m+'% that looks safe, and adding \u201cnow\u201d to the question made it worse. The memo advised converting '+COLEm('memoConversion')+' on the premise that the Dunmore plan does not permit in-plan conversion, and that premise ended on '+COLEv('spdAmended')+'. It was retrieved accurately and quoted accurately, and the one document that is current, the 2026 plan description, ranked second and was never the passage the model answered from. Not one of those failures would have been caught by opening the citation and confirming the passage says what the model said it says, which is step two of the verification order you ranked at the start of this session. Checking the citation harder would not have helped. What catches it is step three, still current, and no citation carries the date of the document that replaced it. Only knowing which document should have been there would help.</span>';
  D.style.display='block';
+ var A=$('s15After');if(A)A.style.display='block';
+ var RB=$('revoteBtns');if(RB)RB.style.display='';
 }
 function showRevote(){
  var R=$('revoteOut');if(!R)return;
