@@ -2702,6 +2702,8 @@ details.fold>.foldin>.panel{border:0;padding:0;margin:0;background:transparent;b
 /* Pass L, 2026-12-11. P7-S5-14: range inputs and the Case facts button reach 40 px on a phone; the Shift+U label
    follows Case 5, one breakpoint: shown from 860 px up, never below, pressed or not (a phone has no Shift key) */
 @media (max-width:640px){input[type=range]{min-height:40px;margin:2px 0}#caseBtn,#topbar .casebtn{min-height:40px}}
+/* each "Back to section" line is a link on its own, so on a phone it is a 40 px target (it measured 15 px at 390) */
+@media (max-width:640px){.backl a{display:inline-flex;align-items:center;min-height:40px}}
 @media (max-width:859px){body #ovr,body.reveal #ovr{display:none}}
 /* the label is a screen control: never printed, whatever the width (the rule above it at 860 px up would otherwise win) */
 @media print{body #ovr,body.reveal #ovr,body:not(.reveal) #ovr{display:none}}

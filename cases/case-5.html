@@ -974,7 +974,11 @@ table.dt td.mono{font-size:var(--fs-label);white-space:nowrap}
 /* one rule on both reference pages (P7-S5-14): the label shows from 860 px up and is hidden below, before and after a press */
 @media (max-width:859px){#topbar #ovr{display:none}}
 @media (max-width:640px){.btn,.pk,.btn.mini,.vopt,#caseBtn,#topbar .casebtn,.cf-tabs a{min-height:40px}
-  input[type=range]{min-height:40px;margin:2px 0}}
+  input[type=range]{min-height:40px;margin:2px 0}
+  /* Pass L, as Case 1 has them (Pass H): the six section tabs wrap instead of hiding two in an unmarked sideways
+     scroll, and the hub link is a 40 px target */
+  .cf-tabs{flex-wrap:wrap;overflow-x:visible}
+  .cf-hub a{display:inline-block;padding:10px 0}}
 @media print{#topbar #ovr{display:none}}
 .nxline{width:100%;max-width:640px;font-family:var(--font-reading);font-size:var(--fs-control);min-height:44px;padding:8px 10px;border:1.5px solid var(--line);border-radius:var(--radius-sm);background:var(--card);color:var(--ink)}
 .nxline:focus-visible{outline:2.5px solid var(--on);outline-offset:2px}
@@ -1806,7 +1810,7 @@ End with one sentence, not a heading, saying that this page decides nothing abou
   <div class="check" data-gate="gnext"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Type one line, open the firm&rsquo;s lines, and tick what yours already does.</div></div>
   <p>Your answers here are not carried over. The lesson asks again, and they can change.</p>
   <div class="cf-go"><a class="btn" href="../session-5/index.html#sCase">Continue to Session 5</a></div>
-  <p><a class="inl" href="../index.html">Back to the course hub</a></p>
+  <p class="cf-hub"><a class="inl" href="../index.html">Back to the course hub</a></p>
  </div>
 </section>
 
