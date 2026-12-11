@@ -95,7 +95,7 @@ Three things worth knowing before you use it:
 
 | # | Title | Link | Case file (open before class) |
 |---|---|---|---|
-| 0.1 | Start here: setup and click-along (self-paced, about an hour) | [session-0.1](session-0.1/index.html) | [case-1](cases/case-1.html) is the first thing to open after setup |
+| 0.1 | Start here: setup and click-along (self-paced, about 80 minutes) | [session-0.1](session-0.1/index.html) | [case-1](cases/case-1.html) is the first thing to open after setup |
 | 1 | Prediction, Model Tiers, and the Cost of Using Them | [session-1](session-1/index.html) | [Case 1: intake summary and risk-profile letter](cases/case-1.html) |
 | 2 | Practical AI Usage in Daily Advisory Workflows | [session-2](session-2/index.html) | [Case 2: Roth conversion email and citation log](cases/case-2.html) |
 | 3 | Gathering and Documenting Client Information | [session-3](session-3/index.html) | [Case 3: annual-review notes to CRM tasks and a follow-up email](cases/case-3.html) |

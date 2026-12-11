@@ -108,7 +108,7 @@ python3 scripts/validate_lesson.py <repo>/session-N/index.html \
   --case Cole --purge "Okonkwo,Reyes,Adaeze,Ilesanmi" \
   --require-timing --require-tagging
 python3 scripts/validate_lesson.py <repo>/session-5/index.html --minutes 125 ...   # Session 5 is 125 allocated
-python3 scripts/validate_lesson.py <repo>/session-0.1/index.html --minutes 57 ...  # the setup page is 57, self-paced
+python3 scripts/validate_lesson.py <repo>/session-0.1/index.html --minutes 80 ...  # the setup page is 80, self-paced
 NODE_PATH=$(npm root -g) node scripts/validate_dom.js <repo>/session-N/index.html  # DOM mode needs jsdom resolvable from the skill's directory; without it the script runs static-only and says so
 python3 scripts/restyle_sweep.py <repo> --assets <repo>/docs/design/meridian/assets   # WRITE the fence, from the repository's style sheets (see "Shared styling")
 ```
