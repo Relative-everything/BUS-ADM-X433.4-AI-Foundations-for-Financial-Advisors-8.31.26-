@@ -73,11 +73,11 @@ every one of them.
 
 | Fact | Count |
 |---|---:|
-| `emmaShort` | 35 |
+| `emmaShort` | 32 |
 | `domicile` | 31 |
-| `ryanShort` | 24 |
-| `ruthShort` | 22 |
-| `davidEmployerShort` | 20 |
+| `ryanShort` | 26 |
+| `davidEmployerShort` | 23 |
+| `ruthShort` | 21 |
 | `spdAmended` | 17 |
 | `davidName` | 13 |
 | `megShort` | 12 |
@@ -125,7 +125,6 @@ every one of them.
 | `estateCounsel` | 2 |
 | `willsDate` | 2 |
 | `priorAdviser` | 2 |
-| `tomShort` | 2 |
 | `megEmployer` | 2 |
 | `meg403b` | 2 |
 | `david401kPre` | 2 |
@@ -144,6 +143,7 @@ every one of them.
 | `esppPct` | 1 |
 | `brokerage` | 1 |
 | `emmaDebt` | 1 |
+| `tomShort` | 1 |
 | `ruthLoanToTom` | 1 |
 | `ruthCommunity` | 1 |
 | `megDob` | 1 |
@@ -173,16 +173,16 @@ a round percentage — carries a context test, and a match that fails it is
 dropped. **The bias is deliberate and one-directional: this undercounts rather
 than inventing drift surface.**
 
-**1305 occurrence(s) declined.** `node scripts/case-inventory.mjs --misses` lists every one
+**1309 occurrence(s) declined.** `node scripts/case-inventory.mjs --misses` lists every one
 with the text around it, so the undercount can be judged rather than trusted.
 
 | Declined for | Count |
 |---|---:|
-| `ryanAge` | 510 |
-| `megRetireAge` | 151 |
+| `ryanAge` | 512 |
+| `megRetireAge` | 154 |
 | `davidRetireAge` | 104 |
 | `davidRiskScore` | 80 |
-| `riskGap` | 69 |
+| `riskGap` | 68 |
 | `emmaAge` | 57 |
 | `tomAge` | 47 |
 | `megAge` | 41 |
@@ -190,9 +190,9 @@ with the text around it, so the undercount can be judged rather than trusted.
 | `megRiskScore` | 20 |
 | `davidNewsMonth` | 19 |
 | `delayedCredit` | 18 |
+| `earlyReduction` | 17 |
 | `davidAge` | 17 |
 | `megSs62` | 16 |
-| `earlyReduction` | 16 |
 | `rmdExciseTax` | 12 |
 | `asOfDate` | 10 |
 | `megApplicableAge` | 10 |
@@ -208,10 +208,10 @@ with the text around it, so the undercount can be judged rather than trusted.
 | `megLossTolerance` | 3 |
 | `ryanShort` | 3 |
 | `tomShort` | 3 |
-| `ruthShort` | 2 |
 | `ipsDate` | 2 |
 | `allocFixed` | 2 |
 | `rothPct` | 2 |
+| `ruthShort` | 1 |
 
 ## Money figures in case context that `CASE.md` does not carry
 
@@ -221,9 +221,9 @@ with the text around it, so the undercount can be judged rather than trusted.
 | `session-1/index.html:1744` | UNGUARDED | $611,500 | <ul><li>Meg's 10%: $2,446,000 × 0.10 = $244,600</li><li>David's 25%: $2,446,000 × 0.25 = 〈$611,500〉</li></ul> <h4 class="doc-sec">How we will reconcil |
 | `session-1/index.html:1770` | UNGUARDED | $244,600 | t</td><td>Part G.1</td><td class="res">&#10003; matches</td></tr> <tr><td>Letter: 〈$244,600〉 is 10% of $2,446,000 and $611,500 is 25%</td><td>Recomput |
 | `session-1/index.html:1770` | UNGUARDED | $611,500 | res">&#10003; matches</td></tr> <tr><td>Letter: $244,600 is 10% of $2,446,000 and 〈$611,500〉 is 25%</td><td>Recomputed by hand</td><td class="res">&#1 |
-| `session-3/index.html:1696` | UNGUARDED | $3,000 | s care team says she &ldquo;may need the assisted living wing within a year&rdquo;, about 〈$3,000〉 more a month, and &ldquo;she cannot carry that for  |
-| `session-3/index.html:3903` | UNGUARDED | $3,000 | KI=[ {t:'Meg’s mother’s care team says she may need assisted living within a year, about 〈$3,000〉 a month more than she pays now.',k:'in',w:'Meg’s fir |
-| `session-3/index.html:4031` | UNGUARDED | $3,000 | 's mother\'s care team says she may need the assisted living wing within a year, at about 〈$3,000〉 a month more than she pays now. The new summary pla |
+| `session-3/index.html:1717` | UNGUARDED | $3,000 | s care team says she &ldquo;may need the assisted living wing within a year&rdquo;, about 〈$3,000〉 more a month, and &ldquo;she cannot carry that for  |
+| `session-3/index.html:4015` | UNGUARDED | $3,000 | KI=[ {t:'Meg’s mother’s care team says she may need assisted living within a year, about 〈$3,000〉 a month more than she pays now.',k:'in',w:'Meg’s fir |
+| `session-3/index.html:4145` | UNGUARDED | $3,000 | 's mother\'s care team says she may need the assisted living wing within a year, at about 〈$3,000〉 a month more than she pays now. The new summary pla |
 | `session-5/index.html:4723` | UNGUARDED | $3,000 | o name, no employer, no town. The one case figure it types is the meeting's own "about 〈$3,000〉 a month more" (CASE.md A.3, Part O), as spoken; the fi |
 | `session-5/index.html:4746` | UNGUARDED | $3,000 | e. The wife\u2019s mother may need assisted living within a year. The extra cost is about 〈$3,000〉 a month.', checks:'Verification: read the brief and |
 
