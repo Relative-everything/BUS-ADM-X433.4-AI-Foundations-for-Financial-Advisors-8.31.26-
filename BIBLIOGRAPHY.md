@@ -5,7 +5,7 @@ the next run overwrites it.** To change an entry, change `SOURCES.md`. To change
 a reference count, change where the corpus cites the source — the counts here are
 read off the chips, never typed.
 
-**174 works, 913 references across 11 lessons.** 158 are
+**174 works, 915 references across 11 lessons.** 158 are
 cited by at least one claim; 16 are listed by a lesson without carrying a
 chip, and the reason each is exempt — or is not — is in the second table.
 
@@ -1972,8 +1972,8 @@ PROMPTFLUX, a VBScript dropper that called the Gemini API to request obfuscated 
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
-| **Total references** | **3** |
-| Cited in | S3 `#s10` · S3 `#s11` ×2 |
+| **Total references** | **4** |
+| Cited in | S3 `#s10` ×2 · S3 `#s11` ×2 |
 
 Note-taker adoption shares and category consolidation.
 
@@ -2979,8 +2979,8 @@ The statutory source of the applicable age for required minimum distributions; n
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
-| **Total references** | **8** |
-| Cited in | S2 `#s9` · S2 `#s12d` · S3 `#s10` · S3 `#s11` ×3 · S5 `#s6` ×2 |
+| **Total references** | **9** |
+| Cited in | S2 `#s9` · S2 `#s12d` · S3 `#s10` ×2 · S3 `#s11` ×3 · S5 `#s6` ×2 |
 
 n = 2,906 advisors, 95% at fee-only RIA or dually registered firms. 52.2% using AI search and generative language, 42.9% using AI notetaking.
 

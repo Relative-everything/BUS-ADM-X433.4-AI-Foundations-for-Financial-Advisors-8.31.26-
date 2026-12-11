@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Session 3 — Gathering and Documenting Client Information</title>
+<title>Session 3: Gathering and Documenting Client Information</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -1521,7 +1521,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <section class="slide" id="s1" data-nav="Bridge">
   <div class="eyebrow"><span>BUS ADM X433.4 &middot; Session 3</span><span class="mins">7 min</span></div>
   <h1>Gathering and Documenting Client Information</h1>
-  <p class="lede">Session 1 showed why a model states a wrong fact with confidence. This session measures how often it still does when it is reading documents you handed it: between 17 and 33 answers in 100 when Stanford researchers tested legal research tools built to do exactly that <span class="conf h" data-src="src-magesh">H</span>. Session 4 puts a price on one of them.</p>
+  <p class="lede">Session 1 showed why a model states a wrong fact with confidence. This session measures how often it still does when it is reading documents you handed it, using Stanford researchers&rsquo; tests of legal research tools built to do exactly that <span class="conf h" data-src="src-magesh">H</span>. Session 4 puts a price on one wrong answer.</p>
   <div class="panel pace"><div id="paceOut"></div>
   <div id="tierbar">
     <span class="tl">Appendix depth</span>
@@ -1557,20 +1557,24 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   </div>
 
   <div class="panel" id="gloss" data-case-terms>
-    <span class="plab">Glossary &middot; the twelve terms this session adds</span>
+    <span class="plab">Glossary &middot; eight terms this session adds</span>
     <dl class="gloss">
       <div><dt>Grounding (RAG)</dt><dd>The model answers from documents you supply instead of from memory. Also called retrieval-augmented generation.</dd></div>
       <div><dt>Passage</dt><dd>A short stretch of a document: the unit a retrieval tool stores and ranks.</dd></div>
       <div><dt>Index</dt><dd>The store of passages, each with a numeric record of its wording, that a question is compared against.</dd></div>
       <div><dt>Ranking; retriever</dt><dd>The retriever is the part of the tool that searches the index. Ranking is the order it puts the passages in for one question.</dd></div>
       <div><dt>Margin</dt><dd>The gap between the first and second passage's scores. A wide margin measures shared wording, not correctness.</dd></div>
-      <div><dt>Embedding</dt><dd>An array of numbers standing for a piece of text, built so that text of similar meaning gets similar numbers. This page's demo counts shared words instead.</dd></div>
-      <div><dt>Superseded</dt><dd>Replaced by a later document. Nothing in the old passage says so.</dd></div>
       <div><dt>Extraction</dt><dd>The step where a model decides which sentences of a meeting become the record.</dd></div>
-      <div><dt>Standing instruction</dt><dd>An instruction saved in a tool and applied to every meeting or chat.</dd></div>
       <div><dt>Source line</dt><dd>The line of the transcript or document that a statement came from.</dd></div>
-      <div><dt>Pseudonymize</dt><dd>Swap names for labels and keep the key in the file. Withheld passages are removed and marked. The copy is still not anonymous.</dd></div>
-      <div><dt>Connector; staged write</dt><dd>A connector lets an assistant read a system such as the CRM. A staged write is a change it prepares and holds until you approve it.</dd></div>
+      <div><dt>Pseudonymize</dt><dd>Swap names for codes and keep the key at the firm, out of anything you paste. Withheld passages are removed and marked. The copy is still not anonymous.</dd></div>
+    </dl>
+    <span class="plab" style="margin-top:16px">From earlier sessions &middot; five terms this session uses again</span>
+    <dl class="gloss">
+      <div><dt>Embedding (Session 1, appendix A3)</dt><dd>The position a model gives a word, set by the sentences the word turns up in, recorded as a list of numbers. Here a whole passage gets one. This page's demo counts shared words instead.</dd></div>
+      <div><dt>Superseded (Session 2, type 03)</dt><dd>Correct when issued, changed since: replaced by a later document, and nothing in the old passage says so.</dd></div>
+      <div><dt>Standing instruction (Session 1)</dt><dd>An instruction saved in a tool and applied to every meeting or chat. Session 1&rsquo;s custom instructions are the account-wide kind.</dd></div>
+      <div><dt>Connector (setup page)</dt><dd>A link that lets an assistant reach a system such as the CRM, to read it and, if allowed, to change it.</dd></div>
+      <div><dt>Staged action (Session 2)</dt><dd>Something the tool has prepared and is holding for your approval; nothing has left yet. A staged action on a record is a change held until you approve it.</dd></div>
     </dl>
     <div class="apxonly">
     <span class="plab" style="margin-top:16px">Appendix terms</span>
@@ -1581,7 +1585,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <div><dt>Fine-tuning</dt><dd>Further training of a model on your own examples, which changes the model itself (C4).</dd></div>
       <div><dt>Basis entry</dt><dd>The file note that records the options considered, the reason for the recommendation and the client's response (C10).</dd></div>
       <div><dt>One-party consent</dt><dd>A recording rule under which the consent of one person on the call is enough (C8).</dd></div>
-      <div><dt>Litigation hold; discoverable</dt><dd>A hold suspends routine deletion once a dispute is expected. Discoverable material is material the other side in a dispute can demand (C9).</dd></div>
+      <div><dt>Litigation hold</dt><dd>A hold suspends routine deletion once a dispute is expected (C9).</dd></div>
       <div><dt>Incident response program</dt><dd>The written program Regulation S-P requires, &ldquo;reasonably designed to detect, respond to, and recover from unauthorized access to or use of customer information&rdquo; (C9; Session 4 teaches it).</dd></div>
     </dl>
     </div>
@@ -1746,32 +1750,32 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   section.apxdiv details[open] summary{margin-bottom:14px}
   </style>
   <details>
-  <summary><div class="eyebrow"><span>Appendix &middot; 10 optional sections</span><span class="mins">60 min</span></div></summary>
+  <summary><div class="eyebrow"><span>Appendix &middot; 10 optional sections</span><span class="mins">71 min</span></div></summary>
   <h2>Appendix contents</h2>
-  <p>The 8 sections of the core session run in about 61 minutes. Each card names the core section its appendix section follows.</p>
+  <p>The 8 sections of the core session run in about 60 minutes. Each card names the core section its appendix section follows.</p>
   <div class="apxgrid">
-    <a class="apxcard" href="#s2"><span class="ac">C1 &middot; 7 min &middot; after &sect;01</span><b>Meaning Space, and the Failure It Creates</b></a>
+    <a class="apxcard" href="#s2"><span class="ac">C1 &middot; 10 min &middot; after &sect;01</span><b>Meaning Space, and the Failure It Creates</b></a>
     <a class="apxcard" href="#sRag"><span class="ac">C2 &middot; 8 min &middot; after &sect;02</span><b>Do You Need Retrieval at All?</b></a>
-    <a class="apxcard" href="#sPrep"><span class="ac">C3 &middot; 8 min &middot; after &sect;03</span><b>The Intake Questionnaire, Drafted With AI</b></a>
+    <a class="apxcard" href="#sPrep"><span class="ac">C3 &middot; 7 min &middot; after &sect;03</span><b>The Intake Questionnaire, Drafted With AI</b></a>
     <a class="apxcard" href="#s7"><span class="ac">C4 &middot; 5 min &middot; after &sect;03</span><b>Grounding Compared With Fine-Tuning</b></a>
     <a class="apxcard" href="#s9"><span class="ac">C5 &middot; 6 min &middot; after &sect;03</span><b>The Advisor Meeting Workflow: Prep, Capture, Summarise, Follow-Up, Log</b></a>
-    <a class="apxcard" href="#sChk"><span class="ac">C6 &middot; 6 min &middot; after &sect;04</span><b>Check the Summary Against the Transcript</b></a>
-    <a class="apxcard" href="#s11"><span class="ac">C7 &middot; 5 min &middot; after &sect;04</span><b>Note-Taker Adoption Against Note-Taker Satisfaction</b></a>
-    <a class="apxcard" href="#s12"><span class="ac">C8 &middot; 4 min &middot; after &sect;05</span><b>Recording Consent and the Confidentiality Obligation</b></a>
-    <a class="apxcard" href="#sPol"><span class="ac">C9 &middot; 5 min &middot; after &sect;05</span><b>What the Firm Must Have Written Down</b></a>
-    <a class="apxcard" href="#s13"><span class="ac">C10 &middot; 6 min &middot; after &sect;05</span><b>Documenting Circumstances and the Basis for a Recommendation</b></a>
+    <a class="apxcard" href="#sChk"><span class="ac">C6 &middot; 7 min &middot; after &sect;04</span><b>Check the Summary Against the Transcript</b></a>
+    <a class="apxcard" href="#s11"><span class="ac">C7 &middot; 4 min &middot; after &sect;04</span><b>Note-Taker Adoption Against Note-Taker Satisfaction</b></a>
+    <a class="apxcard" href="#s12"><span class="ac">C8 &middot; 6 min &middot; after &sect;05</span><b>Recording Consent and the Confidentiality Obligation</b></a>
+    <a class="apxcard" href="#sPol"><span class="ac">C9 &middot; 10 min &middot; after &sect;05</span><b>What the Firm Must Have Written Down</b></a>
+    <a class="apxcard" href="#s13"><span class="ac">C10 &middot; 8 min &middot; after &sect;05</span><b>Documenting Circumstances and the Basis for a Recommendation</b></a>
   </div>
   </details>
 </section>
 <!-- APXPANEL:END -->
 
 <section class="slide apx" id="s2" data-nav="C1 &middot; Meaning space" data-insert-after="sCase" data-tier="foundational">
-  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>C1 &middot; Meaning Space, and the Failure It Creates</b><span>7 min &middot; foundational &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
-  <div class="eyebrow"><span>Appendix C1 &middot; Mechanism, the full picture</span><span class="mins">7 min</span></div>
+  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>C1 &middot; Meaning Space, and the Failure It Creates</b><span>10 min &middot; foundational &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
+  <div class="eyebrow"><span>Appendix C1 &middot; Mechanism, the full picture</span><span class="mins">10 min</span></div>
   <h2>Meaning Space, and the Failure It Creates</h2>
   <p class="backl"><a href="#sCase">Back to the core section this follows: the annual review</a></p>
 
-  <p class="big">A retriever is the part of a tool that finds passages to hand to the model. It puts passages close together when they use the same words, and in a client file the two closest passages are often the two that disagree.</p>
+  <p class="big">Session 1, appendix A3, placed words in a space; here whole passages are placed. A retriever, the part of a tool that finds passages to hand to the model, puts passages close together when they use the same words, and in a client file the two closest passages are often the two that disagree.</p>
 
   <div class="panel" data-task="t-s3" data-comp="estimate-then-reveal">
     <span class="do">Do this now: 3 minutes</span>
@@ -1790,7 +1794,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <div class="check" data-gate="g3"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Lock a pair, then read the six further pairs under the ranking.</div></div>
 
   <ul class="pts">
-    <li><b>The definition.</b> An embedding turns a word into a list of numbers, and words used in similar sentences get nearby numbers. Wolfram builds his example from which words appear around a word across five billion words of text; the two models he describes use 768 and 12,288 numbers per word. <span class="conf h" data-src="src-wolfram">H</span></li>
+    <li><b>The definition, from Session 1.</b> An embedding is the position a model gives a word, set by the sentences the word turns up in, and a vector is the list of numbers that records that position. The two models Wolfram describes use 768 and 12,288 numbers per word, which is why the space below says 3 of 12,288. <span class="conf h" data-src="src-wolfram">H</span></li>
     <li><b>The Cole hazard.</b> The documents use near-identical language and differ in one condition each. Retrieval runs the same nearest-neighbour test on them.</li>
   </ul>
 
@@ -1814,7 +1818,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   <div class="check" data-gate="g2"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Choose at least four terms on the map.</div></div>
 
-  <p class="src">Wolfram, S. (2023), &ldquo;The Concept of Embeddings&rdquo; and &ldquo;Meaning Space and Semantic Laws of Motion&rdquo;: the definition, the five-billion-word construction, 768 and 12,288, alligator and crocodile <span class="conf h" data-src="src-wolfram">H</span>. Map coordinates assigned for this lesson <span class="conf l" data-src="src-wolfram">L, illustrative</span>; the distances on them are exact. The pair scores are computed on this page from the ten Cole documents <span class="conf l" data-src="src-case">L</span>.</p>
+  <p class="src">Wolfram, S. (2023), &ldquo;The Concept of Embeddings&rdquo; and &ldquo;Meaning Space and Semantic Laws of Motion&rdquo;: 768 and 12,288, alligator and crocodile <span class="conf h" data-src="src-wolfram">H</span>. The definition is Session 1&rsquo;s, appendix A3. Map coordinates assigned for this lesson <span class="conf l" data-src="src-wolfram">L, illustrative</span>; the distances on them are exact. The pair scores are computed on this page from the ten Cole documents <span class="conf l" data-src="src-case">L</span>.</p>
 
 </section>
 
@@ -1908,7 +1912,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </section>
 
 <section class="slide" id="s6" data-nav="Grounding limits">
-  <div class="eyebrow"><span>03 &middot; What grounding fixes</span><span class="mins">5 min</span></div>
+  <div class="eyebrow"><span>03 &middot; What grounding fixes</span><span class="mins">4 min</span></div>
   <h2>What Grounding Fixes, and What It Does Not</h2>
 
   <p class="big">Grounding cuts mistakes. It does not remove them. Either the right passage is not found, or it is found and the model still writes something it does not say.</p>
@@ -1945,8 +1949,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </section>
 
 <section class="slide apx" id="sPrep" data-nav="C3 &middot; Intake questionnaire" data-insert-after="s6" data-tier="foundational">
-  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>C3 &middot; The Intake Questionnaire, Drafted With AI</b><span>8 min &middot; foundational &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
-  <div class="eyebrow"><span>Appendix C3 &middot; Prep</span><span class="mins">8 min</span></div>
+  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>C3 &middot; The Intake Questionnaire, Drafted With AI</b><span>7 min &middot; foundational &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
+  <div class="eyebrow"><span>Appendix C3 &middot; Prep</span><span class="mins">7 min</span></div>
   <h2>The Intake Questionnaire, Drafted With AI</h2>
   <p class="backl"><a href="#s6">Back to the core section this follows: what grounding fixes</a></p>
 
@@ -2131,8 +2135,8 @@ If a heading has nothing under it, write "none".</pre>
 </section>
 
 <section class="slide apx" id="sChk" data-nav="C6 &middot; Check the summary" data-insert-after="s10" data-tier="foundational">
-  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>C6 &middot; Check the Summary Against the Transcript</b><span>6 min &middot; foundational &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
-  <div class="eyebrow"><span>Appendix C6 &middot; The after-meeting check</span><span class="mins">6 min</span></div>
+  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>C6 &middot; Check the Summary Against the Transcript</b><span>7 min &middot; foundational &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
+  <div class="eyebrow"><span>Appendix C6 &middot; The after-meeting check</span><span class="mins">7 min</span></div>
   <h2>Check the Summary Against the Transcript</h2>
   <p class="backl"><a href="#s10">Back to the core section this follows: how an AI note-taker works</a></p>
 
@@ -2160,8 +2164,8 @@ If a heading has nothing under it, write "none".</pre>
 </section>
 
 <section class="slide apx" id="s11" data-nav="C7 &middot; Adoption" data-insert-after="s10" data-tier="foundational">
-  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>C7 &middot; Note-Taker Adoption Against Note-Taker Satisfaction</b><span>5 min &middot; foundational &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
-  <div class="eyebrow"><span>Appendix C7 &middot; Market evidence</span><span class="mins">5 min</span></div>
+  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>C7 &middot; Note-Taker Adoption Against Note-Taker Satisfaction</b><span>4 min &middot; foundational &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
+  <div class="eyebrow"><span>Appendix C7 &middot; Market evidence</span><span class="mins">4 min</span></div>
   <h2>Note-Taker Adoption Against Note-Taker Satisfaction</h2>
   <p class="backl"><a href="#s10">Back to the core section this follows: how an AI note-taker works</a></p>
 
@@ -2170,7 +2174,7 @@ If a heading has nothing under it, write "none".</pre>
   <div class="panel" data-task="t-s11" data-comp="estimate-then-reveal">
     <span class="do">Do this now: 3 minutes</span>
     <h4>Place the 2026 Figure</h4>
-    <p class="hint">In autumn 2024 about 18 in 100 advisory teams used an AI meeting-note tool. <span class="conf m" data-src="src-kitces-notetaker-risks" data-fact="kitces-notetakers-2025">M</span> A different survey asked advisors again in early 2026. Type the number you expect, out of 100, then lock.</p>
+    <p class="hint">In 2024 about 18 in 100 advisory teams used an AI meeting-note tool. <span class="conf m" data-src="src-kitces-notetaker-risks" data-fact="kitces-notetakers-2025">M</span> A different survey asked advisors again in early 2026. Type the number you expect, out of 100, then lock.</p>
     <div id="adFields">
       <label class="fl" for="adNum">Your number, out of 100</label>
       <div class="numrow"><input type="number" id="adNum" min="0" max="100" step="1" inputmode="numeric"></div>
@@ -2187,7 +2191,7 @@ If a heading has nothing under it, write "none".</pre>
       <div class="fig">
         <p class="striplab">Share of respondents using each tool in the 2026 survey, with the 2025 share under it where the survey gives one, and the average user rating.</p>
         <div class="hbplot" id="adTools"></div>
-        <p class="src" style="margin-top:6px">T3 and Inside Information (2026): Jump 22.68% (8.36% in 2025), rated 8.55; Zocks 10.22% (1.74%), rated 8.35; Zoom Workplace 6.37%, rated 7.66; the category average rating is 7.58 <span class="conf h" data-src="src-t3-survey" data-fact="t3-2026-notetaker-shares">H</span>. The respondents chose to answer and are mostly at fee-only or dually registered firms, so the shares lean towards firms that adopt technology early.</p>
+        <p class="src" style="margin-top:6px">T3 and Inside Information (2026): Jump 22.68% (8.36% in 2025), rated 8.55; Zocks 10.22% (1.74%), rated 8.35; Zoom Workplace 6.37%, rated 7.66; the category average rating is 7.58 <span class="conf h" data-src="src-t3-survey" data-fact="t3-2026-notetaker-shares">H</span>. The respondents chose to answer and are mostly at fee-only or dually registered firms, which may lean the shares towards firms that adopt technology early.</p>
       </div>
       <p>In the Kitces article of March 2025 the most-adopted tool was a meeting platform&rsquo;s add-on, Zoom AI Companion, and it ranked lowest on advisor satisfaction <span class="conf m" data-src="src-kitces-notetakers" data-fact="kitces-notetakers-2025">M</span>. In the 2026 survey the most-used tool is an advisor-specific one, and of the three tools whose ratings are held here it is also the highest rated. Different surveys, so not a like-for-like trend, but anyone who chose a tool from the 2025 article chose from a picture that has since changed.</p>
     </div>
@@ -2221,7 +2225,7 @@ If a heading has nothing under it, write "none".</pre>
     <h4>Prepare the Summary Before It Goes In</h4>
     <p class="hint">This is the file copy of the meeting summary. You are about to paste it into an assistant to draft the follow-up letter. Click every statement that cannot go in as written. Then answer the question under the list, and lock.</p>
     <div id="prepList" role="group" aria-label="The ten statements of the file copy"></div>
-    <p class="bqq" id="prepNQ" style="margin-top:14px">With a real client, would you also swap the names for labels before pasting?</p>
+    <p class="bqq" id="prepNQ" style="margin-top:14px">With a real client, would you also swap the names for codes before pasting?</p>
     <div id="prepNames" class="pkrow" role="group" aria-labelledby="prepNQ"></div>
     <div class="row" style="margin-top:12px"><button type="button" class="btn" id="prepLock" data-commit>Lock my marks</button><button type="button" class="btn ghost mini" id="prepShow">Show the key without answering</button><span class="mono dim" id="prepMsg" role="status" aria-live="polite" style="font-size:var(--fs-label)"></span></div>
     <div id="prepOut" class="fbk" tabindex="-1" role="status" aria-live="polite"></div>
@@ -2266,8 +2270,8 @@ Add nothing that is not in the summary. Where the summary says "none", say so.</
   <p class="src">The three prompts, the summary and its prepared copy are written for this lesson <span class="conf l" data-src="src-case">L</span>. The summary is section 04's categorisation output. The two captured outputs are claude-sonnet-5-5's answers to prompts 1 and 2, captured 2026-10-12 through the Claude Code CLI and shown verbatim <span class="conf l" data-src="src-case">L</span>; they were run on the file copy, and prompt 1 then carried the line &ldquo;Leave out the CONSTRAINTS line: it goes in the file, not the letter.&rdquo; They have not been run again on the prepared copy. claude-sonnet-5-5 is a current model id <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span>.</p>
   </div></details>
 
-  <details class="fold" id="cnFold"><summary>The same review without a paste <small>(connectors and staged writes, with one dated example)</small></summary><div class="foldin">
-  <p>The same review can now run with nothing pasted. The pattern has three parts: an assistant; connectors, which let it reach your CRM, custodian and planning software, to read them and, if allowed, to change them; and staged writes, which are staged actions (Session 2) on a record: changes it prepares and holds until you approve them. A dated example: Anthropic released Claude for Financial Advisors on 14 September 2026. In the vendor's words it is &ldquo;a plugin, or a bundle of skills, that you install from the plugin directory in Claude. It is not a new model or a separate app.&rdquo; Of what it writes: &ldquo;Notes, emails, and CRM updates are drafted and held until you approve them.&rdquo; Of what it does not do: &ldquo;Claude doesn't place trades or move money.&rdquo; Its check on client-facing language is &ldquo;a pre-check ahead of your review, not an approval&rdquo; <span class="conf h" data-src="src-claude-financial-advisors" data-fact="claude-for-financial-advisors">H</span>.</p>
+  <details class="fold" id="cnFold"><summary>The same review without a paste <small>(connectors and staged actions on a record, with one dated example)</small></summary><div class="foldin">
+  <p>The same review can now run with nothing pasted. The pattern has three parts: an assistant; connectors, which let it reach your CRM, custodian and planning software, to read them and, if allowed, to change them; and staged actions on a record (Session 2): changes it prepares and holds until you approve them. A dated example: Anthropic released Claude for Financial Advisors on 14 September 2026. In the vendor's words it is &ldquo;a plugin, or a bundle of skills, that you install from the plugin directory in Claude. It is not a new model or a separate app.&rdquo; Of what it writes: &ldquo;Notes, emails, and CRM updates are drafted and held until you approve them.&rdquo; Of what it does not do: &ldquo;Claude doesn't place trades or move money.&rdquo; Its check on client-facing language is &ldquo;a pre-check ahead of your review, not an approval&rdquo; <span class="conf h" data-src="src-claude-financial-advisors" data-fact="claude-for-financial-advisors">H</span>.</p>
   <p>With a connector, rule one changes shape: you no longer choose what to paste, you choose what the connector can reach. Rules two and three do not change. This page names the pattern and walks through no product.</p>
   </div></details>
 
@@ -2278,8 +2282,8 @@ Add nothing that is not in the summary. Where the summary says "none", say so.</
 </section>
 
 <section class="slide apx" id="s12" data-nav="C8 &middot; Consent" data-insert-after="sOff" data-tier="standard">
-  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>C8 &middot; Recording Consent and the Confidentiality Obligation</b><span>4 min &middot; standard &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
-  <div class="eyebrow"><span>Appendix C8 &middot; Obligation</span><span class="mins">4 min</span></div>
+  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>C8 &middot; Recording Consent and the Confidentiality Obligation</b><span>6 min &middot; standard &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
+  <div class="eyebrow"><span>Appendix C8 &middot; Obligation</span><span class="mins">6 min</span></div>
   <h2>Recording Consent and the Confidentiality Obligation</h2>
   <p class="backl"><a href="#sOff">Back to the core section this follows: the client review</a></p>
 
@@ -2310,8 +2314,8 @@ Add nothing that is not in the summary. Where the summary says "none", say so.</
 </section>
 
 <section class="slide apx" id="sPol" data-nav="C9 &middot; What must be written down" data-insert-after="sOff" data-tier="standard">
-  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>C9 &middot; What the Firm Must Have Written Down</b><span>5 min &middot; standard &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
-  <div class="eyebrow"><span>Appendix C9 &middot; The firm's side</span><span class="mins">5 min</span></div>
+  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>C9 &middot; What the Firm Must Have Written Down</b><span>10 min &middot; standard &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
+  <div class="eyebrow"><span>Appendix C9 &middot; The firm's side</span><span class="mins">10 min</span></div>
   <h2>What the Firm Must Have Written Down</h2>
   <p class="backl"><a href="#sOff">Back to the core section this follows: the client review</a></p>
 
@@ -2363,8 +2367,8 @@ Add nothing that is not in the summary. Where the summary says "none", say so.</
 </section>
 
 <section class="slide apx" id="s13" data-nav="C10 &middot; Basis" data-insert-after="sOff" data-tier="standard">
-  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>C10 &middot; Documenting Circumstances and the Basis for a Recommendation</b><span>6 min &middot; standard &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
-  <div class="eyebrow"><span>Appendix C10 &middot; Documentation</span><span class="mins">6 min</span></div>
+  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>C10 &middot; Documenting Circumstances and the Basis for a Recommendation</b><span>8 min &middot; standard &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
+  <div class="eyebrow"><span>Appendix C10 &middot; Documentation</span><span class="mins">8 min</span></div>
   <h2>Documenting Circumstances and the Basis for a Recommendation</h2>
   <p class="backl"><a href="#sOff">Back to the core section this follows: the client review</a></p>
 
@@ -2390,7 +2394,7 @@ Add nothing that is not in the summary. Where the summary says "none", say so.</
   </ul>
 
   <h4 style="margin-top:26px">A prompt that builds the basis by asking you: the interview rewrite</h4>
-  <p>Reverse prompting, from Session 2: it interviews you before it drafts, and will not draft until it has the alternatives. Copy it into the assistant you use after the next meeting you write up.</p>
+  <p>Reverse prompting, from Session 2, appendix B7: it interviews you before it drafts, and will not draft until it has the alternatives. Copy it into the assistant you use after the next meeting you write up.</p>
   <pre id="promptBlock">ROLE
 You are a compliance reviewer at an SEC-registered investment adviser.
 You do not draft the record. You interrogate me until the record is complete.
@@ -2465,7 +2469,7 @@ then a list of every element where my answer was thin.</pre>
 </section>
 
 <section class="slide" id="s16" data-nav="Close">
-  <div class="eyebrow"><span>07 &middot; Close</span><span class="mins">4 min</span></div>
+  <div class="eyebrow"><span>07 &middot; Close</span><span class="mins">5 min</span></div>
   <h2>The Meeting Checklist</h2>
 
   <p class="big">What a planner does before, during and after a client meeting so that AI makes the intake and the record faster without making them wrong.</p>
@@ -2493,6 +2497,7 @@ then a list of every element where my answer was thin.</pre>
     <div id="ckOut" class="mpanel"><span class="hd">Your gaps</span><span class="nil">Tick the steps you already do.</span></div>
     <div class="row" style="margin-top:12px"><button type="button" class="btn" id="ckCopy">Copy the checklist</button><span id="ckMsg" class="dim" role="status" aria-live="polite" style="font-family:'JetBrains Mono',monospace;font-size:var(--fs-label)"></span></div>
   </div>
+  <p class="src">The checklist is built for this lesson from the sections above <span class="conf l" data-src="src-case">L</span>.</p>
   </div></details>
 
   <div class="panel" style="border-color:var(--on);border-width:2px">
@@ -2500,10 +2505,15 @@ then a list of every element where my answer was thin.</pre>
     <p class="big" style="margin:0">No real client data or personally identifying information enters any AI tool at any point in this course, including the record of how you built your project. Every exercise here runs on synthetic facts.</p>
   </div>
 
-  <details class="fold" id="wkFold"><summary>Your firm&rsquo;s AI policy, Final Project Part 1, and the reading for Session 4 <small>(what each piece of work holds, and what to read next)</small></summary><div class="foldin">
+  <details class="fold" id="wkFold"><summary>Your firm&rsquo;s AI policy and Final Project Part 1 <small>(what each piece of work holds)</small></summary><div class="foldin">
   <div class="cards">
     <div class="card gold"><span class="num">Your firm&rsquo;s policy</span><h4>AI usage policy for your firm</h4><p>A policy is easier to defend when each rule in it points to a source a reader can open, and a scholarly source among them is good practice. Every source it needs has appeared in this course.</p></div>
     <div class="card warn" style="grid-column:1/-1"><span class="num">Part 1</span><h4>Final Project Part 1, the handoff package</h4><p>What the package holds is set out in <a href="../session-2/index.html#s12">Session 2, section 07</a>: the readme with its twelve headings, the workflow folder, two synthetic samples and your own cold run. This session's source-line check and prepared copy are the kind of thing its VERIFICATION STEPS and DATA-HANDLING NOTE headings ask for.</p></div>
+  </div>
+  <p class="src">The descriptions of the two pieces of work are the course's, stated here in one form. The SEC's FY2027 examination priorities, released 23 October 2026, state that they have &ldquo;no legal force or effect&rdquo;; the rules behind them do bind <span class="conf m" data-src="src-secpri" data-fact="sec-exam-priorities-status">M</span>.</p>
+  </div></details>
+
+  <div class="cards">
 <!-- READINGS:BEGIN s4 -->
 <!-- generated by scripts/build-readings.mjs from docs/next-term/readings.json · 4 item(s) · status tentative · do not edit between the sentinels -->
 <div class="card" data-readings="s4">
@@ -2518,11 +2528,8 @@ then a list of every element where my answer was thin.</pre>
 </div>
 <!-- READINGS:END -->
   </div>
-  </div></details>
 
-  <p class="src">The checklist is built for this lesson from the sections above <span class="conf l" data-src="src-case">L</span>. The descriptions of the two pieces of work are the course's, stated here in one form. The SEC's FY2027 examination priorities, released 23 October 2026, state that they have &ldquo;no legal force or effect&rdquo;; the rules behind them do bind <span class="conf m" data-src="src-secpri" data-fact="sec-exam-priorities-status">M</span>.</p>
-
-  <div class="talk" id="nextPtr"><span class="th">Handoff to Session 4</span>Session 3 took one client meeting from transcript to file: what a tool that reads your documents gets right, how often it still gets one wrong, and what never goes into it. <a href="../session-4/index.html">Session 4, Compliance, Security and Responsible Use</a>, puts a price on one wrong answer. It opens with four questions on this session, then Case 4, the Coles&rsquo; file and the breach clock, then the rules that bind you and the client data they protect.</div>
+  <div class="talk" id="nextPtr"><span class="th">Handoff to Session 4</span><a href="../session-4/index.html">Session 4, Compliance, Security and Responsible Use</a>, puts a price on one wrong answer. It opens with four questions on this session, then Case 4: the Coles&rsquo; file and the breach clock.</div>
 
   <div class="check" data-gate="g12"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Answer the three steps, write your two lines, lock, and tick the two self-checks. Then, if you like, open the checklist and copy it.</div></div>
 
@@ -2538,24 +2545,24 @@ then a list of every element where my answer was thin.</pre>
       <tr><td>BUS ADM X433.4 &middot; Session 3</td><td>Gathering and Documenting Client Information</td><td class="n">7</td></tr>
       <tr><td>01 &middot; Case 3: the annual review as CRM tasks and a follow-up email</td><td>The Annual Review: CRM Tasks and the Follow-Up Email</td><td class="n">10</td></tr>
       <tr><td>02 &middot; Grounding, mechanically</td><td>Retrieval Mechanics: Passages, Indexing, and Ranking</td><td class="n">6</td></tr>
-      <tr><td>03 &middot; What grounding fixes</td><td>What Grounding Fixes, and What It Does Not</td><td class="n">6</td></tr>
+      <tr><td>03 &middot; What grounding fixes</td><td>What Grounding Fixes, and What It Does Not</td><td class="n">4</td></tr>
       <tr><td>04 &middot; The note-taker</td><td>How an AI Note-Taker Works, and How to Prompt It</td><td class="n">7</td></tr>
       <tr><td>05 &middot; In the files you already use</td><td>The Client Review, in the Files You Already Have</td><td class="n">6</td></tr>
       <tr><td>06 &middot; Discussion</td><td>Citation-Backed Output and Verification Effort</td><td class="n">15</td></tr>
-      <tr><td>07 &middot; Close</td><td>The Meeting Checklist</td><td class="n">4</td></tr>
-      <tr class="apxrow"><td>Appendix C1 &middot; Mechanism, the full picture</td><td>Meaning Space, and the Failure It Creates</td><td class="n">7</td></tr>
+      <tr><td>07 &middot; Close</td><td>The Meeting Checklist</td><td class="n">5</td></tr>
+      <tr class="apxrow"><td>Appendix C1 &middot; Mechanism, the full picture</td><td>Meaning Space, and the Failure It Creates</td><td class="n">10</td></tr>
       <tr class="apxrow"><td>Appendix C2 &middot; Before you buy a retrieval tool</td><td>Do You Need Retrieval at All?</td><td class="n">8</td></tr>
-      <tr class="apxrow"><td>Appendix C3 &middot; Prep</td><td>The Intake Questionnaire, Drafted With AI</td><td class="n">8</td></tr>
+      <tr class="apxrow"><td>Appendix C3 &middot; Prep</td><td>The Intake Questionnaire, Drafted With AI</td><td class="n">7</td></tr>
       <tr class="apxrow"><td>Appendix C4 &middot; Two ways to teach it your file</td><td>Grounding Compared With Fine-Tuning</td><td class="n">5</td></tr>
       <tr class="apxrow"><td>Appendix C5 &middot; The workflow</td><td>The Advisor Meeting Workflow: Prep, Capture, Summarise, Follow-Up, Log</td><td class="n">6</td></tr>
-      <tr class="apxrow"><td>Appendix C6 &middot; The after-meeting check</td><td>Check the Summary Against the Transcript</td><td class="n">6</td></tr>
-      <tr class="apxrow"><td>Appendix C7 &middot; Market evidence</td><td>Note-Taker Adoption Against Note-Taker Satisfaction</td><td class="n">5</td></tr>
-      <tr class="apxrow"><td>Appendix C8 &middot; Obligation</td><td>Recording Consent and the Confidentiality Obligation</td><td class="n">4</td></tr>
-      <tr class="apxrow"><td>Appendix C9 &middot; The firm's side</td><td>What the Firm Must Have Written Down</td><td class="n">5</td></tr>
-      <tr class="apxrow"><td>Appendix C10 &middot; Documentation</td><td>Documenting Circumstances and the Basis for a Recommendation</td><td class="n">6</td></tr>
+      <tr class="apxrow"><td>Appendix C6 &middot; The after-meeting check</td><td>Check the Summary Against the Transcript</td><td class="n">7</td></tr>
+      <tr class="apxrow"><td>Appendix C7 &middot; Market evidence</td><td>Note-Taker Adoption Against Note-Taker Satisfaction</td><td class="n">4</td></tr>
+      <tr class="apxrow"><td>Appendix C8 &middot; Obligation</td><td>Recording Consent and the Confidentiality Obligation</td><td class="n">6</td></tr>
+      <tr class="apxrow"><td>Appendix C9 &middot; The firm's side</td><td>What the Firm Must Have Written Down</td><td class="n">10</td></tr>
+      <tr class="apxrow"><td>Appendix C10 &middot; Documentation</td><td>Documenting Circumstances and the Basis for a Recommendation</td><td class="n">8</td></tr>
       <tr class="nosum"><td>Break</td><td>Ten minutes, posted as a clock time</td><td class="n">10</td></tr>
       <tr class="nosum"><td>Reserve</td><td>Transitions and overrun, inside the 180-minute block</td><td class="n">15</td></tr>
-      <tr class="alloc"><td>Allocated</td><td>Core 61 + appendix 60; the core alone runs 61 minutes, one minute over the hour</td><td class="n">121</td></tr>
+      <tr class="alloc"><td>Allocated</td><td>Core 60 + appendix 71; the core alone runs 60 minutes, and fits the hour</td><td class="n">131</td></tr>
     </tbody>
 <!-- APXBUDGET:END -->
   </table>
@@ -2598,7 +2605,7 @@ then a list of every element where my answer was thin.</pre>
 
   <p style="font-size:var(--fs-small);margin-top:26px">Confidence labels: <span class="conf h">H</span> directly verified against the cited source. <span class="conf m">M</span> reported by a secondary source or derived from a stated relationship. <span class="conf l">L</span> illustrative construction, not a published figure.</p>
 
-  <p class="stamp">Last updated 2026-12-10. <a href="../changelog/">What changed</a></p>
+  <p class="stamp">Last updated 2026-12-11. <a href="../changelog/index.html">What changed</a> &middot; <a href="../index.html">Course hub</a></p>
 </footer>
 
 </div>
@@ -2804,7 +2811,7 @@ var BRIDGE=[
  {q:'1. Session 2 added a fifth part to the four parts of a prompt in Google’s frame (persona, task, context, format). What does the fifth part state?',
   opts:[{k:'a',t:'Who the model should act as.'},{k:'b',t:'What must be true before the model stops.'},{k:'c',t:'The shape of the answer: its length, headings and bullets.'},{k:'d',t:'The documents the model works from.'}],a:'b',
   fb:{a:'Not quite: (b). That is the persona, one of Google’s four: it sets a voice and says nothing about when the work is finished. The fifth part is Done. Session 2’s prompt workshop, “Building Prompts Against P.T.C.F”.',
-      b:'Right. Done is the course’s fifth part: what must be true before the model stops, written so you can check it. Section 04’s note-taker instruction ends on one: “If a heading has nothing under it, write “none”.”',
+      b:'Right. Done is the course’s fifth part: what must be true before the model stops, written so you can check it. Section 04’s note-taker instruction ends on one: “If a heading has nothing under it, write ‘none’.”',
       c:'Not quite: (b). That is format, the usual mix-up: a summary can meet every format rule and still drop an action item. Done says what must be true of the content. Session 2’s prompt workshop, “Building Prompts Against P.T.C.F”.',
       d:'Not quite: (b). That is context, one of Google’s four: what the model reads. It does not say when the work is finished. Session 2’s prompt workshop, “Building Prompts Against P.T.C.F”.'}},
  {q:'2. An assistant has drafted the Coles’ recap email and saved it in your drafts folder. Nothing has been sent; it waits for your approval. What does Session 2 call the saved draft?',
@@ -2824,7 +2831,7 @@ var BRIDGE=[
   fb:{a:'Not quite: (c). Applicability is the question you care about, so it is the one people jump to. Session 2 runs it last, because it is wasted on a source that is no longer in force. Session 2’s verification section, “The verification order”.',
       b:'Not quite: (c). Existence is settled once the memo is open in front of you, and a second copy is no newer than the first. Session 2: existence is “the floor of verification and never the ceiling”.',
       c:'Right. Existence, text, currency, applicability, in that order, each worth running only if the one before it passed. This session turns on the third: a real memo, quoted accurately, that a later document replaced.',
-      d:'Not quite: (c). Two checks remain. A source can be real, quoted accurately and out of date: Session 2’s third failure type, superseded, “correct when issued, changed since”.'}}
+      d:'Not quite: (c). Two checks remain. A source can be real, quoted accurately and out of date: Session 2’s third failure type, superseded: “Correct when issued, changed since.”'}}
 ];
 (function(){
  var host=$('bridgeQuiz');if(!host)return;
@@ -2863,7 +2870,7 @@ var BRIDGE=[
  if(host){var h='';COLEDOCS.transcript.forEach(function(t,i){h+=(i?'<br>':'')+'<strong>'+(i+1)+' · '+esc(t.who)+':</strong> '+esc(t.said)});host.innerHTML=h}
  var TA=$('c3List'),GO=$('c3Lock'),MS=$('c3Msg'),R=$('c3Reveal'),T=$('c3Tally'),NO=$('c3NOut'),done=false;
  if(!TA||!GO||!R||!T)return;
- var C3Q=['The beneficiary form','The Roth re-run','Ryan\u2019s 529 question','None of them'],C3K=1;
+ var C3Q=['The beneficiary form','The Roth re-run','Ryan\u2019s 529 question','None of them'],C3L=['the beneficiary form','the Roth re-run','Ryan\u2019s 529 question','none of them'],C3K=1;
  var NP=mkPick($('c3N'),C3Q,{});
  var MK=['Same call','Different call','Not on my list'],SYM=['✓','≠','○'],marks=[];
  [].slice.call(R.querySelectorAll('.c3mk')).forEach(function(sp,r){marks[r]=mkPick(sp,MK,{change:tally})});
@@ -2883,7 +2890,7 @@ var BRIDGE=[
   else if(n===2)fb='The Roth re-run. Turn 6 is Meg\u2019s question, and nothing in it was held back. The three words sit in David\u2019s request to re-run the numbers; put back, they would name a second scenario in that task, and the tool would learn of the sale David confided in turn 3.'+tail;
   else if(n===3)fb='Three words are enough. They name the sale, so the Roth re-run task would name its second scenario, and the tool would learn of the sale David confided in turn 3.'+tail;
   else fb='The Roth re-run. Put back, the three words would name a second scenario in that task, and the tool would learn of the sale David confided in turn 3.'+tail;
-  NO.innerHTML='<span class="striplab">The action item the three words would change: the key is filled. '+(n<0?'No pick given.':'You picked '+C3Q[n].charAt(0).toLowerCase()+C3Q[n].slice(1)+'.')+'</span>'+
+  NO.innerHTML='<span class="striplab">The action item the three words would change: the key is filled. '+(n<0?'No pick given.':'You picked '+C3L[n]+'.')+'</span>'+
    strip(C3Q.map(function(q,i){var k=i===C3K,y=i===n;return {t:esc(q),s:(k?'\u2713 key':'')+(k&&y?', ':'')+(y?'you':''),c:(k?'k':'')+(y?' y':'')+(y&&!k?' w':'')}}))+'<p>'+fb+'</p>';
  }
  function open(ans){
@@ -3630,13 +3637,17 @@ var CHAIN=[
   if((i===1||i===2)&&(g===1||g===2))return 'They cannot miss what was never written down. An absence produces no error. ';
   if(i===3&&g===2)return 'Much sooner, and by the wrong person: the client reads a settled amount and may act on it. ';
   if(i===4&&g===1)return 'The client never reads the log. Every later meeting runs normally. ';
+  if(i===0&&g===2)return 'Long before any examination: the follow-up reaches David, who knows his own plan changed in January. ';
+  if(i===3&&g===3)return 'Someone does, at once: the client reads the email and may act on the amount. ';
+  if(i===4&&g===3)return 'Arguable, if no examination ever comes. The log is what an examination reads, so this lesson names the examiner. ';
   return '';}
+ var WHOL=['the advisor','the client','an examiner','nobody, ever'];
  function reveal(ans){
   var n=0;
   CHAIN.forEach(function(c,i){var g=ans?PK[i].one():-1,ok=g===KEY[i];if(ok)n++;
    PK[i].freeze([KEY[i]],!!ans);
-   $('chF'+i).innerHTML=(ans?(ok?'<span class="good">\u2713 Yes.</span> ':'<span class="flag">\u2717 '+esc(pre(i,g))+'</span>'):'')+esc(c.v)});
-  $('chTally').innerHTML=(ans?'<b>'+n+' of 5.</b> ':'')+'Two stages fail silently for good, two are caught by the client, one by an examiner. A check is the only way the advisor comes first.';
+   $('chF'+i).innerHTML=(ans?(ok?'<span class="good">\u2713 Yes.</span> ':'<span class="flag">\u2717 This lesson reads it as '+WHOL[KEY[i]]+'. '+esc(pre(i,g))+'</span>'):'')+esc(c.v)});
+  $('chTally').innerHTML=(ans?'<b>'+n+' of 5.</b> ':'')+'This lesson\u2019s reading: two stages fail silently for good, two are caught by the client, one by an examiner. A check is the only way the advisor comes first.';
   shown=true;draw();
   O.innerHTML='<span class="hd">The stage</span><span class="nil">Choose a stage on the chain: what the tool does, the check before it moves on, what skipping costs.</span>';
  }
@@ -3683,6 +3694,7 @@ var CHAIN=[
    else h+='You prepared for what the notes told you to expect, which is what a careful reader does. The meeting raised all eight. The three the notes could not predict (employment, liabilities, insurance) arrived in turns 2 and 3, and they are where both confidences sat.';
   }else h+='The meeting raised all eight areas in six turns. The notes point at five of them. The three they could not predict (employment, liabilities, insurance) arrived in turns 2 and 3, and they are where both confidences sat.';
   h+='<br><br>That is the case for a questionnaire that covers every area and for an open first question. Neither needs a single client fact in the prompt.';
+  h+='<br><br>One row is arguable. The notes say the Roth conversion was \u201cdeferred again to a year with lower income\u201d. That is the reason for a deferral, not a record of what the Coles earn or of David\u2019s job, so this lesson files income and employment as not in the notes. David\u2019s job came up in turn 3.';
   h+='<div class="g3" role="table" aria-label="Each area: whether the notes mention it, whether you prepared it, and the turns where it came up"><div class="g3r hd3" role="row"><span role="columnheader">Area</span><span role="columnheader">In the notes</span><span role="columnheader">You prepared</span><span role="columnheader">Came up</span></div>';
   AREAS.forEach(function(a,i){var inn=INNOTES.indexOf(i)>=0,you=g&&g.indexOf(i)>=0,gap=ans&&!you;
    h+='<div class="g3r'+(gap?' gap':'')+'" role="row"><span role="cell"><b>'+esc(a)+'</b><small>'+WHY[i]+'</small></span><span role="cell">'+(inn?'\u25CF yes':'no')+'</span><span role="cell">'+(ans?(you?'\u2713 yes':'\u2717 no'):'not locked')+'</span><span role="cell">turn'+(CAME[i].length>1?'s ':' ')+CAME[i]+'</span></div>'});
@@ -3808,9 +3820,10 @@ var CHAIN=[
 /* The transcription stage quotes COLEDOCS; the other three are written for
    this lesson to show the shape of each step and are labelled illustrative.
    NTSUM is the categorisation stage's output under the instruction below it:
-   the five headings that instruction names and nothing else. §05 copies the
-   same constant onto the clipboard, so the source the room runs its prompts
-   on and the output §04 shows cannot drift apart. */
+   the five headings that instruction names and nothing else. Section 05
+   builds its prepared copy from the same constant (NTS, below), and every Copy
+   button there carries that copy, so the summary section 04 shows and the copy
+   the room pastes cannot drift apart. */
 var NTSUM=[
  {h:'Decisions',t:'none'},
  {h:'Action items',t:'Pull the current beneficiary form for David’s rollover IRA; the copy on file is from 2009 and names his mother (David; this week). Re-run the conversion analysis on the in-plan basis, with the sale scenario included (the Advisor proposed it, David added the scenario; no date given).'},
@@ -4023,7 +4036,7 @@ var CHKI=[
    names both). Derivation: CASE.md Part J; transcript turn 4; the Case 3 page's
    "What never reached the tool". The prepared copy is computed from NTS: four
    statements withheld and marked, statement 3 reworded as the advisor's filed
-   task has it, names swapped for labels. Every Copy button carries it. */
+   task has it, names swapped for codes. Every Copy button carries it. */
 var NTS=(function(){
  var one={'Decisions':'Decisions','Action items':'Action item','Open questions':'Open question','Facts that changed':'Fact that changed','Constraints':'Constraints'},out=[];
  NTSUM.forEach(function(r){
@@ -4039,7 +4052,7 @@ function prepStmt(i){
  return prepLabel(t);
 }
 function prepText(){
- var h='MEETING SUMMARY (synthetic, no real client). Prepared copy: four statements withheld by the advisor and one reworded; Client A and Client B are labels, key kept in the file.',cur='';
+ var h='MEETING SUMMARY (synthetic, no real client). Prepared copy: four statements withheld by the advisor and one reworded; Client A and Client B are codes; the key is kept at the firm, out of anything pasted.',cur='';
  NTS.forEach(function(s,i){if(s.h!==cur){cur=s.h;h+='\n'+cur.toUpperCase()+':'}h+=' '+prepStmt(i).replace(/^none\.$/,'none')});
  return h;
 }
@@ -4047,7 +4060,7 @@ function prepText(){
  var L=$('prepList'),O=$('prepOut'),lk;if(!L||!O)return;
  var P=mkPick(L,NTS.map(function(s,i){return '<b>'+(i+1)+'</b><span>'+esc(s.lab)+': '+esc(s.t)+'</span>'}),{multi:true});
  P.btns.forEach(function(b){b.classList.add('stmt')});
- var NM=mkPick($('prepNames'),['Yes, labels','No, cutting the confidences is enough'],{change:function(){lk.upd()}});
+ var NM=mkPick($('prepNames'),['Yes, codes','No, cutting the confidences is enough'],{change:function(){lk.upd()}});
  function reveal(ans){
   var g=ans?P.get():[],nm=ans?NM.one():-1,h='',hit=0,over=0;
   P.freeze(PREPKEY,ans);NM.freeze([0],ans);
@@ -4067,13 +4080,13 @@ function prepText(){
    [6,7].forEach(function(x){if(g.indexOf(x)<0)h+='<p>Statement '+(x+1)+' is one of the two confidences from turns 2 and 3, stated outright.</p>'});
    if(g.indexOf(5)>=0)h+='<p>You flagged statement 6. A reasonable instinct: it is about Meg’s mother. The advisor let it through, because Meg raised it as a planning fact and nobody asked for it to be held back. What the filed list refused to do was turn it into a task.</p>';
    [1,3,8,0].forEach(function(x){if(g.indexOf(x)>=0)h+='<p>You flagged statement '+(x+1)+'. This one can go in. It holds nothing anyone asked to keep back, and the letter needs it.</p>'});
-   if(nm===1)h+='<p>On the names: cutting the confidences protects those two facts. It does not make the rest anonymous: a household can be recognised from its facts with no name on it, which is the Session 1 point about the Coles. Labels with the key kept in the file are the floor, and your firm’s policy may set it higher. Here the names are invented, so the prepared copy shows the labels to show the habit.</p>';
-   else h+='<p>On the names: yes. Labels with a key kept in the file: pseudonymized, not anonymized. Session 4 does this properly.</p>';
+   if(nm===1)h+='<p>On the names: cutting the confidences protects those two facts. It does not make the rest anonymous: a household can be recognised from its facts with no name on it, which is the Session 1 point about the Coles. Codes, with the key kept at the firm and out of anything you paste, are the floor, and your firm’s policy may set it higher. Here the names are invented, so the prepared copy shows the codes to show the habit.</p>';
+   else h+='<p>On the names: yes. Codes, with the key kept at the firm and out of anything you paste: pseudonymized, not anonymized. Session 4 does this properly.</p>';
   }else{
-   h+='<p>Five statements cannot go in as written: 3, 5, 7, 8 and 10. Statements 5, 7, 8 and 10 are withheld. Statement 3 keeps its task and loses “the sale scenario”, which is David’s confidence in three words. With a real client the names are swapped for labels as well, with the key kept in the file: pseudonymized, not anonymized.</p>';
+   h+='<p>Five statements cannot go in as written: 3, 5, 7, 8 and 10. Statements 5, 7, 8 and 10 are withheld. Statement 3 keeps its task and loses “the sale scenario”, which is David’s confidence in three words. With a real client the names are swapped for codes as well, with the key kept at the firm and out of anything you paste: pseudonymized, not anonymized.</p>';
   }
   h+='<p>Withholding has a cost. The tool cannot carry what it was never shown, so the second scenario is yours to add back by hand.</p>';
-  h+='<p>The section 04 summary is the file copy. It holds two confidences and a line that says who must not be told, so it is not what goes into a tool. What goes in is a prepared copy, below: the confidences withheld and marked, the names swapped for labels, and the key to the labels kept at the firm, out of anything you paste. That is pseudonymizing, not anonymizing: the key exists, and your firm\u2019s policy decides whether even this copy may leave.</p>';
+  h+='<p>The section 04 summary is the file copy. It holds two confidences and a line that says who must not be told, so it is not what goes into a tool. What goes in is a prepared copy, below: the confidences withheld and marked, the names swapped for codes, and the key to the codes kept at the firm, out of anything you paste. That is pseudonymizing, not anonymizing: the key exists, and your firm\u2019s policy decides whether even this copy may leave.</p>';
   O.innerHTML=h;
   var S=$('sumBlock');if(S)S.innerHTML=esc(prepText()).replace(/\n/g,'<br>');
   var SP=$('sumPanel');if(SP)SP.style.display='block';
@@ -4195,8 +4208,8 @@ var QO=[{k:'send',t:'Send as is'},{k:'strip',t:'Strip something first'},{k:'neve
 var QITEMS=[
  {q:'A meeting transcript with every name, company name and figure removed. It still describes a nurse manager at a Naperville-area hospital system and a senior mechanical engineer at a material-handling manufacturer, married 29 years, with a daughter graduating in 2027 and a mother in a Wheaton senior community, where the husband’s employer is considering selling his division.',
   opts:QO,a:'never',
-  fb:{never:'Correct, and it is the hardest of the four. Every identifier is gone and the record is still one household: a hospital nurse manager and an engineer at a manufacturer, married 29 years, a daughter graduating in 2027 and a mother in a Wheaton community is a set of one, and the fact disclosed is the one David’s employer told him in confidence.',
-      strip:'The common answer. Which field would you strip next? Remove the two industries and it is still a nurse manager and a senior engineer married 29 years, with a mother in a Wheaton senior community and a daughter graduating in 2027. Uniqueness lives in the combination, not in any one field.',
+  fb:{never:'This lesson\u2019s answer, and the hardest of the four. Every identifier is gone and the record is still one household: a hospital nurse manager and an engineer at a manufacturer, married 29 years, a daughter graduating in 2027 and a mother in a Wheaton community is a set of one, and the fact disclosed is the one David’s employer told him in confidence.',
+      strip:'The common answer, and arguable: strip enough and no household is left. This lesson reads it as never, because by then the note no longer describes the meeting. Remove the two industries and it is still a nurse manager and a senior engineer married 29 years, with a mother in a Wheaton senior community and a daughter graduating in 2027. Uniqueness lives in the combination, not in any one field.',
       send:'No. Missing names are not anonymity when the facts describe one household, and the fact being disclosed is the one David’s employer told him in confidence.'}},
  {q:'A note reading: "Confirmed identity via last four of SSN (4417) and date of birth '+COLEv('davidDob')+'. David authorised the Roth re-run."',
   opts:QO,a:'strip',
@@ -4399,7 +4412,7 @@ function mark(id){
    one handler above opens the keys through showing(), and mark() returns while it runs. */
 
 /* APXCORE:BEGIN generated-by=scripts/build-appendix.mjs */
-window.__coreMins=61;
+window.__coreMins=60;
 /* APXCORE:END */
 
 /* ===== appendix depth control: tier filter + core-only mode ===== */
@@ -4477,8 +4490,7 @@ window.__coreMins=61;
       '<div class="pcell"><b>'+core+' min</b><span>'+nc+' core sections</span></div>'+
       '<div class="pcell"><b>'+apx+' min</b><span>'+na+' appendix sections</span></div>'+
       '<div class="pcell"><b>'+(core+apx)+' min</b><span>everything</span></div>'+
-    '</div>'+
-    '<p>In class: '+core+' minutes of core. Working alone: about 50, an estimate from the task timings that no learner has yet been timed against.</p>';
+    '</div>';
 
 })();
 </script>

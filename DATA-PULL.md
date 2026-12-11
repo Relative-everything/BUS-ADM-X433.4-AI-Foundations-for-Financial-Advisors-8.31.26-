@@ -8,8 +8,8 @@ set rather than a reconciliation between two files that will drift the way the
 appendix index drifted. Every row below is derived from a `moving_target` record
 in `SOURCES.md` and from the chips the corpus actually carries.
 
-**82 of 174 works are moving targets, feeding 455 of
-913 references.**
+**82 of 174 works are moving targets, feeding 456 of
+915 references.**
 
 
 ---
@@ -493,6 +493,18 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 |---|---|---|---|---|
 | ANTHROPIC-COWORK-SAFELY-001 | S4 | 2026-12-07 | **[UNVERIFIED, needs source]** | — |
 
+### `src-kitces-advisortech` — The Latest in Financial AdvisorTech, AdvisorTech columns, August 2026 and November 2025
+
+| | |
+|---|---|
+| Figure class | `cumulative_counter` |
+| Index version | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-07 |
+| Last verified by the instructor | **EMPTY** |
+| Re-check before | every teaching of session-3 Appendix C7 |
+| References | 4 |
+| Feeds | S3 `#s10` ×2 · S3 `#s11` ×2 |
+
 ### `src-ms-copilot` — Privacy FAQ for Microsoft Copilot
 
 | | |
@@ -570,18 +582,6 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | Pull | Lesson | Retrieved | Index version | Figures it landed in |
 |---|---|---|---|---|
 | CLAUDE-CONNECTORS-001 | S0.1 | 2026-12-08 | **[UNVERIFIED, needs source]** | none typed |
-
-### `src-kitces-advisortech` — The Latest in Financial AdvisorTech, AdvisorTech columns, August 2026 and November 2025
-
-| | |
-|---|---|
-| Figure class | `cumulative_counter` |
-| Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | 2026-12-07 |
-| Last verified by the instructor | **EMPTY** |
-| Re-check before | every teaching of session-3 Appendix C7 |
-| References | 3 |
-| Feeds | S3 `#s10` · S3 `#s11` ×2 |
 
 ### `src-gemini-workspace` — Generative AI in Google Workspace Privacy Hub
 
