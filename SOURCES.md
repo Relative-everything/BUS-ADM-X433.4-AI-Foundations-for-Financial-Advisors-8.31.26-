@@ -113,7 +113,7 @@ used_for.session-1: next-token prediction, the temperature passage, tokens and t
 used_for.session-2: the sections "It's Just Adding One Word at a Time," "Where Do the Probabilities Come From?," "What Is a Model?," the temperature passage, and the parenthesis-language discussion; also the assigned reading sections on the reading card
 used_for.session-3: assigned reading; "The Concept of Embeddings" and "Meaning Space and Semantic Laws of Motion" in Appendix C1 and Appendix C1 (the definition, the five-billion-word construction, the 768 and 12,288 lengths, alligator and crocodile); "Beyond Basic Training" in Appendix C4 (the tell-it-once observation and its limit); also the assigned reading sections on the reading card
 used_for.session-4: the temperature passage in "It's Just Adding One Word at a Time" and the one-pass, no-loops description of the model (Appendix D6); also the assigned reading section on the reading card
-used_for.session-5: the temperature passage in "It's Just Adding One Word at a Time", behind the sampled-differently failure type (Appendix E3); also the assigned reading sections on the reading card
+used_for.session-5: the temperature passage in "It's Just Adding One Word at a Time", behind the sampled-differently failure type (Appendix E3); also named on the reading card as a reading to keep
 used_for.session-0.1: the Session 1 reading card (the assigned sections)
 last_retrieved.session-3: 2026-12-08
 ```
@@ -3328,7 +3328,7 @@ link:           https://developers.openai.com/api/docs/deprecations
 published:      not applicable
 last_retrieved: 2026-12-07
 last_verified:
-retrieval_note: Added 2026-12-07 from the semester overhaul's Phase 2 research (page read in full). Dates in FACTS openai-api-deprecations-early-2027. No page cites this record yet. Cited by Session 5 from 2026-12-10 (semester overhaul, pass G).
+retrieval_note: Added 2026-12-07 from the semester overhaul's Phase 2 research (page read in full). Dates in FACTS openai-api-deprecations-early-2027. Cited by Session 5 from 2026-12-10 (semester overhaul, pass G).
 confidence:     H
 kind:           evidence
 moving_target:  true
@@ -3607,7 +3607,7 @@ link:           https://platform.claude.com/docs/en/agents-and-tools/agent-skill
 published:      not applicable
 last_retrieved: 2026-12-07
 last_verified:
-retrieval_note: Added 2026-12-07 at the request of the interaction designs, from the semester overhaul's Phase 2 research. Sections read, not the whole page, so M (P2-practice-shifts F42). The registry pass fetched the page the same day and found the quoted lines. No page cites this record yet. Cited by Session 5 from 2026-12-10 (semester overhaul, pass G).
+retrieval_note: Added 2026-12-07 at the request of the interaction designs, from the semester overhaul's Phase 2 research. Sections read, not the whole page, so M (P2-practice-shifts F42). The registry pass fetched the page the same day and found the quoted lines. Cited by Session 5 from 2026-12-10 (semester overhaul, pass G).
 confidence:     M
 kind:           evidence
 moving_target:  true
@@ -3627,7 +3627,7 @@ link:           https://www.anthropic.com/news/donating-agent-skills-to-the-agen
 published:      2026-10-22
 last_retrieved: 2026-12-07
 last_verified:
-retrieval_note: Added 2026-12-07 at the request of the interaction designs, from the semester overhaul's Phase 2 research. Page HTML read (P2-anthropic B10); the changelog entry of the same date read in full (P2-practice-shifts F29). The registry pass fetched the post the same day and confirmed the title, the date and two quoted sentences. No page cites this record yet. Cited by Session 5 from 2026-12-10 (semester overhaul, pass G).
+retrieval_note: Added 2026-12-07 at the request of the interaction designs, from the semester overhaul's Phase 2 research. Page HTML read (P2-anthropic B10); the changelog entry of the same date read in full (P2-practice-shifts F29). The registry pass fetched the post the same day and confirmed the title, the date and two quoted sentences. Cited by Session 5 from 2026-12-10 (semester overhaul, pass G).
 confidence:     H
 kind:           evidence
 moving_target:  false
@@ -3685,7 +3685,7 @@ link:           https://support.claude.com/en/articles/18185620-use-personal-fin
 published:      not applicable
 last_retrieved: 2026-12-07
 last_verified:
-retrieval_note: Added 2026-12-07 at the request of the interaction designs, from the semester overhaul's Phase 2 research. Page HTML read (P2-anthropic B9). The registry pass fetched the page the same day and found the quoted lines. No page cites this record yet. Cited by Session 5 from 2026-12-10 (semester overhaul, pass G).
+retrieval_note: Added 2026-12-07 at the request of the interaction designs, from the semester overhaul's Phase 2 research. Page HTML read (P2-anthropic B9). The registry pass fetched the page the same day and found the quoted lines. Cited by Session 5 from 2026-12-10 (semester overhaul, pass G).
 confidence:     H
 kind:           evidence
 moving_target:  true

@@ -947,7 +947,7 @@ p.cap{font-size:var(--fs-label);margin:6px 0 0;max-width:none}
 .stack{margin:10px 0 0}
 .srow .sbar i{display:block;height:100%}
 .s0{background:var(--muted)}.s1{background:var(--on)}.s2{background:var(--warn)}.s3{background:var(--gold)}
-.k{display:inline-block;width:10px;height:10px;border-radius:var(--radius-sm);vertical-align:middle;margin:0 3px 0 10px}
+i.k{display:inline-block;width:10px;height:10px;border-radius:var(--radius-sm);vertical-align:middle;margin:0 3px 0 10px}
 .stuck{display:flex;flex-direction:column;gap:7px;margin:14px 0 0}
 /* Phones have no Shift key: the override hint only covers the figures there. It still
    shows once the override is on. */
@@ -2636,8 +2636,12 @@ dl.gloss dd{margin:2px 0 0;font-size:var(--fs-small);line-height:1.5;color:var(-
 .s5ax .axt .b.you{background:var(--gold)}
 .s5ax .axr.you{background:var(--gold-bg)}
 .s5ax .axr.clock .al{font-weight:600}
-.s5ax .axends{display:flex;justify-content:space-between;font-family:var(--font-code);font-size:var(--fs-label);color:var(--muted);padding:2px 102px 0 200px}
-@media(max-width:640px){.s5ax .axr{grid-template-columns:minmax(0,1fr) 92px}.s5ax .axr .al{grid-column:1/-1}.s5ax .axends{padding:2px 102px 0 0}}
+.s5ax .axends{position:relative;height:1.6em;font-family:var(--font-code);font-size:var(--fs-label);color:var(--muted);margin:2px 102px 0 200px}
+.s5ax .axends>span{position:absolute;top:0;white-space:nowrap}
+.s5ax .axends .a0{left:0}.s5ax .axends .az{left:40%;transform:translateX(-50%)}.s5ax .axends .a1{right:0}
+.s5ax .axends i{font-style:normal}.s5ax .axends .sh{display:none}
+@media(max-width:760px){.s5ax .axends .lg{display:none}.s5ax .axends .sh{display:inline}}
+@media(max-width:640px){.s5ax .axr{grid-template-columns:minmax(0,1fr) 92px}.s5ax .axr .al{grid-column:1/-1}.s5ax .axends{margin:2px 102px 0 0}}
 #s5 .s5-ctxcap{font-size:var(--fs-small);line-height:1.5;max-width:74ch;margin:8px 0 0}
 #s5 .s5-dated{border-left:3px solid var(--gold);padding:2px 0 2px 12px;font-size:var(--fs-small);line-height:1.55;max-width:74ch;margin:12px 0 0}
 #s5 details.s5-more{margin:12px 0 0}
@@ -2694,6 +2698,29 @@ details.fold>.foldin>.panel{border:0;padding:0;margin:0;background:transparent;b
 #sLib .sLib-row.pred{stroke:var(--gold);stroke-width:2}
 #sLib .sLib-row.lit.pred{stroke:var(--gold);stroke-width:2}
 #sLib #libFb .ln{display:block;margin:6px 0 0}
+/* Pass L, 2026-12-11. P7-S5-14: range inputs and the Case facts button reach 40 px on a phone; the Shift+U label
+   follows Case 5, one breakpoint: shown from 860 px up, never below, pressed or not (a phone has no Shift key) */
+@media (max-width:640px){input[type=range]{min-height:40px;margin:2px 0}#caseBtn,#topbar .casebtn{min-height:40px}}
+@media (max-width:859px){body #ovr,body.reveal #ovr{display:none}}
+/* P7-S5-15: under 480 px the bridge strip wraps to rows of two, so no stop label breaks word by word */
+@media (max-width:480px){#bridgeStrip .strip .cell{flex:1 1 40%;min-width:128px}}
+/* P7-S5-35: under 480 px a placed file's name takes its own line and the note wraps under it */
+@media (max-width:480px){#s2 .s2-zl li{flex-wrap:wrap;row-gap:2px}#s2 .s2-zl li .s2-nm{flex:1 1 calc(100% - 20px);min-width:0;overflow-wrap:anywhere}#s2 .s2-zl li .s2-was{flex:1 1 100%;padding-left:16px}#s2 .s2-zl li .s2-tag{margin-left:16px}}
+/* D6 (designs/P6-hub-and-shared.md): on a phone every figure keeps its smallest label at 9 px or more. Each figure
+   scrolls sideways inside its own box at the width that gives that (viewBox width x 9 / its smallest font size);
+   the box says so and is a tab stop (scrollers()). */
+@media (max-width:600px){
+ #s0 .s0-fig,#sE3 .sE3-fig,#sE4 .sE4-fig,#s2 #s2Fig,#s2 .s2-meter,#s4 .s4-fig,#sE1 .sE1-fig,#s7 .s7-fig,#s7 .s7-rankfig{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+ #s0 .s0-fig svg{min-width:430px}
+ #sE3 .sE3-fig svg,#sE4 .sE4-fig svg,#s2 #s2Fig svg,#s4 .s4-fig svg{min-width:342px}
+ #s2 .s2-meter svg{min-width:504px}
+ #sE1 .sE1-fig svg{min-width:450px}
+ #s7 .s7-fig svg,#s7 .s7-rankfig svg{min-width:380px}
+ #s1 .s1-gfig svg{min-width:600px}
+ #s6 .s6-fig svg{min-width:640px}
+ #sLib .sLib-fig svg{min-width:816px}
+ #sE5 .sE5-fig svg{min-width:570px}
+}
 </style></head>
 <body>
 <div id="topbar" data-outline-bar></div>
@@ -3147,7 +3174,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div class="wrap">
 
 <section class="slide" id="s0" data-nav="Bridge + frame">
-  <div class="eyebrow"><span>BUS ADM X433.4 &middot; Session 5</span><span class="mins">5 min</span></div>
+  <div class="eyebrow"><span>BUS ADM X433.4 &middot; Session 5</span><span class="mins">7 min</span></div>
   <h1>Final Project and Advisor Use Case Deep Dive</h1>
   <p class="lede">The tools change. The judgment does not. This session hands a workflow to a stranger and watches what survives.</p>
   <div class="panel pace"><div id="paceOut"></div>
@@ -3160,7 +3187,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   </div>
 </div>
 
-  <p class="big s0obj"><b>Objective.</b> By the end of this session you can take an AI workflow you did not build and say four things about it: what it is made of, which input breaks it, what change you can defend, and which written test will notice when the model under it changes.</p>
+  <p class="big s0obj"><b>Objective.</b> By the end of this session you can take any AI workflow, yours or a stranger&rsquo;s, and do four things with it: explain what it is made of, break it on purpose, improve it in a way you can defend, and say what stays yours.</p>
 
   <div class="panel" data-task="t-s0" data-comp="retrieval-bridge" data-commit-in="button.btn.sel">
     <span class="do">Retrieval bridge: 4 minutes</span>
@@ -3196,7 +3223,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     </div>
     <p class="hint" style="margin:12px 0 0">The ladder of the first four sessions ended at what an unchecked answer costs you. This session hands the whole ladder to a stranger, and asks who notices when the model itself changes.</p>
   <ul class="pts" style="margin-top:12px">
-    <li><b>This session&rsquo;s four verbs.</b> Explain a workflow you did not build, break it on purpose, improve it in a way you can defend, and say what no tool can do.</li>
+    <li><b>This session&rsquo;s four verbs.</b> Explain what a workflow is made of, break it on purpose, improve it in a way you can defend, and say what stays yours. Each talk tonight does all four with a workflow its presenter did not build.</li>
     <li><b>Why a stranger.</b> The builder&rsquo;s memory fills every gap in the builder&rsquo;s own package. Only a cold run (a first run by someone who has only the written package) finds them.</li>
   </ul>
   </div>
@@ -3213,7 +3240,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   </div></details>
 
 
-  <details class="fold"><summary>Part 2: the talk, the response and the package <small>(what you hand in and how the talk runs)</small></summary><div class="foldin">
+  <details class="fold"><summary>Part 2: the talk, the response and the package <small>(what the package holds and how the talk runs)</small></summary><div class="foldin">
   <div class="cards">
     <div class="card gold" style="grid-column:1/-1"><span class="num">Part 2</span><h4>The talk, the response and the package</h4><p>Part 2: you run the handoff package (the folder a builder gives a stranger so the stranger can run the workflow) that a classmate built, improve it, and give an 8-minute talk. The talk answers five questions: what it does and the problem it solves; the design choices (tool, model tier, meaning the size and price class of the model, prompt structure, verification); where it worked and where it broke, naming the input that broke it; what you changed and the re-run result; one thing you are taking into your own practice. There is no live demo, and slides are optional. The builder then has 2 minutes to respond, and then there are 3 minutes of questions. A Part 2 package holds four things: improved/ (the revised workflow), outputs/ (outputs from the original and from the improved version), changes.txt (what broke, the breaking input, the change, the re-run result) and transcripts/ (the chats you used to learn and improve it, plus your own Part 1 build transcript).</p></div>
   </div>
@@ -3260,7 +3287,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </section>
 
 <section class="slide" id="sCase" data-nav="Case 5">
-  <div class="eyebrow"><span>01 &middot; Case 5: the retirement-income one-pager and the maintenance log</span><span class="mins">10 min</span></div>
+  <div class="eyebrow"><span>01 &middot; Case 5: the retirement-income one-pager and the maintenance log</span><span class="mins">7 min</span></div>
   <h2>The One-Pager That Has to Survive a Model Change</h2>
 
   <p class="big">The finished deliverable is a one-page retirement-income summary for Meg and David Cole, with the log that keeps the workflow behind it honest. The workflow was written and tested on Claude Sonnet 4.5. Anthropic gave notice on that model on 30 September 2026 and retired it on 30 November 2026 <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span>. The firm ran its tests on 12 October 2026, 49 days before the date. You are reading the record as of <span data-asof data-fact-date="claude-model-lifecycle-table-2026-12">7 December 2026</span>.</p>
@@ -3414,7 +3441,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <!-- APXPANEL:END -->
 
 <section class="slide" id="s1" data-nav="The tools change">
-  <div class="eyebrow"><span>02 &middot; The tools change</span><span class="mins">5 min</span></div>
+  <div class="eyebrow"><span>02 &middot; The tools change</span><span class="mins">4 min</span></div>
   <h2>The Model Your Workflow Runs On Will Retire</h2>
   <p class="big">Every model a firm&rsquo;s tools run on has a public end date or will get one. Read the calendar for the whole tool list, not for one tool. Then build the two lines that let a skill outlive the model it was written on.</p>
 
@@ -3442,7 +3469,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         <label for="s1Day"><span>After the reveal, move the day and watch the status words change. This earns nothing.</span><span id="s1DayVal" class="mono"></span></label>
         <input type="range" id="s1Day" min="0" max="578" step="1" value="189">
       </div>
-      <p class="cap s1-cap">Rows are Anthropic&rsquo;s lifecycle table as read on <span data-asof>7 December 2026</span> <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-lifecycle-table-2026-12">H</span> and, below the rule, three groups from OpenAI&rsquo;s API deprecations page read the same day <span class="conf h" data-src="src-openai-deprecations" data-fact="openai-api-deprecations-early-2027">H</span>. Each grey bar ends on the date the page gives; none has a drawn start. Rows that retired before June 2026 are left off.</p>
+      <p class="cap s1-cap">Rows are Anthropic&rsquo;s lifecycle table as read on <span data-asof>7 December 2026</span> <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-lifecycle-table-2026-12">H</span> and, below the rule, three groups from OpenAI&rsquo;s API deprecations page read the same day <span class="conf h" data-src="src-openai-deprecations" data-fact="openai-api-deprecations-early-2027">H</span>. Each grey bar ends on the date the page gives; none has a drawn start. Rows that retired before June 2026, and the four Mythos rows, are left off.</p>
     </div>
   </div>
 
@@ -3499,7 +3526,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   <p class="deeper">Going deeper: <a href="#sE2">Appendix E2</a> writes the test set a scorecard runs on. <a href="#sE6">Appendix E6</a> keeps the log of each model change.</p>
 
-  <p class="src">Anthropic, Model deprecations, platform.claude.com, read 7 December 2026: the lifecycle words, every date and the notice period <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-lifecycle-table-2026-12">H</span>. OpenAI, Deprecations, developers.openai.com, read 7 December 2026: the three shutdown dates <span class="conf h" data-src="src-openai-deprecations" data-fact="openai-api-deprecations-early-2027">H</span>. Claude Code documentation, Skills and Settings: a skill&rsquo;s model field and the managed list of available models <span class="conf h" data-src="src-claude-code-skills">H</span> <span class="conf h" data-src="src-claude-code-settings">H</span>. The firm, its tool list, the skill card and the two later releases are constructed for this lesson <span class="conf l" data-src="src-case">L</span>.</p>
+  <p class="src">Anthropic, Model deprecations, platform.claude.com, read <span data-asof>7 December 2026</span>: the lifecycle words, every date and the notice period <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-lifecycle-table-2026-12">H</span>. OpenAI, Deprecations, developers.openai.com, read <span data-asof>7 December 2026</span>: the three shutdown dates <span class="conf h" data-src="src-openai-deprecations" data-fact="openai-api-deprecations-early-2027">H</span>. Claude Code documentation, Skills and Settings: a skill&rsquo;s model field and the managed list of available models <span class="conf h" data-src="src-claude-code-skills">H</span> <span class="conf h" data-src="src-claude-code-settings">H</span>. The firm, its tool list, the skill card and the two later releases are constructed for this lesson <span class="conf l" data-src="src-case">L</span>.</p>
 
   <div class="check" data-gate="g2"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Lock your ticks on the six lines.</div></div>
 </section>
@@ -3598,7 +3625,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   <p class="big">Before you run someone else&rsquo;s workflow, say what it is made of: the tool, the tier, the prompt&rsquo;s shape, the check, and what it does with client data.</p>
 
-  <p class="dim" style="font-size:var(--fs-control)"><b>What a handoff package holds.</b> The Part 1 handoff package is one .zip file. It holds readme.txt, the workflow/ folder, the samples/ folder and selfcheck.txt. The readme.txt is plain text with twelve headings, in this order: TASK; WHO RUNS IT; TOOL, PLAN, MODEL, EFFORT SETTING; SETUP STEPS (numbered); INPUTS (the format, and where the sample inputs are); HOW TO RUN (the exact starter prompt); EXPECTED OUTPUT; VERIFICATION STEPS; WHERE A HUMAN MUST DECIDE; TWO FAILURE MODES YOU HIT; BASELINE VS AI TIME (baseline from your worksheet); DATA-HANDLING NOTE (the fields to remove or pseudonymize before real use). The workflow/ folder holds the skill .zip, or the prompt files and project instructions as .txt, plus any supporting files. The samples/ folder holds synthetic inputs for at least two different clients, and the output each one produced. The selfcheck.txt is your own cold run: a fresh chat or project with memory off, following only readme.txt, both samples run, every link opened, and the result of each check. The build transcript is not in this package; it goes with Part 2.</p>
+  <p class="dim" style="font-size:var(--fs-control)"><b>What a handoff package holds.</b> The Part 1 handoff package is one .zip file. It holds readme.txt, the workflow/ folder, the samples/ folder and selfcheck.txt. The readme.txt is plain text with twelve headings, in this order: TASK; WHO RUNS IT; TOOL, PLAN, MODEL, EFFORT SETTING; SETUP STEPS (numbered); INPUTS (the format, and where the sample inputs are); HOW TO RUN (the exact starter prompt); EXPECTED OUTPUT; VERIFICATION STEPS; WHERE A HUMAN MUST DECIDE; TWO FAILURE MODES YOU HIT; BASELINE VS AI TIME (your baseline minutes); DATA-HANDLING NOTE (the fields to remove or pseudonymize before real use). The workflow/ folder holds the skill .zip, or the prompt files and project instructions as .txt, plus any supporting files. The samples/ folder holds synthetic inputs for at least two different clients, and the output each one produced. The selfcheck.txt is your own cold run: a fresh chat or project with memory off, following only readme.txt, both samples run, every link opened, and the result of each check. The build transcript is not in this package; it goes with Part 2.</p>
 
   <div class="panel" data-task="t-s2" data-comp="click-map-explorer" data-commit-in=".s2-slot">
     <span class="do">Do this now: 3 minutes</span>
@@ -3840,7 +3867,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <li><b>Re-test the way a stranger would run it.</b> A new chat with memory off. With memory on, the test can pass on what the assistant remembers about you, and the next runner&rsquo;s account does not have that.</li>
   </ul>
 
-  <p class="src">Anthropic, Model deprecations, platform.claude.com, read 7 December 2026: the two model ids, the retirement of the first, and the sentence that requests to retired models fail <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span>. Anthropic advises testing the replacement before the retirement date <span class="conf h" data-src="src-anthropic-deprecations">H</span>. Anthropic, Use Claude&rsquo;s chat search and memory, support.claude.com, read 8 December 2026: deleting a chat leaves its memory entries <span class="conf h" data-src="src-memory" data-fact="claude-memory">H</span>. The workflow, the six inputs, their results, the log entries and the five memory entries are constructed for this lesson <span class="conf l" data-src="src-case">L</span>.</p>
+  <p class="src">Anthropic, Model deprecations, platform.claude.com, read <span data-asof>7 December 2026</span>: the two model ids, the retirement of the first, and the sentence that requests to retired models fail <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span>. Anthropic advises testing the replacement before the retirement date <span class="conf h" data-src="src-anthropic-deprecations">H</span>. Anthropic, Use Claude&rsquo;s chat search and memory, support.claude.com, read 8 December 2026: deleting a chat leaves its memory entries <span class="conf h" data-src="src-memory" data-fact="claude-memory">H</span>. The workflow, the six inputs, their results, the log entries and the five memory entries are constructed for this lesson <span class="conf l" data-src="src-case">L</span>.</p>
 
   <div class="check" data-gate="ga6"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Pick one entry for each field, lock the row, and read which fields a stranger could act on. Then place the five memory entries.</div></div>
 </section>
@@ -3894,7 +3921,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </section>
 
 <section class="slide" id="s5" data-nav="Measure it">
-  <div class="eyebrow"><span>03 &middot; Measure it</span><span class="mins">5 min</span></div>
+  <div class="eyebrow"><span>03 &middot; Measure it</span><span class="mins">6 min</span></div>
   <h2>Felt Faster Is Not Faster</h2>
   <p class="big">People cannot feel whether AI made them faster. Only a clock and a baseline can say. A baseline is the time the task took you before. Guess what one clock said, then what one survey found, then put numbers on a task of your own.</p>
 
@@ -3925,7 +3952,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <div class="panel" data-task="t-s8" data-comp="distribution-picker">
     <span class="do">Then this: 2 minutes</span>
     <h4>Where Did the Effort Stay?</h4>
-    <p class="hint" style="max-width:74ch">The assigned paper asked 319 knowledge workers about six kinds of thinking. For each example of their own AI use, they said whether using AI meant less effort on that kind. One of the six had far fewer &ldquo;less effort&rdquo; answers than the rest. Pick it, lock, and see the six bars.</p>
+    <p class="hint" style="max-width:74ch">Lee and colleagues asked 319 knowledge workers about six kinds of thinking. For each example of their own AI use, they said whether using AI meant less effort on that kind. One of the six had far fewer &ldquo;less effort&rdquo; answers than the rest. Pick it, lock, and see the six bars.</p>
     <div id="s8Pick" class="pkrow" role="group" aria-label="Six kinds of thinking. Pick the one with the fewest less-effort answers."></div>
     <div class="row"><button class="btn" id="s8Lock" type="button" data-empty data-commit>Lock my pick</button><button class="btn ghost mini" id="s8Show" type="button">Show the key without answering</button></div>
     <p id="s8Msg" class="dim cmsg" role="status" aria-live="polite">Pick one of the six.</p>
@@ -3936,7 +3963,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <p class="s5-ctxcap">The same survey: the more a worker trusted the tool, the less critical thinking they reported (minus 0.69). The more they trusted themselves, the more (plus 0.26) <span class="conf h" data-src="src-lee-cognitive" data-fact="lee-2025-critical-thinking">H</span>. Self-reported, one survey at one time.</p>
       <ul class="pts" style="margin-top:12px">
     <li><b>Trust cuts checking.</b> In a survey of 319 workers and 936 examples, confidence in the tool went with less critical thinking (minus 0.69) and confidence in yourself with more (plus 0.26) <span class="conf h" data-src="src-lee-cognitive" data-fact="lee-2025-critical-thinking">H</span>.</li>
-    <li><b>The work moved; it did not vanish.</b> From gathering to verifying, from solving to integrating, from doing to stewarding <span class="conf h" data-src="src-lee-cognitive" data-fact="lee-2025-critical-thinking">H</span>.</li>
+    <li><b>The work moved; it did not vanish.</b> From gathering to verifying, from solving to integrating, from doing to overseeing <span class="conf h" data-src="src-lee-cognitive" data-fact="lee-2025-critical-thinking">H</span>.</li>
       </ul>
       <div id="s8Beat2" class="s8-opt">
         <span class="plab">Optional reading &middot; set your two confidences</span>
@@ -4139,13 +4166,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <li><b>The policy is the floor.</b> Managed settings outrank every other setting. A marketplace outside the allow-list is refused as blocked by enterprise policy, and the list of models a session may use is locked the same way <span class="conf h" data-src="src-claude-code-org">H</span> <span class="conf h" data-src="src-claude-code-settings">H</span>.</li>
   </ul>
 
-  <p class="src">Claude Code documentation, code.claude.com, opened 4 October 2026: Skills, the file that describes a skill and the description that triggers it <span class="conf h" data-src="src-claude-code-skills">H</span>; Create a marketplace, a git repository with one catalogue file <span class="conf h" data-src="src-claude-code-marketplace">H</span>; Manage plugins for your organization, the managed keys that register a marketplace, enable its plugins, turn on automatic updates and refuse the rest <span class="conf h" data-src="src-claude-code-org">H</span>; Host and maintain a marketplace, how an update reaches users <span class="conf h" data-src="src-claude-code-host">H</span>; Settings, the precedence of managed settings and the lock on available models <span class="conf h" data-src="src-claude-code-settings">H</span>. The folder-and-description format is a shared standard, given to the Agentic AI Foundation on 22 October 2026 <span class="conf h" data-src="src-agent-skills-aaif" data-fact="agent-skills-standard">H</span>; the repository and policy mechanics shown are one vendor&rsquo;s, the one whose documentation was opened. The firm and everything in it are constructed <span class="conf l" data-src="src-case">L</span>.</p>
+  <p class="src">Claude Code documentation, code.claude.com, read 27 October 2026: Skills, the file that describes a skill and the description that triggers it <span class="conf h" data-src="src-claude-code-skills">H</span>; Create a marketplace, a git repository with one catalogue file <span class="conf h" data-src="src-claude-code-marketplace">H</span>; Manage plugins for your organization, the managed keys that register a marketplace, enable its plugins, turn on automatic updates and refuse the rest <span class="conf h" data-src="src-claude-code-org">H</span>; Host and maintain a marketplace, how an update reaches users <span class="conf h" data-src="src-claude-code-host">H</span>; Settings, the precedence of managed settings and the lock on available models <span class="conf h" data-src="src-claude-code-settings">H</span>. The folder-and-description format is a shared standard, given to the Agentic AI Foundation on 22 October 2026 <span class="conf h" data-src="src-agent-skills-aaif" data-fact="agent-skills-standard">H</span>; the repository and policy mechanics shown are one vendor&rsquo;s, the one whose documentation was read. The firm and everything in it are constructed <span class="conf l" data-src="src-case">L</span>.</p>
 
   <div class="check" data-gate="gl"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Lock your ticks on one question, send a second, push one update, and place all four proposals.</div></div>
 </section>
 
 <section class="slide" id="sE5" data-nav="Discussion">
-  <div class="eyebrow"><span>05 &middot; Discussion</span><span class="mins">15 min</span></div>
+  <div class="eyebrow"><span>05 &middot; Discussion</span><span class="mins">16 min</span></div>
   <h2>Discussion: As the Tool Does the Analysis, Does Your Value Move to the Relationship?</h2>
 
   <p class="big">Vote before you read a word of either case. Then the cases, one complication, and a second vote.</p>
@@ -4246,12 +4273,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <thead><tr><th>Section</th><th>Title</th><th>Min</th></tr></thead>
 <!-- APXBUDGET:BEGIN generated-by=scripts/build-appendix.mjs -->
     <tbody>
-      <tr><td>BUS ADM X433.4 &middot; Session 5</td><td>Final Project and Advisor Use Case Deep Dive</td><td class="n">5</td></tr>
-      <tr><td>01 &middot; Case 5: the retirement-income one-pager and the maintenance log</td><td>The One-Pager That Has to Survive a Model Change</td><td class="n">10</td></tr>
-      <tr><td>02 &middot; The tools change</td><td>The Model Your Workflow Runs On Will Retire</td><td class="n">5</td></tr>
-      <tr><td>03 &middot; Measure it</td><td>Felt Faster Is Not Faster</td><td class="n">5</td></tr>
+      <tr><td>BUS ADM X433.4 &middot; Session 5</td><td>Final Project and Advisor Use Case Deep Dive</td><td class="n">7</td></tr>
+      <tr><td>01 &middot; Case 5: the retirement-income one-pager and the maintenance log</td><td>The One-Pager That Has to Survive a Model Change</td><td class="n">7</td></tr>
+      <tr><td>02 &middot; The tools change</td><td>The Model Your Workflow Runs On Will Retire</td><td class="n">4</td></tr>
+      <tr><td>03 &middot; Measure it</td><td>Felt Faster Is Not Faster</td><td class="n">6</td></tr>
       <tr><td>04 &middot; What stays human</td><td>The Cole Meeting: Eight Moments</td><td class="n">5</td></tr>
-      <tr><td>05 &middot; Discussion</td><td>Discussion: As the Tool Does the Analysis, Does Your Value Move to the Relationship?</td><td class="n">15</td></tr>
+      <tr><td>05 &middot; Discussion</td><td>Discussion: As the Tool Does the Analysis, Does Your Value Move to the Relationship?</td><td class="n">16</td></tr>
       <tr class="apxrow"><td>Appendix E3 &middot; Failure types</td><td>Five Ways It Broke, Sessions 1 to 5</td><td class="n">8</td></tr>
       <tr class="apxrow"><td>Appendix E4 &middot; The builder's turn</td><td>The Builder's Two Minutes</td><td class="n">7</td></tr>
       <tr class="apxrow"><td>Appendix E7 &middot; Explain it</td><td>Read a Stranger's Package Like an Examiner</td><td class="n">11</td></tr>
@@ -4275,7 +4302,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <p style="max-width:74ch;font-size:var(--fs-small)">Every external figure carries a confidence label. <strong>H</strong>: checked directly against the named source. <strong>M</strong>: reported by a secondary source, derived from a stated relationship, or taken from a summary of a page that could not be opened directly. <strong>L</strong>: an illustration constructed for this lesson, not a published figure.</p>
     <ol class="srcs">
 <!-- SOURCES:BEGIN v1 -->
-<!-- generated by scripts/inject-sources.mjs from SOURCES.md — sha256 093c90ce67c9ebfcfaddd1ed9fdf85534646c4d4c1b1dadc7a5f9c175f94eee6 -->
+<!-- generated by scripts/inject-sources.mjs from SOURCES.md — sha256 416f68401860db7ae141b864ca1b890c9b0b162dca9927900884544a38d59046 -->
       <li id="src-investmentnews-t3-2026">Almazora, L. (2026, March 11). <em>AI moves from novelty to backbone as advisors reshape their fintech stacks</em>. InvestmentNews, reporting the 2026 T3 / Inside Information Software Survey. <a href="https://www.investmentnews.com/fintech/ai-moves-from-novelty-to-backbone-as-advisors-reshape-fintech-stacks/265643">investmentnews.com</a> Used for: that the survey tracked 14 note-taking tools, a category counted for the first time (Appendix E10). <span class="conf m" data-src="src-investmentnews-t3-2026">M</span></li>
       <li id="src-anthropic-terms">Anthropic. <em>Consumer Terms of Service, Commercial Terms of Service and Privacy Policy</em>. Anthropic, anthropic.com/legal. <a href="https://www.anthropic.com/legal/commercial-terms">anthropic.com/legal/commercial-terms</a> Retrieved 2026, October 27. Used for: the consumer training default behind the chat assistant's Where answer (Appendix E10). <span class="conf h" data-src="src-anthropic-terms">H</span></li>
       <li id="src-memory">Anthropic. <em>Use Claude's chat search and memory to build on previous context</em>. support.claude.com article 11817273. <a href="https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context">support.claude.com</a> Retrieved 2026, December 8. Used for: that deleting a chat leaves the memory entries made from it, behind the memory sorter (Appendix E6). <span class="conf h" data-src="src-memory">H</span></li>
@@ -4309,7 +4336,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <li id="src-pew-ai-summaries">Pew Research Center. (2025, July 22). <em>Do people click on links in Google AI summaries?</em> Pew Research Center, short read, 22 July 2025. <a href="https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/">pewresearch.org</a> Retrieved 2026, December 8. Used for: the 8% against 15% click rates behind the AI-search tool card (Appendix E10). <span class="conf m" data-src="src-pew-ai-summaries">M</span></li>
       <li id="src-regsp">U.S. Securities and Exchange Commission. (2024, May 16). <em>Regulation S-P: Privacy of consumer financial information and safeguarding customer information, 2024 amendments</em>. SEC, Release Nos. 34-100155; IA-6604; IC-35193 (File No. S7-05-23). <a href="https://www.federalregister.gov/documents/2024/06/03/2024-11116/regulation-s-p-privacy-of-consumer-financial-information-and-safeguarding-customer-information">federalregister.gov</a> Retrieved 2026, December 8. Used for: the firm's duty to oversee its service providers, which this lesson applies to an AI vendor under contract, behind the note-taker's Where answer (Appendix E10). <span class="conf h" data-src="src-regsp">H</span></li>
       <li id="src-t3-survey">Veres, B., &amp; Bruckenstein, J. (2026, March). <em>2026 T3/Inside Information Software Survey</em>. T3 Technology Hub and Inside Information; summarised in Kitces.com Weekend Reading, 14 to 15 March 2026. <a href="https://t3technologyhub.com/wp-content/uploads/2026/03/2026-T3_Inside-Information-Software-Survey.pdf">t3technologyhub.com</a> Retrieved 2026, December 7. Used for: the 42.9% note-taking and 52.2% AI-search adoption shares among 2,906 advisors (Appendix E10). <span class="conf m" data-src="src-t3-survey">M</span></li>
-      <li id="src-wolfram">Wolfram, S. (2023, February 14). <em>What is ChatGPT doing … and why does it work?</em> Stephen Wolfram Writings. <a href="https://writings.stephenwolfram.com/2023/02/what-is-chatgpt-doing-and-why-does-it-work/">writings.stephenwolfram.com</a> Retrieved 2026, December 7. Used for: the temperature passage in "It's Just Adding One Word at a Time", behind the sampled-differently failure type (Appendix E3); also the assigned reading sections on the reading card. <span class="conf h" data-src="src-wolfram">H</span></li>
+      <li id="src-wolfram">Wolfram, S. (2023, February 14). <em>What is ChatGPT doing … and why does it work?</em> Stephen Wolfram Writings. <a href="https://writings.stephenwolfram.com/2023/02/what-is-chatgpt-doing-and-why-does-it-work/">writings.stephenwolfram.com</a> Retrieved 2026, December 7. Used for: the temperature passage in "It's Just Adding One Word at a Time", behind the sampled-differently failure type (Appendix E3); also named on the reading card as a reading to keep. <span class="conf h" data-src="src-wolfram">H</span></li>
 <!-- SOURCES:END -->
     </ol>
     </div>
@@ -4953,7 +4980,7 @@ var BW=[170,184,198,212],BH=[72,80,88,96];
 var CX=310,CY=165;
 /* five stops on an ellipse, starting at the top and going clockwise; label offsets per stop */
 var POS=[[310,57,0,-33],[531,132,0,40],[446,252,0,40],[174,252,0,40],[89,132,0,40]];
-var ONE='Session 5’s one thing: take any AI workflow, yours or a stranger’s, and do four things with it: explain it, break it, improve it, and say what stays yours.';
+var ONE='Session 5’s one thing: take any AI workflow, yours or a stranger’s, and do four things with it: explain what it is made of, break it on purpose, improve it in a way you can defend, and say what stays yours.';
 var FIRST='The box changed. The ring did not: those five are yours whichever model is in the middle.';
 var LBL='A box in the middle, labelled with a model release, inside a ring of five stops: 1 Predicts, 2 Shape it, 3 Reads your file, 4 Answer for it, 5 Hand it over. Advancing the model changes the box; the ring does not change.';
 
@@ -7588,8 +7615,8 @@ var TRIALS=[
  {k:'dell',b:'Dell’Acqua',rl:'Dell’Acqua and colleagues (2023)'+MID+'consulting',v:25.1,vl:'25.1% more quickly',ml:'consulting tasks, speed',src:'src-dellacqua',
   line:'Dell’Acqua and colleagues (2023), 758 knowledge workers, GPT-4: on 18 tasks inside the model’s frontier, 12.2% more tasks completed and 25.1% more quickly; on one task chosen to be outside it, 19% less likely to produce correct solutions',
   spec:[['Task','inside the frontier, 18 consulting tasks around a new footwear product: ideas, segments, a memo, marketing copy; outside it, one brand recommendation that needed interview notes and a spreadsheet read together'],['People','758 Boston Consulting Group consultants, about 7% of the firm'],['Tool','GPT-4, with or without a short prompting overview, against a group with no AI'],['Measured','tasks completed, speed, and quality rated by people'],['Who gained most','inside the frontier, the below-average consultants: 43% higher quality against 17% for the above-average']]},
- {k:'bryn',b:'Brynjolfsson',rl:'Brynjolfsson, Li and Raymond (2025)'+MID+'support',v:14,vl:'14% more per hour',ml:'customer support, issues resolved per hour',src:'src-brynjolfsson',
-  line:'Brynjolfsson, Li and Raymond (2025), 5,179 support agents: 14% more issues resolved per hour on average, 34% for the least experienced, little for the most',
+ {k:'bryn',b:'Brynjolfsson',rl:'Brynjolfsson, Li and Raymond (2023)'+MID+'support',v:14,vl:'14% more per hour',ml:'customer support, issues resolved per hour',src:'src-brynjolfsson',
+  line:'Brynjolfsson, Li and Raymond (2023), 5,179 support agents: 14% more issues resolved per hour on average, 34% for the least experienced, little for the most',
   spec:[['Task','live text-chat support for a software firm’s small-business customers'],['People','5,179 customer-support agents at one Fortune 500 software company, the tool rolled out in stages'],['Tool','a generative-AI assistant that suggested replies and documentation links the agent could use or ignore'],['Measured','issues resolved per hour, with customer sentiment and staff turnover alongside'],['Who gained most','the least experienced agents, 34%; the most experienced, little or nothing']]},
  {k:'metr',b:'METR',rl:'METR (2025)'+MID+'coding',v:-19,vl:MINUS+'19% slower',src:'src-metr-2025',
   line:'METR (2025), 16 experienced developers, 246 real tasks, early 2025: 19% longer with AI; they expected to be 24% faster and afterwards believed they had been about 20% faster',
@@ -7616,7 +7643,7 @@ function reveal(ans){
   h+=row('What they believed afterwards',BELIEF,'ghost');
   h+=row('What the clock said',CLOCK,'neg','clock');
   if(ans)h+=row('Your guess',g,'you','you');
-  h+='<div class="axends" aria-hidden="true"><span>40% slower</span><span>no change</span><span>60% faster</span></div>';
+  h+='<div class="axends" aria-hidden="true"><span class="a0"><i class="lg">40% slower</i><i class="sh">&minus;40%</i></span><span class="az"><i class="lg">no change</i><i class="sh">0</i></span><span class="a1"><i class="lg">60% faster</i><i class="sh">+60%</i></span></div>';
   ax.innerHTML=h;
   ax.setAttribute('role','img');
   ax.setAttribute('aria-label','One axis from 40% slower to 60% faster. Forecast before: 24% faster. Belief afterwards: 20% faster. The clock: 19% slower.'+(ans?' Your guess: '+gword(g)+'.':''));
@@ -7862,7 +7889,7 @@ var TOOLS=[
      'The client’s own account with the vendor. Your firm has no contract and no say.',
      'The client arrives with an answer built on real figures. Ask to see it, then check it against the file as you would any outside projection.',
      'A note of what the client brought, what you checked, and what you advised. The advice is still yours to document.'],
-  nw:'One vendor’s consumer assistant now lets a person link accounts. It is in beta, in the United States, on personal plans only, and it is not on the Team or Enterprise plans a firm buys'+PF+'. So it is a tool the client brings, not one you run.',
+  nw:'One vendor’s consumer assistant now lets a person link accounts. It is in beta, in the United States, on paid personal plans only, and it is not on the Team or Enterprise plans a firm buys'+PF+'. So it is a tool the client brings, not one you run.',
   wrong:{you:'You pasted nothing and connected nothing. The client did.',sys:'You pasted nothing and connected nothing. The client did.',meet:'You pasted nothing and connected nothing. The client did, before the meeting.',pub:'You pasted nothing and connected nothing. The client did, and none of it is public.',
          plan:'There is no contract between your firm and this tool. That is what is new about it.',vendor:'There is no contract between your firm and this tool. That is what is new about it.',index:'The client’s figures do not go into a public index. They sit in the client’s own account with the vendor.'}},
  {n:'AI search',src:'pub',dst:'index',rev:true,

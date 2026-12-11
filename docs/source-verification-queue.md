@@ -552,7 +552,7 @@ NOT RETRIEVED. support.google.com is egress-blocked from this build environment 
 
 ### `src-openai-deprecations`
 
-Added 2026-12-07 from the semester overhaul's Phase 2 research (page read in full). Dates in FACTS openai-api-deprecations-early-2027. No page cites this record yet. Cited by Session 5 from 2026-12-10 (semester overhaul, pass G).
+Added 2026-12-07 from the semester overhaul's Phase 2 research (page read in full). Dates in FACTS openai-api-deprecations-early-2027. Cited by Session 5 from 2026-12-10 (semester overhaul, pass G).
 
 ### `src-synthid`
 
@@ -656,7 +656,7 @@ NOT RETRIEVED. businesswire.com answered 403 to this build's fetch on 2026-11-14
 
 ### `src-agent-skills-aaif`
 
-Added 2026-12-07 at the request of the interaction designs, from the semester overhaul's Phase 2 research. Page HTML read (P2-anthropic B10); the changelog entry of the same date read in full (P2-practice-shifts F29). The registry pass fetched the post the same day and confirmed the title, the date and two quoted sentences. No page cites this record yet. Cited by Session 5 from 2026-12-10 (semester overhaul, pass G).
+Added 2026-12-07 at the request of the interaction designs, from the semester overhaul's Phase 2 research. Page HTML read (P2-anthropic B10); the changelog entry of the same date read in full (P2-practice-shifts F29). The registry pass fetched the post the same day and confirmed the title, the date and two quoted sentences. Cited by Session 5 from 2026-12-10 (semester overhaul, pass G).
 
 ### `src-anthropic-agents`
 
@@ -672,7 +672,7 @@ Added 2026-12-07 at the request of the interaction designs, from the semester ov
 
 ### `src-anthropic-skills-best-practices`
 
-Added 2026-12-07 at the request of the interaction designs, from the semester overhaul's Phase 2 research. Sections read, not the whole page, so M (P2-practice-shifts F42). The registry pass fetched the page the same day and found the quoted lines. No page cites this record yet. Cited by Session 5 from 2026-12-10 (semester overhaul, pass G).
+Added 2026-12-07 at the request of the interaction designs, from the semester overhaul's Phase 2 research. Sections read, not the whole page, so M (P2-practice-shifts F42). The registry pass fetched the page the same day and found the quoted lines. Cited by Session 5 from 2026-12-10 (semester overhaul, pass G).
 
 ### `src-cfp-psychology`
 
@@ -788,7 +788,7 @@ Opened directly on 2026-09-27, with the Help Center article on chat search and m
 
 ### `src-claude-personal-finance`
 
-Added 2026-12-07 at the request of the interaction designs, from the semester overhaul's Phase 2 research. Page HTML read (P2-anthropic B9). The registry pass fetched the page the same day and found the quoted lines. No page cites this record yet. Cited by Session 5 from 2026-12-10 (semester overhaul, pass G).
+Added 2026-12-07 at the request of the interaction designs, from the semester overhaul's Phase 2 research. Page HTML read (P2-anthropic B9). The registry pass fetched the page the same day and found the quoted lines. Cited by Session 5 from 2026-12-10 (semester overhaul, pass G).
 
 ### `src-claude-plugins-page`
 
