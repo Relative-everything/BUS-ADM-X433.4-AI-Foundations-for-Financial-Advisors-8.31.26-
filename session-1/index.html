@@ -1686,7 +1686,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div class="dist" id="caseScores"></div>
     <div class="readout" id="caseLead"></div>
     <div class="readout" id="caseNotes"></div>
-    <span class="plab" style="margin-top:18px">Room tally for question 2 &middot; counts from the chat</span>
+    <span class="plab" style="margin-top:18px">In a live room only: tally for question 2 &middot; counts from the chat</span>
     <div class="row" id="caseTallyIn"></div>
     <div class="dist" id="caseTallyBars"></div>
 <!-- DELIVERABLE:BEGIN case-1 -->
@@ -2293,7 +2293,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <p class="dim" style="font-size:var(--fs-small)">This is the first rung of a three-step ladder: why it happens (this session), how often it happens against a real corpus (Session 3), and what it costs you (Session 4).</p>
 
   <div class="talk"><span class="th">The planning version</span>Meg was born in 1968. Say, to yourself, the age at which she must start required minimum distributions [the withdrawals the tax code forces from pre-tax retirement accounts] before you open the file&rsquo;s figure. <button type="button" class="btn ghost mini" id="rmdShow" aria-expanded="false" aria-controls="rmdKey">Show the case file&rsquo;s figure</button> <span class="hidden" id="rmdKey">The Cole case file has <b id="rmdAge"></b> for Meg. <span class="conf l" data-src="src-case">L</span> The reason is her birth year: the 2024 final regulations set that age for anyone born on or after 1 January 1960, and 73 for anyone born in 1951 through 1958 <span class="conf h" data-src="src-td10001">H</span>.</span> Ask any top-tier model the same question and it will give you a number in a confident sentence. That age has one right answer, the model has seen several earlier versions of it in near-identical sentences, and it has no way to signal which one applies. Now ask how much the Coles should convert to Roth. The sentence is just as confident, and there is no answer to retrieve, because that is a judgment the case leaves open.
-  <ul><li>Sort Meg's questions into <b>arbitrary facts</b>, which have one right answer and many plausible wrong ones, and contested judgments, which have none to retrieve. The first list you verify line by line. The second you never delegate at all.</li></ul></div>
+  <ul><li>In a live room, sort Meg's questions into <b>arbitrary facts</b>, which have one right answer and many plausible wrong ones, and contested judgments, which have none to retrieve. On your own, sort the two questions above: the age is an arbitrary fact, the conversion amount a contested judgment. The first list you verify line by line. The second you never delegate at all.</li></ul></div>
 
   <p class="backl">Deeper, optional: <a class="inl" href="#s7">A4, the counting task a model approximates</a> &middot; <a class="inl" href="#s10">A7, tiers and leaderboards</a> &middot; <a class="inl" href="#s11">A8, what a practice pays in a year</a> &middot; <a class="inl" href="#s12">A9, a tier and an effort level for six tasks</a></p>
 
@@ -2548,7 +2548,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <p class="big">Five steps, four settings and one dial, set in your own account, each one chosen by the room, or by you if you are working alone. The task is the Case 1 task: turn the Cole intake notes into a one-page intake summary and a plain-language letter on the two risk profiles. Only the synthetic Cole material goes in, and no client detail ever does.</p>
 
   <div class="panel" data-task="t-s14b" data-comp="builder-assembler">
-    <span class="plab">Account builder &middot; each option is read aloud, the room picks, you click it here and make the same change in your account <span class="tsecs">about 5 minutes</span></span>
+    <span class="plab">Account builder &middot; in a live room each option is read aloud and the room picks; on your own you pick. Either way, click it here and make the same change in your account <span class="tsecs">about 5 minutes</span></span>
 
     <h4>Step 1 &middot; Model picker</h4>
     <div class="vote" id="acModel" role="group" aria-label="Step 1, choose a model"></div>
@@ -2563,7 +2563,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div class="vote" id="acProject" role="group" aria-label="Step 2, choose a project"></div>
 
     <h4 style="margin-top:22px">Step 3 &middot; Custom instructions</h4>
-    <p class="dim" style="font-size:var(--fs-small);margin:0 0 6px">Select at least three elements. Each one is read aloud first. <b>One of the seven elements below is deliberately wrong for a standing instruction.</b></p>
+    <p class="dim" style="font-size:var(--fs-small);margin:0 0 6px">Select at least three elements. In a live room, each one is read aloud first. <b>One of the seven elements below is deliberately wrong for a standing instruction.</b></p>
     <div class="ci" id="ciOpts"></div>
 
     <h4 style="margin-top:22px">Step 4 &middot; One skill</h4>
@@ -2618,7 +2618,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div class="inote" style="margin-bottom:0"><span class="ih">Complication, in two parts &mdash; read this after you have argued both sides</span><b>First, the regulator.</b> Nothing in FINRA Regulatory Notice 24-09 requires disclosure of AI use to a client. The Notice says existing rules apply as written. <span class="conf h" data-src="src-finra2409">H</span> So the question is not what the rule requires. It is what you would want on the record if the summary had been wrong and Meg&rsquo;s counsel asked how the file was produced.<span id="discFact"></span>
     <br><br><b>Second, the vendor.</b> The usage policy for Claude that took effect on 12 November 2026 names finance among its high-risk uses: <q>a personalized recommendation to buy, sell, hold, or allocate among specific investment products, such as securities, funds, digital assets, or annuities; advising an individual on their own taxes, such as what to report, deduct, or claim; or preparing a tax return for them to sign or file.</q> For an output of that kind the policy sets two duties. A qualified person reviews it before it is delivered as advice, and <q>An individual who receives advice or who is the subject of a decision based on a High-risk AI Recommendation must be clearly told that AI was used to produce it.</q> <span class="conf h" data-src="src-anthropic-aup" data-fact="anthropic-usage-policy-2026-11-12">H</span> This is a term of the vendor&rsquo;s contract, not a regulation.</div>
     <span class="plab" style="margin-top:18px">Which of these three Cole documents falls inside that definition?</span>
-    <p class="dim" style="font-size:var(--fs-small);margin:0 0 8px">Mark each one in or out. This page carries no key for this question. Argue each one before the second vote.</p>
+    <p class="dim" style="font-size:var(--fs-small);margin:0 0 8px">Mark each one in or out. This page carries no key for this question. In a live room, argue each one before the second vote; on your own, find the words of the quoted definition that decide each one.</p>
     <div id="polDocs"></div>
     <div class="readout" id="polOut" role="status" aria-live="polite"><span class="nil">Mark all three documents to see your reading set out.</span></div>
     <div class="row"><button type="button" class="btn" id="toVote2">Open second vote</button></div>
@@ -3270,8 +3270,8 @@ var BR1=[
 var S1PLAN='';
 (function(){var p=$('s1plan'),o=$('s1planOut');if(!p)return;
   var LINE={
-   none:'No account yet. Watch the screen for section 05, then open one from the <a class="inl" href="../session-0.1/index.html">setup page</a>.',
-   other:'Another assistant. The four steps in section 05 have equivalents there; map each one as the room goes.'};
+   none:'No account yet. In a live room, watch the screen for section 05. On your own, open one from the <a class="inl" href="../session-0.1/index.html">setup page</a>, section 00, then do section 05 in it.',
+   other:'Another assistant. The four steps in section 05 have equivalents there. In a live room, map each one as the room goes; on your own, map each one as you reach it.'};
   p.addEventListener('change',function(){if(!p.value)return;
     o.innerHTML=LINE[p.value]||'Noted on this screen only, and not saved. The two plan notes in section 05 now read for this plan.';
     S1PLAN=p.value;if(typeof acctPlan==='function')acctPlan();
