@@ -1095,6 +1095,19 @@ details.refd[open]{padding-bottom:12px}
   table.tgrid td[data-th]::before{content:attr(data-th);display:block;font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;color:var(--muted);margin:4px 0}
 }
 @media print{.scrolls::before{display:none}details.refd>summary{display:none}}
+/* Pass RW1, 2026-12-11 (walkthrough WA-10). Section 00 explains the confidence
+   labels with one sample of each. The samples are .lgd, not .conf: they cite no
+   source, and the lesson validator (V4) fails a .conf chip without one. These
+   rules restate the fence's .conf look so the samples match the chips. */
+.lgd{font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;line-height:1.3;
+  padding:1px 7px 1px 6px;border-radius:var(--radius-sm);display:inline-flex;align-items:center;
+  gap:var(--space-1);vertical-align:.08em;white-space:nowrap}
+.lgd::before{content:"";width:7px;height:7px;border-radius:var(--radius-pill);background:currentColor;flex:none}
+.lgd.h{background:var(--primary-bg);color:var(--primary)}
+.lgd.m{background:var(--attention-bg);color:var(--attention)}
+.lgd.m::before{background:linear-gradient(90deg,currentColor 50%,transparent 50%);box-shadow:inset 0 0 0 1.3px currentColor}
+.lgd.l{background:var(--caution-bg);color:var(--caution)}
+.lgd.l::before{background:transparent;box-shadow:inset 0 0 0 1.3px currentColor}
 </style>
 </head>
 <body>
@@ -1573,6 +1586,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <li>Take the sections in any order; no section waits for another. The arrow keys step from section to section, and each Work along cue turns green when its task is done.</li>
     <li>Every section opens with a question. Answer it before you read on. A wrong guess is intended: it is the quickest way to find out what a setting does, and the page shows you the distance between your answer and the product&rsquo;s. Every question also has a <b>Show the key without answering</b> button, so nothing here can hold you up.</li>
     <li>Put no real client information into any of it. The starter text on this page is synthetic, and so is the household behind the Case facts button.</li>
+    <li><span class="lgd h">H</span>, <span class="lgd m">M</span> or <span class="lgd l">L</span> beside a claim is its confidence label: H verified against the cited source, M from a secondary source or a stated relationship, L an illustrative construction, not a published figure. The Sources tab in <b>Case facts</b> lists every source.</li>
     <li>This page forgets everything when it reloads: the green cues, your answers, the numbers you typed. Keep the tab open, and write down what you want to keep.</li>
   </ul></div>
 
@@ -1582,7 +1596,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <li>the course project from section 02 exists in that account;</li>
     <li>your baseline minutes from section 09 are written down somewhere other than this page.</li>
   </ul>
-  <p style="margin:10px 0 0">If you have 51 minutes, not 80: sections 00, 01, 02, 03, 05, 07 and 08 are the ones Session 1 leans on, and 09 is the one Session 2 asks for.</p></div>
+  <p style="margin:10px 0 0">If you have 56 minutes, not 80: sections 00, 01, 02, 03, 05, 07, 08 and 11 are the ones Session 1 leans on, and 09 is the one Session 2 asks for.</p></div>
 
   <p><b>Every control on this page answers one question, how far does this reach and how long does it last: one chat, one project, your whole account, the vendor&rsquo;s storage.</b> Session 1 explains why the model behind the controls behaves as it does, Session 3 measures how often it goes wrong, and Session 4 prices what that costs you.</p>
 
@@ -1799,7 +1813,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <ol class="steps">
     <li>Open <b>Projects</b> from the left side of your account, or go to <code>claude.ai/projects</code>.</li>
     <li>Click <b>+ New Project</b>. If you see <b>Project coordinator</b>, turn it off: these steps use a classic project. <span class="conf h" data-src="src-claude-projects">H</span></li>
-    <li>Name it <code>BUS ADM X433.4 AI Foundations</code>. The name is for you; the rules go in the instructions.</li>
+    <li>Name it <code>Synthetic data only: stop if anything looks real</code>, as in the prediction, and leave the instructions empty.</li>
     <li>Before you add any instructions, start a chat inside the project and send: <code>What rule applies to this chat?</code> Note the answer.</li>
     <li>Click <b>Set project instructions</b>, paste the text below, and click <b>Save instructions</b>.</li>
   </ol>
@@ -2081,7 +2095,7 @@ description: Rewrites a pasted passage as a plain-English summary for a client. 
     <li>In a regular new chat, send: <code>What is the code word?</code> Claude should not know it.</li>
   </ol>
 
-  <div class="check" data-gate="g7"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Done when you have asked a regular chat for the code word. Say what it answered.<div class="row" style="margin-top:10px"><button type="button" class="btn mini ghost" data-done="g7">The regular chat did not know the code word</button><button type="button" class="btn mini ghost" data-done="g7" data-obs="g7no">It knew it</button></div><p class="obs hidden" id="g7no">Then something carried it. Check that the first chat showed the Incognito label and the dark border before you typed, and that you asked in a new chat, not the same one.</p></div></div>
+  <div class="check" data-gate="g7"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Done when you have asked a regular chat for the code word. Say what it answered.<div class="row" style="margin-top:10px"><button type="button" class="btn mini ghost" data-done="g7" data-obs="g7yes">The regular chat did not know the code word</button><button type="button" class="btn mini ghost" data-done="g7" data-obs="g7no">It knew it</button></div><p class="obs hidden" id="g7yes">That shows only that the code word did not reach the new chat. A code word typed in a regular chat would not reach it either, unless memory or the Search and reference chats switch brought it in (section 08). What incognito changes shows in your history: look through your recent chats, and the regular chat from step 5 is there, while the incognito chat is not. <span class="conf h" data-src="src-claude-incognito">H</span></p><p class="obs hidden" id="g7no">Then something carried it. Check that the first chat showed the Incognito label and the dark border before you typed, and that you asked in a new chat, not the same one.</p></div></div>
 </section>
 
 <section class="slide" id="s8" data-nav="Memory">
@@ -2231,6 +2245,7 @@ description: Rewrites a pasted passage as a plain-English summary for a client. 
         <p data-swap="mt ef" class="hidden">Model tier and effort: tier is which model. Effort is how hard the model you chose works on one reply. They are two separate settings in one menu.</p>
         <p data-swap="ic mm" class="hidden">Incognito chat and memory: memory is what carries over. Incognito is a chat that memory does not touch.</p>
         <p data-swap="cn sk" class="hidden">Connector and skill: a connector reaches into another service. A skill is a set of instructions in a folder; it reaches nothing.</p>
+        <p data-swap="ci mm" class="hidden">Custom instructions and memory: both can reach a new chat. Custom instructions are standing text you wrote in Settings. Memory is what Claude saved from your earlier chats.</p>
       </div>
       <span class="plab" style="margin-top:20px">The twelve terms this page used</span>
       <dl class="gloss" id="vcGloss">
@@ -2508,7 +2523,7 @@ all('.pred').forEach(function(p){
 
 /* ===== "I did this": the task happens in the reader's own account, so the
    cue is the reader's to turn green. A cue with two buttons records which way
-   the observation came out; the second (data-obs) opens a short note. ===== */
+   the observation came out; a button with data-obs opens its own short note. ===== */
 all('[data-done]').forEach(function(b){b.addEventListener('click',function(){
   var id=b.getAttribute('data-done'),obs=b.getAttribute('data-obs');
   mark(id);
@@ -2808,7 +2823,7 @@ var BL={guess:null,mins:null};
 
 /* ===== Section 10: twelve situations, twelve terms. The key is data-key on
    each row; the card opens with the missed terms flagged and listed first.
-   SWAP names the six pairs that have their own feedback line. ===== */
+   #vcSwaps holds the seven pairs that have their own feedback line. ===== */
 (function(){var go=$('vocabGo');if(!go)return;
   var TERM={cw:'Context window',tk:'Token',mt:'Model tier',ef:'Effort',pj:'Project',ci:'Custom instructions',ws:'Web search',rs:'Research',cn:'Connector',sk:'Skill',ic:'Incognito chat',mm:'Memory'};
   var order=Object.keys(TERM).sort(function(a,b){return TERM[a]<TERM[b]?-1:1});

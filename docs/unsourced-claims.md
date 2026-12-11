@@ -121,13 +121,13 @@ the corpus on every run.
 
 *A passing remark. Nothing else on the page leans on it.*
 
-### 5. `session-0.1/index.html:1649` · `#s0` · **[UNVERIFIED, needs source]**
+### 5. `session-0.1/index.html:1663` · `#s0` · **[UNVERIFIED, needs source]**
 
 > H What a usage credit is, and whether it is bought: [UNVERIFIED, needs source].
 
 | | |
 |---|---|
-| File and line | `session-0.1/index.html:1649` |
+| File and line | `session-0.1/index.html:1663` |
 | Section | `#s0` (`core`) |
 | Region | R1: body prose |
 | Marker | **[UNVERIFIED, needs source]** |
