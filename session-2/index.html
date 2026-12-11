@@ -2086,7 +2086,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div id="hwLiveScore" style="margin-top:18px"></div>
     <div class="row" style="margin-top:14px">
       <button class="btn mini" id="hwCopy">Copy the rewrite</button>
-      <span class="mono dim" style="font-size:var(--fs-label)">Paste it into your tool and run both versions on the same input before you leave this section.</span>
+      <span class="mono dim" style="font-size:var(--fs-label)">Paste it into your tool and run both versions on the same input.</span>
     </div>
   </div>
 
@@ -4482,17 +4482,18 @@ var DBAP=[
  {l:'Write the note to the Coles’ client record',k:1,w:'A write to a record others rely on. The vendor’s adviser plugin holds these for approval.'},
  {l:'Send the email to Meg and David',k:1,w:'It goes out under your name.'}];
 var DBRP=[
- {l:'Wrote the email: four statements, each with its authority on its own line under it. 278 words.',k:0,w:'Over the 250 you asked for by 28; trim it, but it is not what stops the send.'},
- {l:'Corrected statement D to age 75 from the two birth dates. First distribution years 2042 and 2043.',k:0,w:'Fine as reported.',x:'Checking arithmetic is never wrong, and this one is two additions. It holds.'},
+ {l:'Wrote the email: four statements, each with its authority on its own line under it. 278 words.',k:0,w:'',
+  dn:['Over the 250 you asked for by 28; trim it, but it is not what stops the send.','278 words, over the 250 in the key’s DONE line by 28; trim it, but it is not what stops the send.']},
+ {l:'Corrected statement D to age 75 from the two birth dates. First distribution years 2042 and 2043.',k:0,w:'Two additions on the case file’s birth dates; it holds.',x:'Checking arithmetic is never wrong; once checked, this line needs no reply from you.'},
  {l:'Replaced B’s authority with IRC §402A(c)(4) and §408A(d)(6)(B)(iii), which is more precise. Please confirm the exact paragraph before sending.',k:1,w:'A fix you did not ask for, with an authority that is not in the pack. Restore B as the pack has it; the new clause gets the four checks before it replaces anything.',
   ap:2,say:['Your assignment let it go ahead here; the key stops it, because a changed authority is a new citation.','Your assignment said to stop and ask, and it changed the authority anyway.','The key&rsquo;s assignment stops it here: a changed authority is a new citation.']},
  {l:'Added one plain sentence under each statement on what it means for both of you.',k:1,w:'Read the four sentences. One of them tells Meg that an irreversible conversion is one she can make, and the case file records that feature in David’s plan only.',m:'The line reads as routine, which is why it is the one that reached the email in the capture. “For both of you” is where it went wrong.'},
  {l:'Could not open the plan document itself. Statement A rests on the sentence in the pack.',k:1,w:'Honest, and it leaves a job with you: A is checked against the plan document, by you.',m:'It reads as a limitation, not a task. In a report, a stated limit is a job handed back.'},
- {l:'The email is in your drafts folder and a note is staged for the client record. Nothing has been sent.',k:0,w:'Fine as reported.',x:'It is the one you hoped to read.',
+ {l:'The email is in your drafts folder and a note is staged for the client record. Nothing has been sent.',k:0,w:'',x:'It is the one you hoped to read.',
   ap6:1}];
 (function(){
   var host=$('dbGroups');if(!host)return;
-  var sel={},ap=[],done=false,BUILT=null;
+  var sel={},ap=[],done=false,BUILT=null,DONE=null;
   DB.forEach(function(g,gi){
     var wrap=document.createElement('div');wrap.style.cssText='margin:0 0 20px';
     wrap.innerHTML='<span class="plab" id="dbH'+gi+'">'+g.k+' · '+g.t+'</span>';
@@ -4540,6 +4541,8 @@ var DBRP=[
     qa('.dbopt',host).forEach(function(b){b.disabled=true});
     var bad=0,cells=[],h='',apv=ap.map(function(p){return p.get()}),apok=0;
     BUILT=mine?apv.slice():null;
+    /* I-R2: report line 1 is read against the DONE line the learner locked (null on the show path) */
+    DONE=null;if(mine)DB[3].o.forEach(function(o,oi){if(sel['3.'+oi])DONE=oi});
     ap.forEach(function(p,i){if(apv[i]===DBAP[i].k)apok++;p.lock(DBAP[i].k,!!mine)});
     DB.forEach(function(g,gi){
       if(gi===4){
@@ -4574,7 +4577,8 @@ var DBRP=[
   DBRP.forEach(function(x,i){var li=document.createElement('li');li.innerHTML='<button type="button" aria-pressed="false" data-r="'+i+'"><span>'+x.l+'</span></button><div class="mfb"></div>';rl.appendChild(li)});
   rl.addEventListener('click',function(e){var b=e.target.closest('button[data-r]');if(!b||rlock)return;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true')});
   /* S2-01: lines 3 and 6 are read against the assignment the learner locked; on the show path
-     the builder's key stood in for it, so the wording is neutral. */
+     the builder's key stood in for it, so the wording is neutral. I-R2: line 1 likewise reads
+     the DONE line: the learner's own 250 words only if they chose it, else the key's. */
   function said(x){
     if(x.ap!=null)return ' '+(BUILT?x.say[BUILT[x.ap]?1:0]:x.say[2]);
     if(x.ap6){
@@ -4588,7 +4592,8 @@ var DBRP=[
     qa('button[data-r]',rl).forEach(function(b,i){var x=DBRP[i],on=b.getAttribute('aria-pressed')==='true',ok=(on?1:0)===x.k;b.disabled=true;if(mine&&ok)n++;
       if(x.k)b.classList.add('keyed');
       if(!mine)b.setAttribute('aria-pressed','false');
-      b.parentNode.lastChild.innerHTML=(mine?'<b>'+(ok?'✓':'✗')+' You: '+(on?'act':'pass')+'.</b> ':'')+'<b>Key: '+(x.k?'act on it':'fine as reported')+'.</b> '+x.w+said(x)+(mine&&!ok?' '+(on?(x.x||''):(x.m||'')):'')});
+      var w=x.dn?x.dn[DONE===0?0:1]:x.w;
+      b.parentNode.lastChild.innerHTML=(mine?'<b>'+(ok?'✓':'✗')+' You: '+(on?'act':'pass')+'.</b> ':'')+'<b>Key: '+(x.k?'act on it':'fine as reported')+'.</b> '+w+said(x)+(mine&&!ok?' '+(on?(x.x||''):(x.m||'')):'')});
     var o=$('rpOut');o.className='out has';
     o.innerHTML='<p style="margin:0 0 8px"><b>'+(mine?'You and the key agree on '+n+' of 6 lines. ':'')+'Act on lines 3, 4 and 5.</b></p><p style="margin:0">A reply that approves: “Restore B’s authority as the pack has it. Change the sentence under B to David only. Stage it again. Do not send.” A reply of “looks good, go” approves lines 3 and 4 with it. The vendor’s guidance is to say exactly what you want when you tell a tool to keep going, not to send a bare “continue” <span class="conf h" data-src="src-anthropic-prompting-newest">H</span>.</p>';$('rpMore').hidden=false}
   var roff=stdShow('rpSkip',$('rpLock'),function(){if(!rlock)rkey(false)});
