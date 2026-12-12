@@ -1661,12 +1661,16 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <div><dt>Misgrounding</dt><dd>A cited authority that is real and does not support the statement attached to it.</dd></div>
       <div><dt>The four checks</dt><dd>Existence, text, currency, applicability, run in that order.</dd></div>
     </dl>
+    <span class="plab" style="margin-top:16px">From earlier sessions &middot; two terms this session uses again</span>
+    <dl class="gloss">
+      <div><dt>Sampling (Session 1)</dt><dd>The step that picks one token from the list of candidate next tokens, each with a chance attached. The part that does it is the sampler. Because it draws by those chances, two runs of one prompt can differ (B1).</dd></div>
+      <div><dt>Temperature (Session 1)</dt><dd>The setting that decides how often sampling picks below the top-ranked candidate. Current flagship models no longer let you set it. <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-sampling-params-removed">H</span> At 0 it takes the top word every time (B4).</dd></div>
+    </dl>
     <div class="apxonly">
     <span class="plab" style="margin-top:16px">Appendix terms</span>
     <dl class="gloss">
-      <div><dt>Greedy; sampling</dt><dd>Greedy takes the top-ranked next word every time. Sampling draws each next word by its probability, so two runs of one prompt can differ (B1).</dd></div>
+      <div><dt>Greedy</dt><dd>Greedy takes the top-ranked next word every time instead of sampling (B1).</dd></div>
       <div><dt>Probability as a measure of ignorance</dt><dd>Laplace&rsquo;s view that probability is not a property of the world but of the observer&rsquo;s incomplete information (B2).</dd></div>
-      <div><dt>Temperature</dt><dd>The dial that decides how often the model picks a lower-ranked next word instead of the top one. At 0 it takes the top word every time (B4).</dd></div>
       <div><dt>Forward pass</dt><dd>The single pass in which the model scores every possible next token, given the text so far. It has no place to keep a running count (B5).</dd></div>
       <div><dt>Zero-shot; one-shot; few-shot</dt><dd>A shot is a worked example inside the prompt. Zero-shot gives an instruction and no example, one-shot exactly one, few-shot several (B6).</dd></div>
       <div><dt>Interview rewrite (reverse prompting)</dt><dd>Instead of writing a better prompt, you have the model conduct the intake: it asks its questions in one numbered batch and does not start until you have answered (B7).</dd></div>
