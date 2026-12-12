@@ -13,7 +13,7 @@ Colour lanes in the PDF: blue = work the page (core); dashed blue = an appendix 
 5. **0:10 §01 sCase.** CASE 4 OPENER. Read the big paragraph. Three minutes silent: a pick on questions 1 and 2, a number and a unit on question 3. NEVER SKIP. Answers in chat on "go"; lock the majority with **Lock my three**, type the counts, read the reveal: **C, B, 72 hours**. Read the rule's sentence off the reveal. A wrong guess is the design. The case link is for anyone who skipped the page.
 6. **0:20 §02 s1.** POLL 1, ranking, first. Lock the guess, then six cards into three lanes by each text's own words. Lane 1 takes cards 1 to 3, lane 2 takes 4 and 5, lane 3 takes 6. The page asks "In how many is the SEC or FINRA setting a new requirement for AI?"; its count is **0 of these six** (waits on your confirmation; run sheet, "Check before teaching"). A guess of 1 gets card 4's reason; 2 or more, cards 5 and 6.
 7. **0:23 Lecture 2.** The duty you already have. Cards 1 and 2 say they add nothing; card 3 says the existing rules apply to AI as to any other technology; the rule underneath is what binds. Your AI policy is a supervision document, not a tech document. Page 3, E2.
-8. **0:25 §02 s1, beat 2.** Hide Her in the Crowd, in the fold the page marks "Then, if there is time" (outside the core's 60; this run takes it): guess **A**, click phrases until the meter reads No, **9 of 9** (seven replaced, two confidences out whole). NEVER SKIP. GATE "Name and employer gone: what still points to her?" Job plus town. Copy the clean prompt. The note with no names left is Appendix D1; POLL 2 opens it if it is taken.
+8. **0:25 §02 s1, beat 2.** Hide Her in the Crowd, in the fold the page marks "Then, if there is time" (outside the core's 60; this run takes it): guess **A**, click phrases until the meter reads No, **9 of 9** (seven replaced, two confidences out whole). Optional: if behind, it goes first (drop order). GATE "Name and employer gone: what still points to her?" Job plus town. Copy the clean prompt. The note with no names left is Appendix D1; POLL 2 opens it if it is taken.
 9. **0:28 Demo A.** LIVE WORK-ALONG: de-identify the transcript. (page 2, A) NEVER SKIP. Replaces Appendix D1. Synthetic Cole transcript in a Workspace Google Doc → clean it live → banker test → training switch OFF on screen → three questions in personal Claude. Stop 0:38.
 10. **0:38 D2 s3.** WHERE YOUR PROMPT GOES, 12 min. First the locked guess: how long does each of four vendors keep a personal-plan chat? Compare with each vendor's own sentence; no guess is marked wrong. Then the room's vendor, plan **A**, the switch, then **B** and **C**. Places 2 and 5 of "Six places it gets out". The ladder: rungs 1 to 6; **Climb all**. Run flow: page 2, F. Land: "the plan buys the contract, not the model."
 11. **0:50 API box.** LIVE API: **1 · See the request**, then **2 · Send**. (page 2, D) "This is all that leaves the laptop." Tokens in, tokens out, the cost line. The box's note says "Prompt D from §03"; Prompt D is now in section 02.
@@ -53,10 +53,11 @@ Colour lanes in the PDF: blue = work the page (core); dashed blue = an appendix 
 - **2:18** closing check
 
 **Drop order if late**
+- First the two "if there is time" folds, outside the core's 60: §02 beat 2 (2) and §03's two clocks (3)
 - 1 Demo C (saves 6) · 2 D7 (8) · 3 Demo B (4)
 - 4 D5 (7) · 5 D4 (4) · 6 Live API (6)
 - 7 D2 (12) · 8 D3 (9) · then the story (3) and the lecture cards (2 each)
-- **Never drop:** objective · case opener · §02 beat 2 · §03 · discussion · closing check
+- **Never drop:** objective · case opener · §03 · discussion · closing check
 
 **Answers**
 - Bridge b, a, d, c · Case 4: C, B, 72 hours · §02 "In how many is the SEC or FINRA setting a new requirement for AI?": 0 of these six; lanes 1-3, 4-5, 6
