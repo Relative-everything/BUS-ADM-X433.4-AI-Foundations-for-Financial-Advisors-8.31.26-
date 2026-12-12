@@ -935,6 +935,12 @@ a.btn{text-decoration:none;display:inline-block}
 .stmts li.fl{background:var(--warn-bg)}
 .stmts .btn[aria-pressed="true"]{border-color:var(--warn);color:var(--warn)}
 .cf-log td.you{white-space:nowrap;font-family:var(--font-code);font-size:var(--fs-label)}
+/* RW1-V02 (2026-12-12): the result column holds one line where the table has room (the width) and wraps
+   between words where it has not, and the last column drops its right padding. Top-level rules on purpose:
+   inject-deliverable copies them to the lesson's copy of the log, which the @media rules here never reach,
+   so the opened log fits its panel at 390 px with no word broken. */
+.cf-log td.res{white-space:normal;width:10.6em}
+.cf-log td:last-child,.cf-log th:last-child{padding-right:0}
 .mrow{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:11px 0;border-bottom:1px solid var(--line)}
 .mrow>p{margin:0;font-size:var(--fs-small);line-height:1.45;max-width:none}
 .mrow .mfb{font-size:var(--fs-small);line-height:1.45;margin:2px 0 0}
