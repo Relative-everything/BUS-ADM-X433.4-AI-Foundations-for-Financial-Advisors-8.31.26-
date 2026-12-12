@@ -3793,7 +3793,12 @@ var CHK=[
     var k=document.createElement('p');k.style.margin='0';
     k.innerHTML='<b>From the Case 2 email:</b> the plain sentence under statement B. Its authority line matched the pack word for word, so it read as checked, and it said &ldquo;for both of you&rdquo; about the in-plan conversion, a feature of David&rsquo;s plan only. The check that caught it: reading each added sentence against the pack and the case file, not only the citations.';
     out.appendChild(k);
-    if(mine){var d=document.createElement('div');d.style.marginTop='10px';d.innerHTML='Tick what yours has. <label style="display:block;margin-top:6px"><input type="checkbox"> Mine names the step where the plausible answer appears</label><label style="display:block;margin-top:4px"><input type="checkbox"> Mine names a check that opens something other than the answer itself</label>';out.appendChild(d)}}
+    if(mine){var d=document.createElement('div');d.style.marginTop='10px';d.innerHTML='Tick what yours has. <label style="display:block;margin-top:6px"><input type="checkbox"> Mine names the step where the plausible answer appears</label><label style="display:block;margin-top:4px"><input type="checkbox"> Mine names a check that opens something other than the answer itself</label>';out.appendChild(d)}
+    /* WB-09: the outline counts the after-class readme (t-s12c) with this section, so a learner alone who has
+       done every core task still sees this row short of done. Say so here, after the last core task. */
+    var nx=document.createElement('p');nx.style.margin='10px 0 0';
+    nx.textContent='That is the core. The outline counts one more activity in this section: the readme lines in the after-class fold above. They are for after class, and until you write them, this section’s row in the outline does not show as done.';
+    out.appendChild(nx)}
   var off=stdShow('ccSkip',lk,function(){if(!locked)reveal(false)});
   lk.onclick=function(){if(locked)return;
     if(!inp.value.trim()){say('ccOut','Nothing written yet. Write your line first,'+OTHER);return}
