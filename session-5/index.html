@@ -3244,7 +3244,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <p class="hint" style="margin:12px 0 0">The ladder of the first four sessions ended at what an unchecked answer costs you. This session hands the whole ladder to a stranger, and asks who notices when the model itself changes.</p>
   <ul class="pts" style="margin-top:12px">
     <li><b>This session&rsquo;s four verbs.</b> Explain what a workflow is made of, break it on purpose, improve it in a way you can defend, and say what stays yours. Each talk in this session does all four with a workflow its presenter did not build.</li>
-    <li><b>Why a stranger.</b> The builder&rsquo;s memory fills every gap in the builder&rsquo;s own package. Only a cold run (a first run by someone who has only the written package) finds them.</li>
+    <li><b>Why a stranger.</b> The builder&rsquo;s memory fills gaps the builder cannot see. A cold run, from the written package alone with memory off, finds some: yours first (selfcheck.txt), then a stranger&rsquo;s.</li>
   </ul>
   </div>
 
@@ -3518,7 +3518,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <div class="s1-card" id="s1Skill" role="group" aria-label="The skill card, with a model-gate slot and a quality-rule slot">
         <span class="s1-ctitle">SKILL.md &middot; meeting-prep brief</span>
         <span class="s1-cline"><b>name:</b> meeting-prep-brief</span>
-        <span class="s1-cline"><b>description:</b> a one-page brief from a de-identified case note</span>
+        <span class="s1-cline"><b>description:</b> a one-page brief from a synthetic case note</span>
         <button class="s1-slot" type="button" id="s1SlotGate" data-drop data-kind="gate" aria-label="Model gate slot, empty. Click a gate first, then click here, or drag it here."><span class="s1-sl">model gate</span><span class="s1-sv">drop a gate here</span></button>
         <button class="s1-slot" type="button" id="s1SlotQual" data-drop data-kind="qual" aria-label="Quality rule slot, empty. Click a rule first, then click here, or drag it here."><span class="s1-sl">quality rule</span><span class="s1-sv">drop a rule here</span></button>
       </div>
@@ -3659,7 +3659,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <div class="pkgfiles">
         <div class="pfile"><span class="ptab">readme.txt</span><div class="s2-txt" id="s2Readme" role="group" aria-label="readme.txt. The underlined phrases are buttons: click one, then a design choice."></div></div>
         <div class="pfile"><span class="ptab">workflow/prompt.txt</span><div class="s2-txt" id="s2Prompt" role="group" aria-label="workflow/prompt.txt. Every line is a button: click one, then a design choice."></div></div>
-        <div class="pfile s2-sample"><span class="ptab">samples/sample-input.txt, de-identified</span><pre id="s2Sample"></pre></div>
+        <div class="pfile s2-sample"><span class="ptab">samples/sample-input.txt, synthetic</span><pre id="s2Sample"></pre></div>
       </div>
     </div>
     <div class="s2-lay">
@@ -4153,7 +4153,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <p id="libMsg" class="dim cmsg" role="status" aria-live="polite">Pick or type a question, then tick at least one skill.</p>
     <div id="libFig" class="sLib-fig"></div>
     <div class="row sLib-ctl">
-      <button class="btn ghost" id="libPush" type="button">Push an update: de-identify v1.4 &rarr; v1.5</button>
+      <button class="btn ghost" id="libPush" type="button">Push an update: pseudonymize v1.4 &rarr; v1.5</button>
       <span class="sLib-ver" id="libVer" aria-live="polite">Repository at v1.4 &middot; 6 of 6 desks at v1.4</span>
     </div>
     <div id="libFb" class="fbk" aria-live="polite"></div>
@@ -4784,7 +4784,7 @@ document.addEventListener('keydown',function(e){
 /* ===== Session 5 shared data. ONE sample workflow runs through Appendices E7, E8 and E9 (the old §02 to §04)
    and Appendices E1, E2 and E4, so it is defined once, here, and every section reads it.
    Everything in it is constructed for this lesson (src-case, L). The note is
-   de-identified by design: no name, no employer, no town. The one case figure it
+   synthetic by design: no name, no employer, no town. The one case figure it
    types is the meeting's own "about $3,000 a month more" (CASE.md A.3, Part O), as
    spoken; the figure a simulated output invents in its place ($5,000) is not a Cole
    figure. ===== */
@@ -6233,7 +6233,7 @@ var FILES=[
  {n:'Prompt 3.pdf',ext:'PDF',cls:'pdf',z:'zip',as:'workflow/prompt.txt',merge:'prompt',why:'Part three. prompt.txt is now one file a stranger can paste whole.',wrong:{readme:'Part three of the prompt belongs with the other two, in the zip.',out:'Part three is still the prompt. It stays.'}},
  {n:'How to run it (final) v2.docx',ext:'DOC',cls:'doc',z:'readme',as:'readme.txt',why:'This is the page a stranger reads first: what it does, the steps, the tool and plan, the model and the date tested, the check, the data rule. Plain text, no version suffix, one of it.',wrong:{zip:'The instructions are what a stranger opens before the zip. Inside the zip they are the last thing found.',out:'Without the instructions nothing else can be run.'}},
  {n:'Screenshot of the output.png',ext:'PNG',cls:'img',z:'zip',as:'samples/expected-output.png',why:'A stranger needs something to compare their run with. Named for what it is, it is the first test.',wrong:{readme:'A picture cannot be the page they read first; the readme.txt should name it and say what to compare.',out:'Without it a stranger cannot tell whether their run matched yours.'}},
- {n:'sample data (client xyz).xlsx',ext:'XLS',cls:'xls',z:'zip',as:'samples/sample-input.xlsx',tag:'de-identify first',why:'Fine in the zip once nothing in it points to a client. The file name already does: the client’s name goes before anything else.',wrong:{readme:'Data is not instructions. The readme.txt names the file and says it is de-identified.',out:'A stranger needs an input to run. One de-identified sample, named for what it is.'}},
+ {n:'sample data (client xyz).xlsx',ext:'XLS',cls:'xls',z:'zip',as:'samples/sample-input.xlsx',tag:'build a synthetic sample',why:'A client’s file does not go in a package for a stranger, even with the names swapped: while the key exists it is still client data (Session 4). Build a synthetic input with the same columns, two clients’ worth.',wrong:{readme:'Data is not instructions. The readme.txt names the file and says it is synthetic.',out:'A stranger needs an input to run: a synthetic one, two clients’ worth, named for what it is.'}},
  {n:'Email: “let me know if you have questions”',ext:'MSG',cls:'msg',z:'out',as:'',why:'A message to one person is not part of the package. The stranger does not have your inbox, and the package has to work without it.',wrong:{readme:'A note to one reader is not the readme.txt; the readme.txt has to answer the questions before they are asked.',zip:'An email in the zip is noise a stranger opens before the prompt.'}},
  {n:'Link to my chat conversation',ext:'URL',cls:'msg',z:'out',as:'',why:'A link to a live chat opens on your account, or not at all, and it changes after you send it. The prompt goes in workflow/prompt.txt instead.',wrong:{readme:'The readme.txt is a page, not a link that may not open.',zip:'A link is not a file; a stranger offline has nothing.'}}
 ];
@@ -7889,7 +7889,7 @@ var FA=chip('src-claude-financial-advisors','H','','claude-for-financial-advisor
    the client-linked assistant is the consumer feature a client may bring to a meeting. Every vendor sentence is a FACTS quotation. */
 var TOOLS=[
  {n:'Chat assistant',src:'you',dst:'plan',
-  q:['Only de-identified text (Session 4).',
+  q:['Only pseudonymized text, with the key kept at the firm (Session 4).',
      'On a personal plan, your chats may be used for training unless you switch that off. Where you allow training, they may be kept, de-identified, for up to five years; a conversation you delete leaves back-end storage within 30 days. On a plan your firm signed, the contract decides'+chip('src-anthropic-terms','H')+chip('src-claude-privacy-training','M','','claude-consumer-retention')+'.',
      'Open the source behind each answer (Session 3).',
      'The four-slot record (Session 4).'],
@@ -8104,8 +8104,8 @@ var H_SK=chip('src-claude-code-skills','H'),H_ORG=chip('src-claude-code-org','H'
 /* the library: a = agent; kw = the description words the router matches; cites = the verifier follows it */
 var LIB=[
  {n:'gatekeeper',a:true,d:'Runs before every skill. Refuses any paste that carries a client name or an account number, and says what to remove.',always:'first'},
- {n:'de-identify',d:'Replaces names and identifiers with placeholders before any client text goes further.',kw:['client','clients','name','note','notes','transcript','email','paste','file','meeting','review','hart','cole','letter','recap']},
- {n:'meeting-prep',d:'A one-page brief from the de-identified note: what changed, three questions, one risk.',kw:['prep','prepare','review','meeting','agenda','brief','thursday','tuesday','before']},
+ {n:'pseudonymize',d:'Replaces names and identifiers with codes before any client text goes further; the key stays at the firm.',kw:['client','clients','name','note','notes','transcript','email','paste','file','meeting','review','hart','cole','letter','recap']},
+ {n:'meeting-prep',d:'A one-page brief from the pseudonymized note: what changed, three questions, one risk.',kw:['prep','prepare','review','meeting','agenda','brief','thursday','tuesday','before']},
  {n:'notes-to-tasks',d:'Turns a transcript or notes into dated tasks and a recap, with the line each task came from.',kw:['notes','transcript','tasks','task','follow','recap','summarise','summarize','summary','action','actions']},
  {n:'client-letter',d:'Drafts a client letter or email in the firm’s voice, from the points you give it.',kw:['letter','email','draft','write','quarterly','recap','message']},
  {n:'compliance-check',d:'Reads any outgoing text for promises, performance claims and missing disclosures before it leaves.',kw:['email','letter','post','send','compliance','approve','marketing','claim','guarantee','performance','recap']},
@@ -8218,9 +8218,9 @@ function route(q){
   sk.kw.forEach(function(w){if(joined.indexOf(' '+w+' ')>=0)m.push(w)});   /* whole words only (Pass G, F35) */
   if(m.length)hits.push({i:i,why:m.slice(0,3).join(', ')});
  });
- /* de-identify runs only when something else that reads client text runs */
- var others=hits.filter(function(h){return LIB[h.i].n!=='de-identify'});
- var deid=hits.filter(function(h){return LIB[h.i].n==='de-identify'});
+ /* pseudonymize runs only when something else that reads client text runs */
+ var others=hits.filter(function(h){return LIB[h.i].n!=='pseudonymize'});
+ var deid=hits.filter(function(h){return LIB[h.i].n==='pseudonymize'});
  var seq=[{i:0,why:'always first'}];
  if(deid.length&&others.length)seq.push(deid[0]);
  others.forEach(function(h){seq.push(h)});
@@ -8289,7 +8289,7 @@ function paintVer(){
  rowEls.forEach(function(e,i){if(i===1){e.v.textContent=vtxt(REPO_V);e.v.setAttribute('class','sLib-rv'+(REPO_V>4?' new':''))}});
  deskEls.forEach(function(d,i){d.v.textContent='library '+vtxt(deskV[i]);d.v.setAttribute('class','sLib-dv'+(deskV[i]>4?' new':''))});
  if(ver){ver.textContent='Repository at '+vtxt(REPO_V)+' · '+same+' of '+DESKS+' desks at '+vtxt(REPO_V);ver.className='sLib-ver'+(same===DESKS&&REPO_V>4?' new':'')}
- push.textContent=REPO_V>=9?'Every desk is current':'Push an update: de-identify '+vtxt(REPO_V)+' → '+vtxt(REPO_V+1);
+ push.textContent=REPO_V>=9?'Every desk is current':'Push an update: pseudonymize '+vtxt(REPO_V)+' → '+vtxt(REPO_V+1);
  push.disabled=REPO_V>=9||busy;
 }
 function doPush(){
@@ -8305,7 +8305,7 @@ function doPush(){
  later(function(){clearFig();paintVer();busy=false;push.disabled=REPO_V>=9},per*(DESKS+1)+500);
  var what=REPO_V===5?'adds the eight-digit test from Appendix E9, so a brief with an account number is refused before it is shown':'one more rule, one more version';
  out.className='mpanel has';
- out.innerHTML='<span class="hd">Pushed · de-identify '+vtxt(REPO_V)+'</span>'+
+ out.innerHTML='<span class="hd">Pushed · pseudonymize '+vtxt(REPO_V)+'</span>'+
   '<span class="r on"><b>what changed</b>'+what+'. One commit to the repository; nobody emailed anybody.</span>'+
   '<span class="r on"><b>how it travels</b>The policy registers the marketplace and turns on automatic updates, so each desk refreshes it in the background and a session that opens next gets the new version; a user who turned updates off would run the update command instead'+H_ORG+H_HOST+'.</span>'+
   '<span class="r on"><b>what the adviser did</b>Nothing. Tomorrow’s question runs through '+vtxt(REPO_V)+'.</span>'+
