@@ -9,7 +9,7 @@ read off the chips, never typed.
 cited by at least one claim; 16 are listed by a lesson without carrying a
 chip, and the reason each is exempt — or is not — is in the second table.
 
-**28 records carry at least one field this repository could not verify, and
+**27 records carry at least one field this repository could not verify, and
 every one of them is printed below as `[UNVERIFIED, needs source]` rather than omitted.** The
 rendered footer in a lesson omits an unknown field, because a footer in which
 thirty entries shout about a missing publisher helps nobody. This file is where a
@@ -2900,13 +2900,13 @@ The fiduciary duty of care under the Advisers Act includes a duty to provide adv
 | Publisher | Code of Federal Regulations |
 | Link | <https://www.ecfr.gov/current/title-17/chapter-II/part-275/section-275.206(4)-7> |
 | Published | *not applicable* |
-| Last retrieved | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
-| Confidence | M |
+| Confidence | H |
 | **Total references** | **2** |
 | Cited in | S4 `#s7` · S4 `#sCR` |
 
-A registered adviser must adopt and implement written policies and procedures reasonably designed to prevent violations, review them no less than annually, and designate a chief compliance officer; the AI-use policy and the record of its annual review are themselves required records.
+A registered adviser must adopt and implement written policies and procedures reasonably designed to prevent violations, review them no less than annually, and designate a chief compliance officer; the compliance policies, including any AI-use policy adopted under them, and the record of their annual review are required records under Rule 204-2(a)(17).
 
 ### U.S. Securities and Exchange Commission
 
