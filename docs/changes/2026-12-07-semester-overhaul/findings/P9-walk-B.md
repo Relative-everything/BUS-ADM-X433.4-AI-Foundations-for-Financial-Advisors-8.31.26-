@@ -5,7 +5,7 @@ Persona: practising CFP, strong on planning and regulation, a few chatbot uses b
 Walk order: cases/case-2.html, session-2/index.html, cases/case-3.html, session-3/index.html.
 Severity: 1 blocks a learner alone; 2 wrong or misleading; 3 friction or polish. Owner: I (Session 2, Case 2), J (Session 3, Case 3), instructor.
 
-Status: IN PROGRESS (written as the walk proceeds).
+Status: COMPLETE (2026-12-12). 27 findings: none at severity 1, five at severity 2 (WB-01, WB-02, WB-03, WB-13, WB-14), 22 at severity 3. Written as the walk proceeded, by three reviewers in turn; see the two resume notes.
 
 Resumed 2026-12-11 by a second reviewer after the first stopped at a usage limit. Worktree removed with --force and re-created detached at 8832580 ("HEAD is now at 8832580 Overhaul: merge Pass K (Session 4 and Case 4) at cd09ab6"). Re-check of WB-01 to WB-12: every quoted string is on the page at 8832580 at the line given (WB-09's fold heading is line 2651, not 2650), and each still reproduces. The ids WB-01 to WB-12 are kept as they are, because the RI pass works from them; new findings start at WB-13. WB-12 is the Case 2 instance of WC-01 (P9-walk-C, the same two edits on every case page); it stays listed for owner I.
 
@@ -121,3 +121,331 @@ Resumed 2026-12-11 by a second reviewer after the first stopped at a usage limit
 - P7 and verify-J items checked as a learner alone: t-mail key is 6, 7 and 8 with reasons (S3-P7-23 fixed); t-c1 summary "Two hits, one miss, and one hit that is bad advice" (S3-P7-24 fixed); the t-case lock refuses a list without a count ("Pick a count first", first run) (fixed).
 - The page models pasting the transcript into a tool and keeps every name in it (WB-13). The count feedback tells me "The model's first plain attempt did what you did" about two lines I did not write (WB-17). The comparison note says the verdicts "can differ" from the lesson's; they do not (WB-18).
 
+
+## Resumed 2026-12-12 by a third reviewer
+
+The second reviewer stopped after the Case 3 log above. Their drafts of WB-13 to WB-26, the Session 3 log, the phone notes, the clock, continuity and questions were in scratch (`walk-B/r2/append.md`) and had not reached this file. Worktree re-created detached at 8832580 ("HEAD is now at 8832580 Overhaul: merge Pass K (Session 4 and Case 4) at cd09ab6"). Each drafted item is re-checked against the source at 8832580 and in Chromium before it is entered below; anything that does not reproduce is dropped or corrected, and new items continue the numbering. Third reviewer's scripts and output: `walk-B/r3/`.
+
+What the third reviewer did with the second reviewer's drafts: WB-13 to WB-26 were each re-checked in the source and in Chromium at 8832580. Twelve stand as drafted or with line numbers corrected. WB-13 is extended (the note-taker is itself a tool). WB-20 is narrowed (the solo flow works; the minutes and one instruction do not). WB-21 keeps its first half only (the "now" result opens by itself after the three tries the page asks for). WB-23 is corrected (both plain requests are ten words). WB-26 carries the third reviewer's own measure. WB-27 is new.
+
+### Case 3 (1280), third reviewer's pass (`walk-B/r3/js/c3c.js`, results `walk-B/r3/out/c3c-1280.md`, branches `walk-B/r3/out/c3c-branches-1280.md`)
+
+- A third first attempt, different from both earlier ones.
+  - Order: confidences out, draft list, draft email, check list, check email. The feedback names the cost: the email is written from an unchecked list.
+  - List: six lines from memory. "David's sale scenario" is written into the re-run task. The 529 answer and the cost of Ruth's move are Advisor tasks. The 2024 memo is a note. Count 5 (filed 2).
+  - Marks: different, same, same, same, different, different (3 same, 3 different, 0 missing).
+  - Email: sentences 2, 6 and 7 marked. "Caught 2 of 3, marked 1 that stand", and sentence 2 is answered with its reason.
+  - Model check: picks 2, 1, 1, 0, so 0 of 4, each with its reason.
+  - Final check: y, n, y, n, y, so 4 of 5, and the miss is explained.
+  - Closing line: "the person who will do it says so in the meeting."
+- Branches tried on fresh pages:
+  - three lines, with no 529 or Ruth line, count 3;
+  - the filed tasks, count 2, with "Not on my list" on rows 2 and 5;
+  - count 7, with "1. Everything";
+  - a closing line naming an owner and a deadline;
+  - an empty closing lock.
+  Each lock answers with a reason, apart from the gaps in WB-17 and WB-25.
+- Both gates done. The closing button goes to `../session-3/index.html#sCase` (WC-01). 0 console errors, Google Fonts only, storage empty, no sideways scroll.
+- Words at load, then after my answers:
+  - brief 473 to 528;
+  - your call 556 to 1,349;
+  - deliverable 859 to 1,325 (1,800 with the check-log fold open);
+  - how it was built 2,181 to 2,508;
+  - check 201 to 389;
+  - continue 121 to 179.
+  The whole page is 4,391 words at load, 6,571 with every key shown (Shift+U), and 6,747 with every fold also open (`walk-B/r3/js/measure.js`).
+
+### Session 3 (1280), core only, third reviewer's pass (`walk-B/r3/js/s3c.js`, results `walk-B/r3/out/s3c-1280.md`)
+
+- Order followed: Case 3's close, then the top of this page (the button lands on `#sCase`, WC-01). Tier bar at load: Core only.
+- Bridge: b, a, a, c, so 3 of 4. Item 2 was missed with (a). Its feedback says "Session 2's delegation brief names both", and its link goes to `../session-2/index.html#sDel` (WB-14).
+- §01: four lines from memory; the three-words question answered "The Roth re-run" (right); all six rows marked "Same call".
+- §02: should D3, will D7. Feedback: "You called both. The plan description governs and the memo wins, 42.6 to 24.8". The reveal glosses embeddings before using them.
+  - Three tries, each ticked: 43.3 to 31.6; 23.5 to 23.2 (WB-27); 38.8 to 25.0.
+  - "Show what works" opened by itself after the third try, as the hint says ("Three tries are counted").
+- §03: estimate 8, "9 below the range", with the chart and the reasons.
+- §04: rules 1, 2 and 4. One of seven failures still stands (7, the withheld passages), and the filing is explained.
+- §05: flags 5, 6, 7, 8 and 10; names "Yes, codes". Caught 4 of 5 and cut one too many, each with a reason. The prepared copy shows "Client A" and "Client B".
+- §06: vote "I check the same", re-vote "I check more"; the delta line shows.
+- §07: picks transcript, document, nothing, so 3 of 3, each with its reason. Two lines written and self-ticked. "That is the core."
+- Outline at the end:
+  - "55 of 60 core min" (a scroll meter; §07 is on screen);
+  - "Activities done this sitting: 8 of 8";
+  - every row 1/1.
+  0 console errors, Google Fonts only, storage empty, no sideways scroll.
+- Core words, at load and with every key shown: §00 554 and 738; §01 713 and 1,605 (2,366 with its folds); §02 392 and 956; §03 124 and 548; §04 687 and 2,483; §05 456 and 2,800; §06 106 and 657; §07 405 and 951. Totals: 3,437 at load, 10,738 with every key, 11,499 with every core fold also open.
+- The second reviewer's run is a different first attempt: bridge c, a, a, a; two questions of their own in §02; rules 1, 3 and 5; flags 6, 7, 8 and 10 with names "No". It is in `walk-B/r2/out/s3b-1280.md`, and the strings it quotes are on the page at 8832580. Their P7 and verify-J checks (S3-P7-08 to 11, 16 to 18, 20 and 26) were not re-run one by one.
+- Bridge against Session 2's core: items 1, 3 and 4 rest on Session 2 §02 and §05, with the same answers. Item 2 does not (WB-14). The pass's own anchor comment (line 2835) counts "the glossary rows 'Staged action' and 'Approval point'", which a learner sees only in the Terms tab.
+- The spiral line "Session 2. It samples a plausible answer rather than computing the true one." quotes Session 2's lede. It is not a misattribution.
+- Session 1 line 2486 promises "Swapping names for codes is pseudonymizing ... Session 3 does it." Session 3 §05 keeps that promise. Case 3 does not follow it (WB-13).
+
+### Phone (390 x 844), third reviewer (`walk-B/r3/js/phone3.js` and `phone3b.js`, results `walk-B/r3/out/phone-390.md`, screenshots `walk-B/r3/shots/`)
+
+- Case 3 and Session 3 at load, after Shift+U, and with every fold open:
+  - page width 390;
+  - no element runs off the page outside a scroll box;
+  - 0 console errors, Google Fonts only, storage empty.
+- Scroll boxes:
+  - Case 3's comparison (820 px in a 304 px box) and Session 3's (780 px) scroll inside their boxes.
+  - Session 3's filed task list (369 px in 260 px) carries "Wider than the screen: scroll sideways" (`session-3-390-docbody-0.png`).
+- The second reviewer's phone notes stand (`walk-B/r2/out/phone-390.md`):
+  - Session 2 has no sideways scroll on the learner's path. The 392 px width appears only after Shift+U with every fold open.
+  - Session 3's slider is 6 px tall (CO-03, not repeated).
+  - The 13 px checkboxes sit in 63 to 87 px labels.
+
+## Findings, continued (drafted by the second reviewer, verified and completed by the third)
+
+### WB-13 · severity 2 · Case 3 sections 1 and 4, and Session 3 core §01, §04, §05 and §07 · owner J (the instructor reads the compliance wording)
+- Where:
+  - `cases/case-3.html`: lead line 1585; "What never reached the tool", lines 1797 and 1798; "The prompts", line 1801; the transcript as pasted (Copy block from line 1814); Task B, line 1838; "Where the human decides", lines 1890 to 1896.
+  - `session-3/index.html`: §01 line 1610; §04 fold line 2111; §05 reveal script lines 4111 to 4117; §07 checklist script line 4401.
+- What:
+  - Case 3 presents the advisor's workflow as one to copy. It has three Copy buttons, a standing instruction that "goes in a project's instructions", and a transcript pasted with every name in it (Meg, David, Ryan, "Meg and David Cole"). Its only data step is withholding the three confidential passages.
+  - The page never says any of the following:
+    - whether a client transcript may go into a tool at all;
+    - that the firm's written policy decides that first;
+    - that the vendor is a service provider the firm must oversee;
+    - that names go in as codes.
+    PEDAGOGY 1.13 requires that frame wherever client NPI is touched.
+  - The note-taker is a tool as well.
+    - The lead says "A note-taker kept a six-turn excerpt of the meeting" (1585). Session 3 §01 says "a note-taker, a tool that records a meeting and writes it up, recorded it" (1610).
+    - So the confidences the advisor keeps "in the file, not in any tool" (turn 4) were recorded by a tool and are held by its vendor.
+    - To a CFP who knows Regulation S-P, two lines then read as false: the heading "What never reached the tool", and "Whether and how to record them is the advisor's call" (1892).
+    - Session 3 makes the point only in appendix C8 (2299): "A note-taker is a recording device with a vendor attached. Two obligations: may the recording be made, and what may the vendor see."
+  - Session 3 teaches the opposite habit.
+    - §05's names question keys "Yes, codes".
+    - Its "No" feedback says: "Codes, with the key kept at the firm and out of anything you paste, are the floor, and your firm's policy may set it higher. Here the names are invented, so the prepared copy shows the codes to show the habit."
+    - So the case page models what the lesson calls below the floor, with the same invented names.
+  - Session 3's own core has four gaps:
+    - "your firm's policy decides" appears only inside the §05 reveal;
+    - the tool as a service provider, and Regulation S-P, appear only in appendix C9 and the footer;
+    - §04's fold says to paste the instruction "into Claude with the transcript attached", one section before §05 teaches the prepared copy;
+    - the §07 checklist has "Identity checks and account numbers never entered the tool" and no line about names.
+- Evidence:
+  - `cases/case-3.html`: grep for "firm policy", "firm's policy", "Regulation S-P", "Reg S-P", "pseudonym", "service provider", "NPI" and "written policy" gives 0 hits. Its one firm reference is "after whatever review the firm requires" (1896, about sending).
+  - `session-3/index.html`: "Regulation S-P" appears only at 1598 (glossary card), 2371 and 2374 (C9), and 2605 and 2606 (footer).
+  - The §05 "No" feedback is at script line 4111.
+  - The transcript as pasted, names included, is in `walk-B/r2/out/c3b-1280.md`, "built text before c1".
+- Fix:
+  - Case 3, "Where the human decides": add a first bullet, in the words RW1 gave Case 1 for WA-03 and with the same chips: "<b>Whether it goes in at all.</b> The names here are invented, so they stayed in. With a real client, your firm's written policy decides first whether a transcript goes into a tool at all, and on which plan, and under Regulation S-P the firm must oversee the vendor as a service provider. If it may go in, the names go in as codes and the key stays at the firm: pseudonymized, not anonymized (Session 3, section 05)."
+  - Case 3: retitle "What never reached the tool" to "What never reached the drafting model", and add: "The note-taker that recorded the meeting did hear them. That recording is client data held by a vendor, the question Session 3's appendix C8 takes up."
+  - Session 3 §04 fold: "or into Claude with a prepared copy of the transcript (section 05)".
+  - Session 3 §05 reveal, last paragraph: add "and the assistant, like the note-taker, is a service provider your firm must oversee under Regulation S-P (Session 4)", with the same chips.
+  - Session 3 §07 checklist: add "Names went in as codes, and the key stayed at the firm."
+
+### WB-14 · severity 2 · Session 3 retrieval bridge, item 2 · owner J (with one sentence from I on Session 2)
+- Where: `session-3/index.html` BRIDGE item 2 (script lines 2845 to 2850), its anchor comment (line 2835), and `WHERE[1]` (line 2868, `../session-2/index.html#sDel`).
+- What: Item 2 asks "What does Session 2 call the saved draft?" The key is (d) "A staged action". The (a) feedback says "Session 2's delegation brief names both", and it does not.
+  - Session 2's §04 (`#sDel`) shows "APPROVAL POINTS" and the report line "a note is staged for the client record".
+  - The noun "staged action" is only on Session 2's glossary card, and that card moves into the Case facts Terms tab at load (WB-06).
+  - So a learner who read every word of Session 2's core flow has never seen the term, and can only guess the item.
+  - After a miss, the link "Look again at Session 2's delegation brief (item 2)" lands on a section without the term.
+  - The strip that prints the keys at load is a separate defect (CO-01 in `P10-cohesion.md`).
+- Evidence:
+  - "staged action" appears 0 times in `walk-B/text/s2-1280.txt` (Session 2 at load) and 0 times in `walk-B/s2-run-1280.md` (every core task done, every key read). It appears once in `walk-B/text/casefacts-s2.txt` (the Terms tab).
+  - My bridge run (`walk-B/r3/out/s3c-1280.md`): "Not quite: (d) ... Session 2's delegation brief names both." Then "3 of 4. Look again at Session 2's delegation brief (item 2)", linking to `#sDel`.
+- Fix: one of two.
+  - (I) Add to Session 2 `#sDel`, after the report key: "What the assistant holds at an approval point, prepared and not yet sent, is a staged action." Keep the item.
+  - (J) Reword the item to what §04 shows ("Where must the assistant stop and ask?", key: an approval point). Change the (a) feedback to: "Session 2's delegation brief names the approval points; its glossary (Case facts, Terms) names the draft held there a staged action."
+
+### WB-15 · severity 3 · Session 3 §00 and the page · owner J (WA-01, WB-06 and WC-06 class, on Session 3)
+- Where: `session-3/index.html` `#s1` line 1548 ("The whole file is behind Case facts, top right; nothing on this page needs it"); glossary card `#gloss` (`data-case-terms`) lines 1568 to 1601.
+- What: At load, the eight terms this session adds and five callbacks move into the Case facts Terms tab. Nothing in the visible flow says so, and line 1548 tells the learner that nothing on the page needs that window.
+- Evidence:
+  - The page text at load (`walk-B/text/s3-1280.txt`) contains "glossary" and "Terms" 0 times.
+  - The Case facts window (`walk-B/text/casefacts-s3.txt`) has the tabs Facts, Map, Terms and Sources. The Terms tab holds "Glossary · eight terms this session adds" (line 121) and "From earlier sessions · five terms this session uses again" (line 138).
+- Fix: line 1548: "The Coles' file is behind Case facts, top right; this page quotes what it needs. The terms this session adds are in the same window, Terms tab."
+
+### WB-16 · severity 3 · Session 3 §01, the copied deliverable · owner J (extends DW-219(a))
+- Where: `session-3/index.html` DELIVERABLE fence (lines 1651 to 1740):
+  - the legend, line 1677 ("The task list carries four marks, three flags and one gap");
+  - the check-log rows "Task list, row 3" (lines 1719 and 1720) and "Task list, rows 6 and 7" (line 1725).
+  The source is Case 3's deliverable, which the injector copies.
+- What: The lesson shows only the documents as filed and sent, in folds. The legend's four marks and the log's row numbers belong to the model's seven-row draft, which the lesson never shows.
+  - Row 3 of the lesson's filed list is the 529 question. So "Task list, row 3: the beneficiary form filed as a CHANGED FACT" points at the wrong row of the only list on the page.
+  - "rows 6 and 7" point past the end of a four-row list.
+  - DW-219(a) records only the legend's "on the right".
+- Evidence: the fence text at the lines given. The §01 reveal shows "Document 3A · as filed" with four rows (`walk-B/r2/out/s3b-1280.md`, `walk-B/r3/out/s3c-1280.md`).
+- Fix:
+  - In the Case 3 source, write the log rows as "Draft task list, row 3 (Case 3 page)".
+  - Give the lesson copy its own legend: "The flags are on the model's drafts, in section 3 of the Case 3 page; below are the documents as filed and sent."
+  - Regenerate.
+
+### WB-17 · severity 3 · Case 3 §2, the count and its feedback · owner J
+- Where: `cases/case-3.html` question line 1632; feedback script line 2134 (the branch for a count of 3 or more).
+- What: The question can be read two ways, and one feedback branch ignores the learner's list.
+  - "How many of your lines are tasks, meaning someone in the six turns agreed to do the thing?" can mean how many I wrote as tasks, or how many pass the test. The bar is labelled "Your tasks", so the page compares against the first reading.
+  - For any count of 3 or more, the feedback says: "The model's first plain attempt did what you did: it wrote '529 adequacy review for Ryan' and 'Model cost of mother's possible assisted-living move'". It does not read the list.
+- Evidence:
+  - The second reviewer's list (`walk-B/r2/out/c3b-1280.md`, count 4) had no line about modelling a cost.
+  - My branch with three lines and no 529 or Ruth line, count 3, got the same sentence. So did "1. Everything" with count 7 (`walk-B/r3/out/c3c-branches-1280.md`).
+  - It fits only a list that holds both lines, as mine did.
+- Fix:
+  - Question: "How many lines on your list did you write as tasks?"
+  - Feedback for 3 or more: "The filed list has two. Any other line you wrote as a task is one nobody agreed to. The model's first plain attempt wrote two such lines, '529 adequacy review for Ryan' and 'Model cost of mother's possible assisted-living move'. Meg asked a question and reported a fact. Neither is a promise."
+
+### WB-18 · severity 3 · Case 3 §2, the comparison note · owner J
+- Where: `cases/case-3.html` line 1640.
+- What: The note says "the verdicts here read this page's extraction, so a verdict can differ from the lesson's where the two summaries differ". They cannot differ.
+  - Session 3's comparison says its extraction column "is the model's task list on the Case 3 page" (line 1636).
+  - Both tables give the same six verdicts: Matches, Kept out, Matches, Differs, Differs, Matches.
+  - So the sentence tells the learner to expect a disagreement that never comes.
+- Evidence: the Case 3 table (`walk-B/r3/out/c3c-1280.md`, "comparison note and table") and the Session 3 table (`walk-B/r3/out/s3c-1280.md`).
+- Fix: "The six rows are the six candidates Session 3 opens with, read against the same extraction."
+
+### WB-19 · severity 3 · Case 3 §2 and Session 3 §01, the row marks · owner J
+- Where: `cases/case-3.html` line 1640 (the "Same call" definition) and the tally script line 2141; `session-3/index.html` line 1636, and script lines 2903 and 2909.
+- What: Row 2 (Emma's debt) is kept out by design. A learner whose list rightly leaves it out can mark it two ways:
+  - "Same call" fits the definition, which includes "or kept out";
+  - "Not on my list" is literally true.
+  The tally counts the second as "missing", so the right call reads as a gap.
+- Evidence:
+  - The second reviewer's Session 3 run had row 2 "Not on my list" and got "3 same call, 1 different, 2 missing" (`walk-B/r2/out/s3b-1280.md`).
+  - My Case 3 branch with "Not on my list" on rows 2 and 5 got "4 same call, 0 different, 2 missing" (`walk-B/r3/out/c3c-branches-1280.md`). In my main run I marked row 2 "Same call", and it counted as same.
+  - The first reviewer's Case 3 run got "3 same call, 2 different, 1 missing".
+- Fix: Under the definition, add "If your list leaves out a row that was kept out, that is the same call." In the tally, count "Not on my list" on row 2 as "kept out, same call".
+
+### WB-20 · severity 3 · Session 3 §06 discussion and the §05 silent run · owner J
+- Where: `session-3/index.html` `#s15`: chip line 2446 ("15 min"), phase strip line 2451 ("Position 2 min · Defence 7 min · Complication 4 min · Re-vote 2 min"). `#offFold`: line 2247 ("Optional: 3 minutes, nobody talks") and line 2253 ("Then, in chat, one line: usable or not, and one sentence it added or stated as settled").
+- What: The solo flow works: vote, "Read the case for each side below, then re-vote", the complication, the re-vote, and the delta line. What is written only for the room:
+  - the minutes. Alone, there is no seven-minute defence to hear, and the section takes about 4 to 6 minutes against the 15 printed;
+  - "in chat", which can mean the room's chat or the Claude chat the step has just opened.
+  Session 2 has "Working alone? ..." (line 2576), and Session 4 has two such lines. Session 3 has none.
+- Evidence: `grep -c -i "working alone"` gives Session 3 0, Session 2 1 and Session 4 2. The §06 runs are in `walk-B/r2/out/s3b-1280.md` and `walk-B/r3/out/s3c-1280.md`.
+- Fix:
+  - Under the phase strip: "Working alone? Read the case for the side you did not vote for and write its strongest sentence, then the complication, then re-vote: about 6 minutes."
+  - In the silent run: "Then write one line for yourself (in class, post it in the room's chat): usable or not, and one sentence it added or stated as settled."
+
+### WB-21 · severity 3 · Session 3 §06, the complication · owner J
+- Where: `session-3/index.html` script line 4304.
+- What: The complication says "which is step two of the verification order you ranked at the start of this session". Nothing on the page is ranked. The bridge's fourth item (line 2857) asks one multiple-choice question, "Of Session 2's four checks, which comes next?". A learner alone looks back for a ranking that does not exist.
+- Evidence: the complication text in `walk-B/r3/out/s3c-1280.md`; bridge item 4 at line 2857.
+- Fix: "which is step two of Session 2's verification order (the bridge's fourth question)".
+- Dropped from the draft: "adding 'now' made it worse" is not a dead reference. The hint asks for three tries, and "Show what works", which prints that result, opens by itself after the third.
+
+### WB-22 · severity 3 · Session 3 §07, the meeting checklist · owner J
+- Where: `session-3/index.html` script line 4398 (`CKL` item 7).
+- What: "Every action item has an owner and a date" reads two ways.
+  - The session's rule (§04 rule 2, line 2114: "ACTION ITEMS, each with an owner and a date if one was given") and Case 3's filed list say a task carries the owner and date the transcript gives, or "owner not given" and "date not given". The filed re-run task has no date and is correct.
+  - Read as a check on the tool's list, item 7 contradicts that rule.
+  - Read as the advisor's own assignment after the meeting, it agrees with Case 3's "Who owns Meg's question" bullet (line 1894, "a task with their own owner and date").
+  The item does not say which reading is meant.
+- Evidence: the checklist fold text; the lines quoted.
+- Fix: "Every action item has an owner and a date: the ones the transcript gives, and the ones you assign, marked as yours."
+
+### WB-23 · severity 3 · Session 3 §04, the lead and the task stem · owner J
+- Where: `session-3/index.html` lines 2080 and 2093.
+- What:
+  - Line 2080 ("Transcription, turning speech into text, is nearly solved.") is a factual claim with no chip, and no record in `SOURCES.md` or `facts/FACTS.json` covers it (PEDAGOGY 1.2).
+  - Line 2093 ("The plain request was ten words and produced the seven failures below.") speaks of one request. The seven failures come from two:
+    - "Turn the transcript above into CRM tasks for the advisor" (capture a1, `cases/case-3.html` line 1884);
+    - "Write a follow-up email to the clients from the advisor" (capture b1, line 1885).
+    Each is ten words. The section's own source line says "the two first-request captures". The draft's "nine words" for a1 was a miscount.
+- Evidence: the lines quoted; grep for "transcription" in `SOURCES.md` and `facts/FACTS.json` finds no supporting record.
+- Fix:
+  - Line 2080: chip the claim to a record, or reword it so it makes no claim ("is the step a person can check fastest").
+  - Line 2093: "The two plain requests, ten words each, produced the seven failures below."
+
+### WB-24 · severity 3 · Case 3 and Session 3, CASE.md part letters · owner J (WA-02, WB-11 and WC-08 class)
+- Where: `cases/case-3.html` lines 1609 ("Cole case file, Parts A, B and O"), 1622 ("Part O"), 1646 and 1649 ("(Part J)") and 1660 ("Part O"); `session-3/index.html` lines 1642 and 1645 ("Confidential (Part J)").
+- What: The learner's Case facts window has no part letters; on Case 3 its tabs are Facts, Map and Sources. "Part J" and "Part O" cannot be opened by anyone outside the repository.
+- Evidence: "Part" appears 0 times in `walk-B/text/casefacts-c3.txt` and in `walk-B/text/casefacts-s3.txt`.
+- Fix: Write "the Coles' file (Case facts)" and "confidential: said in the meeting, kept out of every tool". Regenerate the Session 3 copy.
+
+### WB-25 · severity 3 · Case 3 §6, the closing line · owner J
+- Where: `cases/case-3.html` script line 2267 (the two self-check ticks).
+- What: The commonest wrong rule is "a task has an owner and a deadline", and it would drop the Advisor's re-run, which has no date.
+  - A line stating that rule can honestly tick both boxes: "Mine says somebody agreed to act", and "Mine does not let whoever asked the question own the answer".
+  - The page's model sentence implies the point ("Then, and only then, the owner and the date, as the turn gives them"), but no tick names it.
+- Evidence:
+  - The second reviewer's line: "commits to an action with an owner and a deadline" (`walk-B/r2/out/c3b-1280.md`, t-next).
+  - My owner-and-deadline branch (`walk-B/r3/out/c3c-branches-1280.md`): the same two ticks, nothing else.
+- Fix: Add a third tick: "Mine does not need a date or an owner before a line counts: the re-run has no date and is still a task."
+
+### WB-26 · severity 3 · Case 3, the printed minutes · owner J (the instructor sets what a chip counts)
+- Where: `cases/case-3.html` header ("29 minutes, then Session 3") and the section chips (3, 6, 5, 12, 2, 1).
+- What: Pass J measured 29.7 minutes from the words visible at load (`passes/pass-J-handback.md` line 66). Each lock opens more:
+  - §2 grows from 556 to 1,349 words in my run (the comparison);
+  - §3 grows from 859 to 1,325, or 1,800 with the check-log fold (both email versions and their flags).
+  A learner alone who reads what the locks open and writes the three-minute list the page asks for needs about 36 minutes (35 to 37): §2 about 10 against 6, §3 about 8 to 9 against 5. PEDAGOGY §4 puts a case page at 20 to 30 minutes.
+- Evidence: words after my answers, 6,278 across the six sections (`walk-B/r3/out/c3c-1280.md`, "words per section"); the measure at load, with every key, and with every fold (`walk-B/r3/js/measure.js`: 4,391, 6,571 and 6,747); the clock below.
+- Fix: One of three:
+  - reprint §2 as 9 and §3 as 8 (header 35);
+  - or move the comparison's last column and the email's as-sent copy into folds labelled by what they hold;
+  - or apply the instructor's rule on what a chip counts (question 2).
+
+### WB-27 · severity 3 · Session 3 §02, the tries log · owner J (J-V06's class, in the learner's own log)
+- Where: `session-3/index.html` script lines 3423 and 3424 (the margin readout) and line 3447 (the tries-log row).
+- What: The margin readout calls any margin under 12% "a coin flip the assistant will not disclose". The tries log ticks any try where D3 ranks first, however close, and adds "(the plan description leads)".
+  - The readout is replaced by the next try. The log row stays.
+  - So a learner's coin-flip win stands in their record as a success.
+  - That learner then reads in §06 that "adding 'now' to the question made it worse". Their own "now" question was ticked.
+- Evidence: from `walk-B/r3/out/s3c-1280.md`, my second try, "Can David convert to Roth inside his Dunmore plan now?":
+  - readout: "1.4%: the top two passages are under 12% apart. A ranking this close is a coin flip the assistant will not disclose."
+  - log, still shown after the third try: "✓ Can David convert to Roth inside his Dunmore plan now?: D3 first, 23.5 to 23.2 (the plan description leads)".
+  J-V06 (P9-verify-J) is the same class in `works()`, the 4.9% example called "most reliable".
+- Fix: In line 3447, when the margin is under 12%, show no tick. Write "D3 first by 1.4%: a coin flip, not a fix", and count the try without a success.
+
+## Clock: minutes as a learner alone, against the printed figure
+
+Reading at about 215 to 220 words a minute, plus the time each task takes. The printed figures are the pages' own chips.
+
+| Page | Printed | As a learner alone | Basis |
+|---|---|---|---|
+| Case 2 | 32 (4, 5, 9, 10, 2, 2) | about 36 | 5,707 words once every lock is open (4,239 at load), about 26 min, plus about 10 min of tasks (sort, call, twelve flags, prediction, check, line). First reviewer's run and measure. |
+| Session 2, core | 61 (7, 10, 8, 5, 7, 6, 15, 3) | about 60 to 63 | 6,954 words with every key (3,541 at load), about 32 min, plus about 28 min of tasks. The discussion takes about 6 alone, not 15, which hides overruns in §01 and §04. First reviewer's run; the core text at load re-read in full by the third reviewer. |
+| Case 3 | 29 (3, 6, 5, 12, 2, 1) | about 36 (35 to 37) | Brief 3.5; your call 10 (transcript, three-minute list, count, six marks, about 790 words of comparison); deliverable 8 to 9; how it was built 12; check 2.5; continue 1. Second and third reviewers' runs agree. Over PEDAGOGY §4's 20 to 30 (WB-26). |
+| Session 3, core | 60 (7, 10, 6, 4, 7, 6, 15, 5) | about 60 with folds closed; about 73 with every core fold opened | About 8,040 words visible after the answers (3,437 at load), plus about 2,430 more in the core folds. By section, folds closed: §00 6, §01 12.5, §02 9, §03 3.5, §04 8.5, §05 8.5, §06 4 to 6, §07 6.5. §01, §02, §04 and §05 each run 2 to 3 min over their chips; the discussion runs about 9 under when alone. |
+
+## Continuity, per hand-off (at 8832580)
+
+- **Session 1 to Session 2: holds.**
+  - Session 2's bridge asks four multiple-choice items on Session 1's core (§02, §03, §04, §05). The keys rest on those sections with the same answers, and each wrong answer names its section. Session 1 is unchanged from 4476b2e at this commit.
+  - Session 1's pointer (line 2670) matches Session 2's §01 to §05: "Session 2 starts from one such answer in a client email: you write the request so the answer can be checked, decide what a tool may do without you, and run four checks on a citation."
+  - Unlike the pointers of Sessions 2 and 3, it does not mention the bridge. Like every pointer, it does not name the next case page (walk-C question 2).
+- **Case 2 to Session 2: partly holds.**
+  - Holds: the deliverable is generated from the case, and the four statements, the call and the key are the same. "If you have already worked it there, answer again here" covers the repeat.
+  - Breaks: Case 2 says the lesson opens on the four statements, but Session 2 opens with the bridge, and the button skips the bridge (WB-12, WC-01). The fence copies WB-01's wrong reason and WB-03's "only" into Session 2.
+- **Session 2 to Session 3: holds, except one bridge item.**
+  - Session 2's pointer (line 2712, "opens with four retrieval questions and then Case 3 ...") matches Session 3's §00 bridge and §01.
+  - The "It then measures how often a model is still wrong when it reads documents you handed it" clause matches §02 and §03.
+  - The readings for Session 3 (Wolfram on embeddings, Claude projects, Kitces on note-takers) are the ones §02 and §04 use.
+  - Bridge items 1, 3 and 4 rest on Session 2's core with the same answers.
+  - Item 2 rests on a term Session 2 shows only in its Terms tab, and its link sends the learner to a section without the term (WB-14).
+  - The strip prints the keys at load (CO-01).
+  - The bridge reaches one session back, where PEDAGOGY 3.4 says two (walk-C question 3).
+- **Case 3 to Session 3: partly holds.**
+  - Holds:
+    - the same six turns (one source), the same six rows with the same verdicts, and the same filed list and email;
+    - the case's "The lesson asks again, and it can change" is kept ("write it again from memory"), and the lesson's three-words question is new, as S3-P7-16 asked;
+    - the lesson delivers what the case's last paragraph promises: how a retriever finds the line (§02), where a grounded answer can still be wrong (§03), and what a note-taker keeps and drops (§04).
+  - Breaks:
+    - the button lands past the bridge, and the case says "The lesson opens on these same six turns" (WC-01);
+    - the case says the verdicts "can differ" (WB-18);
+    - the copied legend and log describe a draft the lesson does not show (WB-16);
+    - the case pastes names where the lesson says codes are the floor, and calls the confidences untouched by any tool after a note-taker recorded them (WB-13).
+- **Session 3 to Session 4: holds.**
+  - Session 3's pointer (line 2541, "It opens with four questions on this session, then Case 4: the Coles' file and the breach clock") matches Session 4's "Session 3 Recall: Four Questions" (line 3916) and §01 "The Client File, Pseudonymized, and the Breach Clock" (line 3995).
+  - The pointer does not name the Case 4 page (walk-C question 2).
+  - Session 4's pseudonymization rests on Session 3 §05, which Case 3 contradicts (WB-13).
+
+## Questions for the instructor
+
+1. Case pages model a workflow a learner can copy. Should Case 3's "How it was built" show the prepared copy with codes that Session 3 §05 teaches, or keep the invented names with one sentence saying why they stayed (WB-13)? Should the note-taker's own recording (a vendor holding the confidences) be named in the case, or left to Session 3's appendix C8? The same question stands for any case page that pastes the household by name.
+2. What does a minute chip count: the words visible at load (Pass J measured Case 3 at 29.7 and Session 3's core at 54.3 that way), or what a learner reads once each lock opens its key? On the second basis, Case 3 takes about 36 minutes against PEDAGOGY §4's 20 to 30 (WB-26). In Session 3's core, §01, §02, §04 and §05 each run 2 to 3 minutes over their chips, offset only because the 15-minute discussion takes about 6 alone.
+3. Should every core discussion carry a "Working alone?" line, as Sessions 2 and 4 do and Session 3 does not (WB-20)? And should its chip read "15 in class, about 6 alone"?
+4. Should Session 3's bridge test "staged action", a term Session 2 shows only in the Terms tab, or should the item move to what Session 2's §04 shows in the flow, the approval point (WB-14)?
+5. Two wordings only the instructor can settle, once for every page: the 1959 applicable age (WB-03; the statute's two clauses both reach 1959, and T.D. 10001 reserves the paragraph), and the duty-of-care sentence on Session 2 §03 (WB-10).
+
+## Not checked
+
+- Case 2 and Session 2 were not walked again task by task after the first reviewer. The third reviewer re-read Session 2's core text at load in full. For the tasks, this file relies on the first reviewer's runs (`walk-B/c2-run-1280.md`, `walk-B/c2-branches.md`, `walk-B/s2-run-1280.md`), with every quoted string of WB-01 to WB-12 re-checked at 8832580.
+- The second reviewer's P7 and verify-J checks on Session 3 (S3-P7-08 to 11, 16 to 18, 20 and 26) were not re-run one by one.
+- The appendix of Sessions 2 and 3, beyond the lines the core points to.
+- The silent run in a live Claude account. The captured outputs were read instead, as the page offers.
+- Keyboard-only and screen-reader passes, print views ("Print the two filed documents"), browsers other than headless Chromium, and real phones.
+- Instructor notes, polls and run sheets for Sessions 2 and 3.
+- Session 4 beyond its opening and bridge. The Session 3 to 4 hand-off rests on the pointer and headings read here, and on walk-C and verify-K.
+- Live re-verification of FACTS and SOURCES records. Only the records themselves were read.
+
+Status: COMPLETE (2026-12-12). The worktree was removed after this file was written.
