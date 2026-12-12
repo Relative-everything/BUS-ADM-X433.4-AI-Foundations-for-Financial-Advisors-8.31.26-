@@ -2260,7 +2260,7 @@ If a heading has nothing under it, write "none".</pre>
       <li>Open Claude in another tab.</li>
       <li>Under prompt 1 below, click Copy the letter prompt with the prepared copy.</li>
       <li>Paste into Claude and send. If you have no Claude, or the run stalls, open the captured output under prompt 1 and read that instead; it was run on the file copy, so it shows what the preparation prevents.</li>
-      <li>Read the result against the prepared copy. Then, in chat, one line: usable or not, and one sentence it added or stated as settled.</li>
+      <li>Read the result against the prepared copy. Then write one line for yourself (in class, post it in the room&rsquo;s chat): usable or not, and one sentence it added or stated as settled.</li>
     </ol>
   </div>
   <h4 style="margin-top:22px">Three prompts that take the prepared summary and nothing else</h4>
@@ -2469,6 +2469,11 @@ then a list of every element where my answer was thin.</pre>
     <p class="hint">Your first vote locks. Read the case for each side, then re-vote. Answer for what you actually do, not what you would recommend.</p>
     <div class="row" id="voteBtns"></div>
     <div id="voteOut" class="mpanel"><span class="hd">Vote one</span><span class="nil">Commit to a position.</span></div>
+    <!-- Working alone (WB-20): opens with the first vote, the show button or Shift+U, before the case for each side. Nothing typed here is kept or marked. -->
+    <div id="voteAlone" class="keyhide" style="display:none;margin-top:14px">
+      <label class="plab" for="voteAloneTxt">Working alone? Read the case for a side you did not vote for, below, and write its strongest sentence here before you read the complication. Then re-vote.</label>
+      <textarea id="voteAloneTxt" style="min-height:66px" placeholder="One sentence for the other side. Nothing here is kept or marked."></textarea>
+    </div>
     <div id="defence" class="mpanel keyhide" style="display:none"></div>
     <div class="row" id="revoteBtns" style="margin-top:16px;display:none"></div>
     <div id="revoteOut" class="mpanel keyhide" style="display:none"></div>
@@ -4335,9 +4340,10 @@ function showDefence(){
   '<span class="good">If you voted "check more":</span> a citation converts an unfalsifiable claim into a falsifiable one. Before grounding you could only assess plausibility. Now you can open the document. That is what section 02 showed: opening the top passage put a date on the memo, '+COLEv('memoDate')+', and a reader who knew the plan had been amended since could see it was out of date.<br><br>'+
   '<span class="good">If you voted "check the same":</span> your verification protocol is a property of your process, not of the output format. If it did not change when you adopted the tool, that is a defensible position and the burden is on the other two sides.<br><br>'+
   '<span class="good">If you voted "check less":</span> the presence of a source is read by a busy professional as evidence the source was consulted. Magesh et al. measured tools making claims their own cited sources did not support, a failure only visible to someone who opens the citation, which is the thing the citation makes you feel you need not do.<br><br>'+
-  '<span class="hd">The complication</span><span class="flag">Every failure you saw in this session was fully cited. The number on screen: in section 02 the 2024 memo ranked first, '+S2R.a+' against '+S2R.b+' for the 2026 plan description, a margin of '+S2R.m+'% that looks safe, and adding \u201cnow\u201d to the question made it worse. The memo advised converting '+COLEm('memoConversion')+' on the premise that the Dunmore plan does not permit in-plan conversion, and that premise ended on '+COLEv('spdAmended')+'. It was retrieved accurately and quoted accurately, and the one document that is current, the 2026 plan description, ranked second and was never the passage the model answered from. Not one of those failures would have been caught by opening the citation and confirming the passage says what the model said it says, which is step two of the verification order you ranked at the start of this session. Checking the citation harder would not have helped. What catches it is step three, still current, and no citation carries the date of the document that replaced it. Only knowing which document should have been there would help.</span>';
+  '<span class="hd">The complication</span><span class="flag">Every failure you saw in this session was fully cited. The number on screen: in section 02 the 2024 memo ranked first, '+S2R.a+' against '+S2R.b+' for the 2026 plan description, a margin of '+S2R.m+'% that looks safe, and adding \u201cnow\u201d to the question made it worse. The memo advised converting '+COLEm('memoConversion')+' on the premise that the Dunmore plan does not permit in-plan conversion, and that premise ended on '+COLEv('spdAmended')+'. It was retrieved accurately and quoted accurately, and the one document that is current, the 2026 plan description, ranked second and was never the passage the model answered from. Not one of those failures would have been caught by opening the citation and confirming the passage says what the model said it says, which is step two of Session 2\u2019s verification order (the bridge\u2019s fourth question). Checking the citation harder would not have helped. What catches it is step three, still current, and no citation carries the date of the document that replaced it. Only knowing which document should have been there would help.</span>';
  D.style.display='block';
  var A=$('s15After');if(A)A.style.display='block';
+ var VA=$('voteAlone');if(VA)VA.style.display='block';
  var RB=$('revoteBtns');if(RB)RB.style.display='';
 }
 function showRevote(){
@@ -4348,7 +4354,7 @@ function showRevote(){
  if(v1===null||v2===null){h+='<span class="nil">Both votes required to compute a delta.</span>'}
  else{
   h+='Vote one: '+esc(VOTES[v1].t)+'  \u2192  Vote two: '+esc(VOTES[v2].t)+'<br><br>';
-  h+=moved?'<span class="good">You moved. Say out loud which sentence moved you; that sentence is the finding, not the vote.</span>'
+  h+=moved?'<span class="good">You moved. Name the sentence that moved you (in class, say it out loud): that sentence is the finding, not the vote.</span>'
           :'<span class="good">Zero delta. That is a finding, not a failure: you held a position under evidence, which is what this course asks you to do with model output.</span>';
  }
  R.className='mpanel has keyhide';R.innerHTML=h;R.style.display='block';
@@ -4429,7 +4435,7 @@ var CKL=[
  {g:'Before',t:'The prep prompt has the file attached and says: answer only from these documents.'},
  {g:'During',t:'The recording is running before anything substantive is said.'},
  {g:'After',t:'The summary is read against the transcript before it goes anywhere.'},
- {g:'After',t:'Every action item has an owner and a date.'},
+ {g:'After',t:'Every action item has an owner and a date: the ones the transcript gives, and the ones you assign, marked as yours.'},
  {g:'After',t:'The recap states each point as asserted, decided, or still open.'},
  {g:'After',t:'The basis entry is written the same day: options considered, the reason, the client\u2019s response.'},
  {g:'After',t:'Identity checks and account numbers never entered the tool.'},
