@@ -940,6 +940,9 @@ a.btn{text-decoration:none;display:inline-block}
 .ck4 .kc.mine::after{content:"your first move";display:block;font-weight:600;margin-top:4px}
 .ck4 .kc.x b,.ck4 .kc.x span{text-decoration:line-through}
 .doc .cf-fix{white-space:normal}
+/* In a document the correction follows its flag with no space between them, so a flag that may
+   not wrap carries the correction's first word past a narrow column (Session 2's copy at 390 px). */
+.doc .cf-flag{white-space:normal}
 @media screen{
 #deliverable.cf-hide .cf-flag{background:none;border-bottom:0;padding:0;font-weight:inherit;white-space:normal}
 #deliverable.cf-hide .cf-flag::before{content:none}
