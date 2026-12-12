@@ -17,3 +17,10 @@ Status: IN PROGRESS (started 2026-12-12).
 ## Findings
 
 (appended as the walk proceeds)
+
+Resumed 2026-12-12 by a second reviewer after the first stopped at a usage limit (the file held only the
+header above). The worktree was re-created detached at 0bd0dad ("HEAD is now at 0bd0dad WIP Pass L ...").
+0bd0dad changes only `pass-L-progress.md` over ea06101, so the two pages are Pass L's ea06101 state. Pass L
+branched from 959e338, so the worktree's Session 4 and hub are older than main; both were read from the MAIN
+checkout with `git show HEAD:` (main HEAD 13a47c4). Scratch: `/tmp/claude-0/s/941159040808/scratchpad/walk-D/`.
+
