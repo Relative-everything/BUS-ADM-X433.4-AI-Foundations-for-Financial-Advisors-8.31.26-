@@ -5,7 +5,7 @@ the next run overwrites it.** To change an entry, change `SOURCES.md`. To change
 a reference count, change where the corpus cites the source — the counts here are
 read off the chips, never typed.
 
-**174 works, 918 references across 11 lessons.** 158 are
+**174 works, 917 references across 11 lessons.** 158 are
 cited by at least one claim; 16 are listed by a lesson without carrying a
 chip, and the reason each is exempt — or is not — is in the second table.
 
@@ -110,8 +110,8 @@ Per-token input and output rates by model, cache-hit and batch discounts.
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **14** |
-| Cited in | S0.1 `#s1` ×3 · S0.1 `#s10` · S1 `#s1` ×2 · S1 `#s5` ×3 · S2 `#s3` · S3 `#sRag` ×2 · S4 `#sWS` · S4 `#sCR` |
+| **Total references** | **15** |
+| Cited in | S0.1 `#s1` ×3 · S0.1 `#s10` · S1 `#s1` ×2 · S1 `#s5` ×3 · S2 `#s3` · S3 `#s1` · S3 `#sRag` ×2 · S4 `#sWS` · S4 `#sCR` |
 
 What the context window contains, how turns accumulate, that all of it is counted as input, and the vendor's statement that accuracy and recall degrade as the token count grows. The page gives the direction of the degradation and no threshold, turn count or rate. Also the history the page and its announcement posts give: 9K tokens in March 2023, 100K in May 2023, 200K in November 2023, one million by default on current models, about 555,000 words; and the sentence "As token count grows, accuracy and recall degrade, a phenomenon known as context rot."
 
@@ -2979,8 +2979,8 @@ The statutory source of the applicable age for required minimum distributions; n
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
-| **Total references** | **9** |
-| Cited in | S2 `#s9` · S2 `#s12d` · S3 `#s10` ×2 · S3 `#s11` ×3 · S5 `#s6` ×2 |
+| **Total references** | **7** |
+| Cited in | S2 `#s9` · S2 `#s12d` · S3 `#s11` ×3 · S5 `#s6` ×2 |
 
 n = 2,906 advisors, 95% at fee-only RIA or dually registered firms. 52.2% using AI search and generative language, 42.9% using AI notetaking.
 
