@@ -225,6 +225,41 @@ for (const lesson of LESSONS) {
   await page.waitForTimeout(150);
   ok(await earned(page) === 0 && await cues() === 0, 'session-4 C1 after Shift+U a real press on a stamp, a claim, a bucket or the memo run earns nothing', (await earned(page)) + ' check(s), ' + (await cues()) + ' cue(s)');
   await ctx.close(); }
+/* ---- Session 4, Pass RK (P9-K-02 to 05, 08): a show spends what it opens and nothing after it earns, each show is
+   spent once its task is committed, two locks name what is missing, and section 07's cue waits for both of its steps ---- */
+{ const { ctx, page } = await open('session-4', 1440); const click = sel => page.locator(sel).first().click({ timeout: 5000 });
+  const cue = g => page.evaluate(g => !!document.querySelector('[data-gate="' + g + '"].done'), g);
+  const say = id => page.evaluate(id => document.getElementById(id).textContent, id);
+  const off = sel => page.evaluate(sel => document.querySelector(sel).disabled, sel);
+  const crowd = async () => { await click('#redGuessY');
+    await page.evaluate(() => document.querySelectorAll('#redText button').forEach((b, i) => { if (b._s && b._s.k && b.getAttribute('aria-pressed') === 'false') b.setAttribute('data-test-k', i); }));
+    for (const h of await page.$$('#redText button[data-test-k]')) await h.click(); };
+  await click('#s1Crowd > summary'); await click('#redMiss'); await crowd(); await click('#redCopy'); await page.waitForTimeout(100);
+  ok(!(await cue('g3')) && await off('#redMiss'), 'session-4 C1 the crowd fold\'s "Show the key without answering" is spent, and a copy after it ticks no cue', 'g3 ' + (await cue('g3')));
+  await page.reload({ waitUntil: 'load' }); await page.waitForTimeout(200);
+  await click('#s1Crowd > summary'); await crowd(); await click('#redCopy'); await page.waitForTimeout(100);
+  ok(await cue('g3') && await off('#redMiss'), 'session-4 C3 the crowd fold\'s copy at 9 of 9 ticks its cue and spends the show', 'g3 ' + (await cue('g3')));
+  await page.locator('#tierbar [data-level="2"]').click(); await page.waitForTimeout(250);
+  if (!(await row(page, 'sAnon'))) { await page.locator('#tierbar [data-core]').click(); await page.waitForTimeout(250); }
+  await click('#anonShow'); await click('#anonReset'); for (let i = 0; i < 8; i++) await click('#anonStampS');
+  let r = await row(page, 'sAnon');
+  ok(r && r.n === '0/1' && !(await cue('ga6')) && await off('#anonShow'), 'session-4 C1 D1 Start again after "Show the key without answering" gives a practice run that earns nothing', JSON.stringify(r) + ', ga6 ' + (await cue('ga6')));
+  await page.locator('#mmGuess').focus(); await page.keyboard.press('ArrowRight'); await click('#mmLock');
+  await click('#wsC1 .qbtns button'); await click('#wsC2 .qbtns button'); await click('#voteBtns .sdv');
+  const spent = [await off('#mmSkip'), await off('#staleShow'), await off('#voteShow')];
+  ok(spent.every(Boolean), 'session-4 D5, D6 and section 06 spend their show once the answer is committed', JSON.stringify(spent));
+  await click('#injE button'); await click('#injF button'); await click('#injLock');
+  ok(/^Still missing: switch 3 \(send email as you\) and a prediction\./.test(await say('injMsg')), 'session-4 C2 section 05 "Lock my settings" names what is missing', (await say('injMsg')).slice(0, 70));
+  await click('#vcRows .vcrow .pkrow button'); await click('#vCheck');
+  ok(/^Still missing: locks 2 to 6\./.test(await say('vcMsg')), 'session-4 C2 D3 "Lock my six" names the locks still open', (await say('vcMsg')).slice(0, 60));
+  await click('#polDraft button'); await click('#polStamp'); await page.waitForTimeout(100);
+  const g10a = await cue('g10'); r = await row(page, 's9');
+  await page.fill('#closeAns', 'In: a pseudonymized file\nWhere: the plan the firm signed\nCheck: every rule traced\nKeep: the record'); await click('#closeGo'); await page.waitForTimeout(100);
+  ok(r.n === '1/1' && !g10a && await cue('g10'), 'session-4 C3 section 07: the flags earn the row, and the cue ticks only once the four lines are locked too', r.n + ', cue after flags ' + g10a + ', after lines ' + (await cue('g10')));
+  await page.reload({ waitUntil: 'load' }); await page.waitForTimeout(200);
+  await page.keyboard.press('Shift+U'); await page.waitForTimeout(300); await page.locator('#redCopy').first().click({ timeout: 3000, force: true }).catch(() => {}); await page.waitForTimeout(100);
+  ok(!(await cue('g3')), 'session-4 C1 after Shift+U the crowd fold\'s copy ticks no cue', 'g3 ' + (await cue('g3')));
+  await ctx.close(); }
 /* ---- Session 5 (rebuilt in Pass G; one control standard, instructor decision 2026-12-10) ---- */
 { const { ctx, page } = await open('session-5', 1440); const click = sel => page.locator(sel).first().click({ timeout: 5000 });
   const cues = () => page.evaluate(() => document.querySelectorAll('.check.done').length);

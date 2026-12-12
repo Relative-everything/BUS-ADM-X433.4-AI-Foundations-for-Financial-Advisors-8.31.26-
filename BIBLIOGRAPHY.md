@@ -9,7 +9,7 @@ read off the chips, never typed.
 cited by at least one claim; 16 are listed by a lesson without carrying a
 chip, and the reason each is exempt — or is not — is in the second table.
 
-**28 records carry at least one field this repository could not verify, and
+**27 records carry at least one field this repository could not verify, and
 every one of them is printed below as `[UNVERIFIED, needs source]` rather than omitted.** The
 rendered footer in a lesson omits an unknown field, because a footer in which
 thirty entries shout about a missing publisher helps nobody. This file is where a
@@ -2007,13 +2007,13 @@ IBM's release on the Cost of a Data Breach Report 2026: 602 organisations, breac
 | Publisher | Illinois Compiled Statutes |
 | Link | <https://www.ilga.gov/Documents/legislation/ilcs/documents/081505300K10.htm> |
 | Published | *not applicable* |
-| Last retrieved | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
-| Confidence | M |
+| Confidence | H |
 | **Total references** | **1** |
 | Cited in | case-4 `#built` |
 
-Notice to affected Illinois residents "in the most expedient time possible and without unreasonable delay"; notice to the Attorney General when more than 500 Illinois residents are affected by a single breach.
+Notice to affected Illinois residents "in the most expedient time possible and without unreasonable delay"; notice to the Attorney General when a single breach requires notice to more than 500 Illinois residents, 815 ILCS 530/10(e)(2).
 
 ### Illinois General Assembly
 
