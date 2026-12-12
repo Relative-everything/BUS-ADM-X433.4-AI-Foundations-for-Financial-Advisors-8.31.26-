@@ -107,3 +107,14 @@ Case 5 (b412152, Pass RS's regeneration), so the branches were read too (`git re
 - What: P7 C-02 ("the tier table on Cases 1 to 5 lists three tiers ... and never names Fable, while S1 #s14b calls Opus 'the upper tier' and Fable 'the top tier'") was fixed on Case 1 only (D-301). The five case pages now disagree with one another: Case 1 says "this page makes no claim about what Haiku 5.5, Opus 5.5 or Fable 5.2 would have written"; Cases 2 to 5 name three models and leave the top tier out of the table and the clause. Not a regression; not registered for Cases 2 to 5 either.
 - Evidence: model-name tally per page (`claude-fable-5-2` once on Case 1, 0 on Cases 2 to 5).
 - Fix: the Fable 5.2 row and the "makes no claim" clause on Cases 2 to 5 from FACTS `claude-api-price-fable-5-2`, as D-301 did for Case 1.
+
+## Third reviewer (resumed 2026-12-12)
+
+The second reviewer also stopped at a usage limit, after the re-check note above and before writing any row
+from CO-13: its drafts were left in `/tmp/claude-0/s/941159040808/scratchpad/cohesion/write/` (`recheck.json`,
+`newrows.md`) and were never appended here. A third reviewer re-created the worktree (removed with `--force`,
+re-added detached: "HEAD is now at 0fdd345 Overhaul: merge Pass RS ... at 482ac2c") and re-checks every row
+above and every draft row with its own scripts (`/tmp/claude-0/s/941159040808/scratchpad/cohesion/js3/`,
+outputs in `out3/`) before anything is written below. A draft row is written here only once it reproduces;
+the third reviewer's own rows follow. Branch tips read 2026-12-12: L 1ce99ca, RI 7ac7764, RJ 47a0f5a,
+RK d5fc2df, RR1 747f28f, RW1 d9d85e9, RW2 69103ee, RX 2b4860a (L, RI, RJ and RX are WIP commits).
