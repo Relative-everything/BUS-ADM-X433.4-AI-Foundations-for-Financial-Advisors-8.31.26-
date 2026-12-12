@@ -54,9 +54,10 @@ Minutes, C1 to C10, reprinted on 2026-12-11 to the measured work, and C9 on 2026
 
 ## Verified facts for this session
 
-One line per record in `facts/FACTS.json` whose `applies_to` includes session-3 (25 records, in registry order, rewritten from the registry on 2026-12-09; FACTS:finra-2027-oversight-report added 2026-12-12, when its `applies_to` gained session-3). Say nothing aloud about a price, plan, model, survey or rule that is not on this card, and re-check the card against its sources the week before.
+One line per record in `facts/FACTS.json` whose `applies_to` includes session-3 (26 records, in registry order, rewritten from the registry on 2026-12-09; FACTS:finra-2027-oversight-report added 2026-12-12, when its `applies_to` gained session-3, and FACTS:claude-api-price-fable-5-2 the same day, when Case 3's tier table gained the top tier). Say nothing aloud about a price, plan, model, survey or rule that is not on this card, and re-check the card against its sources the week before.
 
 - FACTS:claude-api-price-fable-5-1 (H, retrieved 2026-12-07): Claude Fable 5.1 API price per million tokens. $10 input / $50 output. Source: Claude API pricing (platform.claude.com), https://platform.claude.com/docs/en/about-claude/pricing
+- FACTS:claude-api-price-fable-5-2 (H, retrieved 2026-12-07): Claude Fable 5.2 API price per million tokens. $8 input / $40 output. Source: Claude API pricing (platform.claude.com), https://platform.claude.com/docs/en/about-claude/pricing
 - FACTS:claude-api-price-opus-5-5 (H, retrieved 2026-12-07): Claude Opus 5.5 API price per million tokens. $4 input / $20 output. Source: Claude API pricing (platform.claude.com), https://platform.claude.com/docs/en/about-claude/pricing
 - FACTS:claude-api-price-sonnet-5-5 (H, retrieved 2026-12-07): Claude Sonnet 5.5 API price per million tokens. $2 input / $10 output. Source: Claude API pricing (platform.claude.com), https://platform.claude.com/docs/en/about-claude/pricing
 - FACTS:claude-api-price-haiku-5-5 (H, retrieved 2026-12-07): Claude Haiku 5.5 API price per million tokens, tiered by prompt length. $0.10 / $0.50 for prompts up to 100K tokens; $0.50 / $2.50 for prompts over 100K. Source: Claude API pricing (platform.claude.com), https://platform.claude.com/docs/en/about-claude/pricing
