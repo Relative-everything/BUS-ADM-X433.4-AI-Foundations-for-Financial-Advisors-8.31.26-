@@ -125,6 +125,8 @@ Closing check, minutes 156 to 159, written; it is the last step of section 05 an
 
 Close, minutes 159 to 161: the improved versions and the packages go back to each builder through the course site; say where the course materials live; then open the closed panel under the closing check, "Five sessions, one workflow", on the shared screen and read its last line: the model you used this term will be replaced, and the five habits do not depend on which one answers. Thank them. The night ends at minute 161 with 19 minutes of buffer.
 
+For a student working alone the page carries two lines, with no due date or submission step. Under the Part 2 panel in the opening section: take the meeting-prep brief package in Appendices E7 to E9 as the stranger's package (or swap with a colleague), write changes.txt for it, and give the 8-minute talk aloud against Appendix E1's clock. Under the closing check ("On your own from here"): what the two parts ask, and next, run the Part 1 package cold again after a week, add a model gate, and set a re-test date before its model's not-sooner-than date (section 02). In the room, neither needs reading aloud. Whether that Part 2 route is the course's is still open (the December 2026 hand-back asks).
+
 ## Presentation logistics (2027)
 
 The Fall 2026 figures ("about 80" minutes of presentations, "six minutes, five beats", "ten
