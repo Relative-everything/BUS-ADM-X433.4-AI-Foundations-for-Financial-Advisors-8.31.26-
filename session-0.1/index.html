@@ -1584,9 +1584,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <ul>
     <li>Keep your Claude account open in a second tab and move between the two.</li>
     <li>Take the sections in any order; no section waits for another. The arrow keys step from section to section, and each Work along cue turns green when its task is done.</li>
-    <li>Every section opens with a question. Answer it before you read on. A wrong guess is intended: it is the quickest way to find out what a setting does, and the page shows you the distance between your answer and the product&rsquo;s. Every question also has a <b>Show the key without answering</b> button, so nothing here can hold you up.</li>
+    <li>Every section opens with a question. Answer it before you read on. A wrong guess is intended: it is the quickest way to find out what a setting does, and the page shows you the distance between your answer and the product&rsquo;s. Every question with a key also has a <b>Show the key without answering</b> button, so nothing here can hold you up.</li>
     <li>Put no real client information into any of it. The starter text on this page is synthetic, and so is the household behind the Case facts button.</li>
-    <li><span class="lgd h">H</span>, <span class="lgd m">M</span> or <span class="lgd l">L</span> beside a claim is its confidence label: H verified against the cited source, M from a secondary source or a stated relationship, L an illustrative construction, not a published figure. The Sources tab in <b>Case facts</b> lists every source.</li>
+    <li><span class="lgd h">H</span>, <span class="lgd m">M</span> or <span class="lgd l">L</span> beside a claim is its confidence label. H: directly verified against the cited source. M: reported by a secondary source, or derived from a stated relationship with the derivation shown. L: illustrative construction, not a published figure. The Sources tab in <b>Case facts</b> lists every source this page cites.</li>
     <li>This page forgets everything when it reloads: the green cues, your answers, the numbers you typed. Keep the tab open, and write down what you want to keep.</li>
   </ul></div>
 
@@ -2095,7 +2095,7 @@ description: Rewrites a pasted passage as a plain-English summary for a client. 
     <li>In a regular new chat, send: <code>What is the code word?</code> Claude should not know it.</li>
   </ol>
 
-  <div class="check" data-gate="g7"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Done when you have asked a regular chat for the code word. Say what it answered.<div class="row" style="margin-top:10px"><button type="button" class="btn mini ghost" data-done="g7" data-obs="g7yes">The regular chat did not know the code word</button><button type="button" class="btn mini ghost" data-done="g7" data-obs="g7no">It knew it</button></div><p class="obs hidden" id="g7yes">That shows only that the code word did not reach the new chat. A code word typed in a regular chat would not reach it either, unless memory or the Search and reference chats switch brought it in (section 08). What incognito changes shows in your history: look through your recent chats, and the regular chat from step 5 is there, while the incognito chat is not. <span class="conf h" data-src="src-claude-incognito">H</span></p><p class="obs hidden" id="g7no">Then something carried it. Check that the first chat showed the Incognito label and the dark border before you typed, and that you asked in a new chat, not the same one.</p></div></div>
+  <div class="check" data-gate="g7"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Done when you have asked a regular chat for the code word. Say what it answered.<div class="row" style="margin-top:10px"><button type="button" class="btn mini ghost" data-done="g7" data-obs="g7yes">The regular chat did not know the code word</button><button type="button" class="btn mini ghost" data-done="g7" data-obs="g7no">It knew it</button></div><p class="obs hidden" id="g7yes">That shows only that the code word did not reach the new chat. A code word typed in a regular chat would not reach it either, unless memory or the Search and reference chats switch brought it in (section 08). <span class="conf h" data-src="src-memory">H</span> What incognito changes shows in your history: look through your recent chats, and the regular chat from step 5 is there, while the incognito chat is not. <span class="conf h" data-src="src-claude-incognito">H</span></p><p class="obs hidden" id="g7no">Then something carried it. Check that the first chat showed the Incognito label and the dark border before you typed, and that you asked in a new chat, not the same one.</p></div></div>
 </section>
 
 <section class="slide" id="s8" data-nav="Memory">
@@ -2400,7 +2400,7 @@ description: Rewrites a pasted passage as a plain-English summary for a client. 
     </div>
     <p style="font-size:var(--fs-label)"><b>Check every price, plan feature and setting against your own screen.</b> The plan, price, model and data-setting facts on this page were read on <span data-fact-date="claude-plans">7 December 2026</span>, and the menu steps were read in the Claude Help Center on 7 and 8 December 2026. Menus move, and your screen wins.</p>
 
-    <p class="stamp">Last updated 2026-12-11. <a href="../changelog/index.html">What changed</a> &middot; <a href="../index.html">Course hub</a></p>
+    <p class="stamp">Last updated 2026-12-12. <a href="../changelog/index.html">What changed</a> &middot; <a href="../index.html">Course hub</a></p>
   </div>
 </footer>
 <script>
