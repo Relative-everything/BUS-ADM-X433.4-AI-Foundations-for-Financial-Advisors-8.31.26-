@@ -118,3 +118,171 @@ above and every draft row with its own scripts (`/tmp/claude-0/s/941159040808/sc
 outputs in `out3/`) before anything is written below. A draft row is written here only once it reproduces;
 the third reviewer's own rows follow. Branch tips read 2026-12-12: L 1ce99ca, RI 7ac7764, RJ 47a0f5a,
 RK d5fc2df, RR1 747f28f, RW1 d9d85e9, RW2 69103ee, RX 2b4860a (L, RI, RJ and RX are WIP commits).
+
+### Re-check of CO-01 to CO-12 (third reviewer, own scripts, 2026-12-12)
+
+Scripts: `js3/sweep.js` (control sweep, `out3/sweep-all.json`), `js3/gloss.js` (`out3/gloss.txt`), `js3/tips.js`,
+`js3/ovrw.js`, `js3/apxorder.js`, `js3/selguard.js`; branch-tip pages copied with `git show <branch>:<path>` into
+`/tmp/claude-0/s/941159040808/scratchpad/cohesion/tips/` (L 1ce99ca, RI 7ac7764, RJ 47a0f5a, RK d5fc2df, RW1 d9d85e9,
+RW2 69103ee, RX 50d4002 when last read).
+
+- CO-01: reproduces at 0fdd345 (2875 `var NAME=['Done','Staged action','Misgrounding','Currency next']`). It is
+  **J-V09** of `P9-verify-J.md` (line 399), so it is kept here only because `P9-walk-B.md` cites CO-01, and it is
+  left out of this read's result. Fixed on `overhaul/pass-RJ` (2882 to 2887: `TOPIC=['Fifth part','Where it stops',
+  'Failure type','Next check']` until an item locks).
+- CO-02: reproduces (`js3/ovrw.js`, label visible V or hidden h, before and after Shift+U): Sessions 0.1, 1, 2 "VV"
+  down to 721, "hh" at 720; Sessions 3, 4, 5 "VV" down to 860, "hV" from 859 (hidden, then the bottom-right badge);
+  Cases 1 to 5 "VV" down to 861, "hh" from 860. On the tips: Pass L moves Session 5 and Case 5 to "VV" down to 860
+  and "hh" from 859, the reference rule; RI, RJ, RK, RW1 and RW2 keep their page's behaviour. Four behaviours if
+  Pass L merges alone.
+- CO-03: re-scoped. Session 3 `#grSl` (180x6) is **J-V04** (`P9-verify-J.md` 260), not repeated. At 0fdd345 at 390
+  with every key shown: Session 5 eight ranges 6 px, Case 5 `#brDay` 304x6, Session 5 `#caseBtn.casefab` 84x29, Case
+  5 `#caseBtn` 86x25, Session 5 E10 ports 129x36 and 182x36, Session 5 `#outlineToggle` 65x25 (65x40 on Sessions 1
+  to 4). On the Pass L tip all are 40 px or more except `#outlineToggle`, still 65x25.
+- CO-04: reproduces at 0fdd345 (`NAV.cf-tabs` scrollWidth 595 in a 350 box, no `tabindex`, no cue). **Fixed on the
+  Pass L tip** (case-5.html 980 `.cf-tabs{flex-wrap:wrap;overflow-x:visible}`); open at 0fdd345 until L merges.
+- CO-05: reproduces: "de-identif" 17 times on Session 5 at 0fdd345 and at the L tip. The second reviewer's extension
+  holds: Session 1's card-sort feedback (2803) says "De-identification removes the combination, not the name", Session
+  2's bridge item 3 (3840, 3863) and `session-2-polls.md` 44 quote it.
+- CO-06: reproduces at 0fdd345 and on the RK tip ("De-identifying" 2, "anonymis" 3). Extension: `session-4-teaching-
+  aid.md` 17, 69 ("Live work-along: de-identify a client transcript") and 126; and the page spells "compliance
+  programme" twice (4606, 11083) beside the glossary's "Incident response program".
+- CO-07, CO-08, CO-09: reproduce at 0fdd345 and at the L tip (Baseline row, "approval hold" 1 and "staged action" 0,
+  Frontier row unchanged; Session 2 B8 "frontier tier" 1).
+- CO-10: reproduces (`out3/gloss.txt`). Extension, owner K: Session 4's glossary counts **NPI** and **Pseudonymized**
+  among "the twelve terms this session adds", though Session 1's core glossary defines NPI ("Client information that
+  is not public. Regulation S-P is the rule that protects it (Session 4).") and Session 3's core glossary defines
+  Pseudonymize; Session 4 has no "From earlier sessions" block, which Sessions 1 and 3 have.
+- CO-11: reproduces on the pages at 0fdd345 and on the RK and L tips (Session 4's nine appendix terms untagged;
+  Session 5 tags "(Appendix E7)"; Session 5 tabs Facts, Map, Sources). The MAINTAINING sentence is corrected on
+  `overhaul/pass-RX` 50d4002 ("MAINTAINING's Terms tab sentence names Sessions 1 to 4 (CO-11)").
+- CO-12: reproduces for Cases 2 to 4 (`claude-fable-5-2` 0 times at 0fdd345 and on the RI, RJ and RK tips); Case 5
+  carries the Fable row on the L tip.
+
+### CO-13 · severity 2 · Final Project post restates the course rule with "fully de-identified" · owner J
+- Where: `instructor-notes/session-3-canvas-posts.md` line 42 (Post 3, the Part 1 announcement), last sentence.
+- What: "No real client data or identifying information enters any AI tool at any point in this course: synthetic or
+  fully de-identified facts only." This is P7 C-11's sentence, which Pass J removed from the page (Session 3 now says
+  "Every exercise here runs on synthetic facts."); the post the instructor pastes to the class still carries it. It
+  contradicts PEDAGOGY 1.4 ("a de-identified real household is still identifying in a narrow market") and Session 4's
+  glossary, and it is the one place a learner reads the rule with a real-data route left open.
+- Evidence: grep "fully de-identified" over pages and notes at 0fdd345: this line only; the same on `overhaul/pass-RJ`.
+- Fix: end the post with the hub's sentence word for word: "No real client data or personally identifying
+  information enters any AI tool at any point in this course, including the record of how you built your project."
+
+### CO-14 · severity 3 · two closing pointers skip the next page's opening questions · owner RH (H)
+- Where: `session-0.1/index.html` 2308 ("Open Case 1 first": "Case 1 is the first thing Session 1 starts from");
+  `session-1/index.html` 2678 ("Handoff to Session 2": "Session 2 starts from one such answer in a client email").
+- What: Session 1 opens with "Four questions from the setup page" and Session 2 with four questions on Session 1;
+  the case comes second. Sessions 2 (2720), 3 (2549) and 4 (5203) say so in their pointers ("opens with four
+  retrieval questions and then Case 3"; "opens with four questions on this session, then Case 4"; "opens with
+  recall questions on the sessions so far, then Case 5"). P9-walk-B noted the Session 1 half in its continuity log
+  (line 405) without a row; the Session 0.1 half is not noted anywhere.
+- Evidence: the quoted lines; `out3/v_session-1_index.txt` (the bridge precedes sCase); unchanged on the RW1 and RW2 tips.
+- Fix: 0.1: "Session 1 opens with four questions on this page, then Case 1: a finished intake summary and risk-profile
+  letter, set up as a problem." Session 1: "Session 2 opens with four questions on this session, then one such answer
+  in a client email: ..."
+
+### CO-15 · severity 3 · the two course recaps name Sessions 1 and 2 differently · owner instructor, then J or L
+- Where: `session-3/index.html` 1553 to 1554; `session-5/index.html` 4227 to 4228 (`#e5Back`).
+- What: Session 3: "Session 1. The model predicts rather than knows." / "Session 2. It samples a plausible answer
+  rather than computing the true one." Session 5: "Session 1, sampling. The same question can return a different
+  answer on each run ..." / "Session 2, the prompt. Say who the tool is writing as, the task ...". P9-walk-B (line 179)
+  judged Session 3's line a fair quote of Session 2's lede, and it is; the issue is that the course's two recaps put
+  sampling in different sessions, and Session 1's glossary is where Sampling is defined.
+- Evidence: the quoted lines at 0fdd345, unchanged on the RJ and L tips.
+- Fix: pick one: Session 3's spiral line for Session 2 becomes "Session 2. A prompt that can be checked, and four
+  checks on what comes back." (or Session 5's Session 1 line names prediction and sampling together).
+
+### CO-16 · severity 3 · Session 1 appendix A6 switches are 26 px at 390 · owner RH (H)
+- Where: `session-1/index.html` 495 to 496 (`.smod .sh{display:flex;...}`, `.smod .sh input{width:17px;height:17px}`);
+  the nine switches built at 4051 in `#s8` (A6 "Sampler lab", advanced).
+- What: Decision 2 sets 40 px tap targets at 390. Each switch is a 318x26 label around a 17x17 checkbox. The 640 px
+  rule (1042) lists `.ci label` and other controls but not `.smod .sh`. P9-verify-H measured Session 1 at appendix
+  level 2 only, so A6 (level 3) was not measured.
+- Evidence: `js3/sweep.js` at 390 after "+ Advanced" and Shift+U: 9 x `INPUT:checkbox` h26 in s8; `js3/tips.js`
+  `#s8 label.sh 318x26` at 0fdd345 and on the RW2 tip.
+- Fix: add `.smod .sh{min-height:40px}` to the `@media (max-width:640px)` rule at 1042.
+
+### CO-17 · severity 3 · Session 4's Shift+U fires with a menu focused · owner K
+- Where: `session-4/index.html` 5901 (`if(tg==='TEXTAREA'||tg==='INPUT'||(ae&&ae.isContentEditable))return;`).
+- What: every other page's guard also returns on `SELECT` (Session 5's lacks it at 0fdd345 but has no menu; the L tip
+  adds it). Session 4's only menu is the live console's model menu `#lmModel`. With it focused, Shift+U shows every
+  key, one way; on Session 1, which carries the same console, the same press does nothing. DW-064 (closed) fixed the
+  text-input half of this in September.
+- Evidence: `js3/selguard.js`: Session 4 at 0fdd345 and on the RK tip, focus `lmModel`, Shift+U: label "Every key
+  shown", `body.reveal`, 10 keys open; Session 1: label unchanged, 0 keys.
+- Fix: `if(tg==='TEXTAREA'||tg==='INPUT'||tg==='SELECT'||(ae&&ae.isContentEditable))return;` at 5901.
+
+### CO-18 · severity 3 · Rule 206(4)-7's record entry against browser read B40 · owner K (SOURCES row), J (notes)
+- Where: `SOURCES.md` `src-advisers-206-4-7` (2138 to 2153): `last_retrieved: [UNVERIFIED, needs source]`,
+  "NOT RETRIEVED", confidence M, scope ending "the AI-use policy and the record of its annual review are themselves
+  required records"; `instructor-notes/session-3.md` 48; Session 4 chip M at 11083.
+- What: `browser-read-results.md` A22 and B40 (2026-12-08, eCFR "up to date as of 12/07/2026") read the rule:
+  (a) written policies, (b) annual review, (c) a designated person; "The section says nothing about records"; the
+  record duty is 204-2(a)(17); "M can rise to H". No pass has applied B40: the entry is unchanged at 0fdd345 and on
+  every branch tip (L, RI, RJ, RK, RR1, RW1, RW2, RX), and the Session 3 note still asks the instructor to "Read ...
+  Advisers Act Rule 206(4)-7 and record the text ... before teaching C9". The pages' own sentences (Session 3 C9,
+  Session 4 5197 and 11083) agree with B40; the record behind them does not. DW-269 and DW-270 still list the
+  206(4)-7 sentences as unverified.
+- Fix: in SOURCES, the scope's last clause becomes "the compliance policies, including any AI-use policy adopted under
+  them, and the record of their annual review are required records under Rule 204-2(a)(17)", with `retrieval_note`
+  citing B40; confidence H if the instructor accepts the browser read (B40 says it can rise); regenerate the footers;
+  Session 3 note 48 drops the 206(4)-7 half; DW-269 and DW-270 updated. `last_verified` stays for the instructor.
+
+### CO-19 · severity 3 · the depth bar shows two pressed buttons on Sessions 4 and 5 · owner K, L, I
+- Where: `#tierbar` (`session-2` 1623, `session-4` 3913, `session-5` 3160); reference `session-1` 1621 and `session-3`
+  1543.
+- What: at load (Core only) Session 1 fills one button ("Core only", teal), outlines the remembered depth ("+ Standard"
+  class `mem`), sets `aria-pressed="true"` on Core only and prints "Core only: appendix hidden. 60 core minutes.";
+  Session 3 fills one and sets `aria-pressed` (S3-P7-19, fixed by Pass J). Session 2 fills one and sets no
+  `aria-pressed`. Sessions 4 and 5 fill two: "+ Standard" class `on` (amber, rgb(122,78,0)) and "Core only" class
+  `core on` (teal), with no `aria-pressed`, so a learner reads both depths as selected. P9-verify-K (282) saw this
+  and did not report it. Unchanged on the RI, RK and L tips.
+- Evidence: `js3/tips.js` at 1280, class, `aria-pressed` and background of each button, base and tips.
+- Fix: Session 1's state on every lesson: one `on` button, the remembered depth as `mem`, `aria-pressed` on all four,
+  and the one-line status.
+
+### CO-20 · severity 3 · appendix numbers out of page order on Sessions 4 and 5 · owner K, L
+- Where: `session-4/index.html` 4997 (`sDF`, "D4 · Deepfake callers", `data-insert-after="s5"`); `session-5/index.html`
+  3513 (E3), 3756 (E2), 3854 (E1), all `data-insert-after="s1"`.
+- What: Sessions 1, 2 and 3 number their appendices in page order (A1 to A10, B1 to B10, C1 to C10). Session 4 reads
+  D1, D2, D3, D5, D6, D7, D8, D9, D4, D10, in the page and in its "Appendix contents" list; Session 5 reads E3, E4,
+  E7, E8, E9, E2, E6, E1, E10, E11. A learner looking for "Appendix E1" (the rehearsal) finds it eighth.
+- Evidence: `js3/apxorder.js` at "+ Advanced": DOM order and the contents list, 0fdd345 and the RK and L tips (same).
+- Fix: renumber in page order (Session 4: D4 becomes D9 and D5 to D9 become D4 to D8; Session 5 in the order shown),
+  with the notes, polls, teaching aids and glossary tags that cite the numbers; or record in DECISIONS that the
+  numbers are fixed labels.
+
+### CO-21 · severity 3 · Session 2 puts two appendix sections before its case · owner I
+- Where: `session-2/index.html` 1681 (`#s1`, "B1 · Next token", foundational) and 1734 (`#s2`, "B2 · Laplace",
+  advanced), both `data-insert-after="s0"`.
+- What: PEDAGOGY 3.12: "Each session begins on its case opener." With any appendix depth on, Session 2 reads bridge,
+  B1, B2, then Case 2; on Sessions 1, 3, 4 and 5 every appendix section comes after the case opener and the
+  appendix contents block. A learner who picks "Foundational" before starting meets a Session 1 deep dive before the
+  case.
+- Evidence: `js3/apxorder.js`: "[s0] B1 B2 [sCase] [apx] B3 ..."; same on the RI tip.
+- Fix: `data-insert-after="apx"` for both (their back links, DW-284, still return to the bridge), or a DECISIONS line
+  saying the bridge's deep dives sit beside it by design.
+
+### CO-22 · severity 2 · Session 5 defines "cold run" so that the learner's own selfcheck is not one · owner L
+- Where: `session-5/index.html` 3206 ("Why a stranger. The builder's memory fills every gap in the builder's own
+  package. Only a cold run (a first run by someone who has only the written package) finds them."), glossary 3241
+  to 3242 ("Handoff package", "Cold run: A first run by someone who has only the written package and none of the
+  builder's memory.").
+- What: everywhere else the selfcheck is the builder's own cold run. Session 2's core assignment card (2690, section
+  07) and its checklist (3760: "selfcheck.txt records my own cold run"), Session 3's Part 1 card (2528: "two synthetic
+  samples and your own cold run"), Session 4's package card (5217) and Session 5's own appendix E7 (3607) say "The
+  selfcheck.txt is your own cold run: a fresh chat or project with memory off, following only readme.txt"; Session
+  4's D10 (5256) says "What you know fills every gap in your own package, so only a cold run finds them. Your
+  selfcheck.txt is that cold run, done before anyone else opens the package."; the Part 1 Canvas post
+  (`session-3-canvas-posts.md` 42) says the same. Session 5's core makes D10's argument and concludes the opposite:
+  only someone else's first run counts. A learner who finished selfcheck.txt the week before is told by the last
+  core page that the builder cannot do one. Session 5 also lists Cold run and Handoff package among "the twelve
+  terms this session adds", though Session 2's core section 07 introduced both and Sessions 3 and 4 use them.
+- Evidence: the quoted lines; `out3/core_session-5_index.txt` 33, 52, 55 (core) against `out3/apx_session-5_index.txt`
+  52 (E7); unchanged on the L tip (3233, 3269). Not in P7 or P9.
+- Fix: Session 5 3206: "The builder's memory fills gaps the builder cannot see. A cold run, from the written package
+  alone with memory off, finds some: yours first (selfcheck.txt), then a stranger's." Glossary: "Cold run (Session 2,
+  section 07): a run from the written package alone, with memory off; selfcheck.txt is yours, the stranger's is the
+  test." and tag "Handoff package (Session 2, section 07)".
