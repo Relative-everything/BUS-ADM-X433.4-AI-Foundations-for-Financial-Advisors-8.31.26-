@@ -4007,7 +4007,7 @@ var BR2=[
       b.parentNode.lastChild.innerHTML=(mine?'<b>'+(ok?'✓':'✗')+' You: '+(on?'cut or rewrite':'keep')+'.</b> ':'')+'<b>Key: '+x.kw+'.</b> '+x.w+(mine&&!ok?' '+(on?(x.x||''):(x.m||'')):'')});
     var o=$('tplOut');o.className='out has';
     o.innerHTML='<p style="margin:0 0 8px"><b>'+(mine?'You matched '+n+' of 8. ':'')+'Keep lines 3, 5 and 7; cut or rewrite the rest.</b> A dashed outline marks a line the key changes.</p><p style="margin:0">Nothing in the eight lines says what counts as done. That is the fifth element, and it is the last row of the builder below.</p>'+
-      '<p style="margin:8px 0 0"><b>Where the template stands on the builder&rsquo;s five rows.</b> Persona: gestured at (line 1 is a costume; line 7 names the reader, half of what the specified level asks). Task: absent; no line says what to do. Context: specified and checkable (lines 2, 3 and 5; line 3 makes it checkable). Format: between gestured at and specified; line 4 gives a length and nothing on shape. Done: absent.</p>';
+      '<p style="margin:8px 0 0"><b>Where the template stands on the builder&rsquo;s five rows.</b> Persona: gestured at (line 1 is a costume; line 7 names the reader, half of what the specified level asks). Task: absent; no line says what to do. Context: specified and checkable (lines 2, 3 and 5; line 3 makes it checkable). Format: gestured at; line 4 gives a length and nothing on shape, and the specified level asks for both. Done: absent.</p>';
     if(mine&&typeof mark==='function')mark('g5')}
   var off=stdShow('tplSkip',$('tplLock'),function(){if(!lock)key(false)});
   $('tplLock').onclick=function(){if(!lock){off();key(true)}};
