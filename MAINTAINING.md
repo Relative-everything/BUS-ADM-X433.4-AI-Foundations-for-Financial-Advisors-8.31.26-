@@ -779,7 +779,9 @@ against the rendered page:
 - The selected tab is marked three ways that are not colour, plus
   `aria-selected`.
 - **The Terms tab.** A page that carries a glossary card marked `data-case-terms`
-  (Session 1 today) gets a third tab at load, and the card is moved into it.
+  (Sessions 1 to 4 on 2026-12-12; Session 5's glossary is not marked, so its
+  panel has Facts, Map and Sources only) gets a third tab at load, and the card
+  is moved into it.
   The card is still written in the page, so the generated block stays the same
   in every file and a page with no script shows the card where it was written.
   A new session's glossary needs only that attribute. (The script finds the card by
