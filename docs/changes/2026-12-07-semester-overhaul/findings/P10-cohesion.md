@@ -6,15 +6,24 @@ Read-only, 2026-12-11. Worktree at `0fdd345` ("Overhaul: merge Pass RS ... at 48
 
 Status: in progress (written as the review goes; sections are filled in order).
 
+Resumed 2026-12-12 by a second reviewer after the first stopped at a usage limit. The worktree was removed
+with `--force` and re-created detached at 0fdd345 ("HEAD is now at 0fdd345 Overhaul: merge Pass RS ...").
+Every row CO-01 to CO-12 below is re-checked against the source and in Chromium by the second reviewer's own
+scripts (`/tmp/claude-0/s/941159040808/scratchpad/cohesion/js2/`, outputs in `out2/`); where a re-check
+changed a row, the row says so. New rows start at CO-13.
+
 ## State of the pages at 0fdd345 (which passes are still in flight)
 
-`git -C VT log --oneline -1 -- <page>` and the branches:
+`git -C VT log --oneline -1 -- <page>` names the merge commit 0fdd345 for every page but Session 5 and
+Case 5 (b412152, Pass RS's regeneration), so the branches were read too (`git rev-list --count 0fdd345..overhaul/<pass>`,
+`git diff --stat 0fdd345...overhaul/<pass>`, re-read 2026-12-12):
 
-- Merged at 0fdd345: Passes H, RH (0.1, S1, C1), I (S2, C2), J (S3, C3), K (S4, C4), S, RS (hub, README, MAINTAINING), RD (records).
+- Merged at 0fdd345: Passes H, RH (0.1, S1, C1), I (S2, C2), J (S3, C3), K (S4, C4), S, RS (hub, README, MAINTAINING), RD and D (records).
 - **Unmerged, still changing pages** (judged as they stand and flagged):
-  - Pass L (`overhaul/pass-L` e884aaa, 12 commits from 959e338): `session-5/index.html`, `cases/case-5.html` and the three Session 5 notes are at their Pass G state plus RS's case-fence regeneration (last commit b412152; notes 0e5fec9). Pass L's bridge, Shift+U and break fixes are not at 0fdd345.
-  - Pass RW1 (`c6520c7`, Case 1 and Session 0.1) and RW2 (`5671d65`, Session 1 and its notes): walk-A fixes not merged.
-  - Passes RI (S2, C2), RK (S4, C4), RX (hub, README, MAINTAINING) and RR1 (records) branch from 0fdd345 and have no commits yet.
+  - Pass L (`overhaul/pass-L` 0bd0dad, a WIP commit, 14 commits from 959e338): `session-5/index.html` (580 lines changed), `cases/case-5.html`, the three Session 5 notes and the teaching aid. At 0fdd345 Session 5 and Case 5 are at their Pass G state plus RS's case-fence regeneration (b412152). Pass L's bridge, Shift+U, break and tap-target fixes are not at 0fdd345.
+  - Pass RW1 (74c6a8d, WIP: Case 1, Session 0.1, their notes, SOURCES) and RW2 (4a1b930: Session 1, its notes, `build-cardsort.mjs`): walk-A fixes not merged.
+  - Pass RI (78365f8, WIP: Session 2, Case 2), RK (708ed4b, WIP: Session 4, Case 4, two Session 4 notes), RX (8ffbebd, WIP: hub, README, MAINTAINING); RR1 (records only).
+  - Session 3 and Case 3 are the only pages no unmerged pass touches.
 
 ## Findings (appended as confirmed)
 

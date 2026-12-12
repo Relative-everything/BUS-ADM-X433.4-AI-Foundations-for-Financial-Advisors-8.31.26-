@@ -201,3 +201,212 @@ run"; external sources beyond the repo's records (no web reads); SEC 204-2 left 
 beyond their bridge and opening.
 
 Status: complete (third verifier, 2026-12-11).
+
+## Fourth verifier: re-check and completion (2026-12-12)
+
+The third verifier's file reads "complete" but its run stopped before it handed back, so the coordinator
+recorded the file as partial. A fourth verifier re-created the detached checkout at f65c0c9 (git status
+clean), re-ran the gate, re-checked every row J-V01 to J-V07 and the claims in the third verifier's report
+against the source and in Chromium, and adds what it finds below. Scratch:
+`/tmp/claude-0/s/941159040808/scratchpad/p9-J/v4/`. Rows below are written as the checks run; the closing
+table of this section supersedes the third verifier's final table where they differ.
+
+
+### Gate, re-run on f65c0c9 (fourth verifier)
+
+`gate-any.sh` from the detached checkout; logs in `/tmp/claude-0/s/941159040808/scratchpad/gate-logs/verify-J__/`.
+One non-zero exit, the same as the second and third verifiers found:
+
+- `test-editorial-regions` RC=1: "FAIL  T7   R11 exclusion reproduces the recorded A9 baseline exactly / session-3:
+  classifier gives 0/0, baseline records 1/0"; "summary: 8 passed, 1 failed". Red by design under standing rule 11
+  (the baseline is re-recorded at merge; main re-recorded it at 306f96c).
+
+Every other script exited 0: `verify-browser.mjs` "summary: 0 failure(s)"; `docs/next-term/checks.mjs` "summary: 0
+failure(s)"; `test-outline.mjs` 108 PASS, 0 FAIL ("outline and earned checks behave as checkpoint 3 asks"). `git
+status` in the checkout was clean before and after.
+
+### Learner harness, re-run
+
+The third verifier's harness (`p9-J/v3/run-s3.js`, paths right, wrong, show, empty and Shift+U, at 1280x800 and
+390x844) was re-run unchanged. Its output (`p9-J/v4/rr-*.jsonl`) is identical to the third verifier's apart from
+the order of the two font requests: right and wrong paths 18 of 18 rows; show path 0 rows and 0 cues; empty locks
+decline in their status line and earn nothing; Shift+U ignored in a textarea, label "Every key shown" on the
+page, one-way; 0 console errors, 0 storage, only Google Fonts requests, 0 page overflow at either size. Added
+here: the C5 cue g7 ("Lock your five, then open every stage") is earned when the five stages are opened with
+Enter after a lock (outline "C5 · Workflow 1/1") and not after "Show the key without answering" (0/1), with no
+errors (`p9-J/v4/js/g7.js`).
+
+### J-V01 to J-V07, re-checked
+
+- **J-V01, confirmed, severity kept at 2.** `session-3/index.html` 2327 (C9 lede): "no FINRA notice through 30
+  November 2026 answers it. So the firm decides, in writing"; 2337 (question 2 stem, above the lock): "If no rule
+  decides it, your firm does."; 2348 (paragraph under the task, visible at load): "No rule or guidance answering
+  either appears in its notices through Notice 26-25". Question 1's key is d, "No period for AI summaries". The base
+  (959e338) already printed the paragraph, so the leak is older than the pass, but the lede clause and the question
+  2 stem are this pass's text (`git diff 959e338..f65c0c9`). Precedent: P7 rated appendix leaks 3 (P7-04, P7-05,
+  S3-P7-16); this one is kept at 2 because the pass rewrote this task to fix it (S3-P7-01 to 04) and its rewrite
+  states the key above the question, which breaks PEDAGOGY 1.10 ("Answer panels hide behind explicit reveal
+  controls") for the task as a whole.
+- **J-V02, confirmed.** `cases/case-3.html` 2079 "or use the other button to see the file’s order without
+  answering."; 2227 "or use the other button to see the advisor’s flags without marking."; 2251 "or use the other
+  button to see the three runs without answering." The standard line ends "or use the other button to see the key
+  without answering." (2148 and 2265 already do).
+- **J-V03, confirmed as written; deliberate.** `#c3Lock` declines only an empty textarea
+  (`data-commit-needs="textarea"`, line 1625); a list with no pick locks and the answer line prints "No pick
+  given." The editor's judgment call 13 says the case lock needs only a written line. Kept at 3.
+- **J-V04, confirmed, scoped.** At 390x844 with every appendix section shown and every fold open, every button in
+  a pick row and every mini button is at least 40 px high, and the checkboxes in C3 and in the s16 checklist sit
+  in labels 304x42 to 316x87. Under 40 px: the 18 C1 map terms (`#s2 g.mp`, `role="button"`, `tabindex="0"`), 44 to
+  126 px wide and 12 to 22 px high; and the core s6 slider `#grSl`, 180x6, beside its 110x48 number field
+  `#grNum`. The brief's rule names pick rows and mini buttons, so the editor's "targets under 40 px at 390: zero"
+  holds for those and not for every control (`p9-J/v4/js/tap.js`, `tap2.js`).
+- **J-V05, confirmed, pre-existing.** Core s10 line 2083 prints "42.9% of respondents to the March 2026 T3 survey";
+  appendix C7 (s11, after s10) then asks "Type the number you expect, out of 100, then lock." Base line 2059 printed
+  the same figure.
+- **J-V06, confirmed.** Line 3431: "What works most reliably is a word from the plan document itself: ... a margin
+  of [4.9]%, under the 12% line this page flags", while line 3433 shows "Naming the document works too" winning 34.9
+  to 27.7. "Most reliably" is said of the narrower of the two working queries.
+- **J-V07, confirmed, and it reaches the notes.** `facts/FACTS.json` finra-2027-oversight-report applies_to
+  ["session-1","session-4"]; Session 3 carries 0 `data-fact` references to it and two hand-written `src-finra2027`
+  chips (2348, 2370). The notes' "Verified facts for this session" card lists the 24 records whose applies_to
+  includes session-3 and so omits it, while the notes' C9 line ("key d: ... FINRA's 2027 oversight report says its
+  rules apply when firms use AI") and the page key rest on it.
+
+### J-V08 (new) · severity 3 · Session 3 · glossary moved out of the flow with no pointer
+
+- Where: `session-3/index.html` 1564 `<div class="panel" id="gloss" data-case-terms>` (this pass, P6 D7); the
+  case-viewer script 1352 to 1375 moves the card into Case facts > Terms at load. Line 1544 (s1): "The whole file is
+  behind Case facts, top right; nothing on this page needs it." Bridge item 2 feedback d, line 2846 (this pass):
+  "This session’s glossary uses the same term for a change to a client record ...".
+- What: at load the card "Glossary · eight terms this session adds" (467 words) is in `#casePanelTerms`, not in
+  `#s1`; nothing in the page flow says where it went, and the one line about Case facts tells the learner the page
+  does not need it. The pass's own bridge feedback then sends the learner to "this session’s glossary". The core
+  defines most of its terms inline where first used (grounding and RAG in s1 and s4; index, retriever and margin in
+  s4; source line in sCase; standing instruction in s10), which is why this is 3 and not walkthrough A's 2 for the
+  same move on Session 1 (WA-01): "embedding" in s4's source line and "extraction" in sCase's are not defined in the
+  flow, and "pseudonymize" never appears in the visible core.
+- Evidence: `p9-J/v4/js/gloss.js` at 1280: parent `casePanelTerms`, height 0 in the flow, Case facts tabs "Facts,
+  Map, Terms, Sources"; `js/terms.js`: no "glossary" or "Terms tab" in any core section's visible text. Same move on
+  Sessions 1 and 2 at f65c0c9 and Sessions 1 to 4 at main 526f1a1 (Pass K added the attribute to Session 4).
+- Fix: in `#s1`, change the file bullet to "The file. The Coles, in the case section next. The whole file, and this
+  session's glossary (Case facts, Terms tab), are top right." and in line 2846 write "This session’s glossary (Case
+  facts, Terms tab) uses ...". Match whatever wording RW2 settles for WA-01 on Session 1.
+
+### J-V05, extended (still pre-existing)
+
+The C7 key is also printed inside C7 itself: the section's source paragraph, line 2212, visible at load under
+the task, reads "T3 and Inside Information (March 2026): the 42.9%, the tool shares and the ratings". The same
+words are at 959e338 (line 2185). P7 did not list this leak (S3-P7-12 is about the chip labels only).
+
+### J-V09 (new) · severity 2 · Session 3 core s1 · the bridge strip names every key before any pick
+
+- Where: `session-3/index.html` 2863 `var NAME=['Done','Staged action','Misgrounding','Currency next'];`
+  (this pass, `git diff 959e338..f65c0c9`, s3.diff line 1174), drawn into `#bridgeStrip` (1559 to 1560) by
+  `paint()`, which runs at load.
+- What: under the four "no notes" retrieval items the strip reads, before anything is picked, "1 Done not yet,
+  2 Staged action not yet, 3 Misgrounding not yet, 4 Currency next not yet". Items 2, 3 and 4 have option
+  texts "(d) A staged action.", "(a) Misgrounding." and "(c) Currency: is it still operative?", so three of the
+  four keys are printed word for word beside their questions, and item 1's key is named ("Done", the fifth
+  part). The bridge is the session's first commit and the core retrieval practice instructor answer 2 asked
+  for; PEDAGOGY 1.10 ("Answer panels hide behind explicit reveal controls") and 3.2 (commit before being told).
+  The optional bridge poll in `session-3-polls.md` (lines 32 to 46) is undermined the same way, since the room
+  has the page open. Session 5's strip, the component this one copies (comment at 2826 to 2833), labels its
+  stops by session ("Predicts", "Shape it", ...), not by key; Sessions 1, 2 and 4 have no strip.
+- Evidence: Chromium at load, 1280x800 and 390x844 (`p9-J/v4/js/strip.js`, `js/strips.js`): `#bridgeStrip`
+  innerText "1 Done not yet 2 Staged action not yet 3 Misgrounding not yet 4 Currency next not yet", 44 px tall,
+  the only strip on either page that shows key text at load. 390 screenshot `p9-J/v4/shots/s3core-s1.png`
+  (sheet-08). Unchanged on main at 526f1a1 (merged at e2b53a4). The second and third verifiers screenshotted
+  the bridge in its reveal state and did not see it.
+- Fix: label the cells by question until each item locks, then by key. For example
+  `var TOPIC=['Fifth part','Saved draft','Failure type','Next check'], NAME=[...as now];` and in `paint()`
+  use `(m?NAME[k]:TOPIC[k])` for the cell text, so "1 Fifth part not yet" becomes "1 Done ✓" (or "✗") on the
+  pick and "1 Done shown" after the show button or Shift+U.
+
+### Decision 1, re-measured (fourth verifier)
+
+Method: each section's `innerText` at load in Chromium at 1280x800 (closed folds excluded, figure and SVG text
+included), words / 200 plus the task minutes the section states (`p9-J/v4/js/meas.js`, outputs
+`m4-s3-core.jsonl`, `m4-s3-std.jsonl`, `m4-c3.jsonl`). Including SVG labels raises C1 and C9 by about half a
+minute against the third verifier's figures; nothing else moves.
+
+| page | measured / printed | total |
+|---|---|---|
+| Session 3 core, Core only | s1 6.77/7, sCase 7.56/10, s4 5.96/6, s6 2.62/4, s10 6.44/7, sOff 4.28/6, s15 15.53/15, s16 5.03/5 | 54.2 against 60; at or under the printed figure. Printed: "60 min, 8 core sections", line 1760 "run in about 60 minutes", budget table 2570 "Core 60 + appendix 71", break 10 (2568) |
+| Session 3 appendix, + Standard | C1 9.61/10, C2 7.91/8, C3 7.10/7, C4 5.02/5, C5 5.92/6, C6 6.73/7, C7 4.25/4, C8 5.79/6, C9 10.23/10, C10 7.40/8 | about 70.0 against 71 |
+| Case 3 | brief 3.37/3, commit 5.78/6, deliverable 5.30/5, built 11.91/12, check 2.0/2, next 1.1/1 | 29.5 against 29 ("29 minutes, then Session 3", line 1560) |
+
+The editor's figures (core 54.3, appendix 70.2, Case 3 within rounding) reproduce. Every chip is within half a
+minute of its measure except sCase, s6 and sOff, which are printed above it (allocation for live talk). Closed
+folds at load (s10 `ntFold`, `stFold`; sOff `offFold`, `cnFold`; s16 `ckFold`, `wkFold`) hold nothing a timed
+commit needs; the s10 cue asks the learner to open `ntFold` after the lock.
+
+### Keyboard, 390 screenshots, links (fourth verifier)
+
+- Tab order (`js/tab.js`): Core only, 115 stops at 1280 and 116 at 390; + Standard, 284 at 1280 and 290 at 390;
+  every section reached; 0 stops without an outline or focus shadow. The editor's "260 controls, 320 stops at
+  1280, 327 at 390" counts differently; the substance (every control reachable, focus visible) holds.
+- Every section of both pages screenshotted at 390x844 at load, before any lock (`p9-J/v4/shots/`, sheets
+  `sheet-00` to `sheet-10`) and read: J-V09 and J-V01 are the only key text visible before a commit; the wide
+  tables carry "Wider than the screen: scroll sideways"; no clipped control.
+- Links: 58 hrefs on Session 3 and 21 on Case 3 resolve, the `#turn-N` targets once the transcript script has
+  run (`js/turns.js`).
+- Em dashes: none in this pass's new text on the two pages or the notes.
+- No grading, due-date, submission or LMS language and no text addressed to the instructor in served text.
+
+### Check 1, changes to the third verifier's verdicts
+
+- Instructor answer 2 (bridge): partly. Four items, diagnostic distractors, feedback naming Session 2's
+  sections, poll lines and rule, anchors all hold; the strip prints the keys (J-V09).
+- P7-cohesion V-13 and P6 D7: fixed as asked (the attribute); the card now leaves the flow with no pointer
+  (J-V08).
+- Everything else as the third verifier recorded it.
+
+### Bridge (check 6), re-checked
+
+Keys b, d, a, c re-derived from Session 2's core at 959e338, at main 526f1a1 and at `overhaul/pass-RI` 78365f8:
+glossary rows Done ("What must be true before the model stops."), Staged action, Approval point, Delegation
+brief, Fabrication, Misgrounding, The four checks; `#s6b` "Building Prompts Against P.T.C.F"; `#sDel`; `#s10`
+"Four failure types", "The verification order", "the floor of verification and never the ceiling", "Correct
+when issued, changed since". Item 1 rests on core `#s6b` and the core glossary row, not on the appendix B3.
+Distractors each name a misconception and point to the section. Poll lines with a decision rule ("On any item
+where 3 or more of 8 chose the same wrong option, read that option's feedback ...") at
+`session-3-polls.md` 32 to 46. Closing pointer (line 2537): "It opens with four questions on this session, then
+Case 4: the Coles’ file and the breach clock." At 959e338 Session 4 opened "Sessions 2 and 3 Recall: Four
+Questions", so the pointer is true only with Pass K; on main (Pass K merged) Session 4 opens "Session 3 Recall:
+Four Questions" and then "The Client File, Pseudonymized, and the Breach Clock". The defect is J-V09.
+
+### Cross-pass (additions)
+
+1. J-V08's move happens on every lesson whose glossary carries `data-case-terms`: Sessions 1 and 2 at f65c0c9,
+   and Session 4 too on main (Pass K, 58aa67a). RW2 is adding a Terms-tab pointer on Session 1 (WA-01); Sessions
+   2, 3 and 4 need the same line, worded once.
+2. J-V09 is Session 3's alone: Session 5's strip labels by session, and Sessions 1, 2 and 4 have no strip.
+3. J-V07 touches the shared FACTS registry: adding "session-3" to finra-2027-oversight-report's applies_to
+   regenerates Session 3's notes card (25 records) and makes `verify-facts` count Session 3's chips.
+4. Session 2's anchors for this bridge are present on main and on `overhaul/pass-RI` (78365f8); any later Session
+   2 pass that renames `#s6b`, `#sDel` or `#s10`, or the glossary rows Done and Staged action, breaks the WHERE
+   links and the feedback lines in the BRIDGE array.
+
+### Not checked (fourth verifier)
+
+As the third verifier, plus: whether RW2's Session 1 wording for the Terms tab has landed (J-V08 asks to match
+it); Sessions 2 and 4 beyond their bridges, anchors and glossary attribute.
+
+### Fourth verifier: final table (supersedes the third verifier's final table)
+
+| id | sev | where | what | fix |
+|---|---|---|---|---|
+| J-V09 | 2 | `session-3/index.html:2863`, `#bridgeStrip` 1559 to 1560 | The bridge strip prints "Done", "Staged action", "Misgrounding", "Currency next" at load, the keys of all four retrieval items. | Topic labels until each item locks, key names after (above). |
+| J-V01 | 2 | `session-3/index.html:2327`, `:2337`, `:2348` (C9 `t-sPolQ`) | Question 1's key d is stated in the lede, in question 2's stem and in the paragraph under the task, all visible before the lock. | As the third verifier: neutral lede, move the 2348 paragraph into `polQOut`, question 2 stem "Where does a firm write down its answer to question 1?" |
+| J-V08 | 3 | `session-3/index.html:1564`, `:1544`, `:2846` | The glossary card is moved into Case facts > Terms at load with no pointer in the flow; s1 says nothing on the page needs Case facts; bridge feedback cites "This session’s glossary". | Name the Terms tab in the s1 file bullet and in the 2846 feedback; word it as RW2 does on Session 1. |
+| J-V02 | 3 | `cases/case-3.html:2079`, `:2227`, `:2251` | Three decline lines word the other button in their own words. | End each with "or use the other button to see the key without answering." |
+| J-V03 | 3 | `session-3/index.html:1625` (`#sCase`) | The lock accepts a list with no pick and prints "No pick given." (editor's judgment call 13). | Decline when `#c3N` has no pick; label "Lock both". |
+| J-V04 | 3 | `#s2 g.mp` (C1, 18 terms), `#s6 #grSl` | `role="button"` map terms 12 to 22 px tall; the core slider box 6 px tall (beside a 48 px number field). | 40 px hit rects or a row of term buttons; take `#grSl` out of the tab order or give it a 40 px box. |
+| J-V05 | 3, pre-existing | `session-3/index.html:2083` (core s10), `:2212` (C7 source line) | C7 asks for the 2026 figure that core s10 and C7's own source line print (42.9%). | End s10's bullet at the 2025 figure with "Appendix C7 has the 2026 figure"; in C7's source line say "the 2026 adoption share" and move the figure into `adKey`. |
+| J-V06 | 3 | `session-3/index.html:3431` | "What works most reliably" introduces the 4.9% coin-flip query; the 20.6% query "works too". | As the third verifier's wording. |
+| J-V07 | 3 | `facts/FACTS.json` finra-2027-oversight-report; `session-3/index.html:2348`, `:2370`; notes card | Session 3 rests on a record that does not apply to it; 0 `data-fact` chips; the notes' Verified facts card omits it. | Add "session-3" to applies_to, `data-fact` on the two chips, regenerate the card, run `verify-facts`. |
+
+Counts: sev 1, 0; sev 2, 2 (J-V09 new, J-V01); sev 3, 7 (J-V08 new; J-V05 pre-existing). Gate: one non-zero
+exit, the allowed red (`test-editorial-regions` T7).
+
+Status: complete (fourth verifier, 2026-12-12).
