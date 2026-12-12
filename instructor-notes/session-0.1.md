@@ -23,7 +23,7 @@ Each student sets up their own paid Claude account and clicks through every menu
 | s10 Vocabulary | 5 | Match twelve situations to this page's twelve terms ("Lock my twelve"); the card opens with the misses marked. |
 | s11 Close | 5 | Answer four recall questions from memory, "Lock and compare" against the model answers, self-mark; a status strip shows plan, project and baseline as this sitting recorded them. Then open Case 1. |
 
-The minutes are measured, not estimated: the words visible at load outside closed panels at 200 words a minute, plus the minutes each task and each step list states on the page (instructor decision of 2026-12-10). They sum to 80.3. The student's own timed task in section 09 is extra.
+The minutes are measured, not estimated: the words visible at load outside closed panels at 200 words a minute, plus the minutes each task and each step list states on the page (instructor decision of 2026-12-10). They sum to 80.4. The student's own timed task in section 09 is extra.
 
 The page's intro names a 56-minute path for a student short of time: sections 00, 01, 02, 03, 05, 07, 08 and 11, the ones Session 1 leans on (its four bridge items point back to 01, 02, 03, 05, 07 and 08, the work along needs the account from 00, and 11 carries the reading card for Session 1 and the link to Case 1), and 09, the baseline Session 2 asks for. The 56 is those sections' minutes: 9, 7, 6, 8, 6, 4, 7, 5 and 4. If Session 1's bridge or the reading card's place changes, re-derive the path.
 
