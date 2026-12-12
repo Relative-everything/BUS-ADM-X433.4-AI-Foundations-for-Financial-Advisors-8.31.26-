@@ -1079,8 +1079,10 @@ instructor's decision until the instructor revisits it.)
 > owed; the steps below are the record of how a session is added.
 
 1. Create `session-N/index.html`.
-2. Add a card in `index.html`, copying an existing one and removing the `soon`
-   class from the anchor.
+2. Add a card in `index.html`, copying an existing session card: its link is
+   `session-N/index.html`, and its paragraph names what the learner does in
+   each core section (D-311). No card carries a `soon` class any more; the
+   last went on 2026-10-02 and its rules on 2026-12-10 (D-314).
 3. Add the row to the session table in `README.md`.
 4. Note it in `CHANGELOG.md`, then run `python3 scripts/build-changelog.py` and
    commit both files. The generator regenerates the served page **and** runs
