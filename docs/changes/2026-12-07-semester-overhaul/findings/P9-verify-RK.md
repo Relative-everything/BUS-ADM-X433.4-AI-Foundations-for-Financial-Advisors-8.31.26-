@@ -43,3 +43,25 @@ instructor-notes/session-4-teaching-aid.md, docs/design/meridian/test-outline.mj
 
 ## Log (this run)
 
+### Gate on the verify checkout (check 4)
+
+`gate-any.sh` (full, with `verify-browser`), run from the detached checkout at c12b3fe: **no non-zero exit**
+(output is the single line `gate-done`, 2 min 36 s). `test-outline` 133 PASS, 0 FAIL, including the eight new
+Pass RK steps (crowd fold show spent, D1 practice run, D5/D6/§06 shows spent, the §05 and D3 declines, §07's two
+steps, Shift+U and the crowd copy). `verify-browser` 0 failures; `test-editorial-regions` 9 passed (T7 reproduces
+the A9 baseline); `checks.mjs` 0 failures; `verify-stamps` 0 stale (session-4 and case-4 2026-12-12). `git status`
+after the gate: clean (the gate's `build-case` run without `--check` rewrote nothing). The editor's "gate all green"
+holds.
+
+### Em dashes and served-page language (check 2)
+
+- Literal and entity em-dash counts at 0fdd345 and c12b3fe are equal in all 12 changed files (session-4 2 and 4,
+  case-4 1 and 1, SOURCES 21, BIBLIOGRAPHY 177, queue 19, inventory 8, run sheet 3, the rest 0). The one added line
+  holding a dash is the regenerated Sources fence comment. No new em dash.
+- Added lines on the two served pages carry no grading, due-date, submission, LMS, storage or instructor-addressed
+  text and no new request; the only URL added is the regenerated footer's ilga.gov link (an anchor, not a request).
+- Every new anchor resolves: `#built` (case-4 1694), `#hsDoc` (1559, the review prep note in section 2),
+  `../cases/case-4.html#built` and `#hsDoc` from Session 4's copy, and every stop link (`sCase`, `s1`, `sRSP`, `s7`,
+  `s5`, `s9`). CASE.md part letters survive only in four JS comments (session-4 5918, 6313, 6545, 6824), not in
+  rendered text.
+
