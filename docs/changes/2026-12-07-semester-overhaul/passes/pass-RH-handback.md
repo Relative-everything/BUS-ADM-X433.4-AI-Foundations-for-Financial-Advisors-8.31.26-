@@ -46,7 +46,7 @@ Places that still print the old path, not edited (outside this pass): `docs/chan
 
 ### Gate
 
-Full gate (`gate-any.sh` with `verify-browser.mjs`) at 9db2c80 plus this file and the progress file: every check green, with no red at all, so no T7 red to report. `test-editorial-regions`: 9 passed, T7 reproduces the recorded baseline exactly (classifier figures: Session 0.1 0 literal and 0 entity, Session 1 1 literal and 41 entity, as at 4476b2e). `test-outline.mjs`: 95 PASS, "outline and earned checks behave as checkpoint 3 asks", the three new Session 0.1 steps among them. `verify-browser.mjs`: 0 failures. `docs/next-term/checks.mjs`: 0 failures. `build-changelog.py --check`: the page matches `CHANGELOG.md`. The fast gate ran before each item's commit and was green each time; after H-V03 it first read `build-unsourced` red, because the unsourced register's Session 0.1 line moved from 1647 to 1649 with the two new CSS lines, and the register was regenerated in the same commit.
+Full gate (`gate-any.sh` with `verify-browser.mjs`) at 9db2c80 plus this file and the progress file: every check green, with no red at all, so no T7 red to report. `test-editorial-regions`: 9 passed, T7 reproduces the recorded baseline exactly (classifier figures: Session 0.1 0 literal and 0 entity, Session 1 1 literal and 41 entity, as at 4476b2e). `test-outline.mjs`: 95 PASS, "outline and earned checks behave as checkpoint 3 asks", the two new Session 0.1 steps and the one-cell step that now checks its words among them. *[2026-12-11, Pass RW1, RH-V02 (b): this said "the three new Session 0.1 steps"; the one-cell step existed at 4476b2e.]* `verify-browser.mjs`: 0 failures. `docs/next-term/checks.mjs`: 0 failures. `build-changelog.py --check`: the page matches `CHANGELOG.md`. The fast gate ran before each item's commit and was green each time; after H-V03 it first read `build-unsourced` red, because the unsourced register's Session 0.1 line moved from 1647 to 1649 with the two new CSS lines, and the register was regenerated in the same commit.
 
 ### Learner run
 
@@ -98,9 +98,10 @@ On every run: no console error, no page error, nothing written to localStorage, 
   section 00, where you set up the account; sections 01, 02, 03, 05, 07 and 08, the ones
   Session 1's opening questions send you back to; section 11, with the reading for Session 1
   and the link to Case 1; and section 09, the baseline Session 2 asks for. The old 32-minute
-  list skipped four of them. On a phone, the privacy-scale marker and the "Minutes by section" fold are at least
-  40 px tall. A lock pressed with nothing answered now says so ("Nothing placed yet. Place all
-  six first"), as Session 1 and Case 1 do; a part-finished answer still shows how many are done.
+  list skipped four of them. On a phone, the privacy-scale marker and the "Minutes by section"
+  fold are at least 40 px tall. A lock pressed with nothing answered now says so ("Nothing
+  placed yet. Place all six first"), as Session 1 and Case 1 do; a part-finished answer still
+  shows how many are done.
 - **Case 1.** Section 6 compares your line with one example from the Cole file, a count of
   years written as a subtraction, which is the kind of error the task asks for. The other
   example, a figure recomputed where it should have been copied, is a different error, and
