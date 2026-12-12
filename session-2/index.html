@@ -2410,7 +2410,7 @@ The task is: [paste your task here]<button data-copy="cbWrap">Copy</button></div
 
   <div class="panel">
     <span class="plab">Your month, priced</span>
-    <p style="margin-top:0;font-size:var(--fs-control)">Set how many of each task you run in a week and how much of the work needs judgment. The page prices every task at the published rates, splits the month between a routine tier and a frontier tier, and redraws as you move.</p>
+    <p style="margin-top:0;font-size:var(--fs-control)">Set how many of each task you run in a week and how much of the work needs judgment. The page prices every task at the published rates, splits the month between a routine tier and an upper tier, and redraws as you move.</p>
     <div class="ctrls" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr))">
       <div><label class="plab" for="mxSummary">Meeting summaries a week: <span id="mxSummaryV" class="mono">3</span></label><input type="range" id="mxSummary" min="0" max="20" value="3"></div>
       <div><label class="plab" for="mxDoc">Long documents summarised a week: <span id="mxDocV" class="mono">1</span></label><input type="range" id="mxDoc" min="0" max="10" value="1"></div>
@@ -3241,7 +3241,7 @@ var S4MADE=0;
   render();
 })();
 
-/* cost estimator: a personal task mix priced across a routine tier and a frontier tier. [NEW] 2026-09-13, family 6 parameter-sandbox */
+/* cost estimator: a personal task mix priced across a routine tier and an upper tier (Session 1's word for Opus 5.5 in its section 05; "frontier" on this page means the cost frontier only, CO-09). [NEW] 2026-09-13, family 6 parameter-sandbox */
 (function(){
   var TASKS=[
     {id:'mxSummary',n:'Meeting summaries',tin:4000,tout:900},
@@ -3260,7 +3260,7 @@ var S4MADE=0;
   function sentence(pct,total,allR,allF,allT){
     if(pct===0)return 'Everything runs on '+ROUTINE.n+': '+fmt(total)+' a month. The same work on '+FRONT.n+' would be '+fmt(allF)+', and on '+TOP.n+' '+fmt(allT)+'.';
     if(pct===100)return 'Everything runs on '+FRONT.n+': '+fmt(total)+' a month. The same work on '+ROUTINE.n+' would be '+fmt(allR)+', and on '+TOP.n+' '+fmt(allT)+'.';
-    return pct+'% of your tasks run on '+FRONT.n+' and the rest on '+ROUTINE.n+': '+fmt(total)+' a month. All routine would be '+fmt(allR)+', all frontier '+fmt(allF)+', all '+TOP.n+' '+fmt(allT)+'. '+(total>0?'The judgment share moves the bill more than the list price does.':'');
+    return pct+'% of your tasks run on '+FRONT.n+' and the rest on '+ROUTINE.n+': '+fmt(total)+' a month. All routine would be '+fmt(allR)+', all upper tier '+fmt(allF)+', all '+TOP.n+' '+fmt(allT)+'. '+(total>0?'The judgment share moves the bill more than the list price does.':'');
   }
   function draw(){
     var pct=parseInt($('mxJudge').value,10),j=pct/100;$('mxJudgeV').textContent=pct+'%';
