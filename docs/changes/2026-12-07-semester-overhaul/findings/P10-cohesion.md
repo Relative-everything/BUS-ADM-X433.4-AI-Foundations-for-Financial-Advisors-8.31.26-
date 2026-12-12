@@ -4,7 +4,7 @@ Read-only, 2026-12-11. Worktree at `0fdd345` ("Overhaul: merge Pass RS ... at 48
 `/tmp/claude-0/s/941159040808/scratchpad/wt/cohesion`. Scripts and dumps in
 `/tmp/claude-0/s/941159040808/scratchpad/cohesion/`. Line numbers are source lines at 0fdd345.
 
-Status: in progress (written as the review goes; sections are filled in order).
+Status: complete 2026-12-12 (third reviewer). Rows CO-01 to CO-23; closing sections at the foot. Line numbers are source lines at 0fdd345.
 
 Resumed 2026-12-12 by a second reviewer after the first stopped at a usage limit. The worktree was removed
 with `--force` and re-created detached at 0fdd345 ("HEAD is now at 0fdd345 Overhaul: merge Pass RS ...").
@@ -286,3 +286,164 @@ RW2 69103ee, RX 50d4002 when last read).
   alone with memory off, finds some: yours first (selfcheck.txt), then a stranger's." Glossary: "Cold run (Session 2,
   section 07): a run from the written package alone, with memory off; selfcheck.txt is yours, the stranger's is the
   test." and tag "Handoff package (Session 2, section 07)".
+
+### CO-23 · severity 3 · the AI-washing settlements: two attributions, two letters, no record · owner RH (Session 1), K (Session 4), instructor (the read)
+- Where: `session-1/index.html` 2527 (appendix A10, foundational) and its source line 2547; `session-4/index.html`
+  4219; FACTS `sec-ai-washing-enforcement` (confidence M); SOURCES `src-sec-ai` (confidence H); DW-270.
+- What: Session 1 says both advisers were "censured and ordered to cease and desist, under Advisers Act §206(2),
+  §206(4) and Rules 206(4)-1 and 206(4)-7", and the section's source line chips the proceedings H
+  (`data-src="src-sec-ai" data-fact="sec-ai-washing-enforcement"`). Session 4 says "The SEC fined two advisers
+  $225,000 and $175,000 for claiming AI they did not use, under the Marketing Rule" with an M chip on the same two
+  keys. DW-270 (open) lists "the Marketing Rule attribution of the two AI-washing settlements" as unverified, and
+  neither the FACTS value nor the SOURCES scope ("The two AI-washing settlements and their penalty amounts") records
+  any provision. One fact reaches the learner at H with four provisions and at M with one, and no record holds
+  either list. Not in P7 or P9.
+- Evidence: the quoted lines; `js3/chipmix.js` (same keys: session-1:2547 H; session-4:4219 M and 4227 M; FACTS M);
+  `browser-read-results.md` has no read of press release 2024-36 or the two orders.
+- Fix: read the release and the two orders (a browser read, as B40 did for Rule 206(4)-7) and record the provisions
+  in `src-sec-ai`'s scope; then one wording on both pages, taken from that read, and one letter for the same keys;
+  close the DW-270 clause. Same pattern, not legal, noted only: two other Session 1 chips print H above their FACTS
+  record's M (`openai-hallucination-paper` 2310; `aa-index-definition` 2350, 2351); no rule found that forbids it.
+
+## Chain (check 1)
+
+- Session 1's bridge (on Session 0.1): four items, four options, keys a, d, c, b, on 0.1 core sections 01, 03, 05 and 07. Holds.
+- Session 2's bridge (on Session 1): keys a, d, a, b on Session 1 core s2, s9, s13 and s14b. Holds; item 3's feedback quotes Session 1's card-sort line "De-identification removes the combination, not the name" (CO-05 extension).
+- Session 3's bridge (on Session 2): items on Session 2 core; item 2 is WB-14 and the key strip is CO-01 / J-V09, both known and fixed on RJ.
+- Session 4's bridge (on Session 3): keys b, a, d, c on Session 3 core s10, s4, sOff and s16. Holds.
+- Session 5's bridge: one item per session, each on the session it names (sampling; the four-part frame; a superseded source behind a grounded quote; the record); 3, 4, 3, 3 options and "4 minutes" in a 5-minute s0 at 0fdd345 (P7-S5-04, open; Pass L in flight makes it four by four, 7 minutes).
+- Closing pointers: Sessions 2, 3 and 4 name the bridge, then the case, then the first core topic (holds); Session 0.1 and Session 1 name the case or the client email first (CO-14).
+- Case files: the hub lists Cases 1 to 5 in order, each "Open before Session N"; each session links its own case (Session 2 also links Case 1 once); each case links back to `../session-N/index.html#sCase`, past the bridge (WB-12 / WC-01, known); no session links the next case page except 0.1 (walk-C question 2, known).
+- Session 5 inside itself: the core says only a stranger's cold run counts; its own appendix E7 and Sessions 2 to 4 say the selfcheck is one (CO-22).
+- Case promises against sessions: spot checks only (Case 4 72-hour framing, WC-03 known; Case 5 bridge order, known); not checked one by one.
+
+## Vocabulary (check 2)
+
+- V-01 NPI: meanings now agree (Session 1 "Client information that is not public. Regulation S-P is the rule that protects it"; Session 4 the rule's meaning). Session 4 still counts NPI as a term it adds (CO-10 extension).
+- V-02 staged action / staged write: fixed ("staged write" 0 uses; Session 3 callback "Staged action (Session 2)"). Session 5 adds "Approval hold" for the same thing (CO-08).
+- V-03 pseudonymize and the key: fixed (Session 3 "keep the key at the firm, out of anything you paste"; Session 4 "a key kept at the firm that can reverse the swap"). Session 5 and Session 4's D1 still say de-identify (CO-05, CO-06).
+- V-04 incident response program: fixed in both glossaries (the rule's words; Session 3 "(C9; Session 4 teaches it)"). Session 4's prose spells "compliance programme" twice (CO-06 extension).
+- V-05 embedding: fixed ("Embedding (Session 1, appendix A3)").
+- V-06 superseded: fixed ("Superseded (Session 2, type 03)").
+- V-07 standing instructions: fixed (Session 1 "Also called standing instructions"; Session 3 callback).
+- V-08 duty of care: fixed (Session 1 glosses it).
+- V-09 connector: meanings agree (Session 3 now says read and, if allowed, change); the wording is re-defined on Sessions 3 and 5 (CO-10).
+- V-10 callback blocks: hold on Session 1 ("From the setup page · seven terms") and Session 3 ("From earlier sessions · five terms"); Sessions 2, 4 and 5 have none and re-define Context window, Temperature, Skill, NPI, Pseudonymized (CO-10).
+- V-11 approval point / approval setting: fixed ("Approval setting: The product switch behind an approval point (Session 2)").
+- V-12 appendix term tags: Session 2 "(B1)", Session 3 "(C1)", Session 5 "(Appendix E7)", Session 4 none (CO-11).
+- V-13 Terms tab: Sessions 1 to 4 carry `data-case-terms`; Session 5 does not (CO-11).
+- Sampler / selection step: Session 1 "the selection step (the sampler)" (7 and 4 uses), Session 2 one each; consistent.
+- Context window: Session 0.1 and Session 1 identical; Session 3 C2 re-defines it as a new term (CO-10).
+- Tier and model names: Session 1 and Case 1 four tiers ("upper tier" Opus, "top tier" Fable); Session 2 B8 "frontier tier" (CO-09); Cases 2 to 5 three tiers (CO-12).
+- Baseline: Session 5's glossary meaning differs from its own core and from 0.1 / Session 2 (CO-07).
+- Cold run and handoff package: Session 5 re-defines both as new, and its cold run excludes the builder (CO-22).
+
+## Legal identity (check 3)
+
+- Reg S-P customer notice: Session 3 2379 and Session 4 4447 quote "as soon as practicable, but not later than 30 days, after becoming aware that unauthorized access to or use of customer information has occurred or is reasonably likely to have occurred"; Session 4 4101 and Case 4 1660 paraphrase. Matches FACTS `reg-sp-compliance` (H).
+- 72 hours: Session 3 2379 and Session 4 4432, 4482, 4491, 8110, 8287 put it in the firm's written policies as what the service provider must give; Case 4 1660, 1679, 1681 and Session 4 4101 frame it as the vendor's limit (WC-03, known, fixed on RK).
+- Compliance dates 3 December 2025 / 3 June 2026: Session 3 2379; Session 4 4432, 4490; Case 4 1768. Consistent.
+- Incident response program: the rule's words in both glossaries; "programme" in Session 4 prose (CO-06).
+- Rule 204-2: Session 4 4606 "kept five years" and 11080 "(a)(7) ... five years, the first two in an appropriate office", chip M; Session 3's records sentence (2361) not re-read (DW-246).
+- Rule 206(4)-7: the pages' sentences agree with browser read B40; the SOURCES record and the Session 3 note do not (CO-18).
+- FINRA RN 24-09: Session 1 2515 "creates no new obligations, it confirms the existing ones" (paraphrase, with a dash); Session 4 4218 "does not create new legal or regulatory requirements or new interpretations of existing requirements" (H). Same meaning.
+- FINRA RN 26-14: Session 3 2360 / 3042 and Session 4 4227 quote different sentences under the same title. Consistent.
+- SEC marketing rule / AI-washing settlements: Session 1 four provisions, H; Session 4 "under the Marketing Rule", M; DW-270 open (CO-23).
+- State statutes: Colorado SB 26-189 on Session 4 only; Illinois PIPA chip P9-D-03 (known, on RK); Session 3 C8's state consent is California Penal Code 632 while the Coles live in Illinois (instructor question).
+
+## Controls (check 4): one sweep over eleven pages, 1280 and 390
+
+`js3/sweep.js` (`out3/sweep-all.json`, `out3/sweep-all.log`): every task's lock and show buttons, an empty press on every lock,
+Shift+U twice, the show path on every task, scroll boxes and tap targets at 390 after Shift+U at the deepest depth.
+
+| Page | tasks / locks | empty press names what is missing | Shift+U label, 2nd press | earned by Shift+U / by show | scripted commit clicks | taps under 40 px at 390 | scrollers without tabindex or cue |
+|---|---|---|---|---|---|---|---|
+| 0.1 | 14 / 13 | yes | "Shift+U: show every key" to "Every key shown"; no change | 0 / 0 | 0 | 0 | 0 |
+| S1 | 18 / 14 | yes (t-s10 locks an empty flag set: "You flagged 0") | same | 0 / 0 | 0 | 9 (A6 switches, CO-16) | 0 of 5 |
+| S2 | 22 / 15 | yes (t-s3 locks "You found 0 of the 7", t-s6b "You matched 3 of 8") | same | 0 / 0 | 0 | 17 (checkboxes with 40 px labels, excused) | 0 of 5 |
+| S3 | 20 / 12 | yes | same; badge at 390 (CO-02) | 0 / 0 | 0 | 19 (map terms and `#grSl`, J-V04) | 0 of 9 |
+| S4 | 18 / 12 | yes | same; badge at 390; fires with the model menu focused (CO-17) | 0 / 0 | 0 | 4 (`g.s5arow`, excused in P9-verify-K) | 0 of 3 |
+| S5 | 17 / 8 | yes (t-s1 asks for a tick or "None of them") | same; badge at 390 | 0 / 0 | 0 | 20 (CO-03) | 0 of 7 |
+| Case 1 | 6 / 4 | yes | same; hidden at 390 | 0 / 0 | 0 | 0 | 0 |
+| Case 2 | 6 / 4 | yes (t-built locks "You called 2 of 7") | same | 0 / 0 | 0 | 0 | 0 |
+| Case 3 | 6 / 7 | yes | same | 0 / 0 | 0 | 0 | 0 of 3 |
+| Case 4 | 6 / 5 | yes | same | 0 / 0 | 0 | 0 | 0 of 1 (cue "scroll this table sideways") |
+| Case 5 | 6 / 5 | yes | same | 0 / 0 | 0 | 2 (CO-03) | 1 of 3 (`NAV.cf-tabs`, CO-04; cue "scroll this table sideways") |
+
+- Lock wording: every lock reads "Lock my ...", "Lock both" or "Lock and compare". The sweep's other hits are steps,
+  not locks: 0.1 "Compare" (hidden) and "Record it" (t-baseline stage 2), Session 4 "Check every answer" (D5 second
+  stage), Case 3 "Check the task list against the six turns" and "Check the email".
+- Show wording: "Show the key without answering" everywhere; other show-like buttons are demos (Session 2 "Show
+  coin", Session 3 "Show what works") or P9-K-08 (Session 4 "Show what is left", known, on RK).
+- No page errors, no request beyond Google Fonts, no horizontal page overflow, at either width, on any page.
+- Depth bar at load: two filled buttons on Sessions 4 and 5, no `aria-pressed` on Sessions 2, 4, 5 (CO-19).
+- Shift+U label by width: three behaviours (CO-02).
+
+## Minutes (check 5)
+
+| Page | header core | appendix | everything | bridge | break in run sheet / teaching aid |
+|---|---|---|---|---|---|
+| 0.1 | about 80 (51-minute short path) | | | | |
+| S1 | 60 | 42 | 102 | 4 questions, about 1 minute | 10 |
+| S2 | 61 | 59 | 120 | 7 | 10 |
+| S3 | 60 | 71 | 131 | 7 | 10 |
+| S4 | 60 | 104 | 164 | 7 | 10 (1:18); run sheet "60 + 104 + 10 + 15 = 189, nine more than the block" |
+| S5 | 45 | 83 | 128 | 4 in a 5-minute s0 | 15 ("72 to 87 Break 15"; aid "Min 72 · break (15)", P7-S5-05 open; Pass L 10) |
+
+- Chips sum to each header; each budget table gives break 10 and reserve 15.
+- Cases: Case 1 "About 36 minutes"; Cases 2 to 5 32, 29, 39 and 33 minutes without "About" (polish, noted only).
+- Known and in flight: hub card 7 and README 78 "core of about an hour" against Session 5's 45 (S-03, RX);
+  MAINTAINING 110 `--minutes 125` against 128 (P9-verify-RS); PEDAGOGY 4 row "150 | 15 break" against break 10
+  (handback-draft Part 2 A, instructor).
+
+## Arc (check 6)
+
+- Foundations to applied holds: prediction and tiers, prompting and checks, grounded reading, compliance and cost,
+  handoff and maintenance. Each core builds on the previous core (Chain above).
+- Spiral (PEDAGOGY 3.6) declared on 0.1, Sessions 1, 3 and 4. Session 4's core names the third rung and sends it to
+  appendix D5 ("The third rung of the spiral, what it costs you to check, is Appendix D5 · What Checking Costs."), so
+  a core-only learner hears the rung named, not taught (instructor question).
+- Taught twice as new: Context window, Temperature, Skill, Connector (CO-10); NPI and Pseudonymized on Session 4
+  (CO-10 extension); Cold run and Handoff package on Session 5 (CO-22).
+- Used before taught: none found beyond V-07 (fixed). Session 2 B1 and B2 sit before the case opener (CO-21).
+- Case and session disagreements about the Coles: none found in the parts read; Session 3 C8's California consent
+  rule beside an Illinois household is an instructor question.
+- Retyped figures: `verify-case.mjs` "12 of 12 lessons carry the current CASE.md v5.0 block"; `case-inventory.mjs
+  --check` 197 quantitative strings outside a guard (Session 1 88, Session 5 47, Session 4 26, Session 2 23, Session 3
+  13), which MAINTAINING tracks as "the number that has to fall"; known, no new row.
+- Planner rationale: spot checks only.
+
+## Hub, README and MAINTAINING (check 7)
+
+- Hub card titles equal the page titles and run in course order; Case 4's card reads "Pseudonymized File, Vendor
+  Decision and Breach Timeline", as its page title.
+- README 102 still says "Case 4: de-identified file ..." and 61 "the de-identified Prompt D" (DW-283; fixed on RX).
+- Page `<title>` separators differ: Session 1 "—", Session 2 "·", Session 3 ":", Sessions 4 and 5 "—" (P7 E-07,
+  known; instructor question on one separator).
+- MAINTAINING 141 and 213 to 220 say Session 2 "has no #ovr", stale at 0fdd345 (Session 2 carries it); RX 0daccf2
+  rewrites it. MAINTAINING's Terms tab sentence: CO-11, fixed on RX 50d4002.
+- Hub minutes: S-03 (RX).
+
+## Questions for the instructor
+
+1. PEDAGOGY 4's allocation row says "150 | 15 break, 15 reserve" while every page and answer 1 say break 10: amend the row (handback-draft Part 2 A)?
+2. One Shift+U breakpoint for all eleven pages (CO-02): 860 px up, hidden below, as Pass L does?
+3. One `<title>` separator for the five sessions?
+4. Empty or partial tick sets: should they lock (Session 1 t-s10, Session 2 t-s3 and t-s6b, Case 2 t-built) or ask for "None of them", as Session 5 t-s1 does?
+5. Session 3 C8: keep California Penal Code 632 as the state example, or use Illinois, where the Coles live?
+6. Which recap names Sessions 1 and 2 (CO-15)?
+7. Session 4's third rung of the spiral: stay in appendix D5, or one line of it in core s7?
+8. Should closing pointers link the next case page (walk-C question 2)?
+9. Rule 206(4)-7 and the AI-washing orders: accept browser read B40 and raise `src-advisers-206-4-7` to H (CO-18); commission the same read for press release 2024-36 (CO-23)?
+10. Cold run (CO-22): is the selfcheck the builder's cold run (Sessions 2 to 4) or only a stranger's run (Session 5 core)?
+
+## Not checked
+
+- Planner rationale beyond spot checks; each case's promises to its session one by one; the case map tab content.
+- Case facts panel tabs at 390 (33 px, generated `.case-tab`, noted by P9-verify-RW2), excluded from the tap count.
+- EDITORIAL dash counts and the editorial ratchets; the polls files in full; the hub card task lists (RX is rewriting them).
+- The full gate: only `verify-case`, `case-inventory --check`, `verify-facts` and `verify-sources` were run (all exit 0).
+- The RW1 and RW2 tips for Session 0.1 and Case 1 beyond the Shift+U label, the closing pointers and the A6 switches.
+- The hub was not in the control sweep (it has no tasks).
+
+Status: complete (third reviewer, 2026-12-12). Rows CO-01 to CO-23; CO-01 is J-V09 and is kept only for the record.
