@@ -829,6 +829,10 @@ html{scroll-padding-top:60px}
   background:var(--page);border-bottom:1px solid var(--line);z-index:54}
 #caseBtn.casefab{top:6px;min-height:40px}
 }
+/* The panel's foot Close is the hub's one .btn. Every lesson and case page makes each .btn
+   40px tall at 640px and narrower (Decision 2's floor), so the hub's Close does the same;
+   at 390 it was 37px. */
+@media (max-width:640px){#caseClose{min-height:40px}}
 .case-tabs{display:flex;gap:6px;margin:0 0 16px;border-bottom:1px solid var(--line)}
 .case-tab{font-family:var(--font-ui);font-size:var(--fs-label);
   background:none;border:none;border-bottom:2px solid transparent;
@@ -1425,7 +1429,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <p>BUS ADM X433.4: AI Foundations for Financial Advisors &middot; UC Berkeley Extension &middot; Instructor: Jared Winkers</p>
     <p>Capability and pricing figures reflect published data as of the date noted in each lesson. Verify every benchmark and price before relying on it.</p>
   
-  <p class="stamp">Last updated 2026-12-11. <a href="changelog/index.html">What changed</a></p>
+  <p class="stamp">Last updated 2026-12-12. <a href="changelog/index.html">What changed</a></p>
 </footer>
 
 </div>
