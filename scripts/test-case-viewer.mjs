@@ -234,7 +234,10 @@ for (const rel of LESSONS) {
     srcItems: document.querySelectorAll('li[id^="src-"]').length,
   }));
   const offsite = requests.filter((u) => !/^blob:|^data:|^file:|^about:/.test(u));
-  say(/Cole Household/.test(standalone.title), `V8  the new tab is titled "${standalone.title}"`);
+  /* The title carries no em dash (EDITORIAL D1; DW-287): the character is built from its
+     code point so this file holds no dash in any form. */
+  say(/Cole Household/.test(standalone.title) && standalone.title.indexOf(String.fromCharCode(8212)) < 0,
+      `V8  the new tab is titled "${standalone.title}", with no em dash`);
   say(standalone.panels === 2 && standalone.hiddenPanels === 0 && standalone.tabs === 0,
       `V8  both panels are open in the new tab and the dead tablist is gone (${standalone.panels} panels, ${standalone.hiddenPanels} hidden, ${standalone.tabs} tablists)`);
   say(standalone.scripts === 0 && standalone.links === 0,

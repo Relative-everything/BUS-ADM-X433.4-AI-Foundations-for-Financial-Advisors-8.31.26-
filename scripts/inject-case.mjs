@@ -385,7 +385,9 @@ export function buildBlock() {
   L.push("    for(i=0;i<sheets.length;i++)css+=sheets[i].textContent+'\\n';");
   L.push("    var doc='<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">'+");
   L.push("      '<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">'+");
-  L.push("      '<title>The Cole Household \\u2014 case facts</title><style>'+css+");
+  /* The new tab's title takes a colon where it had an em dash (EDITORIAL D1;
+     DW-287), the form the panel's own aria-label above already uses. */
+  L.push("      '<title>The Cole Household: case facts</title><style>'+css+");
   L.push("      'body{background:var(--page);padding:34px 20px}'+");
   L.push("      '.case-standalone{max-width:900px;margin:0 auto;background:var(--card);'+");
   L.push("      'border-radius:14px;padding:30px 34px}'+");
