@@ -3268,38 +3268,41 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   </div></details>
 
-  <details class="fold" id="gloss"><summary>Glossary: the twelve terms this session adds <small>(each is also defined where it is first used)</small></summary><div class="foldin">
-  <div class="panel">
+  <div class="panel" id="gloss" data-case-terms>
+    <span class="plab">Glossary &middot; the nine terms this session adds</span>
     <dl class="gloss">
       <div><dt>Model id</dt><dd>The exact name a request uses for one model, such as claude-sonnet-5-5. A nickname like &ldquo;the newest Sonnet&rdquo; names a different model next month.</dd></div>
       <div><dt>Deprecated</dt><dd>A vendor&rsquo;s word for a model that still answers and has a stop date set.</dd></div>
-      <div><dt>Retired</dt><dd>A model that no longer answers. Requests to it fail.</dd></div>
+      <div><dt>Retired</dt><dd>A model that no longer answers on the vendor&rsquo;s own platforms: requests to it there fail. Section 01&rsquo;s retired model is still offered, as a deprecated model, on Amazon&rsquo;s cloud service Bedrock.</dd></div>
       <div><dt>Not-sooner-than date</dt><dd>A floor the vendor prints beside an active model: it will not stop before that date. It is not a stop date.</dd></div>
       <div><dt>Model gate</dt><dd>A line in a workflow that says which models may run it, and tells the runner to stop on any other.</dd></div>
       <div><dt>Scorecard</dt><dd>A short list of named checks a draft must pass before it ships, in place of &ldquo;looks right&rdquo;.</dd></div>
-      <div><dt>Baseline</dt><dd>What the workflow produced before a change, measured and written down, so there is something to compare with.</dd></div>
       <div><dt>Test set</dt><dd>A few inputs whose right answers you already know, kept so they can be run again after any change.</dd></div>
       <div><dt>Maintenance log</dt><dd>One row per change to a workflow: the date, the model, what changed, the fix, and the re-test result.</dd></div>
-      <div><dt>Handoff package</dt><dd>The folder a builder gives a stranger: the instructions, the workflow files, sample inputs and the builder&rsquo;s own check.</dd></div>
-      <div><dt>Cold run</dt><dd>A first run by someone who has only the written package and none of the builder&rsquo;s memory.</dd></div>
-      <div><dt>Frontier</dt><dd>The uneven edge of what a model does well. A task inside it goes faster with the tool; a similar-looking task outside it goes worse.</dd></div>
+      <div><dt>Frontier (here)</dt><dd>The uneven edge of what a model does well. A task inside it goes faster with the tool; a similar-looking task outside it goes worse. Not the cost frontier of Session 1, appendix A7.</dd></div>
+    </dl>
+    <span class="plab" style="margin-top:16px">From earlier sessions &middot; eight terms this session uses again</span>
+    <dl class="gloss">
+      <div><dt>Handoff package (Session 2, section 07)</dt><dd>One .zip file a builder gives a stranger: readme.txt, the workflow/ folder, the samples/ folder and selfcheck.txt.</dd></div>
+      <div><dt>readme.txt; selfcheck.txt (Session 2, section 07)</dt><dd>The one page a stranger reads first, and the builder&rsquo;s own record of a cold run.</dd></div>
+      <div><dt>Cold run (Session 2, section 07)</dt><dd>A run from the written package alone, with memory off; selfcheck.txt is yours, the stranger&rsquo;s is the test.</dd></div>
+      <div><dt>Memory (setup page)</dt><dd>What lets Claude carry context from earlier chats into new ones. A cold run is done with it off. One thing it has saved about you is a memory entry (E6).</dd></div>
+      <div><dt>Baseline (setup page, section 09; Session 2, section 07)</dt><dd>The time the task took you before any tool, written down. A model change gets its own before-and-after: the maintenance log&rsquo;s first row is the run each re-test is compared with (section 01).</dd></div>
+      <div><dt>Skill (setup page)</dt><dd>A saved set of instructions, in a folder with a SKILL.md file, that Claude loads when a task calls for it. Its description says what it does and when to use it; the assistant reads the description to decide when to run it (E11).</dd></div>
+      <div><dt>Staged action (Session 2)</dt><dd>Something the tool has prepared and is holding for your approval; nothing has left yet. The adviser plugin&rsquo;s drafted notes, emails and record updates are staged actions (section 04, E10).</dd></div>
+      <div><dt>Connector (setup page)</dt><dd>A link that lets Claude reach an app or service you already use, with your own permissions in it. The standard behind connectors is MCP, the Model Context Protocol, an open standard for connecting assistants to the systems where data lives <span class="conf h" data-src="src-anthropic-mcp" data-fact="mcp-name">H</span> (E10).</dd></div>
     </dl>
     <div class="apxonly">
     <span class="plab" style="margin-top:16px">Appendix terms</span>
     <dl class="gloss">
-      <div><dt>readme.txt; selfcheck.txt</dt><dd>The one page a stranger reads first, and the builder&rsquo;s own record of a cold run (Appendix E7).</dd></div>
-      <div><dt>Memory entry</dt><dd>Something an assistant has saved about you from earlier chats and brings into later ones (Appendix E6).</dd></div>
-      <div><dt>Connector; plugin</dt><dd>A connector lets an assistant read or act in another system. The standard behind connectors is MCP, the Model Context Protocol, an open standard for connecting assistants to the systems where data lives <span class="conf h" data-src="src-anthropic-mcp" data-fact="mcp-name">H</span>. A plugin is a bundle of connectors and skills installed together (Appendix E10).</dd></div>
-      <div><dt>Approval hold</dt><dd>A draft the tool has prepared and will not send or save until a person approves it (Appendix E10).</dd></div>
-      <div><dt>Open model&rsquo;s index</dt><dd>What a public AI search tool has gathered from public web pages (Appendix E10).</dd></div>
-      <div><dt>Skill; skill description</dt><dd>A skill is a folder holding a file named SKILL.md that teaches an assistant one task. Its description says what it does and when to use it (Appendix E11).</dd></div>
-      <div><dt>Repository; pull request</dt><dd>A repository is a shared, versioned folder of files. A pull request is a proposed change that someone else must read and approve (Appendix E11).</dd></div>
-      <div><dt>Marketplace; managed settings; allow-list</dt><dd>A marketplace is a repository that lists plugins. Managed settings are settings an organisation sets for every machine. An allow-list names what is permitted and refuses the rest (Appendix E11).</dd></div>
+      <div><dt>Plugin</dt><dd>A bundle of connectors and skills installed together (E10).</dd></div>
+      <div><dt>Open model&rsquo;s index</dt><dd>What a public AI search tool has gathered from public web pages (E10).</dd></div>
+      <div><dt>Repository; pull request</dt><dd>A repository is a shared, versioned folder of files. A pull request is a proposed change that someone else must read and approve (E11).</dd></div>
+      <div><dt>Marketplace; managed settings; allow-list</dt><dd>A marketplace is a repository that lists plugins. Managed settings are settings an organisation sets for every machine. An allow-list names what is permitted and refuses the rest (E11).</dd></div>
     </dl>
     </div>
   </div>
-
-  </div></details>
+  <p class="dim" style="font-size:var(--fs-small);margin:10px 0 0"><b>Case facts</b> holds this session&rsquo;s terms (Terms tab) and every source (Sources tab).</p>
 
   <p class="src">The five-session frame and the Coles are constructed for this course <span class="conf l" data-src="src-case">L</span>. The four bridge questions restate what Sessions 1 to 4 teach; question 2&rsquo;s four names are Google&rsquo;s <span class="conf h" data-src="src-google-ptcf">H</span>.</p>
 
@@ -4065,7 +4068,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <li><b>Draft is not decide.</b> The four tool moments all end with you reading the draft before it moves; the four human moments have nothing to draft.</li>
   </ul>
 
-  <p class="deeper">Going deeper: drafting like the four tool moments is now sold as a product. One vendor&rsquo;s adviser plugin drafts notes, emails and updates to the client-records system, and holds each until you approve it <span class="conf h" data-src="src-claude-financial-advisors" data-fact="claude-for-financial-advisors">H</span>. <a href="#s6">Appendix E10</a> runs it through the same four questions as every other tool.</p>
+  <p class="deeper">Going deeper: drafting like the four tool moments is now sold as a product. One vendor&rsquo;s adviser plugin drafts notes, emails and updates to the client-records system, and holds each as a staged action until you approve it <span class="conf h" data-src="src-claude-financial-advisors" data-fact="claude-for-financial-advisors">H</span>. <a href="#s6">Appendix E10</a> runs it through the same four questions as every other tool.</p>
 
   <p class="src">Labotka and Lamas (2023), Morningstar, Why do investors break up with their financial advisor? 184 investors <span class="conf m" data-src="src-morningstar-fired">M</span>. Kinniry and colleagues (2022), Putting a value on your value, Vanguard, as reported <span class="conf m" data-src="src-vanguard-alpha">M</span>. CFP Board (2021), Principal Knowledge Topics: Psychology of Financial Planning, 7% of the exam from March 2022 <span class="conf m" data-src="src-cfp-psychology">M</span>. The eight moments are written from the course&rsquo;s synthetic meeting excerpt <span class="conf l" data-src="src-case">L</span>.</p>
 
