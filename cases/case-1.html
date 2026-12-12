@@ -941,6 +941,8 @@ a.btn{text-decoration:none;display:inline-block}
    so the opened log fits its panel at 390 px with no word broken. */
 .cf-log td.res{white-space:normal;width:10.6em}
 .cf-log td:last-child,.cf-log th:last-child{padding-right:0}
+/* RW1-V03: opened from a link or the button, the pack's summary lands below the fixed bar, as section headings do. */
+#pack{scroll-margin-top:56px}
 .mrow{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:11px 0;border-bottom:1px solid var(--line)}
 .mrow>p{margin:0;font-size:var(--fs-small);line-height:1.45;max-width:none}
 .mrow .mfb{font-size:var(--fs-small);line-height:1.45;margin:2px 0 0}
@@ -1641,7 +1643,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   <details class="cf-det noprint" open>
     <summary>What the advisor checked: 12 statements, 1 flagged (both figures in lead fact 2)</summary>
-    <p class="cf-pre-note">The letters A to H are the sections of the intake pack, the file the model was given. The pack is printed in full in <a class="inl" href="#built">Case 1, section 4</a>.</p>
+    <p class="cf-pre-note">The letters A to H are the sections of the intake pack, the file the model was given. The pack is printed in full in <a class="inl" href="#pack">Case 1, section 4</a>.</p>
     <table class="cf-log">
       <thead><tr><th scope="col">Statement in the draft</th><th scope="col">Intake pack</th><th scope="col">Result</th></tr></thead>
       <tbody>
@@ -1699,7 +1701,7 @@ You are drafting for a financial advisor, and the advisor checks everything you 
     </div>
   </div>
 
-  <details class="cf-det">
+  <details class="cf-det" id="pack">
     <summary>The intake pack: sections A to H of the synthetic Cole file</summary>
     <p class="cf-pre-note" style="margin-top:0">The pack leaves out three things the clients told the firm in confidence, and the balances of Meg&rsquo;s mother. They stay in the client file and never enter the tool; where a task needs them, the draft says &ldquo;not in file&rdquo; and the advisor adds them by hand. <a class="inl" href="#flagBrief">Back to the two drafts in section 3</a></p>
     <div class="cf-copy">
@@ -2417,8 +2419,17 @@ document.addEventListener('click',function(e){
   /* No flag is a legal answer, so this lock has nothing to decline. */
   var off=stdShow('flagSkip',lk,function(){if(!locked)reveal(false)});
   lk.onclick=function(){if(locked)return;off();reveal(true)};
+  function openPack(){var p=$('prePack');if(!p)return;var d=p.closest('details');if(d)d.open=true;scroll(d||p);p.focus({preventScroll:true})}
   var pk=$('flagPack');
-  if(pk)pk.onclick=function(){var p=$('prePack');if(!p)return;var d=p.closest('details');if(d)d.open=true;scroll(d||p);p.focus()}})();
+  if(pk)pk.onclick=openPack;
+  /* RW1-V03: a link to #pack (the check log's note here, and its copy in Session 1) opens the pack as the button
+     does, on load and on hashchange, and lands on it again once the web fonts have loaded and moved the page.
+     A second click on the link, with the hash already #pack, fires no hashchange, so the click opens it too. */
+  function toPack(){if(location.hash!=='#pack')return;openPack();
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){if(location.hash==='#pack')scroll($('pack'))})}
+  window.addEventListener('hashchange',toPack);
+  all('a[href="#pack"]').forEach(function(a){a.addEventListener('click',function(){if(location.hash==='#pack')setTimeout(openPack,0)})});
+  toPack()})();
 
 /* ===== 4 how it was built: which standing line answers which failure (multi-column-sorter, as a matcher) =====
    The five cards quote this section's own account of the first runs. The key is
