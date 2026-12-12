@@ -139,3 +139,27 @@ Checks at the end of the pass: every gate script exits 0 except three. `verify-m
 ## Pass S: the hub and shared files
 
 Pass S kept its progress rows in its own file, `passes/pass-S-progress.md` (what changed, where, and the commit), and its hand-back in `passes/pass-S-handback.md`; neither is copied here. Head `f160635`, merged at `4476b2e`; verified in `findings/P9-verify-S.md`. The records pass RD corrected the record sentences the verifier refuted (S-07) in both files on 2026-12-11.
+
+## Pass I: fix pass for Session 2 and Case 2
+
+Pass I kept its progress rows in its own file, `passes/pass-I-progress.md` (what changed, where, and the commit), and its hand-back in `passes/pass-I-handback.md`; neither is copied here. Head `299ae02`, merged at `d8f609b`; verified in `findings/P9-verify-I.md`. Its five residuals (I-R1 to I-R5) are Pass RI's. The fifth corrects the hand-back, which says the Shift+U label hides under 860 px; the page hides it under 720 px. The hand-back still says 860 at `0fdd345`, and the records written from it take the verifier's figure.
+
+## Pass J: fix pass for Session 3 and Case 3
+
+Pass J kept its progress rows in its own file, `passes/pass-J-progress.md` (what changed, where, and the commit), and its hand-back in `passes/pass-J-handback.md`; neither is copied here. Head `f65c0c9`, merged at `e2b53a4`. Its verification, `findings/P9-verify-J.md`, was not finished when this pointer was written on 2026-12-12; the records written from the hand-back are to be checked against it.
+
+## Pass K: fix pass for Session 4 and Case 4
+
+Pass K kept its progress rows in its own file, `passes/pass-K-progress.md` (what changed, where, and the commit), and its hand-back in `passes/pass-K-handback.md`; neither is copied here. Head `cd09ab6`, merged at `8832580`; verified in `findings/P9-verify-K.md`, whose eight residuals (P9-K-01 to P9-K-08) are Pass RK's.
+
+## Pass RH: residual fixes for Session 0.1, Session 1 and Case 1
+
+Pass RH kept its progress rows in its own file, `passes/pass-RH-progress.md` (what changed, where, and the commit), and its hand-back in `passes/pass-RH-handback.md`; neither is copied here. Head `0237969`, merged at `93732e2`; verified in `findings/P9-verify-RH.md`. The verifier asks for section 11 back on Session 0.1's short path (RH-V01) and names four sentences in the two files that say more than the commits did (RH-V02). Both are Pass RW1's, which corrects the two files in place (`74c6a8d`, `cb8b0ca`); the records written from them take the verifier's reading.
+
+## Pass RS: residual fixes for the hub and shared files
+
+Pass RS kept its progress rows in its own file, `passes/pass-RS-progress.md` (what changed, where, and the commit), and its hand-back in `passes/pass-RS-handback.md`; neither is copied here. Head `482ac2c`, merged at `0fdd345`; verified in `findings/P9-verify-RS.md`. The verifier corrected two sentences of the hand-back: the figures in the question on the Case facts button between 481 and 1099 px wide (RS-V01) and the changelog sentence on a phone (RS-V02). The hand-back keeps its own wording; the records written from it take the verifier's.
+
+## Pass RD: documentation residuals and the records for Passes H and S
+
+Pass RD kept its record in its own file, `passes/pass-RD-progress.md` (the residuals P9-D-01 to P9-D-11 as it re-checked them, its commits, and what it left for the integrator); it wrote no separate hand-back. Head `e813a96`, merged at `806da99`; verified in `findings/P9-verify-RD.md`. The records pass RR1 made the verifier's seven residuals on 2026-12-12: dated notes on D-287 (RD-04) and D-291 (RD-02); one-line edits to Part 2 A of `handback-draft.md` (RD-01), the checklist's section F header (RD-03) and `changelog-draft.md` (RD-05, RD-06); and register row DW-305 for Session 0.1's opening-list sentence (RD-07), whose page fix is Pass RW1's.
