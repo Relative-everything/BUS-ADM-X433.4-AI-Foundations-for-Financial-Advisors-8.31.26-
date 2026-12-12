@@ -1481,7 +1481,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <div class="eyebrow"><span>1 &middot; Case brief</span><span class="mins">3 min</span></div>
   <h2>The Coles, and the Workflow Behind Their <span style="white-space:nowrap">One-Pager</span></h2>
   <p class="big">Meg and David Cole, 58 and 59, plan to stop work in mid-2028 and late 2029. They hold $2,446,000 of investable assets, 70.3% of it in pre-tax accounts, and a mortgage of $165,200 at 3.10% that runs to November 2037. Their paychecks have paid for everything so far. When the paychecks stop, the firm gives them one page that says what comes in, when, and what stands behind it, and it redrafts the page whenever their numbers move.</p>
-  <p>The drafting follows a five-step workflow the firm wrote down in one file, named SKILL.md, with an AI model at steps 2 and 3. The workflow was written and tested on the model <span class="mono">claude-sonnet-4-5-20250929</span>. That string is a model id, the exact name a program uses to ask for one model. On 30 September 2026 Anthropic announced that the model would be retired <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span>. The vendor&rsquo;s page has two words for what follows. Deprecated means the model still answers and has a stop date. Retired means requests to it fail <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span>.</p>
+  <p>The drafting follows a five-step workflow the firm wrote down in one file, named SKILL.md, with an AI model at steps 2 and 3. The workflow was written and tested on the model <span class="mono">claude-sonnet-4-5-20250929</span>. That string is a model id, the exact name a program uses to ask for one model. On 30 September 2026 Anthropic announced that the model would be retired <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span>. The vendor&rsquo;s page has two words for what follows. Deprecated means the model still answers and has a stop date. Retired means requests to it fail on Anthropic&rsquo;s own platforms; the page adds that this model is still available, as a deprecated model, on Amazon&rsquo;s cloud service Bedrock <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span>.</p>
 
   <div class="panel" style="background:var(--gold-bg);border-color:var(--attention-line)" data-task="t-brief" data-comp="estimate-then-reveal">
     <span class="plab" style="color:var(--gold)">Commit first &middot; 1 minute &middot; guessing wrong is the design</span>
@@ -1509,7 +1509,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div class="row"><button type="button" class="btn ghost" id="briefOpen">Open the case facts</button><span class="dim mono" style="font-size:var(--fs-label)">Make your call in step 2 first.</span></div>
   </div>
   <div class="check" data-gate="gbrief"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Lock a guess at the notice, then read the bar against it.</div></div>
-  <span class="src">Anthropic, Model deprecations, platform.claude.com, read 7 December 2026: the two dates and the two lifecycle words <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span>. The Cole household is synthetic: every person, employer, account and document in it is invented, and the model draft below is labelled as AI-assisted. Household facts: Cole case file, Parts C, D and F. <span class="conf l" data-src="src-case">L</span></span>
+  <span class="src">Anthropic, Model deprecations, platform.claude.com, read 7 December 2026: the two dates and the two lifecycle words <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span>. The Cole household is synthetic: every person, employer, account and document in it is invented, and the model draft below is labelled as AI-assisted. Household facts: the household file in section 4. <span class="conf l" data-src="src-case">L</span></span>
  </div>
 </section>
 
@@ -1534,18 +1534,17 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <span class="plab">The first break, on the five steps</span>
     <div class="readout" id="c5Out"><span class="nil">Lock both answers first.</span></div>
     <div id="c5Table" style="margin-top:12px"></div>
+    <p style="margin-top:12px">Compare your reason with the reasons in the table, not just your pick. Two of the four reasons are true of the steps that break second, and a true reason for the wrong step is the usual way to lose this one.</p>
 
     <div class="c5b2" id="c5B2">
       <span class="plab" style="color:var(--gold)">Second call &middot; 1 minute</span>
-      <h4 style="margin:4px 0 8px">How Many of Eight Came Back in the Layout Asked For?</h4>
-      <p class="tkh">The firm did not wait. On 12 October 2026 it ran the same prompt eight times on the old model and eight times on the replacement. Every figure was right in all sixteen drafts. Of the eight drafts from the replacement, how many came back in the layout the prompt asked for? Pick a count, then lock.</p>
-      <div class="pkrow" id="c5N" role="group" aria-label="How many of the eight replacement drafts kept the layout: pick 0 to 8"></div>
+      <h4 style="margin:4px 0 8px">How Many of Eight Kept Their Bullets at One Level?</h4>
+      <p class="tkh">The firm did not wait. On 12 October 2026 it ran the same prompt eight times on the old model and eight times on the replacement. Every figure was right in all sixteen drafts. Of the eight drafts from the replacement, how many kept their bullets at one level, with none nested? (On the old model, none of eight nested.) Pick a count, then lock.</p>
+      <div class="pkrow" id="c5N" role="group" aria-label="How many of the eight replacement drafts kept their bullets at one level: pick 0 to 8"></div>
       <div class="row"><button type="button" class="btn" id="c5Lock2" data-empty>Lock my count</button><button type="button" class="btn ghost mini" id="c5Show2">Show the key without answering</button><span class="cmsg" id="c5Msg2" role="status" aria-live="polite"></span></div>
       <div id="c5Out2" class="fbk" aria-live="polite"></div>
     </div>
   </div>
-
-  <p>Compare your reason with the reasons above, not just your pick. Two of the four reasons are true of the steps that break second, and a true reason for the wrong step is the usual way to lose this one.</p>
 
   <div class="check" data-gate="gcommit"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Lock a step and a reason, then lock a count out of eight, and read each reveal against your own answer.</div></div>
   <span class="src">Anthropic, Model deprecations, platform.claude.com, read 7 December 2026: the dates, and the sentence &ldquo;Requests to retired models fail.&rdquo; <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span> The firm&rsquo;s runs are dated 12 October 2026. The workflow and its five steps are constructed for this case file, and the counts in the reveal are rows 1 and 2 of Document 5B, which opens next. <span class="conf l" data-src="src-case">L</span></span>
@@ -1585,32 +1584,33 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <table class="cf-log wide">
         <thead><tr><th scope="col">Date</th><th scope="col">Model</th><th scope="col">Change observed</th><th scope="col">Fix</th><th scope="col">Re-test result</th></tr></thead>
         <tbody>
-          <tr><td class="mono">2026-10-12</td><td><span class="mono">claude-sonnet-4-5-20250929</span></td><td>None. Baseline: prompt v1 (sha256 <span class="mono">ed6b3b827faf</span>), eight drafts. Figures, windows, length and limits clean in 8 of 8.</td><td>None.</td><td class="rt"><b>6 of 8</b> drafts pass all five checks. Two wrote paragraphs where the prompt asked for bullets.</td></tr>
+          <tr><td class="mono">2026-10-12</td><td><span class="mono">claude-sonnet-4-5-20250929</span></td><td>None. Baseline: prompt v1 (fingerprint <span class="mono">ed6b3b827faf</span>: the first twelve characters of the prompt&rsquo;s sha256; one changed character changes it), eight drafts. Figures, windows, length and limits clean in 8 of 8.</td><td>None.</td><td class="rt"><b>6 of 8</b> drafts pass all five checks. Two wrote paragraphs where the prompt asked for bullets.</td></tr>
           <tr class="bad"><td class="mono">2026-10-12</td><td><span class="mono">claude-sonnet-4-5-20250929</span> to <span class="mono">claude-sonnet-5-5</span></td><td>Same prompt, eight drafts. Bullets nested a second level in 7 of 8 drafts, and in none of 8 on the old id. Figures, windows, length and limits clean in 8 of 8.</td><td>Model line in SKILL.md set to <span class="mono">claude-sonnet-5-5</span>. Prompt not yet changed.</td><td class="rt"><b>&#9873; 1 of 8</b> drafts pass all five checks.</td></tr>
           <tr class="bad"><td class="mono">2026-10-12</td><td><span class="mono">claude-sonnet-5-5</span></td><td>Row 2&rsquo;s nesting is still open.</td><td>Prompt v2 (sha256 <span class="mono">524bd9140555</span>) adds one sentence: &ldquo;One level of bullets only: no nested bullets.&rdquo;</td><td class="rt"><b>&#9873; 4 of 8</b> pass. Three drafts still nest, and one indents a continuation line under a bullet.</td></tr>
           <tr class="ok"><td class="mono">2026-10-12</td><td><span class="mono">claude-sonnet-5-5</span></td><td>Row 3&rsquo;s fix did not hold in 4 of 8 drafts.</td><td>Prompt v3 (sha256 <span class="mono">a8d11455f8e1</span>) replaces that sentence with two: &ldquo;Every bullet starts at the left margin: no nested bullets, and no bullet that only introduces a list. Put a list of figures inside one bullet, separated by semicolons.&rdquo;</td><td class="rt"><b>&#10003; 8 of 8</b> pass. The same prompt on the old id: 8 of 8. Document 5A is draft 1.</td></tr>
         </tbody>
       </table>
       </div>
-      <p class="cf-pre-note">Next entry: before 28 September 2027, the earliest date Anthropic lists <span class="mono">claude-sonnet-5-5</span> to retire <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span>. After 30 November 2026 the old id cannot be asked again, so row 1 is the only record of what it did.</p>
+      <p class="cf-pre-note">Next entry: before 28 September 2027, the earliest date Anthropic lists <span class="mono">claude-sonnet-5-5</span> to retire <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span>. After 30 November 2026 the old id cannot be asked again where the firm runs it, so row 1 is the only record of what it did.</p>
     </div>
   </article>
 
   <details class="cf-det noprint" open>
     <summary>What the advisor checked in Document 5A: 10 statements, 0 flagged</summary>
+    <p class="cf-pre-note">The letters A to E are the sections of the household file, the file the model was given. It is printed in full under <a class="inl" href="#built">How it was built</a>.</p>
     <table class="cf-log">
-      <thead><tr><th scope="col">Statement in the draft</th><th scope="col">Case file</th><th scope="col">Result</th></tr></thead>
+      <thead><tr><th scope="col">Statement in the draft</th><th scope="col">Household file</th><th scope="col">Result</th></tr></thead>
       <tbody>
-        <tr><td>Last paychecks: Meg mid-2028 at age 60; David late 2029 at age 62</td><td>Part F.1</td><td class="res">&#10003; matches</td></tr>
-        <tr><td>2026 wages: Meg $145,000, David $185,000, together $330,000</td><td>Parts D.1, D.4</td><td class="res">&#10003; matches</td></tr>
-        <tr><td>2026 non-tax outflow $175,796, with mortgage principal and interest of $17,856 inside it ($1,488 &times; 12)</td><td>Parts D.3, C.4</td><td class="res">&#10003; matches</td></tr>
-        <tr><td>Social Security, earliest claim: David September 2029, Meg May 2030</td><td>Part F.1</td><td class="res">&#10003; matches</td></tr>
-        <tr><td>Monthly amounts at the earliest claim: Meg $2,037, David $2,436</td><td>Part F.2</td><td class="res">&#10003; matches</td></tr>
-        <tr><td>Full retirement age and monthly amounts: Meg May 2035, $2,910; David August 2034, $3,480; stated as synthetic estimates in 2026 dollars</td><td>Parts F.1, F.2</td><td class="res">&#10003; matches</td></tr>
-        <tr><td>Investable assets $2,446,000, and the five tax-character amounts and shares</td><td>Part C.1</td><td class="res">&#10003; matches</td></tr>
-        <tr><td>Conversion windows: Meg 2029 to 2042, 14 years; David 2030 to 2041, 12 years (counted, both ends included)</td><td>Part F.1</td><td class="res">&#10003; matches</td></tr>
-        <tr><td>First required distributions at 75: David 2042, Meg 2043</td><td>Parts F.1, F.4</td><td class="res">&#10003; matches</td></tr>
-        <tr><td>Mortgage: balance $165,200, 15-year fixed at 3.10%, $1,488 a month, matures November 2037</td><td>Part C.4</td><td class="res">&#10003; matches</td></tr>
+        <tr><td>Last paychecks: Meg mid-2028 at age 60; David late 2029 at age 62</td><td>A. When the paychecks stop</td><td class="res">&#10003; matches</td></tr>
+        <tr><td>2026 wages: Meg $145,000, David $185,000, together $330,000</td><td>A. When the paychecks stop</td><td class="res">&#10003; matches</td></tr>
+        <tr><td>2026 non-tax outflow $175,796, with mortgage principal and interest of $17,856 inside it ($1,488 &times; 12)</td><td>A. When the paychecks stop; D. Mortgage</td><td class="res">&#10003; matches</td></tr>
+        <tr><td>Social Security, earliest claim: David September 2029, Meg May 2030</td><td>B. Social Security</td><td class="res">&#10003; matches</td></tr>
+        <tr><td>Monthly amounts at the earliest claim: Meg $2,037, David $2,436</td><td>B. Social Security</td><td class="res">&#10003; matches</td></tr>
+        <tr><td>Full retirement age and monthly amounts: Meg May 2035, $2,910; David August 2034, $3,480; stated as synthetic estimates in 2026 dollars</td><td>B. Social Security</td><td class="res">&#10003; matches</td></tr>
+        <tr><td>Investable assets $2,446,000, and the five tax-character amounts and shares</td><td>C. Accounts</td><td class="res">&#10003; matches</td></tr>
+        <tr><td>Conversion windows: Meg 2029 to 2042, 14 years; David 2030 to 2041, 12 years (counted, both ends included)</td><td>E. The conversion window and required distributions</td><td class="res">&#10003; matches</td></tr>
+        <tr><td>First required distributions at 75: David 2042, Meg 2043</td><td>E. The conversion window and required distributions</td><td class="res">&#10003; matches</td></tr>
+        <tr><td>Mortgage: balance $165,200, 15-year fixed at 3.10%, $1,488 a month, matures November 2037</td><td>D. Mortgage</td><td class="res">&#10003; matches</td></tr>
       </tbody>
     </table>
     <p class="cf-pre-note">Read separately: nothing in the draft recommends a claiming age, a conversion amount or a spending level, and no figure is derived. The closing sentence says the page decides none of them. The draft runs 190 words as shown here, against the 300 asked. It names Meg and David in the third person where the task asked for &ldquo;you&rdquo;, and the advisor accepted it as written.</p>
@@ -1672,8 +1672,8 @@ You are drafting for a financial advisor, and the advisor checks everything you 
   </div>
 
   <details class="cf-det">
-    <summary>The household file: Parts C, D and F of the synthetic Cole file, as this workflow reads them</summary>
-    <p class="cf-pre-note" style="margin-top:0">The file carries Parts C, D and F of the case file and nothing else. It leaves out three things the clients told the firm in confidence, and everything about Meg&rsquo;s mother. They stay in the client file and never enter the tool. With a real household the names and the town come out too, as Session 4 practices.</p>
+    <summary>The household file: what this workflow reads from the Cole case file</summary>
+    <p class="cf-pre-note" style="margin-top:0">The file carries the five sections below, drawn from the case file, and nothing else. It leaves out three things the clients told the firm in confidence, and everything about Meg&rsquo;s mother. They stay in the client file and never enter the tool. With a real household, your firm&rsquo;s written policy decides first whether this tool and plan may see client data at all <span class="conf m" data-src="src-secpri" data-fact="ai-policy-requirement">M</span>. Under Regulation S-P, the firm&rsquo;s written policies and procedures must be reasonably designed to require oversight of its service providers <span class="conf h" data-src="src-regsp" data-fact="reg-sp-compliance">H</span>, and this page treats an AI vendor under contract as one <span class="conf m" data-src="src-regsp">M</span>. Where the policy allows it, the names and the town come out and the key stays at the firm, as Session 4 practices: a pseudonymized file is still client data while the key exists.</p>
     <div class="cf-copy">
       <div class="cf-copybar"><span class="plab" id="lblPack">Household file &middot; pasted first, in the same message as the task</span><button type="button" class="btn ghost mini" data-copy="prePack" aria-describedby="lblPack">Copy</button></div>
       <pre id="prePack" tabindex="0">HOUSEHOLD FILE. Synthetic household for BUS ADM X433.4. File as of 31 December 2026.
@@ -1742,7 +1742,7 @@ End with one sentence, not a heading, saying that this page decides nothing abou
   <div class="check" data-gate="gbuilt"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Lock an amount for the 24 drafts, then read the cost table against it.</div></div>
 
   <h3>The model, and why</h3>
-  <p>The replacement is Sonnet 5.5 (<span class="mono">claude-sonnet-5-5</span>), the id Anthropic&rsquo;s page names for <span class="mono">claude-sonnet-4-5-20250929</span> <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span>. The choice rests on changing one thing at a time: the same tier (the vendor&rsquo;s size and price class: Haiku, Sonnet, Opus or Fable, the top tier), the next generation, so that anything the log finds comes from the model and not from a tier change as well. Price did not decide it, since a draft costs about three cents or less on any tier listed. Only Sonnet 5.5 was run on the replacement side, so this page makes no claim about what Haiku 5.5, Opus 5.5 or Fable 5.2 would have drafted.</p>
+  <p>The replacement is Sonnet 5.5 (<span class="mono">claude-sonnet-5-5</span>), the id Anthropic&rsquo;s page names for <span class="mono">claude-sonnet-4-5-20250929</span> <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span>. The choice rests on changing one thing at a time: the same tier (the vendor&rsquo;s size and price class: Haiku, Sonnet, Opus or Fable, the top tier), the named replacement, so that anything the log finds comes from the model and not from a tier change as well. Price did not decide it, since a draft costs about three cents or less on any tier listed. Only Sonnet 5.5 was run on the replacement side, so this page makes no claim about what Haiku 5.5, Opus 5.5 or Fable 5.2 would have drafted.</p>
   <div class="cf-wrap">
   <table class="dt tight cf-tiers">
     <thead><tr><th scope="col">Tier</th><th scope="col">Model id</th><th scope="col">Not retired before</th><th scope="col" class="n">Per million tokens, in / out</th><th scope="col" class="n">One draft, estimated</th></tr></thead>
@@ -1768,7 +1768,7 @@ End with one sentence, not a heading, saying that this page decides nothing abou
 
   <h3>The one failure, and how it was caught</h3>
   <div class="cf-quote"><span class="qh">From log row 2 &middot; Document 5B</span>Same prompt, eight drafts. Bullets nested a second level in 7 of 8 drafts, and in none of 8 on the old id. Figures, windows, length and limits clean in 8 of 8.</div>
-  <p><b>The loud break did not happen, and the date is why.</b> On 2026-10-12 the old id still answered. Anthropic&rsquo;s page says &ldquo;Requests to retired models fail.&rdquo; <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span> So the baseline in row 1 could only be taken while the old id could be asked. After 30 November 2026 its answers cannot be reproduced, and the log is all that is left of them.</p>
+  <p><b>The loud break did not happen, and the date is why.</b> On 2026-10-12 the old id still answered. Anthropic&rsquo;s page says &ldquo;Requests to retired models fail.&rdquo; <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span> So the baseline in row 1 could only be taken while the old id could be asked. After 30 November 2026 the firm cannot reproduce its answers, and the log is all that is left of them.</p>
   <p><b>The quiet break.</b> The swap changed one line of the workflow and nothing else. The new model got every figure right in all eight drafts, as the old one did, and it nested bullets in 7 of 8. The workflow never said &ldquo;one level of bullets&rdquo;, because the old model never needed telling; the rule existed only in the old model&rsquo;s habits. Step 4 as it was written asks whether a draft looks right, and these drafts read well, so a reader had nothing to fail them on until someone wrote the rule down.</p>
   <p><b>The first fix did not hold.</b> Row 3 added one sentence, and 4 of 8 drafts still broke the layout: three nested again and one indented a continuation line. Reading one new draft and seeing it flat would have passed row 3. Running all eight through all five checks did not. Row 4 replaced the sentence with two that say where the bullets start and where a list of figures goes, and 8 of 8 passed on the replacement and 8 of 8 on the old id.</p>
   <h4 style="margin:22px 0 8px">Also hit, on the looser wording</h4>
@@ -1780,7 +1780,7 @@ End with one sentence, not a heading, saying that this page decides nothing abou
   <h3>Where the human decides</h3>
   <ul class="cf-steps">
     <li><b>When to swap.</b> The retirement date was public, so the advisor set the swap and the re-test before 30 November 2026, while the old id could still give a baseline.</li>
-    <li><b>Which model.</b> Same tier, next generation, one change at a time. Moving to another tier is a second change, with its own row.</li>
+    <li><b>Which model.</b> Same tier, the named replacement, one change at a time. Moving to another tier is a second change, with its own row.</li>
     <li><b>What counts as a pass.</b> The advisor set 5 of 5 as the line and the layout rule as the firm&rsquo;s house style, one level of bullets for a one-page template. A different firm could choose differently; what the log owes is the sentence that enforces the choice.</li>
     <li><b>What stays out of the tool.</b> The case file records a second possible date for David&rsquo;s last paycheck. It rests on something the clients told the firm in confidence, so the household file carries the planned date only and the page says &ldquo;planned&rdquo;. Whether and how the clients are told the date could move is the advisor&rsquo;s decision.</li>
     <li><b>What the page leaves out.</b> The case file also holds the amounts at age 70 and the Medicare figures. Adding either is the advisor&rsquo;s call, and it earns a new row, because it changes the prompt.</li>
@@ -1812,7 +1812,7 @@ End with one sentence, not a heading, saying that this page decides nothing abou
  <div class="body">
   <div class="eyebrow"><span>6 &middot; Continue to the lesson</span><span class="mins">2 min</span></div>
   <h2>On to Session 5</h2>
-  <p class="big">The lesson opens on this same question and then builds the two lines that let a skill outlive the model it was written on: a gate on which models may run it, and a score a draft must reach before it ships.</p>
+  <p class="big">Session 5 opens with recall questions and the two calls of section 2. Its section 02 reads the vendors&rsquo; calendars, and an optional builder there adds the two lines that let a skill outlive the model it was written on: a gate on which models may run it, and a score a draft must reach before it ships.</p>
   <div class="panel" style="background:var(--gold-bg);border-color:var(--attention-line)" data-task="t-next" data-comp="commit-first-checklist">
     <span class="plab" style="color:var(--gold)">Write first &middot; 1 minute &middot; then set it against the firm&rsquo;s lines</span>
     <h4 style="margin:4px 0 8px"><label for="nxLine">Before you go: think of one AI workflow you use. Type the one line you would add to its notes tonight. Nothing you type is saved or sent.</label></h4>
@@ -1843,11 +1843,13 @@ End with one sentence, not a heading, saying that this page decides nothing abou
   <h3 style="margin:22px 0 4px;font-size:var(--fs-body)">Sources cited in this case file</h3>
   <ol class="srcs">
 <!-- SOURCES:BEGIN v1 -->
-<!-- generated by scripts/inject-sources.mjs from SOURCES.md — sha256 4a363880e92589eee347c02c6151da5225fd252de61613cfcd4220cc51c8dec1 -->
+<!-- generated by scripts/inject-sources.mjs from SOURCES.md — sha256 2a791735339e6c6043b887c77e3a34df33981125eac1c73bdcab6784d231fc31 -->
       <li id="src-pricing">Anthropic. <em>Pricing</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/about-claude/pricing">platform.claude.com/docs/en/about-claude/pricing</a> Retrieved 2026, December 7. Other sessions cite other retrievals of this page. Used for: the Haiku 5.5, Sonnet 5.5, Opus 5.5 and Fable 5.2 input and output rates in the tier table, and the five-to-one output-to-input ratio behind the per-draft cost estimate. <span class="conf h" data-src="src-pricing">H</span></li>
       <li id="src-models">Anthropic. <em>Models overview</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/models/overview">platform.claude.com/docs/en/models/overview</a> Retrieved 2026, December 7. Other sessions cite other retrievals of this page. Used for: the words-per-token rule of thumb, about 555,000 words to the million tokens, behind the per-draft cost estimate. <span class="conf h" data-src="src-models">H</span></li>
       <li id="src-anthropic-deprecations">Anthropic. (2026, November 23). <em>Model deprecations</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/about-claude/model-deprecations">platform.claude.com/docs/en/about-claude/model-deprecations</a> Retrieved 2026, December 7. Other sessions cite other retrievals of this page. Used for: that claude-sonnet-4-5-20250929 was deprecated on 30 September 2026 and retired on 30 November 2026, the two lifecycle words and the notice of at least 60 days in the brief, that Anthropic names claude-sonnet-5-5 as its replacement, the earliest retirement dates of claude-haiku-5-5, claude-sonnet-5-5 and claude-opus-5-5 in the tier table, and the sentence "Requests to retired models fail.". <span class="conf h" data-src="src-anthropic-deprecations">H</span></li>
       <li id="src-case"><em>The Cole household</em>. Constructed for this course as a classroom anchor, BUS ADM X433.4. Used for: the household file read from Parts C, D and F, the five-step workflow and its SKILL.md, the one-pager, the four log rows and the counts in them, the ten statements checked, the cost estimate for the 24 drafts and the four next-step options in the check, all written for this page and synthetic. Entirely synthetic. Every figure, document and family fact is invented, including the 2011 wills, the 2009 beneficiary form and the 2024 Roth conversion memorandum. Not based on any client, living or dead. <span class="conf l" data-src="src-case">L</span></li>
+      <li id="src-regsp">U.S. Securities and Exchange Commission. (2024, May 16). <em>Regulation S-P: Privacy of consumer financial information and safeguarding customer information, 2024 amendments</em>. SEC, Release Nos. 34-100155; IA-6604; IC-35193 (File No. S7-05-23). <a href="https://www.federalregister.gov/documents/2024/06/03/2024-11116/regulation-s-p-privacy-of-consumer-financial-information-and-safeguarding-customer-information">federalregister.gov</a> Retrieved 2026, December 8. Used for: that the firm's written policies and procedures must be reasonably designed to require oversight of its service providers, 17 CFR 248.30(a)(5)(i), which this case applies to an AI vendor under contract (section 4, the note in the household-file fold). <span class="conf h" data-src="src-regsp">H</span></li>
+      <li id="src-secpri">U.S. Securities and Exchange Commission, Division of Examinations. (2026, October 23). <em>Examination priorities: Fiscal year 2027, §VII</em>. SEC. <a href="https://www.sec.gov/files/2027-exam-priorities.pdf">sec.gov/files/2027-exam-priorities.pdf</a> Retrieved 2026, December 7. Used for: that the firm's compliance policies, Regulation S-P and Rule 204-2 recordkeeping govern AI use (FACTS ai-policy-requirement), behind the line that the firm's written policy decides first whether a tool and plan may see client data (section 4, the note in the household-file fold). <span class="conf h" data-src="src-secpri">H</span></li>
 <!-- SOURCES:END -->
   </ol>
   <p style="font-size:var(--fs-small);margin-top:26px">Confidence labels: <span class="conf h">H</span> directly verified against the cited source. <span class="conf m">M</span> reported by a secondary source or derived from a stated relationship. <span class="conf l">L</span> illustrative construction, not a published figure.</p>
@@ -1967,8 +1969,9 @@ function dnum(iso){var q=iso.split('-');return Math.round(Date.UTC(+q[0],+q[1]-1
     var h='';
     if(g>=0){var d=Math.abs(g-NOTICE);h='<p><b>You said '+g+(g===1?' day':' days')+'. It was '+NOTICE+(d?': '+d+' away.':', to the day.')+'</b> '+
       (g>120?'You expected more than two months. Now look at day '+TEST+': that is when this firm ran its tests, with '+LEFT+' days to spare.':
-       g>NOTICE?'Close, and still generous.':
-       'About right. Now look at day '+TEST+': that is when this firm ran its tests, with '+LEFT+' days to spare. The rest of this file is what those '+LEFT+' days bought.')+'</p>';}
+       g>NOTICE+10?'Close, and still generous.':
+       g>=NOTICE-10?'About right. Now look at day '+TEST+': that is when this firm ran its tests, with '+LEFT+' days to spare. The rest of this file is what those '+LEFT+' days bought.':
+       'You expected less warning than the firm got. The vendor’s floor is about two months, as the next line says. Now look at day '+TEST+': that is when this firm ran its tests, with '+LEFT+' days to spare.')+'</p>';}
     else h='<p><b>'+NOTICE+' days.</b> Notice was given on 30 September 2026 and the model was retired on 30 November 2026. This firm ran its tests on day '+TEST+', with '+LEFT+' days to spare. The rest of this file is what those '+LEFT+' days bought.</p>';
     h+='<p>Anthropic says it gives at least 60 days&rsquo; notice before it retires a publicly released model <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-lifecycle-table-2026-12">H</span>. The date is public. The window is short.</p>';
     out.innerHTML=h;rev.classList.remove('hidden');
@@ -2062,25 +2065,28 @@ var TRUTH=1,WHYOK='a';
   REVEALS.push(function(){if(!locked)show(false)});
 
   /* ---- call 2: the count out of eight ---- */
-  var NEW_OK=1,OLD_OK=6,nHost=$('c5N'),o2=$('c5Out2');
+  /* the question counts drafts with no nested bullets; the old model's 6 of 8 is its pass on all five checks (log rows 1 and 2) (WD-04) */
+  var NEW_OK=1,OLD_FLAT=8,OLD_PASS=6,nHost=$('c5N'),o2=$('c5Out2');
   if(nHost&&o2&&$('c5Lock2')){
     var nums=[];for(var n=0;n<=8;n++)nums.push(String(n));
     var nPick=mkPick(nHost,nums,{change:function(){lk2.upd()}});
-    var icons=function(ok,you){var h='<div class="icons" role="img" aria-label="'+ok+' of 8 drafts kept the layout'+(you>=0?'; your count was '+you:'')+'">';
+    var icons=function(ok,you){var h='<div class="icons" role="img" aria-label="'+ok+' of 8 drafts with no nested bullets'+(you>=0?'; your count was '+you:'')+'">';
       for(var i=0;i<8;i++)h+='<i class="'+(i<ok?'ok':'bad')+(you>=0&&i<you?' you':'')+'">'+(i<ok?'✓':'⚑')+'</i>';return h+'</div>'};
+    var BASE='<p>On all five checks the old model itself passed '+OLD_PASS+' of 8: two of its drafts wrote paragraphs where the prompt asked for bullets. A baseline is a measurement, not a pass.</p>';
     /* no gate here: the cue says both calls, so it ticks only when call 1 was locked as well (P7-S5-02) */
     var lk2=wireLock({lock:$('c5Lock2'),show:$('c5Show2'),msg:$('c5Msg2'),empty:function(){return nPick.one()<0},
       emptyMsg:'Pick a count from 0 to 8 first, or use the other button to see the key without answering.',
       reveal:function(ans){
         var g=ans?nPick.one():-1;nPick.freeze([NEW_OK],!!ans);
-        var h='<span class="striplab">Replacement, same prompt'+(g>=0?' · the gold outline is your count':'')+'</span>'+icons(NEW_OK,g)+
-              '<span class="striplab">Old model, same prompt</span>'+icons(OLD_OK,-1);
+        var h='<span class="striplab">Replacement, same prompt: no nested bullets'+(g>=0?' · the gold outline is your count':'')+'</span>'+icons(NEW_OK,g)+
+              '<span class="striplab">Old model, same prompt: no nested bullets</span>'+icons(OLD_FLAT,-1);
         if(g>=0){h+='<p><b>You said '+g+' of 8. It was 1 of 8'+(g===1?'.':', '+Math.abs(g-1)+' away.')+'</b> ';
-          h+=(g===1?'Exactly. Notice the second row too: the old model itself passed 6 of 8. A baseline is a measurement, not a pass.':
-              g>=6?'Most people sit here, because the figures were perfect. The figures were never the risk. The layout rule lived in the old model’s habits, not in the prompt.':
+          h+=(g===1?'Exactly. Seven of the eight nested their bullets a second level, where the old model nested none.':
+              g>=6?'You expected the replacement to keep the old model’s habit. It nested its bullets in 7 of 8. The figures were never the risk: the layout rule lived in the old model’s habits, not in the prompt.':
               g>=2?'You expected some drift. It was nearly total: 7 of 8 nested their bullets.':
-              'Close. Notice the second row: the old model itself passed 6 of 8. A baseline is a measurement, not a pass.')+'</p>';}
-        else h+='<p><b>1 of 8.</b> Seven of the eight nested their bullets a second level. The old model itself passed 6 of 8: a baseline is a measurement, not a pass.</p>';
+              'Close: one of the eight kept its bullets at one level.')+'</p>';}
+        else h+='<p><b>1 of 8.</b> Seven of the eight nested their bullets a second level; on the old model, none did.</p>';
+        h+=BASE;
         h+='<p>The counts are rows 1 and 2 of the maintenance log, Document 5B, which opens next with the one-pager '+CHIPCASE+'.</p>';
         o2.innerHTML=h;
         if(ans&&answered1)mark('gcommit');
@@ -2135,7 +2141,8 @@ document.addEventListener('click',function(e){
       h='<p><b>You said '+LAB[g]+': '+rt+'.</b> '+
         (g>=5?'A fair guess if testing sounds like a project. The fee was fifteen cents. What the test cost was attention: someone read 24 drafts against five checks.':
          g>=3?'Right order of thinking, still high. The fee was fifteen cents.':
-         'Right. So fees are never the reason to read one draft and call it tested.')+'</p>';
+         g===TRUE?'Right. So fees are never the reason to read one draft and call it tested.':
+         'Lower than it was, and the point stands: at fifteen cents a test, fees are never the reason to read one draft and call it tested.')+'</p>';
     }else h='<p><b>About 15 cents.</b> Fees are never the reason to read one draft and call it tested. What the test cost was attention: someone read 24 drafts against five checks.</p>';
     h+='<p>The marked stop is the fee. The arithmetic is under the cost table below: about 0.6 of a cent a draft on the model used, 24 times '+CHIPCASE+'.</p>';
     out.innerHTML=h;
@@ -2181,7 +2188,7 @@ var CHK=[
  {t:'File the one-pager now. The figures were right in all eight drafts, and the figures are what the clients read.',
   f:'Right figures answer check 1 only. The row says 4 of 8 drafts pass all five, so a draft filed on this prompt is a draw, and a workflow that passes half the time has not been fixed.'},
  {t:'Go back to claude-sonnet-4-5-20250929, which nested no bullets in the eight baseline drafts.',
-  f:'It nested none, which makes this tempting. That model was retired on 30 November 2026 and requests to it fail <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span>. There is nothing to go back to; before the date it would have been a delay, not a fix.'}];
+  f:'It nested none, which makes this tempting. That model was retired on Anthropic’s own platforms on 30 November 2026, and requests to it there fail <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span>. There is nothing to go back to on the firm’s platform; before the date it would have been a delay, not a fix.'}];
 var CHKOK=1;
 (function(){
   var host=$('chkVote');if(!host)return;

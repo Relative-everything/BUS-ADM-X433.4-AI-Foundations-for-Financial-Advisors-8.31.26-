@@ -811,6 +811,8 @@ table.ctab td,table.ctab th{padding:7px 10px 7px 0}
 #s0 #bridgeQuiz .qbtns button:disabled{cursor:default}
 #s0 #bridgeQuiz .qbtns button.picked:disabled,#s0 #bridgeQuiz .qbtns button.s0key:disabled{opacity:1}
 #s0 #bridgeQuiz .ytag{font-weight:600}
+/* section 03's two readouts: one sentence a line, so a chip or a figure never runs into the next sentence (Pass RL, WD-12) */
+#s5 #s5Out .kw,#s5 #s8Out .kw{display:block}
 /* ===== generated case block, injected by scripts/inject-case.mjs =====
    Layout only. Every figure inside the sentinels comes from CASE.md through
    scripts/case-facts.json; nothing here is a case fact. */
@@ -2693,8 +2695,11 @@ details.fold>summary small{font-weight:400;color:var(--muted)}
 details.fold[open]>summary{border-bottom:1px solid var(--line)}
 details.fold>.foldin{padding:14px 16px}
 details.fold>.foldin>.panel{border:0;padding:0;margin:0;background:transparent;box-shadow:none}
+/* the depth bar as Session 1 draws it (CO-19): one filled button, the one in force; while Core only is on,
+   the depth it falls back to is an outline */
+#tierbar button.mem{border-color:var(--gold);color:var(--gold)}
 /* tap targets: pick rows and mini buttons are at least 40 px high on a phone */
-@media (max-width:640px){.btn,.pk,.btn.mini,.btn.sel,.chip,.vopt,.lbox,.seg,.s6-chip,#tierbar button,#s7 .s7-ri button{min-height:40px}#s7 .s7-ri button{min-width:40px}details>summary{min-height:40px;display:flex;align-items:center}}
+@media (max-width:640px){.btn,.pk,.btn.mini,.btn.sel,.chip,.vopt,.lbox,.seg,.s6-chip,#tierbar button,#outlineToggle,#s7 .s7-ri button{min-height:40px}#s7 .s7-ri button{min-width:40px}details>summary{min-height:40px;display:flex;align-items:center}}
 #sLib .sLib-ticks .pk small{display:block;color:var(--muted);font-family:var(--font-reading);font-size:var(--fs-label);font-weight:400;line-height:1.4;margin-top:2px}
 #sLib .sLib-row.pred{stroke:var(--gold);stroke-width:2}
 #sLib .sLib-row.lit.pred{stroke:var(--gold);stroke-width:2}
@@ -3206,10 +3211,11 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <div id="tierbar">
     <span class="tl">Appendix depth</span>
     <button type="button" data-level="0">Foundational</button>
-    <button type="button" data-level="1" class="on">+ Standard</button>
+    <button type="button" data-level="1">+ Standard</button>
     <button type="button" data-level="2">+ Advanced</button>
     <button type="button" class="core on" data-core>Core only</button>
   </div>
+  <p class="dim mono" id="tierOut" style="font-size:var(--fs-label);letter-spacing:.04em;margin:9px 0 0"></p>
 </div>
 
   <p class="big s0obj"><b>Objective.</b> By the end of this session you can take any AI workflow, yours or a stranger&rsquo;s, and do four things with it: explain what it is made of, break it on purpose, improve it in a way you can defend, and say what stays yours.</p>
@@ -3249,7 +3255,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <p class="hint" style="margin:12px 0 0">The ladder of the first four sessions ended at what an unchecked answer costs you. This session hands the whole ladder to a stranger, and asks who notices when the model itself changes.</p>
   <ul class="pts" style="margin-top:12px">
     <li><b>This session&rsquo;s four verbs.</b> Explain what a workflow is made of, break it on purpose, improve it in a way you can defend, and say what stays yours. Each talk in this session does all four with a workflow its presenter did not build.</li>
-    <li><b>Why a stranger.</b> The builder&rsquo;s memory fills every gap in the builder&rsquo;s own package. Only a cold run (a first run by someone who has only the written package) finds them.</li>
+    <li><b>Why a stranger.</b> The builder&rsquo;s memory fills gaps the builder cannot see. A cold run, from the written package alone with memory off, finds some: yours first (selfcheck.txt), then a stranger&rsquo;s.</li>
   </ul>
   </div>
 
@@ -3269,41 +3275,45 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <div class="cards">
     <div class="card gold" style="grid-column:1/-1"><span class="num">Part 2</span><h4>The talk, the response and the package</h4><p>Part 2: you run the handoff package (the folder a builder gives a stranger so the stranger can run the workflow) that a classmate built, improve it, and give an 8-minute talk. The talk answers five questions: what it does and the problem it solves; the design choices (tool, model tier, meaning the size and price class of the model, prompt structure, verification); where it worked and where it broke, naming the input that broke it; what you changed and the re-run result; one thing you are taking into your own practice. There is no live demo, and slides are optional. The builder then has 2 minutes to respond, and then there are 3 minutes of questions. A Part 2 package holds four things: improved/ (the revised workflow), outputs/ (outputs from the original and from the improved version), changes.txt (what broke, the breaking input, the change, the re-run result) and transcripts/ (the chats you used to learn and improve it, plus your own Part 1 build transcript).</p></div>
   </div>
+  <p class="hint" style="margin:12px 0 0;max-width:74ch"><b>Working alone.</b> Take the meeting-prep brief package in <a href="#s2">Appendices E7 to E9</a> as the stranger&rsquo;s package, or swap packages with a colleague. Write changes.txt for it, and give the 8-minute talk aloud against <a href="#sE1">Appendix E1</a>&rsquo;s clock.</p>
 
   </div></details>
 
-  <details class="fold" id="gloss"><summary>Glossary: the twelve terms this session adds <small>(each is also defined where it is first used)</small></summary><div class="foldin">
-  <div class="panel">
+  <div class="panel" id="gloss" data-case-terms>
+    <span class="plab">Glossary &middot; the nine terms this session adds</span>
     <dl class="gloss">
       <div><dt>Model id</dt><dd>The exact name a request uses for one model, such as claude-sonnet-5-5. A nickname like &ldquo;the newest Sonnet&rdquo; names a different model next month.</dd></div>
       <div><dt>Deprecated</dt><dd>A vendor&rsquo;s word for a model that still answers and has a stop date set.</dd></div>
-      <div><dt>Retired</dt><dd>A model that no longer answers. Requests to it fail.</dd></div>
+      <div><dt>Retired</dt><dd>A model that no longer answers on the vendor&rsquo;s own platforms: requests to it there fail. Section 01&rsquo;s retired model is still offered, as a deprecated model, on Amazon&rsquo;s cloud service Bedrock.</dd></div>
       <div><dt>Not-sooner-than date</dt><dd>A floor the vendor prints beside an active model: it will not stop before that date. It is not a stop date.</dd></div>
       <div><dt>Model gate</dt><dd>A line in a workflow that says which models may run it, and tells the runner to stop on any other.</dd></div>
       <div><dt>Scorecard</dt><dd>A short list of named checks a draft must pass before it ships, in place of &ldquo;looks right&rdquo;.</dd></div>
-      <div><dt>Baseline</dt><dd>What the workflow produced before a change, measured and written down, so there is something to compare with.</dd></div>
       <div><dt>Test set</dt><dd>A few inputs whose right answers you already know, kept so they can be run again after any change.</dd></div>
       <div><dt>Maintenance log</dt><dd>One row per change to a workflow: the date, the model, what changed, the fix, and the re-test result.</dd></div>
-      <div><dt>Handoff package</dt><dd>The folder a builder gives a stranger: the instructions, the workflow files, sample inputs and the builder&rsquo;s own check.</dd></div>
-      <div><dt>Cold run</dt><dd>A first run by someone who has only the written package and none of the builder&rsquo;s memory.</dd></div>
-      <div><dt>Frontier</dt><dd>The uneven edge of what a model does well. A task inside it goes faster with the tool; a similar-looking task outside it goes worse.</dd></div>
+      <div><dt>Frontier (here)</dt><dd>The uneven edge of what a model does well. A task inside it goes faster with the tool; a similar-looking task outside it goes worse. Not the cost frontier of Session 1, appendix A7.</dd></div>
+    </dl>
+    <span class="plab" style="margin-top:16px">From earlier sessions &middot; eight terms this session uses again</span>
+    <dl class="gloss">
+      <div><dt>Handoff package (Session 2, section 07)</dt><dd>One .zip file a builder gives a stranger: readme.txt, the workflow/ folder, the samples/ folder and selfcheck.txt.</dd></div>
+      <div><dt>readme.txt; selfcheck.txt (Session 2, section 07)</dt><dd>The one page a stranger reads first, and the builder&rsquo;s own record of a cold run.</dd></div>
+      <div><dt>Cold run (Session 2, section 07)</dt><dd>A run from the written package alone, with memory off; selfcheck.txt is yours, the stranger&rsquo;s is the test.</dd></div>
+      <div><dt>Memory (setup page)</dt><dd>What lets Claude carry context from earlier chats into new ones. A cold run is done with it off. One thing it has saved about you is a memory entry (E6).</dd></div>
+      <div><dt>Baseline (setup page, section 09; Session 2, section 07)</dt><dd>The time the task took you before any tool, written down. A model change gets its own before-and-after: the maintenance log&rsquo;s first row is the run each re-test is compared with (section 01).</dd></div>
+      <div><dt>Skill (setup page)</dt><dd>A saved set of instructions, in a folder with a SKILL.md file, that Claude loads when a task calls for it. Its description says what it does and when to use it; the assistant reads the description to decide when to run it (E11).</dd></div>
+      <div><dt>Staged action (Session 2)</dt><dd>Something the tool has prepared and is holding for your approval; nothing has left yet. The adviser plugin&rsquo;s drafted notes, emails and record updates are staged actions (section 04, E10).</dd></div>
+      <div><dt>Connector (setup page)</dt><dd>A link that lets Claude reach an app or service you already use, with your own permissions in it. The standard behind connectors is MCP, the Model Context Protocol, an open standard for connecting assistants to the systems where data lives <span class="conf h" data-src="src-anthropic-mcp" data-fact="mcp-name">H</span> (E10).</dd></div>
     </dl>
     <div class="apxonly">
     <span class="plab" style="margin-top:16px">Appendix terms</span>
     <dl class="gloss">
-      <div><dt>readme.txt; selfcheck.txt</dt><dd>The one page a stranger reads first, and the builder&rsquo;s own record of a cold run (Appendix E7).</dd></div>
-      <div><dt>Memory entry</dt><dd>Something an assistant has saved about you from earlier chats and brings into later ones (Appendix E6).</dd></div>
-      <div><dt>Connector; plugin</dt><dd>A connector lets an assistant read or act in another system. The standard behind connectors is MCP, the Model Context Protocol, an open standard for connecting assistants to the systems where data lives <span class="conf h" data-src="src-anthropic-mcp" data-fact="mcp-name">H</span>. A plugin is a bundle of connectors and skills installed together (Appendix E10).</dd></div>
-      <div><dt>Approval hold</dt><dd>A draft the tool has prepared and will not send or save until a person approves it (Appendix E10).</dd></div>
-      <div><dt>Open model&rsquo;s index</dt><dd>What a public AI search tool has gathered from public web pages (Appendix E10).</dd></div>
-      <div><dt>Skill; skill description</dt><dd>A skill is a folder holding a file named SKILL.md that teaches an assistant one task. Its description says what it does and when to use it (Appendix E11).</dd></div>
-      <div><dt>Repository; pull request</dt><dd>A repository is a shared, versioned folder of files. A pull request is a proposed change that someone else must read and approve (Appendix E11).</dd></div>
-      <div><dt>Marketplace; managed settings; allow-list</dt><dd>A marketplace is a repository that lists plugins. Managed settings are settings an organisation sets for every machine. An allow-list names what is permitted and refuses the rest (Appendix E11).</dd></div>
+      <div><dt>Plugin</dt><dd>A bundle of connectors and skills installed together (E10).</dd></div>
+      <div><dt>Open model&rsquo;s index</dt><dd>What a public AI search tool has gathered from public web pages (E10).</dd></div>
+      <div><dt>Repository; pull request</dt><dd>A repository is a shared, versioned folder of files. A pull request is a proposed change that someone else must read and approve (E11).</dd></div>
+      <div><dt>Marketplace; managed settings; allow-list</dt><dd>A marketplace is a repository that lists plugins. Managed settings are settings an organisation sets for every machine. An allow-list names what is permitted and refuses the rest (E11).</dd></div>
     </dl>
     </div>
   </div>
-
-  </div></details>
+  <p class="dim" style="font-size:var(--fs-small);margin:10px 0 0"><b>Case facts</b> holds this session&rsquo;s terms (Terms tab) and every source (Sources tab).</p>
 
   <p class="src">The five-session frame and the Coles are constructed for this course <span class="conf l" data-src="src-case">L</span>. The four bridge questions restate what Sessions 1 to 4 teach; question 2&rsquo;s four names are Google&rsquo;s <span class="conf h" data-src="src-google-ptcf">H</span>.</p>
 
@@ -3315,7 +3325,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <div class="eyebrow"><span>01 &middot; Case 5: the retirement-income one-pager and the maintenance log</span><span class="mins">7 min</span></div>
   <h2>The One-Pager That Has to Survive a Model Change</h2>
 
-  <p class="big">The finished deliverable is a one-page retirement-income summary for Meg and David Cole, with the log that keeps the workflow behind it honest. The workflow was written and tested on Claude Sonnet 4.5. Anthropic gave notice on that model on 30 September 2026 and retired it on 30 November 2026 <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span>. The firm ran its tests on 12 October 2026, 49 days before the date. You are reading the record as of <span data-asof data-fact-date="claude-model-lifecycle-table-2026-12">7 December 2026</span>.</p>
+  <p class="big">The finished deliverable is a one-page retirement-income summary for Meg and David Cole, with the log that keeps the workflow behind it honest. The workflow was written and tested on Claude Sonnet 4.5. Anthropic gave notice on that model on 30 September 2026 and retired it on its own platforms on 30 November 2026 <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span>. The firm ran its tests on 12 October 2026, 49 days before the date. You are reading the record as of <span data-asof data-fact-date="claude-model-lifecycle-table-2026-12">7 December 2026</span>.</p>
 
   <div class="panel c5-commit" data-task="t-sCase" data-comp="prediction-commit">
     <span class="do">Do this now: 4 minutes, two calls</span>
@@ -3335,9 +3345,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
     <div class="c5b2" id="c5B2">
       <span class="do">Second call: 1 minute</span>
-      <h4>How Many of Eight Came Back in the Layout Asked For?</h4>
-      <p class="hint" style="max-width:74ch">The firm did not wait. On 12 October 2026 it ran the same prompt eight times on the old model and eight times on the replacement. Every figure was right in all sixteen drafts. Of the eight drafts from the replacement, how many came back in the layout the prompt asked for? Pick a count, then lock.</p>
-      <div class="pkrow" id="c5N" role="group" aria-label="How many of the eight replacement drafts kept the layout: pick 0 to 8"></div>
+      <h4>How Many of Eight Kept Their Bullets at One Level?</h4>
+      <p class="hint" style="max-width:74ch">The firm did not wait. On 12 October 2026 it ran the same prompt eight times on the old model and eight times on the replacement. Every figure was right in all sixteen drafts. Of the eight drafts from the replacement, how many kept their bullets at one level, with none nested? (On the old model, none of eight nested.) Pick a count, then lock.</p>
+      <div class="pkrow" id="c5N" role="group" aria-label="How many of the eight replacement drafts kept their bullets at one level: pick 0 to 8"></div>
       <div class="row"><button type="button" class="btn" id="c5Lock2">Lock my count</button><button type="button" class="btn ghost mini" id="c5Show2">Show the key without answering</button><span class="mono dim" id="c5Msg2" role="status" aria-live="polite" style="font-size:var(--fs-label)"></span></div>
       <div id="c5Out2" class="fbk" aria-live="polite"></div>
     </div>
@@ -3348,7 +3358,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div class="row c5-tally" id="c5TallyIn2"></div>
     <div class="dist" id="c5TallyBars2"></div>
 <!-- DELIVERABLE:BEGIN case-5 -->
-<!-- generated by scripts/inject-deliverable.mjs from cases/case-5.html #deliverable · sha256 9b4a7b2a40324b51d852230a996ae4392a038a73004be7ffb83c6e992f8e64af · do not edit between the sentinels -->
+<!-- generated by scripts/inject-deliverable.mjs from cases/case-5.html #deliverable · sha256 5b415879c98c9f5f455d8a1268c4aa557edb00166c4b53f5d3ca44b2d7b6a32f · do not edit between the sentinels -->
 <style>
 .dlv{--case-accent:#6B1E2E;--case-deep:#45101D;--case-tint:#F7EDEF;--case-line:#DCC3C8; --paper:#FFFDF7;--paper-line:#E4DDCB;--paper-head:#F6F0E1}
 .dlv .doc{position:relative;background:var(--paper);border:1px solid var(--paper-line); border-left:5px solid var(--case-accent);border-radius:var(--radius-sm) var(--radius-md) var(--radius-md) var(--radius-sm);margin:26px 0; box-shadow:0 1px 0 rgba(0,0,0,.04),0 10px 26px rgba(70,30,40,.09)}
@@ -3393,32 +3403,33 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         <table class="cf-log wide">
           <thead><tr><th scope="col">Date</th><th scope="col">Model</th><th scope="col">Change observed</th><th scope="col">Fix</th><th scope="col">Re-test result</th></tr></thead>
           <tbody>
-            <tr><td class="mono">2026-10-12</td><td><span class="mono">claude-sonnet-4-5-20250929</span></td><td>None. Baseline: prompt v1 (sha256 <span class="mono">ed6b3b827faf</span>), eight drafts. Figures, windows, length and limits clean in 8 of 8.</td><td>None.</td><td class="rt"><b>6 of 8</b> drafts pass all five checks. Two wrote paragraphs where the prompt asked for bullets.</td></tr>
+            <tr><td class="mono">2026-10-12</td><td><span class="mono">claude-sonnet-4-5-20250929</span></td><td>None. Baseline: prompt v1 (fingerprint <span class="mono">ed6b3b827faf</span>: the first twelve characters of the prompt&rsquo;s sha256; one changed character changes it), eight drafts. Figures, windows, length and limits clean in 8 of 8.</td><td>None.</td><td class="rt"><b>6 of 8</b> drafts pass all five checks. Two wrote paragraphs where the prompt asked for bullets.</td></tr>
             <tr class="bad"><td class="mono">2026-10-12</td><td><span class="mono">claude-sonnet-4-5-20250929</span> to <span class="mono">claude-sonnet-5-5</span></td><td>Same prompt, eight drafts. Bullets nested a second level in 7 of 8 drafts, and in none of 8 on the old id. Figures, windows, length and limits clean in 8 of 8.</td><td>Model line in SKILL.md set to <span class="mono">claude-sonnet-5-5</span>. Prompt not yet changed.</td><td class="rt"><b>&#9873; 1 of 8</b> drafts pass all five checks.</td></tr>
             <tr class="bad"><td class="mono">2026-10-12</td><td><span class="mono">claude-sonnet-5-5</span></td><td>Row 2&rsquo;s nesting is still open.</td><td>Prompt v2 (sha256 <span class="mono">524bd9140555</span>) adds one sentence: &ldquo;One level of bullets only: no nested bullets.&rdquo;</td><td class="rt"><b>&#9873; 4 of 8</b> pass. Three drafts still nest, and one indents a continuation line under a bullet.</td></tr>
             <tr class="ok"><td class="mono">2026-10-12</td><td><span class="mono">claude-sonnet-5-5</span></td><td>Row 3&rsquo;s fix did not hold in 4 of 8 drafts.</td><td>Prompt v3 (sha256 <span class="mono">a8d11455f8e1</span>) replaces that sentence with two: &ldquo;Every bullet starts at the left margin: no nested bullets, and no bullet that only introduces a list. Put a list of figures inside one bullet, separated by semicolons.&rdquo;</td><td class="rt"><b>&#10003; 8 of 8</b> pass. The same prompt on the old id: 8 of 8. Document 5A is draft 1.</td></tr>
           </tbody>
         </table>
         </div>
-        <p class="cf-pre-note">Next entry: before 28 September 2027, the earliest date Anthropic lists <span class="mono">claude-sonnet-5-5</span> to retire <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span>. After 30 November 2026 the old id cannot be asked again, so row 1 is the only record of what it did.</p>
+        <p class="cf-pre-note">Next entry: before 28 September 2027, the earliest date Anthropic lists <span class="mono">claude-sonnet-5-5</span> to retire <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span>. After 30 November 2026 the old id cannot be asked again where the firm runs it, so row 1 is the only record of what it did.</p>
       </div>
     </article>
   </details>
   <details class="cf-det">
     <summary>What the advisor checked in Document 5A: 10 statements, 0 flagged</summary>
+    <p class="cf-pre-note">The letters A to E are the sections of the household file, the file the model was given. It is printed in full under <a class="inl" href="../cases/case-5.html#built">How it was built</a>.</p>
     <table class="cf-log">
-      <thead><tr><th scope="col">Statement in the draft</th><th scope="col">Case file</th><th scope="col">Result</th></tr></thead>
+      <thead><tr><th scope="col">Statement in the draft</th><th scope="col">Household file</th><th scope="col">Result</th></tr></thead>
       <tbody>
-        <tr><td>Last paychecks: Meg mid-2028 at age 60; David late 2029 at age 62</td><td>Part F.1</td><td class="res">&#10003; matches</td></tr>
-        <tr><td>2026 wages: Meg $145,000, David $185,000, together $330,000</td><td>Parts D.1, D.4</td><td class="res">&#10003; matches</td></tr>
-        <tr><td>2026 non-tax outflow $175,796, with mortgage principal and interest of $17,856 inside it ($1,488 &times; 12)</td><td>Parts D.3, C.4</td><td class="res">&#10003; matches</td></tr>
-        <tr><td>Social Security, earliest claim: David September 2029, Meg May 2030</td><td>Part F.1</td><td class="res">&#10003; matches</td></tr>
-        <tr><td>Monthly amounts at the earliest claim: Meg $2,037, David $2,436</td><td>Part F.2</td><td class="res">&#10003; matches</td></tr>
-        <tr><td>Full retirement age and monthly amounts: Meg May 2035, $2,910; David August 2034, $3,480; stated as synthetic estimates in 2026 dollars</td><td>Parts F.1, F.2</td><td class="res">&#10003; matches</td></tr>
-        <tr><td>Investable assets $2,446,000, and the five tax-character amounts and shares</td><td>Part C.1</td><td class="res">&#10003; matches</td></tr>
-        <tr><td>Conversion windows: Meg 2029 to 2042, 14 years; David 2030 to 2041, 12 years (counted, both ends included)</td><td>Part F.1</td><td class="res">&#10003; matches</td></tr>
-        <tr><td>First required distributions at 75: David 2042, Meg 2043</td><td>Parts F.1, F.4</td><td class="res">&#10003; matches</td></tr>
-        <tr><td>Mortgage: balance $165,200, 15-year fixed at 3.10%, $1,488 a month, matures November 2037</td><td>Part C.4</td><td class="res">&#10003; matches</td></tr>
+        <tr><td>Last paychecks: Meg mid-2028 at age 60; David late 2029 at age 62</td><td>A. When the paychecks stop</td><td class="res">&#10003; matches</td></tr>
+        <tr><td>2026 wages: Meg $145,000, David $185,000, together $330,000</td><td>A. When the paychecks stop</td><td class="res">&#10003; matches</td></tr>
+        <tr><td>2026 non-tax outflow $175,796, with mortgage principal and interest of $17,856 inside it ($1,488 &times; 12)</td><td>A. When the paychecks stop; D. Mortgage</td><td class="res">&#10003; matches</td></tr>
+        <tr><td>Social Security, earliest claim: David September 2029, Meg May 2030</td><td>B. Social Security</td><td class="res">&#10003; matches</td></tr>
+        <tr><td>Monthly amounts at the earliest claim: Meg $2,037, David $2,436</td><td>B. Social Security</td><td class="res">&#10003; matches</td></tr>
+        <tr><td>Full retirement age and monthly amounts: Meg May 2035, $2,910; David August 2034, $3,480; stated as synthetic estimates in 2026 dollars</td><td>B. Social Security</td><td class="res">&#10003; matches</td></tr>
+        <tr><td>Investable assets $2,446,000, and the five tax-character amounts and shares</td><td>C. Accounts</td><td class="res">&#10003; matches</td></tr>
+        <tr><td>Conversion windows: Meg 2029 to 2042, 14 years; David 2030 to 2041, 12 years (counted, both ends included)</td><td>E. The conversion window and required distributions</td><td class="res">&#10003; matches</td></tr>
+        <tr><td>First required distributions at 75: David 2042, Meg 2043</td><td>E. The conversion window and required distributions</td><td class="res">&#10003; matches</td></tr>
+        <tr><td>Mortgage: balance $165,200, 15-year fixed at 3.10%, $1,488 a month, matures November 2037</td><td>D. Mortgage</td><td class="res">&#10003; matches</td></tr>
       </tbody>
     </table>
     <p class="cf-pre-note">Read separately: nothing in the draft recommends a claiming age, a conversion amount or a spending level, and no figure is derived. The closing sentence says the page decides none of them. The draft runs 190 words as shown here, against the 300 asked. It names Meg and David in the third person where the task asked for &ldquo;you&rdquo;, and the advisor accepted it as written.</p>
@@ -3468,7 +3479,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <section class="slide" id="s1" data-nav="The tools change">
   <div class="eyebrow"><span>02 &middot; The tools change</span><span class="mins">4 min</span></div>
   <h2>The Model Your Workflow Runs On Will Retire</h2>
-  <p class="big">Every model a firm&rsquo;s tools run on has a public end date or will get one. Read the calendar for the whole tool list, not for one tool. Then build the two lines that let a skill outlive the model it was written on.</p>
+  <p class="big">Every model a firm&rsquo;s tools run on has a public end date or will get one. Read the calendar for the whole tool list, not for one tool. If there is time, build the two lines that let a skill outlive the model it was written on, in the fold under the task.</p>
 
   <div class="panel" data-task="t-s1" data-comp="click-document-set">
     <span class="do">Do this now: 2 minutes</span>
@@ -3521,7 +3532,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <div class="s1-card" id="s1Skill" role="group" aria-label="The skill card, with a model-gate slot and a quality-rule slot">
         <span class="s1-ctitle">SKILL.md &middot; meeting-prep brief</span>
         <span class="s1-cline"><b>name:</b> meeting-prep-brief</span>
-        <span class="s1-cline"><b>description:</b> a one-page brief from a de-identified case note</span>
+        <span class="s1-cline"><b>description:</b> a one-page brief from a synthetic case note</span>
         <button class="s1-slot" type="button" id="s1SlotGate" data-drop data-kind="gate" aria-label="Model gate slot, empty. Click a gate first, then click here, or drag it here."><span class="s1-sl">model gate</span><span class="s1-sv">drop a gate here</span></button>
         <button class="s1-slot" type="button" id="s1SlotQual" data-drop data-kind="qual" aria-label="Quality rule slot, empty. Click a rule first, then click here, or drag it here."><span class="s1-sl">quality rule</span><span class="s1-sv">drop a rule here</span></button>
       </div>
@@ -3662,7 +3673,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <div class="pkgfiles">
         <div class="pfile"><span class="ptab">readme.txt</span><div class="s2-txt" id="s2Readme" role="group" aria-label="readme.txt. The underlined phrases are buttons: click one, then a design choice."></div></div>
         <div class="pfile"><span class="ptab">workflow/prompt.txt</span><div class="s2-txt" id="s2Prompt" role="group" aria-label="workflow/prompt.txt. Every line is a button: click one, then a design choice."></div></div>
-        <div class="pfile s2-sample"><span class="ptab">samples/sample-input.txt, de-identified</span><pre id="s2Sample"></pre></div>
+        <div class="pfile s2-sample"><span class="ptab">samples/sample-input.txt, synthetic</span><pre id="s2Sample"></pre></div>
       </div>
     </div>
     <div class="s2-lay">
@@ -4068,7 +4079,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <li><b>Draft is not decide.</b> The four tool moments all end with you reading the draft before it moves; the four human moments have nothing to draft.</li>
   </ul>
 
-  <p class="deeper">Going deeper: drafting like the four tool moments is now sold as a product. One vendor&rsquo;s adviser plugin drafts notes, emails and updates to the client-records system, and holds each until you approve it <span class="conf h" data-src="src-claude-financial-advisors" data-fact="claude-for-financial-advisors">H</span>. <a href="#s6">Appendix E10</a> runs it through the same four questions as every other tool.</p>
+  <p class="deeper">Going deeper: drafting like the four tool moments is now sold as a product. One vendor&rsquo;s adviser plugin drafts notes, emails and updates to the client-records system, and holds each as a staged action until you approve it <span class="conf h" data-src="src-claude-financial-advisors" data-fact="claude-for-financial-advisors">H</span>. <a href="#s6">Appendix E10</a> runs it through the same four questions as every other tool.</p>
 
   <p class="src">Labotka and Lamas (2023), Morningstar, Why do investors break up with their financial advisor? 184 investors <span class="conf m" data-src="src-morningstar-fired">M</span>. Kinniry and colleagues (2022), Putting a value on your value, Vanguard, as reported <span class="conf m" data-src="src-vanguard-alpha">M</span>. CFP Board (2021), Principal Knowledge Topics: Psychology of Financial Planning, 7% of the exam from March 2022 <span class="conf m" data-src="src-cfp-psychology">M</span>. The eight moments are written from the course&rsquo;s synthetic meeting excerpt <span class="conf l" data-src="src-case">L</span>.</p>
 
@@ -4156,7 +4167,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <p id="libMsg" class="dim cmsg" role="status" aria-live="polite">Pick or type a question, then tick at least one skill.</p>
     <div id="libFig" class="sLib-fig"></div>
     <div class="row sLib-ctl">
-      <button class="btn ghost" id="libPush" type="button">Push an update: de-identify v1.4 &rarr; v1.5</button>
+      <button class="btn ghost" id="libPush" type="button">Push an update: pseudonymize v1.4 &rarr; v1.5</button>
       <span class="sLib-ver" id="libVer" aria-live="polite">Repository at v1.4 &middot; 6 of 6 desks at v1.4</span>
     </div>
     <div id="libFb" class="fbk" aria-live="polite"></div>
@@ -4262,6 +4273,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <p id="e5SayOut" class="fbk" aria-live="polite"></p>
     </div>
   </div>
+
+  <p class="hint" id="e5Next" style="max-width:74ch;margin-top:14px"><b>On your own from here.</b> The final project has two parts. Part 1 is a workflow for a recurring task in your own practice, packaged so a stranger can run it (<a href="../session-2/index.html#s12">Session 2, section 07</a>). Part 2 is running, improving and talking through someone else&rsquo;s package (the Part 2 panel in <a href="#s0">this session&rsquo;s opening section</a>). Next: run your Part 1 package cold again after a week, add a model gate, and set a re-test date before its model&rsquo;s not-sooner-than date (<a href="#s1">section 02</a>).</p>
 
   <details class="fold" id="e5BackFold"><summary>Five sessions, one workflow <small>(the habit each session left)</small></summary><div class="foldin">
   <div class="panel" id="e5Back">
@@ -4785,7 +4798,7 @@ document.addEventListener('keydown',function(e){
 /* ===== Session 5 shared data. ONE sample workflow runs through Appendices E7, E8 and E9 (the old §02 to §04)
    and Appendices E1, E2 and E4, so it is defined once, here, and every section reads it.
    Everything in it is constructed for this lesson (src-case, L). The note is
-   de-identified by design: no name, no employer, no town. The one case figure it
+   synthetic by design: no name, no employer, no town. The one case figure it
    types is the meeting's own "about $3,000 a month more" (CASE.md A.3, Part O), as
    spoken; the figure a simulated output invents in its place ($5,000) is not a Cole
    figure. ===== */
@@ -4992,10 +5005,10 @@ var host=$('s0Fig'),out=$('s0Out'),adv=$('s0Adv'),sg=$('s0Stops');
 if(!host||!out||!adv||!sg)return;
 
 var STOPS=[
- {w:'Predicts',ses:'Session 1',p:'It predicts the next word; it does not know.',q:'what would make this answer wrong?',use:[['s3','Appendix E8'],['sE3','Appendix E3']]},
- {w:'Shape it',ses:'Session 2',p:'You shape the output with the ask: persona, task, context, format.',q:'what did I leave out of the ask?',use:[['s2','Appendix E7'],['s4','Appendix E9']]},
- {w:'Reads your file',ses:'Session 3',p:'Grounded, it cites your file, and the nearest passage is not always the right one.',q:'did I open the source?',use:[['s6','Appendix E10'],['sE3','Appendix E3']]},
- {w:'Answer for it',ses:'Session 4',p:'No AI rulebook: what goes in, where it goes, how you check, what you keep.',q:'could an examiner re-check this?',use:[['s3','Appendix E8'],['s6','Appendix E10']]},
+ {w:'Predicts',ses:'Session 1',p:'It predicts the next word; it does not know.',q:'what would make this answer wrong?',core:['sCase','§01 Case 5'],use:[['s3','Appendix E8'],['sE3','Appendix E3']]},
+ {w:'Shape it',ses:'Session 2',p:'You shape the output with the ask: persona, task, context, format.',q:'what did I leave out of the ask?',core:['sCase','§01 Case 5'],use:[['s2','Appendix E7'],['s4','Appendix E9']]},
+ {w:'Reads your file',ses:'Session 3',p:'Grounded, it cites your file, and the nearest passage is not always the right one.',q:'did I open the source?',core:['s1','§02 The tools change'],use:[['s6','Appendix E10'],['sE3','Appendix E3']]},
+ {w:'Answer for it',ses:'Session 4',p:'No AI rulebook: what goes in, where it goes, how you check, what you keep.',q:'could an examiner re-check this?',core:['sCase','§01 Case 5'],use:[['s3','Appendix E8'],['s6','Appendix E10']]},
  {w:'Hand it over',ses:'Session 5',p:'A workflow is finished when a stranger can run it and you can measure the result.',q:'where does a stranger stop first?',use:null}
 ];
 var GENS=['a 2023 model','a 2025 model','a 2026 model','the next one'];
@@ -5097,7 +5110,8 @@ function render(){
   h='<span class="hd">Stop '+(cur+1)+' · '+esc(S.w)+' · '+esc(S.ses)+'</span>';
   h+='<span class="s0q">'+esc(S.p)+'</span>';
   h+='<span class="kw">Question: '+esc(S.q)+'</span>';
-  h+='<span class="s0map">Used here: '+(S.use?S.use.map(lk).join(', '):'every section')+'.</span>';
+  /* the core section first, as the bridge strip's "used in" gives it (BSEC), then the appendix (WD-15) */
+  h+='<span class="s0map">Used here: '+(S.use?lk(S.core)+', and in '+S.use.map(lk).join(' and '):'every section')+'.</span>';
   if(!fin)h+='<span class="s0n">'+nSeen()+' of 5 stops seen.</span>';
  }
  if(fin)h+='<span class="good">'+esc(ONE)+'</span>';
@@ -5249,23 +5263,26 @@ if(skip)skip.onclick=function(){try{if(!locked)showing(function(){show(false)})}
 REVEALS.push(function(){try{if(!locked)show(false)}catch(e){}});
 
 /* ---- call 2: the count out of eight ---- */
-var NEW_OK=1,OLD_OK=6;
+/* the question counts drafts with no nested bullets; the old model's 6 of 8 is its pass on all five checks (log rows 1 and 2) (WD-04) */
+var NEW_OK=1,OLD_FLAT=8,OLD_PASS=6;
 var nums=[];for(var n=0;n<=8;n++)nums.push(String(n));
 var nPick=mkPick($('c5N'),nums,{change:function(){lk2.upd()}});
-function icons(ok,you){var h='<div class="icons" role="img" aria-label="'+ok+' of 8 drafts kept the layout'+(you>=0?'; your count was '+you:'')+'">';
+function icons(ok,you){var h='<div class="icons" role="img" aria-label="'+ok+' of 8 drafts with no nested bullets'+(you>=0?'; your count was '+you:'')+'">';
  for(var i=0;i<8;i++)h+='<i class="'+(i<ok?'ok':'bad')+(you>=0&&i<you?' you':'')+'">'+(i<ok?'✓':'⚑')+'</i>';return h+'</div>'}
+var BASE='<p>On all five checks the old model itself passed '+OLD_PASS+' of 8: two of its drafts wrote paragraphs where the prompt asked for bullets. A baseline is a measurement, not a pass.</p>';
 var lk2=wireLock({lock:$('c5Lock2'),show:$('c5Show2'),msg:$('c5Msg2'),empty:function(){return nPick.one()<0},
  emptyMsg:'Pick a count from 0 to 8 first, or use the other button to see the key without answering.',
  reveal:function(ans){
   var g=ans?nPick.one():-1;nPick.freeze([NEW_OK],!!ans);
-  var h='<span class="striplab">Replacement, same prompt'+(g>=0?' · the gold outline is your count':'')+'</span>'+icons(NEW_OK,g)+
-        '<span class="striplab">Old model, same prompt</span>'+icons(OLD_OK,-1);
+  var h='<span class="striplab">Replacement, same prompt: no nested bullets'+(g>=0?' · the gold outline is your count':'')+'</span>'+icons(NEW_OK,g)+
+        '<span class="striplab">Old model, same prompt: no nested bullets</span>'+icons(OLD_FLAT,-1);
   if(g>=0){h+='<p><b>You said '+g+' of 8. It was 1 of 8'+(g===1?'.':', '+Math.abs(g-1)+' away.')+'</b> ';
-   h+=(g>=6?'Most people sit here, because the figures were perfect. The figures were never the risk. The layout rule lived in the old model’s habits, not in the prompt.':
+   h+=(g===1?'Exactly. Seven of the eight nested their bullets a second level, where the old model nested none.':
+       g>=6?'You expected the replacement to keep the old model’s habit. It nested its bullets in 7 of 8. The figures were never the risk: the layout rule lived in the old model’s habits, not in the prompt.':
        g>=2?'You expected some drift. It was nearly total: 7 of 8 nested their bullets.':
-       g===1?'Exactly. Notice the second row too: the old model itself passed 6 of 8. A baseline is a measurement, not a pass.':
-       'Close. Notice the second row: the old model itself passed 6 of 8. A baseline is a measurement, not a pass.')+'</p>';}
-  else h+='<p><b>1 of 8.</b> Seven of the eight nested their bullets a second level. The old model itself passed 6 of 8: a baseline is a measurement, not a pass.</p>';
+       'Close: one of the eight kept its bullets at one level.')+'</p>';}
+  else h+='<p><b>1 of 8.</b> Seven of the eight nested their bullets a second level; on the old model, none did.</p>';
+  h+=BASE;
   h+='<p>The counts are rows 1 and 2 of the maintenance log, Document 5B, which opens next with the one-pager '+CHIPCASE+'.</p>';
   $('c5Out2').innerHTML=h;
   if(ans&&answered1&&typeof mark==='function')mark('gCase');
@@ -5273,7 +5290,7 @@ var lk2=wireLock({lock:$('c5Lock2'),show:$('c5Show2'),msg:$('c5Msg2'),empty:func
 /* ---- since then: three lines generated from the FACTS rows against AS_OF ---- */
 (function(){var e=$('c5Since');if(!e)return;
  var s45=lifeRow('claude-sonnet-4-5-20250929'),o45=lifeRow('claude-opus-4-5-20251101');
- e.innerHTML='<li><b>Claude Sonnet 4.5:</b> retired '+dlong(s45.ret)+'. Requests to it fail. Row 1 of the log is the only record of what it did '+CHIP+'.</li>'+
+ e.innerHTML='<li><b>Claude Sonnet 4.5:</b> retired on Anthropic’s own platforms on '+dlong(s45.ret)+', and requests to it there fail; Amazon Bedrock still offers it as a deprecated model. Where the firm runs it, row 1 of the log is the only record of what it did '+CHIP+'.</li>'+
   '<li><b>Claude Opus 4.5:</b> notice given '+dlong(o45.dep)+', '+tns(o45.ret,'retires','retired')+' '+dlong(o45.ret)+', '+ddist(o45.ret)+' <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-opus-4-5-retirement">H</span>.</li>'+
   '<li><b>Another vendor, same calendar:</b> OpenAI '+tns(OAI[1].ret,'shuts','shut')+' down GPT-4o on its API on '+dlong(OAI[1].ret)+' and '+tns(OAI[2].ret,'shuts','shut')+' down its transcription models on '+dlong(OAI[2].ret)+' '+CHIPOAI+'. The next section asks which of a firm’s tools that touches.</li>';
 })();
@@ -5736,7 +5753,7 @@ var F=[
  {l:'Fix',o:[
   {t:'Reworded the prompt',ok:false,w:'Reworded how? A fix that is not written down cannot be applied again.'},
   {t:'Added to the format line: bullets, never a table',ok:true,w:'The exact words, so the fix can be applied again, and removed.'},
-  {t:'Switched back to Claude Sonnet 4.5',ok:false,w:'A fix that no longer exists. Claude Sonnet 4.5 was retired on 30 November 2026 and requests to it fail '+CH+'.'}]},
+  {t:'Switched back to Claude Sonnet 4.5',ok:false,w:'A fix the firm can no longer run. Claude Sonnet 4.5 was retired on Anthropic’s own platforms on 30 November 2026, and requests to it there fail '+CH+'.'}]},
  {l:'Re-test',o:[
   {t:'Looks fine now',ok:false,w:'“Looks right” is the check that cannot see a change.'},
   {t:'Re-ran input 6 only: it matched',ok:false,w:'A changed prompt can move any answer, not only the one it was written for. The whole set runs again.'},
@@ -6230,7 +6247,7 @@ var FILES=[
  {n:'Prompt 3.pdf',ext:'PDF',cls:'pdf',z:'zip',as:'workflow/prompt.txt',merge:'prompt',why:'Part three. prompt.txt is now one file a stranger can paste whole.',wrong:{readme:'Part three of the prompt belongs with the other two, in the zip.',out:'Part three is still the prompt. It stays.'}},
  {n:'How to run it (final) v2.docx',ext:'DOC',cls:'doc',z:'readme',as:'readme.txt',why:'This is the page a stranger reads first: what it does, the steps, the tool and plan, the model and the date tested, the check, the data rule. Plain text, no version suffix, one of it.',wrong:{zip:'The instructions are what a stranger opens before the zip. Inside the zip they are the last thing found.',out:'Without the instructions nothing else can be run.'}},
  {n:'Screenshot of the output.png',ext:'PNG',cls:'img',z:'zip',as:'samples/expected-output.png',why:'A stranger needs something to compare their run with. Named for what it is, it is the first test.',wrong:{readme:'A picture cannot be the page they read first; the readme.txt should name it and say what to compare.',out:'Without it a stranger cannot tell whether their run matched yours.'}},
- {n:'sample data (client xyz).xlsx',ext:'XLS',cls:'xls',z:'zip',as:'samples/sample-input.xlsx',tag:'de-identify first',why:'Fine in the zip once nothing in it points to a client. The file name already does: the client’s name goes before anything else.',wrong:{readme:'Data is not instructions. The readme.txt names the file and says it is de-identified.',out:'A stranger needs an input to run. One de-identified sample, named for what it is.'}},
+ {n:'sample data (client xyz).xlsx',ext:'XLS',cls:'xls',z:'zip',as:'samples/sample-input.xlsx',tag:'build a synthetic sample',why:'A client’s file does not go in a package for a stranger, even with the names swapped: while the key exists it is still client data (Session 4). Build a synthetic input with the same columns, two clients’ worth.',wrong:{readme:'Data is not instructions. The readme.txt names the file and says it is synthetic.',out:'A stranger needs an input to run: a synthetic one, two clients’ worth, named for what it is.'}},
  {n:'Email: “let me know if you have questions”',ext:'MSG',cls:'msg',z:'out',as:'',why:'A message to one person is not part of the package. The stranger does not have your inbox, and the package has to work without it.',wrong:{readme:'A note to one reader is not the readme.txt; the readme.txt has to answer the questions before they are asked.',zip:'An email in the zip is noise a stranger opens before the prompt.'}},
  {n:'Link to my chat conversation',ext:'URL',cls:'msg',z:'out',as:'',why:'A link to a live chat opens on your account, or not at all, and it changes after you send it. The prompt goes in workflow/prompt.txt instead.',wrong:{readme:'The readme.txt is a page, not a link that may not open.',zip:'A link is not a file; a stranger offline has nothing.'}}
 ];
@@ -7886,7 +7903,7 @@ var FA=chip('src-claude-financial-advisors','H','','claude-for-financial-advisor
    the client-linked assistant is the consumer feature a client may bring to a meeting. Every vendor sentence is a FACTS quotation. */
 var TOOLS=[
  {n:'Chat assistant',src:'you',dst:'plan',
-  q:['Only de-identified text (Session 4).',
+  q:['Only pseudonymized text, with the key kept at the firm (Session 4).',
      'On a personal plan, your chats may be used for training unless you switch that off. Where you allow training, they may be kept, de-identified, for up to five years; a conversation you delete leaves back-end storage within 30 days. On a plan your firm signed, the contract decides'+chip('src-anthropic-terms','H')+chip('src-claude-privacy-training','M','','claude-consumer-retention')+'.',
      'Open the source behind each answer (Session 3).',
      'The four-slot record (Session 4).'],
@@ -8101,8 +8118,8 @@ var H_SK=chip('src-claude-code-skills','H'),H_ORG=chip('src-claude-code-org','H'
 /* the library: a = agent; kw = the description words the router matches; cites = the verifier follows it */
 var LIB=[
  {n:'gatekeeper',a:true,d:'Runs before every skill. Refuses any paste that carries a client name or an account number, and says what to remove.',always:'first'},
- {n:'de-identify',d:'Replaces names and identifiers with placeholders before any client text goes further.',kw:['client','clients','name','note','notes','transcript','email','paste','file','meeting','review','hart','cole','letter','recap']},
- {n:'meeting-prep',d:'A one-page brief from the de-identified note: what changed, three questions, one risk.',kw:['prep','prepare','review','meeting','agenda','brief','thursday','tuesday','before']},
+ {n:'pseudonymize',d:'Replaces names and identifiers with codes before any client text goes further; the key stays at the firm.',kw:['client','clients','name','note','notes','transcript','email','paste','file','meeting','review','hart','cole','letter','recap']},
+ {n:'meeting-prep',d:'A one-page brief from the pseudonymized note: what changed, three questions, one risk.',kw:['prep','prepare','review','meeting','agenda','brief','thursday','tuesday','before']},
  {n:'notes-to-tasks',d:'Turns a transcript or notes into dated tasks and a recap, with the line each task came from.',kw:['notes','transcript','tasks','task','follow','recap','summarise','summarize','summary','action','actions']},
  {n:'client-letter',d:'Drafts a client letter or email in the firm’s voice, from the points you give it.',kw:['letter','email','draft','write','quarterly','recap','message']},
  {n:'compliance-check',d:'Reads any outgoing text for promises, performance claims and missing disclosures before it leaves.',kw:['email','letter','post','send','compliance','approve','marketing','claim','guarantee','performance','recap']},
@@ -8215,9 +8232,9 @@ function route(q){
   sk.kw.forEach(function(w){if(joined.indexOf(' '+w+' ')>=0)m.push(w)});   /* whole words only (Pass G, F35) */
   if(m.length)hits.push({i:i,why:m.slice(0,3).join(', ')});
  });
- /* de-identify runs only when something else that reads client text runs */
- var others=hits.filter(function(h){return LIB[h.i].n!=='de-identify'});
- var deid=hits.filter(function(h){return LIB[h.i].n==='de-identify'});
+ /* pseudonymize runs only when something else that reads client text runs */
+ var others=hits.filter(function(h){return LIB[h.i].n!=='pseudonymize'});
+ var deid=hits.filter(function(h){return LIB[h.i].n==='pseudonymize'});
  var seq=[{i:0,why:'always first'}];
  if(deid.length&&others.length)seq.push(deid[0]);
  others.forEach(function(h){seq.push(h)});
@@ -8286,7 +8303,7 @@ function paintVer(){
  rowEls.forEach(function(e,i){if(i===1){e.v.textContent=vtxt(REPO_V);e.v.setAttribute('class','sLib-rv'+(REPO_V>4?' new':''))}});
  deskEls.forEach(function(d,i){d.v.textContent='library '+vtxt(deskV[i]);d.v.setAttribute('class','sLib-dv'+(deskV[i]>4?' new':''))});
  if(ver){ver.textContent='Repository at '+vtxt(REPO_V)+' · '+same+' of '+DESKS+' desks at '+vtxt(REPO_V);ver.className='sLib-ver'+(same===DESKS&&REPO_V>4?' new':'')}
- push.textContent=REPO_V>=9?'Every desk is current':'Push an update: de-identify '+vtxt(REPO_V)+' → '+vtxt(REPO_V+1);
+ push.textContent=REPO_V>=9?'Every desk is current':'Push an update: pseudonymize '+vtxt(REPO_V)+' → '+vtxt(REPO_V+1);
  push.disabled=REPO_V>=9||busy;
 }
 function doPush(){
@@ -8302,7 +8319,7 @@ function doPush(){
  later(function(){clearFig();paintVer();busy=false;push.disabled=REPO_V>=9},per*(DESKS+1)+500);
  var what=REPO_V===5?'adds the eight-digit test from Appendix E9, so a brief with an account number is refused before it is shown':'one more rule, one more version';
  out.className='mpanel has';
- out.innerHTML='<span class="hd">Pushed · de-identify '+vtxt(REPO_V)+'</span>'+
+ out.innerHTML='<span class="hd">Pushed · pseudonymize '+vtxt(REPO_V)+'</span>'+
   '<span class="r on"><b>what changed</b>'+what+'. One commit to the repository; nobody emailed anybody.</span>'+
   '<span class="r on"><b>how it travels</b>The policy registers the marketplace and turns on automatic updates, so each desk refreshes it in the background and a session that opens next gets the new version; a user who turned updates off would run the update command instead'+H_ORG+H_HOST+'.</span>'+
   '<span class="r on"><b>what the adviser did</b>Nothing. Tomorrow’s question runs through '+vtxt(REPO_V)+'.</span>'+
@@ -8474,7 +8491,7 @@ var ITEMS=[
  {t:'Draft the agenda from the last meeting’s notes',k:'tool',w:'A template task with a known shape. Read it, then send it.',s:'Draft the agenda'},
  {t:'Hear Meg say her mother may need the assisted living wing within a year, and not move on to the numbers',k:'you',w:'Pace is a judgment about a person, made in the room.',s:'Ruth’s care'},
  {t:'Hear David say his division is being looked at for a sale, and ask what he needs from you',k:'you',w:'The question behind the request is where the advice starts; a tool heard a sentence.',s:'David’s division'},
- {t:'Explain what an in-plan Roth conversion does, in plain words',k:'tool',w:'A first draft of an explanation is a drafting task; the explaining is still yours.',s:'Explain the conversion'},
+ {t:'Draft a plain-words explanation of what an in-plan Roth conversion does, for the meeting pack',k:'tool',w:'A first draft of an explanation is a drafting task; the explaining is still yours.',s:'Draft the explanation'},
  {t:'Decide whether Emma’s card debt goes in the recap email at all',k:'you',w:'A confidentiality call about a family. No tool holds that.',s:'Emma’s card debt'},
  {t:'Draft the recap email',k:'tool',w:'Drafting. Session 3 showed how, and Session 4 what to check before it goes.',s:'Draft the recap email'},
  {t:'Hold the silence when David says ‘I had no idea’ about the 2009 beneficiary form',k:'you',w:'Counselling is sometimes not speaking. Nothing to draft.',s:'David’s silence'},
@@ -8938,24 +8955,38 @@ window.__coreMins=45;
   var cards=[].slice.call(document.querySelectorAll('a.apxcard'));
   var ORDER=['foundational','standard','advanced'];
   var level=1, coreOnly=true;    /* core only at load; "+ Standard" is the depth the bar falls back to */
+  function minutes(el){var m=el.querySelector('.mins');return m?(parseInt(m.textContent,10)||0):0}
   function idOf(a){var h=a.getAttribute('href')||'';return h.charAt(0)==='#'?h.slice(1):''}
   function apply(){
     document.body.classList.toggle('core-only',coreOnly);
+    /* CO-19, as Session 1 (P7-27): one filled button, the one in force; while Core only is on, the depth
+       it falls back to is drawn as an outline (class mem). aria-pressed on all four. */
+    [].slice.call(bar.querySelectorAll('button[data-level]')).forEach(function(x){var me=parseInt(x.dataset.level,10)===level;
+      x.classList.toggle('on',me&&!coreOnly);x.classList.toggle('mem',me&&coreOnly);x.setAttribute('aria-pressed',me&&!coreOnly?'true':'false')});
+    [].slice.call(bar.querySelectorAll('button.core')).forEach(function(x){x.classList.toggle('on',coreOnly);x.setAttribute('aria-pressed',coreOnly?'true':'false')});
+    var shown=0,mins=0;
     apx.forEach(function(sec){
       var t=sec.dataset.tier||'standard';
-      sec.classList.toggle('dim',ORDER.indexOf(t)>level);
+      var inScope=ORDER.indexOf(t)<=level;
+      sec.classList.toggle('dim',!inScope);
+      if(inScope){shown++;mins+=minutes(sec)}
     });
     cards.forEach(function(a){
       var sec=document.getElementById(idOf(a));
       a.classList.toggle('dim', !!(sec&&sec.classList.contains('dim')));
     });
+    var out=document.getElementById('tierOut');
+    if(out){
+      out.textContent = coreOnly
+        ? 'Core only: appendix hidden. '+(window.__coreMins||0)+' core minutes.'
+        : shown+' of '+apx.length+' appendix sections in scope \u00b7 '+mins+' appendix minutes \u00b7 '+
+          (window.__coreMins||0)+' core minutes \u00b7 '+((window.__coreMins||0)+mins)+' total.';
+    }
   }
   bar.addEventListener('click',function(e){
     var b=e.target.closest('button'); if(!b) return;
-    if(b.dataset.core!==undefined){ coreOnly=!coreOnly; b.classList.toggle('on',coreOnly); }
-    else { level=parseInt(b.dataset.level,10); coreOnly=false;
-      [].slice.call(bar.querySelectorAll('button.core')).forEach(function(x){x.classList.remove('on')});
-      [].slice.call(bar.querySelectorAll('button[data-level]')).forEach(function(x){x.classList.toggle('on',x===b)}); }
+    if(b.dataset.core!==undefined){ coreOnly=!coreOnly; }
+    else { level=parseInt(b.dataset.level,10); coreOnly=false; }
     apply();
   });
 
@@ -8967,12 +8998,13 @@ window.__coreMins=45;
     var sec=document.getElementById(id);
     if(!sec||!sec.classList.contains('apx')) return;
     var want=ORDER.indexOf(sec.dataset.tier||'standard'); if(want<0) want=1;
-    if(coreOnly||level<want){ coreOnly=false; level=Math.max(level,want);
-      [].slice.call(bar.querySelectorAll('button.core')).forEach(function(x){x.classList.remove('on')});
-      [].slice.call(bar.querySelectorAll('button[data-level]')).forEach(function(x){x.classList.toggle('on',+x.dataset.level===level)});
-      apply(); }
+    if(coreOnly||level<want){ coreOnly=false; level=Math.max(level,want); apply(); }
     sec.scrollIntoView();
   }
+  /* A second click on the same in-page link changes no hash, so handle the click itself. */
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');
+    if(!a)return;var id=a.getAttribute('href').slice(1),sec=id&&document.getElementById(id);
+    if(sec&&sec.classList.contains('apx')&&location.hash==='#'+id)revealHash()});
   apply();
   revealHash();
   window.addEventListener('hashchange',revealHash);
