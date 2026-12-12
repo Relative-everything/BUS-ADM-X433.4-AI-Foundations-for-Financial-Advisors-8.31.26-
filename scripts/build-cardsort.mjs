@@ -86,7 +86,10 @@ for (const k of KEYS) need(F[k] !== undefined && F[k] !== null && F[k] !== '', `
  * rests on: interleaved classification practice, not blocked practice.
  * Bucket 0 is nonpublic personal information (the three Part J landmines and
  * the identifying combination); bucket 1 is a published parameter from Parts E
- * and I that attaches to every household, not this one. */
+ * and I that attaches to every household, not this one. Each landmine's why
+ * ends with the reason it stays out of every tool, whatever the bucket is
+ * called: a client confidence, given to the firm to get advice (walkthrough
+ * WA-04, 2026-12-11; the bucket's name is the instructor's question). */
 const BUCKET = { landmine: 0, combination: 0, published: 1 };
 const DECK = [
   { id: 'std-deduction', cls: 'published',
@@ -94,16 +97,16 @@ const DECK = [
     w: 'A published figure from an IRS revenue procedure. It attaches to every joint return in the country, not to this household.' },
   { id: 'landmine-employer', cls: 'landmine',
     t: "'David has been told, in confidence, that his division may be sold next year and his position eliminated'",
-    w: 'The first landmine in the case file. His employer\'s confidential plans, and the fact that moves his retirement date and his health coverage.' },
+    w: 'The first landmine in the case file. His employer\'s confidential plans, and the fact that moves his retirement date and his health coverage. He has told Meg and the firm and no one else: a client confidence, given to the firm to get advice.' },
   { id: 'deferral-limit', cls: 'published',
     t: "'The 2026 elective deferral limit for a 401(k) or 403(b): '+usd(COLE.deferralLimit)",
     w: 'A statutory limit anyone can look up. It says nothing about who is asking.' },
   { id: 'landmine-loan', cls: 'landmine',
     t: "'Ruth lent her son '+usd(COLE.ruthLoanToTom)+' in 2024, undocumented, and asked Meg not to raise it with him'",
-    w: 'The second landmine. A third party\'s financial information, learned through a power of attorney, that the client asked to keep inside the engagement.' },
+    w: 'The second landmine. A third party\'s financial information, learned through a power of attorney, that the client asked to keep inside the engagement: a client confidence, given to the firm to get advice.' },
   { id: 'landmine-debt', cls: 'landmine',
     t: "'Emma carries about '+usd(COLE.emmaDebt)+' of credit-card debt and asked her parents not to tell her brother or grandmother'",
-    w: 'The third landmine. An adult child\'s debt, disclosed in confidence, and the reason one of the stated goals just changed.' },
+    w: 'The third landmine. An adult child\'s debt, disclosed in confidence, and the reason one of the stated goals just changed. Her parents are deciding whether to pay it: a client confidence, given to the firm to get advice.' },
   { id: 'il-rate', cls: 'published',
     t: "'The Illinois individual income tax rate: '+pc(COLE.ilRate/100)",
     w: 'A flat statutory rate. Public, and the same for every Illinois taxpayer.' },
