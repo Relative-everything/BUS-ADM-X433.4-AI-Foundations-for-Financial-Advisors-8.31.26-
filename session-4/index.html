@@ -3351,6 +3351,8 @@ details.fold>.foldin>ul.pts{margin:0}
 #bridge4 .qbtns button.picked.ok{background:var(--on);border-color:var(--on);color:var(--on-primary);opacity:1}
 .ytag{font-weight:600;white-space:nowrap}
 .gline{font-size:var(--fs-small);line-height:1.5;margin:10px 0 0}
+/* the depth bar, as Session 1 (CO-19): one filled button, the one in force; while Core only is on, the depth it falls back to is outlined */
+#tierbar button.mem{border-color:var(--gold);color:var(--gold)}
 .strip4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0 0}
 .strip4 .sc{border:2px solid var(--on);border-radius:var(--radius-sm);padding:8px 6px;font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;text-align:center;line-height:1.35}
 .strip4 .sc small{display:block;font-weight:400;color:inherit;opacity:.85}
@@ -3920,10 +3922,11 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <div id="tierbar">
     <span class="tl">Appendix depth</span>
     <button data-level="0">Foundational</button>
-    <button data-level="1" class="on">+ Standard</button>
+    <button data-level="1">+ Standard</button>
     <button data-level="2">+ Advanced</button>
     <button class="core on" data-core>Core only</button>
   </div>
+  <p class="dim mono" id="tierOut" style="font-size:var(--fs-label);letter-spacing:.04em;margin:9px 0 0"></p>
 </div>
 
   <div class="panel" id="bridge4" data-task="t-s0" data-comp="retrieval-bridge" data-commit-in="button.btn.sel">
@@ -3938,12 +3941,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   </div>
 
   <div class="panel" id="gloss" data-case-terms>
-    <span class="plab">Glossary &middot; the twelve terms this session adds</span>
+    <span class="plab">Glossary &middot; the ten terms this session adds</span>
     <dl class="gloss">
-      <div><dt>NPI</dt><dd>Nonpublic personal information, the client information Regulation S-P protects. It includes &ldquo;the fact that an individual is or has been one of your customers&rdquo;.</dd></div>
-      <div><dt>Pseudonymized</dt><dd>Names and details swapped for codes, with a key kept at the firm that can reverse the swap. The copy is still about a real person.</dd></div>
-      <div><dt>Anonymized</dt><dd>No key exists, and what is left cannot be put back together into one person.</dd></div>
       <div><dt>The key</dt><dd>The table that matches each code to a name. It stays with the firm and never goes into a prompt.</dd></div>
+      <div><dt>Anonymized</dt><dd>No key exists, and what is left cannot be put back together into one person.</dd></div>
       <div><dt>Covered institution</dt><dd>Regulation S-P&rsquo;s term for a firm the rule binds.</dd></div>
       <div><dt>Service provider</dt><dd>A term of the rule. This lesson treats an AI vendor under contract with the firm as one; whether a given vendor is one is a question for the firm&rsquo;s counsel.</dd></div>
       <div><dt>Incident response program</dt><dd>The written program Regulation S-P requires, &ldquo;reasonably designed to detect, respond to, and recover from unauthorized access to or use of customer information&rdquo;.</dd></div>
@@ -3953,22 +3954,27 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <div><dt>Approval setting</dt><dd>The product switch behind an approval point (Session 2): whether an assistant may take an action, set to off, ask each time, or always allow.</dd></div>
       <div><dt>Record block</dt><dd>The four-part record kept with an AI-assisted answer: the prompt, the model and setting, the quoted source, and the decision, named and dated.</dd></div>
     </dl>
+    <span class="plab" style="margin-top:16px">From earlier sessions &middot; two terms this session uses again</span>
+    <dl class="gloss">
+      <div><dt>Nonpublic personal information, NPI (Session 1)</dt><dd>Client information that is not public. Regulation S-P is the rule that protects it (Session 4). In this course none of it enters a third-party AI tool. It includes &ldquo;the fact that an individual is or has been one of your customers&rdquo;. <span class="conf h" data-src="src-regsp">H</span></dd></div>
+      <div><dt>Pseudonymize (Session 3)</dt><dd>Swap names for codes and keep the key at the firm, out of anything you paste. Withheld passages are removed and marked. The copy is still not anonymous. The key can reverse the swap, so a pseudonymized copy is still about a real person.</dd></div>
+    </dl>
     <div class="apxonly">
     <span class="plab" style="margin-top:16px">Appendix terms</span>
     <dl class="gloss">
-      <div><dt>PII; de-identified</dt><dd>PII, personally identifiable information, is the everyday term; this session uses the rule&rsquo;s term, NPI. De-identified is the everyday word for a file with names and details replaced; this course says pseudonymized where a key exists.</dd></div>
-      <div><dt>Data Processing Addendum (DPA)</dt><dd>The part of a vendor&rsquo;s contract that says how it handles the data you send.</dd></div>
-      <div><dt>Zero data retention</dt><dd>A contract term under which the vendor does not keep prompts or answers after responding.</dd></div>
-      <div><dt>Audit report; SSO</dt><dd>An audit report is an outside auditor&rsquo;s account of the vendor&rsquo;s security: proof, not a promise. SSO, single sign-on, lets the firm decide who gets in and remove a leaver&rsquo;s access in one place.</dd></div>
-      <div><dt>Statistical watermark</dt><dd>A pattern in a model&rsquo;s word choices that a checker can test for. It adds no hidden characters.</dd></div>
-      <div><dt>SynthID; C2PA</dt><dd>SynthID is Google&rsquo;s watermark for generated images, video, audio and text. C2PA Content Credentials are signed details attached to a file about how it was made.</dd></div>
-      <div><dt>Deepfake</dt><dd>A generated face or voice made to pass as a real person&rsquo;s.</dd></div>
-      <div><dt>Least privilege</dt><dd>Connect only what the task needs: what an assistant cannot reach, it cannot send.</dd></div>
-      <div><dt>Audit trail</dt><dd>The dated record of what was asked, which model answered, what was checked and what was decided.</dd></div>
+      <div><dt>PII; de-identified</dt><dd>PII, personally identifiable information, is the everyday term; this session uses the rule&rsquo;s term, NPI. De-identified is the everyday word for a file with names and details replaced; this course says pseudonymized where a key exists (D2).</dd></div>
+      <div><dt>Data Processing Addendum (DPA)</dt><dd>The part of a vendor&rsquo;s contract that says how it handles the data you send (D2, D3).</dd></div>
+      <div><dt>Zero data retention</dt><dd>A contract term under which the vendor does not keep prompts or answers after responding (D2).</dd></div>
+      <div><dt>Audit report; SSO</dt><dd>An audit report is an outside auditor&rsquo;s account of the vendor&rsquo;s security: proof, not a promise. SSO, single sign-on, lets the firm decide who gets in and remove a leaver&rsquo;s access in one place (D2, D3).</dd></div>
+      <div><dt>Statistical watermark</dt><dd>A pattern in a model&rsquo;s word choices that a checker can test for. It adds no hidden characters (D8).</dd></div>
+      <div><dt>SynthID; C2PA</dt><dd>SynthID is Google&rsquo;s watermark for generated images, video, audio and text. C2PA Content Credentials are signed details attached to a file about how it was made (D8, D9).</dd></div>
+      <div><dt>Deepfake</dt><dd>A generated face or voice made to pass as a real person&rsquo;s (D4).</dd></div>
+      <div><dt>Least privilege</dt><dd>Connect only what the task needs: what an assistant cannot reach, it cannot send (D4).</dd></div>
+      <div><dt>Audit trail</dt><dd>The dated record of what was asked, which model answered, what was checked and what was decided (D7).</dd></div>
     </dl>
     </div>
   </div>
-  <p class="dim" style="font-size:var(--fs-small);margin:10px 0 0"><b>Case facts</b> holds the twelve terms this session adds (Terms tab) and every source (Sources tab).</p>
+  <p class="dim" style="font-size:var(--fs-small);margin:10px 0 0"><b>Case facts</b> holds this session&rsquo;s terms (Terms tab) and every source (Sources tab).</p>
 
   <div class="panel s0-frame">
     <span class="plab">Session 4's one thing</span>
@@ -4240,7 +4246,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 <section class="slide apx" id="sAnon" data-nav="D1 &middot; Replace, don't delete" data-insert-after="s1" data-tier="foundational">
   <!-- APXSTUB:BEGIN --><div class="apxstub"><b>D1 &middot; Replace Details, Don't Just Delete Them</b><span>13 min &middot; foundational &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
-  <div class="eyebrow"><span>Appendix D1 &middot; De-identifying</span><span class="mins">13 min</span></div>
+  <div class="eyebrow"><span>Appendix D1 &middot; Pseudonymizing</span><span class="mins">13 min</span></div>
   <h2>Replace Details, Don't Just Delete Them</h2>
 
   <p class="backl"><a href="#s1">Back to section 02, the rules and client data</a></p>
@@ -4298,7 +4304,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   </div>
 
   <ul class="pts">
-    <li><b>Clean it before you paste</b> <span class="conf m" data-src="src-cfp-genai">M</span>. Asking the AI to anonymise it has already sent the original.</li>
+    <li><b>Clean it before you paste</b> <span class="conf m" data-src="src-cfp-genai">M</span>. Asking the AI to anonymize it has already sent the original.</li>
     <li><b>Keep the name list offline.</b> The note that turns &ldquo;the client&rdquo; back into a name stays in your own files.</li>
   </ul>
 
@@ -4611,7 +4617,7 @@ DECISION: (the person fills in, after reading: what they
   <details class="fold"><summary>Behind the four slots <small>(why examiners care, where each slot comes from, and the reading for this section)</small></summary><div class="foldin">
   <ul class="pts">
     <li><b>Why examiners care.</b> FINRA&rsquo;s 2027 report lists &ldquo;Maintaining Detailed Activity Records&rdquo; among its effective practices for AI agents: actions &ldquo;logged with sufficient detail to reconstruct what happened and why&rdquo; <span class="conf h" data-src="src-finra2027" data-fact="finra-2027-oversight-report">H</span>. The report describes practices; it does not set a rule.</li>
-    <li><b>Where the four come from.</b> No rule lists these four. Slot 1 is books and records: written communications relating to advice, kept five years under Advisers Act Rule 204-2 <span class="conf m" data-src="src-advisers-204-2">M</span>, or three years for a broker-dealer&rsquo;s correspondence under FINRA Rule 4511 and Exchange Act Rule 17a-4 <span class="conf m" data-src="src-finra-4511">M</span>. Slot 2 is supervision: FINRA&rsquo;s 2026 report says monitoring &ldquo;may include storing prompt and output logs for accountability and troubleshooting; tracking which model version was used and when&rdquo; <span class="conf h" data-src="src-finra2026">H</span>, under the existing supervision rule <span class="conf h" data-src="src-finra2409">H</span>. Slot 3 is the duty of care: &ldquo;An investment adviser must have a reasonable belief that the advice it provides is in the best interest of the client based on the client&rsquo;s objectives&rdquo; <span class="conf m" data-src="src-advisers-fiduciary">M</span>. Keeping the quoted source so that someone else can see what the belief rested on is this lesson&rsquo;s inference, not the release&rsquo;s wording. Slot 4 is the compliance programme: written policies, an annual review, and an AI-use policy that no rule names but examiners expect <span class="conf m" data-src="src-advisers-206-4-7">M</span> <span class="conf m" data-src="src-secpri" data-fact="ai-policy-requirement">M</span>.</li>
+    <li><b>Where the four come from.</b> No rule lists these four. Slot 1 is books and records: written communications relating to advice, kept five years under Advisers Act Rule 204-2 <span class="conf m" data-src="src-advisers-204-2">M</span>, or three years for a broker-dealer&rsquo;s correspondence under FINRA Rule 4511 and Exchange Act Rule 17a-4 <span class="conf m" data-src="src-finra-4511">M</span>. Slot 2 is supervision: FINRA&rsquo;s 2026 report says monitoring &ldquo;may include storing prompt and output logs for accountability and troubleshooting; tracking which model version was used and when&rdquo; <span class="conf h" data-src="src-finra2026">H</span>, under the existing supervision rule <span class="conf h" data-src="src-finra2409">H</span>. Slot 3 is the duty of care: &ldquo;An investment adviser must have a reasonable belief that the advice it provides is in the best interest of the client based on the client&rsquo;s objectives&rdquo; <span class="conf m" data-src="src-advisers-fiduciary">M</span>. Keeping the quoted source so that someone else can see what the belief rested on is this lesson&rsquo;s inference, not the release&rsquo;s wording. Slot 4 is the compliance program: written policies, an annual review, and an AI-use policy that no rule names but examiners expect <span class="conf m" data-src="src-advisers-206-4-7">M</span> <span class="conf m" data-src="src-secpri" data-fact="ai-policy-requirement">M</span>.</li>
     <li><b>Three things the file holds:</b> the prompt, the output, and the decision. The four slots above and the block&rsquo;s last line are those three, with a source you can re-open.</li>
     <li><b>Reading for this section.</b> Journal of Accountancy (2025), <em>Writing an effective AI prompt for an audit</em>, is the reading behind the record block <span class="conf m" data-src="src-joa-prompt">M</span>.</li>
   </ul>
@@ -5287,7 +5293,7 @@ DECISION: (the person fills in, after reading: what they
       <tr><td>05 &middot; Hidden instructions</td><td>Hidden Instructions and an Assistant That Can Act</td><td class="n">6</td></tr>
       <tr><td>06 &middot; Discussion</td><td>Discussion: Does the Record Cost More Than the Tool Saves?</td><td class="n">15</td></tr>
       <tr><td>07 &middot; Your firm&rsquo;s policy</td><td>Your Firm's AI Use Policy</td><td class="n">3</td></tr>
-      <tr class="apxrow"><td>Appendix D1 &middot; De-identifying</td><td>Replace Details, Don't Just Delete Them</td><td class="n">13</td></tr>
+      <tr class="apxrow"><td>Appendix D1 &middot; Pseudonymizing</td><td>Replace Details, Don't Just Delete Them</td><td class="n">13</td></tr>
       <tr class="apxrow"><td>Appendix D2 &middot; The contract</td><td>Where Your Prompt Goes</td><td class="n">12</td></tr>
       <tr class="apxrow"><td>Appendix D3 &middot; Vendor oversight</td><td>Six Locks Before Client Data Goes In</td><td class="n">9</td></tr>
       <tr class="apxrow"><td>Appendix D5 &middot; The verification burden</td><td>What Checking Costs</td><td class="n">7</td></tr>
@@ -5906,7 +5912,7 @@ document.addEventListener('keydown',function(e){
      this the override fired from inside a text box, and a capital U revealed
      every withheld panel. */
   var ae=document.activeElement,tg=(ae&&ae.tagName)||'';
-  if(tg==='TEXTAREA'||tg==='INPUT'||(ae&&ae.isContentEditable))return;
+  if(tg==='TEXTAREA'||tg==='INPUT'||tg==='SELECT'||(ae&&ae.isContentEditable))return;
   if(e.shiftKey&&(e.key==='U'||e.key==='u')){
     /* one-way (control standard, 2026-12-10, as session-5): the first press opens every key through the same
        path as its "Show the key without answering" control, and the label says so; a second press does
@@ -6064,7 +6070,9 @@ if(!host||!out||!zb||!dg)return;
    (Pass RK, WC-02): Where is the plan (§01 question 2) and what happens if it leaks (§03); Check is the
    source step of the record (§04 slot 3) and the approval before an assistant acts (§05); Keep is the
    record (§04) and the policy clause that requires it (§07 clause 5). A pill ticks on the gates of its
-   links, so every gate is a core task's: In counts §02's sort (g2), not the optional crowd fold (g3). */
+   links, so every gate is a core task's: In counts §02's sort (g2), not the optional crowd fold (g3).
+   Keep's clause 5 link ticks on §07's own flags lock (g10f, a page gate with no cue), so no stop waits on
+   the closing check (Pass RK2, RK-V04); the §07 cue keeps g10. */
 var STOPS=[
  {w:'In',q:'What may go in?',ex:'can a client’s name (the rust line) go in the prompt?',core:['gcase','g2'],
   links:[['sCase','§01 Case 4, question 1','gcase'],['s1','§02 Rules and client data','g2']],apx:[['sAnon','D1','ga6']]},
@@ -6072,8 +6080,8 @@ var STOPS=[
   links:[['sCase','§01 Case 4, question 2: the plan','gcase'],['sRSP','§03 If it leaks: the 30-day clock','ga5']],apx:[['s3','D2','g4'],['s4','D3','g5']]},
  {w:'Check',q:'How do you check what comes out?',ex:'who checks the answer before the client sees it?',core:['g8','g6'],
   links:[['s7','§04 The record, slot 3: the source','g8'],['s5','§05 Hidden instructions','g6']],apx:[['sDF','D4','gadf'],['s6','D5','g7'],['sWS','D6','ga3'],['sW1','D8','ga1'],['sW2','D9','ga2']]},
- {w:'Keep',q:'What record do you keep?',ex:'could you show an examiner what you ran and decided?',core:['g8','g10'],
-  links:[['s7','§04 The record','g8'],['s9','§07 Firm policy, clause 5','g10']],apx:[['sAud','D7','gaud'],['sCR','D10','g9']]}
+ {w:'Keep',q:'What record do you keep?',ex:'could you show an examiner what you ran and decided?',core:['g8','g10f'],
+  links:[['s7','§04 The record','g8'],['s9','§07 Firm policy, clause 5','g10f']],apx:[['sAud','D7','gaud'],['sCR','D10','g9']]}
 ];
 var ROWS=[['Predicts','rather than knows'],['Samples','same prompt, new answer'],['Reads your file','and can still be wrong']];
 var PILLS=[[36,64,72,'1 IN',48,97],[144,64,102,'2 WHERE',156,233],[279,64,102,'3 CHECK',291,368],[170,236,93,'4 KEEP',182,255]];
@@ -6415,7 +6423,7 @@ function reveal(committed){
     h+='<b>The answer is '+q.truth+'.</b> '+q.why();
   });
   h+='<span class="cz">3. How long for the vendor to tell the firm?</span>'+q3gap(committed);
-  h+='<div class="fx">'+(committed?'The finished file is below: compare its vendor paragraph (Document 4C) and its timeline (Document 4D) with these three answers.':'The finished file is below, with the vendor paragraph (Document 4C) and the timeline (Document 4D).')+'</div>';
+  h+='<div class="fx">'+(committed?'The finished file is below: compare Document 4A and its key (4B) with answer 1, the vendor paragraph (4C) with answer 2 and the timeline (4D) with answer 3.':'The finished file is below: Document 4A and its key (4B), the vendor paragraph (4C) and the timeline (4D).')+'</div>';
   out.className='readout on';out.innerHTML=h;
   rv.classList.remove('hidden');
   tally();
@@ -6801,7 +6809,7 @@ try{
   };
   if($('redCopy'))$('redCopy').onclick=function(){
     var L=level()[0];
-    if(L<3){var lf2=[];RED.forEach(function(s){if(s.k&&!rep[s.k])lf2.push(s.f||s.t)});$('redMsg').textContent='Not yet. Still in the prompt: '+lf2.join('; ')+'.';return}
+    if(L<3){var lf2=[];RED.forEach(function(s){if(s.k&&!rep[s.k])lf2.push((s.f||s.t).replace(/\.$/,''))});$('redMsg').textContent='Not yet. Still in the prompt: '+lf2.join('; ')+'.';return}
     copyText(text(),$('redMsg'));
     if(!peeked&&typeof mark==='function'){mark('g3');if(missB)missB.disabled=true}
   };
@@ -7468,7 +7476,7 @@ try{
     {b:inTown,a:'in a Chicago suburb',sh:'a Chicago suburb',s:3,sl:'in a Chicago suburb',k:'safe',st:'repl',w:'Enough for the advice to fit the household, not enough to find her.'},
     {b:exactJob,a:'a nurse manager at a Chicago-area hospital system',sh:'Chicago-area nurse manager',s:2,sl:'a nurse manager at a Chicago-area hospital system',k:'still',st:'hand',w:'Narrower than it sounds: few people hold that job there, and one of them is hers.'},
     {b:exactJob,a:'a hospital manager',sh:'a hospital manager',s:2,sl:'a hospital manager',k:'safe',st:'repl',w:'Thousands of people fit. The advice does not depend on which one.'},
-    {b:'',a:'The real notes, pasted in with “anonymise this for me”',sh:'“anonymise this”',s:-1,k:'still',st:'sent',w:'The real text has already gone to the tool. Cleaning happens before pasting, and you do it.'}];
+    {b:'',a:'The real notes, pasted in with “anonymize this for me”',sh:'“anonymize this”',s:-1,k:'still',st:'sent',w:'The real text has already gone to the tool. Cleaning happens before pasting, and you do it.'}];
   var VERD={exact:['✗ ONLY HER','r'],disg:['✗ STILL HER','r'],hand:['✗ A HANDFUL','r'],repl:['✓ HIDDEN, USEFUL','t'],del:['✗ USELESS','m'],sent:['✗ ALREADY SENT','r']};
   var REG={exact:'r',disg:'r',hand:'r',sent:'r',repl:'t',del:'g'};
   var BK=[{k:'safe',t:'Safe to paste',d:'Tells the model what it needs, and nobody who she is.'},
@@ -11125,7 +11133,7 @@ var WHY=[
  'Books and records. Advisers Act Rule 204-2(a)(7): originals and copies of written communications relating to any recommendation made or advice given, kept five years, the first two in an appropriate office of the adviser <span class="conf m" data-src="src-advisers-204-2">M</span>. A broker-dealer keeps correspondence three years under FINRA Rule 4511 and Exchange Act Rule 17a-4 <span class="conf m" data-src="src-finra-4511">M</span>. The prompt and the answer are that communication.',
  'Supervision. FINRA’s 2026 report says monitoring “may include storing prompt and output logs for accountability and troubleshooting; tracking which model version was used and when” <span class="conf h" data-src="src-finra2026">H</span>. Regulatory Notice 24-09: the existing supervision rule, FINRA Rule 3110, reaches AI tools <span class="conf h" data-src="src-finra2409">H</span>. Nobody can supervise a tool the record does not name.',
  'Duty of care. The SEC’s 2019 interpretation: “An investment adviser must have a reasonable belief that the advice it provides is in the best interest of the client based on the client’s objectives” <span class="conf m" data-src="src-advisers-fiduciary">M</span>. A quoted clause lets someone else see what that belief rested on; that step is this lesson’s inference. A summary repeats whatever the model misread.',
- 'Compliance programme. Advisers Act Rule 206(4)-7 requires written policies and procedures and an annual review <span class="conf m" data-src="src-advisers-206-4-7">M</span>. No rule names an AI-use policy, but examiners review AI-related policies and procedures, so the policy and its review record are what an examiner asks to see <span class="conf m" data-src="src-secpri" data-fact="ai-policy-requirement">M</span>. A name and a date are what that review reads.'
+ 'Compliance program. Advisers Act Rule 206(4)-7 requires written policies and procedures and an annual review <span class="conf m" data-src="src-advisers-206-4-7">M</span>. No rule names an AI-use policy, but examiners review AI-related policies and procedures, so the policy and its review record are what an examiner asks to see <span class="conf m" data-src="src-secpri" data-fact="ai-policy-requirement">M</span>. A name and a date are what that review reads.'
 ];
 var NOLIST='No rule lists these four. The rules require the record and the basis for advice; these four are what makes it re-checkable.';
 var WHYROW=$('recWhy'),WB=WHYROW?[].slice.call(WHYROW.querySelectorAll('button')):[];
@@ -12089,7 +12097,12 @@ function reveal(ans){
    four lines, in either order; a key shown on either step earns it nothing. The outline row stays on the flags lock. */
 var flagsMine=false,linesMine=false;
 function tickG10(){if(flagsMine&&linesMine&&typeof mark==='function')mark('g10')}
-var lk=wireLock({lock:stamp,show:showB,msg:msg,empty:function(){return pick.get().length===0},emptyMsg:'Flag at least one clause first, or use the other button to see the key without answering.',reveal:function(ans){reveal(ans);if(ans){flagsMine=true;tickG10()}}});
+/* Pass RK2, RK-V04: section 00's Keep link "§07 Firm policy, clause 5" ticks on the flags alone. g10f has no
+   cue, so mark() would skip it; this sets the gate as mark() does, under the same two rules (nothing after a
+   show, nothing after Shift+U). */
+function flagG(){if(window.__S4SHOW||document.body.classList.contains('reveal'))return;
+ if(typeof S4STATE==='object'){S4STATE.gates.g10f=1;try{document.dispatchEvent(new CustomEvent('s4gate',{detail:'g10f'}))}catch(e){}}}
+var lk=wireLock({lock:stamp,show:showB,msg:msg,empty:function(){return pick.get().length===0},emptyMsg:'Flag at least one clause first, or use the other button to see the key without answering.',reveal:function(ans){reveal(ans);if(ans){flagsMine=true;flagG();tickG10()}}});
 function text(){
  var t='FIRM AI USE POLICY: OUTLINE\n';
  POL.forEach(function(r,i){t+='\n'+(i+1)+'. '+plain(r.v?r.fix:r.t)+'\n'});
@@ -12302,24 +12315,38 @@ window.__coreMins=60;
   var cards=[].slice.call(document.querySelectorAll('a.apxcard'));
   var ORDER=['foundational','standard','advanced'];
   var level=1, coreOnly=true;    /* core only at load; "+ Standard" is the depth the bar falls back to */
+  function minutes(el){var m=el.querySelector('.mins');return m?(parseInt(m.textContent,10)||0):0}
   function idOf(a){var h=a.getAttribute('href')||'';return h.charAt(0)==='#'?h.slice(1):''}
   function apply(){
     document.body.classList.toggle('core-only',coreOnly);
+    /* CO-19, as Session 1 (P7-27): one filled button, the one in force; while Core only is on,
+       the depth it falls back to is drawn as an outline (class mem); aria-pressed on all four. */
+    [].slice.call(bar.querySelectorAll('button[data-level]')).forEach(function(x){var me=parseInt(x.dataset.level,10)===level;
+      x.classList.toggle('on',me&&!coreOnly);x.classList.toggle('mem',me&&coreOnly);x.setAttribute('aria-pressed',me&&!coreOnly?'true':'false')});
+    [].slice.call(bar.querySelectorAll('button.core')).forEach(function(x){x.classList.toggle('on',coreOnly);x.setAttribute('aria-pressed',coreOnly?'true':'false')});
+    var shown=0,mins=0;
     apx.forEach(function(sec){
       var t=sec.dataset.tier||'standard';
-      sec.classList.toggle('dim',ORDER.indexOf(t)>level);
+      var inScope=ORDER.indexOf(t)<=level;
+      sec.classList.toggle('dim',!inScope);
+      if(inScope){shown++;mins+=minutes(sec)}
     });
     cards.forEach(function(a){
       var sec=document.getElementById(idOf(a));
       a.classList.toggle('dim', !!(sec&&sec.classList.contains('dim')));
     });
+    var out=document.getElementById('tierOut');
+    if(out){
+      out.textContent = coreOnly
+        ? 'Core only: appendix hidden. '+(window.__coreMins||0)+' core minutes.'
+        : shown+' of '+apx.length+' appendix sections in scope \u00b7 '+mins+' appendix minutes \u00b7 '+
+          (window.__coreMins||0)+' core minutes \u00b7 '+((window.__coreMins||0)+mins)+' total.';
+    }
   }
   bar.addEventListener('click',function(e){
     var b=e.target.closest('button'); if(!b) return;
-    if(b.dataset.core!==undefined){ coreOnly=!coreOnly; b.classList.toggle('on',coreOnly); }
-    else { level=parseInt(b.dataset.level,10); coreOnly=false;
-      [].slice.call(bar.querySelectorAll('button.core')).forEach(function(x){x.classList.remove('on')});
-      [].slice.call(bar.querySelectorAll('button[data-level]')).forEach(function(x){x.classList.toggle('on',x===b)}); }
+    if(b.dataset.core!==undefined){ coreOnly=!coreOnly; }
+    else { level=parseInt(b.dataset.level,10); coreOnly=false; }
     apply();
   });
 
@@ -12331,10 +12358,7 @@ window.__coreMins=60;
     var sec=document.getElementById(id);
     if(!sec||!sec.classList.contains('apx')) return;
     var want=ORDER.indexOf(sec.dataset.tier||'standard'); if(want<0) want=1;
-    if(coreOnly||level<want){ coreOnly=false; level=Math.max(level,want);
-      [].slice.call(bar.querySelectorAll('button.core')).forEach(function(x){x.classList.remove('on')});
-      [].slice.call(bar.querySelectorAll('button[data-level]')).forEach(function(x){x.classList.toggle('on',+x.dataset.level===level)});
-      apply(); }
+    if(coreOnly||level<want){ coreOnly=false; level=Math.max(level,want); apply(); }
     sec.scrollIntoView();
   }
   apply();
