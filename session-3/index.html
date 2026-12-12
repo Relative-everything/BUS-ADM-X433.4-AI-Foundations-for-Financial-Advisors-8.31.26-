@@ -1027,7 +1027,7 @@ dl.gloss dd{margin:2px 0 0;font-size:var(--fs-small);line-height:1.5;color:var(-
 @media(max-width:640px){.tryrow{grid-template-columns:1fr}}
 .numrow{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:0 0 4px}
 .numrow input[type=number]{width:110px}
-.numrow input[type=range]{flex:1 1 180px;min-width:140px}
+.numrow input[type=range]{flex:1 1 180px;min-width:140px;height:40px;margin:0}
 .prow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 8px}
 .prow>div{border:1px solid var(--line);border-radius:var(--radius-md);padding:9px 12px;font-size:var(--fs-small);line-height:1.5;background:var(--card);min-width:0;overflow-wrap:anywhere}
 .prow>div.hit{border-color:var(--on)}.prow>div.hit .st{text-decoration:line-through}
@@ -1829,6 +1829,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     </div>
     <div id="cubeOut" class="mpanel"><span class="hd">The four marked pairs</span><span class="nil">Turn the space, then flatten it.</span></div>
     <div class="scrollx"><div id="mapWrap" class="wide"></div></div>
+    <p class="hint" id="mapTermsQ" style="margin:10px 0 0">Or choose a term here: the map lights up the same way.</p>
+    <div id="mapTerms" class="pkrow" role="group" aria-labelledby="mapTermsQ"></div>
     <div id="mapOut" class="mpanel" aria-live="polite"><span class="hd">Nearest neighbours</span><span class="nil">Choose a term on the map.</span></div>
     <div class="row" style="margin-top:10px"><button type="button" class="btn ghost mini" id="s2Show">Show the key without answering</button><span class="mono dim" id="s2Msg" role="status" aria-live="polite" style="font-size:var(--fs-label)"></span></div>
   </div>
@@ -3262,13 +3264,20 @@ var CSNOTE={
  s+='<text x="16" y="'+(VH/2)+'" class="chartlab" transform="rotate(-90 16 '+(VH/2)+')" text-anchor="middle">projected dimension 2</text>';
  s+='<g id="mapLines"></g>';
  TERMS.forEach(function(t,i){
-  s+='<g class="mp" data-i="'+i+'" style="cursor:pointer" tabindex="0" role="button" aria-label="'+esc(t.n)+': show its three nearest neighbours">';
+  s+='<g class="mp" data-i="'+i+'" style="cursor:pointer">';
   s+='<circle id="mc'+i+'" cx="'+n1(sx(t.x))+'" cy="'+n1(sy(t.y))+'" r="6" fill="#B9BDB9"/>';
   s+='<text id="mt'+i+'" x="'+n1(sx(t.x)+10)+'" y="'+n1(sy(t.y)+(t.dy||4))+'" class="chartlab" fill="#6F7B78">'+esc(t.n)+'</text></g>';
  });
  s+='</svg>';W.innerHTML=s;
+ /* J-V04 (2026-12-12): the terms on the map are 12 to 22 px tall and too close together for a
+    40 px hit area each, so the same eighteen terms are also a row of buttons under the map; a
+    pointer can still choose a term on the map itself. The row is the keyboard and touch path. */
+ var TB=$('mapTerms'),tbs=[];
+ if(TB)TERMS.forEach(function(t,i){var b=document.createElement('button');b.type='button';b.className='pk';b.setAttribute('aria-pressed','false');
+  b.textContent=t.n;b.addEventListener('click',function(){pick(i)});TB.appendChild(b);tbs.push(b)});
  function pick(i){
   var a=TERMS[i];
+  tbs.forEach(function(b,j){b.setAttribute('aria-pressed',j===i?'true':'false')});
   var d=TERMS.map(function(b,j){return {j:j,n:b.n,cs:b.cs,d:Math.sqrt(Math.pow(a.x-b.x,2)+Math.pow(a.y-b.y,2))}})
     .filter(function(r){return r.j!==i}).sort(function(p,q){return p.d-q.d}).slice(0,3);
   /* JN-025: a connector from the chosen term to each neighbour, the distance at its midpoint. */
@@ -3303,7 +3312,6 @@ var CSNOTE={
  REVEALS.push(s2key);
  [].slice.call(W.querySelectorAll('.mp')).forEach(function(g){
   g.addEventListener('click',function(){pick(parseInt(g.dataset.i,10))});
-  g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(parseInt(g.dataset.i,10))}});
  });
 })();
 
