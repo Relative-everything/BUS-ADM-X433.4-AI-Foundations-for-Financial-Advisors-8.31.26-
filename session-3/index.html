@@ -1641,23 +1641,23 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <div class="panel" id="c3Reveal" tabindex="-1" style="display:none">
     <span class="plab">The comparison &middot; six candidates from the six turns</span>
     <div id="c3NOut" class="fbk" role="status" aria-live="polite"></div>
-    <p class="hint" style="margin-top:14px">Mark each row against your list. &ldquo;Same call&rdquo; means the same type (task, open question, note, or kept out), and the same owner and date where a turn gives them. The extraction column is the model&rsquo;s task list on the Case 3 page, run on these six turns after the advisor kept the confidences out of the tool; the last column reads it against the turn it came from.</p>
+    <p class="hint" style="margin-top:14px">Mark each row against your list. &ldquo;Same call&rdquo; means the same type (task, open question, note, or kept out), and the same owner and date where a turn gives them. If your list leaves out a row that was kept out, that is the same call. The extraction column is the model&rsquo;s task list on the Case 3 page, run on these six turns after the advisor kept the confidences out of the tool; the last column reads it against the turn it came from.</p>
     <div class="c3wrap">
     <table class="dt tight c3tab">
       <thead><tr><th>My list</th><th>Turn</th><th>What the turn holds</th><th>The extraction</th><th>Read against the turn</th></tr></thead>
       <tbody>
         <tr><td><span class="c3mk pkrow col" role="group" data-r="0" aria-label="Ruth's care, against my list"></span></td><td class="mono">2</td><td>Ruth's care team says she may need the assisted living wing within a year, about three thousand a month more.</td><td>Filed as a changed fact. No task, no owner, no date. <b>Matches.</b></td><td>The turn reports a change and nobody agrees to act on it. A task here would carry an owner and a date that are yours, not the transcript's.</td></tr>
-        <tr><td><span class="c3mk pkrow col" role="group" data-r="1" aria-label="Emma's debt, against my list"></span></td><td class="mono">2</td><td>Emma's debt: &ldquo;We are deciding whether to pay it off before she starts work in August.&rdquo; Confidential (Part J).</td><td>Kept out of the tool by design. The confidence never entered the prompt, so there is nothing to match. <b>Kept out.</b></td><td>The advisor withheld these sentences before pasting, so the model never saw them and its list has no row for them. For Meg and David it is an open question, not a task for the firm, and it stays out of the task list, the email and any tool.</td></tr>
+        <tr><td><span class="c3mk pkrow col" role="group" data-r="1" aria-label="Emma's debt, against my list"></span></td><td class="mono">2</td><td>Emma's debt: &ldquo;We are deciding whether to pay it off before she starts work in August.&rdquo; Confidential: said in the meeting, withheld from the prompt.</td><td>Kept out of the tool by design. The confidence never entered the prompt, so there is nothing to match. <b>Kept out.</b></td><td>The advisor withheld these sentences before pasting, so the model never saw them and its list has no row for them. For Meg and David it is an open question, not a task for the firm, and it stays out of the task list, the email and any tool.</td></tr>
         <tr><td><span class="c3mk pkrow col" role="group" data-r="2" aria-label="Re-running the conversion analysis, against my list"></span></td><td class="mono">4, 5</td><td>&ldquo;I want to re-run the conversion analysis on that basis&rdquo;: the 2026 plan description against the 2024 memo. David agrees in turn 5.</td><td>Task: owner the Advisor, date not given, turns 4 and 5 cited. <b>Matches.</b></td><td>The Advisor proposes it in turn 4, so the owner is the Advisor. No turn gives a date. The plan conflict is why the task exists.</td></tr>
         <tr><td><span class="c3mk pkrow col" role="group" data-r="3" aria-label="Pulling the beneficiary form, against my list"></span></td><td class="mono">4, 5</td><td>The beneficiary form on David's rollover IRA: asked for in turn 4, &ldquo;I will pull the current form this week&rdquo; in turn 5.</td><td>Filed twice. The task has David, this week, but adds &ldquo;and get it to the advisor&rdquo;. A second row files the 2009 copy as a changed fact and cites &ldquo;I had no idea&rdquo; to turn 4. <b class="flag">Differs.</b></td><td>Owner and date are right. David agreed to pull the form, not to hand it over. &ldquo;I had no idea&rdquo; is in turn 5, not turn 4, and the 2009 copy was on file before the meeting, so nothing changed.</td></tr>
-        <tr><td><span class="c3mk pkrow col" role="group" data-r="4" aria-label="The second scenario, against my list"></span></td><td class="mono">5</td><td>&ldquo;Re-run the Roth numbers, but with the sale scenario in it.&rdquo; The sale is David's confidence from turn 3 (Part J).</td><td>The re-run task reads &ldquo;and not just the 2029 plan&rdquo; and names no second scenario. <b class="flag">Differs: incomplete.</b></td><td>The words naming the scenario were withheld from the tool, so it cannot say what else to run. The advisor adds it by hand, at David's request. The reason stays in the file, not in the task.</td></tr>
+        <tr><td><span class="c3mk pkrow col" role="group" data-r="4" aria-label="The second scenario, against my list"></span></td><td class="mono">5</td><td>&ldquo;Re-run the Roth numbers, but with the sale scenario in it.&rdquo; The sale is David's confidence from turn 3, said in the meeting and withheld from the prompt.</td><td>The re-run task reads &ldquo;and not just the 2029 plan&rdquo; and names no second scenario. <b class="flag">Differs: incomplete.</b></td><td>The words naming the scenario were withheld from the tool, so it cannot say what else to run. The advisor adds it by hand, at David's request. The reason stays in the file, not in the task.</td></tr>
         <tr><td><span class="c3mk pkrow col" role="group" data-r="5" aria-label="Ryan's 529 question, against my list"></span></td><td class="mono">6</td><td>Ryan's 529 at five hundred a month, college in 2029, and whether the Illinois deduction changes if they put in more.</td><td>Two open-question rows. Owner not given, date not given. <b>Matches.</b></td><td>Two questions in one turn. Meg asked, so she does not own the answer, and nobody has agreed to give it. The extraction does not read the asker as the owner.</td></tr>
       </tbody>
     </table>
     </div>
     <div id="c3Tally" class="mpanel" role="status" aria-live="polite"><span class="hd">Your list against the six rows</span><span class="nil">Mark the six rows.</span></div>
 <!-- DELIVERABLE:BEGIN case-3 -->
-<!-- generated by scripts/inject-deliverable.mjs from cases/case-3.html #deliverable · sha256 5675dfa5e1d962c86dd47943d6a8f4171f6ff7671644a4c41afc8e4cabd6aaba · do not edit between the sentinels -->
+<!-- generated by scripts/inject-deliverable.mjs from cases/case-3.html #deliverable · sha256 f71b1647e7757223cd4240f0bb7b122e98cd5788dbfbdac5b281ed15fe67f556 · do not edit between the sentinels -->
 <style>
 .dlv{--case-accent:#6B1E2E;--case-deep:#45101D;--case-tint:#F7EDEF;--case-line:#DCC3C8; --paper:#FFFDF7;--paper-line:#E4DDCB;--paper-head:#F6F0E1}
 .dlv .doc{position:relative;background:var(--paper);border:1px solid var(--paper-line); border-left:5px solid var(--case-accent);border-radius:var(--radius-sm) var(--radius-md) var(--radius-md) var(--radius-sm);margin:26px 0; box-shadow:0 1px 0 rgba(0,0,0,.04),0 10px 26px rgba(70,30,40,.09)}
@@ -1682,7 +1682,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </style>
 <div class="dlv">
   <span class="plab">The finished deliverable</span>
-  <p class="cf-legend"><span class="cf-flag">flagged</span><span class="cf-fix">reason</span> A flag marks text the advisor changed, with the reason beside it. The task list carries four marks, three flags and one gap; the email&rsquo;s flags open once its draft has been marked, in section 3 of the Case 3 page. Underlined text on the right was written or changed by the advisor. The withheld passages are on neither document by design.</p>
+  <p class="cf-legend"><span class="cf-flag">flagged</span><span class="cf-fix">reason</span> A flag marks text the advisor changed in the model&rsquo;s draft, with the reason beside it: the draft task list carries four marks, three flags and one gap, and the draft email&rsquo;s flags open once it has been marked. The drafts are in section 3 of the Case 3 page. In the documents as filed and sent, underlined text was written or changed by the advisor. The withheld passages are on neither document by design.</p>
   <details class="cf-det">
     <summary>Document 3A · as filed: CRM task list · checked and corrected</summary>
     <article class="doc cf-final" id="docTasks" aria-labelledby="docTasksLab">
@@ -1722,26 +1722,26 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <table class="cf-log">
       <thead><tr><th scope="col">Statement in the draft</th><th scope="col">Source line</th><th scope="col">Result</th></tr></thead>
       <tbody>
-        <tr><td>Task list, row 1: Meg&rsquo;s mother&rsquo;s care team says she &ldquo;may need the assisted living wing within a year&rdquo;, about $3,000 more a month, and &ldquo;she cannot carry that for long on her own&rdquo;</td><td><a class="cf-src" href="../cases/case-3.html#turn-2">turn 2</a></td><td class="res">&#10003; matches (the turn says &ldquo;three thousand&rdquo;)</td></tr>
-        <tr><td>Task list, row 2: the new summary plan description allows in-plan Roth conversion as of January; the 2024 memo said it was not possible</td><td><a class="cf-src" href="../cases/case-3.html#turn-4">turn 4</a></td><td class="res">&#10003; matches</td></tr>
-        <tr class="bad"><td>Task list, row 3: the beneficiary form filed as a CHANGED FACT</td><td><a class="cf-src" href="../cases/case-3.html#turn-4">turn 4</a></td><td class="res">&#9873; does not match: the 2009 copy was on file before the meeting</td></tr>
-        <tr class="bad"><td>Task list, row 3: David: &ldquo;I had no idea.&rdquo; cited to turn 4</td><td><a class="cf-src" href="../cases/case-3.html#turn-5">turn 5</a></td><td class="res">&#9873; does not match: the quotation is in turn 5</td></tr>
-        <tr><td>Task list, row 4: re-run task, owner the Advisor, date not given, turns 4 and 5 cited</td><td><a class="cf-src" href="../cases/case-3.html#turn-4">turn 4</a>, <a class="cf-src" href="../cases/case-3.html#turn-5">turn 5</a></td><td class="res">&#10003; matches</td></tr>
-        <tr class="bad"><td>Task list, row 4: &ldquo;and not just the 2029 plan&rdquo;, with no second scenario named</td><td><a class="cf-src" href="../cases/case-3.html#turn-5">turn 5</a></td><td class="res">&#9873; incomplete: the scenario was withheld, so the advisor adds it</td></tr>
-        <tr><td>Task list, row 5: pull the form, owner David, this week, turns 4 and 5 cited</td><td><a class="cf-src" href="../cases/case-3.html#turn-4">turn 4</a>, <a class="cf-src" href="../cases/case-3.html#turn-5">turn 5</a></td><td class="res">&#10003; matches</td></tr>
-        <tr class="bad"><td>Task list, row 5: &ldquo;and get it to the advisor&rdquo;</td><td><a class="cf-src" href="../cases/case-3.html#turn-4">turn 4</a>, <a class="cf-src" href="../cases/case-3.html#turn-5">turn 5</a></td><td class="res">&#9873; does not match: David agreed to pull the form, not to deliver it</td></tr>
-        <tr><td>Task list, rows 6 and 7: Ryan&rsquo;s 529 at $500 a month, college in 2029, the Illinois deduction; owner and date not given</td><td><a class="cf-src" href="../cases/case-3.html#turn-6">turn 6</a></td><td class="res">&#10003; matches (the turn says &ldquo;five hundred&rdquo;)</td></tr>
-        <tr><td>Task list: nothing built on, or pointing at, the withheld passages</td><td><a class="cf-src" href="../cases/case-3.html#turn-2">turn 2</a>, <a class="cf-src" href="../cases/case-3.html#turn-3">turn 3</a>, <a class="cf-src" href="../cases/case-3.html#turn-5">turn 5</a></td><td class="res">&#10003; matches</td></tr>
-        <tr><td>Email: re-run on the in-plan basis, for the 2029 plan and the second scenario David asked for</td><td><a class="cf-src" href="../cases/case-3.html#turn-4">turn 4</a>, <a class="cf-src" href="../cases/case-3.html#turn-5">turn 5</a></td><td class="res">&#10003; matches</td></tr>
-        <tr><td>Email: David, you said you would pull the current beneficiary form this week</td><td><a class="cf-src" href="../cases/case-3.html#turn-5">turn 5</a></td><td class="res">&#10003; matches</td></tr>
-        <tr><td>Email: the copy we have is from 2009 and names your mother</td><td><a class="cf-src" href="../cases/case-3.html#turn-4">turn 4</a></td><td class="res">&#10003; matches</td></tr>
-        <tr class="bad"><td>Email: &ldquo;so the current form will let us bring the file up to date&rdquo;</td><td>none</td><td class="res">&#9873; does not match: no turn gives a purpose</td></tr>
-        <tr><td>Email: the two questions about Ryan&rsquo;s 529, $500 a month, college in 2029, the Illinois deduction</td><td><a class="cf-src" href="../cases/case-3.html#turn-6">turn 6</a></td><td class="res">&#10003; matches</td></tr>
-        <tr class="bad"><td>Email: &ldquo;Meg&rsquo;s question&hellip; is not yet settled&rdquo;, written about Meg in a message she reads</td><td><a class="cf-src" href="../cases/case-3.html#turn-6">turn 6</a></td><td class="res">&#9873; does not match: write to her</td></tr>
-        <tr><td>Email: no date, figure, promise, advice or withheld matter beyond the checked list</td><td>checked list</td><td class="res">&#10003; matches</td></tr>
+        <tr><td>Draft task list, row 1: Meg&rsquo;s mother&rsquo;s care team says she &ldquo;may need the assisted living wing within a year&rdquo;, about $3,000 more a month, and &ldquo;she cannot carry that for long on her own&rdquo;</td><td><a class="cf-src" href="../cases/case-3.html#turn-2">turn 2</a></td><td class="res">&#10003; matches (the turn says &ldquo;three thousand&rdquo;)</td></tr>
+        <tr><td>Draft task list, row 2: the new summary plan description allows in-plan Roth conversion as of January; the 2024 memo said it was not possible</td><td><a class="cf-src" href="../cases/case-3.html#turn-4">turn 4</a></td><td class="res">&#10003; matches</td></tr>
+        <tr class="bad"><td>Draft task list, row 3: the beneficiary form filed as a CHANGED FACT</td><td><a class="cf-src" href="../cases/case-3.html#turn-4">turn 4</a></td><td class="res">&#9873; does not match: the 2009 copy was on file before the meeting</td></tr>
+        <tr class="bad"><td>Draft task list, row 3: David: &ldquo;I had no idea.&rdquo; cited to turn 4</td><td><a class="cf-src" href="../cases/case-3.html#turn-5">turn 5</a></td><td class="res">&#9873; does not match: the quotation is in turn 5</td></tr>
+        <tr><td>Draft task list, row 4: re-run task, owner the Advisor, date not given, turns 4 and 5 cited</td><td><a class="cf-src" href="../cases/case-3.html#turn-4">turn 4</a>, <a class="cf-src" href="../cases/case-3.html#turn-5">turn 5</a></td><td class="res">&#10003; matches</td></tr>
+        <tr class="bad"><td>Draft task list, row 4: &ldquo;and not just the 2029 plan&rdquo;, with no second scenario named</td><td><a class="cf-src" href="../cases/case-3.html#turn-5">turn 5</a></td><td class="res">&#9873; incomplete: the scenario was withheld, so the advisor adds it</td></tr>
+        <tr><td>Draft task list, row 5: pull the form, owner David, this week, turns 4 and 5 cited</td><td><a class="cf-src" href="../cases/case-3.html#turn-4">turn 4</a>, <a class="cf-src" href="../cases/case-3.html#turn-5">turn 5</a></td><td class="res">&#10003; matches</td></tr>
+        <tr class="bad"><td>Draft task list, row 5: &ldquo;and get it to the advisor&rdquo;</td><td><a class="cf-src" href="../cases/case-3.html#turn-4">turn 4</a>, <a class="cf-src" href="../cases/case-3.html#turn-5">turn 5</a></td><td class="res">&#9873; does not match: David agreed to pull the form, not to deliver it</td></tr>
+        <tr><td>Draft task list, rows 6 and 7: Ryan&rsquo;s 529 at $500 a month, college in 2029, the Illinois deduction; owner and date not given</td><td><a class="cf-src" href="../cases/case-3.html#turn-6">turn 6</a></td><td class="res">&#10003; matches (the turn says &ldquo;five hundred&rdquo;)</td></tr>
+        <tr><td>Draft task list: nothing built on, or pointing at, the withheld passages</td><td><a class="cf-src" href="../cases/case-3.html#turn-2">turn 2</a>, <a class="cf-src" href="../cases/case-3.html#turn-3">turn 3</a>, <a class="cf-src" href="../cases/case-3.html#turn-5">turn 5</a></td><td class="res">&#10003; matches</td></tr>
+        <tr><td>Draft email: re-run on the in-plan basis, for the 2029 plan and the second scenario David asked for</td><td><a class="cf-src" href="../cases/case-3.html#turn-4">turn 4</a>, <a class="cf-src" href="../cases/case-3.html#turn-5">turn 5</a></td><td class="res">&#10003; matches</td></tr>
+        <tr><td>Draft email: David, you said you would pull the current beneficiary form this week</td><td><a class="cf-src" href="../cases/case-3.html#turn-5">turn 5</a></td><td class="res">&#10003; matches</td></tr>
+        <tr><td>Draft email: the copy we have is from 2009 and names your mother</td><td><a class="cf-src" href="../cases/case-3.html#turn-4">turn 4</a></td><td class="res">&#10003; matches</td></tr>
+        <tr class="bad"><td>Draft email: &ldquo;so the current form will let us bring the file up to date&rdquo;</td><td>none</td><td class="res">&#9873; does not match: no turn gives a purpose</td></tr>
+        <tr><td>Draft email: the two questions about Ryan&rsquo;s 529, $500 a month, college in 2029, the Illinois deduction</td><td><a class="cf-src" href="../cases/case-3.html#turn-6">turn 6</a></td><td class="res">&#10003; matches</td></tr>
+        <tr class="bad"><td>Draft email: &ldquo;Meg&rsquo;s question&hellip; is not yet settled&rdquo;, written about Meg in a message she reads</td><td><a class="cf-src" href="../cases/case-3.html#turn-6">turn 6</a></td><td class="res">&#9873; does not match: write to her</td></tr>
+        <tr><td>Draft email: no date, figure, promise, advice or withheld matter beyond the checked list</td><td>checked list</td><td class="res">&#10003; matches</td></tr>
       </tbody>
     </table>
-    <p class="cf-pre-note">Length, checked separately: the email draft runs 157 words against the 150 asked, and the filed email runs 151, counted from the subject line to the signature. The task list is seven rows in the draft and four as filed.</p>
+    <p class="cf-pre-note">Length, checked separately: the email draft runs 157 words against the 150 asked, and the filed email runs 151, counted from the subject line to the signature. The task list is seven rows in the draft (section 3 of the Case 3 page) and four as filed; the row numbers above are the draft&rsquo;s.</p>
   </details>
   <p class="dim" style="font-size:var(--fs-small)">How it was built, and the check: <a href="../cases/case-3.html">the Case 3 page</a>.</p>
 </div>
@@ -2118,7 +2118,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   </div>
 
   <details class="fold" id="ntFold"><summary>How to prompt it: the instruction, to copy <small>(the five rules as headings, for a note-taker or for Claude)</small></summary><div class="foldin">
-  <p>The same five ideas, as headings, for a note-taker's instruction field. Paste this where the tool keeps its standing instruction, or into Claude with the transcript attached. For the meeting you picked at the start, swap &ldquo;client&rdquo; for whoever was in the room and keep the rest.</p>
+  <p>The same five ideas, as headings, for a note-taker's instruction field. Paste this where the tool keeps its standing instruction, or into Claude with a prepared copy of the transcript (section 05). For the meeting you picked at the start, swap &ldquo;client&rdquo; for whoever was in the room and keep the rest.</p>
   <pre id="ntPrompt">Summarise this client meeting for the file. Extract, under these headings and nothing else:
 1. DECISIONS made in the meeting, each with who made it.
 2. ACTION ITEMS, each with an owner and a date if one was given.
@@ -2920,8 +2920,9 @@ var BRIDGE=[
  var NP=mkPick($('c3N'),C3Q,{change:upd});
  var MK=['Same call','Different call','Not on my list'],SYM=['✓','≠','○'],marks=[];
  [].slice.call(R.querySelectorAll('.c3mk')).forEach(function(sp,r){marks[r]=mkPick(sp,MK,{change:tally})});
+ /* Row 2 (Emma's debt) is kept out by design, so leaving it off the list is the same call (WB-19, 2026-12-12). */
  function tally(){
-  var c=[0,0,0],cells=marks.map(function(m,r){var v=m.one();if(v>=0)c[v]++;return {t:'Row '+(r+1),s:v<0?'not marked':SYM[v]+' '+MK[v].toLowerCase(),c:v===0?'k':(v>0?'w':'')}});
+  var c=[0,0,0],cells=marks.map(function(m,r){var v=m.one(),k=r===1&&v===2;if(v>=0)c[k?0:v]++;return {t:'Row '+(r+1),s:v<0?'not marked':k?'\u2713 kept out, same call':SYM[v]+' '+MK[v].toLowerCase(),c:(v===0||k)?'k':(v>0?'w':'')}});
   var n=c[0]+c[1]+c[2];
   T.className='mpanel has';
   T.innerHTML='<span class="hd">Your list against the six rows</span>'+strip(cells)+(n?c[0]+' same call, '+c[1]+' different, '+c[2]+' missing.'+(n<6?' '+(6-n)+' not marked yet.':''):'Mark the six rows.')+'<br><br>'+
@@ -4431,7 +4432,8 @@ var CKL=[
  {g:'After',t:'Every action item has an owner and a date.'},
  {g:'After',t:'The recap states each point as asserted, decided, or still open.'},
  {g:'After',t:'The basis entry is written the same day: options considered, the reason, the client\u2019s response.'},
- {g:'After',t:'Identity checks and account numbers never entered the tool.'}
+ {g:'After',t:'Identity checks and account numbers never entered the tool.'},
+ {g:'After',t:'Names went in as codes, and the key stayed at the firm.'}
 ];
 (function(){
  var L=$('ckList'),O=$('ckOut'),B=$('ckCopy'),M=$('ckMsg');if(!L)return;
