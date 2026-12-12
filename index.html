@@ -829,6 +829,10 @@ html{scroll-padding-top:60px}
   background:var(--page);border-bottom:1px solid var(--line);z-index:54}
 #caseBtn.casefab{top:6px;min-height:40px}
 }
+/* The panel's foot Close is the hub's one .btn. Every lesson and case page makes each .btn
+   40px tall at 640px and narrower (Decision 2's floor), so the hub's Close does the same;
+   at 390 it was 37px. */
+@media (max-width:640px){#caseClose{min-height:40px}}
 .case-tabs{display:flex;gap:6px;margin:0 0 16px;border-bottom:1px solid var(--line)}
 .case-tab{font-family:var(--font-ui);font-size:var(--fs-label);
   background:none;border:none;border-bottom:2px solid transparent;
@@ -1351,7 +1355,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <h1>AI Foundations for Financial Advisors</h1>
   <p class="lede">BUS ADM X433.4. Five sessions, from how a language model produces an answer to a workflow of your own that you can hand to a colleague and explain to an examiner, plus a self-paced setup page to do first.</p>
 
-  <p>Do the setup page first: it takes about 80 minutes and has no appendix. Each session page then has a core of about an hour and an optional appendix, and a control at the top of the page sets how much of the appendix shows. In every section you commit to an answer before the page shows its own. Nothing you type is saved, so copy out what you want to keep.</p>
+  <p>Do the setup page first: it takes about 80 minutes and has no appendix. Each session page then has a core of about an hour (about 45 minutes in Session 5) and an optional appendix, and a control at the top of the page sets how much of the appendix shows. In every section you commit to an answer before the page shows its own. Nothing you type is saved, so copy out what you want to keep.</p>
 
   <h2>Sessions</h2>
   <div class="sessions">
@@ -1362,7 +1366,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         <span class="dt">Self-paced &middot; about 80 minutes</span>
       </div>
       <h3>Start here: setup and click-along</h3>
-      <p>Set up your own paid Claude account and click through every menu you will use: the model picker and effort, projects, custom instructions, search and research, connectors, skills, incognito and memory. Each section opens with a question to answer first. A baseline timing worksheet and a twelve-term vocabulary card come with it.</p>
+      <p>Set up your own paid Claude account and click through every menu you will use: the model picker and effort, the data setting, new chats, projects, custom instructions, search and research, connectors, skills, incognito and memory. Each section opens with a question to answer first. Then you guess how long one task of your own takes and time it by hand for a baseline, pick the term for each of twelve situations, and answer four questions from memory.</p>
     </a>
 
     <a class="sx" href="session-1/index.html">
@@ -1371,7 +1375,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         <span class="dt">First meeting</span>
       </div>
       <h3>Prediction, Model Tiers, and the Cost of Using Them</h3>
-      <p>Why a model writes a fluent answer that can be wrong. You rank the facts of a client intake before the finished summary opens, build a sentence one word at a time, ask one question three times, sort what never goes into a tool, set up your own account for the case task, and argue whether a client must be told. The appendix goes further into the mechanism, the model tiers and what a practice pays.</p>
+      <p>Why a model writes a fluent answer that can be wrong. After four questions on the setup page, you rank the facts of a client intake and place each spouse&rsquo;s risk score before the finished summary opens, build a sentence one word at a time, ask one question three times, sort what never goes into a tool, set up your own account for the case task, argue whether a client must be told, and name what a confident answer still does not let you conclude. The appendix goes further into the mechanism, the model tiers and what a practice pays.</p>
     </a>
 
     <a class="sx" href="session-2/index.html">
@@ -1380,7 +1384,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         <span class="dt">Second meeting</span>
       </div>
       <h3>Practical AI Usage in Daily Advisory Workflows</h3>
-      <p>Writing a request whose answer can be checked. You find the wrong citation in a client email, mark up an old prompt before it runs on a current model, draw the line on what a tool may do without you across the seven steps of the planning process, build a delegation brief with its approval points, and run four checks on a citation.</p>
+      <p>Writing a request whose answer can be checked. After four questions on Session 1, you find the wrong citation in a client email, mark up an old prompt before it runs on a current model, draw the line on what a tool may do without you across the seven steps of the planning process, build a delegation brief with its approval points and read its report, and classify four citations an AI assistant returned, then read the four checks in order. Last, you argue whether specifying a prompt that carefully saves time or only moves the work, and write down the baseline your final project is measured against.</p>
     </a>
 
     <a class="sx" href="session-3/index.html">
@@ -1389,7 +1393,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         <span class="dt">Third meeting</span>
       </div>
       <h3>Gathering and Documenting Client Information</h3>
-      <p>Handing the model your own documents, and measuring what that fixes and what it does not. You list a meeting&rsquo;s follow-up tasks from its transcript, see how retrieval picks a passage and when it picks the wrong one, set the standing instruction for a note-taker, and prepare a meeting summary so that what was said in confidence never reaches the tool.</p>
+      <p>Handing the model your own documents, and measuring what that fixes and what it does not. After four questions on Session 2, you list a meeting&rsquo;s follow-up tasks from its transcript, predict which passage a retrieval ranker puts first and try three better questions, estimate how often a tool answering from your documents still says something they do not support, choose the three rules you would give a note-taker first, and mark what in a meeting summary cannot go into the tool as written. Last, you argue whether a cited answer makes you check more or less, and name one step of your own meetings to hand to a tool and one to keep.</p>
     </a>
 
     <a class="sx" href="session-4/index.html">
@@ -1398,7 +1402,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         <span class="dt">Fourth meeting</span>
       </div>
       <h3>Compliance, Security and Responsible Use</h3>
-      <p>The rules that bind you and the client data they protect. You test whether a client file with its names replaced still points to one household, find the moment a leak starts the notice clock, judge which records an examiner can re-check, meet an instruction hidden in an email an assistant reads, and mark the clauses of a draft AI use policy that an examiner could not check.</p>
+      <p>The rules that bind you and the client data they protect. After four questions on Session 3, you test whether a client file with its names replaced still points to one household, sort six texts cited to advisers by what each says about itself, choose the moment a leak starts the notice clock, judge which records an examiner can re-check, set what an assistant that reads your email may do and run it on an email with a hidden instruction, argue whether the record costs more than the tool saves, and mark the clauses of a draft AI use policy that an examiner could not check. Last, you write four lines on one task of your own.</p>
     </a>
 
     <a class="sx" href="session-5/index.html">
@@ -1407,7 +1411,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         <span class="dt">Final meeting</span>
       </div>
       <h3>Final Project and Advisor Use Case Deep Dive</h3>
-      <p>What you do when the model under your workflow is retired. You find the step that stopped when a client one-pager&rsquo;s model was retired, check a firm&rsquo;s tool list against the vendors&rsquo; retirement dates, set a clock against the feeling of working faster, sort the moments of a client meeting into what a tool can draft and what only you can do, and weigh whether your value moves to the relationship. The meeting also holds the final project talks; the appendix has you explain, break and improve a stranger&rsquo;s workflow.</p>
+      <p>What you do when the model under your workflow is retired. After four questions, one on each earlier session, you find the step that stopped first when a client one-pager&rsquo;s model was retired, check a firm&rsquo;s tool list against the vendors&rsquo; retirement dates, guess what a clock showed when developers felt faster and where knowledge workers&rsquo; effort stayed, sort the moments of a client meeting into what a tool can draft and what only you can do, and weigh whether your value moves to the relationship. The meeting also holds the final project talks; the appendix has you explain, break and improve a stranger&rsquo;s workflow.</p>
     </a>
 
   </div>

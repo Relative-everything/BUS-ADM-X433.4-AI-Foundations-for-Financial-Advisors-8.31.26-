@@ -58,9 +58,9 @@ Three things worth knowing before you use it:
   workspace draws on a class balance that stops when it is spent; the rule is
   the same either way. Every prompt on those two pages is a public fact or
   synthetic Cole household data that is already published on this site; Session
-  4's box starts from the de-identified Prompt D that page builds, and exists to
-  show what one API request contains. That is why the box is on those pages and
-  not on the ones built around your own practice.
+  4's box starts from the clean Prompt D, the pseudonymized prompt that page
+  builds, and exists to show what one API request contains. That is why the
+  box is on those pages and not on the ones built around your own practice.
 - **Check before you trust it.** The pages are static and their source is
   readable. View Source, or open the Network tab in your browser's developer
   tools, and confirm for yourself that they send to one of two addresses and
@@ -73,17 +73,19 @@ Three things worth knowing before you use it:
 - Work top to bottom. Later sections assume the earlier ones.
 - Answer panels stay shut until you lock an answer. Commit to an answer first;
   the sequencing is the point, and a wrong answer you committed to beats a
-  right one you read. A second button on each task shows the key without an
-  answer; using it skips the part that does the teaching.
-- Each session splits into a **core** of about an hour that always runs, and an
-  **appendix** of optional depth; the setup page has no appendix. Gold links in
-  the core point down to the appendix material that belongs at that moment, and
-  every appendix section links back to where it came from.
+  right one you read. A second button on each task that has a key shows the
+  key without an answer; using it skips the part that does the teaching.
+- Each session splits into a **core** of about an hour (about 45 minutes in
+  Session 5) that always runs, and an **appendix** of optional depth; the
+  setup page has no appendix. Gold links in the core point down to the
+  appendix material that belongs at that moment, and every appendix section
+  links back to where it came from.
 - A control at the top of each lesson filters the appendix by depth
   (foundational, standard and, where a lesson has it, advanced) or hides it
   entirely for the short version.
-- The **Shift+U** label in each lesson's top bar is the reveal-all override: it
-  shows every answer and cannot be undone until you reload.
+- **Shift+U** is the reveal-all override, named by a label in the top bar of
+  each lesson and case file (hidden on a narrow screen): it shows every key at
+  once and cannot be undone until you reload.
 - Each session has a **case file** (`cases/case-N.html`) to open before class: a
   finished advisor deliverable set up as a problem, your call first, then how it
   was built, with the model and date of every captured output. The lesson opens
@@ -99,7 +101,7 @@ Three things worth knowing before you use it:
 | 1 | Prediction, Model Tiers, and the Cost of Using Them | [session-1](session-1/index.html) | [Case 1: intake summary and risk-profile letter](cases/case-1.html) |
 | 2 | Practical AI Usage in Daily Advisory Workflows | [session-2](session-2/index.html) | [Case 2: Roth conversion email and citation log](cases/case-2.html) |
 | 3 | Gathering and Documenting Client Information | [session-3](session-3/index.html) | [Case 3: annual-review notes to CRM tasks and a follow-up email](cases/case-3.html) |
-| 4 | Compliance, Security and Responsible Use | [session-4](session-4/index.html) | [Case 4: de-identified file, vendor decision and breach timeline](cases/case-4.html) |
+| 4 | Compliance, Security and Responsible Use | [session-4](session-4/index.html) | [Case 4: pseudonymized file, vendor decision and breach timeline](cases/case-4.html) |
 | 5 | Final Project and Advisor Use Case Deep Dive | [session-5](session-5/index.html) | [Case 5: retirement-income one-pager and maintenance log](cases/case-5.html) |
 
 Session dates, deadlines, submission and grading are set by the instructor
@@ -136,8 +138,8 @@ themselves to the standard they teach.
   source itself was opened and the claim read from it; **M** the claim rests on
   secondary reports, or on a primary source that could only be confirmed
   through excerpts rather than opened in full; **L** illustrative or contested.
-  Each chip resolves to an entry in the Sources tab of that page's Case facts
-  panel.
+  Each of those chips resolves to an entry in the Sources tab of that page's
+  Case facts panel, or to a source named in the same section.
 - Where published sources disagree, both figures are shown rather than averaged
   or quietly resolved.
 - **Some exhibits are deliberately wrong.** Fabricated citations are planted as
