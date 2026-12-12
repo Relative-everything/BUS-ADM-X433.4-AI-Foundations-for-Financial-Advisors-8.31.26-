@@ -79,11 +79,12 @@ Run on the final tree in headless Chromium (file URLs), at 1280 by 800 and 390 b
 
 Session 3, every task (twenty task panels, eighteen cues, eighteen outline rows) on the right, wrong and
 show paths, at "+ Standard" so every panel is on screen: right and wrong paths earn 18 of 18 cues and every
-outline row; the show path earns 0 of 18 and no row; no key is marked before an answer; each reveal shows
+outline row; the show path earns 0 of 18 and no row; no key is marked before an answer, though two are
+printed before one (see the correction below); each reveal shows
 the learner's answer beside the key; focus lands on the result after each keyboard lock (`c3Reveal`,
 `pairOut`, `qRes`, `grKey`, `ppKey`, `chTally`, `siOut`, `chkOut`, `adKey`, `prepOut`, `polQOut`, `clOut`);
 no console or page error, no storage or cookie, no request beyond Google Fonts, no page-level overflow,
-no unmarked scroll box, no target under 40 px at 390; Tab reaches all 260 controls with visible focus (320
+no unmarked scroll box, no pick-row or mini button under 40 px at 390; Tab reaches all 260 controls with visible focus (320
 stops at 1280, 327 at 390). Shift+U: typed in a text field it does nothing; pressed on the page the label
 goes from "Shift+U: show every key" to "Every key shown", every task's show button and every lock is
 disabled, and a second press changes nothing; no cue, no outline row, no storage. The press-in-holder
@@ -91,12 +92,23 @@ tasks (the bridge, C4, C8, the vote and the two sorters) earn their row only fro
 bucket pressed with nothing in hand earns nothing, and after the show or Shift+U no control in any of the
 six can be pressed. Before this pass's last fix the two sorters failed that check (see the progress file).
 
+Corrected in place on 2026-12-12 by Pass RJ, as `findings/P9-verify-J.md` J-V09, J-V01 and J-V04
+record: the bridge strip printed the four keys at load (J-V09); C9 question 1's key was stated in the lede,
+in question 2's stem and in the paragraph under the task, above the lock (J-V01); and the 18 C1 map terms
+(`role="button"`) were 12 to 22 px tall and the `#s6` slider's box 6 px, where this paragraph said no
+target under 40 px (J-V04). Pass RJ fixed the three in 2393e1c, in 47a0f5a with 434c680, and in 834cd07.
+
 Case 3, every task on the same three paths at both sizes: right "Caught 3 of 3, marked 0", "4 of 4",
 "5 of 5 right"; wrong "Caught 0 of 3, marked 1", "0 of 4", "0 of 5 right"; show earns no cue and prints no
-learner answer; each declined press names the other button; Shift+U label "Shift+U: show every key", then
+learner answer; each declined press names the other button (three in their own words: see below); Shift+U label "Shift+U: show every key", then
 "Every key shown", hidden at 390, ignored in text fields, one-way; focus after each lock or show press
 lands on its result; 0 overflow, storage, unmarked boxes, small targets, errors and requests; Tab reaches
 every control (121 and 124 stops, 70 controls) with visible focus.
+
+Corrected in place on 2026-12-12 by Pass RJ, as `findings/P9-verify-J.md` J-V02 records: the order, email and
+C1 locks' decline lines named the other button in their own words, one by an old label ("without
+marking"), not the standard "or use the other button to see the key without answering."; Pass RJ fixed
+them in 743e10f.
 
 ### Judgment calls
 
@@ -122,7 +134,10 @@ every control (121 and 124 stops, 70 controls) with visible focus.
     not controls, and enlarging them breaks the line.
 12. Strip cells wrap on phones on both pages instead of abbreviating (S3-P7-18).
 13. The lesson's case lock needs only a written line; a missing pick is reported in the reveal as "No pick
-    given." rather than declined.
+    given." rather than declined. (Corrected on 2026-12-12 by Pass RJ, as `findings/P9-verify-J.md` J-V03
+    records: the verifiers held the half answer against the control standard. The lock is now "Lock both"
+    and declines a list with no pick, a pick with no list, and both missing, in 743e10f, so this call no
+    longer stands.)
 14. The bridge poll is a "## Bridge poll (optional)" heading after the four numbered polls, as Pass K did, so
     `checks.mjs` still counts four polls.
 15. C9's lock earns no cue on its own: the cue is opening the six documents, which is the section's work.
@@ -224,14 +239,22 @@ items 11 to 13 are from defa6f7.
    2026, has it published a rule or notice that says how long an AI meeting summary must be kept?" Key d
    ("No period for AI summaries; FINRA says its rules apply to AI use"); the feedback separates a rule
    written for summaries, a request for comment taken as a rule, and silence read as permission. Relied on:
-   the records in item 5 and the 2027 report record in item 7 (S3-P7-03).
+   the records in item 5 and the 2027 report record in item 7 (S3-P7-03). (Corrected on 2026-12-12 by Pass
+   RJ, as `findings/P9-verify-J.md` J-V01 records: key d was also stated above the lock, in the lede ("no FINRA
+   notice through 30 November 2026 answers it"), in question 2's stem ("If no rule decides it, your firm
+   does.") and in the paragraph under the task. The lede and question 2 now ask without answering, and the
+   paragraph opens with the key, in 47a0f5a and 434c680.)
 7. C9, new: "FINRA's 2027 oversight report, published on 7 December 2026, names no note-taker or meeting
    transcript in its AI and books-and-records topics; it says FINRA rules "apply when firms use AI just as
    they would with any other technology", and among its privacy practices it lists "Data Retention
    Controls": "Understanding how and where the AI tool retains prompts and responses and determining what
    data may need to be retained"". Relied on: FACTS `finra-2027-oversight-report` notes ("The report does
    not name notetakers or meeting transcripts in its AI or Books and Records topics"), SOURCES
-   `src-finra2027`, `findings/P2-regulation.md` (S3-P7-03).
+   `src-finra2027`, `findings/P2-regulation.md` (S3-P7-03). (Corrected on 2026-12-12 by Pass RJ, as
+   `findings/P9-verify-J.md` J-V07 records: the record then applied to Sessions 1 and 4 only, so the
+   week-before re-check for Session 3 did not reach it, and the two `src-finra2027` chips carried no
+   `data-fact`. Session 3 is now in its `applies_to` with a dated note, both chips carry it and the notes'
+   Verified facts card lists it, in 47a0f5a and 434c680.)
 8. C8 `#s12`, federal: "The federal wiretap chapter does not make it unlawful for a private person to
    intercept (record) a communication "where such person is a party to the communication or where one of
    the parties to the communication has given prior consent", unless it is intercepted "for the purpose of
@@ -291,6 +314,14 @@ items on Session 2's core, poll line and rule in the notes) and 3 (one task per 
 control-standard change on both pages (Shift+U one-way with its standard label, the standard lock and show
 strings, show controls on `t-s2`, `t-sPol` and `t-s15`), and the two sorters closed after the show press
 or Shift+U, with no outline check from an empty bucket press (as P7-S5-01 and P7-S5-34 on Session 5).
+
+Corrected on 2026-12-12 by Pass RJ, as the third and fourth verifiers' check 1 in
+`findings/P9-verify-J.md` records: S3-P7-03 was fixed in substance, but its key stayed printed above the lock
+(J-V01); S3-P7-09 and S3-P7-18 in part (J-V06; J-V04, the C1 map terms and the `#s6` slider under 40 px);
+V-13 and D7 as asked, but the glossary card left the flow with no pointer (J-V08); instructor answer 2 in
+part, the strip printing the four keys (J-V09); and the e.3 strings held except three Case 3 decline lines
+(J-V02) and the `#sCase` lock, which took a list without its pick (J-V03). Pass RJ fixed each; the commits
+are in `pass-RJ-progress.md`.
 
 ### Open items, each with the question for the instructor
 
