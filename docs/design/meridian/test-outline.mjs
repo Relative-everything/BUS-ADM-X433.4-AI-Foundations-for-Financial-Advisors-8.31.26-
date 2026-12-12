@@ -254,9 +254,16 @@ for (const lesson of LESSONS) {
   ok(/^Still missing: locks 2 to 6\./.test(await say('vcMsg')), 'session-4 C2 D3 "Lock my six" names the locks still open', (await say('vcMsg')).slice(0, 60));
   await click('#polDraft button'); await click('#polStamp'); await page.waitForTimeout(100);
   const g10a = await cue('g10'); r = await row(page, 's9');
+  /* Pass RK2 (RK-V04): section 00's Keep link names clause 5, so it ticks on the flags lock, before the closing check */
+  const keepLink = async () => { await click('#s0Doors button[data-k="3"]'); await page.waitForTimeout(150);
+    return page.evaluate(() => { const a = document.querySelector('#s0Out a[data-g="g10f"]'); return a ? a.textContent : '(no link)'; }); };
+  const keepA = await keepLink();
+  ok(keepA === '✓ §07 Firm policy, clause 5' && !g10a, 'session-4 C3 section 00: the Keep stop\'s link to section 07 clause 5 ticks on the flags lock, before the four lines', keepA + ', cue after flags ' + g10a);
   await page.fill('#closeAns', 'In: a pseudonymized file\nWhere: the plan the firm signed\nCheck: every rule traced\nKeep: the record'); await click('#closeGo'); await page.waitForTimeout(100);
   ok(r.n === '1/1' && !g10a && await cue('g10'), 'session-4 C3 section 07: the flags earn the row, and the cue ticks only once the four lines are locked too', r.n + ', cue after flags ' + g10a + ', after lines ' + (await cue('g10')));
   await page.reload({ waitUntil: 'load' }); await page.waitForTimeout(200);
+  await click('#polShow'); await page.waitForTimeout(100); const keepS = await keepLink();
+  ok(keepS === '§07 Firm policy, clause 5', 'session-4 C1 section 07: "Show the key without answering" on the flags ticks no Keep link', keepS);
   await page.keyboard.press('Shift+U'); await page.waitForTimeout(300); await page.locator('#redCopy').first().click({ timeout: 3000, force: true }).catch(() => {}); await page.waitForTimeout(100);
   ok(!(await cue('g3')), 'session-4 C1 after Shift+U the crowd fold\'s copy ticks no cue', 'g3 ' + (await cue('g3')));
   await ctx.close(); }
