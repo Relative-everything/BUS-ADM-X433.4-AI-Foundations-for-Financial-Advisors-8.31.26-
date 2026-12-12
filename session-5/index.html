@@ -811,6 +811,8 @@ table.ctab td,table.ctab th{padding:7px 10px 7px 0}
 #s0 #bridgeQuiz .qbtns button:disabled{cursor:default}
 #s0 #bridgeQuiz .qbtns button.picked:disabled,#s0 #bridgeQuiz .qbtns button.s0key:disabled{opacity:1}
 #s0 #bridgeQuiz .ytag{font-weight:600}
+/* section 03's two readouts: one sentence a line, so a chip or a figure never runs into the next sentence (Pass RL, WD-12) */
+#s5 #s5Out .kw,#s5 #s8Out .kw{display:block}
 /* ===== generated case block, injected by scripts/inject-case.mjs =====
    Layout only. Every figure inside the sentinels comes from CASE.md through
    scripts/case-facts.json; nothing here is a case fact. */
@@ -3462,7 +3464,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <section class="slide" id="s1" data-nav="The tools change">
   <div class="eyebrow"><span>02 &middot; The tools change</span><span class="mins">4 min</span></div>
   <h2>The Model Your Workflow Runs On Will Retire</h2>
-  <p class="big">Every model a firm&rsquo;s tools run on has a public end date or will get one. Read the calendar for the whole tool list, not for one tool. Then build the two lines that let a skill outlive the model it was written on.</p>
+  <p class="big">Every model a firm&rsquo;s tools run on has a public end date or will get one. Read the calendar for the whole tool list, not for one tool. If there is time, build the two lines that let a skill outlive the model it was written on, in the fold under the task.</p>
 
   <div class="panel" data-task="t-s1" data-comp="click-document-set">
     <span class="do">Do this now: 2 minutes</span>
@@ -4986,10 +4988,10 @@ var host=$('s0Fig'),out=$('s0Out'),adv=$('s0Adv'),sg=$('s0Stops');
 if(!host||!out||!adv||!sg)return;
 
 var STOPS=[
- {w:'Predicts',ses:'Session 1',p:'It predicts the next word; it does not know.',q:'what would make this answer wrong?',use:[['s3','Appendix E8'],['sE3','Appendix E3']]},
- {w:'Shape it',ses:'Session 2',p:'You shape the output with the ask: persona, task, context, format.',q:'what did I leave out of the ask?',use:[['s2','Appendix E7'],['s4','Appendix E9']]},
- {w:'Reads your file',ses:'Session 3',p:'Grounded, it cites your file, and the nearest passage is not always the right one.',q:'did I open the source?',use:[['s6','Appendix E10'],['sE3','Appendix E3']]},
- {w:'Answer for it',ses:'Session 4',p:'No AI rulebook: what goes in, where it goes, how you check, what you keep.',q:'could an examiner re-check this?',use:[['s3','Appendix E8'],['s6','Appendix E10']]},
+ {w:'Predicts',ses:'Session 1',p:'It predicts the next word; it does not know.',q:'what would make this answer wrong?',core:['sCase','§01 Case 5'],use:[['s3','Appendix E8'],['sE3','Appendix E3']]},
+ {w:'Shape it',ses:'Session 2',p:'You shape the output with the ask: persona, task, context, format.',q:'what did I leave out of the ask?',core:['sCase','§01 Case 5'],use:[['s2','Appendix E7'],['s4','Appendix E9']]},
+ {w:'Reads your file',ses:'Session 3',p:'Grounded, it cites your file, and the nearest passage is not always the right one.',q:'did I open the source?',core:['s1','§02 The tools change'],use:[['s6','Appendix E10'],['sE3','Appendix E3']]},
+ {w:'Answer for it',ses:'Session 4',p:'No AI rulebook: what goes in, where it goes, how you check, what you keep.',q:'could an examiner re-check this?',core:['sCase','§01 Case 5'],use:[['s3','Appendix E8'],['s6','Appendix E10']]},
  {w:'Hand it over',ses:'Session 5',p:'A workflow is finished when a stranger can run it and you can measure the result.',q:'where does a stranger stop first?',use:null}
 ];
 var GENS=['a 2023 model','a 2025 model','a 2026 model','the next one'];
@@ -5091,7 +5093,8 @@ function render(){
   h='<span class="hd">Stop '+(cur+1)+' · '+esc(S.w)+' · '+esc(S.ses)+'</span>';
   h+='<span class="s0q">'+esc(S.p)+'</span>';
   h+='<span class="kw">Question: '+esc(S.q)+'</span>';
-  h+='<span class="s0map">Used here: '+(S.use?S.use.map(lk).join(', '):'every section')+'.</span>';
+  /* the core section first, as the bridge strip's "used in" gives it (BSEC), then the appendix (WD-15) */
+  h+='<span class="s0map">Used here: '+(S.use?lk(S.core)+', and in '+S.use.map(lk).join(' and '):'every section')+'.</span>';
   if(!fin)h+='<span class="s0n">'+nSeen()+' of 5 stops seen.</span>';
  }
  if(fin)h+='<span class="good">'+esc(ONE)+'</span>';
@@ -8471,7 +8474,7 @@ var ITEMS=[
  {t:'Draft the agenda from the last meeting’s notes',k:'tool',w:'A template task with a known shape. Read it, then send it.',s:'Draft the agenda'},
  {t:'Hear Meg say her mother may need the assisted living wing within a year, and not move on to the numbers',k:'you',w:'Pace is a judgment about a person, made in the room.',s:'Ruth’s care'},
  {t:'Hear David say his division is being looked at for a sale, and ask what he needs from you',k:'you',w:'The question behind the request is where the advice starts; a tool heard a sentence.',s:'David’s division'},
- {t:'Explain what an in-plan Roth conversion does, in plain words',k:'tool',w:'A first draft of an explanation is a drafting task; the explaining is still yours.',s:'Explain the conversion'},
+ {t:'Draft a plain-words explanation of what an in-plan Roth conversion does, for the meeting pack',k:'tool',w:'A first draft of an explanation is a drafting task; the explaining is still yours.',s:'Draft the explanation'},
  {t:'Decide whether Emma’s card debt goes in the recap email at all',k:'you',w:'A confidentiality call about a family. No tool holds that.',s:'Emma’s card debt'},
  {t:'Draft the recap email',k:'tool',w:'Drafting. Session 3 showed how, and Session 4 what to check before it goes.',s:'Draft the recap email'},
  {t:'Hold the silence when David says ‘I had no idea’ about the 2009 beneficiary form',k:'you',w:'Counselling is sometimes not speaking. Nothing to draft.',s:'David’s silence'},

@@ -1805,7 +1805,7 @@ End with one sentence, not a heading, saying that this page decides nothing abou
  <div class="body">
   <div class="eyebrow"><span>6 &middot; Continue to the lesson</span><span class="mins">2 min</span></div>
   <h2>On to Session 5</h2>
-  <p class="big">The lesson opens on this same question and then builds the two lines that let a skill outlive the model it was written on: a gate on which models may run it, and a score a draft must reach before it ships.</p>
+  <p class="big">Session 5 opens with recall questions and the two calls of section 2. Its section 02 reads the vendors&rsquo; calendars, and an optional builder there adds the two lines that let a skill outlive the model it was written on: a gate on which models may run it, and a score a draft must reach before it ships.</p>
   <div class="panel" style="background:var(--gold-bg);border-color:var(--attention-line)" data-task="t-next" data-comp="commit-first-checklist">
     <span class="plab" style="color:var(--gold)">Write first &middot; 1 minute &middot; then set it against the firm&rsquo;s lines</span>
     <h4 style="margin:4px 0 8px"><label for="nxLine">Before you go: think of one AI workflow you use. Type the one line you would add to its notes tonight. Nothing you type is saved or sent.</label></h4>
@@ -1962,8 +1962,9 @@ function dnum(iso){var q=iso.split('-');return Math.round(Date.UTC(+q[0],+q[1]-1
     var h='';
     if(g>=0){var d=Math.abs(g-NOTICE);h='<p><b>You said '+g+(g===1?' day':' days')+'. It was '+NOTICE+(d?': '+d+' away.':', to the day.')+'</b> '+
       (g>120?'You expected more than two months. Now look at day '+TEST+': that is when this firm ran its tests, with '+LEFT+' days to spare.':
-       g>NOTICE?'Close, and still generous.':
-       'About right. Now look at day '+TEST+': that is when this firm ran its tests, with '+LEFT+' days to spare. The rest of this file is what those '+LEFT+' days bought.')+'</p>';}
+       g>NOTICE+10?'Close, and still generous.':
+       g>=NOTICE-10?'About right. Now look at day '+TEST+': that is when this firm ran its tests, with '+LEFT+' days to spare. The rest of this file is what those '+LEFT+' days bought.':
+       'You expected less warning than the firm got. The vendor’s floor is about two months, as the next line says. Now look at day '+TEST+': that is when this firm ran its tests, with '+LEFT+' days to spare.')+'</p>';}
     else h='<p><b>'+NOTICE+' days.</b> Notice was given on 30 September 2026 and the model was retired on 30 November 2026. This firm ran its tests on day '+TEST+', with '+LEFT+' days to spare. The rest of this file is what those '+LEFT+' days bought.</p>';
     h+='<p>Anthropic says it gives at least 60 days&rsquo; notice before it retires a publicly released model <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-lifecycle-table-2026-12">H</span>. The date is public. The window is short.</p>';
     out.innerHTML=h;rev.classList.remove('hidden');
@@ -2133,7 +2134,8 @@ document.addEventListener('click',function(e){
       h='<p><b>You said '+LAB[g]+': '+rt+'.</b> '+
         (g>=5?'A fair guess if testing sounds like a project. The fee was fifteen cents. What the test cost was attention: someone read 24 drafts against five checks.':
          g>=3?'Right order of thinking, still high. The fee was fifteen cents.':
-         'Right. So fees are never the reason to read one draft and call it tested.')+'</p>';
+         g===TRUE?'Right. So fees are never the reason to read one draft and call it tested.':
+         'Lower than it was, and the point stands: at fifteen cents a test, fees are never the reason to read one draft and call it tested.')+'</p>';
     }else h='<p><b>About 15 cents.</b> Fees are never the reason to read one draft and call it tested. What the test cost was attention: someone read 24 drafts against five checks.</p>';
     h+='<p>The marked stop is the fee. The arithmetic is under the cost table below: about 0.6 of a cent a draft on the model used, 24 times '+CHIPCASE+'.</p>';
     out.innerHTML=h;
