@@ -4204,7 +4204,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <div class="s2fig"><div id="redFig"></div></div>
     </div>
     <div id="redOut" class="mpanel" aria-live="polite"></div>
-    <div class="row s2row"><button class="btn" id="redCopy" type="button">Copy the clean prompt</button><button class="btn ghost mini" id="redMiss" type="button">Show what is left</button><button class="btn ghost mini" id="redReset" type="button">Start again</button><span id="redMsg" class="dim cmsg" aria-live="polite"></span></div>
+    <div class="row s2row"><button class="btn" id="redCopy" type="button">Copy the clean prompt</button><button class="btn ghost mini" id="redMiss" type="button">Show the key without answering</button><button class="btn ghost mini" id="redReset" type="button">Start again</button><span id="redMsg" class="dim cmsg" aria-live="polite"></span></div>
     <div id="redKey" class="mpanel keyhide" style="display:none"></div>
   </div>
   <div class="check" data-gate="g3"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Get the meter to No (9 of 9), then copy the clean prompt.</div></div>
@@ -5203,7 +5203,7 @@ DECISION: (the person fills in, after reading: what they
 
   <p class="goldptr">Next: Session 5, <i>Final Project and Advisor Use Case Deep Dive</i>. It opens with recall questions on the sessions so far, then Case 5: the one-pager that has to survive a model change.</p>
 
-  <div class="check" data-gate="g10"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Flag the draft and lock it, then write your four lines.</div></div>
+  <div class="check" data-gate="g10"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Flag the draft and lock your flags, then write your four lines and lock them.</div></div>
 
 </section>
 
@@ -6782,12 +6782,21 @@ try{
   if(gY)gY.onclick=function(){onGuess('y')};
   if(gN)gN.onclick=function(){onGuess('n')};
 
-  /* ---------- buttons ---------- */
-  if($('redMiss'))$('redMiss').onclick=showMiss;
+  /* ---------- buttons ----------
+     Control standard (P9-K-08): "Show the key without answering" opens the key for good through showing()
+     and earns no cue. Once it is pressed, or once Shift+U has shown every key, copying the clean prompt
+     ticks nothing, and Start again does not re-arm it. The button is spent when pressed or when the cue is earned. */
+  var peeked=false,missB=$('redMiss');
+  if(missB)missB.onclick=function(){
+    if(missB.disabled)return;
+    peeked=true;missB.disabled=true;showing(showMiss);
+    if($('redMsg'))$('redMsg').textContent='Key shown without an answer.';
+  };
   if($('redCopy'))$('redCopy').onclick=function(){
     var L=level()[0];
     if(L<3){var lf2=[];RED.forEach(function(s){if(s.k&&!rep[s.k])lf2.push(s.f||s.t)});$('redMsg').textContent='Not yet. Still in the prompt: '+lf2.join('; ')+'.';return}
-    copyText(text(),$('redMsg'));if(typeof mark==='function')mark('g3');
+    copyText(text(),$('redMsg'));
+    if(!peeked&&typeof mark==='function'){mark('g3');if(missB)missB.disabled=true}
   };
   if($('redReset'))$('redReset').onclick=function(){
     rep={};kept={};
@@ -6802,6 +6811,7 @@ try{
     draw(false);
   };
   REVEALS.push(function(){
+    peeked=true;if(missB)missB.disabled=true;
     segs.forEach(function(b){if(b._s.k){rep[b._s.k]=true;paint(b,false)}});
     line='Every phrase replaced or removed.';note='';
     draw(false);showMiss();
@@ -7641,8 +7651,8 @@ try{
     if(all){
       var ae=document.activeElement,fromStamp=(ae===stS||ae===stX);
       fillKey();keyEl.style.display='block';
-      stS.disabled=true;stX.disabled=true;$('anonDesk').classList.add('fin');
-      if(typeof mark==='function')mark('ga6');
+      stS.disabled=true;stX.disabled=true;$('anonDesk').classList.add('fin');if(stShow)stShow.disabled=true;
+      if(!peeked&&typeof mark==='function')mark('ga6');
       if(fromStamp){keyEl.setAttribute('tabindex','-1');try{keyEl.focus()}catch(e){}}
     }
   }
@@ -7659,7 +7669,9 @@ try{
     cur=0;placed={};score=0;
     BK.forEach(function(k){var ul=UL[k.k];while(ul.firstChild)ul.removeChild(ul.firstChild)});
     chips.forEach(function(b,i){b.className='chip';b.textContent=(i+1)+' · '+CARDS[i].sh;b.setAttribute('aria-label',chipLabel(i));b.setAttribute('aria-pressed','false')});
-    stS.disabled=false;stX.disabled=false;$('anonDesk').classList.remove('fin');if($('anonShow'))$('anonShow').disabled=false;
+    stS.disabled=false;stX.disabled=false;$('anonDesk').classList.remove('fin');if(stShow)stShow.disabled=peeked;
+    /* after a show, a second run is practice: the stamps carry data-empty, so the outline does not count them */
+    if(peeked){stS.setAttribute('data-empty','');stX.setAttribute('data-empty','')}
     keyEl.className='mpanel keyhide';keyEl.innerHTML='';keyEl.removeAttribute('tabindex');keyEl.setAttribute('style','display:none');
     toks.forEach(function(t){t.classList.remove('on')});
     ['r','g','t'].forEach(function(k){REGS[k].classList.remove('seen');REGS[k].classList.remove('here')});
@@ -7668,7 +7680,7 @@ try{
     setZoom(1);
     renderDesk();syncChips();
   }
-  if(stR)stR.onclick=function(){restart();if(document.body.classList.contains('reveal'))showing(showNoAnswer)};
+  if(stR)stR.onclick=function(){restart();if(document.body.classList.contains('reveal'))showing(showNoAnswer);else if(peeked)say(esc(ZOOMTXT[1]),'The key was shown first, so this run is practice and earns nothing.')};
 
   function openKey(){
     fillKey();keyEl.style.display='block';
@@ -7677,10 +7689,12 @@ try{
     setZoom(3);
     say('Key open. Only the teal corner hides her and still helps the model.');
   }
-  /* show without answering (control standard): the key opens, the stamps stop, nothing is earned; Start again clears it.
-     Shift+U takes the same path, and once every key is shown Start again leaves the stamps spent. */
-  var stShow=$('anonShow');
-  function showNoAnswer(){if(stShow)stShow.disabled=true;stS.disabled=true;stX.disabled=true;openKey()}
+  /* show without answering (control standard): the key opens, the stamps stop, nothing is earned. Start again
+     then gives a practice run that earns nothing either (P9-K-03): peeked stays set, the stamps carry data-empty
+     and place() skips the cue. Shift+U takes the same path, and once every key is shown Start again leaves the
+     stamps spent. The show is also spent once all eight are stamped (P9-K-04). */
+  var stShow=$('anonShow'),peeked=false;
+  function showNoAnswer(){peeked=true;if(stShow)stShow.disabled=true;stS.disabled=true;stX.disabled=true;openKey()}
   REVEALS.push(showNoAnswer);
   if(stShow)stShow.addEventListener('click',function(){if(stShow.disabled)return;showing(showNoAnswer)});
 
@@ -8748,7 +8762,15 @@ if(vcHost&&vcLock&&vcKey){
  });
  function vcN(){var n=0;vcP.forEach(function(x){if(x.one()>=0)n++});return n}
  var vl=wireLock({lock:vcLock,show:$('vcShow'),msg:$('vcMsg'),empty:function(){return vcN()<6},
-  emptyMsg:'Answer all six locks first, or use the other button to see the key without answering.',
+  /* P9-K-05: name the locks still unanswered, runs of three or more as a range */
+  emptyMsg:function(){
+   var m=[];vcP.forEach(function(x,i){if(x.one()<0)m.push(i+1)});
+   var parts=[],i=0;
+   while(i<m.length){var j=i;while(j+1<m.length&&m[j+1]===m[j]+1)j++;
+    if(j-i>=2)parts.push(m[i]+' to '+m[j]);else for(var q=i;q<=j;q++)parts.push(String(m[q]));i=j+1}
+   var many=m.length>1,list=parts.length>1?parts.slice(0,-1).join(', ')+' and '+parts[parts.length-1]:parts[0];
+   return 'Still missing: '+(many?'locks ':'lock ')+list+'. Answer all six, or use the other button to see the key without answering.';
+  },
   reveal:function(ans){
    var hit=0,h='';
    VQ.forEach(function(v,i){
@@ -9166,9 +9188,18 @@ try{
     applyFig();writeOut();drawMap();trace();
     if(asked&&typeof mark==='function')mark('g6');
   }
+  /* P9-K-05: a press before the setup is complete names what is missing */
+  function missingSet(){
+    var m=[],SWN={e:'switch 1 (read today’s email)',f:'switch 2 (open the Cole client folder)',s:'switch 3 (send email as you)'};
+    ['e','f','s'].forEach(function(k){if(!cfg[k])m.push(SWN[k])});
+    if(guess<0&&runs===0)m.push('a prediction');
+    return m.length>1?m.slice(0,-1).join(', ')+' and '+m[m.length-1]:(m[0]||'');
+  }
   lock.onclick=function(){
-    if(!ready()){if(note)note.textContent='Set all three switches and pick a prediction first, or use the other button to see the key without answering.';return}
+    if(!ready()){if(note)note.textContent='Still missing: '+missingSet()+'. Set all three switches and pick a prediction, or use the other button to see the key without answering.';return}
     doRun(!shownOnly);
+    /* a run after the key was shown is the learner's own setup, and still earns nothing */
+    if(shownOnly&&runs>1&&note)note.textContent='Run with your switches. The key was shown first, so this run earns nothing.';
   };
   if(skip)skip.onclick=function(){
     if(ran)return;
@@ -10386,7 +10417,7 @@ lockB.onclick=function(){
   if(locked!==null)return;
   if(!touched){out.className='mpanel';out.innerHTML='<span class="hd">Your guess</span><span class="flag">Move the slider to your guess first,</span> or use the other button to see the key without answering. Twenty is a guess too: move it and bring it back.';return}
   var hadFocus=document.activeElement===lockB;
-  locked=+gi.value||0;gi.disabled=true;lockB.disabled=true;
+  locked=+gi.value||0;gi.disabled=true;lockB.disabled=true;if(skipB)skipB.disabled=true; /* the show is spent on the lock (P9-K-04) */
   if(hadFocus)try{runB.focus({preventScroll:true})}catch(e){}
   paintGuess();labels();
   out.className='mpanel';out.innerHTML='<span class="hd">Your guess</span>'+locked+' of 100, locked. Now run the memos.';
@@ -10841,6 +10872,7 @@ try{
     if(!x.revealed)setOut(x,'Locked: '+esc(lab(x.call))+'. Drag to now ▸',false);
    });
    fillKey();key.className='mpanel has keyhide';key.style.display='block';
+   var sb0=$('staleShow');if(sb0)sb0.disabled=true; /* both calls made: the show is spent (P9-K-04) */
    if(typeof mark==='function')mark('ga3');
   }
   /* the picked button is now disabled: hand focus on to the next thing to do */
@@ -11879,6 +11911,7 @@ try{
     if(v1!==null)return;
     var hadFocus=r1.contains(document.activeElement);
     v1=i;loaded=true;setAct(r1,i,true);
+    var sb1=$('voteShow');if(sb1)sb1.disabled=true; /* the first vote is the commit: the show is spent (P9-K-04) */
     if(hadFocus)try{$('voteCases').focus({preventScroll:true})}catch(e){}pinsDraw(1);sync();go(target(),700,settle);
   }
   /* the signature moment: the beam swings past its rest angle and settles */
@@ -12045,7 +12078,11 @@ function reveal(ans){
  key.innerHTML=h;
  if(copyRow)copyRow.hidden=false;
 }
-var lk=wireLock({lock:stamp,show:showB,msg:msg,empty:function(){return pick.get().length===0},emptyMsg:'Flag at least one clause first, or use the other button to see the key without answering.',reveal:reveal,gate:'g10'});
+/* P9-K-02: the cue promises both steps, so it ticks when the learner has locked their own flags and their own
+   four lines, in either order; a key shown on either step earns it nothing. The outline row stays on the flags lock. */
+var flagsMine=false,linesMine=false;
+function tickG10(){if(flagsMine&&linesMine&&typeof mark==='function')mark('g10')}
+var lk=wireLock({lock:stamp,show:showB,msg:msg,empty:function(){return pick.get().length===0},emptyMsg:'Flag at least one clause first, or use the other button to see the key without answering.',reveal:function(ans){reveal(ans);if(ans){flagsMine=true;tickG10()}}});
 function text(){
  var t='FIRM AI USE POLICY: OUTLINE\n';
  POL.forEach(function(r,i){t+='\n'+(i+1)+'. '+plain(r.v?r.fix:r.t)+'\n'});
@@ -12068,7 +12105,7 @@ function ckey(wrote){
 go.onclick=function(){
  var t=(ans.value||'').replace(/\b(In|Where|Check|Keep):/g,' ').trim();
  if(t.split(/\s+/).filter(Boolean).length<4){if(cmsg)cmsg.textContent='Write a line for each stop first, or use the other button to see the key without answering.';return}
- ckey(true);
+ ckey(true);linesMine=true;tickG10();
 };
 if(sh)sh.onclick=function(){showing(function(){ckey(false)})};
 if(self)self.addEventListener('change',function(){
@@ -12235,6 +12272,9 @@ update();
 var __done={};
 function mark(id){
   if(window.__S4SHOW)return; /* a key opened without an answer ticks no cue (control standard) */
+  /* once Shift+U has shown every key, nothing ticks: a task finished after it was finished with its key open
+     (Pass RK: the crowd fold's copy ticked g3 after Shift+U) */
+  if(document.body.classList.contains('reveal'))return;
   if(__done[id])return; __done[id]=1;
   var c=document.querySelector('[data-gate="'+id+'"]');
   if(!c)return;
