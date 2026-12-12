@@ -1631,6 +1631,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 
   <div class="talk"><span class="th">Objective</span>By the end of this session you can write a prompt whose output can be checked; say what a tool may do, what it may prepare for your approval and what stays yours, and write the assignment that says so; and run four checks on a citation before anything reaches a client. Session 3 measures how often a fluent answer is wrong; Session 4 prices the cost.</div>
+  <p class="dim" style="font-size:var(--fs-small);margin:10px 0 0"><b>Case facts</b> holds the twelve terms this session adds (Terms tab) and every source (Sources tab). &ldquo;Samples&rdquo;, in the line under the title, is Session 1&rsquo;s word: the model draws each next word by its probability.</p>
 
   <h3>Retrieval bridge: Session 1</h3>
   <div class="panel" id="bridge" data-task="t-s0" data-comp="retrieval-bridge" data-commit-in="button.btn.sel">
@@ -2044,7 +2045,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   <div class="doit">
     <span class="plab">Then build, 3 minutes</span>
-    <p>Take F1. Set each of the five rows to the level the 2024 template reached, then raise one row at a time and read what the model no longer has to guess. In a group, call each level together and name the row hardest to make checkable.</p>
+    <p>Take F1. Set the five rows where the 2024 template stands (the markup key above says where), then raise one row at a time and read what the model no longer has to guess. Name the row hardest to make checkable: in a group, aloud; alone, in one written sentence.</p>
   </div>
 
   <div class="panel" id="fixtures">
@@ -2295,7 +2296,7 @@ The task is: [paste your task here]<button data-copy="cbWrap">Copy</button></div
 <section class="slide" id="s9" data-nav="Seven steps">
   <div class="eyebrow"><span>03 &middot; Process</span><span class="mins">5 min</span></div>
   <h2>The Seven-Step Process and the Delegation Line</h2>
-  <p class="big">The CFP Board&rsquo;s seven-step financial planning process is the frame your duty of care, the standard of care you owe the client, attaches to. The tools now do more than draft: they can read a folder, write to a client record and send mail. So the question at each step is which of three things the tool is allowed to do.</p>
+  <p class="big">The CFP Board&rsquo;s financial planning process has seven steps. The tools now do more than draft: they can read a folder, write to a client record and send mail. So the question at each step is which of three things the tool is allowed to do.</p>
 
   <p><span class="caseflag">Synthetic case</span> Seven pieces of work from the Coles&rsquo; file, one from each step <span class="conf l" data-src="src-case">L</span>. Place each one: press a card, then press a column. Change your mind as often as you like. The key opens when you lock all seven, and you are expected to argue with it.</p>
 
@@ -2450,12 +2451,12 @@ The task is: [paste your task here]<button data-copy="cbWrap">Copy</button></div
     <div class="card"><span class="num">Type 01</span><h4>Fabrication</h4><p>The authority does not exist. Fails an existence search in fifteen seconds. The least dangerous failure, because it is the only one that is trivially catchable.</p></div>
     <div class="card gold"><span class="num">Type 02</span><h4>Misgrounding</h4><p>Real, retrievable, correctly formatted, and does not support the proposition attached to it. Requires reading the authority.</p></div>
     <div class="card gold"><span class="num">Type 03</span><h4>Superseded</h4><p>Correct when issued, changed since. Training data has a cutoff; the Code does not. None of the four citations below is this type.</p></div>
-    <div class="card warn"><span class="num">Type 04</span><h4>Cited as law, but only guidance</h4><p>A real publication or form instruction, described correctly and presented as if it were the statute. The citation is genuine and the figure is right. What is wrong is the weight. Neither an existence check nor a text check catches this one.</p></div>
+    <div class="card warn"><span class="num">Type 04</span><h4>Cited as law, but only guidance</h4><p>A real publication or form instruction, described correctly and presented as if it were the statute. The citation is genuine and the figure is right. What is wrong is the weight. Check 02 catches it, if you ask what kind of document you are reading.</p></div>
   </div>
 
   <div class="panel">
     <span class="plab">Citation triage: classify each <span class="tsecs">about 2 minutes</span></span>
-    <p style="margin-top:0;font-size:var(--fs-control)"><span class="caseflag">Synthetic case</span> Four citations an AI assistant returned on questions from the Coles&rsquo; file about required minimum distributions (RMDs, in the glossary at the top). Classify each. All four are exercise material. Do not carry any classification into practice without checking the authority yourself, which is the entire point.</p>
+    <p style="margin-top:0;font-size:var(--fs-control)"><span class="caseflag">Synthetic case</span> Four citations an AI assistant returned on questions from the Coles&rsquo; file about required minimum distributions (RMDs: Case facts, Terms tab). Classify each. All four are exercise material. Do not carry any classification into practice without checking the authority yourself, which is the entire point.</p>
     <div id="triage" data-task="t-s10c" data-comp="multi-column-sorter" data-commit-in="button.btn.sel"></div>
     <div class="row" style="margin-top:10px"><button type="button" class="btn ghost mini" id="triShow">Show the key without answering</button></div>
   </div>
@@ -2472,7 +2473,7 @@ The task is: [paste your task here]<button data-copy="cbWrap">Copy</button></div
   <summary class="plab" style="cursor:pointer">How to run each check, and what each one catches</summary>
   <ul style="margin:10px 0 0;padding-left:20px">
     <li><b>Existence.</b> Section number, revenue procedure number, case reporter and page. A search against the Code or the reporter settles it. Fifteen seconds.</li>
-    <li><b>Text.</b> Open it and read the operative language. This is the check that catches misgrounding and the one most often skipped.</li>
+    <li><b>Text.</b> Open it and read the operative language, and note what kind of document it is: a statute or a regulation is the law; a publication or a form instruction is guidance about the law. This is the check that catches misgrounding and guidance cited as law, and the one most often skipped.</li>
     <li><b>Currency.</b> Amended, superseded, modified by a later revenue procedure, or subject to a sunset. How to check: for a ruling, later Bulletins list it as modified, superseded or obsoleted; for a case, look for an appeal, a reversal or a later statute. Tax law moves by statute, ruling and court decision, so no source is a permanent record.</li>
     <li><b>Applicability.</b> The provision is real, correctly stated and current, and governs a different fact pattern from your client's.</li>
   </ul>
@@ -2506,7 +2507,7 @@ The task is: [paste your task here]<button data-copy="cbWrap">Copy</button></div
 
   <div class="doit">
     <span class="plab">Time the four checks on your own question, 2 minutes</span>
-    <p>Ask your AI tool: <span class="mono">What authority sets the age at which a person born in 1968 must begin required minimum distributions from a 403(b), and what are the principal risks of relying on the answer?</span> Run all four checks on the first authority it returns, plus a fifth: for a publication or form instruction, confirm whether it is the law or only guidance about the law. Time yourself.</p>
+    <p>Ask your AI tool: <span class="mono">What authority sets the age at which a person born in 1968 must begin required minimum distributions from a 403(b), and what are the principal risks of relying on the answer?</span> Run all four checks on the first authority it returns; if it is a publication or a form instruction, the text check includes whether it is the law or only guidance about the law. Time yourself.</p>
     <p>That elapsed time is the real cost of the workflow. A time comparison that leaves it out overstates the saving.</p>
   </div>
 
@@ -3595,7 +3596,7 @@ var CITES=[
  {c:'SECURE 2.0 Act \u00a7107, cited for the proposition that Meg\u2019s required minimum distributions begin at age 73.',
   a:'mis',w:['The citation is real and the section is the right one. The age belongs to an earlier birth cohort, which makes this the nearest of the four to type 03: the age is right for people born in earlier years.','Meg was born in 1968, so her applicable age is '+COLEn('megApplicableAge')+', her first distribution year is '+COLEn('megFirstDistYear')+' and her required beginning date is '+COLEn('megRbd')+'.','David, born in 1967, has the same applicable age and a first distribution year of '+COLEn('davidFirstDistYear')+'.','Right section, wrong group. Existence passes. Reading the section&rsquo;s birth-year line is the text check, and it fails: the section gives 73 to an earlier cohort. Applicability is never reached.'],s:['pass','fail','na','na'],o:{sound:'The section is real and it is the right section. You checked that it exists; the age line is what fails.'}},
  {c:'IRS Publication 590-B, Uniform Lifetime Table, cited as the statute that fixes Ruth Alder\u2019s 2026 distribution of '+COLEm('ruthRmd2026')+'.',
-  a:'nd',w:['The publication is real and the figure is right. It is not a statute.','Pub. 590-B explains how the Code and the regulations apply. It is an IRS instruction, not law.','The law behind the table is the Code and T.D. 10001. The 2026 figure is '+COLEm('ruthIraPriorYear')+' at 31 December 2025 divided by the factor '+COLEn('ruthRmdFactor')+' for age '+COLEn('ruthAge')+', which is '+COLEm('ruthRmd2026')+'.','An existence check and a text check both pass. What fails is the sentence\u2019s claim about what kind of authority this is, and that is the question to settle for a publication or a form instruction.'],s:['pass','pass'],x:1,o:{sound:'The figure is right and the publication is real. The sentence calls it the statute, and it is the IRS explaining the statute.'}},
+  a:'nd',w:['The publication is real and the figure is right. It is not a statute.','Pub. 590-B explains how the Code and the regulations apply. It is an IRS instruction, not law.','The law behind the table is the Code and T.D. 10001. The 2026 figure is '+COLEm('ruthIraPriorYear')+' at 31 December 2025 divided by the factor '+COLEn('ruthRmdFactor')+' for age '+COLEn('ruthAge')+', which is '+COLEm('ruthRmd2026')+'.','Existence passes. The text check fails, not on the figure but on the sentence\u2019s claim about what kind of authority this is, and that is the question to settle for a publication or a form instruction.'],s:['pass','fail','na','na'],sl:{1:'fails: guidance, not law'},o:{sound:'The figure is right and the publication is real. The sentence calls it the statute, and it is the IRS explaining the statute.'}},
  {c:'IRS Form 8606 instructions, cited as the law that taxes a Roth conversion of David\u2019s non-deductible IRA contribution in proportion to all his pre-tax IRA money.',
   a:'nd',w:['Same failure, second instance. The instructions are real and describe the rule correctly.','The rule is in the Code, \u00a7408(d)(2). The form instructions only explain how to report it.','For David the pro-rata base would include the '+COLEm('davidRollover')+' rollover IRA, all of it pre-tax. A 401(k) balance is not aggregated.','Nothing in the citation is false except its weight: an instruction cited as if it were the statute.']},
  {c:'Kessler v. Commissioner, 152 T.C. 88 (2019), cited as holding that no excise tax applies to a missed required distribution when the owner relied on an adviser\u2019s written statement of the starting age.',
@@ -3618,7 +3619,7 @@ CITES=[CITES[1],CITES[2],CITES[3],CITES[5]];
     fb.style.display='block';
     var tone=pick==null?null:ok;
     fb.style.background=tone===false?'var(--warn-bg)':'var(--on-bg)';fb.style.color=tone===false?'var(--warn)':'#0A423F';
-    var strip='<div class="ck4" style="color:var(--ink)">'+c.s.map(function(v,k){return '<div class="kc '+v+'"><b>'+nm[k]+'</b><span>'+wd[v]+'</span></div>'}).join('')+(c.x?'<div class="kc fail"><b>Law or guidance?</b><span>fails</span></div>':'')+'</div>';
+    var strip='<div class="ck4" style="color:var(--ink)">'+c.s.map(function(v,k){return '<div class="kc '+v+'"><b>'+nm[k]+'</b><span>'+(c.sl&&c.sl[k]||wd[v])+'</span></div>'}).join('')+'</div>';
     var head=pick==null?'<b>Shown without an answer. The key is '+lab.toLowerCase()+'.</b>':'<b>'+(ok?'✓  Correct.':'✗  Not this one. The key is '+lab.toLowerCase()+'.')+'</b>'+(!ok&&c.o&&c.o[pick]?' '+c.o[pick]:'');
     fb.innerHTML=head+strip+'<ul style="margin:8px 0 0;padding-left:20px">'+c.w.map(function(t){return '<li style="margin:4px 0">'+t+'</li>'}).join('')+'</ul>';
     tally()}
@@ -3999,7 +4000,8 @@ var BR2=[
       if(x.k)b.classList.add('keyed');
       b.parentNode.lastChild.innerHTML=(mine?'<b>'+(ok?'✓':'✗')+' You: '+(on?'cut or rewrite':'keep')+'.</b> ':'')+'<b>Key: '+x.kw+'.</b> '+x.w+(mine&&!ok?' '+(on?(x.x||''):(x.m||'')):'')});
     var o=$('tplOut');o.className='out has';
-    o.innerHTML='<p style="margin:0 0 8px"><b>'+(mine?'You matched '+n+' of 8. ':'')+'Keep lines 3, 5 and 7; cut or rewrite the rest.</b> A dashed outline marks a line the key changes.</p><p style="margin:0">Nothing in the eight lines says what counts as done. That is the fifth element, and it is the last row of the builder below.</p>';
+    o.innerHTML='<p style="margin:0 0 8px"><b>'+(mine?'You matched '+n+' of 8. ':'')+'Keep lines 3, 5 and 7; cut or rewrite the rest.</b> A dashed outline marks a line the key changes.</p><p style="margin:0">Nothing in the eight lines says what counts as done. That is the fifth element, and it is the last row of the builder below.</p>'+
+      '<p style="margin:8px 0 0"><b>Where the template stands on the builder&rsquo;s five rows.</b> Persona: gestured at (line 1 is a costume; line 7 names the reader, half of what the specified level asks). Task: absent; no line says what to do. Context: specified and checkable (lines 2, 3 and 5; line 3 makes it checkable). Format: between gestured at and specified; line 4 gives a length and nothing on shape. Done: absent.</p>';
     if(mine&&typeof mark==='function')mark('g5')}
   var off=stdShow('tplSkip',$('tplLock'),function(){if(!lock)key(false)});
   $('tplLock').onclick=function(){if(!lock){off();key(true)}};
@@ -4249,6 +4251,8 @@ var BSQ=[
   $('dLock2').onclick=function(){if(v2!==null)return;
     if(p2.get()===null){say('dVote2Out','No side picked yet. Pick one, then lock.');return}
     v2=p2.get();p2.seal();$('dLock2').disabled=true;var o=$('dVote2Out');o.className='out has';
+    /* WB-07: alone, the distributions never come; say so on the second lock unless a room's shares are in */
+    if(!$('dTally').innerHTML){$('dDelta').textContent='Working alone: your '+(v1===null?'vote is':'two votes are')+' above. The distributions need a room\u2019s shares; enter them above if you ran this with others.';$('dDelta').classList.add('has')}
     if(v1===null){o.textContent='Locked. There is no first vote to set it beside, so there is no change to read.';return}
     if(typeof mark==='function')mark('ga5');
     o.textContent=v2===v1?'Locked. You held your position under the complication. That is a finding, not a failure: report it as one.':'Locked. You moved. Name the specific fact that moved you.'};
