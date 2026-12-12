@@ -5,7 +5,7 @@ the next run overwrites it.** To change an entry, change `SOURCES.md`. To change
 a reference count, change where the corpus cites the source — the counts here are
 read off the chips, never typed.
 
-**174 works, 918 references across 11 lessons.** 158 are
+**174 works, 924 references across 11 lessons.** 158 are
 cited by at least one claim; 16 are listed by a lesson without carrying a
 chip, and the reason each is exempt — or is not — is in the second table.
 
@@ -224,8 +224,8 @@ The five effort levels, which models carry the effort selector, extended thinkin
 | Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **14** |
-| Cited in | S0.1 `#s1` ×2 · S0.1 `#s7` · S0.1 `#s8` ×5 · S0.1 `#s11` · S1 `#s1` · S2 `#s3` · S4 `#sCR` · S5 `#sE6` ×2 |
+| **Total references** | **15** |
+| Cited in | S0.1 `#s1` ×2 · S0.1 `#s7` ×2 · S0.1 `#s8` ×5 · S0.1 `#s11` · S1 `#s1` · S2 `#s3` · S4 `#sCR` · S5 `#sE6` ×2 |
 
 Memory "is on by default for Free, Pro, Max, and Ultra plans on the web, Claude Desktop, and Claude Mobile". "On Team and Enterprise plans, owners control whether memory is available. In most organizations created on or after October 31, 2026 (Pacific Time), memory starts on for each member unless they've turned it off before with the same account. In older organizations, it's off for each member until they turn it on." "Owners and Primary Owners can turn memory on or off for the organization in Organization settings > Capabilities. This organization-wide setting is on by default."; "Turning off memory at the organization level doesn't delete existing memory entries." Where it is managed: "Settings > Your Claude (or Settings > Memory in the older Settings layout)"; the legacy experience is under "Settings > Your Claude (or Settings > Capabilities in the older Settings layout)". "Claude saves memory as a set of individual topics as you chat, rather than summarizing conversations after they end"; in the legacy experience the synthesis "is updated every 24 hours". Everything remembered is listed under Topics, each readable, editable and deletable. Project memory: "Each project has its own memory. While working in a project, Claude uses the project's memory alongside your memory from chats outside of projects, but not memory from other projects"; to keep it fully separate, turn off "Use account memory". One chat without memory: the "+" menu, "Memory" off, before the first message; "Unlike an incognito chat, the chat stays in your chat history". Never saved, even on request: government ID numbers, criminal history, financial account numbers, immigration status. "When a conversation is deleted, including under a retention period, memory entries generated from it aren't removed, but you can delete individual memories while memory is on." Pause keeps existing memory and stops using and adding to it; Reset "Permanently deletes all memories including project memories". On Enterprise and Team, incognito chats are included in standard data exports and follow the organization's retention policies (retained for at least 30 days). Past-chat search is on the paid plans (Pro, Max, Ultra, Team, Enterprise), appears as tool calls, is limited to the project inside a project, and is unavailable where an Enterprise organization uses customer-managed encryption keys. Upgraded from M to H by the verified evidence annex, section A; read in full again 2026-10-13 and 2026-12-08.
 
@@ -775,8 +775,8 @@ Research is available on the paid plans (Pro, Max, Ultra, Team, Enterprise) on t
 | Last retrieved | 2026-10-27 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **8** |
-| Cited in | S0.1 `#s7` ×5 · S0.1 `#s8` ×2 · S1 `#s1` |
+| **Total references** | **9** |
+| Cited in | S0.1 `#s7` ×6 · S0.1 `#s8` ×2 · S1 `#s1` |
 
 Incognito chats are temporary conversations not saved to chat history or to memory, available on all plans, opened from the ghost icon outside a project, and not used for training; they are retained for 30 days by default, or longer under an organization's custom retention setting; on Team and Enterprise plans they are included in organizational data exports available to owners.
 
@@ -2808,8 +2808,8 @@ Images that look benign at full size reveal an instruction once the AI platform 
 | Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **31** |
-| Cited in | case-4 `#deliverable` · case-4 `#built` · case-4 `#next` ×2 · S1 `#s1` · S3 `#sPol` ×5 · S4 `#sCase` · S4 `#s1` ×3 · S4 `#s4` ×2 · S4 `#sRSP` ×4 · S4 `#s9` ×2 · S4 `#sCR` ×8 · S5 `#s6` |
+| **Total references** | **33** |
+| Cited in | case-1 `#built` ×2 · case-4 `#deliverable` · case-4 `#built` · case-4 `#next` ×2 · S1 `#s1` · S3 `#sPol` ×5 · S4 `#sCase` · S4 `#s1` ×3 · S4 `#s4` ×2 · S4 `#sRSP` ×4 · S4 `#s9` ×2 · S4 `#sCR` ×8 · S5 `#s6` |
 
 The 2024 amendments, read in the Federal Register (89 FR 47688, published 3 June 2024) and the codified text: a written incident response program with three procedures, 17 CFR 248.30(a)(3); customer notice "as soon as practicable, but not later than 30 days, after becoming aware that unauthorized access to or use of customer information has occurred or is reasonably likely to have occurred", 248.30(a)(4)(iii); written policies and procedures reasonably designed to require oversight of service providers and to ensure they notify the covered institution "as soon as possible, but no later than 72 hours after becoming aware that a breach in security has occurred resulting in unauthorized access to a customer information system maintained by the service provider", 248.30(a)(5)(i); recordkeeping. The definition and scope limits of nonpublic personal information at 17 CFR 248.3. The release gives compliance periods of 18 and 24 months after publication; the calendar dates 3 December 2025 and 3 June 2026 are from the SEC compliance guide (src-regsp-guide).
 
@@ -2865,8 +2865,8 @@ That the SEC withdrew its 2023 proposal on conflicts of interest from predictive
 | Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
-| **Total references** | **2** |
-| Cited in | S4 `#s7` · S4 `#sCR` |
+| **Total references** | **3** |
+| Cited in | case-1 `#built` · S4 `#s7` · S4 `#sCR` |
 
 Paragraph (a)(7): originals of written communications received and copies of those sent relating to any recommendation made or proposed or any advice given or proposed; paragraph (e)(1): kept for not less than five years from the end of the fiscal year of the last entry, the first two years in an appropriate office of the adviser.
 
@@ -2941,8 +2941,8 @@ The compliance dates of the 2024 amendments, 3 December 2025 for larger entities
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **15** |
-| Cited in | S3 `#sPol` · S3 `#s16` · S4 `#s1` ×3 · S4 `#s7` · S4 `#sAud` ×2 · S4 `#sDF` · S4 `#s9` ×2 · S4 `#sCR` ×4 |
+| **Total references** | **16** |
+| Cited in | case-1 `#built` · S3 `#sPol` · S3 `#s16` · S4 `#s1` ×3 · S4 `#s7` · S4 `#sAud` ×2 · S4 `#sDF` · S4 `#s9` ×2 · S4 `#sCR` ×4 |
 
 §VII, Risk Areas Impacting Various Market Participants. A.1 cybersecurity, including ransomware, data loss prevention, incident response and third-party service providers; A.2 emerging financial technology, where the document calls AI "super intelligence (SI)": preparation for SI-related cyberattacks such as SI-generated phishing and synthetic or deepfake voice and video, policies and procedures relating to monitoring SI, and whether representations are fair and accurate; A.3 Regulation S-ID and Regulation S-P, including customer notification procedures and oversight of service providers under the amended rule. The disclaimer page states the document "has no legal force or effect".
 

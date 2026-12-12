@@ -319,6 +319,7 @@ used_for.session-4: what counts as nonpublic personal information (section 02); 
 used_for.session-3: the privacy notice, and the rule text quoted in Appendix C9 as obligations owed apart from any note-taker and taught in Session 4: the written incident response program, 17 CFR 248.30(a)(3); the 30-day customer notice and the Attorney General's delay, 248.30(a)(4)(iii); the 72-hour sentence the firm's policies must secure from a service provider, 248.30(a)(5)(i)
 used_for.session-5: the firm's duty to oversee its service providers, which this lesson applies to an AI vendor under contract, behind the note-taker's Where answer (Appendix E10)
 used_for.case-4: the two quoted sentences, 17 CFR 248.30(a)(4)(iii) and 248.30(a)(5)(i), and the written incident response program at 248.30(a)(3), behind questions 3a and 3b, the basis sort on Document 4D, the check-log note and the capture c1 line on when the 72 hours count, and the three closing numbers
+used_for.case-1: that the firm's written policies and procedures must be reasonably designed to require oversight of its service providers, 17 CFR 248.30(a)(5)(i), which this case applies to an AI vendor under contract (section 4, beside the workflow's readme)
 ```
 
 ## src-secpri
@@ -342,6 +343,7 @@ figures.session-3: the no-legal-force statement, read in the document on 2026-11
 used_for.session-4: the fiscal 2027 examination priorities covering AI and Regulation S-P, which state that they have no legal force or effect (§02); that an AI use policy is an examination expectation named in no rule (Appendix D2, §04, §07); its line on AI-generated phishing and deepfake voice and video (Appendix D4)
 last_retrieved.session-4:2026-12-07
 figures.session-4: the no-legal-force statement and the §VII.A.2 wording, read in the document on 2026-11-14 (FACTS sec-exam-priorities-status and ai-policy-requirement)
+used_for.case-1: that the firm's compliance policies, Regulation S-P and Rule 204-2 recordkeeping govern AI use (FACTS ai-policy-requirement), beside the workflow's readme (section 4)
 ```
 
 ## src-kalai
@@ -2097,6 +2099,7 @@ kind:           authority
 moving_target:  false
 scope:          Paragraph (a)(7): originals of written communications received and copies of those sent relating to any recommendation made or proposed or any advice given or proposed; paragraph (e)(1): kept for not less than five years from the end of the fiscal year of the last entry, the first two years in an appropriate office of the adviser.
 used_for.session-4: the rule behind the prompt-as-sent slot of the record (§04)
+used_for.case-1: that the firm keeps copies of the written communications it sends that relate to advice, paragraph (a)(7), beside the workflow's readme (section 4)
 ```
 
 ## src-finra-4511

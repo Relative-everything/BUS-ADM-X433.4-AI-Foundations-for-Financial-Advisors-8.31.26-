@@ -1008,7 +1008,7 @@ a.btn{text-decoration:none;display:inline-block}
   #deliverable .cf-log tr{border-bottom:1px solid var(--line);padding:6px 0}
   #deliverable .cf-log td{border:none;padding:2px 0}
   #deliverable .cf-log td.res,#deliverable .cf-log td.you{white-space:normal}
-  #deliverable .cf-log td:nth-child(2)::before{content:"Case file: "}
+  #deliverable .cf-log td:nth-child(2)::before{content:"Intake pack: "}
   #deliverable .cf-log td:nth-child(3)::before{content:"Result: "}
   #deliverable .cf-log td:nth-child(4)::before{content:"You: "}
   #deliverable .cf-log td:nth-child(n+2)::before{font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;color:var(--muted)}
@@ -1526,7 +1526,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <p style="margin-top:0">Every fact in the household is in the case-facts window, the same one the lessons carry: family, accounts, documents, the clocks and the questionnaire. It opens over this page and closes on Escape.</p>
     <div class="row"><button type="button" class="btn ghost" id="briefOpen">Open the case facts</button><span class="dim mono" style="font-size:var(--fs-label)">Its Facts tab lists both questionnaire scores. Make your calls in step 2 first.</span></div>
   </div>
-  <span class="src">The Cole household is synthetic: every person, employer, account and document in it is invented, and the model drafts below are labelled as AI-assisted. Household facts: Cole case file, Parts A to H. <span class="conf l" data-src="src-case">L</span></span>
+  <span class="src">The Cole household is synthetic: every person, employer, account and document in it is invented, and the model drafts below are labelled as AI-assisted. Household facts: the intake pack in section 4. <span class="conf l" data-src="src-case">L</span></span>
  </div>
 </section>
 
@@ -1563,7 +1563,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <p>There is no single correct three. The summary&rsquo;s lead is the advisor&rsquo;s call, made on one test: does the fact change what the plan has to do, or only what has to be fixed? When the reveal opens, compare your reason with the reason it gives for each fact, not just your list.</p>
 
   <div class="check" data-gate="gcommit"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Rank three facts, place both markers, lock both, and read each marker against the file&rsquo;s score.</div></div>
-  <span class="src">Every fact above is in the Cole case file (Parts A, C, F, G and H), synthetic by construction. <span class="conf l" data-src="src-case">L</span></span>
+  <span class="src">Every fact above is in the intake pack in section 4, synthetic by construction. <span class="conf l" data-src="src-case">L</span></span>
  </div>
 </section>
 
@@ -1635,21 +1635,22 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   <details class="cf-det noprint" open>
     <summary>What the advisor checked: 12 statements, 1 flagged (both figures in lead fact 2)</summary>
+    <p class="cf-pre-note">The letters A to H are the sections of the intake pack, the file the model was given. The pack is printed in full in <a class="inl" href="#built">Case 1, section 4</a>.</p>
     <table class="cf-log">
-      <thead><tr><th scope="col">Statement in the draft</th><th scope="col">Case file</th><th scope="col">Result</th></tr></thead>
+      <thead><tr><th scope="col">Statement in the draft</th><th scope="col">Intake pack</th><th scope="col">Result</th></tr></thead>
       <tbody>
-        <tr><td>Pre-tax $1,720,000, which is 70.3% of $2,446,000, and the table by tax character with its five shares</td><td>Part C.1</td><td class="res">&#10003; matches</td></tr>
-        <tr><td>Stop dates (mid-2028 at 60; late 2029 at 62), first required distributions (2043 and 2042) and the windows (2029 to 2042, 2030 to 2041, joint 2030 to 2041)</td><td>Parts A.1, F.1</td><td class="res">&#10003; matches</td></tr>
-        <tr class="bad"><td>&ldquo;15 years&rdquo; for Meg and &ldquo;13 years&rdquo; for David</td><td>Part F.1: 14 years (2029 to 2042) and 12 years (2030 to 2041)</td><td class="res">&#9873; does not match</td></tr>
-        <tr><td>Ruth: $4,650 a month now; $7,900 base for assisted living; no long-term care cover for either spouse</td><td>Parts A.3, H.3</td><td class="res">&#10003; matches</td></tr>
-        <tr><td>Household line: married 14 June 1997, Naperville, Emma and Ryan, wages $330,000, net worth $2,920,800, mortgage $165,200 at 3.10% to November 2037</td><td>Parts A.1, A.2, A.4, B.3, C.1, C.4</td><td class="res">&#10003; matches</td></tr>
-        <tr><td>The five goals, in the clients&rsquo; order</td><td>Part A.6</td><td class="res">&#10003; matches</td></tr>
-        <tr><td>Policy statement of September 2024 names only David&rsquo;s profile and was not re-signed; wills and powers of attorney of 17 May 2011 (Whitfield Law Group), David&rsquo;s successor agent died, no trust</td><td>Parts G.3, H.1, A.5</td><td class="res">&#10003; matches</td></tr>
-        <tr><td>Designations: rollover IRA names Dorothy Cole (died 9 March 2021; form 11 May 2009), no contingent; Roth IRA (15 April 2008) and HSA (8 January 2019) no contingent; 403(b) names &ldquo;my children&rdquo; (3 October 2012)</td><td>Parts C.3.5, H.2</td><td class="res">&#10003; matches</td></tr>
-        <tr><td>Memo of 3 October 2024 against the plan description amended 1 January 2026; group life and disability end with the job; Meg&rsquo;s level term ends 2030</td><td>Parts H.1.8, B.2, H.3</td><td class="res">&#10003; matches</td></tr>
-        <tr><td>Letter: scores 38 and 72, bands, loss limits 10% and 25%, 34 points apart</td><td>Part G.1</td><td class="res">&#10003; matches</td></tr>
+        <tr><td>Pre-tax $1,720,000, which is 70.3% of $2,446,000, and the table by tax character with its five shares</td><td>D. Balance sheet</td><td class="res">&#10003; matches</td></tr>
+        <tr><td>Stop dates (mid-2028 at 60; late 2029 at 62), first required distributions (2043 and 2042) and the windows (2029 to 2042, 2030 to 2041, joint 2030 to 2041)</td><td>A. Household; E. Retirement clocks</td><td class="res">&#10003; matches</td></tr>
+        <tr class="bad"><td>&ldquo;15 years&rdquo; for Meg and &ldquo;13 years&rdquo; for David</td><td>E. Retirement clocks: 14 years (2029 to 2042) and 12 years (2030 to 2041)</td><td class="res">&#9873; does not match</td></tr>
+        <tr><td>Ruth: $4,650 a month now; $7,900 base for assisted living; no long-term care cover for either spouse</td><td>A. Household; H. Documents, designations and insurance</td><td class="res">&#10003; matches</td></tr>
+        <tr><td>Household line: married 14 June 1997, Naperville, Emma and Ryan, wages $330,000, net worth $2,920,800, mortgage $165,200 at 3.10% to November 2037</td><td>A. Household; C. Income; D. Balance sheet</td><td class="res">&#10003; matches</td></tr>
+        <tr><td>The five goals, in the clients&rsquo; order</td><td>B. Goals</td><td class="res">&#10003; matches</td></tr>
+        <tr><td>Policy statement of September 2024 names only David&rsquo;s profile and was not re-signed; wills and powers of attorney of 17 May 2011 (Whitfield Law Group), David&rsquo;s successor agent died, no trust</td><td>G. Allocation and policy; H. Documents, designations and insurance</td><td class="res">&#10003; matches</td></tr>
+        <tr><td>Designations: rollover IRA names Dorothy Cole (died 9 March 2021; form 11 May 2009), no contingent; Roth IRA (15 April 2008) and HSA (8 January 2019) no contingent; 403(b) names &ldquo;my children&rdquo; (3 October 2012)</td><td>H. Documents, designations and insurance</td><td class="res">&#10003; matches</td></tr>
+        <tr><td>Memo of 3 October 2024 against the plan description amended 1 January 2026; group life and disability end with the job; Meg&rsquo;s level term ends 2030</td><td>H. Documents, designations and insurance</td><td class="res">&#10003; matches</td></tr>
+        <tr><td>Letter: scores 38 and 72, bands, loss limits 10% and 25%, 34 points apart</td><td>F. Risk questionnaire</td><td class="res">&#10003; matches</td></tr>
         <tr><td>Letter: $244,600 is 10% of $2,446,000 and $611,500 is 25%</td><td>Recomputed by hand</td><td class="res">&#10003; matches</td></tr>
-        <tr><td>Letter: both quotations, word for word</td><td>Part G.1</td><td class="res">&#10003; matches</td></tr>
+        <tr><td>Letter: both quotations, word for word</td><td>F. Risk questionnaire</td><td class="res">&#10003; matches</td></tr>
       </tbody>
     </table>
     <p class="cf-pre-note">Length, checked separately: the summary runs about 480 words plus its table against the 350 asked, and it holds one printed page only at 9-point type, so the advisor trims it. The letter is 339 words against about 350.</p>
@@ -1816,7 +1817,7 @@ Write a letter from the advisor to Meg and David Cole, in plain language for two
   <div id="siReveal" class="hidden">
   <h3>The one failure, and how it was caught</h3>
   <div class="cf-quote"><span class="qh">From the summary &middot; Document 3A, lead fact 2</span>&hellip; That is 2043 &minus; 2028 = <span class="cf-flag">15 years</span><span class="cf-fix">case file: 14 years</span> for Meg and 2042 &minus; 2029 = <span class="cf-flag">13 years</span><span class="cf-fix">case file: 12 years</span> for David, which sets the length of the conversion window (file: Meg 2029 to 2042, David 2030 to 2041, joint 2030 to 2041).</div>
-  <p>The model subtracted two years. The case file counts the window as the years with no wages and no required distribution, both ends included: 2029 to 2042 is 14 years and 2030 to 2041 is 12 (Part F.1). The arithmetic was right and the quantity was wrong, and the range quoted at the end of the sentence was correct, which is why the sentence reads as sound. Asking the model whether it was sure would not have caught this, because its own parenthesis already holds the right years.</p>
+  <p>The model subtracted two years. The case file counts the window as the years with no wages and no required distribution, both ends included: 2029 to 2042 is 14 years and 2030 to 2041 is 12 (intake pack, section E). The arithmetic was right and the quantity was wrong, and the range quoted at the end of the sentence was correct, which is why the sentence reads as sound. Asking the model whether it was sure would not have caught this, because its own parenthesis already holds the right years.</p>
   <p><b>How it was caught:</b> check 3, by counting. <b>What changed:</b> the prompt had asked for &ldquo;the years between each last paycheck and the first required distribution&rdquo;, which invites a subtraction. Item 2 of Task A now asks for &ldquo;the Roth conversion window for each spouse exactly as the file states it&rdquo;. Re-run with that change (<span title="prompt sha256 19cd9b7a3cb6">capture a3, claude-sonnet-5-5, 2026-10-12</span>), the lead fact read &ldquo;The Roth conversion window is Meg 2029 to 2042 and David 2030 to 2041&rdquo;. The readme below carries the changed line.</p>
   <h4 style="margin:22px 0 8px">Also hit, on the first plain requests</h4>
   <ul class="cf-steps">
@@ -1837,15 +1838,17 @@ Write a letter from the advisor to Meg and David Cole, in plain language for two
   </ul>
 
   <h3>The workflow&rsquo;s readme.txt</h3>
-  <p>Any workflow you hand to someone else carries a readme.txt with these twelve headings, in this order. This is the one for the workflow above; copy it as a model for your own and replace every Cole detail with yours. It names the Pro plan at $20 a month, which includes Sonnet <span class="conf h" data-src="src-claude-pricing" data-fact="claude-plans">H</span> and Sonnet 5.5 at $2 / $10 per million tokens <span class="conf h" data-src="src-pricing" data-fact="claude-api-price-sonnet-5-5">H</span>. On a personal plan, with the &ldquo;Help improve Claude&rdquo; setting on, de-identified data may be kept up to 5 years in training pipelines; a conversation you delete is deleted from back-end storage within 30 days <span class="conf m" data-src="src-claude-privacy-training" data-fact="claude-consumer-retention">M</span>. Check it before anything real is pasted.</p>
+  <p>In this course, a workflow you hand to someone else carries a readme.txt with these twelve headings, in this order; Session 2 sets out the package. This is the one for the workflow above: copy it as a model for your own and replace every Cole detail with yours. It names the Pro plan at $20 a month, which includes Sonnet; on Pro you pay the subscription, not by the token, and work within the plan&rsquo;s usage limits <span class="conf h" data-src="src-claude-pricing" data-fact="claude-plans">H</span>. The $2 / $10 per million tokens it gives for Sonnet 5.5 is the API rate <span class="conf h" data-src="src-pricing" data-fact="claude-api-price-sonnet-5-5">H</span>: the API is the route software uses to call a model, and it bills by the token. This page uses that rate to estimate what the drafts cost.</p>
+  <p>On a personal plan, with the &ldquo;Help improve Claude&rdquo; setting on, de-identified data may be kept up to 5 years in training pipelines; a conversation you delete is deleted from back-end storage within 30 days <span class="conf m" data-src="src-claude-privacy-training" data-fact="claude-consumer-retention">M</span>. Those are the vendor&rsquo;s terms, and they come second. Your firm&rsquo;s written policy decides first whether real client information goes into a tool at all, and on which plan. The firm&rsquo;s compliance policies, Regulation S-P and Rule 204-2 recordkeeping govern AI use <span class="conf m" data-src="src-secpri" data-fact="ai-policy-requirement">M</span>. Under Regulation S-P, the firm&rsquo;s written policies and procedures must be reasonably designed to require oversight of its service providers <span class="conf h" data-src="src-regsp" data-fact="reg-sp-compliance">H</span>, and this page treats an AI vendor under contract as one <span class="conf m" data-src="src-regsp">M</span>. Rule 204-2 requires the firm to keep copies of the written communications it sends that relate to advice <span class="conf m" data-src="src-advisers-204-2">M</span>. Pseudonymized data, with names swapped for codes, is still client data while the key that reverses it exists.</p>
   <p class="cf-pre-note cf-gatenote">The readme itself opens with the matching task above, once your flags in section 3 are locked or shown.</p>
   <div class="cf-copy cf-gated">
     <div class="cf-copybar"><span class="plab" id="lblReadme">readme.txt &middot; twelve headings</span><button type="button" class="btn ghost mini" data-copy="preReadme" aria-describedby="lblReadme">Copy</button></div>
     <details class="cf-det">
-    <summary>The workflow&rsquo;s readme.txt &middot; 1,686 words &middot; for reference</summary>
+    <summary>The workflow&rsquo;s readme.txt &middot; 1,759 words &middot; for reference</summary>
     <pre id="preReadme" class="long" tabindex="0">readme.txt
 Onboarding intake summary and risk-profile letter
-A workflow readme written to the 12-heading package spec. Synthetic case: the Cole household.
+A workflow readme written to this course's 12-heading package spec, set out in Session 2.
+Synthetic case: the Cole household.
 
 TASK
 Turn one client intake file into two drafts for the advisor to check: a one-page intake summary for the
@@ -1858,8 +1861,10 @@ before the first planning meeting. No one but the advisor reads a draft until th
 
 TOOL, PLAN, MODEL, EFFORT SETTING
 Tool: Claude (claude.ai), inside a Project that holds the standing instruction.
-Plan: Pro, $20 per month.
-Model: Sonnet 5.5 (claude-sonnet-5-5), $2 input and $10 output per million tokens.
+Plan: Pro, $20 per month, for this synthetic case. For real client information, use only the tool
+and the plan your firm's written policy allows.
+Model: Sonnet 5.5 (claude-sonnet-5-5). Through the API it costs $2 input and $10 output per million
+tokens; on the Pro plan you pay the subscription instead.
 Effort setting: the default, not changed. Write down the setting you used in your own readme.
 The captures on the case page came from the Claude Code command line with the same model id on
 2026-10-12, plus one line telling it to reply in the chat and use no tools. That line belongs to the
@@ -1973,15 +1978,17 @@ Difference: about 50 minutes per household on those figures. The saving exists o
 steps are done; the two failures above reach a client when they are skipped.
 
 DATA-HANDLING NOTE
-Remove or pseudonymize before real use: client names and birth dates; employers; the town; account
-numbers and custodians; the names of children and of the client's parent; and the combination of
-occupations, town and family facts that identifies one household.
+Real client information goes into this workflow only where your firm's written policy allows the
+tool and the plan. The firm's policy decides before the vendor's terms do.
+Where it does, remove or pseudonymize before anything is pasted: client names and birth dates;
+employers; the town; account numbers and custodians; the names of children and of the client's
+parent; and the combination of occupations, town and family facts that identifies one household.
+Pseudonymized data is still client data while the key that reverses it exists.
 Never paste: anything a client or a client's employer told you in confidence, or a third party's
 financial information, such as a relative's loan or an adult child's debt. The Cole file keeps three
 such items and the parent's balances out; the summary says "not in file" and the advisor adds them
 by hand.
-Before you paste anything real, check what your plan does with conversations. This case contains no
-real client data.</pre>
+This case contains no real client data.</pre>
     </details>
   </div>
   <span class="src">Prompts, pack, captures and the readme are written for this case file and labelled synthetic <span class="conf l" data-src="src-case">L</span>. Prices, plan and model id are from the registry entries cited beside them.</span>
@@ -2012,16 +2019,16 @@ real client data.</pre>
  <div class="body">
   <div class="eyebrow"><span>6 &middot; Continue to the lesson</span><span class="mins">2 min</span></div>
   <h2>On to Session 1</h2>
-  <p class="big">Session 1 opens with four recall questions on the setup page, asks these same two questions again in its section 01, and then teaches why the draft failed where it did: a model predicts the next word, and a fluent sentence carries no sign of whether anyone checked it.</p>
+  <p class="big">Session 1 opens with four recall questions on the setup page, asks the two questions from section 2 again in its section 01, and then shows why a draft like this one can be wrong and still read as sound: a model predicts the next word, and a fluent sentence carries no sign of whether anyone checked it.</p>
   <div class="panel" id="nxPanel" data-task="t-next" data-comp="timed-ritual">
-    <span class="plab">One line to bring to Session 1 &middot; about 45 seconds</span>
+    <span class="plab">One line to keep &middot; about 45 seconds</span>
     <p style="margin-top:0">Think of a document you produce in your own work every month. Name one number in it that a model could compute correctly and still get wrong, because it computed the wrong thing.</p>
     <input type="text" class="nxin" id="nxIn" maxlength="200" autocomplete="off" aria-label="One number in a document you produce that a model could compute correctly and still get wrong">
     <p class="cf-pre-note">No client name or figure. The kind of number is enough.</p>
     <div class="row"><button type="button" class="btn" id="nxGo" data-empty data-commit data-commit-needs="input">Lock and compare</button><button type="button" class="btn ghost mini" id="nxShow">Show the key without answering</button></div>
     <div class="readout" id="nxOut" role="status" aria-live="polite"><span class="nil">Write one line first. An example from the Cole file appears beside it.</span></div>
   </div>
-  <p>Your answers here are not carried over. The lesson asks again, and they can change.</p>
+  <p>Nothing you enter here is carried over, so your answers to section 2 can change when Session 1 asks again.</p>
   <div class="cf-go"><a class="btn" href="../session-1/index.html#sCase">Continue to Session 1</a></div>
   <p class="cf-hub"><a class="inl" href="../index.html">Back to the course hub</a></p>
  </div>
@@ -2037,18 +2044,21 @@ real client data.</pre>
   <h3 style="margin:22px 0 4px;font-size:var(--fs-body)">Sources cited in this case file</h3>
   <ol class="srcs">
 <!-- SOURCES:BEGIN v1 -->
-<!-- generated by scripts/inject-sources.mjs from SOURCES.md — sha256 69f5964596f6fdcbde268d6e0a9db154dd490fb1ff1b576d959bd5aaf2002882 -->
+<!-- generated by scripts/inject-sources.mjs from SOURCES.md — sha256 53ab1fb065608be131d317630ade0dcf53fb65287625c75c3baecc15973bc9b5 -->
       <li id="src-pricing">Anthropic. <em>Pricing</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/about-claude/pricing">platform.claude.com/docs/en/about-claude/pricing</a> Retrieved 2026, December 7. Other sessions cite other retrievals of this page. Used for: the Haiku 5.5, Sonnet 5.5, Opus 5.5 and Fable 5.2 input and output rates in the tier table, and the five-to-one output-to-input ratio behind the cost estimate for the two drafts. <span class="conf h" data-src="src-pricing">H</span></li>
       <li id="src-models">Anthropic. <em>Models overview</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/models/overview">platform.claude.com/docs/en/models/overview</a> Retrieved 2026, December 7. Other sessions cite other retrievals of this page. Used for: the words-per-token rule of thumb, about 555,000 words to the million tokens, behind the cost estimate for the two drafts. <span class="conf h" data-src="src-models">H</span></li>
       <li id="src-claude-pricing">Anthropic. <em>Plans and pricing</em>. claude.com. <a href="https://claude.com/pricing">claude.com/pricing</a> Retrieved 2026, December 7. Other sessions cite other retrievals of this page. Used for: the Pro plan price named in the workflow readme. <span class="conf h" data-src="src-claude-pricing">H</span></li>
       <li id="src-anthropic-deprecations">Anthropic. (2026, November 23). <em>Model deprecations</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/about-claude/model-deprecations">platform.claude.com/docs/en/about-claude/model-deprecations</a> Retrieved 2026, December 7. Other sessions cite other retrievals of this page. Used for: that claude-sonnet-5-5 is a current model id with an earliest retirement date of 2027-09-28, behind the model label on the two drafts and the re-run note. <span class="conf h" data-src="src-anthropic-deprecations">H</span></li>
       <li id="src-claude-privacy-training">Anthropic. <em>Is my data used for model training?</em> Anthropic Privacy Center, article 10023580. <a href="https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training">privacy.claude.com</a> Retrieved 2026, December 8. Used for: that a conversation the person deletes is removed from back-end storage within 30 days, and that with the training setting on de-identified data may be kept up to five years, beside the readme’s data-handling note. <span class="conf m" data-src="src-claude-privacy-training">M</span></li>
       <li id="src-case"><em>The Cole household</em>. Constructed for this course as a classroom anchor, BUS ADM X433.4. Used for: the household, the intake pack, the two drafts and every figure checked against the case file, all written for this page and synthetic. Entirely synthetic. Every figure, document and family fact is invented, including the 2011 wills, the 2009 beneficiary form and the 2024 Roth conversion memorandum. Not based on any client, living or dead. <span class="conf l" data-src="src-case">L</span></li>
+      <li id="src-regsp">U.S. Securities and Exchange Commission. (2024, May 16). <em>Regulation S-P: Privacy of consumer financial information and safeguarding customer information, 2024 amendments</em>. SEC, Release Nos. 34-100155; IA-6604; IC-35193 (File No. S7-05-23). <a href="https://www.federalregister.gov/documents/2024/06/03/2024-11116/regulation-s-p-privacy-of-consumer-financial-information-and-safeguarding-customer-information">federalregister.gov</a> Retrieved 2026, December 8. Used for: that the firm's written policies and procedures must be reasonably designed to require oversight of its service providers, 17 CFR 248.30(a)(5)(i), which this case applies to an AI vendor under contract (section 4, beside the workflow's readme). <span class="conf h" data-src="src-regsp">H</span></li>
+      <li id="src-advisers-204-2" data-nochip="authority">U.S. Securities and Exchange Commission. <em>Books and records to be maintained by investment advisers, 17 CFR 275.204-2</em>. Code of Federal Regulations. <a href="https://www.ecfr.gov/current/title-17/chapter-II/part-275/section-275.204-2">ecfr.gov</a> Retrieved 2026, December 8. Used for: that the firm keeps copies of the written communications it sends that relate to advice, paragraph (a)(7), beside the workflow's readme (section 4).</li>
+      <li id="src-secpri">U.S. Securities and Exchange Commission, Division of Examinations. (2026, October 23). <em>Examination priorities: Fiscal year 2027, §VII</em>. SEC. <a href="https://www.sec.gov/files/2027-exam-priorities.pdf">sec.gov/files/2027-exam-priorities.pdf</a> Retrieved 2026, December 7. Used for: that the firm's compliance policies, Regulation S-P and Rule 204-2 recordkeeping govern AI use (FACTS ai-policy-requirement), beside the workflow's readme (section 4). <span class="conf h" data-src="src-secpri">H</span></li>
 <!-- SOURCES:END -->
   </ol>
   <p style="font-size:var(--fs-small);margin-top:26px">Confidence labels: <span class="conf h">H</span> directly verified against the cited source. <span class="conf m">M</span> reported by a secondary source or derived from a stated relationship. <span class="conf l">L</span> illustrative construction, not a published figure.</p>
   </div>
-  <p class="stamp">Case File 1 &middot; file as of 31 December 2026 &middot; captures dated 2026-10-12. Last updated 2026-12-11. <a href="../changelog/index.html">What changed</a></p>
+  <p class="stamp">Case File 1 &middot; file as of 31 December 2026 &middot; captures dated 2026-10-12. Last updated 2026-12-12. <a href="../changelog/index.html">What changed</a></p>
   </div>
 </footer>
 
@@ -2352,7 +2362,7 @@ document.addEventListener('click',function(e){
     off();reveal(true)}})();
 
 /* ===== 3 deliverable: flag the statements before the advisor's flags show (click-document-set) =====
-   The twelve statements, the key row and each Part reference are read from the
+   The twelve statements, the key row and each pack reference are read from the
    check log already on the page, so nothing is typed twice. Until the lock, the
    flag marks, the legend and the log are hidden by a class this script sets;
    with no script they show as before. */
@@ -2391,9 +2401,9 @@ document.addEventListener('click',function(e){
     if(hit&&n===1)fb.push('You found the only figure the check found, and you found it the same way: by counting the range, not by reading the sentence.');
     if(!hit&&n>0)fb.push('You passed the sentence the advisor flagged. It is easy to pass: the subtraction is correct and the right years sit in the same sentence. 2043 minus 2028 is 15. The window is '+COLE.megWindowStart+' to '+COLE.megWindowEnd+', which is '+COLE.megWindowYears+' years. Right arithmetic, wrong quantity.');
     fl.forEach(function(on,i){if(!on||i===KEY)return;
-      if(i===RUTH)fb.push('<b>Statement '+(i+1)+'.</b> &ldquo;Not in file&rdquo; is correct: the pack leaves Ruth&rsquo;s balances out on purpose. &ldquo;Would fall on the household&rdquo; is the model&rsquo;s own inference; the pack says only that Meg wants to know what it would cost.');
+      if(i===RUTH)fb.push('<b>Statement '+(i+1)+'.</b> &ldquo;Not in file&rdquo; is correct: the pack leaves Ruth&rsquo;s balances out on purpose. &ldquo;Would fall on the household&rdquo; is the model&rsquo;s own inference; the pack says only that Meg wants to know what it would cost. The statement still passes: Task A asked for one short clause on why each fact changes the plan, and this is that clause. Flag an inference only when it states, as fact, something the pack does not hold.');
       else if(i===DOLL)fb.push('<b>Statement '+(i+1)+'.</b> They are not in the pack, which is why you flagged them. They are arithmetic the task asked for. Recompute them; they hold.');
-      else fb.push('<b>Statement '+(i+1)+'.</b> Checked against '+rows[i].cells[1].textContent+': it matches. Flagging what you could not trace in the time is the right instinct; the log is how you clear it.')});
+      else fb.push('<b>Statement '+(i+1)+'.</b> Checked against the intake pack ('+rows[i].cells[1].textContent+'): it matches. Flagging what you could not trace in the time is the right instinct; the log is how you clear it.')});
     out.className='readout '+(hit?'on':'bad');
     out.innerHTML='<span class="cz">You flagged '+n+' of '+rows.length+'. The advisor&rsquo;s check flagged 1. '+(hit?'You caught it.':'You passed it.')+'</span>'+
       fb.map(function(t){return '<p style="margin:0 0 6px">'+t+'</p>'}).join('')+
@@ -2447,7 +2457,7 @@ document.addEventListener('click',function(e){
     if(n<CARDS.length){out.className='readout';out.innerHTML='<span class="nil">'+(n?n+' of '+CARDS.length+' matched. Pick a line for the other '+W[CARDS.length-n]+' first,':'Nothing matched yet. Pick a line for each of the five first,')+OTHER+'</span>';return}
     off();reveal(true)}})();
 
-/* ===== 6 continue: one line to carry into the lesson (write-then-compare) =====
+/* ===== 6 continue: one line to keep (write-then-compare) =====
    The line stays on this page in memory only. The Cole example is not a key. The Dunmore
    slip is not used here: it is the right quantity recomputed where the file's figure
    should have been copied, a different error from the one this task asks for, and the
@@ -2456,6 +2466,10 @@ document.addEventListener('click',function(e){
   var inp=$('nxIn'),go=$('nxGo'),out=$('nxOut');if(!inp||!go)return;
   var shown=false;
   inp.addEventListener('input',function(){if(!shown)setEmpty(go,inp.value.trim().length<3)});
+  /* The two notes promise nothing Session 1 does not do: no step there asks for this line,
+     so they say so, and say only what Session 1 shows (Pass RW1, WA-05). */
+  var NOTE=['Then keep yours as written, in your own notes: this page saves nothing, and Session 1 does not ask for it. Session 1 shows why a draft that gets that number wrong can still read as sound.',
+    'Then you already have the pattern this file turns on. Keep it in your own notes: this page saves nothing, and Session 1 does not ask for it. Session 1 shows why a draft that gets that number wrong can still read as sound.'];
   function cole(){return '<b>From the Cole file:</b> a count of years written as a subtraction (15 where the file’s window is '+COLE.megWindowYears+').'}
   function show(made){shown=true;inp.readOnly=true;go.disabled=true;out.className='readout on';
     if(!made){out.innerHTML='<span class="cz">Key shown without an answer</span><p style="margin:0">'+cole()+'</p>';return}
@@ -2464,9 +2478,9 @@ document.addEventListener('click',function(e){
       '<p style="margin:0 0 6px"><b>Yours:</b> '+safe+'</p>'+
       '<p style="margin:0 0 6px">'+cole()+'</p>'+
       '<label style="display:block;margin:8px 0 0"><input type="checkbox" id="nxSame"> Mine is the same kind of error: right arithmetic, wrong quantity.</label>'+
-      '<p style="margin:8px 0 0" id="nxNote">Then keep yours as written. Session 1 explains why the model cannot tell the two quantities apart, and you can test your example there.</p>';
+      '<p style="margin:8px 0 0" id="nxNote">'+NOTE[0]+'</p>';
     $('nxSame').addEventListener('change',function(){
-      $('nxNote').textContent=this.checked?'Then you already have the pattern this file turns on. Session 1 explains why the model cannot tell the two quantities apart.':'Then keep yours as written. Session 1 explains why the model cannot tell the two quantities apart, and you can test your example there.'})}
+      $('nxNote').textContent=NOTE[this.checked?1:0]})}
   var off=stdShow('nxShow',go,function(){if(!shown)show(false)});
   go.onclick=function(){if(shown)return;
     var t=inp.value.trim();
