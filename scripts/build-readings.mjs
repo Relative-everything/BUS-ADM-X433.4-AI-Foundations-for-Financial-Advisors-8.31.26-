@@ -50,11 +50,14 @@ function card(n) {
   for (const r of rows) {
     const kind = r.type === 'video' ? 'Video' : 'Reading';
     const tail = [r.author, r.date].filter(Boolean).map(esc).join(', ');
-    /* WHEN TO WATCH, in words that hold for a learner alone and for a live cohort: "watch
-       before Session N", N being the session the card is for, where this once printed "watch
-       before class" (a learner alone has no class; Pass RW2 open item 2). The flag and what it
-       means are unchanged: the video is watched outside the session, never in it (RUNBOOK D12). */
-    const flags = [r.type === 'video' && r.watch_before_class ? `watch before Session ${n}` : '', r.optional ? 'optional' : ''].filter(Boolean).join('; ');
+    /* WHEN TO WATCH, in words that hold for a learner alone and for a live cohort: "watch in
+       your own time", where this once printed "watch before class" (a learner alone has no
+       class; Pass RW2 open item 2). Not "watch before Session N": the standing purge list
+       retires "read before Session N" and every between-session timing (MAINTAINING.md, Tier B),
+       and the card's heading, "Reading for Session N", already says which session it is for.
+       The flag and what it means are unchanged: the video is watched outside the session,
+       never in it (RUNBOOK D12). */
+    const flags = [r.type === 'video' && r.watch_before_class ? 'watch in your own time' : '', r.optional ? 'optional' : ''].filter(Boolean).join('; ');
     const chip = r.source_key && r.confidence ? ` <span class="conf ${String(r.confidence).toLowerCase()}" data-src="${esc(r.source_key)}">${esc(r.confidence)}</span>` : '';
     L.push(`    <li><b>${kind}</b> · <a href="${esc(r.url)}">${esc(r.title)}</a>${tail ? '. ' + tail : ''}. About ${r.minutes} min${flags ? ' (' + flags + ')' : ''}.${r.extra_urls ? ' Also: ' + r.extra_urls.map((u) => `<a href="${esc(u)}">${esc(u.replace(/^https?:\/\//, ''))}</a>`).join(', ') + '.' : ''}${chip}</li>`);
   }
