@@ -2013,7 +2013,7 @@ IBM's release on the Cost of a Data Breach Report 2026: 602 organisations, breac
 | **Total references** | **1** |
 | Cited in | case-4 `#built` |
 
-Notice to affected Illinois residents "in the most expedient time possible and without unreasonable delay"; notice to the Attorney General when more than 500 Illinois residents are affected by a single breach.
+Notice to affected Illinois residents "in the most expedient time possible and without unreasonable delay"; notice to the Attorney General when a single breach requires notice to more than 500 Illinois residents, 815 ILCS 530/10(e)(2).
 
 ### Illinois General Assembly
 

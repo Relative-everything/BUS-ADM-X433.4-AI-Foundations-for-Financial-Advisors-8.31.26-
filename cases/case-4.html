@@ -1547,7 +1547,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <!-- 2 -->
 <section class="slide" id="commit" data-nav="Your call">
  <div class="body">
-  <div class="eyebrow"><span>2 &middot; Your call first</span><span class="mins">9 min</span></div>
+  <div class="eyebrow"><span>2 &middot; Your call first</span><span class="mins">10 min</span></div>
   <h2>Mark the Note, Pick the Plan, Name the Clock</h2>
   <p class="big">Before the finished set opens, make three calls. A wrong guess followed by the answer is remembered better than the answer alone, so guessing wrong is the design. Nothing you enter is saved or sent. The note below is synthetic: the clients, the employers and the confidences are invented.</p>
 
@@ -1871,7 +1871,7 @@ Write the timeline as a table with the columns When, Who acts, What, Basis. Basi
     <li><b>The residual check.</b> The model listed five groups of phrases that could still point to one household. The advisor kept the file as it stands, for three reasons: it goes only to a plan the firm signed, the review runs on the exact balances and years, and the note says the file is still client data. A firm that would send it to a personal plan would trim all five, and should not send it there at all.</li>
     <li><b>The three confidences.</b> An employer&rsquo;s confidential plan and two family members&rsquo; money stay in the client file, and the advisor adds them by hand to anything the tool returns. Whether and how to record them is the advisor&rsquo;s decision.</li>
     <li><b>Which vendor to sign.</b> The model named Claude Team Standard because the registry prices it <span class="conf h" data-src="src-claude-pricing" data-fact="claude-plans">H</span>. The registry holds no ChatGPT or Google business price and no business-plan retention terms, so the advisor collects those, and the contract clauses that matter: retention in writing, breach notice, and an audit report on request <span class="conf h" data-src="src-anthropic-dpa">H</span>, before anything is signed.</li>
-    <li><b>Whether notice is owed, and whether state law adds a clock.</b> The timeline plans for the 30-day limit. Whether this event is unauthorized access to or use of customer information, and so triggers notice, is the firm&rsquo;s call with compliance and counsel; the pack does not settle it. For Illinois residents the statute requires notice &ldquo;in the most expedient time possible and without unreasonable delay&rdquo;, and notice to the Attorney General when more than 500 Illinois residents are affected by a single breach <span class="conf h" data-src="src-il-pipa">H</span>.</li>
+    <li><b>Whether notice is owed, and whether state law adds a clock.</b> The timeline plans for the 30-day limit. Whether this event is unauthorized access to or use of customer information, and so triggers notice, is the firm&rsquo;s call with compliance and counsel; the pack does not settle it. For Illinois residents the statute requires notice &ldquo;in the most expedient time possible and without unreasonable delay&rdquo;, and notice to the Attorney General when a single breach requires notice to more than 500 Illinois residents <span class="conf h" data-src="src-il-pipa">H</span>.</li>
     <li><b>Where the key lives.</b> Who may open it, and where it is filed, are the firm&rsquo;s decisions, not the model&rsquo;s.</li>
     <li><b>Filing.</b> The advisor files the four documents after whatever review the firm requires.</li>
   </ul>
@@ -2213,7 +2213,7 @@ if(bo)bo.onclick=function(){var b=$('caseBtn');if(b)b.click()};
       else if(day===34)t+='Two days late. You counted from the end of the vendor’s 72 hours, but the firm’s 30 days run from the firm “becoming aware”, the email on 10 March. ';
       else if(day===V72)t+='That is the vendor’s limit to tell the firm, not the firm’s limit to tell clients. ';
       else if(n!==0)t+=gap+(n<0?' early. ':' late. ')+'10 March plus 21 days is 31 March, plus 9 more is 9 April. ';
-      if(Math.abs(n)>1)t+='The strip above shades the days between your date and the rule’s. '}
+      var btw=Math.abs(n)-1;if(btw>0)t+='The strip above shades the '+(btw===1?'day':btw+' days')+' between your date and the rule’s. '}
     t+='<b>The answer is '+fmt(KEYDAY)+'.</b> The rule’s words, 17 CFR 248.30(a)(4)(iii): '+R30+' '+CH.rule+'. In this scenario the firm becomes aware on Wednesday 10 March 2027, 9:00 am, when the vendor’s email arrives '+CH.L+'. 10 March plus 21 days is 31 March, and plus 9 more is 9 April. On the strip, Friday 12 March carries the tag &ldquo;72 h&rdquo;: the vendor’s 72 hours end there, which is the vendor’s limit and not the firm’s.';
     /* the strip: the learner's date, the key, the days between, the vendor's limit */
     all('button[data-d]',cal).forEach(function(b){var i=+b.getAttribute('data-d'),tag=b.querySelector('i'),lab=[];
