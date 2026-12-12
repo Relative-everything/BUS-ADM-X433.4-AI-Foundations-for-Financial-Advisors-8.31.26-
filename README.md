@@ -58,9 +58,9 @@ Three things worth knowing before you use it:
   workspace draws on a class balance that stops when it is spent; the rule is
   the same either way. Every prompt on those two pages is a public fact or
   synthetic Cole household data that is already published on this site; Session
-  4's box starts from Prompt D, the pseudonymized prompt that page builds, and
-  exists to show what one API request contains. That is why the box is on
-  those pages and not on the ones built around your own practice.
+  4's box starts from the clean Prompt D, the pseudonymized prompt that page
+  builds, and exists to show what one API request contains. That is why the
+  box is on those pages and not on the ones built around your own practice.
 - **Check before you trust it.** The pages are static and their source is
   readable. View Source, or open the Network tab in your browser's developer
   tools, and confirm for yourself that they send to one of two addresses and
