@@ -58,9 +58,9 @@ Three things worth knowing before you use it:
   workspace draws on a class balance that stops when it is spent; the rule is
   the same either way. Every prompt on those two pages is a public fact or
   synthetic Cole household data that is already published on this site; Session
-  4's box starts from the de-identified Prompt D that page builds, and exists to
-  show what one API request contains. That is why the box is on those pages and
-  not on the ones built around your own practice.
+  4's box starts from Prompt D, the pseudonymized prompt that page builds, and
+  exists to show what one API request contains. That is why the box is on
+  those pages and not on the ones built around your own practice.
 - **Check before you trust it.** The pages are static and their source is
   readable. View Source, or open the Network tab in your browser's developer
   tools, and confirm for yourself that they send to one of two addresses and
@@ -101,7 +101,7 @@ Three things worth knowing before you use it:
 | 1 | Prediction, Model Tiers, and the Cost of Using Them | [session-1](session-1/index.html) | [Case 1: intake summary and risk-profile letter](cases/case-1.html) |
 | 2 | Practical AI Usage in Daily Advisory Workflows | [session-2](session-2/index.html) | [Case 2: Roth conversion email and citation log](cases/case-2.html) |
 | 3 | Gathering and Documenting Client Information | [session-3](session-3/index.html) | [Case 3: annual-review notes to CRM tasks and a follow-up email](cases/case-3.html) |
-| 4 | Compliance, Security and Responsible Use | [session-4](session-4/index.html) | [Case 4: de-identified file, vendor decision and breach timeline](cases/case-4.html) |
+| 4 | Compliance, Security and Responsible Use | [session-4](session-4/index.html) | [Case 4: pseudonymized file, vendor decision and breach timeline](cases/case-4.html) |
 | 5 | Final Project and Advisor Use Case Deep Dive | [session-5](session-5/index.html) | [Case 5: retirement-income one-pager and maintenance log](cases/case-5.html) |
 
 Session dates, deadlines, submission and grading are set by the instructor
