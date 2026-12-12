@@ -151,7 +151,8 @@ for (const rel of LESSONS) {
   } else {
     say(!!(ovr.label && /shift\s*\+?\s*u/i.test(ovr.label)),
         `13  Shift+U override visibly labelled${ovr.id ? ` (#${ovr.id})` : ''}: "${ovr.label}"`);
-    say(after.hidden < ovr.hidden || /revealed/i.test(after.ovrText),
+    /* the label after the press is "Every key shown" under the 2026-12-10 control standard; older pages still say "revealed" */
+    say(after.hidden < ovr.hidden || /revealed|every key shown/i.test(after.ovrText),
         `13  Shift+U reveals (.hidden ${ovr.hidden} -> ${after.hidden}, badge "${after.ovrText.trim()}")`);
   }
   say(!after.bothPanels, `13  Shift+U does not reveal both case tabs at once`);
@@ -236,57 +237,60 @@ for (const rel of LESSONS) {
     await page.goto(pathToFileURL(join(REPO, rel)).href, { waitUntil: 'load' });
     await page.waitForTimeout(400);
 
-    /* s08: the card sort withholds its key. The check opens only once all
-       eight are placed, may write the aggregate count and nothing else, and
-       the reveal (panel unhidden AND its rows rendered) is reachable only at
-       8 of 8. */
+    /* s08: the card sort is one lock (control standard, instructor decision 2026-12-10).
+       The lock is live from the start and declines in words until all eight are placed,
+       opening nothing; the lock freezes the sort, reports the count and opens all eight
+       key rows with the learner's bucket beside each; a second press changes nothing.
+       On a fresh page the show button opens the key with no bucket and earns no cue. */
     const cs = await page.evaluate(() => {
       const $ = (id) => document.getElementById(id);
       const res = {};
       const key = CARDSORT.cards.map((d) => d.b);
       res.deck = document.querySelectorAll('.cscard').length;
-      res.hiddenAtLoad = $('csKey').classList.contains('hidden');
-      res.checkClosedAtLoad = $('csCheck').disabled === true;
-      $('csCheck').click();                                  /* must be inert */
-      res.noResultBeforeComplete = $('csOut').textContent === '';
+      res.hiddenAtLoad = $('csKey').classList.contains('hidden') && $('csKeyBody').querySelectorAll('.cskrow').length === 0;
+      res.lockLiveAtLoad = $('csCheck').disabled === false && $('csCheck').hasAttribute('data-empty');
+      $('csCheck').click();
+      res.declined = $('csOut').textContent;
+      res.sealedAfterDecline = $('csKey').classList.contains('hidden');
       const placeVia = (i, b) => {
         document.querySelector('.cscard[data-c="' + i + '"]').click();
         $(b === 0 ? 'csTo0' : 'csTo1').click();
       };
-      const snapshot = () => [...document.querySelectorAll('.cscard')].map((c) =>
-        c.className + '|' + c.getAttribute('aria-pressed') + '|' +
-        (c.closest('.lbox') ? c.closest('.lbox').getAttribute('data-b') : 'deck')).join(';');
-      key.forEach((b, i) => placeVia(i, 1 - b));            /* all eight wrong */
-      res.checkOpenWhenComplete = $('csCheck').disabled === false;
-      const before = snapshot();
-      $('csCheck').click();
-      res.wrong = $('csOut').textContent;
-      res.hiddenAfterWrong = $('csKey').classList.contains('hidden');
-      res.keyRowsAfterWrong = $('csKeyBody').querySelectorAll('.cskrow').length;
-      res.noPerCardMutation = snapshot() === before;
-      key.forEach((b, i) => { if (i > 0) placeVia(i, b); }); /* seven right */
+      key.forEach((b, i) => { if (i > 0) placeVia(i, b); }); /* seven placed, all right */
       $('csCheck').click();
       res.seven = $('csOut').textContent;
-      res.hiddenAtSeven = $('csKey').classList.contains('hidden');
-      res.keyRowsAtSeven = $('csKeyBody').querySelectorAll('.cskrow').length;
-      placeVia(0, key[0]);                                   /* all eight right */
+      res.sealedAtSeven = $('csKey').classList.contains('hidden') && $('csKeyBody').querySelectorAll('.cskrow').length === 0;
+      placeVia(0, 1 - key[0]);                               /* the eighth placed wrong */
+      res.readyWhenComplete = !$('csCheck').hasAttribute('data-empty');
       $('csCheck').click();
-      res.eight = $('csOut').textContent;
+      res.locked = $('csOut').textContent;
       res.revealed = !$('csKey').classList.contains('hidden');
-      res.keyRowsRevealed = $('csKeyBody').querySelectorAll('.cskrow').length;
+      res.keyRows = $('csKeyBody').querySelectorAll('.cskrow').length;
+      res.marks = $('csKeyBody').querySelectorAll('.mk2').length;
+      res.frozen = [...document.querySelectorAll('.cscard')].every((c) => c.disabled) && $('csCheck').disabled && $('csShow').disabled;
       res.gateDone = document.querySelector('[data-gate="g13"]').classList.contains('done');
+      $('csCheck').click();
+      res.again = $('csOut').textContent;
       return res;
     });
-    say(cs.deck === 8 && cs.hiddenAtLoad, `s08 card sort renders 8 cards with the key sealed`);
-    say(cs.checkClosedAtLoad && cs.noResultBeforeComplete && cs.checkOpenWhenComplete,
-        `s08 the check is closed until all 8 are placed, then opens`);
-    say(cs.wrong === '0 / 8 correct' && cs.hiddenAfterWrong && cs.keyRowsAfterWrong === 0,
-        `s08 all-wrong check reports "0 / 8 correct", key sealed and its rows unrendered (got "${cs.wrong}")`);
-    say(cs.noPerCardMutation, `s08 a check changes no per-card class, attribute or position`);
-    say(cs.seven === '7 / 8 correct' && cs.hiddenAtSeven && cs.keyRowsAtSeven === 0,
-        `s08 seven right reports "7 / 8 correct", key still sealed and unrendered (got "${cs.seven}")`);
-    say(cs.eight === '8 / 8 correct' && cs.revealed && cs.keyRowsRevealed === 8 && cs.gateDone,
-        `s08 the key unlocks, and renders, only at "8 / 8 correct" (got "${cs.eight}")`);
+    say(cs.deck === 8 && cs.hiddenAtLoad && cs.lockLiveAtLoad, `s08 card sort renders 8 cards, the key sealed and the lock live`);
+    say(/^Nothing placed yet\. Place all eight first, or use the other button/.test(cs.declined) && cs.sealedAfterDecline,
+        `s08 an empty lock is declined in words and opens nothing (got "${cs.declined}")`);
+    say(/^7 of 8 placed\. Place the other one first/.test(cs.seven) && cs.sealedAtSeven,
+        `s08 seven placed is declined and the key stays sealed and unrendered (got "${cs.seven}")`);
+    say(cs.readyWhenComplete && cs.locked === 'Locked. 7 of 8 match the key.' && cs.revealed && cs.keyRows === 8 && cs.marks === 8 && cs.frozen && cs.gateDone,
+        `s08 the lock freezes the sort, reports the count and opens all 8 key rows with the bucket beside each (got "${cs.locked}")`);
+    say(cs.again === cs.locked, `s08 a second press changes nothing`);
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForTimeout(400);
+    const csh = await page.evaluate(() => {
+      const $ = (id) => document.getElementById(id);
+      $('csShow').click();
+      return { out: $('csOut').textContent, open: !$('csKey').classList.contains('hidden'), rows: $('csKeyBody').querySelectorAll('.cskrow').length,
+        marks: $('csKeyBody').querySelectorAll('.mk2').length, lockOff: $('csCheck').disabled, cue: document.querySelector('[data-gate="g13"]').classList.contains('done') };
+    });
+    say(csh.open && csh.rows === 8 && csh.marks === 0 && csh.lockOff && !csh.cue && csh.out === 'Key shown. No sort was locked.',
+        `s08 the show button opens the key with no bucket, closes the lock and earns no cue`);
 
     /* s02: the sampler's weights render as percentages only at runtime, so a
        source grep can never see a retired Part K figure enter the DOM (the
@@ -310,14 +314,20 @@ for (const rel of LESSONS) {
         }
       };
       const one = () => { const r = document.querySelector('#s2dist .drow'); if (r) r.click(); };
+      /* Since 2026-12-09 the bars are drawn only after the learner locks two
+         predictions, so the drive locks first, the way a student would. */
+      document.querySelector('#s2p1 button').click();
+      document.querySelector('#s2p2 button').click();
+      document.getElementById('s2lock').click();
+      const drawn = document.querySelectorAll('#s2dist .drow').length;
       document.getElementById('s2reset').click();
       scan('0');
       for (let i = 1; i <= 6; i++) { one(); scan(String(i)); }
       document.getElementById('s2reset').click();
       scan('0 after reset');
-      return { bad, placed: document.getElementById('s2count').textContent };
+      return { bad, drawn, placed: document.getElementById('s2count').textContent };
     });
-    say(samp.bad.length === 0 && samp.placed === '0',
+    say(samp.bad.length === 0 && samp.placed === '0' && samp.drawn === 5,
         `s02 no retired Part K figure renders, and every distribution sums to 100 ranked (8 states)` +
         (samp.bad.length ? `\n        ${samp.bad.slice(0, 4).join('\n        ')}` : ''));
   }

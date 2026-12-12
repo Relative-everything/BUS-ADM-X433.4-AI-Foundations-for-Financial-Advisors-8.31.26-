@@ -273,7 +273,7 @@ const STUB = `  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>{{LABEL}} &middot;
 const BUDGET = `<!-- APXBUDGET:BEGIN generated-by=scripts/build-appendix.mjs -->
     <tbody>
 {{ROWS}}
-      <tr class="nosum"><td>Break</td><td>Posted as a clock time, not a duration</td><td class="n">15</td></tr>
+      <tr class="nosum"><td>Break</td><td>Ten minutes, posted as a clock time</td><td class="n">10</td></tr>
       <tr class="nosum"><td>Reserve</td><td>Transitions and overrun, inside the 180-minute block</td><td class="n">15</td></tr>
       <tr class="alloc"><td>Allocated</td><td>Core {{CORE_MIN}} + appendix {{APX_MIN}}; the core alone runs {{CORE_MIN}} minutes, {{HOUR}}</td><td class="n">{{TOTAL}}</td></tr>
     </tbody>
@@ -303,7 +303,7 @@ const MAP = `<!-- APXMAP:BEGIN generated-by=scripts/build-appendix.mjs -->
       <tr><td>Core</td><td>{{CORE_N}} sections, taught in every room</td><td class="n">{{CORE_MIN}}</td></tr>
       <tr><td>Appendix</td><td>{{APX_N}} optional sections, taken in place at the depth you set</td><td class="n">{{APX_MIN}}</td></tr>
       <tr><td colspan="2" style="${RIGHT}">Allocated instructional minutes</td><td class="n"><strong>{{TOTAL}}</strong></td></tr>
-      <tr><td colspan="2" style="${RIGHT}">Break, plus transition and overrun reserve</td><td class="n">30</td></tr>
+      <tr><td colspan="2" style="${RIGHT}">Break, plus transition and overrun reserve</td><td class="n">25</td></tr>
       <tr><td colspan="2" style="${RIGHT}">Block total, 6:00 to 9:00 PM</td><td class="n"><strong>180</strong></td></tr>
     </tbody>
   </table>

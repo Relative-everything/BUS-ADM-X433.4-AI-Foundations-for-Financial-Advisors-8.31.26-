@@ -10,6 +10,46 @@ Format: `## YYYY-MM-DD` with changes grouped by session.
 
 ---
 
+## 2026-12-12 · Every lesson and case page rebuilt for the 2027 term: you commit to an answer, then see the key
+
+Records in `docs/changes/2026-12-07-semester-overhaul/`; decisions D-157 to D-383; register rows
+DW-218 and DW-224 to DW-318. This is a summary; the page-by-page entry is drafted in that folder
+(`changelog-draft.md`) and will replace it (DW-317).
+
+### All sessions and case pages
+
+- **One way to answer, everywhere.** Every task asks you to commit to an answer first; the key
+  opens only after you do, or when you choose to show it, and the page says which happened.
+  Shift+U shows every key on a page at once.
+- **Sessions 1 to 5 each open with four multiple-choice recall questions** on what came before.
+- **Core time fits the plan.** Each session's core is about 60 minutes (Session 5 about 45),
+  measured from the words on the page and each task's stated time; secondary material moved into
+  closed panels or the appendix, and nothing was deleted. Every minute chip and case total is
+  reprinted at its measured figure.
+- **Controls are easier to tap on a phone**: buttons, tabs and switches are at least 40 px tall on
+  a 390 px screen, and wide tables and diagrams scroll inside their own box.
+- **The depth bar works the same on Sessions 1, 2, 4 and 5** (Session 3 follows, DW-307): one filled button, a status line with the
+  core and appendix minutes, and the remembered depth outlined while Core only is on.
+- **Glossaries call back earlier terms** in a "From earlier sessions" block, in the words the
+  earlier session used.
+- **Models and prices are current**: Claude Fable 5.2 is the top tier on every model list,
+  including the Case 2, 3 and 4 tables, with prices read from Anthropic's pricing page.
+- **Facts and sources were re-read.** Every volatile figure is in the facts registry with a
+  retrieval date; the record for SEC Rule 206(4)-7 now quotes the current eCFR text.
+
+### Case facts and readings
+
+- The Case facts panel's household map is drawn at full size, its tabs are 40 px tall on a phone,
+  and its title reads in the same form on all twelve pages. The readings card's video label now
+  says "watch in your own time".
+
+### Hub, README and maintainer guide
+
+- The hub's session cards describe each page's core, and its minute figures, README and
+  `MAINTAINING.md` agree with the pages (DW-312 records the final re-read still owed).
+
+---
+
 ## 2026-11-30 · Repository cleanup: stranded branch commits recorded; the changelog builder gains a check
 
 Records in `docs/changes/2026-11-30-repo-cleanup/`; decisions D-154, D-155. No lesson, case or

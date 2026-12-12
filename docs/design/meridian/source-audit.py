@@ -57,7 +57,7 @@ for p in pages:
         else: now = now.replace(a, b)
         if c != n: print('FAIL  %s  expected %d of the allowed substitution %r, found %s' % (p, n, a[:40], c)); bad += 1
         notes.append('%d colour value(s) undone' % n)
-    m = re.search(r'\n?<!-- OUTLINE:BEGIN v1 generated-by=scripts/build-outline\.mjs -->\n<script>\n[\s\S]*?\n</script>\n<!-- OUTLINE:END v1 -->\n', now)
+    m = re.search(r'\n?<!-- OUTLINE:BEGIN v\d+ generated-by=scripts/build-outline\.mjs -->\n<script>\n[\s\S]*?\n</script>\n<!-- OUTLINE:END v\d+ -->\n', now)
     if m:
         js = open(os.path.join(HERE, 'assets', 'outline.js'), encoding='utf-8').read().strip()
         if js not in m.group(0): print('FAIL  %s  the OUTLINE region is not assets/outline.js' % p); bad += 1

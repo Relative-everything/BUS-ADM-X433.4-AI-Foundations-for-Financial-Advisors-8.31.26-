@@ -109,11 +109,18 @@ try {
   out = (e.stdout || '') + (e.stderr || '');   /* exit 1 is expected; the output is the data */
 }
 
+/* The sweep globs every *.html under the repo, git-ignored folders included.
+   Folders git ignores are not part of the repository; keep this list equal to
+   verify-migration.mjs's walk: the directory lines of .gitignore, plus .claude,
+   Claude Code's local folder (ignored through .git/info/exclude), whose
+   worktrees are whole copies of this repository. */
+const IGNORED_TOP = new Set(['.git', 'node_modules', '.verify-shots', '.scratch', '__pycache__', '.claude']);
 const stale = [], fenceless = [], current = [];
 for (const line of out.split('\n')) {
   const m = line.match(/^(OK|STALE|FAIL)\b.*?(\/\S+)/);
   if (!m) continue;
   const rel = relative(REPO, m[2]);
+  if (rel.split('/').some((seg) => IGNORED_TOP.has(seg))) continue;
   if (line.startsWith('OK')) current.push(rel);
   else if (line.startsWith('STALE')) stale.push(rel);
   else fenceless.push(rel);

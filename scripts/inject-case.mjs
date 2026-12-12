@@ -133,6 +133,13 @@ export function buildBlock() {
   L.push('.case-tab{font-weight:400}');
   L.push('.case-tab.on{font-weight:700}');
   L.push('.case-mk{margin-right:6px;font-size:9px;vertical-align:1px}');
+  L.push('/* TAP TARGETS ON A PHONE (P9-RW2-06). At 390px the tabs, the two controls');
+  L.push('   above them and Show detail stood 26 to 33px tall, and the foot Close');
+  L.push('   (#caseClose, written after this span) 37px on the hub. The lesson-local');
+  L.push('   .case-tab rule is held the same in all twelve pages by verify-case check 4,');
+  L.push('   so the 40px floor is written here, later in the cascade, at the lessons\'');
+  L.push('   own 640px tap-target query. */');
+  L.push('@media (max-width:640px){.case-tab,.case-newtab,.case-dtl-btn,#caseClose{min-height:40px}}');
   L.push("/* THE DOCKED PANEL (2026-11-29). The case opens beside the lesson, not over");
   L.push("   it: no backdrop, no veil, and the page behind stays usable. These rules");
   L.push("   follow the shared sheet's #caseModal rules in the cascade and replace the");
@@ -151,7 +158,9 @@ export function buildBlock() {
   L.push("#caseModal .case-sources li{font-size:13px;line-height:1.5;margin:0 0 8px;overflow-wrap:anywhere}");
   L.push("#caseModal .case-sources a{color:var(--on)}");
   L.push("@media(min-width:1280px){body.case-docked{padding-right:min(420px,94vw)}}");
-  L.push("@media print{#caseModal,#caseModal.open{display:none}body.case-docked{padding-right:0}}");
+  /* Print gives a clean copy: the panel and its button stay off paper on every page,
+     whether the button floats or sits in a bar (hub H-22). */
+  L.push("@media print{#caseModal,#caseModal.open{display:none}#caseBtn{display:none!important}body.case-docked{padding-right:0}}");
   L.push('</style>');
   L.push('<div class="case-gen">');
   L.push('  <div class="case-actions">');
@@ -166,7 +175,9 @@ export function buildBlock() {
   L.push(indent(extract, 4));
   L.push('  </div>');
   L.push('  <div class="case-panel case-off" role="tabpanel" id="casePanelStruct" aria-labelledby="caseTabStruct" tabindex="0">');
-  L.push('    <p class="case-h">The household map and the timeline. Sheet 1 is who owns what and who each account passes to; Sheet 2 is the clocks from 2026 to 2044 with the Roth conversion window marked. Show detail opens the balance sheet by owner and the table of dates behind the bars.</p>');
+  /* What Show detail opens is said once, by the map's hint (CASE.md Part L),
+     just below the button; this line said it a second time (P9 S-06). */
+  L.push('    <p class="case-h">The household map and the timeline. Sheet 1 is who owns what and who each account passes to; Sheet 2 is the clocks from 2026 to 2044 with the Roth conversion window marked.</p>');
   L.push('    <div class="case-dtl"><button type="button" class="case-dtl-btn" id="caseDetailBtn" aria-expanded="false" aria-controls="caseDetail1 caseDetail2">Show detail</button></div>');
   L.push(indent(sheets[0].trim(), 4));
   L.push(indent(D1.join('\n'), 4));
@@ -365,17 +376,36 @@ export function buildBlock() {
   L.push('       stays visible. */');
   L.push("    n=copy.querySelectorAll('.case-detail');");
   L.push("    for(i=0;i<n.length;i++)n[i].className='case-detail';");
+  /* P9 S-06: the new tab had dropped the control and kept the map hint's
+     sentence that names it. */
+  L.push('    /* A sentence that points at the Show detail control goes with the');
+  L.push('       control, since the detail is already open here: the map hint');
+  L.push('       keeps its first sentence. A paragraph with nothing left goes too. */');
+  L.push("    n=copy.querySelectorAll('p');");
+  L.push("    for(i=0;i<n.length;i++){if(n[i].textContent.indexOf('Show detail')<0)continue;");
+  L.push("      var s=n[i].textContent.match(/[^.]+\\.?/g)||[],k=[],j;");
+  L.push("      for(j=0;j<s.length;j++)if(s[j].indexOf('Show detail')<0&&/\\S/.test(s[j]))k.push(s[j].replace(/^\\s+|\\s+$/g,''));");
+  L.push("      if(k.length)n[i].textContent=k.join(' ');else n[i].parentNode.removeChild(n[i])}");
   L.push("    n=copy.querySelectorAll('script');");
   L.push('    for(i=0;i<n.length;i++)n[i].parentNode.removeChild(n[i]);');
   L.push("    var css='',sheets=document.querySelectorAll('style');");
   L.push("    for(i=0;i<sheets.length;i++)css+=sheets[i].textContent+'\\n';");
   L.push("    var doc='<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">'+");
   L.push("      '<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">'+");
-  L.push("      '<title>The Cole Household \\u2014 case facts</title><style>'+css+");
+  /* The new tab's title takes a colon where it had an em dash (EDITORIAL D1;
+     DW-287), the form the panel's own aria-label above already uses. */
+  L.push("      '<title>The Cole Household: case facts</title><style>'+css+");
   L.push("      'body{background:var(--page);padding:34px 20px}'+");
   L.push("      '.case-standalone{max-width:900px;margin:0 auto;background:var(--card);'+");
   L.push("      'border-radius:14px;padding:30px 34px}'+");
   L.push("      '.case-panel{display:block}'+");
+  /* A phone keeps the new tab inside its width (hub H-23): the 34px and 20px
+     paddings, and the dates table's unbreakable cells, left the page 440px wide
+     in a 390px viewport. Narrower paddings, cells that may wrap, and a detail
+     table that scrolls inside its own box if it is still too wide. It follows
+     the rules it narrows, so it wins the cascade. */
+  L.push("      '@media(max-width:480px){body{padding:16px 8px}.case-standalone{padding:14px 12px}'+");
+  L.push("      '.case-detail{overflow-x:auto}.case-detail .case-num{white-space:normal}}'+");
   L.push("      '</style></head><body><main class=\"case-standalone\">'+");
   L.push("      '<h2 style=\"margin-bottom:6px\">The Cole Household</h2>'+");
   L.push("      '<p class=\"case-lede\">Synthetic case, classroom anchor only.</p>'+");

@@ -49,7 +49,7 @@ hits, the key is being persisted and the design has been violated. Do not add th
 console to Sessions 2 or 3: their exercises run on students' own client work,
 and the free tier's terms permit Google to train on what is submitted. Session 4
 carries it since 2026-09-27 for one reason, to show the request itself: its box
-(`LMBOX-S4:BEGIN v1`, a page-specific variant of the shared box markup) sends
+(`LMBOX-S4:BEGIN v2`, a page-specific variant of the shared box markup) sends
 only what the reader types, starts from the synthetic clean Prompt D, and says on
 its face that a free key is the training tier. Session 0.1 carried it until
 2026-10-12 and dropped it with the probes it ran (see "The live model console").
@@ -104,11 +104,12 @@ With the interactive-lesson-builder skill installed, run all three from the
 skill root. All must exit 0.
 
 ```bash
-python3 scripts/validate_lesson.py <repo>/session-N/index.html \
+python3 scripts/validate_lesson.py <repo>/session-N/index.html --minutes M \
   --case Cole --purge "Okonkwo,Reyes,Adaeze,Ilesanmi" \
   --require-timing --require-tagging
-python3 scripts/validate_lesson.py <repo>/session-5/index.html --minutes 125 ...   # Session 5 is 125 allocated
-python3 scripts/validate_lesson.py <repo>/session-0.1/index.html --minutes 57 ...  # the setup page is 57, self-paced
+# M is the figure in the Allocated row of the page's minutes table, core plus
+# appendix. On 2026-12-11: session-0.1 80 (self-paced, no appendix),
+# session-1 102, session-2 120, session-3 131, session-4 164, session-5 128.
 NODE_PATH=$(npm root -g) node scripts/validate_dom.js <repo>/session-N/index.html  # DOM mode needs jsdom resolvable from the skill's directory; without it the script runs static-only and says so
 python3 scripts/restyle_sweep.py <repo> --assets <repo>/docs/design/meridian/assets   # WRITE the fence, from the repository's style sheets (see "Shared styling")
 ```
@@ -120,7 +121,9 @@ Then the in-repo battery from the repo root, every one exiting 0 (`NODE_PATH=$(n
 `case-inventory --report-check`, `facts/build-facts-md --check`, `verify-case`,
 `verify-migration`, `verify-sources --check`, `verify-facts`, `verify-editorial`,
 `test-editorial-regions`, `test-case-viewer`, `verify-style`, `verify-stamps`,
-`test_live_console.js`, `verify-browser`, and `docs/next-term/checks.mjs`.
+`test_live_console.js`, `verify-browser`, `docs/next-term/checks.mjs`, and
+`docs/design/meridian/test-outline.mjs` (the outline's earning rule, in Chromium; it lives
+outside `scripts/` because it shares `css-rules.mjs` with the Meridian audits).
 
 **What the skill validator says that this repository does not act on** (decided
 2026-10-27, DW-189, DW-029, DW-030, DW-051, DW-065, DW-112, DW-116). The skill's
@@ -132,14 +135,19 @@ regressions:
 | Line | Where | Why it is red | Fix belongs |
 |---|---|---|---|
 | V2 *external request outside the fonts exception* | every page, one per footer citation link | the regex matches `<a href>`, which makes no request | skill |
-| V6 *distinct interactions (band 13-15)* | every lesson (17 to 22) | PEDAGOGY §4 uncaps the appendix; the band assumed a 150-minute flat page | skill, or a repo profile |
-| V6 *same component type in consecutive sections* | session-0.1 (prediction-commit), session-2 (builder-assembler, work-along-gate) | accepted as shipped 2026-10-27 (DW-094); pedagogy s3.5 says flag, not fix | nothing |
-| V5 timing | session-0.1 and session-5 without the `--minutes` flags above | the validator assumes 150 | the flags |
-| V4 *.conf chip(s) without data-src* | session-1 (3), session-2 (2) | the chips carry `data-fact` (a FACTS record) and no `data-src`; the validator predates FACTS | skill |
-| V8 *Shift+U override missing* and the DOM-mode Shift+U line, `#pnum` | session-2 | removed by instruction (DW-116); the label is `#ovr` elsewhere (DW-112) | skill |
+| V6 *distinct interactions (band 13-15)* | every lesson but session-0.1, which counts 14 (17 to 22 on 2026-12-12) | PEDAGOGY §4 uncaps the appendix; the band assumed a 150-minute flat page | skill, or a repo profile |
+| V5 timing | a lesson run without `--minutes` set to its Allocated row (above) | the validator assumes 150; no lesson allocates 150, because PEDAGOGY §4 leaves the appendix uncapped and §15 item 2 leaves the core-sum rule open | the flag, or a core-sum rule in the skill |
+| V4 *.conf chip(s) without data-src* | session-2 (2, the `zero-shot-definition` chips in appendix B6) | the chips carry `data-fact` (a FACTS record) and no `data-src`; the validator predates FACTS | skill, or a SOURCES.md record and `data-src` on both chips (`findings/P9-verify-S.md` S-08) |
+| `validate_dom.js` DOM mode, *#pnum did not flip to the revealed state* | every lesson, when jsdom resolves from the skill's directory (on 2026-12-12 it did not, and the script ran static-only) | the skill asserts `#pnum`, the label's name before the corpus renamed it `#ovr` (DW-112); no page carries an element `#pnum` | skill |
 | C2 em-dash INFO count | every page | counts the raw file and prints *policy unratified*; EDITORIAL D1 ratified it | skill |
 | `tokens.css:6` *instructor notes* | the STYLE fence, every page | skill-owned text (R4) inside a byte-exact fence | skill |
 | `pedagogy.md` s3.5 interleaving rule, uncited | the skill | the citation is `src-rohrer` (H) | skill |
+
+Two lines the table carried until 2026-12-12 pass on all six lessons that day
+and have left it: V6 *same component type in consecutive sections*
+(session-0.1's prediction-commit, session-2's builder-assembler and
+work-along-gate, accepted as shipped on 2026-10-27, DW-094) and V8 *Shift+U
+override missing* (session-2; see *`session-2` and Shift+U* below).
 
 The upstream requests are recorded here and nowhere else in this repository; the
 skill is not edited from here.
@@ -187,12 +195,13 @@ volatility, a re-verify window and the retired strings that must not appear on a
 served page. `scripts/verify-facts.mjs` fails on (a) any retired string in the
 hub, a lesson, a case page or an instructor note, (b) a high-volatility record
 whose `retrieved` date is older than its window relative to `--as-of` (14 days
-for `each-session`, 180 for `term-start`), and (c) a `data-fact="<id>"` chip or a
-`FACTS:<id>` note citing an id the registry does not hold. `--report` lists
+for `each-session`, 180 for `term-start`), (c) a `data-fact="<id>"` chip or a
+`FACTS:<id>` note citing an id the registry does not hold, and (d) an element marked
+`data-fact-date="<id>"` whose text is not that record's `retrieved` date. `--report` lists
 everything and exits 0; `--session N` narrows the scope to one session's files.
 
 ```bash
-node scripts/verify-facts.mjs                       # the gate: exit 1 on a, b or c
+node scripts/verify-facts.mjs                       # the gate: exit 1 on a, c or d; on b too with --as-of or --session
 node scripts/verify-facts.mjs --report              # every hit, exit 0
 node facts/build-facts-md.mjs                       # FACTS.json -> FACTS.md (generated; never hand-edit FACTS.md)
 node facts/build-facts-md.mjs --check               # exit 1 if FACTS.md is stale
@@ -207,14 +216,14 @@ pages the record's `applies_to` names. Commit `FACTS.json` and `FACTS.md`
 together. A record whose source is unreachable keeps its confidence at M or L
 and says so in `notes`; nothing is filled from memory (PEDAGOGY §1.11).
 
-**Red by design for `session-2`.** The Shift+U override was removed from
-`session-2` by instruction (DW-116), so the page has no `#ovr`, the override's
-label; its chrome carries `id="prog"`, the progress bar, and no label at all.
-`validate_dom.js` asserted `#pnum` when it was last run here, the label's name
-before the corpus renamed it `#ovr` (DW-112). An upstream fix that asserts
-`#ovr` instead will still be red for `session-2`, by design, as are
-`validate_lesson.py` V8 and the DOM-mode Shift+U line (DW-116). Read those
-lines as known, not as regressions.
+**`session-2` and Shift+U.** The Shift+U override was removed from `session-2`
+by instruction on 2026-09-13 (DW-116) and came back with the control standard,
+Decision 2 (D-261): on 2026-12-12 every lesson and case file carries `#ovr`,
+the override's label, and `validate_lesson.py` V8 passes on all six lessons.
+`validate_dom.js` still asserts `#pnum`, the label's name before the corpus
+renamed it `#ovr` (DW-112), so its DOM-mode Shift+U line is red on every
+lesson until the skill asserts `#ovr` (the table above). Read that line as
+known, not as a regression.
 
 ## The CASE.md v5.0 migration checks
 
@@ -244,10 +253,22 @@ node scripts/verify-case.mjs       # hash every injected block, and assert the
 node scripts/verify-migration.mjs  # retired facts, allowances, arithmetic, timing,
                                    # and the spine drift guard (check 20)
 node scripts/verify-browser.mjs    # DOM, handlers, flowchart, screenshots (Chromium)
-node scripts/test-case-viewer.mjs  # the case-facts viewer, in Chromium: focus trap,
-                                   # focus return, Escape, click-out, the veil, the
-                                   # non-colour tab state, and the new-tab Blob view
-                                   # opened for real with its requests recorded
+node scripts/test-case-viewer.mjs  # the case-facts panel on all twelve pages, in
+                                   # Chromium at 1280 px: one real button in
+                                   # persistent chrome that names the panel and
+                                   # its state; a labelled complementary panel,
+                                   # docked right, that hides nothing, takes focus
+                                   # and lets Tab walk out; the page making room;
+                                   # Escape inside closing it with focus back on
+                                   # the button, Escape in the page not; the
+                                   # button's second press and both Close buttons;
+                                   # the selected tab marked by weight, glyph and
+                                   # aria-selected, not colour alone; the Terms and
+                                   # Sources tabs only where the page has them; no
+                                   # JS error; and the new-tab Blob view opened for
+                                   # real with its requests recorded: the case and
+                                   # both map sheets, no script, no link, no
+                                   # request, no source list, no JS error
 node scripts/verify-style.mjs      # CHECK the managed style fence, see below
 node scripts/case-inventory.mjs --report-check   # the drift surface, and it must
                                    # not have grown. See "The case-fact drift
@@ -572,19 +593,35 @@ the dot rail. The hub and the case pages have none.
 ```bash
 node scripts/build-outline.mjs            # write the six lessons
 node scripts/build-outline.mjs --check    # exit 1 if a lesson would change or the six regions differ
-NODE_PATH=$(npm root -g) node docs/design/meridian/test-outline.mjs   # the behaviour, in Chromium
+NODE_PATH=$(npm root -g) node docs/design/meridian/test-outline.mjs   # the behaviour, in Chromium (part of the pre-push gate)
 ```
 
 | What | Where it comes from | Where it lands |
 |---|---|---|
-| The script | `docs/design/meridian/assets/outline.js` | `<!-- OUTLINE:BEGIN v1 ... -->` to `<!-- OUTLINE:END v1 -->`, just before the page's own `</body>` (before `</html>` in `session-5`, which never closes its body), byte-identical in all six |
+| The script | `docs/design/meridian/assets/outline.js` | `<!-- OUTLINE:BEGIN v2 ... -->` to `<!-- OUTLINE:END v2 -->`, just before the page's own `</body>` (before `</html>` in `session-5`, which never closes its body), byte-identical in all six |
 | The commit markers | `docs/design/meridian/outline-commits.json`, one entry per `data-task` | `data-commit` on a control that is in the markup; `data-commit-in="<selector>"` on the task root when a page script builds the control; `data-commit-needs` beside either |
 | The bar | nothing | an empty `<div id="topbar" data-outline-bar></div>` first in `<body>` on sessions 3 to 5, which float their controls and had no bar; `outline.js` writes the page's `<title>` into it |
 
 Rules for changing it:
 
 - **Never edit the region or a marker in a lesson.** Edit `outline.js` or the map
-  and run the generator. Bump `v1` in both markers when the markup contract changes.
+  and run the generator. Bump the version in both markers when the markup contract
+  changes; the generator replaces a region of any earlier version. It is `v2` since
+  2026-12-07 (below).
+- **`data-commit-needs` means every matched field, not any one of them** (v2). The
+  commit counts only when all the fields the selector matches, in the nearest block
+  around the control that holds one, carry text. So a task with two answer boxes and
+  one lock (Session 2's readme lines, the Session 0.1 baseline guess) earns its check
+  when both are written. To keep a later, optional field out of the test, put the
+  commit's own fields and its button in one wrapper.
+- **`data-empty` is the page script's way to say "nothing to commit yet"** (v2), for
+  an answer that is not text: ticks, toggles, the cells of a grid. The page's script
+  sets the attribute on the commit control while the answer is empty or incomplete
+  and removes it when it is not; `outline.js` gives no credit for a commit made while
+  it is present. The generator neither stamps nor strips it. A control that is
+  `disabled` until the answer is complete needs neither attribute.
+- **The meter** reads "N of M core min" on a lesson with an appendix and "About N min
+  left" on a page with none (`session-0.1`), where N counts the section on screen.
 - **A check is earned by a commit, never by a reveal.** The map names the lock,
   commit or check button where a task has one, the options where choosing is the
   commit, the bucket in a sorter, and `null` for a sandbox, an explorer or a copy
@@ -663,14 +700,14 @@ byte pairing between Sessions 0.1 and 1 ended with the fences.
 
 Three fenced blocks. Session 1 carries all three. Session 4 carries the first and
 the third byte-identical to Session 1's, and its own box under
-`LMBOX-S4:BEGIN v1`, because its copy teaches the request rather than a probe;
+`LMBOX-S4:BEGIN v2`, because its copy teaches the request rather than a probe;
 the element ids the call layer binds are the same in both:
 
 | Fence | Where in the file | What |
 |---|---|---|
 | `LMSTYLE:BEGIN v1` | After `/* STYLE:END */`, so the sweep never touches it | Console CSS |
-| `LMBOX:BEGIN v1` | First child of `.wrap` | Console markup |
-| `LM:BEGIN v1` | Inside the main IIFE, after the `all()` helper (Session 4 defines `all()` and `el()` just above the block) | Call layer |
+| `LMBOX:BEGIN v2` | First child of `.wrap` | Console markup |
+| `LM:BEGIN v2` | Inside the main IIFE, after the `all()` helper (Session 4 defines `all()` and `el()` just above the block) | Call layer |
 
 Page-specific wiring lives under a `LIVE HOOKS, page-specific` comment near the
 end of the same IIFE. **Session 1 has two `<script>` blocks** — the hooks must go
@@ -742,7 +779,9 @@ against the rendered page:
 - The selected tab is marked three ways that are not colour, plus
   `aria-selected`.
 - **The Terms tab.** A page that carries a glossary card marked `data-case-terms`
-  (Session 1 today) gets a third tab at load, and the card is moved into it.
+  (Sessions 1 to 4 on 2026-12-12; Session 5's glossary is not marked, so its
+  panel has Facts, Map and Sources only) gets a third tab at load, and the card
+  is moved into it.
   The card is still written in the page, so the generated block stays the same
   in every file and a page with no script shows the card where it was written.
   A new session's glossary needs only that attribute. (The script finds the card by
@@ -759,6 +798,11 @@ against the rendered page:
   asserts every `li[id^=src-]` is in the panel and none is left in the footer. A
   new page gets the tab by carrying the attribute. Sessions 2 and 4 keep one
   footer sentence pointing at the fabricated citation in the tab (PEDAGOGY 1.5).
+
+**The Map tab's two sheets** are drawn at 720 px and scroll sideways inside
+`.cole-flow` below that width; they are never scaled down (2026-12 measurement:
+scaled, the labels were 4.3 to 5.7 px at 390 px). Their source is `CASE.md`
+Part L; `scripts/case-flowchart.html` is generated by `build-case.mjs`.
 
 The panel's rules are emitted into the span and follow the shared sheet's
 `#caseModal` rules in the cascade. The shared sheet still carries the old
@@ -798,11 +842,19 @@ FAIL  layout  session-3/index.html  its 20 lesson-local .case-* rule(s) differ f
         missing here:  .case-src{font-size:13px;color:var(--muted);margin:16px 0 0}
 ```
 
-On 2026-10-13 the twelve agree on 20 rules. `#caseBtn.casefab` is outside the
-set, being no `.case-*` rule: today the button sits bottom right in the hub,
-`session-0.1`, 1 and 2 and the case files, and top right in 3 to 5, and the
-narrow-screen rules that move it are page-local. A layout change to the viewer is made in all
-twelve pages in one commit, or moved into `inject-case.mjs`.
+On 2026-10-13 the twelve agree on 20 rules, and on 2026-12-12 they still do.
+`#caseBtn.casefab` is outside the set, being no `.case-*` rule. On 2026-12-12
+the button (`#caseBtn`) sits at the right of the fixed top bar (`#topbar`) in
+`session-0.1`, 1 and 2 and the five case files, at every width. In sessions 3
+to 5 it is a `.casefab` in a fixed holder of its own at the top right
+(`.topbar-case`; `#casebar` on 4), which moves to the bottom of the screen at
+640 px and narrower: left on 3, right on 4 and 5. On the hub it is a `.casefab`
+floating at the top right (since 2026-12-10), hidden while the panel is open;
+at 480 px and narrower it is 40 px tall in a fixed strip that
+`#caseBtn.casefab~.wrap::before` draws, so the button must stay a sibling that
+comes before `.wrap` in the body. The narrow-screen rules that move it are
+page-local. A layout change to the viewer is made in all twelve pages in one
+commit, or moved into `inject-case.mjs`.
 
 ## The retrieval corpus lives in CASE.md
 
@@ -1017,16 +1069,20 @@ instructor's decision until the instructor revisits it.)
 > 2026-08-27 the instructor decided that Session 5 was a student presentation
 > meeting and no `session-5/index.html` was owed. **On 2026-10-02 the instructor
 > asked for the page** (kickoff in `docs/changes/2026-10-02-session-5-build/`),
-> and the later decision supersedes the earlier one: Session 5 is built at about
+> and the later decision supersedes the earlier one: Session 5 was built at about
 > 83% of the other sessions' allocated minutes (59 core + 66 appendix = 125,
 > after the 2026-10-04 interactivity pass added §07, the firm's skill library)
-> because student presentations shorten the class, and its logistics live in
-> `instructor-notes/session-5.md`, not on the page. No further session is owed;
-> the steps below are the record of how a session is added.
+> because student presentations shorten the class. Under PEDAGOGY v2.0 the
+> shortening sits in the core, about 45 minutes against about 60 (§4); on
+> 2026-12-11 the page allocates 128 (core 45 + appendix 83). Its logistics live
+> in `instructor-notes/session-5.md`, not on the page. No further session is
+> owed; the steps below are the record of how a session is added.
 
 1. Create `session-N/index.html`.
-2. Add a card in `index.html`, copying an existing one and removing the `soon`
-   class from the anchor.
+2. Add a card in `index.html`, copying an existing session card: its link is
+   `session-N/index.html`, and its paragraph names what the learner does in
+   each core section (D-311). No card carries a `soon` class any more; the
+   last went on 2026-10-02 and its rules on 2026-12-10 (D-314).
 3. Add the row to the session table in `README.md`.
 4. Note it in `CHANGELOG.md`, then run `python3 scripts/build-changelog.py` and
    commit both files. The generator regenerates the served page **and** runs
@@ -1119,6 +1175,11 @@ and neither substitutes for the other.
 |---|---|---|
 | `last_verified` | **The instructor read the source** and confirmed this repository's claims about it are still accurate. A human attestation. | **The instructor, and nothing else.** |
 | `last_retrieved` | A machine fetched the source. Records **when**, and never that anything is accurate. | Any re-pull. This is what *"update all live data points"* advances. |
+
+The FACTS registry's `retrieved` is the same kind of date as `last_retrieved`, and a
+page that prints it marks it `<span data-fact-date="<id>">7 December 2026</span>`, so
+that `verify-facts.mjs` check (d) fails whenever the printed date and the record's
+`retrieved` differ.
 
 **`last_verified` is EMPTY almost everywhere and that is the honest state.** It
 is not a backlog of missing data; it is the measurement. A populated

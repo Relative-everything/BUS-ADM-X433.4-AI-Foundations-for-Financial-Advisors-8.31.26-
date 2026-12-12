@@ -29,11 +29,11 @@
    "date": "2025-09-05",
    "url": "https://openai.com/index/why-language-models-hallucinate/",
    "minutes": 10,
-   "source_key": "src-kalai",
+   "source_key": "src-openai-hallucinate-post",
    "status": "tentative",
    "watch_before_class": false,
    "optional": false,
-   "confidence": "M"
+   "confidence": "H"
   },
   {
    "session": 1,
@@ -47,7 +47,7 @@
    "status": "tentative",
    "watch_before_class": false,
    "optional": false,
-   "confidence": "H"
+   "confidence": "M"
   },
   {
    "session": 1,
@@ -95,15 +95,15 @@
    "session": 2,
    "type": "reading",
    "title": "AI Fluency: Framework and Foundations, the Delegation and Description modules (free registration)",
-   "author": "Anthropic",
+   "author": "Dakan, R., Feller, J., and Anthropic",
    "date": "2025",
-   "url": "https://anthropic.skilljar.com/ai-fluency-framework-foundations",
+   "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations",
    "minutes": 20,
    "source_key": "src-anthropic-fluency",
    "status": "tentative",
    "watch_before_class": false,
    "optional": false,
-   "confidence": "M"
+   "confidence": "H"
   },
   {
    "session": 2,
@@ -117,7 +117,7 @@
    "watch_before_class": true,
    "optional": true,
    "status": "tentative",
-   "confidence": "L"
+   "confidence": "H"
   },
   {
    "session": 3,
@@ -190,7 +190,7 @@
    "status": "tentative",
    "watch_before_class": false,
    "optional": false,
-   "confidence": "M"
+   "confidence": "H"
   },
   {
    "session": 4,

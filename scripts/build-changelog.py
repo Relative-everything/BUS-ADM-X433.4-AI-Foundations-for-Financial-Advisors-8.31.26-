@@ -143,11 +143,11 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:22px;font-si
 </head>
 <body>
 <div class="wrap">
-<a class="back" href="../">&larr; Course hub</a>
+<a class="back" href="../index.html">&larr; Course hub</a>
 <div class="eyebrow">BUS ADM X433.4 &middot; UC Berkeley Extension</div>
 __BODY__
 <footer>
-<p>Generated from <code>CHANGELOG.md</code> by <code>scripts/build-changelog.py</code>. Regenerate and commit both files whenever the changelog changes.</p>
+<p>Generated from <code>CHANGELOG.md</code> by <code>scripts/build-changelog.py</code>.</p>
 </footer>
 </div>
 </body>

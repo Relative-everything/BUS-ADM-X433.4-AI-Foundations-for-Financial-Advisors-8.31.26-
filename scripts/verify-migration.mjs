@@ -36,7 +36,14 @@ function info(id, name, detail) { report.push(`----  ${id.padEnd(4)} ${name}\n  
 
 function walk(d, out = []) {
   for (const e of readdirSync(d)) {
-    if (e === '.git' || e === 'node_modules') continue;
+    /* Folders git ignores are not part of the repository: .verify-shots holds PNG
+       screenshots, and a regex over image bytes can match by chance. Keep this list
+       equal to the directory lines of .gitignore, plus .claude: Claude Code's local
+       folder, ignored through .git/info/exclude, whose worktrees are whole copies of
+       this repository (their CASE.md, CHANGELOG.md and audit/ would be read here as
+       if they were not registers). */
+    if (e === '.git' || e === 'node_modules' || e === '.verify-shots' || e === '.scratch' ||
+        e === '__pycache__' || e === '.claude') continue;
     const p = join(d, e);
     statSync(p).isDirectory() ? walk(p, out) : out.push(p);
   }
@@ -354,6 +361,9 @@ for (const [id, name, rxs] of [
     const r = rel(p);
     if (/\bOhio\b|\bDayton\b|QSBS|1202/i.test(r)) bad.push(`FILENAME ${r}`);
     if (isRegister(r)) continue;
+    /* A tracked binary is not prose either (check 1's rule): the FILENAME test
+       above still applies to it. */
+    if (/\.(png|jpe?g|gif|webp|pdf|zip|woff2?|ttf|ico)$/i.test(r)) continue;
     const t = text(p);
     for (const rx of rxs) { rx.lastIndex = 0; let m;
       while ((m = rx.exec(t))) bad.push(`${r}:${t.slice(0, m.index).split('\n').length}  ${m[0]}`); }
