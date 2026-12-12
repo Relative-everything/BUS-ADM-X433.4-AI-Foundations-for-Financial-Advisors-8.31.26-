@@ -1634,7 +1634,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <textarea id="c3List" placeholder="1. What, owner, date (turn 5)" aria-describedby="c3Msg"></textarea>
     <p class="bqq" id="c3NQ" style="margin-top:14px">Before you lock: the advisor pastes the transcript into the tool with three words of turn 5, &ldquo;the sale scenario&rdquo;, held back. If those three words went in, which action item would the tool write differently?</p>
     <div id="c3N" class="pkrow col" role="group" aria-labelledby="c3NQ"></div>
-    <div class="row" style="margin-top:12px"><button type="button" class="btn" id="c3Lock" data-empty data-commit data-commit-needs="textarea">Lock my list</button><button type="button" class="btn ghost mini" id="c3Show">Show the key without answering</button><span class="mono dim" id="c3Msg" role="status" aria-live="polite" style="font-size:var(--fs-label)">Write at least one line to lock.</span></div>
+    <div class="row" style="margin-top:12px"><button type="button" class="btn" id="c3Lock" data-empty data-commit data-commit-needs="textarea">Lock both</button><button type="button" class="btn ghost mini" id="c3Show">Show the key without answering</button><span class="mono dim" id="c3Msg" role="status" aria-live="polite" style="font-size:var(--fs-label)">Write at least one line and pick one action item to lock.</span></div>
     </div>
   </div>
 
@@ -2915,7 +2915,7 @@ var BRIDGE=[
  var TA=$('c3List'),GO=$('c3Lock'),MS=$('c3Msg'),R=$('c3Reveal'),T=$('c3Tally'),NO=$('c3NOut'),done=false;
  if(!TA||!GO||!R||!T)return;
  var C3Q=['The beneficiary form','The Roth re-run','Ryan\u2019s 529 question','None of them'],C3L=['the beneficiary form','the Roth re-run','Ryan\u2019s 529 question','none of them'],C3K=1;
- var NP=mkPick($('c3N'),C3Q,{});
+ var NP=mkPick($('c3N'),C3Q,{change:upd});
  var MK=['Same call','Different call','Not on my list'],SYM=['✓','≠','○'],marks=[];
  [].slice.call(R.querySelectorAll('.c3mk')).forEach(function(sp,r){marks[r]=mkPick(sp,MK,{change:tally})});
  function tally(){
@@ -2934,7 +2934,7 @@ var BRIDGE=[
   else if(n===2)fb='The Roth re-run. Turn 6 is Meg\u2019s question, and nothing in it was held back. The three words sit in David\u2019s request to re-run the numbers; put back, they would name a second scenario in that task, and the tool would learn of the sale David confided in turn 3.'+tail;
   else if(n===3)fb='Three words are enough. They name the sale, so the Roth re-run task would name its second scenario, and the tool would learn of the sale David confided in turn 3.'+tail;
   else fb='The Roth re-run. Put back, the three words would name a second scenario in that task, and the tool would learn of the sale David confided in turn 3.'+tail;
-  NO.innerHTML='<span class="striplab">The action item the three words would change: the key is filled. '+(n<0?'No pick given.':'You picked '+C3L[n]+'.')+'</span>'+
+  NO.innerHTML='<span class="striplab">The action item the three words would change: the key is filled. '+(n<0?'Shown without an answer.':'You picked '+C3L[n]+'.')+'</span>'+
    strip(C3Q.map(function(q,i){var k=i===C3K,y=i===n;return {t:esc(q),s:(k?'\u2713 key':'')+(k&&y?', ':'')+(y?'you':''),c:(k?'k':'')+(y?' y':'')+(y&&!k?' w':'')}}))+'<p>'+fb+'</p>';
  }
  function open(ans){
@@ -2942,15 +2942,21 @@ var BRIDGE=[
   MS.textContent=ans?'Locked. Your list cannot change now. Read the comparison below.':'Key shown without an answer.';
   count(ans);R.style.display='block';tally();
  }
- TA.addEventListener('input',function(){
+ /* The lock needs both halves, a written line and the question's pick; it declines either half
+    missing in words that name it (J-V03, 2026-12-12). data-empty keeps the outline from counting
+    a declined press. */
+ function hasList(){return TA.value.replace(/\s+/g,'').length>0}
+ function upd(){
   if(done)return;
-  var has=TA.value.replace(/\s+/g,'').length>0;
-  setEmpty(GO,!has);
-  MS.textContent=has?'Ready. Answer the question if you have not, then press the button.':'Write at least one line to lock.';
- });
+  var l=hasList(),p=NP.one()>=0;
+  setEmpty(GO,!(l&&p));
+  MS.textContent=l&&p?'Ready to lock.':l?'Pick one action item to lock: you have a list.':p?'Write at least one line to lock: you have a pick.':'Write at least one line and pick one action item to lock.';
+ }
+ TA.addEventListener('input',upd);
  GO.addEventListener('click',function(){
   if(done)return;
-  if(!TA.value.replace(/\s+/g,'').length){MS.textContent='Write at least one line first, or use the other button to see the key without answering.';return}
+  var l=hasList(),p=NP.one()>=0;
+  if(!l||!p){MS.textContent=(!l&&!p?'Write at least one line and pick one action item first':!l?'Write at least one line first: you have a pick':'Pick one action item first: you have a list')+', or use the other button to see the key without answering.';return}
   open(true);
   focusOn(R);
   if(typeof mark==='function')mark('gCase');

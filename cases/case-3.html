@@ -1961,7 +1961,7 @@ Write a short email from the advisor to Meg and David Cole after their annual re
   </ol>
   <p style="font-size:var(--fs-small);margin-top:26px">Confidence labels: <span class="conf h">H</span> directly verified against the cited source. <span class="conf m">M</span> reported by a secondary source or derived from a stated relationship. <span class="conf l">L</span> illustrative construction, not a published figure.</p>
   </div>
-  <p class="stamp">Case File 3 &middot; file as of 31 December 2026 &middot; captures dated 2026-10-12. Last updated 2026-12-11. <a href="../changelog/index.html">What changed</a></p>
+  <p class="stamp">Case File 3 &middot; file as of 31 December 2026 &middot; captures dated 2026-10-12. Last updated 2026-12-12. <a href="../changelog/index.html">What changed</a></p>
   </div>
 </footer>
 
@@ -2088,7 +2088,7 @@ function wireLock(cfg){
   O.className='readout on';O.innerHTML=h;
  }
  lk=wireLock({lock:$('ordLock'),show:$('ordShow'),msg:$('ordMsg'),out:O,gate:'gbrief',reveal:reveal,empty:function(){return ord.length<5},
-  emptyMsg:'Number all five steps first, or use the other button to see the file’s order without answering.'});
+  emptyMsg:'Number all five steps first, or use the other button to see the key without answering.'});
 })();
 
 setTimeout(scrollers,0);
@@ -2236,7 +2236,7 @@ document.addEventListener('click',function(e){
   var pr=$('mailPair');if(pr)pr.classList.remove('cf-pre');
  }
  wireLock({lock:$('mailLock'),show:$('mailShow'),msg:$('mailMsg'),out:O,gate:'gmail',reveal:reveal,empty:function(){return P.get().length===0},
-  emptyMsg:'Mark at least one sentence first, or use the other button to see the advisor\u2019s flags without marking.'});
+  emptyMsg:'Mark at least one sentence first, or use the other button to see the key without answering.'});
 })();
 
 /* ===== 4 how it was built: would the model have caught it (estimate-then-reveal) =====
@@ -2260,7 +2260,7 @@ document.addEventListener('click',function(e){
   O.className='readout on';O.innerHTML=h;$('c1Para').classList.remove('hidden');
  }
  wireLock({lock:$('c1Lock'),show:$('c1Show'),msg:$('c1Msg'),out:O,gate:'gbuilt',reveal:reveal,empty:function(){return PK.some(function(p){return p.one()<0})},
-  emptyMsg:'Pick a number for each of the four lines first, or use the other button to see the three runs without answering.'});
+  emptyMsg:'Pick a number for each of the four lines first, or use the other button to see the key without answering.'});
 })();
 
 /* ===== 6 continue: one line to carry into the lesson (prediction-commit, lock and compare) ===== */
