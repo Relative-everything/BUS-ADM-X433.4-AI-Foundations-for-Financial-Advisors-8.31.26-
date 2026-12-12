@@ -110,3 +110,14 @@ Resumed 2026-12-11 by a second reviewer after the first stopped at a usage limit
 - Where: `cases/case-2.html` `#next` line 1814.
 - What: "The lesson opens on these same four statements and asks you again which citation is wrong." Session 2 opens with the four retrieval questions on Session 1 (7 minutes), then the four statements in §01. Session 2's own closing pointer gets this right for Session 3 ("opens with four retrieval questions and then Case 3").
 - Fix: "The lesson opens with four questions on Session 1, then these same four statements, and asks you again which citation is wrong."
+
+## Working log, continued (second reviewer, from Case 3)
+
+### Case 3 (1280), read in full and every task done (`walk-B/r2/js/c3b.js`, results `walk-B/r2/out/c3b-1280.md`, branches `walk-B/r2/out/c3b-branches-1280.md`)
+
+- Order followed: Case 2's close, then Session 2's close ("opens with four retrieval questions and then Case 3"), then this page. Header: "This file 29 minutes, then Session 3" (3 + 6 + 5 + 12 + 2 + 1 = 29).
+- Answers given (a different first attempt from the first reviewer's): order in the file's sequence (correct, the reason given); a six-line list from memory with the 529 and a beneficiary review as Advisor tasks, Ruth's care as a task for Meg, Emma's debt written in as a note and "include David's sale scenario" inside the re-run task, count 4; marks different, different, same, same, same, different; email sentences 4, 7 and 9 (caught 1 of 3, each unflagged mark answered with a reason); model-check estimates 3, 3, 2, 1 (2 of 4, each miss explained); check y, n, y, y, n (4 of 5, the miss explained); closing sentence "commits to an action with an owner and a deadline".
+- Branches tried on fresh pages: confidences last, email first, both drafts before either check, the list checked before it is drafted, and "Show the key without answering" on all six tasks. Every branch gives its own reason. 0 console errors, Google Fonts only, storage 0 at 1280.
+- P7 and verify-J items checked as a learner alone: t-mail key is 6, 7 and 8 with reasons (S3-P7-23 fixed); t-c1 summary "Two hits, one miss, and one hit that is bad advice" (S3-P7-24 fixed); the t-case lock refuses a list without a count ("Pick a count first", first run) (fixed).
+- The page models pasting the transcript into a tool and keeps every name in it (WB-13). The count feedback tells me "The model's first plain attempt did what you did" about two lines I did not write (WB-17). The comparison note says the verdicts "can differ" from the lesson's; they do not (WB-18).
+
