@@ -3351,6 +3351,8 @@ details.fold>.foldin>ul.pts{margin:0}
 #bridge4 .qbtns button.picked.ok{background:var(--on);border-color:var(--on);color:var(--on-primary);opacity:1}
 .ytag{font-weight:600;white-space:nowrap}
 .gline{font-size:var(--fs-small);line-height:1.5;margin:10px 0 0}
+/* the depth bar, as Session 1 (CO-19): one filled button, the one in force; while Core only is on, the depth it falls back to is outlined */
+#tierbar button.mem{border-color:var(--gold);color:var(--gold)}
 .strip4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0 0}
 .strip4 .sc{border:2px solid var(--on);border-radius:var(--radius-sm);padding:8px 6px;font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;text-align:center;line-height:1.35}
 .strip4 .sc small{display:block;font-weight:400;color:inherit;opacity:.85}
@@ -3913,10 +3915,11 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <div id="tierbar">
     <span class="tl">Appendix depth</span>
     <button data-level="0">Foundational</button>
-    <button data-level="1" class="on">+ Standard</button>
+    <button data-level="1">+ Standard</button>
     <button data-level="2">+ Advanced</button>
     <button class="core on" data-core>Core only</button>
   </div>
+  <p class="dim mono" id="tierOut" style="font-size:var(--fs-label);letter-spacing:.04em;margin:9px 0 0"></p>
 </div>
 
   <div class="panel" id="bridge4" data-task="t-s0" data-comp="retrieval-bridge" data-commit-in="button.btn.sel">
@@ -5902,7 +5905,7 @@ document.addEventListener('keydown',function(e){
      this the override fired from inside a text box, and a capital U revealed
      every withheld panel. */
   var ae=document.activeElement,tg=(ae&&ae.tagName)||'';
-  if(tg==='TEXTAREA'||tg==='INPUT'||(ae&&ae.isContentEditable))return;
+  if(tg==='TEXTAREA'||tg==='INPUT'||tg==='SELECT'||(ae&&ae.isContentEditable))return;
   if(e.shiftKey&&(e.key==='U'||e.key==='u')){
     /* one-way (control standard, 2026-12-10, as session-5): the first press opens every key through the same
        path as its "Show the key without answering" control, and the label says so; a second press does
@@ -12298,24 +12301,38 @@ window.__coreMins=60;
   var cards=[].slice.call(document.querySelectorAll('a.apxcard'));
   var ORDER=['foundational','standard','advanced'];
   var level=1, coreOnly=true;    /* core only at load; "+ Standard" is the depth the bar falls back to */
+  function minutes(el){var m=el.querySelector('.mins');return m?(parseInt(m.textContent,10)||0):0}
   function idOf(a){var h=a.getAttribute('href')||'';return h.charAt(0)==='#'?h.slice(1):''}
   function apply(){
     document.body.classList.toggle('core-only',coreOnly);
+    /* CO-19, as Session 1 (P7-27): one filled button, the one in force; while Core only is on,
+       the depth it falls back to is drawn as an outline (class mem); aria-pressed on all four. */
+    [].slice.call(bar.querySelectorAll('button[data-level]')).forEach(function(x){var me=parseInt(x.dataset.level,10)===level;
+      x.classList.toggle('on',me&&!coreOnly);x.classList.toggle('mem',me&&coreOnly);x.setAttribute('aria-pressed',me&&!coreOnly?'true':'false')});
+    [].slice.call(bar.querySelectorAll('button.core')).forEach(function(x){x.classList.toggle('on',coreOnly);x.setAttribute('aria-pressed',coreOnly?'true':'false')});
+    var shown=0,mins=0;
     apx.forEach(function(sec){
       var t=sec.dataset.tier||'standard';
-      sec.classList.toggle('dim',ORDER.indexOf(t)>level);
+      var inScope=ORDER.indexOf(t)<=level;
+      sec.classList.toggle('dim',!inScope);
+      if(inScope){shown++;mins+=minutes(sec)}
     });
     cards.forEach(function(a){
       var sec=document.getElementById(idOf(a));
       a.classList.toggle('dim', !!(sec&&sec.classList.contains('dim')));
     });
+    var out=document.getElementById('tierOut');
+    if(out){
+      out.textContent = coreOnly
+        ? 'Core only: appendix hidden. '+(window.__coreMins||0)+' core minutes.'
+        : shown+' of '+apx.length+' appendix sections in scope \u00b7 '+mins+' appendix minutes \u00b7 '+
+          (window.__coreMins||0)+' core minutes \u00b7 '+((window.__coreMins||0)+mins)+' total.';
+    }
   }
   bar.addEventListener('click',function(e){
     var b=e.target.closest('button'); if(!b) return;
-    if(b.dataset.core!==undefined){ coreOnly=!coreOnly; b.classList.toggle('on',coreOnly); }
-    else { level=parseInt(b.dataset.level,10); coreOnly=false;
-      [].slice.call(bar.querySelectorAll('button.core')).forEach(function(x){x.classList.remove('on')});
-      [].slice.call(bar.querySelectorAll('button[data-level]')).forEach(function(x){x.classList.toggle('on',x===b)}); }
+    if(b.dataset.core!==undefined){ coreOnly=!coreOnly; }
+    else { level=parseInt(b.dataset.level,10); coreOnly=false; }
     apply();
   });
 
@@ -12327,10 +12344,7 @@ window.__coreMins=60;
     var sec=document.getElementById(id);
     if(!sec||!sec.classList.contains('apx')) return;
     var want=ORDER.indexOf(sec.dataset.tier||'standard'); if(want<0) want=1;
-    if(coreOnly||level<want){ coreOnly=false; level=Math.max(level,want);
-      [].slice.call(bar.querySelectorAll('button.core')).forEach(function(x){x.classList.remove('on')});
-      [].slice.call(bar.querySelectorAll('button[data-level]')).forEach(function(x){x.classList.toggle('on',+x.dataset.level===level)});
-      apply(); }
+    if(coreOnly||level<want){ coreOnly=false; level=Math.max(level,want); apply(); }
     sec.scrollIntoView();
   }
   apply();
