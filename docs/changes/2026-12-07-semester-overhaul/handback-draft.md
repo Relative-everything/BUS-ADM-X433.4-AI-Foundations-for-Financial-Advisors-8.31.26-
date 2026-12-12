@@ -19,6 +19,19 @@ are not in it, and some questions below may be settled or sharpened by what they
 record. Each question names its register row in `docs/deferred-work.md` where it has
 one.
 
+On 2026-12-12 the records pass RR1 added the questions of Passes I, J, K, RH and RS,
+all merged by `0fdd345` (`passes/pass-I-handback.md`, `pass-J-handback.md`,
+`pass-K-handback.md`, `pass-RH-handback.md` and `pass-RS-handback.md`), and those of
+two self-paced walkthroughs: A, of the hub, Session 0.1, Session 1 and Case 1 at
+`4476b2e` (`findings/P9-walk-A.md`), and C, of Case 4 and Session 4 at `8832580`
+(`findings/P9-walk-C.md`). The corrections in the verifications of Passes I, K, RH and
+RS (`findings/P9-verify-I.md`, `P9-verify-K.md`, `P9-verify-RH.md` and
+`P9-verify-RS.md`) are applied. The verification of Pass J was not finished, so the
+Session 3 entries may change with it. Pass L, and the passes that take up the
+walkthroughs' findings and the verifiers' residuals, were still running; their
+hand-backs are not in it. Where a later pass asked a question an entry already held,
+the entry names both records and the question is asked once.
+
 ## Part 1. Questions for the instructor, by page
 
 Each entry gives the question, the options the records name, the evidence, and the
@@ -55,6 +68,21 @@ record it comes from.
   with it (D-251 lowered it on a premise B31 had already answered). A07 also read
   what a usage credit is; Pass H left that clause a visible gap and asks whether a
   live read should supply it, so it is question 0.1.1.
+- Pass K asked again for the Illinois statute (open item 4: the phrase "in the most
+  expedient time possible and without unreasonable delay" word for word, and which
+  section holds the Attorney General threshold of more than 500 residents). Browser
+  read B31 answers both: 815 ILCS 530/10(a) holds the phrase and (e)(2) the threshold,
+  read on ilga.gov on 2026-12-08. What remains is DW-245's step: `src-il-pipa` back to
+  H with B31's retrieval note, and Case 4's chip with it; the record is still M at
+  `0fdd345`, though Pass K merged at `8832580`.
+- Walkthrough A's question 7 (WA-07), whether Session 2's bridge should be confirmed
+  after the merge, because at `4476b2e` two of its items asked about Session 1's
+  appendix: Pass I's bridge, merged at `d8f609b`, is four items on Session 1's core
+  (D-321), and its verifier found every keyed answer following from its anchor there
+  (`findings/P9-verify-I.md`, check 6).
+- Pass I's request to re-record Session 2's editorial baseline (open item 4) fell
+  under your standing instruction of 2026-12-09 and was done after the merge (DW-288,
+  and DW-289 for Session 3).
 
 ### Session 0.1
 
@@ -112,7 +140,10 @@ Help improve Claude, waits on C05.
   adviser's recommending that David convert part of his rollover IRA to Roth), which
   fall inside the usage policy's finance definition?
 - Options: name the documents inside, and a key goes into the notes or the reveal;
-  or keep the task keyless, as the notes now say.
+  or keep the task keyless, as the notes now say (D-196). Walkthrough A adds a third,
+  for a learner working alone: "a learner alone has no one to argue with. Would a
+  worked reading of item 3, the conversion memo, in the appendix keep the ruling's
+  intent?"
 - Evidence: FACTS `anthropic-usage-policy-2026-11-12` quotes the high-risk finance
   use as "a personalized recommendation to buy, sell, hold, or allocate among
   specific investment products, such as securities, funds, digital assets, or
@@ -121,7 +152,7 @@ Help improve Claude, waits on C05.
   script says "which of them the vendor's definition covers is a reading of a
   contract, and the instructor owns that answer".
 - Record: Pass C call 13 and open item 2 (`c712890`); carried as Pass H open item 2
-  (`dbcbbe3`).
+  (`dbcbbe3`); `findings/P9-walk-A.md`, question 4.
 
 **1.2 Is Case 1's "would fall on the household" a second finding?** (DW-232)
 - Question: the captured summary says "so any gap in Ruth's savings would fall on
@@ -163,10 +194,12 @@ Help improve Claude, waits on C05.
   number "a model could compute correctly and still get wrong, because it computed
   the wrong thing", or its checkbox, "Mine is the same kind of error: right
   arithmetic, wrong quantity": the Dunmore figure is the right quantity, recomputed
-  where it should have been copied. The fix it proposes presents the line as a second
-  kind of error, or drops it from that key (H-V05, not applied at `4476b2e`).
+  where it should have been copied. The fix it proposed presents the line as a second
+  kind of error, or drops it from that key (H-V05). Pass RH dropped it (`3a289e4`,
+  D-372); whether it stays dropped is question 1.10.
 - Record: `findings/P7-cohesion.md` D-02 ("Instructor's call"); Pass H call 17
-  (`dbcbbe3`), applied in `ce84af8` (D-301); `findings/P9-verify-H.md` H-V05.
+  (`dbcbbe3`), applied in `ce84af8` (D-301); `findings/P9-verify-H.md` H-V05; Pass RH
+  call 5 (`0237969`).
 
 **1.5 Is Case 1's timeline right?** (DW-235, C1-07)
 - Question: the brief says "Intake meeting: January 2026", the file and the letter
@@ -190,8 +223,20 @@ Help improve Claude, waits on C05.
   check" (Pass C); the Phase 7 review adds A9 task 4's ten-year rule wording, which
   no record backs.
 - Options for A9: a source record for each, or the sentence rewritten or cut.
+- Walkthrough A adds one to the `s14c` read (WA-06): "should the regulator paragraph
+  name the adviser's fiduciary duty to disclose material facts and the CFP Board's
+  Standards, and not only FINRA Notice 24-09?" The page answers "Does Meg have to be
+  told?", for the regulator, only with "Nothing in FINRA Regulatory Notice 24-09
+  requires disclosure of AI use to a client ... So the question is not what the rule
+  requires."; "fiduciary", "CFP Board" and "material fact" appear nowhere in Session 1
+  at `4476b2e`. The walk proposes one sentence after the FINRA line, in your words and
+  sourced, for example "For an investment adviser the open question is whether AI use
+  is a material fact the fiduciary duty requires you to disclose; [what the SEC and
+  the CFP Board have said, sourced].", with "what you would want on the record" kept
+  after it.
 - Record: Pass C legal list (`c712890`); `findings/P7-session-1.md`, "What could not
-  be checked"; the IRMAA gloss carried as Pass H open item 4 (`dbcbbe3`), unchanged.
+  be checked"; the IRMAA gloss carried as Pass H open item 4 (`dbcbbe3`), unchanged;
+  `findings/P9-walk-A.md` WA-06 and question 2.
 
 **1.7 Session 1 A10: use the FINRA rule table, or keep the matcher as the diagnostic?** (DW-272)
 - Question, as Pass H put it: "add one rule-matching item per FINRA row and teach
@@ -238,6 +283,75 @@ Help improve Claude, waits on C05.
 - Record: Pass H open item 8 and proposed row 6 (`dbcbbe3`);
   `findings/P7-session-1.md` P7-15.
 
+**1.10 Case 1 section 6: one Cole example or two?** (DW-301)
+- Question, as Pass RH put it: "Case 1 section 6 now compares the learner's line with
+  one example from the Cole file, the 15-year subtraction. The second example (the
+  Dunmore stock's share recomputed instead of copied) was dropped because it is a
+  different error from the one the task and its checkbox ask for, and section 4's
+  matcher already teaches it. Keep it dropped, or restore it as a second kind of error
+  and widen the checkbox to 'Mine is one of these: right arithmetic on the wrong
+  quantity, or a figure recomputed that should have been copied'?"
+- Options: (a) keep it dropped; (b) restore it with the widened checkbox.
+- Evidence: the task asks for a number "a model could compute correctly and still get
+  wrong, because it computed the wrong thing", and its checkbox reads "Mine is the
+  same kind of error: right arithmetic, wrong quantity"; a widened checkbox would
+  accept either error and stop testing that distinction (Pass RH call 5). The
+  verifier of Pass RH found H-V05 fixed by the second of its two options (D-372). The
+  reading of the Dunmore figure itself is question 1.4.
+- Record: Pass RH call 5 and open item 1 (`0237969`), applied in `3a289e4`;
+  `findings/P9-verify-H.md` H-V05.
+
+**1.11 Section 04's sort: is "Nonpublic personal information" the bucket's label?** (WA-04)
+- Question, as walkthrough A put it: "Session 1 section 04: is 'Nonpublic personal
+  information' the label you want for a relative's loan, an adult child's debt and an
+  employer's confidence? Or should it be 'Confidential: never enters a third-party AI
+  tool', with NPI as one kind?"
+- Options: (a) keep the label; (b) rename the bucket "Confidential: never enters a
+  third-party AI tool", with nonpublic personal information as one kind.
+- Evidence: at `4476b2e` the bucket reads "Nonpublic personal information: Never
+  enters a third-party AI tool", and its key files "A third party's financial
+  information, learned through a power of attorney" and "An adult child's debt,
+  disclosed in confidence" under it. A learner strong on regulation reads NPI as the
+  Regulation S-P term and asks whether a non-customer's information is a customer's
+  NPI; the page does not say. The gloss of the term is question 1.8.
+- Record: `findings/P9-walk-A.md` WA-04 and question 1.
+
+**1.12 Case 1's model readme: what may it say about real client data?** (WA-03)
+- Question, as walkthrough A put it: "Case 1's model readme: may it describe real,
+  pseudonymized use on a personal Pro plan? Or should it carry the sentence in your
+  Session 1 notes (line 172): that a personal account is untenable for client work
+  because of Reg S-P, Rule 204-2 and firm policy?"
+- Options: (a) the readme as it stands; (b) the notes' sentence on the page. The walk
+  proposes, with chips from FACTS `ai-policy-requirement` and `reg-sp-compliance`:
+  "Real client information goes into a tool only where your firm's written policy
+  allows that tool and plan. A personal plan sits outside the firm's oversight of its
+  service providers (Regulation S-P) and outside its books and records (Rule 204-2).
+  Pseudonymized data is still client data while the key exists.", and TOOL, PLAN
+  saying that the Pro plan is for this synthetic case only.
+- Evidence: the page tells the learner to "copy it as a model for your own"; the
+  readme runs the workflow on claude.ai under a personal Pro plan and ends "Remove or
+  pseudonymize before real use ... Before you paste anything real, check what your
+  plan does with conversations." Session 0.1 says "no real client information goes
+  into a consumer chat, in this course or after it. Your firm's policy decides what
+  may go into any tool, before the vendor's terms do." By the walk's reading, PEDAGOGY
+  1.13 asks for three things the readme does not say: firm policy first, Regulation
+  S-P service-provider oversight, and pseudonymized data still client data while the
+  key exists.
+- Record: `findings/P9-walk-A.md` WA-03 and question 3.
+
+**1.13 Session 1's RMD talk box: one sourced line on why 75?** (WA-12; DW-268)
+- Question, as walkthrough A put it: "Session 1's RMD talk box: may it carry one
+  sourced line on why 75 for a 1968 birth, reusing Session 2's T.D. 10001 record?"
+- Options: (a) add it; the walk proposes "75, because she was born after 1959; 70½,
+  72 and 73 are the earlier versions a model has also read.", with an H chip on the
+  record Session 2 cites; (b) leave the box as it is.
+- Evidence: at `4476b2e` the box (`#rmdKey`, section 03) says the age at which Meg's
+  RMDs start "has one right answer" and shows only "The Cole case file has 75 for
+  Meg. L"; the L chip ("illustrative construction, not a published figure") undercuts
+  "one right answer", and a learner who said 73 gets no reason. The T.D. 10001 cohort
+  is among the sentences of question 2.3.
+- Record: `findings/P9-walk-A.md` WA-12 and question 6.
+
 ### Session 2 and Case 2
 
 **2.1 Statement B: what is the authority for the in-plan conversion's tax point?** (DW-239)
@@ -249,8 +363,12 @@ Help improve Claude, waits on C05.
   another provision is the authority: name it; (c) leave B printed as unverified.
 - Evidence: Form 8606's page, read 2026-12-08, lists "Conversions from traditional,
   SEP, or SIMPLE IRAs to Roth IRAs" and no in-plan conversion. The page prints B as
-  "unverified, not shown wrong and not shown right" with the gap marker.
-- Record: Pass D open item 1 and tax list (`b0f2f9a`); `docs/unsourced-claims.md`.
+  "unverified, not shown wrong and not shown right" with the gap marker. Pass I asks
+  the same (open item 1): log row B on Case 2, and in Session 2's copy, now reads
+  "? open", with "[UNVERIFIED, needs source]", until the two sections are read. The
+  sitting is checklist item 32.
+- Record: Pass D open item 1 and tax list (`b0f2f9a`); `docs/unsourced-claims.md`;
+  Pass I open item 1 (`299ae02`).
 
 **2.2 Statement C: does a section 408A conversion fall within 35 ILCS 5/203(a)(2)(F)?** (DW-241)
 - Question: whether a section 408A conversion amount falls within the subtraction,
@@ -260,8 +378,12 @@ Help improve Claude, waits on C05.
 - Evidence: the log row quotes (F) ("An amount equal to all amounts included in such
   total pursuant to the provisions of Sections 402(a), 402(c), 403(a), 403(b),
   406(a), 407(a), and 408 of the Internal Revenue Code"); browser read B13 confirmed
-  the quoted text on ilga.gov.
-- Record: Pass D open item 3 (`b0f2f9a`).
+  the quoted text on ilga.gov. Pass I asks the same (open item 2): "Will you read the
+  Illinois Department of Revenue guidance that applies 35 ILCS 5/203(a)(2)(F) to Roth
+  conversion income, and add it as a SOURCES record, so that log row C can close?"
+  Until then the log holds row C as "? open · guidance unread" on Case 2 and in
+  Session 2's copy (D-326). The sitting is checklist item 32.
+- Record: Pass D open item 3 (`b0f2f9a`); Pass I call 7 and open item 2 (`299ae02`).
 
 **2.3 The tax and regulatory sentences Pass D wrote.** (DW-268)
 - Question: do they stand? The age-73 cohort from T.D. 10001 ("born in 1951 through
@@ -271,14 +393,58 @@ Help improve Claude, waits on C05.
   is the law itself ..."; "Required minimum distribution: the yearly withdrawals the
   law requires from pre-tax retirement accounts"); the portability and gift-tax
   triage items, which lost their dated wording.
+- Pass I changed more (its list of legal, tax and regulatory sentences, items 1 to
+  7): log row C and everything that reads it; Case 2's pack note ("safe to reuse for
+  D"); the two §05 triage items on SECURE 2.0 section 107 and Pub. 590-B; the §05
+  prose on the third and fourth failure types; B9 item 6's key feedback; and the §04
+  report line on B's authority. Each is quoted there with the text it relies on.
 - Record: Pass D tax list (`b0f2f9a`, extended in `d294b9a` with the B10 cards and
-  the glossary rows).
+  the glossary rows); Pass I legal list (`299ae02`).
 
-**2.4 Session 2's appendix terms: a second glossary, or are twelve enough?** (DW-242)
-- Question: the glossary card holds twelve terms; the appendix vocabulary the design
-  listed for an appendix glossary is on no card.
-- Options: build an appendix glossary; or record that twelve are enough.
-- Record: Pass D call 16 and open item 8 (`d294b9a`).
+**2.4 Appendix terms: one device on every lesson?** (DW-293; DW-242)
+- Question, as Pass I put it: "Session 2 and Session 3 now carry an 'Appendix terms'
+  block, each row tagged with its section; Session 1 still lists its thirty appendix
+  terms in section lines. Should Session 1 move to the block too?"
+- Options: move Session 1's thirty terms into the block; or record the two forms as
+  kept.
+- Evidence: Pass D's question here was whether Session 2 needed an appendix glossary
+  beside its twelve core terms. Pass I built one: nine rows under "Appendix terms" in
+  the glossary card, each tagged with its section, hidden at "core only" and shown in
+  the Case facts panel's Terms tab once an appendix depth is chosen (D-328). The
+  heading still says "the twelve terms this session adds".
+- Record: Pass I call 9 and open item 8 (`299ae02`), applied in `c1830c8`; Pass D
+  call 16 and open item 8 (`d294b9a`).
+
+**2.5 Case 2's captures e2 and e3: re-run before the term, or keep them with their note?** (DW-240)
+- Question, as Pass I put it: "Can the two captures be re-run with the class API key
+  on the corrected pack (1951 through 1958) before the term, or should Case 2 keep
+  showing them as recorded with its note that they await a re-run?"
+- Options: (a) re-run both with `scripts/recapture.mjs` and relabel them (checklist
+  item 17); (b) keep them as recorded, with the note.
+- Evidence: the two captures ran on the pack's earlier wording, "1951 to 1959"; the
+  pack now reads "1951 through 1958", and the learner's flag task is built on the
+  captures' error (DW-240).
+- Record: Pass I open item 3 (`299ae02`); Pass D open item 2 (`b0f2f9a`).
+
+**2.6 Session 2's core: 61 minutes, or one off a chip?** (DW-290)
+- Question, as Pass I put it: "Session 2's core prints 61 minutes, one over
+  PEDAGOGY's hour, and measures 58.1. Accept 61, or take one minute off a chip (for
+  example §00 from 7 to 6, which measures 5.0)?"
+- Options: (a) accept 61, recorded in `DECISIONS.md`; (b) name the chip to lower,
+  and the budget table, the outline meter and the run sheet follow it.
+- Evidence: Decision 1 holds every core chip at or under its `959e338` figure; Pass I
+  lowered two and raised none (D-320). The verifier measured the core at 58.2 against
+  the printed 61, with every chip at or above its measure (`findings/P9-verify-I.md`,
+  check 2).
+- Record: Pass I call 1 and open item 5 (`299ae02`).
+
+**2.7 Case 2's product and model names without chips (C2-14)?** (DW-291)
+- Question, as Pass I put it: "Case 2's footer note says the email was captured
+  'through the Claude Code command line', and the tier paragraph names Haiku 5.5 and
+  Opus 5.5 with no chip of their own. Accept as is (the tier table carries the
+  chips), or chip the product names?"
+- Options: accept as is; or chip "Claude Code" and the model names to their records.
+- Record: Pass I open item 6 (`299ae02`); P1 C2-14.
 
 ### Session 3 and Case 3
 
@@ -290,17 +456,26 @@ Help improve Claude, waits on C05.
 - Options: read the rule and any staff statement and record the answer, and the
   sentence is rewritten to it; or the sentence stays as an open point with its marker.
 - Evidence: the page says the rule "was not read for this page [UNVERIFIED, needs
-  source]"; browser read A22 quoted only 204-2(a)(17).
-- Record: Pass E open item 1 (`b2e419b`).
+  source]"; browser read A22 quoted only 204-2(a)(17). Pass J asks the same (open
+  item 2): C9 prints this side as "[UNVERIFIED, needs source]" and tells the learner
+  to treat it as undecided. The read is in checklist item 34.
+- Record: Pass E open item 1 (`b2e419b`); Pass J open item 2 (`f65c0c9`).
 
-**3.2 Is "open question" the right description of FINRA's position?** (DW-247)
+**3.2 FINRA's position in C9: "open question", and the reading of Notice 26-14?** (DW-247)
 - Question, as Pass E put it: "is it still true on the teaching date that FINRA has
   published nothing answering Notices 25-07 and 26-14 (index read through Notice
   26-25, 30 November 2026), and do you accept 'open question' as the
   characterisation?"
-- Options: accept the wording, with the week-before check (checklist item 20); or
-  give the wording you want.
-- Record: Pass E open item 2 (`b2e419b`).
+- Pass J, which rewrote C9's lede, question 1 and its options on the recorded texts,
+  adds: "Do you accept the lesson's reading that Notice 26-14's 'communications that
+  are primarily factual in nature and automatically generated without human
+  intervention' would cover an AI meeting summary? If not, C9 quotes 26-14 without
+  the reading."
+- Options: accept the wording and the reading, with the week-before check
+  (checklist item 20); or give the wording you want, and if the reading is not
+  accepted C9 quotes 26-14 without it.
+- Record: Pass E open item 2 (`b2e419b`); Pass J open item 3 (`f65c0c9`), the lede
+  rewritten in `65a5247`.
 
 **3.3 Does the three-sources requirement move to the course site?** (DW-249)
 - Question: "Three cited sources minimum, at least one scholarly" sits on a card
@@ -315,11 +490,16 @@ Help improve Claude, waits on C05.
   rule 7.
 
 **3.4 The readings card's "watch before class" and "tentative".** (DW-250)
-- Question: change the readings source for every lesson, or leave it?
+- Question: change the readings source for every lesson, or leave it? Pass J asks it
+  again for the card Session 3 prints: "The READINGS fence prints '(watch before
+  class)' on the Session 4 video card and the card is still 'tentative' in
+  `docs/next-term/readings.json`: is that wording acceptable on a served page, and is
+  the card assigned?"
 - Options: reword the line in `docs/next-term/readings.json` and regenerate; or
   leave it. The status half is checklist item 10.
 - Record: Pass E open item 6 (`b2e419b`); P1 F31, F45; Pass H open item 11 for
-  Session 1's "(watch before class; optional)" (`dbcbbe3`).
+  Session 1's "(watch before class; optional)" (`dbcbbe3`); Pass J open item 5
+  (`f65c0c9`).
 
 **3.5 Build the FINRA Notice 24-10 item in C8?** (DW-251)
 - Question: build it in place of the fourth quiz item?
@@ -341,7 +521,74 @@ Help improve Claude, waits on C05.
 - Options, as the Phase 7 review puts them: "Instructor reads the two primary texts
   and records them, or the sentences go" (S3-P7-07); the corpus sentences are case
   text in `CASE.md` Part O.
-- Record: Pass E legal list (`b2e419b`); `findings/P7-session-3.md` S3-P7-07.
+- Pass J asks again for the first two (open item 1): "Will you read the Regulation S-P
+  text on the privacy notice and Advisers Act Rule 206(4)-7 and record the sentences
+  C9 relies on in SOURCES.md, or should C9's two sentences ('The same regulation
+  requires the privacy notice, which Session 4 covers.' and the clause naming 'the
+  compliance policies that Advisers Act Rule 206(4)-7 requires') be cut?" The read is
+  in checklist item 34.
+- Pass J changed thirteen more (its list of legal, tax and regulatory sentences): in
+  C9, the 72-hour sentence in FACTS `reg-sp-compliance`'s words, the 30-day notice
+  with its condition, the Attorney General's delay, FINRA's two notices in their own
+  words, question 1 narrowed and re-dated, the sentence on FINRA's 2027 oversight
+  report and the retention card; the glossary's incident response program; in C8, the
+  federal and the California consent sentences; and three lines of the instructor
+  notes. Each is quoted there with the text it relies on.
+- Record: Pass E legal list (`b2e419b`); `findings/P7-session-3.md` S3-P7-07; Pass J
+  legal list and open item 1 (`f65c0c9`).
+
+**3.8 Four Session 3 footer dates: re-read at a terminal?** (DW-294)
+- Question, as Pass J put it: "Four Session 3 footer entries read 'Retrieved 2026,
+  October 11' (Anthropic Context windows, Models overview and Model deprecations; the
+  SEC Regulation S-P compliance guide), and the Model deprecations entry is dated 23
+  November 2026, after its retrieval. Will you re-read them and set their dates at a
+  terminal?"
+- Options: yes, and the records' dates are set and the footers regenerated; or not
+  before the term, and the four stay as printed.
+- Evidence: Pass J marks the dates a human-only field (P1 F06).
+- Record: Pass J open item 7 (`f65c0c9`).
+
+**3.9 Session 3's figure labels: a 12 px floor, or the present size?** (DW-295)
+- Question, as Pass J put it: "Session 3's figure labels are 9 to 10 px at their
+  smallest on a phone (inside marked scroll boxes) and 10.8 to 13.2 px at 1280; the
+  finding asks for 12 px. Should the six figures be re-drawn to a 12 px floor (and the
+  design system's 11 px chart label raised in the Meridian restyle), or is the present
+  size accepted?"
+- Options: (a) the six figures' labels re-drawn at 12 px, or a text list beside each,
+  decided with the design system's chart label size; (b) the present size accepted.
+- Evidence: the smallest labels at 390 px are cube 9, map 9.8, Tuesday test 9,
+  workflow 9.8, funnel 9 and six documents 10 px; the STYLE fence's `.chartlab` is 11
+  px (D-349).
+- Record: Pass J open item 8 and proposed row (`f65c0c9`); `findings/P7-session-3.md`
+  S3-P7-18; P1 F08.
+
+**3.10 Canvas Post 2: which Fable model did you quote in Session 1?** (DW-296)
+- Question, as Pass J put it: "In Session 1, did you quote Fable 5.1 ($10 / $50) or
+  Fable 5.2 ($8 / $40, as Session 1's page now prints)? Post 2 item 1 quotes Fable
+  5.1, 'two and a half times Opus 5.5 per token'; if you quoted 5.2, should the line
+  become Fable 5.2 $8 / $40, twice Opus 5.5, with the cache read 'a fortieth on Fable
+  5.2' (FACTS `claude-api-price-fable-5-2`, `claude-cache-and-batch-pricing`)?"
+- Options: Fable 5.1, and the post stands; or Fable 5.2, and items 1 and 2 move to it.
+- Evidence: both FACTS records are current, and the post is sent only for values said
+  differently in the room, so Pass J kept Fable 5.1 (D-354). Checklist item 35.
+- Record: Pass J call 22 and open item 9 (`f65c0c9`).
+
+**3.11 C8's confidentiality bullet: sign or strike?** (DW-297)
+- Question, as Pass J put it: "Will you read the CFP Board Standard on confidentiality
+  and privacy and sign or strike the C8 confidentiality bullet? It is still unread,
+  and the brief names it from memory."
+- Options: sign the bullet after the read; or strike it.
+- Evidence: `instructor-notes/session-3-verify-brief.md` item 2 names CFP Board
+  Standard A.9, Confidentiality and Privacy, "from memory" (DW-297). The read is in
+  checklist item 34.
+- Record: Pass J open item 10 (`f65c0c9`).
+
+Tasks, not questions. Pass J also asks for the `sOff` example outputs and the Case 3
+drafts to be re-run on the prepared copy at the week-before check (open item 4;
+DW-248, checklist item 17), and for the Session 3 teaching aid's `.htm` and PDF and
+`session-3-notetaker-pipeline.htm` to be re-exported before Session 3 (open item 6,
+S3-P7-30; DW-244, checklist item 21). Until they are, the before-session list says to
+print the teaching aid's `.md` (D-353).
 
 ### Session 4 and Case 4
 
@@ -353,8 +600,9 @@ Help improve Claude, waits on C05.
 - Evidence: the Phase 7 review finds "0" holds only on the page's exact question ("In
   how many is the SEC or FINRA setting a new requirement for AI?"), and the shorthand
   "0 of six texts set a new AI requirement" in the hand-back and the teaching aid
-  false as written (S4-P7-09).
-- Record: Pass F call 2 and open item 1 (`64dd94b`).
+  false as written (S4-P7-09). Pass K asks the same (open item 1), "given that cards 5
+  and 6 set requirements but are not the SEC or FINRA".
+- Record: Pass F call 2 and open item 1 (`64dd94b`); Pass K open item 1 (`cd09ab6`).
 
 **4.2 Key (b): does Colorado SB 26-189 reach an adviser's use of a general-purpose model?** (DW-255)
 - Question, as Pass F put it: "does Colorado SB 26-189 reach a registered investment
@@ -364,8 +612,9 @@ Help improve Claude, waits on C05.
   becomes 0 of five.
 - Evidence: the card is keyed to lane 2 on the effective-date sentence only ("this
   act takes effect January 1, 2027"; "This act applies to consequential decisions
-  made on or after January 1, 2027", FACTS `colorado-sb26-189`).
-- Record: Pass F call 3 and open item 2 (`64dd94b`).
+  made on or after January 1, 2027", FACTS `colorado-sb26-189`). Pass K asks the same
+  (open item 2).
+- Record: Pass F call 3 and open item 2 (`64dd94b`); Pass K open item 2 (`cd09ab6`).
 
 **4.3 Key (c): when do the firm's 30 days start in `sRSP`?** (DW-256)
 - Question, as Pass F put it: "under 'has occurred or is reasonably likely to have
@@ -375,13 +624,33 @@ Help improve Claude, waits on C05.
 - Options: event 1; event 2. Either way the section is then keyed and Poll 3 scored.
 - Evidence: the Phase 7 review notes the section treats event 2 as the standard in
   effect, and that if the answer is event 1 the comparison bar and the "after Day 33"
-  wording must move (S4-P7-15).
-- Record: Pass F call 4 and open item 3 (`64dd94b`).
+  wording must move (S4-P7-15). Pass K asks the same (open item 3) and left the
+  section lock-then-compare, marking no event right or wrong: "When decided, the
+  section is keyed, its comparison bar moves if the answer is event 1, and Poll 3 is
+  scored."
+- Record: Pass F call 4 and open item 3 (`64dd94b`); Pass K open item 3 (`cd09ab6`).
 
-**4.4 What model ran Case 4's capture a0, and when?** (DW-257)
-- Options: give the model and date, and the label is set; or a0 is re-run at the
-  next capture (checklist item 17).
-- Record: Pass F open item 4 (`64dd94b`); P1 C4-04.
+**4.4 Case 4's captures: what ran a0, and what does the page say until the re-run?** (DW-257)
+- Question: what model ran capture a0, and when? And, as walkthrough C put it: "Until
+  DW-257's re-capture, may Case 4 carry a dated note beside the legend that names the
+  three superseded lines? The captures stay untouched."
+- Options for a0: give the model and date, and the label is set; or a0 is re-run at
+  the next capture (checklist item 17). Options for the note: (a) the walk's note,
+  beside the legend and with the page's interim note, regenerated into Session 4's
+  copy and removed when DW-257 closes: "Three lines below were right when captured
+  and are not now: personal-plan training is opt-out (on unless turned off); the
+  personal plans are Max and Ultra; the 72 hours are what the firm's policies must
+  secure from the vendor."; (b) no note until the re-run.
+- Evidence: Pass K asks for Pack B, Pack C and Document 4C to be re-run "so the plan
+  names, the training default and the 72 hours (as what the firm's policies secure)
+  match the corrected text, then the check log; capture a0 names no model and no
+  date" (open item 7). Walkthrough C found the legend saying "None of the three model
+  texts below needed one" and the check log "14 statements, none flagged" while three
+  of the documents' claims contradict what the same page teaches; the page's only
+  interim note covers "de-identified" alone (WC-03). The same legend, Document 4C and
+  log are in Session 4's copy, inside the §01 reveal.
+- Record: Pass F open item 4 (`64dd94b`); P1 C4-04; Pass K open item 7 (`cd09ab6`);
+  `findings/P9-walk-C.md` WC-03 and question 5.
 
 **4.5 Is the Case 4 note meant to be dated after the Case 3 review?** (DW-260)
 - Question: Case 4 now says "their next review is ahead", but two of the three
@@ -395,8 +664,9 @@ Help improve Claude, waits on C05.
 - Options: read Microsoft's page for the current app and record the period in FACTS;
   or keep the sentence as an absence on the pages read, with the date of the read.
 - Evidence: browser read A18 found no period on the new app's pages; "By default, we
-  store conversation activity for 18 months" is on the older app's FAQ only.
-- Record: Pass F call 12 and open item 7 (`64dd94b`).
+  store conversation activity for 18 months" is on the older app's FAQ only. Pass K
+  asks the same (open item 5).
+- Record: Pass F call 12 and open item 7 (`64dd94b`); Pass K open item 5 (`cd09ab6`).
 
 **4.7 The legal sentences Pass F wrote, and four it could not verify.** (DW-270)
 - Question: do the changed sentences stand? Regulation S-P's customer notice and 72
@@ -416,7 +686,38 @@ Help improve Claude, waits on C05.
   AI-washing settlements.
 - Options for each unverified sentence: sourced, or cut. Browser read A22 holds the
   current eCFR text of 206(4)-7; P5 batch 2 read Rule 4511 and 17 CFR 240.17a-4.
-- Record: Pass F legal list (`64dd94b`).
+- Pass K changed more (its list "for instructor review"): every 72-hour quotation on
+  both pages, now what the firm's policies must secure; the section 02 hint; the
+  feedback of cards 1 and 3; the lane 1 reveal; card 5, which now opens with the
+  Colorado clause's first words; `s9`'s policy clause 4; the `s0` zoom line; D2's
+  personal-plan line; and, on Case 4, the vendor clock's bar labels, lane 2 of the
+  basis sort and row 3 of 2b. Each is quoted there with the text it relies on. Its
+  list of sentences still to verify is the four above.
+- Record: Pass F legal list (`64dd94b`); Pass K legal list (`cd09ab6`).
+
+**4.8 Session 4's Live API note: may the next fence edit say §02?** (DW-230)
+- Question, as Pass K put it: "The Live API box (`LMBOX-S4`, a live-console fence):
+  its note says 'the clean Prompt D from §03'; Prompt D is now in section 02. May the
+  next fence edit, with its version bumped, change it?"
+- Options: yes; or no, and the note stays as it is.
+- Evidence: Pass K did not edit the fence, since live-console fences were outside the
+  pass; the code comment outside it now says §02 (D-368). DW-230 holds the other
+  wording in the console fences that no pass could change.
+- Record: Pass K call 11 and open item 6 (`cd09ab6`).
+
+**4.9 Session 4's discussion: a figure for a reader alone?**
+- Question, as walkthrough C put it: "The discussion's 15 minutes are the room's;
+  alone it takes about 5 to 7. Should the page print a figure for a reader alone, as
+  Session 5 does (DW-262)?"
+- Options: print a second figure for a reader alone; or keep the room's figure only.
+- Evidence: working alone, the walk took about 5 of the discussion's 15 minutes.
+  Session 5's page states 12 minutes for a reader working alone and its run sheet
+  keeps 15 for the room; which to keep there is question 5.3.
+- Record: `findings/P9-walk-C.md`, "Minutes as a learner" and question 6.
+
+Tasks, not questions. Pass K asks for `session-4-rule-key.pdf`,
+`session-4-teaching-aid.pdf` and both `.htm` files to be re-exported from the
+rewritten text before printing (open item 8; DW-244, checklist item 21).
 
 ### Session 5 and Case 5
 
@@ -485,20 +786,24 @@ Help improve Claude, waits on C05.
 - Record: Pass D call 12 and open item 10; Pass F call 14 and open item 8; Pass G
   calls 13 and 15 and open item 6.
 
-**6.2 One left-hand top-bar label on every lesson?** (cohesion E-07)
+**6.2 One left-hand top-bar label on every lesson?** (DW-292; cohesion E-07)
 - Question: the six lessons use four top-bar forms; the cohesion read proposes one
   left label, "BUS ADM X433.4 · Session N", linked to the hub, and one override label.
   Decision 2 (D-261) settled the override label: Shift+U one-way, labelled in the top
   bar, in Pass G's wording (standing rule 2). The left-hand label is still open: at
   `4476b2e` Session 0.1 prints "Start here · setup and click-along", Session 1
   "Session 1 · Cole household", Session 2 "BUS ADM X433.4 · Session 2", and Sessions 3
-  to 5 the generated outline bar.
+  to 5 the generated outline bar. Pass I asks it from Session 2's side (open item 7):
+  "Session 2's top-bar label reads 'BUS ADM X433.4 · Session 2' and is not a link;
+  the hub link is in the footer (P6 D1). Is the footer link enough, or should the
+  top-bar label link to the hub on every lesson?"
 - Options: confirm the one left label; or keep the per-page forms.
 - Record: `findings/P7-cohesion.md` E-07 ("Instructor to confirm (P6 spec D1)");
   `designs/P6-hub-and-shared.md` D1 and F4. Pass S left Part D to the page passes,
   and its open item 13 counts "top-bar label, one form" among the spec items Decision
   2 and standing rule 2 decided, which holds for the override label only; Pass H left
-  E-07 for the instructor (`findings/P9-verify-H.md`).
+  E-07 for the instructor (`findings/P9-verify-H.md`); Pass I open item 7
+  (`299ae02`).
 
 **6.3 The two PEDAGOGY amendments.** (DW-266) Part 2.
 
@@ -557,6 +862,91 @@ Help improve Claude, waits on C05.
   D-160 sets the floor "in every section". Pass S left the hub an index (D-319): every
   page it lists carries the floor, and a hub task would repeat a lesson's opener.
 - Record: Pass S open item 4 (`f160635`); `findings/P1-hub.md`.
+
+**6.8 The hub's Case facts button from 481 to 1099 px: the band at every width under 1100?** (DW-302)
+- Question, as Pass RS put it, with its verifier's figures (RS-V01): "On a phone the
+  hub's Case facts button now sits in a band of page colour across the top, and no
+  text passes under it. From 481 to 1099 px wide (a phone held sideways, a tablet, a
+  narrow laptop window) it still floats at the top right. While the page scrolls,
+  text passes under it at about one scroll position in seven (22 of 155 at 1024 px,
+  26 of 170 on a phone held sideways), one in five at 600 to 667 px, and about two in
+  three just above phone width (104 of 162 at 481 px). From 1100 px it never does.
+  Should the band reach every width under 1100 px, or should the button keep floating
+  at those widths?"
+- Options: (a) the band under 1100 px, one media query (`max-width:1099px` in place
+  of 480), then a re-measure; (b) the button keeps floating from 481 to 1099 px.
+- Evidence: under 480 px the button sits in the band since Pass RS, with text under it
+  at 0 of 189 scroll positions at 390 x 844 (D-376); between 481 and 1099 px it
+  floats at 85 x 25; at load it covers nothing, it hides while the panel is open, and
+  it does not print (DW-302). At every width the page's top padding puts the eyebrow
+  below a 52 px strip at load.
+- Record: Pass RS judgment call 4, open item 1 and proposed row 1 (`482ac2c`);
+  `findings/P9-verify-RS.md` RS-V01.
+
+**6.9 Where should a case page's link land in its session?**
+- Question, as walkthrough C put it: "Every case page's button and header link go to
+  the session's `#sCase`, past the session's core retrieval bridge. Does PEDAGOGY
+  3.12's 'Each session begins on its case opener' mean the case page should skip the
+  bridge? 3.4 says a skipped callback is worth nothing. Or should the links land at
+  the top of the session?"
+- Options: (a) the links stay on `#sCase`; (b) they land at the top of the session,
+  and each case page's "The lesson opens on these same ..." line names the bridge
+  first, for example on Case 4: "The lesson opens with four questions on Session 3,
+  then these same three questions, and then teaches the method...".
+- Evidence: all five case pages link to `#sCase`, and each says "The lesson opens on
+  these same ..." (WC-01, at `8832580`). A learner who follows Case 4's button lands
+  below Session 4's bridge and four-stop frame, and nothing on screen says they were
+  skipped; Session 3's hand-off promises "It opens with four questions on this
+  session, then Case 4". PEDAGOGY 3.4: "A designed callback that is skipped is worth
+  nothing; it belongs in core, not appendix."
+- Record: `findings/P9-walk-C.md` WC-01 and question 1.
+
+**6.10 Should each closing pointer send the learner to the next case page first?**
+- Question, as walkthrough C put it: "Closing pointers name the next session, not the
+  next case page, though the hub says 'Case N · Open before Session N'. A learner who
+  follows page links skips the case page. Should each closing pointer send the
+  learner to the case page first?"
+- Options: each closing pointer names and links the next case page first; or the
+  pointers stay as they are, and the hub carries the order.
+- Evidence: Session 3 never points at the Case 4 page the hub says to open first, and
+  Session 4's pointer names Session 5 and not the Case 5 page (walkthrough C,
+  "Continuity").
+- Record: `findings/P9-walk-C.md`, "Continuity" and question 2.
+
+**6.11 How far back do the bridges of Sessions 3 and 4 reach?**
+- Question, as walkthrough C put it: "Session 4's bridge reaches back one session
+  (four items on Session 3). PEDAGOGY 3.4 says Sessions 3 onward reach back two;
+  D-283 says 'that session's core'. Which governs Session 4?"
+- Options: D-283, so each bridge rests on the previous session's core; or PEDAGOGY
+  3.4, so the bridges of Sessions 3 and 4 reach back two sessions.
+- Evidence: PEDAGOGY 3.4: "Session 2 reaches back one session across the 14-day gap;
+  Sessions 3 onward reach back two." Session 3's bridge is also four items on the
+  session before it, Session 2's core (Pass J), as Session 4's are on Session 3's
+  (Pass K call 10). Session 5's reach is question 5.2.
+- Record: `findings/P9-walk-C.md`, "Continuity" and question 3; D-283.
+
+**6.12 A session's opener for a learner who did its case page first?**
+- Question, as the two walkthroughs put it. Walkthrough A: "The repeated commitment
+  (Case 1 section 2 and Session 1 section 01): may Session 1 add an 'answer again
+  from memory, or show the key' line for learners who did Case 1 first?" Walkthrough
+  C: "For a learner who did Case 4 first, Session 4's opener is a repeat. Should the
+  session say so (as retrieval) and keep the prediction framing for those who come
+  straight in?"
+- Options: (a) one line on each such opener, for example "Did this on the Case 1
+  page? Answer again from memory and compare, or use Show the key." (WA-18) and "Done
+  Case 4 already? Answer from memory; the reveal adds the rule's words." (WC-05),
+  with Session 4's after-lock line changed to "If you have not opened the Case 4 page
+  yet, it shows how this file was built."; (b) the openers stay as they are.
+- Evidence: the hub, README and Session 0.1 section 11 send the learner to Case 1
+  before Session 1, and Session 1 section 01 then repeats the same commitment; Case 1
+  warns "the lesson asks again". Walkthrough A calls this by design under section 5.6
+  (v2.1), with the friction falling on the learner alone (WA-18). On Session 4 the
+  learner locks the same three answers again under "Lock before the finished file
+  opens · guessing wrong is the design", and the after-lock line sends them back to
+  the page they came from: "Open the Case 4 page and compare its finished file, its
+  vendor paragraph and its timeline with these three answers" (WC-05).
+- Record: `findings/P9-walk-A.md` WA-18 and question 5; `findings/P9-walk-C.md` WC-05
+  and question 4.
 
 ## Part 2. Proposed PEDAGOGY amendments (drafted, not applied)
 
@@ -618,7 +1008,10 @@ now, in the passes that hold them (J, K and L). At `4476b2e` they are
 `instructor-notes/session-3.md` and `session-3-teaching-aid.md`, which say the page
 budgets 15 and ask you to choose; `session-4.md`, whose "the page's minutes table adds
 a 15-minute break" has been false since `8b03e1f`; `session-4-teaching-aid.md`;
-`session-5.md`; and `session-5-teaching-aid.md` (verifier residual P9-D-08).
+`session-4-rule-key.md` (line 17; Pass K moved it to 10 in `2c981c4`);
+`session-5.md`; and `session-5-teaching-aid.md` (verifier residuals P9-D-08 and
+RD-01). At `0fdd345` the Session 3 and Session 4 notes print 10 (Passes J and K);
+Session 5's are Pass L's, still running.
 
 ### B. The interaction band
 
@@ -671,5 +1064,7 @@ row:
 
 A third amendment may follow question 5.2 (the Session 5 bridge's minutes and reach);
 it is not drafted here because the instructor has not chosen between amending the
-bridge row and rebuilding the bridge. Question 6.6 (the console hosts in section
-1.8(b)) may lead to another; it is not drafted either, for the same reason.
+bridge row and rebuilding the bridge. Question 6.11 (how far back the bridges of
+Sessions 3 and 4 reach) bears on the same section 3.4. Question 6.6 (the console
+hosts in section 1.8(b)) may lead to another; neither is drafted, for the same
+reason.
