@@ -1553,7 +1553,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <li><b>Session 1.</b> The model predicts rather than knows.</li>
     <li><b>Session 2.</b> It samples a plausible answer rather than computing the true one.</li>
     <li><b>This session.</b> Grounding: hand the model your own documents and require it to answer from them. Then measure how much that removes.</li>
-    <li><b>The file.</b> The Coles, in the case section next. The whole file is behind Case facts, top right; nothing on this page needs it.</li>
+    <li><b>The file.</b> The Coles, in the case section next. Their whole file is behind Case facts, top right; this page quotes what it needs. Case facts also holds this session&rsquo;s terms (Terms tab).</li>
   </ul>
 
   <div class="panel" style="border-color:var(--on);border-width:2px">
@@ -2622,7 +2622,7 @@ then a list of every element where my answer was thin.</pre>
 
   <p style="font-size:var(--fs-small);margin-top:26px">Confidence labels: <span class="conf h">H</span> directly verified against the cited source. <span class="conf m">M</span> reported by a secondary source or derived from a stated relationship. <span class="conf l">L</span> illustrative construction, not a published figure.</p>
 
-  <p class="stamp">Last updated 2026-12-11. <a href="../changelog/index.html">What changed</a> &middot; <a href="../index.html">Course hub</a></p>
+  <p class="stamp">Last updated 2026-12-12. <a href="../changelog/index.html">What changed</a> &middot; <a href="../index.html">Course hub</a></p>
 </footer>
 
 </div>
@@ -2840,7 +2840,10 @@ document.addEventListener('keydown',function(e){
    misconception and points to where Session 2 teaches it. The component is the Session 5 bridge
    (Pass G): the page's mkQuiz locks an item on the first pick and shows the pick beside the key.
    Anchors, all Session 2 core: item 1 the glossary row "Done" and the prompt workshop (#s6b);
-   item 2 the glossary rows "Staged action" and "Approval point" and the delegation brief (#sDel);
+   item 2 the delegation brief's APPROVAL POINTS, "Go ahead" or "Stop and ask me" for each action (#sDel),
+   and the glossary row "Approval point" (Pass RJ, WB-14: the item tested "staged action", a term Session 2
+   shows only on its glossary card, which moves into the Case facts Terms tab at load; it now tests the
+   approval point the brief shows in the flow, and its first distractor is the staged action);
    item 3 the glossary rows "Fabrication" and "Misgrounding" and the four failure types (#s10);
    item 4 the glossary row "The four checks" and "The verification order" (#s10). Keys b, d, a, c. */
 var BRIDGE=[
@@ -2850,12 +2853,12 @@ var BRIDGE=[
       b:'Right. Done is the course’s fifth part: what must be true before the model stops, written so you can check it. Section 04’s note-taker instruction ends on one: “If a heading has nothing under it, write ‘none’.”',
       c:'Not quite: (b). That is format, the usual mix-up: a summary can meet every format rule and still drop an action item. Done says what must be true of the content. Session 2’s prompt workshop, “Building Prompts Against P.T.C.F”.',
       d:'Not quite: (b). That is context, one of Google’s four: what the model reads. It does not say when the work is finished. Session 2’s prompt workshop, “Building Prompts Against P.T.C.F”.'}},
- {q:'2. An assistant has drafted the Coles’ recap email and saved it in your drafts folder. Nothing has been sent; it waits for your approval. What does Session 2 call the saved draft?',
-  opts:[{k:'a',t:'An approval point.'},{k:'b',t:'A delegation brief.'},{k:'c',t:'An implemented step.'},{k:'d',t:'A staged action.'}],a:'d',
-  fb:{a:'Not quite: (d). The mix-up is the place for the thing: an approval point is where the task must stop and ask, and the draft is what the tool holds there. Session 2’s delegation brief names both.',
-      b:'Not quite: (d). The brief is the assignment written before the tool starts: the result, the reader, what it works from, what done means, where it must stop and ask, and what it reports. Session 2’s delegation brief.',
-      c:'Not quite: (d). Nothing has left, so nothing is implemented: the tool prepared it and a person still has to release it. Session 2’s delegation brief.',
-      d:'Right. Prepared and held for your approval; nothing has left yet. This session’s glossary uses the same term for a change to a client record that a connector prepares and holds until you approve it.'}},
+ {q:'2. An assistant has drafted the Coles’ recap email and saved it to your drafts folder. Your brief says it must stop and ask you before it sends anything. What does Session 2 call that place in the task?',
+  opts:[{k:'a',t:'A staged action.'},{k:'b',t:'A delegation brief.'},{k:'c',t:'An implemented step.'},{k:'d',t:'An approval point.'}],a:'d',
+  fb:{a:'Not quite: (d). That takes the thing for the place. The approval point is where the task must stop and ask; the draft the tool holds there is what Session 2’s glossary (Case facts, Terms tab) calls a staged action. Session 2’s delegation brief sets the approval points.',
+      b:'Not quite: (d). The brief is the whole assignment, written before the tool starts: the result, the reader, what it works from, what done means, where it must stop and ask, and what it reports. The stop is one part of it. Session 2’s delegation brief.',
+      c:'Not quite: (d). Nothing has been sent, so nothing is implemented: the tool stops, and a person decides whether it goes on. Session 2’s delegation brief.',
+      d:'Right. A place in the task where the tool must stop and ask before it goes on. Session 2’s brief sets one for each action, “Go ahead” or “Stop and ask me”, and sending the email is a stop. The draft held there is what its glossary calls a staged action (Case facts, Terms tab).'}},
  {q:'3. A draft cites a real IRS publication. The page it cites does not say what the draft says it says. Which of Session 2’s failure types is this?',
   opts:[{k:'a',t:'Misgrounding.'},{k:'b',t:'Fabrication.'},{k:'c',t:'Superseded.'},{k:'d',t:'Cited as law, but only guidance.'}],a:'a',
   fb:{a:'Right. Real, retrievable, and it does not support the sentence attached to it. Only reading the passage catches it: Session 2’s second check, text.',
@@ -2872,11 +2875,13 @@ var BRIDGE=[
 (function(){
  var host=$('bridgeQuiz');if(!host)return;
  var bm=[null,null,null,null];
- var NAME=['Done','Staged action','Misgrounding','Currency next'];
+ /* NAME is the key; TOPIC is what the strip shows until the item locks or its key is shown (J-V09) */
+ var NAME=['Done','Approval point','Misgrounding','Currency next'];
+ var TOPIC=['Fifth part','Where it stops','Failure type','Next check'];
  var WHERE=[['Session 2’s prompt workshop','../session-2/index.html#s6b'],['Session 2’s delegation brief','../session-2/index.html#sDel'],['Session 2’s four failure types','../session-2/index.html#s10'],['Session 2’s four checks','../session-2/index.html#s10']];
  function paint(){
   var e=$('bridgeStrip');if(e)e.innerHTML=strip(NAME.map(function(w,k){var m=bm[k];
-   return {t:(k+1)+' '+w+(m==='ok'?' ✓':m==='bad'?' ✗':''),s:m==='ok'?'right':m==='bad'?'missed':m==='shown'?'shown':'not yet',c:m==='ok'?'k':m==='bad'?'w':''}}));
+   return {t:(k+1)+' '+(m?w:TOPIC[k])+(m==='ok'?' ✓':m==='bad'?' ✗':''),s:m==='ok'?'right':m==='bad'?'missed':m==='shown'?'shown':'not yet',c:m==='ok'?'k':m==='bad'?'w':''}}));
   var g=$('bridgeGap');if(!g)return;
   if(bm.indexOf(null)>=0){g.textContent='';return}
   if(bm.indexOf('ok')<0&&bm.indexOf('bad')<0){g.textContent='Keys shown without a pick. Each item’s feedback names the part of Session 2 it comes from.';return}
