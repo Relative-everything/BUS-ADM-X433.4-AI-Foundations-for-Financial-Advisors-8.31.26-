@@ -173,12 +173,12 @@ a round percentage — carries a context test, and a match that fails it is
 dropped. **The bias is deliberate and one-directional: this undercounts rather
 than inventing drift surface.**
 
-**1308 occurrence(s) declined.** `node scripts/case-inventory.mjs --misses` lists every one
+**1315 occurrence(s) declined.** `node scripts/case-inventory.mjs --misses` lists every one
 with the text around it, so the undercount can be judged rather than trusted.
 
 | Declined for | Count |
 |---|---:|
-| `ryanAge` | 516 |
+| `ryanAge` | 520 |
 | `megRetireAge` | 155 |
 | `davidRetireAge` | 104 |
 | `davidRiskScore` | 81 |
@@ -187,7 +187,7 @@ with the text around it, so the undercount can be judged rather than trusted.
 | `tomAge` | 47 |
 | `megAge` | 40 |
 | `marriedYears` | 34 |
-| `megRiskScore` | 20 |
+| `megRiskScore` | 21 |
 | `davidNewsMonth` | 19 |
 | `delayedCredit` | 18 |
 | `earlyReduction` | 17 |
@@ -198,12 +198,12 @@ with the text around it, so the undercount can be judged rather than trusted.
 | `megApplicableAge` | 10 |
 | `umbrella` | 8 |
 | `davidLossTolerance` | 8 |
+| `ipsEquity` | 8 |
 | `megRoth` | 7 |
 | `propertyTax` | 7 |
 | `travel` | 7 |
 | `rmdExciseCorrected` | 7 |
-| `ipsEquity` | 7 |
-| `ruthAge` | 4 |
+| `ruthAge` | 5 |
 | `marginalRate` | 4 |
 | `megLossTolerance` | 3 |
 | `ryanShort` | 3 |
@@ -223,8 +223,8 @@ with the text around it, so the undercount can be judged rather than trusted.
 | `session-3/index.html:1725` | UNGUARDED | $3,000 | s care team says she &ldquo;may need the assisted living wing within a year&rdquo;, about 〈$3,000〉 more a month, and &ldquo;she cannot carry that for  |
 | `session-3/index.html:4023` | UNGUARDED | $3,000 | KI=[ {t:'Meg’s mother’s care team says she may need assisted living within a year, about 〈$3,000〉 a month more than she pays now.',k:'in',w:'Meg’s fir |
 | `session-3/index.html:4153` | UNGUARDED | $3,000 | 's mother\'s care team says she may need the assisted living wing within a year, at about 〈$3,000〉 a month more than she pays now. The new summary pla |
-| `session-5/index.html:4731` | UNGUARDED | $3,000 | o name, no employer, no town. The one case figure it types is the meeting's own "about 〈$3,000〉 a month more" (CASE.md A.3, Part O), as spoken; the fi |
-| `session-5/index.html:4754` | UNGUARDED | $3,000 | e. The wife\u2019s mother may need assisted living within a year. The extra cost is about 〈$3,000〉 a month.', checks:'Verification: read the brief and |
+| `session-5/index.html:4782` | UNGUARDED | $3,000 | o name, no employer, no town. The one case figure it types is the meeting's own "about 〈$3,000〉 a month more" (CASE.md A.3, Part O), as spoken; the fi |
+| `session-5/index.html:4805` | UNGUARDED | $3,000 | e. The wife\u2019s mother may need assisted living within a year. The extra cost is about 〈$3,000〉 a month.', checks:'Verification: read the brief and |
 
 Checked against every keyed figure in `case-facts.json` and every value this
 inventory derives. A figure here is either a case fact `CASE.md` does not carry,

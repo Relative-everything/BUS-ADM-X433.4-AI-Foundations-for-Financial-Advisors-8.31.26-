@@ -133,5 +133,38 @@ const firstDiff = (a, b) => { let i = 0; while (i < a.length && a[i] === b[i]) i
   for (const k of ['res', 'see']) { const x = strs(sa || '', k), y = strs(sb || '', k); x.forEach((v, i) => { if (v !== y[i]) soft.push(`step ${i + 1} ${k}: "${v.slice(0, 90)}" vs "${(y[i] || '').slice(0, 90)}"`); }); }
   if (soft.length) note(`session-5 STEPS res/see columns differ from cases/case-5.html on ${soft.length} point(s); the case page carries the counted test, the lesson a summary`, soft.join('\n        '));
 }
+{ /* Session 5 (P7-S5-18, Pass L): the as-of date and the two vendor calendars are copies of FACTS records; hold them to them */
+  const t = read('session-5/index.html'), facts = JSON.parse(read('facts/FACTS.json'));
+  const rec = (id) => facts.find((r) => r.id === id) || {};
+  const life = rec('claude-model-lifecycle-table-2026-12'), oai = rec('openai-api-deprecations-early-2027');
+  const asof = (/var AS_OF='(\d{4}-\d{2}-\d{2})'/.exec(t) || [])[1];
+  check(!!asof && asof === life.retrieved, `session-5 AS_OF is the retrieved date of FACTS claude-model-lifecycle-table-2026-12 (${asof})`, `${asof} vs ${life.retrieved}`);
+  const rows = {};
+  String(life.value || '').replace(/^[^.]*\.\s*/, '').split(/;\s*/).forEach((s) => {
+    const q = s.split(/,\s*/); if (q.length < 4) return;
+    rows[q[0].trim()] = { state: q[1].trim(), dep: q[2].trim(), last: (/\d{4}-\d{2}-\d{2}/.exec(q.slice(3).join(',')) || [''])[0] };
+  });
+  const blk = (/var LIFE=\[([\s\S]*?)\];/.exec(t) || [])[1] || '';
+  const page = [...blk.matchAll(/\{id:'([^']+)',l:'[^']*',(?:dep:'([^']+)',ret:'([^']+)'|f:'([^']+)')\}/g)];
+  const bad = [];
+  for (const m of page) {
+    const r = rows[m[1]];
+    if (!r) { bad.push(`${m[1]}: not in the FACTS table`); continue; }
+    if (m[4] && !(r.state === 'Active' && r.last === m[4])) bad.push(`${m[1]}: page floor ${m[4]}, FACTS ${r.state} ${r.last}`);
+    if (m[2] && !(r.dep === m[2] && r.last === m[3] && r.state !== 'Active')) bad.push(`${m[1]}: page ${m[2]} to ${m[3]}, FACTS ${r.state} ${r.dep} to ${r.last}`);
+  }
+  const want = Object.keys(rows).filter((id) => !/mythos/.test(id)), have = page.map((m) => m[1]);
+  want.filter((id) => !have.includes(id)).forEach((id) => bad.push(`${id}: in FACTS, missing from LIFE`));
+  check(page.length > 0 && bad.length === 0, `session-5 LIFE rows (${page.length}) match FACTS claude-model-lifecycle-table-2026-12, Mythos rows left off`, bad.join('; '));
+  const ob = (/var OAI=\[([\s\S]*?)\];/.exec(t) || [])[1] || '';
+  const og = [...ob.matchAll(/ids:\[([^\]]*)\],ret:'([^']+)'/g)], obad = [];
+  for (const m of og) {
+    const seg = (new RegExp('Shutdown ' + m[2] + ':([^]*?)(?=Shutdown \\d|$)').exec(String(oai.value || '')) || [])[1] || '';
+    if (!seg) { obad.push(`${m[2]}: no such shutdown date in FACTS`); continue; }
+    [...m[1].matchAll(/'([^']+)'/g)].forEach((x) => { if (!seg.includes(x[1])) obad.push(`${x[1]} not listed under ${m[2]}`); });
+  }
+  check(og.length === 3 && obad.length === 0, `session-5 OAI groups (${og.length}) match FACTS openai-api-deprecations-early-2027`, obad.join('; '));
+  check(asof === oai.retrieved, `session-5 AS_OF is the retrieved date of FACTS openai-api-deprecations-early-2027 too (the two pages are read together)`, `${asof} vs ${oai.retrieved}`);
+}
 console.log(`\nsummary: ${fails} failure(s)`);
 process.exit(fails ? 1 : 0);
