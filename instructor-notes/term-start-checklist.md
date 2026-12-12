@@ -54,7 +54,10 @@ D9); this file names the task, never the date.
 10. **Readings.** Open each row of `docs/next-term/readings.json` (the three video
     links and the Kitces, Wolfram, OpenAI and IRS pages could not be opened from
     the build environment), set `status` from `tentative` to `assigned` or drop
-    the row, then `node scripts/build-readings.mjs && node scripts/inject-sources.mjs`.
+    the row, and decide for each video whether its card keeps "(watch before
+    class)", which the row's `watch_before_class` flag prints (DW-250; Pass J
+    asks it of the Session 4 video, whose card is on Session 3's page), then
+    `node scripts/build-readings.mjs && node scripts/inject-sources.mjs`.
 11. **Sources.** Work `docs/source-verification-queue.md` from the top: open the
     source, confirm the figures the record's `used_for` names, then
     `node scripts/attest-verified.mjs --key <key> --date <date> --evidence "<what was read>"`
@@ -85,12 +88,13 @@ D9); this file names the task, never the date.
 ## F. From the semester overhaul (instructor; a key or a file change is named where one is needed)
 
 Added from the overhaul's records in `docs/changes/2026-12-07-semester-overhaul/`
-(`pass-handbacks.md`, `passes/pass-S-handback.md`, `browser-read-results.md`,
-`agent-brief-P8.md`). Items 15, 16, 20, 27 and 31 are week-before checks; items
-17 to 19 run when a key or a capture allows; items 21 to 26 and 28 to 30 are one
-sitting before Session 1, and items 22, 25 and 26 need a signed-in Claude account.
-Where an item ends in a change to the repository, the register row it names
-holds that change.
+(`pass-handbacks.md`, `browser-read-results.md`, `agent-brief-P8.md`, and in
+`passes/` the hand-backs of Passes S, I, J, K, RH and RS). Items 15, 16, 20, 27,
+31, 33, 36 and 37 are week-before checks; items 17 to 19 run when a key or a
+capture allows; items 21 to 26, 28 to 30 and 38 are one sitting before Session 1,
+and items 22 and 24 to 26 need a signed-in Claude account; items 32, 34 and 35
+come before the session they serve. Where an item ends in a change to the
+repository, the register row it names holds that change.
 
 15. **Session 5's calendar.** The week before Session 5, read Anthropic's model
     deprecations page and OpenAI's deprecations page against FACTS
@@ -115,15 +119,17 @@ holds that change.
     open item 9; `instructor-notes/session-1.md` carries the same line.)
 17. **Captures that need an API key.** Run `scripts/recapture.mjs` from a
     directory outside the repository (MAINTAINING "Re-capturing a model output")
-    for: Case 2's extracts e2 and e3 on the corrected pack (DW-240); Session 3's
-    three `sOff` examples on the prepared copy and the current prompt 1, and the
-    Case 3 captures (DW-248); Case 4's Pack B and Document 4C, then Pack B and
-    Pack C, then the check log, and capture a0 if its model and date stay
-    unknown (DW-257, DW-206); Case 5's one-pager at its next capture, with item
-    18's task. The baseline rows of Case 5's maintenance log stay as written:
-    they ran on a retired model and are a dated record (D-281). Relabel each
-    capture's model id and date as the helper prints them, and bring any task
-    built on the old capture to the new one.
+    for: Case 2's extracts e2 and e3 on the corrected pack, after which the pack
+    note's line that they ran on the earlier wording and have not been re-run
+    is brought to the new captures (DW-240; Pass I proposed checklist item 2);
+    Session 3's three `sOff` examples on the prepared copy and the current
+    prompt 1, and the Case 3 captures (DW-248); Case 4's Pack B and Document
+    4C, then Pack B and Pack C, then the check log, and capture a0 if its model
+    and date stay unknown (DW-257, DW-206); Case 5's one-pager at its next
+    capture, with item 18's task. The baseline rows of Case 5's maintenance log
+    stay as written: they ran on a retired model and are a dated record
+    (D-281). Relabel each capture's model id and date as the helper prints them,
+    and bring any task built on the old capture to the new one.
 18. **Case 5's task, version 4.** At Case 5's next capture, send the task block
     `#preTask` without the line `Address them as "you".`, so that the prompt and
     the draft agree. Until that capture replaces it, `#preTask` stays verbatim:
@@ -136,15 +142,22 @@ holds that change.
     never run (browser-read queue, Part D; `findings/P7-session-1.md`). A change
     goes into the `LM` fence source on Sessions 1 and 4 together, as in item 8.
 20. **FINRA on AI-generated records.** The week before Session 3, open FINRA's
-    Regulatory Notices past Notice 26-25 and check whether anything answers the
-    record-keeping questions Notices 25-07 and 26-14 asked. Session 3 Appendix C9
-    calls it an open question (DW-247; Pass E open item 2).
+    Regulatory Notices past Notice 26-25 and its latest oversight report, and
+    check whether anything answers the record-keeping questions Notices 25-07
+    and 26-14 asked or sets how long an AI meeting summary must be kept.
+    Session 3 Appendix C9 calls it an open question, and its question 1 is keyed
+    to FACTS `finra-ai-records-open`; if anything answers it, the record and
+    that key change before C9 is taught (DW-247; Pass E open item 2; Pass J
+    proposed checklist item 1).
 21. **Instructor PDFs.** Before printing a teaching aid or the rule key, check
     that its `.htm` and `.pdf` were re-exported from the rewritten `.md`
     (`session-3-teaching-aid`, `session-4-rule-key`, `session-4-teaching-aid`,
     `session-5-teaching-aid`; DW-244). If not, bring the `.htm` to the `.md` and
     re-render as MAINTAINING "Re-rendering the instructor-note PDFs" says, or
-    print the `.md`.
+    print the `.md`. `session-3-notetaker-pipeline.htm` has no `.md` and also
+    describes Session 3 as it was before this term's rebuild: bring it to the
+    page with the teaching aid (Pass J proposed checklist item 3; Pass K
+    proposed checklist item 2 asks the same for Session 4's two files).
 22. **Browser reads still open.** In
     `docs/changes/2026-12-07-semester-overhaul/browser-read-results.md`, four
     points need a signed-in account the browser chat could not use: C01, the
@@ -199,14 +212,22 @@ holds that change.
     changes the record. The Fable 5.2 row prints "$8 / $40" and "about $0.10",
     for about 4,700 tokens in and 1,600 out (D-301). (Pass H proposed checklist
     item 3.)
-28. **The hub on a phone.** Open the published hub at phone width. At load the
-    Case facts button sits top right and covers no text, and it hides while its
-    panel is open. Open Case facts, then Map: each sheet keeps its drawn width
-    of 720 px and scrolls sideways inside the panel, under the line "On a narrow
-    screen, scroll each sheet sideways."; "Open in a new tab" fits the screen.
-    Print preview the hub: no Case facts button on paper. While the page
-    scrolls, text passes under the button (DW-286). (Pass S proposed checklist
-    item 1.)
+28. **The hub on a phone.** Open the published hub on a phone held upright
+    (480 px wide or less), in Safari on an iPhone if one is at hand. At load the
+    Case facts button sits top right, 40 px tall, in a band of page colour with
+    a thin line under it, and covers no text. Scroll down and back up, quickly
+    too: text passes under the whole band, never beside the button alone, and
+    nothing shows above the band. Open Case facts: the panel covers the band and
+    the button hides. Open Map: each sheet keeps its drawn width of 720 px and
+    scrolls sideways inside the panel, under the line "On a narrow screen,
+    scroll each sheet sideways."; the panel names Show detail once, beside its
+    button. "Open in a new tab" fits the screen, with no band across its top and
+    no sentence naming Show detail. Print preview the hub: no Case facts button
+    and no band on paper. Then turn the phone sideways: the screen is wider than
+    480 px, there is no band, and the button floats at the top right, with text
+    passing under it while the page scrolls (DW-302). (Pass S proposed checklist
+    item 1; amended by Pass RS for S-06 and S-11, and for a phone held sideways
+    by its verifier, RS-V02.)
 29. **The map in Helvetica Neue.** On a Mac or an iPhone, open Case facts, then
     Map, and check that no label runs past its box. The sheets name Helvetica
     Neue first; the build measured another face, in which the tightest label,
@@ -220,4 +241,69 @@ holds that change.
     listing. (Pass S proposed checklist item 3.)
 31. **The hub's cards.** The week before Session 1, read the six session cards
     on the hub against the pages as merged; each describes its core as it stood
-    at `959e338` (DW-285). (Pass S open item 10 and proposed checklist item 4.)
+    at `959e338` (DW-285). The Session 2 card's last clause, "and run four checks
+    on a citation", is one the verifier found the core does not bear out (S-09);
+    Pass RS proposed "and classify four citations an AI assistant returned, then
+    read the four checks in order", true at `4476b2e` and on `overhaul/pass-I`
+    (D-380). (Pass S open item 10 and proposed checklist item 4; amended by Pass
+    RS.)
+32. **Session 2 and Case 2, statements B and C.** Before Session 2, at a browser
+    and a terminal: read IRC §408A(d)(3) and §402A(c)(4) against statement B
+    (DW-239), and the Illinois Department of Revenue's guidance on conversion
+    income under 35 ILCS 5/203(a)(2)(F) against statement C (DW-241). Record each
+    quotation in `SOURCES.md`, set rows B and C of Case 2's check log, which
+    hold both open, run `node scripts/inject-deliverable.mjs` so that Session 2's
+    copy of the log follows, and, where a marker goes, run
+    `node scripts/build-unsourced.mjs`. (Pass I proposed checklist item 1.)
+33. **Session 2's estimator rates.** The week before Session 2, with item 12: if
+    the `--session 2` run shows that a Claude price moved, change the three
+    rates of Appendix B8's cost estimator in `session-2/index.html` (`ROUTINE`,
+    Sonnet 5.5 at $2 / $10; `FRONT`, Opus 5.5 at $4 / $20; `TOP`, Fable 5.2 at
+    $8 / $40, per million tokens) and `src-pricing`'s `figures.session-2` line
+    in the commit that changes the record. (Pass I proposed checklist item 3.)
+34. **Session 3's unread legal sources.** Before Session 3, at a browser: read
+    Regulation S-P's privacy-notice provisions and Advisers Act Rule 206(4)-7,
+    and record in `SOURCES.md` what Appendix C9 relies on, or cut its two
+    sentences ("The same regulation requires the privacy notice, which Session
+    4 covers." and the clause naming "the compliance policies that Advisers Act
+    Rule 206(4)-7 requires"; DW-269); read SEC Rule 204-2 (17 CFR 275.204-2)
+    and any staff statement on whether an AI note-taker's transcript or summary
+    of a client meeting is a record an adviser must keep, and settle C9's
+    sentence or leave it marked "[UNVERIFIED, needs source]" (DW-246); and read
+    the CFP Board's standard on confidentiality and privacy, which
+    `instructor-notes/session-3-verify-brief.md` item 2 names from memory, then
+    sign or strike C8's confidentiality bullet (DW-297). (Pass J proposed
+    checklist item 4 and open items 1, 2 and 10.)
+35. **Session 3's Canvas Post 2.** Before posting Post 2 of
+    `instructor-notes/session-3-canvas-posts.md`, match item 1's Fable line and
+    item 2's cache-read rate to the model you quoted in Session 1: the post
+    quotes Fable 5.1 at $10 / $50, and Session 1's page prints Fable 5.2 at
+    $8 / $40 (FACTS `claude-api-price-fable-5-1`, `claude-api-price-fable-5-2`
+    and `claude-cache-and-batch-pricing`; DW-296). (Pass J proposed checklist
+    item 5 and open item 9.)
+36. **Session 4's rules and reports.** The week before Session 4, re-read 17 CFR
+    248.30(a)(4)(iii) and (a)(5)(i) and the AI topic of FINRA's 2027 Annual
+    Regulatory Oversight Report against the quotations on Session 4 and Case 4
+    (FACTS `reg-sp-compliance` and `finra-2027-oversight-report`), and the
+    Colorado attorney general's page on Senate Bill 26-189 and its rules:
+    Session 4's card 5 says the rules adopted on 19 November 2026 were not yet
+    final when that page was read on 8 December 2026. A change goes into the
+    record first, then into the pages that cite it. (Pass K proposed checklist
+    item 1.)
+37. **Session 0.1's short path.** The week before Session 1, check that the
+    short path printed in Session 0.1's section 00 still lists every setup
+    section Session 1's four opening questions send a wrong pick back to (01,
+    02, 03, 05, 07 and 08 at `0fdd345`), section 00 for the account, and
+    section 09, the baseline worksheet Session 2 asks for. Section 11 holds the
+    only "Reading for Session 1" card and the "Open Case 1 first" hand-off; the
+    verifier of Pass RH asks for it on the path (RH-V01), so add it if the path
+    still leaves it out. If anything changed, re-derive the path and the minutes
+    it prints from the section chips, on the page and in the line of
+    `instructor-notes/session-0.1.md` that records how it was derived. (Pass RH
+    proposed checklist item 1 and open item 4.)
+38. **Session 0.1 on a phone.** Before Session 1, on a phone: drag the marker of
+    section 00's deletion question ("Move the marker to your best guess, then
+    lock it") to each of its stops with a finger, and open "Minutes by section"
+    at the foot of the page. Both should answer a fingertip without zooming;
+    headless Chromium measured both at 40 px or more and cannot test a finger.
+    (Pass RH proposed checklist item 2.)
