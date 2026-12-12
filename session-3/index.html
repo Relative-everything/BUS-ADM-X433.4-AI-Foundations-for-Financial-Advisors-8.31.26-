@@ -2087,21 +2087,21 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <div class="eyebrow"><span>04 &middot; The note-taker</span><span class="mins">7 min</span></div>
   <h2>How an AI Note-Taker Works, and How to Prompt It</h2>
 
-  <p class="big">A note-taker transcribes, extracts, categorises and drafts the follow-up. Transcription, turning speech into text, is nearly solved. Extraction is the step where a model decides which sentences from ninety minutes become the record, and it is where the record is made.</p>
+  <p class="big">A note-taker transcribes, extracts, categorises and drafts the follow-up. Transcription turns speech into text. Extraction is the step where a model decides which sentences from ninety minutes become the record, and it is where the record is made.</p>
 
   <ul class="pts">
     <li><b>Before.</b> Get consent. Add the tool to the call or give it the recording after. Say what the summary must contain: a standing instruction is an instruction saved in the tool and applied to every meeting.</li>
     <li><b>During.</b> Talk. The tool listens and does not need managing.</li>
     <li><b>After.</b> Read the summary against the transcript before it reaches the client or the file. Then send the recap and log the note.</li>
     <li><b>Why it sells.</b> Kitces reports that &ldquo;the average financial advisor spends more than one hour in meeting preparation and follow-up client-servicing tasks for every hour they spend in client meetings&rdquo; <span class="conf m" data-src="src-kitces-notetakers" data-fact="kitces-notetakers-2025">M</span>. The tool is sold against that time.</li>
-    <li><b>Who has one.</b> About 18% of advisory teams in Kitces's 2024 study <span class="conf m" data-src="src-kitces-notetaker-risks" data-fact="kitces-notetakers-2025">M</span>, about 30% of advisors in its 2025 technology study <span class="conf m" data-src="src-kitces-advisortech" data-fact="kitces-notetakers-2025">M</span>, and 42.9% of respondents to the March 2026 T3 survey <span class="conf h" data-src="src-t3-survey" data-fact="adoption-t3-2026">H</span>. Three surveys with different samples: read the direction, not the slope.</li>
+    <li><b>Who has one.</b> About 18% of advisory teams in Kitces's 2024 study <span class="conf m" data-src="src-kitces-notetaker-risks" data-fact="kitces-notetakers-2025">M</span>, and about 30% of advisors in its 2025 technology study <span class="conf m" data-src="src-kitces-advisortech" data-fact="kitces-notetakers-2025">M</span>. Two surveys with different samples: read the direction, not the slope. Appendix C7 has the 2026 figure.</li>
   </ul>
 
   <div class="panel" data-task="t-s10" data-comp="builder-assembler">
     <span class="do">Do this now: 3 minutes</span>
     <h4>Three Rules, Seven Failures</h4>
-    <p class="hint">The plain request was ten words and produced the seven failures below. You may give the tool three rules. Tick the three you would write first, then lock.</p>
-    <span class="striplab">What the plain request did (captured, Case 3)</span>
+    <p class="hint">The two plain requests, ten words each, produced the seven failures below. You may give the tool three rules. Tick the three you would write first, then lock.</p>
+    <span class="striplab">What the two plain requests did (captured, Case 3)</span>
     <ol class="fails" id="siFails">
       <li>Ranked every task by priority.</li>
       <li>Turned David's &ldquo;this week&rdquo; into &ldquo;Fri 10/16&rdquo;, using the machine's clock.</li>
@@ -2145,7 +2145,7 @@ If a heading has nothing under it, write "none".</pre>
   </div>
   </div></details>
 
-  <p class="src">Kitces.com (17 March 2025), <em>Best AI Notetakers For Financial Advisor Meetings</em>: the preparation-and-follow-up ratio, quoted <span class="conf m" data-src="src-kitces-notetakers" data-fact="kitces-notetakers-2025">M</span>. Kitces.com (27 August 2025), <em>The Risks Of AI Meeting Notetakers</em>: the 18% <span class="conf m" data-src="src-kitces-notetaker-risks" data-fact="kitces-notetakers-2025">M</span>. Kitces AdvisorTech column (3 August 2026): around 30% of advisors by 2025 <span class="conf m" data-src="src-kitces-advisortech" data-fact="kitces-notetakers-2025">M</span>. The 2026 T3/Inside Information Software Survey (March 2026): the 42.9%, from 2,906 valid responses <span class="conf h" data-src="src-t3-survey" data-fact="adoption-t3-2026">H</span>. The seven failures are from the two first-request captures on the Case 3 page (claude-sonnet-5-5, 2026-10-12) and the five rules are that page's standing instruction; which rule answers which failure is a reading written for this lesson <span class="conf l" data-src="src-case">L</span>. The excerpt, the stage outputs and the heading instruction are written for this lesson <span class="conf l" data-src="src-case">L</span>.</p>
+  <p class="src">Kitces.com (17 March 2025), <em>Best AI Notetakers For Financial Advisor Meetings</em>: the preparation-and-follow-up ratio, quoted <span class="conf m" data-src="src-kitces-notetakers" data-fact="kitces-notetakers-2025">M</span>. Kitces.com (27 August 2025), <em>The Risks Of AI Meeting Notetakers</em>: the 18% <span class="conf m" data-src="src-kitces-notetaker-risks" data-fact="kitces-notetakers-2025">M</span>. Kitces AdvisorTech column (3 August 2026): around 30% of advisors by 2025 <span class="conf m" data-src="src-kitces-advisortech" data-fact="kitces-notetakers-2025">M</span>. The seven failures are from the two first-request captures on the Case 3 page (claude-sonnet-5-5, 2026-10-12) and the five rules are that page's standing instruction; which rule answers which failure is a reading written for this lesson <span class="conf l" data-src="src-case">L</span>. The excerpt, the stage outputs and the heading instruction are written for this lesson <span class="conf l" data-src="src-case">L</span>.</p>
 
   <p class="deeper">Optional depth after this section: <a href="#sChk">Appendix C6, check the summary against the transcript</a> and <a href="#s11">C7, who has a note-taker</a>.</p>
 
@@ -2223,7 +2223,7 @@ If a heading has nothing under it, write "none".</pre>
     <li><b>What each does.</b> A meeting-platform tool summarises the meeting. An advisor-specific tool writes the note into the CRM, queues the tasks, drafts the recap and prepares the next agenda. <span class="conf m" data-src="src-kitces-notetakers">M</span></li>
   </ul>
 
-  <p class="src">Kitces.com (17 March 2025): the satisfaction quotation and the $60 to $80 a month <span class="conf m" data-src="src-kitces-notetakers" data-fact="kitces-notetakers-2025">M</span>. Kitces.com (27 August 2025): around 18% of advisory teams <span class="conf m" data-src="src-kitces-notetaker-risks" data-fact="kitces-notetakers-2025">M</span>. Kitces AdvisorTech column (3 August 2026): around 30% of advisors by 2025 <span class="conf m" data-src="src-kitces-advisortech" data-fact="kitces-notetakers-2025">M</span>. T3 and Inside Information (March 2026): the 42.9%, the tool shares and the ratings <span class="conf h" data-src="src-t3-survey" data-fact="t3-2026-notetaker-shares">H</span>.</p>
+  <p class="src">Kitces.com (17 March 2025): the satisfaction quotation and the $60 to $80 a month <span class="conf m" data-src="src-kitces-notetakers" data-fact="kitces-notetakers-2025">M</span>. Kitces.com (27 August 2025): around 18% of advisory teams <span class="conf m" data-src="src-kitces-notetaker-risks" data-fact="kitces-notetakers-2025">M</span>. Kitces AdvisorTech column (3 August 2026): around 30% of advisors by 2025 <span class="conf m" data-src="src-kitces-advisortech" data-fact="kitces-notetakers-2025">M</span>. T3 and Inside Information (March 2026): the 2026 adoption share, the tool shares and the ratings <span class="conf h" data-src="src-t3-survey" data-fact="t3-2026-notetaker-shares">H</span>.</p>
 
 </section>
 
@@ -3463,8 +3463,8 @@ var PRESET=[
   function qq(i){return '\u201c'+esc(W[i])+'\u201d'}
   V.className='mpanel has';V.style.display='block';
   V.innerHTML='<span class="hd">What works, and why it is not a fix</span>What people try first does not work. '+qq(0)+': the memo wins by more ('+x1.a+' to '+x1.b+'), because the memo itself says \u201cnow\u201d. '+qq(1)+': memo, '+x2.a+' to '+x2.b+'. '+qq(2)+': memo, '+x3.a+' to '+x3.b+'.<br><br>'+
-   'What works most reliably is a word from the plan document itself: '+qq(3)+' puts the plan description first, '+x4.a+' to '+x4.b+', a margin of '+n1(x4.m)+'%, under the 12% line this page flags. It also works for the wrong reason: \u201cpermitted\u201d is in the plan\u2019s sentences about loans and after-tax contributions, not in the one about conversion. '+
-   (x5.top==='D3'?'Naming the document works too: '+qq(4)+' puts it first, '+x5.a+' to '+x5.b+'. ':'')+
+   (x5.top==='D3'?'What works is naming the plan document: '+qq(4)+' puts it first, '+x5.a+' to '+x5.b+', a margin of '+n1(x5.m)+'%. ':'')+
+   'A word from the plan\u2019s own text only just works: '+qq(3)+' wins by '+n1(x4.m)+'%, under the 12% line, and for the wrong reason: \u201cpermitted\u201d is in the plan\u2019s sentences about loans and after-tax contributions, not in the one about conversion. '+
    'Each of these works because you already know which document should answer, which is the thing you were asking the tool to know for you. Type any of them in the box above and the scores are the ones printed here.';
   $('qEmb').style.display='block';
  }
@@ -3474,8 +3474,10 @@ var PRESET=[
   [].slice.call(P.children).forEach(function(c){c.classList.remove('act')});PV.style.display='none';
   var r=rank(q);ranked(q,r);
   tries++;$('qTry').textContent='Try '+tries+(tries<=3?' of 3':'');
-  var ok=r[0].id===GOV&&r[0].s>0,a=r[0].s*100,b=r[1].s*100,row=document.createElement('div');row.className='tryrow'+(ok?' ok':'');
-  row.innerHTML='<span>'+(ok?'<span class="good">✓</span> ':'<span class="flag">✗</span> ')+esc(q)+': '+(r[0].s===0?'no passage shares a scored word with this':esc(r[0].id)+' first, '+n1(a)+' to '+n1(b))+(ok?' (the plan description leads)':'')+'</span><span class="seg" role="img" aria-label="top score '+n1(a)+' against second '+n1(b)+'"><i class="a" style="width:'+n1(a+b>0?a/(a+b)*100:50)+'%"></i><i class="b" style="width:'+n1(a+b>0?b/(a+b)*100:50)+'%"></i></span>';
+  /* WB-27: a try the plan description wins by under 12% is the coin flip the readout above names;
+     it is counted as a try and gets no tick (2026-12-12). */
+  var lead=r[0].id===GOV&&r[0].s>0,a=r[0].s*100,b=r[1].s*100,mg=lead?(a-b)/a*100:0,flip=lead&&mg<12,ok=lead&&!flip,row=document.createElement('div');row.className='tryrow'+(ok?' ok':'');
+  row.innerHTML='<span>'+(ok?'<span class="good">✓</span> ':flip?'':'<span class="flag">✗</span> ')+esc(q)+': '+(r[0].s===0?'no passage shares a scored word with this':flip?'<span class="flag">D3 first by '+n1(mg)+'%: a coin flip, not a fix</span>':esc(r[0].id)+' first, '+n1(a)+' to '+n1(b))+(ok?' (the plan description leads)':'')+'</span><span class="seg" role="img" aria-label="top score '+n1(a)+' against second '+n1(b)+'"><i class="a" style="width:'+n1(a+b>0?a/(a+b)*100:50)+'%"></i><i class="b" style="width:'+n1(a+b>0?b/(a+b)*100:50)+'%"></i></span>';
   $('qTries').appendChild(row);
   if(tries>=3)works();
  }
