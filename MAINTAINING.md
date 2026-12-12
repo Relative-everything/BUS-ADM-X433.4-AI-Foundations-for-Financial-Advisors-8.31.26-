@@ -248,10 +248,22 @@ node scripts/verify-case.mjs       # hash every injected block, and assert the
 node scripts/verify-migration.mjs  # retired facts, allowances, arithmetic, timing,
                                    # and the spine drift guard (check 20)
 node scripts/verify-browser.mjs    # DOM, handlers, flowchart, screenshots (Chromium)
-node scripts/test-case-viewer.mjs  # the case-facts viewer, in Chromium: focus trap,
-                                   # focus return, Escape, click-out, the veil, the
-                                   # non-colour tab state, and the new-tab Blob view
-                                   # opened for real with its requests recorded
+node scripts/test-case-viewer.mjs  # the case-facts panel on all twelve pages, in
+                                   # Chromium at 1280 px: one real button in
+                                   # persistent chrome that names the panel and
+                                   # its state; a labelled complementary panel,
+                                   # docked right, that hides nothing, takes focus
+                                   # and lets Tab walk out; the page making room;
+                                   # Escape inside closing it with focus back on
+                                   # the button, Escape in the page not; the
+                                   # button's second press and both Close buttons;
+                                   # the selected tab marked by weight, glyph and
+                                   # aria-selected, not colour alone; the Terms and
+                                   # Sources tabs only where the page has them; no
+                                   # JS error; and the new-tab Blob view opened for
+                                   # real with its requests recorded: the case and
+                                   # both map sheets, no script, no link, no
+                                   # request, no source list, no JS error
 node scripts/verify-style.mjs      # CHECK the managed style fence, see below
 node scripts/case-inventory.mjs --report-check   # the drift surface, and it must
                                    # not have grown. See "The case-fact drift
@@ -823,12 +835,19 @@ FAIL  layout  session-3/index.html  its 20 lesson-local .case-* rule(s) differ f
         missing here:  .case-src{font-size:13px;color:var(--muted);margin:16px 0 0}
 ```
 
-On 2026-10-13 the twelve agree on 20 rules. `#caseBtn.casefab` is outside the
-set, being no `.case-*` rule: today the button sits bottom right in
-`session-0.1`, 1 and 2 and the case files, and top right in the hub and in 3 to
-5 (the hub's since 2026-12-10, hidden there while the panel is open), and the
-narrow-screen rules that move it are page-local. A layout change to the viewer is made in all
-twelve pages in one commit, or moved into `inject-case.mjs`.
+On 2026-10-13 the twelve agree on 20 rules, and on 2026-12-12 they still do.
+`#caseBtn.casefab` is outside the set, being no `.case-*` rule. On 2026-12-12
+the button (`#caseBtn`) sits at the right of the fixed top bar (`#topbar`) in
+`session-0.1`, 1 and 2 and the five case files, at every width. In sessions 3
+to 5 it is a `.casefab` in a fixed holder of its own at the top right
+(`.topbar-case`; `#casebar` on 4), which moves to the bottom of the screen at
+640 px and narrower: left on 3, right on 4 and 5. On the hub it is a `.casefab`
+floating at the top right (since 2026-12-10), hidden while the panel is open;
+at 480 px and narrower it is 40 px tall in a fixed strip that
+`#caseBtn.casefab~.wrap::before` draws, so the button must stay a sibling that
+comes before `.wrap` in the body. The narrow-screen rules that move it are
+page-local. A layout change to the viewer is made in all twelve pages in one
+commit, or moved into `inject-case.mjs`.
 
 ## The retrieval corpus lives in CASE.md
 
