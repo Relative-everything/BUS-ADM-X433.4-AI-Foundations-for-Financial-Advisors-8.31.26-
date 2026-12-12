@@ -3931,12 +3931,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   </div>
 
   <div class="panel" id="gloss" data-case-terms>
-    <span class="plab">Glossary &middot; the twelve terms this session adds</span>
+    <span class="plab">Glossary &middot; the ten terms this session adds</span>
     <dl class="gloss">
-      <div><dt>NPI</dt><dd>Nonpublic personal information, the client information Regulation S-P protects. It includes &ldquo;the fact that an individual is or has been one of your customers&rdquo;.</dd></div>
-      <div><dt>Pseudonymized</dt><dd>Names and details swapped for codes, with a key kept at the firm that can reverse the swap. The copy is still about a real person.</dd></div>
-      <div><dt>Anonymized</dt><dd>No key exists, and what is left cannot be put back together into one person.</dd></div>
       <div><dt>The key</dt><dd>The table that matches each code to a name. It stays with the firm and never goes into a prompt.</dd></div>
+      <div><dt>Anonymized</dt><dd>No key exists, and what is left cannot be put back together into one person.</dd></div>
       <div><dt>Covered institution</dt><dd>Regulation S-P&rsquo;s term for a firm the rule binds.</dd></div>
       <div><dt>Service provider</dt><dd>A term of the rule. This lesson treats an AI vendor under contract with the firm as one; whether a given vendor is one is a question for the firm&rsquo;s counsel.</dd></div>
       <div><dt>Incident response program</dt><dd>The written program Regulation S-P requires, &ldquo;reasonably designed to detect, respond to, and recover from unauthorized access to or use of customer information&rdquo;.</dd></div>
@@ -3946,22 +3944,27 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <div><dt>Approval setting</dt><dd>The product switch behind an approval point (Session 2): whether an assistant may take an action, set to off, ask each time, or always allow.</dd></div>
       <div><dt>Record block</dt><dd>The four-part record kept with an AI-assisted answer: the prompt, the model and setting, the quoted source, and the decision, named and dated.</dd></div>
     </dl>
+    <span class="plab" style="margin-top:16px">From earlier sessions &middot; two terms this session uses again</span>
+    <dl class="gloss">
+      <div><dt>Nonpublic personal information, NPI (Session 1)</dt><dd>Client information that is not public. Regulation S-P is the rule that protects it (Session 4). In this course none of it enters a third-party AI tool. It includes &ldquo;the fact that an individual is or has been one of your customers&rdquo;. <span class="conf h" data-src="src-regsp">H</span></dd></div>
+      <div><dt>Pseudonymize (Session 3)</dt><dd>Swap names for codes and keep the key at the firm, out of anything you paste. Withheld passages are removed and marked. The copy is still not anonymous. The key can reverse the swap, so a pseudonymized copy is still about a real person.</dd></div>
+    </dl>
     <div class="apxonly">
     <span class="plab" style="margin-top:16px">Appendix terms</span>
     <dl class="gloss">
-      <div><dt>PII; de-identified</dt><dd>PII, personally identifiable information, is the everyday term; this session uses the rule&rsquo;s term, NPI. De-identified is the everyday word for a file with names and details replaced; this course says pseudonymized where a key exists.</dd></div>
-      <div><dt>Data Processing Addendum (DPA)</dt><dd>The part of a vendor&rsquo;s contract that says how it handles the data you send.</dd></div>
-      <div><dt>Zero data retention</dt><dd>A contract term under which the vendor does not keep prompts or answers after responding.</dd></div>
-      <div><dt>Audit report; SSO</dt><dd>An audit report is an outside auditor&rsquo;s account of the vendor&rsquo;s security: proof, not a promise. SSO, single sign-on, lets the firm decide who gets in and remove a leaver&rsquo;s access in one place.</dd></div>
-      <div><dt>Statistical watermark</dt><dd>A pattern in a model&rsquo;s word choices that a checker can test for. It adds no hidden characters.</dd></div>
-      <div><dt>SynthID; C2PA</dt><dd>SynthID is Google&rsquo;s watermark for generated images, video, audio and text. C2PA Content Credentials are signed details attached to a file about how it was made.</dd></div>
-      <div><dt>Deepfake</dt><dd>A generated face or voice made to pass as a real person&rsquo;s.</dd></div>
-      <div><dt>Least privilege</dt><dd>Connect only what the task needs: what an assistant cannot reach, it cannot send.</dd></div>
-      <div><dt>Audit trail</dt><dd>The dated record of what was asked, which model answered, what was checked and what was decided.</dd></div>
+      <div><dt>PII; de-identified</dt><dd>PII, personally identifiable information, is the everyday term; this session uses the rule&rsquo;s term, NPI. De-identified is the everyday word for a file with names and details replaced; this course says pseudonymized where a key exists (D2).</dd></div>
+      <div><dt>Data Processing Addendum (DPA)</dt><dd>The part of a vendor&rsquo;s contract that says how it handles the data you send (D2, D3).</dd></div>
+      <div><dt>Zero data retention</dt><dd>A contract term under which the vendor does not keep prompts or answers after responding (D2).</dd></div>
+      <div><dt>Audit report; SSO</dt><dd>An audit report is an outside auditor&rsquo;s account of the vendor&rsquo;s security: proof, not a promise. SSO, single sign-on, lets the firm decide who gets in and remove a leaver&rsquo;s access in one place (D2, D3).</dd></div>
+      <div><dt>Statistical watermark</dt><dd>A pattern in a model&rsquo;s word choices that a checker can test for. It adds no hidden characters (D8).</dd></div>
+      <div><dt>SynthID; C2PA</dt><dd>SynthID is Google&rsquo;s watermark for generated images, video, audio and text. C2PA Content Credentials are signed details attached to a file about how it was made (D8, D9).</dd></div>
+      <div><dt>Deepfake</dt><dd>A generated face or voice made to pass as a real person&rsquo;s (D4).</dd></div>
+      <div><dt>Least privilege</dt><dd>Connect only what the task needs: what an assistant cannot reach, it cannot send (D4).</dd></div>
+      <div><dt>Audit trail</dt><dd>The dated record of what was asked, which model answered, what was checked and what was decided (D7).</dd></div>
     </dl>
     </div>
   </div>
-  <p class="dim" style="font-size:var(--fs-small);margin:10px 0 0"><b>Case facts</b> holds the twelve terms this session adds (Terms tab) and every source (Sources tab).</p>
+  <p class="dim" style="font-size:var(--fs-small);margin:10px 0 0"><b>Case facts</b> holds this session&rsquo;s terms (Terms tab) and every source (Sources tab).</p>
 
   <div class="panel s0-frame">
     <span class="plab">Session 4's one thing</span>
