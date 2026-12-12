@@ -1553,7 +1553,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <div class="eyebrow"><span>3 &middot; The finished deliverable</span><span class="mins">9 min</span></div>
   <h2>The Corrected Email and the Citation Log</h2>
   <p class="big noprint">Two documents. The email is claude-sonnet-5-5&rsquo;s answer to the prompt in section 4, written after the advisor had checked the citations, pasted exactly as it came back on 2026-10-12 and not re-run since; the only additions are the flag marks. The log is the advisor&rsquo;s record. The model did not write it and did not get to mark its own work. Both are synthetic.</p>
-  <p class="cf-legend noprint"><span class="cf-flag">flagged</span><span class="cf-fix">case file: correct statement</span> A flag marks a sentence the case file does not support. The correction stands beside it. The email has two flags; the log has one N and two rows still open. Where the log cites the case file by part, as in &ldquo;Part E.1&rdquo;, it means the full case file, which these pages show only in part, in Case facts.</p>
+  <p class="cf-legend noprint"><span class="cf-flag">flagged</span><span class="cf-fix">case file: correct statement</span> A flag marks a sentence the case file does not support. The correction stands beside it. The email has two flags; the log has one N and two rows still open. Where the log cites the case file by part, as in &ldquo;Part E.1&rdquo;, it means the full case file; these pages show only some of it, in Case facts.</p>
   <div class="row noprint" style="margin:14px 0 0"><button type="button" class="btn ghost mini" id="printBtn">Print the email and the log</button></div>
 
   <div class="panel noprint" id="flagBrief" data-task="t-deliv" data-comp="click-document-set">
@@ -1619,8 +1619,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         <tr><td>D&rsquo;s three authority lines, in the order given</td><td>The advisor&rsquo;s check</td><td class="res">&#10003; matches</td></tr>
         <tr><td>Plain sentence under A: the option is part of David&rsquo;s Dunmore plan</td><td>The pack, parts 1 and 2; Case facts, Map</td><td class="res">&#10003; matches</td></tr>
         <tr class="bad"><td>Plain sentence under B: &ldquo;For both of you&rdquo; any amount converted is taxable that year and the conversion cannot be reversed</td><td>The pack, parts 1 and 2; Case facts, Map: the in-plan feature is in David&rsquo;s plan only</td><td class="res">&#9873; does not match</td></tr>
-        <tr><td>Plain sentence under C: Illinois residents owe no Illinois tax on an amount converted</td><td>Case facts, Facts tab and Map tab (Sheet 2)</td><td class="res">&#10003; matches</td></tr>
-        <tr><td>Plain sentence under D: born 1967 and 1968, so 75 for each</td><td>The pack, part 1</td><td class="res">&#10003; matches</td></tr>
+        <tr><td>Plain sentence under C: Illinois residents owe no Illinois tax on an amount converted</td><td>The Facts tab and Sheet 2 of the Map tab, in Case facts</td><td class="res">&#10003; matches</td></tr>
+        <tr><td>Plain sentence under D: born 1967 and 1968, so 75 for each</td><td>The pack, parts 1 and 4</td><td class="res">&#10003; matches</td></tr>
         <tr><td>Every section, statute, regulation and publication named</td><td>The pack, by script</td><td class="res">&#10003; all in the pack</td></tr>
         <tr><td>Every figure, date and year</td><td>The pack, by script</td><td class="res">&#10003; all in the pack</td></tr>
         <tr><td>No amount, year or advice about what to convert; the closing line says rules only</td><td>Task item 4, by search and by reading</td><td class="res">&#10003; matches</td></tr>
@@ -1850,7 +1850,7 @@ Authority: SECURE 2.0 Act §107</pre>
   </ol>
   <p style="font-size:var(--fs-small);margin-top:26px">Confidence labels: <span class="conf h">H</span> directly verified against the cited source. <span class="conf m">M</span> reported by a secondary source or derived from a stated relationship. <span class="conf l">L</span> illustrative construction, not a published figure.</p>
   </div>
-  <p class="stamp">Case File 2 &middot; file as of 31 December 2026 &middot; captures dated 2026-10-12. Last updated 2026-12-11. <a href="../changelog/index.html">What changed</a></p>
+  <p class="stamp">Case File 2 &middot; file as of 31 December 2026 &middot; captures dated 2026-10-12. Last updated 2026-12-12. <a href="../changelog/index.html">What changed</a></p>
   </div>
 </footer>
 
@@ -2097,12 +2097,12 @@ if(pb)pb.onclick=function(){if(window.print)window.print()};
     var fb=[],lc=function(t){return t.charAt(0).toLowerCase()+t.slice(1)};
     if(n===0)fb.push([-1,'A clean page was a legal answer and the wrong one. Two points of twelve do not hold.']);
     if(SLIP>=0)fb.push([SLIP,fl[SLIP]?'<b>Point '+(SLIP+1)+'.</b> You caught the model&rsquo;s slip: statement B is about a feature of David&rsquo;s plan, and the sentence under it says &ldquo;for both of you&rdquo;.'
-      :'<b>Point '+(SLIP+1)+'.</b> You passed the sentence under B. It has no citation of its own, so a check of the citations passes it too. Read it and ask whose plan it is about: it sits under B, the in-plan conversion, which the pack gives to David&rsquo;s plan only (parts 1 and 2). Meg&rsquo;s own conversion window (Case facts, Clocks) is a different question; under B, &ldquo;for both of you&rdquo; puts her in David&rsquo;s plan.']);
-    if(COHORT>=0)fb.push([COHORT,fl[COHORT]?'<b>Point '+(COHORT+1)+'.</b> You caught the one the advisor missed on the day. The log row for D as drafted says 1951 to 1958, and the email says 1951 to 1959.'
+      :'<b>Point '+(SLIP+1)+'.</b> You passed the sentence under B. It has no citation of its own, so a check of the citations passes it too. Read it and ask whose plan it is about: it sits under B, the in-plan conversion, which the pack gives to David&rsquo;s plan only (parts 1 and 2). Meg&rsquo;s own conversion window (Case facts, Clocks) is a different question: under B, &ldquo;for both of you&rdquo; reads as if her plan offered the in-plan conversion too.']);
+    if(COHORT>=0)fb.push([COHORT,fl[COHORT]?'<b>Point '+(COHORT+1)+'.</b> You caught the one the advisor missed on the day. The log row for D as drafted gives 1951 through 1958 and says the final regulations reserve 1959; the email says 1951 to 1959.'
       :'<b>Point '+(COHORT+1)+'.</b> You passed &ldquo;born from 1951 to 1959&rdquo;. So did the advisor, whose own pack said it. The log row for D as drafted gives 1951 through 1958, and the final regulations reserve the paragraph for 1959. It does not change the Coles&rsquo; answer, but it states as settled a year the regulations leave open, in an email that says it states rules.']);
     fl.forEach(function(on,i){if(!on||KEYS.indexOf(i)>=0)return;
       /* WB-04: flagging point 10 for 1959 answers the question as worded; say so */
-      if(i===FIG&&COHORT>=0){fb.push([i,'<b>Point '+(i+1)+'.</b> Every figure, date and year is in the pack as sent, so the script passed them all, 1959 included. If 1959 is why you flagged it, you are right that it does not hold: that is point '+(COHORT+1)+', and a check against the pack cannot find an error in the pack.']);return}
+      if(i===FIG&&COHORT>=0){fb.push([i,'<b>Point '+(i+1)+'.</b> Every figure, date and year is in the pack as sent, so the script passed them all, 1959 included. If 1959 is why you flagged it, you are right: that line does not hold, and it is point '+(COHORT+1)+'; a check against the pack cannot find an error in the pack. If not, flagging what you could not trace in the time is the right instinct; the log is how you clear it.']);return}
       fb.push([i,'<b>Point '+(i+1)+'.</b> Checked against '+lc(rows[i].cells[1].textContent.replace(/\s+H$/,''))+': '+rows[i].cells[2].textContent.replace(/^\S+\s/,'')+'. Flagging what you could not trace in the time is the right instinct; the log is how you clear it.'])});
     fb.sort(function(a,b){return a[0]-b[0]});
     out.className='readout '+(hits===KEYS.length?'on':'bad');
