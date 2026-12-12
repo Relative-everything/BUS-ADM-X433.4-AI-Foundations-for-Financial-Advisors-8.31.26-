@@ -9,7 +9,7 @@ read off the chips, never typed.
 cited by at least one claim; 16 are listed by a lesson without carrying a
 chip, and the reason each is exempt — or is not — is in the second table.
 
-**27 records carry at least one field this repository could not verify, and
+**26 records carry at least one field this repository could not verify, and
 every one of them is printed below as `[UNVERIFIED, needs source]` rather than omitted.** The
 rendered footer in a lesson omits an unknown field, because a footer in which
 thirty entries shout about a missing publisher helps nobody. This file is where a
@@ -91,8 +91,8 @@ In the 2026 survey, AI note-taking appeared as a tracked category for the first 
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **42** |
-| Cited in | case-1 `#built` ×6 · case-2 `#built` ×5 · case-3 `#built` ×4 · case-4 `#built` ×5 · case-5 `#built` ×5 · S1 `#s5` ×2 · S1 `#s10` ×2 · S1 `#s11` ×3 · S1 `#s15` ×4 · S2 `#s5` · S4 `#s3` · S4 `#sCR` ×4 |
+| **Total references** | **43** |
+| Cited in | case-1 `#built` ×6 · case-2 `#built` ×5 · case-3 `#built` ×5 · case-4 `#built` ×5 · case-5 `#built` ×5 · S1 `#s5` ×2 · S1 `#s10` ×2 · S1 `#s11` ×3 · S1 `#s15` ×4 · S2 `#s5` · S4 `#s3` · S4 `#sCR` ×4 |
 
 Per-token input and output rates by model, cache-hit and batch discounts.
 
@@ -110,8 +110,8 @@ Per-token input and output rates by model, cache-hit and batch discounts.
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **14** |
-| Cited in | S0.1 `#s1` ×3 · S0.1 `#s10` · S1 `#s1` ×2 · S1 `#s5` ×3 · S2 `#s3` · S3 `#sRag` ×2 · S4 `#sWS` · S4 `#sCR` |
+| **Total references** | **15** |
+| Cited in | S0.1 `#s1` ×3 · S0.1 `#s10` · S1 `#s1` ×2 · S1 `#s5` ×3 · S2 `#s3` · S3 `#s1` · S3 `#sRag` ×2 · S4 `#sWS` · S4 `#sCR` |
 
 What the context window contains, how turns accumulate, that all of it is counted as input, and the vendor's statement that accuracy and recall degrade as the token count grows. The page gives the direction of the degradation and no threshold, turn count or rate. Also the history the page and its announcement posts give: 9K tokens in March 2023, 100K in May 2023, 200K in November 2023, one million by default on current models, about 555,000 words; and the sentence "As token count grows, accuracy and recall degrade, a phenomenon known as context rot."
 
@@ -2900,13 +2900,13 @@ The fiduciary duty of care under the Advisers Act includes a duty to provide adv
 | Publisher | Code of Federal Regulations |
 | Link | <https://www.ecfr.gov/current/title-17/chapter-II/part-275/section-275.206(4)-7> |
 | Published | *not applicable* |
-| Last retrieved | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
-| Confidence | M |
+| Confidence | H |
 | **Total references** | **2** |
 | Cited in | S4 `#s7` · S4 `#sCR` |
 
-A registered adviser must adopt and implement written policies and procedures reasonably designed to prevent violations, review them no less than annually, and designate a chief compliance officer; the AI-use policy and the record of its annual review are themselves required records.
+A registered adviser must adopt and implement written policies and procedures reasonably designed to prevent violations, review them no less than annually, and designate a chief compliance officer; the compliance policies, including any AI-use policy adopted under them, and the record of their annual review are required records under Rule 204-2(a)(17).
 
 ### U.S. Securities and Exchange Commission
 
@@ -2979,8 +2979,8 @@ The statutory source of the applicable age for required minimum distributions; n
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
-| **Total references** | **9** |
-| Cited in | S2 `#s9` · S2 `#s12d` · S3 `#s10` ×2 · S3 `#s11` ×3 · S5 `#s6` ×2 |
+| **Total references** | **7** |
+| Cited in | S2 `#s9` · S2 `#s12d` · S3 `#s11` ×3 · S5 `#s6` ×2 |
 
 n = 2,906 advisors, 95% at fee-only RIA or dually registered firms. 52.2% using AI search and generative language, 42.9% using AI notetaking.
 

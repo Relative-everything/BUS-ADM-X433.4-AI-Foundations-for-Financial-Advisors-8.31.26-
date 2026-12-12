@@ -163,9 +163,11 @@ for (const lesson of LESSONS) {
   await page.reload({ waitUntil: 'load' }); await page.waitForTimeout(200);
   const vis = await page.evaluate(() => { const o = document.getElementById('ovr'), b = o.getBoundingClientRect(); return getComputedStyle(o).display !== 'none' && b.top < 46 && o.textContent; });
   ok(vis === 'Shift+U: show every key', 'session-3 the override label is in the top bar before any press', String(vis));
-  await click('#c3Lock'); r = await row(page, 'sCase'); ok(r.n === '0/1' && /Write at least one line/.test(await say('c3Msg')), 'session-3 C2 "Lock my list" on an empty list earns nothing and says what is missing', r.n + ' ' + await say('c3Msg'));
+  await click('#c3Lock'); r = await row(page, 'sCase'); ok(r.n === '0/1' && /Write at least one line and pick one action item first/.test(await say('c3Msg')), 'session-3 C2 "Lock both" on an empty list earns nothing and says what is missing', r.n + ' ' + await say('c3Msg'));
   await page.fill('#c3List', '1. Re-run the conversion analysis, the Advisor (turn 4)'); r = await row(page, 'sCase'); ok(r.n === '0/1', 'session-3 writing the list, before the lock, earns nothing', r.n);
-  await click('#c3Lock'); r = await row(page, 'sCase'); ok(r.n === '1/1' && /done/.test(r.cls), 'session-3 C3 "Lock my list" earns the check', r.n + ' ' + r.cls);
+  await click('#c3Lock'); r = await row(page, 'sCase'); ok(r.n === '0/1' && /Pick one action item first: you have a list/.test(await say('c3Msg')), 'session-3 C2 "Lock both" on a list with no pick earns nothing and says what is missing (J-V03)', r.n + ' ' + await say('c3Msg'));
+  await click('#c3N .pk'); r = await row(page, 'sCase'); ok(r.n === '0/1', 'session-3 picking an action item, before the lock, earns nothing', r.n);
+  await click('#c3Lock'); r = await row(page, 'sCase'); ok(r.n === '1/1' && /done/.test(r.cls), 'session-3 C3 "Lock both" earns the check', r.n + ' ' + r.cls);
   const c0 = await cues(); await click('#qShow'); r = await row(page, 's4'); ok(r.n === '0/1' && await cues() === c0, 'session-3 C1 "Show the key without answering" earns no check and no cue', r.n + ', ' + (await cues()) + ' cue(s) in all');
   await click('#grLock'); r = await row(page, 's6'); ok(r.n === '0/1' && /first/.test(await say('grMsg')), 'session-3 C2 "Lock my number" on an empty box earns nothing and says what is missing', r.n + ' ' + await say('grMsg'));
   await page.fill('#grNum', '20'); await click('#grLock'); r = await row(page, 's6'); ok(r.n === '1/1' && /done/.test(r.cls), 'session-3 C3 "Lock my number" earns the check', r.n + ' ' + r.cls);

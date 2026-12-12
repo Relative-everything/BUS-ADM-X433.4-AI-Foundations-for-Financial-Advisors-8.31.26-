@@ -8,7 +8,7 @@ set rather than a reconciliation between two files that will drift the way the
 appendix index drifted. Every row below is derived from a `moving_target` record
 in `SOURCES.md` and from the chips the corpus actually carries.
 
-**82 of 174 works are moving targets, feeding 463 of
+**82 of 174 works are moving targets, feeding 465 of
 937 references.**
 
 
@@ -67,8 +67,8 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** |
 | Re-check before | every teaching of session-1 Appendix A2, Appendix A7 and Appendix A8 |
-| References | 42 |
-| Feeds | case-1 `#built` ×6 · case-2 `#built` ×5 · case-3 `#built` ×4 · case-4 `#built` ×5 · case-5 `#built` ×5 · S1 `#s5` ×2 · S1 `#s10` ×2 · S1 `#s11` ×3 · S1 `#s15` ×4 · S2 `#s5` · S4 `#s3` · S4 `#sCR` ×4 |
+| References | 43 |
+| Feeds | case-1 `#built` ×6 · case-2 `#built` ×5 · case-3 `#built` ×5 · case-4 `#built` ×5 · case-5 `#built` ×5 · S1 `#s5` ×2 · S1 `#s10` ×2 · S1 `#s11` ×3 · S1 `#s15` ×4 · S2 `#s5` · S4 `#s3` · S4 `#sCR` ×4 |
 
 **Registered retrievals**
 
@@ -128,6 +128,27 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | References | 18 |
 | Feeds | S4 `#sW1` ×6 · S4 `#sW2` ×6 · S4 `#sCR` ×6 |
 
+### `src-context-windows` — Context windows
+
+| | |
+|---|---|
+| Figure class | `vendor_policy` |
+| Index version | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-07 |
+| Last verified by the instructor | **EMPTY** |
+| Re-check before | every teaching of session-2 Appendix B4 |
+| References | 15 |
+| Feeds | S0.1 `#s1` ×3 · S0.1 `#s10` · S1 `#s1` ×2 · S1 `#s5` ×3 · S2 `#s3` · S3 `#s1` · S3 `#sRag` ×2 · S4 `#sWS` · S4 `#sCR` |
+
+**Registered retrievals**
+
+| Pull | Lesson | Retrieved | Index version | Figures it landed in |
+|---|---|---|---|---|
+| CONTEXT-WINDOWS-001 | S3 | 2026-10-11 | **[UNVERIFIED, needs source]** | none typed; the C2 bullet and the glossary row paraphrase the page's first sentence and its sentence on what counts (FACTS context-window-definition, read in full 2026-10-11) |
+| CONTEXT-WINDOWS-002 | S1 | 2026-10-11 | **[UNVERIFIED, needs source]** | none typed; the definition paraphrases the page's first sentence (FACTS context-window-definition, read in full 2026-10-11) |
+| CONTEXT-WINDOWS-003 | S2 | 2026-12-07 | **[UNVERIFIED, needs source]** | none typed; Appendix B4 paraphrases the page's sentence on what the window contains: earlier turns, an attached file and a tool result (FACTS context-window-definition, read in full 2026-12-07) |
+| CONTEXT-WINDOWS-004 | S0.1 | 2026-12-07 | **[UNVERIFIED, needs source]** | none typed; the definition paraphrases the page's first sentence (FACTS context-window-definition, read in full 2026-10-11) |
+
 ### `src-memory` — Use Claude's chat search and memory to build on previous context
 
 | | |
@@ -165,27 +186,6 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | CLAUDE-PRIVACY-TRAINING-001 | S4 | 2026-12-08 | **[UNVERIFIED, needs source]** | the five-year training-pipeline figure and the 30-day deletion of a deleted conversation (article 10023548, read in full 2026-12-08; FACTS claude-consumer-retention); no default stated |
 | CLAUDE-PRIVACY-TRAINING-002 | S5 | 2026-12-08 | **[UNVERIFIED, needs source]** | the five-year training-pipeline figure and the 30-day deletion of a deleted conversation (article 10023548, read in full 2026-12-08; FACTS claude-consumer-retention); no default stated |
 | CLAUDE-PRIVACY-TRAINING-003 | S0.1 | 2026-12-08 | **[UNVERIFIED, needs source]** | up to five years, de-identified, with the setting on; a deleted conversation removed from back-end storage within 30 days whichever way the setting is; exceptions of two, seven and five years (article 10023548, read in full 2026-12-08, findings/P5-batch-2.md; FACTS claude-consumer-retention); no default stated |
-
-### `src-context-windows` — Context windows
-
-| | |
-|---|---|
-| Figure class | `vendor_policy` |
-| Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | 2026-12-07 |
-| Last verified by the instructor | **EMPTY** |
-| Re-check before | every teaching of session-2 Appendix B4 |
-| References | 14 |
-| Feeds | S0.1 `#s1` ×3 · S0.1 `#s10` · S1 `#s1` ×2 · S1 `#s5` ×3 · S2 `#s3` · S3 `#sRag` ×2 · S4 `#sWS` · S4 `#sCR` |
-
-**Registered retrievals**
-
-| Pull | Lesson | Retrieved | Index version | Figures it landed in |
-|---|---|---|---|---|
-| CONTEXT-WINDOWS-001 | S3 | 2026-10-11 | **[UNVERIFIED, needs source]** | none typed; the bullet paraphrases the page's first sentence (FACTS context-window-definition, read in full 2026-10-11) |
-| CONTEXT-WINDOWS-002 | S1 | 2026-10-11 | **[UNVERIFIED, needs source]** | none typed; the definition paraphrases the page's first sentence (FACTS context-window-definition, read in full 2026-10-11) |
-| CONTEXT-WINDOWS-003 | S2 | 2026-12-07 | **[UNVERIFIED, needs source]** | none typed; Appendix B4 paraphrases the page's sentence on what the window contains: earlier turns, an attached file and a tool result (FACTS context-window-definition, read in full 2026-12-07) |
-| CONTEXT-WINDOWS-004 | S0.1 | 2026-12-07 | **[UNVERIFIED, needs source]** | none typed; the definition paraphrases the page's first sentence (FACTS context-window-definition, read in full 2026-10-11) |
 
 ### `src-anthropic-dpa` — Data Processing Addendum
 
@@ -1331,11 +1331,11 @@ wrong when they go stale.
 | S5 | `Fable 5`, `Haiku 4.5`, `Opus 4.7`, `Opus 4.8`, `Opus 5`, `Sonnet 5` | 29 |
 | case-1 | `Fable 5`, `Opus 5`, `Sonnet 5` | 13 |
 | case-2 | `Fable 5`, `Opus 5`, `Sonnet 5` | 10 |
-| case-3 | `Opus 5`, `Sonnet 5` | 7 |
+| case-3 | `Fable 5`, `Opus 5`, `Sonnet 5` | 10 |
 | case-4 | `Fable 5`, `Opus 5`, `Sonnet 5` | 9 |
 | case-5 | `Fable 5`, `Opus 5`, `Sonnet 5` | 11 |
 
-**170 occurrences across 11 lessons.** This count is read off
+**173 occurrences across 11 lessons.** This count is read off
 the corpus on every run, so it cannot go stale the way a typed one would.
 
 

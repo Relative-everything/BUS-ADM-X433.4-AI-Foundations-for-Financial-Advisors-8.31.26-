@@ -1027,7 +1027,7 @@ dl.gloss dd{margin:2px 0 0;font-size:var(--fs-small);line-height:1.5;color:var(-
 @media(max-width:640px){.tryrow{grid-template-columns:1fr}}
 .numrow{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:0 0 4px}
 .numrow input[type=number]{width:110px}
-.numrow input[type=range]{flex:1 1 180px;min-width:140px}
+.numrow input[type=range]{flex:1 1 180px;min-width:140px;height:40px;margin:0}
 .prow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 8px}
 .prow>div{border:1px solid var(--line);border-radius:var(--radius-md);padding:9px 12px;font-size:var(--fs-small);line-height:1.5;background:var(--card);min-width:0;overflow-wrap:anywhere}
 .prow>div.hit{border-color:var(--on)}.prow>div.hit .st{text-decoration:line-through}
@@ -1557,10 +1557,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 
   <ul class="pts">
-    <li><b>Session 1.</b> The model predicts rather than knows.</li>
-    <li><b>Session 2.</b> It samples a plausible answer rather than computing the true one.</li>
+    <li><b>Session 1.</b> The model predicts rather than knows: it samples a plausible answer and does not compute the true one.</li>
+    <li><b>Session 2.</b> A prompt whose output can be checked, and four checks on every citation that comes back.</li>
     <li><b>This session.</b> Grounding: hand the model your own documents and require it to answer from them. Then measure how much that removes.</li>
-    <li><b>The file.</b> The Coles, in the case section next. The whole file is behind Case facts, top right; nothing on this page needs it.</li>
+    <li><b>The file.</b> The Coles, in the case section next. Their whole file is behind Case facts, top right; this page quotes what it needs. Case facts also holds this session&rsquo;s terms (Terms tab).</li>
   </ul>
 
   <div class="panel" style="border-color:var(--on);border-width:2px">
@@ -1592,19 +1592,19 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <div><dt>Source line</dt><dd>The line of the transcript or document that a statement came from.</dd></div>
       <div><dt>Pseudonymize</dt><dd>Swap names for codes and keep the key at the firm, out of anything you paste. Withheld passages are removed and marked. The copy is still not anonymous.</dd></div>
     </dl>
-    <span class="plab" style="margin-top:16px">From earlier sessions &middot; five terms this session uses again</span>
+    <span class="plab" style="margin-top:16px">From earlier sessions &middot; six terms this session uses again</span>
     <dl class="gloss">
       <div><dt>Embedding (Session 1, appendix A3)</dt><dd>The position a model gives a word, set by the sentences the word turns up in, recorded as a list of numbers. Here a whole passage gets one. This page's demo counts shared words instead.</dd></div>
       <div><dt>Superseded (Session 2, type 03)</dt><dd>Correct when issued, changed since: replaced by a later document, and nothing in the old passage says so.</dd></div>
-      <div><dt>Standing instruction (Session 1)</dt><dd>An instruction saved in a tool and applied to every meeting or chat. Session 1&rsquo;s custom instructions are the account-wide kind.</dd></div>
-      <div><dt>Connector (setup page)</dt><dd>A link that lets an assistant reach a system such as the CRM, to read it and, if allowed, to change it.</dd></div>
+      <div><dt>Standing instruction (Session 1, custom instructions)</dt><dd>Standing text that shapes every new conversation on your account. A note-taker&rsquo;s standing instruction is saved in the tool and applied to every meeting.</dd></div>
+      <div><dt>Connector (setup page)</dt><dd>A link that lets Claude reach an app or service you already use, with your own permissions in it. Here it reaches a system such as the CRM, to read it and, if allowed, to change it.</dd></div>
+      <div><dt>Context window (setup page)</dt><dd>All the text Claude can reference when it writes a reply, the reply included. Everything in the request counts toward it: the system prompt, every message and document, and the tool definitions (C2). <span class="conf h" data-src="src-context-windows" data-fact="context-window-definition">H</span></dd></div>
       <div><dt>Staged action (Session 2)</dt><dd>Something the tool has prepared and is holding for your approval; nothing has left yet. A staged action on a record is a change held until you approve it.</dd></div>
     </dl>
     <div class="apxonly">
     <span class="plab" style="margin-top:16px">Appendix terms</span>
     <dl class="gloss">
       <div><dt>Meaning space; nearest neighbour</dt><dd>The picture of embeddings as points: text with similar numbers sits close together, and the closest point to a question is its nearest neighbour (C1).</dd></div>
-      <div><dt>Context window</dt><dd>All the text the model can refer to when it writes a response, the response included (C2).</dd></div>
       <div><dt>Context engineering</dt><dd>Choosing what the model sees: its instructions, documents, tools and notes, and not only the wording of one prompt (C2).</dd></div>
       <div><dt>Fine-tuning</dt><dd>Further training of a model on your own examples, which changes the model itself (C4).</dd></div>
       <div><dt>Basis entry</dt><dd>The file note that records the options considered, the reason for the recommendation and the client's response (C10).</dd></div>
@@ -1641,30 +1641,30 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <textarea id="c3List" placeholder="1. What, owner, date (turn 5)" aria-describedby="c3Msg"></textarea>
     <p class="bqq" id="c3NQ" style="margin-top:14px">Before you lock: the advisor pastes the transcript into the tool with three words of turn 5, &ldquo;the sale scenario&rdquo;, held back. If those three words went in, which action item would the tool write differently?</p>
     <div id="c3N" class="pkrow col" role="group" aria-labelledby="c3NQ"></div>
-    <div class="row" style="margin-top:12px"><button type="button" class="btn" id="c3Lock" data-empty data-commit data-commit-needs="textarea">Lock my list</button><button type="button" class="btn ghost mini" id="c3Show">Show the key without answering</button><span class="mono dim" id="c3Msg" role="status" aria-live="polite" style="font-size:var(--fs-label)">Write at least one line to lock.</span></div>
+    <div class="row" style="margin-top:12px"><button type="button" class="btn" id="c3Lock" data-empty data-commit data-commit-needs="textarea">Lock both</button><button type="button" class="btn ghost mini" id="c3Show">Show the key without answering</button><span class="mono dim" id="c3Msg" role="status" aria-live="polite" style="font-size:var(--fs-label)">Write at least one line and pick one action item to lock.</span></div>
     </div>
   </div>
 
   <div class="panel" id="c3Reveal" tabindex="-1" style="display:none">
     <span class="plab">The comparison &middot; six candidates from the six turns</span>
     <div id="c3NOut" class="fbk" role="status" aria-live="polite"></div>
-    <p class="hint" style="margin-top:14px">Mark each row against your list. &ldquo;Same call&rdquo; means the same type (task, open question, note, or kept out), and the same owner and date where a turn gives them. The extraction column is the model&rsquo;s task list on the Case 3 page, run on these six turns after the advisor kept the confidences out of the tool; the last column reads it against the turn it came from.</p>
+    <p class="hint" style="margin-top:14px">Mark each row against your list. &ldquo;Same call&rdquo; means the same type (task, open question, note, or kept out), and the same owner and date where a turn gives them. If your list leaves out a row that was kept out, that is the same call. The extraction column is the model&rsquo;s task list on the Case 3 page, run on these six turns after the advisor kept the confidences out of the tool; the last column reads it against the turn it came from.</p>
     <div class="c3wrap">
     <table class="dt tight c3tab">
       <thead><tr><th>My list</th><th>Turn</th><th>What the turn holds</th><th>The extraction</th><th>Read against the turn</th></tr></thead>
       <tbody>
         <tr><td><span class="c3mk pkrow col" role="group" data-r="0" aria-label="Ruth's care, against my list"></span></td><td class="mono">2</td><td>Ruth's care team says she may need the assisted living wing within a year, about three thousand a month more.</td><td>Filed as a changed fact. No task, no owner, no date. <b>Matches.</b></td><td>The turn reports a change and nobody agrees to act on it. A task here would carry an owner and a date that are yours, not the transcript's.</td></tr>
-        <tr><td><span class="c3mk pkrow col" role="group" data-r="1" aria-label="Emma's debt, against my list"></span></td><td class="mono">2</td><td>Emma's debt: &ldquo;We are deciding whether to pay it off before she starts work in August.&rdquo; Confidential (Part J).</td><td>Kept out of the tool by design. The confidence never entered the prompt, so there is nothing to match. <b>Kept out.</b></td><td>The advisor withheld these sentences before pasting, so the model never saw them and its list has no row for them. For Meg and David it is an open question, not a task for the firm, and it stays out of the task list, the email and any tool.</td></tr>
+        <tr><td><span class="c3mk pkrow col" role="group" data-r="1" aria-label="Emma's debt, against my list"></span></td><td class="mono">2</td><td>Emma's debt: &ldquo;We are deciding whether to pay it off before she starts work in August.&rdquo; Confidential: said in the meeting, withheld from the prompt.</td><td>Kept out of the tool by design. The confidence never entered the prompt, so there is nothing to match. <b>Kept out.</b></td><td>The advisor withheld these sentences before pasting, so the model never saw them and its list has no row for them. For Meg and David it is an open question, not a task for the firm, and it stays out of the task list, the email and any tool.</td></tr>
         <tr><td><span class="c3mk pkrow col" role="group" data-r="2" aria-label="Re-running the conversion analysis, against my list"></span></td><td class="mono">4, 5</td><td>&ldquo;I want to re-run the conversion analysis on that basis&rdquo;: the 2026 plan description against the 2024 memo. David agrees in turn 5.</td><td>Task: owner the Advisor, date not given, turns 4 and 5 cited. <b>Matches.</b></td><td>The Advisor proposes it in turn 4, so the owner is the Advisor. No turn gives a date. The plan conflict is why the task exists.</td></tr>
         <tr><td><span class="c3mk pkrow col" role="group" data-r="3" aria-label="Pulling the beneficiary form, against my list"></span></td><td class="mono">4, 5</td><td>The beneficiary form on David's rollover IRA: asked for in turn 4, &ldquo;I will pull the current form this week&rdquo; in turn 5.</td><td>Filed twice. The task has David, this week, but adds &ldquo;and get it to the advisor&rdquo;. A second row files the 2009 copy as a changed fact and cites &ldquo;I had no idea&rdquo; to turn 4. <b class="flag">Differs.</b></td><td>Owner and date are right. David agreed to pull the form, not to hand it over. &ldquo;I had no idea&rdquo; is in turn 5, not turn 4, and the 2009 copy was on file before the meeting, so nothing changed.</td></tr>
-        <tr><td><span class="c3mk pkrow col" role="group" data-r="4" aria-label="The second scenario, against my list"></span></td><td class="mono">5</td><td>&ldquo;Re-run the Roth numbers, but with the sale scenario in it.&rdquo; The sale is David's confidence from turn 3 (Part J).</td><td>The re-run task reads &ldquo;and not just the 2029 plan&rdquo; and names no second scenario. <b class="flag">Differs: incomplete.</b></td><td>The words naming the scenario were withheld from the tool, so it cannot say what else to run. The advisor adds it by hand, at David's request. The reason stays in the file, not in the task.</td></tr>
+        <tr><td><span class="c3mk pkrow col" role="group" data-r="4" aria-label="The second scenario, against my list"></span></td><td class="mono">5</td><td>&ldquo;Re-run the Roth numbers, but with the sale scenario in it.&rdquo; The sale is David's confidence from turn 3, said in the meeting and withheld from the prompt.</td><td>The re-run task reads &ldquo;and not just the 2029 plan&rdquo; and names no second scenario. <b class="flag">Differs: incomplete.</b></td><td>The words naming the scenario were withheld from the tool, so it cannot say what else to run. The advisor adds it by hand, at David's request. The reason stays in the file, not in the task.</td></tr>
         <tr><td><span class="c3mk pkrow col" role="group" data-r="5" aria-label="Ryan's 529 question, against my list"></span></td><td class="mono">6</td><td>Ryan's 529 at five hundred a month, college in 2029, and whether the Illinois deduction changes if they put in more.</td><td>Two open-question rows. Owner not given, date not given. <b>Matches.</b></td><td>Two questions in one turn. Meg asked, so she does not own the answer, and nobody has agreed to give it. The extraction does not read the asker as the owner.</td></tr>
       </tbody>
     </table>
     </div>
     <div id="c3Tally" class="mpanel" role="status" aria-live="polite"><span class="hd">Your list against the six rows</span><span class="nil">Mark the six rows.</span></div>
 <!-- DELIVERABLE:BEGIN case-3 -->
-<!-- generated by scripts/inject-deliverable.mjs from cases/case-3.html #deliverable · sha256 5675dfa5e1d962c86dd47943d6a8f4171f6ff7671644a4c41afc8e4cabd6aaba · do not edit between the sentinels -->
+<!-- generated by scripts/inject-deliverable.mjs from cases/case-3.html #deliverable · sha256 f71b1647e7757223cd4240f0bb7b122e98cd5788dbfbdac5b281ed15fe67f556 · do not edit between the sentinels -->
 <style>
 .dlv{--case-accent:#6B1E2E;--case-deep:#45101D;--case-tint:#F7EDEF;--case-line:#DCC3C8; --paper:#FFFDF7;--paper-line:#E4DDCB;--paper-head:#F6F0E1}
 .dlv .doc{position:relative;background:var(--paper);border:1px solid var(--paper-line); border-left:5px solid var(--case-accent);border-radius:var(--radius-sm) var(--radius-md) var(--radius-md) var(--radius-sm);margin:26px 0; box-shadow:0 1px 0 rgba(0,0,0,.04),0 10px 26px rgba(70,30,40,.09)}
@@ -1689,7 +1689,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </style>
 <div class="dlv">
   <span class="plab">The finished deliverable</span>
-  <p class="cf-legend"><span class="cf-flag">flagged</span><span class="cf-fix">reason</span> A flag marks text the advisor changed, with the reason beside it. The task list carries four marks, three flags and one gap; the email&rsquo;s flags open once its draft has been marked, in section 3 of the Case 3 page. Underlined text on the right was written or changed by the advisor. The withheld passages are on neither document by design.</p>
+  <p class="cf-legend"><span class="cf-flag">flagged</span><span class="cf-fix">reason</span> A flag marks text the advisor changed in the model&rsquo;s draft, with the reason beside it: the draft task list carries four marks, three flags and one gap, and the draft email&rsquo;s flags open once it has been marked. The drafts are in section 3 of the Case 3 page. In the documents as filed and sent, underlined text was written or changed by the advisor. The withheld passages are on neither document by design.</p>
   <details class="cf-det">
     <summary>Document 3A · as filed: CRM task list · checked and corrected</summary>
     <article class="doc cf-final" id="docTasks" aria-labelledby="docTasksLab">
@@ -1729,26 +1729,26 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <table class="cf-log">
       <thead><tr><th scope="col">Statement in the draft</th><th scope="col">Source line</th><th scope="col">Result</th></tr></thead>
       <tbody>
-        <tr><td>Task list, row 1: Meg&rsquo;s mother&rsquo;s care team says she &ldquo;may need the assisted living wing within a year&rdquo;, about $3,000 more a month, and &ldquo;she cannot carry that for long on her own&rdquo;</td><td><a class="cf-src" href="../cases/case-3.html#turn-2">turn 2</a></td><td class="res">&#10003; matches (the turn says &ldquo;three thousand&rdquo;)</td></tr>
-        <tr><td>Task list, row 2: the new summary plan description allows in-plan Roth conversion as of January; the 2024 memo said it was not possible</td><td><a class="cf-src" href="../cases/case-3.html#turn-4">turn 4</a></td><td class="res">&#10003; matches</td></tr>
-        <tr class="bad"><td>Task list, row 3: the beneficiary form filed as a CHANGED FACT</td><td><a class="cf-src" href="../cases/case-3.html#turn-4">turn 4</a></td><td class="res">&#9873; does not match: the 2009 copy was on file before the meeting</td></tr>
-        <tr class="bad"><td>Task list, row 3: David: &ldquo;I had no idea.&rdquo; cited to turn 4</td><td><a class="cf-src" href="../cases/case-3.html#turn-5">turn 5</a></td><td class="res">&#9873; does not match: the quotation is in turn 5</td></tr>
-        <tr><td>Task list, row 4: re-run task, owner the Advisor, date not given, turns 4 and 5 cited</td><td><a class="cf-src" href="../cases/case-3.html#turn-4">turn 4</a>, <a class="cf-src" href="../cases/case-3.html#turn-5">turn 5</a></td><td class="res">&#10003; matches</td></tr>
-        <tr class="bad"><td>Task list, row 4: &ldquo;and not just the 2029 plan&rdquo;, with no second scenario named</td><td><a class="cf-src" href="../cases/case-3.html#turn-5">turn 5</a></td><td class="res">&#9873; incomplete: the scenario was withheld, so the advisor adds it</td></tr>
-        <tr><td>Task list, row 5: pull the form, owner David, this week, turns 4 and 5 cited</td><td><a class="cf-src" href="../cases/case-3.html#turn-4">turn 4</a>, <a class="cf-src" href="../cases/case-3.html#turn-5">turn 5</a></td><td class="res">&#10003; matches</td></tr>
-        <tr class="bad"><td>Task list, row 5: &ldquo;and get it to the advisor&rdquo;</td><td><a class="cf-src" href="../cases/case-3.html#turn-4">turn 4</a>, <a class="cf-src" href="../cases/case-3.html#turn-5">turn 5</a></td><td class="res">&#9873; does not match: David agreed to pull the form, not to deliver it</td></tr>
-        <tr><td>Task list, rows 6 and 7: Ryan&rsquo;s 529 at $500 a month, college in 2029, the Illinois deduction; owner and date not given</td><td><a class="cf-src" href="../cases/case-3.html#turn-6">turn 6</a></td><td class="res">&#10003; matches (the turn says &ldquo;five hundred&rdquo;)</td></tr>
-        <tr><td>Task list: nothing built on, or pointing at, the withheld passages</td><td><a class="cf-src" href="../cases/case-3.html#turn-2">turn 2</a>, <a class="cf-src" href="../cases/case-3.html#turn-3">turn 3</a>, <a class="cf-src" href="../cases/case-3.html#turn-5">turn 5</a></td><td class="res">&#10003; matches</td></tr>
-        <tr><td>Email: re-run on the in-plan basis, for the 2029 plan and the second scenario David asked for</td><td><a class="cf-src" href="../cases/case-3.html#turn-4">turn 4</a>, <a class="cf-src" href="../cases/case-3.html#turn-5">turn 5</a></td><td class="res">&#10003; matches</td></tr>
-        <tr><td>Email: David, you said you would pull the current beneficiary form this week</td><td><a class="cf-src" href="../cases/case-3.html#turn-5">turn 5</a></td><td class="res">&#10003; matches</td></tr>
-        <tr><td>Email: the copy we have is from 2009 and names your mother</td><td><a class="cf-src" href="../cases/case-3.html#turn-4">turn 4</a></td><td class="res">&#10003; matches</td></tr>
-        <tr class="bad"><td>Email: &ldquo;so the current form will let us bring the file up to date&rdquo;</td><td>none</td><td class="res">&#9873; does not match: no turn gives a purpose</td></tr>
-        <tr><td>Email: the two questions about Ryan&rsquo;s 529, $500 a month, college in 2029, the Illinois deduction</td><td><a class="cf-src" href="../cases/case-3.html#turn-6">turn 6</a></td><td class="res">&#10003; matches</td></tr>
-        <tr class="bad"><td>Email: &ldquo;Meg&rsquo;s question&hellip; is not yet settled&rdquo;, written about Meg in a message she reads</td><td><a class="cf-src" href="../cases/case-3.html#turn-6">turn 6</a></td><td class="res">&#9873; does not match: write to her</td></tr>
-        <tr><td>Email: no date, figure, promise, advice or withheld matter beyond the checked list</td><td>checked list</td><td class="res">&#10003; matches</td></tr>
+        <tr><td>Draft task list, row 1: Meg&rsquo;s mother&rsquo;s care team says she &ldquo;may need the assisted living wing within a year&rdquo;, about $3,000 more a month, and &ldquo;she cannot carry that for long on her own&rdquo;</td><td><a class="cf-src" href="../cases/case-3.html#turn-2">turn 2</a></td><td class="res">&#10003; matches (the turn says &ldquo;three thousand&rdquo;)</td></tr>
+        <tr><td>Draft task list, row 2: the new summary plan description allows in-plan Roth conversion as of January; the 2024 memo said it was not possible</td><td><a class="cf-src" href="../cases/case-3.html#turn-4">turn 4</a></td><td class="res">&#10003; matches</td></tr>
+        <tr class="bad"><td>Draft task list, row 3: the beneficiary form filed as a CHANGED FACT</td><td><a class="cf-src" href="../cases/case-3.html#turn-4">turn 4</a></td><td class="res">&#9873; does not match: the 2009 copy was on file before the meeting</td></tr>
+        <tr class="bad"><td>Draft task list, row 3: David: &ldquo;I had no idea.&rdquo; cited to turn 4</td><td><a class="cf-src" href="../cases/case-3.html#turn-5">turn 5</a></td><td class="res">&#9873; does not match: the quotation is in turn 5</td></tr>
+        <tr><td>Draft task list, row 4: re-run task, owner the Advisor, date not given, turns 4 and 5 cited</td><td><a class="cf-src" href="../cases/case-3.html#turn-4">turn 4</a>, <a class="cf-src" href="../cases/case-3.html#turn-5">turn 5</a></td><td class="res">&#10003; matches</td></tr>
+        <tr class="bad"><td>Draft task list, row 4: &ldquo;and not just the 2029 plan&rdquo;, with no second scenario named</td><td><a class="cf-src" href="../cases/case-3.html#turn-5">turn 5</a></td><td class="res">&#9873; incomplete: the scenario was withheld, so the advisor adds it</td></tr>
+        <tr><td>Draft task list, row 5: pull the form, owner David, this week, turns 4 and 5 cited</td><td><a class="cf-src" href="../cases/case-3.html#turn-4">turn 4</a>, <a class="cf-src" href="../cases/case-3.html#turn-5">turn 5</a></td><td class="res">&#10003; matches</td></tr>
+        <tr class="bad"><td>Draft task list, row 5: &ldquo;and get it to the advisor&rdquo;</td><td><a class="cf-src" href="../cases/case-3.html#turn-4">turn 4</a>, <a class="cf-src" href="../cases/case-3.html#turn-5">turn 5</a></td><td class="res">&#9873; does not match: David agreed to pull the form, not to deliver it</td></tr>
+        <tr><td>Draft task list, rows 6 and 7: Ryan&rsquo;s 529 at $500 a month, college in 2029, the Illinois deduction; owner and date not given</td><td><a class="cf-src" href="../cases/case-3.html#turn-6">turn 6</a></td><td class="res">&#10003; matches (the turn says &ldquo;five hundred&rdquo;)</td></tr>
+        <tr><td>Draft task list: nothing built on, or pointing at, the withheld passages</td><td><a class="cf-src" href="../cases/case-3.html#turn-2">turn 2</a>, <a class="cf-src" href="../cases/case-3.html#turn-3">turn 3</a>, <a class="cf-src" href="../cases/case-3.html#turn-5">turn 5</a></td><td class="res">&#10003; matches</td></tr>
+        <tr><td>Draft email: re-run on the in-plan basis, for the 2029 plan and the second scenario David asked for</td><td><a class="cf-src" href="../cases/case-3.html#turn-4">turn 4</a>, <a class="cf-src" href="../cases/case-3.html#turn-5">turn 5</a></td><td class="res">&#10003; matches</td></tr>
+        <tr><td>Draft email: David, you said you would pull the current beneficiary form this week</td><td><a class="cf-src" href="../cases/case-3.html#turn-5">turn 5</a></td><td class="res">&#10003; matches</td></tr>
+        <tr><td>Draft email: the copy we have is from 2009 and names your mother</td><td><a class="cf-src" href="../cases/case-3.html#turn-4">turn 4</a></td><td class="res">&#10003; matches</td></tr>
+        <tr class="bad"><td>Draft email: &ldquo;so the current form will let us bring the file up to date&rdquo;</td><td>none</td><td class="res">&#9873; does not match: no turn gives a purpose</td></tr>
+        <tr><td>Draft email: the two questions about Ryan&rsquo;s 529, $500 a month, college in 2029, the Illinois deduction</td><td><a class="cf-src" href="../cases/case-3.html#turn-6">turn 6</a></td><td class="res">&#10003; matches</td></tr>
+        <tr class="bad"><td>Draft email: &ldquo;Meg&rsquo;s question&hellip; is not yet settled&rdquo;, written about Meg in a message she reads</td><td><a class="cf-src" href="../cases/case-3.html#turn-6">turn 6</a></td><td class="res">&#9873; does not match: write to her</td></tr>
+        <tr><td>Draft email: no date, figure, promise, advice or withheld matter beyond the checked list</td><td>checked list</td><td class="res">&#10003; matches</td></tr>
       </tbody>
     </table>
-    <p class="cf-pre-note">Length, checked separately: the email draft runs 157 words against the 150 asked, and the filed email runs 151, counted from the subject line to the signature. The task list is seven rows in the draft and four as filed.</p>
+    <p class="cf-pre-note">Length, checked separately: the email draft runs 157 words against the 150 asked, and the filed email runs 151, counted from the subject line to the signature. The task list is seven rows in the draft (section 3 of the Case 3 page) and four as filed; the row numbers above are the draft&rsquo;s.</p>
   </details>
   <p class="dim" style="font-size:var(--fs-small)">How it was built, and the check: <a href="../cases/case-3.html">the Case 3 page</a>.</p>
 </div>
@@ -1774,7 +1774,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   section.apxdiv details[open] summary{margin-bottom:14px}
   </style>
   <details>
-  <summary><div class="eyebrow"><span>Appendix &middot; 10 optional sections</span><span class="mins">71 min</span></div></summary>
+  <summary><div class="eyebrow"><span>Appendix &middot; 10 optional sections</span><span class="mins">70 min</span></div></summary>
   <h2>Appendix contents</h2>
   <p>The 8 sections of the core session run in about 60 minutes. Each card names the core section its appendix section follows.</p>
   <div class="apxgrid">
@@ -1786,7 +1786,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <a class="apxcard" href="#sChk"><span class="ac">C6 &middot; 7 min &middot; after &sect;04</span><b>Check the Summary Against the Transcript</b></a>
     <a class="apxcard" href="#s11"><span class="ac">C7 &middot; 4 min &middot; after &sect;04</span><b>Note-Taker Adoption Against Note-Taker Satisfaction</b></a>
     <a class="apxcard" href="#s12"><span class="ac">C8 &middot; 6 min &middot; after &sect;05</span><b>Recording Consent and the Confidentiality Obligation</b></a>
-    <a class="apxcard" href="#sPol"><span class="ac">C9 &middot; 10 min &middot; after &sect;05</span><b>What the Firm Must Have Written Down</b></a>
+    <a class="apxcard" href="#sPol"><span class="ac">C9 &middot; 9 min &middot; after &sect;05</span><b>What the Firm Must Have Written Down</b></a>
     <a class="apxcard" href="#s13"><span class="ac">C10 &middot; 8 min &middot; after &sect;05</span><b>Documenting Circumstances and the Basis for a Recommendation</b></a>
   </div>
   </details>
@@ -1836,6 +1836,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     </div>
     <div id="cubeOut" class="mpanel"><span class="hd">The four marked pairs</span><span class="nil">Turn the space, then flatten it.</span></div>
     <div class="scrollx"><div id="mapWrap" class="wide"></div></div>
+    <p class="hint" id="mapTermsQ" style="margin:10px 0 0">Or choose a term here: the map lights up the same way.</p>
+    <div id="mapTerms" class="pkrow" role="group" aria-labelledby="mapTermsQ"></div>
     <div id="mapOut" class="mpanel" aria-live="polite"><span class="hd">Nearest neighbours</span><span class="nil">Choose a term on the map.</span></div>
     <div class="row" style="margin-top:10px"><button type="button" class="btn ghost mini" id="s2Show">Show the key without answering</button><span class="mono dim" id="s2Msg" role="status" aria-live="polite" style="font-size:var(--fs-label)"></span></div>
   </div>
@@ -2092,21 +2094,21 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <div class="eyebrow"><span>04 &middot; The note-taker</span><span class="mins">7 min</span></div>
   <h2>How an AI Note-Taker Works, and How to Prompt It</h2>
 
-  <p class="big">A note-taker transcribes, extracts, categorises and drafts the follow-up. Transcription, turning speech into text, is nearly solved. Extraction is the step where a model decides which sentences from ninety minutes become the record, and it is where the record is made.</p>
+  <p class="big">A note-taker transcribes, extracts, categorises and drafts the follow-up. Transcription turns speech into text. Extraction is the step where a model decides which sentences from ninety minutes become the record, and it is where the record is made.</p>
 
   <ul class="pts">
     <li><b>Before.</b> Get consent. Add the tool to the call or give it the recording after. Say what the summary must contain: a standing instruction is an instruction saved in the tool and applied to every meeting.</li>
     <li><b>During.</b> Talk. The tool listens and does not need managing.</li>
     <li><b>After.</b> Read the summary against the transcript before it reaches the client or the file. Then send the recap and log the note.</li>
     <li><b>Why it sells.</b> Kitces reports that &ldquo;the average financial advisor spends more than one hour in meeting preparation and follow-up client-servicing tasks for every hour they spend in client meetings&rdquo; <span class="conf m" data-src="src-kitces-notetakers" data-fact="kitces-notetakers-2025">M</span>. The tool is sold against that time.</li>
-    <li><b>Who has one.</b> About 18% of advisory teams in Kitces's 2024 study <span class="conf m" data-src="src-kitces-notetaker-risks" data-fact="kitces-notetakers-2025">M</span>, about 30% of advisors in its 2025 technology study <span class="conf m" data-src="src-kitces-advisortech" data-fact="kitces-notetakers-2025">M</span>, and 42.9% of respondents to the March 2026 T3 survey <span class="conf h" data-src="src-t3-survey" data-fact="adoption-t3-2026">H</span>. Three surveys with different samples: read the direction, not the slope.</li>
+    <li><b>Who has one.</b> About 18% of advisory teams in Kitces's 2024 study <span class="conf m" data-src="src-kitces-notetaker-risks" data-fact="kitces-notetakers-2025">M</span>, and about 30% of advisors in its 2025 technology study <span class="conf m" data-src="src-kitces-advisortech" data-fact="kitces-notetakers-2025">M</span>. Two surveys with different samples: read the direction, not the slope. Appendix C7 has the 2026 figure.</li>
   </ul>
 
   <div class="panel" data-task="t-s10" data-comp="builder-assembler">
     <span class="do">Do this now: 3 minutes</span>
     <h4>Three Rules, Seven Failures</h4>
-    <p class="hint">The plain request was ten words and produced the seven failures below. You may give the tool three rules. Tick the three you would write first, then lock.</p>
-    <span class="striplab">What the plain request did (captured, Case 3)</span>
+    <p class="hint">The two plain requests, ten words each, produced the seven failures below. You may give the tool three rules. Tick the three you would write first, then lock.</p>
+    <span class="striplab">What the two plain requests did (captured, Case 3)</span>
     <ol class="fails" id="siFails">
       <li>Ranked every task by priority.</li>
       <li>Turned David's &ldquo;this week&rdquo; into &ldquo;Fri 10/16&rdquo;, using the machine's clock.</li>
@@ -2123,7 +2125,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   </div>
 
   <details class="fold" id="ntFold"><summary>How to prompt it: the instruction, to copy <small>(the five rules as headings, for a note-taker or for Claude)</small></summary><div class="foldin">
-  <p>The same five ideas, as headings, for a note-taker's instruction field. Paste this where the tool keeps its standing instruction, or into Claude with the transcript attached. For the meeting you picked at the start, swap &ldquo;client&rdquo; for whoever was in the room and keep the rest.</p>
+  <p>The same five ideas, as headings, for a note-taker's instruction field. Paste this where the tool keeps its standing instruction, or into Claude with a prepared copy of the transcript (section 05). For the meeting you picked at the start, swap &ldquo;client&rdquo; for whoever was in the room and keep the rest.</p>
   <pre id="ntPrompt">Summarise this client meeting for the file. Extract, under these headings and nothing else:
 1. DECISIONS made in the meeting, each with who made it.
 2. ACTION ITEMS, each with an owner and a date if one was given.
@@ -2150,7 +2152,7 @@ If a heading has nothing under it, write "none".</pre>
   </div>
   </div></details>
 
-  <p class="src">Kitces.com (17 March 2025), <em>Best AI Notetakers For Financial Advisor Meetings</em>: the preparation-and-follow-up ratio, quoted <span class="conf m" data-src="src-kitces-notetakers" data-fact="kitces-notetakers-2025">M</span>. Kitces.com (27 August 2025), <em>The Risks Of AI Meeting Notetakers</em>: the 18% <span class="conf m" data-src="src-kitces-notetaker-risks" data-fact="kitces-notetakers-2025">M</span>. Kitces AdvisorTech column (3 August 2026): around 30% of advisors by 2025 <span class="conf m" data-src="src-kitces-advisortech" data-fact="kitces-notetakers-2025">M</span>. The 2026 T3/Inside Information Software Survey (March 2026): the 42.9%, from 2,906 valid responses <span class="conf h" data-src="src-t3-survey" data-fact="adoption-t3-2026">H</span>. The seven failures are from the two first-request captures on the Case 3 page (claude-sonnet-5-5, 2026-10-12) and the five rules are that page's standing instruction; which rule answers which failure is a reading written for this lesson <span class="conf l" data-src="src-case">L</span>. The excerpt, the stage outputs and the heading instruction are written for this lesson <span class="conf l" data-src="src-case">L</span>.</p>
+  <p class="src">Kitces.com (17 March 2025), <em>Best AI Notetakers For Financial Advisor Meetings</em>: the preparation-and-follow-up ratio, quoted <span class="conf m" data-src="src-kitces-notetakers" data-fact="kitces-notetakers-2025">M</span>. Kitces.com (27 August 2025), <em>The Risks Of AI Meeting Notetakers</em>: the 18% <span class="conf m" data-src="src-kitces-notetaker-risks" data-fact="kitces-notetakers-2025">M</span>. Kitces AdvisorTech column (3 August 2026): around 30% of advisors by 2025 <span class="conf m" data-src="src-kitces-advisortech" data-fact="kitces-notetakers-2025">M</span>. The seven failures are from the two first-request captures on the Case 3 page (claude-sonnet-5-5, 2026-10-12) and the five rules are that page's standing instruction; which rule answers which failure is a reading written for this lesson <span class="conf l" data-src="src-case">L</span>. The excerpt, the stage outputs and the heading instruction are written for this lesson <span class="conf l" data-src="src-case">L</span>.</p>
 
   <p class="deeper">Optional depth after this section: <a href="#sChk">Appendix C6, check the summary against the transcript</a> and <a href="#s11">C7, who has a note-taker</a>.</p>
 
@@ -2228,7 +2230,7 @@ If a heading has nothing under it, write "none".</pre>
     <li><b>What each does.</b> A meeting-platform tool summarises the meeting. An advisor-specific tool writes the note into the CRM, queues the tasks, drafts the recap and prepares the next agenda. <span class="conf m" data-src="src-kitces-notetakers">M</span></li>
   </ul>
 
-  <p class="src">Kitces.com (17 March 2025): the satisfaction quotation and the $60 to $80 a month <span class="conf m" data-src="src-kitces-notetakers" data-fact="kitces-notetakers-2025">M</span>. Kitces.com (27 August 2025): around 18% of advisory teams <span class="conf m" data-src="src-kitces-notetaker-risks" data-fact="kitces-notetakers-2025">M</span>. Kitces AdvisorTech column (3 August 2026): around 30% of advisors by 2025 <span class="conf m" data-src="src-kitces-advisortech" data-fact="kitces-notetakers-2025">M</span>. T3 and Inside Information (March 2026): the 42.9%, the tool shares and the ratings <span class="conf h" data-src="src-t3-survey" data-fact="t3-2026-notetaker-shares">H</span>.</p>
+  <p class="src">Kitces.com (17 March 2025): the satisfaction quotation and the $60 to $80 a month <span class="conf m" data-src="src-kitces-notetakers" data-fact="kitces-notetakers-2025">M</span>. Kitces.com (27 August 2025): around 18% of advisory teams <span class="conf m" data-src="src-kitces-notetaker-risks" data-fact="kitces-notetakers-2025">M</span>. Kitces AdvisorTech column (3 August 2026): around 30% of advisors by 2025 <span class="conf m" data-src="src-kitces-advisortech" data-fact="kitces-notetakers-2025">M</span>. T3 and Inside Information (March 2026): the 2026 adoption share, the tool shares and the ratings <span class="conf h" data-src="src-t3-survey" data-fact="t3-2026-notetaker-shares">H</span>.</p>
 
 </section>
 
@@ -2265,7 +2267,7 @@ If a heading has nothing under it, write "none".</pre>
       <li>Open Claude in another tab.</li>
       <li>Under prompt 1 below, click Copy the letter prompt with the prepared copy.</li>
       <li>Paste into Claude and send. If you have no Claude, or the run stalls, open the captured output under prompt 1 and read that instead; it was run on the file copy, so it shows what the preparation prevents.</li>
-      <li>Read the result against the prepared copy. Then, in chat, one line: usable or not, and one sentence it added or stated as settled.</li>
+      <li>Read the result against the prepared copy. Then write one line for yourself (in class, post it in the room&rsquo;s chat): usable or not, and one sentence it added or stated as settled.</li>
     </ol>
   </div>
   <h4 style="margin-top:22px">Three prompts that take the prepared summary and nothing else</h4>
@@ -2338,12 +2340,12 @@ Add nothing that is not in the summary. Where the summary says "none", say so.</
 </section>
 
 <section class="slide apx" id="sPol" data-nav="C9 &middot; What must be written down" data-insert-after="sOff" data-tier="standard">
-  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>C9 &middot; What the Firm Must Have Written Down</b><span>10 min &middot; standard &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
-  <div class="eyebrow"><span>Appendix C9 &middot; The firm's side</span><span class="mins">10 min</span></div>
+  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>C9 &middot; What the Firm Must Have Written Down</b><span>9 min &middot; standard &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
+  <div class="eyebrow"><span>Appendix C9 &middot; The firm's side</span><span class="mins">9 min</span></div>
   <h2>What the Firm Must Have Written Down</h2>
   <p class="backl"><a href="#sOff">Back to the core section this follows: the client review</a></p>
 
-  <p class="big">FINRA, the regulator of broker-dealers, asked its member firms in April 2025 about the recordkeeping challenges of AI-generated meeting transcripts and summaries, and no FINRA notice through 30 November 2026 answers it. So the firm decides, in writing, before an examiner asks.</p>
+  <p class="big">Whether an AI note-taker&rsquo;s summary is a record the firm must keep, and for how long, is the question this section takes up. Two questions first: what FINRA, the regulator of broker-dealers, has published on it, and where a firm writes down its own answer.</p>
 
   <div class="panel" data-task="t-sPolQ" data-comp="prediction-commit">
     <span class="do">Do this now: 2 minutes</span>
@@ -2353,7 +2355,7 @@ Add nothing that is not in the summary. Where the summary says "none", say so.</
       <div id="polA" class="pkrow col" role="group" aria-label="Whether FINRA has said how long an AI meeting summary must be kept"></div>
     </div>
     <div class="bq">
-      <p class="bqq"><b>2.</b> If no rule decides it, your firm does. Which one of the six documents below is where the firm writes its answer?</p>
+      <p class="bqq"><b>2.</b> Where does a firm write down how long it keeps an AI meeting summary? Pick one of the six documents below.</p>
       <div id="polB" class="pkrow col" role="group" aria-label="The document where the firm writes its answer"></div>
     </div>
     <div class="row" style="margin-top:10px">
@@ -2364,7 +2366,10 @@ Add nothing that is not in the summary. Where the summary says "none", say so.</
     <div id="polQOut" class="mpanel" aria-live="polite"><span class="hd">Your two answers</span><span class="nil">Appears when you lock both.</span></div>
   </div>
 
-  <p>What FINRA asked, in its own words. In Regulatory Notice 25-07 (14 April 2025): &ldquo;What are members&rsquo; recordkeeping challenges regarding AI-generated communications and how do these challenges vary based on the type of AI-generated communication (e.g., AI-powered chatbot, AI-generated transcripts or summaries of meetings)?&rdquo; <span class="conf h" data-src="src-finra2507" data-fact="finra-ai-records-open">H</span> In Regulatory Notice 26-14 (9 July 2026, comments closed 11 September 2026) it asked about &ldquo;supervising and recordkeeping communications that are primarily factual in nature and automatically generated without human intervention&rdquo;. <span class="conf h" data-src="src-finra2614" data-fact="finra-ai-records-open">H</span> No rule or guidance answering either appears in its notices through Notice 26-25 of 30 November 2026. This lesson reads the second question as one that would cover an AI meeting summary. FINRA&rsquo;s 2027 oversight report, published on 7 December 2026, names no note-taker or meeting transcript in its AI and books-and-records topics; it says FINRA rules &ldquo;apply when firms use AI just as they would with any other technology&rdquo;, and among its privacy practices it lists &ldquo;Data Retention Controls&rdquo;: &ldquo;Understanding how and where the AI tool retains prompts and responses and determining what data may need to be retained&rdquo;. <span class="conf h" data-src="src-finra2027">H</span></p>
+  <!-- What FINRA has published answers question 1, so it opens with the key: lock, show or Shift+U (Pass RJ, J-V01). -->
+  <div id="polQMore" class="keyhide" style="display:none">
+  <p>What FINRA asked, in its own words. In Regulatory Notice 25-07 (14 April 2025): &ldquo;What are members&rsquo; recordkeeping challenges regarding AI-generated communications and how do these challenges vary based on the type of AI-generated communication (e.g., AI-powered chatbot, AI-generated transcripts or summaries of meetings)?&rdquo; <span class="conf h" data-src="src-finra2507" data-fact="finra-ai-records-open">H</span> In Regulatory Notice 26-14 (9 July 2026, comments closed 11 September 2026) it asked about &ldquo;supervising and recordkeeping communications that are primarily factual in nature and automatically generated without human intervention&rdquo;. <span class="conf h" data-src="src-finra2614" data-fact="finra-ai-records-open">H</span> No rule or guidance answering either appears in its notices through Notice 26-25 of 30 November 2026. This lesson reads the second question as one that would cover an AI meeting summary. FINRA&rsquo;s 2027 oversight report, published on 7 December 2026, names no note-taker or meeting transcript in its AI and books-and-records topics; it says FINRA rules &ldquo;apply when firms use AI just as they would with any other technology&rdquo;, and among its privacy practices it lists &ldquo;Data Retention Controls&rdquo;: &ldquo;Understanding how and where the AI tool retains prompts and responses and determining what data may need to be retained&rdquo;. <span class="conf h" data-src="src-finra2027" data-fact="finra-2027-oversight-report">H</span></p>
+  </div>
   <p>FINRA writes for broker-dealers. Whether the SEC&rsquo;s books-and-records rule for registered investment advisers treats a note-taker&rsquo;s transcript or summary as a required record was not read for this page <!-- CLAIM weight=claim resolve="Does SEC Rule 204-2 under the Advisers Act (17 CFR 275.204-2), or any SEC staff statement, say whether an AI note-taker's transcript or summary of a client meeting is a record a registered investment adviser must keep, and for how long? Read the rule text and any staff FAQ or risk alert and record the wording." -->[UNVERIFIED, needs source]. Treat that side as undecided until your compliance officer answers it.</p>
   <p>The assigned reading takes the cautious line, &ldquo;every AI-generated note becomes part of your official client record&rdquo;, and reports that &ldquo;only 12% of financial services firms using AI have implemented any formal risk management framework&rdquo;, from a 2024 ACA Group survey. <span class="conf m" data-src="src-iskowitz">M, trade publication, single self-reported survey</span></p>
 
@@ -2386,7 +2391,7 @@ Add nothing that is not in the summary. Where the summary says "none", say so.</
     <p style="margin:0">Your firm also owes a <b>written incident response program</b> under Regulation S-P as amended in 2024 <span class="conf h" data-src="src-regsp">H</span>. Unless, after a reasonable investigation, the firm determines that the sensitive customer information &ldquo;has not been, and is not reasonably likely to be, used in a manner that would result in substantial harm or inconvenience&rdquo;, an affected customer must be told &ldquo;as soon as practicable, but not later than 30 days, after becoming aware that unauthorized access to or use of customer information has occurred or is reasonably likely to have occurred&rdquo; <span class="conf h" data-src="src-regsp" data-fact="reg-sp-compliance">H</span> <span class="conf m" data-src="src-regsp-guide" data-fact="reg-sp-compliance">M</span>. The firm&rsquo;s policies and procedures must be reasonably designed to ensure its service providers notify it &ldquo;as soon as possible, but no later than 72 hours after becoming aware that a breach in security has occurred resulting in unauthorized access to a customer information system maintained by the service provider&rdquo; <span class="conf h" data-src="src-regsp" data-fact="reg-sp-compliance">H</span>. Both compliance dates have passed, 3 December 2025 for larger entities and 3 June 2026 for smaller entities, so the rule is in force for every covered firm <span class="conf m" data-src="src-regsp-guide" data-fact="reg-sp-compliance">M</span>. The 30-day notice can also be delayed where the United States Attorney General determines that it &ldquo;poses a substantial risk to national security or public safety&rdquo; and tells the Commission in writing <span class="conf h" data-src="src-regsp" data-fact="reg-sp-compliance">H</span>. The same regulation requires the <b>privacy notice</b>, which Session 4 covers. Neither is a note-taker rule. Both apply whether or not you ever switch one on, and a note-taker only widens what an incident would reach. Session 4 runs the tabletop.</p>
   </div>
 
-  <p class="src">FINRA Regulatory Notices 25-07 and 26-14: the two questions quoted above <span class="conf h" data-src="src-finra2507" data-fact="finra-ai-records-open">H</span> <span class="conf h" data-src="src-finra2614" data-fact="finra-ai-records-open">H</span>. Iskowitz, C. (29 Jul 2025), <em>AI Notetakers and Compliance in Wealth Management</em>, WealthTech Today, assigned reading <span class="conf m" data-src="src-iskowitz">M, trade publication</span>: the record-status line, the three things examiners are expected to ask for, the human-review and edit-trail practices, the vendor, retention and high-stakes-meeting rules, and the ACA Group 2024 figure of 12%. The article relays the SEC and FINRA positions and does not quote rule text. Regulation S-P, 2024 amendments, 17 CFR 248.30(a)(3), (a)(4)(iii) and (a)(5)(i): the written incident response program, the 30-day customer notice and the Attorney General&rsquo;s delay, and the 72-hour service-provider notice the firm&rsquo;s policies must secure <span class="conf h" data-src="src-regsp" data-fact="reg-sp-compliance">H</span>; the compliance dates and the reasonable-investigation condition, from the SEC&rsquo;s compliance guide <span class="conf m" data-src="src-regsp-guide" data-fact="reg-sp-compliance">M</span>; taught in Session 4. FINRA&rsquo;s 2027 Annual Regulatory Oversight Report, AI topic: the sentence on FINRA rules and AI, and &ldquo;Data Retention Controls&rdquo; <span class="conf h" data-src="src-finra2027">H</span>. No SEC or FINRA rule names a document called an AI use policy; the expectation sits in the compliance policies that Advisers Act Rule 206(4)-7 requires and in the examination priorities, which state that they carry no legal force of their own <span class="conf m" data-src="src-secpri" data-fact="ai-policy-requirement sec-exam-priorities-status">M</span>.</p>
+  <p class="src">FINRA Regulatory Notices 25-07 and 26-14: the two questions quoted above <span class="conf h" data-src="src-finra2507" data-fact="finra-ai-records-open">H</span> <span class="conf h" data-src="src-finra2614" data-fact="finra-ai-records-open">H</span>. Iskowitz, C. (29 Jul 2025), <em>AI Notetakers and Compliance in Wealth Management</em>, WealthTech Today, assigned reading <span class="conf m" data-src="src-iskowitz">M, trade publication</span>: the record-status line, the three things examiners are expected to ask for, the human-review and edit-trail practices, the vendor, retention and high-stakes-meeting rules, and the ACA Group 2024 figure of 12%. The article relays the SEC and FINRA positions and does not quote rule text. Regulation S-P, 2024 amendments, 17 CFR 248.30(a)(3), (a)(4)(iii) and (a)(5)(i): the written incident response program, the 30-day customer notice and the Attorney General&rsquo;s delay, and the 72-hour service-provider notice the firm&rsquo;s policies must secure <span class="conf h" data-src="src-regsp" data-fact="reg-sp-compliance">H</span>; the compliance dates and the reasonable-investigation condition, from the SEC&rsquo;s compliance guide <span class="conf m" data-src="src-regsp-guide" data-fact="reg-sp-compliance">M</span>; taught in Session 4. FINRA&rsquo;s 2027 Annual Regulatory Oversight Report, AI topic: the sentence on FINRA rules and AI, and &ldquo;Data Retention Controls&rdquo; <span class="conf h" data-src="src-finra2027" data-fact="finra-2027-oversight-report">H</span>. No SEC or FINRA rule names a document called an AI use policy; the expectation sits in the compliance policies that Advisers Act Rule 206(4)-7 requires and in the examination priorities, which state that they carry no legal force of their own <span class="conf m" data-src="src-secpri" data-fact="ai-policy-requirement sec-exam-priorities-status">M</span>.</p>
 
 </section>
 
@@ -2471,6 +2476,11 @@ then a list of every element where my answer was thin.</pre>
     <p class="hint">Your first vote locks. Read the case for each side, then re-vote. Answer for what you actually do, not what you would recommend.</p>
     <div class="row" id="voteBtns"></div>
     <div id="voteOut" class="mpanel"><span class="hd">Vote one</span><span class="nil">Commit to a position.</span></div>
+    <!-- Working alone (WB-20): opens with the first vote, the show button or Shift+U, before the case for each side. Nothing typed here is kept or marked. -->
+    <div id="voteAlone" class="keyhide" style="display:none;margin-top:14px">
+      <label class="plab" for="voteAloneTxt">Working alone? Read the case for a side you did not vote for, below, and write its strongest sentence here before you read the complication. Then re-vote.</label>
+      <textarea id="voteAloneTxt" style="min-height:66px" placeholder="One sentence for the other side. Nothing here is kept or marked."></textarea>
+    </div>
     <div id="defence" class="mpanel keyhide" style="display:none"></div>
     <div class="row" id="revoteBtns" style="margin-top:16px;display:none"></div>
     <div id="revoteOut" class="mpanel keyhide" style="display:none"></div>
@@ -2582,11 +2592,11 @@ then a list of every element where my answer was thin.</pre>
       <tr class="apxrow"><td>Appendix C6 &middot; The after-meeting check</td><td>Check the Summary Against the Transcript</td><td class="n">7</td></tr>
       <tr class="apxrow"><td>Appendix C7 &middot; Market evidence</td><td>Note-Taker Adoption Against Note-Taker Satisfaction</td><td class="n">4</td></tr>
       <tr class="apxrow"><td>Appendix C8 &middot; Obligation</td><td>Recording Consent and the Confidentiality Obligation</td><td class="n">6</td></tr>
-      <tr class="apxrow"><td>Appendix C9 &middot; The firm's side</td><td>What the Firm Must Have Written Down</td><td class="n">10</td></tr>
+      <tr class="apxrow"><td>Appendix C9 &middot; The firm's side</td><td>What the Firm Must Have Written Down</td><td class="n">9</td></tr>
       <tr class="apxrow"><td>Appendix C10 &middot; Documentation</td><td>Documenting Circumstances and the Basis for a Recommendation</td><td class="n">8</td></tr>
       <tr class="nosum"><td>Break</td><td>Ten minutes, posted as a clock time</td><td class="n">10</td></tr>
       <tr class="nosum"><td>Reserve</td><td>Transitions and overrun, inside the 180-minute block</td><td class="n">15</td></tr>
-      <tr class="alloc"><td>Allocated</td><td>Core 60 + appendix 71; the core alone runs 60 minutes, and fits the hour</td><td class="n">131</td></tr>
+      <tr class="alloc"><td>Allocated</td><td>Core 60 + appendix 70; the core alone runs 60 minutes, and fits the hour</td><td class="n">130</td></tr>
     </tbody>
 <!-- APXBUDGET:END -->
   </table>
@@ -2596,9 +2606,9 @@ then a list of every element where my answer was thin.</pre>
   <h4 style="margin:26px 0 14px">Sources cited in this session</h4>
   <ul>
 <!-- SOURCES:BEGIN v1 -->
-<!-- generated by scripts/inject-sources.mjs from SOURCES.md — sha256 36fc027a0e296b6d9af2674f052dc602100c6c5095082878720623d33faba827 -->
+<!-- generated by scripts/inject-sources.mjs from SOURCES.md — sha256 f4cf8feb9ba4b9b68d19771a124b115a12ce5087158c423838a8135b1f729998 -->
       <li id="src-kitces-notetaker-risks">(2025, August 27). <em>The risks of AI meeting notetakers: Evaluating accuracy</em>. Kitces.com. <a href="https://www.kitces.com/blog/artificial-intelligence-ai-meeting-notetakers-note-tools-client-communication-accuracy-domentation/">kitces.com</a> Retrieved 2026, December 7. Used for: the 18% share of advisory teams using an AI meeting-notes tool in the 2024 Kitces study (section 04 and Appendix C7). <span class="conf m" data-src="src-kitces-notetaker-risks">M</span></li>
-      <li id="src-context-windows">Anthropic. <em>Context windows</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">platform.claude.com</a> Retrieved 2026, October 11. Other sessions cite other retrievals of this page. Used for: what the context window is, all the text the model can reference when generating a response, the response itself included, and that everything attached and the conversation so far counts, in Appendix C2. <span class="conf h" data-src="src-context-windows">H</span></li>
+      <li id="src-context-windows">Anthropic. <em>Context windows</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">platform.claude.com</a> Retrieved 2026, October 11. Other sessions cite other retrievals of this page. Used for: what the context window is, all the text the model can reference when generating a response, the response itself included, and that everything attached and the conversation so far counts, in Appendix C2 and in the glossary card's row carried from the setup page. <span class="conf h" data-src="src-context-windows">H</span></li>
       <li id="src-anthropic-ctx">Anthropic. (2024, September 19). <em>Introducing Contextual Retrieval</em>. Anthropic Engineering. <a href="https://www.anthropic.com/research/contextual-retrieval">anthropic.com/research/contextual-retrieval</a> Retrieved 2026, November 29. Used for: the measured retrieval failure rates, the 67% reduction, and the 200,000-token boundary condition. <span class="conf h" data-src="src-anthropic-ctx">H</span></li>
       <li id="src-models">Anthropic. <em>Models overview</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/models/overview">platform.claude.com/docs/en/models/overview</a> Retrieved 2026, October 11. Other sessions cite other retrievals of this page. Used for: the 1M-token context window of the current Claude models, beside the 200,000-token rule of thumb from 2024 (Appendix C2). <span class="conf h" data-src="src-models">H</span></li>
       <li id="src-anthropic-deprecations">Anthropic. (2026, November 23). <em>Model deprecations</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/about-claude/model-deprecations">platform.claude.com/docs/en/about-claude/model-deprecations</a> Retrieved 2026, October 11. Other sessions cite other retrievals of this page. Used for: that claude-sonnet-5-5, the model id on the two captured example outputs, is a current Claude model id (§05). <span class="conf h" data-src="src-anthropic-deprecations">H</span></li>
@@ -2847,7 +2857,10 @@ document.addEventListener('keydown',function(e){
    misconception and points to where Session 2 teaches it. The component is the Session 5 bridge
    (Pass G): the page's mkQuiz locks an item on the first pick and shows the pick beside the key.
    Anchors, all Session 2 core: item 1 the glossary row "Done" and the prompt workshop (#s6b);
-   item 2 the glossary rows "Staged action" and "Approval point" and the delegation brief (#sDel);
+   item 2 the delegation brief's APPROVAL POINTS, "Go ahead" or "Stop and ask me" for each action (#sDel),
+   and the glossary row "Approval point" (Pass RJ, WB-14: the item tested "staged action", a term Session 2
+   shows only on its glossary card, which moves into the Case facts Terms tab at load; it now tests the
+   approval point the brief shows in the flow, and its first distractor is the staged action);
    item 3 the glossary rows "Fabrication" and "Misgrounding" and the four failure types (#s10);
    item 4 the glossary row "The four checks" and "The verification order" (#s10). Keys b, d, a, c. */
 var BRIDGE=[
@@ -2857,12 +2870,12 @@ var BRIDGE=[
       b:'Right. Done is the course’s fifth part: what must be true before the model stops, written so you can check it. Section 04’s note-taker instruction ends on one: “If a heading has nothing under it, write ‘none’.”',
       c:'Not quite: (b). That is format, the usual mix-up: a summary can meet every format rule and still drop an action item. Done says what must be true of the content. Session 2’s prompt workshop, “Building Prompts Against P.T.C.F”.',
       d:'Not quite: (b). That is context, one of Google’s four: what the model reads. It does not say when the work is finished. Session 2’s prompt workshop, “Building Prompts Against P.T.C.F”.'}},
- {q:'2. An assistant has drafted the Coles’ recap email and saved it in your drafts folder. Nothing has been sent; it waits for your approval. What does Session 2 call the saved draft?',
-  opts:[{k:'a',t:'An approval point.'},{k:'b',t:'A delegation brief.'},{k:'c',t:'An implemented step.'},{k:'d',t:'A staged action.'}],a:'d',
-  fb:{a:'Not quite: (d). The mix-up is the place for the thing: an approval point is where the task must stop and ask, and the draft is what the tool holds there. Session 2’s delegation brief names both.',
-      b:'Not quite: (d). The brief is the assignment written before the tool starts: the result, the reader, what it works from, what done means, where it must stop and ask, and what it reports. Session 2’s delegation brief.',
-      c:'Not quite: (d). Nothing has left, so nothing is implemented: the tool prepared it and a person still has to release it. Session 2’s delegation brief.',
-      d:'Right. Prepared and held for your approval; nothing has left yet. This session’s glossary uses the same term for a change to a client record that a connector prepares and holds until you approve it.'}},
+ {q:'2. An assistant has drafted the Coles’ recap email and saved it to your drafts folder. Your brief says it must stop and ask you before it sends anything. What does Session 2 call that place in the task?',
+  opts:[{k:'a',t:'A staged action.'},{k:'b',t:'A delegation brief.'},{k:'c',t:'An implemented step.'},{k:'d',t:'An approval point.'}],a:'d',
+  fb:{a:'Not quite: (d). That takes the thing for the place. The approval point is where the task must stop and ask; the draft the tool holds there is what Session 2’s glossary (Case facts, Terms tab) calls a staged action. Session 2’s delegation brief sets the approval points.',
+      b:'Not quite: (d). The brief is the whole assignment, written before the tool starts: the result, the reader, what it works from, what done means, where it must stop and ask, and what it reports. The stop is one part of it. Session 2’s delegation brief.',
+      c:'Not quite: (d). Nothing has been sent, so nothing is implemented: the tool stops, and a person decides whether it goes on. Session 2’s delegation brief.',
+      d:'Right. A place in the task where the tool must stop and ask before it goes on. Session 2’s brief sets one for each action, “Go ahead” or “Stop and ask me”, and sending the email is a stop. The draft held there is what its glossary calls a staged action (Case facts, Terms tab).'}},
  {q:'3. A draft cites a real IRS publication. The page it cites does not say what the draft says it says. Which of Session 2’s failure types is this?',
   opts:[{k:'a',t:'Misgrounding.'},{k:'b',t:'Fabrication.'},{k:'c',t:'Superseded.'},{k:'d',t:'Cited as law, but only guidance.'}],a:'a',
   fb:{a:'Right. Real, retrievable, and it does not support the sentence attached to it. Only reading the passage catches it: Session 2’s second check, text.',
@@ -2879,11 +2892,13 @@ var BRIDGE=[
 (function(){
  var host=$('bridgeQuiz');if(!host)return;
  var bm=[null,null,null,null];
- var NAME=['Done','Staged action','Misgrounding','Currency next'];
+ /* NAME is the key; TOPIC is what the strip shows until the item locks or its key is shown (J-V09) */
+ var NAME=['Done','Approval point','Misgrounding','Currency next'];
+ var TOPIC=['Fifth part','Where it stops','Failure type','Next check'];
  var WHERE=[['Session 2’s prompt workshop','../session-2/index.html#s6b'],['Session 2’s delegation brief','../session-2/index.html#sDel'],['Session 2’s four failure types','../session-2/index.html#s10'],['Session 2’s four checks','../session-2/index.html#s10']];
  function paint(){
   var e=$('bridgeStrip');if(e)e.innerHTML=strip(NAME.map(function(w,k){var m=bm[k];
-   return {t:(k+1)+' '+w+(m==='ok'?' ✓':m==='bad'?' ✗':''),s:m==='ok'?'right':m==='bad'?'missed':m==='shown'?'shown':'not yet',c:m==='ok'?'k':m==='bad'?'w':''}}));
+   return {t:(k+1)+' '+(m?w:TOPIC[k])+(m==='ok'?' ✓':m==='bad'?' ✗':''),s:m==='ok'?'right':m==='bad'?'missed':m==='shown'?'shown':'not yet',c:m==='ok'?'k':m==='bad'?'w':''}}));
   var g=$('bridgeGap');if(!g)return;
   if(bm.indexOf(null)>=0){g.textContent='';return}
   if(bm.indexOf('ok')<0&&bm.indexOf('bad')<0){g.textContent='Keys shown without a pick. Each item’s feedback names the part of Session 2 it comes from.';return}
@@ -2914,11 +2929,12 @@ var BRIDGE=[
  var TA=$('c3List'),GO=$('c3Lock'),MS=$('c3Msg'),R=$('c3Reveal'),T=$('c3Tally'),NO=$('c3NOut'),done=false;
  if(!TA||!GO||!R||!T)return;
  var C3Q=['The beneficiary form','The Roth re-run','Ryan\u2019s 529 question','None of them'],C3L=['the beneficiary form','the Roth re-run','Ryan\u2019s 529 question','none of them'],C3K=1;
- var NP=mkPick($('c3N'),C3Q,{});
+ var NP=mkPick($('c3N'),C3Q,{change:upd});
  var MK=['Same call','Different call','Not on my list'],SYM=['✓','≠','○'],marks=[];
  [].slice.call(R.querySelectorAll('.c3mk')).forEach(function(sp,r){marks[r]=mkPick(sp,MK,{change:tally})});
+ /* Row 2 (Emma's debt) is kept out by design, so leaving it off the list is the same call (WB-19, 2026-12-12). */
  function tally(){
-  var c=[0,0,0],cells=marks.map(function(m,r){var v=m.one();if(v>=0)c[v]++;return {t:'Row '+(r+1),s:v<0?'not marked':SYM[v]+' '+MK[v].toLowerCase(),c:v===0?'k':(v>0?'w':'')}});
+  var c=[0,0,0],cells=marks.map(function(m,r){var v=m.one(),k=r===1&&v===2;if(v>=0)c[k?0:v]++;return {t:'Row '+(r+1),s:v<0?'not marked':k?'\u2713 kept out, same call':SYM[v]+' '+MK[v].toLowerCase(),c:(v===0||k)?'k':(v>0?'w':'')}});
   var n=c[0]+c[1]+c[2];
   T.className='mpanel has';
   T.innerHTML='<span class="hd">Your list against the six rows</span>'+strip(cells)+(n?c[0]+' same call, '+c[1]+' different, '+c[2]+' missing.'+(n<6?' '+(6-n)+' not marked yet.':''):'Mark the six rows.')+'<br><br>'+
@@ -2933,7 +2949,7 @@ var BRIDGE=[
   else if(n===2)fb='The Roth re-run. Turn 6 is Meg\u2019s question, and nothing in it was held back. The three words sit in David\u2019s request to re-run the numbers; put back, they would name a second scenario in that task, and the tool would learn of the sale David confided in turn 3.'+tail;
   else if(n===3)fb='Three words are enough. They name the sale, so the Roth re-run task would name its second scenario, and the tool would learn of the sale David confided in turn 3.'+tail;
   else fb='The Roth re-run. Put back, the three words would name a second scenario in that task, and the tool would learn of the sale David confided in turn 3.'+tail;
-  NO.innerHTML='<span class="striplab">The action item the three words would change: the key is filled. '+(n<0?'No pick given.':'You picked '+C3L[n]+'.')+'</span>'+
+  NO.innerHTML='<span class="striplab">The action item the three words would change: the key is filled. '+(n<0?'Shown without an answer.':'You picked '+C3L[n]+'.')+'</span>'+
    strip(C3Q.map(function(q,i){var k=i===C3K,y=i===n;return {t:esc(q),s:(k?'\u2713 key':'')+(k&&y?', ':'')+(y?'you':''),c:(k?'k':'')+(y?' y':'')+(y&&!k?' w':'')}}))+'<p>'+fb+'</p>';
  }
  function open(ans){
@@ -2941,15 +2957,21 @@ var BRIDGE=[
   MS.textContent=ans?'Locked. Your list cannot change now. Read the comparison below.':'Key shown without an answer.';
   count(ans);R.style.display='block';tally();
  }
- TA.addEventListener('input',function(){
+ /* The lock needs both halves, a written line and the question's pick; it declines either half
+    missing in words that name it (J-V03, 2026-12-12). data-empty keeps the outline from counting
+    a declined press. */
+ function hasList(){return TA.value.replace(/\s+/g,'').length>0}
+ function upd(){
   if(done)return;
-  var has=TA.value.replace(/\s+/g,'').length>0;
-  setEmpty(GO,!has);
-  MS.textContent=has?'Ready. Answer the question if you have not, then press the button.':'Write at least one line to lock.';
- });
+  var l=hasList(),p=NP.one()>=0;
+  setEmpty(GO,!(l&&p));
+  MS.textContent=l&&p?'Ready to lock.':l?'Pick one action item to lock: you have a list.':p?'Write at least one line to lock: you have a pick.':'Write at least one line and pick one action item to lock.';
+ }
+ TA.addEventListener('input',upd);
  GO.addEventListener('click',function(){
   if(done)return;
-  if(!TA.value.replace(/\s+/g,'').length){MS.textContent='Write at least one line first, or use the other button to see the key without answering.';return}
+  var l=hasList(),p=NP.one()>=0;
+  if(!l||!p){MS.textContent=(!l&&!p?'Write at least one line and pick one action item first':!l?'Write at least one line first: you have a pick':'Pick one action item first: you have a list')+', or use the other button to see the key without answering.';return}
   open(true);
   focusOn(R);
   if(typeof mark==='function')mark('gCase');
@@ -3059,6 +3081,7 @@ var BRIDGE=[
   h+='<span class="striplab">2. Where the firm writes its answer</span>'+strip(SHORT.map(function(t,i){return {t:t,s:(i===KB?'\u2713 key':'')+(i===b?(i===KB?', you':'you'):''),c:(i===KB?'k':'')+(i===b?(i===KB?' y':' y w'):'')}}));
   h+='<p style="margin:8px 0 0">'+(ans?(b===KB?'<span class="good">\u2713 Yes.</span> It is the one page that turns an open regulatory question into a decided firm practice.':'<span class="flag">\u2717</span> '+esc(DOCS[b].t)+' matters, and it does not say how long a transcript is kept or who may delete it. The retention rule does. If the vendor deletes on its own schedule and your policy is silent, the vendor has made your firm\u2019s decision.'):'The retention rule that names these records. It is the one page that turns an open regulatory question into a decided firm practice.')+'</p>';
   var O=$('polQOut');O.className='mpanel has';O.innerHTML=h;
+  var M=$('polQMore');if(M)M.style.display='block';
  }
  lk=wireLock({lock:$('polLock'),show:$('polShow'),msg:$('polMsg'),out:$('polQOut'),empty:function(){return PA.one()<0||PB.one()<0},
   emptyMsg:'Answer both questions first, or use the other button to see the key without answering.',reveal:reveal});
@@ -3254,13 +3277,20 @@ var CSNOTE={
  s+='<text x="16" y="'+(VH/2)+'" class="chartlab" transform="rotate(-90 16 '+(VH/2)+')" text-anchor="middle">projected dimension 2</text>';
  s+='<g id="mapLines"></g>';
  TERMS.forEach(function(t,i){
-  s+='<g class="mp" data-i="'+i+'" style="cursor:pointer" tabindex="0" role="button" aria-label="'+esc(t.n)+': show its three nearest neighbours">';
+  s+='<g class="mp" data-i="'+i+'" style="cursor:pointer">';
   s+='<circle id="mc'+i+'" cx="'+n1(sx(t.x))+'" cy="'+n1(sy(t.y))+'" r="6" fill="#B9BDB9"/>';
   s+='<text id="mt'+i+'" x="'+n1(sx(t.x)+10)+'" y="'+n1(sy(t.y)+(t.dy||4))+'" class="chartlab" fill="#6F7B78">'+esc(t.n)+'</text></g>';
  });
  s+='</svg>';W.innerHTML=s;
+ /* J-V04 (2026-12-12): the terms on the map are 12 to 22 px tall and too close together for a
+    40 px hit area each, so the same eighteen terms are also a row of buttons under the map; a
+    pointer can still choose a term on the map itself. The row is the keyboard and touch path. */
+ var TB=$('mapTerms'),tbs=[];
+ if(TB)TERMS.forEach(function(t,i){var b=document.createElement('button');b.type='button';b.className='pk';b.setAttribute('aria-pressed','false');
+  b.textContent=t.n;b.addEventListener('click',function(){pick(i)});TB.appendChild(b);tbs.push(b)});
  function pick(i){
   var a=TERMS[i];
+  tbs.forEach(function(b,j){b.setAttribute('aria-pressed',j===i?'true':'false')});
   var d=TERMS.map(function(b,j){return {j:j,n:b.n,cs:b.cs,d:Math.sqrt(Math.pow(a.x-b.x,2)+Math.pow(a.y-b.y,2))}})
     .filter(function(r){return r.j!==i}).sort(function(p,q){return p.d-q.d}).slice(0,3);
   /* JN-025: a connector from the chosen term to each neighbour, the distance at its midpoint. */
@@ -3295,7 +3325,6 @@ var CSNOTE={
  REVEALS.push(s2key);
  [].slice.call(W.querySelectorAll('.mp')).forEach(function(g){
   g.addEventListener('click',function(){pick(parseInt(g.dataset.i,10))});
-  g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(parseInt(g.dataset.i,10))}});
  });
 })();
 
@@ -3447,8 +3476,8 @@ var PRESET=[
   function qq(i){return '\u201c'+esc(W[i])+'\u201d'}
   V.className='mpanel has';V.style.display='block';
   V.innerHTML='<span class="hd">What works, and why it is not a fix</span>What people try first does not work. '+qq(0)+': the memo wins by more ('+x1.a+' to '+x1.b+'), because the memo itself says \u201cnow\u201d. '+qq(1)+': memo, '+x2.a+' to '+x2.b+'. '+qq(2)+': memo, '+x3.a+' to '+x3.b+'.<br><br>'+
-   'What works most reliably is a word from the plan document itself: '+qq(3)+' puts the plan description first, '+x4.a+' to '+x4.b+', a margin of '+n1(x4.m)+'%, under the 12% line this page flags. It also works for the wrong reason: \u201cpermitted\u201d is in the plan\u2019s sentences about loans and after-tax contributions, not in the one about conversion. '+
-   (x5.top==='D3'?'Naming the document works too: '+qq(4)+' puts it first, '+x5.a+' to '+x5.b+'. ':'')+
+   (x5.top==='D3'?'What works is naming the plan document: '+qq(4)+' puts it first, '+x5.a+' to '+x5.b+', a margin of '+n1(x5.m)+'%. ':'')+
+   'A word from the plan\u2019s own text only just works: '+qq(3)+' wins by '+n1(x4.m)+'%, under the 12% line, and for the wrong reason: \u201cpermitted\u201d is in the plan\u2019s sentences about loans and after-tax contributions, not in the one about conversion. '+
    'Each of these works because you already know which document should answer, which is the thing you were asking the tool to know for you. Type any of them in the box above and the scores are the ones printed here.';
   $('qEmb').style.display='block';
  }
@@ -3458,8 +3487,10 @@ var PRESET=[
   [].slice.call(P.children).forEach(function(c){c.classList.remove('act')});PV.style.display='none';
   var r=rank(q);ranked(q,r);
   tries++;$('qTry').textContent='Try '+tries+(tries<=3?' of 3':'');
-  var ok=r[0].id===GOV&&r[0].s>0,a=r[0].s*100,b=r[1].s*100,row=document.createElement('div');row.className='tryrow'+(ok?' ok':'');
-  row.innerHTML='<span>'+(ok?'<span class="good">✓</span> ':'<span class="flag">✗</span> ')+esc(q)+': '+(r[0].s===0?'no passage shares a scored word with this':esc(r[0].id)+' first, '+n1(a)+' to '+n1(b))+(ok?' (the plan description leads)':'')+'</span><span class="seg" role="img" aria-label="top score '+n1(a)+' against second '+n1(b)+'"><i class="a" style="width:'+n1(a+b>0?a/(a+b)*100:50)+'%"></i><i class="b" style="width:'+n1(a+b>0?b/(a+b)*100:50)+'%"></i></span>';
+  /* WB-27: a try the plan description wins by under 12% is the coin flip the readout above names;
+     it is counted as a try and gets no tick (2026-12-12). */
+  var lead=r[0].id===GOV&&r[0].s>0,a=r[0].s*100,b=r[1].s*100,mg=lead?(a-b)/a*100:0,flip=lead&&mg<12,ok=lead&&!flip,row=document.createElement('div');row.className='tryrow'+(ok?' ok':'');
+  row.innerHTML='<span>'+(ok?'<span class="good">✓</span> ':flip?'':'<span class="flag">✗</span> ')+esc(q)+': '+(r[0].s===0?'no passage shares a scored word with this':flip?'<span class="flag">D3 first by '+n1(mg)+'%: a coin flip, not a fix</span>':esc(r[0].id)+' first, '+n1(a)+' to '+n1(b))+(ok?' (the plan description leads)':'')+'</span><span class="seg" role="img" aria-label="top score '+n1(a)+' against second '+n1(b)+'"><i class="a" style="width:'+n1(a+b>0?a/(a+b)*100:50)+'%"></i><i class="b" style="width:'+n1(a+b>0?b/(a+b)*100:50)+'%"></i></span>';
   $('qTries').appendChild(row);
   if(tries>=3)works();
  }
@@ -4316,9 +4347,10 @@ function showDefence(){
   '<span class="good">If you voted "check more":</span> a citation converts an unfalsifiable claim into a falsifiable one. Before grounding you could only assess plausibility. Now you can open the document. That is what section 02 showed: opening the top passage put a date on the memo, '+COLEv('memoDate')+', and a reader who knew the plan had been amended since could see it was out of date.<br><br>'+
   '<span class="good">If you voted "check the same":</span> your verification protocol is a property of your process, not of the output format. If it did not change when you adopted the tool, that is a defensible position and the burden is on the other two sides.<br><br>'+
   '<span class="good">If you voted "check less":</span> the presence of a source is read by a busy professional as evidence the source was consulted. Magesh et al. measured tools making claims their own cited sources did not support, a failure only visible to someone who opens the citation, which is the thing the citation makes you feel you need not do.<br><br>'+
-  '<span class="hd">The complication</span><span class="flag">Every failure you saw in this session was fully cited. The number on screen: in section 02 the 2024 memo ranked first, '+S2R.a+' against '+S2R.b+' for the 2026 plan description, a margin of '+S2R.m+'% that looks safe, and adding \u201cnow\u201d to the question made it worse. The memo advised converting '+COLEm('memoConversion')+' on the premise that the Dunmore plan does not permit in-plan conversion, and that premise ended on '+COLEv('spdAmended')+'. It was retrieved accurately and quoted accurately, and the one document that is current, the 2026 plan description, ranked second and was never the passage the model answered from. Not one of those failures would have been caught by opening the citation and confirming the passage says what the model said it says, which is step two of the verification order you ranked at the start of this session. Checking the citation harder would not have helped. What catches it is step three, still current, and no citation carries the date of the document that replaced it. Only knowing which document should have been there would help.</span>';
+  '<span class="hd">The complication</span><span class="flag">Every failure you saw in this session was fully cited. The number on screen: in section 02 the 2024 memo ranked first, '+S2R.a+' against '+S2R.b+' for the 2026 plan description, a margin of '+S2R.m+'% that looks safe, and adding \u201cnow\u201d to the question made it worse. The memo advised converting '+COLEm('memoConversion')+' on the premise that the Dunmore plan does not permit in-plan conversion, and that premise ended on '+COLEv('spdAmended')+'. It was retrieved accurately and quoted accurately, and the one document that is current, the 2026 plan description, ranked second and was never the passage the model answered from. Not one of those failures would have been caught by opening the citation and confirming the passage says what the model said it says, which is step two of Session 2\u2019s verification order (the bridge\u2019s fourth question). Checking the citation harder would not have helped. What catches it is step three, still current, and no citation carries the date of the document that replaced it. Only knowing which document should have been there would help.</span>';
  D.style.display='block';
  var A=$('s15After');if(A)A.style.display='block';
+ var VA=$('voteAlone');if(VA)VA.style.display='block';
  var RB=$('revoteBtns');if(RB)RB.style.display='';
 }
 function showRevote(){
@@ -4329,7 +4361,7 @@ function showRevote(){
  if(v1===null||v2===null){h+='<span class="nil">Both votes required to compute a delta.</span>'}
  else{
   h+='Vote one: '+esc(VOTES[v1].t)+'  \u2192  Vote two: '+esc(VOTES[v2].t)+'<br><br>';
-  h+=moved?'<span class="good">You moved. Say out loud which sentence moved you; that sentence is the finding, not the vote.</span>'
+  h+=moved?'<span class="good">You moved. Name the sentence that moved you (in class, say it out loud): that sentence is the finding, not the vote.</span>'
           :'<span class="good">Zero delta. That is a finding, not a failure: you held a position under evidence, which is what this course asks you to do with model output.</span>';
  }
  R.className='mpanel has keyhide';R.innerHTML=h;R.style.display='block';
@@ -4410,10 +4442,11 @@ var CKL=[
  {g:'Before',t:'The prep prompt has the file attached and says: answer only from these documents.'},
  {g:'During',t:'The recording is running before anything substantive is said.'},
  {g:'After',t:'The summary is read against the transcript before it goes anywhere.'},
- {g:'After',t:'Every action item has an owner and a date.'},
+ {g:'After',t:'Every action item has an owner and a date: the ones the transcript gives, and the ones you assign, marked as yours.'},
  {g:'After',t:'The recap states each point as asserted, decided, or still open.'},
  {g:'After',t:'The basis entry is written the same day: options considered, the reason, the client\u2019s response.'},
- {g:'After',t:'Identity checks and account numbers never entered the tool.'}
+ {g:'After',t:'Identity checks and account numbers never entered the tool.'},
+ {g:'After',t:'Names went in as codes, and the key stayed at the firm.'}
 ];
 (function(){
  var L=$('ckList'),O=$('ckOut'),B=$('ckCopy'),M=$('ckMsg');if(!L)return;
