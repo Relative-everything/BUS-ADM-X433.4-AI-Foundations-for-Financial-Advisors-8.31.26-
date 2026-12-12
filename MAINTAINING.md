@@ -49,7 +49,7 @@ hits, the key is being persisted and the design has been violated. Do not add th
 console to Sessions 2 or 3: their exercises run on students' own client work,
 and the free tier's terms permit Google to train on what is submitted. Session 4
 carries it since 2026-09-27 for one reason, to show the request itself: its box
-(`LMBOX-S4:BEGIN v1`, a page-specific variant of the shared box markup) sends
+(`LMBOX-S4:BEGIN v2`, a page-specific variant of the shared box markup) sends
 only what the reader types, starts from the synthetic clean Prompt D, and says on
 its face that a free key is the training tier. Session 0.1 carried it until
 2026-10-12 and dropped it with the probes it ran (see "The live model console").
@@ -700,14 +700,14 @@ byte pairing between Sessions 0.1 and 1 ended with the fences.
 
 Three fenced blocks. Session 1 carries all three. Session 4 carries the first and
 the third byte-identical to Session 1's, and its own box under
-`LMBOX-S4:BEGIN v1`, because its copy teaches the request rather than a probe;
+`LMBOX-S4:BEGIN v2`, because its copy teaches the request rather than a probe;
 the element ids the call layer binds are the same in both:
 
 | Fence | Where in the file | What |
 |---|---|---|
 | `LMSTYLE:BEGIN v1` | After `/* STYLE:END */`, so the sweep never touches it | Console CSS |
-| `LMBOX:BEGIN v1` | First child of `.wrap` | Console markup |
-| `LM:BEGIN v1` | Inside the main IIFE, after the `all()` helper (Session 4 defines `all()` and `el()` just above the block) | Call layer |
+| `LMBOX:BEGIN v2` | First child of `.wrap` | Console markup |
+| `LM:BEGIN v2` | Inside the main IIFE, after the `all()` helper (Session 4 defines `all()` and `el()` just above the block) | Call layer |
 
 Page-specific wiring lives under a `LIVE HOOKS, page-specific` comment near the
 end of the same IIFE. **Session 1 has two `<script>` blocks** — the hooks must go
