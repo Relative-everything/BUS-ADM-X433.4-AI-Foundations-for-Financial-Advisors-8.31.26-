@@ -6063,7 +6063,9 @@ if(!host||!out||!zb||!dg)return;
    (Pass RK, WC-02): Where is the plan (§01 question 2) and what happens if it leaks (§03); Check is the
    source step of the record (§04 slot 3) and the approval before an assistant acts (§05); Keep is the
    record (§04) and the policy clause that requires it (§07 clause 5). A pill ticks on the gates of its
-   links, so every gate is a core task's: In counts §02's sort (g2), not the optional crowd fold (g3). */
+   links, so every gate is a core task's: In counts §02's sort (g2), not the optional crowd fold (g3).
+   Keep's clause 5 link ticks on §07's own flags lock (g10f, a page gate with no cue), so no stop waits on
+   the closing check (Pass RK2, RK-V04); the §07 cue keeps g10. */
 var STOPS=[
  {w:'In',q:'What may go in?',ex:'can a client’s name (the rust line) go in the prompt?',core:['gcase','g2'],
   links:[['sCase','§01 Case 4, question 1','gcase'],['s1','§02 Rules and client data','g2']],apx:[['sAnon','D1','ga6']]},
@@ -6071,8 +6073,8 @@ var STOPS=[
   links:[['sCase','§01 Case 4, question 2: the plan','gcase'],['sRSP','§03 If it leaks: the 30-day clock','ga5']],apx:[['s3','D2','g4'],['s4','D3','g5']]},
  {w:'Check',q:'How do you check what comes out?',ex:'who checks the answer before the client sees it?',core:['g8','g6'],
   links:[['s7','§04 The record, slot 3: the source','g8'],['s5','§05 Hidden instructions','g6']],apx:[['sDF','D4','gadf'],['s6','D5','g7'],['sWS','D6','ga3'],['sW1','D8','ga1'],['sW2','D9','ga2']]},
- {w:'Keep',q:'What record do you keep?',ex:'could you show an examiner what you ran and decided?',core:['g8','g10'],
-  links:[['s7','§04 The record','g8'],['s9','§07 Firm policy, clause 5','g10']],apx:[['sAud','D7','gaud'],['sCR','D10','g9']]}
+ {w:'Keep',q:'What record do you keep?',ex:'could you show an examiner what you ran and decided?',core:['g8','g10f'],
+  links:[['s7','§04 The record','g8'],['s9','§07 Firm policy, clause 5','g10f']],apx:[['sAud','D7','gaud'],['sCR','D10','g9']]}
 ];
 var ROWS=[['Predicts','rather than knows'],['Samples','same prompt, new answer'],['Reads your file','and can still be wrong']];
 var PILLS=[[36,64,72,'1 IN',48,97],[144,64,102,'2 WHERE',156,233],[279,64,102,'3 CHECK',291,368],[170,236,93,'4 KEEP',182,255]];
@@ -6414,7 +6416,7 @@ function reveal(committed){
     h+='<b>The answer is '+q.truth+'.</b> '+q.why();
   });
   h+='<span class="cz">3. How long for the vendor to tell the firm?</span>'+q3gap(committed);
-  h+='<div class="fx">'+(committed?'The finished file is below: compare its vendor paragraph (Document 4C) and its timeline (Document 4D) with these three answers.':'The finished file is below, with the vendor paragraph (Document 4C) and the timeline (Document 4D).')+'</div>';
+  h+='<div class="fx">'+(committed?'The finished file is below: compare Document 4A and its key (4B) with answer 1, the vendor paragraph (4C) with answer 2 and the timeline (4D) with answer 3.':'The finished file is below: Document 4A and its key (4B), the vendor paragraph (4C) and the timeline (4D).')+'</div>';
   out.className='readout on';out.innerHTML=h;
   rv.classList.remove('hidden');
   tally();
@@ -6800,7 +6802,7 @@ try{
   };
   if($('redCopy'))$('redCopy').onclick=function(){
     var L=level()[0];
-    if(L<3){var lf2=[];RED.forEach(function(s){if(s.k&&!rep[s.k])lf2.push(s.f||s.t)});$('redMsg').textContent='Not yet. Still in the prompt: '+lf2.join('; ')+'.';return}
+    if(L<3){var lf2=[];RED.forEach(function(s){if(s.k&&!rep[s.k])lf2.push((s.f||s.t).replace(/\.$/,''))});$('redMsg').textContent='Not yet. Still in the prompt: '+lf2.join('; ')+'.';return}
     copyText(text(),$('redMsg'));
     if(!peeked&&typeof mark==='function'){mark('g3');if(missB)missB.disabled=true}
   };
@@ -12088,7 +12090,12 @@ function reveal(ans){
    four lines, in either order; a key shown on either step earns it nothing. The outline row stays on the flags lock. */
 var flagsMine=false,linesMine=false;
 function tickG10(){if(flagsMine&&linesMine&&typeof mark==='function')mark('g10')}
-var lk=wireLock({lock:stamp,show:showB,msg:msg,empty:function(){return pick.get().length===0},emptyMsg:'Flag at least one clause first, or use the other button to see the key without answering.',reveal:function(ans){reveal(ans);if(ans){flagsMine=true;tickG10()}}});
+/* Pass RK2, RK-V04: section 00's Keep link "§07 Firm policy, clause 5" ticks on the flags alone. g10f has no
+   cue, so mark() would skip it; this sets the gate as mark() does, under the same two rules (nothing after a
+   show, nothing after Shift+U). */
+function flagG(){if(window.__S4SHOW||document.body.classList.contains('reveal'))return;
+ if(typeof S4STATE==='object'){S4STATE.gates.g10f=1;try{document.dispatchEvent(new CustomEvent('s4gate',{detail:'g10f'}))}catch(e){}}}
+var lk=wireLock({lock:stamp,show:showB,msg:msg,empty:function(){return pick.get().length===0},emptyMsg:'Flag at least one clause first, or use the other button to see the key without answering.',reveal:function(ans){reveal(ans);if(ans){flagsMine=true;flagG();tickG10()}}});
 function text(){
  var t='FIRM AI USE POLICY: OUTLINE\n';
  POL.forEach(function(r,i){t+='\n'+(i+1)+'. '+plain(r.v?r.fix:r.t)+'\n'});
