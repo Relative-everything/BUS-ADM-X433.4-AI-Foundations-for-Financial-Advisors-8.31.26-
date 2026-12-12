@@ -135,14 +135,19 @@ regressions:
 | Line | Where | Why it is red | Fix belongs |
 |---|---|---|---|
 | V2 *external request outside the fonts exception* | every page, one per footer citation link | the regex matches `<a href>`, which makes no request | skill |
-| V6 *distinct interactions (band 13-15)* | every lesson (17 to 22) | PEDAGOGY §4 uncaps the appendix; the band assumed a 150-minute flat page | skill, or a repo profile |
-| V6 *same component type in consecutive sections* | session-0.1 (prediction-commit), session-2 (builder-assembler, work-along-gate) | accepted as shipped 2026-10-27 (DW-094); pedagogy s3.5 says flag, not fix | nothing |
+| V6 *distinct interactions (band 13-15)* | every lesson but session-0.1, which counts 14 (17 to 22 on 2026-12-12) | PEDAGOGY §4 uncaps the appendix; the band assumed a 150-minute flat page | skill, or a repo profile |
 | V5 timing | a lesson run without `--minutes` set to its Allocated row (above) | the validator assumes 150; no lesson allocates 150, because PEDAGOGY §4 leaves the appendix uncapped and §15 item 2 leaves the core-sum rule open | the flag, or a core-sum rule in the skill |
-| V4 *.conf chip(s) without data-src* | session-1 (3), session-2 (2) | the chips carry `data-fact` (a FACTS record) and no `data-src`; the validator predates FACTS | skill |
-| V8 *Shift+U override missing* and the DOM-mode Shift+U line, `#pnum` | session-2 | removed by instruction (DW-116); the label is `#ovr` elsewhere (DW-112) | skill |
+| V4 *.conf chip(s) without data-src* | session-2 (2, the `zero-shot-definition` chips in appendix B6) | the chips carry `data-fact` (a FACTS record) and no `data-src`; the validator predates FACTS | skill, or a SOURCES.md record and `data-src` on both chips (`findings/P9-verify-S.md` S-08) |
+| `validate_dom.js` DOM mode, *#pnum did not flip to the revealed state* | every lesson, when jsdom resolves from the skill's directory (on 2026-12-12 it did not, and the script ran static-only) | the skill asserts `#pnum`, the label's name before the corpus renamed it `#ovr` (DW-112); no page carries an element `#pnum` | skill |
 | C2 em-dash INFO count | every page | counts the raw file and prints *policy unratified*; EDITORIAL D1 ratified it | skill |
 | `tokens.css:6` *instructor notes* | the STYLE fence, every page | skill-owned text (R4) inside a byte-exact fence | skill |
 | `pedagogy.md` s3.5 interleaving rule, uncited | the skill | the citation is `src-rohrer` (H) | skill |
+
+Two lines the table carried until 2026-12-12 pass on all six lessons that day
+and have left it: V6 *same component type in consecutive sections*
+(session-0.1's prediction-commit, session-2's builder-assembler and
+work-along-gate, accepted as shipped on 2026-10-27, DW-094) and V8 *Shift+U
+override missing* (session-2; see *`session-2` and Shift+U* below).
 
 The upstream requests are recorded here and nowhere else in this repository; the
 skill is not edited from here.
@@ -211,14 +216,14 @@ pages the record's `applies_to` names. Commit `FACTS.json` and `FACTS.md`
 together. A record whose source is unreachable keeps its confidence at M or L
 and says so in `notes`; nothing is filled from memory (PEDAGOGY §1.11).
 
-**Red by design for `session-2`.** The Shift+U override was removed from
-`session-2` by instruction (DW-116), so the page has no `#ovr`, the override's
-label; its chrome carries `id="prog"`, the progress bar, and no label at all.
-`validate_dom.js` asserted `#pnum` when it was last run here, the label's name
-before the corpus renamed it `#ovr` (DW-112). An upstream fix that asserts
-`#ovr` instead will still be red for `session-2`, by design, as are
-`validate_lesson.py` V8 and the DOM-mode Shift+U line (DW-116). Read those
-lines as known, not as regressions.
+**`session-2` and Shift+U.** The Shift+U override was removed from `session-2`
+by instruction on 2026-09-13 (DW-116) and came back with the control standard,
+Decision 2 (D-261): on 2026-12-12 every lesson and case file carries `#ovr`,
+the override's label, and `validate_lesson.py` V8 passes on all six lessons.
+`validate_dom.js` still asserts `#pnum`, the label's name before the corpus
+renamed it `#ovr` (DW-112), so its DOM-mode Shift+U line is red on every
+lesson until the skill asserts `#ovr` (the table above). Read that line as
+known, not as a regression.
 
 ## The CASE.md v5.0 migration checks
 
