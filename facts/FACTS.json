@@ -39,7 +39,7 @@
   "volatility": "high",
   "reverify_before": "each-session",
   "retired_values": [],
-  "notes": "Fetched in full 2026-11-14. Claude Fable 5.2 was designated a Covered Model on 9 November 2026 (Help Center 15425695) and is the top tier on the models overview. Cache read $0.20 (0.025x base input), cache write $10 (5m) / $16 (1h), batch $4 / $20, fast mode $16 / $80. Same price for Claude Mythos 5.2 (limited availability). Fable 5.1 and Fable 5 remain listed at $10 / $50. Re-read in full 2026-12-07 (P2-anthropic): unchanged; the row reads \"$8 / MTok\" input and \"$40 / MTok\" output; the models overview still names Fable 5.2 first."
+  "notes": "Fetched in full 2026-11-14. Claude Fable 5.2 was designated a Covered Model on 9 November 2026 (Help Center 15425695) and is the top tier on the models overview. Cache read $0.20 (0.025x base input), cache write $10 (5m) / $16 (1h), batch $4 / $20, fast mode $16 / $80. Same price for Claude Mythos 5.2 (limited availability). Fable 5.1 and Fable 5 remain listed at $10 / $50. Re-read in full 2026-12-07 (P2-anthropic): unchanged; the row reads \"$8 / MTok\" input and \"$40 / MTok\" output; the models overview still names Fable 5.2 first. Session 3 added to applies_to 2026-12-12 (semester overhaul, Pass RJ, row CO-12 in findings/P10-cohesion.md): Case 3's tier table gains the top-tier row at $8 / $40, as Case 1's has it (D-301), so the week-before re-check for Session 3 reaches that chip."
  },
  {
   "id": "claude-api-price-opus-5-5",
