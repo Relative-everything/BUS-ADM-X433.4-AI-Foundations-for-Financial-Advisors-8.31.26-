@@ -8,8 +8,8 @@ set rather than a reconciliation between two files that will drift the way the
 appendix index drifted. Every row below is derived from a `moving_target` record
 in `SOURCES.md` and from the chips the corpus actually carries.
 
-**82 of 174 works are moving targets, feeding 462 of
-936 references.**
+**82 of 174 works are moving targets, feeding 463 of
+937 references.**
 
 
 ---
@@ -146,6 +146,26 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 |---|---|---|---|---|
 | MEMORY-001 | S0.1 | 2026-12-08 | **[UNVERIFIED, needs source]** | memory on by default for Free, Pro, Max and Ultra; on Team and Enterprise most organizations created on or after 31 October 2026 start with it on for each member and older ones with it off until the member turns it on; managed under Settings > Your Claude (Settings > Memory in the older layout); never saved: government ID numbers, criminal history, financial account numbers, immigration status; deleting a chat does not delete the memory made from it (read in full 2026-12-08, findings/P5-batch-4.md) |
 
+### `src-claude-privacy-training` — Is my data used for model training?
+
+| | |
+|---|---|
+| Figure class | `vendor_policy` |
+| Index version | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-08 |
+| Last verified by the instructor | **EMPTY** |
+| Re-check before | every teaching of session-4 Appendix D2 |
+| References | 15 |
+| Feeds | case-1 `#built` ×2 · case-4 `#next` · S0.1 `#s0` ×3 · S0.1 `#s8` · S0.1 `#s11` ×2 · S4 `#s3` ×3 · S4 `#sCR` ×3 |
+
+**Registered retrievals**
+
+| Pull | Lesson | Retrieved | Index version | Figures it landed in |
+|---|---|---|---|---|
+| CLAUDE-PRIVACY-TRAINING-001 | S4 | 2026-12-08 | **[UNVERIFIED, needs source]** | the five-year training-pipeline figure and the 30-day deletion of a deleted conversation (article 10023548, read in full 2026-12-08; FACTS claude-consumer-retention); no default stated |
+| CLAUDE-PRIVACY-TRAINING-002 | S5 | 2026-12-08 | **[UNVERIFIED, needs source]** | the five-year training-pipeline figure and the 30-day deletion of a deleted conversation (article 10023548, read in full 2026-12-08; FACTS claude-consumer-retention); no default stated |
+| CLAUDE-PRIVACY-TRAINING-003 | S0.1 | 2026-12-08 | **[UNVERIFIED, needs source]** | up to five years, de-identified, with the setting on; a deleted conversation removed from back-end storage within 30 days whichever way the setting is; exceptions of two, seven and five years (article 10023548, read in full 2026-12-08, findings/P5-batch-2.md; FACTS claude-consumer-retention); no default stated |
+
 ### `src-context-windows` — Context windows
 
 | | |
@@ -166,26 +186,6 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | CONTEXT-WINDOWS-002 | S1 | 2026-10-11 | **[UNVERIFIED, needs source]** | none typed; the definition paraphrases the page's first sentence (FACTS context-window-definition, read in full 2026-10-11) |
 | CONTEXT-WINDOWS-003 | S2 | 2026-12-07 | **[UNVERIFIED, needs source]** | none typed; Appendix B4 paraphrases the page's sentence on what the window contains: earlier turns, an attached file and a tool result (FACTS context-window-definition, read in full 2026-12-07) |
 | CONTEXT-WINDOWS-004 | S0.1 | 2026-12-07 | **[UNVERIFIED, needs source]** | none typed; the definition paraphrases the page's first sentence (FACTS context-window-definition, read in full 2026-10-11) |
-
-### `src-claude-privacy-training` — Is my data used for model training?
-
-| | |
-|---|---|
-| Figure class | `vendor_policy` |
-| Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | 2026-12-08 |
-| Last verified by the instructor | **EMPTY** |
-| Re-check before | every teaching of session-4 Appendix D2 |
-| References | 14 |
-| Feeds | case-1 `#built` · case-4 `#next` · S0.1 `#s0` ×3 · S0.1 `#s8` · S0.1 `#s11` ×2 · S4 `#s3` ×3 · S4 `#sCR` ×3 |
-
-**Registered retrievals**
-
-| Pull | Lesson | Retrieved | Index version | Figures it landed in |
-|---|---|---|---|---|
-| CLAUDE-PRIVACY-TRAINING-001 | S4 | 2026-12-08 | **[UNVERIFIED, needs source]** | the five-year training-pipeline figure and the 30-day deletion of a deleted conversation (article 10023548, read in full 2026-12-08; FACTS claude-consumer-retention); no default stated |
-| CLAUDE-PRIVACY-TRAINING-002 | S5 | 2026-12-08 | **[UNVERIFIED, needs source]** | the five-year training-pipeline figure and the 30-day deletion of a deleted conversation (article 10023548, read in full 2026-12-08; FACTS claude-consumer-retention); no default stated |
-| CLAUDE-PRIVACY-TRAINING-003 | S0.1 | 2026-12-08 | **[UNVERIFIED, needs source]** | up to five years, de-identified, with the setting on; a deleted conversation removed from back-end storage within 30 days whichever way the setting is; exceptions of two, seven and five years (article 10023548, read in full 2026-12-08, findings/P5-batch-2.md; FACTS claude-consumer-retention); no default stated |
 
 ### `src-anthropic-dpa` — Data Processing Addendum
 

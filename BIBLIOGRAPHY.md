@@ -5,7 +5,7 @@ the next run overwrites it.** To change an entry, change `SOURCES.md`. To change
 a reference count, change where the corpus cites the source — the counts here are
 read off the chips, never typed.
 
-**174 works, 936 references across 11 lessons.** 158 are
+**174 works, 937 references across 11 lessons.** 158 are
 cited by at least one claim; 16 are listed by a lesson without carrying a
 chip, and the reason each is exempt — or is not — is in the second table.
 
@@ -699,8 +699,8 @@ Future Claude models generate text that contains a statistical watermark, announ
 | Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
-| **Total references** | **14** |
-| Cited in | case-1 `#built` · case-4 `#next` · S0.1 `#s0` ×3 · S0.1 `#s8` · S0.1 `#s11` ×2 · S4 `#s3` ×3 · S4 `#sCR` ×3 |
+| **Total references** | **15** |
+| Cited in | case-1 `#built` ×2 · case-4 `#next` · S0.1 `#s0` ×3 · S0.1 `#s8` · S0.1 `#s11` ×2 · S4 `#s3` ×3 · S4 `#sCR` ×3 |
 
 Article 10023580 (dated March 16, 2026) covers "our consumer products such as Claude Free, Pro, Max"; it names no Ultra plan and states no default for the setting. The retention figures are on the sibling article 10023548, How long do you store my data? (dated July 1, 2026): "If you allow us to use your chats or coding sessions to improve Claude, we may retain your data in a de-identified format for up to 5 years in our model training pipelines."; a deleted conversation is "Deleted from our back-end storage systems within 30 days", stated for any deleted conversation; "We retain inputs and outputs for up to 2 years and trust and safety classification scores for up to 7 years if your chat or session is flagged"; thumbs feedback keeps the related conversation "for up to 5 years".
 

@@ -935,6 +935,14 @@ a.btn{text-decoration:none;display:inline-block}
 .stmts li.fl{background:var(--warn-bg)}
 .stmts .btn[aria-pressed="true"]{border-color:var(--warn);color:var(--warn)}
 .cf-log td.you{white-space:nowrap;font-family:var(--font-code);font-size:var(--fs-label)}
+/* RW1-V02 (2026-12-12): the result column holds one line where the table has room (the width) and wraps
+   between words where it has not, and the last column drops its right padding. Top-level rules on purpose:
+   inject-deliverable copies them to the lesson's copy of the log, which the @media rules here never reach,
+   so the opened log fits its panel at 390 px with no word broken. */
+.cf-log td.res{white-space:normal;width:10.6em}
+.cf-log td:last-child,.cf-log th:last-child{padding-right:0}
+/* RW1-V03: opened from a link or the button, the pack's summary lands below the fixed bar, as section headings do. */
+#pack{scroll-margin-top:56px}
 .mrow{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:11px 0;border-bottom:1px solid var(--line)}
 .mrow>p{margin:0;font-size:var(--fs-small);line-height:1.45;max-width:none}
 .mrow .mfb{font-size:var(--fs-small);line-height:1.45;margin:2px 0 0}
@@ -1642,7 +1650,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   <details class="cf-det noprint" open>
     <summary>What the advisor checked: 12 statements, 1 flagged (both figures in lead fact 2)</summary>
-    <p class="cf-pre-note">The letters A to H are the sections of the intake pack, the file the model was given. The pack is printed in full in <a class="inl" href="#built">Case 1, section 4</a>.</p>
+    <p class="cf-pre-note">The letters A to H are the sections of the intake pack, the file the model was given. The pack is printed in full in <a class="inl" href="#pack">Case 1, section 4</a>.</p>
     <table class="cf-log">
       <thead><tr><th scope="col">Statement in the draft</th><th scope="col">Intake pack</th><th scope="col">Result</th></tr></thead>
       <tbody>
@@ -1700,7 +1708,7 @@ You are drafting for a financial advisor, and the advisor checks everything you 
     </div>
   </div>
 
-  <details class="cf-det">
+  <details class="cf-det" id="pack">
     <summary>The intake pack: sections A to H of the synthetic Cole file</summary>
     <p class="cf-pre-note" style="margin-top:0">The pack leaves out three things the clients told the firm in confidence, and the balances of Meg&rsquo;s mother. They stay in the client file and never enter the tool; where a task needs them, the draft says &ldquo;not in file&rdquo; and the advisor adds them by hand. <a class="inl" href="#flagBrief">Back to the two drafts in section 3</a></p>
     <div class="cf-copy">
@@ -1846,12 +1854,12 @@ Write a letter from the advisor to Meg and David Cole, in plain language for two
 
   <h3>The workflow&rsquo;s readme.txt</h3>
   <p>In this course, a workflow you hand to someone else carries a readme.txt with these twelve headings, in this order; Session 2 sets out the package. This is the one for the workflow above: copy it as a model for your own and replace every Cole detail with yours. It names the Pro plan at $20 a month, which includes Sonnet; on Pro you pay the subscription, not by the token, and work within the plan&rsquo;s usage limits <span class="conf h" data-src="src-claude-pricing" data-fact="claude-plans">H</span>. The $2 / $10 per million tokens it gives for Sonnet 5.5 is the API rate <span class="conf h" data-src="src-pricing" data-fact="claude-api-price-sonnet-5-5">H</span>: the API is the route software uses to call a model, and it bills by the token. This page uses that rate to estimate what the drafts cost.</p>
-  <p>On a personal plan, with the &ldquo;Help improve Claude&rdquo; setting on, de-identified data may be kept up to 5 years in training pipelines; a conversation you delete is deleted from back-end storage within 30 days <span class="conf m" data-src="src-claude-privacy-training" data-fact="claude-consumer-retention">M</span>. Those are the vendor&rsquo;s terms, and they come second. Your firm&rsquo;s written policy decides first whether real client information goes into a tool at all, and on which plan. The firm&rsquo;s compliance policies, Regulation S-P and Rule 204-2 recordkeeping govern AI use <span class="conf m" data-src="src-secpri" data-fact="ai-policy-requirement">M</span>. Under Regulation S-P, the firm&rsquo;s written policies and procedures must be reasonably designed to require oversight of its service providers <span class="conf h" data-src="src-regsp" data-fact="reg-sp-compliance">H</span>, and this page treats an AI vendor under contract as one <span class="conf m" data-src="src-regsp">M</span>. Rule 204-2 requires the firm to keep copies of the written communications it sends that relate to advice <span class="conf m" data-src="src-advisers-204-2">M</span>. Pseudonymized data, with names swapped for codes, is still client data while the key that reverses it exists.</p>
+  <p>On a personal plan, with the &ldquo;Help improve Claude&rdquo; setting on, de-identified data may be kept up to 5 years in training pipelines; a conversation you delete is deleted from back-end storage within 30 days <span class="conf m" data-src="src-claude-privacy-training" data-fact="claude-consumer-retention">M</span>. Those are the vendor&rsquo;s terms, and they come second. Your firm&rsquo;s written policy decides first whether real client information goes into a tool at all, and on which plan. No real client information goes into a consumer chat, in this course or after it, and a chat on a personal Pro plan is one <span class="conf m" data-src="src-claude-privacy-training" data-fact="claude-consumer-retention">M</span>; Session 4 sets out why. The firm&rsquo;s compliance policies, Regulation S-P and Rule 204-2 recordkeeping govern AI use <span class="conf m" data-src="src-secpri" data-fact="ai-policy-requirement">M</span>. Under Regulation S-P, the firm&rsquo;s written policies and procedures must be reasonably designed to require oversight of its service providers <span class="conf h" data-src="src-regsp" data-fact="reg-sp-compliance">H</span>, and this page treats an AI vendor under contract as one <span class="conf m" data-src="src-regsp">M</span>. Rule 204-2 requires the firm to keep copies of the written communications it sends that relate to advice <span class="conf m" data-src="src-advisers-204-2">M</span>. Pseudonymized data, with names swapped for codes, is still client data while the key that reverses it exists.</p>
   <p class="cf-pre-note cf-gatenote">The readme itself opens with the matching task above, once your flags in section 3 are locked or shown.</p>
   <div class="cf-copy cf-gated">
     <div class="cf-copybar"><span class="plab" id="lblReadme">readme.txt &middot; twelve headings</span><button type="button" class="btn ghost mini" data-copy="preReadme" aria-describedby="lblReadme">Copy</button></div>
     <details class="cf-det">
-    <summary>The workflow&rsquo;s readme.txt &middot; 1,759 words &middot; for reference</summary>
+    <summary>The workflow&rsquo;s readme.txt &middot; 1,769 words &middot; for reference</summary>
     <pre id="preReadme" class="long" tabindex="0">readme.txt
 Onboarding intake summary and risk-profile letter
 A workflow readme written to this course's 12-heading package spec, set out in Session 2.
@@ -1868,8 +1876,8 @@ before the first planning meeting. No one but the advisor reads a draft until th
 
 TOOL, PLAN, MODEL, EFFORT SETTING
 Tool: Claude (claude.ai), inside a Project that holds the standing instruction.
-Plan: Pro, $20 per month, for this synthetic case. For real client information, use only the tool
-and the plan your firm's written policy allows.
+Plan: Pro, $20 per month, for this synthetic case. A personal plan like this one is not for real
+client information. For that, use only the tool and the plan your firm's written policy allows.
 Model: Sonnet 5.5 (claude-sonnet-5-5). Through the API it costs $2 input and $10 output per million
 tokens; on the Pro plan you pay the subscription instead.
 Effort setting: the default, not changed. Write down the setting you used in your own readme.
@@ -2408,7 +2416,7 @@ document.addEventListener('click',function(e){
     if(hit&&n===1)fb.push('You found the only figure the check found, and you found it the same way: by counting the range, not by reading the sentence.');
     if(!hit&&n>0)fb.push('You passed the sentence the advisor flagged. It is easy to pass: the subtraction is correct and the right years sit in the same sentence. 2043 minus 2028 is 15. The window is '+COLE.megWindowStart+' to '+COLE.megWindowEnd+', which is '+COLE.megWindowYears+' years. Right arithmetic, wrong quantity.');
     fl.forEach(function(on,i){if(!on||i===KEY)return;
-      if(i===RUTH)fb.push('<b>Statement '+(i+1)+'.</b> &ldquo;Not in file&rdquo; is correct: the pack leaves Ruth&rsquo;s balances out on purpose. &ldquo;Would fall on the household&rdquo; is the model&rsquo;s own inference; the pack says only that Meg wants to know what it would cost. The statement still passes: Task A asked for one short clause on why each fact changes the plan, and this is that clause. Flag an inference only when it states, as fact, something the pack does not hold.');
+      if(i===RUTH)fb.push('<b>Statement '+(i+1)+'.</b> &ldquo;Not in file&rdquo; is correct: the pack leaves Ruth&rsquo;s balances out on purpose. &ldquo;Would fall on the household&rdquo; is the model&rsquo;s own clause: the pack has Meg asking what it would cost the household if Ruth&rsquo;s savings run out, and section H records no long-term care coverage for either spouse. The statement still passes: Task A asked for one short clause on why each fact changes the plan, and this is that clause. Flag an inference only when it states, as fact, something the pack does not hold.');
       else if(i===DOLL)fb.push('<b>Statement '+(i+1)+'.</b> They are not in the pack, which is why you flagged them. They are arithmetic the task asked for. Recompute them; they hold.');
       else fb.push('<b>Statement '+(i+1)+'.</b> Checked against the intake pack ('+rows[i].cells[1].textContent+'): it matches. Flagging what you could not trace in the time is the right instinct; the log is how you clear it.')});
     out.className='readout '+(hit?'on':'bad');
@@ -2418,8 +2426,17 @@ document.addEventListener('click',function(e){
   /* No flag is a legal answer, so this lock has nothing to decline. */
   var off=stdShow('flagSkip',lk,function(){if(!locked)reveal(false)});
   lk.onclick=function(){if(locked)return;off();reveal(true)};
+  function openPack(){var p=$('prePack');if(!p)return;var d=p.closest('details');if(d)d.open=true;scroll(d||p);p.focus({preventScroll:true})}
   var pk=$('flagPack');
-  if(pk)pk.onclick=function(){var p=$('prePack');if(!p)return;var d=p.closest('details');if(d)d.open=true;scroll(d||p);p.focus()}})();
+  if(pk)pk.onclick=openPack;
+  /* RW1-V03: a link to #pack (the check log's note here, and its copy in Session 1) opens the pack as the button
+     does, on load and on hashchange, and lands on it again once the web fonts have loaded and moved the page.
+     A second click on the link, with the hash already #pack, fires no hashchange, so the click opens it too. */
+  function toPack(){if(location.hash!=='#pack')return;openPack();
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){if(location.hash==='#pack')scroll($('pack'))})}
+  window.addEventListener('hashchange',toPack);
+  all('a[href="#pack"]').forEach(function(a){a.addEventListener('click',function(){if(location.hash==='#pack')setTimeout(openPack,0)})});
+  toPack()})();
 
 /* ===== 4 how it was built: which standing line answers which failure (multi-column-sorter, as a matcher) =====
    The five cards quote this section's own account of the first runs. The key is
