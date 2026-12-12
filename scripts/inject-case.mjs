@@ -133,6 +133,13 @@ export function buildBlock() {
   L.push('.case-tab{font-weight:400}');
   L.push('.case-tab.on{font-weight:700}');
   L.push('.case-mk{margin-right:6px;font-size:9px;vertical-align:1px}');
+  L.push('/* TAP TARGETS ON A PHONE (P9-RW2-06). At 390px the tabs, the two controls');
+  L.push('   above them and Show detail stood 26 to 33px tall, and the foot Close');
+  L.push('   (#caseClose, written after this span) 37px on the hub. The lesson-local');
+  L.push('   .case-tab rule is held the same in all twelve pages by verify-case check 4,');
+  L.push('   so the 40px floor is written here, later in the cascade, at the lessons\'');
+  L.push('   own 640px tap-target query. */');
+  L.push('@media (max-width:640px){.case-tab,.case-newtab,.case-dtl-btn,#caseClose{min-height:40px}}');
   L.push("/* THE DOCKED PANEL (2026-11-29). The case opens beside the lesson, not over");
   L.push("   it: no backdrop, no veil, and the page behind stays usable. These rules");
   L.push("   follow the shared sheet's #caseModal rules in the cascade and replace the");
