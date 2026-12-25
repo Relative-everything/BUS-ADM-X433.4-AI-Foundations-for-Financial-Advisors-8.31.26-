@@ -90,3 +90,4 @@ Files this adds to the plan: `docs/design/meridian/assets/scene.js`, one injecto
 - **Session 5 uses the case's own log**, not simulated results: rounds, checks and drafts from Document 5B.
 - **Two dashes stay in Session 1** as empty cells of the new table, where the old panel had them, so the recorded A9 baseline did not move.
 - `docs/design/meridian/assets/components.css` gained the shared scene rules; `scripts/build-scene.mjs` and `scripts/test-scene.mjs` are the injector and the test.
+- **Text cuts beyond the scenes:** 44 source notes of 40 words or more now fold under "Sources and notes" (3,799 words, every citation kept); 14 long paragraphs shortened; the handoff package's twelve headings, the caching prices, the six benchmark kinds and the vendors' sentences in Appendix D2 fold.
