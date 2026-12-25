@@ -74,3 +74,19 @@ A shared drawing helper is written once and generated into each page from one so
 Files this adds to the plan: `docs/design/meridian/assets/scene.js`, one injector in `scripts/`, one test. Final placement is decided against each section's text and recorded here.
 
 **Order:** step 1, then the signature interactions with their text cuts, then steps 2 to 10.
+
+### Departures from plan (recorded as built, 2026-12-25)
+
+| Page | Built | What left the page |
+|---|---|---|
+| Session 0.1, section 01 | Lift the layers: four layers, four kinds of new chat, a lift slider | The three-band figure in the reveal |
+| Session 1, section 02 | Turn a landscape: five names, ten temperatures. Finding: no temperature puts the true name first | The 40-token generator, its three statistics and the paragraph around it |
+| Session 2, Appendix B8 | Stretch a box: tokens, price and tries on sliders; volume is the bill | Five task cards; the six benchmark kinds fold |
+| Session 3, section 02 | Tilt a map: two scores across, date up, and a date floor that re-ranks. Finding: the floor fixes this question and drops the 2009 beneficiary form, which nothing replaced | The two-option embedding question |
+| Session 4, section 05 | Turn a page edge-on: the hidden instruction sits on a sheet behind the email | The x-ray range and its sweep button |
+| Session 5, section 01 | Cut a block: Document 5B's 160 results by round or by check. Finding: 92% pass, and all 13 failures are one check | The baseline paragraph and the pointer under call 2 |
+
+- **Session 4 changed gesture.** The planned stack of copies would have repeated the plan map and ladder already in Appendix D2. The hidden layer is a real second plane, it is in the core, and it replaced an existing control.
+- **Session 5 uses the case's own log**, not simulated results: rounds, checks and drafts from Document 5B.
+- **Two dashes stay in Session 1** as empty cells of the new table, where the old panel had them, so the recorded A9 baseline did not move.
+- `docs/design/meridian/assets/components.css` gained the shared scene rules; `scripts/build-scene.mjs` and `scripts/test-scene.mjs` are the injector and the test.
