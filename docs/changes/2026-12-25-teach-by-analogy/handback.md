@@ -1,5 +1,5 @@
 # Handback: teach by analogy
-Branch: claude/blissful-hypatia-71y1op. Change: docs/changes/2026-12-25-teach-by-analogy. Tier: Full. Status: complete, with one test red by your own rule (below).
+Branch: claude/blissful-hypatia-71y1op. Change: docs/changes/2026-12-25-teach-by-analogy. Tier: Full. Status: complete.
 
 ## Summary
 The documents that govern lessons now carry one through-line: every AI idea is taught through something the learner already knows, worked by hand. Session 1 is rebuilt to that standard, with nine scenes, each with a lift. It opens with 1,798 words in view, against 3,592 before (50% fewer). A new check fails if a scene leaves a lesson or a page grows back past its word cap.
@@ -26,7 +26,7 @@ The river's five weights and the hall's 100 students are made up, and the page s
 - `test-scene` 141 of 141; `test-play` 193 of 193
 - `verify-browser`, `test-outline`, `test_live_console` (137), `checks.mjs`, `test-case-viewer`: no failures
 - Every generator `--check`, and verify-case, -migration, -sources, -facts, -editorial, -style, -stamps: exit 0
-- `test-editorial-regions`: **8 pass, 1 fail (T7).** Session 1's em dashes fell from 42 to 38 with the cut prose. The baseline moves only on your word, so it was left (DW-323).
+- `test-editorial-regions`: 9 pass, after the A9 figure for Session 1 was lowered from 42 to 38 on your instruction (DW-323, D-487).
 - Skill `validate_lesson.py`: 48 lines red, the same count as before, all named in MAINTAINING as red by design.
 
 ## Self-review findings
@@ -44,11 +44,9 @@ Looked for and did not find: storage or network calls in the new code; learner t
 - `docs/case-fact-inventory.md` regenerated.
 
 ## Flags
-- **Baseline (needs you):** T7, above.
 - **Not tested:** a real phone, a projector, a class. Chromium with touch emulation and software drawing only (DW-325).
 - **Page size:** Session 1 is 1.18 MB, about 334 KB compressed; the 3D engine is about half.
 - **Research settings:** the environment `x433-ai-foundations-sources` keeps the hosts you approved for this work.
 
 ## Next session should
 1. Read `LESSON-DESIGN.md`, then take the next lesson from `ANALOGIES.md` (DW-322).
-2. Re-record A9 if you say so.

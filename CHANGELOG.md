@@ -12,7 +12,7 @@ Format: `## YYYY-MM-DD` with changes grouped by session.
 
 ## 2026-12-25 · Session 1, rebuilt around things you already know
 
-Records in `docs/changes/2026-12-25-teach-by-analogy/`; decisions D-479 to D-486. Each AI idea in Session 1
+Records in `docs/changes/2026-12-25-teach-by-analogy/`; decisions D-479 to D-487. Each AI idea in Session 1
 is now a familiar thing you move by hand: change it, and see what the model does. Under each scene is
 something to lift, with the explanation inside. Keys, sources and minutes are unchanged.
 
