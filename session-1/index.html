@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Session 1 — Prediction, Model Tiers, and the Cost of Using Them</title>
+<title>Session 1 — Prediction, Confident Errors, and What Never Enters a Tool</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -1751,7 +1751,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <section class="slide" id="s1" data-nav="Start">
  <div class="body">
   <div class="eyebrow"><span>BUS ADM X433.4 &middot; Session 1</span><span class="mins">4 min</span></div>
-  <h1>Prediction, Model Tiers, and the Cost of Using Them</h1>
+  <h1>Prediction, Confident Errors, and What Never Enters a Tool</h1>
   <p class="lede">Why a model writes a fluent answer that can be wrong, worked by hand on one client file and then set up in your own account.</p>
   <div class="panel pace"><div id="paceOut"></div>
   <div id="tierbar">
@@ -1785,7 +1785,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <div><dt>Sampling</dt><dd>The step that picks one token from that list. The part that does it is the sampler.</dd></div>
       <div><dt>Temperature</dt><dd>The setting that decides how often sampling picks below the top-ranked candidate. Current flagship models no longer let you set it. <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-sampling-params-removed">H</span></dd></div>
       <div><dt>Hallucination</dt><dd>A fluent, confident statement that is false.</dd></div>
-      <div><dt>Nonpublic personal information (NPI)</dt><dd>Client information that is not public. Regulation S-P is the rule that protects it (Session 4). In this course none of it enters a third-party AI tool. <span class="conf h" data-src="src-regsp">H</span></dd></div>
+      <div><dt>Nonpublic personal information (NPI)</dt><dd>Financial information a client gives the firm, or the firm learns in serving them, that is not public, and any list built from it. Regulation S-P protects it (Session 4). In this course none of it enters a third-party AI tool. <span class="conf h" data-src="src-regsp">H</span></dd></div>
     </dl>
     <span class="plab" style="margin-top:16px">From the setup page &middot; seven terms this session uses again</span>
     <dl class="gloss">
@@ -1796,6 +1796,16 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <div><dt>Project</dt><dd>A workspace with its own instructions, used in every chat inside it and nowhere else.</dd></div>
       <div><dt>Custom instructions</dt><dd>Standing text that shapes every new conversation on your account. Also called standing instructions.</dd></div>
       <div><dt>Skill</dt><dd>A saved set of instructions, in a folder with a SKILL.md file, that Claude loads when a task calls for it.</dd></div>
+    </dl>
+    <span class="plab" style="margin-top:16px">Appendix terms</span>
+    <dl class="gloss">
+      <div><dt>Tokenizer</dt><dd>The step that cuts text into tokens (A2).</dd></div>
+      <div><dt>Embedding; vector</dt><dd>The position a model gives a word, and the list of numbers that records it (A3).</dd></div>
+      <div><dt>Transformer; attention head; weights</dt><dd>The kind of network these models are; the part that decides which earlier tokens matter; the numbers training adjusts (A4).</dd></div>
+      <div><dt>Loss function; Monte Carlo</dt><dd>One number for how far output is from the data; running a plan through many random futures (A5).</dd></div>
+      <div><dt>API; Top K; Top P</dt><dd>The route software uses to call a model; keep only the K likeliest candidates; keep candidates until their probabilities add up to P (A6).</dd></div>
+      <div><dt>Intelligence Index; dominated; frontier</dt><dd>One score built from nine tests; beaten on score and cost at once; the models nothing dominates (A7).</dd></div>
+      <div><dt>IRMAA</dt><dd>The adjustment that raises a Medicare premium when income two years earlier was above a set level (A9).</dd></div>
     </dl>
   </div>
 
@@ -2445,7 +2455,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   <p class="dim" style="font-size:var(--fs-small)">This is the first rung of a three-step ladder: why it happens (this session), how often it happens against a real corpus (Session 3), and what it costs you (Session 4).</p>
 
-  <div class="talk"><span class="th">The planning version</span>Meg was born in 1968. Say, to yourself, the age at which she must start required minimum distributions [the withdrawals the tax code forces from pre-tax retirement accounts] before you open the file&rsquo;s figure. <button type="button" class="btn ghost mini" id="rmdShow" aria-expanded="false" aria-controls="rmdKey">Show the case file&rsquo;s figure</button> <span class="hidden" id="rmdKey">The Cole case file has <b id="rmdAge"></b> for Meg. <span class="conf l" data-src="src-case">L</span> The reason is her birth year: the 2024 final regulations confirm that age for anyone born on or after 1 January 1960 and 73 for anyone born in 1951 through 1958, and leave 1959 to a proposed rule <span class="conf h" data-src="src-td10001">H</span>.</span> Ask any top-tier model the same question and it will give you a number in a confident sentence. That age has one right answer, the model has seen several earlier versions of it in near-identical sentences, and it has no way to signal which one applies. Now ask how much the Coles should convert to Roth. The sentence is just as confident, and there is no answer to retrieve, because that is a judgment the case leaves open.
+  <div class="talk"><span class="th">The planning version</span>Meg was born in 1968. Say, to yourself, the age at which she must start required minimum distributions [the withdrawals the tax code forces from pre-tax retirement accounts] before you open the file&rsquo;s figure. <button type="button" class="btn ghost mini" id="rmdShow" aria-expanded="false" aria-controls="rmdKey">Show the case file&rsquo;s figure</button> <span class="hidden" id="rmdKey">The Cole case file has <b id="rmdAge"></b> for Meg. <span class="conf l" data-src="src-case">L</span> The reason is her birth year: the 2024 final regulations confirm that age for anyone born on or after 1 January 1960 and 73 for anyone born in 1951 through 1958, and leave 1959 to a proposed rule. People born before 1951 had 70&frac12; or 72, which is why a model has read several ages <span class="conf h" data-src="src-td10001">H</span>.</span> Ask any top-tier model the same question and it will give you a number in a confident sentence. That age has one right answer, the model has seen several earlier versions of it in near-identical sentences, and it has no way to signal which one applies. Now ask how much the Coles should convert to Roth. The sentence is just as confident, and there is no answer to retrieve, because that is a judgment the case leaves open.
   <ul><li>In a live room, sort Meg's questions into <b>arbitrary facts</b>, which have one right answer and many plausible wrong ones, and contested judgments, which have none to retrieve. On your own, sort the two questions above: the age is an arbitrary fact, the conversion amount a contested judgment. The first list you verify line by line. The second you never delegate at all.</li></ul></div>
 
   <p class="backl">Deeper, optional: <a class="inl" href="#s7">A4, the counting task a model approximates</a> &middot; <a class="inl" href="#s10">A7, tiers and leaderboards</a> &middot; <a class="inl" href="#s11">A8, what a practice pays in a year</a> &middot; <a class="inl" href="#s12">A9, a tier and an effort level for six tasks</a></p>
@@ -2595,7 +2605,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <div class="eyebrow"><span>Appendix A9 &middot; Judgment</span><span class="mins">6 min</span></div>
   <h2>Assigning a Tier and an Effort Level to Six Tasks From This Case</h2>
   <p class="big">Six tasks from the Cole file. For each, choose how you would order the work. There is a keyed answer and a reason; a different answer is not marked wrong, it is priced.</p>
-  <p class="apxterms"><b>One term for this section</b> &middot; <b>IRMAA</b>: the income-related adjustment that raises a Medicare premium when income two years earlier was above a set level.</p>
+  <p class="apxterms"><b>One term for this section</b> &middot; <b>IRMAA</b>: the income-related adjustment that raises a Medicare premium when income two years earlier was above a set level <span class="conf h" data-src="src-irmaa-1395r">H</span>.</p>
   <p class="dim" style="font-size:var(--fs-small)">On effort, the vendor&rsquo;s own guidance: <q>Low and Medium work well for routine tasks and stretch your usage further.</q> <q>High offers the best overall balance of quality and speed.</q> <span class="conf h" data-src="src-effort" data-fact="claude-effort-menu">H</span></p>
   <span class="plab">Six picks, one per task <span class="tsecs">about 3 minutes</span></span>
   <div class="panel quiz" id="tierQuiz" data-task="t-s12" data-comp="commit-first-mcq" data-commit-in="button.btn.sel"></div>
@@ -2611,19 +2621,19 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  <div class="body">
   <div class="eyebrow"><span>04 &middot; The line</span><span class="mins">5 min</span></div>
   <h2>What May Never Be Entered Into a Third-Party Tool</h2>
-  <p class="big">Every item comes from the Cole file. Four of the eight belong in the first bucket, Nonpublic personal information; three of those are the confidentiality landmines. Place each card in a bucket by dragging it, or select it and use the buttons under the deck. Then lock your sort: the key opens with your bucket beside each card.</p>
+  <p class="big">Every item comes from the Cole file. Four of the eight are confidential: things a client told the firm to get advice. Nonpublic personal information (NPI) is one kind. Three of the four are the landmines, easy to miss mid-draft. Place each card in a bucket by dragging it, or select it and use the buttons under the deck. Then lock your sort: the key opens with your bucket beside each card.</p>
 
   <span class="plab">Sort, then lock <span class="tsecs">about 3 minutes</span></span>
   <div class="sorter cardsort" data-task="t-s13" data-comp="two-bucket-sorter">
     <div>
       <div class="chiplist" id="csDeck" role="group" aria-label="Cards not yet placed"></div>
       <div class="row" role="group" aria-label="Place the selected card" style="margin-top:12px">
-        <button type="button" class="btn ghost mini" id="csTo0" disabled>Place in: Nonpublic personal information</button>
+        <button type="button" class="btn ghost mini" id="csTo0" disabled>Place in: Confidential</button>
         <button type="button" class="btn ghost mini" id="csTo1" disabled>Place in: Not identifying on its own</button>
       </div>
     </div>
     <div class="boxes">
-      <div class="lbox bad" data-b="0"><h4>Nonpublic personal information</h4><p>Never enters a third-party AI tool.</p><div class="csheld" id="csHeld0" role="group" aria-label="Cards placed under nonpublic personal information"></div></div>
+      <div class="lbox bad" data-b="0"><h4>Confidential</h4><p>Never enters a third-party AI tool.</p><div class="csheld" id="csHeld0" role="group" aria-label="Cards placed under confidential"></div></div>
       <div class="lbox" data-b="1"><h4>Not identifying on its own</h4><p>Safe to use in a prompt.</p><div class="csheld" id="csHeld1" role="group" aria-label="Cards placed under not identifying on its own"></div></div>
     </div>
   </div>
@@ -2674,7 +2684,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   <p>FINRA&rsquo;s 2027 oversight report, published 7 December 2026, says that <q>Twenty-five percent of firms reported using GenAI solutions, double the number from a year earlier.</q> It covers AI agents and names their risks: <q>unexplained decisions, scope creep (an agent gradually expanding its actions beyond its originally defined parameters), data misuse, compounding hallucination errors and regulatory noncompliance</q>. FINRA regulates broker-dealers, so for an adviser at an RIA the report is a reference for practice. <span class="conf h" data-src="src-finra2027" data-fact="finra-2027-oversight-report">H</span></p>
 
-  <h3>Six Failure Symptoms and Their Likely Causes</h3>
+  <h3>This Session&rsquo;s Diagnostic: Six Failure Symptoms and Their Causes</h3>
   <div class="panel" data-task="t-s14" data-comp="symptom-diagnoser" data-commit-in="#diagMechBtns button">
     <span class="plab">Name the cause first <span class="tsecs">about 3 minutes</span></span>
     <p style="margin-top:0">Six things that go wrong. For each, name the cause before you read it. Pick a symptom, then pick the mechanism from this session that explains it.</p>
@@ -2769,10 +2779,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <div class="panel hidden" id="defencePanel">
     <span class="plab">Defence &mdash; the strongest case for each side, about ninety seconds each</span>
     <div class="sgrid" id="defenceGrid"></div>
-    <div class="inote" style="margin-bottom:0"><span class="ih">Complication, in two parts &mdash; read this after you have argued both sides</span><b>First, the regulator.</b> Nothing in FINRA Regulatory Notice 24-09 requires disclosure of AI use to a client. The Notice says existing rules apply as written. <span class="conf h" data-src="src-finra2409">H</span> So the question is not what the rule requires. It is what you would want on the record if the summary had been wrong and Meg&rsquo;s counsel asked how the file was produced.<span id="discFact"></span>
-    <br><br><b>Second, the vendor.</b> The usage policy for Claude that took effect on 12 November 2026 names finance among its high-risk uses: <q>a personalized recommendation to buy, sell, hold, or allocate among specific investment products, such as securities, funds, digital assets, or annuities; advising an individual on their own taxes, such as what to report, deduct, or claim; or preparing a tax return for them to sign or file.</q> For an output of that kind the policy sets two duties. A qualified person reviews it before it is delivered as advice, and <q>An individual who receives advice or who is the subject of a decision based on a High-risk AI Recommendation must be clearly told that AI was used to produce it.</q> <span class="conf h" data-src="src-anthropic-aup" data-fact="anthropic-usage-policy-2026-11-12">H</span> This is a term of the vendor&rsquo;s contract, not a regulation.</div>
+    <div class="inote" style="margin-bottom:0"><span class="ih">Complication, in two parts &mdash; read this after you have argued both sides</span><b>First, the regulator.</b> Nothing in FINRA Regulatory Notice 24-09 requires disclosure of AI use to a client. The Notice says existing rules apply as written. <span class="conf h" data-src="src-finra2409">H</span> An investment adviser also <q>must make full and fair disclosure to its clients of all material facts relating to the advisory relationship</q> <span class="conf h" data-src="src-advisers-fiduciary">H</span>; whether a reviewed summary is one is yours to argue. The rest is what you would want on the record if the summary had been wrong and Meg&rsquo;s counsel asked how the file was produced.<span id="discFact"></span>
+    <br><br><b>Second, the vendor.</b> The usage policy for Claude, in the version effective 8 December 2026, names finance among its high-risk uses: <q>a personalized recommendation to buy, sell, hold, or allocate among specific investment products, such as securities, funds, digital assets, or annuities; advising an individual on their own taxes, such as what to report, deduct, or claim; or preparing a tax return for them to sign or file.</q> For an output of that kind the policy sets two duties. A qualified person reviews it before it is delivered as advice, and <q>An individual who receives advice or who is the subject of a decision based on a High-risk AI Recommendation must be clearly told that AI was used to produce it.</q> <span class="conf h" data-src="src-anthropic-aup" data-fact="anthropic-usage-policy-2026-12-08">H</span> This is a term of the vendor&rsquo;s contract, not a regulation.</div>
     <span class="plab" style="margin-top:18px">Which of these three Cole documents falls inside that definition?</span>
-    <p class="dim" style="font-size:var(--fs-small);margin:0 0 8px">Mark each one in or out. This page carries no key for this question. In a live room, argue each one before the second vote; on your own, find the words of the quoted definition that decide each one.</p>
+    <p class="dim" style="font-size:var(--fs-small);margin:0 0 8px">Mark each one in or out. The key opens when all three are marked, with the words of the policy that decide each.</p>
     <div id="polDocs"></div>
     <div class="readout" id="polOut" role="status" aria-live="polite"><span class="nil">Mark all three documents to see your reading set out.</span></div>
     <div class="row"><button type="button" class="btn" id="toVote2">Open second vote</button></div>
@@ -2826,7 +2836,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <div class="check" data-gate="g17"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Write your answer to the closing check, then compare it with the key.</div></div>
 
 <!-- READINGS:BEGIN s2 -->
-<!-- generated by scripts/build-readings.mjs from docs/next-term/readings.json · 4 item(s) · status tentative · do not edit between the sentinels -->
+<!-- generated by scripts/build-readings.mjs from docs/next-term/readings.json · 4 item(s) · status approved · do not edit between the sentinels -->
 <div class="card" data-readings="s2">
   <span class="num">Reading for Session 2</span>
   <h4>Four items, about 65 minutes</h4>
@@ -2834,7 +2844,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <li><b>Reading</b> · <a href="https://writings.stephenwolfram.com/2023/02/what-is-chatgpt-doing-and-why-does-it-work/">What Is ChatGPT Doing … and Why Does It Work? Sections: The Training of ChatGPT; Beyond Basic Training</a>. Wolfram, S., 2023-02-14. About 15 min. <span class="conf h" data-src="src-wolfram">H</span></li>
     <li><b>Reading</b> · <a href="https://www.irs.gov/newsroom/understanding-irs-guidance-a-brief-primer">Understanding IRS guidance: a brief primer</a>. Internal Revenue Service. About 5 min. <span class="conf m" data-src="src-irs-guidance-primer">M</span></li>
     <li><b>Reading</b> · <a href="https://academy.claude.com/courses/ai-fluency-framework-foundations">AI Fluency: Framework and Foundations, the Delegation and Description modules (free registration)</a>. Dakan, R., Feller, J., and Anthropic, 2025. About 20 min. <span class="conf h" data-src="src-anthropic-fluency">H</span></li>
-    <li><b>Video</b> · <a href="https://www.youtube.com/watch?v=ysPbXH0LpIE">Prompting 101 (Code w/ Claude)</a>. Anthropic, 2025-07-31. About 25 min (watch in your own time; optional). <span class="conf h" data-src="src-anthropic-prompting-101">H</span></li>
+    <li><b>Video</b> · <a href="https://www.youtube.com/watch?v=ysPbXH0LpIE">Prompting 101 (Code w/ Claude)</a>. Anthropic, 2025-07-31. About 25 min (optional). <span class="conf h" data-src="src-anthropic-prompting-101">H</span></li>
   </ul>
 </div>
 <!-- READINGS:END -->
@@ -2848,7 +2858,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <thead><tr><th>Section</th><th>Title</th><th>Min</th></tr></thead>
 <!-- APXBUDGET:BEGIN generated-by=scripts/build-appendix.mjs -->
     <tbody>
-      <tr><td>BUS ADM X433.4 &middot; Session 1</td><td>Prediction, Model Tiers, and the Cost of Using Them</td><td class="n">4</td></tr>
+      <tr><td>BUS ADM X433.4 &middot; Session 1</td><td>Prediction, Confident Errors, and What Never Enters a Tool</td><td class="n">4</td></tr>
       <tr><td>01 &middot; Case 1: Intake summary and risk-profile letter</td><td>The Intake Summary and the Letter on Two Risk Profiles</td><td class="n">10</td></tr>
       <tr><td>02 &middot; Wolfram, &ldquo;It&rsquo;s Just Adding One Word at a Time&rdquo;</td><td>Candidate Rankings and the Selection Step</td><td class="n">6</td></tr>
       <tr><td>03 &middot; Consequence</td><td>The Same Question, Asked Three Times</td><td class="n">6</td></tr>
@@ -2880,7 +2890,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <h3 style="margin:22px 0 4px;font-size:var(--fs-body)">Sources cited in this session</h3>
   <ol class="srcs">
 <!-- SOURCES:BEGIN v1 -->
-<!-- generated by scripts/inject-sources.mjs from SOURCES.md — sha256 b69e6a5e826fed40a9ecd8e0b0dd776a2c47dda8f7a347c32e603f3c875d8ed3 -->
+<!-- generated by scripts/inject-sources.mjs from SOURCES.md — sha256 aad81528f184fe8a1e619dcabe454e4c8dd59fbc1234eb240845aa6060986176 -->
       <li id="src-pricing">Anthropic. <em>Pricing</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/about-claude/pricing">platform.claude.com/docs/en/about-claude/pricing</a> Retrieved 2026, November 14. Other sessions cite other retrievals of this page. Used for: per-token rates for the four current Claude models, the five-to-one output-to-input price ratio, cache and batch discounts, and the Cole document-pass arithmetic. <span class="conf h" data-src="src-pricing">H</span></li>
       <li id="src-context-windows">Anthropic. <em>Context windows</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">platform.claude.com</a> Retrieved 2026, October 11. Other sessions cite other retrievals of this page. Used for: the definition of the context window, all the text the model can reference when generating a response, the response itself included, which is not the box you type in (Appendix A2, the glossary card, and the opening recall, item 1: one window per chat). <span class="conf h" data-src="src-context-windows">H</span></li>
       <li id="src-anthropic-terms">Anthropic. <em>Consumer Terms of Service, Commercial Terms of Service and Privacy Policy</em>. Anthropic, anthropic.com/legal. <a href="https://www.anthropic.com/legal/commercial-terms">anthropic.com/legal/commercial-terms</a> Retrieved 2026, October 27. Used for: the Commercial Terms' exclusion of training behind a Claude API key, in the live model console (above §01). <span class="conf h" data-src="src-anthropic-terms">H</span></li>
@@ -2891,12 +2901,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <li id="src-claude-pricing">Anthropic. <em>Plans and pricing</em>. claude.com. <a href="https://claude.com/pricing">claude.com/pricing</a> Retrieved 2026, November 14. Other sessions cite other retrievals of this page. Used for: the Pro and Max subscription prices set against metered API cost in the practice-cost comparison (Appendix A8). <span class="conf h" data-src="src-claude-pricing">H</span></li>
       <li id="src-anthropic-retention">Anthropic. <em>API and data retention</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/manage-claude/api-and-data-retention">platform.claude.com</a> Retrieved 2026, December 7. Used for: the API retention behind a Claude key, in the live model console (above §01). <span class="conf h" data-src="src-anthropic-retention">H</span></li>
       <li id="src-anthropic-api-credits">Anthropic. <em>API credits for Max, Ultra, and Team plans</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/about-claude/api-credits-for-subscribers">platform.claude.com</a> Retrieved 2026, December 8. Used for: a key issued from the course workspace draws on a class balance that stops when spent, with nothing charged to the student, in the live model console (above §01). <span class="conf h" data-src="src-anthropic-api-credits">H</span></li>
-      <li id="src-anthropic-deprecations">Anthropic. (2026, November 23). <em>Model deprecations</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/about-claude/model-deprecations">platform.claude.com/docs/en/about-claude/model-deprecations</a> Retrieved 2026, November 14. Other sessions cite other retrievals of this page. Used for: the names of the four current Claude models in the tier table (Appendix A7); and that Claude models from Opus 4.7 on reject a temperature setting, so the live temperature panel runs on an older Claude model when a Claude key is connected (Appendix A6). <span class="conf h" data-src="src-anthropic-deprecations">H</span></li>
+      <li id="src-anthropic-deprecations">Anthropic. <em>Model deprecations</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/about-claude/model-deprecations">platform.claude.com/docs/en/about-claude/model-deprecations</a> Retrieved 2026, November 14. Other sessions cite other retrievals of this page. Used for: the names of the four current Claude models in the tier table (Appendix A7); and that Claude models from Opus 4.7 on reject a temperature setting, so the live temperature panel runs on an older Claude model when a Claude key is connected (Appendix A6). <span class="conf h" data-src="src-anthropic-deprecations">H</span></li>
       <li id="src-api-migration-2026-10-21">Anthropic. <em>Migrating to API version 2026-10-21</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/api/migration-2026-10-21">platform.claude.com/docs/en/api/migration-2026-10-21</a> Retrieved 2026, December 8. Used for: why the live temperature panel pins API version 2023-06-01 as well as a 4.6-or-earlier model (Appendix A6). <span class="conf h" data-src="src-api-migration-2026-10-21">H</span></li>
       <li id="src-claude-skills-use">Anthropic. <em>Use skills in Claude</em>. Claude Help Center, article 12512180. <a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">support.claude.com</a> Retrieved 2026, December 7. Used for: how a skill is added (a ZIP of the skill folder), the plans that offer skills, and the code execution setting the upload needs (section 05). <span class="conf h" data-src="src-claude-skills-use">H</span></li>
       <li id="src-claude-incognito">Anthropic. <em>Use incognito chats</em>. Claude Help Center, article 12260368. <a href="https://support.claude.com/en/articles/12260368-use-incognito-chats">support.claude.com/en/articles/12260368-use-incognito-chats</a> Retrieved 2026, October 27. Used for: the opening recall, item 4: that an incognito chat is kept out of history and memory and is still retained for 30 days by default. <span class="conf h" data-src="src-claude-incognito">H</span></li>
       <li id="src-claude-connectors">Anthropic. <em>Use connectors to extend Claude's capabilities</em>. Claude Help Center, article 11176164. <a href="https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities">support.claude.com</a> Retrieved 2026, October 27. Used for: the opening recall, item 3: that a connector reaches what the user's own login can reach and may be able to change it. <span class="conf h" data-src="src-claude-connectors">H</span></li>
-      <li id="src-anthropic-aup">Anthropic. (2026, November 12). <em>Usage Policy</em>. Anthropic. <a href="https://www.anthropic.com/legal/aup">anthropic.com/legal/aup</a> Retrieved 2026, December 7. Used for: the two quotations in the section 06 complication: the finance entry in the high-risk uses, and the duty to tell the person who receives the advice that AI was used; and that a qualified person reviews such an output before it is delivered as advice. <span class="conf h" data-src="src-anthropic-aup">H</span></li>
+      <li id="src-anthropic-aup">Anthropic. (2026, December 8). <em>Usage Policy</em>. Anthropic. <a href="https://www.anthropic.com/legal/aup">anthropic.com/legal/aup</a> Retrieved 2026, December 25. Used for: the two exclusions quoted in the key for the three Cole documents; the two quotations in the section 06 complication: the finance entry in the high-risk uses, and the duty to tell the person who receives the advice that AI was used; and that a qualified person reviews such an output before it is delivered as advice. <span class="conf h" data-src="src-anthropic-aup">H</span></li>
       <li id="src-anthropic-prompting-newest">Anthropic. <em>Prompting Claude Fable 5.2</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2">platform.claude.com</a> Retrieved 2026, December 7. Used for: that most of the capability gain comes at High effort and that above High the gain is uneven, behind the Max option in Appendix A9. <span class="conf h" data-src="src-anthropic-prompting-newest">H</span></li>
       <li id="src-anthropic-prompting-101">Anthropic (Moran, H., &amp; Ryan, C.). (2025, July 31). <em>Prompting 101, Code w/ Claude (video, about 25 minutes)</em>. YouTube. <a href="https://www.youtube.com/watch?v=ysPbXH0LpIE">youtube.com/watch?v=ysPbXH0LpIE</a> Retrieved 2026, December 8. Used for: the Session 2 reading card (the optional video on the reading card). <span class="conf h" data-src="src-anthropic-prompting-101">H</span></li>
       <li id="src-arena-board">Arena. <em>Text leaderboard</em>. arena.ai. <a href="https://arena.ai/leaderboard/chat/text">arena.ai/leaderboard/chat/text</a> Retrieved 2026, December 8. Used for: what Arena measures and four places on its text leaderboard dated 22 November 2026: Gemini 4 Carbon (High) 1,527 first, Gemini 4 Argon (High) 1,520 second, Claude Opus 5.5 (High) 1,507 fifth, Claude Fable 5.2 (Max) 1,502 eighth (Appendix A7). <span class="conf h" data-src="src-arena-board">H</span></li>
@@ -2905,7 +2915,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <li id="src-aa-leaderboard">Artificial Analysis. <em>Language model leaderboard, Intelligence Index</em>. Artificial Analysis. <a href="https://artificialanalysis.ai/leaderboards/models">artificialanalysis.ai/leaderboards/models</a> Retrieved 2026, December 8. Other sessions cite other retrievals of this page. Used for: the Appendix A7 chart (eight models, score against cost per index task, index v5.0.2), the snapshot row of the leaderboard table, the Opus 5.5 High against Max pair, and the High against Max cost of the top model in Appendix A9. <span class="conf m" data-src="src-aa-leaderboard">M</span></li>
       <li id="src-aa-index">Artificial Analysis. <em>Intelligence Index methodology</em>. Artificial Analysis. <a href="https://artificialanalysis.ai/methodology/intelligence-benchmarking">artificialanalysis.ai/methodology/intelligence-benchmarking</a> Retrieved 2026, December 8. Used for: what the Intelligence Index measures, version 5.0.2 (Appendix A7). <span class="conf m" data-src="src-aa-index">M</span></li>
       <li id="src-anthropic-fluency">Dakan, R., Feller, J., &amp; Anthropic. (2025). <em>AI Fluency: Framework and foundations</em>. Anthropic Academy. <a href="https://academy.claude.com/courses/ai-fluency-framework-foundations">academy.claude.com/courses/ai-fluency-framework-foundations</a> Retrieved 2026, December 8. Used for: the Session 2 reading card (the assigned reading on the reading card). <span class="conf h" data-src="src-anthropic-fluency">H</span></li>
-      <li id="src-td10001" data-nochip="authority">Department of the Treasury, Internal Revenue Service. (2024, July 19). <em>Required Minimum Distributions, T.D. 10001, 89 FR 58886 (final regulations under IRC § 401(a)(9))</em>. Federal Register. <a href="https://www.govinfo.gov/content/pkg/FR-2024-07-19/html/2024-14542.htm">govinfo.gov</a> Retrieved 2026, November 29. Used for: the reason behind the case file's figure in section 03's planning version: the applicable age the final regulations confirm for births on or after 1 January 1960, the age of 73 they confirm for births 1951 through 1958, and the 1959 paragraph they reserve for a proposed rule.</li>
+      <li id="src-td10001" data-nochip="authority">Department of the Treasury, Internal Revenue Service. (2024, July 19). <em>Required Minimum Distributions, T.D. 10001, 89 FR 58886 (final regulations under IRC § 401(a)(9))</em>. Federal Register. <a href="https://www.govinfo.gov/content/pkg/FR-2024-07-19/html/2024-14542.htm">govinfo.gov</a> Retrieved 2026, November 29. Used for: the reason behind the case file's figure in section 03's planning version: the applicable age the final regulations confirm for births on or after 1 January 1960, the age of 73 they confirm for births 1951 through 1958, the 1959 paragraph they reserve for a proposed rule, and the earlier ages of 70½ and 72; and the ten-year and annual-distribution rules in task 4 of Appendix A9.</li>
       <li id="src-finra2409">Financial Industry Regulatory Authority. (2024, June 27). <em>Regulatory Notice 24-09</em>. FINRA. <a href="https://www.finra.org/rules-guidance/notices/24-09">finra.org/rules-guidance/notices/24-09</a> Retrieved 2026, December 7. Used for: the position that existing rules apply to generative AI and that supervision is not suspended by the technology, and that the notice is still published with no rescission (Appendix A10 and the section 06 complication). <span class="conf h" data-src="src-finra2409">H</span></li>
       <li id="src-finra2027">Financial Industry Regulatory Authority. (2026, December 7). <em>2027 FINRA Annual Regulatory Oversight Report: Artificial Intelligence, continuing and emerging trends</em>. FINRA. <a href="https://www.finra.org/rules-guidance/guidance/reports/2027-finra-annual-regulatory-oversight-report/ai">finra.org</a> Retrieved 2026, December 7. Used for: the 25 percent adoption sentence, the agent risk list and the two hallucination practices quoted in Appendix A10, and that the report lists Notice 24-09 as a current resource. <span class="conf h" data-src="src-finra2027">H</span></li>
       <li id="src-gemini-plans">Google. <em>Gemini subscriptions</em>. gemini.google. <a href="https://gemini.google/subscriptions/">gemini.google/subscriptions</a> Retrieved 2026, December 7. Used for: the Gemini row of the other-assistants table, set beside Claude (Appendix A7). <span class="conf m" data-src="src-gemini-plans">M</span></li>
@@ -2920,7 +2930,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <li id="src-rohrer">Rohrer, D., Dedrick, R. F., &amp; Stershic, S. (2015). <em>Interleaved practice improves mathematics learning</em>. Journal of Educational Psychology, 107(3), 900–908. <a href="https://doi.org/10.1037/edu0000001">doi.org/10.1037/edu0000001</a> Retrieved 2026, December 8. Used for: the interleaved deck order of the section 04 card sort. <span class="conf h" data-src="src-rohrer">H</span></li>
       <li id="src-regsp">U.S. Securities and Exchange Commission. (2024, May 16). <em>Regulation S-P: Privacy of consumer financial information and safeguarding customer information, 2024 amendments</em>. SEC, Release Nos. 34-100155; IA-6604; IC-35193 (File No. S7-05-23). <a href="https://www.federalregister.gov/documents/2024/06/03/2024-11116/regulation-s-p-privacy-of-consumer-financial-information-and-safeguarding-customer-information">federalregister.gov</a> Retrieved 2026, December 8. Used for: that nonpublic personal information is the client information Regulation S-P protects, named in the glossary with Session 4 as where the rule is taught (the Terms tab of Case facts, which the opening section points to; section 04's sort uses the term); and that the rule requires written policies and procedures reasonably designed to require oversight of the firm's service providers (section 04, under the course rule). <span class="conf h" data-src="src-regsp">H</span></li>
       <li id="src-sec-ai">U.S. Securities and Exchange Commission. (2024, March 18). <em>Enforcement actions against Delphia (USA) Inc. and Global Predictions, Inc.</em> SEC. <a href="https://www.sec.gov/newsroom/press-releases/2024-36">sec.gov/newsroom/press-releases/2024-36</a> Retrieved 2026, December 7. Used for: the AI-washing settlements and their penalty amounts. <span class="conf h" data-src="src-sec-ai">H</span></li>
+      <li id="src-advisers-fiduciary" data-nochip="authority">U.S. Securities and Exchange Commission. (2019, June 5). <em>Commission Interpretation Regarding Standard of Conduct for Investment Advisers, Release IA-5248</em>. SEC. <a href="https://www.govinfo.gov/content/pkg/FR-2019-07-12/html/2019-12208.htm">govinfo.gov</a> Retrieved 2026, December 25. Used for: the quoted duty to make full and fair disclosure of all material facts relating to the advisory relationship (section 06).</li>
       <li id="src-secpri">U.S. Securities and Exchange Commission, Division of Examinations. (2026, October 23). <em>Examination priorities: Fiscal year 2027, §VII</em>. SEC. <a href="https://www.sec.gov/files/2027-exam-priorities.pdf">sec.gov/files/2027-exam-priorities.pdf</a> Retrieved 2026, December 7. Used for: that examiners review a firm's policies and procedures on AI, behind section 04's line that a firm's compliance policies govern its use of AI. <span class="conf h" data-src="src-secpri">H</span></li>
+      <li id="src-irmaa-1395r" data-nochip="authority">United States Congress. <em>42 U.S.C. § 1395r(i), Reduction in premium subsidy based on income</em>. United States Code (govinfo.gov, 2023 edition). <a href="https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap7-subchapXVIII-partB-sec1395r.htm">govinfo.gov</a> Retrieved 2026, December 25. Used for: what IRMAA is and that income two years earlier sets it (Appendix A9).</li>
       <li id="src-wolfram">Wolfram, S. (2023, February 14). <em>What is ChatGPT doing … and why does it work?</em> Stephen Wolfram Writings. <a href="https://writings.stephenwolfram.com/2023/02/what-is-chatgpt-doing-and-why-does-it-work/">writings.stephenwolfram.com</a> Retrieved 2026, December 7. Used for: next-token prediction, the temperature passage, tokens and the GPT-2 token values, embeddings and vector lengths, the parenthesis-counting limit, and the brain-scale comparison; also the assigned reading sections on the reading card. <span class="conf h" data-src="src-wolfram">H</span></li>
 <!-- SOURCES:END -->
   </ol>
@@ -2933,10 +2945,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 </div>
 <!-- CARDSORT:BEGIN cole-household v5.0 -->
-<!-- generated by scripts/build-cardsort.mjs from CASE.md and scripts/case-facts.json · sha256 98052ac4ce6a3039920b6fd17a29d2f73c789238c90728e77274fcffeceeb089 · do not edit between the sentinels -->
+<!-- generated by scripts/build-cardsort.mjs from CASE.md and scripts/case-facts.json · sha256 6934c4ab72e6e03fe764eae68c919f6e66abc6a685ad31bf12896b3b17a644d4 · do not edit between the sentinels -->
 <script>
-/* Deck and key for the section 04 card sort. Bucket 0 is nonpublic personal
-   information, bucket 1 is not identifying on its own. Card text reads the
+/* Deck and key for the section 04 card sort. Bucket 0 is confidential, NPI
+   included, bucket 1 is not identifying on its own. Card text reads the
    injected COLE constants so no case figure is typed here. */
 var CARDSORT=(function(){
   function usd(n){return '$'+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
@@ -4545,7 +4557,7 @@ var TQ=[
   f:['Correct. Templated is not the same as low-stakes: the draft goes out under your name, you answer for every factual detail in it, and the error a cheaper tier misses costs more than the tier saves.','Templated is not the same as low-stakes. The draft goes out under your name, you answer for every factual detail in it, and the error a cheaper tier misses costs more than the tier saves; a mid-tier draft you read before sending is the match.']},
  {d:'Psychology of Financial Planning',t:'Summarise a 90-minute meeting in which Meg said, for the first time, that her mother\u2019s care team expects Ruth to need assisted living within a year, and David pushed back on what it would do to stopping at '+COLE.davidRetireAge+'.',a:1,
   f:['Correct on tier. The real risk is not capability: a summariser rewards coherent narrative, so it smooths an uncomfortable disclosure and a spousal reaction into a tidy paragraph. Ask separately for unresolved items and points of disagreement. Here the disagreement is the planning finding: Ruth\u2019s care and a stop at '+COLE.davidRetireAge+' compete for the same money.','Defensible on tier, but the tier is not the problem. A summariser flattens conflict into consensus, and this meeting is mostly conflict: Meg raised Ruth, David reacted, the two goals compete, and none of that survives a tidy paragraph.']},
- {d:'Retirement Savings and Income',t:'Model the interaction between two distribution clocks: Meg\u2019s own $'+fmt(COLE.meg403b)+' 403(b), where her applicable age is '+COLE.megApplicableAge+' and the first distribution year is '+COLE.megFirstDistYear+', and the $'+fmt(COLE.ruthIra)+' IRA she would inherit from Ruth, which must be emptied by 31 December of the tenth year after Ruth\u2019s death, with annual distributions in years one to nine because Ruth is past her required beginning date. Set both against David\u2019s unclaimed Social Security and a conversion year that could land in a higher bracket.',a:2,
+ {d:'Retirement Savings and Income',t:'Model the interaction between two distribution clocks: Meg\u2019s own $'+fmt(COLE.meg403b)+' 403(b), where her applicable age is '+COLE.megApplicableAge+' and the first distribution year is '+COLE.megFirstDistYear+', and the $'+fmt(COLE.ruthIra)+' IRA she would inherit from Ruth, which must be emptied by 31 December of the tenth year after Ruth\u2019s death, with annual distributions in years one to nine because Ruth is past her required beginning date <span class="conf h" data-src="src-td10001">H</span>. Set both against David\u2019s unclaimed Social Security and a conversion year that could land in a higher bracket.',a:2,
   f:['Correct. Sustained multi-step reasoning where an error in one year propagates silently through a dozen years or more, and every bracket and threshold in it is an arbitrary fact you verify separately.','This is compounding multi-step reasoning across a bracket-sensitive conversion year. Top tier earns its price, and you still check every threshold against the source.']},
  {d:'Tax Planning',t:'Work out which IRMAA tier a conversion in '+COLE.davidIrmaaLookback+' puts David in for his Medicare Part B premium two years later, and the premium at that tier.',a:2,
   any:1,f:['The tier does not protect you here; the check does. The tier bounds and premiums are published annual numbers, an arbitrary fact with one right answer and many plausible wrong ones, and the model has seen several years of them in near-identical sentences. At any tier, every figure comes from the publisher, not the model.']},
@@ -4625,7 +4637,7 @@ var TPOS=[[0,0],[1,1],[2,2],[2,3]];   /* [tier column, effort row] for options A
     return '<button type="button" class="chip cscard" draggable="true" data-c="'+i+'" aria-pressed="false">'+d.t+'</button>'}).join('');
   function card(i){return document.querySelector('.cscard[data-c="'+i+'"]')}
   function placedCount(){var n=0,i;for(i=0;i<N;i++){if(card(i).closest('.lbox'))n++}return n}
-  var BN=['Nonpublic','Not identifying'];
+  var BN=['Confidential','Not identifying'];
   function fillKey(made){
     $('csKeyBody').innerHTML=CARDSORT.cards.map(function(d,i){
       var b=card(i).closest('.lbox'),y=made&&b?+b.getAttribute('data-b'):-1;
@@ -4697,7 +4709,7 @@ var DG=[
 var DGM=['It draws from a ranked list, so two runs can differ (section 02)',
          'Nothing is looked up, and a confident guess scores best (section 03)',
          'It cannot count or compare across a long text; it approximates (A4)',
-         'It was trained to produce a coherent story',
+         'It was trained to produce a coherent story (A9, task 3)',
          'Price is per token, and output costs five times input (A2, A7)'];
 var DGK=[1,0,1,2,3,4];
 var DGFINRA=' FINRA’s 2027 report lists two practices for this: “Testing Accuracy Regularly” (“developing a set of questions where the firm knows the correct answers and periodically testing how the AI responds”) and “Grounding Responses in Verified Sources” (“although it does not eliminate the risk and requires careful implementation and ongoing validation”). <span class="conf h" data-src="src-finra2027" data-fact="finra-2027-oversight-report">H</span>';
@@ -4940,8 +4952,11 @@ var DEF={
     $('defenceGrid').innerHTML=DOPT.map(function(o){
       return '<div><h4>'+o.k+' · the case for it</h4><ul style="font-size:var(--fs-small);line-height:1.5;padding-left:18px;margin:8px 0 0">'+
         DEF[o.k].map(function(x){return '<li style="margin:6px 0">'+x+'</li>'}).join('')+'</ul></div>'}).join('')}
-  /* The three documents carry no key on purpose: which of them the vendor's definition
-     covers is a reading of a contract, and the instructor owns that answer. */
+  /* Keyed out, out, in (instructor decision 1.1, 2026-12-12). PKEY quotes the policy's own
+     words, read in the version effective 8 December 2026 (FACTS anthropic-usage-policy-2026-12-08). */
+  var PKEY=[['out','The policy excludes <q>Internal drafting, research, summarization, or analysis that is not the ultimate High-risk AI Recommendation delivered.</q> So on the vendor’s terms Meg does not have to be told about the summary.'],
+            ['out','It names no product, and the policy excludes <q>Explaining or helping an individual understand advice, a diagnosis, or a decision that a qualified person has already given them.</q> The closest of the three: add one line on what to hold and it moves inside.'],
+            ['in','It is <q>advising an individual on their own taxes</q>, and it recommends an amount. A qualified person reviews it first, and David is told that AI was used.']];
   var PDOC=['The summary of the intake meeting that went in the file',
             'The risk-profile letter, which explains each spouse’s score and was told not to say what the portfolio should hold',
             'A memo like the prior adviser’s, recommending that David convert '+COLEm('memoConversion')+' of his rollover IRA to Roth'];
@@ -4950,9 +4965,10 @@ var DEF={
     return '<p class="pklab" style="margin:12px 0 4px"><b>'+(i+1)+'</b> · '+t+'</p><div id="pd'+i+'" role="group" aria-label="Document '+(i+1)+'"></div>'}).join('');
   PDOC.forEach(function(t,i){pickRow($('pd'+i),['Inside the definition','Outside it'],function(k){pd[i]=k?'out':'in';
     if(pd.indexOf(null)<0){$('polOut').className='readout on';
-      $('polOut').innerHTML='<span class="cz">Your reading, no key</span>'+PDOC.map(function(x,j){
-        return '<b>'+(j+1)+'</b> · '+(pd[j]==='in'?'inside the definition':'outside it')}).join('<br>')+
-        '<div class="fx">For each one, say which words of the quoted definition put it in or out. Then cast the second vote.</div>'}})});
+      var hit=PKEY.filter(function(k,j){return k[0]===pd[j]}).length;
+      $('polOut').innerHTML='<span class="cz">'+hit+' of 3 match the policy’s words</span>'+PKEY.map(function(k,j){
+        return '<p style="margin:0 0 8px"><b>'+(pd[j]===k[0]?'\u2713':'\u2717')+' '+(j+1)+', '+(k[0]==='in'?'inside':'outside')+'.</b> '+k[1]+'</p>'}).join('')+
+        '<span class="conf h" data-src="src-anthropic-aup" data-fact="anthropic-usage-policy-2026-12-08">H</span> <span class="dim">The second and third are this lesson’s reading of a contract. Now cast the second vote.</span>'}})});
   function resolve(){
     var moved=v1!==v2;
     var t1=DOPT.filter(function(o){return o.k===v1})[0],t2=DOPT.filter(function(o){return o.k===v2})[0];

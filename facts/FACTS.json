@@ -30,6 +30,7 @@
    "session-1",
    "session-2",
    "session-5",
+   "session-3",
    "session-3"
   ],
   "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
@@ -238,7 +239,7 @@
   ],
   "source_url": "https://claude.com/pricing",
   "source_title": "Claude plans and pricing (claude.com)",
-  "retrieved": "2026-12-07",
+  "retrieved": "2026-12-25",
   "confidence": "H",
   "volatility": "high",
   "reverify_before": "each-session",
@@ -249,7 +250,7 @@
    "$500 a month for Max",
    "Max plan costs $500"
   ],
-  "notes": "claude.com/pricing and the support article \"What is the Max plan?\" (support.claude.com/en/articles/11049741) fetched in full 2026-11-14. The $200 tier is now a separate plan named Ultra; Max is the single $100 tier, and \"Max 5x\" and \"Max 20x\" are no longer plan names. Free includes Sonnet and Haiku; Pro includes Opus, Sonnet and Haiku with Fable through usage credits; Max, Ultra and Team Premium carry Fable at 50% of weekly limits. Max carries $100 and Ultra $200 a month in API credits. The comparison table labels model training Opt-out on Free, Pro, Max and Ultra and None by default on Team and Enterprise. The retired strings \"Max 5x\" and \"Max 20x\" are not registered because cases/case-4.html carries them inside a captured prompt that only a re-capture may change. Re-read 2026-12-07 (P2-anthropic, claude.com/pricing page HTML): unchanged. Pro reads \"$17 Per month with annual subscription discount ( $200 billed up front). $20 if billed monthly.\"; Enterprise \"US$20/seat/month + tax, billed annually, 20 seat minimum\"; Team is \"For teams of 2 to 150\" with \"Up to $500 per month in pooled API credits\"; Ultra has no 5-hour limit \"for verified accounts\"; Free projects are \"Up to 5\". Audit logs and custom data retention controls are on the Enterprise list only. Table text is H; which cell sits under which column was read from stripped HTML (M for cell position)."
+  "notes": "claude.com/pricing and the support article \"What is the Max plan?\" (support.claude.com/en/articles/11049741) fetched in full 2026-11-14. The $200 tier is now a separate plan named Ultra; Max is the single $100 tier, and \"Max 5x\" and \"Max 20x\" are no longer plan names. Free includes Sonnet and Haiku; Pro includes Opus, Sonnet and Haiku with Fable through usage credits; Max, Ultra and Team Premium carry Fable at 50% of weekly limits. Max carries $100 and Ultra $200 a month in API credits. The comparison table labels model training Opt-out on Free, Pro, Max and Ultra and None by default on Team and Enterprise. The retired strings \"Max 5x\" and \"Max 20x\" are not registered because cases/case-4.html carries them inside a captured prompt that only a re-capture may change. Re-read 2026-12-07 (P2-anthropic, claude.com/pricing page HTML): unchanged. Pro reads \"$17 Per month with annual subscription discount ( $200 billed up front). $20 if billed monthly.\"; Enterprise \"US$20/seat/month + tax, billed annually, 20 seat minimum\"; Team is \"For teams of 2 to 150\" with \"Up to $500 per month in pooled API credits\"; Ultra has no 5-hour limit \"for verified accounts\"; Free projects are \"Up to 5\". Audit logs and custom data retention controls are on the Enterprise list only. Table text is H; which cell sits under which column was read from stripped HTML (M for cell position). USAGE CREDITS, read 2026-12-25: claude.com/pricing says \"on paid plans, turn on usage credits to keep working at standard API rates\"; support.claude.com/en/articles/12429409 says \"Usage credits are charged separately from your paid Claude subscription and appear as additional charges on your bill\", \"You'll then need to purchase credits to cover usage beyond your plan's limits\", and \"Your usage continues until you reach your monthly spend limit, or your balance runs out with auto-reload off.\""
  },
  {
   "id": "claude-skills-format",
@@ -293,6 +294,23 @@
    "five-year retention by default"
   ],
   "notes": "privacy.claude.com is unreachable from the build container; values are from primary-domain search snippets plus the fully fetched anthropic.com post \"Updates to our consumer terms\". The default state of the toggle is a GAP: do not state one. Exceptions: flagged content up to 2 years, safety classifier scores up to 7 years, thumbs-up/down feedback keeps the whole conversation up to 5 years. 2026-11-14: privacy.claude.com is now reachable and the article was fetched; it still states no default for the toggle. claude.com/pricing (fetched the same day) labels model training Opt-out on Free, Pro, Max and Ultra, and the anthropic.com terms post says new users choose at signup; whether a page states \"opt-out\" is the instructor's wording call and is not yet made. Decided by the instructor 2026-11-14: the pages state opt-out, sourced to the comparison table on claude.com/pricing, read that day; the privacy article itself still states no default. Read in full 2026-12-07 (P2-anthropic), so M becomes H. The 5-year and 30-day sentences are in the retention article (10023548, dated July 1, 2026), now the source_url: \"If you allow us to use your chats or coding sessions to improve Claude, we may retain your data in a de-identified format for up to 5 years in our model training pipelines.\" and \"Deleted from our back-end storage systems within 30 days\". The training article (10023580, dated March 16, 2026) carries the feedback and Incognito lines and still states no default for the toggle; the Opt-out label is on claude.com/pricing. Both privacy articles name \"Claude Free, Pro, Max\" and not Ultra. Connector content is excluded from training data: \"It does not include raw content from connectors (e.g. Google Drive), including remote and local MCP servers, though data may be included if it's directly copied into your conversation with Claude.\""
+ },
+ {
+  "id": "ms-copilot-retention",
+  "statement": "Microsoft states no keeping period for conversations in the Copilot app available since 18 August 2026 (personal accounts)",
+  "value": "No period on either current-app page (overview, activity history); the older app's FAQ: \"By default, we store conversation activity for 18 months\"; sign in to the updated app by 2026-12-31 to preserve eligible chats",
+  "unit": "",
+  "applies_to": [
+   "session-4"
+  ],
+  "source_url": "https://support.microsoft.com/en-us/privacy/microsoft-copilot/overview",
+  "source_title": "Microsoft Support, Copilot privacy pages",
+  "retrieved": "2026-12-25",
+  "confidence": "M",
+  "volatility": "high",
+  "reverify_before": "each-session",
+  "retired_values": [],
+  "notes": "A dated absence, added on instructor decision 4.6. The Microsoft Privacy Statement itself was not read."
  },
  {
   "id": "claude-api-retention",
@@ -341,22 +359,22 @@
   "notes": "Both the news post and support.claude.com/en/articles/16266773 fetched in full 2026-10-11. Nuance: the announcement says \"future Claude models\" and the support article keeps a per-model table with a transition period, so do not say every Claude text output is watermarked today. Re-fetched in full 2026-11-14: unchanged. Re-read in full 2026-12-07 (P2-anthropic): the news post (published Aug 14, 2026, updated Sep 1, 2026) is unchanged in the quoted lines and adds \"We are releasing a detection API in private preview\". The caution above needs a second look: the per-model table on support article 16266773 now shows the text watermark on first-party surfaces for every model it lists, with one printed caveat, that for Opus 4.6, Opus 4.5, Opus 3, Sonnet 4.6, Sonnet 4.5 and Haiku 4.5 \"outputs may not reliably carry the text watermark when temperature, top_p, or top_k is set to a non-default value\". The limit still holds: \"Lack of a detected mark doesn't mean the content wasn't AI-generated or processed.\""
  },
  {
-  "id": "anthropic-usage-policy-2026-11-12",
-  "statement": "Anthropic Usage Policy effective 12 November 2026: finance is a named high-risk use with two duties",
-  "value": "Effective Nov 12, 2026. High-risk use, finance: \"Finance — a personalized recommendation to buy, sell, hold, or allocate among specific investment products, such as securities, funds, digital assets, or annuities; advising an individual on their own taxes, such as what to report, deduct, or claim; or preparing a tax return for them to sign or file.\" Duty one: \"Qualified human-in-the-loop for advice and decisions — A qualified person must meaningfully review a High-risk AI Recommendation, with the authority to change or modify it, before it is delivered as advice ... A qualified person is someone with the training or experience to evaluate the output in that field, and who holds a license where applicable law requires one for the underlying activity.\" Duty two: \"Disclosure for advice and decisions — An individual who receives advice or who is the subject of a decision based on a High-risk AI Recommendation must be clearly told that AI was used to produce it. Users do not need to identify Anthropic, Claude, or the model used.\"",
+  "id": "anthropic-usage-policy-2026-12-08",
+  "statement": "Anthropic Usage Policy effective 8 December 2026: finance is a named high-risk use with two duties",
+  "value": "Effective Dec 8, 2026. High-risk use, finance: \"Finance — a personalized recommendation to buy, sell, hold, or allocate among specific investment products, such as securities, funds, digital assets, or annuities; advising an individual on their own taxes, such as what to report, deduct, or claim; or preparing a tax return for them to sign or file.\" Duty one: \"Qualified human-in-the-loop for advice and decisions — A qualified person must meaningfully review a High-risk AI Recommendation, with the authority to change or modify it, before it is delivered as advice ... A qualified person is someone with the training or experience to evaluate the output in that field, and who holds a license where applicable law requires one for the underlying activity.\" Duty two: \"Disclosure for advice and decisions — An individual who receives advice or who is the subject of a decision based on a High-risk AI Recommendation must be clearly told that AI was used to produce it. Users do not need to identify Anthropic, Claude, or the model used.\" Exclusions, AI recommendations: the requirements do not apply to \"Explaining or helping an individual understand advice, a diagnosis, or a decision that a qualified person has already given them (as long as it is not an additional High-risk AI Recommendation)\" or to \"Internal drafting, research, summarization, or analysis that is not the ultimate High-risk AI Recommendation delivered.\"",
   "unit": "",
   "applies_to": [
    "session-1",
    "session-4"
   ],
   "source_url": "https://www.anthropic.com/legal/aup",
-  "source_title": "Usage Policy (anthropic.com), effective 12 November 2026",
-  "retrieved": "2026-12-07",
+  "source_title": "Usage Policy (anthropic.com), effective 8 December 2026",
+  "retrieved": "2026-12-25",
   "confidence": "H",
   "volatility": "medium",
   "reverify_before": "term-start",
   "retired_values": [],
-  "notes": "Created 2026-12-07 from P2-anthropic (page HTML read; the finance bullet and the two controls were read, not every line of the policy). The three quotations are exactly as the findings file quotes them; the dashes are in the source, and the ellipsis in duty one marks text the findings file omitted, so read the page before quoting the middle of that sentence. The policy also lists what is outside the requirement, for example \"Explaining or helping an individual understand advice, a diagnosis, or a decision that a qualified person has already given them\". Announcement (anthropic.com/news/2026-usage-policy-update): \"The updated policy takes effect on November 12.\" and \"These requirements haven't changed with the updated version of our Usage Policy. However ... we've rewritten our High-risk Use Case Requirements section to answer that more directly.\" This is a vendor contract term, not a regulation: it sits beside Reg BI, the Advisers Act and CFP Board standards and binds a user of Claude. Sessions per strategy.md: Session 1 s14c (the disclosure duty as a checkable fact) and Session 4 s1."
+  "notes": "Created 2026-12-07 from P2-anthropic (page HTML read; the finance bullet and the two controls were read, not every line of the policy). The three quotations are exactly as the findings file quotes them; the dashes are in the source, and the ellipsis in duty one marks text the findings file omitted, so read the page before quoting the middle of that sentence. The policy also lists what is outside the requirement, for example \"Explaining or helping an individual understand advice, a diagnosis, or a decision that a qualified person has already given them\". Announcement (anthropic.com/news/2026-usage-policy-update): \"The updated policy takes effect on November 12.\" and \"These requirements haven't changed with the updated version of our Usage Policy. However ... we've rewritten our High-risk Use Case Requirements section to answer that more directly.\" This is a vendor contract term, not a regulation: it sits beside Reg BI, the Advisers Act and CFP Board standards and binds a user of Claude. Sessions per strategy.md: Session 1 s14c (the disclosure duty as a checkable fact) and Session 4 s1. RE-READ 2026-12-25: the live policy now reads \"Effective Dec 8, 2026\"; the finance entry and both duties are word for word as recorded from the 12 November version, and the two exclusions added to the value were read the same day. The id was renamed from anthropic-usage-policy-2026-11-12."
  },
  {
   "id": "claude-for-financial-advisors",
@@ -721,7 +739,24 @@
   "volatility": "high",
   "reverify_before": "each-session",
   "retired_values": [],
-  "notes": "Added 2026-12-08 (Pass E) from findings/P2-regulation.md item 3, all pages read on finra.org on 2026-12-07. Notice 25-07 asks: \"What are members' recordkeeping challenges regarding AI-generated communications and how do these challenges vary based on the type of AI-generated communication (e.g., AI-powered chatbot, AI-generated transcripts or summaries of meetings)?\" and says these technologies have \"raised novel questions about their ability to comply with the applicable SEC and FINRA recordkeeping rules and whether such rules need to be updated.\" Notice 26-14 asks about \"supervising and recordkeeping communications that are primarily factual in nature and automatically generated without human intervention\". Also read: Notice 24-10 (2024-07-30), the policy \"Prohibiting Members From Recording FINRA Calls and Meetings\", which names AI tools that \"integrate with virtual meeting applications to record audio and video\". FINRA writes for broker-dealers. No FINRA or SEC page opened in that run states whether an AI note-taker's transcript or summary is a required record, and nothing was read on how SEC Rule 204-2 treats one for a registered adviser: that side is not established here. The instructor confirms this characterisation before the section is taught. Statement reworded 2026-12-10 (semester overhaul, Pass J, finding S3-P7-02): it said FINRA had \"asked twice\" about meeting transcripts and summaries, but the quoted text of Notice 26-14 names no transcript or summary, so each notice is now described in its own words and the link to an AI summary is the lesson's reading. The 2027 Annual Regulatory Oversight Report (2026-12-07) does not name notetakers or meeting transcripts in its AI or Books and Records topics, and says FINRA rules \"apply when firms use AI just as they would with any other technology\" (findings/P2-regulation.md, items A.2 and B.1; SOURCES src-finra2027)."
+  "notes": "Added 2026-12-08 (Pass E) from findings/P2-regulation.md item 3, all pages read on finra.org on 2026-12-07. Notice 25-07 asks: \"What are members' recordkeeping challenges regarding AI-generated communications and how do these challenges vary based on the type of AI-generated communication (e.g., AI-powered chatbot, AI-generated transcripts or summaries of meetings)?\" and says these technologies have \"raised novel questions about their ability to comply with the applicable SEC and FINRA recordkeeping rules and whether such rules need to be updated.\" Notice 26-14 asks about \"supervising and recordkeeping communications that are primarily factual in nature and automatically generated without human intervention\". Also read: Notice 24-10 (2024-07-30), the policy \"Prohibiting Members From Recording FINRA Calls and Meetings\", which names AI tools that \"integrate with virtual meeting applications to record audio and video\". FINRA writes for broker-dealers. No FINRA or SEC page opened in that run states whether an AI note-taker's transcript or summary is a required record, and nothing was read on how SEC Rule 204-2 treats one for a registered adviser: that side is not established here. The instructor confirms this characterisation before the section is taught. Statement reworded 2026-12-10 (semester overhaul, Pass J, finding S3-P7-02): it said FINRA had \"asked twice\" about meeting transcripts and summaries, but the quoted text of Notice 26-14 names no transcript or summary, so each notice is now described in its own words and the link to an AI summary is the lesson's reading. The 2027 Annual Regulatory Oversight Report (2026-12-07) does not name notetakers or meeting transcripts in its AI or Books and Records topics, and says FINRA rules \"apply when firms use AI just as they would with any other technology\" (findings/P2-regulation.md, items A.2 and B.1; SOURCES src-finra2027). READING WITHDRAWN 2026-12-25 (instructor decision 3.2): Notice 26-14's question ends \"without human intervention in content creation\" and its examples are account balances, margin notifications, order status, alerts and confirmations, so the page no longer reads it as covering an AI meeting summary."
+ },
+ {
+  "id": "sec-204-2-proposal",
+  "statement": "The SEC has proposed to except automated meeting transcripts and summaries shared only with those present from the adviser recordkeeping rule",
+  "value": "Release 34-107098, 91 FR 82466, published 2026-12-14; comments close 2027-02-12; excepts \"automated written transcriptions or summaries of oral communications sent or otherwise made available solely to persons who were present for such oral communications\"",
+  "unit": "",
+  "applies_to": [
+   "session-3"
+  ],
+  "source_url": "https://www.federalregister.gov/d/2026-25395",
+  "source_title": "Federal Register, 14 December 2026",
+  "retrieved": "2026-12-25",
+  "confidence": "H",
+  "volatility": "high",
+  "reverify_before": "each-session",
+  "retired_values": [],
+  "notes": "Added 2026-12-25 on instructor decision 3.1. Check for a final rule or a re-opened comment period before each session."
  },
  {
   "id": "ai-policy-requirement",

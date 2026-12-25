@@ -14,7 +14,7 @@
   "timing": {
     "rows": {
       "BUS ADM X433.4 · Session 1": {
-        "title": "Prediction, Model Tiers, and the Cost of Using Them",
+        "title": "Prediction, Confident Errors, and What Never Enters a Tool",
         "min": 6,
         "apx": false
       },
@@ -226,7 +226,7 @@
       "num": "00",
       "data_nav": "Start",
       "eyebrow": "BUS ADM X433.4 · Session 1",
-      "heading": "Prediction, Model Tiers, and the Cost of Using Them",
+      "heading": "Prediction, Confident Errors, and What Never Enters a Tool",
       "is_toc": false,
       "is_appendix": false,
       "tier": null,

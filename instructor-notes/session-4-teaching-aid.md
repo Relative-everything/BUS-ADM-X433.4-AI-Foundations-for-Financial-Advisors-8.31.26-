@@ -19,7 +19,7 @@ Colour lanes in the PDF: blue = work the page (core); dashed blue = an appendix 
 11. **0:50 API box.** LIVE API: **1 · See the request**, then **2 · Send**. (page 2, D) "This is all that leaves the laptop." Tokens in, tokens out, the cost line. The box's note says "Prompt D from §03"; Prompt D is now in section 02.
 12. **0:56 D3 s4.** SIX LOCKS, 9 min. First pass on Document 4C: lock 2 on paper; locks 1, 3 and 4 still to get in writing; 5 and 6 the paragraph does not say. Verdict for the Coles' firm: not yet. Then pick a data card and answer the locks for the tool you use. Lock 4: the vendor's 48 hours sits inside the 72 the rule makes the firm's policies require.
 13. **1:05 Lecture 3.** Approved means on paper. Vendor review is custodian review. An officer with authority signs, never you. Under Regulation S-P the duty to oversee the vendor is the firm's. Page 3, E3.
-14. **1:07 §03 sRSP.** POLL 3, the breach-deadline poll, first. Everyone picks one of five events. NEVER SKIP. Key the counts into the boxes. **No event is marked right or wrong**: read the notice date each gives (event 1 Day 30, events 2 and 3 Day 33, event 4 Day 39, event 5 Day 51). If ahead, open the fold **The Two Clocks** (marked "Then, if there is time", 3 min): Day 3 and Day 30. Say the rule from page 2, G.
+14. **1:07 §03 sRSP.** POLL 3, the breach-deadline poll, first. Everyone picks one of five events. NEVER SKIP. Key the counts into the boxes. **The key is a range (your decision 4.3): event 2, Day 33, is the latest start the words allow; event 1, Day 30, is the cautious plan; event 3 gives the right date from the wrong event; events 4 and 5 are late on any reading.**: read the notice date each gives (event 1 Day 30, events 2 and 3 Day 33, event 4 Day 39, event 5 Day 51). If ahead, open the fold **The Two Clocks** (marked "Then, if there is time", 3 min): Day 3 and Day 30. Say the rule from page 2, G.
 15. **1:15 Story.** The adviser you know who had a breach. (page 2, G) Three minutes, no name, no firm. End on: which day did their clock start, and who owned the date?
 16. **1:18 Break.** BREAK, 10 minutes, as the page's minutes table has it. Post "back at" a clock time, in their time zone. Keep it for rest, not one-to-one tech support. The marks on this page do not count it.
 17. **1:18 §04 s7.** THE RECORD. Six records, A or B, one at a time. GATE record 3: a summary cannot be re-checked. **Check record 6's citation**: NOT FOUND. **Why slot 1 to 4**: no rule lists the four. **Copy the record block** (the fold "Take this with you"), then **As a skill**.
@@ -61,7 +61,7 @@ Colour lanes in the PDF: blue = work the page (core); dashed blue = an appendix 
 
 **Answers**
 - Bridge b, a, d, c · Case 4: C, B, 72 hours · §02 "In how many is the SEC or FINRA setting a new requirement for AI?": 0 of these six; lanes 1-3, 4-5, 6
-- §02 Prompt D: 9 of 9; D1 the note: all 8 · §03 no event keyed: Day 30, 33, 33, 39, 51
+- §02 Prompt D: 9 of 9; D1 the note: all 8 · §03 events 1 and 2 defensible (Day 30, Day 33); 3 same date; 4 and 5 late (Day 39, Day 51)
 - §04 B B B B A A; record 6 NOT FOUND · §05 send off a, ask b, always allow c · D9 call c · D4 about 61
 - §06 70 against 19; shared by 12 saves 41, tips at 3 · §07 78%; vague 1, 2, 4, 6
 
@@ -95,7 +95,7 @@ Colour lanes in the PDF: blue = work the page (core); dashed blue = an appendix 
 **G · 1:07 · §03 cues.** The two clocks, and your story.
 - **Said once, in the rule's words** (FACTS:reg-sp-compliance): the firm tells each affected client "as soon as practicable, but not later than 30 days, after becoming aware that unauthorized access to or use of customer information has occurred or is reasonably likely to have occurred". The firm's policies and procedures "must be reasonably designed to ensure service providers take appropriate measures to" notify it "as soon as possible, but no later than 72 hours after becoming aware that a breach in security has occurred resulting in unauthorized access to a customer information system maintained by the service provider" (17 CFR 248.30(a)(5)(i)). The rule sets no clock for telling a chief compliance officer: that window is the firm's own choice. In force for every covered firm: 3 December 2025 for larger entities, 3 June 2026 for smaller ones.
 - **Two clocks, two holders.** The 72 hours are something the firm's policies must secure from a service provider; the 30 days are the firm's own. The firm, not the individual adviser, oversees the vendor.
-- **No key to read aloud.** The page marks no event right or wrong. Read the date each event gives: counsel's letter (event 4) feels careful and gives Day 39, six days after the date the log gives and nine after the date the open folder gives. Whether the 30 days start at event 1 or event 2 is your open question (run sheet, "Check before teaching", item 3).
+- **The key is a range.** The key is a range (your decision 4.3): event 2, Day 33, is the latest start the words allow; event 1, Day 30, is the cautious plan; event 3 gives the right date from the wrong event; events 4 and 5 are late on any reading. Read the date each event gives: counsel's letter (event 4) feels careful and gives Day 39, six days after the date the log gives and nine after the date the open folder gives. Whether the 30 days start at event 1 or event 2 is your open question (run sheet, "Check before teaching", item 3).
 - STORY **The adviser you know who had a breach recently.** Tell it after the key and before the break. No name, no firm. End on: which day did their clock start, and who owned the date?
 
 **B · 1:35 · 4 min.** Live: hidden text in a document.
@@ -113,7 +113,7 @@ Colour lanes in the PDF: blue = work the page (core); dashed blue = an appendix 
 - Bridge, optional, **0:03 s0.** The page's four questions as one poll; keys b, a, d, c; its decision rule is in the polls file.
 - 1 **0:20 §02.** Rank four by legal force over a US adviser's AI use. Regulation S-P first, the withdrawn proposal last; the middle two are not keyed.
 - 2 **Appendix D1, only if taken.** Select every phrase that still points to her or is a confidence. Lands all eight.
-- 3 **1:07 §03.** Which moment started the firm's 30 days? Not keyed: the page marks no event right or wrong. Not anonymous: the smallest group opens the defence in §06.
+- 3 **1:07 §03.** Which moment started the firm's 30 days? Keyed: 1 and 2 defensible, 4 and 5 late. Not anonymous: the smallest group opens the defence in §06.
 - 4 **2:15 §07.** What share of RIAs said their firm has no written AI policy? Lands 75% or more: 78%. Launch it before scrolling to §07.
 
 **E · Lecture cards.** Two minutes each. Tie the page back to planning.

@@ -253,9 +253,9 @@ author:         Anthropic
 publisher:      Claude Platform Docs
 link:           https://platform.claude.com/docs/en/build-with-claude/context-windows
 published:      not applicable
-last_retrieved: 2026-12-07
+last_retrieved: 2026-12-25
 last_verified:
-retrieval_note: Pass I, 2026-12-11: Session 2's bridge no longer cites this record; Appendix B4 rests on the definition read on 2026-12-07 (FACTS context-window-definition: "the system prompt, every message and document in the request, tool definitions"), so the session-2 retrieval date is that read. Fetched in full 2026-09-13 for the session-2 retrieval bridge. Three sentences carry the lesson's claims. On contents, everything in the request counts toward the context window, the system prompt, every message including tool results, images and documents, and the tool definitions. On accumulation, each turn's input phase contains all previous conversation history plus the current user message, and previous turns are preserved completely. On degradation, as token count grows, accuracy and recall degrade, a phenomenon the page names context rot. The page adds that chat interfaces such as claude.ai can manage the window on a rolling first-in, first-out basis. Merged on 2026-10-27 with src-anthropic-context, a second record of this same page that session-4 cited: its 2026-09-27 read opened the 100K (11 May 2023) and 200K (21 November 2023) announcements and the 1M announcement of 12 August 2025, now at claude.com/blog/1m-context; the 100K post writes 9K, not 9,000. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-07: (semester overhaul, Phase 2 research) page read in full; the definition is unchanged and the page now names context rot (FACTS context-window-definition). Audit 2026-12-08: (semester overhaul, pass B, Session 0.1 rebuild) last_retrieved.session-0.1 moved to 2026-12-07: page read in full 2026-12-07 (findings/P2-anthropic.md A17); the Session 0.1 definition is unchanged.
+retrieval_note: Pass I, 2026-12-11: Session 2's bridge no longer cites this record; Appendix B4 rests on the definition read on 2026-12-07 (FACTS context-window-definition: "the system prompt, every message and document in the request, tool definitions"), so the session-2 retrieval date is that read. Fetched in full 2026-09-13 for the session-2 retrieval bridge. Three sentences carry the lesson's claims. On contents, everything in the request counts toward the context window, the system prompt, every message including tool results, images and documents, and the tool definitions. On accumulation, each turn's input phase contains all previous conversation history plus the current user message, and previous turns are preserved completely. On degradation, as token count grows, accuracy and recall degrade, a phenomenon the page names context rot. The page adds that chat interfaces such as claude.ai can manage the window on a rolling first-in, first-out basis. Merged on 2026-10-27 with src-anthropic-context, a second record of this same page that session-4 cited: its 2026-09-27 read opened the 100K (11 May 2023) and 200K (21 November 2023) announcements and the 1M announcement of 12 August 2025, now at claude.com/blog/1m-context; the 100K post writes 9K, not 9,000. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-07: (semester overhaul, Phase 2 research) page read in full; the definition is unchanged and the page now names context rot (FACTS context-window-definition). Audit 2026-12-08: (semester overhaul, pass B, Session 0.1 rebuild) last_retrieved.session-0.1 moved to 2026-12-07: page read in full 2026-12-07 (findings/P2-anthropic.md A17); the Session 0.1 definition is unchanged. Re-read 2026-12-25 for the Session 3 use: the claim still holds.
 confidence:     H
 kind:           evidence
 moving_target:  true
@@ -265,7 +265,7 @@ scope:          What the context window contains, how turns accumulate, that all
 used_for.session-2: Appendix B4, "the rest of the window" in the list of what can differ between two runs: earlier turns, an attached file and a tool result are all part of the context window
 used_for.session-1: the definition of the context window, all the text the model can reference when generating a response, the response itself included, which is not the box you type in (Appendix A2, the glossary card, and the opening recall, item 1: one window per chat)
 used_for.session-3: what the context window is, all the text the model can reference when generating a response, the response itself included, and that everything attached and the conversation so far counts, in Appendix C2 and in the glossary card's row carried from the setup page
-last_retrieved.session-3: 2026-10-11
+last_retrieved.session-3: 2026-12-25
 figures.session-3: none typed; the C2 bullet and the glossary row paraphrase the page's first sentence and its sentence on what counts (FACTS context-window-definition, read in full 2026-10-11)
 last_retrieved.session-2: 2026-12-07
 figures.session-2: none typed; Appendix B4 paraphrases the page's sentence on what the window contains: earlier turns, an attached file and a tool result (FACTS context-window-definition, read in full 2026-12-07)
@@ -308,7 +308,7 @@ link:           https://www.federalregister.gov/documents/2024/06/03/2024-11116/
 published:      2024-05-16
 last_retrieved: 2026-12-08
 last_verified:
-retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Adopted 16 May 2024; published 3 June 2024 at 89 FR 47688. Link filled with the Federal Register document. Audit 2026-11-29: host not reachable from this build and not re-searched, being a stable identifier (DOI, statute, regulation, government or archive publication, or a fixed video); last confirmed 2026-10-27. Audit 2026-12-07: (semester overhaul, Phase 2 research) the same final rule was read in full on govinfo.gov (89 FR 47688, https://www.govinfo.gov/content/pkg/FR-2024-06-03/html/2024-11116.htm), not at this record's federalregister.gov link, whose full-text pages redirect to a host the build cannot reach; no retrieval date is written for a different URL. 17 CFR 248.30(a)(4)(iii) and (a)(5)(i) are quoted in FACTS reg-sp-compliance. Audit 2026-12-09 (semester overhaul, Pass F, Session 4 rebuild): rule text read 2026-12-08 on govinfo and the Federal Register API (findings/P5-batch-4.md). Scope rewritten to the quoted text: the 72 hours is what the firm's policies must be reasonably designed to ensure of a service provider, not a duty the rule places on the vendor directly.
+retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Adopted 16 May 2024; published 3 June 2024 at 89 FR 47688. Link filled with the Federal Register document. Audit 2026-11-29: host not reachable from this build and not re-searched, being a stable identifier (DOI, statute, regulation, government or archive publication, or a fixed video); last confirmed 2026-10-27. Audit 2026-12-07: (semester overhaul, Phase 2 research) the same final rule was read in full on govinfo.gov (89 FR 47688, https://www.govinfo.gov/content/pkg/FR-2024-06-03/html/2024-11116.htm), not at this record's federalregister.gov link, whose full-text pages redirect to a host the build cannot reach; no retrieval date is written for a different URL. 17 CFR 248.30(a)(4)(iii) and (a)(5)(i) are quoted in FACTS reg-sp-compliance. Audit 2026-12-09 (semester overhaul, Pass F, Session 4 rebuild): rule text read 2026-12-08 on govinfo and the Federal Register API (findings/P5-batch-4.md). Scope rewritten to the quoted text: the 72 hours is what the firm's policies must be reasonably designed to ensure of a service provider, not a duty the rule places on the vendor directly. 17 CFR 248.3 READ 2026-12-25 on govinfo.gov (CFR 2024 edition): (t)(1) "Nonpublic personal information means: (i) Personally identifiable financial information; and (ii) Any list, description, or other grouping of consumers ... that is derived using any personally identifiable financial information that is not publicly available information"; (u)(1) "Personally identifiable financial information means any information: (i) A consumer provides to you to obtain a financial product or service from you; (ii) About a consumer resulting from any transaction involving a financial product or service between you and a consumer; or (iii) You otherwise obtain about a consumer in connection with providing a financial product or service to that consumer." Session 1's glossary row follows these words.
 confidence:     H
 kind:           evidence
 moving_target:  false
@@ -757,6 +757,28 @@ used_for.session-3: its question on members' recordkeeping challenges with AI-ge
 last_retrieved.session-3: 2026-12-07
 ```
 
+## src-finra2410
+
+```source
+title:          Regulatory Notice 24-10: FINRA reminds members that recording of calls with FINRA staff is not permitted
+author:         Financial Industry Regulatory Authority
+publisher:      FINRA
+link:           https://www.finra.org/rules-guidance/notices/24-10
+published:      2024-07-30
+last_retrieved: 2026-12-25
+last_verified:  
+retrieval_note: Read 2026-12-25. Members may not record calls, meetings or conversations with FINRA staff in connection with exams, investigations or other oversight, "including use of any audio or video recording technologies that enable automated capture of the content". Added on instructor decision 3.5 (2026-12-12).
+content_changed: 
+confidence:     H
+kind:           authority
+moving_target:  false
+figure_class:   none
+scope:          Recording conversations with FINRA staff.
+used_for.session-3: that a note-taker must not join a call with FINRA staff (Appendix C8)
+last_retrieved.session-3: 2026-12-25
+figures.session-3: none
+```
+
 ## src-advisor360-2026
 
 ```source
@@ -1067,16 +1089,18 @@ used_for.session-3: the Session 4 reading card (the assigned reading on the read
 title:          Code of Ethics and Standards of Conduct
 author:         CFP Board
 publisher:      Certified Financial Planner Board of Standards, Inc.
-link:           https://www.cfp.net/-/media/files/cfp-board/standards-and-ethics/cfp-code-and-standards.pdf
+link: https://www.cfp.net/ethics/code-of-ethics-and-standards-of-conduct
 published:      2019-10-01
-last_retrieved: [UNVERIFIED, needs source]
+last_retrieved: 2026-12-25
 last_verified:
-retrieval_note: NOT RETRIEVED. cfp.net is egress-blocked from this build environment (2026-09-25). Standard A.14's name and its reasonable-care duty are carried from the instructor's own run sheet for the 2026-09-21 session, which names Standards A.9 and A.14 at high confidence from the Code itself; the wording on the session-4 page is a paraphrase, not a quotation, and the chip is M until the page is read. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Effective 1 October 2019; Standard A.14's title reads "and", not "or". Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read.
-confidence:     M
+retrieval_note: NOT RETRIEVED. cfp.net is egress-blocked from this build environment (2026-09-25). Standard A.14's name and its reasonable-care duty are carried from the instructor's own run sheet for the 2026-09-21 session, which names Standards A.9 and A.14 at high confidence from the Code itself; the wording on the session-4 page is a paraphrase, not a quotation, and the chip is M until the page is read. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Effective 1 October 2019; Standard A.14's title reads "and", not "or". Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read. READ 2026-12-25 on cfp.net (the earlier link was a PDF). Standard A.9, Confidentiality and Privacy: disclosure is allowed "To a CFP Professional's Firm or other persons with whom the CFP professional is providing services to or for the client, when necessary to perform those services"; the professional "must take reasonable steps to protect the security of non-public personal information about any client". Raised to H on that read.
+confidence: H
 kind:           evidence
 moving_target:  false
 scope:          Standard A.14, Duties When Selecting, Using, and Recommending Technology: a CFP professional must exercise reasonable care and judgment when selecting, using or recommending technology in providing professional services. Standard A.9, Confidentiality and Privacy.
 used_for.session-4: Standard A.14, reasonable care in selecting and using technology (Appendix D3)
+used_for.session-3: the two halves of Standard A.9 on sharing and protecting client information (Appendix C8)
+last_retrieved.session-3: 2026-12-25
 ```
 
 ## src-sec-withdraw
@@ -1205,8 +1229,8 @@ author:         Anthropic
 publisher:      Claude Platform Docs
 link:           https://platform.claude.com/docs/en/models/overview
 published:      not applicable
-last_retrieved: 2026-12-07
-retrieval_note: Re-fetched 2026-09-13 at the page's current address for session-2 §01. Every Claude model ID is a pinned snapshot, including the dateless IDs from the 4.6 generation on; Fable 5.1 is the current flagship at $10 / $50 per MTok and Fable 5 is listed as a legacy model, still available. Audit 2026-10-27 (fetched in full): verified with corrections. Until this audit the scope named Haiku 4.5 at 200K as the fourth current model; the page now lists Haiku 5.5 at 1M and Haiku 4.5 among the legacy models. Same page as src-anthropic-models-overview (that record's address redirects here); the two records are not merged because the other one is cited only by session-5, which this pass does not touch. Audit 2026-11-14 (fetched in full): Claude Fable 5.2 (claude-fable-5-2, not sooner than 9 November 2027) replaced Fable 5.1 as the first of the four latest models; 1M context and 128K output on all four. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-07: (semester overhaul, Phase 2 research) models overview read in full; 1M context and 128K output unchanged for the four current models (FACTS claude-context-window). Audit 2026-12-08: (semester overhaul, pass B, Session 0.1 rebuild) last_retrieved.session-0.1 moved to 2026-12-07: models overview read in full 2026-12-07 (findings/P2-anthropic.md A8); 1M context unchanged.
+last_retrieved: 2026-12-25
+retrieval_note: Re-fetched 2026-09-13 at the page's current address for session-2 §01. Every Claude model ID is a pinned snapshot, including the dateless IDs from the 4.6 generation on; Fable 5.1 is the current flagship at $10 / $50 per MTok and Fable 5 is listed as a legacy model, still available. Audit 2026-10-27 (fetched in full): verified with corrections. Until this audit the scope named Haiku 4.5 at 200K as the fourth current model; the page now lists Haiku 5.5 at 1M and Haiku 4.5 among the legacy models. Same page as src-anthropic-models-overview (that record's address redirects here); the two records are not merged because the other one is cited only by session-5, which this pass does not touch. Audit 2026-11-14 (fetched in full): Claude Fable 5.2 (claude-fable-5-2, not sooner than 9 November 2027) replaced Fable 5.1 as the first of the four latest models; 1M context and 128K output on all four. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-07: (semester overhaul, Phase 2 research) models overview read in full; 1M context and 128K output unchanged for the four current models (FACTS claude-context-window). Audit 2026-12-08: (semester overhaul, pass B, Session 0.1 rebuild) last_retrieved.session-0.1 moved to 2026-12-07: models overview read in full 2026-12-07 (findings/P2-anthropic.md A8); 1M context unchanged. Re-read 2026-12-25 for the Session 3 use: the claim still holds.
 last_verified:
 confidence:     H
 kind:           evidence
@@ -1222,7 +1246,7 @@ last_retrieved.session-2: 2026-10-11
 figures.session-2: none typed; the version item paraphrases the page's statement that every model ID is a pinned snapshot
 used_for.session-1: the 1M-token context window of the current Claude models (Appendix A2)
 used_for.session-3: the 1M-token context window of the current Claude models, beside the 200,000-token rule of thumb from 2024 (Appendix C2)
-last_retrieved.session-3: 2026-10-11
+last_retrieved.session-3: 2026-12-25
 figures.session-3: 1M tokens of context on the current Claude models (FACTS claude-context-window, read in full 2026-10-11)
 last_retrieved.session-1: 2026-10-11
 figures.session-1: context window of 1M tokens on Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5 (FACTS claude-context-window, read in full 2026-10-11)
@@ -1314,7 +1338,7 @@ link:           https://support.microsoft.com/en-us/microsoft-copilot/privacy-fa
 published:      not applicable
 last_retrieved: 2026-12-08
 last_verified:
-retrieval_note: NOT RETRIEVED. support.microsoft.com is egress-blocked from this build environment (2026-09-27). The figures in scope come from search-engine summaries of this FAQ and of "Conversation history in Microsoft Copilot", which is why the confidence is M. Read both pages before teaching the numbers. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. The setting is named Training on conversation activity (and Training on voice conversations) on Microsoft's privacy-controls page; the takes-effect-within-30-days clause is on no returned page and is dropped. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read. Audit 2026-12-09 (semester overhaul, Pass F, Session 4 rebuild): FAQ and sibling privacy pages read on 2026-12-08 (findings/P5-batch-4.md; browser-read-results.md A18). The record described the retired app; scope rewritten. The current app's retention period is an open gap, marked on the page.
+retrieval_note: NOT RETRIEVED. support.microsoft.com is egress-blocked from this build environment (2026-09-27). The figures in scope come from search-engine summaries of this FAQ and of "Conversation history in Microsoft Copilot", which is why the confidence is M. Read both pages before teaching the numbers. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. The setting is named Training on conversation activity (and Training on voice conversations) on Microsoft's privacy-controls page; the takes-effect-within-30-days clause is on no returned page and is dropped. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read. Audit 2026-12-09 (semester overhaul, Pass F, Session 4 rebuild): FAQ and sibling privacy pages read on 2026-12-08 (findings/P5-batch-4.md; browser-read-results.md A18). The record described the retired app; scope rewritten. The current app's retention period is an open gap, marked on the page. Re-read 2026-12-25 (instructor decision 4.6): the two pages for the app available since 18 August 2026 (support.microsoft.com privacy/microsoft-copilot/overview and activity-history) state no keeping period. The older app's FAQ gives 18 months and tells users to sign in to the updated app by 31 December 2026 to keep their chats.
 confidence:     M
 kind:           evidence
 moving_target:  true
@@ -1904,7 +1928,7 @@ link:           https://platform.claude.com/docs/en/agents-and-tools/agent-skill
 published:      not applicable
 last_retrieved: 2026-10-27
 last_verified:
-retrieval_note: Opened directly on 2026-09-27. Audit 2026-10-27 (fetched in full): verified with corrections. Page title is now Agent Skills; the name and description limits and the plan list are verbatim; the page has added reserved words (anthropic, claude) and a no-XML rule for the frontmatter. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-08: (semester overhaul, pass B, Session 0.1 rebuild) last_retrieved.session-0.1 moved to 2026-12-08: page read in full 2026-12-08 (findings/P5-batch-2.md); the Session 0.1 defect hunt was keyed to its name and description rules.
+retrieval_note: Opened directly on 2026-09-27. Audit 2026-10-27 (fetched in full): verified with corrections. Page title is now Agent Skills; the name and description limits and the plan list are verbatim; the page has added reserved words (anthropic, claude) and a no-XML rule for the frontmatter. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-08: (semester overhaul, pass B, Session 0.1 rebuild) last_retrieved.session-0.1 moved to 2026-12-08: page read in full 2026-12-08 (findings/P5-batch-2.md); the Session 0.1 defect hunt was keyed to its name and description rules. Added 2026-12-25 (instructor decision 0.1.2): the Help Center article "Use Skills in Claude" (support.claude.com/en/articles/12512180, read the same day) says skills are available on Free, Pro, Max, Ultra, Team and Enterprise plans and that Free users can "upload your own from your skills list"; the developer documentation omits Free for custom upload. The page follows the Help Center until a Free account is tried.
 confidence:     H
 kind:           evidence
 moving_target:  true
@@ -2092,17 +2116,42 @@ used_for.session-4: the loop cards in the then-and-now deck and the second stale
 title:          Books and records to be maintained by investment advisers, 17 CFR 275.204-2
 author:         U.S. Securities and Exchange Commission
 publisher:      Code of Federal Regulations
-link:           https://www.ecfr.gov/current/title-17/chapter-II/part-275/section-275.204-2
+link: https://www.govinfo.gov/content/pkg/CFR-2024-title17-vol5/pdf/CFR-2024-title17-vol5-sec275-204-2.pdf
 published:      not applicable
-last_retrieved: 2026-12-08
+last_retrieved: 2026-12-25
 last_verified:
-retrieval_note: NOT RETRIEVED. ecfr.gov, law.cornell.edu and govinfo.gov are egress-blocked from this build environment (2026-09-27). The rule's citation is certain; its wording as stated in scope is from the maintainer's knowledge of the rule and is why the confidence is M. Read paragraph (a)(7) and paragraph (e)(1) before teaching them as settled. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): unreachable. Audit 2026-11-29: host not reachable from this build and not re-searched, being a stable identifier (DOI, statute, regulation, government or archive publication, or a fixed video); last confirmed 2026-10-27. Audit 2026-12-09 (semester overhaul, Pass F, Session 4 rebuild): paragraphs (a)(7) and (e)(1) read on 2026-12-08 in the govinfo annual edition revised as of 1 April 2025 (https://www.govinfo.gov/content/pkg/CFR-2025-title17-vol5/xml/CFR-2025-title17-vol5-sec275-204-2.xml; findings/P5-batch-1.md); the scope matches. Whether the section changed after that edition was not read. This supersedes the NOT RETRIEVED opening above.
-confidence:     M
+retrieval_note: NOT RETRIEVED. ecfr.gov, law.cornell.edu and govinfo.gov are egress-blocked from this build environment (2026-09-27). The rule's citation is certain; its wording as stated in scope is from the maintainer's knowledge of the rule and is why the confidence is M. Read paragraph (a)(7) and paragraph (e)(1) before teaching them as settled. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): unreachable. Audit 2026-11-29: host not reachable from this build and not re-searched, being a stable identifier (DOI, statute, regulation, government or archive publication, or a fixed video); last confirmed 2026-10-27. Audit 2026-12-09 (semester overhaul, Pass F, Session 4 rebuild): paragraphs (a)(7) and (e)(1) read on 2026-12-08 in the govinfo annual edition revised as of 1 April 2025 (https://www.govinfo.gov/content/pkg/CFR-2025-title17-vol5/xml/CFR-2025-title17-vol5-sec275-204-2.xml; findings/P5-batch-1.md); the scope matches. Whether the section changed after that edition was not read. This supersedes the NOT RETRIEVED opening above. READ 2026-12-25 on govinfo.gov (CFR 2024 edition): (a)(7) "Originals of all written communications received and copies of all written communications sent by such investment adviser relating to: (i) Any recommendation made or proposed to be made and any advice given or proposed to be given"; (e)(1) kept "for a period of not less than five years from the end of the fiscal year during which the last entry was made on such record". Raised to H on that read.
+confidence: H
 kind:           authority
 moving_target:  false
 scope:          Paragraph (a)(7): originals of written communications received and copies of those sent relating to any recommendation made or proposed or any advice given or proposed; paragraph (e)(1): kept for not less than five years from the end of the fiscal year of the last entry, the first two years in an appropriate office of the adviser.
 used_for.session-4: the rule behind the prompt-as-sent slot of the record (§04)
 used_for.case-1: that the firm keeps copies of the written communications it sends that relate to advice, paragraph (a)(7), beside the workflow's readme (section 4)
+used_for.session-3: the adviser rule on written communications and its five years (Appendix C9)
+last_retrieved.session-3: 2026-12-25
+```
+
+## src-sec-34-107098
+
+```source
+title:          Proposed amendments to the adviser and broker-dealer recordkeeping rules, Release No. 34-107098, 91 FR 82466
+author:         U.S. Securities and Exchange Commission
+publisher:      Federal Register
+link:           https://www.federalregister.gov/d/2026-25395
+published:      2026-12-14
+last_retrieved: 2026-12-25
+last_verified:  
+retrieval_note: Read 2026-12-25 on govinfo.gov. Proposes to except "automated written transcriptions or summaries of oral communications sent or otherwise made available solely to persons who were present for such oral communications"; sending one to someone not present, or annotating it, "would constitute a ... separate written communication". Comments close 2027-02-12. Added on instructor decision 3.1 (2026-12-12). A proposal, not a rule.
+content_changed: 
+confidence:     H
+kind:           authority
+moving_target:  true
+figure_class:   none
+scope:          The SEC's December 2026 proposal on what written communications an adviser must keep.
+used_for.session-3: the proposed exception for automated transcripts and summaries (Appendix C9)
+last_retrieved.session-3: 2026-12-25
+figures.session-3: none
+recheck_before: any teaching of session-3 Appendix C9
 ```
 
 ## src-finra-4511
@@ -2111,12 +2160,12 @@ used_for.case-1: that the firm keeps copies of the written communications it sen
 title:          FINRA Rule 4511, General Requirements, and Exchange Act Rule 17a-4
 author:         Financial Industry Regulatory Authority
 publisher:      FINRA Rulebook
-link:           https://www.finra.org/rules-guidance/rulebooks/finra-rules/4511
+link: https://www.govinfo.gov/content/pkg/CFR-2024-title17-vol4/pdf/CFR-2024-title17-vol4-sec240-17a-4.pdf
 published:      not applicable
-last_retrieved: 2026-12-08
+last_retrieved: 2026-12-25
 last_verified:
-retrieval_note: NOT RETRIEVED. finra.org is egress-blocked from this build environment (2026-09-27). The rules' citations are certain; the periods in scope are from the maintainer's knowledge and are why the confidence is M. A broker-dealer's correspondence period differs from an adviser's, so the page never states one number for both. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Supplement: FINRA's SEA Rule 17a-4 and Related Interpretations page, which carries the retention periods the scope states. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Audit 2026-12-09 (semester overhaul, Pass F, Session 4 rebuild): Rule 4511 read on finra.org and 17 CFR 240.17a-4(b)(4) on govinfo (annual edition revised 1 April 2025, https://www.govinfo.gov/content/pkg/CFR-2025-title17-vol4/xml/CFR-2025-title17-vol4-sec240-17a-4.xml) on 2026-12-08 (findings/P5-batch-2.md). The three-year period is 17a-4(b)(4), "not less than three years, the first two years in an easily accessible place"; Rule 4511 points to it.
-confidence:     M
+retrieval_note: NOT RETRIEVED. finra.org is egress-blocked from this build environment (2026-09-27). The rules' citations are certain; the periods in scope are from the maintainer's knowledge and are why the confidence is M. A broker-dealer's correspondence period differs from an adviser's, so the page never states one number for both. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Supplement: FINRA's SEA Rule 17a-4 and Related Interpretations page, which carries the retention periods the scope states. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Audit 2026-12-09 (semester overhaul, Pass F, Session 4 rebuild): Rule 4511 read on finra.org and 17 CFR 240.17a-4(b)(4) on govinfo (annual edition revised 1 April 2025, https://www.govinfo.gov/content/pkg/CFR-2025-title17-vol4/xml/CFR-2025-title17-vol4-sec240-17a-4.xml) on 2026-12-08 (findings/P5-batch-2.md). The three-year period is 17a-4(b)(4), "not less than three years, the first two years in an easily accessible place"; Rule 4511 points to it. 17 CFR 240.17a-4(b)(4) READ 2026-12-25 on govinfo.gov: "for a period of not less than three years, the first two years in an easily accessible place", originals of all communications received and copies of all communications sent relating to the business. The three years come from the Exchange Act rule, not from FINRA Rule 4511, and both pages now say so (instructor decision 4.7).
+confidence: H
 kind:           authority
 moving_target:  false
 scope:          Members must make and preserve books and records under FINRA rules, the Exchange Act and its rules, in a format consistent with Exchange Act Rule 17a-4; records with no stated period are kept at least six years; correspondence under Rule 17a-4(b)(4) for three years, the first two in an easily accessible place.
@@ -2129,16 +2178,17 @@ used_for.session-4: the broker-dealer counterpart of the books-and-records rule 
 title:          Commission Interpretation Regarding Standard of Conduct for Investment Advisers, Release IA-5248
 author:         U.S. Securities and Exchange Commission
 publisher:      SEC
-link:           https://sec.gov/rules/interp/2019/ia-5248.pdf
+link:           https://www.govinfo.gov/content/pkg/FR-2019-07-12/html/2019-12208.htm
 published:      2019-06-05
-last_retrieved: [UNVERIFIED, needs source]
+last_retrieved: 2026-12-25
 last_verified:
-retrieval_note: NOT RETRIEVED. sec.gov is egress-blocked from this build environment (2026-09-27). The release's existence, date and number are certain; the characterisation in scope is from the maintainer's knowledge and is why the confidence is M. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Adopted 5 June 2019; Federal Register 12 July 2019. Scope reworded to the release's own terms. Audit 2026-11-29: host not reachable from this build and not re-searched, being a stable identifier (DOI, statute, regulation, government or archive publication, or a fixed video); last confirmed 2026-10-27. Audit 2026-12-08 (semester overhaul, Phase 5 batch 3): sec.gov still refused; the same release read in full in the Federal Register at govinfo (84 FR 33669). "A reasonable basis the adviser can show" is not its wording; the two Session 4 sentences now quote the release.
-confidence:     M
+retrieval_note: NOT RETRIEVED. sec.gov is egress-blocked from this build environment (2026-09-27). The release's existence, date and number are certain; the characterisation in scope is from the maintainer's knowledge and is why the confidence is M. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Adopted 5 June 2019; Federal Register 12 July 2019. Scope reworded to the release's own terms. Audit 2026-11-29: host not reachable from this build and not re-searched, being a stable identifier (DOI, statute, regulation, government or archive publication, or a fixed video); last confirmed 2026-10-27. Audit 2026-12-08 (semester overhaul, Phase 5 batch 3): sec.gov still refused; the same release read in full in the Federal Register at govinfo (84 FR 33669). "A reasonable basis the adviser can show" is not its wording; the two Session 4 sentences now quote the release. READ 2026-12-25 on govinfo.gov (84 FR 33669, 12 July 2019, the same interpretation; the earlier sec.gov link is refused from the build): "To meet its duty of loyalty, an adviser must make full and fair disclosure to its clients of all material facts relating to the advisory relationship." Raised to H on that read.
+confidence:     H
 kind:           authority
 moving_target:  false
 scope:          The fiduciary duty of care under the Advisers Act includes a duty to provide advice that is in the client's best interest, resting on a reasonable inquiry into the client and a reasonable belief that the advice is in the client's best interest, which is why the source behind an AI-assisted answer belongs in the file.
 used_for.session-4: the sentence quoted beside slot 3 of the record, "An investment adviser must have a reasonable belief that the advice it provides is in the best interest of the client based on the client's objectives" (section 04); the step from that belief to keeping the quoted source is labelled on the page as the lesson's inference
+used_for.session-1: the quoted duty to make full and fair disclosure of all material facts relating to the advisory relationship (section 06)
 ```
 
 ## src-advisers-206-4-7
@@ -2166,10 +2216,10 @@ title:          Model deprecations
 author:         Anthropic
 publisher:      Claude Platform Docs
 link:           https://platform.claude.com/docs/en/about-claude/model-deprecations
-published:      2026-11-23
-last_retrieved: 2026-12-07
+published: not applicable
+last_retrieved: 2026-12-25
 last_verified:
-retrieval_note: Pass I, 2026-12-11: Session 2's claims (the model id on its two captures; temperature removed in API version 2026-10-21) rest on the 2026-12-07 read recorded in FACTS claude-model-ids-and-retirements and claude-sampling-params-removed, so the session-2 retrieval date is that read; the earlier 2026-10-11 date predated the removal. OPENED on 2026-10-02 and RE-OPENED on 2026-10-04 (platform.claude.com is reachable from this build). On 2026-10-04 every date the page carried on 2026-10-02 was unchanged; the not-sooner-than dates of the current and legacy models were added to the scope for the §02 calendar's new rows. The published date is the page's most recent deprecation announcement (Claude Sonnet 4.5, 30 September 2026); the page is updated in place with every announcement. RE-OPENED in full on 2026-10-12, after FACTS claude-model-ids-and-retirements read it in full on 2026-10-11: every date in the §02 calendar is unchanged, and the table now also lists claude-haiku-5-5 (Active, not sooner than 7 October 2027), with claude-haiku-4-5-20251001 still Active and not sooner than 15 October 2026. Audit 2026-10-27 (fetched in full): verified. Every one of the 24 dates, the lifecycle terms, the 60 days' notice and the testing advice match the live table; the page has added Mythos rows and an API parameter deprecations section (see scope). Audit 2026-11-14 (fetched in full): claude-fable-5-2 and claude-mythos-5-2 added, Active, not sooner than 9 November 2027; claude-fable-5-1 stays Active (1 September 2027); claude-sonnet-4-5-20250929 still retires 30 November 2026. Session 0.1 and Session 1 name Fable 5.2; the Session 2 sentence is dated October 2026 and the Session 5 calendar is a 12 October snapshot, both left as written (register). Later on 2026-11-14 the Session 5 §02 calendar gained the claude-fable-5-2 row and its source line reads opened 14 November 2026. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-07: (semester overhaul, Phase 2 research) page read in full. MOVED: claude-sonnet-4-5-20250929 is Retired (30 November 2026) and claude-opus-4-5-20251101 is Deprecated (23 November 2026, retiring 22 January 2027); FACTS claude-model-ids-and-retirements and claude-opus-4-5-retirement. last_retrieved is not advanced because Session 5 and Case 5 still state the retirement as upcoming. The registry pass read the page's markdown the same day: 25 rows in the lifecycle table (FACTS claude-model-lifecycle-table-2026-12) and "For publicly released models, Anthropic gives at least 60 days' notice before retirement."; the API parameter table removes temperature, top_p and top_k in API version 2026-10-21 (FACTS claude-sampling-params-removed). Audit 2026-12-08: (semester overhaul, pass B, Session 0.1 rebuild) last_retrieved.session-0.1 moved to 2026-12-07: deprecations page read in full 2026-12-07 (findings/P2-anthropic.md A9); Session 0.1 uses the four current model names only. Audit 2026-12-10: (semester overhaul, pass G, Session 5 and Case 5 rebuild) Session 5 and Case 5 now state the Sonnet 4.5 retirement in the past tense and quote the sentence the page carried when read in full on 2026-12-07 and 2026-12-08 ("Requests to retired models fail."), so last_retrieved is advanced to the 2026-12-07 read. published is the page's most recent announcement, "2026-11-23: Claude Opus 4.5 model" (findings/P5-batch-1.md). The table marks every unretired, undeprecated row Active and none Legacy; the Session 5 calendar uses the table's three words.
+retrieval_note: Pass I, 2026-12-11: Session 2's claims (the model id on its two captures; temperature removed in API version 2026-10-21) rest on the 2026-12-07 read recorded in FACTS claude-model-ids-and-retirements and claude-sampling-params-removed, so the session-2 retrieval date is that read; the earlier 2026-10-11 date predated the removal. OPENED on 2026-10-02 and RE-OPENED on 2026-10-04 (platform.claude.com is reachable from this build). On 2026-10-04 every date the page carried on 2026-10-02 was unchanged; the not-sooner-than dates of the current and legacy models were added to the scope for the §02 calendar's new rows. The published date is the page's most recent deprecation announcement (Claude Sonnet 4.5, 30 September 2026); the page is updated in place with every announcement. RE-OPENED in full on 2026-10-12, after FACTS claude-model-ids-and-retirements read it in full on 2026-10-11: every date in the §02 calendar is unchanged, and the table now also lists claude-haiku-5-5 (Active, not sooner than 7 October 2027), with claude-haiku-4-5-20251001 still Active and not sooner than 15 October 2026. Audit 2026-10-27 (fetched in full): verified. Every one of the 24 dates, the lifecycle terms, the 60 days' notice and the testing advice match the live table; the page has added Mythos rows and an API parameter deprecations section (see scope). Audit 2026-11-14 (fetched in full): claude-fable-5-2 and claude-mythos-5-2 added, Active, not sooner than 9 November 2027; claude-fable-5-1 stays Active (1 September 2027); claude-sonnet-4-5-20250929 still retires 30 November 2026. Session 0.1 and Session 1 name Fable 5.2; the Session 2 sentence is dated October 2026 and the Session 5 calendar is a 12 October snapshot, both left as written (register). Later on 2026-11-14 the Session 5 §02 calendar gained the claude-fable-5-2 row and its source line reads opened 14 November 2026. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-07: (semester overhaul, Phase 2 research) page read in full. MOVED: claude-sonnet-4-5-20250929 is Retired (30 November 2026) and claude-opus-4-5-20251101 is Deprecated (23 November 2026, retiring 22 January 2027); FACTS claude-model-ids-and-retirements and claude-opus-4-5-retirement. last_retrieved is not advanced because Session 5 and Case 5 still state the retirement as upcoming. The registry pass read the page's markdown the same day: 25 rows in the lifecycle table (FACTS claude-model-lifecycle-table-2026-12) and "For publicly released models, Anthropic gives at least 60 days' notice before retirement."; the API parameter table removes temperature, top_p and top_k in API version 2026-10-21 (FACTS claude-sampling-params-removed). Audit 2026-12-08: (semester overhaul, pass B, Session 0.1 rebuild) last_retrieved.session-0.1 moved to 2026-12-07: deprecations page read in full 2026-12-07 (findings/P2-anthropic.md A9); Session 0.1 uses the four current model names only. Audit 2026-12-10: (semester overhaul, pass G, Session 5 and Case 5 rebuild) Session 5 and Case 5 now state the Sonnet 4.5 retirement in the past tense and quote the sentence the page carried when read in full on 2026-12-07 and 2026-12-08 ("Requests to retired models fail."), so last_retrieved is advanced to the 2026-12-07 read. published is the page's most recent announcement, "2026-11-23: Claude Opus 4.5 model" (findings/P5-batch-1.md). The table marks every unretired, undeprecated row Active and none Legacy; the Session 5 calendar uses the table's three words. Re-read 2026-12-25 for the Session 3 use: the claim still holds.
 content_changed: 2026-10-12. The page lists Claude Haiku 5.5 (claude-haiku-5-5, not sooner than 7 October 2027), which the 2026-10-04 pull did not record; Claude Haiku 4.5 keeps its 15 October 2026 date but is no longer one of the four current models. DEPENDENT LESSON ELEMENTS, RESOLVED 2026-10-12: the session-5 §02 calendar gained a Haiku 5.5 row and moved Haiku 4.5 to the legacy rows, and the lineup bullet no longer counts the legacy models.
 confidence:     H
 kind:           evidence
@@ -2179,7 +2229,7 @@ recheck_before: each teaching of Session 5
 scope:          Anthropic's lifecycle terms (active, legacy, deprecated, retired); that deprecated models get a recommended replacement and a retirement date; that requests to retired models fail; at least 60 days' notice before a publicly released model is retired; the advice to test applications against the replacement well before the retirement date; and the dated table of retirements the §02 calendar draws: Claude 2, 2.1 and Sonnet 3 retired 21 July 2025; Sonnet 3.5 models 28 October 2025; Opus 3 5 January 2026; Sonnet 3.7 and Haiku 3.5 19 February 2026; Haiku 3 20 April 2026; Sonnet 4 and Opus 4 15 June 2026; Opus 4.1 5 August 2026; Sonnet 4.5 deprecated 30 September 2026 and retired 30 November 2026 with Sonnet 5.5 as the replacement; Opus 4.5 deprecated 23 November 2026 with retirement on 22 January 2027; current and legacy models carry a not-sooner-than date: Haiku 4.5 15 October 2026, Opus 4.6 5 February 2027, Sonnet 4.6 17 February 2027, Opus 4.7 16 April 2027, Opus 4.8 28 May 2027, Fable 5 9 June 2027, Sonnet 5 30 June 2027, Opus 5 24 July 2027, Fable 5.1 1 September 2027, Opus 5.5 22 September 2027, Sonnet 5.5 28 September 2027, Haiku 5.5 7 October 2027. Dates are for Anthropic-operated platforms; partner platforms set their own. Since the 2026-10-21 API version the page also carries an API parameter deprecations table: temperature, top_p and top_k are removed in API version 2026-10-21, and a request that sends any of them returns a 400 error on every model; earlier API versions return a 400 when one is set to a non-default value on Claude 4.7 and later models; the recommended replacement is to omit them and guide the model by prompting.
 used_for.session-1: the names of the four current Claude models in the tier table (Appendix A7); and that Claude models from Opus 4.7 on reject a temperature setting, so the live temperature panel runs on an older Claude model when a Claude key is connected (Appendix A6)
 used_for.session-3: that claude-sonnet-5-5, the model id on the two captured example outputs, is a current Claude model id (§05)
-last_retrieved.session-3: 2026-10-11
+last_retrieved.session-3: 2026-12-25
 figures.session-3: the id claude-sonnet-5-5 (FACTS claude-model-ids-and-retirements, read in full 2026-10-11)
 last_retrieved.session-2: 2026-12-07
 figures.session-2: model names Fable 5.1, Opus 5.5, Sonnet 5.5 and Haiku 5.5, and the id claude-sonnet-5-5 (FACTS claude-model-ids-and-retirements, read in full 2026-10-11)
@@ -2610,7 +2660,7 @@ link:           https://www.sec.gov/files/rules/final/2024/regulation-s-p-small-
 published:      2024
 last_retrieved: 2026-12-07
 last_verified:
-retrieval_note: sec.gov is unreachable from the build container (FACTS reg-sp-compliance, 2026-10-11). Every figure comes from sec.gov snippets of the compliance guide, fact sheet 34-100155 and the press release, corroborated by law-firm summaries. The two negatives, no SEC notification and no 24-hour clock to the chief compliance officer, rest on their absence from the primary text plus secondary statements. Both compliance dates have passed, so the rule is in force for every covered firm. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Undated staff guide under /rules/final/2024/; the 72-hour clock should be cited to the adopting release (src-regsp). Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Audit 2026-12-07: (semester overhaul, Phase 2 research) the guide PDF was downloaded and read in full: "Larger entities must comply with the amendments by December 3, 2025 ... while smaller entities must comply with the amendments by June 3, 2026". The per-lesson pulls keep their dates because the page wording they support is being corrected to the rule text in a later pass (FACTS reg-sp-compliance).
+retrieval_note: sec.gov is unreachable from the build container (FACTS reg-sp-compliance, 2026-10-11). Every figure comes from sec.gov snippets of the compliance guide, fact sheet 34-100155 and the press release, corroborated by law-firm summaries. The two negatives, no SEC notification and no 24-hour clock to the chief compliance officer, rest on their absence from the primary text plus secondary statements. Both compliance dates have passed, so the rule is in force for every covered firm. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Undated staff guide under /rules/final/2024/; the 72-hour clock should be cited to the adopting release (src-regsp). Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Audit 2026-12-07: (semester overhaul, Phase 2 research) the guide PDF was downloaded and read in full: "Larger entities must comply with the amendments by December 3, 2025 ... while smaller entities must comply with the amendments by June 3, 2026". The per-lesson pulls keep their dates because the page wording they support is being corrected to the rule text in a later pass (FACTS reg-sp-compliance). 2026-12-25: sec.gov answered 403 to a re-read from this build, so the Session 3 retrieval date stands.
 content_changed:
 confidence:     M
 kind:           evidence
@@ -2662,7 +2712,7 @@ link:           https://www.govinfo.gov/content/pkg/FR-2024-07-19/html/2024-1454
 published:      2024-07-19
 last_retrieved: 2026-11-29
 last_verified:
-retrieval_note: Verified 2026-10-12 from the GovInfo Federal Register listing, the IRS newsroom release (IR-2024-190) and the Journal of Accountancy report found by web search: issued 18 July 2024, published 19 July 2024, effective 17 September 2024, applying to calendar years beginning on or after 1 January 2025; companion proposed regulations REG-103529-23 issued the same day. The GovInfo page itself was not fetched from the build container. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Audit 2026-11-14 (govinfo text fetched and read): "(iv) Employees born in 1951 through 1958 ... the applicable age is age 73; (v) [Reserved] (vi) Employees born after 1959 ... the applicable age is age 75", with a footnote that section 107 is ambiguous for people born in 1959. The two Case 2 commentary sentences that said 1951 to 1959 now say 1951 to 1958 and that 1959 is open; the exercise email itself still says 1951 to 1959. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record).
+retrieval_note: Verified 2026-10-12 from the GovInfo Federal Register listing, the IRS newsroom release (IR-2024-190) and the Journal of Accountancy report found by web search: issued 18 July 2024, published 19 July 2024, effective 17 September 2024, applying to calendar years beginning on or after 1 January 2025; companion proposed regulations REG-103529-23 issued the same day. The GovInfo page itself was not fetched from the build container. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Audit 2026-11-14 (govinfo text fetched and read): "(iv) Employees born in 1951 through 1958 ... the applicable age is age 73; (v) [Reserved] (vi) Employees born after 1959 ... the applicable age is age 75", with a footnote that section 107 is ambiguous for people born in 1959. The two Case 2 commentary sentences that said 1951 to 1959 now say 1951 to 1958 and that 1959 is open; the exercise email itself still says 1951 to 1959. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Re-read 2026-12-25 on govinfo.gov: the preamble lists the applicable ages by birth date as 70½ (born before 1 July 1949), 72 (to 31 December 1950), 73 (1951 through 1958) and 75 (from 1 January 1960), and reserves 1959.
 content_changed:
 confidence:     H
 kind:           authority
@@ -2670,11 +2720,29 @@ moving_target:  false
 figure_class:   none
 recheck_before: any teaching of session-2 §05
 scope:          The 2024 final regulations on required minimum distributions, Treas. Reg. §§ 1.401(a)(9)-1 to -9; named as a citation inside the session-2 citation-triage items.
-used_for.session-1: the reason behind the case file's figure in section 03's planning version: the applicable age the final regulations confirm for births on or after 1 January 1960, the age of 73 they confirm for births 1951 through 1958, and the 1959 paragraph they reserve for a proposed rule
+used_for.session-1: the reason behind the case file's figure in section 03's planning version: the applicable age the final regulations confirm for births on or after 1 January 1960, the age of 73 they confirm for births 1951 through 1958, the 1959 paragraph they reserve for a proposed rule, and the earlier ages of 70½ and 72; and the ten-year and annual-distribution rules in task 4 of Appendix A9
 used_for.session-2: the applicable ages by birth year in the Case 2 opener key (73 for births 1951 through 1958, the 1959 paragraph reserved, 75 for births on or after 1 January 1960), and the sound citation in the triage
 last_retrieved.session-2: 2026-11-29
 figures.session-2: none
 used_for.case-2: the final regulations named beside SECURE 2.0 section 107 for the corrected age 75, in the log's corrected-D row; and that they set age 73 for people born 1951 through 1958 and reserve 1959
+```
+
+## src-irmaa-1395r
+
+```source
+title:          42 U.S.C. § 1395r(i), Reduction in premium subsidy based on income
+author:         United States Congress
+publisher:      United States Code (govinfo.gov, 2023 edition)
+link:           https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap7-subchapXVIII-partB-sec1395r.htm
+published:      not applicable
+last_retrieved: 2026-12-25
+last_verified:  
+retrieval_note: Read 2026-12-25. Paragraph (4)(B)(i): modified adjusted gross income is that of the "last taxable year beginning in the second calendar year preceding the year involved". Added on instructor decision 1.6 (2026-12-12).
+confidence:     H
+kind:           authority
+moving_target:  false
+scope:          The income-related increase in the Medicare Part B premium and the two-year look-back that sets it.
+used_for.session-1: what IRMAA is and that income two years earlier sets it (Appendix A9)
 ```
 
 ## src-irs-590b
@@ -2719,11 +2787,81 @@ moving_target:  true
 figure_class:   none
 recheck_before: any teaching of session-2 §05
 scope:          The form on which a Roth conversion and any IRA basis are reported; named as a citation inside the session-2 citation-triage items.
-used_for.session-2: appears in the Case 2 log inside the opener (row B, shown as open)
+used_for.session-2: not chipped since 2026-12-25; the Case 2 log once linked it in row B, which now cites IRC § 402A and Notice 2010-84
 last_retrieved.session-2: 2026-12-08
 figures.session-2: none
 used_for.case-2: linked in the log row for statement B as a page that was read and does not cover an in-plan conversion; the row is open
 last_retrieved.case-2: 2026-12-08
+```
+
+## src-irc-402a
+
+```source
+title:          26 U.S.C. § 402A, Optional treatment of elective deferrals as Roth contributions
+author:         United States Congress
+publisher:      United States Code (govinfo.gov)
+link:           https://www.govinfo.gov/link/uscode/26/402A
+published:      not applicable
+last_retrieved: 2026-12-25
+last_verified:  
+retrieval_note: Read 2026-12-25. Paragraph (c)(4)(A)(i): "there shall be included in gross income any amount which would be includible were it not part of a qualified rollover contribution"; (c)(4)(E) covers transfers of amounts not otherwise distributable. Added on instructor decision 2.1 (2026-12-12).
+content_changed: 
+confidence:     H
+kind:           authority
+moving_target:  false
+figure_class:   none
+scope:          The income-tax treatment of a rollover into a designated Roth account inside the same employer plan.
+used_for.session-2: the income half of statement B in the Case 2 log
+last_retrieved.session-2: 2026-12-25
+figures.session-2: none
+used_for.case-2: the income half of statement B in the Case 2 log
+last_retrieved.case-2: 2026-12-25
+```
+
+## src-notice-2010-84
+
+```source
+title:          Notice 2010-84, Guidance on In-Plan Roth Rollovers, Internal Revenue Bulletin 2010-51
+author:         Internal Revenue Service
+publisher:      Internal Revenue Service
+link:           https://www.irs.gov/irb/2010-51_IRB
+published:      2010-12-20
+last_retrieved: 2026-12-25
+last_verified:  
+retrieval_note: Read 2026-12-25. Q&A-6 asks whether a participant can "later unwind the in-plan Roth rollover" and answers "No. The recharacterization rule in § 408A(d)(6) applies only to contributions to IRAs." Notice 2013-74, Q&A-1 (Internal Revenue Bulletin 2013-52), read the same day: "the rules in Notice 2010–84 apply to all in-plan Roth rollovers, including rollovers of otherwise nondistributable amounts". Added on instructor decision 2.1 (2026-12-12).
+content_changed: 
+confidence:     H
+kind:           authority
+moving_target:  false
+figure_class:   none
+scope:          Whether an in-plan Roth rollover can be undone, and how it is taxed.
+used_for.session-2: the "cannot be undone" half of statement B in the Case 2 log
+last_retrieved.session-2: 2026-12-25
+figures.session-2: none
+used_for.case-2: the "cannot be undone" half of statement B in the Case 2 log
+last_retrieved.case-2: 2026-12-25
+```
+
+## src-irm-4-10-7
+
+```source
+title:          Internal Revenue Manual 4.10.7, Issue Resolution
+author:         Internal Revenue Service
+publisher:      Internal Revenue Service
+link:           https://www.irs.gov/irm/part4/irm_04-010-007
+published:      not applicable
+last_retrieved: 2026-12-25
+last_verified:  
+retrieval_note: Read 2026-12-25, section 4.10.7.2.7 (dated 1 January 2006): "Publications are nonbinding on the IRS and do not necessarily cover all positions for a given issue. While a good source of general information, publications should not be cited to sustain a position." Added on instructor decision 2.3 (2026-12-12).
+content_changed: 
+confidence:     H
+kind:           authority
+moving_target:  false
+figure_class:   none
+scope:          The weight of authority the IRS gives statutes, regulations and its own publications.
+used_for.session-2: that an IRS publication is guidance and not the law, in the glossary row on authority
+last_retrieved.session-2: 2026-12-25
+figures.session-2: none
 ```
 
 ## src-aa-leaderboard
@@ -2958,6 +3096,30 @@ used_for.case-2: the Illinois row of the citation verification log, with the sub
 last_retrieved.session-2: 2026-12-08
 figures.session-2: none
 last_retrieved.case-2: 2026-12-08
+```
+
+## src-idor-pub120
+
+```source
+title:          Publication 120, Retirement Income
+author:         Illinois Department of Revenue
+publisher:      Illinois Department of Revenue
+link:           https://tax.illinois.gov/research/publications/pubs/retirement-income.html
+published:      2025-12
+last_retrieved: 2026-12-12
+last_verified:  
+retrieval_note: Read 2026-12-12 in the research behind instructor decision 2.2, with the Department's FAQ answer 99 (tax.illinois.gov/questionsandanswers/answer.99.html): both list the federally taxed amount of a traditional IRA converted to a Roth IRA as subtracted. Not re-read on 2026-12-25: tax.illinois.gov is not on this environment's allowed hosts, which is why the confidence is M. Neither names a conversion inside an employer plan; the log says so.
+content_changed: 
+confidence:     M
+kind:           authority
+moving_target:  false
+figure_class:   none
+scope:          Which retirement income Illinois subtracts, by the Department's own description.
+used_for.session-2: the guidance that reads the Illinois subtraction onto a conversion, in the log row for statement C
+last_retrieved.session-2: 2026-12-12
+figures.session-2: none
+used_for.case-2: the guidance that reads the Illinois subtraction onto a conversion, in the log row for statement C
+last_retrieved.case-2: 2026-12-12
 ```
 
 ## src-claude-skills-use
@@ -3225,19 +3387,19 @@ title:          Usage Policy
 author:         Anthropic
 publisher:      Anthropic
 link:           https://www.anthropic.com/legal/aup
-published:      2026-11-12
-last_retrieved: 2026-12-07
+published:      2026-12-08
+last_retrieved: 2026-12-25
 last_verified:
-retrieval_note: Added 2026-12-07 from the semester overhaul's Phase 2 research (page HTML read; the finance bullet and the two controls were read, not every line). The published date is the policy's stated effective date. Announcement: anthropic.com/news/2026-usage-policy-update. Quotations in FACTS anthropic-usage-policy-2026-11-12. Session 1 section 06 cites it from 2026-12-09.
+retrieval_note: Added 2026-12-07 from the semester overhaul's Phase 2 research (page HTML read; the finance bullet and the two controls were read, not every line). The published date is the policy's stated effective date. Announcement: anthropic.com/news/2026-usage-policy-update. Quotations in FACTS anthropic-usage-policy-2026-12-08. Session 1 section 06 cites it from 2026-12-09. Re-read 2026-12-25: effective 8 December 2026; the quotations used on both pages are unchanged; the Exclusions list was read in full.
 confidence:     H
 kind:           evidence
 moving_target:  true
 figure_class:   vendor_policy
 recheck_before: every teaching of the Session 1 disclosure discussion and Session 4 section 01
-scope:          The High-risk Use Case Requirements as rewritten for 12 November 2026: finance is named (personalized recommendations on specific investment products, individual tax advice, return preparation), with two duties, review by a qualified person before the output is delivered as advice and disclosure that AI was used. A vendor contract term, not a regulation.
-used_for.session-1: the two quotations in the section 06 complication: the finance entry in the high-risk uses, and the duty to tell the person who receives the advice that AI was used; and that a qualified person reviews such an output before it is delivered as advice
+scope:          The High-risk Use Case Requirements as rewritten for 12 November 2026 and in the version effective 8 December 2026: finance is named (personalized recommendations on specific investment products, individual tax advice, return preparation), with two duties, review by a qualified person before the output is delivered as advice and disclosure that AI was used. A vendor contract term, not a regulation.
+used_for.session-1: the two exclusions quoted in the key for the three Cole documents; the two quotations in the section 06 complication: the finance entry in the high-risk uses, and the duty to tell the person who receives the advice that AI was used; and that a qualified person reviews such an output before it is delivered as advice
 used_for.session-4: the two duties quoted on card 6 and the finance definition under it (section 02)
-last_retrieved.session-4: 2026-12-07
+last_retrieved.session-4: 2026-12-25
 ```
 
 ## src-claude-financial-advisors
@@ -3577,9 +3739,9 @@ author:         Colorado General Assembly
 publisher:      Colorado General Assembly
 link:           https://leg.colorado.gov/bills/sb26-189
 published:      2026-05-14
-last_retrieved: 2026-12-07
+last_retrieved: 2026-12-25
 last_verified:
-retrieval_note: Added 2026-12-07 at the request of the interaction designs, from the semester overhaul's Phase 2 research. The bill page and the 17-page session-law PDF linked from it (leg.colorado.gov/laws/session-laws/SB26-189/131/download) were read in full (P2-regulation, record 7). The registry pass fetched the bill page the same day and confirmed its title. No page cites this record yet.
+retrieval_note: Added 2026-12-07 at the request of the interaction designs, from the semester overhaul's Phase 2 research. The bill page and the 17-page session-law PDF linked from it (leg.colorado.gov/laws/session-laws/SB26-189/131/download) were read in full (P2-regulation, record 7). The registry pass fetched the bill page the same day and confirmed its title. No page cites this record yet. Session law PDF (chapter 131) read 2026-12-25: "automated decision-making technology" does not include "a tool used by an individual solely to summarize, organize, translate, draft, route, or present information for human review of administrative processing"; "consequential decision" does not include "advertising, marketing, differentiated product recommendations, search, or content moderation"; "materially influence" means an output that is a non-de minimis factor and affects the outcome. Quoted on card 5 of Session 4 (instructor decision 4.2).
 confidence:     H
 kind:           authority
 moving_target:  false
