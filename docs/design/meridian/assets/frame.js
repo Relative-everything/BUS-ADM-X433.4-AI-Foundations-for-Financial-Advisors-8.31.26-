@@ -25,16 +25,19 @@ var Frame=(function(){
     if(cv)F.x=cv.getContext('2d');
     function size(){measure(F);if(F.u===1)el.querySelector('.lift-c').style.height='auto';fitNow()}
     function fitNow(){if(!cv)return;var w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;
-      var d=Math.min(window.devicePixelRatio||1,2);if(F.w!==w||F.h!==h||F.d!==d){F.w=w;F.h=h;F.d=d;F.tall=w<760;F.side=w>=900;cv.width=Math.round(w*d);cv.height=Math.round(h*d);
+      var d=Math.min(window.devicePixelRatio||1,2);if(F.w!==w||F.h!==h||F.d!==d){F.w=w;F.h=h;F.d=d;foot();F.tall=w<760;F.side=w>=900;cv.width=Math.round(w*d);cv.height=Math.round(h*d);
         if(F.cam){F.cam.clearViewOffset();F.cam.aspect=w/h;F.cam.updateProjectionMatrix()}if(built&&o.fit)o.fit(F);if(F.cam)F.cam.updateProjectionMatrix()}
       want=true;kick()}
+    /* F.foot: the height the controls and two live lines take at the bottom, so a scene can stay clear of them */
+    var ctl=el.querySelector('.fr-ctl'),fc=-1;function foot(){var c=ctl?ctl.offsetHeight:0;if(c!==fc){fc=c;el.style.setProperty('--fc',c+'px')}F.foot=c+86}
+    if(ctl&&window.ResizeObserver)new ResizeObserver(function(){if(ctl.offsetHeight!==fc){F.w=0;fitNow()}}).observe(ctl);
     function start3(){if(built)return true;var r=renderer();if(!r){el.classList.add('no3d');return false}
       F.scene=new T3.Scene();F.cam=new T3.PerspectiveCamera(32,1,.1,300);built=true;o.build(F,T3);F.w=0;fitNow();return true}
     function paint(t){want=false;if(!F.w)return;
       if(o.three){if(!start3())return;var r=renderer();r.setPixelRatio(F.d);r.setSize(F.w,F.h,false);if(o.draw)o.draw(F,t);r.render(F.scene,F.cam);F.x.setTransform(1,0,0,1,0,0);F.x.drawImage(r.domElement,0,0,cv.width,cv.height);place()}
       else if(o.draw){F.x&&F.x.setTransform(F.d,0,0,F.d,0,0);o.draw(F,t)}}
-    function place(){var v;F.pins.forEach(function(p){v=v||new T3.Vector3();if(p.at.isObject3D)p.at.getWorldPosition(v);else v.set(p.at[0],p.at[1],p.at[2]);v.y+=p.dy3||0;v.project(F.cam);
-        p.el.style.transform='translate('+((v.x+1)/2*F.w+p.dx).toFixed(1)+'px,'+((1-v.y)/2*F.h+p.dy).toFixed(1)+'px) translate(-50%,-50%)'})}
+    function place(){var v;F.pins.forEach(function(p){v=v||new T3.Vector3();if(p.at.isObject3D)p.at.getWorldPosition(v);else v.set(p.at[0],p.at[1],p.at[2]);v.y+=p.dy3||0;v.project(F.cam);var px=(v.x+1)/2*F.w+p.dx,hw=p.el.offsetWidth/2+4;if(px>-hw&&px<F.w+hw)px=Math.max(hw,Math.min(F.w-hw,px));
+        p.el.style.transform='translate('+px.toFixed(1)+'px,'+((1-v.y)/2*F.h+p.dy).toFixed(1)+'px) translate(-50%,-50%)'})}
     function loop(t){raf=0;var dt=Math.min(.05,(t-last)/1000)||.016;last=t;
       if(o.live&&!still()&&o.tick){o.tick(dt,F);want=true}
       if(want||F.busy)paint(t);
