@@ -1,6 +1,6 @@
 # PEDAGOGY.md
 
-**Version 2.1 · 2026-11-29 · Jared Winkers**
+**Version 2.2 · 2026-12-25 · Jared Winkers**
 Instructional design standard for the lesson artifacts, case pages and course materials of BUS ADM X433.4, *AI Foundations for Financial Advisors* (UC Berkeley Extension), and for any course built on the same method. Read this file in full before building, editing or auditing any lesson file.
 
 Version 2.0 folds in everything learned building the repo (August to October 2026) and teaching the Fall 2026 cohort (five sessions, transcripts of Sessions 1, 2, 4 and 5, two formal audits, the Canvas export, and the post-term debrief). Where v1.0 was a design hypothesis, v2.0 marks which parts survived contact with a live room and which did not.
@@ -50,7 +50,7 @@ Violating any of these invalidates the artifact.
 5. **Deliberately defective teaching artifacts are labeled as deliberately defective** on the page and in the footer.
 6. **Flag, do not resolve.** When two instructions collide, when a change undermines a prior decision, or when a placement is genuinely ambiguous: halt, present what collides, the severity, the evidence each way, and a recommendation. The decision is mine. In an autonomous run where halting is not possible, choose the more reversible option and log it (§12.8).
 7. **Challenge a flawed premise before answering, not after.**
-8. **Single self-contained file, no network dependency.** The artifact works from a thumb drive in a room with no wifi. Two ratified exceptions, and no others: (a) the Google Fonts request at page load, with local fallback stacks so an offline open degrades instead of breaking; (b) the optional live-model console (`generativelanguage.googleapis.com`), runtime only, only in the sessions MAINTAINING.md names, only after a reader pastes their own key, key held in one variable and never stored, every exercise keeping a captured fallback.
+8. **Single self-contained file, no network dependency.** The artifact works from a thumb drive in a room with no wifi. Two ratified exceptions, and no others: (a) the Google Fonts request at page load, with local fallback stacks so an offline open degrades instead of breaking; (b) the optional live-model console (two hosts: `generativelanguage.googleapis.com` and `api.anthropic.com`), runtime only, only in the sessions MAINTAINING.md names, only after a reader pastes their own key, key held in one variable and never stored, every exercise keeping a captured fallback.
 9. **No browser storage APIs.** State lives in JavaScript variables and dies on reload. localStorage, sessionStorage, indexedDB and cookies are validator failures.
 10. **No section gating.** All sections scroll freely. Answer panels hide behind explicit reveal controls or the labeled Shift+U override. Components commit and reveal; they never block.
 11. **Volatile facts come from `facts/FACTS.json`, never from memory.** A model name, price, plan feature, leaderboard rank or regulation date typed from recall is a defect even when it happens to be right. Prefer tier-generic prose ("frontier tier") where the exact name is not the point, so the next release breaks fewer lines.
@@ -88,7 +88,7 @@ Each is stated with its reason, because a principle understood can be applied to
 
 **3.3 Prediction beats presentation, and the gap must be visible.** A prediction component that does not render the discrepancy graphically has thrown away most of its effect (Kim, Reinecke & Hullman 2017).
 
-**3.4 Space and call back.** Each session after the first opens with retrieval on prior material (Cepeda et al. 2006). Session 2 reaches back one session across the 14-day gap; Sessions 3 onward reach back two. *Fall 2026:* the retrieval bridge was designed but not run in Session 2 (audit F02). A designed callback that is skipped is worth nothing; it belongs in core, not appendix.
+**3.4 Space and call back.** Each session after the first opens with retrieval on prior material (Cepeda et al. 2006). Session 2 reaches back one session across the 14-day gap; Sessions 3 onward carry at least one item from two or more sessions back. *Fall 2026:* the retrieval bridge was designed but not run in Session 2 (audit F02). A designed callback that is skipped is worth nothing; it belongs in core, not appendix.
 
 **3.5 Interleave domains; flag violations rather than reordering.** Interleaving forces strategy *selection* (Rohrer, Dedrick & Stershic 2015). In a short single-subject course it operates within sessions across the professional domains the case touches.
 
@@ -120,14 +120,13 @@ Each is stated with its reason, because a principle understood can be applied to
 |---|---|---|
 | Class block | 180 min | Fixed by institution |
 | Mid-session break | 10 min, posted as a clock time | Break spent on 1:1 tech support in S2; protect it |
-| Allocated instructional minutes | 150 | 15 break, 15 reserve for transition, failure, overrun |
+| Allocated instructional minutes | 150 | 10 break, 20 reserve for transition, failure, overrun |
 | **Core minutes (v2.0)** | **About 60; Session 5 about 45** | S5 presentations take about 105 min. Core includes case opener, retrieval bridge, named discussion, objective and closing check |
 | **Appendix minutes (v2.0)** | **Uncapped, depth-tiered** | The instructor selects live up to the 150 allocated; reported separately from core (EDITORIAL D15) |
 | **Case opener (v2.0)** | **10 to 15 min, every session, from the case page** | Replaces the cold-open ritual (§13.1) |
-| Retrieval bridge | 7 min, 4 ungraded items, Sessions 2+, in core | Skipped in S2 when it sat outside core |
+| Retrieval bridge | About 4 min, 4 ungraded one-pick items, Sessions 2+, in core; from Session 3 at least one item from two or more sessions back | Skipped in S2 when it sat outside core |
 | **Named discussion block (v2.0)** | **15 to 20 min, one per session, in core** | All six sat in the appendix in Fall 2026; zero ran in S1 or S2 |
-| Distinct student-completed interactions | 13 to 15 per session file; **at least 6 in core (v2.0)** | Count includes core and appendix; core floor added so a core-only run still produces |
-| Minimum per section | 1 | No section at zero |
+| Student-completed interactions | One task per section, core and appendix; **at least 6 in core (v2.0)**; no upper band | No section at zero, and a core-only run still produces. Applies to lessons and case pages, not the hub or the change record |
 | Per-section envelope | 3 to 16 min; named discussion exempt at 20 | From skill §4 |
 | Maximum unbroken exposition | 12 min | S2 observed a 70-min gap between commitment devices |
 | **New terms per session (v2.0)** | **About 12, each defined on first use, glossary card on page** | S1 introduced about 35 |
@@ -377,6 +376,9 @@ Append-only. Never delete an entry; supersede it with a newer dated one.
 | 2026-10-11 | **Readings: Wolfram plus at least one per session; about one video per two sessions, watched outside class** | Instructor decision; Laplace unread |
 | 2026-10-11 | **Autonomous runbook execution for multi-phase repo work** (§12.6, §12.8) | Instructor will not paste multiple prompts in succession |
 | 2026-11-29 | **One tab in class: the lesson's case opener carries the finished deliverable, generated from the case page; case facts open in a docked panel; the case page stays as pre-class reading** (§3.12, §5.6, §9.0, §9.1). Amends the 2026-10-11 case-first entry, which stands otherwise | Teaching the case took three surfaces (lesson tab, case tab, a dialog over the lesson), and the lesson already repeated the case page's commitment. Session 1 is the pilot; Sessions 2 to 5 follow on its sign-off |
+| 2026-12-25 | **Bridge row: about 4 minutes, four one-pick items, at least one from two or more sessions back from Session 3 on** (§3.4, §4) | Instructor decisions 5.2 and 6.11 of 2026-12-12: every bridge prints 1 to 4 minutes since each became multiple choice |
+| 2026-12-25 | **The live-model console names two hosts, Google's and Anthropic's** (§1.8b) | Instructor decision 6.6: the Claude path has shipped since 2026-10-16 so class API credit can carry the console; this file had not been updated |
+| 2026-12-25 | **Break 10, reserve 20; one task per section with a core floor of 6 and no upper band** (§4) | Instructor decisions, Parts 2A and 2B of 2026-12-12: 180 minus 150 minus 10 is 20, and the old band of 13 to 15 was passed by every lesson |
 
 ### 13.2 Rejected and reversed: do not re-propose
 
@@ -409,6 +411,7 @@ Append-only. Never delete an entry; supersede it with a newer dated one.
 | 1.0 | 2026-08-16 | Initial file: principles, parameters, case standard, verification battery, live protocol, assignment alignment. |
 | 2.0 | 2026-10-11 | Post-term revision from Fall 2026 evidence. Added cross-file precedence (§0); non-negotiables 1.10 to 1.13 and the §1.8 exceptions; audience evidence (§2); principles 3.11 to 3.14 (engagement, case first, core/appendix, coverage); §4 recalibrated (core 60, discussion and bridge in core, polls 4 with varied formats, term cap, presentation slot, fact re-verification, rubric shape); case audience-fit criterion, case pages, rename-versus-replace (§5.3.7, §5.6, §5.7); §9 pre-session pass, session frame, three-second gate evidence, case opener; §10 items 7 to 10; dash policy resolved; §12 surface routing, Claude Code rules, autonomous rule, review loop; register entries through 2026-10-11 and R9 to R17. Section numbers cited by CASE.md (§1.8, §5.3.4, §5.5) preserved. |
 | 2.1 | 2026-11-29 | One-tab teaching: §3.12, §5.6, §9.0 item 3 and §9.1 first bullet reworded so the session opens on the lesson's case opener, which carries the generated deliverable; one §13.1 entry. No section renumbered. |
+| 2.2 | 2026-12-25 | §1.8(b) names both console hosts; §3.4 and the §4 bridge row restated; §4 break and reserve row corrected to 10 and 20; §4 interaction rows folded into one. Three §13.1 entries. Section numbers cited elsewhere preserved. |
 
 ---
 

@@ -30,7 +30,8 @@ for (let n = 1; n <= 5; n++) {
   check(a >= 0 && b > a + 200, `${p} carries a filled CASE span`);
   const sa = t.indexOf('<!-- SOURCES:BEGIN'), sb = t.indexOf('<!-- SOURCES:END');
   check(sa >= 0 && sb > sa + 50, `${p} carries a filled SOURCES span`);
-  check(t.includes(`../session-${n}/index.html#sCase`), `${p} continues to the lesson opener`);
+  /* the hand-off lands at the top of the lesson, on its recall questions (instructor decision 6.9, 2026-12-12) */
+  check(t.includes(`href="../session-${n}/index.html"`), `${p} continues to the top of its lesson`);
   check(/data-task=/.test(t), `${p} holds a learner-production task`);
   check(!/localStorage|sessionStorage|indexedDB/.test(t), `${p} uses no browser storage`);
 }

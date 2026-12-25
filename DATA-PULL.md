@@ -124,7 +124,7 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | Index version | **[UNVERIFIED, needs source]** |
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** |
-| Re-check before | every teaching of session-4 Appendices D8 and D9 |
+| Re-check before | every teaching of session-4 Appendices D7 and D8 |
 | References | 18 |
 | Feeds | S4 `#sW1` ×6 · S4 `#sW2` ×6 · S4 `#sCR` ×6 |
 
@@ -344,7 +344,7 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | Index version | **[UNVERIFIED, needs source]** |
 | Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** |
-| Re-check before | every teaching of session-4 Appendices D8 and D9 |
+| Re-check before | every teaching of session-4 Appendices D7 and D8 |
 | References | 6 |
 | Feeds | S4 `#sW1` ×3 · S4 `#sCR` ×3 |
 
@@ -422,7 +422,7 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | Index version | **[UNVERIFIED, needs source]** |
 | Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** |
-| Re-check before | every teaching of session-4 Appendices D8 and D9 |
+| Re-check before | every teaching of session-4 Appendices D7 and D8 |
 | References | 5 |
 | Feeds | S4 `#sW1` ×2 · S4 `#sW2` ×3 |
 
@@ -537,7 +537,7 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | Index version | **[UNVERIFIED, needs source]** |
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** |
-| Re-check before | every teaching of session-4 Appendices D8 and D9 |
+| Re-check before | every teaching of session-4 Appendices D7 and D8 |
 | References | 4 |
 | Feeds | S4 `#sW1` ×4 |
 
@@ -633,7 +633,7 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | Index version | **[UNVERIFIED, needs source]** |
 | Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** |
-| Re-check before | every teaching of session-4 Appendices D8 and D9 |
+| Re-check before | every teaching of session-4 Appendices D7 and D8 |
 | References | 3 |
 | Feeds | S4 `#sW1` ×3 |
 
@@ -791,7 +791,7 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | Index version | **[UNVERIFIED, needs source]** |
 | Last retrieved | 2026-10-27 |
 | Last verified by the instructor | **EMPTY** |
-| Re-check before | every teaching of session-4 Appendix D6 |
+| Re-check before | every teaching of session-4 Appendix D5 |
 | References | 2 |
 | Feeds | S4 `#sWS` · S4 `#sCR` |
 
@@ -936,7 +936,7 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | Index version | divergent, see the three pulls below |
 | Last retrieved | 2026-08-13 |
 | Last verified by the instructor | **EMPTY** |
-| Re-check before | every teaching of session-1 Appendix A7, session-2 Appendix B8 and session-4 Appendix D6 |
+| Re-check before | every teaching of session-1 Appendix A7, session-2 Appendix B8 and session-4 Appendix D5 |
 | References | 1 |
 | Feeds | S4 `#sWS` |
 
@@ -1044,7 +1044,7 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | Index version | **[UNVERIFIED, needs source]** |
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** |
-| Re-check before | every teaching of session-4 Appendix D4 |
+| Re-check before | every teaching of session-4 Appendix D9 |
 | References | 1 |
 | Feeds | S4 `#sCR` |
 
@@ -1056,7 +1056,7 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | Index version | **[UNVERIFIED, needs source]** |
 | Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** |
-| Re-check before | every teaching of session-4 Appendix D4 |
+| Re-check before | every teaching of session-4 Appendix D9 |
 | References | 1 |
 | Feeds | S4 `#s5` |
 
@@ -1254,7 +1254,7 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | Index version | **[UNVERIFIED, needs source]** |
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** |
-| Re-check before | session-4 Appendix D4 cites this record (three chips); the link points at the 2025 archive and the 2026 edition's URL is confirmed from a browser (term-start checklist item 11) |
+| Re-check before | session-4 Appendix D9 cites this record (three chips); the link points at the 2025 archive and the 2026 edition's URL is confirmed from a browser (term-start checklist item 11) |
 | References | 0 |
 | Feeds | *nothing on the page* |
 

@@ -49,7 +49,7 @@ hits, the key is being persisted and the design has been violated. Do not add th
 console to Sessions 2 or 3: their exercises run on students' own client work,
 and the free tier's terms permit Google to train on what is submitted. Session 4
 carries it since 2026-09-27 for one reason, to show the request itself: its box
-(`LMBOX-S4:BEGIN v2`, a page-specific variant of the shared box markup) sends
+(`LMBOX-S4:BEGIN v3`, a page-specific variant of the shared box markup) sends
 only what the reader types, starts from the synthetic clean Prompt D, and says on
 its face that a free key is the training tier. Session 0.1 carried it until
 2026-10-12 and dropped it with the probes it ran (see "The live model console").
@@ -116,7 +116,7 @@ python3 scripts/restyle_sweep.py <repo> --assets <repo>/docs/design/meridian/ass
 
 Then the in-repo battery from the repo root, every one exiting 0 (`NODE_PATH=$(npm root -g)`):
 `build-case`, `inject-case --check`, `inject-deliverable --check`, `build-cardsort --check`, `build-appendix --check`,
-`build-outline --check`,
+`build-outline --check`, `build-scene --check`, `test-scene`, `test-play`, `build-handouts --check`,
 `build-readings --check`, `build-sources --check`, `build-unsourced --check`,
 `case-inventory --report-check`, `facts/build-facts-md --check`, `verify-case`,
 `verify-migration`, `verify-sources --check`, `verify-facts`, `verify-editorial`,
@@ -324,8 +324,8 @@ grep -l 'generativelanguage.googleapis.com\|api.anthropic.com' \
   | grep -Ev 'session-(1|4)/index.html'                        # must be empty
 # session-4 shares the style and the call layer with session-1, not the box
 # (each fence is opened and closed by its own versioned marker, and the two
-# fences are on different versions: LMSTYLE v1, LM v2 since 2026-10-16)
-for m in 'LMSTYLE:BEGIN v1,LMSTYLE:END v1' 'LM:BEGIN v2,LM:END v2'; do
+# fences are on different versions: LMSTYLE v1, LM v3 since 2026-12-25)
+for m in 'LMSTYLE:BEGIN v1,LMSTYLE:END v1' 'LM:BEGIN v3,LM:END v3'; do
   sed -n "/${m%,*}/,/${m#*,}/p" session-1/index.html | md5sum
   sed -n "/${m%,*}/,/${m#*,}/p" session-4/index.html | md5sum
 done                                                          # each pair must match
@@ -407,23 +407,19 @@ Case 1's two arrays.
 
 The "Reading for Session N" card on each page is generated from `docs/next-term/readings.json` into the `READINGS:BEGIN sN` region of the page that precedes Session N (the setup page carries Session 1's). Edit the JSON (drop a row, change its status from "tentative", fix a title), run `node scripts/build-readings.mjs`, then `node scripts/inject-sources.mjs` (each row's `source_key` is a SOURCES.md record of kind `assigned_reading`, cited by the card's chip), and commit all three; `--check` says whether a card is stale.
 
-### Re-rendering the instructor-note PDFs
+### Building the instructor handouts
 
-The `.pdf` beside each `.htm` teaching aid and rule key is a print of the `.htm`
-(Letter, landscape, the file's own `@page`, backgrounds on). Never edit it; re-render
-after the `.htm` changes, with the Playwright Chromium the browser checks use:
+`scripts/build-handouts.mjs` builds the three teaching aids and the Session 4 rule key:
+the `.md` is the source, the `.htm` is generated from it, and the `.pdf` is a print of the
+`.htm`. Edit only the `.md`, then:
 
 ```bash
-NODE_PATH=$(npm root -g) node -e '
-const { chromium } = require("playwright");
-(async () => { const b = await chromium.launch();
-  for (const f of ["instructor-notes/session-3-teaching-aid","instructor-notes/session-4-rule-key","instructor-notes/session-4-teaching-aid","instructor-notes/session-5-teaching-aid"]) {
-    const p = await b.newPage(); await p.goto("file://" + process.cwd() + "/" + f + ".htm", { waitUntil: "load" }); await p.emulateMedia({ media: "print" });
-    await p.pdf({ path: f + ".pdf", format: "Letter", landscape: true, printBackground: true, preferCSSPageSize: true }); await p.close(); }
-  await b.close(); })();'
+NODE_PATH=$(npm root -g) node scripts/build-handouts.mjs --pdf
 ```
 
-Expected page counts: session-3 teaching aid 1, session-4 rule key 2, session-4 teaching aid 3, session-5 teaching aid 2 (`pdfinfo` prints them).
+`--check` runs in the pre-push gate and fails when a `.htm` or `.pdf` is older than its
+`.md` (`instructor-notes/handouts.json` keeps the hash each PDF was printed from, and its
+page count). `session-3-notetaker-pipeline.htm` is a one-off demonstration with no `.md`.
 
 ## Change-folder checks, and jsdom
 
@@ -636,6 +632,59 @@ Rules for changing it:
   `.mck`, `body.has-outline`). Below 1100 px it is a drawer opened by the
   Outline button in the bar.
 
+## The shared scenes
+
+Each of the six lessons has one signature interaction the learner turns, stretches, lifts or cuts.
+All six draw with one helper, `docs/design/meridian/assets/scene.js`, copied into each lesson's
+`SCENE` fence by `scripts/build-scene.mjs`. Edit the helper, never the fence.
+
+```bash
+node scripts/build-scene.mjs            # write the six lessons
+node scripts/build-scene.mjs --check    # exit 1 if a lesson would change
+NODE_PATH=$(npm root -g) node scripts/test-scene.mjs   # the six scenes, in Chromium
+```
+
+| Lesson | Section | Canvas | What the learner does |
+|---|---|---|---|
+| 0.1 | 01 | `lyCv` | lifts the layers in front of a new chat |
+| 1 | 02 | `tpCv` | turns a landscape of word, temperature and probability |
+| 2 | Appendix B8 | `bxCv` | stretches a box whose volume is the bill |
+| 3 | 02 | `dtCv` | tilts a map to see each passage's date |
+| 4 | 05 | `tnCv` | turns an email edge-on to find the hidden sheet |
+| 5 | 01 | `cbCv` | cuts a block of 160 results by round or by check |
+
+Rules for a new one: the learner commits before the scene opens; it shows a consequence, since a
+picture that only turns is decoration; it names the text it replaces; it works by touch, mouse and
+keyboard; it holds still under reduced motion; and a text line says what the picture says. No
+library, no request, no storage.
+
+**The twelve hand-worked pictures (2026-12-25).** Beside its scene, each lesson has two core sections
+where the learner works a picture by hand. They share `docs/design/meridian/assets/play.js` (eased and
+even motion, a drag, a key that turns), which `build-scene.mjs` puts in the same `SCENE` fence (`v2`).
+
+| Lesson | Section | `data-play` | What the learner does |
+|---|---|---|---|
+| 0.1 | 05 `s5` | `cn` | turns a login key after tapping the drawers it opens |
+| 0.1 | 08 `s8` | `mm` | rolls four chats through two trays |
+| 1 | 03 `s9` | `sc` | turns a confidence dial |
+| 1 | 04 `s13` | `cs` | blacks out facts on the page |
+| 2 | 03 `s9` | `tr` | sets seven signals and runs a train |
+| 2 | 05 `s10` | `sv` | drops a citation through four sieves |
+| 3 | 03 `s6` | `wall` | pulls a line across 100 answers |
+| 3 | 04 `s10` | `pipe` | fits three filters in a pipe |
+| 4 | 04 `s7` | `rec` | loads a record into a machine |
+| 4 | 07 `s9` | `pol` | tugs six clauses |
+| 5 | 01 `sCase` | `gear` | pulls a model out of five gears |
+| 5 | 03 `s5` | `race` | sets a finish line and runs a race |
+
+Each sits in `<div class="pl" data-play="x">` with a caption `data-play-cap="x"`; the build fails
+without the caption. `test-play.mjs` drives each by mouse and by keyboard, checks that nothing moves and
+no outcome shows before the commit, and holds the outcome to the key. A new picture needs a row there.
+Colours in the drawings go in `style="fill:var(--x)"`: check 14b counts `fill="var(`.
+
+**Long source notes fold.** A note of 40 words or more sits in `<details class="srcd">`, labelled
+"Sources and notes". The fold keeps every chip, so the source checks still read it.
+
 ## The live model console
 
 Sessions 1 and 4 carry an optional console that lets a reader paste their own
@@ -650,7 +699,8 @@ The Claude key was added on 2026-10-16
 API credit can carry a class through a workspace key.
 
 **Two vendors, one box, since 2026-10-16 (fences `LMBOX v2`, `LM v2`,
-`LMBOX-S4 v2`; `LMSTYLE` stays at v1).** The call layer reads the vendor off the
+`LMBOX-S4 v2`; `LMSTYLE` stays at v1; `LM` and `LMBOX-S4` went to v3 on
+2026-12-25 for wording only, DW-230).** The call layer reads the vendor off the
 key before anything is sent: a key beginning `sk-ant-` goes to
 `api.anthropic.com`, anything else to `generativelanguage.googleapis.com`, and
 nothing ever goes to both. Connect validates against each vendor's model list
@@ -700,14 +750,14 @@ byte pairing between Sessions 0.1 and 1 ended with the fences.
 
 Three fenced blocks. Session 1 carries all three. Session 4 carries the first and
 the third byte-identical to Session 1's, and its own box under
-`LMBOX-S4:BEGIN v2`, because its copy teaches the request rather than a probe;
+`LMBOX-S4:BEGIN v3`, because its copy teaches the request rather than a probe;
 the element ids the call layer binds are the same in both:
 
 | Fence | Where in the file | What |
 |---|---|---|
 | `LMSTYLE:BEGIN v1` | After `/* STYLE:END */`, so the sweep never touches it | Console CSS |
 | `LMBOX:BEGIN v2` | First child of `.wrap` | Console markup |
-| `LM:BEGIN v2` | Inside the main IIFE, after the `all()` helper (Session 4 defines `all()` and `el()` just above the block) | Call layer |
+| `LM:BEGIN v3` | Inside the main IIFE, after the `all()` helper (Session 4 defines `all()` and `el()` just above the block) | Call layer |
 
 Page-specific wiring lives under a `LIVE HOOKS, page-specific` comment near the
 end of the same IIFE. **Session 1 has two `<script>` blocks** — the hooks must go
@@ -754,7 +804,7 @@ no second copy of the case anywhere: the new tab is a Blob URL built in the
 browser from the span, with the page's own `<style>` text copied in as text so
 it renders without linking a font host. With the network off, both still work.
 
-**All of it is generated by `scripts/inject-case.mjs` and none of it is written
+**All of it, its `.case-*` style rules included, is generated by `scripts/inject-case.mjs` and none of it is written
 in a lesson.** Editing the viewer means editing `inject-case.mjs` and re-running
 it. Until 2026-11-29 the viewer was a modal dialog with a veil and a focus trap;
 it is a docked panel since `docs/changes/2026-11-29-declutter` (D-145), so a

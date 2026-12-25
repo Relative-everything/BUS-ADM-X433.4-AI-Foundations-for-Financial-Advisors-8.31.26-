@@ -286,7 +286,7 @@ Wages $330,000, less payroll savings of $65,000 to the retirement plans and $8,7
 | Defined-contribution annual additions limit | $72,000, plus catch-up | IRC §415(c); Notice 2025-67 | [M] |
 | IRA contribution limit | $7,500; age-50 catch-up $1,100 (total $8,600) | IRC §219(b)(5); Notice 2025-67 | [M] |
 | Roth IRA contribution phase-out, MFJ | MAGI **$242,000 to $252,000** | IRC §408A(c)(3); Notice 2025-67 | [M] |
-| Roth conversions | No income limit since 2010; the taxable amount is gross income in the year of conversion; a conversion cannot be recharacterized (since 2018); an in-plan Roth rollover is available only where the plan offers it and is irrevocable | IRC §408A(d)(3), §402A(c)(4); Form 8606 instructions | [M] |
+| Roth conversions | No income limit since 2010; the taxable amount is gross income in the year of conversion; a conversion cannot be recharacterized (since 2018); an in-plan Roth rollover is available only where the plan offers it, is taxed the same way, and cannot be unwound | Conversion to a Roth IRA: IRC §408A(d)(3), (d)(6)(B)(iii); Form 8606 instructions. In-plan: IRC §402A(c)(4)(A); Notice 2010-84, Q&A-6; Notice 2013-74, Q&A-1 | [H] in-plan, [M] the rest |
 | IRA aggregation (the pro-rata rule) | A non-deductible contribution converted to Roth is taxed in proportion to all of the owner's non-Roth IRA balances; a 401(k) or 403(b) balance is not aggregated | IRC §408(d)(2); Form 8606 | [M] |
 | Health savings account | Family contribution limit **$8,750**; HDHP minimum family deductible $3,400, out-of-pocket maximum $17,000; a contribution made through a cafeteria plan is excluded from income and from Social Security and Medicare wages | IRC §223, §125; Rev. Proc. 2025-19; Pub. 969; Form W-2 instructions | [M] |
 | HSA age-55 catch-up | $1,000 (stated for 2025 in Pub. 969 and the Form 8889 instructions; no 2026 restatement was found) | IRC §223(b)(3) | [L] |
@@ -326,7 +326,7 @@ Wages $330,000, less payroll savings of $65,000 to the retirement plans and $8,7
 | **Adjusted gross income** | **$273,070** | |
 | Standard deduction | ($32,200) | Itemizing would give about $31,400 (property tax $13,400, Illinois income tax $12,641, mortgage interest about $5,330), so the standard deduction is taken |
 | **Taxable income** | **$240,870** | of which $4,100 qualified dividends |
-| Federal income tax | **$42,636** | $2,480 + $9,120 + $24,332 on the first $211,400; 24% on the next $25,370 of ordinary income ($6,089); 15% on $4,100 of qualified dividends ($615). Marginal rate **24%**; the 24% bracket has $162,680 of room above them |
+| Federal income tax | **$42,636** | $2,480 + $9,120 + $24,332 on the first $211,400; 24% on the next $25,370 of ordinary income ($6,089); 15% on $4,100 of qualified dividends ($615). Marginal rate **24%**; the 24% bracket runs to $403,550 of ordinary income, $166,780 above the $236,770 they have; the $4,100 of qualified dividends sit on top, still at 15% |
 | Illinois income tax | **$12,641** | 4.95% x ($273,070 less four exemptions at $2,925 and the $6,000 529 subtraction = $255,370) |
 | Payroll taxes | **$25,217** | Social Security $8,990 (Meg) + $10,928 (David: $185,000 less the $8,750 cafeteria-plan HSA contribution is $176,250, under the $184,500 base); Medicare $4,658 on $321,250; additional Medicare $641 on $71,250 over $250,000 |
 | Roth IRA eligibility | **None** | MAGI $273,070 exceeds $252,000. Meg can make a non-deductible IRA contribution and convert it (she holds no pre-tax IRA); David cannot do so cleanly while the $210,000 rollover IRA exists (§E.1, aggregation), unless the plan's roll-in feature (§B.2) is used first. The file records the mechanics and recommends nothing |
@@ -604,7 +604,7 @@ The balance sheet by owner and the clock table render as HTML tables below each 
 ```html
 <!-- CASE:FLOWCHART cole-household v5.0 -->
 <div class="cole-flow" style="background:#E4DFD6;padding:16px;border-radius:8px;overflow-x:auto">
-<p class="cf-hint" style="margin:0 0 10px;font:13px/1.45 Helvetica,Arial,sans-serif;color:#5B534A">On a narrow screen, scroll each sheet sideways. Show detail opens the figures behind each sheet as tables.</p>
+<p class="cf-hint" style="margin:0 0 10px;font:13px/1.45 Helvetica,Arial,sans-serif;color:#5B534A">On a narrow screen, scroll each sheet sideways.<span class="cf-dtl"> Show detail opens the figures behind each sheet as tables.</span></p>
 <style>
 /* Cole household map and timeline v5.0, self-contained, no external assets */
 .cf-box{fill:#FBF9F4;stroke:#2B2620;stroke-width:1.2}
@@ -661,9 +661,6 @@ The balance sheet by owner and the clock table render as HTML tables below each 
   <path class="cf-line" d="M470 153 L490 153"/>
   <path class="cf-line" d="M135 106 L135 130"/>
   <path class="cf-line" d="M585 106 L585 130"/>
-  <path class="cf-line" d="M135 226 L135 330"/>
-  <path class="cf-line" d="M585 288 L585 330"/>
-  <path class="cf-line" d="M360 288 L360 330"/>
   <rect class="cf-box" x="40" y="330" width="150" height="44" rx="6"/>
   <text class="cf-t" x="52" y="348">Emma, 21</text>
   <text class="cf-s" x="52" y="364">graduates May 2027</text>

@@ -131,8 +131,8 @@ const cardLines = DECK.map((d) =>
   `  {t:${d.t},b:${BUCKET[d.cls]},w:'${d.w.replace(/'/g, "\\'")}'}`);
 
 const body = `<script>
-/* Deck and key for the section 04 card sort. Bucket 0 is nonpublic personal
-   information, bucket 1 is not identifying on its own. Card text reads the
+/* Deck and key for the section 04 card sort. Bucket 0 is confidential, NPI
+   included, bucket 1 is not identifying on its own. Card text reads the
    injected COLE constants so no case figure is typed here. */
 var CARDSORT=(function(){
   function usd(n){return '$'+String(n).replace(/\\B(?=(\\d{3})+(?!\\d))/g,',')}

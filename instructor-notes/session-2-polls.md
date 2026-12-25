@@ -6,18 +6,18 @@ Four polls, each launched before the on-page step it mirrors. Build and test all
 - **Section:** `s6b`, opens it. **Format:** ranking. **Zoom:** Rank Order, four items.
 - **Question:** Rank the four parts of a prompt by how much each changes whether the answer is correct, most to least.
 - **Options:** Persona (who it writes as) / Task (the one operation) / Context (the facts and the source boundary) / Format (shape, length, structure).
-- **Expected:** Persona last: 162 roles, four model families, 2,410 factual questions, no accuracy gain (Zheng and colleagues 2024; SOURCES `src-zheng-persona`, H). Context first, Task and Format between, is the course's order in the Appendix B3 table: a position, not a measurement.
+- **Expected:** Persona last: 162 roles, four model families, 2,410 factual questions, no accuracy gain (Zheng and colleagues 2024; SOURCES `src-zheng-persona`, H). Context first, Task and Format between, is the course's order in the Appendix B1 table: a position, not a measurement.
 - **Rule:** If more than half rank Persona first or second, read the Zheng result in one breath and run the builder with Persona left at Absent. Otherwise reveal and move on.
 
 ## Poll 2
-- **Section:** `s9`, opens it, before the sorter. **Format:** multi-select. **Zoom:** Multiple choice, select all, seven answers.
+- **Section:** `s9`, opens it, before the train runs. **Format:** multi-select. **Zoom:** Multiple choice, select all, seven answers.
 - **Question:** Which steps of the seven-step planning process stay with the planner? A model may draft words for them but cannot perform them. Select all that apply.
 - **Options:** 1 Understand the client's circumstances / 2 Identify and select goals / 3 Analyze the current course and alternatives / 4 Develop the recommendations / 5 Present the recommendations / 6 Implement the recommendations / 7 Monitor and update.
 - **Expected:** Steps 2, 4 and 6, the page's key for the seven Cole tasks (3 and 7: the tool does it and you read its report; 1 and 5: the tool prepares and you approve before anything leaves). It is the lesson's position and the sorter invites argument. The reliance figure in the key for step 4 is from SOURCES `src-advisor360-2026` (M).
 - **Rule:** If fewer than half select step 4, read the page's reason for it (credential, registration and liability attach to it) before the sorter opens. If more than half also pick step 1 or 5, say the key sorts both as prepared by the tool and approved by you, and hold that argument for the sorter. If fewer than half pick step 6, read the plan's own word for the election, irrevocable, before the sorter opens. Otherwise reveal and move on.
 
 ## Poll 3
-- **Section:** `s10`, after the on-page estimate and before the triage. **Format:** numeric-range prediction. **Zoom:** Single choice, four answers.
+- **Section:** `s10`, after the on-page estimate and before the four sieves. **Format:** numeric-range prediction. **Zoom:** Single choice, four answers.
 - **Question:** Four citations came back when an AI assistant was asked what authority sets the age at which Meg and David must start required distributions. How many would you have accepted as authority as written?
 - **Options:** 0 / 1 / 2 / 3 or 4.
 - **Expected:** 1. Item 1 (T.D. 10001) is sound; item 2 is the right section, wrong cohort; item 3 is an IRS publication cited as a statute; item 4 does not exist. Source: the `s10` key; CASE.md Part F.1, F.4 and F.6. The page showed six items until 2026-12-09.

@@ -1785,7 +1785,7 @@ The AI topic of FINRA's 2027 report: a quarter of member firms report using gene
 | **Total references** | **5** |
 | Cited in | S2 `#s0` · S2 `#s6` · S5 `#s0` · S5 `#s2` ×2 |
 
-The Persona-Task-Context-Format framework that session-2 Appendix B3 teaches and §02 scores against.
+The Persona-Task-Context-Format framework that session-2 Appendix B1 teaches and §02 scores against.
 
 ### Google
 
@@ -3001,7 +3001,7 @@ n = 2,906 advisors, 95% at fee-only RIA or dually registered firms. 52.2% using 
 | **Total references** | **31** |
 | Cited in | S0.1 `#s11` · S1 `#s2` · S1 `#s3` ×3 · S1 `#s5` · S1 `#s4` · S1 `#s15` · S2 `#s0` · S2 `#s1` ×2 · S2 `#s2` ×2 · S2 `#s3` ×2 · S2 `#s4` ×2 · S2 `#s12` ×2 · S3 `#s2` ×4 · S3 `#s7` ×2 · S3 `#s16` · S4 `#sWS` · S4 `#s9` · S4 `#sCR` · S5 `#sE3` ×2 |
 
-The mechanism of next-token prediction, the temperature passage, tokenisation and the GPT-2 token values, embeddings and vector lengths, the parenthesis-counting limit, and the brain-scale comparison. A February 2023 essay describing a 2020-era model; three of its structural claims are stale and session-4 Appendix D6 is about exactly that.
+The mechanism of next-token prediction, the temperature passage, tokenisation and the GPT-2 token values, embeddings and vector lengths, the parenthesis-counting limit, and the brain-scale comparison. A February 2023 essay describing a 2020-era model; three of its structural claims are stale and session-4 Appendix D5 is about exactly that.
 
 ### Zheng, M., Pei, J., Logeswaran, L., Lee, M., & Jurgens, D.
 

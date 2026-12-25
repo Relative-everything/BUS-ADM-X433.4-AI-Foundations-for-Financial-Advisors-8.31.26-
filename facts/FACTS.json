@@ -30,6 +30,7 @@
    "session-1",
    "session-2",
    "session-5",
+   "session-3",
    "session-3"
   ],
   "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
@@ -162,7 +163,7 @@
    "cache read is 5% on every model",
    "cache read at 50%"
   ],
-  "notes": "Fetched in full 2026-10-11. The Fall 2026 correction \"a cache read is 10% of base input, not 5%\" is itself model-specific now: 10% is the default, 5% on Opus 5.5 and Sonnet 5.5, 2.5% on Fable 5.1. Multipliers stack with the batch discount and the US-only inference_geo 1.1x. Re-fetched in full 2026-11-14: Fable 5.2 and Mythos 5.2 join the 0.025x row. Re-read in full 2026-12-07 (P2-anthropic): unchanged. Fable 5 and Mythos 5 (no point release) stay at the standard 0.1x."
+  "notes": "Fetched in full 2026-10-11. The Fall 2026 correction \"a cache read is 10% of base input, not 5%\" is itself model-specific now: 10% is the default, 5% on Opus 5.5 and Sonnet 5.5, 2.5% on Fable 5.1. Multipliers stack with the batch discount and the US-only inference_geo 1.1x. Re-fetched in full 2026-11-14: Fable 5.2 and Mythos 5.2 join the 0.025x row. Re-read in full 2026-12-07 (P2-anthropic): unchanged. Fable 5 and Mythos 5 (no point release) stay at the standard 0.1x. 2026-12-25 (DW-243): kept for session-2 because its instructor card or the corrections register uses it; no chip on the page cites it."
  },
  {
   "id": "claude-context-window",
@@ -238,7 +239,7 @@
   ],
   "source_url": "https://claude.com/pricing",
   "source_title": "Claude plans and pricing (claude.com)",
-  "retrieved": "2026-12-07",
+  "retrieved": "2026-12-25",
   "confidence": "H",
   "volatility": "high",
   "reverify_before": "each-session",
@@ -249,7 +250,7 @@
    "$500 a month for Max",
    "Max plan costs $500"
   ],
-  "notes": "claude.com/pricing and the support article \"What is the Max plan?\" (support.claude.com/en/articles/11049741) fetched in full 2026-11-14. The $200 tier is now a separate plan named Ultra; Max is the single $100 tier, and \"Max 5x\" and \"Max 20x\" are no longer plan names. Free includes Sonnet and Haiku; Pro includes Opus, Sonnet and Haiku with Fable through usage credits; Max, Ultra and Team Premium carry Fable at 50% of weekly limits. Max carries $100 and Ultra $200 a month in API credits. The comparison table labels model training Opt-out on Free, Pro, Max and Ultra and None by default on Team and Enterprise. The retired strings \"Max 5x\" and \"Max 20x\" are not registered because cases/case-4.html carries them inside a captured prompt that only a re-capture may change. Re-read 2026-12-07 (P2-anthropic, claude.com/pricing page HTML): unchanged. Pro reads \"$17 Per month with annual subscription discount ( $200 billed up front). $20 if billed monthly.\"; Enterprise \"US$20/seat/month + tax, billed annually, 20 seat minimum\"; Team is \"For teams of 2 to 150\" with \"Up to $500 per month in pooled API credits\"; Ultra has no 5-hour limit \"for verified accounts\"; Free projects are \"Up to 5\". Audit logs and custom data retention controls are on the Enterprise list only. Table text is H; which cell sits under which column was read from stripped HTML (M for cell position)."
+  "notes": "claude.com/pricing and the support article \"What is the Max plan?\" (support.claude.com/en/articles/11049741) fetched in full 2026-11-14. The $200 tier is now a separate plan named Ultra; Max is the single $100 tier, and \"Max 5x\" and \"Max 20x\" are no longer plan names. Free includes Sonnet and Haiku; Pro includes Opus, Sonnet and Haiku with Fable through usage credits; Max, Ultra and Team Premium carry Fable at 50% of weekly limits. Max carries $100 and Ultra $200 a month in API credits. The comparison table labels model training Opt-out on Free, Pro, Max and Ultra and None by default on Team and Enterprise. The retired strings \"Max 5x\" and \"Max 20x\" are not registered because cases/case-4.html carries them inside a captured prompt that only a re-capture may change. Re-read 2026-12-07 (P2-anthropic, claude.com/pricing page HTML): unchanged. Pro reads \"$17 Per month with annual subscription discount ( $200 billed up front). $20 if billed monthly.\"; Enterprise \"US$20/seat/month + tax, billed annually, 20 seat minimum\"; Team is \"For teams of 2 to 150\" with \"Up to $500 per month in pooled API credits\"; Ultra has no 5-hour limit \"for verified accounts\"; Free projects are \"Up to 5\". Audit logs and custom data retention controls are on the Enterprise list only. Table text is H; which cell sits under which column was read from stripped HTML (M for cell position). USAGE CREDITS, read 2026-12-25: claude.com/pricing says \"on paid plans, turn on usage credits to keep working at standard API rates\"; support.claude.com/en/articles/12429409 says \"Usage credits are charged separately from your paid Claude subscription and appear as additional charges on your bill\", \"You'll then need to purchase credits to cover usage beyond your plan's limits\", and \"Your usage continues until you reach your monthly spend limit, or your balance runs out with auto-reload off.\""
  },
  {
   "id": "claude-skills-format",
@@ -295,6 +296,23 @@
   "notes": "privacy.claude.com is unreachable from the build container; values are from primary-domain search snippets plus the fully fetched anthropic.com post \"Updates to our consumer terms\". The default state of the toggle is a GAP: do not state one. Exceptions: flagged content up to 2 years, safety classifier scores up to 7 years, thumbs-up/down feedback keeps the whole conversation up to 5 years. 2026-11-14: privacy.claude.com is now reachable and the article was fetched; it still states no default for the toggle. claude.com/pricing (fetched the same day) labels model training Opt-out on Free, Pro, Max and Ultra, and the anthropic.com terms post says new users choose at signup; whether a page states \"opt-out\" is the instructor's wording call and is not yet made. Decided by the instructor 2026-11-14: the pages state opt-out, sourced to the comparison table on claude.com/pricing, read that day; the privacy article itself still states no default. Read in full 2026-12-07 (P2-anthropic), so M becomes H. The 5-year and 30-day sentences are in the retention article (10023548, dated July 1, 2026), now the source_url: \"If you allow us to use your chats or coding sessions to improve Claude, we may retain your data in a de-identified format for up to 5 years in our model training pipelines.\" and \"Deleted from our back-end storage systems within 30 days\". The training article (10023580, dated March 16, 2026) carries the feedback and Incognito lines and still states no default for the toggle; the Opt-out label is on claude.com/pricing. Both privacy articles name \"Claude Free, Pro, Max\" and not Ultra. Connector content is excluded from training data: \"It does not include raw content from connectors (e.g. Google Drive), including remote and local MCP servers, though data may be included if it's directly copied into your conversation with Claude.\""
  },
  {
+  "id": "ms-copilot-retention",
+  "statement": "Microsoft states no keeping period for conversations in the Copilot app available since 18 August 2026 (personal accounts)",
+  "value": "No period on either current-app page (overview, activity history); the older app's FAQ: \"By default, we store conversation activity for 18 months\"; sign in to the updated app by 2026-12-31 to preserve eligible chats",
+  "unit": "",
+  "applies_to": [
+   "session-4"
+  ],
+  "source_url": "https://support.microsoft.com/en-us/privacy/microsoft-copilot/overview",
+  "source_title": "Microsoft Support, Copilot privacy pages",
+  "retrieved": "2026-12-25",
+  "confidence": "M",
+  "volatility": "high",
+  "reverify_before": "each-session",
+  "retired_values": [],
+  "notes": "A dated absence, added on instructor decision 4.6. The Microsoft Privacy Statement itself was not read."
+ },
+ {
   "id": "claude-api-retention",
   "statement": "Claude API data retention under the commercial terms",
   "value": "Conversation content sent through the API is not retained by default; the exception is the Covered Models (Fable 5.2, Mythos 5.2, Fable 5.1, Mythos 5.1, Fable 5, Mythos 5), whose prompts and outputs are retained 30 days; Zero Data Retention is arranged per organisation through sales; a flagged chat may be kept up to 2 years; retained data is never used for training without express permission",
@@ -315,6 +333,23 @@
    "standard operational retention is 30 days"
   ],
   "notes": "Fetched in full 2026-10-27 by the bibliography audit. Until then Sessions 1 and 4 stated a blanket 30-day API retention, which the page no longer says: content is not retained by default and the Covered Models are the 30-day exception (Help Center 15425996, effective 9 June 2026). The commercial data retention policy the page links (privacy.claude.com article 7996866) was unreachable from the build. Enterprise custom retention (30 days minimum, default indefinite) is Help Center 10440198 and covers claude.ai chats, not the API. Re-fetched in full 2026-11-14: Fable 5.2 and Mythos 5.2 were designated Covered Models on 9 November 2026 (Help Center 15425695); the rest of the page is unchanged. Re-read in full 2026-12-07 (P2-anthropic): the quoted sentences are unchanged. Two things to know. (1) The page now opens with three arrangements, \"legacy zero data retention (Legacy ZDR), HIPAA readiness, and Enterprise Frontier Safeguards (EFS ZDR)\", and \"EFS ZDR is in beta\"; what this value calls Zero Data Retention is the page's Legacy ZDR. (2) The Privacy Center article that was unreachable in October (privacy.claude.com article 7996866) is readable now and says \"For Anthropic API users, we automatically delete inputs and outputs on our backend within 30 days of receipt or generation\", with exceptions; the developer page says \"not retained by default\". Both are Anthropic's own pages and can be reconciled, but a flat \"the API keeps nothing\" outruns the Privacy Center, and the retired string \"30 days standard on the API\" was close to the Privacy Center's own wording. Which sentence the pages use is an instructor decision; the retired strings are left as they were."
+ },
+ {
+  "id": "claude-dpa-breach-notice",
+  "statement": "Anthropic Data Processing Addendum: breach notice to a commercial customer",
+  "value": "\"Anthropic will notify Customer in writing without undue delay, but in any event within 48 hours, after becoming aware of any Security Breach\"",
+  "unit": "",
+  "applies_to": [
+   "session-4"
+  ],
+  "source_url": "https://www.anthropic.com/legal/data-processing-addendum",
+  "source_title": "Data Processing Addendum, section G.1 (Anthropic)",
+  "retrieved": "2026-12-25",
+  "confidence": "H",
+  "volatility": "high",
+  "reverify_before": "term-start",
+  "retired_values": [],
+  "notes": "Created 2026-12-25 (DW-259): the vendor settings on Case 4 and Session 4 had source records and no FACTS record. Page read live that day and the quoted lines found. SOURCES: src-anthropic-dpa."
  },
  {
   "id": "claude-text-watermark",
@@ -341,22 +376,22 @@
   "notes": "Both the news post and support.claude.com/en/articles/16266773 fetched in full 2026-10-11. Nuance: the announcement says \"future Claude models\" and the support article keeps a per-model table with a transition period, so do not say every Claude text output is watermarked today. Re-fetched in full 2026-11-14: unchanged. Re-read in full 2026-12-07 (P2-anthropic): the news post (published Aug 14, 2026, updated Sep 1, 2026) is unchanged in the quoted lines and adds \"We are releasing a detection API in private preview\". The caution above needs a second look: the per-model table on support article 16266773 now shows the text watermark on first-party surfaces for every model it lists, with one printed caveat, that for Opus 4.6, Opus 4.5, Opus 3, Sonnet 4.6, Sonnet 4.5 and Haiku 4.5 \"outputs may not reliably carry the text watermark when temperature, top_p, or top_k is set to a non-default value\". The limit still holds: \"Lack of a detected mark doesn't mean the content wasn't AI-generated or processed.\""
  },
  {
-  "id": "anthropic-usage-policy-2026-11-12",
-  "statement": "Anthropic Usage Policy effective 12 November 2026: finance is a named high-risk use with two duties",
-  "value": "Effective Nov 12, 2026. High-risk use, finance: \"Finance — a personalized recommendation to buy, sell, hold, or allocate among specific investment products, such as securities, funds, digital assets, or annuities; advising an individual on their own taxes, such as what to report, deduct, or claim; or preparing a tax return for them to sign or file.\" Duty one: \"Qualified human-in-the-loop for advice and decisions — A qualified person must meaningfully review a High-risk AI Recommendation, with the authority to change or modify it, before it is delivered as advice ... A qualified person is someone with the training or experience to evaluate the output in that field, and who holds a license where applicable law requires one for the underlying activity.\" Duty two: \"Disclosure for advice and decisions — An individual who receives advice or who is the subject of a decision based on a High-risk AI Recommendation must be clearly told that AI was used to produce it. Users do not need to identify Anthropic, Claude, or the model used.\"",
+  "id": "anthropic-usage-policy-2026-12-08",
+  "statement": "Anthropic Usage Policy effective 8 December 2026: finance is a named high-risk use with two duties",
+  "value": "Effective Dec 8, 2026. High-risk use, finance: \"Finance — a personalized recommendation to buy, sell, hold, or allocate among specific investment products, such as securities, funds, digital assets, or annuities; advising an individual on their own taxes, such as what to report, deduct, or claim; or preparing a tax return for them to sign or file.\" Duty one: \"Qualified human-in-the-loop for advice and decisions — A qualified person must meaningfully review a High-risk AI Recommendation, with the authority to change or modify it, before it is delivered as advice ... A qualified person is someone with the training or experience to evaluate the output in that field, and who holds a license where applicable law requires one for the underlying activity.\" Duty two: \"Disclosure for advice and decisions — An individual who receives advice or who is the subject of a decision based on a High-risk AI Recommendation must be clearly told that AI was used to produce it. Users do not need to identify Anthropic, Claude, or the model used.\" Exclusions, AI recommendations: the requirements do not apply to \"Explaining or helping an individual understand advice, a diagnosis, or a decision that a qualified person has already given them (as long as it is not an additional High-risk AI Recommendation)\" or to \"Internal drafting, research, summarization, or analysis that is not the ultimate High-risk AI Recommendation delivered.\"",
   "unit": "",
   "applies_to": [
    "session-1",
    "session-4"
   ],
   "source_url": "https://www.anthropic.com/legal/aup",
-  "source_title": "Usage Policy (anthropic.com), effective 12 November 2026",
-  "retrieved": "2026-12-07",
+  "source_title": "Usage Policy (anthropic.com), effective 8 December 2026",
+  "retrieved": "2026-12-25",
   "confidence": "H",
   "volatility": "medium",
   "reverify_before": "term-start",
   "retired_values": [],
-  "notes": "Created 2026-12-07 from P2-anthropic (page HTML read; the finance bullet and the two controls were read, not every line of the policy). The three quotations are exactly as the findings file quotes them; the dashes are in the source, and the ellipsis in duty one marks text the findings file omitted, so read the page before quoting the middle of that sentence. The policy also lists what is outside the requirement, for example \"Explaining or helping an individual understand advice, a diagnosis, or a decision that a qualified person has already given them\". Announcement (anthropic.com/news/2026-usage-policy-update): \"The updated policy takes effect on November 12.\" and \"These requirements haven't changed with the updated version of our Usage Policy. However ... we've rewritten our High-risk Use Case Requirements section to answer that more directly.\" This is a vendor contract term, not a regulation: it sits beside Reg BI, the Advisers Act and CFP Board standards and binds a user of Claude. Sessions per strategy.md: Session 1 s14c (the disclosure duty as a checkable fact) and Session 4 s1."
+  "notes": "Created 2026-12-07 from P2-anthropic (page HTML read; the finance bullet and the two controls were read, not every line of the policy). The three quotations are exactly as the findings file quotes them; the dashes are in the source, and the ellipsis in duty one marks text the findings file omitted, so read the page before quoting the middle of that sentence. The policy also lists what is outside the requirement, for example \"Explaining or helping an individual understand advice, a diagnosis, or a decision that a qualified person has already given them\". Announcement (anthropic.com/news/2026-usage-policy-update): \"The updated policy takes effect on November 12.\" and \"These requirements haven't changed with the updated version of our Usage Policy. However ... we've rewritten our High-risk Use Case Requirements section to answer that more directly.\" This is a vendor contract term, not a regulation: it sits beside Reg BI, the Advisers Act and CFP Board standards and binds a user of Claude. Sessions per strategy.md: Session 1 s14c (the disclosure duty as a checkable fact) and Session 4 s1. RE-READ 2026-12-25: the live policy now reads \"Effective Dec 8, 2026\"; the finance entry and both duties are word for word as recorded from the 12 November version, and the two exclusions added to the value were read the same day. The id was renamed from anthropic-usage-policy-2026-11-12."
  },
  {
   "id": "claude-for-financial-advisors",
@@ -452,6 +487,40 @@
   "notes": "Primary-domain snippets only (host unreachable from the build container). The Google One page also lists a $9.99 AI Plus (2 TB) variant and shows Pro at $199.99 per year, so \"$199.99\" is ambiguous without the period. Read 2026-12-07 by the registry pass (gemini.google/subscriptions answered a plain fetch once the host was allowed; P2-other-vendors had only snippets): Free \"$0 per month with a Google Account\"; Google AI Plus \"$4.99 per month\" with 400 GB; Google AI Pro \"$19.99 per month\" with 5 TB; Google AI Ultra \"$99.99 per month $199.99 per month 5x 20x\". Unchanged, so M becomes H. The page names Gemini 4 Hydrogen on Plus, Gemini 4 Neon on Pro and Gemini 4 Carbon on Ultra. The $9.99 2 TB variant noted above was not on the page."
  },
  {
+  "id": "gemini-consumer-history",
+  "statement": "Gemini on a personal Google account: History default, auto-delete and what stays",
+  "value": "\"If you're 18 or over, History is on by default.\"; \"Gemini history older than 18 months is auto-deleted by default.\"; with History off, \"future chats will still be saved for around 2 months\"; reviewed chats \"are retained for up to three years\"",
+  "unit": "",
+  "applies_to": [
+   "session-4"
+  ],
+  "source_url": "https://support.google.com/gemini/answer/13594961",
+  "source_title": "Gemini Apps Privacy Hub and help answer 13278892 (Google)",
+  "retrieved": "2026-12-25",
+  "confidence": "H",
+  "volatility": "high",
+  "reverify_before": "term-start",
+  "retired_values": [],
+  "notes": "Created 2026-12-25 (DW-259): the vendor settings on Case 4 and Session 4 had source records and no FACTS record. Page read live that day and the quoted lines found. SOURCES: src-gemini-privacy."
+ },
+ {
+  "id": "gemini-workspace-training",
+  "statement": "Google Workspace: whether Gemini content trains models",
+  "value": "\"Your content is not human reviewed or otherwise used for Generative AI model training outside your domain without permission.\"; \"Workspace does not use customer data for training models without customer's prior permission or instruction.\"",
+  "unit": "",
+  "applies_to": [
+   "session-4"
+  ],
+  "source_url": "https://knowledge.workspace.google.com/admin/generative-ai/generative-ai-in-google-workspace-privacy-hub",
+  "source_title": "Generative AI in Google Workspace Privacy Hub (Google)",
+  "retrieved": "2026-12-25",
+  "confidence": "H",
+  "volatility": "high",
+  "reverify_before": "term-start",
+  "retired_values": [],
+  "notes": "Created 2026-12-25 (DW-259): the vendor settings on Case 4 and Session 4 had source records and no FACTS record. Page read live that day and the quoted lines found. SOURCES: src-gemini-workspace."
+ },
+ {
   "id": "gemini-4-model-ids",
   "statement": "Gemini 4 model names and ids, and the deprecation of Gemini 4 Argon",
   "value": "Gemini 4 Carbon (gemini-4-carbon), Gemini 4 Neon (gemini-4-neon), Gemini 4 Hydrogen (gemini-4-hydrogen); Gemini 4 Argon (gemini-4-argon) is deprecated: \"Effective December 15, 2026, it will no longer be available to select in Google AI Studio. API requests to gemini-4-argon will automatically route to gemini-4-carbon at Gemini 4 Carbon rates.\"",
@@ -529,7 +598,7 @@
    "the LMArena leaderboard",
    "on LMArena"
   ],
-  "notes": "arena.ai is unreachable from the build container; the date comes from the blog post's search metadata. A historical \"formerly LMArena\" is fine; a present-tense LMArena is not. Read in full 2026-12-07 (P2-benchmarks): the blog post is readable (only the leaderboard paths refuse) and says \"Published on 28 Jan 2026 / Last updated on 28 Jan 2026 / LMArena is now Arena\" and \"Now available at: arena.ai.\" M becomes H; the unreachable-host note above no longer applies to this URL."
+  "notes": "arena.ai is unreachable from the build container; the date comes from the blog post's search metadata. A historical \"formerly LMArena\" is fine; a present-tense LMArena is not. Read in full 2026-12-07 (P2-benchmarks): the blog post is readable (only the leaderboard paths refuse) and says \"Published on 28 Jan 2026 / Last updated on 28 Jan 2026 / LMArena is now Arena\" and \"Now available at: arena.ai.\" M becomes H; the unreachable-host note above no longer applies to this URL. 2026-12-25 (DW-243): kept for session-2 because its instructor card or the corrections register uses it; no chip on the page cites it."
  },
  {
   "id": "leaderboard-snapshot-arena",
@@ -721,7 +790,24 @@
   "volatility": "high",
   "reverify_before": "each-session",
   "retired_values": [],
-  "notes": "Added 2026-12-08 (Pass E) from findings/P2-regulation.md item 3, all pages read on finra.org on 2026-12-07. Notice 25-07 asks: \"What are members' recordkeeping challenges regarding AI-generated communications and how do these challenges vary based on the type of AI-generated communication (e.g., AI-powered chatbot, AI-generated transcripts or summaries of meetings)?\" and says these technologies have \"raised novel questions about their ability to comply with the applicable SEC and FINRA recordkeeping rules and whether such rules need to be updated.\" Notice 26-14 asks about \"supervising and recordkeeping communications that are primarily factual in nature and automatically generated without human intervention\". Also read: Notice 24-10 (2024-07-30), the policy \"Prohibiting Members From Recording FINRA Calls and Meetings\", which names AI tools that \"integrate with virtual meeting applications to record audio and video\". FINRA writes for broker-dealers. No FINRA or SEC page opened in that run states whether an AI note-taker's transcript or summary is a required record, and nothing was read on how SEC Rule 204-2 treats one for a registered adviser: that side is not established here. The instructor confirms this characterisation before the section is taught. Statement reworded 2026-12-10 (semester overhaul, Pass J, finding S3-P7-02): it said FINRA had \"asked twice\" about meeting transcripts and summaries, but the quoted text of Notice 26-14 names no transcript or summary, so each notice is now described in its own words and the link to an AI summary is the lesson's reading. The 2027 Annual Regulatory Oversight Report (2026-12-07) does not name notetakers or meeting transcripts in its AI or Books and Records topics, and says FINRA rules \"apply when firms use AI just as they would with any other technology\" (findings/P2-regulation.md, items A.2 and B.1; SOURCES src-finra2027)."
+  "notes": "Added 2026-12-08 (Pass E) from findings/P2-regulation.md item 3, all pages read on finra.org on 2026-12-07. Notice 25-07 asks: \"What are members' recordkeeping challenges regarding AI-generated communications and how do these challenges vary based on the type of AI-generated communication (e.g., AI-powered chatbot, AI-generated transcripts or summaries of meetings)?\" and says these technologies have \"raised novel questions about their ability to comply with the applicable SEC and FINRA recordkeeping rules and whether such rules need to be updated.\" Notice 26-14 asks about \"supervising and recordkeeping communications that are primarily factual in nature and automatically generated without human intervention\". Also read: Notice 24-10 (2024-07-30), the policy \"Prohibiting Members From Recording FINRA Calls and Meetings\", which names AI tools that \"integrate with virtual meeting applications to record audio and video\". FINRA writes for broker-dealers. No FINRA or SEC page opened in that run states whether an AI note-taker's transcript or summary is a required record, and nothing was read on how SEC Rule 204-2 treats one for a registered adviser: that side is not established here. The instructor confirms this characterisation before the section is taught. Statement reworded 2026-12-10 (semester overhaul, Pass J, finding S3-P7-02): it said FINRA had \"asked twice\" about meeting transcripts and summaries, but the quoted text of Notice 26-14 names no transcript or summary, so each notice is now described in its own words and the link to an AI summary is the lesson's reading. The 2027 Annual Regulatory Oversight Report (2026-12-07) does not name notetakers or meeting transcripts in its AI or Books and Records topics, and says FINRA rules \"apply when firms use AI just as they would with any other technology\" (findings/P2-regulation.md, items A.2 and B.1; SOURCES src-finra2027). READING WITHDRAWN 2026-12-25 (instructor decision 3.2): Notice 26-14's question ends \"without human intervention in content creation\" and its examples are account balances, margin notifications, order status, alerts and confirmations, so the page no longer reads it as covering an AI meeting summary."
+ },
+ {
+  "id": "sec-204-2-proposal",
+  "statement": "The SEC has proposed to except automated meeting transcripts and summaries shared only with those present from the adviser recordkeeping rule",
+  "value": "Release 34-107098, 91 FR 82466, published 2026-12-14; comments close 2027-02-12; excepts \"automated written transcriptions or summaries of oral communications sent or otherwise made available solely to persons who were present for such oral communications\"",
+  "unit": "",
+  "applies_to": [
+   "session-3"
+  ],
+  "source_url": "https://www.federalregister.gov/d/2026-25395",
+  "source_title": "Federal Register, 14 December 2026",
+  "retrieved": "2026-12-25",
+  "confidence": "H",
+  "volatility": "high",
+  "reverify_before": "each-session",
+  "retired_values": [],
+  "notes": "Added 2026-12-25 on instructor decision 3.1. Check for a final rule or a re-opened comment period before each session."
  },
  {
   "id": "ai-policy-requirement",
@@ -910,7 +996,7 @@
    "input box is called the context window",
    "the box you type in is the context window"
   ],
-  "notes": "Fetched in full 2026-10-11. The page says \"reference\", not \"attend to\", and never mentions an input box; the contrast is the course's own framing. The Fall 2026 class heard the box called the window in Sessions 1 and 2. Re-fetched in full 2026-11-14: unchanged. Re-read in full 2026-12-07 (P2-anthropic): unchanged. The same page now names context rot: \"more context isn't automatically better. As token count grows, accuracy and recall degrade, a phenomenon known as context rot.\""
+  "notes": "Fetched in full 2026-10-11. The page says \"reference\", not \"attend to\", and never mentions an input box; the contrast is the course's own framing. The Fall 2026 class heard the box called the window in Sessions 1 and 2. Re-fetched in full 2026-11-14: unchanged. Re-read in full 2026-12-07 (P2-anthropic): unchanged. The same page now names context rot: \"more context isn't automatically better. As token count grows, accuracy and recall degrade, a phenomenon known as context rot.\" 2026-12-25 (DW-243): kept for session-2 because its instructor card or the corrections register uses it; no chip on the page cites it."
  },
  {
   "id": "tcja-enactment",
@@ -931,7 +1017,7 @@
    "TCJA in 2016",
    "Tax Cuts and Jobs Act of 2016"
   ],
-  "notes": "congress.gov snippets only (host unreachable). The short title \"Tax Cuts and Jobs Act\" was struck before passage; the enrolled law is headed Public Law 115-97, Dec. 22, 2017. Said as 2016 in Session 5 of Fall 2026. Read at the source 2026-12-07 (P2-regulation), so M becomes H and the record is repointed from congress.gov, which this build could not reach, to the authenticated text on govinfo.gov: \"Public Law 115-97 115th Congress ... <<NOTE: Dec. 22, 2017 - [H.R. 1]>>\" and \"Approved December 22, 2017.\" The enrolled text opens at \"SECTION 11000. SHORT TITLE, ETC.\" with no \"Tax Cuts and Jobs Act\" short title."
+  "notes": "congress.gov snippets only (host unreachable). The short title \"Tax Cuts and Jobs Act\" was struck before passage; the enrolled law is headed Public Law 115-97, Dec. 22, 2017. Said as 2016 in Session 5 of Fall 2026. Read at the source 2026-12-07 (P2-regulation), so M becomes H and the record is repointed from congress.gov, which this build could not reach, to the authenticated text on govinfo.gov: \"Public Law 115-97 115th Congress ... <<NOTE: Dec. 22, 2017 - [H.R. 1]>>\" and \"Approved December 22, 2017.\" The enrolled text opens at \"SECTION 11000. SHORT TITLE, ETC.\" with no \"Tax Cuts and Jobs Act\" short title. 2026-12-25 (DW-243): kept for session-2 because its instructor card or the corrections register uses it; no chip on the page cites it."
  },
  {
   "id": "portability-late-election",
@@ -1063,7 +1149,7 @@
    "0.75 words per token",
    "three quarters of an English word"
   ],
-  "notes": "Primary page fetched in full 2026-10-12: \"Claude 4.7 and later models and Claude Mythos Preview use a newer tokenizer that contributes to their improved performance on a wide range of tasks. This tokenizer produces approximately 30% more tokens for the same text.\" The old 0.75 words-per-token rule of thumb predates it and is retired as a stated rule; the context-window record carries the 555,000 words per 1M tokens note. Re-fetched in full 2026-11-14: unchanged. Re-read in full 2026-12-07 (P2-anthropic): unchanged, and the page adds \"Claude Sonnet 4.6 and earlier models use the previous tokenizer.\""
+  "notes": "Primary page fetched in full 2026-10-12: \"Claude 4.7 and later models and Claude Mythos Preview use a newer tokenizer that contributes to their improved performance on a wide range of tasks. This tokenizer produces approximately 30% more tokens for the same text.\" The old 0.75 words-per-token rule of thumb predates it and is retired as a stated rule; the context-window record carries the 555,000 words per 1M tokens note. Re-fetched in full 2026-11-14: unchanged. Re-read in full 2026-12-07 (P2-anthropic): unchanged, and the page adds \"Claude Sonnet 4.6 and earlier models use the previous tokenizer.\" 2026-12-25 (DW-243): kept for session-2 because its instructor card or the corrections register uses it; no chip on the page cites it."
  },
  {
   "id": "aa-frontier-scatter-2026-07",
@@ -1162,7 +1248,7 @@
   "volatility": "high",
   "reverify_before": "each-session",
   "retired_values": [],
-  "notes": "Created 2026-12-07 from P2-other-vendors (pricing, models and changelog pages read in full, raw HTML searched). Flagship table, verbatim, columns Input, Output, Cached input, 30m write, 12h write: \"gpt-6.2-astra $8.00 $40.00 $0.40 $10.00 $20.00\", \"gpt-6.2-sol $2.00 $10.00 $0.10 $2.50 $5.00\", \"gpt-6-astra $10.00 $50.00 $1.00 $12.50 $25.00\", \"gpt-6.1-sol $2.00 $10.00 $0.10 $2.50 $5.00\". Models page: gpt-6.1-terra \"$1 / Input MTok\", \"$5 / Output MTok\"; gpt-6-luna \"$0.1 / Input MTok\", \"$0.5 / Output MTok\"; all four current models list \"Context window 1.05M\" and \"Max output 128K tokens\". GPT-6.2 Astra and Sol were released 2026-11-17. Output is five times input on every current flagship row. Speed tiers change the bill: Fast is twice Standard on the rows shown, Batch is half, and \"For GPT-6.2 Astra and GPT-6.2 Sol, Ultrafast costs 3 times the Standard rate through February 28, 2027, and 6 times the Standard rate starting March 1, 2027 (Pacific time).\" Sessions per strategy.md: Session 1 Appendix A7 (other-vendor rows) and Session 2 Appendix B8 (the i and o fields of the rebuilt chart). The GPT-5.6 rates are record openai-api-rates-gpt-5-6."
+  "notes": "Created 2026-12-07 from P2-other-vendors (pricing, models and changelog pages read in full, raw HTML searched). Flagship table, verbatim, columns Input, Output, Cached input, 30m write, 12h write: \"gpt-6.2-astra $8.00 $40.00 $0.40 $10.00 $20.00\", \"gpt-6.2-sol $2.00 $10.00 $0.10 $2.50 $5.00\", \"gpt-6-astra $10.00 $50.00 $1.00 $12.50 $25.00\", \"gpt-6.1-sol $2.00 $10.00 $0.10 $2.50 $5.00\". Models page: gpt-6.1-terra \"$1 / Input MTok\", \"$5 / Output MTok\"; gpt-6-luna \"$0.1 / Input MTok\", \"$0.5 / Output MTok\"; all four current models list \"Context window 1.05M\" and \"Max output 128K tokens\". GPT-6.2 Astra and Sol were released 2026-11-17. Output is five times input on every current flagship row. Speed tiers change the bill: Fast is twice Standard on the rows shown, Batch is half, and \"For GPT-6.2 Astra and GPT-6.2 Sol, Ultrafast costs 3 times the Standard rate through February 28, 2027, and 6 times the Standard rate starting March 1, 2027 (Pacific time).\" Sessions per strategy.md: Session 1 Appendix A7 (other-vendor rows) and Session 2 Appendix B8 (the i and o fields of the rebuilt chart). The GPT-5.6 rates are record openai-api-rates-gpt-5-6. 2026-12-25 (DW-243): kept for session-2 because its instructor card or the corrections register uses it; no chip on the page cites it."
  },
  {
   "id": "openai-api-deprecations-early-2027",
@@ -1191,12 +1277,12 @@
   ],
   "source_url": "https://publications.europa.eu/resource/celex/32024R1689",
   "source_title": "Regulation (EU) 2024/1689, Articles 50, 111 and 113, and Regulation (EU) 2026/1744 (Publications Office of the EU, the Official Journal text)",
-  "retrieved": "2026-12-07",
+  "retrieved": "2026-12-25",
   "confidence": "H",
   "volatility": "medium",
   "reverify_before": "term-start",
   "retired_values": [],
-  "notes": "Created 2026-10-27 from session-4/index.html (the EU bullet in Appendix D8 and the §02 sorter item) and SOURCES.md src-eu-ai-act without a fresh fetch. eur-lex.europa.eu was egress-blocked on 2026-09-27, when the source record was written: the 2 August 2026 date and the marking duty were corroborated from Anthropic's page on how Claude marks content, not read in the Regulation, so M. The instructor rule key (instructor-notes/session-4-rule-key.md item 9) also says tools already on the market by 2 Dec 2026, a figure no source record states and src-claude-marks content_changed records as withdrawn from the Claude help page: not carried here. DW-176. Read at the source 2026-12-07 by the registry pass, so M becomes H. EUR-Lex still answers a script challenge (HTTP 202, empty body), but the Publications Office serves the same Official Journal text: publications.europa.eu/resource/celex/32024R1689 and /celex/32026R1744, requested as HTML in English, both read. Regulation 2024/1689, Official Journal 12.7.2024, Article 113: \"This Regulation shall enter into force on the twentieth day following that of its publication ... It shall apply from 2 August 2026.\" Article 50(2): \"Providers of AI systems, including general-purpose AI systems, generating synthetic audio, image, video or text content, shall ensure that the outputs of the AI system are marked in a machine-readable format and detectable as artificially generated or manipulated.\" Regulation (EU) 2026/1744 of 8 July 2026 (the Digital Omnibus on AI), Official Journal 24.7.2026, in force \"on the third day following that of its publication\", point (39)(b) of its amendments to Regulation 2024/1689 adds to Article 111: \"4. Providers of AI systems, including general-purpose AI systems, generating synthetic audio, image, video or text content, that have been placed on the market before 2 August 2026 shall take the necessary steps in order to comply with Article 50(2) by 2 December 2026.\" Its recital 38 calls this \"a transitional period of four months\". It also replaces Article 50(7) (codes of practice) and moves the high-risk dates in Article 113 (Annex III to 2 December 2027, Annex I to 2 August 2028); it does not move the general 2 August 2026 date. The transition ended on 2 December 2026, so the marking duty now covers systems placed on the market before and after 2 August 2026 alike. The instructor rule key's \"2 Dec 2026\" figure, which the note above says no source stated, is this Article 111(4). \"Not a US adviser\" is the course's reading of who a provider is, not a quotation; Article 2 (territorial scope) was not read. Resolves the EU half of DW-207."
+  "notes": "Created 2026-10-27 from session-4/index.html (the EU bullet in Appendix D7 and the §02 sorter item) and SOURCES.md src-eu-ai-act without a fresh fetch. eur-lex.europa.eu was egress-blocked on 2026-09-27, when the source record was written: the 2 August 2026 date and the marking duty were corroborated from Anthropic's page on how Claude marks content, not read in the Regulation, so M. The instructor rule key (instructor-notes/session-4-rule-key.md item 9) also says tools already on the market by 2 Dec 2026, a figure no source record states and src-claude-marks content_changed records as withdrawn from the Claude help page: not carried here. DW-176. Read at the source 2026-12-07 by the registry pass, so M becomes H. EUR-Lex still answers a script challenge (HTTP 202, empty body), but the Publications Office serves the same Official Journal text: publications.europa.eu/resource/celex/32024R1689 and /celex/32026R1744, requested as HTML in English, both read. Regulation 2024/1689, Official Journal 12.7.2024, Article 113: \"This Regulation shall enter into force on the twentieth day following that of its publication ... It shall apply from 2 August 2026.\" Article 50(2): \"Providers of AI systems, including general-purpose AI systems, generating synthetic audio, image, video or text content, shall ensure that the outputs of the AI system are marked in a machine-readable format and detectable as artificially generated or manipulated.\" Regulation (EU) 2026/1744 of 8 July 2026 (the Digital Omnibus on AI), Official Journal 24.7.2026, in force \"on the third day following that of its publication\", point (39)(b) of its amendments to Regulation 2024/1689 adds to Article 111: \"4. Providers of AI systems, including general-purpose AI systems, generating synthetic audio, image, video or text content, that have been placed on the market before 2 August 2026 shall take the necessary steps in order to comply with Article 50(2) by 2 December 2026.\" Its recital 38 calls this \"a transitional period of four months\". It also replaces Article 50(7) (codes of practice) and moves the high-risk dates in Article 113 (Annex III to 2 December 2027, Annex I to 2 August 2028); it does not move the general 2 August 2026 date. The transition ended on 2 December 2026, so the marking duty now covers systems placed on the market before and after 2 August 2026 alike. The instructor rule key's \"2 Dec 2026\" figure, which the note above says no source stated, is this Article 111(4). \"Not a US adviser\" is the course's reading of who a provider is, not a quotation; Article 2 (territorial scope) was not read. Resolves the EU half of DW-207."
  },
  {
   "id": "aa-effort-variants-2026-12",
@@ -1307,6 +1393,23 @@
   "notes": "Created 2026-12-07 at the request of the Session 5 interaction design (its \"client-linked-finance-tools, one record per vendor\"), from P2-anthropic B9 (page HTML read); the registry pass re-read the article's markdown the same day and found the quoted sentences. Also on the page: \"Claude uses Plaid\"; for investment accounts \"each holding's name, quantity, price, value, and cost\"; \"When you chat with Claude in the Personal Finance hub, those conversations aren't used to train our models. For anything you share with Claude outside the hub, your privacy settings apply.\"; \"Once Claude has used your linked accounts in Personal Finance in a chat, it's designed not to save anything from that chat to memory or search that chat later.\" The article carries no launch date; the changelog entry the practice-shifts research read dates the beta 5 November 2026. This is a consumer feature, so it bears on what a client brings to a meeting, not on an adviser's own tools. NO RECORD exists for the OpenAI counterpart (\"Finances in ChatGPT\"): help.openai.com article 20001222 was not opened by the research (search summaries only), so nothing about it may be printed from this registry. SOURCES: src-claude-personal-finance."
  },
  {
+  "id": "chatgpt-finances",
+  "statement": "Finances in ChatGPT: who has it and what a client can link",
+  "value": "\"Finances is available in the U.S. to Free, Go, Plus, and Pro users on web, iOS, and Android.\"; \"You can connect financial accounts through Plaid and credit report data through Experian.\"; \"ChatGPT is not a fiduciary, registered investment adviser, broker-dealer, tax preparer, or law firm.\"",
+  "unit": "",
+  "applies_to": [
+   "session-5"
+  ],
+  "source_url": "https://help.openai.com/en/articles/20001222",
+  "source_title": "Finances in ChatGPT (OpenAI Help Center)",
+  "retrieved": "2026-12-25",
+  "confidence": "H",
+  "volatility": "high",
+  "reverify_before": "term-start",
+  "retired_values": [],
+  "notes": "Created 2026-12-25 on decision 5.6 of 2026-12-12 (DW-263). Page read in full. The same page describes Tax Checkup, which no lesson names. SOURCES: src-chatgpt-finances."
+ },
+ {
   "id": "agent-skills-standard",
   "statement": "Agent Skills: an open standard, and who governs it",
   "value": "Anthropic donated Agent Skills to the Agentic AI Foundation on 2026-10-22: \"the open standard that gives AI agents specialized knowledge and workflows\"; \"More than 70 agent platforms, including ChatGPT, Cursor, GitHub Copilot, and VS Code, have integrated Agent Skills since we published the standard in December 2025.\"; \"A skill is a folder containing a SKILL.md file that teaches an agent a specific task or domain, along with any scripts or reference material it needs.\"",
@@ -1360,6 +1463,6 @@
   "volatility": "high",
   "reverify_before": "each-session",
   "retired_values": [],
-  "notes": "Created 2026-12-07 at the request of the Session 4 interaction design (\"one record for the vendor's approval-mode names if the page prints them\"), from P2-practice-shifts F23 (permissions guide read in full) and P2-anthropic B3 (article 16761823, page HTML read). The registry pass re-read the permissions guide's markdown the same day and found the Manual, Skip and caution wording (the source sets the mode names in bold and uses a dash where the findings put parentheses); it did not re-read article 16761823, so the Auto and Manual default sentences rest on the research. Full caution sentence: \"For work with real consequences (money, messages sent as you, important files) stay close and review what Claude does or consider switching back to \\\"Manually approve.\\\"\" Related, from \"Use Claude Cowork safely\" (article 13364135): \"Connector tools you've set to \\\"Always allow\\\" aren't screened, unless the connector marks the tool as destructive.\" The names have already changed once (the \"formerly\" labels) and the rollout is staged by plan, so a learner's screen may differ: teach the distinction with generic labels and print vendor names only through this record. SOURCES: src-anthropic-chrome-permissions, src-anthropic-cowork-safely."
+  "notes": "Created 2026-12-07 at the request of the Session 4 interaction design (\"one record for the vendor's approval-mode names if the page prints them\"), from P2-practice-shifts F23 (permissions guide read in full) and P2-anthropic B3 (article 16761823, page HTML read). The registry pass re-read the permissions guide's markdown the same day and found the Manual, Skip and caution wording (the source sets the mode names in bold and uses a dash where the findings put parentheses); it did not re-read article 16761823, so the Auto and Manual default sentences rest on the research. Full caution sentence: \"For work with real consequences (money, messages sent as you, important files) stay close and review what Claude does or consider switching back to \\\"Manually approve.\\\"\" Related, from \"Use Claude Cowork safely\" (article 13364135): \"Connector tools you've set to \\\"Always allow\\\" aren't screened, unless the connector marks the tool as destructive.\" The names have already changed once (the \"formerly\" labels) and the rollout is staged by plan, so a learner's screen may differ: teach the distinction with generic labels and print vendor names only through this record. SOURCES: src-anthropic-chrome-permissions, src-anthropic-cowork-safely. 2026-12-25 (DW-243): kept for session-2 because its instructor card or the corrections register uses it; no chip on the page cites it."
  }
 ]

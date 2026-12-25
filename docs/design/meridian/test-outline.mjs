@@ -68,7 +68,7 @@ for (const lesson of LESSONS) {
 
 /* Every click below is a real pointer click (page.click), because the outline ignores clicks made by script. */
 /* ---- Session 0.1 (Pass H; one control standard, instructor decision 2026-12-10) ---- */
-{ const { ctx, page } = await open('session-0.1', 1440); const click = sel => page.locator(sel).first().click({ timeout: 5000 });
+try { const { ctx, page } = await open('session-0.1', 1440); const click = sel => page.locator(sel).first().click({ timeout: 5000 });
   const cues = () => page.evaluate(() => document.querySelectorAll('.check.done').length);
   let r = await row(page, 's4'); ok(r && r.n === '0/1', 'session-0.1 start: the search estimate shows 0/1', JSON.stringify(r));
   await page.keyboard.press('Shift+U'); await page.waitForTimeout(200);
@@ -88,9 +88,9 @@ for (const lesson of LESSONS) {
   await click('#ncCheck'); r = await row(page, 's1'); ok(r.n === '0/1' && /^Nothing placed yet\. Place all six first, or use the other button/.test(await say('ncHint')), 'session-0.1 C2 "Lock my sort" with nothing placed earns nothing and asks for all six (Pass RH, H-V07)', r.n + ' ' + await say('ncHint'));
   await click('#ncShow'); r = await row(page, 's1'); ok(r.n === '0/1' && await cues() === 0, 'session-0.1 C1 "Show the key without answering" earns no check and no cue', r.n + ', ' + (await cues()) + ' cue(s) in all');
   const st = await storage(page); ok(!(st.ls + st.ss + st.ck + st.idb), 'session-0.1 storage still empty after commits', JSON.stringify(st));
-  await ctx.close(); }
+  await ctx.close(); } catch (e) { ok(false, 'session-0.1 named steps threw', String(e).slice(0, 200)); }
 /* ---- Session 1 (Pass H; one control standard, instructor decision 2026-12-10) ---- */
-{ const { ctx, page } = await open('session-1', 1440); const click = sel => page.locator(sel).first().click({ timeout: 5000 });
+try { const { ctx, page } = await open('session-1', 1440); const click = sel => page.locator(sel).first().click({ timeout: 5000 });
   const cues = () => page.evaluate(() => document.querySelectorAll('.check.done').length);
   const say = id => page.evaluate(id => document.getElementById(id).textContent, id);
   let r = await row(page, 'sCase'); ok(r && r.n === '0/1', 'session-1 start: case opener shows 0/1', JSON.stringify(r));
@@ -117,9 +117,9 @@ for (const lesson of LESSONS) {
   await page.reload({ waitUntil: 'load' }); await page.waitForTimeout(200);
   await click('#brQuiz button.btn.sel'); r = await row(page, 's1'); ok(r.n === '1/1' && /done/.test(r.cls), 'session-1 C3 a bridge pick earns the bridge\'s check', r.n + ' ' + r.cls);
   const st = await storage(page); ok(!(st.ls + st.ss + st.ck + st.idb), 'session-1 storage still empty after commits', JSON.stringify(st));
-  await ctx.close(); }
+  await ctx.close(); } catch (e) { ok(false, 'session-1 named steps threw', String(e).slice(0, 200)); }
 /* ---- Session 2 (Pass I; one control standard, instructor decision 2026-12-10) ---- */
-{ const { ctx, page } = await open('session-2', 1440); const click = sel => page.locator(sel).first().click({ timeout: 5000 });
+try { const { ctx, page } = await open('session-2', 1440); const click = sel => page.locator(sel).first().click({ timeout: 5000 });
   const cues = () => page.evaluate(() => document.querySelectorAll('.check.done').length);
   const say = id => page.evaluate(id => document.getElementById(id).textContent, id);
   let r = await row(page, 's0'); ok(r && r.n === '0/1', 'session-2 start: retrieval bridge shows 0/1', JSON.stringify(r));
@@ -149,9 +149,9 @@ for (const lesson of LESSONS) {
   const st = await storage(page); ok(!(st.ls + st.ss + st.ck + st.idb), 'session-2 storage still empty after commits', JSON.stringify(st));
   await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); await page.waitForTimeout(150);
   if (SHOTS) await page.screenshot({ path: join(SHOTS, 'outline-session-2-commit.png') });
-  await ctx.close(); }
+  await ctx.close(); } catch (e) { ok(false, 'session-2 named steps threw', String(e).slice(0, 200)); }
 /* ---- Session 3 (Pass J; one control standard, instructor decision 2026-12-10) ---- */
-{ const { ctx, page } = await open('session-3', 1440); const click = sel => page.locator(sel).first().click({ timeout: 5000 });
+try { const { ctx, page } = await open('session-3', 1440); const click = sel => page.locator(sel).first().click({ timeout: 5000 });
   const cues = () => page.evaluate(() => document.querySelectorAll('.check.done').length);
   const say = id => page.evaluate(id => document.getElementById(id).textContent, id);
   let r = await row(page, 'sCase'); ok(r && r.n === '0/1', 'session-3 start: case opener shows 0/1', JSON.stringify(r));
@@ -179,9 +179,9 @@ for (const lesson of LESSONS) {
   r = await row(page, 'sRag'); ok(r.n === '0/1' && closed && await cues() === c2, 'session-3 C1 the sorter\'s "Show the key without answering" earns nothing and closes the sort for good', r.n + ', closed ' + closed);
   await click('#docList .chip'); await click('#docBoxes .lbox'); r = await row(page, 's13'); ok(r && r.n === '1/1', 'session-3 C3 a sorter bucket pressed with an item in hand earns the check', r && r.n);
   const st = await storage(page); ok(!(st.ls + st.ss + st.ck + st.idb), 'session-3 storage still empty after commits', JSON.stringify(st));
-  await ctx.close(); }
+  await ctx.close(); } catch (e) { ok(false, 'session-3 named steps threw', String(e).slice(0, 200)); }
 /* ---- Session 4 (Pass K; one control standard, instructor decision 2026-12-10) ---- */
-{ const { ctx, page } = await open('session-4', 1440); const click = sel => page.locator(sel).first().click({ timeout: 5000 });
+try { const { ctx, page } = await open('session-4', 1440); const click = sel => page.locator(sel).first().click({ timeout: 5000 });
   const cues = () => page.evaluate(() => document.querySelectorAll('.check.done').length);
   const say = id => page.evaluate(id => document.getElementById(id).textContent, id);
   let r = await row(page, 'sCase'); ok(r && r.n === '0/1', 'session-4 start: case opener shows 0/1', JSON.stringify(r));
@@ -226,10 +226,10 @@ for (const lesson of LESSONS) {
   for (const sel of ['#anonStampS', '[data-task="t-sWS"] .qbtns button', '[data-task="t-sW2"] .lbox', '#mmRun']) await page.locator(sel).first().click({ timeout: 3000, force: true }).catch(() => {});
   await page.waitForTimeout(150);
   ok(await earned(page) === 0 && await cues() === 0, 'session-4 C1 after Shift+U a real press on a stamp, a claim, a bucket or the memo run earns nothing', (await earned(page)) + ' check(s), ' + (await cues()) + ' cue(s)');
-  await ctx.close(); }
+  await ctx.close(); } catch (e) { ok(false, 'session-4 named steps threw', String(e).slice(0, 200)); }
 /* ---- Session 4, Pass RK (P9-K-02 to 05, 08): a show spends what it opens and nothing after it earns, each show is
    spent once its task is committed, two locks name what is missing, and section 07's cue waits for both of its steps ---- */
-{ const { ctx, page } = await open('session-4', 1440); const click = sel => page.locator(sel).first().click({ timeout: 5000 });
+try { const { ctx, page } = await open('session-4', 1440); const click = sel => page.locator(sel).first().click({ timeout: 5000 });
   const cue = g => page.evaluate(g => !!document.querySelector('[data-gate="' + g + '"].done'), g);
   const say = id => page.evaluate(id => document.getElementById(id).textContent, id);
   const off = sel => page.evaluate(sel => document.querySelector(sel).disabled, sel);
@@ -268,9 +268,9 @@ for (const lesson of LESSONS) {
   ok(keepS === '§07 Firm policy, clause 5', 'session-4 C1 section 07: "Show the key without answering" on the flags ticks no Keep link', keepS);
   await page.keyboard.press('Shift+U'); await page.waitForTimeout(300); await page.locator('#redCopy').first().click({ timeout: 3000, force: true }).catch(() => {}); await page.waitForTimeout(100);
   ok(!(await cue('g3')), 'session-4 C1 after Shift+U the crowd fold\'s copy ticks no cue', 'g3 ' + (await cue('g3')));
-  await ctx.close(); }
+  await ctx.close(); } catch (e) { ok(false, 'session-4 named steps threw', String(e).slice(0, 200)); }
 /* ---- Session 5 (rebuilt in Pass G; one control standard, instructor decision 2026-12-10) ---- */
-{ const { ctx, page } = await open('session-5', 1440); const click = sel => page.locator(sel).first().click({ timeout: 5000 });
+try { const { ctx, page } = await open('session-5', 1440); const click = sel => page.locator(sel).first().click({ timeout: 5000 });
   const cues = () => page.evaluate(() => document.querySelectorAll('.check.done').length);
   let r = await row(page, 'sCase'); ok(r && r.n === '0/1', 'session-5 start: case opener shows 0/1', JSON.stringify(r));
   await page.keyboard.press('Shift+U'); await page.waitForTimeout(200);
@@ -298,7 +298,7 @@ for (const lesson of LESSONS) {
   const c0 = await cues(); await click('#e5VoteShow'); await click('#e5Vote2 button'); r = await row(page, 'sE5');
   ok(r.n === '0/1' && await cues() === c0, 'session-5 C1 the discussion\'s show path earns nothing, and a vote cast after it earns no check and no cue', r.n + ', ' + (await cues()) + ' cue(s)');
   const st = await storage(page); ok(!(st.ls + st.ss + st.ck + st.idb), 'session-5 storage still empty after commits', JSON.stringify(st));
-  await ctx.close(); }
+  await ctx.close(); } catch (e) { ok(false, 'session-5 named steps threw', String(e).slice(0, 200)); }
 await browser.close();
 console.log('\nsummary: ' + (fail ? fail + ' failure(s)' : 'outline and earned checks behave as checkpoint 3 asks'));
 process.exit(fail ? 1 : 0);

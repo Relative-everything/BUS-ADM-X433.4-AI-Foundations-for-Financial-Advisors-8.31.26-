@@ -149,15 +149,12 @@ repository, the register row it names holds that change.
     to FACTS `finra-ai-records-open`; if anything answers it, the record and
     that key change before C9 is taught (DW-247; Pass E open item 2; Pass J
     proposed checklist item 1).
-21. **Instructor PDFs.** Before printing a teaching aid or the rule key, check
-    that its `.htm` and `.pdf` were re-exported from the rewritten `.md`
-    (`session-3-teaching-aid`, `session-4-rule-key`, `session-4-teaching-aid`,
-    `session-5-teaching-aid`; DW-244). If not, bring the `.htm` to the `.md` and
-    re-render as MAINTAINING "Re-rendering the instructor-note PDFs" says, or
-    print the `.md`. `session-3-notetaker-pipeline.htm` has no `.md` and also
-    describes Session 3 as it was before this term's rebuild: bring it to the
-    page with the teaching aid (Pass J proposed checklist item 3; Pass K
-    proposed checklist item 2 asks the same for Session 4's two files).
+21. **Instructor PDFs.** Before printing a teaching aid or the rule key, run
+    `node scripts/build-handouts.mjs --check`. Each `.htm` and `.pdf` is built
+    from its `.md`; if a line says STALE, run the script with `--pdf`.
+    `session-3-notetaker-pipeline.htm` has no `.md` and describes the page
+    before the December 2026 rebuild: use it only as a dated demonstration.
+
 22. **Browser reads still open.** In
     `docs/changes/2026-12-07-semester-overhaul/browser-read-results.md`, four
     points need a signed-in account the browser chat could not use: C01, the
@@ -307,3 +304,10 @@ repository, the register row it names holds that change.
     at the foot of the page. Both should answer a fingertip without zooming;
     headless Chromium measured both at 40 px or more and cannot test a finger.
     (Pass RH proposed checklist item 2.)
+39. **The three-sources requirement.** If the final project still asks for three
+    sources, say so in the syllabus and on the course site: no served page
+    carries it. (Decision 3.3 of 2026-12-12, DW-249.)
+40. **ChatGPT's client-linked accounts.** The week before Session 5, re-read
+    OpenAI's "Finances in ChatGPT" article (FACTS `chatgpt-finances`) with
+    Claude's Personal Finance article: plans, and what a client can link.
+    (Decision 5.6 of 2026-12-12, DW-263.)

@@ -16,7 +16,7 @@
    "url": "https://writings.stephenwolfram.com/2023/02/what-is-chatgpt-doing-and-why-does-it-work/",
    "minutes": 30,
    "source_key": "src-wolfram",
-   "status": "tentative",
+   "status": "approved",
    "watch_before_class": false,
    "optional": false,
    "confidence": "H"
@@ -30,7 +30,7 @@
    "url": "https://openai.com/index/why-language-models-hallucinate/",
    "minutes": 10,
    "source_key": "src-openai-hallucinate-post",
-   "status": "tentative",
+   "status": "approved",
    "watch_before_class": false,
    "optional": false,
    "confidence": "H"
@@ -44,7 +44,7 @@
    "url": "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training",
    "minutes": 3,
    "source_key": "src-claude-privacy-training",
-   "status": "tentative",
+   "status": "approved",
    "watch_before_class": false,
    "optional": false,
    "confidence": "M"
@@ -58,8 +58,8 @@
    "url": "https://www.youtube.com/watch?v=LPZh9BOjkQs",
    "minutes": 8,
    "source_key": "src-3b1b-llm",
-   "watch_before_class": true,
-   "status": "tentative",
+   "watch_before_class": false,
+   "status": "approved",
    "optional": false,
    "confidence": "M"
   },
@@ -72,7 +72,7 @@
    "url": "https://writings.stephenwolfram.com/2023/02/what-is-chatgpt-doing-and-why-does-it-work/",
    "minutes": 15,
    "source_key": "src-wolfram",
-   "status": "tentative",
+   "status": "approved",
    "watch_before_class": false,
    "optional": false,
    "confidence": "H"
@@ -86,7 +86,7 @@
    "url": "https://www.irs.gov/newsroom/understanding-irs-guidance-a-brief-primer",
    "minutes": 5,
    "source_key": "src-irs-guidance-primer",
-   "status": "tentative",
+   "status": "approved",
    "watch_before_class": false,
    "optional": false,
    "confidence": "M"
@@ -100,7 +100,7 @@
    "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations",
    "minutes": 20,
    "source_key": "src-anthropic-fluency",
-   "status": "tentative",
+   "status": "approved",
    "watch_before_class": false,
    "optional": false,
    "confidence": "H"
@@ -114,9 +114,9 @@
    "url": "https://www.youtube.com/watch?v=ysPbXH0LpIE",
    "minutes": 25,
    "source_key": "src-anthropic-prompting-101",
-   "watch_before_class": true,
+   "watch_before_class": false,
    "optional": true,
-   "status": "tentative",
+   "status": "approved",
    "confidence": "H"
   },
   {
@@ -128,7 +128,7 @@
    "url": "https://writings.stephenwolfram.com/2023/02/what-is-chatgpt-doing-and-why-does-it-work/",
    "minutes": 20,
    "source_key": "src-wolfram",
-   "status": "tentative",
+   "status": "approved",
    "watch_before_class": false,
    "optional": false,
    "confidence": "H"
@@ -145,7 +145,7 @@
    "extra_urls": [
     "https://support.claude.com/en/articles/9517075-what-are-projects"
    ],
-   "status": "tentative",
+   "status": "approved",
    "watch_before_class": false,
    "optional": false,
    "confidence": "H"
@@ -159,7 +159,7 @@
    "url": "https://www.kitces.com/blog/ai-notetakers-client-meeting-for-financial-advisors-adoption-satisfaction-trends-research-productivity/",
    "minutes": 10,
    "source_key": "src-kitces-notetakers",
-   "status": "tentative",
+   "status": "approved",
    "watch_before_class": false,
    "optional": false,
    "confidence": "M"
@@ -173,7 +173,7 @@
    "url": "https://writings.stephenwolfram.com/2023/02/what-is-chatgpt-doing-and-why-does-it-work/",
    "minutes": 10,
    "source_key": "src-wolfram",
-   "status": "tentative",
+   "status": "approved",
    "watch_before_class": false,
    "optional": false,
    "confidence": "H"
@@ -187,7 +187,7 @@
    "url": "https://www.finra.org/rules-guidance/guidance/reports/2026-finra-annual-regulatory-oversight-report/gen-ai",
    "minutes": 6,
    "source_key": "src-finra2026",
-   "status": "tentative",
+   "status": "approved",
    "watch_before_class": false,
    "optional": false,
    "confidence": "H"
@@ -201,7 +201,7 @@
    "url": "https://www.cfp.net/news/2025/02/news-releases/guide-on-ethical-use-of-generative-ai",
    "minutes": 10,
    "source_key": "src-cfp-genai",
-   "status": "tentative",
+   "status": "approved",
    "watch_before_class": false,
    "optional": false,
    "confidence": "M"
@@ -215,8 +215,8 @@
    "url": "https://www.youtube.com/watch?v=zjkBMFhNj_g",
    "minutes": 13,
    "source_key": "src-karpathy-intro",
-   "watch_before_class": true,
-   "status": "tentative",
+   "watch_before_class": false,
+   "status": "approved",
    "optional": false,
    "confidence": "M"
   },
@@ -229,7 +229,7 @@
    "url": "https://writings.stephenwolfram.com/2023/02/what-is-chatgpt-doing-and-why-does-it-work/",
    "minutes": 25,
    "source_key": "src-wolfram",
-   "status": "tentative",
+   "status": "approved",
    "watch_before_class": false,
    "optional": false,
    "confidence": "H"
@@ -244,7 +244,7 @@
    "minutes": 30,
    "source_key": "src-lee-cognitive",
    "doi": "10.1145/3706598.3713778",
-   "status": "tentative",
+   "status": "approved",
    "watch_before_class": false,
    "optional": false,
    "confidence": "H"

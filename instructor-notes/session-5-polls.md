@@ -34,7 +34,7 @@ Four polls, one in each middle core section, each launched before the core task 
 - **Rule:** Share the results, then everyone ticks and locks on the page and the calendars answer. If 3 or more of 8 miss line 5 or 6, ask one of them before the calendars open: "who would have told you?" The firm did not choose that model, its vendor did, and the date is on OpenAI's public list all the same. If 3 or more tick line 2 or 4, read that line's note once the key opens: a floor is a promise the model will not stop before that date, not a date it stops. If 6 or more have all four and no other, say the key once and go to the listen-for card. The gate and the scorecard stay in their closed panel unless the block has the minutes.
 
 ## Poll 3
-- **Section:** `s5` (section 03), opens it, before anyone touches the slider. **Format:** numeric-range prediction. **Zoom:** Single choice, five ranges, anonymous.
+- **Section:** `s5` (section 03), opens it, before anyone moves the finish line. **Format:** numeric-range prediction. **Zoom:** Single choice, five ranges, anonymous.
 - **Question:** In early 2025, experienced developers did their own tasks with and without AI. Afterwards they said AI made them about 20% faster. What did the clock say?
 - **Options:** 20% faster or more / 10 to 19% faster / About the same, within 9% either way / 10 to 19% slower / 20% slower or more.
 - **Expected:** 10 to 19% slower: with AI the tasks took 19% longer, against a forecast of 24% faster and a belief afterwards of 20% faster (METR, 16 developers, 246 issues; src-metr-2025, M, read in full 2026-12-08). The study is dated: METR says these results no longer reflect current tools, and its follow-up of 24 February 2026 gives ranges that include zero.

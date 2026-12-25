@@ -1,8 +1,8 @@
 # Session 5 teaching aid
 
-Plain-text copy of the Session 5 teaching aid, for a phone, rewritten on 2026-12-11 for the rebuilt page. `session-5-teaching-aid.htm` carries the same text, and `session-5-teaching-aid.pdf` is printed from it. Core is 45 minutes (sections 00 to 05, the figures on the page's section chips), the presentations are 8 + 2 + 3 minutes each, the break is 10, and the rest lives in the appendix. Every time below is minutes from the start of the night. Nothing in this file addresses a learner.
+Core is 45 minutes (sections 00 to 05, the figures on the page's section chips), the presentations are 8 + 2 + 3 minutes each, the break is 10, and the rest lives in the appendix. Every time below is minutes from the start of the night. Nothing in this file addresses a learner. The printed copy (`.pdf`) and the `.htm` are built from this file by `scripts/build-handouts.mjs`; edit here, never there.
 
-Colour lanes in the PDF: blue = work the page; green = the presentations; purple = a poll or a chat harvest; a black number = never skip; red text = stop by that time. Every drag on the page also works as click the item, then click the place.
+In print: a black number = never skip; a tinted row = a poll. Every drag on the page also works as click the item, then click the place.
 
 ## Page 1: the flow
 
@@ -10,7 +10,7 @@ Colour lanes in the PDF: blue = work the page; green = the presentations; purple
 2. **Min 4 · section 00, the objective (1) and the frame (2). NEVER SKIP the objective.** Say it once: explain it, break it, improve it, say what stays yours. Non-advisors: "the workflow you were handed is still someone's recurring task." Click the stop the room missed; Advance the model once (the box changes, the ring of five does not). Point at the Part 2 card: 8 + 2 + 3.
 3. **Min 7 · section 01, Case 5 (7). NEVER SKIP.** POLL 1: which step stopped first on 30 November 2026? Silent commit on the page, two minutes; type the five counts into the boxes ("Counts from a group, if you have them"), reveal: step 2 first and loudly (reason a), steps 3 and 4 second and quietly. Second call, in chat: how many of eight kept their bullets at one level? 1 of 8, where the old model nested none (on all five checks it passed 6 of 8). Open Document 5B on the lesson page and read row 2 (nested bullets in 7 of 8, 1 of 8 pass all five checks). Bridge: the date was public weeks ahead.
 4. **Min 14 · section 02, the tools change (4).** POLL 2 on the six lines, then Which of These Has a Stop Date?: tick, lock; the calendars answer lines 1, 3, 5 and 6 (FACTS:claude-model-lifecycle-table-2026-12, FACTS:openai-api-deprecations-early-2027). To a line-5 or line-6 misser: "who would have told you?" Land: "read the calendar for the whole tool list, not for one tool." Last 30 seconds: what to listen for. The gate builder stays in its closed panel.
-5. **Min 18 · block 1 (52). NEVER SKIP.** Presenters 1 to 4. Each slot is 13 minutes: the talk 8, the builder 2, questions 3. Name Appendix E4 once before the first. Call "one minute" at 7:00 of the talk, stop it at 9:00.
+5. **Min 18 · block 1 (52). NEVER SKIP.** Presenters 1 to 4. Each slot is 13 minutes: the talk 8, the builder 2, questions 3. Name Appendix E2 once before the first. Call "one minute" at 7:00 of the talk, stop it at 9:00.
 6. **Min 70 · break (10).** Post "back at" a clock time, in their zone, in chat. Break starts by 70.
 7. **Min 80 · block 2 (52). NEVER SKIP.** Presenters 5 to 8, same slots. A presenter who could not run the package presents where it stopped: valid, and the finding is about the package. Done by 132.
 8. **Min 132 · section 03, measure it (6).** POLL 3, then everyone locks a guess: the clock said 19% slower; forecast 24% faster, belief 20% faster. Read the date: early 2025, labelled out of date by METR, follow-up ranges include zero. Where Did the Effort Stay?: pick one of six, lock; judging the result is lowest at 55%. Land: "felt faster is not faster; time it." Time One Task stays in its closed panel.
@@ -21,7 +21,7 @@ Colour lanes in the PDF: blue = work the page; green = the presentations; purple
 
 **Setup.** Tab 1 the Session 5 page, depth bar on Core only. Tab 2 `cases/case-5.html`. Tab 3 the pairing list from Session 4 and each presenter's `changes.txt`. Four polls and the optional bridge poll built from `session-5-polls.md`, nobody a co-host. Three chat lines ready: the break time, the closing check, the one-thing line. Speaker labels on; a visible clock for the 8:00 and 9:00 marks.
 
-**Not tonight.** Live demonstrations of any workflow; Appendix E1 (their rehearsal, before class); vendor names for note-takers or CRMs; any date, weight or platform not on the verified card; anything with a real client in it.
+**Not tonight.** Live demonstrations of any workflow; Appendix E8 (their rehearsal, before class); vendor names for note-takers or CRMs; any date, weight or platform not on the verified card; anything with a real client in it.
 
 **Checkpoints.** Min 18 presenter 1 on. Min 70 block 1 done, break. Min 132 block 2 done. Min 156 closing check starts, whatever is unfinished.
 
@@ -31,7 +31,7 @@ Colour lanes in the PDF: blue = work the page; green = the presentations; purple
 
 ## Page 2: around the flow
 
-**P · min 18 and 80 · the presentations.** The pairing list: nobody presents their own, no two present each other's; the order inside a block is yours. Slot: talk 8 (one minute called at 7:00, stopped at 9:00), builder 2, questions 3. Slot starts: block 1 at 18, 31, 44, 57; block 2 at 80, 93, 106, 119. The five questions the talk answers: what it does and the problem; the design choices (tool, tier, prompt structure, verification); where it worked and the input that broke it; what they changed and the re-run result; one thing they take. The builder's two minutes in E4's order: understood, missed, what the package never said. Your questions, at least one to the builder: "Which input would you add to the test set?" · "Which model and tier is in the record?" · "What did the re-run show, and on which input?" · "What stays yours?" · to the builder: "What did the runner try that you did not anticipate?" Open `changes.txt` before each slot. No live demonstrations.
+**P · min 18 and 80 · the presentations.** The pairing list: nobody presents their own, no two present each other's; the order inside a block is yours. Slot: talk 8 (one minute called at 7:00, stopped at 9:00), builder 2, questions 3. Slot starts: block 1 at 18, 31, 44, 57; block 2 at 80, 93, 106, 119. The five questions the talk answers: what it does and the problem; the design choices (tool, tier, prompt structure, verification); where it worked and the input that broke it; what they changed and the re-run result; one thing they take. The builder's two minutes in E2's order: understood, missed, what the package never said. Your questions, at least one to the builder: "Which input would you add to the test set?" · "Which model and tier is in the record?" · "What did the re-run show, and on which input?" · "What stays yours?" · to the builder: "What did the runner try that you did not anticipate?" Open `changes.txt` before each slot. No live demonstrations.
 
 **L · min 17 · what to listen for (30 seconds).** Four things per talk, the four the page just taught: what it is made of, the input that broke it, the change and its proof, what stays human. A tier the presenter names that the package never stated is a package gap, said at the builder's turn.
 

@@ -10,30 +10,18 @@
  *   2. the recorded hash does not match the content  -> somebody hand-edited inside
  *   3. the content does not match the current build  -> CASE.md changed, rebuild
  *
- * A FOURTH CHECK, ON THE HALF OF THE VIEWER THAT IS NOT INJECTED (DW-043). The
- * viewer's layout rules (.case-tabs, .case-tab, .case-panel, .case-spine and the
- * rest) are hand-written in every lesson, in the lesson-local CSS between
- * "/* STYLE:END *\/" and the CASE:BEGIN sentinel, while the rules the viewer
- * added later are emitted into the span. The span is hash-guarded above; the
- * hand-written half was guarded by nothing. So:
- *   4. the lesson-local .case-* rules differ between lessons -> one copy was edited
- *      alone. Edit inject-case.mjs instead, or make the same edit in every lesson.
- * A rule counts when any selector in it names a .case-* class. Comments are
- * dropped and whitespace is normalised, so re-indenting a rule is not drift;
- * changing a value, a selector or the order of the rules is. #caseBtn.casefab is
- * not a .case-* rule and is NOT in the set: its position differs between
- * lessons today. The comparison is a multiset one, so a rule pasted in twice is
- * reported as a duplicate, not as a reordering; and a reference set with no
- * rules in it fails, because seven empty sets agree with each other about
- * nothing (the window moved, or the rules were deleted everywhere at once).
- *
- * THE WINDOW IS ALSO ASSERTED CLOSED (DW-166). A .case-* rule in a <style> that
- * is outside the window and outside the CASE span (before "/* STYLE:END *\/", or
- * after CASE:END) is a hard failure in that lesson, because it changes the viewer
- * and the comparison above never reads it. The reader folds a <style media="…">
- * attribute into the rule's context, and descends into every at-rule and every
- * nested block (@scope, #caseModal{.case-src{…}}), so none of those is a place to
- * hide a rule either.
+ * A FOURTH CHECK, THAT THE VIEWER'S RULES LIVE IN ONE PLACE (DW-043, DW-166, DW-215).
+ * Until 2026-12-25 the viewer's layout rules (.case-tabs, .case-tab, .case-panel,
+ * .case-spine and the rest) were twelve hand-kept copies, one in each page's own
+ * CSS, and this check compared them with each other. They are now emitted by
+ * scripts/inject-case.mjs into the CASE span, which checks 1 to 3 guard by hash. So:
+ *   4. a .case-* rule in any <style> outside the CASE span -> hard failure. Edit
+ *      inject-case.mjs instead.
+ * A rule counts when any selector in it names a .case-* class. The reader folds a
+ * <style media="..."> attribute into the rule's context and descends into every
+ * at-rule and nested block, so none of those is a place to hide a rule.
+ * #caseBtn.casefab is not a .case-* rule: its position differs between pages.
+ * The span must itself carry .case-* rules; a reader that finds none proves nothing.
  *
  * A FIFTH CHECK, ON THE ARTWORK (DW-191). scripts/case-flowchart.html hand-types
  * dollar figures into SVG <text>; the block is hashed, not read, so a wrong figure
@@ -46,7 +34,6 @@ import { fileURLToPath } from 'node:url';
 import { LESSONS, buildBlock, OPEN, CLOSE, sha256, facts } from './inject-case.mjs';
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..');
-const STYLE_END = '/* STYLE:END */';
 
 /** Drop CSS comments without touching quoted strings. */
 function stripComments(css) {
@@ -142,92 +129,18 @@ function caseRulesIn(css, outer) {
 }
 
 /**
- * caseLayoutRules(text): the lesson-local .case-* rules of one lesson, normalised,
- * in source order. Population: every <style> body between the end of the managed
- * STYLE fence and the CASE:BEGIN sentinel, each under its tag's media attribute.
- * Also returns `outside`: every .case-* rule in a <style> that is neither in that
- * window nor in the CASE span, which the caller fails. Returns { rules, outside }
- * or { error }.
+ * caseLayoutRules(text): every .case-* rule in one page, split by whether its
+ * <style> element opens inside the CASE span. Returns { inside, outside } or { error }.
  */
 export function caseLayoutRules(text) {
-  const a = text.indexOf(STYLE_END);
-  const b = text.indexOf(OPEN);
-  if (a < 0) return { error: `no "${STYLE_END}" marker, so the lesson-local CSS cannot be located` };
-  if (b < 0) return { error: 'no CASE:BEGIN sentinel' };
-  if (b < a) return { error: 'CASE:BEGIN sits before the end of the STYLE fence' };
-  const c = text.indexOf(CLOSE, b);
-  const spanEnd = c < 0 ? b : c;
-  const rules = [], outside = [];
-  /* the fence's own <style> runs on from the marker; it is the window's first part */
-  const tail = text.slice(a + STYLE_END.length);
-  const first = tail.search(/<\/style\s*>/i);
-  rules.push(...caseRulesIn(first < 0 ? tail : tail.slice(0, first), styleMedia(text, a)));
-  /* every whole <style> element, placed by where it opens. The element that holds
-     the marker is the managed fence: only its part before the marker is outside. */
+  const b = text.indexOf(OPEN), c = text.indexOf(CLOSE, b);
+  if (b < 0 || c < 0) return { error: 'no CASE span' };
+  const inside = [], outside = [];
   for (const m of text.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style\s*>/gi)) {
-    const at = m.index, bodyAt = at + m[0].indexOf('>') + 1;
-    if (at < a) {
-      const css = bodyAt + m[1].length > a ? text.slice(bodyAt, a) : m[1];
-      outside.push(...caseRulesIn(css, styleMedia(text, at)).map((r) => `before ${STYLE_END}: ${r}`));
-      continue;
-    }
-    if (at > a && at < b) { rules.push(...caseRulesIn(m[1], styleMedia(text, at))); continue; }
-    if (at >= b && at < spanEnd) continue;               /* the CASE span: hash-guarded above */
-    outside.push(...caseRulesIn(m[1], styleMedia(text, at)).map((r) => `after CASE:END: ${r}`));
+    const at = m.index, rules = caseRulesIn(m[1], styleMedia(text, at));
+    (at > b && at < c ? inside : outside).push(...rules);
   }
-  return { rules, outside };
-}
-
-/** How many times each rule occurs, in first-seen order. */
-const tally = (rules) => rules.reduce((m, r) => m.set(r, (m.get(r) || 0) + 1), new Map());
-
-/**
- * compareCaseLayout({ file: text }): group the lessons by their rule set. The
- * largest group is the reference (ties go to the first file named); every file
- * outside it is reported with what it has that the reference does not, and
- * the reverse. The diff counts copies (a multiset diff): a rule the reference
- * has once and this file has twice is `duplicated`, not a reordering, and the
- * reverse is `fewer`. `reordered` is true only when the two lists hold exactly
- * the same rules the same number of times. `empty` is true when the reference
- * has no rules at all, which the caller fails.
- */
-export function compareCaseLayout(texts) {
-  const files = Object.keys(texts);
-  const per = {}, errors = [], outside = [];
-  for (const f of files) {
-    const r = caseLayoutRules(texts[f]);
-    if (r.error) errors.push({ file: f, error: r.error });
-    else {
-      per[f] = { rules: r.rules, digest: sha256(r.rules.join('\n')) };
-      for (const rule of r.outside) outside.push({ file: f, rule });
-    }
-  }
-  const groups = new Map();
-  for (const f of files) if (per[f]) groups.set(per[f].digest, [...(groups.get(per[f].digest) || []), f]);
-  const ranked = [...groups.values()].sort((x, y) => y.length - x.length);
-  const refFiles = ranked[0] || [];
-  const ref = refFiles.length ? per[refFiles[0]] : { rules: [], digest: '' };
-  const refN = tally(ref.rules);
-  const differ = [];
-  for (const f of files) {
-    if (!per[f] || per[f].digest === ref.digest) continue;
-    const here = per[f].rules, hereN = tally(here);
-    const onlyHere = [], missing = [], duplicated = [], fewer = [];
-    for (const [r, n] of hereN) {
-      const k = refN.get(r) || 0;
-      if (!k) onlyHere.push(r);
-      else if (n > k) duplicated.push({ rule: r, here: n, ref: k });
-    }
-    for (const [r, k] of refN) {
-      const n = hereN.get(r) || 0;
-      if (!n) missing.push(r);
-      else if (k > n) fewer.push({ rule: r, here: n, ref: k });
-    }
-    differ.push({ file: f, count: here.length, onlyHere, missing, duplicated, fewer,
-                  reordered: !onlyHere.length && !missing.length && !duplicated.length && !fewer.length });
-  }
-  return { ref: { files: refFiles, count: ref.rules.length, digest: ref.digest },
-           empty: refFiles.length > 0 && ref.rules.length === 0, differ, errors, outside };
+  return { inside, outside };
 }
 
 /**
@@ -296,38 +209,20 @@ if (invokedDirectly()) {
   }
   console.log(`summary: ${LESSONS.length - fails} of ${LESSONS.length} lessons carry the current CASE.md v${facts.case_version} block`);
 
-  /* 4. the hand-written half of the viewer (DW-043) */
-  const lay = compareCaseLayout(texts);
-  for (const e of lay.errors) console.log(`FAIL  layout  ${e.file}  ${e.error}`);
-  if (lay.empty) {
-    console.log(`FAIL  layout  ${lay.ref.files.join(', ')}  carry no lesson-local .case-* rule at all between "${STYLE_END}" and CASE:BEGIN`);
-    console.log('        an empty set agrees with every other empty set, so it proves nothing: the window moved, or the rules were deleted everywhere');
+  /* 4. the viewer's rules live in the CASE span and nowhere else (DW-215) */
+  let layoutFails = 0, inSpan = 0;
+  for (const rel of LESSONS) {
+    const lay = caseLayoutRules(texts[rel]);
+    if (lay.error) { console.log(`FAIL  layout  ${rel}  ${lay.error}`); layoutFails++; continue; }
+    if (!lay.inside.length) { console.log(`FAIL  layout  ${rel}  the CASE span carries no .case-* rule`); layoutFails++; }
+    if (lay.outside.length) {
+      console.log(`FAIL  layout  ${rel}  ${lay.outside.length} .case-* rule(s) outside the CASE span; they belong in scripts/inject-case.mjs`);
+      for (const r of lay.outside.slice(0, 4)) console.log(`        ${r}`);
+      layoutFails++;
+    }
+    inSpan = lay.inside.length;
   }
-  const copies = (x) => `(${x.here} cop${x.here === 1 ? 'y' : 'ies'} here, ${x.ref} in the reference)`;
-  for (const d of lay.differ) {
-    console.log(`FAIL  layout  ${d.file}  its ${d.count} lesson-local .case-* rule(s) differ from the ${lay.ref.count} in ${lay.ref.files.join(', ')}`);
-    if (d.reordered) console.log('        same rules, different order (order decides the cascade)');
-    for (const r of d.onlyHere.slice(0, 4)) console.log(`        only here:     ${r}`);
-    for (const r of d.missing.slice(0, 4)) console.log(`        missing here:  ${r}`);
-    for (const x of d.duplicated.slice(0, 4)) console.log(`        duplicated here: ${x.rule}  ${copies(x)}`);
-    for (const x of d.fewer.slice(0, 4)) console.log(`        fewer copies here: ${x.rule}  ${copies(x)}`);
-    const more = [d.onlyHere, d.missing, d.duplicated, d.fewer].reduce((n, xs) => n + Math.max(0, xs.length - 4), 0);
-    if (more) console.log(`        ... and ${more} more`);
-  }
-  for (const o of lay.outside) {
-    console.log(`FAIL  layout  ${o.file}  a .case-* rule sits outside the window the comparison reads, ${o.rule}`);
-    console.log('        the viewer is changed and the cross-lesson comparison never sees it; move it between "/* STYLE:END */" and CASE:BEGIN');
-  }
-  const bad = [...new Set([...lay.errors.map((x) => x.file), ...(lay.empty ? lay.ref.files : []), ...lay.differ.map((x) => x.file),
-                           ...lay.outside.map((x) => x.file)])];
-  const layoutFails = bad.length;
-  if (layoutFails) {
-    console.log(`layout: ${layoutFails} of ${LESSONS.length} lessons ${lay.empty ? 'carry no lesson-local .case-* rules or differ in them' : 'differ in their lesson-local .case-* rules'}: `
-      + `${bad.join(', ')}`);
-    console.log('        A viewer layout rule is edited in every lesson or in none; a new one goes in scripts/inject-case.mjs.');
-  } else {
-    console.log(`layout: the ${lay.ref.count} lesson-local .case-* rules agree in all ${LESSONS.length} lessons  sha256 ${lay.ref.digest.slice(0, 16)}`);
-  }
+  if (!layoutFails) console.log(`layout: all ${inSpan} .case-* rules sit in the CASE span in all ${LESSONS.length} pages, none outside it`);
 
   /* 5. the figures drawn into the artwork (DW-191) */
   const sheet = readFileSync(join(REPO, 'scripts/case-flowchart.html'), 'utf8');

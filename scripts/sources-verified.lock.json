@@ -1,7 +1,7 @@
 {
   "note": "NOTARISED. Every last_verified date in SOURCES.md, frozen. build-sources.mjs recomputes this digest on every parse and refuses to build if a date moved. Only scripts/attest-verified.mjs writes this file, and only at an interactive terminal. Do not hand-edit: a hand edit here and a matching hand edit in SOURCES.md is the one thing this pair cannot catch, and it is a lie about a human having read a source.",
   "updated_by": "--sync (records with an empty last_verified only)",
-  "digest": "44f57a496211058e9740ba9429a950e2588b71e46ef9803ec6bf34abb98eaf50",
+  "digest": "5822eecfa0f1f079427944ea5c147385d3dcc262ee03ccf13512559d1af27e02",
   "entries": {
     "src-0din-gemini": {
       "last_verified": "",
@@ -203,6 +203,10 @@
       "last_verified": "",
       "verified_by": ""
     },
+    "src-chatgpt-finances": {
+      "last_verified": "",
+      "verified_by": ""
+    },
     "src-chatgpt-index": {
       "last_verified": "",
       "verified_by": ""
@@ -280,6 +284,10 @@
       "verified_by": ""
     },
     "src-claude-research": {
+      "last_verified": "",
+      "verified_by": ""
+    },
+    "src-claude-retention": {
       "last_verified": "",
       "verified_by": ""
     },
@@ -383,6 +391,10 @@
       "last_verified": "",
       "verified_by": ""
     },
+    "src-finra2410": {
+      "last_verified": "",
+      "verified_by": ""
+    },
     "src-finra2507": {
       "last_verified": "",
       "verified_by": ""
@@ -431,6 +443,10 @@
       "last_verified": "",
       "verified_by": ""
     },
+    "src-idor-pub120": {
+      "last_verified": "",
+      "verified_by": ""
+    },
     "src-il-pipa": {
       "last_verified": "",
       "verified_by": ""
@@ -440,6 +456,18 @@
       "verified_by": ""
     },
     "src-investmentnews-t3-2026": {
+      "last_verified": "",
+      "verified_by": ""
+    },
+    "src-irc-402a": {
+      "last_verified": "",
+      "verified_by": ""
+    },
+    "src-irm-4-10-7": {
+      "last_verified": "",
+      "verified_by": ""
+    },
+    "src-irmaa-1395r": {
       "last_verified": "",
       "verified_by": ""
     },
@@ -547,6 +575,10 @@
       "last_verified": "",
       "verified_by": ""
     },
+    "src-notice-2010-84": {
+      "last_verified": "",
+      "verified_by": ""
+    },
     "src-noy-zhang": {
       "last_verified": "",
       "verified_by": ""
@@ -580,6 +612,10 @@
       "verified_by": ""
     },
     "src-openai-provenance": {
+      "last_verified": "",
+      "verified_by": ""
+    },
+    "src-openai-retention": {
       "last_verified": "",
       "verified_by": ""
     },
@@ -628,6 +664,10 @@
       "verified_by": ""
     },
     "src-sampling": {
+      "last_verified": "",
+      "verified_by": ""
+    },
+    "src-sec-34-107098": {
       "last_verified": "",
       "verified_by": ""
     },
