@@ -14,8 +14,11 @@ installed and no login. The course does need one thing of yours: a paid Claude
 account, which the setup page walks you through. Open a session in any current
 desktop browser and work down the page.
 
-The lessons are not slides. Every section opens with a question you answer and
-lock before the answer is shown: rank, sort, estimate, flag, write a line.
+The lessons are not slides. Each one is built to be worked by hand. In Session 1
+every idea is a familiar thing you move yourself, such as a river, a hotel or a
+desk lamp, with the explanation underneath for you to uncover. The other sessions
+ask you to answer and lock before the answer is shown: rank, sort, estimate, flag,
+write a line.
 Reading a session without working it will take a third of the time and teach a
 fraction of the material.
 

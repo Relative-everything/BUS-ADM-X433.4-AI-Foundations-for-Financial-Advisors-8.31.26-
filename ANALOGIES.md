@@ -10,8 +10,8 @@ The through-line of the course: one familiar thing for each AI idea, worked by h
 
 | Section | Familiar thing | AI idea | The learner | Breaks at | Status |
 |---|---|---|---|---|---|
-| `s2` Candidate rankings | The same river, from a canoe | A model writes one word at a time and cannot go back | Picks a channel at each of six forks, or lets the current pick | A canoeist can see the bank; a model has no file to look at | Built |
 | `s1` Opening scene | A river taking the easiest way down | Word likelihood, and what temperature does to it | Heats or cools the land, then adds a source | A river has one bed; a model scores again after every word | Built |
+| `s2` Candidate rankings | The same river, from a canoe | A model writes one word at a time and cannot go back | Picks a channel at each of six forks, or lets the current pick | A canoeist can see the bank; a model has no file to look at | Built |
 | `s1` Setup questions | A hotel stay: room, front desk file, notebook, own studio | New chat, custom instructions, project, memory | Leaves belongings where they will still be tomorrow | A concierge forgets by accident; memory has a switch | Built |
 | `sCase` Intake summary | Packing one car for a move | A summary is a choice about what to leave behind | Loads three facts and watches what stays on the curb | A mover knows what was left; a summary does not say | Built |
 | `s9` Same question three times | An exam hall of 100 students | Guessing pays when silence scores zero | Changes what a wrong answer costs; hands rise and fall | Students know when they are guessing | Built |
@@ -24,6 +24,7 @@ The through-line of the course: one familiar thing for each AI idea, worked by h
 
 | Section | Familiar thing | AI idea | The learner | Breaks at | Status |
 |---|---|---|---|---|---|
+| `s0` Opening scene | To choose: the session's strongest row below, moved up | That row's idea | That row's action | That row's limit | Proposed: the big scene opens the lesson (`LESSON-DESIGN.md` §4) |
 | `s1` New chat | A freshly made hotel room (Session 1 extends it) | A new chat starts empty | Checks out and back in | Housekeeping is thorough; settings still follow you | Proposed |
 | `s2` Projects | A workshop with its own tools on the wall | Files and instructions scoped to one job | Hangs a tool in one shop and looks for it in another | A workshop holds more as it grows; context does not | Proposed |
 | `s3` Custom instructions | A standing order at a cafe | Rules applied to every chat | Edits the order and sees every cup change | A barista can use judgment about it | Proposed |
@@ -37,6 +38,7 @@ The through-line of the course: one familiar thing for each AI idea, worked by h
 
 | Section | Familiar thing | AI idea | The learner | Breaks at | Status |
 |---|---|---|---|---|---|
+| `s0` Opening scene | To choose: the session's strongest row below, moved up | That row's idea | That row's action | That row's limit | Proposed: the big scene opens the lesson (`LESSON-DESIGN.md` §4) |
 | `sCase` Roth email | A coin that rings true or dull | A citation can look right and be false | Drops each coin and listens | Real checking means opening the source | Proposed |
 | `s6b` Building prompts | Directions to a stranger in your town | Persona, task, context, format | Removes a direction and watches where they end up | A stranger can phone you | Proposed |
 | `s9` Seven steps | Railway signals | Where a person must say go | Sets signals and runs the train | A train cannot run a red; software can | Proposed: extends the built train |
@@ -48,16 +50,19 @@ The through-line of the course: one familiar thing for each AI idea, worked by h
 
 | Section | Familiar thing | AI idea | The learner | Breaks at | Status |
 |---|---|---|---|---|---|
+| `s1` Opening scene | To choose: the session's strongest row below, moved up | That row's idea | That row's action | That row's limit | Proposed: the big scene opens the lesson (`LESSON-DESIGN.md` §4) |
 | `sCase` Annual review | A relay: the baton is a task | Notes only work if the next person can run with them | Hands off with parts missing | A runner sees a dropped baton | Proposed |
 | `s4` Retrieval | A librarian who brings three pages | Passages, indexing, ranking | Rewrites the request; the pages change | A librarian knows the book is out of date | Proposed: carries the built date map |
 | `s6` Grounding | A tent and its pegs | Sources hold an answer down in places | Pulls pegs and adds wind | Pegs hold or they do not; a source can half-support | Proposed |
 | `s10` Note-taker | A water filter | Each prompt line stops one kind of fault | Fits filters in a pipe | Filters clog; prompts are ignored | Proposed: extends the built filters |
+| `sOff` Files you already have | An editor with a red pen | Give it the source, and ask for changes marked, not silent | Switches the pen between red and invisible ink, then hunts the change | An editor signs the edit; a tool can say it changed nothing | Proposed |
 | `s15` Verification effort | Airport screening lanes | Check hardest where a miss costs most | Moves staff between lanes | Bags do not argue convincingly | Proposed |
 
 ## Session 4
 
 | Section | Familiar thing | AI idea | The learner | Breaks at | Status |
 |---|---|---|---|---|---|
+| `s0` Opening scene | To choose: the session's strongest row below, moved up | That row's idea | That row's action | That row's limit | Proposed: the big scene opens the lesson (`LESSON-DESIGN.md` §4) |
 | `sCase` Pseudonymized file | A masquerade: the mask and the guest list | Pseudonymized is not anonymous | Swaps masks, then finds the list | Guests recognize a walk; so does data | Proposed |
 | `s1` The rules | A shared kitchen with three owners | Several rules cover one act | Cooks one meal and sees whose rules it touched | Owners can settle it by talking | Proposed |
 | `sRSP` Breach clocks | Two egg timers | 30 days and 72 hours start differently | Turns each timer at the right event | Verify every clock before class | Proposed |
@@ -69,9 +74,10 @@ The through-line of the course: one familiar thing for each AI idea, worked by h
 
 | Section | Familiar thing | AI idea | The learner | Breaks at | Status |
 |---|---|---|---|---|---|
+| `s0` Opening scene | To choose: the session's strongest row below, moved up | That row's idea | That row's action | That row's limit | Proposed: the big scene opens the lesson (`LESSON-DESIGN.md` §4) |
 | `sCase` One-pager | A favorite recipe after the oven is replaced | A model change shifts results quietly | Swaps the oven and tastes again | An oven change is something you notice | Proposed |
 | `s1` Retirement | A lease with an end date | Models are retired on a schedule | Moves in and out along a calendar | A lease can be renewed | Proposed |
 | `s5` Felt faster | A back road that feels quicker | Felt speed is not measured speed | Drives both and reads the clock | Traffic changes; so do tools | Proposed: carries the built race |
 | `s7` Eight moments | A duet | Which part is yours and which is the tool's | Takes or gives each phrase | A duet partner listens | Proposed |
 
-Discussions, polls, worksheets and administrative sections need no scene unless one makes the argument sharper.
+Discussions, polls, worksheets and administrative sections need no scene unless one makes the argument sharper. As of 2026-12-25 those are Session 0.1 `s9` to `s11`, Session 2 `s12`, Session 3 `s16`, Session 4 `sD` and Session 5 `sE5`. Every other core section has a row above.

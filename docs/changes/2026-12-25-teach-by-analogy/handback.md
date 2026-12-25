@@ -49,4 +49,4 @@ Looked for and did not find: storage or network calls in the new code; learner t
 - **Research settings:** the environment `x433-ai-foundations-sources` keeps the hosts you approved for this work.
 
 ## Next session should
-1. Read `LESSON-DESIGN.md`, then take the next lesson from `ANALOGIES.md` (DW-322).
+1. Read `LESSON-DESIGN.md`, then "Start here" at the top of `docs/deferred-work.md`; Session 2 is next (DW-327).

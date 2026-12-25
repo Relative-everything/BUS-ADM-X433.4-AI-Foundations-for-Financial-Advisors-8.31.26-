@@ -12,7 +12,7 @@ Format: `## YYYY-MM-DD` with changes grouped by session.
 
 ## 2026-12-25 · Session 1, rebuilt around things you already know
 
-Records in `docs/changes/2026-12-25-teach-by-analogy/`; decisions D-479 to D-487. Each AI idea in Session 1
+Records in `docs/changes/2026-12-25-teach-by-analogy/`; decisions D-479 to D-488. Each AI idea in Session 1
 is now a familiar thing you move by hand: change it, and see what the model does. Under each scene is
 something to lift, with the explanation inside. Keys, sources and minutes are unchanged.
 
@@ -31,6 +31,7 @@ something to lift, with the explanation inside. Keys, sources and minutes are un
 
 - New `LESSON-DESIGN.md` and `ANALOGIES.md`; `PEDAGOGY.md` is version 3.0.
 - A check now stops a scene from being removed, and a page from filling back up with words.
+- The other five lessons are planned scene by scene, one register row each (DW-327 to DW-331).
 
 ## 2026-12-25 · Twelve sections you work with your hands instead of reading
 

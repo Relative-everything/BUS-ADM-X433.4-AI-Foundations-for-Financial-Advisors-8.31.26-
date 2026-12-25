@@ -124,6 +124,14 @@ So, on every page in the baseline:
 5. **Critique it cold** against section 10, as someone who did not make it.
 6. **Add the scene to the baseline** and to `scripts/test-lesson-scenes.mjs`.
 
+**Session 1 is the reference build.** Open it and play all nine frames before starting another lesson. What building it taught:
+
+- **One lesson at a time, in this order:** list the page's scenes and tasks; settle the familiar things with the instructor, three choices each; build the opening scene; build the rest; then cut and bank the words.
+- **Copy a frame's markup from Session 1,** then give it a new world. Never copy the world.
+- **Stage the existing answer controls.** Keep their ids, keys and minutes. The scene goes around the task, not in place of it.
+- **An older picture may be drawn into its section's new frame** (Session 1's postcard holds the old black-out task). Replacing one outright needs the instructor's yes, because the baseline names it.
+- **Look at it with the lift open and closed, at 1366 and 390 px.** Most faults were labels under controls and text over the picture, and no script caught them.
+
 Engineering: one file, no request, no storage, no gate. The shared frame and lift are `docs/design/meridian/assets/frame.js` and `frame.css`. True 3D uses the pinned three.js subset (`three.min.js`), written in by `scripts/build-scene.mjs` only on pages that ask for it with `data-engine="three"`; it adds about 570 KB, 148 KB compressed. Draw only when something changed and the scene is on screen. A scene with no WebGL still shows its text line and its lift. Mechanics: MAINTAINING, *The lesson frames*.
 
 ## 10. Review checklist
