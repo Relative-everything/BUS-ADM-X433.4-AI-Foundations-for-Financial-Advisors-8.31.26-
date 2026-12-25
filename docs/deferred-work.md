@@ -31,6 +31,15 @@ familiar things for each section to choose from before you build."* One lesson t
 Waiting on the instructor: DW-324 (content review of the cut text) and DW-325 (try Session 1 on a real phone and a projector,
 best done before Session 2 is built, since every later lesson copies its frames). In its own chat: DW-326, the skill.
 
+**Clearing finished branches (DW-332).** From a clone on your own computer. It deletes only branches already in `main`:
+
+```bash
+git fetch --prune origin
+git branch -r --merged origin/main --format='%(refname:lstrip=3)' | grep -vxE 'main|HEAD' | xargs git push origin --delete
+```
+
+Then turn on *Settings, General, Automatically delete head branches*. It covers pull requests only.
+
 ## Where things stand, 2026-12-25: the audit and deferred-work run
 
 `docs/changes/2026-12-25-audit-and-deferred-work/` (branch `claude/relaxed-hopper-44mmze`, decisions D-384 to D-469). 80 rows closed, three opened (DW-319 to DW-321), 37 open. What is left needs a person (reading a source or a page by eye), the class API key (DW-206, DW-240, DW-248, DW-257), a date (DW-205, DW-252, DW-319) or the skill repository.
@@ -450,6 +459,7 @@ Cut on 2026-10-27 by what the next cohort inherits. Tiers, not a column: a row's
 | DW-329 | teach by analogy 2026-12-25 | **Session 4: rebuild to `LESSON-DESIGN.md`.** Scenes for `s0` (opening), `sCase`, `s1`, `sRSP`, `s7`, `s5`, `s9`. The instructor picks each familiar thing from three choices; `ANALOGIES.md` has a proposal for each. Words in view now 3,499; aim for 1,400 to 1,750, cut text banked in `docs/content-bank/`. Keep: 3D scene `tnCv` (opens only after an answer), pictures `rec` and `pol`. | `session-4/index.html`; `ANALOGIES.md`; `scripts/scenes-baseline.json`; `scripts/test-lesson-scenes.mjs` | S2 | instructor, then Claude Code | open |
 | DW-330 | teach by analogy 2026-12-25 | **Session 5: rebuild to `LESSON-DESIGN.md`.** Scenes for `s0` (opening), `sCase`, `s1`, `s5`, `s7`. The instructor picks each familiar thing from three choices; `ANALOGIES.md` has a proposal for each. Words in view now 2,133; aim for 850 to 1,050, cut text banked in `docs/content-bank/`. Keep: 3D scene `cbCv` (opens only after an answer), pictures `gear` and `race`. | `session-5/index.html`; `ANALOGIES.md`; `scripts/scenes-baseline.json`; `scripts/test-lesson-scenes.mjs` | S2 | instructor, then Claude Code | open |
 | DW-331 | teach by analogy 2026-12-25 | **Session 0.1: rebuild to `LESSON-DESIGN.md`.** Scenes for `s0` (opening) and `s1` to `s8`. The instructor picks each familiar thing from three choices; `ANALOGIES.md` has a proposal for each. Words in view now 4,986; aim for 2,000 to 2,500, cut text banked in `docs/content-bank/`. Keep: 3D scene `lyCv` (opens only after an answer), pictures `cn` and `mm`. Self-paced, so every instruction must still stand without a teacher. | `session-0.1/index.html`; `ANALOGIES.md`; `scripts/scenes-baseline.json`; `scripts/test-lesson-scenes.mjs` | S2 | instructor, then Claude Code | open |
+| DW-332 | teach by analogy 2026-12-25 | **59 finished branches are still on GitHub.** Every commit on them is in `main` (checked 2026-12-25), so deleting them loses nothing. The cloud session's network refuses branch deletion (HTTP 403), so it needs the instructor's own computer; the command is under "Clearing finished branches" in this file. One branch is not merged, `claude/browser-read-results` (33 commits, tip `8c67f6a`): `main` holds every file it added, and its results and queue files are identical there. Its other edits were not compared line by line. | GitHub branches page | S3 | instructor | open |
 
 ## Open upstream
 
