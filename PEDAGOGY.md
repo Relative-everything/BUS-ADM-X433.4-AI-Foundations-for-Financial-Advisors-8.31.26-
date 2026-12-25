@@ -1,9 +1,11 @@
 # PEDAGOGY.md
 
-**Version 2.2 · 2026-12-25 · Jared Winkers**
+**Version 3.0 · 2026-12-25 · Jared Winkers**
 Instructional design standard for the lesson artifacts, case pages and course materials of BUS ADM X433.4, *AI Foundations for Financial Advisors* (UC Berkeley Extension), and for any course built on the same method. Read this file in full before building, editing or auditing any lesson file.
 
 Version 2.0 folds in everything learned building the repo (August to October 2026) and teaching the Fall 2026 cohort (five sessions, transcripts of Sessions 1, 2, 4 and 5, two formal audits, the Canvas export, and the post-term debrief). Where v1.0 was a design hypothesis, v2.0 marks which parts survived contact with a live room and which did not.
+
+**Version 3.0 adds the through-line of the course (§3.15): every AI idea is taught through something the learner already knows, and they work that familiar thing by hand until the AI idea is obvious.** The interaction is the correlation. Heating a river is how a learner understands temperature. Before designing, redesigning, trimming or auditing a lesson page, read `LESSON-DESIGN.md` in full as well as this file.
 
 ---
 
@@ -25,6 +27,8 @@ This file has four kinds of content and they update at different rates.
 | File | Governs | Owner surface |
 |---|---|---|
 | `PEDAGOGY.md` (this file, repo root) | Learning design: what a lesson must do and why | Instructor; edited in Claude Code, mirrored to the Project |
+| `LESSON-DESIGN.md` | What a learner sees and does: the analogy contract, scenes, the lift, words in view, what may not be undone | Instructor; read before every redesign |
+| `ANALOGIES.md` | The register of familiar things, one row per core section, all six lessons | Instructor accepts a row; Claude Code keeps it current |
 | `MAINTAINING.md` | Repo mechanics: layout, validators, pre-push gate, purge list, case pipeline, live-console rules | Claude Code |
 | `EDITORIAL.md` | Prose and markup rules (A/B rules, D decisions): dashes, chips, Wolfram quotation, appendix counts | Claude Code |
 | `CASE.md` | The canonical synthetic case facts; generated extracts are injected, never retyped | Claude Code |
@@ -69,6 +73,8 @@ Credentialed or credential-track adult professionals. Assume competence; assume 
 - The finance floor is uneven. Roughly 3 of 8 were not practicing advisors. Questions included "what would be a commission?" and "what's brokerage export?" (S2) (H).
 - Students' own workflows were mainstream planning tasks: risk-profile questionnaire, new-client packet, CFP study prompt, Roth conversion, retirement plan, annual-review notes to CRM (S5) (H). Nobody brought UHNW work.
 
+**What adults bring (v3.0).** Every person in the room has decades of working knowledge about how ordinary things behave: rivers, hotels, moving day, exams, the post. That is the one floor this uneven room shares, and it is higher than any technical floor we could assume. Andragogy names experience as the adult learner's main resource (Knowles; L, widely used and thinly tested). The stronger evidence is on analogy itself: instruction works better when it starts from a source the learner already understands well and the matching parts are made explicit (Gray & Holyoak 2021, H). So build on life experience first, professional experience second, and technical experience never. The same evidence carries a warning for a mixed room: do not assume the familiar half is familiar to everyone. Explain it on the object.
+
 **Consequences, not negotiable per lesson.**
 - **Never dumb down, never assume the vocabulary.** Precise jargon stays, but every domain or technical term is defined inline on first use in each session, not only rare ones: `IDGT [intentionally defective grantor trust]`. New terms per session are capped (§4).
 - **Never demo to a room without the tool.** A paid account is a pre-course requirement, verified before Session 1; Session 1 is hands-on in each student's own account.
@@ -104,11 +110,29 @@ Each is stated with its reason, because a principle understood can be applied to
 
 **3.11 Engagement follows commitment and co-construction, not practicality alone.** *New in v2.0.* The Fall 2026 peaks, in learner turns per 10 minutes: class co-writes a prompt (S2, about 15); live skill build with the class choosing options (S1, about 14); a poll whose answer was surprising and checkable, then argument (S4 breach deadline, 8, the only learner-to-learner exchange of the term; S2 advisor fees, about 8); a numeric prediction then reveal (S5). The practical-but-narrated stretches drew near zero: the Cole IDGT walkthrough (S1, 13.5 min), the portability citation chase (S2, then 37 minutes without learner speech), the Cole anonymization walkthrough (S4, 10.8 min). Rule: an applied example is only as engaging as the decision it forces on the learner before the reveal.
 
-**3.12 Case first, with a commitment.** *New in v2.0; amended v2.1.* Each session begins on its case opener: the finished advisor deliverable is set up as a problem, the learner commits (rank, predict, flag, hotspot) before seeing the finished version, and only then does the session teach how it was built. The case is the value proposition; the lesson is the method. A case shown without a commitment step reverts to the narrated walkthrough of §3.11.
+**3.12 Case first, with a commitment.** *New in v2.0; amended v2.1 and v3.0.* Each session opens on its signature scene (§3.15), and that scene is built on a question from the case, so the case is on screen at minute zero. The case opener follows it: the finished advisor deliverable is set up as a problem, the learner commits (rank, predict, flag, hotspot) before seeing the finished version, and only then does the session teach how it was built. The case is the value proposition; the lesson is the method. A case shown without a commitment step reverts to the narrated walkthrough of §3.11.
 
 **3.13 Core is what always runs; the appendix is depth.** *New in v2.0.* Each session splits into a core of about one hour that is always taught and an appendix of optional depth, filtered by an on-page control (foundational, standard, advanced). Gold links in the core point to the appendix material for that moment; every appendix section links back. Anything the session cannot afford to skip (the case opener, the retrieval bridge, the named discussion, the stated objective and closing check) is core by definition.
 
-**3.14 Coverage is the binding constraint: cut before you add.** *New in v2.0.* Session 2 delivered 6 of 17 sections, about 49 of 150 allocated minutes and 0 of 19 designed interactions; the lesson file opened at minute 112 because Session 1 overflowed (H, audit). More material does not fix that; less material in core does. Every proposal to add content names what leaves core first.
+**3.14 Coverage is the binding constraint: cut before you add.** *New in v2.0.* Session 2 delivered 6 of 17 sections, about 49 of 150 allocated minutes and 0 of 19 designed interactions; the lesson file opened at minute 112 because Session 1 overflowed (H, audit). More material does not fix that; less material in core does. Every proposal to add content names what leaves core first. This now covers words in view as well as minutes (§4).
+
+**3.15 Teach the new through the known, by hand.** *New in v3.0. This is the through-line of the course.* Every core section ties one AI idea to one familiar thing, and the learner operates the familiar thing until the AI idea is obvious.
+
+*Why.* An abstract idea has nowhere to land in memory unless something already there holds it. A familiar source gives it a place, and working the source by hand, with the outcome changing under the hand, is what fixes the match between the two. A learner told that low temperature gives consistent answers will forget it. A learner who cooled a river until all 100 answers agreed, and then found all 100 were wrong, has a picture to think with.
+
+*What it requires.*
+1. **Six parts, written before anything is drawn:** the familiar thing, the AI idea, the mapping (at most four pairs), what the learner steers, where the comparison breaks, and what it changes in real work. `ANALOGIES.md` holds them.
+2. **Match behavior, not looks.** The familiar thing must act the way the AI idea acts, for the same kind of reason.
+3. **Explain the matching parts on the object.** Do not leave learners to work out which part stands for which; many will not (Gray & Holyoak 2021, H).
+4. **Say where it breaks, on the page, every time.** An unmarked limit becomes a misconception. This is a required part, not a caveat.
+5. **Name it back.** The section's closing move asks the learner to say the AI idea in terms of the object. The instructor listens for that sentence; it is the check that the match took.
+6. **Carry it forward.** A later session that reuses the idea reuses the object. "Remember the river" is a retrieval cue (§3.4) and costs three words. Retrieval bridges should ask about the object as well as the term.
+
+*What it is not.* Not a metaphor in the prose, not a themed illustration, not a story told before the real content. If the learner's hands are not on it, it does not count.
+
+**3.16 Steer it or cut it.** *New in v3.0.* An interaction earns its place only when the learner changes the outcome as they go. A press that plays an animation, a slider that only changes a number, and a click that reveals a paragraph are all presentation. If a number or a sentence says it as well, use that. *Evidence:* the instructor's own test of three working mockups on 2026-12-25 kept the two that are steered and rejected the one that is watched.
+
+**3.17 Words are found, not faced.** *New in v3.0.* The scene comes first and stays in view. The explanation is inside the object and the learner opens it: the ground lifts, a drawer pulls out. Live, the instructor lets the room work with it closed, then opens it when everyone should read. Self-paced learners find it. Curiosity does the work a heading cannot, provided what is underneath is worth finding (`LESSON-DESIGN.md` §5).
 
 ---
 
@@ -126,6 +150,9 @@ Each is stated with its reason, because a principle understood can be applied to
 | **Case opener (v2.0)** | **10 to 15 min, every session, from the case page** | Replaces the cold-open ritual (§13.1) |
 | Retrieval bridge | About 4 min, 4 ungraded one-pick items, Sessions 2+, in core; from Session 3 at least one item from two or more sessions back | Skipped in S2 when it sat outside core |
 | **Named discussion block (v2.0)** | **15 to 20 min, one per session, in core** | All six sat in the appendix in Fall 2026; zero ran in S1 or S2 |
+| **Scenes (v3.0)** | **One steerable scene per core section, tied to a familiar thing; one of them is the signature scene and opens the lesson.** Discussions, worksheets and administrative sections only where a scene sharpens them | §3.15, §3.16. A signature scene fills its frame; the others may be smaller |
+| **Words in view (v3.0)** | **Capped per page in `scripts/scenes-baseline.json`; a first rebuild cuts 50 to 60%**, folds and lifts closed, with the meaning kept in the lift and every cut line saved in `docs/content-bank/` | §3.14, §3.17. Text had grown back after every past cut |
+| **Baseline (v3.0)** | **Scenes and word caps change only on the instructor's instruction** | A scene may fold behind a visible opener. It may not disappear |
 | Student-completed interactions | One task per section, core and appendix; **at least 6 in core (v2.0)**; no upper band | No section at zero, and a core-only run still produces. Applies to lessons and case pages, not the hub or the change record |
 | Per-section envelope | 3 to 16 min; named discussion exempt at 20 | From skill §4 |
 | Maximum unbroken exposition | 12 min | S2 observed a 70-min gap between commitment devices |
@@ -176,9 +203,11 @@ A single synthetic case runs through every session. It is the highest-leverage c
 
 ## 6. Component selection
 
+**Start from the familiar thing, not from a component (v3.0).** Fill in the six parts of §3.15, then ask what the learner's hand should be doing. The bank below is for the real task under the scene, for checks and for bridges. A component from the bank does not satisfy the scene row of §4 by itself.
+
 Full specs and code are in the skill's `component-bank.md`. Selection rules:
 
-- At least six distinct component types per session; never the same type in consecutive sections.
+- At least six distinct component types per session; never the same type in consecutive sections. Never the same familiar thing twice, unless the second extends the first.
 - Every component carries the citation for its mechanism in the source list.
 - Prefer the file's existing interaction styles. **Do not bolt multiple-choice questions onto prose to hit a count**; if a count target produces padding, flag it.
 - Vote → discuss → revote is the only component at ICAP Interactive and is live-only.
@@ -190,9 +219,9 @@ Full specs and code are in the skill's `component-bank.md`. Selection rules:
 
 ## 7. HTML build standard
 
-- One self-contained file per page, inline styles and scripts, plain functions, no framework, no build step: editable in a text editor.
+- One self-contained file per page, inline styles and scripts, plain functions, editable in a text editor. *(v3.0)* One library is allowed, three.js, pinned, written into the page by `scripts/build-scene.mjs` and only on a page with a true 3D scene. It makes no request, so §1.8 holds. No other framework.
 - Core/appendix architecture (§3.13): appendix sections carry `data-tier` (foundational, standard, advanced), a depth filter at the top of the page, gold links from core and back-links from appendix. Appendix counts and minutes are generated, never hand-typed.
-- No section gating; reveal controls plus Shift+U.
+- No section gating; reveal controls plus Shift+U, which also opens every lift. A scene is never gated, blurred or hidden behind an answer: only its outcome waits for the learner's move (v3.0).
 - Accessibility: keyboard-reachable interactions, visible focus, semantic controls, sufficient contrast, non-color success indicators.
 - Inline H/M/L chips on every factual claim, keyed to the generated footer. Volatile facts cite their FACTS id.
 - A per-section minute table: core sums to the core target; appendix reported separately.
@@ -214,7 +243,8 @@ Full specs and code are in the skill's `component-bank.md`. Selection rules:
 | Case block integrity | `verify-case.mjs` hash check; `verify-migration.mjs` | Exit 0 |
 | Volatile facts | `verify-facts.mjs` (retired values, stale reverify dates, dangling FACTS ids) | Exit 0 |
 | Sources and chips | `verify-sources.mjs`, editorial checks | Exit 0, no new failures |
-| Interaction count | count `data-task` roots per section | 13 to 15 per file, ≥6 in core, ≥1 per section |
+| Interaction count | count `data-task` roots per section | ≥6 in core, ≥1 per section (§4) |
+| **Scenes and words (v3.0)** | `verify-scenes.mjs` against the committed baseline | No scene lost, none hidden without an opener, all six parts present, words in view at or under the cap |
 | Minute arithmetic | generated appendix and timing regions | Core at target; show the arithmetic |
 | Rendered arithmetic | recompute every on-page number independently | Matches |
 | Charts | render pass | No NaN, undefined, or empty axes |
@@ -237,19 +267,19 @@ The derived-threshold row is the most common silent regression: any answer that 
 
 ### 9.1 Session frame (v2.0)
 
-- **Open the lesson's case opener at minute zero** (v2.1). Not the syllabus, not admin. Admin goes in a Canvas announcement. (S2 spent 9.7 minutes on admin and opened the lesson at minute 112.)
+- **Open on the lesson's signature scene at minute zero** (v3.0). It asks a question from the case, so the case is already on screen; the case opener follows. Not the syllabus, not admin. Admin goes in a Canvas announcement. (S2 spent 9.7 minutes on admin and opened the lesson at minute 112.)
 - **State one objective before minute 10** and close with a check at the matching Bloom tier. Neither happened in S1 or S2.
 - **Run core first, appendix by choice.** If behind, cut appendix, never the discussion or the closing check.
 
 ### 9.2 The section loop: same moves, every section
 
 1. Name the section: read the literal title aloud.
-2. Set the task before the content.
+2. Set the task before the content. **Where the section has a scene (v3.0): lift closed, hand it over.** One person drives while the room calls it, or everyone works their own page. Let them reach the wrong goal. Ask what the object would do before moving it.
 3. Poll if this is a poll section: predictions before content, comprehension after, never mid-exercise.
 4. Silent work. State the duration and go quiet.
 5. **Wait three seconds after a genuine question**, especially in your fluent domains. S2 measured 0.57 silences of 3+ seconds per minute in AI-mechanics content and 0.00 in the estate and fee blocks (H, audit): the gate fails exactly where you know the most. Ask once; do not reformulate before someone speaks.
 6. Call on the distribution, not the volunteer.
-7. Reveal.
+7. Reveal. **Then open the lift (v3.0)** and give the room a minute to read. Ask for the idea back in terms of the object, and ask where the comparison breaks before showing it.
 8. Say the confidence label aloud once per body block (amended from once per section; §15).
 9. Bridge in one sentence.
 
@@ -276,7 +306,7 @@ A zero delta is a finding. **The discussion lives in core** (§4); in Fall 2026 
 
 ### 9.6 Opening: case first (v2.0)
 
-The cold-open ritual ("paste your last prompt") is superseded by the case opener (§3.12): it was missed in two of two audited sessions, and the instructor finds the case opener easier to run consistently. The structural rule stays: **everyone contributes in writing, a minority speaks.** Written commitment gets 100% participation in minutes; verbal round-robin does not scale and invites status ladders.
+*(v3.0: the signature scene carries the case question and comes first; everyone commits in writing on what it will do.)* The cold-open ritual ("paste your last prompt") is superseded by the case opener (§3.12): it was missed in two of two audited sessions, and the instructor finds the case opener easier to run consistently. The structural rule stays: **everyone contributes in writing, a minority speaks.** Written commitment gets 100% participation in minutes; verbal round-robin does not scale and invites status ladders.
 
 ---
 
@@ -379,6 +409,12 @@ Append-only. Never delete an entry; supersede it with a newer dated one.
 | 2026-12-25 | **Bridge row: about 4 minutes, four one-pick items, at least one from two or more sessions back from Session 3 on** (§3.4, §4) | Instructor decisions 5.2 and 6.11 of 2026-12-12: every bridge prints 1 to 4 minutes since each became multiple choice |
 | 2026-12-25 | **The live-model console names two hosts, Google's and Anthropic's** (§1.8b) | Instructor decision 6.6: the Claude path has shipped since 2026-10-16 so class API credit can carry the console; this file had not been updated |
 | 2026-12-25 | **Break 10, reserve 20; one task per section with a core floor of 6 and no upper band** (§4) | Instructor decisions, Parts 2A and 2B of 2026-12-12: 180 minus 150 minus 10 is 20, and the old band of 13 to 15 was passed by every lesson |
+| 2026-12-25 | **The through-line: every core section teaches one AI idea through one familiar thing the learner works by hand** (§2, §3.15, §4, §6, `LESSON-DESIGN.md`, `ANALOGIES.md`) | Instructor decision after trying three working mockups. The aim is that the interaction itself fixes the match between something the learner knows and the new AI idea |
+| 2026-12-25 | **Steer it or cut it** (§3.16) | Instructor kept the river and the desk lamp and rejected the staircase: the number had already said it |
+| 2026-12-25 | **Words live in the scene and are opened** (§3.17); words in view cut 50 to 60%, cut text saved (§4) | Instructor decision; the model is a museum label under a rock |
+| 2026-12-25 | **The signature scene opens the lesson and carries the case question** (§3.12, §9.1, §9.6) | Instructor decision. Amends the 2026-10-11 and 2026-11-29 case-first entries |
+| 2026-12-25 | **three.js allowed, pinned and inlined, for true 3D** (§7) | Instructor decision; the single-file and no-request rules stand |
+| 2026-12-25 | **Scenes and word caps are held by a baseline only the instructor moves** (§4, §8) | Pictures in view fell from 18 to 5 (Session 4) and 14 to 2 (Session 5) between September and December through changes about something else |
 
 ### 13.2 Rejected and reversed: do not re-propose
 
@@ -401,6 +437,9 @@ Append-only. Never delete an entry; supersede it with a newer dated one.
 | **R15** | Multi-agent fan-out in Claude Code | Exhausted the spend limit |
 | **R16** | 5 to 6 minute final-project presentations | 0 of 7 complied; 8 minutes adopted |
 | **R17** | Pasting a sequence of phase prompts into Claude Code | Replaced by one kickoff plus runbook |
+| **R18** | A separate presenter view | One view for the room and the student (2026-11-29) |
+| **R19** | Animations the learner only watches | The marble staircase, 2026-12-25: a number said it as well |
+| **R20** | Hiding a picture until an answer is locked | It turned pictures into rewards nobody saw; only the outcome waits |
 
 ---
 
@@ -412,6 +451,7 @@ Append-only. Never delete an entry; supersede it with a newer dated one.
 | 2.0 | 2026-10-11 | Post-term revision from Fall 2026 evidence. Added cross-file precedence (§0); non-negotiables 1.10 to 1.13 and the §1.8 exceptions; audience evidence (§2); principles 3.11 to 3.14 (engagement, case first, core/appendix, coverage); §4 recalibrated (core 60, discussion and bridge in core, polls 4 with varied formats, term cap, presentation slot, fact re-verification, rubric shape); case audience-fit criterion, case pages, rename-versus-replace (§5.3.7, §5.6, §5.7); §9 pre-session pass, session frame, three-second gate evidence, case opener; §10 items 7 to 10; dash policy resolved; §12 surface routing, Claude Code rules, autonomous rule, review loop; register entries through 2026-10-11 and R9 to R17. Section numbers cited by CASE.md (§1.8, §5.3.4, §5.5) preserved. |
 | 2.1 | 2026-11-29 | One-tab teaching: §3.12, §5.6, §9.0 item 3 and §9.1 first bullet reworded so the session opens on the lesson's case opener, which carries the generated deliverable; one §13.1 entry. No section renumbered. |
 | 2.2 | 2026-12-25 | §1.8(b) names both console hosts; §3.4 and the §4 bridge row restated; §4 break and reserve row corrected to 10 and 20; §4 interaction rows folded into one. Three §13.1 entries. Section numbers cited elsewhere preserved. |
+| 3.0 | 2026-12-25 | The through-line. New §3.15 (teach the new through the known, by hand), §3.16 (steer it or cut it), §3.17 (words are found, not faced). §2 gains what adults bring. §3.12, §9.1, §9.2, §9.6 open on the signature scene. §4 gains three rows: scenes, words in view, baseline. §6 starts from the familiar thing. §7 allows one inlined 3D library. §8 gains the scenes check and drops a stale count. §13.1 six entries, §13.2 R18 to R20. No §1 line changed; no section renumbered. |
 
 ---
 

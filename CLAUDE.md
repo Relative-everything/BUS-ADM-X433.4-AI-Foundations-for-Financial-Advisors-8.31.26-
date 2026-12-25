@@ -3,9 +3,15 @@
 A pointer, not a rulebook. Everything binding lives in the files below; read them
 before editing, in this order of precedence (PEDAGOGY.md §0 states it).
 
+**Any work on a lesson page, a redesign, a trim, an audit or a fix, starts by reading
+`LESSON-DESIGN.md` in full.** The course has one through-line: each AI idea is taught through
+something the learner already knows, worked by hand. Earlier rounds kept undoing that by accident.
+
 | File | Governs |
 |---|---|
 | `PEDAGOGY.md` | Learning design: what a lesson must do and why. §1 non-negotiables win; §4 parameters next. Instructor-owned. |
+| `LESSON-DESIGN.md` | What a learner sees and does: the analogy contract, scenes, the lift, word caps, and §8, what may not be undone. |
+| `ANALOGIES.md` | The familiar thing for each core section, all six lessons. Update the row with the scene. |
 | `MAINTAINING.md` | Repo mechanics: layout, validators, the pre-push gate, the purge list, the case and sources pipelines, the live-console rules. |
 | `EDITORIAL.md` | Prose and markup rules: dashes (D1: no new em dashes), chips, quotation, the editorial baseline and its ratchets. |
 | `CASE.md` | The canonical synthetic Cole household (v5.0). Generated extracts are injected; never retype a figure. |
@@ -19,5 +25,6 @@ Working rules that bite most often:
 - Served pages (`index.html`, `session-*/index.html`, `cases/*.html`) carry no grading, due-date, submission or LMS language, no text addressing the instructor, no browser storage, and no external request beyond Google Fonts and the opt-in live console.
 - Never edit inside a generated or versioned fence (`STYLE`, `CASE`, `SOURCES`, `READINGS`, appendix regions, `LM`/`LMBOX`/`LMSTYLE`). Change the source and regenerate; the console fences are byte-paired between Sessions 1 and 4.
 - Run the gate before pushing: `NODE_PATH=$(npm root -g)` plus the skill path variables, then every `verify-*`, `test-*`, `build-* --check` script in `scripts/`, `docs/next-term/checks.mjs`, `verify-browser.mjs`, and `docs/design/meridian/test-outline.mjs`. MAINTAINING lists what is red by design.
+- Never remove or hide a scene, raise words in view, or change `scripts/scenes-baseline.json` without the instructor's say-so. A trim, a fact pass or a minutes change is not say-so.
 - Record every substantive change in `CHANGELOG.md` and rebuild `changelog/index.html`; every judgment call in `docs/next-term/DECISIONS.md`; every open item as a register row.
 - The Fall 2026 change folders under `docs/changes/` are history and read red against the 2027 pages by design.
