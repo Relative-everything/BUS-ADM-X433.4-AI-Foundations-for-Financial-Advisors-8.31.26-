@@ -1,0 +1,76 @@
+# Plan: repo audit and deferred-work run
+From: direct request ("do a repo audit now ... then work on all work + deferred work"). Date: 2026-12-25. Tier: Lite (every item is a registered fix inside an existing surface).
+Status: accepted
+
+## Audit result at e51ce15 (main and this branch are the same commit)
+- Gate: 27 in-repo checks exit 0. `validate_lesson.py` is red on all six lessons, as MAINTAINING's red-by-design table says.
+- Browser: 13 pages at 1280, 820 and 390 px, first load and every key shown: 0 script errors, 0 sideways overflow, 0 duplicate ids, 0 dead links, 0 storage writes, no request but Google Fonts.
+- Register: about 100 rows open. Roughly 45 are Claude Code's, 55 the instructor's, 4 need the class API key.
+- Defects a learner meets today (severity 2): Case 5 says "Right." to a guess of 1 or 5 cents when the fee was 15 (P9-L-01) and "About right." to any guess from 0 to 61 days when the answer is 61 (P9-L-02).
+- Rows open though the tree already meets them: DW-242, 283, 284, 287, 303, 306 (each re-checked before closing).
+- New, in no row: Anthropic's pages, read live 2026-12-25, list Claude Opus 5.6 and Sonnet 5.6 as current (prices equal to 5.5: $4/$20 and $2/$10), name `claude-sonnet-5-6` as the replacement for Sonnet 4.5, and retire Opus 4.5 on 2027-01-22. No served page names either model.
+- 25 high-volatility FACTS records are past their 14-day window: advisory until the week-before ritual.
+
+## Files that change
+Served pages: `session-0.1` to `session-5/index.html`, `cases/case-1.html` to `case-5.html`, `index.html` (only if a minute or card sentence is false), `changelog/index.html` (rebuilt).
+Sources of generated text: `scripts/inject-case.mjs`, `CASE.md` Part L (one class on one span), `SOURCES.md`, `facts/FACTS.json`, `docs/design/meridian/assets/components.css` and `typography.css`; every fence they feed is regenerated, never hand-edited.
+Tests: `scripts/verify-migration.mjs`, `scripts/verify-case.mjs`, `scripts/test-case-viewer.mjs`, `scripts/test_live_console.js`, `docs/design/meridian/test-outline.mjs`, `outline-commits.json`, `docs/next-term/checks.mjs`.
+Records: `docs/deferred-work.md`, `docs/next-term/DECISIONS.md`, `CHANGELOG.md`, `MAINTAINING.md`, `README.md`, `instructor-notes/*`, `docs/changes/2026-12-07-semester-overhaul/*`, generated registers, and this folder.
+
+## Order of work (one commit or more per step, gate after each phase)
+1. Wrong or misleading feedback: P9-L-01 to 05 (DW-309), RI-V01 to 03 (DW-311), Session 1's Skill row (DW-236). Then read every other estimate and ranking reveal on the 11 pages for the same fall-through fault.
+2. Shared controls: Session 3 depth bar (CO-19, DW-307); one Shift+U breakpoint, 860 px (CO-02); hand-off sentences, Case facts wording and pack citations (DW-315 c, d, e); empty top-bar markup on the case pages (DW-238).
+3. Shared sheets and generators: DW-298, 300, 304, the 27 case-viewer rules of DW-215, the dead `#caseModal` rules (DW-221 a), DW-211, DW-278.
+4. Order and glossary: Session 2 B1 and B2 after the case (CO-21); appendix numbers in reading order on Sessions 4 and 5 with every citation of them (CO-20, DW-314); a Case 1 glossary from definitions already sourced here (DW-234).
+5. Console wording on Sessions 1 and 4, one paired change with the fence version raised (DW-230).
+6. Sources and facts: DW-228, 243, 259, 310; primary texts readable from this container (17 CFR 248.3 and 275.204-2, IRC 408A and 402A on govinfo) quoted into their records for DW-239, 246 and 273. The legal reading stays the instructor's.
+7. Instructor handouts re-exported from their Markdown, page counts checked (DW-244).
+8. Learner run at 1280 and 390 of all 11 pages (right, wrong, show, empty lock, Shift+U), minutes re-measured, defects fixed (DW-307 to 313).
+9. Records: the late passes' decisions, hand-backs, RR1-01 to 05, hub and README re-read, the full changelog entry, register closed row by row (DW-312, 316, 317).
+10. Instructor rows, by the answer to the question asked with this plan.
+
+## Golden values
+No new computed figure. The two Case 5 fixes compare against values already on the page: 15 cents (`TRUE`) and 61 days (30 September to 30 November), by inspection.
+
+## Risks
+- Riskiest: step 4's renumbering, because notes, polls and glossary tags cite the numbers. Element ids do not change, so links hold; every "D4"-style citation is listed before and after.
+- Step 3 rewrites the style and case fences on 12 or 13 pages: before and after screenshots are compared.
+- Nothing is irreversible: all work is on `claude/relaxed-hopper-44mmze`; no pull request and no merge, so the live site does not change until you merge.
+
+## Rejected options
+- Re-running the Case 2, 3 and 4 captures (DW-240, 248, 257): needs the class API key, which is not in this container.
+- Tax, legal and regulatory rulings by default: they stay open for the instructor whatever the answer below.
+- Lowering or raising any editorial baseline: only on instruction.
+- Parallel subagents: the sdlc-loop skill forbids them unless asked for by name.
+
+## Proof
+Every in-repo gate check exits 0; the browser audit repeats at 0 errors and 0 overflow; `test-outline` prints its closing line; each closed row names the commit that closed it.
+
+## Departures from plan
+
+### Scope added at acceptance (2026-12-25)
+
+The instructor accepted the ten steps and set a priority above them, in these words: "really think about improving interactivity and cutting text, teaching by doing - refer to my artifacts i built for duet and the rules i made around interactivty and ideally more 3d interactions and creative interactison - also accpet the 10 steps is fine". Two further answers: record the new models now and sweep later; apply the recommended defaults to the instructor's rows.
+
+**Rules taken from the instructor's own channel redesign plan (published page, 2026-12-19) and PEDAGOGY:**
+
+1. One signature gesture per page, and no other page uses it.
+2. The gesture shows a consequence. A picture that only turns is decoration (PEDAGOGY 3.7).
+3. Three dimensions only where the idea has three variables, never as false precision ("3D, once, earned").
+4. Commit first, then turn it (PEDAGOGY 3.1 to 3.3).
+5. Cut before you add (PEDAGOGY 3.14): each new piece names the text that leaves.
+
+| Page | Gesture | The three variables, and what the learner finds |
+|---|---|---|
+| Session 0.1 | Lift the layers | What is in front of Claude in each kind of chat |
+| Session 1 | Turn a landscape | Candidate word, temperature, probability |
+| Session 2 | Drag a box's edges | Tokens, price, tries: the volume is the cost |
+| Session 3 | Turn a cloud, then raise it by date | Meaning in two directions, date in the third |
+| Session 4 | Send a note down a stack | Which copies stay behind, by plan |
+| Session 5 | Slice a cube | Test input, check, model version: same score, different failures |
+
+A shared drawing helper is written once and generated into each page from one source, like the outline script. No library, no network request, no storage. Every scene works by touch, mouse and keyboard, holds still when the reader asks for reduced motion, and has a text readout that says what the picture shows.
+
+Files this adds to the plan: `docs/design/meridian/assets/scene.js`, one injector in `scripts/`, one test. Final placement is decided against each section's text and recorded here.
+
+**Order:** step 1, then the signature interactions with their text cuts, then steps 2 to 10.
