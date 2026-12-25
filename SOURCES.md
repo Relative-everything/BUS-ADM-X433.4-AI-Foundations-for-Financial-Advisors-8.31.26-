@@ -108,12 +108,12 @@ verified_by:    EDITORIAL.md, "Seventeen names. Instructor-verified." — the lo
 confidence:     H
 kind:           assigned_reading
 moving_target:  false
-scope:          The mechanism of next-token prediction, the temperature passage, tokenisation and the GPT-2 token values, embeddings and vector lengths, the parenthesis-counting limit, and the brain-scale comparison. A February 2023 essay describing a 2020-era model; three of its structural claims are stale and session-4 Appendix D6 is about exactly that.
+scope:          The mechanism of next-token prediction, the temperature passage, tokenisation and the GPT-2 token values, embeddings and vector lengths, the parenthesis-counting limit, and the brain-scale comparison. A February 2023 essay describing a 2020-era model; three of its structural claims are stale and session-4 Appendix D5 is about exactly that.
 used_for.session-1: next-token prediction, the temperature passage, tokens and the GPT-2 token values, embeddings and vector lengths, the parenthesis-counting limit, and the brain-scale comparison; also the assigned reading sections on the reading card
 used_for.session-2: the sections "It's Just Adding One Word at a Time," "Where Do the Probabilities Come From?," "What Is a Model?," the temperature passage, and the parenthesis-language discussion; also the assigned reading sections on the reading card
 used_for.session-3: assigned reading; "The Concept of Embeddings" and "Meaning Space and Semantic Laws of Motion" in Appendix C1 and Appendix C1 (the definition, the five-billion-word construction, the 768 and 12,288 lengths, alligator and crocodile); "Beyond Basic Training" in Appendix C4 (the tell-it-once observation and its limit); also the assigned reading sections on the reading card
-used_for.session-4: the temperature passage in "It's Just Adding One Word at a Time" and the one-pass, no-loops description of the model (Appendix D6); also the assigned reading section on the reading card
-used_for.session-5: the temperature passage in "It's Just Adding One Word at a Time", behind the sampled-differently failure type (Appendix E3); also named on the reading card as a reading to keep
+used_for.session-4: the temperature passage in "It's Just Adding One Word at a Time" and the one-pass, no-loops description of the model (Appendix D5); also the assigned reading section on the reading card
+used_for.session-5: the temperature passage in "It's Just Adding One Word at a Time", behind the sampled-differently failure type (Appendix E1); also named on the reading card as a reading to keep
 used_for.session-0.1: the Session 1 reading card (the assigned sections)
 last_retrieved.session-3: 2026-12-08
 ```
@@ -137,7 +137,7 @@ used_for.session-1: every worked example in this session and the next four
 used_for.session-2: every client example, exercise input and discussion prompt, including the three §02 fixture inputs and their three deliberately weak starter prompts, which are exercise material
 used_for.session-3: the retrieval corpus, the meeting excerpt and the note-taker stage outputs written from it, the consent items, the said-or-recommended lines, the six review-update tasks and the three prompts in §05 with the summary they run on, the checklist, the illustrative meaning-space map whose coordinates were assigned rather than learned, and the six summary lines in Appendix C6, two of which are written wrong on purpose and labelled so on the page
 used_for.session-4: every client, prompt, message, record, incident and sample package in this session's exercises, all written for this lesson
-used_for.session-5: the sample meeting-prep package and its six inputs (Appendices E1, E2, E4, E7, E8 and E9), the Case 5 opener's five-step documented workflow, the one-pager it drafts and the counts of its two calls (§01), the firm's tool list in the stop-date task (§02), the eight meeting moments built from the injected transcript (§04), and the five-session frame (§00), all written for this lesson
+used_for.session-5: the sample meeting-prep package and its six inputs (Appendices E8, E6, E2, E3, E4 and E5), the Case 5 opener's five-step documented workflow, the one-pager it drafts and the counts of its two calls (§01), the firm's tool list in the stop-date task (§02), the eight meeting moments built from the injected transcript (§04), and the five-session frame (§00), all written for this lesson
 used_for.case-1: the household, the intake pack, the two drafts and every figure checked against the case file, all written for this page and synthetic
 used_for.case-3: the household, the six-turn transcript and the three passages cut from it before it reached the tool, the two prompts and the checked list, the model's task list and email, the advisor's corrected versions, the seventeen statements checked against the turns, the second-look prompt, the six comparison rows and the five sentences in the check, all written for this page and synthetic
 used_for.case-2: the household facts behind the page, the exercise draft's four statements, the advisor's log, the pack and the prompts, all written for this page and synthetic
@@ -161,9 +161,9 @@ kind:           evidence
 moving_target:  true
 figure_class:   benchmark_index
 index_version:  divergent, see the three pulls below
-recheck_before: every teaching of session-1 Appendix A7, session-2 Appendix B8 and session-4 Appendix D6
+recheck_before: every teaching of session-1 Appendix A7, session-2 Appendix B8 and session-4 Appendix D5
 scope:          A live leaderboard of capability index scores and cost per index task. Every figure drawn from it is a moving target and none of them is stable between terms.
-used_for.session-4: benchmarks now reporting output tokens per task (Appendix D6)
+used_for.session-4: benchmarks now reporting output tokens per task (Appendix D5)
 last_retrieved.session-4: 2026-08-13
 index_version.session-4: v4.1
 figures.session-4: none typed since 2026-09-25; the frontier and divergence charts left the page with the rebuild
@@ -186,8 +186,8 @@ moving_target:  false
 scope:          Over 200 preregistered legal queries, expert hand-scored, against Lexis+ AI, Westlaw AI-Assisted Research and GPT-4. Lexis+ AI, Ask Practical Law AI and GPT-4 were run between 22 March and 22 April 2024 and Westlaw AI-Assisted Research between 23 and 27 May 2024: a historical fixture. The measured rates belong to the tools as they were on that date and must never be "updated".
 used_for.session-2: the 17% to 33% hallucination range for legal research products on 202 queries run in March to May 2024 (section 05)
 used_for.session-3: the 17% to 33% range for the grounded legal tools and the 43% GPT-4 rate read from the article's figure, each counting answers that were incorrect or that cited a source which did not support them (section 04 and Appendix C2), and the claim that the tools made statements their cited sources did not support (section 06)
-used_for.session-4: the 17%, 33% and 43% per-question error rates behind the 100-memo simulation (Appendix D5)
-used_for.session-5: the wrong-passage and unsupported-citation failure types (Appendix E3)
+used_for.session-4: the 17%, 33% and 43% per-question error rates behind the 100-memo simulation (Appendix D4)
+used_for.session-5: the wrong-passage and unsupported-citation failure types (Appendix E1)
 last_retrieved.session-2: 2026-12-08
 last_retrieved.session-3: 2026-12-08
 ```
@@ -274,7 +274,7 @@ figures.session-1: none typed; the definition paraphrases the page's first sente
 used_for.session-0.1: the definition of the context window, all the text the model can reference when generating a response, the response itself included, in section 01 and on the vocabulary card
 last_retrieved.session-0.1: 2026-12-07
 figures.session-0.1: none typed; the definition paraphrases the page's first sentence (FACTS context-window-definition, read in full 2026-10-11)
-used_for.session-4: the context-window card and the context-rot card in the then-and-now deck (Appendix D6)
+used_for.session-4: the context-window card and the context-rot card in the then-and-now deck (Appendix D5)
 ```
 
 ## src-finra2409
@@ -317,7 +317,7 @@ scope: The 2024 amendments, read in the Federal Register (89 FR 47688, published
 used_for.session-1: that nonpublic personal information is the client information Regulation S-P protects, named in the glossary with Session 4 as where the rule is taught (the Terms tab of Case facts, which the opening section points to; section 04's sort uses the term); and that the rule requires written policies and procedures reasonably designed to require oversight of the firm's service providers (section 04, under the course rule)
 used_for.session-4: what counts as nonpublic personal information (section 02); that the firm oversees the vendor (Appendices D2 and D3); the written incident response program, the 30-day notice and the 72-hour policy sentence (sections 03 and 07)
 used_for.session-3: the privacy notice, and the rule text quoted in Appendix C9 as obligations owed apart from any note-taker and taught in Session 4: the written incident response program, 17 CFR 248.30(a)(3); the 30-day customer notice and the Attorney General's delay, 248.30(a)(4)(iii); the 72-hour sentence the firm's policies must secure from a service provider, 248.30(a)(5)(i)
-used_for.session-5: the firm's duty to oversee its service providers, which this lesson applies to an AI vendor under contract, behind the note-taker's Where answer (Appendix E10)
+used_for.session-5: the firm's duty to oversee its service providers, which this lesson applies to an AI vendor under contract, behind the note-taker's Where answer (Appendix E9)
 used_for.case-4: the two quoted sentences, 17 CFR 248.30(a)(4)(iii) and 248.30(a)(5)(i), and the written incident response program at 248.30(a)(3), behind questions 3a and 3b, the basis sort on Document 4D, the check-log note and the capture c1 line on when the 72 hours count, and the three closing numbers
 used_for.case-1: that the firm's written policies and procedures must be reasonably designed to require oversight of its service providers, 17 CFR 248.30(a)(5)(i), which this case applies to an AI vendor under contract (section 4, beside the workflow's readme)
 used_for.case-5: that the firm's written policies and procedures must be reasonably designed to require oversight of its service providers, 17 CFR 248.30(a)(5)(i), which this case applies to an AI vendor under contract (section 4, the note in the household-file fold)
@@ -336,13 +336,13 @@ last_verified:
 confidence:     H
 kind:           evidence
 moving_target:  false
-retrieval_note: sec.gov is egress-blocked from the build (2026-09-27). §VII's contents in scope are as reported by several consistent law-firm and compliance-firm summaries of the 17 November 2025 release; the record's H stands on the earlier verification of the AI and Regulation S-P focus, and the Appendix D4 use of the polymorphic-malware line is chipped M on the page for that reason. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Supplement: the FY2027 examination priorities (sec.gov/files/2027-exam-priorities.pdf, released 2026-10-23) and the 2026 priorities press release 2025-132. Section number VII and the quoted disclaimer are not confirmed from the PDF. Audit 2026-11-14: sec.gov search results show the FY2027 priorities were released on 23 October 2026 (press release 2026-109, sec.gov/files/2027-exam-priorities.pdf); sec.gov answered 403 to a direct fetch, so neither year was read and the served pages still cite FY2026 (register). Audit 2026-11-14: the record moves from the fiscal 2026 document (sec.gov/files/2026-exam-priorities.pdf, released 17 November 2025, never read from this build) to the fiscal 2027 document, which the instructor supplied as a PDF and which was read in full; the copy is docs/changes/2026-11-14-facts-refresh/sec-fy2027-exam-priorities.pdf (20 pages, PDF created 21 October 2026). Its disclaimer reads "This statement, like all staff statements, has no legal force or effect: it does not alter or amend applicable law, and it creates no new or additional obligations for any person." It writes "super intelligence (SI)" throughout where earlier years wrote AI, and it does not mention polymorphic malware, so the two Session 4 lines that carried that phrase were reworded. The 23 October release date is from sec.gov search results (press release 2026-109), not printed in the PDF. sec.gov answers 403 to a fetch, so last_retrieved does not move. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Audit 2026-12-07: (semester overhaul, Phase 2 research) the PDF at the record link was downloaded through the fetch tool and its text read in full, and press release 2026-109 (October 23, 2026) was read at its slugged URL; the disclaimer and the section VII.A.2 wording are as quoted above. The per-lesson retrieval dates, which stood at 2026-10-11 (twelve days before the document was published, because the 14 November read was of an instructor-supplied copy), move to this read.
+retrieval_note: sec.gov is egress-blocked from the build (2026-09-27). §VII's contents in scope are as reported by several consistent law-firm and compliance-firm summaries of the 17 November 2025 release; the record's H stands on the earlier verification of the AI and Regulation S-P focus, and the Appendix D9 use of the polymorphic-malware line is chipped M on the page for that reason. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Supplement: the FY2027 examination priorities (sec.gov/files/2027-exam-priorities.pdf, released 2026-10-23) and the 2026 priorities press release 2025-132. Section number VII and the quoted disclaimer are not confirmed from the PDF. Audit 2026-11-14: sec.gov search results show the FY2027 priorities were released on 23 October 2026 (press release 2026-109, sec.gov/files/2027-exam-priorities.pdf); sec.gov answered 403 to a direct fetch, so neither year was read and the served pages still cite FY2026 (register). Audit 2026-11-14: the record moves from the fiscal 2026 document (sec.gov/files/2026-exam-priorities.pdf, released 17 November 2025, never read from this build) to the fiscal 2027 document, which the instructor supplied as a PDF and which was read in full; the copy is docs/changes/2026-11-14-facts-refresh/sec-fy2027-exam-priorities.pdf (20 pages, PDF created 21 October 2026). Its disclaimer reads "This statement, like all staff statements, has no legal force or effect: it does not alter or amend applicable law, and it creates no new or additional obligations for any person." It writes "super intelligence (SI)" throughout where earlier years wrote AI, and it does not mention polymorphic malware, so the two Session 4 lines that carried that phrase were reworded. The 23 October release date is from sec.gov search results (press release 2026-109), not printed in the PDF. sec.gov answers 403 to a fetch, so last_retrieved does not move. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Audit 2026-12-07: (semester overhaul, Phase 2 research) the PDF at the record link was downloaded through the fetch tool and its text read in full, and press release 2026-109 (October 23, 2026) was read at its slugged URL; the disclaimer and the section VII.A.2 wording are as quoted above. The per-lesson retrieval dates, which stood at 2026-10-11 (twelve days before the document was published, because the 14 November read was of an instructor-supplied copy), move to this read.
 scope:          §VII, Risk Areas Impacting Various Market Participants. A.1 cybersecurity, including ransomware, data loss prevention, incident response and third-party service providers; A.2 emerging financial technology, where the document calls AI "super intelligence (SI)": preparation for SI-related cyberattacks such as SI-generated phishing and synthetic or deepfake voice and video, policies and procedures relating to monitoring SI, and whether representations are fair and accurate; A.3 Regulation S-ID and Regulation S-P, including customer notification procedures and oversight of service providers under the amended rule. The disclaimer page states the document "has no legal force or effect".
 used_for.session-1: that examiners review a firm's policies and procedures on AI, behind section 04's line that a firm's compliance policies govern its use of AI
 used_for.session-3: that the fiscal 2027 examination priorities, released 23 October 2026, state that they have no legal force or effect, and that an AI use policy is an examination expectation named in no rule (Appendix C9, §07)
 last_retrieved.session-3:2026-12-07
 figures.session-3: the no-legal-force statement, read in the document on 2026-11-14; the release date from sec.gov search results (FACTS sec-exam-priorities-status); the absence of a rule that names an AI use policy (FACTS ai-policy-requirement)
-used_for.session-4: the fiscal 2027 examination priorities covering AI and Regulation S-P, which state that they have no legal force or effect (§02); that an AI use policy is an examination expectation named in no rule (Appendix D2, §04, §07); its line on AI-generated phishing and deepfake voice and video (Appendix D4)
+used_for.session-4: the fiscal 2027 examination priorities covering AI and Regulation S-P, which state that they have no legal force or effect (§02); that an AI use policy is an examination expectation named in no rule (Appendix D2, §04, §07); its line on AI-generated phishing and deepfake voice and video (Appendix D9)
 last_retrieved.session-4:2026-12-07
 figures.session-4: the no-legal-force statement and the §VII.A.2 wording, read in the document on 2026-11-14 (FACTS sec-exam-priorities-status and ai-policy-requirement)
 used_for.case-1: that the firm's compliance policies, Regulation S-P and Rule 204-2 recordkeeping govern AI use (FACTS ai-policy-requirement), beside the workflow's readme (section 4)
@@ -365,7 +365,7 @@ kind:           assigned_reading
 moving_target:  false
 scope:          Why a model guesses rather than abstains, and the two scoring rules. The model tested was DeepSeek-V3 on 11 May 2025 — a historical fixture; the finding is about that model on that date.
 used_for.session-1: why a model guesses rather than abstains, and the two scoring rules
-used_for.session-5: why a model fills a missing field with a plausible guess rather than saying the field is missing (Appendices E3 and E8)
+used_for.session-5: why a model fills a missing field with a plausible guess rather than saying the field is missing (Appendices E1 and E4)
 used_for.session-2: the retrieval bridge's second item, which restates Session 1's run of one question three times and its line that a confident tone is the output of the scoring rule (section 00)
 ```
 
@@ -556,8 +556,8 @@ retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-
 confidence:     H
 kind:           background
 moving_target:  false
-scope:          The 1814 argument that probability describes what the observer does not know rather than what the world does. Assigned reading for Appendix B2; the appendix restates the argument rather than resting a measured claim on it.
-used_for.session-2: assigned reading behind Appendix B2; no measured claim rests on it
+scope:          The 1814 argument that probability describes what the observer does not know rather than what the world does. Assigned reading for Appendix B3; the appendix restates the argument rather than resting a measured claim on it.
+used_for.session-2: assigned reading behind Appendix B3; no measured claim rests on it
 ```
 
 ## src-google-ptcf
@@ -574,9 +574,9 @@ retrieval_note: Audit 2026-10-27 (existence and metadata confirmed by publisher-
 confidence:     H
 kind:           evidence
 moving_target:  false
-scope:          The Persona-Task-Context-Format framework that session-2 Appendix B3 teaches and §02 scores against.
-used_for.session-2: the Persona-Task-Context-Format framework taught in Appendix B3 and scored in §02
-used_for.session-5: the Persona, Task, Context and Format names, in question 2 of the retrieval bridge (§00) and on the sample prompt (Appendix E7)
+scope:          The Persona-Task-Context-Format framework that session-2 Appendix B1 teaches and §02 scores against.
+used_for.session-2: the Persona-Task-Context-Format framework taught in Appendix B1 and scored in §02
+used_for.session-5: the Persona, Task, Context and Format names, in question 2 of the retrieval bridge (§00) and on the sample prompt (Appendix E3)
 last_retrieved.session-2: 2026-12-08
 ```
 
@@ -674,7 +674,7 @@ kind:           evidence
 moving_target:  false
 scope:          n = 2,906 advisors, 95% at fee-only RIA or dually registered firms. 52.2% using AI search and generative language, 42.9% using AI notetaking.
 used_for.session-2: the adoption shares in the §03 adoption-gap discussion
-used_for.session-5: the 42.9% note-taking and 52.2% AI-search adoption shares among 2,906 advisors (Appendix E10)
+used_for.session-5: the 42.9% note-taking and 52.2% AI-search adoption shares among 2,906 advisors (Appendix E9)
 used_for.session-3: the 42.9% note-taking share among 2,906 advisers and the 2026 shares and average user ratings of the named note-takers (Appendix C7); the report never states the top of its rating scale
 last_retrieved.session-3: 2026-12-08
 ```
@@ -882,7 +882,7 @@ confidence:     H
 kind:           evidence
 moving_target:  false
 scope:          A self-regulatory organisation publishing a standalone primer on an attack technique, which is the evidence for the claim that prompt injection has left the research literature.
-used_for.session-4: the sentence that a generative AI system "cannot reliably distinguish between legitimate operational instructions and these hidden malicious commands" (section 05); the March 2026 resource (Appendix D4)
+used_for.session-4: the sentence that a generative AI system "cannot reliably distinguish between legitimate operational instructions and these hidden malicious commands" (section 05); the March 2026 resource (Appendix D9)
 ```
 
 ## src-daly
@@ -914,12 +914,12 @@ published:      2026-08-03
 last_retrieved: 2026-12-07
 last_verified:
 retrieval_note: Fetch of the cited link ATTEMPTED 2026-08-25 and REFUSED before it reached the source: owasp.org and genai.owasp.org are both blocked by the build environment's egress policy (403 on CONNECT), so last_retrieved stays unresolved — the cited page itself was never loaded. A SURROGATE was reachable and was read: the GitHub repository backing that exact project page, fetched 2026-08-25. Reading a surrogate is not retrieving the source and no date is written for one. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): the record is repointed from the owasp.org project page, which OWASP describes as an archive, to the project's dated announcement of the 2026 edition; the Agentic Top 10 page is genai.owasp.org/resource/2025-12-09/owasp-top-10-for-agentic-applications-for-2026; the publication date is on the owasp.org project page and in the announcement. The old link (owasp.org/www-project-top-10-for-large-language-model-applications/) is kept here as the archive. Audit 2026-11-14: the OWASP resource page (genai.owasp.org/resource/owasp-genai-llm-top-10-2026/, fetched and read) dates the LLM Top 10 2026 3 August 2026, so published moves from 4 to 3 August; the cited announcement link was not re-fetched, and the incident count in scope (6,639 against 7,714 in other summaries) is still unread. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-07: (semester overhaul, Phase 2 research) the announcement at the record link was read (dated "Sept. 2, 2026", posted September 1, 2026), with the resource page (dated "August 3, 2026") and the 2026 list: LLM01:2026 Prompt Injection is still first; Excessive Agency is third; "Hidden Context Exposure" replaces "System Prompt Leakage". The three pages say only "thousands of real-world AI security incidents": the 6,639 count and the quarter-weight are on none of them and stay unconfirmed (presumably in the PDF, not opened). Scope corrected from 4 to 3 August 2026 to agree with the published field. Pass F (2026-12-09): no served page cites this record now. The Session 4 inbox task was rebuilt on the vendor pages and FINRA, and the OWASP chips left with the old fix buttons; the record stays for the term-start read of the 2026 edition.
-content_changed: 2026-08-25. THE SOURCE HAS MOVED. Established from the project's own GitHub repository, which the blocked page is built from. OWASP's own words describe the cited project page as maintained as a historical archive; active development moved to github.com/GenAI-Security-Project/GenAI-LLM-Top10 and a new edition, OWASP GenAI LLM Top 10 2026, was published 2026-08-04. DEPENDENT LESSON ELEMENTS: session-4 Appendix D4's claim that prompt injection is LLM01 SURVIVES the move intact — it is LLM01:2026 Prompt Injection in the new edition, and is now anchorable to a dated edition instead of an undated page. The CITATION does not survive: the `link` field points at an archive. The 'six of ten agentic categories' half of the same sentence is separately UNCONFIRMED — an Agentic Top 10 2026 v1.0 exists (published 2025-12-01) but sits on no reachable host and its category count was not read. NOT silently updated.
+content_changed: 2026-08-25. THE SOURCE HAS MOVED. Established from the project's own GitHub repository, which the blocked page is built from. OWASP's own words describe the cited project page as maintained as a historical archive; active development moved to github.com/GenAI-Security-Project/GenAI-LLM-Top10 and a new edition, OWASP GenAI LLM Top 10 2026, was published 2026-08-04. DEPENDENT LESSON ELEMENTS: session-4 Appendix D9's claim that prompt injection is LLM01 SURVIVES the move intact — it is LLM01:2026 Prompt Injection in the new edition, and is now anchorable to a dated edition instead of an undated page. The CITATION does not survive: the `link` field points at an archive. The 'six of ten agentic categories' half of the same sentence is separately UNCONFIRMED — an Agentic Top 10 2026 v1.0 exists (published 2025-12-01) but sits on no reachable host and its category count was not read. NOT silently updated.
 confidence:     H
 kind:           evidence
 moving_target:  true
 figure_class:   leaderboard_position
-recheck_before: session-4 Appendix D4 cites this record (three chips); the link points at the 2025 archive and the 2026 edition's URL is confirmed from a browser (term-start checklist item 11)
+recheck_before: session-4 Appendix D9 cites this record (three chips); the link points at the 2025 archive and the 2026 edition's URL is confirmed from a browser (term-start checklist item 11)
 scope:          The LLM01 ranking for prompt injection in the 2026 edition of the LLM Top 10 (resource page dated 3 August 2026, announced in a release dated 2 September 2026; the incident count behind the ranking is unconfirmed) and the mapping into the agentic categories of the Top 10 for Agentic Applications for 2026 (published 9 December 2025). The ranking is revised between editions, so the position is a moving target even though the finding is not.
 ```
 
@@ -938,8 +938,8 @@ confidence:     H
 kind:           evidence
 moving_target:  false
 scope: Microsoft's record: "Ai command injection in M365 Copilot allows an unauthorized attacker to disclose information over a network"; CVSS 9.3; no user interaction; "This vulnerability has already been fully mitigated by Microsoft"; listed as not publicly disclosed and not exploited; acknowledgement to Aim Labs. The name EchoLeak and the one-email mechanism are not on this page; they come from the researchers' write-up, which no build has read.
-used_for.session-4: the public vulnerability record for CVE-2025-32711, quoted without the name EchoLeak (Appendix D4)
-used_for.session-5: the did-what-the-text-said failure type, EchoLeak (Appendix E3)
+used_for.session-4: the public vulnerability record for CVE-2025-32711, quoted without the name EchoLeak (Appendix D9)
+used_for.session-5: the did-what-the-text-said failure type, EchoLeak (Appendix E1)
 ```
 
 ## src-deloitte
@@ -957,7 +957,7 @@ confidence:     M
 kind:           evidence
 moving_target:  false
 scope:          US GenAI-enabled fraud losses projected from $12.3bn (2023) to $40bn (2027). A PROJECTION, NOT A MEASUREMENT, and the page says so.
-used_for.session-4: the projected scale of generative-AI fraud, quoted and labelled a 2024 projection for 2027 on the four-attack board (Appendix D4)
+used_for.session-4: the projected scale of generative-AI fraud, quoted and labelled a 2024 projection for 2027 on the four-attack board (Appendix D9)
 ```
 
 ## src-arup
@@ -975,7 +975,7 @@ confidence:     H
 kind:           evidence
 moving_target:  false
 scope: Fortune, relaying CNN Business: an employee in Arup's Hong Kong office joined a video call "with deepfakes of Arup's CFO and other staff members" and "later transferred $25.6 million (200 million Hong Kong dollars) to the fraudsters over 15 transactions." The headline rounds to $25 million. The one deepfake figure the course endorses putting in front of a client.
-used_for.session-4: the Arup deepfake video-call loss, $25.6 million (HK$200 million) over 15 transactions (Appendix D4)
+used_for.session-4: the Arup deepfake video-call loss, $25.6 million (HK$200 million) over 15 transactions (Appendix D9)
 ```
 
 ## src-synthid
@@ -993,9 +993,9 @@ confidence:     M
 kind:           evidence
 moving_target:  true
 figure_class:   vendor_policy
-recheck_before: every teaching of session-4 Appendices D8 and D9
+recheck_before: every teaching of session-4 Appendices D7 and D8
 scope: Read in full 2026-12-08: "SynthID embeds digital watermarks directly into AI-generated images, audio, text or video."; for images and video, "an invisible digital watermark", "designed to stand up to modifications like cropping, adding filters, changing frame rates, or lossy compression"; audio from Lyria and NotebookLM; text "generated by the Gemini app and web experience"; "Gemini, Search and Chrome will check for a SynthID watermark, and let you know if it finds one." The page does not mention pixels, screenshots, tournament sampling, Imagen or a frequency-domain method.
-used_for.session-4: what SynthID marks across images, video, audio and Gemini text, and the changes its image mark is designed to stand up to (Appendix D8)
+used_for.session-4: what SynthID marks across images, video, audio and Gemini text, and the changes its image mark is designed to stand up to (Appendix D7)
 last_retrieved.session-4: 2026-12-08
 figures.session-4: what SynthID embeds and the four listed modifications (page read in full 2026-12-08, findings/P5-batch-2.md; FACTS google-synthid)
 ```
@@ -1015,9 +1015,9 @@ confidence:     H
 kind:           evidence
 moving_target:  true
 figure_class:   vendor_policy
-recheck_before: every teaching of session-4 Appendices D8 and D9
+recheck_before: every teaching of session-4 Appendices D7 and D8
 scope:          TEXT WATERMARKING ONLY. The boundary is load-bearing, because the sibling record `src-synthid` is cited for image, video and audio claims that this page does not reach. What it substantiates, and nothing outside this list: detection is probabilistic and returns watermarked, not watermarked, or uncertain, against two tunable thresholds; the signal survives cropping, changing a few words, and mild paraphrase; detector confidence is greatly reduced by thorough rewriting or by translation; watermarking is less effective on factual responses, because there is less opportunity to augment generation without decreasing accuracy; detector exposure is a three-way deployer choice between fully-private, semi-private and public; the scheme is not designed to stop motivated adversaries; and the underlying technical description is Dathathri et al., Scalable watermarking for identifying large language model outputs, Nature 634:818-823 (2024), https://www.nature.com/articles/s41586-024-08025-4. IT SUBSTANTIATES NO ADOPTION FIGURE AND NO MARKET-SHARE CLAIM, which is the fact that keeps session-4's scale paragraph open rather than closing it.
-used_for.session-4: watermarks working less well on factual answers, and the three results a detector can return (Appendix D9); the published scheme behind the knockout figure (Appendix D8)
+used_for.session-4: watermarks working less well on factual answers, and the three results a detector can return (Appendix D8); the published scheme behind the knockout figure (Appendix D7)
 ```
 
 ## src-claude-marks
@@ -1031,14 +1031,14 @@ published:      not applicable
 last_retrieved: 2026-12-07
 last_verified:
 retrieval_note: Opened directly on 2026-09-25 and again, in full, on 2026-09-27, together with the Claude Content Checker page at claude.com/check-content. Quotations below are the pages' own words. Read again in full on 2026-10-12 and found to match the 2026-10-11 reading (FACTS claude-text-watermark). Audit 2026-10-27 (fetched in full): verified. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-07: (semester overhaul, Phase 2 research) support article read in full; its per-model table now lists the text watermark for every model it names, with a caveat for six older models at non-default sampling (FACTS claude-text-watermark).
-content_changed: 2026-10-12. The help page no longer gives 2 December 2026 as the date by which earlier models are all covered; it keeps a per-model list and says the law gives models launched before 2 August 2026 a transition period while marking is added. DEPENDENT LESSON ELEMENTS, RESOLVED 2026-10-12 in next-term Phase 5: session-4 Appendix D8, the Which models bullet, now cites the 14 August 2026 announcement, the 2 August 2026 launch rule and the per-model list, and no longer states a completion date; the §02 sorter line and the D8 talk box say supported Claude models.
+content_changed: 2026-10-12. The help page no longer gives 2 December 2026 as the date by which earlier models are all covered; it keeps a per-model list and says the law gives models launched before 2 August 2026 a transition period while marking is added. DEPENDENT LESSON ELEMENTS, RESOLVED 2026-10-12 in next-term Phase 5: session-4 Appendix D7, the Which models bullet, now cites the 14 August 2026 announcement, the 2 August 2026 launch rule and the per-model list, and no longer states a completion date; the §02 sorter line and the D8 talk box say supported Claude models.
 confidence:     H
 kind:           evidence
 moving_target:  true
 figure_class:   vendor_policy
-recheck_before: every teaching of session-4 Appendices D8 and D9
+recheck_before: every teaching of session-4 Appendices D7 and D8
 scope:          Claude models launched in the EU on or after 2 August 2026 mark generated text with an imperceptible watermark at launch, the law gives models launched earlier a transition period and Anthropic is adding marking to them, the page keeps a per-model list of which models and which surfaces mark text, and marking applies "to output from supported models wherever Claude is offered, worldwide". Files Claude makes of a supported type (such as PNG, JPG and SVG) carry signed Content Credentials following the C2PA standard. Text watermark detection is in private preview, "available to eligible organizations as required under EU law (such as regulators, law enforcement, media, fact-checkers, independent researchers, educational organizations, and EU civil society groups)" and to enterprises with their own Article 50 obligations, through a registration form. A detected mark "tells you that the content may have been processed by Claude" and does not confirm full provenance; "Lack of a detected mark doesn't mean the content wasn't AI-generated or processed": heavy editing, paraphrase, translation, very short passages, or metadata stripped "through format conversion, re-saving, screenshots, or other means". The free Claude Content Checker checks a file, in the browser, for a Claude-issued credential; "The tool does not check text." Anthropic signed the EU AI Act Article 50(2) Code of Practice on Transparency of AI-Generated Content. That the mark carries no account or user identifier is stated in the announcement, src-claude-watermark, which is the record to cite for it.
-used_for.session-4: which Claude models mark their text and where that is listed, who can check a mark and what it shows, and the Content Credential on supported files (Appendices D8 and D9); the EU marking rule in the §02 sorter
+used_for.session-4: which Claude models mark their text and where that is listed, who can check a mark and what it shows, and the Content Credential on supported files (Appendices D7 and D8); the EU marking rule in the §02 sorter
 ```
 
 ## src-cfp-genai
@@ -1118,7 +1118,7 @@ scope:          Consumer plans: Anthropic may use chats "including training our 
 retrieval_note: Opened directly on 2026-09-27: the Commercial Terms (effective 17 June 2025), the Consumer Terms (effective 8 October 2025), the Privacy Policy (effective 10 September 2026) and the 28 August 2025 news post on the consumer training change. The consumer-side retention figures (five years if training is allowed, 30 days if not) are stated in the news post and on the Claude Code data-usage page; privacy.claude.com itself could not be opened. Earlier retrieval 2026-08-14. Audit 2026-10-27 (fetched in full): verified. Commercial Terms (17 June 2025), Consumer Terms dated 2025-10-08, Privacy Policy (10 September 2026) and the 28 August 2025 post all match. Supplement: anthropic.com/legal/consumer-terms and anthropic.com/news/updates-to-our-consumer-terms. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check).
 used_for.session-4: the consumer training clause and its opt-out, and the business plans' exclusion from training (Appendices D2 and D3), and the Commercial Terms' exclusion of training behind a Claude API key in the Live API box (above section 00)
 used_for.session-1: the Commercial Terms' exclusion of training behind a Claude API key, in the live model console (above §01)
-used_for.session-5: the consumer training default behind the chat assistant's Where answer (Appendix E10)
+used_for.session-5: the consumer training default behind the chat assistant's Where answer (Appendix E9)
 used_for.case-4: the consumer training clause and its opt-out, and the business plans' exclusion from training under the Commercial Terms, behind the second commit question and the vendor table
 used_for.session-0.1: what the model training setting decides, that Anthropic may use chats for training unless you opt out, and that you change it in your Privacy Settings (section 00)
 last_retrieved.session-0.1: 2026-12-08
@@ -1164,7 +1164,7 @@ moving_target:  true
 figure_class:   vendor_policy
 recheck_before: every teaching of session-0.1
 scope:          The five effort levels, which models carry the effort selector, extended thinking not being disableable in Claude on Opus 5, xhigh requiring Opus 4.7 or newer, the rule that a change applies starting with Claude's next response, and admin role gating of models and effort levels.
-used_for.session-4: effort as the setting you change on current models (Appendix D6)
+used_for.session-4: effort as the setting you change on current models (Appendix D5)
 used_for.session-0.1: that the model menu sets three things (the model, the effort and thinking) and that higher effort is more thorough, slower and uses limits faster (section 01 and the vocabulary card)
 last_retrieved.session-0.1: 2026-12-08
 figures.session-0.1: three settings in the model menu; no level is named on the page (FACTS claude-effort-menu; read in full 2026-12-08, findings/P5-batch-3.md)
@@ -1192,9 +1192,9 @@ used_for.session-0.1: that a paid plan can search past chats with Search and ref
 last_retrieved.session-0.1: 2026-12-08
 figures.session-0.1: memory on by default for Free, Pro, Max and Ultra; on Team and Enterprise most organizations created on or after 31 October 2026 start with it on for each member and older ones with it off until the member turns it on; managed under Settings > Your Claude (Settings > Memory in the older layout); never saved: government ID numbers, criminal history, financial account numbers, immigration status; deleting a chat does not delete the memory made from it (read in full 2026-12-08, findings/P5-batch-4.md)
 used_for.session-2: Appendix B4, memory as a source of run-to-run difference
-used_for.session-4: the memory flip card in the then-and-now deck: memory saved as a set of topics as you chat, on by default on consumer plans (Appendix D6)
+used_for.session-4: the memory flip card in the then-and-now deck: memory saved as a set of topics as you chat, on by default on consumer plans (Appendix D5)
 used_for.session-1: the opening recall, item 1: that a new chat starts empty apart from what custom instructions and memory add
-used_for.session-5: that deleting a chat leaves the memory entries made from it, behind the memory sorter (Appendix E6)
+used_for.session-5: that deleting a chat leaves the memory entries made from it, behind the memory sorter (Appendix E7)
 ```
 
 ## src-models
@@ -1226,7 +1226,7 @@ last_retrieved.session-3: 2026-10-11
 figures.session-3: 1M tokens of context on the current Claude models (FACTS claude-context-window, read in full 2026-10-11)
 last_retrieved.session-1: 2026-10-11
 figures.session-1: context window of 1M tokens on Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5 (FACTS claude-context-window, read in full 2026-10-11)
-used_for.session-4: the 1M-token context window of the current Claude models, on the context-window card of the then-and-now deck (Appendix D6)
+used_for.session-4: the 1M-token context window of the current Claude models, on the context-window card of the then-and-now deck (Appendix D5)
 last_retrieved.session-4: 2026-10-11
 figures.session-4: 1M tokens of context on the current Claude models, about 555,000 words (FACTS claude-context-window, read in full 2026-10-11)
 used_for.case-1: the words-per-token rule of thumb, about 555,000 words to the million tokens, behind the cost estimate for the two drafts
@@ -1455,7 +1455,7 @@ confidence:     H
 kind:           evidence
 moving_target:  false
 scope:          Anthropic's fourth threat-intelligence report, covering misuse disrupted between December 2025 and August 2026 across seven harm areas. The case the lesson uses (GTG-20006, assessed as a Russian espionage actor) had AI agents watch security products for detections of its deployed malware and rebuild the malware until it evaded them. The lesson names no group and quotes no tradecraft beyond that sentence.
-used_for.session-4: an espionage group's agents watching security tools for detections of their malware and rebuilding it until undetected; and a financially motivated group that injected instructions into an AI vendor's evaluation sandbox, having earlier sought between $1.5 and 2.5 million for data from a separate intrusion (Appendix D4)
+used_for.session-4: an espionage group's agents watching security tools for detections of their malware and rebuilding it until undetected; and a financially motivated group that injected instructions into an AI vendor's evaluation sandbox, having earlier sought between $1.5 and 2.5 million for data from a separate intrusion (Appendix D9)
 ```
 
 ## src-gtig-ai
@@ -1473,7 +1473,7 @@ confidence:     M
 kind:           evidence
 moving_target:  false
 scope:          PROMPTFLUX, a VBScript dropper that called the Gemini API to request obfuscated rewrites of its own source code, described as experimental and not yet able to do real damage; PROMPTSTEAL, which generated commands through a hosted model; and the report's statement that, for the first time, malware families used large language models during execution. Google disabled the associated API access.
-used_for.session-4: a program that asked a model to rewrite its own code every hour (Appendix D4)
+used_for.session-4: a program that asked a model to rewrite its own code every hour (Appendix D9)
 ```
 
 ## src-joa-prompt
@@ -1707,7 +1707,7 @@ confidence:     H
 kind:           evidence
 moving_target:  false
 scope: In early 2020 a branch manager of a Japanese company in Hong Kong received a call from a voice he recognised as the director of his parent business; criminals had "cloned the voice of a company director in the U.A.E. to steal as much as $35 million", backed by emails from the director and a hired lawyer about an acquisition; the figure is an upper bound from a court document in which the UAE sought US investigators' help.
-used_for.session-4: the second bar on the bill: a voice alone, up to $35 million (Appendix D4)
+used_for.session-4: the second bar on the bill: a voice alone, up to $35 million (Appendix D9)
 ```
 
 ## src-sg-deepfake-2026
@@ -1725,7 +1725,7 @@ confidence:     H
 kind:           evidence
 moving_target:  false
 scope: "One victim transferred at least S$4.9 million after falling for the scam"; the fake call "featured deepfake versions of PM Wong, President Tharman Shanmugaratnam, Minister Indranee Rajah, and representatives from the Monetary Authority of Singapore (MAS)". The police news release is dated 16 May 2026. The article gives no US dollar figure, no account type and no date of discovery.
-used_for.session-4: the third case on the bill: a video call with deepfaked officials, at least S$4.9 million, shown in Singapore dollars and not drawn on the US dollar scale (Appendix D4)
+used_for.session-4: the third case on the bill: a video call with deepfaked officials, at least S$4.9 million, shown in Singapore dollars and not drawn on the US dollar scale (Appendix D9)
 ```
 
 ## src-fbi-ic3-2025
@@ -1743,7 +1743,7 @@ confidence:     H
 kind:           evidence
 moving_target:  false
 scope: For 2025: 1,008,597 complaints and $20.877 billion in reported losses (the release says "nearly $21 billion"); business email compromise $3.05 billion from 24,768 complaints; the AI section "accounts for 22,364 complaints, costing Americans nearly $893 million." Neither the release nor the report calls the AI figure an undercount or a floor.
-used_for.session-4: the bill's caption and the deepfake row's scale line (Appendix D4)
+used_for.session-4: the bill's caption and the deepfake row's scale line (Appendix D9)
 ```
 
 ## src-drift
@@ -1761,7 +1761,7 @@ confidence:     H
 kind:           evidence
 moving_target:  false
 scope: "In August 2025, Salesloft experienced a supply chain breach through its Drift chatbot integration that impacted more than 700 organizations." "Threat actors stole OAuth authentication tokens that allowed them to impersonate the trusted Drift application"; "the threat actors bypassed traditional multi-factor authentication"; unauthorized access "between Aug. 8, 2025, and Aug. 18, 2025". The alert gives no token-revocation date and prints no publication date.
-used_for.session-4: the connector breach on the exfiltration row of the four-attack board (Appendix D4)
+used_for.session-4: the connector breach on the exfiltration row of the four-attack board (Appendix D9)
 ```
 
 ## src-ibm-breach-2026
@@ -1779,9 +1779,9 @@ confidence:     H
 kind:           evidence
 moving_target:  true
 figure_class:   survey
-recheck_before: every teaching of session-4 Appendix D4
+recheck_before: every teaching of session-4 Appendix D9
 scope:          IBM's release on the Cost of a Data Breach Report 2026: 602 organisations, breaches March 2025 to February 2026; global average breach cost $4.99 million; one in four malicious breaches AI-enabled, up 56%, at $6 million on average; financial services breaches $6.3 million on average. The release does not carry a US average or a shadow-AI share; those are in the full report, which was not read.
-used_for.session-4: the scale line on the exfiltration row of the four-attack board (Appendix D4)
+used_for.session-4: the scale line on the exfiltration row of the four-attack board (Appendix D9)
 ```
 
 ## src-anthropic-threat-aug25
@@ -1799,7 +1799,7 @@ confidence:     H
 kind:           evidence
 moving_target:  false
 scope:          One actor used Claude Code to automate reconnaissance, credential harvesting, intrusion and extortion against at least 17 organisations, including healthcare, emergency services, government and religious institutions, with "ransoms that sometimes exceeded $500,000". Demands, not measured losses.
-used_for.session-4: the scale line on the AI-written malware row of the four-attack board (Appendix D4)
+used_for.session-4: the scale line on the AI-written malware row of the four-attack board (Appendix D9)
 ```
 
 ## src-0din-gemini
@@ -1889,7 +1889,7 @@ confidence:     H
 kind:           evidence
 moving_target:  true
 figure_class:   vendor_policy
-recheck_before: every teaching of session-4 Appendix D4
+recheck_before: every teaching of session-4 Appendix D9
 scope: "A 1% attack success rate—while a significant improvement—still represents meaningful risk."; the computer-use docs now read "In some circumstances, Claude follows commands found in content even when they conflict with your instructions."; the Claude for Chrome article (claude.com/resources/articles/claude-for-chrome): "Action confirmations: Claude asks users before taking high-risk actions like publishing, purchasing, or sharing personal data."
 used_for.session-4: the quoted sentence that the browser assistant asks before high-risk actions (section 05)
 ```
@@ -1911,7 +1911,7 @@ moving_target:  true
 figure_class:   vendor_policy
 recheck_before: every teaching of session-4 §04
 scope: A skill is a folder with a SKILL.md file: YAML front matter with a required name (at most 64 characters, lowercase letters, numbers and hyphens) and a required description (non-empty, at most 1,024 characters, saying what the skill does and when to use it), then the instructions in markdown. Custom skills upload in the Claude app's settings on "Pro, Max, Ultra, Team, and Enterprise plans with code execution enabled".
-used_for.session-4: the skill form of the record block (section 04) and the agents card of the then-and-now deck (Appendix D6)
+used_for.session-4: the skill form of the record block (section 04) and the agents card of the then-and-now deck (Appendix D5)
 used_for.session-0.1: the shape of a skill folder, a required SKILL.md that opens with a name and a description, behind the sample skill (section 06)
 last_retrieved.session-0.1: 2026-12-08
 figures.session-0.1: name: lowercase letters, numbers and hyphens, 64 characters at most; description: what the skill does and when to use it (read in full 2026-10-13)
@@ -1984,7 +1984,7 @@ confidence:     H
 kind:           authority
 moving_target:  false
 scope:          Providers of AI systems that generate synthetic audio, image, video or text must ensure the output is marked in a machine-readable format and detectable as artificially generated; deployers of deepfakes must disclose them; the obligations apply from 2 August 2026, with providers of systems already on the market before that date given until 2 December 2026 to comply with Article 50(2) (Article 111(4), added by Regulation (EU) 2026/1744), and bind providers placing systems on the EU market and deployers in the EU.
-used_for.session-4: why a US adviser's Claude text carries a mark it cannot check (§02 sorter, Appendix D8)
+used_for.session-4: why a US adviser's Claude text carries a mark it cannot check (§02 sorter, Appendix D7)
 ```
 
 ## src-claude-memory
@@ -1997,14 +1997,14 @@ link:           https://claude.com/resources/articles/memory
 published:      2025-09-11
 last_retrieved: 2026-10-27
 last_verified:
-retrieval_note: Opened directly on 2026-09-27, with the Help Center article on chat search and memory (11817273), which states that memory is saved as a set of topics as you chat. Audit 2026-10-27 (fetched in full): verified with corrections. Page title carries no "at work". The topics-as-you-chat claim is on help article 11817273 (src-memory), not on this post. Audit 2026-11-29: the link redirected to https://claude.com/resources/articles/memory; the record now carries the final URL, fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-09 (semester overhaul, Pass F, Session 4 rebuild): scope cut to what the page says (findings/P5-batch-2.md, P5-batch-4.md); the deck card in Appendix D6 was reworded to match.
+retrieval_note: Opened directly on 2026-09-27, with the Help Center article on chat search and memory (11817273), which states that memory is saved as a set of topics as you chat. Audit 2026-10-27 (fetched in full): verified with corrections. Page title carries no "at work". The topics-as-you-chat claim is on help article 11817273 (src-memory), not on this post. Audit 2026-11-29: the link redirected to https://claude.com/resources/articles/memory; the record now carries the final URL, fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-09 (semester overhaul, Pass F, Session 4 rebuild): scope cut to what the page says (findings/P5-batch-2.md, P5-batch-4.md); the deck card in Appendix D5 was reworded to match.
 confidence:     H
 kind:           evidence
 moving_target:  true
 figure_class:   vendor_policy
-recheck_before: every teaching of session-4 Appendix D6
+recheck_before: every teaching of session-4 Appendix D5
 scope: Memory came to Team and Enterprise plans on 11 September 2025 and to Pro and Max on 23 October 2025. The topics design is on the help article, src-memory.
-used_for.session-4: the memory card in the then-and-now deck (Appendix D6)
+used_for.session-4: the memory card in the then-and-now deck (Appendix D5)
 ```
 
 ## src-anthropic-ctx-eng
@@ -2022,7 +2022,7 @@ confidence:     H
 kind:           evidence
 moving_target:  false
 scope:          "Context engineering refers to the set of strategies for curating and maintaining the optimal set of tokens (information) during LLM inference": what the model sees, its tools, its notes and what it retrieves, rather than the wording of one prompt.
-used_for.session-4: the prompt-engineering card in the then-and-now deck (Appendix D6)
+used_for.session-4: the prompt-engineering card in the then-and-now deck (Appendix D5)
 used_for.session-3: the definition of context engineering beside the retrieval pipeline (Appendix C2 and the glossary)
 ```
 
@@ -2036,12 +2036,12 @@ link:           https://www.anthropic.com/news/claude-3-7-sonnet
 published:      2025-02-24
 last_retrieved: 2026-11-29
 last_verified:
-retrieval_note: Opened directly on 2026-09-27, with the current prompting best-practices page, which describes manual step-by-step prompting as a fallback for when thinking is off. Audit 2026-10-27 (fetched in full): verified. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Audit 2026-12-09 (semester overhaul, Pass F, Session 4 rebuild): scope cut to what the page says (findings/P5-batch-2.md, P5-batch-4.md); the deck card in Appendix D6 was reworded to match.
+retrieval_note: Opened directly on 2026-09-27, with the current prompting best-practices page, which describes manual step-by-step prompting as a fallback for when thinking is off. Audit 2026-10-27 (fetched in full): verified. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Audit 2026-12-09 (semester overhaul, Pass F, Session 4 rebuild): scope cut to what the page says (findings/P5-batch-2.md, P5-batch-4.md); the deck card in Appendix D5 was reworded to match.
 confidence:     H
 kind:           evidence
 moving_target:  false
 scope: "Claude 3.7 Sonnet can produce near-instant responses or extended, step-by-step thinking that is made visible to the user" (published 24 February 2025). The post says nothing about 2026 or about step-by-step prompting as a fallback.
-used_for.session-4: the chain-of-thought card in the then-and-now deck (Appendix D6)
+used_for.session-4: the chain-of-thought card in the then-and-now deck (Appendix D5)
 ```
 
 ## src-anthropic-mcp
@@ -2059,7 +2059,7 @@ confidence:     H
 kind:           evidence
 moving_target:  false
 scope:          A standard for connecting assistants to the systems where data lives (November 2024); web search with direct citations in Claude (March 2025); integrations and advanced research across internal and external sources (May 2025): grounding built in rather than a retrieval pipeline you build.
-used_for.session-4: the grounding card in the then-and-now deck (Appendix D6)
+used_for.session-4: the grounding card in the then-and-now deck (Appendix D5)
 used_for.session-0.1: that MCP is the Model Context Protocol, an open standard for connecting AI assistants to the systems where data lives (section 05)
 last_retrieved.session-0.1: 2026-12-08
 figures.session-0.1: the name Model Context Protocol and its description as an open standard (FACTS mcp-name; the post read in full 2026-10-13)
@@ -2078,12 +2078,12 @@ link:           https://www.anthropic.com/research/building-effective-agents
 published:      2024-12-19
 last_retrieved: 2026-11-29
 last_verified:
-retrieval_note: Opened directly on 2026-09-27, with the Agent SDK post of 29 September 2025 on claude.com and the tool-use documentation, whose section on the agentic loop was also opened. No source opened uses the phrase "loop engineering"; Anthropic's words are "in a loop", "the agent loop" and "the agentic loop". Audit 2026-10-27 (fetched in full): verified with corrections. The engineering address redirects (308) to /research/; the live byline abbreviates the first author's surname (Erik S.), so Schluntz is kept from the earlier record and not re-confirmed from the page. The in-a-loop quotation is exact. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Audit 2026-12-09 (semester overhaul, Pass F, Session 4 rebuild): scope cut to what the page says (findings/P5-batch-2.md, P5-batch-4.md); the deck card in Appendix D6 was reworded to match.
+retrieval_note: Opened directly on 2026-09-27, with the Agent SDK post of 29 September 2025 on claude.com and the tool-use documentation, whose section on the agentic loop was also opened. No source opened uses the phrase "loop engineering"; Anthropic's words are "in a loop", "the agent loop" and "the agentic loop". Audit 2026-10-27 (fetched in full): verified with corrections. The engineering address redirects (308) to /research/; the live byline abbreviates the first author's surname (Erik S.), so Schluntz is kept from the earlier record and not re-confirmed from the page. The in-a-loop quotation is exact. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Audit 2026-12-09 (semester overhaul, Pass F, Session 4 rebuild): scope cut to what the page says (findings/P5-batch-2.md, P5-batch-4.md); the deck card in Appendix D5 was reworded to match.
 confidence:     H
 kind:           evidence
 moving_target:  false
 scope: Agents "are typically just LLMs using tools based on environmental feedback in a loop". The phrases "gather context, take action, verify work, repeat" and "agentic loop" are not on this page.
-used_for.session-4: the loop cards in the then-and-now deck and the second stale claim's current guidance (Appendix D6)
+used_for.session-4: the loop cards in the then-and-now deck and the second stale claim's current guidance (Appendix D5)
 ```
 
 ## src-advisers-204-2
@@ -2183,7 +2183,7 @@ last_retrieved.session-3: 2026-10-11
 figures.session-3: the id claude-sonnet-5-5 (FACTS claude-model-ids-and-retirements, read in full 2026-10-11)
 last_retrieved.session-2: 2026-12-07
 figures.session-2: model names Fable 5.1, Opus 5.5, Sonnet 5.5 and Haiku 5.5, and the id claude-sonnet-5-5 (FACTS claude-model-ids-and-retirements, read in full 2026-10-11)
-used_for.session-5: the two lifecycle words (deprecated, retired), the notice of at least 60 days, the sentence "Requests to retired models fail.", and the deprecation, retirement and not-sooner-than dates behind the Case 5 opener and its since-then lines (§01), the stop-date task, its calendar and the gate panel (§02), and the dated rows in Appendices E2 and E6
+used_for.session-5: the two lifecycle words (deprecated, retired), the notice of at least 60 days, the sentence "Requests to retired models fail.", and the deprecation, retirement and not-sooner-than dates behind the Case 5 opener and its since-then lines (§01), the stop-date task, its calendar and the gate panel (§02), and the dated rows in Appendices E6 and E7
 last_retrieved.session-5: 2026-12-07
 figures.session-5: Sonnet 4.5 deprecated 30 September 2026 and retired 30 November 2026 with Sonnet 5.5 as the replacement; Opus 4.5 deprecated 23 November 2026, retiring 22 January 2027; the rows of the lifecycle table the §02 calendar draws from 1 June 2026 on; at least 60 days of notice (FACTS claude-model-lifecycle-table-2026-12, claude-model-ids-and-retirements and claude-opus-4-5-retirement, page read in full 2026-12-07, findings/P2-anthropic.md)
 last_retrieved.session-1: 2026-11-14
@@ -2199,7 +2199,7 @@ used_for.session-0.1: the names of the four current Claude models, in the model-
 last_retrieved.session-0.1: 2026-12-07
 figures.session-0.1: model names Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5 (FACTS claude-model-ids-and-retirements, read in full 2026-11-14)
 used_for.session-2: that claude-sonnet-5-5, the model id on the captured email in the Case 2 opener (section 01) and on the captured interview run (Appendix B7), is a current Claude model id; and Appendix B4's list of what can differ between two runs and its third consequence card: temperature removed from the API, from the API parameter deprecations table
-used_for.session-4: temperature, top_p and top_k removed in API version 2026-10-21, on the first stale claim and its flip card (Appendix D6)
+used_for.session-4: temperature, top_p and top_k removed in API version 2026-10-21, on the first stale claim and its flip card (Appendix D5)
 ```
 
 ## src-api-migration-2026-10-21
@@ -2394,7 +2394,7 @@ link:           https://www.accessnewswire.com/newsroom/en/business-and-professi
 published:      2026-06-23
 last_retrieved: [UNVERIFIED, needs source]
 last_verified:
-retrieval_note: NOT RETRIEVED. accessnewswire.com and rightcapital.com are egress-blocked from this build environment (2026-10-02; unchanged on 2026-10-04). The facts in scope are consistent across four reports found (InvestmentNews, WealthManagement.com, Pulse 2.0, the Eagle-Tribune syndication of the release), which is why the confidence is M. A vendor's description of its own product; the page uses it as one example of a planning-software agent, not as an endorsement. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. ACCESS Newswire release confirmed with the features named (Double Check, Cash Flow Reviews, Plan Builder); the 70 percent Smart Import claim is the vendor's; the Premium and Platinum no-cost detail was not seen (GAP). Supplement: InvestmentNews, RightCapital claims industry first with AI agent for financial planning (investmentnews.com, article 267144). Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read. Audit 2026-12-10: (semester overhaul, pass G, Session 5 and Case 5 rebuild) the planning-agent tool card was removed from Appendix E10 of Session 5 (the source was never read: findings/P5-batch-1.md, UNREADABLE), so no served page cites this record now.
+retrieval_note: NOT RETRIEVED. accessnewswire.com and rightcapital.com are egress-blocked from this build environment (2026-10-02; unchanged on 2026-10-04). The facts in scope are consistent across four reports found (InvestmentNews, WealthManagement.com, Pulse 2.0, the Eagle-Tribune syndication of the release), which is why the confidence is M. A vendor's description of its own product; the page uses it as one example of a planning-software agent, not as an endorsement. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. ACCESS Newswire release confirmed with the features named (Double Check, Cash Flow Reviews, Plan Builder); the 70 percent Smart Import claim is the vendor's; the Premium and Platinum no-cost detail was not seen (GAP). Supplement: InvestmentNews, RightCapital claims industry first with AI agent for financial planning (investmentnews.com, article 267144). Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read. Audit 2026-12-10: (semester overhaul, pass G, Session 5 and Case 5 rebuild) the planning-agent tool card was removed from Appendix E9 of Session 5 (the source was never read: findings/P5-batch-1.md, UNREADABLE), so no served page cites this record now.
 confidence:     M
 kind:           evidence
 moving_target:  true
@@ -2418,7 +2418,7 @@ confidence:     M
 kind:           evidence
 moving_target:  false
 scope:          Google searches in March 2025 by 900 US adults who agreed to share their online browsing activity. Users clicked a traditional result on 8% of visits when an AI summary appeared and 15% when it did not; a link inside the summary itself was clicked on 1% of such visits; users ended their session on 26% of pages with a summary against 16% without.
-used_for.session-5: the 8% against 15% click rates behind the AI-search tool card (Appendix E10)
+used_for.session-5: the 8% against 15% click rates behind the AI-search tool card (Appendix E9)
 ```
 
 ## src-kitces-aisearch
@@ -2436,7 +2436,7 @@ confidence:     M
 kind:           evidence
 moving_target:  false
 scope:          A guest post on how advisers can be found through AI search tools. The page carries one recommendation from it: establish a who-what-where (name and firm, niche or specialty, location or service area) and repeat it consistently across platforms, because models and search engines rely on recognisable, repeated patterns.
-used_for.session-5: the who-what-where recommendation on the AI-search tool card and its bullet (Appendix E10)
+used_for.session-5: the who-what-where recommendation on the AI-search tool card and its bullet (Appendix E9)
 ```
 
 ## src-investmentnews-t3-2026
@@ -2454,7 +2454,7 @@ confidence:     M
 kind:           evidence
 moving_target:  false
 scope:          In the 2026 survey, AI note-taking appeared as a tracked category for the first time, with 14 solutions, and the survey's co-producer called its adoption curve one of the fastest tracked; the survey also found that AI tools had not displaced the established providers in CRM, planning and portfolio software, so advisers were using AI as a supplement to their stack.
-used_for.session-5: that the survey tracked 14 note-taking tools, a category counted for the first time (Appendix E10)
+used_for.session-5: that the survey tracked 14 note-taking tools, a category counted for the first time (Appendix E9)
 ```
 
 ## src-anthropic-models-overview
@@ -2494,7 +2494,7 @@ moving_target:  true
 figure_class:   vendor product documentation
 recheck_before: each teaching of Session 5
 scope:          A skill is a folder holding a SKILL.md file whose frontmatter names the skill and describes what it does and when to use it; the assistant decides from that description when to apply the skill, so a user's ordinary request can trigger it without naming it, and a user can also invoke it by name. Skills live in a personal folder, a project folder, a plugin, or the managed settings directory an organisation deploys, where enterprise skills take precedence. The frontmatter has a model field that sets the model for the turn only when the user runs the skill by name; when the assistant applies the skill on its own, the session keeps its model. The frontmatter can also set tools and effort.
-used_for.session-5: that a skill is one described file, that the description is what triggers it, that an organisation can distribute skills centrally, and that a skill's model field sets the model only when the skill is run by name (§02 bullets; Appendix E11 One Repository, Every Desk)
+used_for.session-5: that a skill is one described file, that the description is what triggers it, that an organisation can distribute skills centrally, and that a skill's model field sets the model only when the skill is run by name (§02 bullets; Appendix E10 One Repository, Every Desk)
 ```
 
 ## src-claude-code-marketplace
@@ -2514,7 +2514,7 @@ moving_target:  true
 figure_class:   vendor product documentation
 recheck_before: each teaching of Session 5
 scope:          A plugin marketplace is a directory or repository with a .claude-plugin/marketplace.json file listing plugins and where to fetch each; pushed to a git host, anyone with access registers it with one command and installs plugins from it; the repository can be private; an administrator can require it on every machine. Plugins can hold skills, and a plugin's skills appear under the plugin's name.
-used_for.session-5: the repository card in Appendix E11: one catalogue file, one git repository, the add-and-install step
+used_for.session-5: the repository card in Appendix E10: one catalogue file, one git repository, the add-and-install step
 ```
 
 ## src-claude-code-org
@@ -2534,7 +2534,7 @@ moving_target:  true
 figure_class:   vendor product documentation
 recheck_before: each teaching of Session 5
 scope:          Managed settings (a managed-settings file, an MDM policy, or server-managed settings from the organisation's console) decide which plugins are installed and allowed on every machine, and users cannot override them. extraKnownMarketplaces registers a marketplace on each machine and enabledPlugins names the plugins to install from it; after the settings reach a machine the plugins install at the start of the user's next session. autoUpdate on the marketplace entry keeps it and its plugins refreshing in the background. strictKnownMarketplaces is an allow-list of marketplace sources and blockedMarketplaces a block-list; adding a source outside the list fails with a message containing "is blocked by enterprise policy".
-used_for.session-5: the policy card, the push-an-update beat and two of the four proposals in Appendix E11
+used_for.session-5: the policy card, the push-an-update beat and two of the four proposals in Appendix E10
 ```
 
 ## src-claude-code-host
@@ -2554,7 +2554,7 @@ moving_target:  true
 figure_class:   vendor product documentation
 recheck_before: each teaching of Session 5
 scope:          A marketplace can be hosted on GitHub, another git host, a hosted catalogue URL or a shared directory; users receive changes through background auto-update once it is turned on for the marketplace, or when they run the update command; a user gets a new copy of a plugin only when its version changes, so a release is a version bump or an omitted version that tracks commits. Access to a private repository follows the user's own git credentials.
-used_for.session-5: how an update travels from the repository to the desks in Appendix E11
+used_for.session-5: how an update travels from the repository to the desks in Appendix E10
 ```
 
 ## src-claude-code-settings
@@ -2574,7 +2574,7 @@ moving_target:  true
 figure_class:   vendor product documentation
 recheck_before: each teaching of Session 5
 scope:          Managed settings sit above every other level (command line, project, shared project, user) and nothing a user sets overrides them, apart from a few security-sensitive exceptions. A managed model sets the model a session starts with; the lock on which models may be used is availableModels, which constrains the model picker, the command-line flag and the model key in a user's own files, and a managed list applies as-is.
-used_for.session-5: that a firm can lock the list of models any session may use (§02 bullets; the third proposal in Appendix E11)
+used_for.session-5: that a firm can lock the list of models any session may use (§02 bullets; the third proposal in Appendix E10)
 ```
 
 ## src-rp-2022-32
@@ -2854,9 +2854,9 @@ confidence:     H
 kind:           evidence
 moving_target:  true
 figure_class:   vendor_policy
-recheck_before: every teaching of session-4 Appendices D8 and D9
+recheck_before: every teaching of session-4 Appendices D7 and D8
 scope:          Future Claude models generate text that contains a statistical watermark, announced 14 August 2026 and adopted to comply with the EU AI Act. Nothing is added to the text and there are no hidden characters. Watermarking carries no identifying information and cannot be traced to a specific person, organization or chat. Claude's method is a version of the SynthID-Text approach Google DeepMind published in Nature in 2024. When Claude produces a file of a supported type (such as .png, .jpg or .svg) it attaches a C2PA content credential in the file's metadata, which also carries no identifying information.
-used_for.session-4: that Claude's text watermark is statistical, adds no hidden characters and does not identify users, and that supported files carry a content credential with no identifying information (Appendices D8 and D9)
+used_for.session-4: that Claude's text watermark is statistical, adds no hidden characters and does not identify users, and that supported files carry a content credential with no identifying information (Appendices D7 and D8)
 last_retrieved.session-4: 2026-10-11
 figures.session-4: the 14 August 2026 announcement date and the statement that the mark identifies no user (FACTS claude-text-watermark, read in full 2026-10-11)
 ```
@@ -2881,7 +2881,7 @@ scope: Article 10023580 (dated March 16, 2026) covers "our consumer products suc
 used_for.session-4: how long a personal Claude plan keeps chats: up to five years, de-identified, where training is allowed, and 30 days after a conversation is deleted (Appendix D2)
 last_retrieved.session-4: 2026-12-08
 figures.session-4: the five-year training-pipeline figure and the 30-day deletion of a deleted conversation (article 10023548, read in full 2026-12-08; FACTS claude-consumer-retention); no default stated
-used_for.session-5: that where training is allowed de-identified data may be kept for up to five years, and that a conversation the person deletes leaves back-end storage within 30 days, in the chat assistant's Where answer (Appendix E10)
+used_for.session-5: that where training is allowed de-identified data may be kept for up to five years, and that a conversation the person deletes leaves back-end storage within 30 days, in the chat assistant's Where answer (Appendix E9)
 last_retrieved.session-5: 2026-12-08
 figures.session-5: the five-year training-pipeline figure and the 30-day deletion of a deleted conversation (article 10023548, read in full 2026-12-08; FACTS claude-consumer-retention); no default stated
 used_for.case-1: that a conversation the person deletes is removed from back-end storage within 30 days, and that with the training setting on de-identified data may be kept up to five years, beside the readme’s data-handling note
@@ -2906,9 +2906,9 @@ confidence:     M
 kind:           evidence
 moving_target:  true
 figure_class:   vendor_policy
-recheck_before: every teaching of session-4 Appendices D8 and D9
+recheck_before: every teaching of session-4 Appendices D7 and D8
 scope:          "Images generated with ChatGPT or the OpenAI API include both signals" (Content Credentials and SynthID watermarks); "In the EU, ChatGPT-generated text includes an invisible change to the randomness used in the model's word choices to comply with the EU AI Act"; "API customers globally can turn on text watermarks". The article does not name Codex.
-used_for.session-4: what OpenAI marks: C2PA credentials and SynthID in images, the EU-only text watermark for ChatGPT, and the API switch (Appendix D8)
+used_for.session-4: what OpenAI marks: C2PA credentials and SynthID in images, the EU-only text watermark for ChatGPT, and the API switch (Appendix D7)
 last_retrieved.session-4: 2026-12-08
 figures.session-4: the image marks and the EU-only text watermark, read on the article 2026-12-08 (semester overhaul, Phase 5 batch 3)
 ```
@@ -3261,7 +3261,7 @@ used_for.session-2: that the adviser plugin drafts notes, emails and record upda
 last_retrieved.session-2: 2026-12-07
 used_for.session-3: the named pattern in section 05: a vendor plugin that does meeting preparation and follow-up, drafts and holds notes, emails and record updates until the adviser approves them, and is neither a new model nor a separate app
 last_retrieved.session-3: 2026-12-07
-used_for.session-5: that the adviser plugin drafts notes, emails and record updates and holds each until the adviser approves it, in the gold link from §04 and on the wiring desk (Appendix E10)
+used_for.session-5: that the adviser plugin drafts notes, emails and record updates and holds each until the adviser approves it, in the gold link from §04 and on the wiring desk (Appendix E9)
 ```
 
 ## src-chatgpt-pricing
@@ -3326,7 +3326,7 @@ scope:          The AI topic of FINRA's 2027 report: a quarter of member firms r
 used_for.session-1: the 25 percent adoption sentence, the agent risk list and the two hallucination practices quoted in Appendix A10, and that the report lists Notice 24-09 as a current resource
 used_for.session-3: that FINRA rules "apply when firms use AI just as they would with any other technology", and "Data Retention Controls", quoted in Appendix C9, where the report's AI and books-and-records topics are said to name no note-taker
 last_retrieved.session-3: 2026-12-07
-used_for.session-4: the sentence that FINRA rules apply to AI as to any other technology, and that FINRA is assessing whether further rulemaking or guidance is required (section 02); "Maintaining Detailed Activity Records" (section 04 and Appendix D7); the three effective practices for AI agents quoted in section 05
+used_for.session-4: the sentence that FINRA rules apply to AI as to any other technology, and that FINRA is assessing whether further rulemaking or guidance is required (section 02); "Maintaining Detailed Activity Records" (section 04 and Appendix D6); the three effective practices for AI agents quoted in section 05
 last_retrieved.session-4: 2026-12-07
 ```
 
@@ -3626,7 +3626,7 @@ moving_target:  true
 figure_class:   vendor product documentation
 recheck_before: every teaching of Session 5 and of the Session 0.1 skill exercise
 scope:          How the vendor says to build and test a skill: "Create evaluations BEFORE writing extensive documentation."; build three scenarios, run them, compare against a baseline, refine; "Test your Skill with all the models you plan to use it with."
-used_for.session-5: the vendor's advice to write the evaluations before the skill, three scenarios with known answers, and to test on every model the skill will run on (Appendix E2)
+used_for.session-5: the vendor's advice to write the evaluations before the skill, three scenarios with known answers, and to test on every model the skill will run on (Appendix E6)
 ```
 
 ## src-agent-skills-aaif
@@ -3644,7 +3644,7 @@ confidence:     H
 kind:           evidence
 moving_target:  false
 scope:          Agent Skills became an open standard under the Linux Foundation's Agentic AI Foundation, the same home as MCP; the post's definition of a skill and its count of adopting platforms are quoted in FACTS agent-skills-standard.
-used_for.session-5: that the skill format is an open standard given to the Agentic AI Foundation on 22 October 2026, with more than 70 agent platforms counted by the vendor, behind the fourth proposal and the format bullet (Appendix E11)
+used_for.session-5: that the skill format is an open standard given to the Agentic AI Foundation on 22 October 2026, with more than 70 agent platforms counted by the vendor, behind the fourth proposal and the format bullet (Appendix E10)
 ```
 
 ## src-claude-plugins-page
@@ -3704,5 +3704,5 @@ moving_target:  true
 figure_class:   vendor_policy
 recheck_before: every teaching of the Session 3 and Session 5 sections that name it
 scope:          A consumer feature, in beta on Pro, Max and Ultra in the US only, that links a person's bank, card, loan and investment accounts read-only through Plaid. It is not on Team or Enterprise, so it is what a client may bring to a meeting, not an adviser tool. Quotations in FACTS claude-personal-finance.
-used_for.session-5: the client-linked assistant on the wiring desk: a consumer feature that reads a client's linked accounts under no contract with the adviser (Appendix E10)
+used_for.session-5: the client-linked assistant on the wiring desk: a consumer feature that reads a client's linked accounts under no contract with the adviser (Appendix E9)
 ```

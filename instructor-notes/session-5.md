@@ -19,7 +19,7 @@ Core is 45 minutes and the presentations are about 104 (eight presenters at 13 m
 | 0 to 7 | s0 Bridge + frame | 7 | Four recall items in 4 minutes (the optional bridge poll fires first); objective at minute 4; the frame, 2. |
 | 7 to 14 | sCase Case 5 | 7 | Poll 1. Two calls. The log is on the lesson page. |
 | 14 to 18 | s1 The tools change | 4 | Poll 2 on the six lines. Close with the 30-second listen-for card. |
-| 18 to 70 | Presentations, block 1: four presenters | 52 | 8 + 2 + 3 each. Name Appendix E4 once, before the first. |
+| 18 to 70 | Presentations, block 1: four presenters | 52 | 8 + 2 + 3 each. Name Appendix E2 once, before the first. |
 | 70 to 80 | Break | 10 | Post "back at" a clock time, in their zone. |
 | 80 to 132 | Presentations, block 2: four presenters | 52 | Same slots. |
 | 132 to 138 | s5 Measure it | 6 | Poll 3. |
@@ -47,7 +47,7 @@ The students opened `cases/case-5.html` before class (its brief and notice estim
 - 2 min: silent commit on the page. Poll 1 runs now, about 45 seconds. The second question (why) is the page's own, not a poll. The reveal stays closed until "Lock both".
 - 2 min: end Poll 1, share it, and type the five counts into the first row of boxes under the reveal (the page labels them "Counts from a group, if you have them"). Then reveal. Step 2 stopped first, for reason a: the step names a model id that was retired on 30 November 2026, and Anthropic's page says "Requests to retired models fail." (FACTS:claude-model-ids-and-retirements). Steps 3 and 4 break second, and quietly; the reveal puts reasons b and c on those steps. Call on the distribution, the smallest group first, and wait three seconds. Read the page's line: the loud break is the cheap one.
 - 1.5 min: the second call, on the same panel. "Of the eight drafts from the replacement, how many kept their bullets at one level, with none nested? (On the old model, none of eight nested.)" Take it as a chat waterfall on a count of three (a number from 0 to 8; the second row of boxes takes the counts if you want them on screen), have each person lock a count on their page, then reveal: 1 of 8 (seven nested a second level), against none nested on the old model; on all five checks the old model itself passed 6 of 8, because two of its drafts wrote paragraphs (Document 5B, rows 1 and 2, L). Expect high counts: every figure was right and the old model nested none, and the page's answer to a high count is that the layout rule lived in the old model's habits, not in the prompt. Then the one log moment, below, in 30 seconds.
-- 30 s: bridge, in the page's words. The date was public weeks ahead, so the next section reads the calendar for a whole firm, and Appendix E6 has you build one such log row.
+- 30 s: bridge, in the page's words. The date was public weeks ahead, so the next section reads the calendar for a whole firm, and Appendix E7 has you build one such log row.
 
 ## The one log moment
 
@@ -104,16 +104,16 @@ The depth bar in s0 brings sections in place after the section each follows: Fou
 
 | Id | Section | Mins | Tier | Follows | Reach for it when |
 |---|---|---|---|---|---|
-| E3 | Five Ways It Broke, Sessions 1 to 5 | 8 | foundational | 02 | a package failed in a way the room cannot name; the diagnosis sheet |
-| E4 | The Builder's Two Minutes | 7 | foundational | 02 | name it once before block 1; run it only if builders look unsure |
-| E7 | Read a Stranger's Package Like an Examiner | 11 | standard | 02 | the explain step of the build loop the talks enact |
-| E8 | Six Inputs: Which Ones Break It? | 5 | standard | 02 | the break step; take it with E9 for a twelve-minute pair |
-| E9 | A Change You Can Defend | 7 | standard | 02 | the improve step, straight after E8; each row now offers a vague fix, a specific fix that is still wrong, and the checkable one |
-| E2 | Write the Test Set Before the Model Changes | 7 | standard | 02 | the room asks how to know a new model changed nothing; it tests the package as improved in E9, so it sits after E9 |
-| E6 | The Maintenance Log: Five Fields, One Row | 10 | standard | 02 | the first pick for a short slot; it is Case 5's second deliverable, with a memory sorter (keep, move, delete) |
-| E1 | Eight Minutes, Five Beats | 11 | standard | 02 | the presenters' rehearsal, before class; not the night |
-| E10 | New Tools, the Same Four Questions | 7 | advanced | 04 | a presenter's tool is a note-taker, an adviser plugin or an assistant a client linked to their own accounts |
-| E11 | One Repository, Every Desk | 10 | advanced | 04 | someone asks how a firm keeps fifteen of these, or whether a downloaded skill is safe to run |
+| E1 | Five Ways It Broke, Sessions 1 to 5 | 8 | foundational | 02 | a package failed in a way the room cannot name; the diagnosis sheet |
+| E2 | The Builder's Two Minutes | 7 | foundational | 02 | name it once before block 1; run it only if builders look unsure |
+| E3 | Read a Stranger's Package Like an Examiner | 11 | standard | 02 | the explain step of the build loop the talks enact |
+| E4 | Six Inputs: Which Ones Break It? | 5 | standard | 02 | the break step; take it with E5 for a twelve-minute pair |
+| E5 | A Change You Can Defend | 7 | standard | 02 | the improve step, straight after E4; each row now offers a vague fix, a specific fix that is still wrong, and the checkable one |
+| E6 | Write the Test Set Before the Model Changes | 7 | standard | 02 | the room asks how to know a new model changed nothing; it tests the package as improved in E5, so it sits after E5 |
+| E7 | The Maintenance Log: Five Fields, One Row | 10 | standard | 02 | the first pick for a short slot; it is Case 5's second deliverable, with a memory sorter (keep, move, delete) |
+| E8 | Eight Minutes, Five Beats | 11 | standard | 02 | the presenters' rehearsal, before class; not the night |
+| E9 | New Tools, the Same Four Questions | 7 | advanced | 04 | a presenter's tool is a note-taker, an adviser plugin or an assistant a client linked to their own accounts |
+| E10 | One Repository, Every Desk | 10 | advanced | 04 | someone asks how a firm keeps fifteen of these, or whether a downloaded skill is safe to run |
 
 Every task on the page has the same two controls: a lock that says what is missing when the answer is incomplete, and "Show the key without answering", which opens the key and earns no outline check and no work-along cue. On a shared screen take the room's answer first, then lock it. Shift+U opens every key at once and cannot be undone; its label, "Shift+U: show every key", sits in the top bar on a desktop screen, and Case 5 has the same key.
 
@@ -125,7 +125,7 @@ Closing check, minutes 156 to 159, written; it is the last step of section 05 an
 
 Close, minutes 159 to 161: the improved versions and the packages go back to each builder through the course site; say where the course materials live; then open the closed panel under the closing check, "Five sessions, one workflow", on the shared screen and read its last line: the model you used this term will be replaced, and the five habits do not depend on which one answers. Thank them. The night ends at minute 161 with 19 minutes of buffer.
 
-For a student working alone the page carries two lines, with no due date or submission step. Under the Part 2 panel in the opening section: take the meeting-prep brief package in Appendices E7 to E9 as the stranger's package (or swap with a colleague), write changes.txt for it, and give the 8-minute talk aloud against Appendix E1's clock. Under the closing check ("On your own from here"): what the two parts ask, and next, run the Part 1 package cold again after a week, add a model gate, and set a re-test date before its model's not-sooner-than date (section 02). In the room, neither needs reading aloud. Whether that Part 2 route is the course's is still open (the December 2026 hand-back asks).
+For a student working alone the page carries two lines, with no due date or submission step. Under the Part 2 panel in the opening section: take the meeting-prep brief package in Appendices E3 to E5 as the stranger's package (or swap with a colleague), write changes.txt for it, and give the 8-minute talk aloud against Appendix E8's clock. Under the closing check ("On your own from here"): what the two parts ask, and next, run the Part 1 package cold again after a week, add a model gate, and set a re-test date before its model's not-sooner-than date (section 02). In the room, neither needs reading aloud. Whether that Part 2 route is the course's is still open (the December 2026 hand-back asks).
 
 ## Presentation logistics (2027)
 
@@ -146,7 +146,7 @@ presenters in two blocks of four; if the count differs, each presenter adds or r
 and the rest of that table does not change. Slot starts as cut: block 1 at minutes 18, 31, 44 and
 57, ending at 70; block 2 at minutes 80, 93, 106 and 119, ending at 132.
 
-**The five questions the talk answers** (Appendix E1 rehearses them as five beats, 8:00 in all):
+**The five questions the talk answers** (Appendix E8 rehearses them as five beats, 8:00 in all):
 
 1. What it does and the problem it solves. (1:00)
 2. The design choices: tool, model tier, prompt structure, verification. (2:00)
@@ -170,7 +170,7 @@ immediately after their presenter, before the next one starts. Keep the pairing 
 
 **Timing enforcement (proposed, confirm).** Call "one minute" at 7:00 of the talk; stop the
 talk at 9:00 (the same one-minute allowance the Fall 2026 note used on six); hold the builder to
-2:00; close questions at 3:00. Appendix E1's rehearsal clock plans 8:00 and stops at 9:00, so
+2:00; close questions at 3:00. Appendix E8's rehearsal clock plans 8:00 and stops at 9:00, so
 a presenter who rehearsed it has met the same limits.
 
 **Room logistics.** Share a screen only for slides or for `changes.txt`; nothing is demonstrated
@@ -198,7 +198,7 @@ Nothing below is stated as a holding on the page beyond its label. Check each be
 - **Morningstar's fired-adviser study (sections 04 and 05, M).** The article was read: "We gathered data from 184 investors who have previously fired their financial advisor". The page says 184. The six shares are the article's.
 - **Vanguard and the CFP exam weight (section 04, M).** The about-3% figure, with behavioural coaching as one of its modules, is as reported; the host was not opened. The 7% weight is on CFP Board's Principal Knowledge Topics (read 2026-12-08): "H. Psychology of Financial Planning (7%)", the blueprint from the March 2022 exam.
 - **Lee et al. (sections 03 and 05, FACTS:lee-2025-critical-thinking, H).** Opened in full: the six effort shares are from section 5.1. Self-reported and cross-sectional, and the page says so.
-- **If you run Appendix E10 or E11.** E10: the adviser plugin and the client-linked assistant are one vendor's, quoted from FACTS:claude-for-financial-advisors and FACTS:claude-personal-finance; a second vendor's client-linked feature was read on 2026-12-08 and has no registry record yet, so do not describe it. The Regulation S-P sentence is this lesson's application (M, applied): the rule puts the duty to oversee a service provider on the firm, and the lesson treats an AI vendor under contract as one. E11: the format is an open standard since 22 October 2026 (FACTS:agent-skills-standard); the repository and policy mechanics are one vendor's documentation, and the firm on the page is invented. A skill's model field sets the model only when the skill is run by name.
+- **If you run Appendix E9 or E10.** E9: the adviser plugin and the client-linked assistant are one vendor's, quoted from FACTS:claude-for-financial-advisors and FACTS:claude-personal-finance; a second vendor's client-linked feature was read on 2026-12-08 and has no registry record yet, so do not describe it. The Regulation S-P sentence is this lesson's application (M, applied): the rule puts the duty to oversee a service provider on the firm, and the lesson treats an AI vendor under contract as one. E10: the format is an open standard since 22 October 2026 (FACTS:agent-skills-standard); the repository and policy mechanics are one vendor's documentation, and the firm on the page is invented. A skill's model field sets the model only when the skill is run by name.
 
 ## Verified facts for this session
 

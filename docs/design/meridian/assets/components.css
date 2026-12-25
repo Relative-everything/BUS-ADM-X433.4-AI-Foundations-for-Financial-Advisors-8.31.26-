@@ -508,7 +508,7 @@ table.ctab td,table.ctab th{padding:7px 10px 7px 0}
 .cf-meta dt{font-family:var(--font-ui);font-size:var(--fs-label);
   color:rgba(255,255,255,.75);font-weight:600}
 .cf-meta dd{margin:3px 0 0;font-size:var(--fs-control);line-height:1.35;color:var(--on-primary)}
-.cf-tabs{display:flex;gap:4px;margin:26px 0 0;overflow-x:auto}
+.cf-tabs{display:flex;flex-wrap:wrap;gap:4px;margin:26px 0 0}
 .cf-tabs a b{font-weight:500;opacity:.8}
 .cf-tabs a:hover{background:rgba(255,255,255,.22)}
 .cf-tabs a[aria-current="true"]{background:var(--page);color:var(--case-accent);font-weight:700;
@@ -619,3 +619,6 @@ details.srcd{margin:16px 0 0}
 details.srcd>summary{cursor:pointer;display:inline-block;padding:10px 0;min-height:40px;box-sizing:border-box;font-family:var(--font-ui);font-size:var(--fs-small);font-weight:600;color:var(--primary)}
 details.srcd>.src{margin-top:4px}
 @media print{details.srcd::details-content{content-visibility:visible;display:block;height:auto}}
+/* the Shift+U label: shown from 860 px up, hidden below, before and after the press, on all eleven pages (CO-02).
+   !important because Sessions 3 to 5 and the case pages float or place the label in their own later rules. */
+@media (max-width:859.98px){#ovr{display:none!important}}

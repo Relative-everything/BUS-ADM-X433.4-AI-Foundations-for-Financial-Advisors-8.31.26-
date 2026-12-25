@@ -100,10 +100,36 @@ export function buildBlock() {
 
   const L = [];
   /* THE VIEWER'S OWN CSS, emitted here rather than added to six hand-written
-     copies of the case stylesheet. The .case-* layout rules predate this and
-     stay in the lessons; only what the viewer adds is here, so there is exactly
-     one place to change it. */
+     copies of the case stylesheet. Every .case-* rule is here, so there is exactly
+     one place to change it; verify-case check 4 fails one written anywhere else. */
   L.push('<style>');
+  L.push("/* THE VIEWER'S LAYOUT (DW-215: twelve hand-kept copies until 2026-12-25). */");
+  L.push(".case-tabs{display:flex;gap:6px;margin:0 0 16px;border-bottom:1px solid var(--line)}");
+  L.push(".case-tab{font-family:var(--font-ui);font-size:var(--fs-label);");
+  L.push("  background:none;border:none;border-bottom:2px solid transparent;");
+  L.push("  color:var(--muted);padding:8px 12px;cursor:pointer;margin-bottom:-1px;font-weight:600}");
+  L.push(".case-tab:hover{color:var(--ink)}");
+  L.push(".case-tab.on{color:var(--on);border-bottom-color:var(--on)}");
+  L.push(".case-tab:focus-visible{outline:2px solid var(--on);outline-offset:3px;border-radius:var(--radius-sm)}");
+  L.push(".case-panel:focus{outline:none}");
+  L.push("/* Shift+U strips .hidden page-wide by design; the case tabs use their own");
+  L.push("   class so the override cannot reveal both panels at once. */");
+  L.push(".case-panel.case-off{display:none}");
+  L.push(".case-lede{font-size:var(--fs-small);color:var(--muted);margin:0 0 14px}");
+  L.push(".case-t{margin:0 0 14px}");
+  L.push(".case-t td.case-k{width:30%}");
+  L.push(".case-h{font-family:var(--font-ui);font-size:var(--fs-label);");
+  L.push("  color:var(--on);margin:20px 0 8px;font-weight:600}");
+  L.push(".case-struct,.case-open{margin:0 0 14px;padding-left:20px}");
+  L.push(".case-struct li,.case-open li{margin:0 0 7px}");
+  L.push(".case-src{font-size:var(--fs-small);color:var(--muted);margin:16px 0 0}");
+  L.push(".case-stamp{margin:18px 0 0;text-align:right}");
+  L.push(".case-stamp .mono{font-size:var(--fs-label);letter-spacing:.08em;color:var(--muted);opacity:.75}");
+  L.push(".case-spine{border:1.5px solid var(--on);border-radius:var(--radius-md);padding:16px 18px;margin:20px 0 0;background:var(--on-bg)}");
+  L.push(".case-spine-h{display:block;font-family:var(--font-ui);font-size:var(--fs-label);");
+  L.push("  color:var(--on);margin:0 0 8px;font-weight:600}");
+  L.push(".case-spine-q{margin:0;font-size:var(--fs-control);line-height:1.55}");
+  L.push(".case-spine-n{margin:10px 0 0;font-size:var(--fs-small);color:var(--muted)}");
   L.push('.case-actions{display:flex;justify-content:flex-end;gap:8px;margin:0 0 10px}');
   L.push('.case-newtab{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.1em;');
   L.push('  text-transform:uppercase;color:var(--on);text-decoration:none;background:none;');
@@ -135,10 +161,9 @@ export function buildBlock() {
   L.push('.case-mk{margin-right:6px;font-size:9px;vertical-align:1px}');
   L.push('/* TAP TARGETS ON A PHONE (P9-RW2-06). At 390px the tabs, the two controls');
   L.push('   above them and Show detail stood 26 to 33px tall, and the foot Close');
-  L.push('   (#caseClose, written after this span) 37px on the hub. The lesson-local');
-  L.push('   .case-tab rule is held the same in all twelve pages by verify-case check 4,');
-  L.push('   so the 40px floor is written here, later in the cascade, at the lessons\'');
-  L.push('   own 640px tap-target query. */');
+  L.push('   (#caseClose, written after this span) 37px on the hub. The 40px');
+  L.push('   floor is written after the layout rules above, at the lessons\' own');
+  L.push('   640px tap-target query. */');
   L.push('@media (max-width:640px){.case-tab,.case-newtab,.case-dtl-btn,#caseClose{min-height:40px}}');
   L.push("/* THE DOCKED PANEL (2026-11-29). The case opens beside the lesson, not over");
   L.push("   it: no backdrop, no veil, and the page behind stays usable. These rules");
@@ -376,16 +401,11 @@ export function buildBlock() {
   L.push('       stays visible. */');
   L.push("    n=copy.querySelectorAll('.case-detail');");
   L.push("    for(i=0;i<n.length;i++)n[i].className='case-detail';");
-  /* P9 S-06: the new tab had dropped the control and kept the map hint's
-     sentence that names it. */
-  L.push('    /* A sentence that points at the Show detail control goes with the');
-  L.push('       control, since the detail is already open here: the map hint');
-  L.push('       keeps its first sentence. A paragraph with nothing left goes too. */');
-  L.push("    n=copy.querySelectorAll('p');");
-  L.push("    for(i=0;i<n.length;i++){if(n[i].textContent.indexOf('Show detail')<0)continue;");
-  L.push("      var s=n[i].textContent.match(/[^.]+\\.?/g)||[],k=[],j;");
-  L.push("      for(j=0;j<s.length;j++)if(s[j].indexOf('Show detail')<0&&/\\S/.test(s[j]))k.push(s[j].replace(/^\\s+|\\s+$/g,''));");
-  L.push("      if(k.length)n[i].textContent=k.join(' ');else n[i].parentNode.removeChild(n[i])}");
+  /* P9 S-06, DW-304: the sentence that names the control is marked .cf-dtl in CASE.md
+     Part L and goes with the control by class, never by cutting text at full stops. */
+  L.push('    /* A sentence that points at the Show detail control goes with it. */');
+  L.push("    n=copy.querySelectorAll('.cf-dtl');");
+  L.push("    for(i=0;i<n.length;i++)n[i].parentNode.removeChild(n[i]);");
   L.push("    n=copy.querySelectorAll('script');");
   L.push('    for(i=0;i<n.length;i++)n[i].parentNode.removeChild(n[i]);');
   L.push("    var css='',sheets=document.querySelectorAll('style');");

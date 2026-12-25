@@ -6,7 +6,7 @@ Four polls, each launched before the on-page step it mirrors. Build and test all
 - **Section:** `s6b`, opens it. **Format:** ranking. **Zoom:** Rank Order, four items.
 - **Question:** Rank the four parts of a prompt by how much each changes whether the answer is correct, most to least.
 - **Options:** Persona (who it writes as) / Task (the one operation) / Context (the facts and the source boundary) / Format (shape, length, structure).
-- **Expected:** Persona last: 162 roles, four model families, 2,410 factual questions, no accuracy gain (Zheng and colleagues 2024; SOURCES `src-zheng-persona`, H). Context first, Task and Format between, is the course's order in the Appendix B3 table: a position, not a measurement.
+- **Expected:** Persona last: 162 roles, four model families, 2,410 factual questions, no accuracy gain (Zheng and colleagues 2024; SOURCES `src-zheng-persona`, H). Context first, Task and Format between, is the course's order in the Appendix B1 table: a position, not a measurement.
 - **Rule:** If more than half rank Persona first or second, read the Zheng result in one breath and run the builder with Persona left at Absent. Otherwise reveal and move on.
 
 ## Poll 2

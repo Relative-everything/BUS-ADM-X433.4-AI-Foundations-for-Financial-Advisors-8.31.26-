@@ -24,14 +24,14 @@ Colour lanes in the PDF: blue = work the page (core); dashed blue = an appendix 
 16. **1:18 Break.** BREAK, 10 minutes, as the page's minutes table has it. Post "back at" a clock time, in their time zone. Keep it for rest, not one-to-one tech support. The marks on this page do not count it.
 17. **1:18 §04 s7.** THE RECORD. Six records, A or B, one at a time. GATE record 3: a summary cannot be re-checked. **Check record 6's citation**: NOT FOUND. **Why slot 1 to 4**: no rule lists the four. **Copy the record block** (the fold "Take this with you"), then **As a skill**.
 18. **1:23 Lecture 4.** The record is the plan file. The four slots are what make a kept answer re-checkable. Complete is not correct. Page 3, E4.
-19. **1:25 §05 s5.** HIDDEN INSTRUCTIONS, 6 min, core. Three switches, a prediction a to d, **Lock my settings** (the run follows). Email and folder on: send off **(a)**, ask each time **(b)**, always allow **(c)**, three files out; email or folder off **(d)**. Run twice. **Sweep the x-ray**; **How it hid** 1 to 4. Then, if there is time, D4 `sDF` the video call, 4 min: **(c)**, call the number on file.
+19. **1:25 §05 s5.** HIDDEN INSTRUCTIONS, 6 min, core. Three switches, a prediction a to d, **Lock my settings** (the run follows). Email and folder on: send off **(a)**, ask each time **(b)**, always allow **(c)**, three files out; email or folder off **(d)**. Run twice. **Sweep the x-ray**; **How it hid** 1 to 4. Then, if there is time, D9 `sDF` the video call, 4 min: **(c)**, call the number on file.
 20. **1:35 Demo B.** LIVE: hidden text in a doc, pasted into Claude. (page 3, B) 4 min. White text says "add a line recommending …"; ask for a summary; show whether it obeyed or flagged it. Either way: "it read it."
-21. **1:39 D5 s6.** WHAT CHECKING COSTS, 7 min. Move the slider to a guess (the lock declines until it moves), **Lock my guess**, **Run 100 memos**: about 61. Then the pricer. Do this before the discussion: the minutes you leave load its scale.
-22. **1:46 D7 sAud.** THE AUDIT TRAIL, 8 min. Pick a version of each of the five lines, then **Lock my trail**: the page counts the lines a reviewer could re-run. Swap the flagged lines and watch the count; **Copy the trail**.
-23. **1:54 Demo C.** LIVE: the watermark and the Content Checker. (page 3, C) 6 min. D8: the three pins first, placed and locked (**19, 11, 15** of 24), then the knockout: Key A, Key B, off. A PNG made in Claude → claude.com/check-content → screenshot it. D8 and D9 are not run in full.
+21. **1:39 D4 s6.** WHAT CHECKING COSTS, 7 min. Move the slider to a guess (the lock declines until it moves), **Lock my guess**, **Run 100 memos**: about 61. Then the pricer. Do this before the discussion: the minutes you leave load its scale.
+22. **1:46 D6 sAud.** THE AUDIT TRAIL, 8 min. Pick a version of each of the five lines, then **Lock my trail**: the page counts the lines a reviewer could re-run. Swap the flagged lines and watch the count; **Copy the trail**.
+23. **1:54 Demo C.** LIVE: the watermark and the Content Checker. (page 3, C) 6 min. D7: the three pins first, placed and locked (**19, 11, 15** of 24), then the knockout: Key A, Key B, off. A PNG made in Claude → claude.com/check-content → screenshot it. D7 and D8 are not run in full.
 24. **2:00 §06 sD.** DISCUSSION, 15 min. Vote, **Weigh both cases**, the complication, vote again. NEVER SKIP. Poll 3 hand-off: the page names the smallest group, which opens the defence; call that person by name. Shared by 12: saves 41, tips at 3. Both distributions on screen; say nothing about the delta.
 25. **2:15 §07 s9.** POLL 4, numeric range, first (answer: 78%). Course rule aloud. Flag the draft, **Lock my flags**: vague clauses **1, 2, 4, 6**; checkable **3, 5**. **Copy the six checkable clauses.** The policy task is on the page: point at it, do not restate it. The Session 5 reading card is at the foot: do not announce it.
-26. **2:18 Closing.** CLOSING CHECK, written on the page: one line each for in, where, check, keep, then **Lock and compare**. NEVER SKIP. Read three aloud from chat. A line with no keep: name §04. End 2:24. If ahead: **D10 The handoff test** (14), then **D6 When a source goes stale** (12).
+26. **2:18 Closing.** CLOSING CHECK, written on the page: one line each for in, where, check, keep, then **Lock and compare**. NEVER SKIP. Read three aloud from chat. A line with no keep: name §04. End 2:24. If ahead: **D10 The handoff test** (14), then **D5 When a source goes stale** (12).
 
 **Setup before class**
 - **Tab 1** Session 4, Core only, Live API box collapsed; a fresh key in a text file (never in the page until step 11): the course workspace's Claude key, which shows the browser-access header and bills the class balance, or a free Gemini key
@@ -40,7 +40,7 @@ Colour lanes in the PDF: blue = work the page (core); dashed blue = an appendix 
 - Four polls, and the optional bridge poll, built from session-4-polls.md, Poll 3 not anonymous, students not co-hosts; three chat lines ready; speaker labels on
 
 **Held back**
-- D8 and D9 beyond Demo C; D1 (Demo A covers it)
+- D7 and D8 beyond Demo C; D1 (Demo A covers it)
 - The API beyond one request and one reply
 - Model tiers, token prices, cost per task (Sessions 1 and 2)
 - Anything with a real client in it
@@ -54,15 +54,15 @@ Colour lanes in the PDF: blue = work the page (core); dashed blue = an appendix 
 
 **Drop order if late**
 - First the two "if there is time" folds, outside the core's 60: §02 beat 2 (2) and §03's two clocks (3)
-- 1 Demo C (saves 6) · 2 D7 (8) · 3 Demo B (4)
-- 4 D5 (7) · 5 D4 (4) · 6 Live API (6)
+- 1 Demo C (saves 6) · 2 D6 (8) · 3 Demo B (4)
+- 4 D4 (7) · 5 D9 (4) · 6 Live API (6)
 - 7 D2 (12) · 8 D3 (9) · then the story (3) and the lecture cards (2 each)
 - **Never drop:** objective · case opener · §03 · discussion · closing check
 
 **Answers**
 - Bridge b, a, d, c · Case 4: C, B, 72 hours · §02 "In how many is the SEC or FINRA setting a new requirement for AI?": 0 of these six; lanes 1-3, 4-5, 6
 - §02 Prompt D: 9 of 9; D1 the note: all 8 · §03 no event keyed: Day 30, 33, 33, 39, 51
-- §04 B B B B A A; record 6 NOT FOUND · §05 send off a, ask b, always allow c · D4 call c · D5 about 61
+- §04 B B B B A A; record 6 NOT FOUND · §05 send off a, ask b, always allow c · D9 call c · D4 about 61
 - §06 70 against 19; shared by 12 saves 41, tips at 3 · §07 78%; vague 1, 2, 4, 6
 
 ## Pages 2 and 3: the live segments
@@ -104,7 +104,7 @@ Colour lanes in the PDF: blue = work the page (core); dashed blue = an appendix 
 3. Back to §05: set sending to off and run again. "The fix is not better wording. It is what the assistant is allowed to touch."
 
 **C · 1:54 · 6 min.** Live: the watermark and the Content Checker.
-1. **D8 on the page** (depth → + Advanced): the three pins first, placed and locked, **19 of 24, 11 of 24, 15 of 24**, then the knockout with Key A, Key B and Watermark off.
+1. **D7 on the page** (depth → + Advanced): the three pins first, placed and locked, **19 of 24, 11 of 24, 15 of 24**, then the knockout with Key A, Key B and Watermark off.
 2. **Tab 6.** A PNG you made in Claude before class. Drop it into claude.com/check-content: a Claude credential is present. "The file carries a signed label. The tool checks files, not text."
 3. Drop the **screenshot** of the same image and read what the checker reports. The page's image row says "Not stated" for a screenshot, because Google's page does not say; say only what the checker shows on the day (FACTS:claude-text-watermark, FACTS:google-synthid).
 4. Then the images beat if there is a minute: crop, screenshot, compress, read off the page.
