@@ -91,3 +91,13 @@ Files this adds to the plan: `docs/design/meridian/assets/scene.js`, one injecto
 - **Two dashes stay in Session 1** as empty cells of the new table, where the old panel had them, so the recorded A9 baseline did not move.
 - `docs/design/meridian/assets/components.css` gained the shared scene rules; `scripts/build-scene.mjs` and `scripts/test-scene.mjs` are the injector and the test.
 - **Text cuts beyond the scenes:** 44 source notes of 40 words or more now fold under "Sources and notes" (3,799 words, every citation kept); 14 long paragraphs shortened; the handoff package's twelve headings, the caching prices, the six benchmark kinds and the vendors' sentences in Appendix D2 fold.
+
+**Steps 2, 3 and 5 (`ed09adc`).** As planned, with these additions: the case pages' hand-off links open the top of the session (decision 6.9), so `docs/next-term/checks.mjs` line 33 asserts the new target; the 27 case-viewer rules moved into `inject-case.mjs`, so check 4 of `verify-case.mjs` was rewritten to look there; Session 2's three appendix sections, Session 4's six and Session 5's ten were renumbered with every citation.
+
+**Step 10 grew.** The instructor's answers of 2026-12-12, on a published page this plan had not read when it was written, settled 62 questions, the tax, legal and regulatory ones among them. Those marked accepted were applied as accepted; the rest as provisional defaults (`c352c95`, `83ce007`; D-396 to D-457). Files this added: `PEDAGOGY.md` (v2.2: the break rows accepted 2026-12-12, the one-task-per-section rule a provisional default), `CASE.md` parts A, E and L, `scripts/build-case.mjs`, `docs/next-term/readings.json`.
+
+**One expected value changed on instruction.** The room left in the 24% bracket is $166,780, measured from ordinary income (decision 6.4, accepted): $403,550 less ($240,870 less $4,100 of qualified dividends). The formulas in `build-case.mjs` and `verify-migration.mjs` changed with it.
+
+**Step 7 (`6aae7f2`).** The handouts are generated rather than re-exported, because hand-kept copies had drifted twice: `scripts/build-handouts.mjs` and `instructor-notes/handouts.json` are new.
+
+**Step 9.** The changelog keeps the summary entry of 2026-12-12; the long draft stays as history (D-395).

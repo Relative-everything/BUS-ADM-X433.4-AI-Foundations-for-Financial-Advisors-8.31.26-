@@ -10,11 +10,76 @@ Format: `## YYYY-MM-DD` with changes grouped by session.
 
 ---
 
+## 2026-12-25 · One thing to turn, stretch or cut in every lesson; shorter pages; 62 open decisions applied
+
+Records in `docs/changes/2026-12-25-audit-and-deferred-work/`; decisions D-384 to D-469; register rows
+DW-319 to DW-321 opened and 79 closed.
+
+### All sessions and case pages
+
+- **Every lesson has one signature interaction**, drawn on the page and worked by touch, mouse or
+  keyboard. You commit to an answer first, then see what it does.
+- **Less to read.** The words on screen fall about 8% across the six lessons. Long source notes fold
+  under "Sources and notes", and every citation is kept.
+- **Appendices are numbered in the order you meet them** on Sessions 2, 4 and 5.
+- **Shift+U hides at one width** (under 860 px) on every page, and case pages have it too.
+- **Openers say what to do if you have done the case page already**: answer again from memory.
+- **Every lesson's top bar links to the course home.**
+
+### Session 0.1
+
+- Lift the layers to see what sits in front of a new chat, in four kinds of chat.
+- What a usage credit is now has a source.
+
+### Session 1 and Case 1
+
+- Retitled "Prediction, Confident Errors, and What Never Enters a Tool".
+- Turn a landscape of next words and temperatures: no temperature puts the true name first.
+- The vendor-definition question has a key: two Cole documents fall outside the policy, one inside.
+- Case 1 has a glossary, and its summary's second unsupported sentence is marked.
+- The fiduciary duty, the Medicare surcharge and the age-75 rule each cite their source.
+
+### Session 2 and Case 2
+
+- Stretch a box of tokens, price and tries: its volume is the bill.
+- The Roth conversion email's claims B and C are closed with the statute, Notice 2010-84 and the
+  Illinois publication.
+
+### Session 3 and Case 3
+
+- Tilt a map to find each passage's date. A date floor fixes this question and drops the 2009
+  beneficiary form.
+- What must be written down now rests on Rule 204-2 and the SEC's proposal of 10 December 2026.
+- One recall question now reaches back to Session 1.
+
+### Session 4 and Case 4
+
+- Turn an email edge-on to find the instruction hidden behind it.
+- The breach clock accepts the cautious start as well as the latest one, and says why.
+- Colorado's act carries its exceptions. Three vendor settings are in the facts registry.
+- One recall question now reaches back to Session 2.
+
+### Session 5 and Case 5
+
+- Cut a block of 160 test results by round or by check: 92% pass, and all 13 failures are one check.
+- The design board has six choices, and three slots stay empty. The empty slots no longer give
+  themselves away.
+- A learner working alone gets a 12-minute version of the discussion.
+
+### Case facts, hub and instructor material
+
+- **Correction:** the room left in the 24% bracket is $166,780, measured from ordinary income. The
+  $4,100 of qualified dividends is taxed at its own rate on top.
+- The hub's Case facts strip stays visible on tablets, and two session cards name what their
+  opening questions cover.
+- The four printed handouts are generated from their text and checked before each push.
+- PEDAGOGY 2.2: breaks, minutes held back, one task per section, two pages with a live console.
+
 ## 2026-12-12 · Every lesson and case page rebuilt for the 2027 term: you commit to an answer, then see the key
 
 Records in `docs/changes/2026-12-07-semester-overhaul/`; decisions D-157 to D-383; register rows
-DW-218 and DW-224 to DW-318. This is a summary; the page-by-page entry is drafted in that folder
-(`changelog-draft.md`) and will replace it (DW-317).
+DW-218 and DW-224 to DW-318. This is a summary; a page-by-page draft is in that folder
+(`changelog-draft.md`).
 
 ### All sessions and case pages
 

@@ -401,7 +401,7 @@ Help improve Claude, waits on C05.
 - Record: Pass D tax list (`b0f2f9a`, extended in `d294b9a` with the B10 cards and
   the glossary rows); Pass I legal list (`299ae02`).
 
-**2.4 Appendix terms: one device on every lesson?** (DW-293; DW-242)
+**2.4 Appendix terms: one device on every lesson?** (DW-293; DW-242 is met by Pass I, note of 2026-12-25)
 - Question, as Pass I put it: "Session 2 and Session 3 now carry an 'Appendix terms'
   block, each row tagged with its section; Session 1 still lists its thirty appendix
   terms in section lines. Should Session 1 move to the block too?"
@@ -692,7 +692,7 @@ print the teaching aid's `.md` (D-353).
   Colorado clause's first words; `s9`'s policy clause 4; the `s0` zoom line; D2's
   personal-plan line; and, on Case 4, the vendor clock's bar labels, lane 2 of the
   basis sort and row 3 of 2b. Each is quoted there with the text it relies on. Its
-  list of sentences still to verify is the four above.
+  list of sentences still to verify has three of the four above (not the Marketing Rule attribution) and adds the Illinois sentence on Case 4.
 - Record: Pass F legal list (`64dd94b`); Pass K legal list (`cd09ab6`).
 
 **4.8 Session 4's Live API note: may the next fence edit say §02?** (DW-230)
@@ -893,6 +893,7 @@ rewritten text before printing (open item 8; DW-244, checklist item 21).
   and each case page's "The lesson opens on these same ..." line names the bridge
   first, for example on Case 4: "The lesson opens with four questions on Session 3,
   then these same three questions, and then teaches the method...".
+- (Note of 2026-12-25: Case 1 already named the four recall questions first and Case 5 worded it its own way, so three pages needed the edit, not five. All links now open the top of the session.)
 - Evidence: all five case pages link to `#sCase`, and each says "The lesson opens on
   these same ..." (WC-01, at `8832580`). A learner who follows Case 4's button lands
   below Session 4's bridge and four-stop frame, and nothing on screen says they were
