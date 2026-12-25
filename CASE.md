@@ -326,7 +326,7 @@ Wages $330,000, less payroll savings of $65,000 to the retirement plans and $8,7
 | **Adjusted gross income** | **$273,070** | |
 | Standard deduction | ($32,200) | Itemizing would give about $31,400 (property tax $13,400, Illinois income tax $12,641, mortgage interest about $5,330), so the standard deduction is taken |
 | **Taxable income** | **$240,870** | of which $4,100 qualified dividends |
-| Federal income tax | **$42,636** | $2,480 + $9,120 + $24,332 on the first $211,400; 24% on the next $25,370 of ordinary income ($6,089); 15% on $4,100 of qualified dividends ($615). Marginal rate **24%**; the 24% bracket has $162,680 of room above them |
+| Federal income tax | **$42,636** | $2,480 + $9,120 + $24,332 on the first $211,400; 24% on the next $25,370 of ordinary income ($6,089); 15% on $4,100 of qualified dividends ($615). Marginal rate **24%**; the 24% bracket runs to $403,550 of ordinary income, $166,780 above the $236,770 they have; the $4,100 of qualified dividends sit on top, still at 15% |
 | Illinois income tax | **$12,641** | 4.95% x ($273,070 less four exemptions at $2,925 and the $6,000 529 subtraction = $255,370) |
 | Payroll taxes | **$25,217** | Social Security $8,990 (Meg) + $10,928 (David: $185,000 less the $8,750 cafeteria-plan HSA contribution is $176,250, under the $184,500 base); Medicare $4,658 on $321,250; additional Medicare $641 on $71,250 over $250,000 |
 | Roth IRA eligibility | **None** | MAGI $273,070 exceeds $252,000. Meg can make a non-deductible IRA contribution and convert it (she holds no pre-tax IRA); David cannot do so cleanly while the $210,000 rollover IRA exists (§E.1, aggregation), unless the plan's roll-in feature (§B.2) is used first. The file records the mechanics and recommends nothing |
@@ -661,9 +661,6 @@ The balance sheet by owner and the clock table render as HTML tables below each 
   <path class="cf-line" d="M470 153 L490 153"/>
   <path class="cf-line" d="M135 106 L135 130"/>
   <path class="cf-line" d="M585 106 L585 130"/>
-  <path class="cf-line" d="M135 226 L135 330"/>
-  <path class="cf-line" d="M585 288 L585 330"/>
-  <path class="cf-line" d="M360 288 L360 330"/>
   <rect class="cf-box" x="40" y="330" width="150" height="44" rx="6"/>
   <text class="cf-t" x="52" y="348">Emma, 21</text>
   <text class="cf-s" x="52" y="364">graduates May 2027</text>

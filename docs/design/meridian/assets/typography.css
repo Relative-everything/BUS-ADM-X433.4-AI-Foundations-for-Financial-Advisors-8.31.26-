@@ -39,6 +39,8 @@ section.slide{padding:clamp(44px,6vw,74px) 0;border-bottom:1px solid var(--line)
   padding:0 var(--space-4);font-family:var(--font-ui)}
 #topbar .ttl,#topbar .tb-l{font-size:var(--fs-small);font-weight:600;color:var(--on-chrome);
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-right:auto}
+#topbar a.ttl{text-decoration:none;line-height:40px}
+#topbar a.ttl:hover{text-decoration:underline}
 #topbar .ttl i,#topbar .tb-l i{font-style:normal;font-weight:500;color:var(--chrome-muted)}
 #pnum{font-size:var(--fs-label);color:var(--chrome-muted);white-space:nowrap;font-weight:600}
 #ptrack{flex:1}

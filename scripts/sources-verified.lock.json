@@ -1,7 +1,7 @@
 {
   "note": "NOTARISED. Every last_verified date in SOURCES.md, frozen. build-sources.mjs recomputes this digest on every parse and refuses to build if a date moved. Only scripts/attest-verified.mjs writes this file, and only at an interactive terminal. Do not hand-edit: a hand edit here and a matching hand edit in SOURCES.md is the one thing this pair cannot catch, and it is a lie about a human having read a source.",
   "updated_by": "--sync (records with an empty last_verified only)",
-  "digest": "c7f0dedfe0046559f6f1240017dcb7db8fae91a4ae3b58d2d7afeae8403630ae",
+  "digest": "5822eecfa0f1f079427944ea5c147385d3dcc262ee03ccf13512559d1af27e02",
   "entries": {
     "src-0din-gemini": {
       "last_verified": "",
@@ -203,6 +203,10 @@
       "last_verified": "",
       "verified_by": ""
     },
+    "src-chatgpt-finances": {
+      "last_verified": "",
+      "verified_by": ""
+    },
     "src-chatgpt-index": {
       "last_verified": "",
       "verified_by": ""
@@ -280,6 +284,10 @@
       "verified_by": ""
     },
     "src-claude-research": {
+      "last_verified": "",
+      "verified_by": ""
+    },
+    "src-claude-retention": {
       "last_verified": "",
       "verified_by": ""
     },
@@ -604,6 +612,10 @@
       "verified_by": ""
     },
     "src-openai-provenance": {
+      "last_verified": "",
+      "verified_by": ""
+    },
+    "src-openai-retention": {
       "last_verified": "",
       "verified_by": ""
     },

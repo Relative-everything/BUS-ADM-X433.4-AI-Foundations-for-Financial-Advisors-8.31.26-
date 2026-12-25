@@ -307,3 +307,10 @@ repository, the register row it names holds that change.
     at the foot of the page. Both should answer a fingertip without zooming;
     headless Chromium measured both at 40 px or more and cannot test a finger.
     (Pass RH proposed checklist item 2.)
+39. **The three-sources requirement.** If the final project still asks for three
+    sources, say so in the syllabus and on the course site: no served page
+    carries it. (Decision 3.3 of 2026-12-12, DW-249.)
+40. **ChatGPT's client-linked accounts.** The week before Session 5, re-read
+    OpenAI's "Finances in ChatGPT" article (FACTS `chatgpt-finances`) with
+    Claude's Personal Finance article: plans, and what a client can link.
+    (Decision 5.6 of 2026-12-12, DW-263.)

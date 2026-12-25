@@ -309,7 +309,7 @@ F.mortgageInterest = moneyIn(mm(cell('E.3', 'Standard deduction', 2), /mortgage 
 F.taxableIncome = moneyIn(cell('E.3', 'Taxable income'), 'taxableIncome');
 F.fedTax        = moneyIn(cell('E.3', 'Federal income tax'), 'fedTax');
 F.marginalRate  = pctIn(mm(cell('E.3', 'Federal income tax', 2), /Marginal rate (\d+%)/, 'cell'), 'marginalRate');
-F.bracketRoom   = moneyIn(mm(cell('E.3', 'Federal income tax', 2), /has (\$[0-9,]+) of room/, 'cell'), 'bracketRoom');
+F.bracketRoom   = moneyIn(mm(cell('E.3', 'Federal income tax', 2), /of ordinary income, (\$[0-9,]+) above/, 'cell'), 'bracketRoom');
 F.ilTax         = moneyIn(cell('E.3', 'Illinois income tax'), 'ilTax');
 F.payrollTaxes  = moneyIn(cell('E.3', 'Payroll taxes'), 'payrollTaxes');
 F.niit          = moneyIn(cell('E.3', 'Net investment income tax', 1), 'niit');
@@ -450,7 +450,7 @@ const checks = [
   ['AGI',                 F.wages - F.preTaxDeductions + F.investmentIncome, F.agi],
   ['taxable income',      F.agi - F.stdDeduction, F.taxableIncome],
   ['federal tax',         Math.round(ordinaryTax(F.taxableIncome - F.qualDividends) + 0.15 * F.qualDividends), F.fedTax],
-  ['24% room',            F.bracket24 - F.taxableIncome, F.bracketRoom],
+  ['24% room',            F.bracket24 - (F.taxableIncome - F.qualDividends), F.bracketRoom],
   ['NIIT',                Math.round(0.038 * Math.min(F.investmentIncome, F.agi - F.niitThreshold)), F.niit],
   ['Illinois tax',        Math.round(F.ilRate / 100 * (F.agi - 4 * F.ilExemption - F.contrib529)), F.ilTax],
   ['payroll taxes',       Math.round(0.062 * F.megW2 + 0.062 * Math.min(F.davidW2 - F.hsaEmployee, F.ssWageBase) + 0.0145 * (F.wages - F.hsaEmployee) + 0.009 * (F.wages - F.hsaEmployee - F.addlMedicareThreshold)), F.payrollTaxes],

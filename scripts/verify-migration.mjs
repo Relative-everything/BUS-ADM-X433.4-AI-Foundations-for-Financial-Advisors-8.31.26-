@@ -482,7 +482,7 @@ for (const [id, name, rxs] of [
   eq('deferral', F.deferralLimit + F.catchUp, F.megDeferral);
   eq('AGI', F.wages - F.preTaxDeductions + F.investmentIncome, F.agi);
   eq('taxable income', F.agi - F.stdDeduction, F.taxableIncome);
-  eq('24% room', F.bracket24 - F.taxableIncome, F.bracketRoom);
+  eq('24% room', F.bracket24 - (F.taxableIncome - F.qualDividends), F.bracketRoom);
   eq('Illinois tax', Math.round(F.ilRate / 100 * (F.agi - 4 * F.ilExemption - F.contrib529)), F.ilTax);
   eq('after-tax cash', F.wages - F.megDeferral - F.davidDeferral - F.hsaEmployee - F.fedTax - F.niit - F.ilTax - F.payrollTaxes, F.afterTaxCash);
   eq('mortgage annual', F.mortgagePayment * 12, F.mortgageAnnual);

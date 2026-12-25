@@ -1342,6 +1342,23 @@
   "notes": "Created 2026-12-07 at the request of the Session 5 interaction design (its \"client-linked-finance-tools, one record per vendor\"), from P2-anthropic B9 (page HTML read); the registry pass re-read the article's markdown the same day and found the quoted sentences. Also on the page: \"Claude uses Plaid\"; for investment accounts \"each holding's name, quantity, price, value, and cost\"; \"When you chat with Claude in the Personal Finance hub, those conversations aren't used to train our models. For anything you share with Claude outside the hub, your privacy settings apply.\"; \"Once Claude has used your linked accounts in Personal Finance in a chat, it's designed not to save anything from that chat to memory or search that chat later.\" The article carries no launch date; the changelog entry the practice-shifts research read dates the beta 5 November 2026. This is a consumer feature, so it bears on what a client brings to a meeting, not on an adviser's own tools. NO RECORD exists for the OpenAI counterpart (\"Finances in ChatGPT\"): help.openai.com article 20001222 was not opened by the research (search summaries only), so nothing about it may be printed from this registry. SOURCES: src-claude-personal-finance."
  },
  {
+  "id": "chatgpt-finances",
+  "statement": "Finances in ChatGPT: who has it and what a client can link",
+  "value": "\"Finances is available in the U.S. to Free, Go, Plus, and Pro users on web, iOS, and Android.\"; \"You can connect financial accounts through Plaid and credit report data through Experian.\"; \"ChatGPT is not a fiduciary, registered investment adviser, broker-dealer, tax preparer, or law firm.\"",
+  "unit": "",
+  "applies_to": [
+   "session-5"
+  ],
+  "source_url": "https://help.openai.com/en/articles/20001222",
+  "source_title": "Finances in ChatGPT (OpenAI Help Center)",
+  "retrieved": "2026-12-25",
+  "confidence": "H",
+  "volatility": "high",
+  "reverify_before": "term-start",
+  "retired_values": [],
+  "notes": "Created 2026-12-25 on decision 5.6 of 2026-12-12 (DW-263). Page read in full. The same page describes Tax Checkup, which no lesson names. SOURCES: src-chatgpt-finances."
+ },
+ {
   "id": "agent-skills-standard",
   "statement": "Agent Skills: an open standard, and who governs it",
   "value": "Anthropic donated Agent Skills to the Agentic AI Foundation on 2026-10-22: \"the open standard that gives AI agents specialized knowledge and workflows\"; \"More than 70 agent platforms, including ChatGPT, Cursor, GitHub Copilot, and VS Code, have integrated Agent Skills since we published the standard in December 2025.\"; \"A skill is a folder containing a SKILL.md file that teaches an agent a specific task or domain, along with any scripts or reference material it needs.\"",
