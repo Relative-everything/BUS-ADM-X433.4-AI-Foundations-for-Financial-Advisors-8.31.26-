@@ -163,7 +163,7 @@
    "cache read is 5% on every model",
    "cache read at 50%"
   ],
-  "notes": "Fetched in full 2026-10-11. The Fall 2026 correction \"a cache read is 10% of base input, not 5%\" is itself model-specific now: 10% is the default, 5% on Opus 5.5 and Sonnet 5.5, 2.5% on Fable 5.1. Multipliers stack with the batch discount and the US-only inference_geo 1.1x. Re-fetched in full 2026-11-14: Fable 5.2 and Mythos 5.2 join the 0.025x row. Re-read in full 2026-12-07 (P2-anthropic): unchanged. Fable 5 and Mythos 5 (no point release) stay at the standard 0.1x."
+  "notes": "Fetched in full 2026-10-11. The Fall 2026 correction \"a cache read is 10% of base input, not 5%\" is itself model-specific now: 10% is the default, 5% on Opus 5.5 and Sonnet 5.5, 2.5% on Fable 5.1. Multipliers stack with the batch discount and the US-only inference_geo 1.1x. Re-fetched in full 2026-11-14: Fable 5.2 and Mythos 5.2 join the 0.025x row. Re-read in full 2026-12-07 (P2-anthropic): unchanged. Fable 5 and Mythos 5 (no point release) stay at the standard 0.1x. 2026-12-25 (DW-243): kept for session-2 because its instructor card or the corrections register uses it; no chip on the page cites it."
  },
  {
   "id": "claude-context-window",
@@ -335,6 +335,23 @@
   "notes": "Fetched in full 2026-10-27 by the bibliography audit. Until then Sessions 1 and 4 stated a blanket 30-day API retention, which the page no longer says: content is not retained by default and the Covered Models are the 30-day exception (Help Center 15425996, effective 9 June 2026). The commercial data retention policy the page links (privacy.claude.com article 7996866) was unreachable from the build. Enterprise custom retention (30 days minimum, default indefinite) is Help Center 10440198 and covers claude.ai chats, not the API. Re-fetched in full 2026-11-14: Fable 5.2 and Mythos 5.2 were designated Covered Models on 9 November 2026 (Help Center 15425695); the rest of the page is unchanged. Re-read in full 2026-12-07 (P2-anthropic): the quoted sentences are unchanged. Two things to know. (1) The page now opens with three arrangements, \"legacy zero data retention (Legacy ZDR), HIPAA readiness, and Enterprise Frontier Safeguards (EFS ZDR)\", and \"EFS ZDR is in beta\"; what this value calls Zero Data Retention is the page's Legacy ZDR. (2) The Privacy Center article that was unreachable in October (privacy.claude.com article 7996866) is readable now and says \"For Anthropic API users, we automatically delete inputs and outputs on our backend within 30 days of receipt or generation\", with exceptions; the developer page says \"not retained by default\". Both are Anthropic's own pages and can be reconciled, but a flat \"the API keeps nothing\" outruns the Privacy Center, and the retired string \"30 days standard on the API\" was close to the Privacy Center's own wording. Which sentence the pages use is an instructor decision; the retired strings are left as they were."
  },
  {
+  "id": "claude-dpa-breach-notice",
+  "statement": "Anthropic Data Processing Addendum: breach notice to a commercial customer",
+  "value": "\"Anthropic will notify Customer in writing without undue delay, but in any event within 48 hours, after becoming aware of any Security Breach\"",
+  "unit": "",
+  "applies_to": [
+   "session-4"
+  ],
+  "source_url": "https://www.anthropic.com/legal/data-processing-addendum",
+  "source_title": "Data Processing Addendum, section G.1 (Anthropic)",
+  "retrieved": "2026-12-25",
+  "confidence": "H",
+  "volatility": "high",
+  "reverify_before": "term-start",
+  "retired_values": [],
+  "notes": "Created 2026-12-25 (DW-259): the vendor settings on Case 4 and Session 4 had source records and no FACTS record. Page read live that day and the quoted lines found. SOURCES: src-anthropic-dpa."
+ },
+ {
   "id": "claude-text-watermark",
   "statement": "Claude text watermark and file content credentials",
   "value": "Claude text output carries a statistical watermark (announced 2026-08-14, future and supported models); it does not identify individual users and adds no hidden characters; supported files (.png, .jpg, .svg) carry a C2PA content credential with no identifying information",
@@ -470,6 +487,40 @@
   "notes": "Primary-domain snippets only (host unreachable from the build container). The Google One page also lists a $9.99 AI Plus (2 TB) variant and shows Pro at $199.99 per year, so \"$199.99\" is ambiguous without the period. Read 2026-12-07 by the registry pass (gemini.google/subscriptions answered a plain fetch once the host was allowed; P2-other-vendors had only snippets): Free \"$0 per month with a Google Account\"; Google AI Plus \"$4.99 per month\" with 400 GB; Google AI Pro \"$19.99 per month\" with 5 TB; Google AI Ultra \"$99.99 per month $199.99 per month 5x 20x\". Unchanged, so M becomes H. The page names Gemini 4 Hydrogen on Plus, Gemini 4 Neon on Pro and Gemini 4 Carbon on Ultra. The $9.99 2 TB variant noted above was not on the page."
  },
  {
+  "id": "gemini-consumer-history",
+  "statement": "Gemini on a personal Google account: History default, auto-delete and what stays",
+  "value": "\"If you're 18 or over, History is on by default.\"; \"Gemini history older than 18 months is auto-deleted by default.\"; with History off, \"future chats will still be saved for around 2 months\"; reviewed chats \"are retained for up to three years\"",
+  "unit": "",
+  "applies_to": [
+   "session-4"
+  ],
+  "source_url": "https://support.google.com/gemini/answer/13594961",
+  "source_title": "Gemini Apps Privacy Hub and help answer 13278892 (Google)",
+  "retrieved": "2026-12-25",
+  "confidence": "H",
+  "volatility": "high",
+  "reverify_before": "term-start",
+  "retired_values": [],
+  "notes": "Created 2026-12-25 (DW-259): the vendor settings on Case 4 and Session 4 had source records and no FACTS record. Page read live that day and the quoted lines found. SOURCES: src-gemini-privacy."
+ },
+ {
+  "id": "gemini-workspace-training",
+  "statement": "Google Workspace: whether Gemini content trains models",
+  "value": "\"Your content is not human reviewed or otherwise used for Generative AI model training outside your domain without permission.\"; \"Workspace does not use customer data for training models without customer's prior permission or instruction.\"",
+  "unit": "",
+  "applies_to": [
+   "session-4"
+  ],
+  "source_url": "https://knowledge.workspace.google.com/admin/generative-ai/generative-ai-in-google-workspace-privacy-hub",
+  "source_title": "Generative AI in Google Workspace Privacy Hub (Google)",
+  "retrieved": "2026-12-25",
+  "confidence": "H",
+  "volatility": "high",
+  "reverify_before": "term-start",
+  "retired_values": [],
+  "notes": "Created 2026-12-25 (DW-259): the vendor settings on Case 4 and Session 4 had source records and no FACTS record. Page read live that day and the quoted lines found. SOURCES: src-gemini-workspace."
+ },
+ {
   "id": "gemini-4-model-ids",
   "statement": "Gemini 4 model names and ids, and the deprecation of Gemini 4 Argon",
   "value": "Gemini 4 Carbon (gemini-4-carbon), Gemini 4 Neon (gemini-4-neon), Gemini 4 Hydrogen (gemini-4-hydrogen); Gemini 4 Argon (gemini-4-argon) is deprecated: \"Effective December 15, 2026, it will no longer be available to select in Google AI Studio. API requests to gemini-4-argon will automatically route to gemini-4-carbon at Gemini 4 Carbon rates.\"",
@@ -547,7 +598,7 @@
    "the LMArena leaderboard",
    "on LMArena"
   ],
-  "notes": "arena.ai is unreachable from the build container; the date comes from the blog post's search metadata. A historical \"formerly LMArena\" is fine; a present-tense LMArena is not. Read in full 2026-12-07 (P2-benchmarks): the blog post is readable (only the leaderboard paths refuse) and says \"Published on 28 Jan 2026 / Last updated on 28 Jan 2026 / LMArena is now Arena\" and \"Now available at: arena.ai.\" M becomes H; the unreachable-host note above no longer applies to this URL."
+  "notes": "arena.ai is unreachable from the build container; the date comes from the blog post's search metadata. A historical \"formerly LMArena\" is fine; a present-tense LMArena is not. Read in full 2026-12-07 (P2-benchmarks): the blog post is readable (only the leaderboard paths refuse) and says \"Published on 28 Jan 2026 / Last updated on 28 Jan 2026 / LMArena is now Arena\" and \"Now available at: arena.ai.\" M becomes H; the unreachable-host note above no longer applies to this URL. 2026-12-25 (DW-243): kept for session-2 because its instructor card or the corrections register uses it; no chip on the page cites it."
  },
  {
   "id": "leaderboard-snapshot-arena",
@@ -945,7 +996,7 @@
    "input box is called the context window",
    "the box you type in is the context window"
   ],
-  "notes": "Fetched in full 2026-10-11. The page says \"reference\", not \"attend to\", and never mentions an input box; the contrast is the course's own framing. The Fall 2026 class heard the box called the window in Sessions 1 and 2. Re-fetched in full 2026-11-14: unchanged. Re-read in full 2026-12-07 (P2-anthropic): unchanged. The same page now names context rot: \"more context isn't automatically better. As token count grows, accuracy and recall degrade, a phenomenon known as context rot.\""
+  "notes": "Fetched in full 2026-10-11. The page says \"reference\", not \"attend to\", and never mentions an input box; the contrast is the course's own framing. The Fall 2026 class heard the box called the window in Sessions 1 and 2. Re-fetched in full 2026-11-14: unchanged. Re-read in full 2026-12-07 (P2-anthropic): unchanged. The same page now names context rot: \"more context isn't automatically better. As token count grows, accuracy and recall degrade, a phenomenon known as context rot.\" 2026-12-25 (DW-243): kept for session-2 because its instructor card or the corrections register uses it; no chip on the page cites it."
  },
  {
   "id": "tcja-enactment",
@@ -966,7 +1017,7 @@
    "TCJA in 2016",
    "Tax Cuts and Jobs Act of 2016"
   ],
-  "notes": "congress.gov snippets only (host unreachable). The short title \"Tax Cuts and Jobs Act\" was struck before passage; the enrolled law is headed Public Law 115-97, Dec. 22, 2017. Said as 2016 in Session 5 of Fall 2026. Read at the source 2026-12-07 (P2-regulation), so M becomes H and the record is repointed from congress.gov, which this build could not reach, to the authenticated text on govinfo.gov: \"Public Law 115-97 115th Congress ... <<NOTE: Dec. 22, 2017 - [H.R. 1]>>\" and \"Approved December 22, 2017.\" The enrolled text opens at \"SECTION 11000. SHORT TITLE, ETC.\" with no \"Tax Cuts and Jobs Act\" short title."
+  "notes": "congress.gov snippets only (host unreachable). The short title \"Tax Cuts and Jobs Act\" was struck before passage; the enrolled law is headed Public Law 115-97, Dec. 22, 2017. Said as 2016 in Session 5 of Fall 2026. Read at the source 2026-12-07 (P2-regulation), so M becomes H and the record is repointed from congress.gov, which this build could not reach, to the authenticated text on govinfo.gov: \"Public Law 115-97 115th Congress ... <<NOTE: Dec. 22, 2017 - [H.R. 1]>>\" and \"Approved December 22, 2017.\" The enrolled text opens at \"SECTION 11000. SHORT TITLE, ETC.\" with no \"Tax Cuts and Jobs Act\" short title. 2026-12-25 (DW-243): kept for session-2 because its instructor card or the corrections register uses it; no chip on the page cites it."
  },
  {
   "id": "portability-late-election",
@@ -1098,7 +1149,7 @@
    "0.75 words per token",
    "three quarters of an English word"
   ],
-  "notes": "Primary page fetched in full 2026-10-12: \"Claude 4.7 and later models and Claude Mythos Preview use a newer tokenizer that contributes to their improved performance on a wide range of tasks. This tokenizer produces approximately 30% more tokens for the same text.\" The old 0.75 words-per-token rule of thumb predates it and is retired as a stated rule; the context-window record carries the 555,000 words per 1M tokens note. Re-fetched in full 2026-11-14: unchanged. Re-read in full 2026-12-07 (P2-anthropic): unchanged, and the page adds \"Claude Sonnet 4.6 and earlier models use the previous tokenizer.\""
+  "notes": "Primary page fetched in full 2026-10-12: \"Claude 4.7 and later models and Claude Mythos Preview use a newer tokenizer that contributes to their improved performance on a wide range of tasks. This tokenizer produces approximately 30% more tokens for the same text.\" The old 0.75 words-per-token rule of thumb predates it and is retired as a stated rule; the context-window record carries the 555,000 words per 1M tokens note. Re-fetched in full 2026-11-14: unchanged. Re-read in full 2026-12-07 (P2-anthropic): unchanged, and the page adds \"Claude Sonnet 4.6 and earlier models use the previous tokenizer.\" 2026-12-25 (DW-243): kept for session-2 because its instructor card or the corrections register uses it; no chip on the page cites it."
  },
  {
   "id": "aa-frontier-scatter-2026-07",
@@ -1197,7 +1248,7 @@
   "volatility": "high",
   "reverify_before": "each-session",
   "retired_values": [],
-  "notes": "Created 2026-12-07 from P2-other-vendors (pricing, models and changelog pages read in full, raw HTML searched). Flagship table, verbatim, columns Input, Output, Cached input, 30m write, 12h write: \"gpt-6.2-astra $8.00 $40.00 $0.40 $10.00 $20.00\", \"gpt-6.2-sol $2.00 $10.00 $0.10 $2.50 $5.00\", \"gpt-6-astra $10.00 $50.00 $1.00 $12.50 $25.00\", \"gpt-6.1-sol $2.00 $10.00 $0.10 $2.50 $5.00\". Models page: gpt-6.1-terra \"$1 / Input MTok\", \"$5 / Output MTok\"; gpt-6-luna \"$0.1 / Input MTok\", \"$0.5 / Output MTok\"; all four current models list \"Context window 1.05M\" and \"Max output 128K tokens\". GPT-6.2 Astra and Sol were released 2026-11-17. Output is five times input on every current flagship row. Speed tiers change the bill: Fast is twice Standard on the rows shown, Batch is half, and \"For GPT-6.2 Astra and GPT-6.2 Sol, Ultrafast costs 3 times the Standard rate through February 28, 2027, and 6 times the Standard rate starting March 1, 2027 (Pacific time).\" Sessions per strategy.md: Session 1 Appendix A7 (other-vendor rows) and Session 2 Appendix B8 (the i and o fields of the rebuilt chart). The GPT-5.6 rates are record openai-api-rates-gpt-5-6."
+  "notes": "Created 2026-12-07 from P2-other-vendors (pricing, models and changelog pages read in full, raw HTML searched). Flagship table, verbatim, columns Input, Output, Cached input, 30m write, 12h write: \"gpt-6.2-astra $8.00 $40.00 $0.40 $10.00 $20.00\", \"gpt-6.2-sol $2.00 $10.00 $0.10 $2.50 $5.00\", \"gpt-6-astra $10.00 $50.00 $1.00 $12.50 $25.00\", \"gpt-6.1-sol $2.00 $10.00 $0.10 $2.50 $5.00\". Models page: gpt-6.1-terra \"$1 / Input MTok\", \"$5 / Output MTok\"; gpt-6-luna \"$0.1 / Input MTok\", \"$0.5 / Output MTok\"; all four current models list \"Context window 1.05M\" and \"Max output 128K tokens\". GPT-6.2 Astra and Sol were released 2026-11-17. Output is five times input on every current flagship row. Speed tiers change the bill: Fast is twice Standard on the rows shown, Batch is half, and \"For GPT-6.2 Astra and GPT-6.2 Sol, Ultrafast costs 3 times the Standard rate through February 28, 2027, and 6 times the Standard rate starting March 1, 2027 (Pacific time).\" Sessions per strategy.md: Session 1 Appendix A7 (other-vendor rows) and Session 2 Appendix B8 (the i and o fields of the rebuilt chart). The GPT-5.6 rates are record openai-api-rates-gpt-5-6. 2026-12-25 (DW-243): kept for session-2 because its instructor card or the corrections register uses it; no chip on the page cites it."
  },
  {
   "id": "openai-api-deprecations-early-2027",
@@ -1412,6 +1463,6 @@
   "volatility": "high",
   "reverify_before": "each-session",
   "retired_values": [],
-  "notes": "Created 2026-12-07 at the request of the Session 4 interaction design (\"one record for the vendor's approval-mode names if the page prints them\"), from P2-practice-shifts F23 (permissions guide read in full) and P2-anthropic B3 (article 16761823, page HTML read). The registry pass re-read the permissions guide's markdown the same day and found the Manual, Skip and caution wording (the source sets the mode names in bold and uses a dash where the findings put parentheses); it did not re-read article 16761823, so the Auto and Manual default sentences rest on the research. Full caution sentence: \"For work with real consequences (money, messages sent as you, important files) stay close and review what Claude does or consider switching back to \\\"Manually approve.\\\"\" Related, from \"Use Claude Cowork safely\" (article 13364135): \"Connector tools you've set to \\\"Always allow\\\" aren't screened, unless the connector marks the tool as destructive.\" The names have already changed once (the \"formerly\" labels) and the rollout is staged by plan, so a learner's screen may differ: teach the distinction with generic labels and print vendor names only through this record. SOURCES: src-anthropic-chrome-permissions, src-anthropic-cowork-safely."
+  "notes": "Created 2026-12-07 at the request of the Session 4 interaction design (\"one record for the vendor's approval-mode names if the page prints them\"), from P2-practice-shifts F23 (permissions guide read in full) and P2-anthropic B3 (article 16761823, page HTML read). The registry pass re-read the permissions guide's markdown the same day and found the Manual, Skip and caution wording (the source sets the mode names in bold and uses a dash where the findings put parentheses); it did not re-read article 16761823, so the Auto and Manual default sentences rest on the research. Full caution sentence: \"For work with real consequences (money, messages sent as you, important files) stay close and review what Claude does or consider switching back to \\\"Manually approve.\\\"\" Related, from \"Use Claude Cowork safely\" (article 13364135): \"Connector tools you've set to \\\"Always allow\\\" aren't screened, unless the connector marks the tool as destructive.\" The names have already changed once (the \"formerly\" labels) and the rollout is staged by plan, so a learner's screen may differ: teach the distinction with generic labels and print vendor names only through this record. SOURCES: src-anthropic-chrome-permissions, src-anthropic-cowork-safely. 2026-12-25 (DW-243): kept for session-2 because its instructor card or the corrections register uses it; no chip on the page cites it."
  }
 ]

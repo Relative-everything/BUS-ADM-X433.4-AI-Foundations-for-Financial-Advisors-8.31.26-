@@ -1,8 +1,8 @@
 # Session 5 teaching aid
 
-Plain-text copy of the Session 5 teaching aid, for a phone, rewritten on 2026-12-11 for the rebuilt page. `session-5-teaching-aid.htm` carries the same text, and `session-5-teaching-aid.pdf` is printed from it. Core is 45 minutes (sections 00 to 05, the figures on the page's section chips), the presentations are 8 + 2 + 3 minutes each, the break is 10, and the rest lives in the appendix. Every time below is minutes from the start of the night. Nothing in this file addresses a learner.
+Core is 45 minutes (sections 00 to 05, the figures on the page's section chips), the presentations are 8 + 2 + 3 minutes each, the break is 10, and the rest lives in the appendix. Every time below is minutes from the start of the night. Nothing in this file addresses a learner. The printed copy (`.pdf`) and the `.htm` are built from this file by `scripts/build-handouts.mjs`; edit here, never there.
 
-Colour lanes in the PDF: blue = work the page; green = the presentations; purple = a poll or a chat harvest; a black number = never skip; red text = stop by that time. Every drag on the page also works as click the item, then click the place.
+In print: a black number = never skip; a tinted row = a poll. Every drag on the page also works as click the item, then click the place.
 
 ## Page 1: the flow
 

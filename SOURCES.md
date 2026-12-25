@@ -241,7 +241,7 @@ figures.session-4: input $0.10 and output $0.50 per million tokens for prompts u
 used_for.case-1: the Haiku 5.5, Sonnet 5.5, Opus 5.5 and Fable 5.2 input and output rates in the tier table, and the five-to-one output-to-input ratio behind the cost estimate for the two drafts
 used_for.case-3: the Haiku 5.5, Sonnet 5.5, Opus 5.5 and Fable 5.2 input and output rates in the tier table, and the five-to-one output-to-input ratio behind the cost estimate for the two drafts
 used_for.case-2: the Haiku 5.5, Sonnet 5.5, Opus 5.5 and Fable 5.2 input and output rates, and the five-to-one output-to-input ratio, behind the cost estimate for the three captures
-used_for.case-4: the Haiku 5.5, Sonnet 5.5 and Opus 5.5 input and output rates, and the five-to-one output-to-input ratio, behind the cost estimate for the three captures
+used_for.case-4: the Haiku 5.5, Sonnet 5.5, Opus 5.5 and Fable 5.2 input and output rates, and the five-to-one output-to-input ratio, behind the cost estimate for the three captures
 used_for.case-5: the Haiku 5.5, Sonnet 5.5, Opus 5.5 and Fable 5.2 input and output rates in the tier table, and the five-to-one output-to-input ratio behind the per-draft cost estimate
 ```
 
@@ -1396,9 +1396,9 @@ author:         Google
 publisher:      Gemini Apps Help, answer 13594961
 link:           https://support.google.com/gemini/answer/13594961
 published:      not applicable
-last_retrieved: 2026-12-08
+last_retrieved: 2026-12-25
 last_verified:
-retrieval_note: NOT RETRIEVED. support.google.com is egress-blocked from this build environment (2026-09-27). The figures in scope come from search-engine summaries of this hub and of "Manage and delete your activity in Gemini Apps" (answer 13278892), which is why the confidence is M. Read both pages before teaching the numbers. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read. Audit 2026-12-09 (semester overhaul, Pass F, Session 4 rebuild): the hub (dated "Last updated: December 2, 2026") and help answer 13278892 were read in full on 2026-12-08 (findings/P5-batch-2.md; browser-read-results.md C06). The setting is "Gemini History", not "Keep Activity" or "Gemini Apps Activity"; "72 hours" is nowhere on the page and the off-state figure is "around 2 months". Scope and use lines rewritten to the quotations. Confidence left at M so the chips on pages outside this pass still match; the read supports H. Confidence raised from M to H on 2026-12-25 by the instructor's ruling of 2026-12-12 (decision 6.1, DW-245): the full primary read logged above is what PEDAGOGY 1.2 asks of an H.
+retrieval_note: NOT RETRIEVED. support.google.com is egress-blocked from this build environment (2026-09-27). The figures in scope come from search-engine summaries of this hub and of "Manage and delete your activity in Gemini Apps" (answer 13278892), which is why the confidence is M. Read both pages before teaching the numbers. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read. Audit 2026-12-09 (semester overhaul, Pass F, Session 4 rebuild): the hub (dated "Last updated: December 2, 2026") and help answer 13278892 were read in full on 2026-12-08 (findings/P5-batch-2.md; browser-read-results.md C06). The setting is "Gemini History", not "Keep Activity" or "Gemini Apps Activity"; "72 hours" is nowhere on the page and the off-state figure is "around 2 months". Scope and use lines rewritten to the quotations. Confidence left at M so the chips on pages outside this pass still match; the read supports H. Confidence raised from M to H on 2026-12-25 by the instructor's ruling of 2026-12-12 (decision 6.1, DW-245): the full primary read logged above is what PEDAGOGY 1.2 asks of an H. 2026-12-25: read again live; the quoted lines are unchanged.
 confidence: H
 kind:           evidence
 moving_target:  true
@@ -1417,9 +1417,9 @@ author:         Google
 publisher:      Google Workspace Help, answer 15706919
 link: https://knowledge.workspace.google.com/admin/generative-ai/generative-ai-in-google-workspace-privacy-hub
 published:      not applicable
-last_retrieved: 2026-12-08
+last_retrieved: 2026-12-25
 last_verified:
-retrieval_note: NOT RETRIEVED. support.google.com is egress-blocked from this build environment (2026-09-27). The substance in scope comes from search-engine summaries of the page, which is why the confidence is M. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read. Audit 2026-12-09 (semester overhaul, Pass F, Session 4 rebuild): read in full for the first time on 2026-12-08 at its new host (findings/P5-batch-3.md; "Last updated: October 6, 2026"). The advertising clause is not on the page and is dropped from scope. Confidence left at M so chips match; the read supports H. Confidence raised from M to H on 2026-12-25 by the instructor's ruling of 2026-12-12 (decision 6.1, DW-245): the full primary read logged above is what PEDAGOGY 1.2 asks of an H.
+retrieval_note: NOT RETRIEVED. support.google.com is egress-blocked from this build environment (2026-09-27). The substance in scope comes from search-engine summaries of the page, which is why the confidence is M. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read. Audit 2026-12-09 (semester overhaul, Pass F, Session 4 rebuild): read in full for the first time on 2026-12-08 at its new host (findings/P5-batch-3.md; "Last updated: October 6, 2026"). The advertising clause is not on the page and is dropped from scope. Confidence left at M so chips match; the read supports H. Confidence raised from M to H on 2026-12-25 by the instructor's ruling of 2026-12-12 (decision 6.1, DW-245): the full primary read logged above is what PEDAGOGY 1.2 asks of an H. 2026-12-25: read again live; the quoted lines are unchanged.
 confidence: H
 kind:           evidence
 moving_target:  true
@@ -1663,9 +1663,9 @@ author:         Anthropic
 publisher:      Anthropic, anthropic.com/legal
 link:           https://www.anthropic.com/legal/data-processing-addendum
 published:      2025-02-24
-last_retrieved: 2026-10-27
+last_retrieved: 2026-12-25
 last_verified:
-retrieval_note: Opened directly on 2026-09-27, three reads, consistent. Incorporated by reference into the Commercial Terms (Section C, Data Privacy). Quotations in scope are the document's own words. Audit 2026-10-27 (fetched in full): verified. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check).
+retrieval_note: Opened directly on 2026-09-27, three reads, consistent. Incorporated by reference into the Commercial Terms (Section C, Data Privacy). Quotations in scope are the document's own words. Audit 2026-10-27 (fetched in full): verified. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). 2026-12-25: read again live; the quoted lines are unchanged.
 confidence:     H
 kind:           evidence
 moving_target:  true
