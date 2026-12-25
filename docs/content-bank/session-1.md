@@ -1,0 +1,106 @@
+# Session 1: text taken off the page on 2026-12-25
+
+Kept word for word for the content review planned for early 2027 (LESSON-DESIGN.md §7). None of it was judged wrong. It left
+the page because a scene now does the same work, or because a shorter line replaced it. Confidence chips are dropped here; the
+full markup is in the page at commit `4c529d5`. Before any line goes back, it needs its chip and a fresh source check, and it
+pays for itself in words (EDITORIAL B10).
+
+## Start
+
+- Why a model writes a fluent answer that can be wrong, worked by hand on one client file and then set up in your own account.
+- ObjectiveBy the end of this session you can name what you cannot conclude from a fluent, confident model answer, and the part of the machine that is the reason. You work in your own account, not on a demo. The outline ticks each section when you lock an answer in it.
+- One pick each. Your first click locks the answer and opens the key beside it, so guess: a wrong pick you committed to is remembered better than a right answer you looked up.
+- Your four answers against the setup page
+- Each key restates the setup page: one window per chat H, account and project instructions H, memory H, connectors H and incognito chats H.
+- Work alongOpen your own Claude account in another tab and choose the plan it is on. Section 05 runs in that account, and the two plan notes there follow your choice.
+
+## 01 Case 1
+
+- In January 2026 the firm met Meg and David Cole for intake, and each answered the same twelve-question risk questionnaire. The file now holds the intake notes, the account statements, the estate documents and a prior adviser’s memo. The finished deliverable is a one-page intake summary and a plain-language letter that explains each spouse’s risk profile, drafted with an AI model and checked by the advisor.
+- Done the case page already? Answer again from memory, without looking back. Pulling it from memory is what makes it stick, and your answer can change.
+- Commit before the finished version opens · guessing wrong is the design about 8 minutes with the reveal
+- 1. Rank the three intake facts that most change the plan
+- Select three, in rank order. Select a ranked fact again to remove it.
+- In one line: why does your first choice lead?
+- 2. Place each spouse’s risk score
+- The firm’s twelve-question questionnaire scores each person from 0 to 100; a higher score tolerates more risk. Drag both markers, or use the arrow keys.
+- Rank three facts and move both markers.
+- The question the Coles keep asking is how much to convert to Roth and in which years, and this session shows why the tool you would reach for is worst at exactly that shape of problem: a long sequence in which each year’s answer depends on the years before it.
+- Work alongRank three facts, place both markers, lock both, and read each marker against the file’s score.
+
+## 02 Prediction
+
+- Predict before any bar is drawn · a wrong guess is welcome about 3 minutes with the six-word build
+- The sentence so far: “”. Five words could come next. Which one will the model rank first? Then: which one is true in the Cole file?
+- Now build the sentence: choose a candidate to add it as the next word, six times
+- The model’s one operation is next-token prediction: it scores every candidate for the next token, given the text so far. Each bar below is one candidate’s chance. The whole ranked list, every candidate with its chance, is a probability distribution. Picking one word from it is the selection step, called sampling, and the part that picks is the sampler. In this build, you are the sampler.
+- Illustrative distribution — the article's table is an image and is not reproduced
+- What Temperature Changes, and What It Leaves Alone
+- Temperature sets how often the sampler picks below the top-ranked word. It was a developer’s setting, reached through the API [application programming interface, the route software uses to call a model]. The current Claude models answer a request that sets it with an error H, and OpenAI tells developers to omit it on its newest models H. What you hold instead is effort, in section 05.
+- Guess, then turn the picture about 1 minute
+- Same five names, same sentence. The true one, his mother Dorothy, is ranked second. At which temperature does she move ahead of Meg?
+- Try it. Slide the temperature, then drag the picture sideways to see all ten settings at once.
+- Next word | | Chance | | In your 40 draws
+- Meg | | 38% | | —
+- His mother Dorothy (true) | | 24% | | —
+- Illustrative weights, the same five as above; the reshaping by temperature is computed
+- Deeper, optional: A1, why counting word sequences cannot work · A6, the selection controls and who holds them now
+- Work alongLock both predictions, then place six words and read the three paths.
+- Wolfram, S. (2023), What Is ChatGPT Doing … and Why Does It Work? — opening section. Assigned reading. H
+
+## 03 Hallucination
+
+- Predict, then run it about 2 minutes with the three runs
+- Sent to a model three times:
+- How many different dates come back, and how many are right?
+- Captured runs. Connect a key at the top of the page to issue these live.
+- Why It Never Says “I Don’t Know”
+- Turn the dial, then lock about 1 minute
+- A test pays 1 for a right answer, 0 for a wrong one, 0 for “I don’t know”. Turn the dial to where silence starts to beat a guess.
+- Half credit for "I don't know"
+- The same two rules as a chart and a table
+- If the answer is right | | If it is wrong | | Best strategy
+- Model guesses | | 1 | | 0 | | ·
+- Model says “I don’t know” | | 0 | | 0 | | ·
+- The planning versionMeg was born in 1968. Say the age at which her required minimum distributions [forced withdrawals from pre-tax accounts] start, then check.
+- The Cole case file has for Meg. L The reason is her birth year: the 2024 final regulations confirm that age for anyone born on or after 1 January 1960 and 73 for anyone born in 1951 through 1958, and leave 1959 to a proposed rule. People born before 1951 had 70½ or 72, which is why a model has read several ages H. That age is an arbitrary fact: one right answer, several plausible wrong ones in training, no signal which applies. Verify it line by line. How much the Coles should convert to Roth is a contested judgment: no answer to retrieve, and the sentence sounds just as sure. Never delegate it.
+- Deeper, optional: A4, the counting task a model approximates · A7, tiers and leaderboards · A8, what a practice pays in a year · A9, a tier and an effort level for six tasks
+- Work alongLock both predictions, run the prompt three times, then lock the scoring answer.
+
+## 04 Confidentiality
+
+- Black it out, then lock about 3 minutes
+- These Cole notes are about to go into a tool. Black out what was told in confidence, or picks out one household. Tap once for black, again to leave it showing.
+- Four of the eight are confidential; nonpublic personal information (NPI) is one kind. Three are the file’s landmines, easy to miss mid-draft. Swapping names for codes is pseudonymizing, and the file is still client data while the key exists. Session 3 does it.
+- At work, your firm’s policies decide what may enter which tool, before any vendor’s terms do M. Regulation S-P requires written policies for overseeing service providers H.
+- Deeper, optional: A10, the FINRA rules that already reach AI output
+- Line order interleaves the two categories rather than blocking them: Rohrer, Dedrick & Stershic (2015), interleaved practice against blocked practice in mathematics problems, used here as a design analogy. H
+
+## 05 Your own account
+
+- Five steps, four settings and one dial, set in your own account, each one chosen by the room, or by you if you are working alone. The task is the Case 1 task: turn the Cole intake notes into a one-page intake summary and a plain-language letter on the two risk profiles. Only the synthetic Cole material goes in, and no client detail ever does.
+- Account builder · in a live room each option is read aloud and the room picks; on your own you pick. Either way, click it here and make the same change in your account about 5 minutes
+- Step 1 · Model picker
+- Step 1b · Effort, in the same menu
+- Step 2 · A project
+- Step 3 · Custom instructions
+- Select at least three elements. In a live room, each one is read aloud first. One of the seven elements below is deliberately wrong for a standing instruction.
+- Step 4 · One skill
+- What actually belongs in thereThe instinct is to write a personality description. The useful content is closer to a standing brief: who you are professionally, what you are usually doing, what a good answer looks like, and what you never want.
+- Credential and role, because it changes the register and the assumed floor
+- The standing verification requirement, the single highest-value line for anyone doing this work
+- Depth, if there is timeWhat a token is, and what one pass over the Cole documents costs on each tier: A2 · Token Counts and the Cost of a Document Pass (5 min).
+- Work alongChoose an option in all five steps, lock your setup, read it against Case 1, then make the same changes in your own account.
+
+## 06 Discussion
+
+- You used a top-tier model to summarise the Cole intake meeting. The summary was accurate and you reviewed it line by line before it went in the file. Does Meg have to be told?
+- A zero delta is a finding, not a failure. It means a defensible position held under argument, which is the same epistemic move this course asks you to make about model output.
+- Work alongVote, argue, mark the three documents, vote again. Your first vote stays sealed until the second is cast.
+
+## 07 Close
+
+- You did it by hand: placed six tokens one at a time and watched each choice change the next list, asked one question three times and got three different dates, sorted this household’s facts into what may and may not leave the building, and set up your own account for the Case 1 task. Sessions 2 through 5 all follow from that.
+- Closing check · in writing, then compare about 3 minutes
+- The eight core sections each end in a locked answer. The count appears here when you open the key above. This count is not saved.
+- Next: Case 2, then Session 2Open Case 2 first: a client email with four citations, one of them wrong. Then Session 2 shows how to write the request so the answer can be checked, what a tool may do without you, and the four checks on a citation.

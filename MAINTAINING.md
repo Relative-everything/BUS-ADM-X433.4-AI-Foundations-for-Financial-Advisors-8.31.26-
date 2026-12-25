@@ -20,6 +20,9 @@ CASE.md               Canonical Cole household case block (v5.0, the pre-retiree
                       retrieval corpus and meeting excerpt; Part L the two sheets
 CHANGELOG.md          Human-readable record of every revision
 MAINTAINING.md        This file
+LESSON-DESIGN.md      What a learner sees and does; read before any lesson work
+ANALOGIES.md          The familiar thing each core section is taught through
+docs/content-bank/    Text taken off a lesson, kept word for word for later
 docs/deferred-work.md The single register of open work. Nothing else tracks it
 facts/FACTS.json      The volatile-fact registry: model names, prices, plans,
                       leaderboards, regulation dates. FACTS.md is generated from it
@@ -116,7 +119,7 @@ python3 scripts/restyle_sweep.py <repo> --assets <repo>/docs/design/meridian/ass
 
 Then the in-repo battery from the repo root, every one exiting 0 (`NODE_PATH=$(npm root -g)`):
 `build-case`, `inject-case --check`, `inject-deliverable --check`, `build-cardsort --check`, `build-appendix --check`,
-`build-outline --check`, `build-scene --check`, `test-scene`, `test-play`, `build-handouts --check`,
+`build-outline --check`, `build-scene --check`, `test-scene`, `test-play`, `test-lesson-scenes`, `verify-scenes`, `build-handouts --check`,
 `build-readings --check`, `build-sources --check`, `build-unsourced --check`,
 `case-inventory --report-check`, `facts/build-facts-md --check`, `verify-case`,
 `verify-migration`, `verify-sources --check`, `verify-facts`, `verify-editorial`,
@@ -647,7 +650,7 @@ NODE_PATH=$(npm root -g) node scripts/test-scene.mjs   # the six scenes, in Chro
 | Lesson | Section | Canvas | What the learner does |
 |---|---|---|---|
 | 0.1 | 01 | `lyCv` | lifts the layers in front of a new chat |
-| 1 | 02 | `tpCv` | turns a landscape of word, temperature and probability |
+| 1 | Start, under the river | `tpCv` | turns a landscape of word, temperature and probability |
 | 2 | Appendix B8 | `bxCv` | stretches a box whose volume is the bill |
 | 3 | 02 | `dtCv` | tilts a map to see each passage's date |
 | 4 | 05 | `tnCv` | turns an email edge-on to find the hidden sheet |
@@ -658,16 +661,15 @@ picture that only turns is decoration; it names the text it replaces; it works b
 keyboard; it holds still under reduced motion; and a text line says what the picture says. No
 library, no request, no storage.
 
-**The twelve hand-worked pictures (2026-12-25).** Beside its scene, each lesson has two core sections
-where the learner works a picture by hand. They share `docs/design/meridian/assets/play.js` (eased and
+**The eleven hand-worked pictures (2026-12-25).** Beside its scene, each lesson has two core sections
+(Session 1 has one, plus nine frames: see "The lesson frames") where the learner works a picture by hand. They share `docs/design/meridian/assets/play.js` (eased and
 even motion, a drag, a key that turns), which `build-scene.mjs` puts in the same `SCENE` fence (`v2`).
 
 | Lesson | Section | `data-play` | What the learner does |
 |---|---|---|---|
 | 0.1 | 05 `s5` | `cn` | turns a login key after tapping the drawers it opens |
 | 0.1 | 08 `s8` | `mm` | rolls four chats through two trays |
-| 1 | 03 `s9` | `sc` | turns a confidence dial |
-| 1 | 04 `s13` | `cs` | blacks out facts on the page |
+| 1 | 04 `s13` | `cs` | blacks out facts on a postcard (inside the `postcard` frame) |
 | 2 | 03 `s9` | `tr` | sets seven signals and runs a train |
 | 2 | 05 `s10` | `sv` | drops a citation through four sieves |
 | 3 | 03 `s6` | `wall` | pulls a line across 100 answers |
@@ -684,6 +686,45 @@ Colours in the drawings go in `style="fill:var(--x)"`: check 14b counts `fill="v
 
 **Long source notes fold.** A note of 40 words or more sits in `<details class="srcd">`, labelled
 "Sources and notes". The fold keeps every chip, so the source checks still read it.
+
+## The lesson frames
+
+A frame is one scene in its own world: a stage, a live line, controls, and a lift that opens under it with
+the words. LESSON-DESIGN.md says what one must do; this says how it is made. Session 1 has nine, listed in
+ANALOGIES.md. The other lessons get theirs when they are rebuilt.
+
+| File in `docs/design/meridian/assets/` | What it is |
+|---|---|
+| `frame.css`, `frame.js` | The stage, the lift, drag and tap, motion, and the drawing loop. The API is in the file's header |
+| `three.min.js` | A subset of three.js r186 (MIT), as one global, `T3`. About 580 KB, 148 KB compressed |
+| `three.exports.js` | What the subset exports, and how to rebuild it. Add a class here only when a scene needs it |
+
+`build-scene.mjs` writes them into the page's `FRAME` and `ENGINE` fences, before `</head>`. `ENGINE` goes in
+only if a frame says `data-engine="three"`. Edit the source and rebuild, never the fence. Colours, type and
+placement for one scene are page-local CSS under `#fr-<name>`, after the `STYLE` fence; the scene's own script
+sits in the page's main script, above `APXCORE:BEGIN`.
+
+- **One WebGL context draws every 3D frame** on a page and is copied into each canvas, because browsers drop
+  contexts past about sixteen. A frame draws only while it is on screen.
+- **A frame stages the answer controls; it never replaces them.** Ids, keys, locks and gates stay as they were,
+  so the outline, console and browser checks keep working. A control a learner must use stays out of the lift.
+- **Clear of the words.** `F.foot` is the height the controls and live line take; fit the scene above it. Labels
+  tied to 3D things (`F.pin`) stay inside the frame by themselves.
+- **No WebGL** leaves the title, live line, controls and lift working, with one plain line in the picture's place.
+
+```bash
+node scripts/build-scene.mjs                 # write the fences; --check exits 1 if a page would change
+export NODE_PATH=$(npm root -g)
+node scripts/verify-scenes.mjs               # every scene still there, words at or under the cap (seconds)
+node scripts/test-lesson-scenes.mjs          # plays each frame by mouse, touch, keyboard, and without WebGL (about 45 s)
+node scripts/test-lesson-scenes.mjs phone    # one of mouse, phone, keys, flat
+```
+
+**`verify-scenes.mjs` is the guard against pictures being undone.** `scripts/scenes-baseline.json` lists every
+scene in all six lessons and the most words each may show at 1366 x 800 with folds closed. A scene may be folded
+behind an opener that is in view. A scene that is gone, a scene hidden with no way in, a new scene not yet
+listed, or a page over its cap fails. No flag rewrites the file: it changes by hand, on the instructor's word,
+with a DECISIONS entry.
 
 ## The live model console
 

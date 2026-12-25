@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * test-play.mjs: the twelve hand-worked pictures, driven in a browser (PEDAGOGY 3.1, 3.7 and 3.11).
+ * test-play.mjs: the eleven hand-worked pictures, driven in a browser (PEDAGOGY 3.1, 3.7 and 3.11).
  *
  * Each picture is a [data-play] block with a caption in words, [data-play-cap]. For each, by mouse at 1280 px and
  * by keyboard alone at 390 px: nothing in it moves while it is left alone; the outcome is not on the page before
@@ -17,7 +17,7 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..'), PRINT = process.argv.includes('--print');
 /* page, picture, moves [selector, index] or [range selector, key, times], the outcome as the lesson's key has it:
    0.1  the key opens four of six drawers; a deleted chat leaves its memory copy, four copies in all
-   1    1% to 100% sure, a guess always scores more than silence; eight facts sorted against the key
+   1    eight facts sorted against the key
    2    tool work is steps 3 and 7, prepared steps 1 and 5, yours 2, 4 and 6; the first citation is sound
    3    17 of 100 at best and 33 at worst; filters 1, 2 and 3 leave faults 5 and 6, and four filters stop all seven
    4    record 1 has three empty slots, record 6 a source nobody can find; clauses 3 and 5 hold
@@ -26,7 +26,6 @@ const all = (sel, n) => [...Array(n)].map((_, i) => [sel, i]);
 const P = [
   ['session-0.1', 'cn', [['.drw input', 0], ['#cnLock']], /about four of the six|Four of the six open/],
   ['session-0.1', 'mm', [...[0, 2, 4, 6, 8, 10, 12, 14].map(i => ['[data-v]', i]), ['#mmCheck']], /Four copies are left/],
-  ['session-1', 'sc', [['#scP button', 2], ['#scLock']], /scores 0\.\d\d on average, silence 0\.00\. Guess/],
   ['session-1', 'cs', [...[0, 1, 2, 3, 4, 5, 6, 7].flatMap(i => [['[data-c="' + i + '"]'], ['#csTo0']]), ['#csCheck']], /4 of 8 match the key|Key shown/],
   ['session-2', 'tr', [...[0, 3, 6, 9, 12, 15, 18].map(i => ['[data-b]', i]), ['#sortKey']], /runs steps 3 and 7, waits at 1 and 5, and never touches 2, 4 or 6/],
   ['session-2', 'sv', [['[data-k]', 4]], /falls clean through|Three of the four exist/],

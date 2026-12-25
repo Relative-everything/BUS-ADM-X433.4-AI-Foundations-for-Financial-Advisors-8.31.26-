@@ -53,7 +53,7 @@ async function figures(p, page) {
   const set = (id, v) => p.evaluate(([id, v]) => { const e = document.getElementById(id); e.value = v; e.dispatchEvent(new Event('input', { bubbles: true })); }, [id, v]), txt = id => p.locator('#' + id).innerText();
   if (page === 'session-1') { /* weights .38 .24 .17 .13 .08 raised to 1/T and rescaled */
     const W = [.38, .24, .17, .13, .08];
-    for (let k = 1; k <= 10; k++) { await set('tpT', k); const q = W.map(v => v ** (5 / k)), s = q.reduce((a, b) => a + b), want = q.slice(0, 2).map(v => Math.round(v / s * 100) + '%'); const c = await txt('tpCap'); say(c.includes('Meg ' + want[0]) && c.includes('Dorothy ' + want[1]), 'session-1 landscape at ' + k / 5 + ': wanted ' + want + ', read ' + c); }
+    for (let k = 1; k <= 10; k++) { await set('tpT', k); const q = W.map(v => v ** (5 / k)), s = q.reduce((a, b) => a + b), want = q.slice(0, 2).map(v => Math.round(v / s * 100) + '%'); const c = await txt('tpCap'); say(c.includes('“No” ' + want[0]) && c.includes('“Yes, since January 2026” ' + want[1]), 'session-1 landscape at ' + k / 5 + ': wanted ' + want + ', read ' + c); }
   }
   if (page === 'session-2') { /* tokens x price per million x tries */
     await set('bxT', 4000); await set('bxP', 1); await set('bxN', 2); say(/\$0\.08/.test(await txt('bxRows')) && /\$0\.04/.test(await txt('bxRows')), 'session-2 box: 4,000 x $10 x 2 is $0.08 and 2,000 x $20 x 1 is $0.04');

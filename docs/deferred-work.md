@@ -12,6 +12,25 @@ Created 2026-08-25 in Phase 3.6, consolidating `docs/repo-updates-plan.md`
 (Phase 3.5, ten items), plus `MAINTAINING.md`'s "Known follow-ups" and what
 Phase 3.6 itself deferred.
 
+## Start here: making the other lessons interactive
+
+**Written 2026-12-25** (`docs/changes/2026-12-25-teach-by-analogy/`, decisions D-479 to D-488). Session 1 is rebuilt around nine
+scenes and is the reference. Five lessons remain, one row each, suggested in teaching order:
+
+| Lesson | Row | Scenes to build |
+|---|---|---|
+| Session 2 | DW-327 | 7 |
+| Session 3 | DW-328 | 7 |
+| Session 4 | DW-329 | 7 |
+| Session 5 | DW-330 | 5 |
+| Session 0.1 | DW-331 | 9 |
+
+To begin, tell Claude Code: *"Read LESSON-DESIGN.md and ANALOGIES.md, play Session 1, then plan DW-327. Give me three
+familiar things for each section to choose from before you build."* One lesson to a chat.
+
+Waiting on the instructor: DW-324 (content review of the cut text) and DW-325 (try Session 1 on a real phone and a projector,
+best done before Session 2 is built, since every later lesson copies its frames). In its own chat: DW-326, the skill.
+
 ## Where things stand, 2026-12-25: the audit and deferred-work run
 
 `docs/changes/2026-12-25-audit-and-deferred-work/` (branch `claude/relaxed-hopper-44mmze`, decisions D-384 to D-469). 80 rows closed, three opened (DW-319 to DW-321), 37 open. What is left needs a person (reading a source or a page by eye), the class API key (DW-206, DW-240, DW-248, DW-257), a date (DW-205, DW-252, DW-319) or the skill repository.
@@ -421,6 +440,16 @@ Cut on 2026-10-27 by what the next cohort inherits. Tiers, not a column: a row's
 | DW-319 | audit 2026-12-25 | **Claude Opus 5.6 and Sonnet 5.6 are current and no page names them.** Read on Anthropic's pages 2026-12-25: Opus 5.6 at $4 / $20 and Sonnet 5.6 at $2 / $10 per million tokens, both not to retire sooner than 21 December 2027; Opus 4.5 retires 22 January 2027; the named replacement for Sonnet 4.5 is now `claude-sonnet-5-6`. Prices equal the 5.5 models the pages print, so no figure is wrong, only the names. What would close it: the sweep before the term, with the hold list above (FACTS `claude-model-ids-and-retirements` and the price records first, then Sessions 0.1, 1, 2 and 5 and the five case tables; captures keep the model they ran on). | `facts/FACTS.json`; Sessions 0.1, 1, 2, 5; `cases/*.html` | S2 | Claude Code, before the term | open |
 | DW-320 | audit 2026-12-25 | **Four appendix sections print more minutes than they now take.** After the text cuts, at 200 words a minute: Session 2 B8 (8, about 5), Session 3 C9 (9, about 8), Session 4 D2 (12, about 10) and D7 (14, about 13). Left because each figure also sets marks in a run sheet and an aid (D-392). What would close it: the four chips, the minutes tables and the marks changed together. | `session-2`, `session-3`, `session-4`; `instructor-notes/` | S3 | Claude Code | open |
 | DW-321 | audit 2026-12-25 | **Meridian has no 12 px floor for chart labels.** `.chartlab` is 11 px and Session 3's six figures draw labels at 9 to 10.8 px on a phone, inside scroll boxes. Decision 3.9 of 2026-12-12 accepts that for this term and asks for the floor as a design-system task, so all figures move together. | `docs/design/meridian/assets/components.css`; `session-3/index.html` | S3 | Claude Code | open |
+| DW-322 | teach by analogy 2026-12-25 | **Five lessons still need their scenes rebuilt to `LESSON-DESIGN.md`.** Tracked one lesson to a row: DW-327 to DW-331. Close this when all five close. | `ANALOGIES.md`; `session-*/index.html` | S2 | instructor, then Claude Code | open |
+| DW-323 | teach by analogy 2026-12-25 | **Session 1's em-dash figure fell from 42 to 38 and the A9 baseline was not moved.** `test-editorial-regions.mjs` T7 is red until it is re-recorded (entity 41 to 37). Four dashes left with prose moved to the content bank; none was added. **Closed 2026-12-25.** The instructor said to lower it (D-487); re-recorded, T7 green. | `scripts/editorial-baseline.json` | S2 | instructor | closed |
+| DW-324 | teach by analogy 2026-12-25 | **Text taken off Session 1 waits for the content review.** Decide line by line what returns, and where. A line that returns needs its chip and a source check. | `docs/content-bank/session-1.md` | S3 | instructor | open |
+| DW-325 | teach by analogy 2026-12-25 | **The new scenes have not been used on a real phone or in a room.** Tested in Chromium with touch emulation and software drawing only. Check drag, scroll and frame rate on an iPhone, and one projected run, before the first class. | `session-1/index.html` | S2 | instructor | open |
+| DW-326 | teach by analogy 2026-12-25 | **The interactive-lesson-builder skill does not know the frames, the lift or the analogy contract.** It would still build to the older pedagogy. A handoff prompt for that work was given to the instructor. Extends DW-209. | skill repository | S2 | Claude Code, in its own chat | open |
+| DW-327 | teach by analogy 2026-12-25 | **Session 2: rebuild to `LESSON-DESIGN.md`.** Scenes for `s0` (opening), `sCase`, `s6b`, `s9`, `sDel`, `s10`, `s12d`. The instructor picks each familiar thing from three choices; `ANALOGIES.md` has a proposal for each. Words in view now 3,322; aim for 1,350 to 1,650, cut text banked in `docs/content-bank/`. Keep: 3D scene `bxCv`, pictures `tr` (train) and `sv` (sieves). | `session-2/index.html`; `ANALOGIES.md`; `scripts/scenes-baseline.json`; `scripts/test-lesson-scenes.mjs` | S2 | instructor, then Claude Code | open |
+| DW-328 | teach by analogy 2026-12-25 | **Session 3: rebuild to `LESSON-DESIGN.md`.** Scenes for `s1` (opening), `sCase`, `s4`, `s6`, `s10`, `sOff`, `s15`. The instructor picks each familiar thing from three choices; `ANALOGIES.md` has a proposal for each. Words in view now 3,167; aim for 1,250 to 1,600, cut text banked in `docs/content-bank/`. Keep: 3D scene `dtCv`, pictures `wall` and `pipe`. `dtCv` opens only after an answer; the standard wants scenes live on arrival. | `session-3/index.html`; `ANALOGIES.md`; `scripts/scenes-baseline.json`; `scripts/test-lesson-scenes.mjs` | S2 | instructor, then Claude Code | open |
+| DW-329 | teach by analogy 2026-12-25 | **Session 4: rebuild to `LESSON-DESIGN.md`.** Scenes for `s0` (opening), `sCase`, `s1`, `sRSP`, `s7`, `s5`, `s9`. The instructor picks each familiar thing from three choices; `ANALOGIES.md` has a proposal for each. Words in view now 3,499; aim for 1,400 to 1,750, cut text banked in `docs/content-bank/`. Keep: 3D scene `tnCv` (opens only after an answer), pictures `rec` and `pol`. | `session-4/index.html`; `ANALOGIES.md`; `scripts/scenes-baseline.json`; `scripts/test-lesson-scenes.mjs` | S2 | instructor, then Claude Code | open |
+| DW-330 | teach by analogy 2026-12-25 | **Session 5: rebuild to `LESSON-DESIGN.md`.** Scenes for `s0` (opening), `sCase`, `s1`, `s5`, `s7`. The instructor picks each familiar thing from three choices; `ANALOGIES.md` has a proposal for each. Words in view now 2,133; aim for 850 to 1,050, cut text banked in `docs/content-bank/`. Keep: 3D scene `cbCv` (opens only after an answer), pictures `gear` and `race`. | `session-5/index.html`; `ANALOGIES.md`; `scripts/scenes-baseline.json`; `scripts/test-lesson-scenes.mjs` | S2 | instructor, then Claude Code | open |
+| DW-331 | teach by analogy 2026-12-25 | **Session 0.1: rebuild to `LESSON-DESIGN.md`.** Scenes for `s0` (opening) and `s1` to `s8`. The instructor picks each familiar thing from three choices; `ANALOGIES.md` has a proposal for each. Words in view now 4,986; aim for 2,000 to 2,500, cut text banked in `docs/content-bank/`. Keep: 3D scene `lyCv` (opens only after an answer), pictures `cn` and `mm`. Self-paced, so every instruction must still stand without a teacher. | `session-0.1/index.html`; `ANALOGIES.md`; `scripts/scenes-baseline.json`; `scripts/test-lesson-scenes.mjs` | S2 | instructor, then Claude Code | open |
 
 ## Open upstream
 

@@ -9,6 +9,18 @@ Meridian is the visual system for the BUS ADM X433.4 course site: twelve self-co
 - **Text is dark, colour is in fills.** Shared screens compress colour detail. Set prose, labels and chart values in `ink` or `muted`. Put role colour in backgrounds, bars and glyphs. Role text colours appear only on their own tint.
 - **Never hue alone.** Every state has a shape or a letter as well as a colour: the EvidenceChip dot, the EarnedCheck glyph, a bold lead-in on a callout.
 - **Structure is orientation.** Every section has a title in the outline, minutes, and one stated finding.
+- **Same software, different modules.** A student should always know they are in this course and never confuse one scene with another. The shell does the first job and the scene does the second.
+
+## The scene frame
+
+Every core section holds one scene in a frame. `LESSON-DESIGN.md` at the repo root governs what goes in it; this section governs the edge.
+
+- **Outside the frame, Meridian. Inside, the scene's own world.** The rules on this page for colour, dark grounds, shadow and borders stop at the frame's edge and nowhere else. A page never takes a scene's palette.
+- The frame spans the content area, past the 64-character prose column, and is at least 60% of the window's height on a desktop. On a phone it runs edge to edge and is taller than it is wide.
+- Corners are `radius-md`. No border, no caption bar, no card around it.
+- The section title, the finding, the real task and its buttons sit outside, in Meridian type and colour. Text inside a frame is at least 16px and holds 4.5:1 on its own ground.
+- **The lift** is part of the frame. It opens to its natural height below the scene. The scene shrinks by under half and stays pinned under the top bar while the lift is read, so the two are seen together and nothing scrolls inside a box.
+- The focus ring inside a frame is 3px and must be visible on that scene's ground.
 
 ## Colour
 

@@ -1,0 +1,4 @@
+// What the lesson scenes use from three@0.186.0. To rebuild three.min.js, in an empty folder:
+//   npm i three@0.186.0 esbuild@0.25.0 && npx esbuild three.exports.js --bundle --minify --format=iife --global-name=T3 --legal-comments=none --outfile=out.js
+// then keep the licence line at the top of three.min.js. Add an export here only when a scene needs it.
+export {WebGLRenderer,Scene,PerspectiveCamera,Color,Fog,Mesh,Group,BoxGeometry,SphereGeometry,CylinderGeometry,ConeGeometry,CapsuleGeometry,TorusGeometry,CircleGeometry,PlaneGeometry,ExtrudeGeometry,ShapeGeometry,Shape,Path,TubeGeometry,CatmullRomCurve3,LatheGeometry,BufferAttribute,BufferGeometry,Vector2,Vector3,MeshStandardMaterial,MeshLambertMaterial,MeshBasicMaterial,ShadowMaterial,DirectionalLight,HemisphereLight,SpotLight,PointLight,AmbientLight,InstancedMesh,Object3D,Matrix4,Quaternion,CanvasTexture,Raycaster,Plane,PCFShadowMap,SRGBColorSpace,DoubleSide,BackSide} from 'three';

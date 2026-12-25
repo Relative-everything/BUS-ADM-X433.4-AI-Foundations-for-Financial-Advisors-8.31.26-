@@ -1248,6 +1248,11 @@ lost a dash-anchored pattern?
 
 **The failure mode this prevents** is an exemption that outlives its reason, which
 is indistinguishable from a checker that has quietly stopped looking.
+
+## B10: new text pays for itself
+
+Ratified 2026-12-25. Words in view on a lesson page are capped (`PEDAGOGY.md` §4, `scripts/scenes-baseline.json`). A fact correction, a caveat, a source note or a definition goes inside the section's lift, or names the words it replaces. A reader checks two things: that the new line is not already carried by the scene, and that whatever it displaced is saved in `docs/content-bank/`. A sentence that explains how to use a picture is a defect in the picture (`LESSON-DESIGN.md` §7).
+
 ---
 
 # Explicit non-goals

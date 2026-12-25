@@ -1,0 +1,69 @@
+{
+ "about": "What verify-scenes.mjs protects. Edited by hand, only on the instructor's word, with a docs/next-term/DECISIONS.md entry. words = the most words in view at 1366 x 800, folds and lifts closed.",
+ "lessons": {
+  "session-0.1": {
+   "words": 5000,
+   "scenes": [
+    "picture:cn",
+    "picture:mm"
+   ],
+   "after": [
+    "scene:lyCv"
+   ]
+  },
+  "session-1": {
+   "words": 1800,
+   "scenes": [
+    "frame:river",
+    "scene:tpCv",
+    "frame:hotel",
+    "frame:car",
+    "frame:canoe",
+    "frame:exam",
+    "frame:postcard",
+    "picture:cs",
+    "frame:desk",
+    "frame:curtain",
+    "frame:shelf"
+   ]
+  },
+  "session-2": {
+   "words": 3350,
+   "scenes": [
+    "scene:bxCv",
+    "picture:tr",
+    "picture:sv"
+   ]
+  },
+  "session-3": {
+   "words": 3200,
+   "scenes": [
+    "picture:wall",
+    "picture:pipe"
+   ],
+   "after": [
+    "scene:dtCv"
+   ]
+  },
+  "session-4": {
+   "words": 3500,
+   "scenes": [
+    "picture:rec",
+    "picture:pol"
+   ],
+   "after": [
+    "scene:tnCv"
+   ]
+  },
+  "session-5": {
+   "words": 2150,
+   "scenes": [
+    "picture:gear",
+    "picture:race"
+   ],
+   "after": [
+    "scene:cbCv"
+   ]
+  }
+ }
+}
