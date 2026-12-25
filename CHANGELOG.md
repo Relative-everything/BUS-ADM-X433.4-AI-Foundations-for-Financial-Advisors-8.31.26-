@@ -13,7 +13,7 @@ Format: `## YYYY-MM-DD` with changes grouped by session.
 ## 2026-12-25 · One thing to turn, stretch or cut in every lesson; shorter pages; 62 open decisions applied
 
 Records in `docs/changes/2026-12-25-audit-and-deferred-work/`; decisions D-384 to D-469; register rows
-DW-319 to DW-321 opened and 79 closed.
+DW-319 to DW-321 opened and 80 closed.
 
 ### All sessions and case pages
 
@@ -57,6 +57,7 @@ DW-319 to DW-321 opened and 79 closed.
 - Turn an email edge-on to find the instruction hidden behind it.
 - The breach clock accepts the cautious start as well as the latest one, and says why.
 - Colorado's act carries its exceptions. Three vendor settings are in the facts registry.
+- The EU marking rule carries its transition date for systems already on the market.
 - One recall question now reaches back to Session 2.
 
 ### Session 5 and Case 5

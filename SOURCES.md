@@ -2021,9 +2021,9 @@ author:         European Parliament and Council
 publisher:      Official Journal of the European Union, EUR-Lex
 link:           https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng
 published:      2024-07-12
-last_retrieved: 2026-12-07
+last_retrieved: 2026-12-25
 last_verified:
-retrieval_note: NOT RETRIEVED. eur-lex.europa.eu is egress-blocked from this build environment (2026-09-27). The application date of 2 August 2026, the machine-readable marking duty and the Article 50(2) code of practice are corroborated by Anthropic's own page on how Claude marks content, which was opened; the Regulation's text was not, which is why the confidence is M. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Link points at the consolidated text as amended 27 July 2026; the original Official Journal text is eur-lex.europa.eu/eli/reg/2024/1689/oj/eng. Secondary sources report that the 2026 Digital Omnibus amendment kept the 2 August 2026 date for Article 50 and gave systems already on the market until 2 December 2026 for machine-readable marking; not read from the text. Audit 2026-11-29: eur-lex returned a bot-check (HTTP 202) to this build; search confirms 2026-07-27 is still the current consolidated version. Audit 2026-12-07: the Official Journal text was read by the registry pass from the Publications Office (publications.europa.eu/resource/celex/32024R1689 and /celex/32026R1744, HTML, English); EUR-Lex itself still answers a script challenge, so the link is unchanged and this date records the read of the same text on the other host. Article 113: "It shall apply from 2 August 2026." Article 50(2) as scoped. Regulation (EU) 2026/1744 (OJ 24.7.2026) adds Article 111(4): providers of systems "placed on the market before 2 August 2026 shall take the necessary steps in order to comply with Article 50(2) by 2 December 2026." M becomes H (FACTS eu-ai-act-article-50).
+retrieval_note: NOT RETRIEVED. eur-lex.europa.eu is egress-blocked from this build environment (2026-09-27). The application date of 2 August 2026, the machine-readable marking duty and the Article 50(2) code of practice are corroborated by Anthropic's own page on how Claude marks content, which was opened; the Regulation's text was not, which is why the confidence is M. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Link points at the consolidated text as amended 27 July 2026; the original Official Journal text is eur-lex.europa.eu/eli/reg/2024/1689/oj/eng. Secondary sources report that the 2026 Digital Omnibus amendment kept the 2 August 2026 date for Article 50 and gave systems already on the market until 2 December 2026 for machine-readable marking; not read from the text. Audit 2026-11-29: eur-lex returned a bot-check (HTTP 202) to this build; search confirms 2026-07-27 is still the current consolidated version. Audit 2026-12-07: the Official Journal text was read by the registry pass from the Publications Office (publications.europa.eu/resource/celex/32024R1689 and /celex/32026R1744, HTML, English); EUR-Lex itself still answers a script challenge, so the link is unchanged and this date records the read of the same text on the other host. Article 113: "It shall apply from 2 August 2026." Article 50(2) as scoped. Regulation (EU) 2026/1744 (OJ 24.7.2026) adds Article 111(4): providers of systems "placed on the market before 2 August 2026 shall take the necessary steps in order to comply with Article 50(2) by 2 December 2026." M becomes H (FACTS eu-ai-act-article-50). Read again 2026-12-25: Regulation (EU) 2026/1744 from the Publications Office, Article 111(4) as quoted; the Session 4 bullet now carries the transition date.
 confidence:     H
 kind:           authority
 moving_target:  false
@@ -3144,20 +3144,20 @@ author:         Illinois Department of Revenue
 publisher:      Illinois Department of Revenue
 link:           https://tax.illinois.gov/research/publications/pubs/retirement-income.html
 published:      2025-12
-last_retrieved: 2026-12-12
+last_retrieved: 2026-12-25
 last_verified:  
-retrieval_note: Read 2026-12-12 in the research behind instructor decision 2.2, with the Department's FAQ answer 99 (tax.illinois.gov/questionsandanswers/answer.99.html): both list the federally taxed amount of a traditional IRA converted to a Roth IRA as subtracted. Not re-read on 2026-12-25: tax.illinois.gov is not on this environment's allowed hosts, which is why the confidence is M. Neither names a conversion inside an employer plan; the log says so.
+retrieval_note: Read 2026-12-12 in the research behind instructor decision 2.2, with the Department's FAQ answer 99 (tax.illinois.gov/questionsandanswers/answer.99.html): both list the federally taxed amount of a traditional IRA converted to a Roth IRA as subtracted. Neither names a conversion inside an employer plan; the log says so. Second read 2026-12-25, once the host was allowed: the publication page lists "converting a traditional IRA to a Roth IRA" and IRA amounts "including amounts rolled over to a Roth IRA" among the subtracted income, and FAQ answer 99 lists "a traditional IRA that has been converted to a Roth IRA". M becomes H.
 content_changed: 
-confidence:     M
+confidence: H
 kind:           authority
 moving_target:  false
 figure_class:   none
 scope:          Which retirement income Illinois subtracts, by the Department's own description.
 used_for.session-2: the guidance that reads the Illinois subtraction onto a conversion, in the log row for statement C
-last_retrieved.session-2: 2026-12-12
+last_retrieved.session-2: 2026-12-25
 figures.session-2: none
 used_for.case-2: the guidance that reads the Illinois subtraction onto a conversion, in the log row for statement C
-last_retrieved.case-2: 2026-12-12
+last_retrieved.case-2: 2026-12-25
 ```
 
 ## src-claude-skills-use
