@@ -116,7 +116,7 @@ python3 scripts/restyle_sweep.py <repo> --assets <repo>/docs/design/meridian/ass
 
 Then the in-repo battery from the repo root, every one exiting 0 (`NODE_PATH=$(npm root -g)`):
 `build-case`, `inject-case --check`, `inject-deliverable --check`, `build-cardsort --check`, `build-appendix --check`,
-`build-outline --check`, `build-scene --check`, `test-scene`, `build-handouts --check`,
+`build-outline --check`, `build-scene --check`, `test-scene`, `test-play`, `build-handouts --check`,
 `build-readings --check`, `build-sources --check`, `build-unsourced --check`,
 `case-inventory --report-check`, `facts/build-facts-md --check`, `verify-case`,
 `verify-migration`, `verify-sources --check`, `verify-facts`, `verify-editorial`,
@@ -657,6 +657,30 @@ Rules for a new one: the learner commits before the scene opens; it shows a cons
 picture that only turns is decoration; it names the text it replaces; it works by touch, mouse and
 keyboard; it holds still under reduced motion; and a text line says what the picture says. No
 library, no request, no storage.
+
+**The twelve hand-worked pictures (2026-12-25).** Beside its scene, each lesson has two core sections
+where the learner works a picture by hand. They share `docs/design/meridian/assets/play.js` (eased and
+even motion, a drag, a key that turns), which `build-scene.mjs` puts in the same `SCENE` fence (`v2`).
+
+| Lesson | Section | `data-play` | What the learner does |
+|---|---|---|---|
+| 0.1 | 05 `s5` | `cn` | turns a login key after tapping the drawers it opens |
+| 0.1 | 08 `s8` | `mm` | rolls four chats through two trays |
+| 1 | 03 `s9` | `sc` | turns a confidence dial |
+| 1 | 04 `s13` | `cs` | blacks out facts on the page |
+| 2 | 03 `s9` | `tr` | sets seven signals and runs a train |
+| 2 | 05 `s10` | `sv` | drops a citation through four sieves |
+| 3 | 03 `s6` | `wall` | pulls a line across 100 answers |
+| 3 | 04 `s10` | `pipe` | fits three filters in a pipe |
+| 4 | 04 `s7` | `rec` | loads a record into a machine |
+| 4 | 07 `s9` | `pol` | tugs six clauses |
+| 5 | 01 `sCase` | `gear` | pulls a model out of five gears |
+| 5 | 03 `s5` | `race` | sets a finish line and runs a race |
+
+Each sits in `<div class="pl" data-play="x">` with a caption `data-play-cap="x"`; the build fails
+without the caption. `test-play.mjs` drives each by mouse and by keyboard, checks that nothing moves and
+no outcome shows before the commit, and holds the outcome to the key. A new picture needs a row there.
+Colours in the drawings go in `style="fill:var(--x)"`: check 14b counts `fill="var(`.
 
 **Long source notes fold.** A note of 40 words or more sits in `<details class="srcd">`, labelled
 "Sources and notes". The fold keeps every chip, so the source checks still read it.

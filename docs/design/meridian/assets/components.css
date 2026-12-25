@@ -609,6 +609,16 @@ table.ctab td,table.ctab th{padding:7px 10px 7px 0}
 .sc-txt tbody th[scope=row]{border-bottom:1px solid var(--line)}
 .sc-txt .n{text-align:right;font-variant-numeric:tabular-nums}
 @media (max-width:640px){.scene3d{height:300px}}
+/* the hand-worked pictures (play.js): one frame, one caption in words, large targets; each page draws its own */
+.pl{margin:14px 0 0;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md)}
+.pl svg{display:block;max-width:100%}
+.pl button{min-height:40px}
+.pl .row{margin-top:14px}
+.pl-cap{margin:12px 0 0;font-size:var(--fs-control);line-height:1.5;min-height:1.5em}
+.pl-key{display:inline-flex;align-items:center;gap:10px;touch-action:pan-y}
+.pl-key svg{transition:transform .35s ease}
+.pl-key.turned svg{transform:rotate(90deg)}
+@media (max-width:640px){.pl{padding:12px 10px}}
 /* a fold: optional detail, or a section's long source note, one press below the text it supports */
 details.fold{border:1px solid var(--line);border-radius:var(--radius-md);background:var(--card);margin:14px 0;padding:0}
 details.fold>summary{cursor:pointer;padding:12px 16px;min-height:40px;box-sizing:border-box;font-family:var(--font-ui);font-weight:600;font-size:var(--fs-control)}

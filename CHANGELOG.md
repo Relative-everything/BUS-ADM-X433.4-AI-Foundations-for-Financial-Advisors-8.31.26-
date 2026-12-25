@@ -10,6 +10,47 @@ Format: `## YYYY-MM-DD` with changes grouped by session.
 
 ---
 
+## 2026-12-25 · Twelve sections you work with your hands instead of reading
+
+Records in `docs/changes/2026-12-25-picture-first/`; decisions D-470 to D-478. In each one you commit to
+an answer first, then the picture shows what it does. All work by touch, mouse or keyboard, and hold still
+if your device asks for less motion. Keys, sources and minutes are unchanged; explanations moved into folds.
+
+### All sessions
+
+- **Two more hands-on pictures in every lesson**, twelve in all, in place of tick lists, sorts and sliders.
+- **Those twelve sections show about 40% fewer words** when they open.
+
+### Session 0.1
+
+- Connectors: tap the drawers a login opens, then turn the key.
+- Memory: roll four chats through two trays and see which copies stay, even after a delete.
+
+### Session 1
+
+- Turn a dial to look for the point where "I don't know" beats a guess.
+- Black out the confidential lines on an intake page before it goes into a tool.
+
+### Session 2
+
+- Set a signal at each of the seven planning steps, then run the train.
+- Drop four citations through four sieves and see which check stops each.
+
+### Session 3
+
+- Pull a line across 100 answers to say how many are unsupported even with sources attached.
+- Fit three filters in a pipe and watch which of seven note-taker faults reach the file.
+
+### Session 4
+
+- Load six records into a machine that stops at the first part it cannot use.
+- Tug six policy clauses: two hold, four come loose.
+
+### Session 5
+
+- Pull the retired model out of a five-gear workflow, then fit the replacement.
+- Set the finish line for a developer with AI, then watch the measured race.
+
 ## 2026-12-25 · One thing to turn, stretch or cut in every lesson; shorter pages; 62 open decisions applied
 
 Records in `docs/changes/2026-12-25-audit-and-deferred-work/`; decisions D-384 to D-469; register rows

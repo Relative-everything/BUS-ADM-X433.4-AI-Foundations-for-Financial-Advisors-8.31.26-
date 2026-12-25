@@ -40,3 +40,11 @@ The full repository checks, a learner run at phone and desktop widths, and befor
 - Sound, points or badges: they decorate without teaching.
 
 ## Departures from plan
+
+- **The helper ships inside the existing `SCENE` fence** (now `v2`), not a new one: `docs/design/meridian/assets/play.js`, bundled by `scripts/build-scene.mjs`. Its style rules are in `components.css`, so the generated blocks on all 13 pages were rewritten.
+- **Memory: the chats roll sideways through the trays** instead of dropping, so a row reads in one line on a phone.
+- **The record: the machine loads itself.** The learner names the part that will stop it. Placing four parts by hand on six records was 24 moves for one idea.
+- **Session 4's four "why this slot" buttons are gone**; their text is in the fold "Behind the four slots".
+- **Case 5 gained a second step**, "Fit the replacement". Pulling the model out shows only the loud break; the key's second, quiet break needed its own moment.
+- **Three sections cut less than a third** of their visible words (D-478). Two show more than 40 words before the first touch, because the material being judged is itself text: a citation (Session 2) and seven faults (Session 3).
+- **`MAINTAINING.md` and the four printed handouts changed** with the instructor notes.

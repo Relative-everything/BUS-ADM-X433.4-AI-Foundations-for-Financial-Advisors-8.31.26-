@@ -18,12 +18,12 @@ ASK = say it, count four, then answer it yourself. The answer follows each step 
 
 **After the break · marks do not count the break**
 
-8. **0:34 §04.** GATE Record 3: "Could an examiner re-check it?" **No: a summary repeats its error** 1-4 B, 5-6 A. Record 6 **NOT FOUND** "Complete is not correct."
+8. **0:34 §04.** GATE Record 3: "Could an examiner re-check it?" **No: a summary repeats its error** Records 1 to 4 stop at parts 1, 2, 3, 4; 5 and 6 run. Record 6 **NOT FOUND** "Complete is not correct."
 9. **0:39 §05.** HIDDEN INSTRUCTIONS. Three switches, a prediction a to d, **Lock my settings**: it runs. Email on, folder on: send off **(a)** · ask each time **(b)** · always allow **(c)**, three files out. Email or folder off **(d)**. Run twice. X-ray email 3.
 10. **0:45 D4.** If taken, 7 minutes: ASK Of 100 memos, how many carry a wrong answer? **about 61**. Run it before the discussion: its minutes load the scale.
 11. **0:52 D6.** If taken, 8 minutes: the five-line trail, **Lock my trail**; the page counts the lines a reviewer could re-run.
 12. **1:00 §06.** DISCUSSION. "Does the record cost more than the tool saves?" Smallest Poll 3 group first, by name, 90 s. Once per workflow: **saves 41 · tips at 3** Vote again; say nothing about the delta.
-13. **1:15 §07.** POLL 4 Share of RIAs with no written AI policy? **78%** (FACTS:adoption-iss-policy) Flag the draft, **Lock my flags**: vague **1, 2, 4, 6**; checkable **3, 5**. Copy the six checkable clauses.
+13. **1:15 §07.** POLL 4 Share of RIAs with no written AI policy? **78%** (FACTS:adoption-iss-policy) Pull down the weak clauses, **Tug all six**: loose **1, 2, 4, 6**; holding **3, 5**. Copy the six checkable clauses.
 14. **1:17 §07.** CLOSING CHECK, written on the page: one line each for In, Where, Check, Keep, then **Lock and compare**. Read three aloud from chat. No "keep"? Say so, kindly; name §04. **Do not skip.**
 15. **1:18 Zoom.** APPENDIX AND RESERVE. The core is done at 60 minutes plus D4 and D6. "What do you want to see?" D1 (13, Poll 2), D2 (12), D3 (9), D9 (4), D5 (12), D7 (14), D8 (11), D10 (14): more than the time left, so choose.
 
