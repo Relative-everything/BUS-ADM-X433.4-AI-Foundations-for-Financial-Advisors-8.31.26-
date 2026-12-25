@@ -1209,7 +1209,7 @@ body.core-only section.apx{display:none}
 .sf-big{font:700 clamp(30px,4.4vw,58px)/1.02 var(--font-display)}
 @media(max-width:700px){.sf-b{max-width:112px;font-size:13.5px;padding:4px 8px}.rv-land{grid-template-columns:1fr}}
 /* one at a time */
-.oneby{display:flex;gap:7px;align-items:center;margin:14px 0 4px}.oneby button{min-width:40px;min-height:40px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface);color:var(--muted);font:600 var(--fs-small)/1 var(--font-ui);cursor:pointer}.oneby [aria-current=true]{border:2px solid var(--primary);color:var(--primary)}.oneby .dn{background:var(--primary-bg);color:var(--primary)}.oneby .nx{padding:0 14px;color:var(--primary)}
+.oneby{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:14px 0 4px}.oneby button{min-width:40px;min-height:40px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface);color:var(--muted);font:600 var(--fs-small)/1 var(--font-ui);cursor:pointer}.oneby [aria-current=true]{border:2px solid var(--primary);color:var(--primary)}.oneby .dn{background:var(--primary-bg);color:var(--primary)}.oneby .nx{padding:0 14px;color:var(--primary)}
 .acst h4{margin:14px 0 6px}
 #fr-river,#fr-exam,#fr-shelf{--fr-track:#0002}#fr-river{--fr-track:#0b1a3a55}
 #fr-exam .fr-ctl label{flex-wrap:wrap;gap:0 10px}@container (min-width:900px){#fr-exam .fr-ctl{width:290px}#fr-exam .fr-ctl input{flex:1 1 100%;order:3}.side .cr-n{flex:1 1 100%}}
@@ -1222,6 +1222,8 @@ body.core-only section.apx{display:none}
 #fr-shelf .fr-stage p.fr-say{max-width:88%}
 @media(max-width:700px){.ht-p{font-size:12px;padding:4px 7px}.ht-p b{font-size:13px}.fr .chip.caserank.cr-b{font-size:12.5px;max-width:100px;padding:5px 6px}.ht-i{padding:0 9px;font-size:13.5px}#fr-desk p.dk-a{background:#120b08e0;padding:6px 10px;margin-left:-10px;border-radius:5px;font-size:20px}.pc-a{border:0;padding-right:6px}#fr-river.up .fr-ctl{padding:4px 10px}}
 .no3d .dk-ks{height:auto;display:flex;flex-wrap:wrap;gap:6px}.no3d .dk-k{position:static;opacity:1;pointer-events:auto}
+@media(max-width:700px){#s2lockMsg{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+#s13 .row{margin-top:12px}
 </style>
 <!-- SCENE:BEGIN v2 generated-by=scripts/build-scene.mjs -->
 <script>
@@ -5612,6 +5614,8 @@ void main() {
 .fr input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:var(--fr-track,#ffffff70);border:0}
 .fr input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:50%;background:var(--fr-act,#fff);border:3px solid var(--fr-actink,#111);box-shadow:0 2px 6px #0005}
 .fr input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--fr-act,#fff);border:3px solid var(--fr-actink,#111)}
+.fr[data-engine]:not(.lit):not(.no3d) .fr-stage>:is(span,button,#caseFacts){opacity:0}
+.no3d .fr-stage{height:auto;min-height:var(--frh,560px);display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:26px 24px}.no3d .fr-stage>*{position:static!important;opacity:1!important}.no3d .fr-stage>:is(canvas,span){display:none}
 .fr-b{min-height:48px;padding:0 20px;border:0;border-radius:6px;background:var(--fr-act,#fff);color:var(--fr-actink,#111);font:700 17px/1.15 var(--fr-font,var(--font-ui));cursor:pointer}
 .fr-b[hidden],.fr [hidden]{display:none!important}
 .fr :focus-visible{outline:3px solid var(--fr-focus,#fff);outline-offset:3px}
@@ -5670,12 +5674,12 @@ var Frame=(function(){
     if(ctl&&window.ResizeObserver)new ResizeObserver(function(){if(ctl.offsetHeight!==fc){F.w=0;fitNow()}}).observe(ctl);
     function start3(){if(built)return true;var r=renderer();if(!r){el.classList.add('no3d');return false}
       F.scene=new T3.Scene();F.cam=new T3.PerspectiveCamera(32,1,.1,300);built=true;o.build(F,T3);F.w=0;fitNow();return true}
-    function paint(t){want=false;if(!F.w)return;
+    function paint(t){want=false;if(!F.w)return;if(o.three&&!F.lit&&built){F.lit=1;el.classList.add('lit')}
       if(o.three){if(!start3())return;var r=renderer();r.setPixelRatio(F.d);r.setSize(F.w,F.h,false);if(o.draw)o.draw(F,t);r.render(F.scene,F.cam);F.x.setTransform(1,0,0,1,0,0);F.x.drawImage(r.domElement,0,0,cv.width,cv.height);place()}
       else if(o.draw){F.x&&F.x.setTransform(F.d,0,0,F.d,0,0);o.draw(F,t)}}
     function place(){var v;F.pins.forEach(function(p){v=v||new T3.Vector3();if(p.at.isObject3D)p.at.getWorldPosition(v);else v.set(p.at[0],p.at[1],p.at[2]);v.y+=p.dy3||0;v.project(F.cam);var px=(v.x+1)/2*F.w+p.dx,hw=p.el.offsetWidth/2+4;if(px>-hw&&px<F.w+hw)px=Math.max(hw,Math.min(F.w-hw,px));
         p.el.style.transform='translate('+px.toFixed(1)+'px,'+((1-v.y)/2*F.h+p.dy).toFixed(1)+'px) translate(-50%,-50%)'})}
-    function loop(t){raf=0;var dt=Math.min(.05,(t-last)/1000)||.016;last=t;
+    function loop(t){raf=0;var dt=Math.max(0,Math.min(.05,(t-last)/1000))||.016;last=t;
       if(o.live&&!still()&&o.tick){o.tick(dt,F);want=true}
       if(want||F.busy)paint(t);
       if(F.on&&!document.hidden&&(F.busy||want||(o.live&&!still())))raf=requestAnimationFrame(loop)}
@@ -6292,7 +6296,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  <div class="body">
   <div class="eyebrow"><span>BUS ADM X433.4 &middot; Session 1</span><span class="mins">4 min</span></div>
   <h1>Prediction, Confident Errors, and What Never Enters a Tool</h1>
-  <p class="lede">Why a fluent answer can be wrong. You will work it out with your hands.</p>
+  <p class="lede">By the end you can name what a fluent, confident answer does not tell you, and why.</p>
 <div class="fr" id="fr-river" data-scene="river" data-signature
   data-familiar="A river takes the easiest way down" data-idea="A model scores likely next words; temperature narrows or spreads the choice" data-map="width = likelihood | heat = temperature | a mouth = an answer | a document = a source" data-steer="Heat or cool the land and the channels split or join; add a page and the river moves" data-breaks="A river has one bed; a model scores every word again after each one it writes" data-work="Matching answers are not evidence; a source is">
   <div class="fr-stage"><canvas class="fr-cv" role="img" aria-label="A river crossing hot land and splitting into five channels, one for each answer. Each channel is as wide as the share of answers it carries."></canvas>
@@ -6338,7 +6342,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   <div class="panel" id="bridge1" data-task="t-s1" data-comp="retrieval-bridge" data-commit-in="button.btn.sel">
     <span class="plab">Four questions from the setup page <span class="tsecs">about 1 minute</span></span>
-    <p style="margin:6px 0 0">Your first click locks. Guess: a wrong pick you committed to sticks better than an answer you looked up.</p>
+    <p style="margin:6px 0 0">Your first click locks, so guess.</p>
     <div class="quiz" id="brQuiz"></div>
     <div class="strip4" id="brStrip" role="img" aria-label="Your four answers: none yet"></div>
     <p class="gline" id="brSum" role="status" aria-live="polite">Nothing answered yet. Nothing here is scored or kept.</p>
@@ -6400,7 +6404,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  <div class="body">
   <div class="eyebrow"><span>01 &middot; Case 1: Intake summary and risk-profile letter</span><span class="mins">10 min</span></div>
   <h2>The Intake Summary and the Letter on Two Risk Profiles</h2>
-  <p>In January 2026 the firm met Meg and David Cole. The intake file is long; the summary is one page.</p>
+  <p>In January 2026 the firm met Meg and David Cole.</p>
 <div class="fr side" id="fr-car" data-scene="car" data-engine="three"
   data-familiar="Packing one car for a move" data-idea="A summary is a choice about what to leave behind" data-map="the trunk = the page | a box = a fact | the curb = what was left out" data-steer="Load three boxes, then pull the hatch down and watch the curb disappear" data-breaks="A mover knows what was left on the curb; a summary does not say" data-work="Ask what was left out, every time">
   <div class="fr-stage"><canvas class="fr-cv" role="img" aria-label="An open hatchback at a curb with eight labeled boxes beside it."></canvas>
@@ -6415,6 +6419,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
    <div><h4>Every summary packs light</h4><p>One page cannot hold the file. A model picks what to keep, as you did, and the page reads just as smoothly whichever three it picked.</p></div>
    <div><h4>The line to add</h4><p>“List what you left out, and anything in the notes that disagrees.” It puts the curb back in view.</p></div>
+   <div><h4>The Coles’ own question</h4><p>How much to convert to Roth, and in which years. The tool is worst at exactly that shape: each year’s answer depends on the years before it.</p></div>
    <div><h4>Easy to miss here</h4><p>Meg and David never mentioned the beneficiary form. It is in a table of designations, not in the conversation.</p></div>
    <div><h4>Where the car stops</h4><p class="brk">A mover knows what is still on the curb. A summary does not know, and does not say.</p></div>
   </div></div></div>
@@ -6533,7 +6538,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <!-- DELIVERABLE:END -->
   </div>
 
-  <p class="big">The question the Coles keep asking is how much to convert to Roth and in which years, and this session shows why the tool you would reach for is worst at exactly that shape of problem: a long sequence in which each year&rsquo;s answer depends on the years before it.</p>
 
   <div class="check" data-gate="gcase"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Load three boxes, shut the hatch, place both markers, then lock both.</div></div>
   <span class="src">Every fact above is in the intake pack, printed in full in <a class="inl" href="../cases/case-1.html#pack">Case 1, section 4</a>, synthetic by construction. <span class="conf l" data-src="src-case">L</span></span>
@@ -6583,7 +6587,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <p class="fr-say" role="status" aria-live="polite">“<span id="s2stemQ"></span> …” Mark the strongest current, and the true one.</p>
     <div id="s2p1" role="group" aria-label="Which name has the strongest current"></div><div id="s2p2" role="group" aria-label="Which name is true in the file"></div>
     <div id="s2build" class="hidden"><div class="sampler" id="s2samp"></div><div class="dist" id="s2dist"></div></div>
-    <div class="fr-ctl"><span class="cn-pre"><button type="button" class="fr-b" id="s2lock" data-empty data-commit>Let the water in</button><button type="button" class="fr-g" id="s2Show">Show the key without answering</button><span id="s2lockMsg" role="status" aria-live="polite">Mark one of each.</span></span><span class="cn-go"><button type="button" class="fr-b" id="cnDrift">Let the current pick</button><button type="button" class="fr-g" id="s2reset">Start over</button><span>fork <b id="s2count">0</b> of 6</span></span></div>
+    <div class="fr-ctl"><span class="cn-pre"><button type="button" class="fr-b" id="s2lock" data-empty data-commit>Let the water in</button><button type="button" class="fr-g" id="s2Show">Show the key</button><span id="s2lockMsg" role="status" aria-live="polite">Mark one of each.</span></span><span class="cn-go"><button type="button" class="fr-b" id="cnDrift">Let the current pick</button><button type="button" class="fr-g" id="s2reset">Start over</button><span>fork <b id="s2count">0</b> of 6</span></span></div>
   </div>
   <div class="lift"><button type="button" class="lift-h" aria-expanded="false" aria-controls="lc-canoe" data-close="Let the reeds back"><svg width="58" height="40" viewBox="0 0 58 40" aria-hidden="true"><path d="M8 40Q10 16 4 6M20 40Q20 14 26 2M32 40Q32 20 40 8M44 40Q44 22 54 14" fill="none" stroke="#9bd06a" stroke-width="4" stroke-linecap="round"/></svg><span class="lift-q">What is the current made of?</span></button>
   <div class="lift-c" id="lc-canoe"><div class="lift-in">
@@ -6995,6 +6999,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    <div><h4>Models sat this exam</h4><p>Most benchmarks pay for a right answer and nothing for “I don’t know”. The authors’ fix is your slider: tell the model that mistakes cost points. If a wrong answer costs one, stay silent below 50% sure. <span class="conf m" data-src="src-kalai" data-fact="openai-hallucination-paper">M</span></p></div>
    <div><h4>Two kinds of question</h4><p>The age Meg’s required distributions start is an <b>arbitrary fact</b>: one right answer, several plausible wrong ones. Check it. How much to convert is a <b>contested judgment</b>: nothing to look up. Keep it. Both arrive in the same confident voice.</p></div>
    <div><h4>Where the hall stops</h4><p class="brk">Students know when they are guessing. A model does not mark which of its answers were guesses.</p></div>
+   <p class="wide sm">Deeper: <a href="#s7">A4, the counting task a model approximates</a>, <a href="#s10">A7, tiers and leaderboards</a>, <a href="#s11">A8, what a practice pays in a year</a>, <a href="#s12">A9, a tier and an effort level for six tasks</a>.</p>
   </div></div></div>
 </div>
 
@@ -7017,7 +7022,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   <div class="talk"><span class="th">The planning version</span>Meg was born in 1968. Say the age her required minimum distributions [forced withdrawals from pre-tax accounts] start. <button type="button" class="btn ghost mini" id="rmdShow" aria-expanded="false" aria-controls="rmdKey">Show the case file&rsquo;s figure</button> <span class="hidden" id="rmdKey">The Cole case file has <b id="rmdAge"></b> for Meg. <span class="conf l" data-src="src-case">L</span> The reason is her birth year: the 2024 final regulations confirm that age for anyone born on or after 1 January 1960 and 73 for anyone born in 1951 through 1958, and leave 1959 to a proposed rule. People born before 1951 had 70&frac12; or 72, which is why a model has read several ages <span class="conf h" data-src="src-td10001">H</span>.</span></div>
 
-  <p class="backl">Deeper, optional: <a class="inl" href="#s7">A4, the counting task a model approximates</a> &middot; <a class="inl" href="#s10">A7, tiers and leaderboards</a> &middot; <a class="inl" href="#s11">A8, what a practice pays in a year</a> &middot; <a class="inl" href="#s12">A9, a tier and an effort level for six tasks</a></p>
 
   <div class="check" data-gate="g9"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Change the grading, lock both predictions, then run the prompt three times.</div></div>
   <details class="srcd"><summary>Sources and notes</summary><span class="src"><b>Kalai, A. T., Nachum, O., Vempala, S. S. &amp; Zhang, E. (2025), Why Language Models Hallucinate</b>, arXiv:2509.04664, &sect;1 and &sect;1.2. Model was DeepSeek-V3, accessed 11 May 2025. Assigned reading. <span class="conf m" data-src="src-kalai" data-fact="openai-hallucination-paper">M</span> &middot; The three captured dates are that paper's runs. With a key connected the prompt is issued live against whichever model you chose, and what you see is your own observation rather than a sourced claim, so it carries no chip.</span></details>
@@ -7332,7 +7336,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   </div></details>
 
-  <div class="check" data-gate="g15"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Choose an option in all five steps, lock your setup, read it against Case 1, then make the same changes in your own account.</div></div>
+  <div class="check" data-gate="g15"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Lock all five, then make the same changes in your account.</div></div>
  </div>
 </section>
 
@@ -7435,7 +7439,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     </div>
   </div>
 
-  <p class="dim" id="doneLine" role="status" aria-live="polite" style="font-size:var(--fs-small)">Your count of locked answers appears here with the key. It is not saved.</p>
+  <p class="dim" id="doneLine" role="status" aria-live="polite" style="font-size:var(--fs-small)">Your count appears with the key.</p>
 
   <div class="talk"><span class="th">Next: Case 2, then Session 2</span>Open <a href="../cases/case-2.html">Case 2</a>, then <a href="../session-2/index.html">Session 2</a>.</div>
 
@@ -9822,7 +9826,7 @@ function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
   if(!F)return;
   function pos(i){var c=F.tall?8:11,s=seat[i],n=Math.ceil(N/c),col=Math.floor(s/n),row=s%n;return [(col-(c-1)/2)*1.32,(row-(n-1)/2)*(F.tall?1.12:1.25)]}
   function lay(){var t=F.tall;F.fr.position.set(0,t?7.6:5.2,t?-9:-6.2);F.bm.position.set(0,t?7.6:5.2,t?-8.88:-6.08);F.wall.position.z=t?-9.3:-6.5;pose();chalk();
-    if(t)K.aim(F,[0,2.7,-1.4],11.4,17,[0,.85,1],[0,84,0,F.foot]);else K.aim(F,[0,2.3,-.4],16,12.6,[0,.68,1],F.side?[318,10,16,14]:[0,90,0,150])}
+    if(t)K.aim(F,[0,2.7,-1.4],11.4,17,[0,.85,1],[0,100,0,F.foot]);else K.aim(F,[0,2.3,-.4],16,12.6,[0,.68,1],F.side?[318,10,16,14]:[0,90,0,150])}
   function pose(){if(!body)return;var c=cut(),col=new T_.Color(),pale=new T_.Color('#dfe6ea'),deep=new T_.Color('#1f5fa8');for(var i=0;i<N;i++){var p=pos(i),up=ang[i],q=sure[i]>=c-1e-9;
       dum.rotation.set(up?-.05:.32*(1-up),0,0);dum.position.set(p[0],.72,p[1]);dum.updateMatrix();body.setMatrixAt(i,dum.matrix);dum.position.set(p[0],1.32-(1-up)*.06,p[1]+(1-up)*.16);dum.updateMatrix();head.setMatrixAt(i,dum.matrix);
       dum.position.set(p[0]+.33,.98,p[1]+.02);dum.rotation.set(lerp(1.75,-.06,up),0,lerp(0,-.12,up));dum.updateMatrix();arm.setMatrixAt(i,dum.matrix);dum.rotation.set(0,0,0);dum.position.set(p[0],.62,p[1]+.5);dum.updateMatrix();desk.setMatrixAt(i,dum.matrix);

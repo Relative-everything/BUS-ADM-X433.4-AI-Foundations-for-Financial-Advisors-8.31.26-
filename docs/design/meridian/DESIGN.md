@@ -19,7 +19,7 @@ Every core section holds one scene in a frame. `LESSON-DESIGN.md` at the repo ro
 - The frame spans the content area, past the 64-character prose column, and is at least 60% of the window's height on a desktop. On a phone it runs edge to edge and is taller than it is wide.
 - Corners are `radius-md`. No border, no caption bar, no card around it.
 - The section title, the finding, the real task and its buttons sit outside, in Meridian type and colour. Text inside a frame is at least 16px and holds 4.5:1 on its own ground.
-- **The lift** is part of the frame. It opens inside the frame's own height and the scene shrinks above it, so the page does not jump.
+- **The lift** is part of the frame. It opens to its natural height below the scene. The scene shrinks by under half and stays pinned under the top bar while the lift is read, so the two are seen together and nothing scrolls inside a box.
 - The focus ring inside a frame is 3px and must be visible on that scene's ground.
 
 ## Colour

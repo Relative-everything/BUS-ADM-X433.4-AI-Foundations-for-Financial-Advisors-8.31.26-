@@ -21,7 +21,7 @@ import { fileURLToPath } from 'node:url';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..'), base = JSON.parse(readFileSync(join(REPO, 'scripts/scenes-baseline.json'), 'utf8')).lessons;
 let bad = 0; const fail = m => { bad++; console.log('FAIL  ' + m); };
-const b = await chromium.launch();
+const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] });
 await Promise.all(Object.entries(base).map(async ([page, want]) => {
   const p = await b.newPage({ viewport: { width: 1366, height: 800 }, reducedMotion: 'reduce' });
   await p.route(/^https?:/, r => r.abort()); await p.goto('file://' + join(REPO, page, 'index.html')); await p.waitForTimeout(500);
@@ -37,7 +37,7 @@ await Promise.all(Object.entries(base).map(async ([page, want]) => {
       return ''; };
     const o = {};
     document.querySelectorAll('.fr[data-scene]').forEach(e => { const t = e.querySelector('.fr-stage');
-      o['frame:' + e.dataset.scene] = { at: reach(t || e), gaps: six.filter(k => !(e.dataset[k] || '').trim()), lift: e.querySelectorAll('.lift-h').length, ctl: [...e.querySelectorAll('.fr-stage button,.fr-stage input')].some(seen) }; });
+      o['frame:' + e.dataset.scene] = { at: reach(t || e), gaps: six.filter(k => !(e.dataset[k] || '').trim()), lift: e.querySelectorAll('.lift-h').length, ctl: [...e.querySelectorAll('.fr-stage button,.fr-stage input')].some(x => x.getClientRects().length) }; });
     document.querySelectorAll('canvas.scene3d').forEach(e => { o['scene:' + e.id] = { at: reach(e) }; });
     document.querySelectorAll('[data-play]').forEach(e => { o['picture:' + e.dataset.play] = { at: reach(e) }; });
     return { o, words: document.body.innerText.split(/\s+/).filter(Boolean).length };

@@ -10,14 +10,15 @@ The through-line of the course: one familiar thing for each AI idea, worked by h
 
 | Section | Familiar thing | AI idea | The learner | Breaks at | Status |
 |---|---|---|---|---|---|
-| `s2` Candidate rankings | A river taking the easiest way down | Word likelihood, and what temperature does to it | Heats or cools the land, then adds a source | A river has one bed; a model scores again after every word | Accepted |
-| `s1` Setup questions | A hotel stay: room, guest profile, own house, concierge's notebook | New chat, custom instructions, project, memory | Leaves belongings where they will still be tomorrow | A concierge forgets by accident; memory has a switch | Accepted |
-| `sCase` Intake summary | Packing one car for a move | A summary is a choice about what to leave behind | Loads three facts and watches what stays on the curb | A mover knows what was left; a summary does not say | Accepted |
-| `s9` Same question three times | An exam hall of 100 students | Guessing pays when silence scores zero | Changes what a wrong answer or a blank is worth; hands rise and fall | Students know when they are guessing | Accepted |
-| `s13` What never enters a tool | A postcard, not a sealed letter | What you type can be read by a third party | Blacks out lines, then turns the card over | A contract can add an envelope; firm policy decides | Accepted |
-| `s14b` Your own account | A new assistant's desk under one lamp | Context: it works from what is in front of it | Moves papers and instructions into the light | A person would ask for the missing page | Accepted |
-| `s14c` Disclosure | A line of helpers, calculator to ghostwriter | When using a tool becomes something to tell the client | Drags the line, argues, drags it again | A person can be asked what they did | Accepted |
-| `s15` Closing check | The day's objects on one shelf | Fluent is not the same as true | Matches each object to its idea and its breaking point | The shelf is the check | Accepted |
+| `s2` Candidate rankings | The same river, from a canoe | A model writes one word at a time and cannot go back | Picks a channel at each of six forks, or lets the current pick | A canoeist can see the bank; a model has no file to look at | Built |
+| `s1` Opening scene | A river taking the easiest way down | Word likelihood, and what temperature does to it | Heats or cools the land, then adds a source | A river has one bed; a model scores again after every word | Built |
+| `s1` Setup questions | A hotel stay: room, front desk file, notebook, own studio | New chat, custom instructions, project, memory | Leaves belongings where they will still be tomorrow | A concierge forgets by accident; memory has a switch | Built |
+| `sCase` Intake summary | Packing one car for a move | A summary is a choice about what to leave behind | Loads three facts and watches what stays on the curb | A mover knows what was left; a summary does not say | Built |
+| `s9` Same question three times | An exam hall of 100 students | Guessing pays when silence scores zero | Changes what a wrong answer costs; hands rise and fall | Students know when they are guessing | Built |
+| `s13` What never enters a tool | A postcard, not a sealed letter | What you type can be read by a third party | Blacks out lines, then turns the card over | A contract can add an envelope; firm policy decides | Built |
+| `s14b` Your own account | A new assistant's desk under one lamp | Context: it works from what is in front of it | Moves papers and instructions into the light | A person would ask for the missing page | Built |
+| `s14c` Disclosure | Stage helpers, calculator to ghostwriter, behind a curtain | When using a tool becomes something to tell the client | Draws the curtain, argues, draws it again | A person can be asked what they did | Built |
+| `s15` Closing check | The day's objects on one shelf | Fluent is not the same as true | Matches each object to its idea and its breaking point | The shelf is the check | Built |
 
 ## Session 0.1 (self-paced setup)
 

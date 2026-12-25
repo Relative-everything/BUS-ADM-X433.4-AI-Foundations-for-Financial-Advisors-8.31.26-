@@ -10,6 +10,28 @@ Format: `## YYYY-MM-DD` with changes grouped by session.
 
 ---
 
+## 2026-12-25 · Session 1, rebuilt around things you already know
+
+Records in `docs/changes/2026-12-25-teach-by-analogy/`; decisions D-479 to D-486. Each AI idea in Session 1
+is now a familiar thing you move by hand: change it, and see what the model does. Under each scene is
+something to lift, with the explanation inside. Keys, sources and minutes are unchanged.
+
+### Session 1
+
+- Opens with a river: make 100 answers agree, then see what a source does.
+- A hotel stay for what a new chat still has; one car to pack for what a summary leaves out.
+- The river again, from a canoe: six words, one fork at a time.
+- An exam hall: change what a wrong answer costs and watch the hands go down. It replaces the confidence dial.
+- A postcard for what you type into a tool, a desk lamp for what the model can see.
+- A stage curtain for what you would tell a client, and a shelf that matches the day's objects to its ideas.
+- About half as many words in view. What came off the page is kept in `docs/content-bank/session-1.md`.
+- The four opening questions and the five account settings show one at a time.
+
+### How lessons are designed
+
+- New `LESSON-DESIGN.md` and `ANALOGIES.md`; `PEDAGOGY.md` is version 3.0.
+- A check now stops a scene from being removed, and a page from filling back up with words.
+
 ## 2026-12-25 · Twelve sections you work with your hands instead of reading
 
 Records in `docs/changes/2026-12-25-picture-first/`; decisions D-470 to D-478. In each one you commit to

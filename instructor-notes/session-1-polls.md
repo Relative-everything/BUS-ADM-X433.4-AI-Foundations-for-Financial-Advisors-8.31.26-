@@ -6,7 +6,7 @@ Four polls, built in Zoom before class; students are not co-hosts. Questions und
 - **Fires:** s2, opens it. **Format:** numeric-range prediction.
 - **Question:** Wolfram names one temperature setting that "seems best" for essays. Temperature 0 always takes the top-ranked word. Where does the best setting sit?
 - **Options:** A Exactly 0 / B Above 0 up to 0.5 / C Above 0.5 up to 1.0 / D Above 1.0
-- **Expected:** C (0.8). Wolfram (2023), "It's Just Adding One Word at a Time", quoted on s2; confidence H.
+- **Expected:** C (0.8). Wolfram (2023), "It's Just Adding One Word at a Time", quoted under the rock in s1, so launch this before anyone lifts it; confidence H.
 - **Decision rule:** If 3 or more pick A, run T = 0 first and read "Longest repeat" aloud before T = 0.8, and plant one line for s9: repeatable is not correct. Otherwise reveal and take the panels in page order.
 - **Zoom:** single choice, anonymous, 4 answers.
 
