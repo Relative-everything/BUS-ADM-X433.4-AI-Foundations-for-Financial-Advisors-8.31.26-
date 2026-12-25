@@ -4713,7 +4713,7 @@ function acctPlan(){var e=$('acPlanNote');if(e)e.textContent=ACPLAN[S1PLAN]||''}
     return m.length>1?m.slice(0,-1).join(', ')+' and '+m[m.length-1]:m[0]}
   function compare(made){
     var R=[],yes='<span class="mk2 ok">✓ same</span>',no='<span class="mk2 no">≠ differs</span>';
-    function row(step,you,c1,same,txt){R.push('<tr><td><b>'+step+'</b></td><td data-h="Your choice">'+you+'</td><td data-h="What Case 1 used">'+c1+'</td><td data-h="What differs">'+(made?(same?yes:no)+' ':'')+txt+'</td></tr>')}
+    function row(step,you,c1,same,txt){R.push('<tr><td><b>'+step+'</b></td><td data-h="Your choice">'+you+'</td><td data-h="What Case 1 used">'+c1+'</td><td data-h="What differs">'+(made&&same!==null?(same?yes:no)+' ':'')+txt+'</td></tr>')}
     var m=A.model,c1m=ACCT.model[CASE1.model];
     row('Model',made?ACCT.model[m].l:'<span class="dim">not locked</span>',c1m.l,m===CASE1.model,
       !made?'The mid tier, for a draft read before it goes out.':(m===CASE1.model?'Same as Case 1: the mid tier matches a draft you read before it goes out.':'For this task, '+ACCT.model[m].w));
@@ -4727,7 +4727,7 @@ function acctPlan(){var e=$('acPlanNote');if(e)e.textContent=ACPLAN[S1PLAN]||''}
       if(!ver)ci+='Missing the single highest-value line for this work: the standing verification requirement.'}
     else ci='The deliberately wrong element is the last one: client detail never goes in a standing instruction.';
     row('Custom instructions',made?(g+' element'+(g===1?'':'s')+(bad?', plus the client-detail element':'')):'<span class="dim">not locked</span>','A five-line standing instruction in the project, with no client detail in it',made&&!bad&&ver,ci);
-    row('Skill',made?ACCT.skill[A.skill].l:'<span class="dim">not locked</span>','No skill',false,'Case 1 used no skill. Its five-line standing instruction did this job inside one project; a skill is the same text made reusable across projects.');
+    row('Skill',made?ACCT.skill[A.skill].l:'<span class="dim">not locked</span>','No skill',null,'Case 1 used no skill. Its five-line standing instruction did this job inside one project; a skill is the same text made reusable across projects.');
     $('acCmp').className='readout on';
     $('acCmp').innerHTML='<span class="cz">'+(made?'Your setup against the worked example':'What Case 1 used')+'</span>'+
       '<table class="yk"><thead><tr><th>Step</th><th>Your choice</th><th>What Case 1 used</th><th>What differs</th></tr></thead><tbody>'+R.join('')+'</tbody></table>'+

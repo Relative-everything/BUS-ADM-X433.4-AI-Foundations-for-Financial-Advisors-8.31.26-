@@ -1445,7 +1445,7 @@ svg [data-drop].drop-over{stroke:var(--on);stroke-width:3;fill:var(--on-bg)}
 #s2 .s2-file[aria-pressed="true"]{border-color:var(--on);background:var(--on-bg)}
 #s2 .s2-file.gone{opacity:0;transform:translateX(18px);pointer-events:none;height:0;padding:0;margin:-7px 0 0;border-width:0;overflow:hidden}
 #s2 .s2-fi{flex:none;width:22px;height:26px;border:1.5px solid var(--muted);border-radius:var(--radius-sm);position:relative;background:var(--page)}
-#s2 .s2-fi::after{content:attr(data-ext);position:absolute;left:0;right:0;bottom:1px;text-align:center;font-size:var(--fs-label);letter-spacing:.04em;color:var(--muted);font-weight:700}
+#s2 .s2-fi::after{content:attr(data-ext);position:absolute;left:0;right:0;bottom:1px;text-align:center;font-size:var(--fs-label);letter-spacing:.04em;color:var(--muted);font-weight:700;overflow-wrap:normal;white-space:nowrap}
 #s2 .s2-fi.pdf{border-color:var(--warn)}#s2 .s2-fi.pdf::after{color:var(--warn)}
 #s2 .s2-fi.msg{border-radius:var(--radius-md) var(--radius-md) var(--radius-md) var(--radius-sm);border-style:dashed}
 #s2 .s2-fn{flex:1;min-width:0;overflow-wrap:anywhere}
@@ -4454,7 +4454,7 @@ function mkSorter(cfg){
   if(sel===i)sel=-1;
   draw();
   fire(i,k,ok,byKey);
-  if(Object.keys(placed).length===items.length){showKey();if(cfg.gate&&typeof mark==='function')mark(cfg.gate)}
+  if(Object.keys(placed).length===items.length){if(cfg.show)cfg.show.disabled=true;showKey();if(cfg.gate&&typeof mark==='function')mark(cfg.gate)}
  }
  items.forEach(function(p,i){var b=document.createElement('button');b.className='chip';b.type='button';b.textContent=(i+1)+'. '+p.t;
   b.setAttribute('data-drag','');b.setAttribute('aria-pressed','false');
@@ -4476,7 +4476,7 @@ function mkSorter(cfg){
  /* the show path: every unplaced item goes where it belongs, marked as shown, never by a scripted click */
  function showAll(){shown=true;items.forEach(function(p,i){if(placed[i]===undefined)placeItem(i,p.k,true)});hold();showKey()}
  draw();REVEALS.push(showAll);
- if(cfg.show)mkShow(cfg.show,showAll,cfg.showMsg);
+ if(cfg.show)mkShow(cfg.show,showAll,cfg.showMsg,function(){return [Object.keys(placed).length-nAuto,items.length]});
  return {showKey:showKey,place:placeItem,showAll:showAll};
 }
 
@@ -4544,7 +4544,8 @@ window.addEventListener('resize',scrollers);window.addEventListener('load',funct
 document.addEventListener('toggle',function(){try{scrollers()}catch(e){}},true);
 document.addEventListener('click',function(){setTimeout(function(){try{scrollers()}catch(e){}},60)});
 function showing(fn){var was=window.__S5SHOW;window.__S5SHOW=1;try{fn()}catch(e){}window.__S5SHOW=was}
-function mkShow(btn,fn,msg){if(!btn)return;btn.addEventListener('click',function(){if(btn.disabled)return;showing(fn);btn.disabled=true;if(msg)msg.textContent='Key shown without an answer.'})}
+/* mine() returns [placed by the learner, all], so a part-finished task is not reported as unanswered (P9-L-03) */
+function mkShow(btn,fn,msg,mine){if(!btn)return;btn.addEventListener('click',function(){if(btn.disabled)return;var m=mine?mine():null;showing(fn);btn.disabled=true;if(msg)msg.textContent=m&&m[0]?m[0]+' placed by you, '+(m[1]-m[0])+' shown by the key.':'Key shown without an answer.'})}
 function setEmpty(btn,e){if(!btn)return;if(e)btn.setAttribute('data-empty','');else btn.removeAttribute('data-empty')}
 function mkPick(host,labels,opt){
  opt=opt||{};var on=[],frozen=false,btns=[];
@@ -5882,7 +5883,7 @@ M.forEach(function(m,i){
  }});
  m.show=function(){if(done[i])return;done[i]=true;pk.freeze([m.k],false);w.textContent=Z[m.k]+'. '+m.w;placed++;keyed++};
 });
-function showAll(){M.forEach(function(m){m.show()});if(msg)msg.textContent='Key shown without an answer.';if(out&&!out.textContent)out.textContent='2 rules were living in memory instead of the file.';if(showB)showB.disabled=true}
+function showAll(){var mine=placed-keyed;M.forEach(function(m){m.show()});if(msg)msg.textContent=mine?mine+' placed by you, '+(M.length-mine)+' shown by the key.':'Key shown without an answer.';if(out&&!out.textContent)out.textContent='2 rules were living in memory instead of the file.';if(showB)showB.disabled=true}
 if(showB)showB.onclick=function(){try{showing(showAll)}catch(e){}};
 REVEALS.push(function(){try{showAll()}catch(e){}});
 })();
@@ -6027,7 +6028,7 @@ function draw(){
   var S=slots[c.k],R=F[c.k],words='',rowWords='',glyph='',stamp='',stampCls='',rowCls='s2-row',slotCls='btn sel s2-slot',nbCls='nb',frac=0,answered=false;
   if(c.state==='none'){
    if(st.gap[c.k]){answered=true;words='not stated';glyph='?';stamp='NOT STATED';stampCls='gap';rowCls+=' gap';slotCls+=' gap';nbCls='nb act'}
-   else words='is it in the package? click to ask';
+   else words='click to ask';
   }else if(c.k==='structure'){
    var k=subCount();frac=k/4;
    if(k===4){answered=true;words='all four parts';glyph='✓';stamp='COMPLETE';stampCls='ok';rowCls+=' in';slotCls+=' act';nbCls='nb ok'}
@@ -6127,7 +6128,7 @@ function bounce(k){
 }
 function finishIfFull(){
  if(!isFull()||st.done)return;
- st.done=true;showKey();
+ st.done=true;showKey();if($('s2Show'))$('s2Show').disabled=true;
  if(!st.shown){S2G.b1=true;tryG3()}
 }
 
@@ -6343,7 +6344,7 @@ function place(i,z,byKey){
  paintZones();paintMeter();
  if(byKey)return true;
  readout('✓ '+esc(f.n)+(f.as?' → '+esc(f.as):' → left out')+'. '+esc(f.why),'good');
- if(nPlaced()===N){showKey();if(!pkShown){S2G.pk=true;tryG3()}}
+ if(nPlaced()===N){if($('s2PkShow'))$('s2PkShow').disabled=true;showKey();if(!pkShown){S2G.pk=true;tryG3()}}
  return true;
 }
 function pick(i){
@@ -6367,7 +6368,7 @@ if(typeof mkDrag==='function')mkDrag({
 });
 /* the show path places the rest marked "·", writes its own line, and earns nothing (P7-S5-13) */
 function pkShow(){try{if(pkShown)return;pkShown=true;pkMine=nPlaced();held=-1;for(var i=0;i<N;i++)if(placed[i]===undefined)place(i,FILES[i].z,true);showKey();readout('','')}catch(e){}}
-REVEALS.push(pkShow);mkShow($('s2PkShow'),pkShow,$('s2PkShowMsg'));
+REVEALS.push(pkShow);mkShow($('s2PkShow'),pkShow,$('s2PkShowMsg'),function(){return [nPlaced(),N]});
 paintZones();paintMeter();readout('','');
 })();
 }catch(err){try{console.warn("section s2 failed:",err&&err.message)}catch(_){}}
@@ -8438,7 +8439,7 @@ if(props&&pRepo&&pPol&&pDesk&&gout){
 if(!acc){pol.setAttribute('class','sLib-pol hit');later(function(){pol.setAttribute('class','sLib-pol')},700)}
   if(!byKey)gread((acc?'✓ ':'✗ refused: ')+esc(p.t)+' → '+esc(k==='repo'?'the repository':(k==='policy'?'the policy':'a desk'))+'. '+p.v[k],acc?'ok':'no');
   /* gl counts the four proposals only when the learner placed every one (P7-S5-02) */
-  if(Object.keys(gplaced).length===NP){gkey();if(!gKeyed){placedAll=true;gate()}}
+  if(Object.keys(gplaced).length===NP){if($('libGovShow'))$('libGovShow').disabled=true;gkey();if(!gKeyed){placedAll=true;gate()}}
   return true;
  }
  function gkey(){

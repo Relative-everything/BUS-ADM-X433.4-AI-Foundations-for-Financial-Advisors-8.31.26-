@@ -2192,9 +2192,9 @@ used_for.case-1: that claude-sonnet-5-5 is a current model id with an earliest r
 used_for.case-3: that claude-sonnet-5-5 is a current model id with an earliest retirement date of 2027-09-28, behind the model label on the two drafts and the re-run note
 used_for.case-2: that claude-sonnet-5-5 is a current model id with an earliest retirement date of 2027-09-28, behind the model label on the email and the re-run note
 used_for.case-4: that claude-sonnet-5-5 is a current model id with an earliest retirement date of 2027-09-28, behind the model label on the note, the vendor paragraph and the timeline, and the re-run note
-used_for.case-5: that claude-sonnet-4-5-20250929 was deprecated on 30 September 2026 and retired on 30 November 2026, the two lifecycle words and the notice of at least 60 days in the brief, that Anthropic names claude-sonnet-5-5 as its replacement, the earliest retirement dates of claude-haiku-5-5, claude-sonnet-5-5 and claude-opus-5-5 in the tier table, and the sentence "Requests to retired models fail."
+used_for.case-5: that claude-sonnet-4-5-20250929 was deprecated on 30 September 2026 and retired on 30 November 2026, the two lifecycle words and the notice of at least 60 days in the brief, that Anthropic names claude-sonnet-5-5 as its replacement, the earliest retirement dates of claude-haiku-5-5, claude-sonnet-5-5, claude-opus-5-5 and claude-fable-5-2 in the tier table, and the sentence "Requests to retired models fail."
 last_retrieved.case-5: 2026-12-07
-figures.case-5: deprecated 2026-09-30 and retired 2026-11-30, 61 days apart; not-sooner-than dates 7 October, 28 September and 22 September 2027 (FACTS claude-model-ids-and-retirements and claude-model-lifecycle-table-2026-12, page read in full 2026-12-07, findings/P2-anthropic.md)
+figures.case-5: deprecated 2026-09-30 and retired 2026-11-30, 61 days apart; not-sooner-than dates 7 October, 28 September, 22 September and 9 November 2027 (FACTS claude-model-ids-and-retirements and claude-model-lifecycle-table-2026-12, page read in full 2026-12-07, findings/P2-anthropic.md)
 used_for.session-0.1: the names of the four current Claude models, in the model-picker check (section 00)
 last_retrieved.session-0.1: 2026-12-07
 figures.session-0.1: model names Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5 (FACTS claude-model-ids-and-retirements, read in full 2026-11-14)
