@@ -105,11 +105,12 @@ try { const { ctx, page } = await open('session-1', 1440); const click = sel => 
   await click('#brShow'); r = await row(page, 's1');
   const brOff = await page.evaluate(() => [...document.querySelectorAll('#brQuiz button.btn.sel')].every(b => b.disabled));
   ok(r.n === '0/1' && await cues() === 0 && brOff, 'session-1 C1 the bridge\'s "Show the key without answering" earns no check and no cue, and disables the options', r.n + ', options disabled: ' + brOff);
-  await click('#caseCommit'); r = await row(page, 'sCase'); ok(r.n === '0/1' && /missing|first|Rank/i.test(await say('caseMsg')), 'session-1 C2 "Lock both" on an empty case opener earns nothing and says what is missing', r.n + ' ' + await say('caseMsg'));
+  await click('#caseCommit'); r = await row(page, 'sCase'); ok(r.n === '0/1' && /Not locked yet/.test(await say('caseMsg')), 'session-1 C2 "Lock my guess" on an empty case opener earns nothing and says what is missing', r.n + ' ' + await say('caseMsg'));
   for (const f of [0, 2, 3]) await click('#caseFacts button[data-f="' + f + '"]');
-  await page.locator('#caseMeg').focus(); await page.keyboard.press('ArrowLeft'); await page.locator('#caseDavid').focus(); await page.keyboard.press('ArrowRight');
-  r = await row(page, 'sCase'); ok(r.n === '0/1', 'session-1 ranking three facts and moving both markers, before the lock, earns nothing', r.n);
-  await click('#caseCommit'); r = await row(page, 'sCase'); ok(r.n === '1/1' && /done/.test(r.cls), 'session-1 C3 "Lock both" earns the check', r.n + ' ' + r.cls);
+  await page.locator('#caseTax').focus(); await page.keyboard.press('ArrowRight');
+  r = await row(page, 'sCase'); ok(r.n === '0/1', 'session-1 loading three boxes and moving the guess, before the lock, earns nothing', r.n);
+  await click('#caseCommit'); r = await row(page, 'sCase'); ok(r.n === '1/1' && /done/.test(r.cls), 'session-1 C3 "Lock my guess" earns the check', r.n + ' ' + r.cls);
+  await click('.rs[data-reset="t-case"]'); r = await row(page, 'sCase'); ok(r.n === '0/1' && !/done/.test(r.cls), 'session-1 the reset arrow opens the check again', r.n + ' ' + r.cls);
   await click('#csCheck'); r = await row(page, 's13'); ok(r.n === '0/1' && /Place all eight/.test(await say('csOut')), 'session-1 C2 "Lock my sort" with no card placed earns nothing and says what is missing', r.n + ' ' + await say('csOut'));
   await click('#csShow'); r = await row(page, 's13');
   const csOff = await page.evaluate(() => document.getElementById('csCheck').disabled);

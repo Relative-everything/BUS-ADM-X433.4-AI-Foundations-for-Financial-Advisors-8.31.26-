@@ -93,6 +93,19 @@ for (const rel of LESSONS) {
   const nonFont = external.filter((u) => !/fonts\.(googleapis|gstatic)\.com/.test(u));
   say(nonFont.length === 0, `14  zero network requests beyond Google Fonts (pedagogy R8)` + (nonFont.length ? `\n        ${nonFont.slice(0, 4).join('\n        ')}` : ` [${external.length} font request(s)]`));
 
+  /* the side panel of a lesson built on the kit (Session 1): two tabs, Terms and Sources, beside the page and never over it */
+  if (await page.locator('#caseModal [role=tab]').count()) {
+    const sp = await page.evaluate(() => {
+      const $ = (id) => document.getElementById(id), m = $('caseModal'), btn = $('caseBtn');
+      if (!m.classList.contains('open')) btn.click();
+      const open = m.classList.contains('open') && btn.getAttribute('aria-expanded') === 'true', left = document.querySelector('.wrap').getBoundingClientRect().right <= m.getBoundingClientRect().left + 1;
+      $('spS').click(); const sources = $('spTerms').classList.contains('sp-off') && !$('spSources').classList.contains('sp-off') && $('spS').tabIndex === 0;
+      const li = $('spSources').querySelectorAll('li').length; $('spT').click(); const terms = !$('spTerms').classList.contains('sp-off'), words = $('spTerms').innerText.trim().split(/\s+/).length;
+      $('caseClose').click(); return { open, left, sources, li, terms, words, shut: !m.classList.contains('open') };
+    });
+    say(sp.open && sp.left && sp.shut, `13  side panel opens beside the page from the topbar button, and closes`);
+    say(sp.sources && sp.terms && sp.li > 5 && sp.words > 40, `13  side panel tabs switch: ${sp.words} words of terms, ${sp.li} sources`);
+  } else {
   /* case modal + Structure tab */
   const modal = await page.evaluate(() => {
     const btn = document.getElementById('caseBtn');
@@ -121,6 +134,7 @@ for (const rel of LESSONS) {
       `14  flowchart: ${modal.svgs} SVG, ${modal.titles} <title>, ${modal.descs} <desc> preserved`);
   say(/^Case v5\.0 [0-9a-f]{7}$/.test(modal.stamp), `13  version stamp rendered: "${modal.stamp}"`);
   say(modal.focusable === true, `13  Structure tab is keyboard reachable (tabIndex 0 when selected)`);
+  }
 
   /* Shift+U override */
   const ovr = await page.evaluate(() => {
@@ -239,8 +253,9 @@ for (const rel of LESSONS) {
 
     /* s08: the card sort is one lock (control standard, instructor decision 2026-12-10).
        The lock is live from the start and declines in words until all eight are placed,
-       opening nothing; the lock freezes the sort, reports the count and opens all eight
-       key rows with the learner's bucket beside each; a second press changes nothing.
+       opening nothing; the lock reports the count and opens all eight key rows with the
+       learner's bucket beside each; a second press changes nothing. The lines stay live
+       after the lock (instructor, 2026-12-28: a scene never locks).
        On a fresh page the show button opens the key with no bucket and earns no cue. */
     const cs = await page.evaluate(() => {
       const $ = (id) => document.getElementById(id);
@@ -267,7 +282,7 @@ for (const rel of LESSONS) {
       res.revealed = !$('csKey').classList.contains('hidden');
       res.keyRows = $('csKeyBody').querySelectorAll('.cskrow').length;
       res.marks = $('csKeyBody').querySelectorAll('.mk2').length;
-      res.frozen = [...document.querySelectorAll('.cscard')].every((c) => c.disabled) && $('csCheck').disabled && $('csShow').disabled;
+      res.live = [...document.querySelectorAll('.cscard')].every((c) => !c.disabled) && $('csCheck').disabled && $('csShow').disabled;
       res.gateDone = document.querySelector('[data-gate="g13"]').classList.contains('done');
       $('csCheck').click();
       res.again = $('csOut').textContent;
@@ -278,8 +293,8 @@ for (const rel of LESSONS) {
         `s08 an empty lock is declined in words and opens nothing (got "${cs.declined}")`);
     say(/^7 of 8 placed\. Place the other one first/.test(cs.seven) && cs.sealedAtSeven,
         `s08 seven placed is declined and the key stays sealed and unrendered (got "${cs.seven}")`);
-    say(cs.readyWhenComplete && cs.locked === 'Locked. 7 of 8 match the key.' && cs.revealed && cs.keyRows === 8 && cs.marks === 8 && cs.frozen && cs.gateDone,
-        `s08 the lock freezes the sort, reports the count and opens all 8 key rows with the bucket beside each (got "${cs.locked}")`);
+    say(cs.readyWhenComplete && cs.locked === 'Locked. 7 of 8 match the key.' && cs.revealed && cs.keyRows === 8 && cs.marks === 8 && cs.live && cs.gateDone,
+        `s08 the lock leaves the lines live, reports the count and opens all 8 key rows with the bucket beside each (got "${cs.locked}")`);
     say(cs.again === cs.locked, `s08 a second press changes nothing`);
     await page.reload({ waitUntil: 'load' });
     await page.waitForTimeout(400);
@@ -314,16 +329,12 @@ for (const rel of LESSONS) {
         }
       };
       const one = () => { const r = document.querySelector('#s2dist .drow'); if (r) r.click(); };
-      /* Since 2026-12-09 the bars are drawn only after the learner locks two
-         predictions, so the drive locks first, the way a student would. */
-      document.querySelector('#s2p1 button').click();
-      document.querySelector('#s2p2 button').click();
-      document.getElementById('s2lock').click();
+      /* The five channels are open from arrival (2026-12-28); the reset arrow takes the boat back. */
       const drawn = document.querySelectorAll('#s2dist .drow').length;
-      document.getElementById('s2reset').click();
+      document.querySelector('.rs[data-reset="scene-canoe"]').click();
       scan('0');
       for (let i = 1; i <= 6; i++) { one(); scan(String(i)); }
-      document.getElementById('s2reset').click();
+      document.querySelector('.rs[data-reset="scene-canoe"]').click();
       scan('0 after reset');
       return { bad, drawn, placed: document.getElementById('s2count').textContent };
     });

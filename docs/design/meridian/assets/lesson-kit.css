@@ -153,11 +153,14 @@ svg.ch{max-width:880px;margin-inline:auto}svg.ch .axl{text-transform:none;letter
 .rs-u{min-height:44px;padding:0 18px;border:0;border-radius:99px;background:var(--ink);color:#fff;font:700 var(--fs-small)/1 var(--font-ui);cursor:pointer}
 .class-view .q .rs-u{background:#fff;color:#14203A}
 body .fr-stage .rs{position:absolute;z-index:6;top:14px;right:14px;border:0;background:#fffffff2;color:#14203a;box-shadow:0 2px 8px #0004}
+body .fr:not(.side) .fr-t{max-width:min(16em,calc(100% - 100px))}
+@media(max-width:700px){body .fr.side .fr-t,body .fr:not(.side) .fr-t{max-width:calc(100% - 78px)}}
 
 @media (max-width:700px){
   .q-h,.row.q-f{padding-inline:20px}.q-bd{padding:22px 20px}.q-fb{padding:0 20px 22px}.panel:not(.q),.chartbox:not(.q),.talk,.wolf,.inote,.rnote,.rule,.lm{padding:20px}
   .q-f+.check,.q-bd.solo+.check{padding:0 20px 20px}
   .client{padding:20px}
+  .q-h:has(.rs){position:relative;padding-right:76px}.q-h .rs{position:absolute;top:10px;right:20px}
   details.fold>summary{padding:14px 20px}details.fold>.foldin{padding:16px 20px 20px}
   .q.dock{border-radius:0;margin-inline:-20px}
   #topbar{gap:6px;padding:0 10px}#topbar #ovr{display:none}#topbar button,#caseBtn{padding:0 11px}
