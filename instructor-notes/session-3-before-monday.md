@@ -11,7 +11,7 @@ Rewritten on 2026-10-13 for the 2027 term against `session-3/index.html`. Everyt
 | 3 | Build the four Zoom polls and test each: a short answer, two single-choice (Poll 3 anonymous) and a select-all, plus the optional bridge poll if you will use it. Do not create them live; do not make students co-hosts | 15 | `instructor-notes/session-3-polls.md` |
 | 4 | Zoom settings: speaker-labelled transcripts on; the poll report available after class | 1 | Zoom web portal |
 | 5 | If you will teach C8 (recording consent), read 18 U.S.C. section 2511(2)(d) and the CFP Board's confidentiality standard. Until you have, say so once when you open it | 10 | `instructor-notes/session-3-verify-brief.md` |
-| 6 | Check the captures: the `sOff` example outputs and the Case 3 drafts are labelled claude-sonnet-5-5, captured 2026-10-12; its earliest retirement date is 2027-09-28 (FACTS:claude-model-ids-and-retirements). Past that date, re-run them with `scripts/recapture.mjs` | 3 | `scripts/recapture.mjs` |
+| 6 | Check for captures: the draft list in `sCase` and the two examples in `sOff` are written for the page and say so. If a signed-in model is to hand, run the prompts and replace them (DW-338) | 3 | `scripts/recapture.mjs` |
 
 ## Worth it, if there is time: three things, about an hour
 
@@ -23,8 +23,8 @@ Rewritten on 2026-10-13 for the 2027 term against `session-3/index.html`. Everyt
 
 ## At setup, before the room fills
 
-- Tab 1: Session 3, depth at **Core only**. Tab 2: `cases/case-3.html`.
-- Claude: a new chat open and signed in, on the model the page labels (claude-sonnet-5-5), synthetic material only. Anyone without Claude uses the Example output on the page.
+- Tab 1: Session 3, depth at **Core only**.
+- Claude: a new chat open and signed in, synthetic material only. Anyone without Claude uses "An example to check" on the page.
 - Polls loaded. Aid printed and in reach. The three chat lines below ready to paste.
 - In the room from fifteen minutes before class for setup questions.
 

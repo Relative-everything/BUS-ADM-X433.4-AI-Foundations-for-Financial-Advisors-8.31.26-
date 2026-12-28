@@ -4,7 +4,7 @@
 the next run overwrites it.**
 
 This is the instructor's work list, in the order the work is worth doing. A
-source **94 claims rest on** is worth verifying before one that carries
+source **75 claims rest on** is worth verifying before one that carries
 none, so the ordering is **reference count, descending**.
 
 ## The two dates, and why only one of them is yours
@@ -27,7 +27,7 @@ never-fabricate rule exists to prevent.
 | `last_verified` **EMPTY** | **185** |
 | `last_verified` populated | 1 |
 | `last_verified` *not applicable* (synthetic or fabricated) | 4 |
-| References standing behind an EMPTY `last_verified` | **794** of 925 |
+| References standing behind an EMPTY `last_verified` | **791** of 922 |
 | Moving targets | 89 |
 | Lock | notarised, digest `dcf8c61533e1a149` |
 
@@ -45,42 +45,42 @@ Each one cites the evidence in the repository that records the confirmation.
 
 | # | Key | Title | `last_verified` | `last_retrieved` | Refs | Moving | Depends on it |
 |---|---|---|---|---|---|---|---|
-| 1 | `src-case` | The Cole household | *n/a* | *n/a* | 94 | no | case-2 `#brief`×2 · case-2 `#commit` · case-2 `#deliverable`×2 · case-2 `#built` · case-3 `#brief` · case-3 `#commit` · case-3 `#deliverable` · case-3 `#built` · case-4 `#brief` · case-4 `#commit` · case-4 `#deliverable` · case-4 `#built` · case-4 `#next` · case-5 `#brief` · case-5 `#commit` · case-5 `#deliverable`×2 · case-5 `#built` · case-5 `#next` · S3 `#sCase` · S3 `#s2` · S3 `#s4`×2 · S3 `#sRag` · S3 `#s6` · S3 `#sPrep`×2 · S3 `#s7`×2 · S3 `#s9` · S3 `#s10`×2 · S3 `#sChk` · S3 `#sOff`×2 · S3 `#s12` · S3 `#s13` · S3 `#s16` · S4 `#s0` · S4 `#sCase`×2 · S4 `#s1`×2 · S4 `#sAnon`×2 · S4 `#s3` · S4 `#s4` · S4 `#sRSP`×2 · S4 `#s7` · S4 `#s6` · S4 `#sWS` · S4 `#sAud` · S4 `#sW1` · S4 `#sW2` · S4 `#s5`×2 · S4 `#sDF` · S4 `#sD` · S4 `#s9` · S4 `#sCR`×5 · S5 `#s0` · S5 `#sCase` · S5 `#s1`×3 · S5 `#sE3` · S5 `#sE4`×2 · S5 `#s2`×3 · S5 `#s3`×2 · S5 `#s4` · S5 `#sE2`×2 · S5 `#sE6`×3 · S5 `#sE1` · S5 `#s5` · S5 `#s7` · S5 `#s6` · S5 `#sLib`×2 · S5 `#sE5`×2 |
-| 2 | `src-anthropic-deprecations` | Model deprecations | **EMPTY** | 2026-12-25 | 75 | yes | case-2 `#deliverable`×2 · case-2 `#built`×2 · case-3 `#deliverable`×5 · case-3 `#built`×2 · case-4 `#deliverable`×4 · case-4 `#built`×3 · case-5 `#brief`×3 · case-5 `#commit` · case-5 `#deliverable`×4 · case-5 `#built`×6 · case-5 `#next`×3 · S0.1 `#s0` · S1 `#s1`×2 · S1 `#s8`×3 · S1 `#s10` · S2 `#s0` · S2 `#s3`×3 · S3 `#sCase`×2 · S3 `#sOff` · S4 `#sCase`×3 · S4 `#sWS` · S4 `#sCR` · S5 `#sCase`×5 · S5 `#s1`×5 · S5 `#sE2`×2 · S5 `#sE6`×4 · S5 `#sE5`×5 |
+| 1 | `src-case` | The Cole household | *n/a* | *n/a* | 75 | no | case-2 `#brief`×2 · case-2 `#commit` · case-2 `#deliverable`×2 · case-2 `#built` · case-3 `#brief` · case-3 `#commit` · case-3 `#deliverable` · case-3 `#built` · case-4 `#brief` · case-4 `#commit` · case-4 `#deliverable` · case-4 `#built` · case-4 `#next` · case-5 `#brief` · case-5 `#commit` · case-5 `#deliverable`×2 · case-5 `#built` · case-5 `#next` · S4 `#s0` · S4 `#sCase`×2 · S4 `#s1`×2 · S4 `#sAnon`×2 · S4 `#s3` · S4 `#s4` · S4 `#sRSP`×2 · S4 `#s7` · S4 `#s6` · S4 `#sWS` · S4 `#sAud` · S4 `#sW1` · S4 `#sW2` · S4 `#s5`×2 · S4 `#sDF` · S4 `#sD` · S4 `#s9` · S4 `#sCR`×5 · S5 `#s0` · S5 `#sCase` · S5 `#s1`×3 · S5 `#sE3` · S5 `#sE4`×2 · S5 `#s2`×3 · S5 `#s3`×2 · S5 `#s4` · S5 `#sE2`×2 · S5 `#sE6`×3 · S5 `#sE1` · S5 `#s5` · S5 `#s7` · S5 `#s6` · S5 `#sLib`×2 · S5 `#sE5`×2 |
+| 2 | `src-anthropic-deprecations` | Model deprecations | **EMPTY** | 2026-12-25 | 72 | yes | case-2 `#deliverable`×2 · case-2 `#built`×2 · case-3 `#deliverable`×5 · case-3 `#built`×2 · case-4 `#deliverable`×4 · case-4 `#built`×3 · case-5 `#brief`×3 · case-5 `#commit` · case-5 `#deliverable`×4 · case-5 `#built`×6 · case-5 `#next`×3 · S0.1 `#s0` · S1 `#s1`×2 · S1 `#s8`×3 · S1 `#s10` · S2 `#s0` · S2 `#s3`×3 · S4 `#sCase`×3 · S4 `#sWS` · S4 `#sCR` · S5 `#sCase`×5 · S5 `#s1`×5 · S5 `#sE2`×2 · S5 `#sE6`×4 · S5 `#sE5`×5 |
 | 3 | `src-pricing` | Pricing | **EMPTY** | 2026-12-07 | 39 | yes | case-2 `#built`×5 · case-3 `#built`×5 · case-4 `#built`×5 · case-5 `#built`×5 · S1 `#s5`×2 · S1 `#s10`×2 · S1 `#s11`×3 · S1 `#s15`×4 · S2 `#s5`×2 · S4 `#s3` · S4 `#sCR`×5 |
 | 4 | `src-regsp` | Regulation S-P: Privacy of consumer financial information and safeguarding customer information, 2024 amendments | **EMPTY** | 2026-12-08 | 33 | no | case-4 `#deliverable`×2 · case-4 `#built` · case-4 `#next`×2 · case-5 `#built`×2 · S1 `#s1` · S1 `#s13` · S3 `#sPol`×2 · S4 `#s0` · S4 `#sCase` · S4 `#s1`×3 · S4 `#s4`×2 · S4 `#sRSP`×4 · S4 `#s9`×2 · S4 `#sCR`×8 · S5 `#s6` |
 | 5 | `src-wolfram` | What is ChatGPT doing … and why does it work? | **2026-08-23** | 2026-12-07 | 31 | no | S0.1 `#s11` · S1 `#s2` · S1 `#s3`×3 · S1 `#s5` · S1 `#s4` · S1 `#s15` · S2 `#s0` · S2 `#s1`×2 · S2 `#s2`×2 · S2 `#s3`×2 · S2 `#s4`×2 · S2 `#s12`×2 · S3 `#s2`×4 · S3 `#s7`×2 · S3 `#s16` · S4 `#sWS` · S4 `#s9` · S4 `#sCR` · S5 `#sE3`×2 |
-| 6 | `src-anthropic-terms` | Consumer Terms of Service, Commercial Terms of Service and Privacy Policy | **EMPTY** | 2026-10-27 | 21 | yes | case-4 `#deliverable` · case-4 `#next` · S0.1 `#s0` · S1 `#(footer)` · S4 `#(footer)` · S4 `#s3`×6 · S4 `#s4`×2 · S4 `#sCR`×7 · S5 `#s6` |
-| 7 | `src-claude-pricing` | Plans and pricing | **EMPTY** | 2026-12-07 | 20 | yes | case-4 `#deliverable` · case-4 `#built` · case-4 `#next` · S0.1 `#s0`×7 · S1 `#s10` · S1 `#s11` · S1 `#s14b` · S4 `#(footer)` · S4 `#s3`×4 · S4 `#sCR`×2 |
-| 8 | `src-claude-marks` | How Claude marks AI-generated content | **EMPTY** | 2026-12-07 | 18 | yes | S4 `#sW1`×6 · S4 `#sW2`×6 · S4 `#sCR`×6 |
-| 9 | `src-secpri` | Examination priorities: Fiscal year 2027, §VII | **EMPTY** | 2026-12-07 | 16 | no | case-5 `#built` · S1 `#s13` · S3 `#sPol` · S3 `#s16` · S4 `#s1`×3 · S4 `#s7` · S4 `#sAud`×2 · S4 `#sDF` · S4 `#s9`×2 · S4 `#sCR`×3 |
-| 10 | `src-context-windows` | Context windows | **EMPTY** | 2026-12-25 | 15 | yes | S0.1 `#s1`×3 · S0.1 `#s10` · S1 `#s1`×2 · S1 `#s5`×3 · S2 `#s3` · S3 `#s1` · S3 `#sRag`×2 · S4 `#sWS` · S4 `#sCR` |
-| 11 | `src-finra2027` | 2027 FINRA Annual Regulatory Oversight Report: Artificial Intelligence, continuing and emerging trends | **EMPTY** | 2026-12-07 | 15 | no | S1 `#s14`×2 · S1 `#s15` · S3 `#sPol`×2 · S4 `#s1` · S4 `#s7`×2 · S4 `#sAud`×2 · S4 `#s5`×2 · S4 `#s9` · S4 `#sCR`×2 |
-| 12 | `src-memory` | Use Claude's chat search and memory to build on previous context | **EMPTY** | 2026-12-08 | 15 | yes | S0.1 `#s1`×2 · S0.1 `#s7`×2 · S0.1 `#s8`×5 · S0.1 `#s11` · S1 `#s1` · S2 `#s3` · S4 `#sCR` · S5 `#sE6`×2 |
-| 13 | `src-regsp-guide` | Enhancements to Regulation S-P: A Small Entity Compliance Guide | **EMPTY** | 2026-12-07 | 15 | no | case-4 `#deliverable`×2 · case-4 `#built` · case-4 `#next` · S3 `#sPol`×2 · S4 `#s1` · S4 `#s4`×2 · S4 `#sRSP`×3 · S4 `#sCR`×3 |
-| 14 | `src-magesh` | Hallucination-free? Assessing the reliability of leading AI legal research tools | **EMPTY** | **none** | 14 | no | S2 `#s10`×2 · S3 `#s1` · S3 `#s6`×3 · S3 `#s15` · S3 `#s16`×2 · S4 `#s6`×3 · S4 `#sCR` · S5 `#sE3` |
-| 15 | `src-anthropic-dpa` | Data Processing Addendum | **EMPTY** | 2026-12-25 | 13 | yes | case-4 `#built` · case-4 `#next` · S4 `#s3`×2 · S4 `#s4`×2 · S4 `#sCR`×7 |
-| 16 | `src-personalization` | Understanding Claude's personalization features | **EMPTY** | 2026-10-27 | 11 | yes | S0.1 `#s1`×2 · S0.1 `#s2`×2 · S0.1 `#s3` · S0.1 `#s11` · S1 `#s1` · S1 `#s14b`×2 · S2 `#s0` · S2 `#s3` |
-| 17 | `src-claude-retention` | How long do you store my data? | **EMPTY** | 2026-12-25 | 10 | yes | case-4 `#next` · S0.1 `#s0` · S0.1 `#s8` · S0.1 `#s11` · S4 `#s3`×3 · S4 `#sCR`×3 |
-| 18 | `src-models` | Models overview | **EMPTY** | 2026-12-25 | 10 | yes | case-2 `#built` · case-3 `#built` · case-4 `#built` · case-5 `#built` · S0.1 `#s1` · S1 `#s5` · S2 `#s3` · S3 `#sRag`×2 · S4 `#sCR` |
-| 19 | `src-td10001` | Required Minimum Distributions, T.D. 10001, 89 FR 58886 (final regulations under IRC § 401(a)(9)) | **EMPTY** | 2026-11-29 | 10 | no | case-2 `#brief` · case-2 `#deliverable`×3 · case-2 `#built`×2 · case-2 `#next` · S2 `#s6b` · S2 `#s12`×2 |
-| 20 | `src-claude-incognito` | Use incognito chats | **EMPTY** | 2026-10-27 | 9 | yes | S0.1 `#s7`×6 · S0.1 `#s8`×2 · S1 `#s1` |
-| 21 | `src-effort` | Change the model, effort, and thinking settings | **EMPTY** | 2026-10-27 | 9 | yes | S0.1 `#s1` · S0.1 `#s10` · S1 `#s1` · S1 `#s12`×2 · S1 `#s14b` · S4 `#sWS` · S4 `#sCR`×2 |
-| 22 | `src-lee-cognitive` | The impact of generative AI on critical thinking: Self-reported reductions in cognitive effort and confidence effects from a survey of knowledge workers | **EMPTY** | 2026-12-07 | 9 | no | S3 `#s15` · S4 `#s9` · S5 `#s5`×4 · S5 `#sE5`×3 |
-| 23 | `src-anthropic-retention` | API and data retention | **EMPTY** | 2026-12-07 | 8 | yes | S1 `#(footer)` · S4 `#(footer)` · S4 `#s3`×2 · S4 `#s4` · S4 `#sCR`×3 |
-| 24 | `src-finra2409` | Regulatory Notice 24-09 | **EMPTY** | 2026-12-07 | 8 | no | S1 `#s14`×2 · S1 `#s14c` · S4 `#s1`×2 · S4 `#s7` · S4 `#sCR`×2 |
-| 25 | `src-kitces-notetakers` | Best AI notetakers for financial advisor meetings: Adoption, satisfaction, and trends | **EMPTY** | 2026-12-07 | 8 | no | S2 `#s12` · S3 `#s9` · S3 `#s10`×2 · S3 `#s11`×4 |
-| 26 | `src-aa-leaderboard` | Language model leaderboard, Intelligence Index | **EMPTY** | 2026-12-08 | 7 | yes | S1 `#s10`×4 · S1 `#s12` · S2 `#s5`×2 |
-| 27 | `src-agent-skills` | Agent Skills | **EMPTY** | 2026-10-27 | 7 | yes | S0.1 `#s6`×4 · S4 `#s7` · S4 `#sWS` · S4 `#sCR` |
-| 28 | `src-anthropic-ctx` | Introducing Contextual Retrieval | **EMPTY** | 2026-11-29 | 7 | no | S3 `#sRag`×2 · S3 `#s6`×3 · S3 `#s7` · S3 `#s16` |
-| 29 | `src-cfp-genai` | Generative AI Ethics Guide: A Checklist for Upholding the Code and Standards | **EMPTY** | 2026-12-07 | 7 | no | case-4 `#built` · case-4 `#next` · S3 `#s16` · S4 `#s1`×2 · S4 `#sAnon`×2 |
-| 30 | `src-cve` | CVE-2025-32711 (EchoLeak, CVSS 9.3) | **EMPTY** | 2026-12-08 | 7 | no | S4 `#s3` · S4 `#sDF`×2 · S4 `#sCR`×3 · S5 `#sE3` |
-| 31 | `src-kalai` | Why language models hallucinate | **EMPTY** | 2026-12-07 | 7 | no | S1 `#s9`×2 · S2 `#s0` · S5 `#sE3`×2 · S5 `#s3`×2 |
-| 32 | `src-rp-2026-35` | Rev. Proc. 2026-35 | **EMPTY** | 2026-12-28 | 7 | no | S1 `#s1` · S1 `#sCase` · S1 `#s9` · S1 `#s13` · S2 `#sCase`×2 · S2 `#s12` |
-| 33 | `src-t3-survey` | 2026 T3/Inside Information Software Survey | **EMPTY** | 2026-12-07 | 7 | no | S2 `#s9` · S2 `#s12d` · S3 `#s11`×3 · S5 `#s6`×2 |
-| 34 | `src-anthropic-prompting` | Prompting best practices | **EMPTY** | 2026-12-07 | 6 | yes | S2 `#s9` · S2 `#s12`×5 |
-| 35 | `src-claude-projects` | How can I create and manage projects? | **EMPTY** | 2026-10-27 | 6 | yes | S0.1 `#s1` · S0.1 `#s2`×4 · S0.1 `#s11` |
-| 36 | `src-clients` | The clients in these lessons | *n/a* | *n/a* | 6 | no | S1 `#sCase` · S2 `#sCase` · S2 `#s6b` · S2 `#sZ` · S2 `#s9` · S2 `#sDel` |
+| 6 | `src-clients` | The clients in these lessons | *n/a* | *n/a* | 25 | no | S1 `#sCase` · S2 `#sCase` · S2 `#s6b` · S2 `#sZ` · S2 `#s9` · S2 `#sDel` · S3 `#sCase` · S3 `#s2` · S3 `#s4`×2 · S3 `#sRag` · S3 `#s6` · S3 `#sPrep`×2 · S3 `#s7`×2 · S3 `#s9` · S3 `#s10`×2 · S3 `#sChk` · S3 `#sOff`×2 · S3 `#s12` · S3 `#s13` · S3 `#s16` |
+| 7 | `src-anthropic-terms` | Consumer Terms of Service, Commercial Terms of Service and Privacy Policy | **EMPTY** | 2026-10-27 | 21 | yes | case-4 `#deliverable` · case-4 `#next` · S0.1 `#s0` · S1 `#(footer)` · S4 `#(footer)` · S4 `#s3`×6 · S4 `#s4`×2 · S4 `#sCR`×7 · S5 `#s6` |
+| 8 | `src-claude-pricing` | Plans and pricing | **EMPTY** | 2026-12-07 | 20 | yes | case-4 `#deliverable` · case-4 `#built` · case-4 `#next` · S0.1 `#s0`×7 · S1 `#s10` · S1 `#s11` · S1 `#s14b` · S4 `#(footer)` · S4 `#s3`×4 · S4 `#sCR`×2 |
+| 9 | `src-claude-marks` | How Claude marks AI-generated content | **EMPTY** | 2026-12-07 | 18 | yes | S4 `#sW1`×6 · S4 `#sW2`×6 · S4 `#sCR`×6 |
+| 10 | `src-secpri` | Examination priorities: Fiscal year 2027, §VII | **EMPTY** | 2026-12-07 | 16 | no | case-5 `#built` · S1 `#s13` · S3 `#sPol` · S3 `#s16` · S4 `#s1`×3 · S4 `#s7` · S4 `#sAud`×2 · S4 `#sDF` · S4 `#s9`×2 · S4 `#sCR`×3 |
+| 11 | `src-context-windows` | Context windows | **EMPTY** | 2026-12-25 | 15 | yes | S0.1 `#s1`×3 · S0.1 `#s10` · S1 `#s1`×2 · S1 `#s5`×3 · S2 `#s3` · S3 `#s1` · S3 `#sRag`×2 · S4 `#sWS` · S4 `#sCR` |
+| 12 | `src-finra2027` | 2027 FINRA Annual Regulatory Oversight Report: Artificial Intelligence, continuing and emerging trends | **EMPTY** | 2026-12-07 | 15 | no | S1 `#s14`×2 · S1 `#s15` · S3 `#sPol`×2 · S4 `#s1` · S4 `#s7`×2 · S4 `#sAud`×2 · S4 `#s5`×2 · S4 `#s9` · S4 `#sCR`×2 |
+| 13 | `src-memory` | Use Claude's chat search and memory to build on previous context | **EMPTY** | 2026-12-08 | 15 | yes | S0.1 `#s1`×2 · S0.1 `#s7`×2 · S0.1 `#s8`×5 · S0.1 `#s11` · S1 `#s1` · S2 `#s3` · S4 `#sCR` · S5 `#sE6`×2 |
+| 14 | `src-regsp-guide` | Enhancements to Regulation S-P: A Small Entity Compliance Guide | **EMPTY** | 2026-12-07 | 15 | no | case-4 `#deliverable`×2 · case-4 `#built` · case-4 `#next` · S3 `#sPol`×2 · S4 `#s1` · S4 `#s4`×2 · S4 `#sRSP`×3 · S4 `#sCR`×3 |
+| 15 | `src-magesh` | Hallucination-free? Assessing the reliability of leading AI legal research tools | **EMPTY** | **none** | 14 | no | S2 `#s10`×2 · S3 `#s1` · S3 `#s6`×3 · S3 `#s15` · S3 `#s16`×2 · S4 `#s6`×3 · S4 `#sCR` · S5 `#sE3` |
+| 16 | `src-anthropic-dpa` | Data Processing Addendum | **EMPTY** | 2026-12-25 | 13 | yes | case-4 `#built` · case-4 `#next` · S4 `#s3`×2 · S4 `#s4`×2 · S4 `#sCR`×7 |
+| 17 | `src-personalization` | Understanding Claude's personalization features | **EMPTY** | 2026-10-27 | 11 | yes | S0.1 `#s1`×2 · S0.1 `#s2`×2 · S0.1 `#s3` · S0.1 `#s11` · S1 `#s1` · S1 `#s14b`×2 · S2 `#s0` · S2 `#s3` |
+| 18 | `src-claude-retention` | How long do you store my data? | **EMPTY** | 2026-12-25 | 10 | yes | case-4 `#next` · S0.1 `#s0` · S0.1 `#s8` · S0.1 `#s11` · S4 `#s3`×3 · S4 `#sCR`×3 |
+| 19 | `src-models` | Models overview | **EMPTY** | 2026-12-25 | 10 | yes | case-2 `#built` · case-3 `#built` · case-4 `#built` · case-5 `#built` · S0.1 `#s1` · S1 `#s5` · S2 `#s3` · S3 `#sRag`×2 · S4 `#sCR` |
+| 20 | `src-td10001` | Required Minimum Distributions, T.D. 10001, 89 FR 58886 (final regulations under IRC § 401(a)(9)) | **EMPTY** | 2026-11-29 | 10 | no | case-2 `#brief` · case-2 `#deliverable`×3 · case-2 `#built`×2 · case-2 `#next` · S2 `#s6b` · S2 `#s12`×2 |
+| 21 | `src-claude-incognito` | Use incognito chats | **EMPTY** | 2026-10-27 | 9 | yes | S0.1 `#s7`×6 · S0.1 `#s8`×2 · S1 `#s1` |
+| 22 | `src-effort` | Change the model, effort, and thinking settings | **EMPTY** | 2026-10-27 | 9 | yes | S0.1 `#s1` · S0.1 `#s10` · S1 `#s1` · S1 `#s12`×2 · S1 `#s14b` · S4 `#sWS` · S4 `#sCR`×2 |
+| 23 | `src-lee-cognitive` | The impact of generative AI on critical thinking: Self-reported reductions in cognitive effort and confidence effects from a survey of knowledge workers | **EMPTY** | 2026-12-07 | 9 | no | S3 `#s15` · S4 `#s9` · S5 `#s5`×4 · S5 `#sE5`×3 |
+| 24 | `src-anthropic-retention` | API and data retention | **EMPTY** | 2026-12-07 | 8 | yes | S1 `#(footer)` · S4 `#(footer)` · S4 `#s3`×2 · S4 `#s4` · S4 `#sCR`×3 |
+| 25 | `src-finra2409` | Regulatory Notice 24-09 | **EMPTY** | 2026-12-07 | 8 | no | S1 `#s14`×2 · S1 `#s14c` · S4 `#s1`×2 · S4 `#s7` · S4 `#sCR`×2 |
+| 26 | `src-kitces-notetakers` | Best AI notetakers for financial advisor meetings: Adoption, satisfaction, and trends | **EMPTY** | 2026-12-07 | 8 | no | S2 `#s12` · S3 `#s9` · S3 `#s10`×2 · S3 `#s11`×4 |
+| 27 | `src-aa-leaderboard` | Language model leaderboard, Intelligence Index | **EMPTY** | 2026-12-08 | 7 | yes | S1 `#s10`×4 · S1 `#s12` · S2 `#s5`×2 |
+| 28 | `src-agent-skills` | Agent Skills | **EMPTY** | 2026-10-27 | 7 | yes | S0.1 `#s6`×4 · S4 `#s7` · S4 `#sWS` · S4 `#sCR` |
+| 29 | `src-anthropic-ctx` | Introducing Contextual Retrieval | **EMPTY** | 2026-11-29 | 7 | no | S3 `#sRag`×2 · S3 `#s6`×3 · S3 `#s7` · S3 `#s16` |
+| 30 | `src-cfp-genai` | Generative AI Ethics Guide: A Checklist for Upholding the Code and Standards | **EMPTY** | 2026-12-07 | 7 | no | case-4 `#built` · case-4 `#next` · S3 `#s16` · S4 `#s1`×2 · S4 `#sAnon`×2 |
+| 31 | `src-cve` | CVE-2025-32711 (EchoLeak, CVSS 9.3) | **EMPTY** | 2026-12-08 | 7 | no | S4 `#s3` · S4 `#sDF`×2 · S4 `#sCR`×3 · S5 `#sE3` |
+| 32 | `src-kalai` | Why language models hallucinate | **EMPTY** | 2026-12-07 | 7 | no | S1 `#s9`×2 · S2 `#s0` · S5 `#sE3`×2 · S5 `#s3`×2 |
+| 33 | `src-rp-2026-35` | Rev. Proc. 2026-35 | **EMPTY** | 2026-12-28 | 7 | no | S1 `#s1` · S1 `#sCase` · S1 `#s9` · S1 `#s13` · S2 `#sCase`×2 · S2 `#s12` |
+| 34 | `src-t3-survey` | 2026 T3/Inside Information Software Survey | **EMPTY** | 2026-12-07 | 7 | no | S2 `#s9` · S2 `#s12d` · S3 `#s11`×3 · S5 `#s6`×2 |
+| 35 | `src-anthropic-prompting` | Prompting best practices | **EMPTY** | 2026-12-07 | 6 | yes | S2 `#s9` · S2 `#s12`×5 |
+| 36 | `src-claude-projects` | How can I create and manage projects? | **EMPTY** | 2026-10-27 | 6 | yes | S0.1 `#s1` · S0.1 `#s2`×4 · S0.1 `#s11` |
 | 37 | `src-gemini-privacy` | Gemini Apps Privacy Hub | **EMPTY** | 2026-12-25 | 6 | yes | case-4 `#next` · S4 `#s3`×4 · S4 `#sCR` |
 | 38 | `src-openai-data` | How your data is used to improve model performance | **EMPTY** | 2026-12-08 | 6 | yes | case-4 `#next` · S1 `#s10` · S4 `#s3`×3 · S4 `#sCR` |
 | 39 | `src-openai-deprecations` | Deprecations | **EMPTY** | 2026-12-07 | 6 | yes | S5 `#sCase` · S5 `#s1`×4 · S5 `#sE5` |
@@ -248,6 +248,7 @@ Each one cites the evidence in the repository that records the confirmation.
 | `src-pricing` | https://platform.claude.com/docs/en/about-claude/pricing |
 | `src-regsp` | https://www.federalregister.gov/documents/2024/06/03/2024-11116/regulation-s-p-privacy-of-consumer-financial-information-and-safeguarding-customer-information |
 | `src-wolfram` | https://writings.stephenwolfram.com/2023/02/what-is-chatgpt-doing-and-why-does-it-work/ |
+| `src-clients` | *not applicable* |
 | `src-anthropic-terms` | https://www.anthropic.com/legal/commercial-terms |
 | `src-claude-pricing` | https://claude.com/pricing |
 | `src-claude-marks` | https://support.claude.com/en/articles/16266773-how-claude-marks-ai-generated-content |
@@ -278,7 +279,6 @@ Each one cites the evidence in the repository that records the confirmation.
 | `src-t3-survey` | https://t3technologyhub.com/wp-content/uploads/2026/03/2026-T3_Inside-Information-Software-Survey.pdf |
 | `src-anthropic-prompting` | https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices |
 | `src-claude-projects` | https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects |
-| `src-clients` | *not applicable* |
 | `src-gemini-privacy` | https://support.google.com/gemini/answer/13594961 |
 | `src-openai-data` | https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance |
 | `src-openai-deprecations` | https://developers.openai.com/api/docs/deprecations |
@@ -1196,7 +1196,7 @@ NOT RETRIEVED. accessnewswire.com and rightcapital.com are egress-blocked from t
 an update.** Nothing below has been silently rewritten in the lessons. Each
 entry names the delta and every lesson element that depends on it.
 
-### `src-anthropic-deprecations` — 75 reference(s)
+### `src-anthropic-deprecations` — 72 reference(s)
 
 2026-10-12. The page lists Claude Haiku 5.5 (claude-haiku-5-5, not sooner than 7 October 2027), which the 2026-10-04 pull did not record; Claude Haiku 4.5 keeps its 15 October 2026 date but is no longer one of the four current models. DEPENDENT LESSON ELEMENTS, RESOLVED 2026-10-12: the session-5 §02 calendar gained a Haiku 5.5 row and moved Haiku 4.5 to the legacy rows, and the lineup bullet no longer counts the legacy models.
 

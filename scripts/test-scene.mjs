@@ -59,7 +59,7 @@ async function figures(p, page) {
     await set('bxT', 4000); await set('bxP', 1); await set('bxN', 2); say(/\$0\.08/.test(await txt('bxRows')) && /\$0\.04/.test(await txt('bxRows')), 'session-2 box: 4,000 x $10 x 2 is $0.08 and 2,000 x $20 x 1 is $0.04');
     await set('bxN', 1); say(/same volume/.test(await txt('bxCap')), 'session-2 box: one try at 4,000 x $10 equals box B');
   }
-  if (page === 'session-3') { await set('dtCut', 0); say(/^1\s+D7/.test(await txt('dtRows')), 'session-3: with no floor the 2024 memo ranks first'); await set('dtCut', 3); say(/^1\s+D3/.test(await txt('dtRows')) && /D4/.test(await txt('dtGone')), 'session-3: a 2025 floor puts the plan description first and drops the 2009 form'); }
+  if (page === 'session-3') { await set('dtCut', 0); say(/^1\s+D7/.test(await txt('dtRows')), 'session-3: with no floor the 2024 letter ranks first'); await set('dtCut', 3); say(/^1\s+D3/.test(await txt('dtRows')) && /D4/.test(await txt('dtGone')), 'session-3: a 2025 floor puts the December statement first and drops the 2022 car loan'); }
   if (page === 'session-5') { /* Document 5B: 6, 1, 4 and 8 of 8 drafts pass; 160 less 13 is 147 */
     say(/^147 \(92%\)$/.test(await txt('cbPass')) && (await txt('cbFail')) === '13', 'session-5 block: 147 of 160'); }
 }
