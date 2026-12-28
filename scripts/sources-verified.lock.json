@@ -1,7 +1,7 @@
 {
   "note": "NOTARISED. Every last_verified date in SOURCES.md, frozen. build-sources.mjs recomputes this digest on every parse and refuses to build if a date moved. Only scripts/attest-verified.mjs writes this file, and only at an interactive terminal. Do not hand-edit: a hand edit here and a matching hand edit in SOURCES.md is the one thing this pair cannot catch, and it is a lie about a human having read a source.",
   "updated_by": "--sync (records with an empty last_verified only)",
-  "digest": "5822eecfa0f1f079427944ea5c147385d3dcc262ee03ccf13512559d1af27e02",
+  "digest": "a454939867c11d958df89be7d8bc9547afbd5960214863884da415697529ae49",
   "entries": {
     "src-0din-gemini": {
       "last_verified": "",
@@ -303,6 +303,10 @@
       "last_verified": "",
       "verified_by": ""
     },
+    "src-clients": {
+      "last_verified": "not applicable",
+      "verified_by": ""
+    },
     "src-colorado-ag-ai": {
       "last_verified": "",
       "verified_by": ""
@@ -439,6 +443,10 @@
       "last_verified": "not applicable",
       "verified_by": ""
     },
+    "src-i706": {
+      "last_verified": "",
+      "verified_by": ""
+    },
     "src-ibm-breach-2026": {
       "last_verified": "",
       "verified_by": ""
@@ -467,6 +475,10 @@
       "last_verified": "",
       "verified_by": ""
     },
+    "src-irm-5-5-2": {
+      "last_verified": "",
+      "verified_by": ""
+    },
     "src-irmaa-1395r": {
       "last_verified": "",
       "verified_by": ""
@@ -476,6 +488,10 @@
       "verified_by": ""
     },
     "src-irs-8606": {
+      "last_verified": "",
+      "verified_by": ""
+    },
+    "src-irs-estate-faq": {
       "last_verified": "",
       "verified_by": ""
     },
@@ -660,6 +676,10 @@
       "verified_by": ""
     },
     "src-rp-2022-32": {
+      "last_verified": "",
+      "verified_by": ""
+    },
+    "src-rp-2026-35": {
       "last_verified": "",
       "verified_by": ""
     },

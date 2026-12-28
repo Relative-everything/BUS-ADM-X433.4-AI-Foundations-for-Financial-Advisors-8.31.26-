@@ -21,8 +21,8 @@ D9); this file names the task, never the date.
 4. Switch on speaker-labelled transcripts before every session.
 5. Build the four polls per session ahead from `instructor-notes/session-N-polls.md`
    (`instructor-notes/zoom-poll-setup.md` has the formats); no student co-hosts.
-6. Within 24 hours of each session, export transcript, chat and poll report into
-   `audit/2027-session-N/` (`audit/README.md` has the layout).
+6. Within 24 hours of each session, save the transcript, chat and poll report in the
+   private project files, never in this public repository (`audit/README.md` has the layout).
 
 ## C. The class API key (instructor, once)
 
@@ -200,16 +200,14 @@ repository, the register row it names holds that change.
     Team and Enterprise". Bring the record the screen contradicts, and the page
     if it names Free wrongly, to the screen (DW-274). (Pass H open item 10 and
     proposed checklist item 2.)
-27. **Case 1's tier table.** The week before Session 1, with item 12: the
-    `--session 1` run reads `cases/case-1.html`, whose tier table cites the four
-    API price records (`claude-api-price-haiku-5-5`, `-sonnet-5-5`, `-opus-5-5`
-    and `-fable-5-2`), but none of them names `case-1` in `applies_to`, so the
-    ritual's sweep of the pages a record names passes over the case. If a price
-    moved, change its row, its "Both drafts, estimated" figure and the sentence
-    above the table ("about ten cents or less on any tier") in the commit that
-    changes the record. The Fable 5.2 row prints "$8 / $40" and "about $0.10",
-    for about 4,700 tokens in and 1,600 out (D-301). (Pass H proposed checklist
-    item 3.)
+27. **Frances's tax figures.** The week before Session 1, check the six records in
+    `facts/FACTS.json` that name `session-1` and came with her: the estate tax
+    exemption, the yearly gift amount, the joint standard deduction, the 40%
+    rate, the old-law figure and the beneficiary-form rule. The first three
+    change every year. For a term in a new year, read that year's revenue
+    procedure, then change the record, the page, `CLIENTS.md` and the constant
+    `DOYLE` in the page together; `scripts/test-clients.mjs` fails until they
+    agree.
 28. **The hub on a phone.** *Changed 2026-12-25: the band now runs to 1099 px wide,
     not 480 (DW-302), so a phone held sideways shows it too.* Open the published hub on a phone held upright
     (480 px wide or less), in Safari on an iPhone if one is at hand. At load the
@@ -235,8 +233,8 @@ repository, the register row it names holds that change.
     `CASE.md` Part L and regenerated into the CASE fence of all twelve pages.
     (Pass S open item 11 and proposed checklist item 2.)
 30. **From a folder.** Unzip the repository, open `index.html` from the folder
-    and click the hub's twelve links (the setup page, the five sessions, the
-    five case files and the changelog): each opens a page, none a directory
+    and click the hub's eleven links (the setup page, the five sessions, the
+    four case files and the changelog): each opens a page, none a directory
     listing. (Pass S proposed checklist item 3.)
 31. **The hub's cards.** The week before Session 1, read the six session cards
     on the hub against the pages as merged; each describes its core as it stood
@@ -299,7 +297,7 @@ repository, the register row it names holds that change.
     section Session 1's four opening questions send a wrong pick back to (01,
     02, 03, 05, 07 and 08 at `0fdd345`), section 00 for the account, and
     section 09, the baseline worksheet Session 2 asks for. Section 11 holds the
-    only "Reading for Session 1" card and the "Open Case 1 first" hand-off; the
+    only "Reading for Session 1" card and the hand-off to it; the
     verifier of Pass RH asks for it on the path (RH-V01), so add it if the path
     still leaves it out. If anything changed, re-derive the path and the minutes
     it prints from the section chips, on the page and in the line of

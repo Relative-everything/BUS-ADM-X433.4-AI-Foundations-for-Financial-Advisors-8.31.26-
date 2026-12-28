@@ -2863,7 +2863,7 @@ then a list of every element where my answer was thin.</pre>
 
   <p style="font-size:var(--fs-small);margin-top:26px">Confidence labels: <span class="conf h">H</span> directly verified against the cited source. <span class="conf m">M</span> reported by a secondary source or derived from a stated relationship. <span class="conf l">L</span> illustrative construction, not a published figure.</p>
 
-  <p class="stamp">Last updated 2026-12-25. <a href="../changelog/index.html">What changed</a> &middot; <a href="../index.html">Course hub</a></p>
+  <p class="stamp">Last updated 2026-12-28. <a href="../changelog/index.html">What changed</a> &middot; <a href="../index.html">Course hub</a></p>
 </footer>
 
 </div>
@@ -4914,6 +4914,7 @@ bar.insertBefore(tog,bar.firstChild);document.body.appendChild(out);document.bod
 function close(){out.classList.remove('open');tog.setAttribute('aria-expanded','false')}
 tog.addEventListener('click',function(){var o=out.classList.toggle('open');tog.setAttribute('aria-expanded',o?'true':'false')});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+function tasks(s){var a=[];[].forEach.call(s.querySelectorAll('[data-commit],[data-commit-in]'),function(el){var r=taskOf(el);if(a.indexOf(r)<0)a.push(r)});return a}
 function filled(ctl,root,sel){
   for(var a=ctl.parentElement;a;a=a.parentElement){var f=a.querySelectorAll(sel);
     if(f.length){for(var i=0;i<f.length;i++)if(!(f[i].value||'').replace(/\s+/g,''))return false;return true}
@@ -4933,9 +4934,12 @@ function hit(s,e){
   if(needs&&!filled(ctl,root,needs))return;
   if(done[s.id].indexOf(root)<0){done[s.id].push(root);paint()}}
 secs.forEach(function(s){
-  var a=[];[].forEach.call(s.querySelectorAll('[data-commit],[data-commit-in]'),function(el){var r=taskOf(el);if(a.indexOf(r)<0)a.push(r)});
-  acts[s.id]=a;done[s.id]=[];
+  acts[s.id]=tasks(s);done[s.id]=[];
   ['click','change','input'].forEach(function(ev){s.addEventListener(ev,function(e){hit(s,e)},true)})});
+/* a reset (lesson-kit.js) opens the check again, an undo gives it back; the page's own elements may be new ones */
+document.addEventListener('lesson:fresh',function(e){var t=document.querySelector('[data-task="'+e.detail.task+'"]'),s=t&&t.closest('section.slide');if(!s||!done[s.id])return;
+  var had=false;done[s.id]=done[s.id].filter(function(r){var hit=r===t||!document.contains(r);if(hit)had=true;return !hit});acts[s.id]=tasks(s);
+  if(e.detail.undo){if(e.detail.earned)done[s.id].push(t)}else e.detail.earned=had;paint()});
 function build(){
   out.textContent='';rows={};
   var m=document.createElement('div');m.className='meter';

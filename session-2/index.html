@@ -2919,7 +2919,6 @@ The task is: [paste your task here]<button data-copy="cbWrap">Copy</button></div
     <div id="checklist"></div>
     <div class="out" id="checkOut" style="margin-top:18px"></div>
   </div>
-  <p class="dim" style="font-size:var(--fs-control)">A worked example, with its own readme.txt, is on <a href="../cases/case-1.html" style="color:var(--on)">the Case 1 page</a>.</p>
   </details>
 
   <div class="panel" id="ccPanel" data-task="t-s12b" data-comp="prediction-commit">
@@ -3033,7 +3032,7 @@ The task is: [paste your task here]<button data-copy="cbWrap">Copy</button></div
     <p style="font-size:var(--fs-small)">One citation in the Sources tab, marked <b>Not a real source</b>, was invented for the &sect;05 exercise.</p>
     <p style="font-size:var(--fs-small)">Nothing in this file is tax or legal advice. Every characterisation of an authority is a teaching illustration built on a synthetic case, and several are deliberately wrong and labelled as such. Verify against the Code, the regulations and the current IRS instructions before any of it informs a recommendation. That instruction is the course.</p>
     <p style="font-size:var(--fs-small)">BUS ADM X433.4 &mdash; AI Foundations for Financial Advisors. UC Berkeley Extension. Session 2.</p>
-  <p class="stamp">Last updated 2026-12-25. <a href="../changelog/index.html">What changed</a> &middot; <a href="../index.html">Course hub</a></p>
+  <p class="stamp">Last updated 2026-12-28. <a href="../changelog/index.html">What changed</a> &middot; <a href="../index.html">Course hub</a></p>
 
   </div>
 </footer>
@@ -5033,6 +5032,7 @@ bar.insertBefore(tog,bar.firstChild);document.body.appendChild(out);document.bod
 function close(){out.classList.remove('open');tog.setAttribute('aria-expanded','false')}
 tog.addEventListener('click',function(){var o=out.classList.toggle('open');tog.setAttribute('aria-expanded',o?'true':'false')});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+function tasks(s){var a=[];[].forEach.call(s.querySelectorAll('[data-commit],[data-commit-in]'),function(el){var r=taskOf(el);if(a.indexOf(r)<0)a.push(r)});return a}
 function filled(ctl,root,sel){
   for(var a=ctl.parentElement;a;a=a.parentElement){var f=a.querySelectorAll(sel);
     if(f.length){for(var i=0;i<f.length;i++)if(!(f[i].value||'').replace(/\s+/g,''))return false;return true}
@@ -5052,9 +5052,12 @@ function hit(s,e){
   if(needs&&!filled(ctl,root,needs))return;
   if(done[s.id].indexOf(root)<0){done[s.id].push(root);paint()}}
 secs.forEach(function(s){
-  var a=[];[].forEach.call(s.querySelectorAll('[data-commit],[data-commit-in]'),function(el){var r=taskOf(el);if(a.indexOf(r)<0)a.push(r)});
-  acts[s.id]=a;done[s.id]=[];
+  acts[s.id]=tasks(s);done[s.id]=[];
   ['click','change','input'].forEach(function(ev){s.addEventListener(ev,function(e){hit(s,e)},true)})});
+/* a reset (lesson-kit.js) opens the check again, an undo gives it back; the page's own elements may be new ones */
+document.addEventListener('lesson:fresh',function(e){var t=document.querySelector('[data-task="'+e.detail.task+'"]'),s=t&&t.closest('section.slide');if(!s||!done[s.id])return;
+  var had=false;done[s.id]=done[s.id].filter(function(r){var hit=r===t||!document.contains(r);if(hit)had=true;return !hit});acts[s.id]=tasks(s);
+  if(e.detail.undo){if(e.detail.earned)done[s.id].push(t)}else e.detail.earned=had;paint()});
 function build(){
   out.textContent='';rows={};
   var m=document.createElement('div');m.className='meter';

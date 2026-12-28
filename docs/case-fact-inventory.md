@@ -21,13 +21,13 @@ occurrence does not follow fails the check. Everything else can.
 
 | | Total | Quantitative | Qualitative |
 |---|---:|---:|---:|
-| `INJECTED` | 2744 | 2051 | 693 |
-| `PINNED` | 6 | 6 | 0 |
-| `UNGUARDED` | 406 | 203 | 203 |
-| **TOTAL** | **3156** | **2260** | **896** |
+| `INJECTED` | 2352 | 1758 | 594 |
+| `PINNED` | 2 | 2 | 0 |
+| `UNGUARDED` | 265 | 112 | 153 |
+| **TOTAL** | **2619** | **1872** | **747** |
 
 **The number the unification rule moves is the quantitative `UNGUARDED` count:
-`203`.** A qualitative reference — "Meg", "CPC", "Illinois" — is already
+`112`.** A qualitative reference — "Meg", "CPC", "Illinois" — is already
 the target state under the rule *every quantitative case fact appears once,
 injected from `CASE.md`; every other reference to it is qualitative*, so a
 qualitative reference is not drift surface and removing one would be a loss.
@@ -37,23 +37,22 @@ qualitative reference is not drift surface and removing one would be a loss.
 | File | Total | Quantitative |
 |---|---:|---:|
 | `session-0.1/index.html` | 2 | 1 |
-| `session-1/index.html` | 142 | 92 |
 | `session-2/index.html` | 58 | 26 |
 | `session-3/index.html` | 96 | 13 |
 | `session-4/index.html` | 56 | 25 |
-| `session-5/index.html` | 52 | 46 |
+| `session-5/index.html` | 53 | 47 |
 
 ## `UNGUARDED`, by region
 
 | Region | | Total | Quantitative |
 |---|---|---:|---:|
-| `R1` | body prose | 246 | 167 |
-| `R2` | script string literal | 138 | 25 |
-| `R4` | CSS | 10 | 10 |
+| `R1` | body prose | 144 | 85 |
+| `R2` | script string literal | 101 | 18 |
+| `R4` | CSS | 8 | 8 |
 | `R7` | footer source entry | 8 | 1 |
 | `R3` | attribute value | 4 | 0 |
 
-**`R2` carries 25 of the 203 quantitative unguarded references, 12.3%** — answer
+**`R2` carries 18 of the 112 quantitative unguarded references, 16.1%** — answer
 keys, chart data arrays and JS feedback strings. They are inside `<script>`, so
 they are outside the injected span and outside the pins, and a student reads
 every one of them.
@@ -62,96 +61,76 @@ every one of them.
 
 | Class | Count |
 |---|---:|
-| `name` | 203 |
-| `money` | 82 |
-| `date` | 47 |
-| `age` | 38 |
-| `count` | 18 |
-| `pct` | 18 |
+| `name` | 153 |
+| `money` | 45 |
+| `date` | 28 |
+| `age` | 27 |
+| `count` | 8 |
+| `pct` | 4 |
 
 ## `UNGUARDED`, by fact
 
 | Fact | Count |
 |---|---:|
-| `emmaShort` | 35 |
-| `domicile` | 32 |
-| `ryanShort` | 27 |
-| `davidEmployerShort` | 23 |
-| `ruthShort` | 22 |
-| `spdAmended` | 17 |
-| `davidName` | 13 |
-| `riskGap` | 12 |
+| `emmaShort` | 30 |
+| `domicile` | 25 |
+| `ryanShort` | 24 |
+| `davidEmployerShort` | 15 |
+| `spdAmended` | 14 |
 | `megShort` | 12 |
 | `megApplicableAge` | 12 |
-| `investable` | 11 |
-| `dorothyName` | 10 |
-| `preTaxPct` | 6 |
-| `otherLiving` | 6 |
+| `davidName` | 12 |
+| `riskGap` | 8 |
+| `ruthShort` | 7 |
 | `davidEmployer` | 6 |
-| `preTaxTotal` | 5 |
-| `megRetireAge` | 5 |
-| `megAge` | 5 |
-| `residenceTown` | 5 |
-| `mortgageMaturity` | 5 |
-| `memoDate` | 5 |
-| `david401kRoth` | 5 |
+| `dorothyName` | 5 |
 | `ruthTown` | 5 |
-| `davidRetireAge` | 4 |
-| `wages` | 4 |
-| `mortgage` | 4 |
-| `dorothyDied` | 4 |
-| `rolloverFormDate` | 4 |
-| `megLossTolerance` | 4 |
-| `davidLossTolerance` | 4 |
-| `marriedYears` | 4 |
-| `ruthName` | 4 |
-| `asOfDate` | 3 |
-| `davidAge` | 3 |
-| `marriedDate` | 3 |
-| `megRiskScore` | 3 |
-| `davidRiskScore` | 3 |
-| `davidRollover` | 3 |
+| `investable` | 5 |
+| `megAge` | 4 |
+| `memoDate` | 3 |
+| `ruthName` | 3 |
+| `residenceTown` | 3 |
+| `marriedYears` | 3 |
+| `preTaxPct` | 3 |
+| `megRetireAge` | 3 |
 | `mortgagePayment` | 3 |
-| `ruthMonthlyFee` | 2 |
-| `ruthAssistedBase` | 2 |
-| `ryanAge` | 2 |
-| `netWorth` | 2 |
-| `rothTotal` | 2 |
-| `taxableTotal` | 2 |
-| `taxablePct` | 2 |
-| `hsa` | 2 |
-| `plan529` | 2 |
-| `ipsDate` | 2 |
-| `estateCounsel` | 2 |
-| `willsDate` | 2 |
-| `ruthCommunity` | 2 |
 | `priorAdviser` | 2 |
+| `david401kRoth` | 2 |
+| `davidAge` | 2 |
+| `rolloverFormDate` | 2 |
 | `megEmployer` | 2 |
+| `asOfDate` | 2 |
 | `meg403b` | 2 |
 | `david401kPre` | 2 |
+| `davidRollover` | 2 |
+| `dorothyDied` | 2 |
+| `preTaxTotal` | 2 |
+| `davidRetireAge` | 2 |
 | `megW2` | 2 |
 | `davidW2` | 2 |
+| `wages` | 2 |
 | `totalOutflow` | 2 |
 | `mortgageAnnual` | 2 |
 | `megSs62` | 2 |
 | `megSsFra` | 2 |
 | `davidSs62` | 2 |
 | `davidSsFra` | 2 |
-| `tomAge` | 1 |
-| `ruthAge` | 1 |
-| `emmaAge` | 1 |
-| `travelBudget` | 1 |
-| `pcPremiums` | 1 |
-| `esppPct` | 1 |
-| `brokerage` | 1 |
-| `ipsEquity` | 1 |
-| `mortgageInterest` | 1 |
+| `mortgage` | 2 |
+| `mortgageMaturity` | 2 |
+| `ryanAge` | 1 |
 | `emmaDebt` | 1 |
 | `tomShort` | 1 |
 | `ruthLoanToTom` | 1 |
+| `ruthCommunity` | 1 |
 | `megDob` | 1 |
 | `davidDob` | 1 |
+| `marriedDate` | 1 |
 | `megTermLife` | 1 |
+| `rothTotal` | 1 |
+| `taxableTotal` | 1 |
+| `taxablePct` | 1 |
+| `hsa` | 1 |
+| `plan529` | 1 |
 
 ## Machinery
 
@@ -161,11 +140,11 @@ not the corpus. Reported, never counted in the drift surface.
 | File | Count |
 |---|---:|
 | `scripts/case-facts.json` | 155 |
-| `scripts/case-inventory.mjs` | 89 |
+| `scripts/case-inventory.mjs` | 88 |
 | `scripts/build-case.mjs` | 75 |
 | `scripts/case-extract.html` | 61 |
 | `scripts/case-flowchart.html` | 55 |
-| `scripts/verify-migration.mjs` | 22 |
+| `scripts/verify-migration.mjs` | 20 |
 | `scripts/inject-case.mjs` | 14 |
 
 ## What this measurement declines to count
@@ -175,53 +154,49 @@ a round percentage — carries a context test, and a match that fails it is
 dropped. **The bias is deliberate and one-directional: this undercounts rather
 than inventing drift surface.**
 
-**1478 occurrence(s) declined.** `node scripts/case-inventory.mjs --misses` lists every one
+**1159 occurrence(s) declined.** `node scripts/case-inventory.mjs --misses` lists every one
 with the text around it, so the undercount can be judged rather than trusted.
 
 | Declined for | Count |
 |---|---:|
-| `ryanAge` | 643 |
-| `megRetireAge` | 148 |
-| `davidRetireAge` | 106 |
-| `davidRiskScore` | 88 |
-| `riskGap` | 72 |
-| `emmaAge` | 59 |
-| `megAge` | 50 |
-| `tomAge` | 50 |
-| `marriedYears` | 34 |
-| `megRiskScore` | 33 |
-| `davidAge` | 19 |
-| `delayedCredit` | 18 |
-| `earlyReduction` | 17 |
-| `megSs62` | 16 |
-| `davidNewsMonth` | 14 |
-| `rmdExciseTax` | 11 |
-| `megApplicableAge` | 11 |
-| `asOfDate` | 10 |
-| `ipsEquity` | 10 |
-| `umbrella` | 8 |
-| `megRoth` | 7 |
-| `propertyTax` | 7 |
-| `travel` | 7 |
-| `davidLossTolerance` | 7 |
-| `rmdExciseCorrected` | 6 |
-| `tomShort` | 5 |
-| `ruthAge` | 5 |
+| `ryanAge` | 486 |
+| `megRetireAge` | 119 |
+| `davidRetireAge` | 85 |
+| `davidRiskScore` | 80 |
+| `riskGap` | 58 |
+| `emmaAge` | 46 |
+| `tomAge` | 45 |
+| `megAge` | 37 |
+| `marriedYears` | 32 |
+| `megRiskScore` | 21 |
+| `delayedCredit` | 16 |
+| `earlyReduction` | 15 |
+| `megSs62` | 12 |
+| `davidAge` | 12 |
+| `davidNewsMonth` | 12 |
+| `megApplicableAge` | 9 |
+| `ipsEquity` | 9 |
+| `asOfDate` | 8 |
+| `megRoth` | 6 |
+| `propertyTax` | 6 |
+| `travel` | 6 |
+| `umbrella` | 6 |
+| `davidLossTolerance` | 5 |
+| `rmdExciseTax` | 5 |
+| `ruthAge` | 4 |
 | `marginalRate` | 4 |
-| `ryanShort` | 3 |
-| `ruthShort` | 2 |
+| `tomShort` | 3 |
+| `ryanShort` | 2 |
 | `ipsDate` | 2 |
 | `allocFixed` | 2 |
 | `megLossTolerance` | 2 |
+| `rmdExciseCorrected` | 2 |
 | `rothPct` | 2 |
 
 ## Money figures in case context that `CASE.md` does not carry
 
 | File:line | Guard | Figure | Context |
 |---|---|---|---|
-| `session-1/index.html:6503` | UNGUARDED | $244,600 | le total of $2,446,000, not forecasts:</p> <ul><li>Meg's 10%: $2,446,000 × 0.10 = 〈$244,600〉</li><li>David's 25%: $2,446,000 × 0.25 = $611,500</li></u |
-| `session-1/index.html:6503` | UNGUARDED | $611,500 | <ul><li>Meg's 10%: $2,446,000 × 0.10 = $244,600</li><li>David's 25%: $2,446,000 × 0.25 = 〈$611,500〉</li></ul> <h4 class="doc-sec">How we will reconcil |
-| `session-1/index.html:6530` | UNGUARDED | $611,500 | res">&#10003; matches</td></tr> <tr><td>Letter: $244,600 is 10% of $2,446,000 and 〈$611,500〉 is 25%</td><td>Recomputed by hand</td><td class="res">&#1 |
 | `session-3/index.html:1929` | UNGUARDED | $3,000 | s care team says she &ldquo;may need the assisted living wing within a year&rdquo;, about 〈$3,000〉 more a month, and &ldquo;she cannot carry that for  |
 | `session-3/index.html:4353` | UNGUARDED | $3,000 | KI=[ {t:'Meg’s mother’s care team says she may need assisted living within a year, about 〈$3,000〉 a month more than she pays now.',k:'in',w:'Meg’s fir |
 | `session-3/index.html:4483` | UNGUARDED | $3,000 | 's mother\'s care team says she may need the assisted living wing within a year, at about 〈$3,000〉 a month more than she pays now. The new summary pla |

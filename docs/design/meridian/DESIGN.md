@@ -4,7 +4,7 @@ Meridian is the visual system for the BUS ADM X433.4 course site: twelve self-co
 
 ## Principles
 
-- **One view.** The page the instructor shares is the page students work in. There is no presenter mode and no dark theme. Dark text on a light ground is the more legible polarity, so `ink` on `page` is the only reading surface.
+- **One view.** The page the instructor shares is the page students work in. There is no separate presenter page and no dark theme. A **class view** button switches the same page to larger type, large answer tiles and fewer small notes (instructor decision, 2026-12-28). Dark text on a light ground is the more legible polarity, so `ink` on `page` is the only reading surface.
 - **Colour is a cue, so ration it.** Each role colour has one job. Everything else is `ink`, `muted` and `chart-context`.
 - **Text is dark, colour is in fills.** Shared screens compress colour detail. Set prose, labels and chart values in `ink` or `muted`. Put role colour in backgrounds, bars and glyphs. Role text colours appear only on their own tint.
 - **Never hue alone.** Every state has a shape or a letter as well as a colour: the EvidenceChip dot, the EarnedCheck glyph, a bold lead-in on a callout.

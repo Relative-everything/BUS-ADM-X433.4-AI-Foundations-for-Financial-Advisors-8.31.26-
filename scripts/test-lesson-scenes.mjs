@@ -21,14 +21,14 @@ const GL = ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'];
 const T = {
   river: async (h, at) => { await h.set('#tpT', 5); const c = await h.text('#tpCap'); say(/38%/.test(c) && /24%/.test(c), at + 'at 1.0 the lift should read 38% and 24%: ' + c);
     await h.set('#tpT', .25); say(/wrong|false|agree|“No/i.test(await h.live()), at + 'cold and no source: the hundred agree on the false answer: ' + await h.live());
-    await h.tap('#rvDoc'); await h.p.waitForTimeout(h.still ? 60 : 1500); await h.set('#tpT', 5); const q = [.38, .24 * Math.exp(7), .17, .13, .08], s = q.reduce((a, b) => a + b); const r = Math.round(q[1] / s * 100) + '%'; for (let k = 0; k < 40 && !(await h.text('#tpCap')).includes(r); k++) { await h.p.waitForTimeout(150); await h.set('#tpT', 5); } say((await h.text('#tpCap')).includes(r), at + 'with the plan the true answer should carry ' + Math.round(q[1] / s * 100) + '%'); },
+    await h.tap('#rvDoc'); await h.p.waitForTimeout(h.still ? 60 : 1500); await h.set('#tpT', 5); const q = [.38, .24 * Math.exp(7), .17, .13, .08], s = q.reduce((a, b) => a + b); const r = Math.round(q[1] / s * 100) + '%'; for (let k = 0; k < 40 && !(await h.text('#tpCap')).includes(r); k++) { await h.p.waitForTimeout(150); await h.set('#tpT', 5); } say((await h.text('#tpCap')).includes(r), at + 'with the source the true answer should carry ' + Math.round(q[1] / s * 100) + '%'); },
   hotel: async (h, at) => { await h.set('#htDay', 100); say(/Nothing came with you/.test(await h.live()), at + 'untouched, nothing survives the night'); await h.set('#htDay', 0);
     for (const [i, k] of [[0, 1], [1, 3], [2, 2], [3, 4]]) for (let j = 0; j < k; j++) await h.key('.ht-i', i);
     await h.set('#htDay', 100); say(/no client is/.test(await h.live()), at + 'the four best places should win: ' + await h.live());
     await h.set('#htDay', 0); await h.key('.ht-i', 3); await h.key('.ht-i', 3); await h.set('#htDay', 100); say(/has a client/.test(await h.live()), at + 'a client name at the front desk is caught'); },
   car: async (h, at) => { for (const f of [1, 3, 6]) await h.key('#caseFacts [data-f]', f); say(/^3$/.test(await h.text('#caseRanked')), at + 'three boxes loaded');
     await h.key('#caseFacts [data-f]', 0); say(/^3$/.test(await h.text('#caseRanked')), at + 'a fourth box does not fit'); await h.set('#crHatch', 100); say(/no sign of the 5/.test(await h.live()), at + 'shut, five boxes are out of sight'); },
-  canoe: async (h, at) => { await h.tap('#s2p1 button', 1); await h.tap('#s2p2 button', 3); await h.tap('#s2lock'); say(/38%/.test(await h.text('#s2fb')), at + 'the key gives Meg 38%');
+  canoe: async (h, at) => { await h.tap('#s2p1 button', 1); await h.tap('#s2p2 button', 3); await h.tap('#s2lock'); say(/38%/.test(await h.text('#s2fb')), at + 'the key gives her children 38%');
     for (let k = 0; k < 6; k++) { await h.key('#cnDrift'); await h.p.waitForTimeout(h.still ? 60 : 1500); } say(/^6$/.test(await h.text('#s2count')), at + 'six forks taken'); say(await h.p.locator('#s2paths').isVisible(), at + 'the three paths open'); },
   exam: async (h, at) => { const board = async () => (await h.p.locator('#exW').getAttribute('aria-valuetext')).match(/(\d+) right, (\d+) wrong, (\d+) blank/).slice(1).map(Number);
     await h.set('#exW', 0); let t = await board(); say(t[2] === 0 && Math.abs(t[1] - 50) <= 4, at + 'free guesses: nobody blank, about 50 wrong: ' + t);
@@ -37,8 +37,8 @@ const T = {
   postcard: async (h, at) => { await h.set('#pcTurn', 180); say(/^8$/.test(await h.text('#pcN')) && /All of it shows/.test(await h.live()), at + 'untouched, all eight lines show'); await h.set('#pcTurn', 0);
     await h.key('.cscard', 1); await h.key('.cscard', 3); await h.set('#pcTurn', 180); say(/^6$/.test(await h.text('#pcN')), at + 'two inked, six show'); await h.set('#pcTurn', 0); },
   desk: async (h, at) => { const ask = async (...i) => { for (const k of i) await h.key('.dk-k', k); await h.key('#dkAsk'); return h.text('#dkA'); };
-    say(/Meg/.test(await ask()), at + 'an empty desk guesses the spouse'); say(/do not have/.test(await ask(5)), at + 'the standing instruction asks for the form'); say(/Dorothy/.test(await ask(3)), at + 'the form alone names his mother');
-    say(/estate/.test(await ask(7)), at + 'form and family sheet give the estate'); say(/Dorothy|do not have|Meg/.test(await ask(0)), at + 'a fourth paper pushes the oldest out: ' + await h.text('#dkA')); },
+    say(/Nora and Paul/.test(await ask()), at + 'an empty desk guesses the children'); say(/do not have/.test(await ask(5)), at + 'the standing instruction asks for the form'); say(/^“Joan, her sister\. Source/.test(await ask(3)), at + 'the form names her sister, with its source');
+    say(/Joan.*The will names Nora and Paul/.test(await ask(1)), at + 'form and will show the conflict'); say(!/Source/.test(await ask(0)) && /Joan/.test(await h.text('#dkA')), at + 'a fourth paper pushes the oldest out: ' + await h.text('#dkA')); },
   curtain: async (h, at) => { await h.set('#ctLine', 3); say(/3 of 7/.test(await h.live()), at + 'three shown'); await h.set('#ctLine', 7); say(/everyone/.test(await h.live()), at + 'all shown'); },
   shelf: async (h, at) => { await h.key('.sf-b', 0); say(/Not that one/.test(await h.live()), at + 'a wrong object is sent back'); for (const i of [5, 2, 0, 4, 3, 1, 6]) await h.key('.sf-b', i); say(/already knew/.test(await h.live()) && await h.p.locator('.sf-b.done').count() === 7, at + 'seven matched'); },
 };

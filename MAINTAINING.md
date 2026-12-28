@@ -12,12 +12,13 @@ browsing the course want [README.md](README.md).
 ```
 index.html            Course hub, the URL students bookmark
 session-N/index.html  One self-contained lesson per session
-cases/case-N.html     One case-file page per session (2027 term), opened before
-                      class: the lessons' chrome and style fence, its own
+cases/case-N.html     One case-file page each for Sessions 2 to 5, opened before
+                      class (Session 1's client is in the lesson): the lessons' chrome and style fence, its own
                       case-file identity, generated CASE and SOURCES spans
 CASE.md               Canonical Cole household case block (v5.0, the pre-retiree
                       household), the source of truth. Part O holds session-3's
                       retrieval corpus and meeting excerpt; Part L the two sheets
+CLIENTS.md            The one client of each rebuilt session, hand-edited
 CHANGELOG.md          Human-readable record of every revision
 MAINTAINING.md        This file
 LESSON-DESIGN.md      What a learner sees and does; read before any lesson work
@@ -111,6 +112,7 @@ skill root. All must exit 0.
 python3 scripts/validate_lesson.py <repo>/session-N/index.html --minutes M \
   --case Cole --purge "Okonkwo,Reyes,Adaeze,Ilesanmi" \
   --require-timing --require-tagging
+# Session 1: --case Doyle, not Cole.
 # M is the figure in the Allocated row of the page's minutes table, core plus
 # appendix. On 2026-12-28: session-0.1 80 (self-paced, no appendix),
 # session-1 102, session-2 120, session-3 130, session-4 164, session-5 128.
@@ -119,7 +121,7 @@ python3 scripts/restyle_sweep.py <repo> --assets <repo>/docs/design/meridian/ass
 ```
 
 Then the in-repo battery from the repo root, every one exiting 0 (`NODE_PATH=$(npm root -g)`):
-`build-case`, `inject-case --check`, `inject-deliverable --check`, `build-cardsort --check`, `build-appendix --check`,
+`build-case`, `inject-case --check`, `inject-deliverable --check`, `build-lesson-kit --check`, `test-clients`, `test-reset` (and `test-reset phone`), `build-appendix --check`,
 `build-outline --check`, `build-scene --check`, `test-scene`, `test-play`, `test-lesson-scenes`, `verify-scenes`, `build-handouts --check`,
 `build-readings --check`, `build-sources --check`, `inject-sources --check`,
 `build-bibliography --check`, `build-unsourced --check`,
@@ -239,20 +241,13 @@ node scripts/build-case.mjs        # CASE.md -> the generated artifacts. Fails
                                    # scripts/case-*.json, so run it on CASE.md after.
 node scripts/inject-case.mjs       # rewrite the span between the CASE sentinels
 node scripts/inject-case.mjs --check   # report drift, write nothing
-node scripts/build-cardsort.mjs --check   # the session-1 card-sort deck and key
-                                   # between the CARDSORT sentinels, derived from
-                                   # CASE.md Part J (the three landmines and the
-                                   # identifying combination) and Parts E and I
-                                   # (four published parameters). Fails when a fact
-                                   # the deck rests on moves, so a CASE.md edit
-                                   # cannot silently orphan the answer key.
 node scripts/verify-case.mjs       # hash every injected block, and assert the
                                    # lesson-local .case-* layout rules agree in
-                                   # all twelve pages; non-zero on drift
+                                   # all ten pages that carry it; non-zero on drift
 node scripts/verify-migration.mjs  # retired facts, allowances, arithmetic, timing,
                                    # and the spine drift guard (check 20)
 node scripts/verify-browser.mjs    # DOM, handlers, flowchart, screenshots (Chromium)
-node scripts/test-case-viewer.mjs  # the case-facts panel on all twelve pages, in
+node scripts/test-case-viewer.mjs  # the case-facts panel on all ten pages, in
                                    # Chromium at 1280 px: one real button in
                                    # persistent chrome that names the panel and
                                    # its state; a labelled complementary panel,
@@ -357,19 +352,21 @@ v5 case" and the deferred-work register gets a row (D-033 in
 
 ## The case pages (`cases/case-N.html`)
 
+**Session 1 has none since 2026-12-28.** Its client is ten bullets inside the lesson, from `CLIENTS.md`, and
+`cases/case-1.html` is in the history (`eb2ca54`). Cases 2 to 5 stay until their sessions get their own clients.
+
 Added for the 2027 term (Phase 7 of `docs/next-term/RUNBOOK.md`). Each is one
 self-contained file a student opens before Session N: case brief, the commit
 ("your call first"), the finished deliverable captured from a model and labelled
 with the model id and date the `claude` CLI reported, how it was built (prompts,
-tier, checks, one failure caught, the human-judgment points; case-1 carries the
-model `readme.txt`), a check, and the link into the lesson's opener `#sCase`.
+tier, checks, one failure caught, the human-judgment points), a check, and the link into the lesson's opener `#sCase`.
 
 What the pipeline does with them:
 
 - `scripts/inject-case.mjs` LESSONS lists them, so they carry the injected case
   block and the viewer; `verify-case.mjs` and `test-case-viewer.mjs` check them
-  with the lessons (12 files).
-- `scripts/build-sources.mjs` knows the keys `case-1` to `case-5` and maps every
+  with the lessons (10 files).
+- `scripts/build-sources.mjs` knows the keys `case-2` to `case-5` and maps every
   key to its page through `pagePath()`; a record cites a case page with
   `used_for.case-N`, and `inject-sources.mjs` writes the footer. Every reader of
   `LESSONS` that opens a page goes through `pagePath()`.
@@ -394,11 +391,10 @@ between `<!-- DELIVERABLE:BEGIN case-N -->` and `<!-- DELIVERABLE:END -->` insid
 opener's reveal panel, each document in a closed row, with the few rules a document
 needs that the shared sheet lacks. Never edit between the sentinels: edit the case
 page and run the script; `--check` is in the gate. `PAIRS` in the script lists the
-lessons that carry the region: Sessions 1 to 5. Where a case page shows the model's
+lessons that carry the region: Sessions 2 to 5. Where a case page shows the model's
 draft beside the filed document (`cf-model`, Case 3), the lesson takes the filed one.
 A link in the copy to a place on the case page is rewritten to point there. The commitment itself (facts, options,
-key) is still hand-kept in both places, with `docs/next-term/checks.mjs` comparing
-Case 1's two arrays.
+key) is still hand-kept in both places.
 
 ### Reading cards (`docs/next-term/readings.json`, `scripts/build-readings.mjs`)
 
@@ -651,7 +647,7 @@ NODE_PATH=$(npm root -g) node scripts/test-scene.mjs   # the six scenes, in Chro
 | 4 | 05 | `tnCv` | turns an email edge-on to find the hidden sheet |
 | 5 | 01 | `cbCv` | cuts a block of 160 results by round or by check |
 
-Rules for a new one: the learner commits before the scene opens; it shows a consequence, since a
+Rules for a new one: it is live on arrival, never behind a lock (instructor decision, 2026-12-28; the scenes in Sessions 0.1, 2, 3, 4 and 5 that still wait for an answer change when each lesson is rebuilt); it shows a consequence, since a
 picture that only turns is decoration; it names the text it replaces; it works by touch, mouse and
 keyboard; it holds still under reduced motion; and a text line says what the picture says. No
 library, no request, no storage.
@@ -720,6 +716,46 @@ scene in all six lessons and the most words each may show at 1366 x 800 with fol
 behind an opener that is in view. A scene that is gone, a scene hidden with no way in, a new scene not yet
 listed, or a page over its cap fails. No flag rewrites the file: it changes by hand, on the instructor's word,
 with a DECISIONS entry.
+
+## The lesson kit
+
+The look, the class view, the side panel and the reset of a rebuilt lesson, in two files:
+`docs/design/meridian/assets/lesson-kit.css` and `lesson-kit.js`. Session 1 is the only page that carries them; a
+lesson takes them when it is rebuilt. `build-lesson-kit.mjs` writes them into the page's `KIT` fence, before `</head>`.
+Edit the source and rebuild, never the fence. It changes only pages that already have the fence, so to start a lesson on
+the kit, add the two `KIT` sentinels where Session 1 has them.
+
+**The question panel.** Every activity is one `.panel.q`: `.q-h` (steps or a short name, minutes, the reset arrow),
+`.q-bd` with `.q-l` (`.q-q` is the question, the largest thing in it) and `.q-r` (what the learner answers with), `.q-f`
+(lock, "Show the key without answering", the message line), `.q-fb` (what opens). `.q.dock` joins a panel to the scene
+above it. The minutes and the small notes sit out of the way, and class view hides them.
+
+**Class view** is a class on `body`, set by the button in the top bar. It enlarges the question and the answers and
+hides notes, sources and side text. It never hides a scene, a question or a control, and it holds the reader's place.
+
+**The side panel** has two tabs, Terms and Sources, and opens beside the lesson, not over it. The page marks the
+content with `data-case-terms` and `data-case-sources`.
+
+**The reset.** One circular arrow in the corner of each `.q-h` and each `.fr-stage`. The API is in the header of
+`lesson-kit.js`. In short: `Fresh(task, {run, roots, vars})` runs the code that wires an activity, and on a reset puts
+back the starting markup of `roots` and the starting values of `vars`, then runs it again. So:
+
+- Put all of an activity's wiring inside `run`. A listener added outside it is lost, or doubled.
+- List in `roots` every element the activity writes to outside its own panel.
+- `vars` is one function that reads the variables or, when given a list, sets them. The page script is one closed
+  function, so nothing can reach them by name.
+- An activity that shares parts with a scene uses `Fresh(task, {load, save})`; a scene uses `Fresh.scene(name, back)`.
+- A lock scores a copy of the answers. The scene's own controls stay live after it.
+
+`outline.js` listens for the `lesson:fresh` event, so a reset opens the check again and Undo returns it.
+
+```bash
+node scripts/build-lesson-kit.mjs            # write the fence; --check exits 1 if a page would change
+export NODE_PATH=$(npm root -g)
+node scripts/test-clients.mjs                # recomputes CLIENTS.md; no Cole name on a lesson that has its own client
+node scripts/test-reset.mjs                  # plays, resets and replays every activity and scene (about 60 s)
+node scripts/test-reset.mjs phone            # the same at 390 px
+```
 
 ## The live model console
 
@@ -865,8 +901,7 @@ against the rendered page:
 - The selected tab is marked three ways that are not colour, plus
   `aria-selected`.
 - **The Terms tab.** A page that carries a glossary card marked `data-case-terms`
-  (Sessions 1 to 4 on 2026-12-12; Session 5's glossary is not marked, so its
-  panel has Facts, Map and Sources only) gets a third tab at load, and the card
+  (Sessions 1 to 5, re-checked 2026-12-28) gets a third tab at load, and the card
   is moved into it.
   The card is still written in the page, so the generated block stays the same
   in every file and a page with no script shows the card where it was written.
@@ -894,15 +929,15 @@ The panel's rules are emitted into the span and follow the shared sheet's
 `#caseModal` rules in the cascade. The shared sheet keeps only the panel's base
 and print rules; the old overlay rules are gone (DW-221).
 
-**The pages still carry the `.case-*` layout CSS in twelve copies** (the hub,
-`session-0.1`, sessions 1 to 5 and `cases/case-1` to `case-5`), because it
+**The pages still carry the `.case-*` layout CSS in ten copies** (the hub,
+`session-0.1`, sessions 2 to 5 and `cases/case-2` to `case-5`), because it
 predates this and the viewer's own rules are emitted into the span instead. A
-new rule goes in `inject-case.mjs`; do not add one to the twelve.
+new rule goes in `inject-case.mjs`; do not add one to the ten.
 
-**`scripts/verify-case.mjs` asserts the twelve copies agree** (DW-043). It reads
+**`scripts/verify-case.mjs` asserts the ten copies agree** (DW-043). It reads
 every `<style>` body between `/* STYLE:END */` and the `CASE:BEGIN` sentinel,
 drops comments, normalises whitespace, keeps each rule any of whose selectors
-names a `.case-*` class, and compares the ordered list across the twelve files,
+names a `.case-*` class, and compares the ordered list across the ten files,
 counting copies. Re-indenting is not drift; a changed value, selector, rule
 order or `@media` block is, and so is a rule pasted in twice. A file that differs
 from the largest group fails, by name, with the rules only it has, the rules it
@@ -927,7 +962,7 @@ FAIL  layout  session-3/index.html  its 20 lesson-local .case-* rule(s) differ f
         missing here:  .case-src{font-size:13px;color:var(--muted);margin:16px 0 0}
 ```
 
-On 2026-10-13 the twelve agree on 20 rules, and on 2026-12-12 they still do.
+On 2026-10-13 the twelve agree on 20 rules, and on 2026-12-12 they still do; ten pages carry them since 2026-12-28.
 `#caseBtn.casefab` is outside the set, being no `.case-*` rule. On 2026-12-12
 the button (`#caseBtn`) sits at the right of the fixed top bar (`#topbar`) in
 `session-0.1`, 1 and 2 and the five case files, at every width. In sessions 3
@@ -938,7 +973,7 @@ floating at the top right (since 2026-12-10), hidden while the panel is open;
 at 480 px and narrower it is 40 px tall in a fixed strip that
 `#caseBtn.casefab~.wrap::before` draws, so the button must stay a sibling that
 comes before `.wrap` in the body. The narrow-screen rules that move it are
-page-local. A layout change to the viewer is made in all twelve pages in one
+page-local. A layout change to the viewer is made in all ten pages in one
 commit, or moved into `inject-case.mjs`.
 
 ## The retrieval corpus lives in CASE.md

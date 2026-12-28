@@ -10,6 +10,37 @@ Format: `## YYYY-MM-DD` with changes grouped by session.
 
 ---
 
+## 2026-12-28 · Session 1, with one client, a new look and a way back
+
+Records in `docs/changes/2026-12-28-session-1-exemplar/`; decisions D-493 to D-505. The page before this work is at
+commit `eb2ca54`.
+
+### Session 1
+
+- One client, one question. Frances Doyle is 74 and has $40 million: what will the tax bill be, and can she shrink
+  it? Her whole file is ten lines, after the opening scene of its section. The Cole family is gone from this lesson.
+- A new look for everything outside the scenes: one width, one typeface, and one question panel used by every activity.
+- **Class view**, a button in the top bar: larger type and fewer words, for a shared screen.
+- A circular arrow on every scene and every activity takes it back to the start, before or after an answer. Undo
+  brings back typed words.
+- Scenes never lock. The canoe, the postcard and the car stay in your hands after you answer.
+- Scene labels are larger, and none overlap on a phone.
+- "Terms and sources" opens beside the lesson. The family facts and the map are gone from it.
+- New sources: the 2027 estate, gift and standard deduction figures, the estate tax rate, the law before 2026, and which
+  paper decides who gets an IRA.
+
+### Case 1
+
+- The page is retired; its client is replaced by the ten lines in Session 1. Cases 2 to 5 are unchanged.
+
+### Repository
+
+- New: `CLIENTS.md`, the lesson kit (`docs/design/meridian/assets/lesson-kit.*`), and three scripts:
+  `build-lesson-kit.mjs`, `test-clients.mjs` and `test-reset.mjs`.
+- Rules changed: scenes never lock, one client for each session, a reset on everything, one page with an optional
+  Class view, and no class records in the repository.
+- The instructor notes and polls for Session 1 use the new client.
+
 ## 2026-12-28 · Repository cleanup before the 2027 build
 
 Records in `docs/changes/2026-12-28-repo-cleanup/`; decisions D-489 to D-492. No lesson, case page or hub page
