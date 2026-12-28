@@ -149,6 +149,9 @@ svg.ch{max-width:880px;margin-inline:auto}svg.ch .axl{text-transform:none;letter
 .rs{width:44px;height:44px;flex:none;padding:0;display:grid;place-items:center;border:1px solid #CFD6E2;border-radius:50%;background:#fff;color:var(--ink);cursor:pointer}
 .rs:hover{border-color:var(--primary);color:var(--primary)}
 .rs svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.q-h .rs,.q-h .rs-u{margin-left:auto}.q-h .tsecs~:is(.rs,.rs-u),.q-h .rs-u+.rs{margin-left:0}
+.rs-u{min-height:44px;padding:0 18px;border:0;border-radius:99px;background:var(--ink);color:#fff;font:700 var(--fs-small)/1 var(--font-ui);cursor:pointer}
+.class-view .q .rs-u{background:#fff;color:#14203A}
 body .fr-stage .rs{position:absolute;z-index:6;top:14px;right:14px;border:0;background:#fffffff2;color:#14203a;box-shadow:0 2px 8px #0004}
 
 @media (max-width:700px){

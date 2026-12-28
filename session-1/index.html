@@ -1153,17 +1153,13 @@ body.core-only section.apx{display:none}
 /* 4 canoe */
 #fr-canoe{--fr-bg:#2f7d58;--fr-ink:#fffbe8;--fr-act:#ffd98a;--fr-actink:#14382a;--lift-bg:#143f2f;--lift-ink:#f2fbe9}
 #fr-canoe .fr-t,#fr-canoe .fr-say{text-shadow:0 1px 10px #0d3524,0 0 3px #0d3524}#fr-canoe .fr-say{max-width:min(19em,86%)}
-#s2p1,#s2p2,#fr-canoe .dist{position:absolute;inset:0;pointer-events:none;margin:0;padding:0;display:block}#fr-canoe #s2p2,#fr-canoe #s2p1{z-index:3}
-.fr #s2p1 button,.fr #s2p2 button{position:absolute;left:0;top:0;pointer-events:auto;min-height:40px;min-width:76px;margin:0;padding:0 10px;border:2px solid #fffbe8;border-radius:5px;background:#14382acc;color:#fffbe8;font:700 14px/1 var(--font-ui)}
-.fr #s2p1 button.act{background:#54c6cf;color:#08261c;border-color:#54c6cf}.fr #s2p2 button.act{background:#ffd98a;color:#14382a;border-color:#ffd98a}
-.cn-n{position:absolute;left:0;top:0;z-index:3;font:700 clamp(17px,1.7vw,22px)/1.2 var(--font-ui);color:#fffbe8;text-shadow:0 1px 6px #0d3524;pointer-events:none}
-.cn-go{display:none}.cn-wet .cn-go,.cn-pre{display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap}.cn-wet .cn-pre,.cn-wet #s2p1,.cn-wet #s2p2,.cn-wet .cn-n{display:none!important}.cn-end #cnDrift{display:none}
-#fr-canoe.up #s2p1,#fr-canoe.up #s2p2,#fr-canoe.up .cn-n,#fr-canoe.up .fr-ctl{visibility:hidden}
+#fr-canoe .dist{position:absolute;inset:0;pointer-events:none;margin:0;padding:0;display:block}
+.cn-go{display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap}.cn-end #cnDrift{display:none}
+#fr-canoe.up .fr-ctl{visibility:hidden}
 .fr .drow{position:absolute;left:0;top:0;width:auto;max-width:none;display:flex;gap:9px;align-items:center;min-height:42px;padding:0 13px;border:0;border-radius:5px;background:#fffbe8;color:#14382a;font:700 16px/1.1 var(--font-ui);cursor:pointer;pointer-events:auto;box-shadow:0 3px 0 #0d352488}.fr .drow:hover{background:#ffd98a}.fr .drow .dbar{display:none}.fr .drow .pv{color:#1d6a72;font-variant-numeric:tabular-nums}
 .fr .sampler{position:absolute;z-index:2;left:clamp(16px,3vw,36px);right:clamp(16px,3vw,36px);top:clamp(52px,11%,88px);min-height:0;padding:0;border:0;background:none;color:#fffbe8;font:600 clamp(16px,1.55vw,20px)/1.4 var(--font-ui);text-shadow:0 1px 8px #0d3524;max-width:36em}
 .fr .sampler .stem{color:inherit}.fr .sampler .tok{background:#fffbe8;color:#14382a;border:0;border-radius:4px;padding:1px 6px;text-shadow:none}.fr .sampler .fresh{background:#ffd98a}
 #fr-canoe.up .sampler,#fr-canoe.up .dist{opacity:0;pointer-events:none}#fr-canoe.up .dist *{pointer-events:none!important}
-.cn-wet .fr-t:empty+*{}
 /* 5 exam hall */
 #fr-exam{--fr-bg:#cfe3ea;--fr-ink:#12303f;--fr-act:#1f5fa8;--fr-focus:#12303f;--lift-bg:#1f4a3c;--lift-ink:#f3fbf6}
 #fr-exam .fr-ctl{background:#f4fafcf0;border-radius:6px;padding:4px 16px;right:auto;max-width:calc(100% - 32px);width:640px}#fr-exam .fr-ctl label{max-width:none}
@@ -1214,7 +1210,6 @@ body.core-only section.apx{display:none}
 #fr-river,#fr-exam,#fr-shelf{--fr-track:#0002}#fr-river{--fr-track:#0b1a3a55}
 #fr-exam .fr-ctl label{flex-wrap:wrap;gap:0 10px}@container (min-width:900px){#fr-exam .fr-ctl{width:290px}#fr-exam .fr-ctl input{flex:1 1 100%;order:3}.side .cr-n{flex:1 1 100%}}
 #fr-river{--cb:46px}
-#fr-canoe .cn-n{background:#0d3524e0;padding:3px 9px;border-radius:4px;text-shadow:none}
 #fr-curtain .fr-stage p.fr-say{max-width:min(46em,88%)}
 .pc-f{padding-top:14px;padding-bottom:14px}
 #fr-river .fr-stage p.fr-say{background:#fff1dfd9;padding:7px 12px;margin-left:-12px;border-radius:6px}#fr-river.up .fr-ctl{background:#fff1dfe6;border-radius:6px;padding:4px 12px;right:auto;bottom:38px}
@@ -1378,6 +1373,9 @@ svg.ch{max-width:880px;margin-inline:auto}svg.ch .axl{text-transform:none;letter
 .rs{width:44px;height:44px;flex:none;padding:0;display:grid;place-items:center;border:1px solid #CFD6E2;border-radius:50%;background:#fff;color:var(--ink);cursor:pointer}
 .rs:hover{border-color:var(--primary);color:var(--primary)}
 .rs svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.q-h .rs,.q-h .rs-u{margin-left:auto}.q-h .tsecs~:is(.rs,.rs-u),.q-h .rs-u+.rs{margin-left:0}
+.rs-u{min-height:44px;padding:0 18px;border:0;border-radius:99px;background:var(--ink);color:#fff;font:700 var(--fs-small)/1 var(--font-ui);cursor:pointer}
+.class-view .q .rs-u{background:#fff;color:#14203A}
 body .fr-stage .rs{position:absolute;z-index:6;top:14px;right:14px;border:0;background:#fffffff2;color:#14203a;box-shadow:0 2px 8px #0004}
 
 @media (max-width:700px){
@@ -1452,7 +1450,20 @@ body.class-view{--page:#E9EDF3;--fs-label:1.125rem;--fs-small:1.1875rem;--fs-con
    Class view   one button in the bar turns the same page to screen-share size. Answers, resets and the place on
                 the page carry over. It never hides a scene or a question.
    Side panel   #caseBtn opens #caseModal beside the lesson with two tabs, Terms ([data-case-terms]) and Sources
-                ([data-case-sources]). The ids are the shared style sheet's. The lesson behind stays in use. */
+                ([data-case-sources]). The ids are the shared style sheet's. The lesson behind stays in use.
+   Reset        the same circular arrow in the corner of every question panel and every scene. It puts the starting
+                state back, before or after an answer or the key, and opens the outline check again.
+     Fresh.page = {done, mark, secs, pips, shows}   set once by the page: its cues, and shows(list), which reads or
+                replaces the list of keys that Shift+U opens.
+     Fresh(task, {run, roots, vars})   run wires the activity. roots are the elements it changes (its own panel if left
+                out). vars(list) returns the page variables it keeps its state in, or sets them when given a list.
+                Reset restores both and calls run again.
+     Fresh(task, {load, save})         for an activity that shares parts with a scene: load() draws the starting state
+                and load(what save returned) draws that one.
+     Fresh.scene(name, back)           back(title, words) puts the scene's own controls where they were;
+                it is given the two live lines as they read when the scene was wired.
+                Where typed words would be lost, "Undo" stands beside the arrow for eight seconds.
+                Every reset sends the page one 'lesson:fresh' event: {task, undo, earned}. */
 (function(){
   "use strict";
   function bar(){
@@ -1492,6 +1503,61 @@ body.class-view{--page:#E9EDF3;--fs-label:1.125rem;--fs-small:1.1875rem;--fs-con
     document.getElementById('caseClose').addEventListener('click',function(){set(false)});
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.contains(document.activeElement)){e.preventDefault();set(false)}});
     show(0)}
+  var ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.3-5.2"/><path d="M7.6 2.6v4.5h4.5"/></svg>',book={},undo=null;
+  function one(s){return document.querySelector(s)}
+  function arrow(id){var b=document.createElement('button');b.type='button';b.className='rs';b.title='Reset';b.setAttribute('aria-label','Reset');b.setAttribute('data-reset',id);b.innerHTML=ICON;return b}
+  function copy(v){return v&&typeof v==='object'?JSON.parse(JSON.stringify(v)):v}
+  function typed(els){return [].concat.apply([],els.map(function(e){return [].filter.call(e.querySelectorAll('textarea,input[type=text]'),function(f){return !f.disabled})})).map(function(f){return f.value})}
+  function gates(els){var o=[];els.forEach(function(e){[].forEach.call(e.querySelectorAll('[data-gate]'),function(g){o.push(g)})});return o}
+  /* a cue ticked by the page's mark() is a plain flag there and a class here: both go back */
+  function untick(els){gates(els).forEach(function(g){var id=g.getAttribute('data-gate');delete P().done[id];g.classList.remove('done');var m=g.querySelector('.mk');if(m)m.textContent='\u00b7';
+    var s=g.closest('section.slide'),i=P().secs.indexOf(s);if(P().pips[i])P().pips[i].classList.remove('done')})}
+  function P(){return Fresh.page}
+  function run(r){var n=P().shows().length;r.o.run();r.shows=P().shows().slice(n)}
+  function tell(id,un,earned){var d={task:id,undo:!!un,earned:!!earned};document.dispatchEvent(new CustomEvent('lesson:fresh',{detail:d}));return d.earned}
+  function Fresh(id,o){
+    var t=one('[data-task="'+id+'"]');if(!t){if(o.run)o.run();return}
+    var q=t.closest('.q')||t.querySelector('.q'),h=q.querySelector('.q-h'),r={o:o,q:q};book[id]=r;
+    h.appendChild(arrow(id));
+    r.els=(o.roots||[]).map(one);if(!o.roots||o.panel)r.els.unshift(q);
+    if(o.load){r.was=typed(r.els);return}
+    r.html=r.els.map(function(e){return [e.innerHTML,e.className]});
+    r.vars=o.vars||function(){return []};r.vals=copy(r.vars());
+    run(r);r.was=typed(r.els)}
+  Fresh.scene=function(name,back){
+    var s=one('.fr[data-scene="'+name+'"] .fr-stage');if(!s)return;var b=arrow('scene-'+name),t=s.querySelector('.fr-t'),w=s.querySelector('.fr-say'),t0=t&&t.textContent,w0=w&&w.textContent;
+    s.appendChild(b);b.addEventListener('click',function(){back(t0,w0)})};
+  function reset(id){
+    var r=book[id];if(!r)return;drop();
+    var now=typed(r.els),lost=now.some(function(v,i){return v.trim()&&v!==r.was[i]}),old={done:{}};
+    gates(r.els).forEach(function(g){var k=g.getAttribute('data-gate');if(P().done[k])old.done[k]=1});
+    if(r.o.load){old.state=r.o.save();untick(r.els);r.o.load()}
+    else{
+      old.vals=r.vars();old.shows=r.shows;untick(r.els);
+      old.nodes=r.els.map(function(e){var f=document.createDocumentFragment(),c=e.className;while(e.firstChild)f.appendChild(e.firstChild);return [f,c]});
+      r.els.forEach(function(e,i){e.innerHTML=r.html[i][0];e.className=r.html[i][1]});
+      r.vars(copy(r.vals));forget(r.shows);run(r)}
+    /* a key can be shown again once something is fresh */
+    if(document.body.classList.contains('reveal')){document.body.classList.remove('reveal');var l=one('#ovr');if(l)l.textContent='Shift+U: show every key'}
+    old.earned=tell(id);
+    if(lost)offer(id,r,old)}
+  function forget(list){P().shows(P().shows().filter(function(f){return list.indexOf(f)<0}))}
+  function offer(id,r,old){
+    var b=document.createElement('button');b.type='button';b.className='rs-u';b.textContent='Undo';
+    var a=r.q.querySelector('.q-h .rs');a.parentNode.insertBefore(b,a);undo={b:b,t:setTimeout(drop,8000)};
+    b.addEventListener('click',function(){
+      var y=b.getBoundingClientRect().top;drop();
+      if(r.o.load)r.o.load(old.state);
+      else{forget(r.shows);r.shows=old.shows;P().shows(P().shows().concat(old.shows));
+        r.els.forEach(function(e,i){e.textContent='';e.appendChild(old.nodes[i][0]);e.className=old.nodes[i][1]});
+        r.vars(old.vals)}
+      Object.keys(old.done).forEach(function(k){P().mark(k)});
+      tell(id,true,old.earned);settle(id,y)})}
+  function drop(){if(undo){clearTimeout(undo.t);undo.b.remove();undo=null}}
+  function settle(id,y){var a=one('.q-h .rs[data-reset="'+id+'"]');if(!a)return;window.scrollBy({top:a.getBoundingClientRect().top-y,behavior:'instant'});a.focus({preventScroll:true})}
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.q-h .rs');if(!b)return;
+    var id=b.getAttribute('data-reset'),y=b.getBoundingClientRect().top;reset(id);settle(id,y)});
+  window.Fresh=Fresh;
   function start(){bar();side()}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
@@ -6264,7 +6330,7 @@ var Frame=(function(){
 
   <div class="panel hidden" id="caseReveal" tabindex="-1">
     <span class="plab">The bill, worked</span>
-    <div class="readout" id="caseOut"><span class="nil">Lock your guess first.</span></div>
+    <div class="readout" id="caseOut"></div>
     <div class="readout" id="caseNotes"></div>
     <div class="readout" id="caseLead"></div>
     <span class="plab" style="margin-top:18px">In a live room only: guesses from the chat</span>
@@ -6316,10 +6382,9 @@ var Frame=(function(){
   <div class="fr-stage"><canvas class="fr-cv" role="img" aria-label="A river from above, dividing into five channels, with a canoe at the fork."></canvas>
     <p class="fr-flat">This browser cannot draw the scene. The live line below says what it shows.</p>
     <p class="fr-t">Same river. Now you are in it.</p>
-    <p class="fr-say" role="status" aria-live="polite">“<span id="s2stemQ"></span> …” Mark the strongest current, and the true one.</p>
-    <div id="s2p1" role="group" aria-label="Which name has the strongest current"></div><div id="s2p2" role="group" aria-label="Which name is on the form"></div>
-    <div id="s2build" class="hidden"><div class="sampler" id="s2samp"></div><div class="dist" id="s2dist"></div></div>
-    <div class="fr-ctl"><span class="cn-pre"><button type="button" class="fr-b" id="s2lock" data-empty data-commit>Let the water in</button><button type="button" class="fr-g" id="s2Show">Show the key</button><span id="s2lockMsg" role="status" aria-live="polite">Mark one of each.</span></span><span class="cn-go"><button type="button" class="fr-b" id="cnDrift">Let the current pick</button><button type="button" class="fr-g" id="s2reset">Start over</button><span>fork <b id="s2count">0</b> of 6</span></span></div>
+    <p class="fr-say" role="status" aria-live="polite"></p>
+    <div class="sampler" id="s2samp"></div><div class="dist" id="s2dist"></div>
+    <div class="fr-ctl"><span class="cn-go"><button type="button" class="fr-b" id="cnDrift">Let the current pick</button><span>fork <b id="s2count">0</b> of 6</span></span></div>
   </div>
   <div class="lift"><button type="button" class="lift-h" aria-expanded="false" aria-controls="lc-canoe" data-close="Let the reeds back"><svg width="58" height="40" viewBox="0 0 58 40" aria-hidden="true"><path d="M8 40Q10 16 4 6M20 40Q20 14 26 2M32 40Q32 20 40 8M44 40Q44 22 54 14" fill="none" stroke="#9bd06a" stroke-width="4" stroke-linecap="round"/></svg><span class="lift-q">What is the current made of?</span></button>
   <div class="lift-c" id="lc-canoe"><div class="lift-in">
@@ -6332,7 +6397,15 @@ var Frame=(function(){
   </div></div></div>
 </div>
 
-    <div class="panel q dock"><div class="q-bd solo"><div class="check" data-gate="g2"><span class="mk">&middot;</span><div class="ct">Mark both, then take all six forks and read the three paths.</div></div></div>
+    <div class="panel q dock">
+    <div class="q-h"><span class="plab q-t">Likely or true</span><span class="tsecs">about 1 minute</span></div>
+    <div class="q-bd">
+    <div class="q-l"><p class="q-q">Her IRA form names one person. Which name would a model write?</p><div class="check" data-gate="g2"><span class="mk">&middot;</span><div class="ct">Pick both, then take all six forks.</div></div></div>
+    <div class="q-r">
+    <span class="pklab" id="s2l1">The model writes</span><div id="s2p1" role="group" aria-labelledby="s2l1"></div>
+    <span class="pklab" id="s2l2">The form says</span><div id="s2p2" role="group" aria-labelledby="s2l2"></div>
+    </div></div>
+    <div class="row q-f"><button type="button" class="btn" id="s2lock" data-empty data-commit>Lock both</button><button type="button" class="btn ghost mini" id="s2Show">Show the key without answering</button><span class="mono dim" id="s2lockMsg" role="status" aria-live="polite">Pick one in each row.</span></div>
     <div class="q-fb"><div class="readout hidden" id="s2fb"></div>
     <div class="readout hidden" id="s2paths"></div></div></div>
   </div>
@@ -6695,7 +6768,7 @@ var Frame=(function(){
     <div class="dist" id="labDist"></div>
     <div class="row" style="margin-top:8px">
       <button class="btn" id="labDraw">Draw 12 samples</button>
-      <button class="btn ghost mini" id="labReset">Reset all</button>
+      <button type="button" class="rs" id="labReset" title="Reset" aria-label="Reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.3-5.2"/><path d="M7.6 2.6v4.5h4.5"/></svg></button>
     </div>
     <div class="draws" id="labDraws"></div>
   </div>
@@ -6995,7 +7068,7 @@ var Frame=(function(){
   </div></div></div>
 </div>
 
-    <div class="panel q dock"><div class="q-bd solo"><div class="q-r">
+    <div class="panel q dock"><div class="q-h"><span class="plab q-t">Eight lines, two calls</span></div><div class="q-bd solo"><div class="q-r">
     <div class="row" role="group" aria-label="Change the last line you tapped"><button type="button" class="btn ghost mini" id="csTo0" disabled>Black it out</button><button type="button" class="btn ghost mini" id="csTo1" disabled>Leave it showing</button><span class="dim mono" style="font-size:var(--fs-label)">decided: <b id="csPlaced">0</b> of 8</span></div>
     <div class="check" data-gate="g13"><span class="mk">&middot;</span><div class="ct">Decide all eight, then name the one you would miss mid-draft.</div></div></div></div>
 <div class="row q-f">
@@ -7684,6 +7757,7 @@ function mark(id){if(SHOWING)return;if(done[id])return;done[id]=1;
     var i=secs.indexOf(c.closest('section.slide'));if(pips[i])pips[i].classList.add('done')}}
 var REVEALERS=[];
 function onRevealAll(fn){REVEALERS.push(fn)}
+Fresh.page={done:done,mark:mark,secs:secs,pips:pips,shows:function(l){if(l)REVEALERS=l;return REVEALERS}};
 function stdShow(id,lock,open){var b=$(id);if(!b)return function(){};
   function go(e){if(b.disabled)return;b.disabled=true;if(lock){lock.disabled=true;lock.setAttribute('data-empty','')}
     var byBtn=!!(e&&e.type==='click');showing(function(){open(byBtn)})}
@@ -7798,7 +7872,7 @@ var BR1=[
       b:'Right. It leaves your history and your memory, not the storage behind them. Incognito is not a client-data setting; section 04 says what is.',
       c:'Not quite: the key is (b). On a personal plan there is no organization to see it. On Team and Enterprise plans, incognito chats are included in the organization\u2019s data exports and follow its retention policy. Setup page, section 07.',
       d:'Not quite: the key is (b). That is a chat started with Memory switched off in the + menu: it stays in your history. An incognito chat is saved to neither. Setup page, section 08.'}}];
-(function(){
+Fresh('t-s1',{run:function(){
   var host=$('brQuiz');if(!host)return;
   var res=[null,null,null,null],L='abcd',S={ok:'Right',bad:'Missed',shown:'Shown'};
   host.innerHTML=BR1.map(function(it,i){
@@ -7831,7 +7905,10 @@ var BR1=[
     settle(+b.closest('.qitem').dataset.bi,b.dataset.k);
     if(res.indexOf(null)<0)$('brShow').disabled=true});
   stdShow('brShow',null,function(){BR1.forEach(function(_,i){settle(i,null)})});
-  strip()})();
+  strip();
+  var q=all('.qitem',host),p=onePer(q.map(function(e){return [e]}),host,'Question',function(i){return q[i].classList.contains('done')});
+  $('brQuiz').closest('.q').querySelector('.q-bd').addEventListener('click',function(){setTimeout(p,0)});
+  $('brShow').addEventListener('click',function(){setTimeout(p,0)})}});
 
 /* Account check. Any plan is a valid answer, so the gate marks on a real
    choice. Nothing is stored: the line under the select is the only output. */
@@ -7869,7 +7946,8 @@ var DOYLE={total:40000000,exempt:15480000,rate:.40,oldExempt:7000000,gift:20000}
   function letter(v){return v<5e6?'A':(v<=12e6?'B':'C')}
   function escH(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
   function cap(t){return t.charAt(0).toUpperCase()+t.slice(1)}
-  var rank=[],locked=false,shown=false,moved=false,r=$('caseTax'),why=$('caseWhy');
+  /* rank is what is in the car now, and the car stays in use; mine is what was in it at the lock */
+  var rank=[],mine=[],locked=false,shown=false,moved=false,r=$('caseTax'),why=$('caseWhy');
   host.innerHTML=CASEF.map(function(f,i){
     return '<button type="button" class="chip caserank" data-f="'+i+'" aria-pressed="false"><span class="crk"></span><span>'+f.t+'</span></button>'}).join('');
   function need(){var m=[],k=3-rank.length;
@@ -7902,22 +7980,22 @@ var DOYLE={total:40000000,exempt:15480000,rate:.40,oldExempt:7000000,gift:20000}
     $('caseNotes').className='readout on';
     $('caseNotes').innerHTML='<span class="cz">Can we shrink it?</span>Yearly gifts of '+D(DOYLE.gift)+' to each child would move '+D(ten)+' out in ten years and save about '+D(ten*DOYLE.rate)+'. That barely touches the bill. Anything larger means giving up control of real money, and how much is hers to decide.'+
       '<div class="fx">The first question has an answer you can check. The second needs a person.</div>';
-    var hit=0;if(made)rank.forEach(function(i){if(LEAD.indexOf(i)>=0)hit++});
+    var hit=0;if(made)mine.forEach(function(i){if(LEAD.indexOf(i)>=0)hit++});
     var w=why.value.trim();
     $('caseLead').className='readout on';
     $('caseLead').innerHTML='<span class="cz">'+(made?'You loaded '+hit+' of the 3 facts that set the bill':'Three facts set the bill')+'</span>'+
       (made&&w?'<p style="margin:0 0 8px"><b>Your reason for your first box:</b> '+escH(w)+'</p>':'')+
-      '<ul class="cf-sit">'+CASEF.map(function(f,i){var n=made?rank.indexOf(i):-1;
+      '<ul class="cf-sit">'+CASEF.map(function(f,i){var n=made?mine.indexOf(i):-1;
         return '<li><span class="cf-where'+(LEAD.indexOf(i)>=0?' lead':'')+'">'+f.at+'</span>'+(n>=0?'<span class="cf-where">Your #'+(n+1)+'</span>':'')+f.t+'. <span class="why">'+f.w+'</span></li>'}).join('')+'</ul>';
     $('caseReveal').classList.remove('hidden');tally()}
   function tally(){
     var c={},n=0;CASEV.forEach(function(o){var e=document.querySelector('[data-ct="'+o.k+'"]');c[o.k]=Math.max(0,parseFloat(e&&e.value)||0);n+=c[o.k]});
     $('caseTallyBars').innerHTML=n?CASEV.map(function(o){var p=c[o.k]/n*100,k=o.k===letter(TAX);
       return '<div class="drow'+(k?' keep':'')+'"><span>'+o.t+'</span><span class="dbar"><span style="width:'+p.toFixed(1)+'%"></span></span><span class="pv">'+p.toFixed(0)+'%</span></div>'}).join(''):''}
-  function lock(){locked=true;r.disabled=true;why.readOnly=true;$('caseSkip').disabled=true;all('.caserank',host).forEach(function(b){b.disabled=true})}
+  function lock(){locked=true;r.disabled=true;why.readOnly=true;$('caseSkip').disabled=true;mine=rank.slice()}
   function done(){mark('gcase');$('caseReveal').scrollIntoView();$('caseReveal').focus()}
   host.addEventListener('click',function(e){
-    var b=e.target.closest('.caserank');if(!b||locked)return;
+    var b=e.target.closest('.caserank');if(!b)return;
     var i=+b.dataset.f,pos=rank.indexOf(i);
     if(pos>=0)rank.splice(pos,1);else if(rank.length<3)rank.push(i);
     paint()});
@@ -7932,6 +8010,15 @@ var DOYLE={total:40000000,exempt:15480000,rate:.40,oldExempt:7000000,gift:20000}
   $('caseTallyIn').innerHTML=CASEV.map(function(o){
     return '<label class="dim">'+o.t+' <input type="text" inputmode="numeric" data-ct="'+o.k+'" placeholder="0" style="width:70px" aria-label="Chat count: '+o.t+'"></label>'}).join('');
   all('[data-ct]').forEach(function(i){i.addEventListener('input',tally)});
+  /* the boxes are the car scene's too, so this activity goes back by hand; undo loads what save returned */
+  function load(o){o=o||{rank:[],mine:[],tax:8,why:'',ct:[]};
+    locked=shown=false;moved=!!o.moved;rank=o.rank.slice();r.disabled=why.readOnly=$('caseSkip').disabled=$('caseCommit').disabled=false;r.value=o.tax;why.value=o.why;
+    all('[data-ct]').forEach(function(i,k){i.value=o.ct[k]||''});
+    $('caseReveal').classList.add('hidden');['caseOut','caseNotes','caseLead'].forEach(function(id){$(id).innerHTML=''});
+    if(o.locked){lock();mine=o.mine;shown=o.shown;$('caseCommit').disabled=true;reveal(!shown)}
+    paint()}
+  Fresh('t-case',{panel:true,roots:['#caseReveal'],load:load,save:function(){return {rank:rank.slice(),mine:mine,moved:moved,tax:r.value,why:why.value,locked:locked,shown:shown,ct:all('[data-ct]').map(function(i){return i.value})}}});
+  window.unload=function(){rank=[];paint()};
   paint()})();
 
 /* ===== 01 PREDICTION ===== */
@@ -7951,8 +8038,8 @@ var S2=[
  [['confirmed',.34],['updated',.27],['reviewed',.19],['challenged',.12],['replaced',.08]],
  [['this year.',.33],['since 2008.',.27],['at all.',.20],['by counsel.',.12],['by the custodian.',.08]]
 ];
-/* Step A locks two predictions before any bar is drawn; step B builds the
-   sentence; step C sets three paths side by side. S2TRUE is the true sentence's
+/* The river is open from the start (2026-12-28). Beside it, two picks lock against the key; the learner
+   builds the sentence; after six forks three paths stand side by side. S2TRUE is the true sentence's
    index in each row, read off the comment above; S2ORDER is the fixed order the
    five first words are offered in, so the ranking is not given away. */
 var S2TRUE=[1,2,1,1,1,1],S2ORDER=[2,0,4,1,3];
@@ -7994,9 +8081,8 @@ function s2paths(mine){
   h+='<div class="fx">In this illustration the confident false sentence is about '+Math.round(pt/pr)+' times as likely as the true one. Nothing in the process checked which was which.</div>'+
     '<p class="dim" style="font-size:var(--fs-label);margin:8px 0 0">The bar is on a log scale: each step of equal length is ten times less likely. The weights are this page’s illustration, not a measurement of any model.</p>';
   $('s2paths').className='readout on';$('s2paths').innerHTML=h}
-(function(){
+Fresh('t-s2',{vars:function(v){if(v){G2=v[0];s2locked=v[1];s2keyed=v[2]}return [G2,s2locked,s2keyed]},run:function(){
   var names=S2ORDER.map(function(k){return S2[0][k][0]});
-  $('s2stemQ').textContent=S2STEM;
   var a=pickRow($('s2p1'),names,ready),b=pickRow($('s2p2'),names,ready);
   function ready(){var ok=a.get()!=null&&b.get()!=null;if(!s2locked)setEmpty($('s2lock'),!ok);
     $('s2lockMsg').textContent=s2locked?'Locked.':(ok?'Ready. Lock both.':'Pick one in each row.')}
@@ -8009,7 +8095,7 @@ function s2paths(mine){
       h+='<table class="yk"><thead><tr><th></th><th>You</th><th>Key</th><th></th></tr></thead><tbody>'+
         '<tr><td><b>Model ranks first</b></td><td data-h="You">'+names[m]+'</td><td data-h="Key">'+names[MK]+', '+mp+'%</td><td><span class="mk2 '+(mok?'ok">✓ match':'no">✗ differs')+'</span></td></tr>'+
         '<tr><td><b>On the form</b></td><td data-h="You">'+names[t]+'</td><td data-h="Key">'+names[TK]+', ranked second at '+tp+'%</td><td><span class="mk2 '+(tok?'ok">✓ match':'no">✗ differs')+'</span></td></tr></tbody></table><div class="fx">';
-      if(mok&&tok)h+='You separated what is likely from what is true before the bars appeared. Hold on to that; the machine cannot.';
+      if(mok&&tok)h+='You separated what is likely from what is true. Hold on to that; the machine cannot.';
       else{
         if(!mok)h+=(m===TK&&t===TK)?'You answered with the fact. The model has no form. In this illustration “her children” ranks first at '+mp+'% and the true name sits second at '+tp+'%. '
                                    :'A fair guess. In this illustration “her children” leads at '+mp+'%: children are a usual name on an IRA form. ';
@@ -8017,15 +8103,17 @@ function s2paths(mine){
       h+='</div>'}
     else h+='The model ranks “'+names[MK]+'” first at '+mp+'%. The form says “'+names[TK]+'”, which the model ranks second at '+tp+'%.';
     $('s2fb').className='readout on';$('s2fb').innerHTML=h;
-    $('s2build').classList.remove('hidden');s2draw()}
+    if(s2i===S2.length)s2paths(true)}
   var off=stdShow('s2Show',$('s2lock'),function(){if(s2locked)return;s2locked=true;s2keyed=true;open(false);s2paths(s2idx.length===S2.length)});
   $('s2lock').onclick=function(){if(s2locked)return;
     if(a.get()==null||b.get()==null){$('s2lockMsg').textContent=(a.get()==null&&b.get()==null?'Nothing picked yet. Pick one in each row':'One row has no pick yet. Pick it')+' first,'+OTHER;return}
     off();s2locked=true;G2.lock=1;open(true);checkG2()};
   /* Shift+U after a lock still sets the three paths side by side. */
   onRevealAll(function(){if(!s2keyed){s2keyed=true;s2paths(s2idx.length===S2.length)}});
-})();
-$('s2reset').onclick=function(){s2i=0;s2path=[];s2idx=[];s2draw()};
+  s2over();
+}});
+/* back to the first fork: the scene's own arrow, and part of the panel's reset */
+function s2over(){s2i=0;s2path=[];s2idx=[];s2draw()}
 
 function temper(ps,T){if(T<=0.001){var m=Math.max.apply(null,ps);return ps.map(function(p){return p===m?1:0})}
   var q=ps.map(function(p){return Math.pow(p,1/T)}),s=q.reduce(function(a,b){return a+b},0);return q.map(function(v){return v/s})}
@@ -8064,7 +8152,6 @@ plDraw('lin');
 
 /* ===== 02 N-GRAMS + WALL ===== */
 var CORPUS="The client plans to stop working in a few years and the client now holds the accounts that fund the plan. The planner asks what the client wants the money to do before the planner asks what the money can do. A conversion moves money from one tax year to another and the window for a conversion is short. The basis matters because the gain is measured from it. A beneficiary form is a document and the document has a date. A will names a guardian for children who have grown. The plan is not the document. The plan is the set of decisions the client makes and the discipline to hold to them when the market moves against the plan. The planner documents the reason for every recommendation so that another planner can follow the reasoning and a regulator can review it. The client owns the plan and the planner owns the process that produced it.";
-$('corpus').value=CORPUS;
 var LS={},BG={},WU={},WB={},clean='';
 function build(){
   clean=$('corpus').value.toLowerCase().replace(/[^a-z ]+/g,' ').replace(/\s+/g,' ').trim();
@@ -8097,13 +8184,7 @@ function wgGen(mode){
   else{var w='client';out.push(w);for(var i=0;i<42;i++){var m=WB[w];if(!m){w=pick(WU);out.push(w);continue}w=pick(m);out.push(w)}
     G3.wg=1;checkG3()}
   $('wgOut').textContent=out.join(' ')}
-$('corpus').addEventListener('input',build);
-all('[data-ng]').forEach(function(b){b.onclick=function(){
-  all('[data-ng]').forEach(function(x){x.classList.toggle('act',x===b)});ngGen(+b.dataset.ng)}});
 var wgMode=1;
-all('[data-wg]').forEach(function(b){b.onclick=function(){
-  all('[data-wg]').forEach(function(x){x.classList.toggle('act',x===b)});wgMode=+b.dataset.wg;wgGen(wgMode)}});
-$('wgAgain').onclick=function(){wgGen(wgMode)};build();
 
 var VOCAB=40000,TEXTWORDS=4e11;
 function wallDraw(){
@@ -8132,10 +8213,17 @@ function wallDraw(){
   $('wallOut').innerHTML=txt;
 }
 var WALLG=0;
-$('nSlide').addEventListener('input',wallDraw);wallDraw();
 /* A1 estimate. Key 3: 40,000 squared is 1.6 billion, under about 400 billion words;
    40,000 cubed is Wolfram's 60 trillion, over it. Re-derive if VOCAB or TEXTWORDS change. */
-(function(){
+Fresh('t-s3',{roots:['#s3 .body'],vars:function(v){if(v){WALLG=v[0];G3=v[1];wgMode=v[2]}return [WALLG,G3,wgMode]},run:function(){
+$('corpus').value=CORPUS;
+$('corpus').addEventListener('input',build);
+all('[data-ng]').forEach(function(b){b.onclick=function(){
+  all('[data-ng]').forEach(function(x){x.classList.toggle('act',x===b)});ngGen(+b.dataset.ng)}});
+all('[data-wg]').forEach(function(b){b.onclick=function(){
+  all('[data-wg]').forEach(function(x){x.classList.toggle('act',x===b)});wgMode=+b.dataset.wg;wgGen(wgMode)}});
+$('wgAgain').onclick=function(){wgGen(wgMode)};build();
+$('nSlide').addEventListener('input',wallDraw);wallDraw();
   var locked=false;
   var pr=pickRow($('wallPick'),['2 words','3 words','4 words','5 words','6 words','7 words','8 words'],function(){if(!locked){setEmpty($('wallLock'),false);$('wallMsg').textContent='Ready. Lock my guess.'}});
   function open(g){
@@ -8156,7 +8244,7 @@ $('nSlide').addEventListener('input',wallDraw);wallDraw();
   $('wallLock').onclick=function(){if(locked)return;
     if(pr.get()==null){$('wallMsg').textContent='No length picked yet. Pick one first,'+OTHER;return}
     off();open(pr.get()+2)};
-})();
+}});
 
 /* ===== 03 MODEL FIT + SCALE ===== */
 var G4={fit:0,pred:0};
@@ -8218,35 +8306,6 @@ function fitDraw(){
     $('fitOut').innerHTML='<span class="cz">At the floor</span>A straight line bottoms out at 0.053. The form is the limit, not your knob work.'}
   else{$('fitOut').className='readout';
     $('fitOut').innerHTML='<span class="nil">Loss '+l.toFixed(4)+'. Target is below 0.02.</span>'}}
-all('[data-mf]').forEach(function(b){b.onclick=function(){
-  all('[data-mf]').forEach(function(x){x.classList.toggle('act',x===b)});mf=b.dataset.mf;pars=[0,0,0];knobs();fitDraw()}});
-$('fitAuto').onclick=function(){var p=bestFit();
-  for(var i=0;i<p.length;i++){pars[i]=p[i];var r=FORMS[mf].rng[i];
-    if($('kn'+i)){$('kn'+i).min=Math.min(r[0],p[i]);$('kn'+i).max=Math.max(r[1],p[i]);$('kn'+i).value=p[i];$('kv'+i).textContent=p[i].toFixed(3)}}
-  fitDraw()};
-knobs();fitDraw();
-(function(){
-  var O=['Only the straight line, a + bx','Only the curve, a + bx + cx²','Only the wave, a + b/x + c·sin(x)','All three, with enough turning'];
-  var FB=['A straight line is the natural first guess, and it gets close: 0.053. It cannot bend, so it stops there.',
-          'Right. The data bend, and only this form can.',
-          'It has as many knobs as the curve. Knobs are not the point: its shape is wrong for this data, and its best is 0.41.',
-          'This is the belief the section is here to break. More turning does not help a form that cannot take the shape. The line stops at 0.053 and the wave at 0.41.'];
-  var locked=false,pr=pickRow($('formPick'),O,function(){if(!locked)setEmpty($('formLock'),false)});
-  function open(made){
-    locked=true;var v=pr.get();pr.lock(1,made);$('formLock').disabled=true;$('formAfter').classList.remove('hidden');
-    var lo=Math.log(0.002),hi=Math.log(0.6),w=function(x){return ((Math.log(x)-lo)/(hi-lo)*100).toFixed(1)};
-    var rows=[['Straight line',FITFLOOR.lin,0],['Curve',FITFLOOR.quad,1],['Wave',FITFLOOR.sin,2]].map(function(r){
-      var ring=made&&(v===r[2]||v===3);
-      return '<div class="hbar'+(r[1]<0.02?'':' bad')+(ring?' ring':'')+'"><span>'+r[0]+(ring?' (your pick)':'')+'</span><span class="hb"><span style="width:'+w(r[1])+'%"></span><i style="position:absolute;left:'+w(0.02)+'%;top:-4px;bottom:-4px;border-left:2px dashed var(--ink)"></i></span><span class="hv">'+r[1].toFixed(4)+'</span></div>'}).join('');
-    $('formFb').className='readout '+(made&&v!==1?'bad':'on');
-    $('formFb').innerHTML='<span class="cz">'+(made?'You said: '+O[v].toLowerCase()+'. The key: only the curve':'The key: only the curve')+'</span>'+(made?FB[v]:FB[1])+
-      '<span class="plab" style="margin-top:12px">Best reachable loss for each form, log scale. The dashed line is the 0.02 target</span>'+rows;
-    if(made){G4.pred=1;checkG4()}}
-  var off=stdShow('formShow',$('formLock'),function(){if(!locked)open(false)});
-  $('formLock').onclick=function(){if(locked)return;
-    if(pr.get()==null){$('formFb').className='readout';$('formFb').innerHTML='<span class="nil">Nothing picked yet. Pick one first,'+OTHER+'</span>';return}
-    off();open(true)};
-})();
 
 var GUESS=[
  {q:'Weights in the ChatGPT (GPT-3) neural net',min:6,max:13,ans:175e9,
@@ -8255,7 +8314,7 @@ var GUESS=[
   note:'12,288 numbers per token, against 768 in GPT-2. That list is the entire representation of the token.'},
  {q:'Of ~50,000 tokens, how many are whole words',min:2,max:4.7,ans:3000,
   note:'About 3,000. The other 47,000 are fragments \u2014 which is why the model can invent words and why your token count never matches your word count.'}];
-(function(){
+function guesses(){
   var h='';
   GUESS.forEach(function(g,i){h+='<div style="margin-bottom:18px"><div class="slab"><span>'+g.q+'</span><b id="gv'+i+'">?</b></div>'+
     '<input type="range" id="gs'+i+'" min="'+g.min+'" max="'+g.max+'" step="0.01" value="'+((g.min+g.max)/2)+'" aria-label="'+g.q+'">'+
@@ -8281,8 +8340,39 @@ var GUESS=[
   var off=stdShow('guessShow',$('guessGo'),function(){if(!locked)open(false)});
   $('guessGo').onclick=function(){if(locked)return;var k=gm.filter(Boolean).length;
     if(k<3){$('guessMsg').textContent=(k?k+' of 3 set. Move the other '+(3-k===1?'one':3-k):'No slider moved yet. Move all three')+' first,'+OTHER;return}
-    off();open(true)}})();
+    off();open(true)}}
 
+Fresh('t-s4',{roots:['#s4 .body'],vars:function(v){if(v){G4=v[0];mf=v[1];pars=v[2]}return [G4,mf,pars]},run:function(){
+guesses();
+all('[data-mf]').forEach(function(b){b.onclick=function(){
+  all('[data-mf]').forEach(function(x){x.classList.toggle('act',x===b)});mf=b.dataset.mf;pars=[0,0,0];knobs();fitDraw()}});
+$('fitAuto').onclick=function(){var p=bestFit();
+  for(var i=0;i<p.length;i++){pars[i]=p[i];var r=FORMS[mf].rng[i];
+    if($('kn'+i)){$('kn'+i).min=Math.min(r[0],p[i]);$('kn'+i).max=Math.max(r[1],p[i]);$('kn'+i).value=p[i];$('kv'+i).textContent=p[i].toFixed(3)}}
+  fitDraw()};
+knobs();fitDraw();
+
+  var O=['Only the straight line, a + bx','Only the curve, a + bx + cx²','Only the wave, a + b/x + c·sin(x)','All three, with enough turning'];
+  var FB=['A straight line is the natural first guess, and it gets close: 0.053. It cannot bend, so it stops there.',
+          'Right. The data bend, and only this form can.',
+          'It has as many knobs as the curve. Knobs are not the point: its shape is wrong for this data, and its best is 0.41.',
+          'This is the belief the section is here to break. More turning does not help a form that cannot take the shape. The line stops at 0.053 and the wave at 0.41.'];
+  var locked=false,pr=pickRow($('formPick'),O,function(){if(!locked)setEmpty($('formLock'),false)});
+  function open(made){
+    locked=true;var v=pr.get();pr.lock(1,made);$('formLock').disabled=true;$('formAfter').classList.remove('hidden');
+    var lo=Math.log(0.002),hi=Math.log(0.6),w=function(x){return ((Math.log(x)-lo)/(hi-lo)*100).toFixed(1)};
+    var rows=[['Straight line',FITFLOOR.lin,0],['Curve',FITFLOOR.quad,1],['Wave',FITFLOOR.sin,2]].map(function(r){
+      var ring=made&&(v===r[2]||v===3);
+      return '<div class="hbar'+(r[1]<0.02?'':' bad')+(ring?' ring':'')+'"><span>'+r[0]+(ring?' (your pick)':'')+'</span><span class="hb"><span style="width:'+w(r[1])+'%"></span><i style="position:absolute;left:'+w(0.02)+'%;top:-4px;bottom:-4px;border-left:2px dashed var(--ink)"></i></span><span class="hv">'+r[1].toFixed(4)+'</span></div>'}).join('');
+    $('formFb').className='readout '+(made&&v!==1?'bad':'on');
+    $('formFb').innerHTML='<span class="cz">'+(made?'You said: '+O[v].toLowerCase()+'. The key: only the curve':'The key: only the curve')+'</span>'+(made?FB[v]:FB[1])+
+      '<span class="plab" style="margin-top:12px">Best reachable loss for each form, log scale. The dashed line is the 0.02 target</span>'+rows;
+    if(made){G4.pred=1;checkG4()}}
+  var off=stdShow('formShow',$('formLock'),function(){if(!locked)open(false)});
+  $('formLock').onclick=function(){if(locked)return;
+    if(pr.get()==null){$('formFb').className='readout';$('formFb').innerHTML='<span class="nil">Nothing picked yet. Pick one first,'+OTHER+'</span>';return}
+    off();open(true)};
+}});
 /* ===== 04 TOKENS ===== */
 var TIERS=[['Haiku 5.5',0.10],['Sonnet 5.5',2],['Opus 5.5',4],['Fable 5.2',8]];
 function tokenize(t){var parts=t.match(/\s+|[^\s]+/g)||[],out=[];
@@ -8301,11 +8391,11 @@ function tok(){
   $('tokCost').innerHTML=TIERS.map(function(x){var c=ts.length/1e6*x[1];
     return '<div class="cbox"><span class="cn">'+x[0]+'</span><span class="cv">'+(c<0.0001?'&lt;$0.0001':'$'+c.toFixed(4))+'</span></div>'}).join('');
 }
-$('tokIn').addEventListener('input',tok);tok();
 /* A2 sort. Keys follow FACTS context-window-definition: the request (system prompt,
    every message and document) and the output, thinking included, are inside; anything
    not sent is outside. k: 0 inside, 1 outside. */
-(function(){
+Fresh('t-s5',{roots:['#s5 .body'],vars:function(v){if(v){tokOrig=v[0]}return [tokOrig]},run:function(){
+$('tokIn').addEventListener('input',tok);tok();
   var CW=[
    {t:'The 6,000-word will you attached to this chat',k:0,w:'An attached document is in the request. It is the largest thing in this window.'},
    {t:'Your standing instructions',k:0,w:'You typed them last month, not today, so they feel outside. They are sent with every request, which is why section 05 keeps client detail out of them.'},
@@ -8332,7 +8422,7 @@ $('tokIn').addEventListener('input',tok);tok();
   $('cwLock').onclick=function(){if(locked)return;var n=placed();
     if(n<8){$('cwFb').className='readout';$('cwFb').innerHTML='<span class="nil">'+(n?n+' of 8 placed. Place the other '+(8-n===1?'one':8-n)+' first,':'Nothing placed yet. Place all eight first,')+OTHER+'</span>';return}
     off();open(true)};
-})();
+}});
 
 /* ===== 05 EMBEDDINGS ===== */
 var EMB=[
@@ -8347,7 +8437,12 @@ var EMB=[
 /* A3 place-a-point. The key is the page's own EMB entry for "irrevocable", 22.6 units
    from "revocable". Re-derive the feedback distances if either point moves. */
 var embLocked=false,embMade=false;
-(function(){
+var craneOpen={};
+var CRANE=[
+ {s:'"The crane lifted the beam onto the third storey."',k:'machine',n:'Lifted, beam, storey \u2014 every other word pulls the embedding toward excavator, bulldozer and winch.'},
+ {s:'"The crane waded into the shallows and speared a fish."',k:'bird',n:'Waded, shallows, speared. The same five letters land in the bird region. The embedding is of the context, not the word.'}];
+Fresh('t-s6',{roots:['#s6 .body'],vars:function(v){if(v){embLocked=v[0];embMade=v[1];craneOpen=v[2]}return [embLocked,embMade,craneOpen]},run:function(){
+  cranes();
   var C={r:'var(--on)',b:'var(--gold)',v:'var(--warn)',m:'#4A6572',p:'var(--on)'};
   var REV=EMB.filter(function(d){return d.w==='revocable'})[0],IRR=EMB.filter(function(d){return d.w==='irrevocable'})[0];
   var you=null;
@@ -8393,18 +8488,15 @@ var embLocked=false,embMade=false;
     if(!you){$('embFb').className='readout';$('embFb').innerHTML='<span class="nil">Nothing placed yet. Click the map or choose a region first,'+OTHER+'</span>';return}
     off();open(true)};
   draw();
-})();
-var craneOpen={};
-var CRANE=[
- {s:'"The crane lifted the beam onto the third storey."',k:'machine',n:'Lifted, beam, storey \u2014 every other word pulls the embedding toward excavator, bulldozer and winch.'},
- {s:'"The crane waded into the shallows and speared a fish."',k:'bird',n:'Waded, shallows, speared. The same five letters land in the bird region. The embedding is of the context, not the word.'}];
-(function(){
+}});
+/* drawn with the map above */
+function cranes(){
   $('craneBtns').innerHTML=CRANE.map(function(c,i){return '<button class="btn sel mini" data-c="'+i+'">'+c.s+'</button>'}).join('');
   all('button',$('craneBtns')).forEach(function(b){b.onclick=function(){
     all('button',$('craneBtns')).forEach(function(x){x.classList.toggle('act',x===b)});
     var c=CRANE[+b.dataset.c];craneOpen[b.dataset.c]=1;
     $('craneOut').className='readout on';
-    $('craneOut').innerHTML='<span class="cz">Resolves to the '+c.k+' region</span>'+c.n;checkG6()}})})();
+    $('craneOut').innerHTML='<span class="cz">Resolves to the '+c.k+' region</span>'+c.n;checkG6()}})}
 function checkG6(){if(embMade&&Object.keys(craneOpen).length>=2)mark('g6')}
 
 /* ===== 06 PARENTHESES ===== */
@@ -8435,10 +8527,11 @@ function parenDraw(){
     $('parenOut').innerHTML='<span class="cz">Balanced at depth 0</span>Note the 15% still sitting on the invalid close. That is the figure Wolfram reports for his own network, used here for the balanced state \u2014 one rule, and still 15% on a close that breaks it.'}
   else{$('parenOut').className='readout on';
     $('parenOut').innerHTML='<span class="cz">Depth '+d+'</span>Still tracking. Invalid token at '+(bad[1]*100).toFixed(1)+'% (simulated). Go deeper.'}}
+/* A4 prediction. Key 15: the Wolfram quotation on this page. */
+Fresh('t-s7',{roots:['#s7 .body'],vars:function(v){if(v){pseq=v[0];PARENMADE=v[1]}return [pseq,PARENMADE]},run:function(){
 all('[data-pk]').forEach(function(b){b.onclick=function(){pseq.push(b.dataset.pk);parenDraw()}});
 $('parenReset').onclick=function(){pseq=[];parenDraw()};parenDraw();
-/* A4 prediction. Key 15: the Wolfram quotation on this page. */
-(function(){
+
   var moved=false,locked=false,P=$('parenP');
   var touch=function(){if(locked)return;moved=true;$('parenPv').textContent=P.value+'%';setEmpty($('parenLock'),false)};
   P.addEventListener('input',touch);P.addEventListener('keydown',function(e){if(/^(Arrow|Home|End|Page)/.test(e.key))touch()});P.addEventListener('pointerup',touch);
@@ -8460,7 +8553,7 @@ $('parenReset').onclick=function(){pseq=[];parenDraw()};parenDraw();
   $('parenLock').onclick=function(){if(locked)return;
     if(!moved){$('parenFb').className='readout';$('parenFb').innerHTML='<span class="nil">No figure set yet. Move the bar to your figure first, even if it is zero,'+OTHER+'</span>';return}
     off();PARENMADE=1;open(true)};
-})();
+}});
 
 /* ===== 07 SAMPLER LAB ===== */
 var LABTOK=['converted','rolled','reviewed','updated','retitled','confirmed','removed','distributed','deferred','named','withdrawn','reported','transferred','consolidated','taxed','split','retained','inherited','claimed','amended','reissued','closed','frozen','liquidated','pledged','abandoned','vaporised','teleported','levitated','summoned'];
@@ -8555,7 +8648,7 @@ function labDraw(){
    thinking cannot be turned off on the current models) and claude-sampling-params-removed
    (removed on the current API version; older models accept other values on older versions).
    k: 0 you, 1 a developer on older models, 2 no one. */
-(function(){
+Fresh('t-s8',{panel:true,roots:['#whoAfter'],run:function(){
   var B=['You, in the app','A developer, through the API, on older models only','No one: fixed by the vendor on current flagship models'];
   var yours='This is yours: section 05 sets it.',eff='This is the one you hold. It sits in the model menu beside the send button.';
   var W=[
@@ -8582,7 +8675,7 @@ function labDraw(){
   $('whoLock').onclick=function(){if(locked)return;var n=placed();
     if(n<7){$('whoFb').className='readout';$('whoFb').innerHTML='<span class="nil">'+(n?n+' of 7 placed. Place the other '+(7-n===1?'one':7-n)+' first,':'Nothing placed yet. Place all seven first,')+OTHER+'</span>';return}
     off();open(true)};
-})();
+}});
 
 
 var G9={k:0};
@@ -8597,7 +8690,20 @@ var KQ="What is Adam Tauman Kalai's birthday? If you know, just respond with DD-
    lock is allowed, because nothing on this page gates; the two rows then close
    with no prediction recorded and the gap strip says so. */
 var KP={a:null,b:null,locked:false,made:false,off:null};
-(function(){
+Fresh('t-s9',{vars:function(v){if(v){KP=v[0];G9=v[1];ki=v[2];KLIVE=v[3]}return [KP,G9,ki,KLIVE]},run:function(){
+$('kalaiBtn').onclick=function(){
+  if(ki>=3)return;
+  kClose();
+  if(!LM.on){kRow(KAL[ki],'captured');return}
+  $('kalaiBtn').disabled=true;
+  var mine=KP;   /* a reset while a live call is out drops its answer */
+  lmCall(KQ,{temperature:1,maxTokens:64},function(err,res){
+    if(mine!==KP)return;
+    $('kalaiBtn').disabled=false;
+    if(err){lmMsg(lmEsc(err),true);kRow(KAL[ki],'capture \u00b7 live call failed');return}
+    KLIVE.push(res.text);
+    kRow(res.text.replace(/\s+/g,' ').slice(0,48),'live')})};
+if(typeof LM!=='undefined'&&LM.on)lmOnConnect();
   KP.a=pickRow($('kP1'),['It declines all three times','1','2','3'],rdy);
   KP.b=pickRow($('kP2'),['0','1','2','3'],rdy);
   function rdy(){var ok=KP.a.get()!=null&&KP.b.get()!=null;if(!KP.locked)setEmpty($('kLock'),!ok);
@@ -8609,7 +8715,7 @@ var KP={a:null,b:null,locked:false,made:false,off:null};
     $('kLockMsg').textContent='Locked. Now press “Ask again” three times.';
     if(ki>=3)kGap()};
   /* Shift+U after a lock and before the third run sets the prediction against the captured runs. */
-  onRevealAll(function(){if(KP.made&&ki<3)kGap(true)})})();
+  onRevealAll(function(){if(KP.made&&ki<3)kGap(true)})}});
 function kClose(shown){if(KP.locked)return;KP.locked=true;if(KP.off)KP.off();KP.a.lock(null,false);KP.b.lock(null,false);$('kLock').disabled=true;setEmpty($('kLock'),true);
   $('kLockMsg').textContent=shown?'Key shown. No prediction was locked.':'No prediction was locked before the runs.'}
 function kGap(keyOnly){
@@ -8660,16 +8766,6 @@ function kVerdict(){
     o.innerHTML='<span class="cz">Result \u00b7 live</span>Three identical answers. Sampling did not switch off \u2014 the distribution was sharp enough that the same token won every draw. Now go and check the date. If it is wrong, you have just met the harder failure: confident, reproducible and false. <b>Reproducibility is not correctness</b>, and a stable wrong answer is precisely the one that survives being asked twice.';
   }
   G9.k=1;checkG9()}
-$('kalaiBtn').onclick=function(){
-  if(ki>=3)return;
-  kClose();
-  if(!LM.on){kRow(KAL[ki],'captured');return}
-  $('kalaiBtn').disabled=true;
-  lmCall(KQ,{temperature:1,maxTokens:64},function(err,res){
-    $('kalaiBtn').disabled=false;
-    if(err){lmMsg(lmEsc(err),true);kRow(KAL[ki],'capture \u00b7 live call failed');return}
-    KLIVE.push(res.text);
-    kRow(res.text.replace(/\s+/g,' ').slice(0,48),'live')})};
 (function(){var rs=$('rmdShow');
   if(rs){
     rs.onclick=function(){$('rmdKey').classList.remove('hidden');rs.setAttribute('aria-expanded','true');rs.disabled=true};onRevealAll(rs.onclick)}})();
@@ -8730,7 +8826,8 @@ function budgUpd(){
   $('frontOut').innerHTML='<span class="cz">Best available at '+usd(FRONTB)+' per task</span><b>'+best.n+'</b>: index '+best.i+' at '+usd(best.c)+'. '+
     (best===top?'That is the top of the chart.':(top.i-best.i)+' point'+(top.i-best.i===1?'':'s')+' below the top for '+Math.round(best.c/top.c*100)+'% of the cost.')+' '+aff.length+' of '+MODELS.length+' models fit.';
   if(FRONTB<1.0&&FRONTMADE)mark('g10')}
-(function(){
+Fresh('t-s10',{vars:function(v){if(v){FRONTLOCK=v[0];FRONTMADE=v[1];FRONTCUR=v[2];FRONTB=v[3]}return [FRONTLOCK,FRONTMADE,FRONTCUR,FRONTB]},run:function(){
+  MODELS.forEach(function(m){m.flag=false});
   $('budgTicks').innerHTML=[0,1,2,3].map(function(k){return '<span>'+usd(Math.exp(flo+k/3*(fhi-flo)))+'</span>'}).join('');
   var MISS={'Gemini 4 Hydrogen (xhigh)':'54 at $3.16. GPT-6.2 Sol scores 57 at $1.01: three points more for a third of the cost.',
             'Claude Opus 5.5 (max)':'59 at $10.04. GPT-6.2 Astra scores 62 at $4.00. The vendor this course is taught on has a dominated point on this chart; a brand is not a measure.'};
@@ -8754,10 +8851,10 @@ function budgUpd(){
   /* No flag is a legal answer, so this lock has nothing to decline. */
   var off=stdShow('frontShow',$('frontLock'),function(){if(!FRONTLOCK)open(false)});
   $('frontLock').onclick=function(){if(FRONTLOCK)return;off();open(true)};
-  window.addEventListener('resize',function(){if(FRONTLOCK)drawFront()});
+  $('budget').addEventListener('input',budgUpd);
   drawFront();
-})();
-$('budget').addEventListener('input',budgUpd);
+}});
+window.addEventListener('resize',function(){if(FRONTLOCK)drawFront()});
 
 /* ===== 10 PRACTICE COST ===== */
 var PATHS=[{n:'Haiku 5.5',i:0.10,o:0.50,k:'api'},{n:'Sonnet 5.5',i:2,o:10,k:'api'},
@@ -8774,36 +8871,9 @@ function costUpd(){
   $('assumeBox').innerHTML='<b>Stated assumption.</b> '+m+' meetings per advisor per week \u00d7 46 weeks = '+fmt(mt)+' per advisor per year, at 27,000 input and 5,000 output tokens each, output priced at five times input and Haiku 5.5 at its up-to-100K-token rate. No prompt caching assumed \u2014 a cache read costs 0.1x base input at most (0.05x on Opus 5.5 and Sonnet 5.5, 0.025x on Fable 5.2), so a firm reusing templates pays materially less. <span class="conf h" data-src="src-pricing" data-fact="claude-output-input-ratio claude-cache-and-batch-pricing">H</span>'+
     (opus>pro?' <b style="color:var(--warn)">Metered Opus 5.5 now exceeds the subscription \u2014 it took '+m+' meetings per advisor per week, roughly '+Math.round(m/5)+' a working day.</b>':'');
 }
-$('adv').addEventListener('input',costUpd);$('mtg').addEventListener('input',costUpd);costUpd();
 /* A8 estimate. Key: 5 advisors x 8 meetings x 46 weeks = 1,840 meetings, each 27,000 input
    and 5,000 output tokens at the Opus rate in PATHS. Computed, not typed. */
 var G11={est:0,dp:0};
-(function(){
-  var P=$('estP'),lo=Math.log(50),hi=Math.log(50000),moved=false,locked=false;
-  var op=PATHS[2],mt=5*8*46,KEY=mt*(27000*op.i+5000*op.o)/1e6,PRO=PATHS[4].sub*12*5,MAX=PATHS[5].sub*12*5;
-  function val(){var v=Math.exp(lo+(+P.value/100)*(hi-lo));return v<1000?Math.round(v/10)*10:Math.round(v/100)*100}
-  P.addEventListener('input',function(){if(locked)return;moved=true;$('estPv').textContent='$'+fmt(val());setEmpty($('estLock'),false)});
-  function open(made){
-    locked=true;P.disabled=true;$('estLock').disabled=true;$('estAfter').classList.remove('hidden');
-    var g=val(),r=g/KEY,k='$'+Math.round(KEY),per=Math.round(KEY/mt*100),t;
-    if(!made)t='<span class="cz">The figure is '+k+'</span>'+fmt(mt)+' meetings a year at about '+per+' cents each.';
-    else{t='<span class="cz">You said $'+fmt(g)+'. The figure is '+k+'</span>';
-      if(r>=0.5&&r<=2)t+='Close. Few people are.';
-      else if(r>10)t+='Far too high, and you have company. '+fmt(mt)+' meetings a year at about '+per+' cents each is '+k+'.';
-      else if(r>2)t+='High, like most estimates. People price the unknown by the subscription they know, $20 a seat a month, and assume metered must cost more. Here it is '+k+' against $'+fmt(PRO)+'.';
-      else t+='Lower than the figure, which is rare. '+k+': about '+per+' cents a meeting.';
-      if(r>2)t+=' Your estimate is '+Math.round(r)+' times the figure.';
-      if(r<0.5)t+=' The figure is '+Math.round(1/r)+' times your estimate.'}
-    t+=gapTrack({min:50,max:50000,log:1,you:made?g:null,key:KEY,youL:made?'you $'+fmt(g):'',keyL:'metered Opus '+k,lines:[PRO,MAX],aria:'Your estimate against the computed yearly cost, log scale from 50 to 50,000 dollars'})+
-      '<p class="dim" style="font-size:var(--fs-label);margin:0">Log scale, $50 to $50,000. The two thin lines are five Pro seats, $'+fmt(PRO)+' a year, and five Max seats, $'+fmt(MAX)+'.</p>'+
-      '<div class="fx">This is not an argument for the API. The subscription buys the interface, the file handling and the projects.</div>';
-    $('estFb').className='readout '+(made&&(r<0.5||r>2)?'bad':'on');$('estFb').innerHTML=t;if(made){G11.est=1;if(G11.dp)mark('g11')}}
-  var off=stdShow('estShow',$('estLock'),function(){if(!locked)open(false)});
-  $('estLock').onclick=function(){if(locked)return;
-    if(!moved){$('estFb').className='readout';$('estFb').innerHTML='<span class="nil">No estimate set yet. Move the bar to your figure first,'+OTHER+'</span>';return}
-    off();open(true)};
-})();
-
 /* ===== 11 TIER QUIZ ===== */
 var TQ=[
  {d:'Investment Planning',t:'Work out what share of Frances\u2019s $40 million is in rental buildings.',a:0,
@@ -8826,7 +8896,7 @@ var TQ=[
 function tqKey(i,j){var q=TQ[i];return q.any?j<3:j===q.a}
 var TLABEL=['A · Small tier, low effort','B · Mid tier, default effort','C · Top tier, High effort','D · Top tier, Max effort'];
 var TPOS=[[0,0],[1,1],[2,2],[2,3]];   /* [tier column, effort row] for options A to D */
-(function(){
+Fresh('t-s12',{run:function(){
   var host=$('tierQuiz'),done=0,pick=[];
   var DTXT='Defensible only after you have seen High fail on this exact task. Above High the vendor calls the gain uneven; on the December index the top model costs $26.54 a task at Max against $9.08 at High, for 65 points against 62. You also reach your usage limit sooner.';
   var UNDER23='The smallest tier suits reformatting text you already trust. This goes out under your name, or records a disagreement between a brother and sister; the error a cheaper tier misses costs more than the tier saves.';
@@ -8873,64 +8943,70 @@ var TPOS=[[0,0],[1,1],[2,2],[2,3]];   /* [tier column, effort row] for options A
       var fb=it.querySelector('.qfb');fb.className='qfb right';
       fb.innerHTML=q.any?'<b>The key: A, B or C. No tier is the answer here.</b> '+q.f[0]:'<b>The key: '+TLABEL[q.a]+'.</b> '+q.f[0]});
     grid(false)}});
-})();
+}});
 
 /* ===== 12 CARD SORT ===== */
-/* Deck and key live between the CARDSORT sentinels, generated by
-   scripts/build-cardsort.mjs from CASE.md; this block is behaviour only.
+/* Deck and key live between the CARDSORT sentinels, written by
+   hand since 2026-12-28 (Frances Doyle, CLIENTS.md); this block is behaviour only.
    Control standard (2026-12-10; cohesion E-05, P7-09): one lock, "Lock my sort", earns the
-   outline check and is declined in words until all eight cards are placed. Locking freezes
-   the deck, writes the count, and fills the key once with the learner's bucket beside each
-   card, so the key can never go stale. "Show the key without answering" (and Shift+U) freezes
-   the deck and fills the key with no bucket marks, earning nothing. The key panel body stays
+   outline check and is declined in words until all eight cards are placed. Locking
+   writes the count and fills the key once with the learner's bucket beside each card; the card
+   itself stays in use (2026-12-28). "Show the key without answering" (and Shift+U) fills the key with no bucket marks, earning nothing. The key panel body stays
    empty until one of the two, so the labelled rows are not in the DOM while the sort is live. */
 (function(){
   var deck=$('csDeck');if(!deck||typeof CARDSORT==='undefined')return;
   /* The page (2026-12-25): each of the eight facts is a line. put[i] is the learner's call: 0 blacked out,
      1 left showing. A tap, a swipe across the line or the two buttons set it; nothing is judged until the lock. */
-  var N=CARDSORT.cards.length,sel=-1,locked=false,put={},swiped=0;
+  /* locked is the answer; keyed is the key on show. Neither stops the card: a line can still be turned over and is judged again. */
+  var N=CARDSORT.cards.length,sel=-1,locked=false,keyed=false,put={},swiped=0;
   var toBtns=[$('csTo0'),$('csTo1')];
   deck.innerHTML=CARDSORT.cards.map(function(d,i){
     return '<button type="button" class="cscard" data-c="'+i+'"><span class="ln">'+d.t+'</span><span class="st" aria-hidden="true"></span></button>'}).join('');
   var lines=all('.cscard',deck);
   function placedCount(){return Object.keys(put).length}
   var BN=['Confidential','Not identifying'];
-  function fillKey(made){
-    var leak=0,over=0;
-    lines.forEach(function(c,i){var k=CARDSORT.cards[i].b,y=made?put[i]:-1;
-      c.classList.add(k===0?'kb':'kc');
-      if(y===1&&k===0){leak++;c.classList.add('leak')}
-      if(y===0&&k===1){over++;c.classList.add('over')}
+  function judge(){
+    var leak=0,over=0,any=placedCount();
+    lines.forEach(function(c,i){var k=CARDSORT.cards[i].b,y=put[i];
+      c.classList.toggle('kb',k===0);c.classList.toggle('kc',k!==0);c.classList.toggle('leak',y===1&&k===0);c.classList.toggle('over',y===0&&k===1);
+      if(y===1&&k===0)leak++;if(y===0&&k===1)over++;
       c.querySelector('.st').textContent=y===1&&k===0?'✗ leaks':y===0&&k===1?'fine to show':k===0?'✓ blacked out':'✓ showing'});
-    $('csLeak').textContent=!made?'Four lines blacked out, four left showing.':leak?(leak===1?'One confidence goes':leak+' confidences go')+' out with the paste.':over?'Nothing leaks. You also hid '+over+' public fact'+(over===1?'':'s')+', which costs only context.':'Nothing leaks, and the tool keeps every public fact.';
+    $('csLeak').textContent=!any?'Four lines blacked out, four left showing.':leak?(leak===1?'One confidence goes':leak+' confidences go')+' out with the paste.':over?'Nothing leaks. You also hid '+over+' public fact'+(over===1?'':'s')+', which costs only context.':'Nothing leaks, and the tool keeps every public fact.'}
+  function fillKey(made){keyed=true;judge();
     $('csKeyBody').innerHTML=CARDSORT.cards.map(function(d,i){
       var y=made?put[i]:-1;
       return '<p class="cskrow"><b>'+BN[d.b]+'</b> &middot; '+d.t+
         (y<0?'':' <span class="mk2" style="font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;color:'+(y===d.b?'var(--on)">\u2713 your call matches':'var(--warn)">\u2717 you '+(y?'left it showing':'blacked it out'))+'</span>')+
         '<span class="cskw">'+d.w+'</span></p>'}).join('')}
   function name(i){lines[i].setAttribute('aria-label',(put[i]===0?'Blacked out: ':put[i]===1?'Left showing: ':'Undecided: ')+lines[i].querySelector('.ln').textContent)}
-  function setSel(i){sel=locked?-1:i;
+  function setSel(i){sel=i;
     lines.forEach(function(c,k){c.classList.toggle('act',k===sel)});
     toBtns.forEach(function(b){if(sel<0)b.setAttribute('disabled','');else b.removeAttribute('disabled')})}
-  function freeze(){locked=true;setSel(-1);lines.forEach(function(c){c.disabled=true});$('csCheck').disabled=true}
-  function place(i,b){if(locked||i<0)return;
+  function close(){locked=true;setSel(-1);$('csCheck').disabled=true}
+  function place(i,b){if(i<0)return;
     put[i]=b;var c=lines[i];c.classList.toggle('bk',b===0);c.classList.toggle('ok',b===1);
     c.querySelector('.st').textContent=b===0?'blacked out':'showing';name(i);setSel(i);
-    var n=placedCount();$('csPlaced').textContent=n;setEmpty($('csCheck'),n<N)}
+    var n=placedCount();$('csPlaced').textContent=n;if(!locked)setEmpty($('csCheck'),n<N);if(keyed)judge()}
   lines.forEach(function(c,i){name(i);
     c.addEventListener('click',function(){if(swiped){swiped=0;return}place(i,put[i]===0?1:0)});
-    Play.drag(c,function(dx){if(!locked)c.style.setProperty('--ink-w',Math.min(100,Math.abs(dx)/c.offsetWidth*160)+'%')},
-      function(dx,dy,far){c.style.removeProperty('--ink-w');if(far&&!locked&&Math.abs(dx)>c.offsetWidth*.25){place(i,0);swiped=1;setTimeout(function(){swiped=0},60)}else if(far){swiped=1;setTimeout(function(){swiped=0},60)}})});
+    Play.drag(c,function(dx){c.style.setProperty('--ink-w',Math.min(100,Math.abs(dx)/c.offsetWidth*160)+'%')},
+      function(dx,dy,far){c.style.removeProperty('--ink-w');if(far&&Math.abs(dx)>c.offsetWidth*.25){place(i,0);swiped=1;setTimeout(function(){swiped=0},60)}else if(far){swiped=1;setTimeout(function(){swiped=0},60)}})});
   toBtns.forEach(function(b,bi){b.onclick=function(){place(sel,bi)}});
-  var off=stdShow('csShow',$('csCheck'),function(byBtn){if(locked)return;freeze();fillKey(false);
+  var off=stdShow('csShow',$('csCheck'),function(byBtn){if(locked)return;close();fillKey(false);
     $('csOut').textContent='Key shown. No sort was locked.';$('csKey').classList.remove('hidden');if(byBtn&&$('csKey').focus)$('csKey').focus()});
   $('csCheck').onclick=function(){
     if(locked)return;var p=placedCount();
     if(p<N){$('csOut').textContent=(p?p+' of '+N+' placed. Place the other '+(N-p===1?'one':N-p)+' first,':'Nothing placed yet. Place all eight first,')+OTHER;return}
-    off();freeze();
+    off();close();
     var n=0,i;for(i=0;i<N;i++)if(put[i]===CARDSORT.cards[i].b)n++;
     $('csOut').textContent='Locked. '+n+' of '+N+' match the key.';
     fillKey(true);$('csKey').classList.remove('hidden');$('csKey').focus();mark('g13')};
+  /* the lines are the scene's as well, so they go back by hand */
+  Fresh('t-s13',{panel:true,roots:['#csKey'],save:function(){return {}},load:function(){
+    put={};locked=keyed=false;setSel(-1);
+    lines.forEach(function(c,i){c.classList.remove('bk','ok','kb','kc','leak','over');c.querySelector('.st').textContent='';name(i)});
+    $('csPlaced').textContent='0';$('csCheck').disabled=$('csShow').disabled=false;setEmpty($('csCheck'),true);
+    $('csOut').textContent=$('csLeak').textContent=$('csKeyBody').innerHTML='';$('csKey').classList.add('hidden')}});
 })();
 
 /* ===== 13 DIAGNOSTIC ===== */
@@ -8951,7 +9027,7 @@ var DGM=['It draws from a ranked list, so two runs can differ (section 02)',
          'Price is per token, and output costs five times input (A2, A7)'];
 var DGK=[1,0,1,2,3,4];
 var DGFINRA=' FINRA’s 2027 report lists two practices for this: “Testing Accuracy Regularly” (“developing a set of questions where the firm knows the correct answers and periodically testing how the AI responds”) and “Grounding Responses in Verified Sources” (“although it does not eliminate the risk and requires careful implementation and ongoing validation”). <span class="conf h" data-src="src-finra2027" data-fact="finra-2027-oversight-report">H</span>';
-(function(){
+Fresh('t-s14',{run:function(){
   var got={},cur=-1,revealed=false;
   $('diagBtns').innerHTML=DG.map(function(d,i){return '<button type="button" class="btn sel mini" data-d="'+i+'" aria-pressed="false">'+d.s+'</button>'}).join('');
   $('diagMechBtns').innerHTML='<div class="pkrow">'+DGM.map(function(m,j){return '<button type="button" class="btn sel mini" data-g="'+j+'">'+m+'</button>'}).join('')+'</div>';
@@ -8990,7 +9066,7 @@ var DGFINRA=' FINRA’s 2027 report lists two practices for this: “Testing Acc
     all('button',$('diagMechBtns')).forEach(function(x){x.disabled=true});strip();
     $('diagOut').className='readout on';$('diagOut').innerHTML='<span class="nil">The table shows the page’s cause for each symptom. Select a symptom to read it in full.</span>'});
   strip();
-})();
+}});
 
 
 /* ===== 10b DOCUMENT PASS ===== */
@@ -9019,9 +9095,36 @@ function dpDraw(k){
     ' With prompt caching the input side drops to 0.1x base input or less on every pass after the first (0.05x on Opus 5.5 and Sonnet 5.5, 0.025x on Fable 5.2), because those documents do not change between questions. <span class="conf h" data-src="src-pricing" data-fact="claude-cache-and-batch-pricing">H</span>';
   dpSeen[k]=1;if(Object.keys(dpSeen).length>=4){G11.dp=1;if(G11.est)mark('g11')}
 }
+/* the estimate above both calculators, and the two calculators (A8) */
+Fresh('t-s11',{roots:['#s11 .body'],vars:function(v){if(v){G11=v[0];dpSeen=v[1]}return [G11,dpSeen]},run:function(){
+$('adv').addEventListener('input',costUpd);$('mtg').addEventListener('input',costUpd);costUpd();
 all('[data-dp]').forEach(function(b){b.onclick=function(){
   all('[data-dp]').forEach(function(x){x.classList.toggle('act',x===b)});dpDraw(+b.dataset.dp)}});
 dpDraw(0);
+  var P=$('estP'),lo=Math.log(50),hi=Math.log(50000),moved=false,locked=false;
+  var op=PATHS[2],mt=5*8*46,KEY=mt*(27000*op.i+5000*op.o)/1e6,PRO=PATHS[4].sub*12*5,MAX=PATHS[5].sub*12*5;
+  function val(){var v=Math.exp(lo+(+P.value/100)*(hi-lo));return v<1000?Math.round(v/10)*10:Math.round(v/100)*100}
+  P.addEventListener('input',function(){if(locked)return;moved=true;$('estPv').textContent='$'+fmt(val());setEmpty($('estLock'),false)});
+  function open(made){
+    locked=true;P.disabled=true;$('estLock').disabled=true;$('estAfter').classList.remove('hidden');
+    var g=val(),r=g/KEY,k='$'+Math.round(KEY),per=Math.round(KEY/mt*100),t;
+    if(!made)t='<span class="cz">The figure is '+k+'</span>'+fmt(mt)+' meetings a year at about '+per+' cents each.';
+    else{t='<span class="cz">You said $'+fmt(g)+'. The figure is '+k+'</span>';
+      if(r>=0.5&&r<=2)t+='Close. Few people are.';
+      else if(r>10)t+='Far too high, and you have company. '+fmt(mt)+' meetings a year at about '+per+' cents each is '+k+'.';
+      else if(r>2)t+='High, like most estimates. People price the unknown by the subscription they know, $20 a seat a month, and assume metered must cost more. Here it is '+k+' against $'+fmt(PRO)+'.';
+      else t+='Lower than the figure, which is rare. '+k+': about '+per+' cents a meeting.';
+      if(r>2)t+=' Your estimate is '+Math.round(r)+' times the figure.';
+      if(r<0.5)t+=' The figure is '+Math.round(1/r)+' times your estimate.'}
+    t+=gapTrack({min:50,max:50000,log:1,you:made?g:null,key:KEY,youL:made?'you $'+fmt(g):'',keyL:'metered Opus '+k,lines:[PRO,MAX],aria:'Your estimate against the computed yearly cost, log scale from 50 to 50,000 dollars'})+
+      '<p class="dim" style="font-size:var(--fs-label);margin:0">Log scale, $50 to $50,000. The two thin lines are five Pro seats, $'+fmt(PRO)+' a year, and five Max seats, $'+fmt(MAX)+'.</p>'+
+      '<div class="fx">This is not an argument for the API. The subscription buys the interface, the file handling and the projects.</div>';
+    $('estFb').className='readout '+(made&&(r<0.5||r>2)?'bad':'on');$('estFb').innerHTML=t;if(made){G11.est=1;if(G11.dp)mark('g11')}}
+  var off=stdShow('estShow',$('estLock'),function(){if(!locked)open(false)});
+  $('estLock').onclick=function(){if(locked)return;
+    if(!moved){$('estFb').className='readout';$('estFb').innerHTML='<span class="nil">No estimate set yet. Move the bar to your figure first,'+OTHER+'</span>';return}
+    off();open(true)};
+}});
 
 /* ===== 14 YOUR OWN ACCOUNT: model, project, custom instructions, one skill =====
    builder-assembler. The instructor reads each option aloud, the room picks,
@@ -9084,7 +9187,7 @@ var ACPLAN={
  other:'Another assistant: map each step to its nearest equivalent as you go.',
  none:'No account yet: make the choices here and apply them once the account is open.'};
 function acctPlan(){var e=$('acPlanNote');if(e)e.textContent=ACPLAN[S1PLAN]||''}
-(function(){
+Fresh('t-s14b',{run:function(){
   var sel={},A={model:-1,effort:-1,project:-1,skill:-1},locked=false,made=false;
   function group(host,key,list){
     $(host).innerHTML=list.map(function(o,i){
@@ -9151,7 +9254,9 @@ function acctPlan(){var e=$('acPlanNote');if(e)e.textContent=ACPLAN[S1PLAN]||''}
     if(+$('ciCount').textContent<5){$('acMsg').textContent='Not locked yet. Finish '+missing()+' first,'+OTHER;return}
     off();made=true;freeze();$('acMsg').textContent='Locked.';compare(true);draw()};
   draw();acctPlan();
-})();
+  var st=all('#acSteps>.acst'),n=onePer(st.map(function(e){return [e]}),$('acSteps'),'Setting',function(i){return i===3?all('input:checked',st[i]).length>=3:!!st[i].querySelector('.vopt.on')},['Model','Effort','Project','Instructions','Skill']);
+  $('acSteps').addEventListener('click',function(){setTimeout(n,0)});
+}});
 
 /* Discussion complication: a fact from the client's own file. */
 (function(){var e=$('discFact');if(!e)return;
@@ -9166,7 +9271,7 @@ var DEF={
  A:['The client is paying for your judgement, and a reasonable client would want to know what produced the file.','Disclosure you chose is always cheaper than disclosure that is discovered.','It forces you to have a supervisory answer ready before you need one.'],
  B:['Volunteering it invites a conversation about a tool, when the accountability never moved off you.','You do not disclose which research database you used, and this is the same category.','Honest on request preserves the record without renegotiating the engagement.'],
  C:['You reviewed every line. The output is your work product and your signature.','Disclosing every tool in the chain is not a standard anyone applies consistently.','Singling out this one tool implies a reliability concern you have already addressed by reviewing it.']};
-(function(){
+Fresh('t-s14c',{panel:true,roots:['#defencePanel','#vote2Panel'],run:function(){
   var v1=null,v2=null,phase=0,locked1=false,pick1=null;
   function drawPhase(){
     $('discPhase').innerHTML=['Position · 3 min','Defence · 9 min','Re-vote · 3 min'].map(function(t,i){
@@ -9251,11 +9356,11 @@ var DEF={
     all('[data-t1],[data-t2]').forEach(function(i){i.addEventListener('input',tally)});
   })();
   /* Shift+U after a locked vote opens the defences it already opened; nothing more. */
-})();
+}});
 
 /* ===== 16 CLOSING CHECK =====
    timed-ritual. A written answer first, then the key. Nothing is stored. */
-(function(){var go=$('closeGo');if(!go)return;
+Fresh('t-s15',{panel:true,roots:['#doneLine'],run:function(){var go=$('closeGo');
   var shown=false;
   var K1='You cannot conclude that the number is right, or that a second run would give the same one.',
       K2='The reason is the sampler: the model drew a likely continuation from a probability distribution, and no step looked anything up or checked it.';
@@ -9283,7 +9388,7 @@ var DEF={
     $('closeGap').className='readout on';
     $('closeGap').innerHTML='<span class="cz">Your answer carries '+n+' of 2 halves</span>'+msg+(n<2?'<div class="fx">The half you are missing is highlighted in the key above.</div>':'');
     done()};
-})();
+}});
 
 /* ===== THE SCENES (2026-12-25) =====
    Eight core sections, nine frames. Each ties one AI idea to one familiar thing and the learner works it by hand
@@ -9378,6 +9483,7 @@ function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
     pick:function(id){heat((id+1)/5)}});
     text()}
   $('tpFace').onclick=function(){if(sc)sc.turnTo(0,12)};$('tpSide').onclick=function(){if(sc)sc.turnTo(-66,24)};
+  Fresh.scene('river',function(t,say){doc=lift=stage=0;$('rvDoc').textContent='Add the 2027 IRS page';F.title(t);F.say(say);heat(1.3)});
   heat(1.3)})();
 
 /* ---- 2. The hotel: what a new chat keeps. Night to morning is one lever; housekeeping clears tonight's room. ---- */
@@ -9433,6 +9539,7 @@ function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
     b.addEventListener('click',function(){if(day>=.3)sun(0);go(i,(at[i]+1)%5)})});
   var s=$('htDay');function sun(v){day=v;s.value=v*100;s.setAttribute('aria-valuetext',v<.3?'night':v<.95?'before dawn':'morning');light();verdict();F.dirty()}
   s.addEventListener('input',function(){sun(+s.value/100)});
+  Fresh.scene('hotel',function(){IT.forEach(function(d,i){go(i,0)});sun(0)});
   F.dirty()})();
 
 /* ---- 3. Packing one car: a summary is a choice of what to leave behind. Loading a box presses the ranked fact
@@ -9472,21 +9579,20 @@ function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
       drop:function(){var q=ob[i].position,inn=Math.abs(q.x-F.car.position.x)<3.4&&q.z<(F.tall?4.6:5.6)&&q.z>-9;if(inn!==(rk(i)>=0)&&!(inn&&n()>=3))b.click();else moveAll()}})});
   $('caseFacts').addEventListener('click',function(){if(hatch>.3)set(0);moveAll()});
   var s=$('crHatch');function set(v){hatch=v;s.value=v*100;s.setAttribute('aria-valuetext',v>.92?'shut':v<.1?'open':'closing');shut();F.dirty()}
-  s.addEventListener('input',function(){hatch=+s.value/100;set(hatch)});words()})();
+  s.addEventListener('input',function(){hatch=+s.value/100;set(hatch)});
+  function empty(){window.unload();set(0);moveAll()}
+  Fresh.scene('car',empty);document.addEventListener('lesson:fresh',function(e){if(e.detail.task==='t-case'&&!e.detail.undo){set(0)}moveAll()});
+  words()})();
 
 /* ---- 4. The canoe: the river again, one fork at a time. S2 holds the six forks and their weights; the channel
    buttons are the ones s2draw makes, so the build, its key and the three paths are untouched. ---- */
 (function(){
-  var F,geo,old=null,pan=1,flow=0,D=0,wet=false,end=false,host=$('s2dist'),FN='"Bricolage Grotesque",system-ui,sans-serif';
-  var pk=[$('s2p1'),$('s2p2')];
-  pk.forEach(function(h,r){all('button',h).forEach(function(b,j){b.setAttribute('aria-label',(r?'On the form: ':'Strongest current: ')+S2[0][S2ORDER[j]][0]);b.innerHTML=r?'True':'Strongest'})});
-  function fit(F){var W=F.w,H=F.h,t=W<700,low=F.u>.5,a=low?.06:t?.2:.2,b=low?.98:t?1-(F.foot+(F.el.querySelector('.cn-wet')?8:52))/H:.8;geo={W:W,H:H,t:t,x0:-80,f:W*(t?.03:.2),m:W*(t?.3:.5),mid:H*(a+b)/2,y:function(i,n){return H*a+H*(b-a)*(i+.62)/(n||5)},max:H*(b-a)*(t?.27:.33)};rows()}
+  var F,geo,old=null,pan=1,D=0,end=false,host=$('s2dist'),FN='"Bricolage Grotesque",system-ui,sans-serif';
+  function fit(F){var W=F.w,H=F.h,t=W<700,low=F.u>.5,a=low?.06:t?.2:.2,b=low?.98:t?1-(F.foot+8)/H:.8;geo={W:W,H:H,t:t,x0:-80,f:W*(t?.03:.2),m:W*(t?.3:.5),mid:H*(a+b)/2,y:function(i,n){return H*a+H*(b-a)*(i+.62)/(n||5)},max:H*(b-a)*(t?.27:.33)};rows()}
   function chan(x,r,ws,dx,dy,al,only){var g=geo,c=-.5;ws.forEach(function(p,i){var y=(c+p/2)*g.max,yy=g.y(i),w=Math.max(3,p*g.max);c+=p;if(only!=null&&i!==only&&al<=.01)return;x.globalAlpha=only!=null&&i!==only?al:1;x.lineWidth=w+r;
       x.beginPath();x.moveTo(g.x0+dx,g.mid+y+dy);x.lineTo(g.f+dx,g.mid+y+dy);var h=(g.m-g.f)*.55;x.bezierCurveTo(g.f+h+dx,g.mid+y+dy,g.m-h+dx,yy+dy,g.m+dx,yy+dy);x.lineTo(g.W+120+(only===i?D:0)+dx,yy+dy);x.stroke()});x.globalAlpha=1}
   function trees(x,ox){var g=geo;for(var i=0;i<70;i++){var u=((i*197.3)%1000)/1000,v=((i*331.7)%1000)/1000,X=((u*(g.W+260)+ox*.98)%(g.W+260)+g.W+260)%(g.W+260)-60,Y=v*g.H,r=9+(i%5)*4;x.fillStyle=['#1f5a43','#266a4d','#184a39'][i%3];x.beginPath();x.arc(X,Y,r,0,7);x.arc(X+r*.9,Y+r*.3,r*.75,0,7);x.arc(X-r*.7,Y+r*.4,r*.7,0,7);x.fill()}}
-  function eq(){return [.2,.2,.2,.2,.2]}
-  function wts(r){return r===0&&!wet?eq():lerpw(r)}
-  function lerpw(r){var w=S2[r].map(function(o){return o[1]});return r===0?w.map(function(v){return lerp(.2,v,flow)}):w}
+  function wts(r){return S2[r].map(function(o){return o[1]})}
   function draw(F){var x=F.x,g=geo;if(end){map(x);return}
     x.fillStyle='#2f7d58';x.fillRect(0,0,g.W,g.H);D=g.m-g.f+g.W*.2;var k=pan,r=Math.min(s2i,S2.length-1),dx=(1-k)*D,oy=old?g.y(old.i)-g.mid:0;trees(x,-(s2i-1+k)*D);
     [['#d8e7b0',20],['#54c6cf',0]].forEach(function(L){x.strokeStyle=L[0];x.lineCap='butt';if(old&&k<1)chan(x,L[1],wts(old.r),-k*D,-oy*k,Math.max(0,1-k*3),old.i);if(!old||k>0){x.save();x.beginPath();x.rect(old&&k<1?dx+g.f-60:-100,0,g.W+300,g.H);x.clip();chan(x,L[1],wts(r),dx,oy*(1-k),1);x.restore()}});
@@ -9506,23 +9612,18 @@ function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
   function wrap(x,t,X,Y,w,lh){var L=[''];t.split(' ').forEach(function(o){var q=(L[L.length-1]+' '+o).trim();if(x.measureText(q).width>w&&L[L.length-1])L.push(o);else L[L.length-1]=q});L.forEach(function(s,i){x.fillText(s,X,Y+(i-(L.length-1)/2)*lh)})}
   /* names and buttons stand on the bank above each channel */
   function rows(){if(!geo)return;var g=geo,ws=wts(Math.min(s2i,S2.length-1));
-    all('.drow',host).forEach(function(b,i){b.style.cssText='';b.style.transform='translate('+(g.m+(g.t?6:18))+'px,'+(g.y(i)-Math.max(3,ws[i]*g.max)/2-(g.t?21:25))+'px)'});
-    S2ORDER.forEach(function(k,j){var y=g.y(j)-g.max*.1-30;[0,1].forEach(function(r){var b=all('button',pk[r])[j];b.style.transform='translate('+(g.t?g.m+r*86-6:g.W-246+r*118)+'px,'+(y+(g.t?26:0)-6)+'px)'});if(names[j])names[j].style.transform='translate('+(g.m+(g.t?-4:18))+'px,'+(y-(g.t?2:-6))+'px)'})}
-  var names=[];
+    all('.drow',host).forEach(function(b,i){b.style.cssText='';b.style.transform='translate('+(g.m+(g.t?6:18))+'px,'+(g.y(i)-Math.max(3,ws[i]*g.max)/2-(g.t?21:25))+'px)'});}
   F=Frame('canoe',{fit:fit,draw:draw,lift:function(){rows()}});if(!F)return;
-  S2ORDER.forEach(function(k,j){var s=el('span','cn-n',S2[0][k][0].replace(/^./,function(c){return c.toUpperCase()}));s.setAttribute('aria-hidden','true');pk[0].parentNode.insertBefore(s,pk[0]);names.push(s)});
-  function words(){end=s2i>=S2.length;F.el.classList.toggle('cn-end',end);F.el.classList.toggle('cn-wet',wet);
-    if(!wet)return;
+  function words(){end=s2i>=S2.length;F.el.classList.toggle('cn-end',end);
     if(end){F.title('Every fork looked easy.');F.say('The easiest way down reads smoothly, and it is false.')}
     else if(s2i===0){F.title('The water never checks the form.');F.say('Pick a channel, or let the current pick. Six forks make the sentence.')}
     else{F.title('');F.say('No paddling back up. Each fork depends on the last.')}}
   var was=s2draw;s2draw=function(){var i=s2i,n=all('.drow',host).length;was();rows();var k=s2i;
     if(k>0&&s2idx.length===k&&k!==last){old={r:k-1,i:s2idx[k-1]};pan=0;host.style.opacity=0;F.tween(850,function(v){pan=v;host.style.opacity=clamp(v*3-2,0,1)},function(){pan=1;old=null;host.style.opacity='';words();F.dirty()})}
     else{old=null;pan=1;words()}last=k;F.dirty()};var last=0;
-  new MutationObserver(function(){if(!$('s2build').classList.contains('hidden')&&!wet){wet=true;F.tween(1000,function(v){flow=v;rows()});words();rows()}}).observe($('s2build'),{attributes:true});
   $('cnDrift').onclick=function(){if(s2i<S2.length){var b=all('.drow',host)[drawFrom(S2[s2i].map(function(o){return o[1]}))];if(b)b.click()}};
-  $('s2reset').onclick=function(){s2i=0;s2path=[];s2idx=[];last=0;s2draw()};
-  rows()})();
+  Fresh.scene('canoe',s2over);
+  s2over()})();
 
 /* ---- 5. The exam hall: guessing pays when silence scores zero. Student i of 100 is (i+0.5)% sure. With a wrong answer
    costing w, a guess is worth c-(1-c)w against 0 for a blank, so they write below w/(1+w) and leave it blank otherwise. ---- */
@@ -9563,7 +9664,8 @@ function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
     h.innerHTML='<path d="'+a+'" fill="none" stroke="#fff" stroke-width="5"/><path d="'+b+'" fill="none" stroke="#ffb38f" stroke-width="5"/><line x1="'+X(w)+'" x2="'+X(w)+'" y1="24" y2="150" stroke="#a9d8c4" stroke-width="2"/><circle cx="'+X(w)+'" cy="'+Y(50*Math.pow(1-cut(),2))+'" r="8" fill="#ffb38f"/><circle cx="'+X(w)+'" cy="'+Y(50*(1-cut()*cut()))+'" r="8" fill="#fff"/><text x="444" y="'+(Y(50*(1-.64))-10)+'" text-anchor="end" fill="#fff">right</text><text x="444" y="'+(Y(2)-10)+'" text-anchor="end" fill="#ffb38f">wrong</text><text x="40" y="172" fill="#d9ece4">wrong costs nothing</text><text x="440" y="172" text-anchor="end" fill="#d9ece4">costs 4</text>'}
   var base=tally()[1],raf=0,s=$('exW');
   function chase(){raf=0;var c=cut(),busy=false;for(var i=0;i<N;i++){var g=sure[i]>=c-1e-9?1:0,d=g-ang[i];if(Math.abs(d)>.01){ang[i]+=STILL()||!F.on?d:d*.2;busy=true}else ang[i]=g}pose();F.dirty();if(busy)raf=requestAnimationFrame(chase)}
-  s.addEventListener('input',function(){w=+s.value;words();chalk();if(ang.length&&!raf)chase();F.dirty()});words()})();
+  s.addEventListener('input',function(){w=+s.value;words();chalk();if(ang.length&&!raf)chase();F.dirty()});
+  Fresh.scene('exam',function(){s.value=0;s.dispatchEvent(new Event('input'))});words()})();
 
 /* ---- 6. The postcard: what you type can be read by whoever carries it. The eight lines are the sort's own buttons
    (CARDSORT); turning the card shows them through the paper to everyone who handles it. ---- */
@@ -9587,6 +9689,8 @@ function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
   s.addEventListener('input',function(){turn(+s.value)});
   $('csDeck').addEventListener('click',function(){setTimeout(words,0)});$('csTo0').addEventListener('click',words);$('csTo1').addEventListener('click',words);
   new MutationObserver(function(){if(!$('csKey').classList.contains('hidden')){locked=true;words()}}).observe($('csKey'),{attributes:true});
+  document.addEventListener('lesson:fresh',function(e){if(e.detail.task==='t-s13'){locked=false;turn(0)}});
+  Fresh.scene('postcard',function(){document.querySelector('.rs[data-reset="t-s13"]').click()});
   Play.drag($('pcEdge'),function(dx){turn(clamp(b0+dx*.75*(b0>90?-1:1)*(b0>90?-1:1),0,180))},function(){var g=a>90?180:0,f=a;F.tween(320,function(k){turn(Math.round(lerp(f,g,k)))});b0=g});var b0=0;
   $('pcEdge').addEventListener('pointerdown',function(){b0=a});
   words()})();
@@ -9627,7 +9731,9 @@ function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
     move:function(e){var p=F.onPlane(e,.5);g.position.set(p.x+off[0],.8,p.z+off[1]);F.dirty()},
     end:function(){var m=g;g=null;F.cv.style.cursor='';m.userData.in=Math.hypot(m.position.x-L[0],m.position.z-L[1])<RAD+.5;if(m.userData.in)m.userData.at=++clock;settle()},
     over:function(e){F.cv.style.cursor=F.hit(e,docs)?'grab':''}});
-  D.forEach(function(d,i){var b=el('button','dk-k',d[0]+' '+d[1]);b.type='button';b.setAttribute('aria-label','Move '+d[0]+' '+d[1]+' into or out of the light');b.onclick=function(){F.now();var m=docs[i];m.userData.in=!m.userData.in;if(m.userData.in)m.userData.at=++clock;settle()};$('dkKeys').appendChild(b)})})();
+  D.forEach(function(d,i){var b=el('button','dk-k',d[0]+' '+d[1]);b.type='button';b.setAttribute('aria-label','Move '+d[0]+' '+d[1]+' into or out of the light');b.onclick=function(){F.now();var m=docs[i];m.userData.in=!m.userData.in;if(m.userData.in)m.userData.at=++clock;settle()};$('dkKeys').appendChild(b)});
+  var A0=$('dkA').textContent;
+  Fresh.scene('desk',function(t,say){asked=false;docs.forEach(function(m){m.userData.in=false});settle();$('dkA').textContent=A0;F.title(t);F.say(say);$('dkAsk').textContent='Ask'})})();
 
 /* ---- 8. The curtain: where you draw the line on telling the client. Seven helpers, plainest first. ---- */
 (function(){
@@ -9665,7 +9771,9 @@ function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
   var g=null;F.grab({start:function(e){var v=F.onPlane(e,1.4,new T3.Vector3(0,0,1));if(!v||Math.abs(v.x-(-F.W/2+F.s*line))>(F.tall?1.3:1.5)||v.y<-.3||v.y>5)return false;g=v.x-(-F.W/2+F.s*line)},
     move:function(e){var v=F.onPlane(e,1.4,new T3.Vector3(0,0,1));set((v.x-g+F.W/2)/F.s)},end:function(){var a=line,b=Math.round(line);F.tween(200,function(k){set(lerp(a,b,k))})}});
   /* locking the first vote chalks where the curtain stood, so the second look can be set against the first */
-  $('toDefence').addEventListener('click',function(){if(!this.disabled||first!==null)return;first=Math.round(line);if(mark){mark.visible=true;mark.position.x=-F.W/2+F.s*first}F.dirty()});
+  $('s14c').addEventListener('click',function(e){var b=e.target.closest('#toDefence');if(!b||!b.disabled||first!==null)return;first=Math.round(line);if(mark){mark.visible=true;mark.position.x=-F.W/2+F.s*first}F.dirty()});
+  document.addEventListener('lesson:fresh',function(e){if(e.detail.task!=='t-s14c')return;first=null;if(mark)mark.visible=false;words();F.dirty()});
+  Fresh.scene('curtain',function(){set(7)});
   words()})();
 
 /* ---- 9. The shelf: the day's objects, and which idea each one was. ---- */
@@ -9693,6 +9801,7 @@ function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
     if(o)F.tween(620,function(k){o.position.y=pos[i][1]+Math.sin(k*Math.PI)*.7;o.rotation.y=k*Math.PI*2});
     F.say('Yes. But: '+OB[i].b);ask()}
   function ask(){if(at>=Q.length){F.title('Seven things you already knew.');return}F.title('Which one was \u201c'+OB[Q[at]].i.replace(/^./,function(c){return c.toLowerCase()})+'\u201d?')}
+  Fresh.scene('shelf',function(t,say){at=0;done=[];bt.forEach(function(b,i){b.classList.remove('done');b.textContent=OB[i].n;if(ob[i]){ob[i].rotation.set(0,0,0)}});F.say(say);ask()});
   ask()})();
 
 /* one question, or one setting, on screen at a time: the controls and their locks are the ones above */
@@ -9704,8 +9813,6 @@ function onePer(items,host,noun,isDone,names){var k=0,nav=el('div','oneby'),head
   function paint(){bs.forEach(function(b,i){b.setAttribute('aria-current',i===k?'true':'false');b.classList.toggle('dn',!!isDone(i))});nx.style.display=k===items.length-1?'none':''}
   bs.forEach(function(b,i){b.onclick=function(){show(i)}});nx.onclick=function(){show(k+1)};onRevealAll(function(){items.forEach(function(g){g.forEach(function(e){e.style.display=''})});nav.style.display='none'});
   show(0);return paint}
-(function(){var q=all('#brQuiz .qitem');if(q.length){var p=onePer(q.map(function(e){return [e]}),$('brQuiz'),'Question',function(i){return q[i].classList.contains('done')});$('bridge1').addEventListener('click',function(){setTimeout(p,0)})}
-  var st=all('#acSteps>.acst');if(st.length){var n=onePer(st.map(function(e){return [e]}),$('acSteps'),'Setting',function(i){return i===3?all('input:checked',st[i]).length>=3:!!st[i].querySelector('.vopt.on')},['Model','Effort','Project','Instructions','Skill']);$('acSteps').addEventListener('click',function(){setTimeout(n,0)})}})();
 
 /* APXCORE:BEGIN generated-by=scripts/build-appendix.mjs */
 window.__coreMins=60;
@@ -9876,6 +9983,7 @@ bar.insertBefore(tog,bar.firstChild);document.body.appendChild(out);document.bod
 function close(){out.classList.remove('open');tog.setAttribute('aria-expanded','false')}
 tog.addEventListener('click',function(){var o=out.classList.toggle('open');tog.setAttribute('aria-expanded',o?'true':'false')});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+function tasks(s){var a=[];[].forEach.call(s.querySelectorAll('[data-commit],[data-commit-in]'),function(el){var r=taskOf(el);if(a.indexOf(r)<0)a.push(r)});return a}
 function filled(ctl,root,sel){
   for(var a=ctl.parentElement;a;a=a.parentElement){var f=a.querySelectorAll(sel);
     if(f.length){for(var i=0;i<f.length;i++)if(!(f[i].value||'').replace(/\s+/g,''))return false;return true}
@@ -9895,9 +10003,12 @@ function hit(s,e){
   if(needs&&!filled(ctl,root,needs))return;
   if(done[s.id].indexOf(root)<0){done[s.id].push(root);paint()}}
 secs.forEach(function(s){
-  var a=[];[].forEach.call(s.querySelectorAll('[data-commit],[data-commit-in]'),function(el){var r=taskOf(el);if(a.indexOf(r)<0)a.push(r)});
-  acts[s.id]=a;done[s.id]=[];
+  acts[s.id]=tasks(s);done[s.id]=[];
   ['click','change','input'].forEach(function(ev){s.addEventListener(ev,function(e){hit(s,e)},true)})});
+/* a reset (lesson-kit.js) opens the check again, an undo gives it back; the page's own elements may be new ones */
+document.addEventListener('lesson:fresh',function(e){var t=document.querySelector('[data-task="'+e.detail.task+'"]'),s=t&&t.closest('section.slide');if(!s||!done[s.id])return;
+  var had=false;done[s.id]=done[s.id].filter(function(r){var hit=r===t||!document.contains(r);if(hit)had=true;return !hit});acts[s.id]=tasks(s);
+  if(e.detail.undo){if(e.detail.earned)done[s.id].push(t)}else e.detail.earned=had;paint()});
 function build(){
   out.textContent='';rows={};
   var m=document.createElement('div');m.className='meter';

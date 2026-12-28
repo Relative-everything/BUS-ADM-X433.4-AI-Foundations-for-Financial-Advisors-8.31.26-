@@ -26,30 +26,30 @@ const tools = () => {
   const own = (x) => [...x.childNodes].filter((c) => c.nodeType === 3).map((c) => c.data.trim()).join('');
   window.__print = (root) => { const o = []; root.querySelectorAll('*').forEach((x) => {
     if (/^(SCRIPT|STYLE|CANVAS|OPTION)$/.test(x.tagName) || x.closest('.rs,.rs-u,.lift')) return;
-    const field = /^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(x.tagName); if (!x.getClientRects().length && !field) return; const t = own(x); if (!t && !field) return;
-    o.push([x.tagName, x.id, t, x.value || '', x.checked ? 1 : 0, x.disabled ? 1 : 0, x.readOnly ? 1 : 0, x.getAttribute('aria-pressed') || '', x.hasAttribute('data-empty') ? 'empty' : '', String(x.className.baseVal ?? x.className).trim()].join('|')); }); return o; };
+    const field = /^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(x.tagName) || !!x.closest('.fr-stage'); if (!x.getClientRects().length && !field) return; const t = own(x); if (!t && !field) return;
+    o.push([x.tagName, x.id, t, x.value || '', x.checked ? 1 : 0, x.disabled ? 1 : 0, x.readOnly ? 1 : 0, x.getAttribute('aria-pressed') || '', x.hasAttribute('data-empty') ? 'empty' : '', String(x.className.baseVal ?? x.className).replace('fr-pin', '').trim()].join('|')); }); return o; };
   window.__diff = (a, b) => { const s = new Set(a), t = new Set(b); return [...b.filter((x) => !s.has(x)).map((x) => '+' + x), ...a.filter((x) => !t.has(x)).map((x) => '-' + x)]; };
   const see = (x) => x.getClientRects().length > 0 && !x.disabled, KEY = /^(show|undo)/i;
   /* one pass over an activity's controls, as a learner who tries everything once */
-  window.__play = async (root, words) => { const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-    for (let k = 0; k < 6; k++) { const nx = root.querySelector('.oneby .nx'); const list = [...root.querySelectorAll('button,input,textarea')].filter((x) => see(x) && !x.closest('.rs,.rs-u,.lift,.oneby') && !x.closest('[data-task]:not([data-task="' + root.dataset.task + '"])') && !x.matches('[data-commit]') && !KEY.test(x.textContent.trim()));
+  window.__play = async (root, words, after) => { root.closest('section').querySelectorAll('.caserank').forEach((x, i) => { if (i < 3 && x.getAttribute('aria-pressed') !== 'true') x.click(); }); const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    for (let k = 0; k < 6; k++) { const nx = root.querySelector('.oneby .nx'); const list = [...root.querySelectorAll('button,input,textarea')].filter((x) => see(x) && !x.closest('.rs,.rs-u,.lift,.oneby' + (after ? '' : ',.q-fb')) && !x.closest('[data-task]:not([data-task="' + root.dataset.task + '"])') && !x.matches('[data-commit]') && !KEY.test(x.textContent.trim()));
       const seen = new Set(); for (const x of list) { if (!x.isConnected || x.disabled) continue;
         if (x.matches('textarea,input[type=text]')) { if (x.readOnly || x.value) continue; x.value = words; x.dispatchEvent(new Event('input', { bubbles: true })); continue; }
         if (x.type === 'range') { if (k) continue; x.value = x.max; x.dispatchEvent(new Event('input', { bubbles: true })); x.dispatchEvent(new Event('change', { bubbles: true })); continue; }
         if (x.type === 'checkbox') { if (!x.checked) x.click(); continue; }
-        const g = x.parentElement; if (k && x.closest('.vopt,.act,.on')) continue; if (seen.has(g) && !x.matches('.cscard')) continue; seen.add(g); if (x.getAttribute('aria-pressed') === 'true' || (k && x.matches('.cscard'))) continue; x.click(); }
+        const g = x.parentElement; if (!x.matches('.cscard') && g.querySelector('[aria-pressed=true]')) continue; if (seen.has(g) && !x.matches('.cscard')) continue; seen.add(g); if (x.getAttribute('aria-pressed') === 'true' || (k && x.matches('.cscard'))) continue; x.click(); }
       await wait(20); if (nx && nx.getClientRects().length) nx.click(); else if (k > 1 && !nx) break; } };
   window.__sec = (e) => { const s = e.closest('section.slide'), a = [...document.querySelectorAll('#outline a')].find((l) => l.getAttribute('href') === '#' + s.id); return a ? a.children[2].textContent : ''; };
 };
 
 async function open(b, pg) {
-  const p = await b.newPage({ viewport: { width: 1366, height: 800 }, reducedMotion: 'reduce' }), errs = []; p.errs = errs;
+  const p = await b.newPage({ viewport: { width: 1366, height: 800 }, reducedMotion: 'reduce' }), errs = []; p.errs = errs; p.setDefaultTimeout(4000);
   p.on('pageerror', (e) => errs.push(e.message)); await p.route(/^https?:/, (r) => r.abort()); await p.goto('file://' + join(REPO, pg, 'index.html')); await p.waitForTimeout(400);
   await p.evaluate(tools); const deep = p.locator('#tierbar [data-level="2"]'); if (await deep.count()) await deep.click(); await p.waitForTimeout(150); return p;
 }
 const F = (p, t, fn, a) => p.evaluate(([t, src, a]) => (0, eval)('(' + src + ')')(document.querySelector(t), a), [t, fn.toString(), a]);
 /* the state of everything an activity can change: its panel and what it opens, anywhere in its section outside the scene */
-const area = (e) => __print(e.closest('section.slide').querySelector('.body')).filter((l) => !/\|cr-|tsecs/.test(l));
+const area = (e) => __print(e.closest('section.slide').querySelector('.body'));
 
 const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] });
 for (const pg of pages) {
@@ -64,19 +64,19 @@ for (const pg of pages) {
         const count = await p.locator(R).count(); say(count >= 1, at + 'no reset button'); if (!count) { await p.close(); continue; }
         const btn = p.locator(R).last(), box = await btn.evaluate((e) => { const r = e.getBoundingClientRect(), h = e.closest('.q-h,.fr-stage').getBoundingClientRect(); return { w: r.width, h: r.height, right: h.right - r.right, name: e.getAttribute('aria-label'), text: e.textContent.trim() }; });
         say(box.w >= 40 && box.h >= 40 && box.right < 40 && box.name === 'Reset' && !box.text, at + 'the button is not the 44 px arrow in the corner, named Reset: ' + JSON.stringify(box));
+        await p.locator(T).scrollIntoViewIfNeeded(); await p.waitForTimeout(500);
         const fresh = await F(p, T, area), o0 = await F(p, T, (e) => __sec(e));
         const cycle = async (key) => {
           await F(p, T, (e) => __play(e, 'typed words here'));
           const lock = p.locator(`${T} [data-commit]:visible`).first(), show = p.locator(`section:has(${T}) button:visible`).filter({ hasText: /^Show the key/ });
-          if (key) { if (await show.count()) await show.first().click(); }
-          else if (await lock.count()) { if (await lock.isEnabled()) await lock.click(); }
-          else { const pick = p.locator(`${T} [data-commit-in] button.sel:visible:enabled, ${T}[data-commit-in] button.sel:visible:enabled`).first(); if (await pick.count()) await pick.click(); }
+          if (key) { if (await show.count() && await show.first().isEnabled()) await show.first().click(); }
+          else if (await lock.count()) { if (await lock.isEnabled()) await lock.click(); await F(p, T, (e) => __play(e, 'typed words here', true)); }
           await p.waitForTimeout(150); };
-        const back = async (why) => { await btn.click(); await p.waitForTimeout(250); const d = await F(p, T, (e, f) => __diff(f, __print(e.closest('section.slide').querySelector('.body')).filter((l) => !/\|cr-|tsecs/.test(l))), fresh);
+        const back = async (why) => { await btn.click(); await p.waitForTimeout(250); const d = await F(p, T, (e, f) => __diff(f, __print(e.closest('section.slide').querySelector('.body'))), fresh);
           say(d.length === 0, at + why + ', reset leaves ' + d.length + ' difference(s): ' + d.slice(0, 4).join('  ')); say(await F(p, T, (e) => __sec(e)) === o0, at + why + ', reset leaves the outline check'); };
         /* a pick-to-answer panel has to be answered by a real press, before the pass above uses it up */
         const quiz = await p.locator(`${T} [data-commit]`).count() === 0;
-        for (const turn of ['first', 'second']) { if (quiz) { await p.locator(`${T}[data-commit-in] button.sel:visible:enabled, ${T} [data-commit-in] button.sel:visible:enabled`).first().click({ timeout: 2000 }).catch(async () => { await F(p, T, (e) => { const x = e.querySelector('button.btn.sel'); if (x) x.click(); }); await p.locator(`${T}[data-commit-in] button.sel:visible:enabled, ${T} [data-commit-in] button.sel:visible:enabled`).first().click({ timeout: 2000 }).catch(() => {}); }); }
+        for (const turn of ['first', 'second']) { if (quiz) { const sel = await F(p, T, (e) => { const h = e.matches('[data-commit-in]') ? e : e.querySelector('[data-commit-in]'), q = h.getAttribute('data-commit-in'); if (![...h.querySelectorAll(q)].some((x) => x.getClientRects().length)) h.querySelector('.btn.sel').click(); return q; }); await p.locator(T).locator(sel).filter({ visible: true }).first().click(); }
           await cycle(false); const got = await F(p, T, (e) => __sec(e)); say(got !== o0, at + `the ${turn} answer earns no check (${got})`);
           say((await F(p, T, area)).join() !== fresh.join(), at + 'playing changed nothing');
           await back(`after the ${turn} answer`); }
