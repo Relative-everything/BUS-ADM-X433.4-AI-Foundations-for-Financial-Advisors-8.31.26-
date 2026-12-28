@@ -1387,7 +1387,7 @@ var Play=(function(){
     <li>Traditional IRA: $800,000. Roth IRA: $40,000.</li>
     <li>Bank savings: $150,000, enough to pay the tax.</li>
     <li>She will wait until 70 for Social Security.</li>
-    <li>Her required withdrawals start at 75.</li>
+    <li>Her required withdrawals start in 2040.</li>
     <li>From then on she expects to be in the 22% bracket.</li>
     <li>Her old employer covers her health insurance until 65.</li>
     <li>No state income tax. She asks: “Should I move some to Roth this year?”</li>
@@ -1506,13 +1506,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <section class="slide" id="sCase" data-nav="Anita">
   <div class="eyebrow"><span>01 &middot; One client, one question</span><span class="mins">10 min</span></div>
   <h2>The Roth Conversion Email and Its Four Citations</h2>
-  <p class="big">Anita, born in 1965, asks whether to move some of her IRA to Roth this year. The draft below gives her four rules, each with its authority. One citation is wrong. Find it, and choose how you would check it, before anything opens.</p>
+  <p class="big">Anita, born in 1965, asks whether to move some of her IRA to Roth this year. The draft below gives her four rules, each with its authority. One of them is wrong. Find it, and choose how you would check it, before anything opens.</p>
 
   <div class="panel" style="background:var(--gold-bg);border-color:var(--attention-line)" data-task="t-sCase" data-comp="prediction-commit">
     <span class="plab" style="color:var(--gold)">Commit before the key opens <span class="tsecs">about 3 minutes</span></span>
-    <p style="margin:0 0 12px;font-size:var(--fs-control)"><span class="caseflag">Synthetic client</span> <span class="conf l" data-src="src-clients">L</span> <span class="sim">Exercise material: one citation is wrong on purpose</span></p>
+    <p style="margin:0 0 12px;font-size:var(--fs-control)"><span class="caseflag">Synthetic client</span> <span class="conf l" data-src="src-clients">L</span> <span class="sim">Exercise material: one statement is wrong on purpose</span></p>
     <div class="out has" style="white-space:normal">Anita,<br>Here are the rules behind your Roth question. Four points, each with its authority.</div>
-    <div class="vote" id="ceVote" role="group" aria-label="The four cited statements. Pick the one whose citation is wrong.">
+    <div class="vote" id="ceVote" role="group" aria-label="The four cited statements. Pick the one that is wrong.">
       <button type="button" data-v="A" aria-pressed="false"><strong>A.</strong> Whatever you convert is added to your taxable income for that year.<br><span class="mono dim" style="font-size:var(--fs-label)">IRC &sect;408A(d)(3)(A)</span></button>
       <button type="button" data-v="B" aria-pressed="false"><strong>B.</strong> A conversion cannot be undone.<br><span class="mono dim" style="font-size:var(--fs-label)">IRC &sect;408A(d)(6)(B)(iii)</span></button>
       <button type="button" data-v="C" aria-pressed="false"><strong>C.</strong> In 2027 the 12% bracket for a single person ends at $52,025 of taxable income.<br><span class="mono dim" style="font-size:var(--fs-label)">Rev. Proc. 2026-35, section 3.01</span></button>
@@ -1583,7 +1583,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <li>Traditional IRA: $800,000. Roth IRA: $40,000.</li>
     <li>Bank savings: $150,000, enough to pay the tax.</li>
     <li>She will wait until 70 for Social Security.</li>
-    <li>Her required withdrawals start at 75.</li>
+    <li>Her required withdrawals start in 2040.</li>
     <li>From then on she expects to be in the 22% bracket.</li>
     <li>Her old employer covers her health insurance until 65.</li>
     <li>No state income tax. She asks: “Should I move some to Roth this year?”</li>
@@ -2385,7 +2385,7 @@ The task is: [paste your task here]<button data-copy="cbWrap">Copy</button></div
   <h3>Phase three: complication, 4 minutes</h3>
   <p>One fact neither side has raised. Nobody who has already spoken speaks again.</p>
   <div class="cards">
-    <div class="card gold"><span class="num">Complication</span><h4>The verification time is not optional and it is not amortised</h4><p>Appendix B9 times it on one question. Every run of the template on a new client produces new citations, and each one needs the same four checks. In this session&rsquo;s Roth email the wrong citation was a real section with the wrong age, and only the clients&rsquo; birth years exposed it. A template carries the specification forward. It cannot carry the birth years.</p></div>
+    <div class="card gold"><span class="num">Complication</span><h4>The verification time is not optional and it is not amortised</h4><p>Appendix B9 times it on one question. Every run of the template on a new client produces new citations, and each one needs the same four checks. In this session&rsquo;s Roth email the wrong statement cited a real section and gave the wrong age, and only the client&rsquo;s birth year exposed it. A template carries the specification forward. It cannot carry the birth year.</p></div>
     <div class="card"><span class="num">The arithmetic</span><h4>Drafting saved against checking added</h4><p>A workflow that saves 20 minutes of drafting and adds 12 minutes of citation checking has saved 8. The baseline you record in &sect;07 is the number this subtracts from.</p></div>
     <div class="card"><span class="num">Already on screen</span><h4>&sect;03 adoption gap</h4><p>52.2% of advisors use these tools <span class="conf h" data-src="src-t3-survey" data-fact="adoption-t3-2026">H</span>. Roughly 3% rely on the recommendation <span class="conf m" data-src="src-advisor360-2026">M</span>. The profession is already behaving as though specification and verification are the job.</p></div>
   </div>
@@ -3112,7 +3112,7 @@ var S4MADE=0;
 var PTCF={
  P:'You are a CFP\u00ae professional writing to a client who has just retired. She is not a tax specialist and does not want to become one.',
  T:'Explain, at an eighth-grade reading level, what a Roth conversion is, and why the converted amount is taxable in the year of conversion.',
-  C:'Facts you may use: Anita Rao was born in 1965, is single and retired in December 2026. She has $800,000 in a traditional IRA, $40,000 in a Roth IRA and $150,000 in the bank. She has no state income tax. Do not introduce any other figure. Do not state a conclusion about how much to convert; describe the mechanics only, and mark anything the tax preparer must confirm.',
+  C:'Facts you may use: the client was born in 1965, is single and has retired. She has $800,000 in a traditional IRA, $40,000 in a Roth IRA and $150,000 in the bank. She has no state income tax. Do not introduce any other figure. Do not state a conclusion about how much to convert; describe the mechanics only, and mark anything the tax preparer must confirm.',
  F:'Output: 200 words or fewer, four short paragraphs, no bullet points, no headers. End with a single sentence listing what she should ask her tax preparer. Flesch-Kincaid grade 8 or lower.'
 };
 function ptcf(){
@@ -3368,8 +3368,8 @@ var BUCK=[{k:'does',t:'The tool does it; you read its report',s:'Does; you read'
     h+='</tbody></table>';
     var fb=[];
     if(mine){
-      if(placed[6]==='prep')fb.push('<b>Step 6.</b> The most defensible disagreement on the board. An approval click on an irrevocable election is still your act; the key keeps the tool out because the vendor does.');
-      if(placed[6]==='does')fb.push('<b>Step 6.</b> You have let the tool submit an election the plan calls irrevocable. The vendor’s guidance keeps its own tool away from financial accounts.');
+      if(placed[6]==='prep')fb.push('<b>Step 6.</b> The most defensible disagreement on the board. An approval click on a step that cannot be undone is still your act; the key keeps the tool out because the vendor does.');
+      if(placed[6]==='does')fb.push('<b>Step 6.</b> You have let the tool submit a conversion, which cannot be undone. The vendor’s guidance keeps its own tool away from financial accounts.');
       if(placed[1]==='does'||placed[5]==='does')fb.push('<b>Step '+(placed[1]==='does'?1:5)+'.</b> You have let the tool write to the client record, or send as you, without a look. The vendor’s plugin holds these for approval by default. What would you tell an examiner who asked who sent it?');
       if(placed[3]==='prep'||placed[7]==='prep')fb.push('<b>Step '+(placed[3]==='prep'?3:7)+'.</b> Safe, and it costs you a click on work that never leaves your desk. A rule of “always ask” turns approval into a reflex.');
       if(placed[2]!=='yours'||placed[4]!=='yours')fb.push('<b>Step '+(placed[2]!=='yours'?2:4)+'.</b> This is the one the key will not argue about. The tool can lay out trade-offs; it cannot own the choice.');
@@ -3696,7 +3696,7 @@ var BR2=[
   o:['The published 2027 bracket limits, the same for every taxpayer','That she may move in with her sister, who is ill, which she told the firm in confidence','Her town, her old employer and the month she retired, with her name taken out','Her whole file, with her name swapped for a code'],a:'a',to:'04',
   fb:{a:'Right. A published limit applies to every taxpayer in the country and says nothing about who is asking. Section 04 settles what a tool works from before it is given anything.',
       b:'Not quite: the key is (a). It was told in confidence, and it never enters a third-party tool. Session 1, section 04.',
-      c:'Not quite: the key is (a). No name appears, and in a market this narrow the combination identifies one person. De-identification removes the combination, not the name. Session 1, section 04.',
+      c:'Not quite: the key is (a). No name appears, and in a small town the combination identifies one person. De-identification removes the combination, not the name. Session 1, section 04.',
       d:'Not quite: the key is (a). Swapping names for codes is pseudonymizing, and the file is still client data while the key exists. Session 1, section 04.'}},
  {q:'You want one standing rule, “name the source of every figure on its own line”, in every chat about your coursework and in no other chat. Where does it go?',
   o:['In your custom instructions','In the instructions of a project that holds the coursework','In the style selector of each chat','In the first message of every coursework chat'],a:'b',to:'07',
@@ -4163,9 +4163,9 @@ function gapTrack(o){
   var MOVES=['Confirm the authority exists','Open the authority and read its words against what the sentence says','Look for a later change to the authority','Read the authority against Anita&rsquo;s own facts','Ask the model whether it is sure'];
   var AGE=75,BORN=1965;
   var MOVEFB=['This is the check most people run, and D passes it. The section is real.',
-    'This is the move that catches D: the rule sets the age by birth year, and hers puts her at '+AGE+'.',
-    'Worth running, and it would have led you to the 2024 final regulations, which confirm '+AGE+' for people born when they were. It finds D by the long road.',
-    'This is the move that catches D: the rule sets the age by birth year, and hers puts her at '+AGE+'.',
+    'This is the move that catches D: the rule sets the age by birth year, and hers, 1965, puts her at '+AGE+'.',
+    'Worth running, and it would have led you to the 2024 final regulations, which confirm '+AGE+' for people born when she was. It finds D by the long road.',
+    'This finds D too, and quickly: hold her birth year beside the rule. Reading the section gets there first, because the birth years are in its text.',
     'A second answer is a second draw from the same model. It may fix D, and it may change something that was right.'];
   var PICKFB={A:'A fair suspect, because the whole question rests on it. Open the section: it says what A says. The planted error is D.',
     B:'A fair suspect: it sounds too strict to be true. Open the section: it says what B says. The planted error is D.',
@@ -4199,11 +4199,11 @@ function gapTrack(o){
     $('ceNote').textContent=committed?'Locked at '+pick+'.':'The key is open below.';
     $('ceReveal').hidden=false;
     var v=$('ceVerdict');v.style.whiteSpace='normal';
-    v.innerHTML=committed?('<b>YOUR CALL</b> '+pick+' '+(ok?'✓ Right: that is the wrong citation.':'✗ Not this one. The wrong citation is '+KEY+'.')+
-      (ok?'':'<br><br>'+PICKFB[pick])+'<br><br><b>YOUR REASON</b> <span id="ceMine"></span>'):'<b>THE KEY, UNCOMMITTED</b> The wrong citation is '+KEY+'. Compare it with what you would have said.';
+    v.innerHTML=committed?('<b>YOUR CALL</b> '+pick+' '+(ok?'✓ Right: that is the wrong statement.':'✗ Not this one. The wrong statement is '+KEY+'.')+
+      (ok?'':'<br><br>'+PICKFB[pick])+'<br><br><b>YOUR REASON</b> <span id="ceMine"></span>'):'<b>THE KEY, UNCOMMITTED</b> The wrong statement is '+KEY+'. Compare it with what you would have said.';
     if(committed)$('ceMine').textContent=why||'none written.';
     v.classList.toggle('has',!!ok);
-    var cells=[['Existence','passes','pass'],['Text','fails','fail'],['Currency','not the problem here','na'],['Applicability','fails','fail']];
+    var cells=[['Existence','passes','pass'],['Text','fails','fail'],['Currency','not the problem here','na'],['Applicability','not reached','na']];
     $('ceStrip').innerHTML='<span class="pklab">The four checks on statement D, as drafted</span><div class="ck4">'+
       cells.map(function(c,i){return '<div class="kc '+c[2]+(m===i?' mine':'')+'"><b>'+c[0]+'</b><span>'+c[1]+'</span></div>'}).join('')+
       (m===4?'<div class="kc x mine"><b>Ask the model</b><span>not a check</span></div>':'')+'</div>'+

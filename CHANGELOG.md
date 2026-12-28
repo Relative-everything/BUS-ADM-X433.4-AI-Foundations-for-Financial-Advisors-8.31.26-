@@ -12,7 +12,7 @@ Format: `## YYYY-MM-DD` with changes grouped by session.
 
 ## 2026-12-28 · A new client in every session
 
-Records in `docs/changes/2026-12-28-short-client-cases/`; decisions D-521 to D-536. The site before this work is at
+Records in `docs/changes/2026-12-28-short-client-cases/`; decisions D-521 to D-539. The site before this work is at
 commit `c8d9a65`.
 
 ### Every lesson

@@ -292,8 +292,8 @@ grep -H '<title>' index.html session-*/index.html            # hub and lessons a
 
 ### Re-capturing a model output (`scripts/recapture.mjs`)
 
-A lesson that shows a captured model output (session-2 `#bsell`, session-3
-`OFFEX`) labels it with the model that produced it and the date. The Session 0.1
+A lesson that shows a captured model output (today only Session 5's counts, a dated record of a
+retired model; the rest wait on DW-338) labels it with the model that produced it and the date. The Session 0.1
 probe captures retired with the Fall 2026 page; `docs/probe-captures.md` keeps
 them as a record and owes no re-run. When the client or the prompt changes, the capture is re-run,
 never edited by hand, through the helper added for the 2027 term:

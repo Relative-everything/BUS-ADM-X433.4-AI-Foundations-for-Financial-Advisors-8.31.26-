@@ -3135,7 +3135,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <div class="eyebrow"><span>01 &middot; One client, one question</span><span class="mins">7 min</span></div>
   <h2>The One-Pager That Has to Survive a Model Change</h2>
 
-  <p>Ellen and James Park want to stop working in 2027. They ask: &ldquo;Do we have enough?&rdquo; You answer on one page, drafted in five steps. Step 2 names Claude Sonnet 4.5, which Anthropic retired on 30 November 2026 <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span>. You are reading as of <span data-asof data-fact-date="claude-model-lifecycle-table-2026-12">7 December 2026</span>.</p>
+  <p>Ellen and James Park want to stop working in 2027. They ask: &ldquo;Do we have enough?&rdquo; You answer on one page, drafted in five steps. On 30 November 2026 Anthropic retired the model that wrote the page <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-model-ids-and-retirements">H</span>. You are reading as of <span data-asof data-fact-date="claude-model-lifecycle-table-2026-12">7 December 2026</span>.</p>
 
   <div class="panel c5-commit" data-task="t-sCase" data-comp="prediction-commit">
     <span class="do">Do this now: 4 minutes, two calls</span>
@@ -3152,7 +3152,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   <div class="panel keyhide c5-reveal" id="c5Reveal" tabindex="-1" style="display:none">
     <span class="plab">The first break, on the five steps</span>
-    <div class="readout" id="c5Out"><span class="nil">Lock both answers first.</span></div>
+    <div class="readout" id="c5Out"><span class="nil">Pull the model out first.</span></div>
     <details class="fold"><summary>The five steps, one by one</summary><div class="foldin" id="c5Table"></div></details>
 
     <div class="c5b2" id="c5B2">
@@ -3163,7 +3163,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <div class="row"><button type="button" class="btn" id="c5Lock2">Lock my count</button><button type="button" class="btn ghost mini" id="c5Show2">Show the key without answering</button><span class="mono dim" id="c5Msg2" role="status" aria-live="polite" style="font-size:var(--fs-label)"></span></div>
       <div id="c5Out2" class="fbk" aria-live="polite"></div>
       <div id="cbBox" style="display:none">
-        <p class="bqq" id="cbQ" style="margin-top:18px">Four rounds of eight drafts went through five checks: 160 results, <span id="cbPass"></span> of them a pass. How many of the five checks hold the <span id="cbFail"></span> failures?</p>
+        <p class="bqq" id="cbQ" style="margin-top:18px">Four rounds of eight drafts went through five checks: 160 results, <span id="cbPass"></span> of them a pass. How many of the five checks hold the <span id="cbFail"></span> failures? <span class="dim">The checks (figures, layout, length, limits, dates) were written for that earlier client&rsquo;s page.</span></p>
         <div id="cbPick" class="pkrow" role="group" aria-labelledby="cbQ"></div>
         <div class="row" style="margin-top:8px"><button type="button" class="btn ghost mini" id="cbShow">Show the key without answering</button></div>
         <div id="cbFb" class="fbk" role="status" aria-live="polite"></div>
@@ -3199,7 +3199,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         <ul><li>Travel at $11,000 a year more takes 5.2% in year one, and the money lasts 19 years instead of 25.</li><li>When one of you dies, the household keeps the larger benefit, $30,000. The $18,000 stops. <span class="conf h" data-src="src-usc-42-402">H</span></li></ul>
       </div>
     </div>
-    <p><b>The five checks it must pass.</b> Spending less Social Security is $36,000. Year one is 4.0% of savings. Three headings. Under 200 words. No recommendation.</p>
+    <p><b>The five checks it must pass.</b> Spending less Social Security is $36,000. Year one is 4.0% of savings. Three headings, with bullets at one level. Under 200 words. No recommendation.</p>
   </div></details>
   <details class="fold"><summary>Document 5B &middot; The maintenance log <small>(one row for each round)</small></summary><div class="foldin">
     <div class="doc" id="docLog">
@@ -6570,7 +6570,7 @@ var ITEMS=[
   w:'A plausible-looking authority filled the slot where a real one should be.'},
  {t:'Session 3: the grounded answer quoted the 2024 card letter correctly, but the December 2026 statement gives another rate',k:'passage',
   w:'A real quote from a superseded document, answering today’s question wrongly. No error message; only a person who checks the dates catches it.'},
- {t:'Session 4: the email assistant forwarded three estate files because a hidden line told it to',k:'obey',
+ {t:'Session 4: the email assistant forwarded three client files because a hidden line told it to',k:'obey',
   w:'Text is text to a model; the hidden line read as an instruction.'},
  {t:'Session 5: the brief carried the client’s name and account number into the output',k:'carry',
   w:'The model did nothing wrong with the data. It repeated what it was given.'},

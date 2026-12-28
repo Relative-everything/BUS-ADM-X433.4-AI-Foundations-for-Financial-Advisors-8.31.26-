@@ -40,8 +40,8 @@ out.
 
 Session 1 has an optional box at the top marked **Live model**, and Session 4
 has one marked **Live API**. The setup page and Sessions 2, 3 and 5 have neither:
-they run in your own account or on your own work. Leave the box alone and those pages behave like every other: they transmit nothing, and the model outputs you see are real runs
-that were captured and dated in advance.
+they run in your own account or on your own work. Leave the box alone and those pages behave like every other: they transmit nothing. An example on a page is either a real run, labelled
+with its model and date, or labelled as illustrative and written for the page.
 
 Paste your own API key into it, a free Gemini key or a Claude key, and the
 exercises call a live model instead, so you watch it happen rather than read a
@@ -52,8 +52,7 @@ is never stored, never appears in a link, and is gone the moment you reload.
 
 Three things worth knowing before you use it:
 
-- **Nothing depends on it.** Every exercise works with no key, on captured
-  runs. Nothing is graded on it.
+- **Nothing depends on it.** Every exercise works with no key. Nothing is graded on it.
 - **Do not send client information through it.** Google's terms for the free
   tier let it use what you submit to improve its products, and let human
   reviewers read it. A Claude API key runs under Anthropic's Commercial Terms,

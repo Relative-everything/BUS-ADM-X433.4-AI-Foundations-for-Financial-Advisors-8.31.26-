@@ -54,7 +54,7 @@ The ten lines on the page, exactly:
 - Traditional IRA: $800,000. Roth IRA: $40,000.
 - Bank savings: $150,000, enough to pay the tax.
 - She will wait until 70 for Social Security.
-- Her required withdrawals start at 75.
+- Her required withdrawals start in 2040.
 - From then on she expects to be in the 22% bracket.
 - Her old employer covers her health insurance until 65.
 - No state income tax. She asks: "Should I move some to Roth this year?"
@@ -67,7 +67,7 @@ $52,025, so $38,025 fits. The tax on that is **$4,563**. Converting $80,000 cost
 **The wrong citation** (section 01): an email says her withdrawals begin at 73. The section it cites is real. Age 73 is for people
 born from 1951 to 1958. Her first is for 2040, and she may take it as late as 1 April 2041.
 
-**Told in confidence:** she may move in with her sister, who is ill, and has told no one.
+**Told in confidence:** she may move in with her sister, who is ill, and has told no one else.
 
 ## Session 3: Dana Ruiz
 
@@ -129,7 +129,7 @@ The ten lines on the page, exactly:
 - Sofia, his daughter, runs the service team. She can pay $5 million over 10 years, with interest.
 - Marco, his son, works elsewhere and wants to be treated fairly.
 - Ben, his manager for 20 years, can pay $6 million: $2 million now, the rest over 7 years with interest.
-- A private equity firm offers $9 million: $7.5 million now, $1.5 million left invested.
+- A private equity firm offers $9 million: $7.5 million now, $1.5 million left invested in the company.
 - It wants Luis to stay two years, and may close the local office.
 - In confidence: Sofia and Ben do not know about the outside offer.
 - He asks: "What would you do?"
