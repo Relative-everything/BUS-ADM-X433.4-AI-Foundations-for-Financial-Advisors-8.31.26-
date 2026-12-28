@@ -10,6 +10,27 @@ Format: `## YYYY-MM-DD` with changes grouped by session.
 
 ---
 
+## 2026-12-28 · Repository cleanup before the 2027 build
+
+Records in `docs/changes/2026-12-28-repo-cleanup/`; decisions D-489 to D-492. No lesson, case page or hub page
+changed, and nothing was deleted from the history: the state before this work is commit `d7ec04a`.
+
+### Repository
+
+- The bibliography, the data-pull register and the source verification queue are regenerated. They had fallen
+  behind `SOURCES.md` (174 works listed, 184 actual), and their check now runs with the others.
+- The deferred-work list holds open rows only, 36 of them, each with an owner and a status. Nine rows closed on
+  evidence, one merged into another, and one opened. Its old status blocks moved whole to
+  `docs/deferred-work-history.md`.
+- The lesson-builder skill has fixed the six problems this repository was waiting on, so a failed line from its
+  validators now means a real fault.
+- The maintenance guide and the term-start checklist say what is true today.
+
+### Decisions
+
+- Session 4: the breach clock's answer key is confirmed by the instructor. Event 1 or event 2 is accepted as the
+  start of the firm's 30 days (D-431). The page already read this way.
+
 ## 2026-12-25 · Session 1, rebuilt around things you already know
 
 Records in `docs/changes/2026-12-25-teach-by-analogy/`; decisions D-479 to D-488. Each AI idea in Session 1

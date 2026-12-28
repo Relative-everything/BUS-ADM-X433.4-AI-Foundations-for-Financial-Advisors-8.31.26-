@@ -887,6 +887,12 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:22px;font-si
 <p>Each entry corresponds to one or more commits. For the exact character-level diff of any change, see the <a href="https://github.com/Relative-everything/BUS-ADM-X433.4-AI-Foundations-for-Financial-Advisors-8.31.26-/commits/main">commit history</a> on GitHub.</p>
 <p>Format: <code>## YYYY-MM-DD</code> with changes grouped by session.</p>
 <hr>
+<h2>2026-12-28 · Repository cleanup before the 2027 build</h2>
+<p>Records in <code>docs/changes/2026-12-28-repo-cleanup/</code>; decisions D-489 to D-492. No lesson, case page or hub page changed, and nothing was deleted from the history: the state before this work is commit <code>d7ec04a</code>.</p>
+<h3>Repository</h3>
+<ul><li>The bibliography, the data-pull register and the source verification queue are regenerated. They had fallen behind <code>SOURCES.md</code> (174 works listed, 184 actual), and their check now runs with the others.</li><li>The deferred-work list holds open rows only, 36 of them, each with an owner and a status. Nine rows closed on evidence, one merged into another, and one opened. Its old status blocks moved whole to <code>docs/deferred-work-history.md</code>.</li><li>The lesson-builder skill has fixed the six problems this repository was waiting on, so a failed line from its validators now means a real fault.</li><li>The maintenance guide and the term-start checklist say what is true today.</li></ul>
+<h3>Decisions</h3>
+<ul><li>Session 4: the breach clock's answer key is confirmed by the instructor. Event 1 or event 2 is accepted as the start of the firm's 30 days (D-431). The page already read this way.</li></ul>
 <h2>2026-12-25 · Session 1, rebuilt around things you already know</h2>
 <p>Records in <code>docs/changes/2026-12-25-teach-by-analogy/</code>; decisions D-479 to D-488. Each AI idea in Session 1 is now a familiar thing you move by hand: change it, and see what the model does. Under each scene is something to lift, with the explanation inside. Keys, sources and minutes are unchanged.</p>
 <h3>Session 1</h3>

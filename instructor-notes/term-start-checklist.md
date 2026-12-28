@@ -32,7 +32,7 @@ D9); this file names the task, never the date.
    *See the request* box on Session 4 against `claude-opus-5-5`, note the output
    token counts the console prints, and decide whether the 2048-token headroom
    and the Opus 5.5 default stand (DW-186). If a probe stops on `max_tokens` with
-   no text, raise the floor in the `LM v2` fence on both pages in one commit.
+   no text, raise the floor in the `LM v3` fence on both pages in one commit.
 
 ## D. One sitting at a browser and a terminal (instructor, before Session 1)
 
@@ -51,7 +51,8 @@ D9); this file names the task, never the date.
    ```
 
    The cloud container accepts a tag dry-run and answers HTTP 403 to the push.
-10. **Readings.** Open each row of `docs/next-term/readings.json` (the three video
+10. **Readings.** *Done 2026-12-25: all 17 rows are approved and the "watch before
+    class" flag is off (DW-250). Kept for the next change to a row.* Open each row of `docs/next-term/readings.json` (the three video
     links and the Kitces, Wolfram, OpenAI and IRS pages could not be opened from
     the build environment), set `status` from `tentative` to `assigned` or drop
     the row, and decide for each video whether its card keeps "(watch before
@@ -209,7 +210,8 @@ repository, the register row it names holds that change.
     changes the record. The Fable 5.2 row prints "$8 / $40" and "about $0.10",
     for about 4,700 tokens in and 1,600 out (D-301). (Pass H proposed checklist
     item 3.)
-28. **The hub on a phone.** Open the published hub on a phone held upright
+28. **The hub on a phone.** *Changed 2026-12-25: the band now runs to 1099 px wide,
+    not 480 (DW-302), so a phone held sideways shows it too.* Open the published hub on a phone held upright
     (480 px wide or less), in Safari on an iPhone if one is at hand. At load the
     Case facts button sits top right, 40 px tall, in a band of page colour with
     a thin line under it, and covers no text. Scroll down and back up, quickly
@@ -244,7 +246,8 @@ repository, the register row it names holds that change.
     read the four checks in order", true at `4476b2e` and on `overhaul/pass-I`
     (D-380). (Pass S open item 10 and proposed checklist item 4; amended by Pass
     RS.)
-32. **Session 2 and Case 2, statements B and C.** Before Session 2, at a browser
+32. **Session 2 and Case 2, statements B and C.** *Done 2026-12-25 (DW-239, DW-241):
+    both statements cite sources that were read, and nothing is left to do.* Before Session 2, at a browser
     and a terminal: read IRC §408A(d)(3) and §402A(c)(4) against statement B
     (DW-239), and the Illinois Department of Revenue's guidance on conversion
     income under 35 ILCS 5/203(a)(2)(F) against statement C (DW-241). Record each
@@ -258,7 +261,10 @@ repository, the register row it names holds that change.
     Sonnet 5.5 at $2 / $10; `FRONT`, Opus 5.5 at $4 / $20; `TOP`, Fable 5.2 at
     $8 / $40, per million tokens) and `src-pricing`'s `figures.session-2` line
     in the commit that changes the record. (Pass I proposed checklist item 3.)
-34. **Session 3's unread legal sources.** Before Session 3, at a browser: read
+34. **Session 3's unread legal sources.** *Done 2026-12-25 (DW-246, DW-269, DW-297):
+    Rule 204-2 and the CFP Board's Standard A.9 were read and cited, and the
+    unverified sentences were sourced or qualified. Still yours: your own sign-off
+    on C8, as `instructor-notes/session-3-verify-brief.md` asks.* Before Session 3, at a browser: read
     Regulation S-P's privacy-notice provisions and Advisers Act Rule 206(4)-7,
     and record in `SOURCES.md` what Appendix C9 relies on, or cut its two
     sentences ("The same regulation requires the privacy notice, which Session
@@ -271,7 +277,8 @@ repository, the register row it names holds that change.
     `instructor-notes/session-3-verify-brief.md` item 2 names from memory, then
     sign or strike C8's confidentiality bullet (DW-297). (Pass J proposed
     checklist item 4 and open items 1, 2 and 10.)
-35. **Session 3's Canvas Post 2.** Before posting Post 2 of
+35. **Session 3's Canvas Post 2.** *Done 2026-12-25 (DW-296): the post quotes Fable
+    5.2. Before posting, only check that the prices have not moved.* Before posting Post 2 of
     `instructor-notes/session-3-canvas-posts.md`, match item 1's Fable line and
     item 2's cache-read rate to the model you quoted in Session 1: the post
     quotes Fable 5.1 at $10 / $50, and Session 1's page prints Fable 5.2 at
