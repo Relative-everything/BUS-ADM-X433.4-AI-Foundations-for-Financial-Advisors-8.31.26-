@@ -6,8 +6,8 @@ Four polls, built in Zoom before class; students are not co-hosts. Questions und
 - **Fires:** s2, opens it. **Format:** numeric-range prediction.
 - **Question:** Wolfram names one temperature setting that "seems best" for essays. Temperature 0 always takes the top-ranked word. Where does the best setting sit?
 - **Options:** A Exactly 0 / B Above 0 up to 0.5 / C Above 0.5 up to 1.0 / D Above 1.0
-- **Expected:** C (0.8). Wolfram (2023), "It's Just Adding One Word at a Time", quoted under the rock in s1, so launch this before anyone lifts it; confidence H.
-- **Decision rule:** If 3 or more pick A, run T = 0 first and read "Longest repeat" aloud before T = 0.8, and plant one line for s9: repeatable is not correct. Otherwise reveal and take the panels in page order.
+- **Expected:** C (0.8). Wolfram (2023), "It's Just Adding One Word at a Time", quoted under the rock in s1, so if someone lifted it there, skip this poll; confidence H.
+- **Decision rule:** If 3 or more pick A, go back to the river, slide it fully cold, and let the room see all 100 answers agree on a false one; plant one line for s9: repeatable is not correct. Otherwise reveal and go to the canoe.
 - **Zoom:** single choice, anonymous, 4 answers.
 
 ## Poll 2
@@ -19,11 +19,11 @@ Four polls, built in Zoom before class; students are not co-hosts. Questions und
 - **Zoom:** single choice, anonymous, 4 answers.
 
 ## Poll 3
-- **Fires:** s14b, opens it; hold the result for Step 3. **Format:** multi-select.
+- **Fires:** s14b, opens it; hold the result for the Instructions step. **Format:** multi-select.
 - **Question:** Select every line you would put in a standing instruction that attaches to every future conversation on your account.
 - **Options:** A Credential and role / B Standing verification requirement / C Confidence labels (H, M, L) with sources / D Answer first, then reasoning / E Push back on a flawed premise / F Keep disagreement separate when summarising / G My clients' goals and balances, so I never paste them again
-- **Expected:** A and B belong (s14b, "What actually belongs in there"); G never does (s13 Course rule). C to F are style choices with no key.
-- **Decision rule:** Click the top three counts into Step 3. If B is not among them, add it and say why. Always add the no-client-detail element. Option G is the page's planted wrong element in Step 3; if the room selects it, the page says why it does not belong. If G drew any ticks, take 30 seconds: a standing instruction rides along on every chat.
+- **Expected:** A and B belong (s14b); G never does (s13 Course rule). C to F are style choices with no key.
+- **Decision rule:** Click the top three counts into the Instructions step. If B is not among them, add it and say why. Option G is the page's planted wrong element; if the room selects it, the page says why it does not belong. If G drew any ticks, take 30 seconds: a standing instruction rides along on every chat.
 - **Zoom:** multiple choice, anonymous, 7 answers.
 
 ## Poll 4

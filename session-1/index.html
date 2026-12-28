@@ -1169,6 +1169,7 @@ body.core-only section.apx{display:none}
 /* 6 postcard */
 #fr-postcard{--fr-bg:#8e1f1c;--fr-ink:#fff6e6;--fr-act:#ffe3a6;--lift-bg:#2c4f93;--lift-ink:#fffaf0}
 #fr-postcard .fr-say:empty{display:none}
+#fr-postcard.up .pc-w{grid-template-rows:100%}#fr-postcard.up .pc{height:500px}#fr-postcard.up .cscard{font-size:27px}#fr-postcard.up .pc-h{font-size:21px}
 .pc-w{position:absolute;inset:clamp(74px,14%,92px) 0 clamp(78px,13%,92px);z-index:3;display:grid;place-items:center;perspective:1700px;pointer-events:none}
 #fr-postcard.up .pc-w{inset:12px 0;}#fr-postcard.up .fr-ctl{visibility:hidden}#fr-postcard .pc-w{transform:scale(calc(1 - var(--u)*.44))}
 .pc{position:relative;width:min(880px,calc(100% - 44px));height:min(100%,520px);transform-style:preserve-3d;transform:rotateY(var(--a,0deg)) rotateX(3deg);pointer-events:auto}
@@ -1196,7 +1197,7 @@ body.core-only section.apx{display:none}
 /* 8 curtain */
 #fr-curtain{--fr-bg:#0c0910;--fr-ink:#fff3e6;--fr-act:#e8b54a;--fr-actink:#1b0c10;--lift-bg:#3a1518;--lift-ink:#fff3e6}
 body #fr-curtain .fr-t{max-width:calc(100% - 100px)}
-.ct-l{font:600 16px/1.15 var(--font-ui);width:130px;text-align:center;color:#a89aa8;pointer-events:none;transition:color .2s}.ct-l.on{color:#fff}
+.ct-l{font:600 16px/1.15 var(--font-ui);width:130px;text-align:center;color:#e9dfe9;pointer-events:none;transition:color .2s}.ct-l.on{color:#ffd98a}
 @media(max-width:700px){.ct-l{font-size:14px;width:112px}}
 /* 9 shelf */
 #fr-shelf{--fr-bg:#a9c3b4;--fr-ink:#17352b;--fr-act:#17352b;--fr-focus:#17352b;--lift-bg:#24473a;--lift-ink:#f4faf5}
@@ -1215,7 +1216,7 @@ body #fr-curtain .fr-t{max-width:calc(100% - 100px)}
 #fr-river .fr-stage p.fr-say{background:#fff1dfd9;padding:7px 12px;margin-left:-12px;border-radius:6px}#fr-river.up .fr-ctl{background:#fff1dfe6;border-radius:6px;padding:4px 12px;right:auto;bottom:38px}
 #fr-curtain.up .ct-l,#fr-hotel.up .ht-i{opacity:0!important}#fr-hotel.up .ht-p{font-size:0;padding:3px 6px}#fr-hotel.up .ht-p b{font-size:12px}
 #fr-shelf .fr-stage p.fr-say{max-width:88%}
-@media(max-width:700px){.ht-p{font-size:14px;padding:4px 7px}.ht-p b{font-size:14px}.fr .chip.caserank.cr-b{font-size:14px;max-width:106px;padding:5px 4px}.ht-i{padding:0 8px;font-size:14px}#fr-desk p.dk-a{background:#120b08e0;padding:6px 10px;margin-left:-10px;border-radius:5px;font-size:20px}.pc-a{border:0;padding-right:6px}#fr-river.up .fr-ctl{padding:4px 10px}}
+@media(max-width:700px){.ht-p{font-size:14px;padding:4px 7px}.ht-p b{font-size:14px}.fr .chip.caserank.cr-b{font-size:14px;max-width:98px;padding:5px 3px}#fr-hotel .fr-t{font-size:21px}.ht-i{padding:0 8px;font-size:14px}#fr-desk p.dk-a{background:#120b08e0;padding:6px 10px;margin-left:-10px;border-radius:5px;font-size:20px}.pc-a{border:0;padding-right:6px}#fr-river.up .fr-ctl{padding:4px 10px}}
 .no3d .dk-ks{height:auto;display:flex;flex-wrap:wrap;gap:6px}.no3d .dk-k{position:static;opacity:1;pointer-events:auto}
 @media(max-width:700px){#s2lockMsg{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 #s13 .row{margin-top:12px}
@@ -1314,7 +1315,7 @@ h3.q-t{letter-spacing:0}
 .q .check .ct{font-size:inherit}
 .q .check .mk{display:none}
 .q .check.done .mk{display:grid;width:22px;height:22px;font-size:13px;margin-top:2px;font-family:var(--font-ui)}
-.q-f+.check,.q-bd.solo+.check{margin:0;padding:0 28px 22px;background:#F8F9FC}
+.q-f+.check,.q-bd.solo+.check{max-width:none;margin:0;padding:0 28px 22px;background:#F8F9FC}
 .q-bd .pklab{font-size:var(--fs-control);color:var(--ink);margin-top:18px}
 .pick{width:100%;min-height:52px;padding:0 14px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:500 var(--fs-control)/1.3 var(--font-ui)}
 .check.q-q{margin:0;color:var(--ink);font-size:clamp(1.25rem,1.9vw,1.625rem);font-weight:700}
@@ -1393,7 +1394,10 @@ body .fr:not(.side) .fr-t{max-width:min(16em,calc(100% - 100px))}
 /* 7. class view */
 body.class-view{--page:#E9EDF3;--fs-label:1.125rem;--fs-small:1.1875rem;--fs-control:1.3125rem;--fs-body:1.375rem;--fs-finding:1.625rem;--fs-subhead:2.125rem;--fs-section:3.375rem;--fs-title:4.25rem;font-size:var(--fs-body);padding-left:0!important}
 .class-view .lede,.class-view .body>.eyebrow,.class-view .tsecs,.class-view :is(.src,.srcd,.backl,.apxterms,.hint,.wolf,.conf,.pgrid,#tierOut,#ovr,.lm,.body>p.dim,.body>.fold,footer):not(.lift *){display:none!important}
-.class-view .q .check:not(.q-q){display:none}
+.class-view .q .check:not(.q-q),.class-view #kalaiMode{display:none}
+/* the minutes are gone from the header here, so the arrow keeps the corner by itself */
+.class-view .q-h .tsecs~:is(.rs,.rs-u){margin-left:auto}.class-view .q-h .rs-u+.rs{margin-left:0}
+@media(max-width:700px){body.class-view .q-h{padding-right:76px}.class-view #topbar button{font-size:14px;padding:0 10px}}
 .class-view .check.q-q{color:#fff}
 .class-view h2{line-height:1.02;letter-spacing:-.03em}
 .class-view section.slide{padding:44px 0}
@@ -6189,7 +6193,7 @@ var Frame=(function(){
      <div class="row"><button type="button" class="btn mini" id="tpSide">See it from the side</button><button type="button" class="btn ghost mini" id="tpFace">Face one setting</button></div></div>
      <div class="sc"><canvas class="scene3d" id="tpCv"></canvas><p class="sc-cap" id="tpCap" data-scene-cap="tpCv" data-scene-text="tpCv" role="status" aria-live="polite"></p></div></div>
    <div><h4>Nobody checked</h4><p>The model scores each possible next word, then draws one. That draw is <b>sampling</b>; <b>temperature</b> is how far down the list it may reach. No step asks whether “Yes” is true.</p></div>
-   <div><h4>Why “Yes” runs widest</h4><p>For years it was the law’s own plan: in 2026 the exemption was due to fall back to $5 million, plus inflation <span class="conf h" data-src="src-irs-estate-faq" data-fact="estate-exemption-old-law">H</span>. The cut was canceled. The old sentences are still in the water.</p></div>
+   <div><h4>Why “Yes” runs widest</h4><p>For years it was the law’s own plan: in 2026 the exemption was due to fall back to $5 million, plus inflation <span class="conf h" data-src="src-irs-estate-faq" data-fact="estate-exemption-old-law">H</span>. The cut was canceled <span class="conf h" data-src="src-rp-2026-35" data-fact="estate-exemption-2027">H</span>. The old sentences are still in the water.</p></div>
    <div><h4>Where is this dial?</h4><p>With developers, and going away. Current Claude models return an error if a request sets it <span class="conf h" data-src="src-anthropic-deprecations" data-fact="claude-sampling-params-removed">H</span>, and OpenAI says to omit it on its newest <span class="conf h" data-src="src-openai-prompt-guidance" data-fact="openai-sampling-params-unsupported">H</span>. You hold effort instead, in section 05.</p></div>
    <div><h4>Where the river stops</h4><p class="brk">A river has one bed. A model scores every word again after each one it writes. You paddle that next, in section 02.</p></div>
    <div class="wolf"><span class="wh">From the assigned reading, section "It's Just Adding One Word at a Time"</span>Always picking the highest-ranked word gives "a very 'flat' essay, that never seems to 'show any creativity' (and even sometimes repeats word for word)." A temperature of <b>0.8</b> "seems best" for essays &mdash; and "there's no 'theory' being used here; it's just a matter of what's been found to work in practice."</div>
@@ -7084,6 +7088,7 @@ var Frame=(function(){
     <p class="big" id="csLeak" style="margin:0 0 10px"></p>
     <details class="fold"><summary>Why each line sits where it does</summary><div class="foldin" id="csKeyBody"></div></details>
     <p class="dim" style="font-size:var(--fs-small);margin:12px 0 0">Four of the eight are confidential; nonpublic personal information (NPI) is one kind. Three are the file&rsquo;s landmines, easy to miss mid-draft.</p>
+    <span class="src">The four public figures: Rev. Proc. 2026-35, sections 3.15, 3.44 and 3.46. <span class="conf h" data-src="src-rp-2026-35" data-fact="standard-deduction-joint-2027">H</span> &middot; The 40% rate: Instructions for Form 706, July 2026. <span class="conf h" data-src="src-i706" data-fact="estate-tax-rate">H</span></span>
   </div>
 
   <div class="rule">
@@ -7101,7 +7106,7 @@ var Frame=(function(){
  <div class="body">
   <div class="eyebrow"><span>Appendix A10 &middot; Regulation</span><span class="mins">6 min</span></div>
   <h2>Existing FINRA Rules as Applied to AI</h2>
-  <p class="big">FINRA's rules are technology-neutral. Regulatory Notice 24-09 creates no new obligations &mdash; it confirms the existing ones already reach this.</p>
+  <p class="big">FINRA's rules are technology-neutral. Regulatory Notice 24-09 creates no new obligations &mdash; it confirms the existing ones already reach this. <span class="conf h" data-src="src-finra2409">H</span></p>
 
   <table class="dt tight">
     <thead><tr><th>Rule</th><th>As applied to AI</th></tr></thead>
@@ -7113,7 +7118,7 @@ var Frame=(function(){
     </tbody>
   </table>
 
-  <p>On 18 March 2024 the SEC settled against two advisers over AI claims: <b>Delphia (USA) Inc.</b>, $225,000, for saying it used client data with machine learning when it had collected the data and never used it that way; and <b>Global Predictions, Inc.</b>, $175,000, for advertising "expert AI driven forecasts" without substantiation. Both censured and ordered to cease and desist, under Advisers Act &sect;206(2), &sect;206(4) and Rules 206(4)-1 and 206(4)-7. Neither case was about a wrong answer. Both were about what the firm said it was doing.</p>
+  <p>On 18 March 2024 the SEC settled against two advisers over AI claims: <b>Delphia (USA) Inc.</b>, $225,000, for saying it used client data with machine learning when it had collected the data and never used it that way; and <b>Global Predictions, Inc.</b>, $175,000, for advertising "expert AI driven forecasts" without substantiation. Both censured and ordered to cease and desist, under Advisers Act &sect;206(2), &sect;206(4) and Rules 206(4)-1 and 206(4)-7. Neither case was about a wrong answer. Both were about what the firm said it was doing. <span class="conf m" data-src="src-sec-ai" data-fact="sec-ai-washing-enforcement">M</span></p>
 
   <p>FINRA&rsquo;s 2027 oversight report, published 7 December 2026, says that <q>Twenty-five percent of firms reported using GenAI solutions, double the number from a year earlier.</q> It covers AI agents and names their risks: <q>unexplained decisions, scope creep (an agent gradually expanding its actions beyond its originally defined parameters), data misuse, compounding hallucination errors and regulatory noncompliance</q>. FINRA regulates broker-dealers, so for an adviser at an RIA the report is a reference for practice. <span class="conf h" data-src="src-finra2027" data-fact="finra-2027-oversight-report">H</span></p>
 
@@ -7173,16 +7178,16 @@ var Frame=(function(){
     <div class="q-r">
     <div id="acSteps">
     <div class="acst"><h4>Model</h4>
-    <div class="vote" id="acModel" role="group" aria-label="Step 1, choose a model"></div>
+    <div class="vote" id="acModel" role="group" aria-label="Choose a model"></div>
 <p class="dim" style="font-size:var(--fs-small);margin:0" id="acPlanNote" role="status" aria-live="polite"></p></div>
     <div class="acst"><h4>Effort: how much work goes into a reply</h4>
-    <div class="vote" id="acEffort" role="group" aria-label="Step 1b, choose an effort level"></div></div>
+    <div class="vote" id="acEffort" role="group" aria-label="Choose an effort level"></div></div>
     <div class="acst"><h4>Project</h4>
-    <div class="vote" id="acProject" role="group" aria-label="Step 2, choose a project"></div></div>
+    <div class="vote" id="acProject" role="group" aria-label="Choose a project"></div></div>
     <div class="acst"><h4>Custom instructions: pick at least three. One is wrong on purpose.</h4>
     <div class="ci" id="ciOpts"></div></div>
     <div class="acst"><h4>One skill</h4>
-    <div class="vote" id="acSkill" role="group" aria-label="Step 4, choose a skill"></div></div>
+    <div class="vote" id="acSkill" role="group" aria-label="Choose a skill"></div></div>
     </div>
     <details class="fold"><summary>The block your choices assemble</summary><div class="foldin"><div class="sampler lmout" id="ciOut" style="font-size:var(--fs-small);line-height:1.7"><span class="dim">Choose an option in each step. The block assembles here.</span></div></div></details>
     
@@ -9145,15 +9150,15 @@ var CIOPT=[
 var ACCT={
  model:[
   {l:'Haiku 5.5',t:'The smallest and cheapest tier. Enough for reformatting text you already trust.',
-   w:'the smallest tier suits reformatting text you already trust, and both pieces here carry figures you answer for.'},
-  {l:'Sonnet 5.5',t:'The mid tier. It matches a draft you read before it goes out, which both pieces are.',
+   w:'the smallest tier suits reformatting text you already trust, and a client summary carries figures you answer for.'},
+  {l:'Sonnet 5.5',t:'The mid tier. Right for a client summary you check before it goes out.',
    w:'the mid tier matches a draft you read before it goes out.'},
-  {l:'Opus 5.5',t:'The upper tier. Built for long multi-step reasoning, which a summary and a letter rarely need.',
-   w:'the upper tier is built for long multi-step reasoning; this task is extraction and plain-language drafting, so you pay for reach you will not use.'},
+  {l:'Opus 5.5',t:'The upper tier. Built for long multi-step reasoning, which a client summary rarely needs.',
+   w:'the upper tier is built for long multi-step reasoning; a summary is extraction and plain-language drafting, so you pay for reach you will not use.'},
   {l:'Fable 5.2',t:'The top tier. Reached through usage credits or a higher plan, and priced to match.',
    w:'the top tier costs the most, and this task does not use what it adds.'}],
  project:[
-  {l:'One project for this task',t:'Instructions for the intake summary and the letter, and nothing else. Project instructions apply to that project only.',
+  {l:'One project for this task',t:'Instructions for client summaries, and nothing else. Project instructions apply to that project only.',
    act:'Create a project named "Intake summaries".',
    instr:'Produce a one-page client intake summary. Mark every figure with the document it came from. List open questions. Make no recommendation.'},
   {l:'One project for the client',t:'Every task for Frances shares one set of instructions. Broader, and it drifts as the tasks differ.',
@@ -9171,22 +9176,23 @@ var ACCT={
    steps:['State the figure in the first sentence.','Show the sum in no more than four lines.','Name the source of each figure used.','Leave any judgment to the meeting, and say so.']},
   {l:'figure-check',t:'Recompute each total, trace each figure to its document, and return a list of what cannot be traced, not a corrected draft.',
    name:'figure-check',desc:'Use before any draft goes in the client file.',
-   steps:['Recompute every total from its parts.','Trace each figure to the document it came from.','List every figure that cannot be traced.','Return the list, not a corrected draft.']}]};
-/* The comparison column is the setup this lesson recommends for a one-page summary and a short letter: Sonnet 5.5,
+   steps:['Recompute every total from its parts.','Trace each figure to the document it came from.','List every figure that cannot be traced.','Return the list, not a corrected draft.']},
+  {l:'No skill yet',t:'The project instructions do the job for now.',none:1}]};
+/* The comparison column is the setup this lesson recommends for a one-page client summary: Sonnet 5.5,
    effort at the default, one project for the task, a short standing instruction, no skill yet. The 'clients'
    element is deliberately defective (PEDAGOGY 1.5) and is labelled so above the list and in the footer. */
 var ACEFF=[
  {l:'Leave it at the default',t:'The menu marks a recommended level for each model.'},
  {l:'Raise it to High',t:'More thorough, slower, and it uses your limit faster.'},
  {l:'Raise it to Max',t:'The top of the menu.'}];
-var ACREC={model:1,effort:0,project:0};
+var ACREC={model:1,effort:0,project:0,skill:3};
 var ACPLAN={
  free:'Your plan, Free: the picker lists Sonnet and Haiku, so choose between those two here.',
  pro:'Your plan, Pro: the picker lists Opus, Sonnet and Haiku, and Fable is reached through usage credits.',
  max:'Your plan, Max: all four tiers, with Fable at half of the weekly limits.',
  ultra:'Your plan, Ultra: all four tiers, with Fable at half of the weekly limits.',
- team:'Your plan, Team: Fable is carried on Premium seats, and the skill upload setting in step 4 is an organization policy an administrator sets.',
- ent:'Your plan, Enterprise: the skill upload setting in step 4 is an organization policy an administrator sets. Your picker follows what your organization has switched on.',
+ team:'Your plan, Team: Fable is carried on Premium seats, and the skill upload setting is an organization policy an administrator sets.',
+ ent:'Your plan, Enterprise: the skill upload setting is an organization policy an administrator sets. Your picker follows what your organization has switched on.',
  other:'Another assistant: map each step to its nearest equivalent as you go.',
  none:'No account yet: make the choices here and apply them once the account is open.'};
 function acctPlan(){var e=$('acPlanNote');if(e)e.textContent=ACPLAN[S1PLAN]||''}
@@ -9202,26 +9208,26 @@ Fresh('t-s14b',{run:function(){
       draw()}})}
   function good(){return CIOPT.filter(function(o){return sel[o.k]&&!o.bad})}
   function draw(){
-    var keys=CIOPT.filter(function(o){return sel[o.k]}),n=0,parts=['ACCOUNT SETUP FOR A SUMMARY AND A LETTER (synthetic material only)'];
+    var keys=CIOPT.filter(function(o){return sel[o.k]}),n=0,parts=['ACCOUNT SETUP FOR CLIENT SUMMARIES (synthetic material only)'];
     if(A.model>=0){var m=ACCT.model[A.model];n++;
       parts.push('1. MODEL\nOpen the model picker and choose '+m.l+'.\nWhy: '+m.w)}
     if(A.effort>=0){n++;
-      parts.push('1b. EFFORT\n'+ACEFF[A.effort].l+'. Write the level you used in your own notes.')}
+      parts.push('2. EFFORT\n'+ACEFF[A.effort].l+'. Write the level you used in your own notes.')}
     if(A.project>=0){var p=ACCT.project[A.project];n++;
-      parts.push('2. PROJECT\n'+p.act+'\nProject instructions: '+p.instr)}
+      parts.push('3. PROJECT\n'+p.act+'\nProject instructions: '+p.instr)}
     if(keys.length>=3){n++;
-      parts.push('3. CUSTOM INSTRUCTIONS (they apply to new conversations)\n'+keys.map(function(o){
+      parts.push('4. CUSTOM INSTRUCTIONS (they apply to new conversations)\n'+keys.map(function(o){
         return o.bad&&locked?'[removed: client detail never goes in a standing instruction]':o.v}).join('\n\n'))}
     if(A.skill>=0){var s=ACCT.skill[A.skill];n++;
-      parts.push('4. OUTLINE OF THE SKILL (what its instructions file would say)\nname: '+s.name+'\ndescription: '+s.desc+'\nwhat it does:\n'+s.steps.map(function(x,i){return (i+1)+'. '+x}).join('\n'))}
+      parts.push(s.none?'5. SKILL\nNone yet. Make one when the same instructions are wanted in a second project.':'5. OUTLINE OF THE SKILL (what its instructions file would say)\nname: '+s.name+'\ndescription: '+s.desc+'\nwhat it does:\n'+s.steps.map(function(x,i){return (i+1)+'. '+x}).join('\n'))}
     $('ciCount').textContent=n;
     if(locked)$('acLock').disabled=true;else setEmpty($('acLock'),n<5);
     if(!locked)$('acMsg').textContent=n<5?'Choose an option in all five steps, then lock.':'Ready. Lock my setup and compare.';
     if(!n){$('ciOut').innerHTML='<span class="dim">Choose an option in each step. The block assembles here.</span>';return}
     $('ciOut').textContent=parts.join('\n\n');
     if(n===5&&made)mark('g15')}
-  function missing(){var m=[];if(A.model<0)m.push('step 1');if(A.effort<0)m.push('step 1b');if(A.project<0)m.push('step 2');
-    if(CIOPT.filter(function(o){return sel[o.k]}).length<3)m.push('step 3 (at least three elements)');if(A.skill<0)m.push('step 4');
+  function missing(){var m=[];if(A.model<0)m.push('a model');if(A.effort<0)m.push('effort');if(A.project<0)m.push('a project');
+    if(CIOPT.filter(function(o){return sel[o.k]}).length<3)m.push('at least three instructions');if(A.skill<0)m.push('a skill, or none');
     return m.length>1?m.slice(0,-1).join(', ')+' and '+m[m.length-1]:m[0]}
   function compare(made){
     var R=[],yes='<span class="mk2 ok">✓ same</span>',no='<span class="mk2 no">≠ differs</span>';
@@ -9239,11 +9245,11 @@ Fresh('t-s14b',{run:function(){
       if(!ver)ci+='Missing the single highest-value line for this work: the standing verification requirement.'}
     else ci='The deliberately wrong element is the last one: client detail never goes in a standing instruction.';
     row('Custom instructions',made?(g+' element'+(g===1?'':'s')+(bad?', plus the client-detail element':'')):'<span class="dim">not locked</span>','A short standing instruction, with no client detail in it',made&&!bad&&ver,ci);
-    row('Skill',made?ACCT.skill[A.skill].l:'<span class="dim">not locked</span>','No skill yet',null,'Start without one. A standing instruction does this job inside one project; a skill is the same text made reusable across projects.');
+    row('Skill',made?ACCT.skill[A.skill].l:'<span class="dim">not locked</span>','No skill yet',A.skill===ACREC.skill,'Start without one. A standing instruction does this job inside one project; a skill is the same text made reusable across projects.');
     $('acCmp').className='readout on';
     $('acCmp').innerHTML='<span class="cz">'+(made?'Your setup against this lesson’s':'What this lesson suggests')+'</span>'+
       '<table class="yk"><thead><tr><th>Step</th><th>Your choice</th><th>What this lesson suggests</th><th>What differs</th></tr></thead><tbody>'+R.join('')+'</tbody></table>'+
-      '<p style="font-size:var(--fs-small);margin:10px 0 0"><b>What never to include:</b> no client-identifying detail, ever, in a standing instruction that will be attached to every future conversation. That is the deliberately wrong element in step 3.</p>'+
+      '<p style="font-size:var(--fs-small);margin:10px 0 0"><b>What never to include:</b> no client-identifying detail, ever, in a standing instruction that will be attached to every future conversation. That is the deliberately wrong one among the seven.</p>'+
       '<p class="dim" style="font-size:var(--fs-label);margin:10px 0 0">A different choice is not marked wrong; each &ldquo;What differs&rdquo; entry says what it costs.</p>'}
   group('acModel','model',ACCT.model);group('acEffort','effort',ACEFF);group('acProject','project',ACCT.project);group('acSkill','skill',ACCT.skill);
   $('ciOpts').innerHTML=CIOPT.map(function(o){
@@ -9457,14 +9463,17 @@ function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
       var tw=g.por&&!tight?0:Math.max(tight?38:54,x.measureText(n).width+14),max=W-X-tw-8;x.font=(g.por?'600 14px ':'600 17px ')+FN;var lines=[''];(L[0]+(tight?'':' '+L[1])).split(' ').forEach(function(o){var t=(lines[lines.length-1]+' '+o).trim();if(x.measureText(t).width>max&&lines[lines.length-1])lines.push(o);else lines[lines.length-1]=t});
       lines.forEach(function(t,i){x.fillText(t,X+tw,g.por&&!tight?Y+12+n*.06+i*15:Y+(i-(lines.length-1)/2)*20)});x.globalAlpha=1});
     judge(F,c)}
-  function judge(F,c){var ns=stage;if(stage===0&&c[0]===100)ns=1;else if(doc&&stage<2&&c[1]>=90)ns=2;
+  function judge(F,c){/* the words follow the river: without the page they say what the heat shows, with it what the source did */
+    var ns=doc?(c[1]>=90||stage===2?2:c[0]===100?stage:0):c[0]===100?1:0;
     if(ns===stage)return;stage=ns;
-    if(ns===1){F.title('All 100 agree. All 100 are wrong.');F.say('Cold makes answers match. It does not make them true. Now put the IRS page in the ground.')}
+    if(!ns){F.title(T0);F.say(Y0)}
+    else if(ns===1){F.title('All 100 agree. All 100 are wrong.');F.say('Cold makes answers match. It does not make them true. Now put the IRS page in the ground.')}
     else{F.title('A source moves the river. Heat only spreads it.');F.say('The page gives $15,480,000 for 2027. Now try to break it: turn it hot again.')}}
   var F=Frame('river',{fit:fit,draw:draw,live:true,tick:function(dt){lift+=(doc-lift)*Math.min(1,dt*2.2);if(Math.abs(doc-lift)<.002&&lift!==doc){lift=doc;text()}
       drops.forEach(function(d,i){d.t+=dt*.55*d.v;if(d.t>=2.98)drops[i]=spawn()})},
     lift:function(u){if(u>.02&&!sc)land();if(u>.02&&sc)sc.draw()}});
   if(!F)return;
+  var T0=F.stage.querySelector('.fr-t').textContent,Y0=F.stage.querySelector('.fr-say').textContent;
   for(var i=0;i<(STILL()?0:170);i++){var d=spawn();d.t=Math.random()*2.95;drops.push(d)}
   var r=$('tpT');
   function row(){return clamp(Math.round(+r.value)-1,0,9)}
