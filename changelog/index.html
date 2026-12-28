@@ -887,6 +887,12 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:22px;font-si
 <p>Each entry corresponds to one or more commits. For the exact character-level diff of any change, see the <a href="https://github.com/Relative-everything/BUS-ADM-X433.4-AI-Foundations-for-Financial-Advisors-8.31.26-/commits/main">commit history</a> on GitHub.</p>
 <p>Format: <code>## YYYY-MM-DD</code> with changes grouped by session.</p>
 <hr>
+<h2>2026-12-28 · Session 1 shows right, wrong and why</h2>
+<p>Records in <code>docs/changes/2026-12-28-right-wrong-and-why/</code>; decisions D-506 to D-513. The page before this work is at commit <code>c8d9a65</code>.</p>
+<h3>Session 1</h3>
+<ul><li>Every activity with a possible wrong answer now marks the answer itself: green for right, red for wrong, amber for "works, with a catch". A small "i" on each mark opens the reason. Right answers have one too.</li><li>Marks appear only after an answer is locked or a scene is finished. Moving something in a scene clears or redraws them.</li><li>The hotel marks each of the four belongings at morning, for all twenty places they can be left.</li><li>The river, the car, the canoe, the postcard, the desk lamp and the shelf mark their answers in the scene.</li><li>Reasons that used to print under a question sit behind the "i". The sums, tables and charts stay in view.</li><li>"Show the key without answering" marks the right answers and nothing else.</li><li>The vote on telling the client, the curtain and the closing answer are not marked: they are opinions, or marked by the learner.</li></ul>
+<h3>Rules and checks</h3>
+<ul><li><code>LESSON-DESIGN.md</code> 1.1: if an answer can be wrong, the answer says so, and says why behind an "i".</li><li>New check, <code>scripts/test-marks.mjs</code>: it answers every activity wrongly and rightly, at desktop and phone width.</li></ul>
 <h2>2026-12-28 · Session 1, with one client, a new look and a way back</h2>
 <p>Records in <code>docs/changes/2026-12-28-session-1-exemplar/</code>; decisions D-493 to D-505. The page before this work is at commit <code>eb2ca54</code>.</p>
 <h3>Session 1</h3>

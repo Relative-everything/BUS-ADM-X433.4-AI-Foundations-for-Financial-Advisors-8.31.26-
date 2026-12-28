@@ -121,7 +121,7 @@ python3 scripts/restyle_sweep.py <repo> --assets <repo>/docs/design/meridian/ass
 ```
 
 Then the in-repo battery from the repo root, every one exiting 0 (`NODE_PATH=$(npm root -g)`):
-`build-case`, `inject-case --check`, `inject-deliverable --check`, `build-lesson-kit --check`, `test-clients`, `test-reset` (and `test-reset phone`), `build-appendix --check`,
+`build-case`, `inject-case --check`, `inject-deliverable --check`, `build-lesson-kit --check`, `test-clients`, `test-reset` (and `test-reset phone`), `test-marks` (and `test-marks phone`), `build-appendix --check`,
 `build-outline --check`, `build-scene --check`, `test-scene`, `test-play`, `test-lesson-scenes`, `verify-scenes`, `build-handouts --check`,
 `build-readings --check`, `build-sources --check`, `inject-sources --check`,
 `build-bibliography --check`, `build-unsourced --check`,
@@ -747,6 +747,17 @@ back the starting markup of `roots` and the starting values of `vars`, then runs
 - An activity that shares parts with a scene uses `Fresh(task, {load, save})`; a scene uses `Fresh.scene(name, back)`.
 - A lock scores a copy of the answers. The scene's own controls stay live after it.
 
+**Right, wrong and why.** `Mark` in `lesson-kit.js` puts a border, a sign and an "i" on an answer (LESSON-DESIGN §5). The
+API is in the file's header. In short:
+
+- `Mark.on(button, 'ok' | 'no' | 'half', {name, why, head})` marks a control in a panel; `Mark.off` clears it. `Mark.chip`
+  gives the same marks as markup, for words in a result, such as a slider guess.
+- `pickRow(...).lock(key, made, why)` marks the right option and a wrong pick; `why` is a reason for each option.
+- In a scene, call `flag(F, button, kind, o)` for a pinned label and `stamp(F, kind, words, o)` for words the canvas paints.
+- Never put what a learner typed into `why`; it may hold markup.
+- An activity reset with `run` clears its marks by itself. One that uses `load`, and every scene, calls `Mark.off`.
+- A new activity needs a wrong and a right answer in `scripts/test-marks.mjs`, which fails if one is missing.
+
 `outline.js` listens for the `lesson:fresh` event, so a reset opens the check again and Undo returns it.
 
 ```bash
@@ -755,6 +766,8 @@ export NODE_PATH=$(npm root -g)
 node scripts/test-clients.mjs                # recomputes CLIENTS.md; no Cole name on a lesson that has its own client
 node scripts/test-reset.mjs                  # plays, resets and replays every activity and scene (about 60 s)
 node scripts/test-reset.mjs phone            # the same at 390 px
+node scripts/test-marks.mjs                  # answers every activity wrongly and rightly and reads each mark (about 60 s)
+node scripts/test-marks.mjs phone            # the same at 390 px
 ```
 
 ## The live model console
