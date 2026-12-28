@@ -1,5 +1,5 @@
 # Plan: repository cleanup before the 2027 build
-From: direct request. Date: 2026-12-28. Tier: Lite. Status: accepted 2026-12-28 (first option, the full plan), with one limit in the instructor's words: "dont delete anything that would lose history, i want toi make sure i can revert this repo to a prior state".
+From: direct request. Date: 2026-12-28. Tier: Lite. Status: implemented 2026-12-28; accepted the same day (first option, the full plan), with one limit in the instructor's words: "dont delete anything that would lose history, i want toi make sure i can revert this repo to a prior state".
 Measured on `main` at `d7ec04a`. No lesson, case or hub page changes. Only `changelog/index.html` is rebuilt, and students can see that page.
 
 ## What I found
@@ -65,3 +65,11 @@ It improves records, not lessons. If your time before the term is short, steps 2
 - No branch or tag is deleted and no history is rewritten. The branch-deletion section above is on hold; the instructor decides later.
 - Text moved out of a file is moved whole, never dropped.
 - Restore point: `d7ec04a7288655ee6abeaa7abc455a71348cac05`, `main` as it stood before this work.
+
+## Departures from plan
+All inside the files the plan names.
+- The six upstream rows were closed too. The plan did not expect it: the installed lesson-builder skill turned out to have fixed all six.
+- DW-208 and DW-326 closed rather than narrowed, and DW-209 narrowed, on the same kind of evidence.
+- MAINTAINING's "red by design" table was replaced, not corrected line by line, because every failure it listed is fixed. The gate list also gained three checks that already existed and were not listed: `inject-sources --check` and the two changelog-page checks.
+- The hold list and the documents list in the register were brought up to date. Their earlier wording is in `docs/deferred-work-history.md`.
+- The finding that Session 4 fails the DOM validator holds only without jsdom. With jsdom all six lessons pass.
