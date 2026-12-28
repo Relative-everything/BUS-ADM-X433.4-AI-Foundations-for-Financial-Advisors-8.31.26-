@@ -133,7 +133,6 @@ kind:           case
 moving_target:  false
 disclose_on_page: true
 scope:          Entirely synthetic. Every figure, document and family fact is invented, including the 2011 wills, the 2009 beneficiary form and the 2024 Roth conversion memorandum. Not based on any client, living or dead.
-used_for.session-4: every client, prompt, message, record, incident and sample package in this session's exercises, all written for this lesson
 used_for.session-5: the sample meeting-prep package and its six inputs (Appendices E8, E6, E2, E3, E4 and E5), the Case 5 opener's five-step documented workflow, the one-pager it drafts and the counts of its two calls (§01), the firm's tool list in the stop-date task (§02), the eight meeting moments built from the injected transcript (§04), and the five-session frame (§00), all written for this lesson
 used_for.case-3: the household, the six-turn transcript and the three passages cut from it before it reached the tool, the two prompts and the checked list, the model's task list and email, the advisor's corrected versions, the seventeen statements checked against the turns, the second-look prompt, the six comparison rows and the five sentences in the check, all written for this page and synthetic
 used_for.case-2: the household facts behind the page, the exercise draft's four statements, the advisor's log, the pack and the prompts, all written for this page and synthetic
@@ -2798,6 +2797,28 @@ used_for.case-2: linked in the log row for statement B as a page that was read a
 last_retrieved.case-2: 2026-12-08
 ```
 
+## src-irc-2512
+
+```source
+title:          26 U.S.C. § 2512, Valuation of gifts
+author:         United States Congress
+publisher:      United States Code (govinfo.gov)
+link:           https://www.govinfo.gov/link/uscode/26/2512
+published:      not applicable
+last_retrieved: 2026-12-28
+last_verified:
+retrieval_note: Read 2026-12-28 in the 2023 edition of the Code (USCODE-2023-title26). Subsection (b): where property is transferred for less than an adequate and full consideration in money or money's worth, the amount by which the value of the property exceeded the value of the consideration is a gift. A sale made in the ordinary course of business is treated separately in 26 CFR 25.2512-8, not read.
+content_changed:
+confidence:     H
+kind:           authority
+moving_target:  false
+figure_class:   none
+scope:          That a sale for less than full value counts partly as a gift.
+used_for.session-4: the note under the three exits in section 01, that a sale to a child below full value counts partly as a gift
+last_retrieved.session-4: 2026-12-28
+figures.session-4: none
+```
+
 ## src-irc-408a
 
 ```source
@@ -4032,4 +4053,5 @@ scope:          Entirely synthetic. Every name, figure, document and family fact
 used_for.session-1: the client in this session: her file, the eight boxes, the documents on the desk, the private lines on the postcard and the six tasks in Appendix A9
 used_for.session-2: Anita Rao and every exercise built on her file: the email in section 01, the three workshop inputs, the seven jobs, the delegation brief and the test clients
 used_for.session-3: Dana Ruiz and every exercise built on her file: the ten papers the ranker searches, the meeting excerpt and the note-taker stage outputs written from it, the draft list with its planted mistake and gap in section 01, the seven faults in section 04, the consent items, the said-or-recommended lines, the three prompts in section 05 with the summary they run on and the two examples, the checklist, the illustrative meaning-space map whose coordinates were assigned rather than learned, and the six summary lines in Appendix C6, three of which are written wrong on purpose and labelled so on the page
+used_for.session-4: Luis Ortega and every exercise built on his file: the coded file, its key, the vendor paragraph and the breach timeline in section 01, Prompt D and the crowd, the note in Appendix D1, the audit trail, the inbox, the video call and the closing key; and every other prompt, message, record, incident and sample package in this session, all written for this lesson
 ```
