@@ -21,11 +21,11 @@ Each student sets up their own paid Claude account and clicks through every menu
 | s8 Memory | 7 | Say where each of four chats stays, history and memory, then roll them through the trays (four copies are left; the deleted chat's memory copy is one); read the memory topics and delete any that describe a client. |
 | s9 Baseline | 4 | Lock a guess, time one recurring task by hand, record the minutes outside the page. The four minutes cover choosing, guessing and recording; the task's own length is extra, and the page says so. The printable worksheet is in a closed panel that opens for printing. |
 | s10 Vocabulary | 5 | Match twelve situations to this page's twelve terms ("Lock my twelve"); the card opens with the misses marked. |
-| s11 Close | 5 | Answer four recall questions from memory, "Lock and compare" against the model answers, self-mark; a status strip shows plan, project and baseline as this sitting recorded them. Then open Case 1. |
+| s11 Close | 5 | Answer four recall questions from memory, "Lock and compare" against the model answers, self-mark; a status strip shows plan, project and baseline as this sitting recorded them. Then open Session 1. |
 
 The minutes are measured, not estimated: the words visible at load outside closed panels at 200 words a minute, plus the minutes each task and each step list states on the page (instructor decision of 2026-12-10). They sum to 80.4. The student's own timed task in section 09 is extra.
 
-The page's intro names a 56-minute path for a student short of time: sections 00, 01, 02, 03, 05, 07, 08 and 11, the ones Session 1 leans on (its four bridge items point back to 01, 02, 03, 05, 07 and 08, the work along needs the account from 00, and 11 carries the reading card for Session 1 and the link to Case 1), and 09, the baseline Session 2 asks for. The 56 is those sections' minutes: 9, 7, 6, 8, 6, 4, 7, 5 and 4. If Session 1's bridge or the reading card's place changes, re-derive the path.
+The page's intro names a 56-minute path for a student short of time: sections 00, 01, 02, 03, 05, 07, 08 and 11, the ones Session 1 leans on (its four bridge items point back to 01, 02, 03, 05, 07 and 08, the work along needs the account from 00, and 11 carries the reading card for Session 1 and the link to Session 1), and 09, the baseline Session 2 asks for. The 56 is those sections' minutes: 9, 7, 6, 8, 6, 4, 7, 5 and 4. If Session 1's bridge or the reading card's place changes, re-derive the path.
 
 The last section carries the reading card for Session 1, which is generated from `docs/next-term/readings.json`; change the file and re-run `scripts/build-readings.mjs`, never the page.
 
@@ -35,7 +35,6 @@ Ask for a hand count on each, without a poll, in the first two minutes. The page
 - The paid Claude account is signed in on the computer they will use. The page treats Pro or higher as the minimum and Free as below it (FACTS:claude-plans). Anyone without an account: the Session 1 plan menu has "No account yet" and points back to this page; use the break for one-to-one setup.
 - The course project from section 02 exists. Section 02 names it "Synthetic data only: stop if anything looks real", the name in its prediction, so that the first chat in it, before the instructions are saved, shows that Claude does not read a project's name.
 - The baseline minutes from section 09 are written down outside the page, since the page stores nothing. Session 2 section 07 asks for the number when the project starts.
-- Case 1 has been opened (section 11 links to it); Session 1 re-asks its two calls for anyone who has not.
 - Each student has read how their own Help improve Claude setting is set. The page says the plan table lists training as on unless turned off, that the privacy article names no default, and that the student's own screen is the record (FACTS:claude-plans, FACTS:claude-consumer-retention). The switch's label and default could not be read by browser on 2026-12-08 (browser-read item C05), so read it on a consumer account before the term.
 
 ## Notes for the instructor
