@@ -1,7 +1,7 @@
 # PEDAGOGY.md
 
 **Version 3.0 · 2026-12-25 · Jared Winkers**
-Instructional design standard for the lesson artifacts, case pages and course materials of BUS ADM X433.4, *AI Foundations for Financial Advisors* (UC Berkeley Extension), and for any course built on the same method. Read this file in full before building, editing or auditing any lesson file.
+Instructional design standard for the lesson artifacts and course materials of BUS ADM X433.4, *AI Foundations for Financial Advisors* (UC Berkeley Extension), and for any course built on the same method. Read this file in full before building, editing or auditing any lesson file.
 
 Version 2.0 folds in everything learned building the repo (August to October 2026) and teaching the Fall 2026 cohort (five sessions, transcripts of Sessions 1, 2, 4 and 5, two formal audits, the Canvas export, and the post-term debrief). Where v1.0 was a design hypothesis, v2.0 marks which parts survived contact with a live room and which did not.
 
@@ -29,17 +29,17 @@ This file has four kinds of content and they update at different rates.
 | `PEDAGOGY.md` (this file, repo root) | Learning design: what a lesson must do and why | Instructor; edited in Claude Code, mirrored to the Project |
 | `LESSON-DESIGN.md` | What a learner sees and does: the analogy contract, scenes, the lift, words in view, what may not be undone | Instructor; read before every redesign |
 | `ANALOGIES.md` | The register of familiar things, one row per core section, all six lessons | Instructor accepts a row; Claude Code keeps it current |
-| `MAINTAINING.md` | Repo mechanics: layout, validators, pre-push gate, purge list, case pipeline, live-console rules | Claude Code |
+| `MAINTAINING.md` | Repo mechanics: layout, validators, pre-push gate, purge list, client pipeline, live-console rules | Claude Code |
 | `EDITORIAL.md` | Prose and markup rules (A/B rules, D decisions): dashes, chips, Wolfram quotation, appendix counts | Claude Code |
-| `CASE.md` | The canonical synthetic case facts; generated extracts are injected, never retyped | Claude Code |
+| `CLIENTS.md` | The five invented clients, one per session, with the worked answers; the lessons' copies are generated from it or checked against it | Claude Code; the instructor confirms a figure |
 | `facts/FACTS.json` | Volatile external facts: model names, prices, plans, leaderboards, regulation dates | Claude Code; re-verified before each session |
 | `docs/deferred-work.md` | The single register of open work | Claude Code |
 | Canvas | Dates, deadlines, submission specs, grading | Instructor only |
 | interactive-lesson-builder skill (`references/pedagogy.md`, `component-bank.md`) | Subject-agnostic build method and component code | Skill repo; this file overrides it on course-specific parameters |
 
-**Amendment protocol.** When I change a parameter: update the §4 table, append a dated entry to §13, bump the version. When I reject an approach: log it in §13.2 with the reason so it is not re-proposed. Section numbers cited elsewhere (`CASE.md` cites §1.8, §5.3.4 and §5.5) are load-bearing: do not renumber without sweeping every citation.
+**Amendment protocol.** When I change a parameter: update the §4 table, append a dated entry to §13, bump the version. When I reject an approach: log it in §13.2 with the reason so it is not re-proposed. Section numbers cited elsewhere (`CLIENTS.md` cites §5.0) are load-bearing: do not renumber without sweeping every citation.
 
-**Companion files.** `component-bank.md` (skill) holds the 18 component families with code, interaction contracts and citations; open it before selecting components. `CASE.md` holds the case. There is no `COURSE.md`; course-specific scheduling lives in Canvas and the syllabus, and the repo deliberately carries none of it (§1.12).
+**Companion files.** `component-bank.md` (skill) holds the 18 component families with code, interaction contracts and citations; open it before selecting components. `CLIENTS.md` holds the clients. There is no `COURSE.md`; course-specific scheduling lives in Canvas and the syllabus, and the repo deliberately carries none of it (§1.12).
 
 ---
 
@@ -58,7 +58,7 @@ Violating any of these invalidates the artifact.
 9. **No browser storage APIs.** State lives in JavaScript variables and dies on reload. localStorage, sessionStorage, indexedDB and cookies are validator failures.
 10. **No section gating.** All sections scroll freely. Answer panels hide behind explicit reveal controls or the labeled Shift+U override. Components commit and reveal; they never block.
 11. **Volatile facts come from `facts/FACTS.json`, never from memory.** A model name, price, plan feature, leaderboard rank or regulation date typed from recall is a defect even when it happens to be right. Prefer tier-generic prose ("frontier tier") where the exact name is not the point, so the next release breaks fewer lines.
-12. **Lesson and case pages carry no grading, submission, due-date or LMS-name language.** Canvas is the single authority for dates, deadlines, submission specs and grades. Pages describe what good work contains and point to "the course site." The standing purge list in MAINTAINING.md enforces this.
+12. **Served pages carry no grading, submission, due-date or LMS-name language.** Canvas is the single authority for dates, deadlines, submission specs and grades. Pages describe what good work contains and point to "the course site." The standing purge list in MAINTAINING.md enforces this.
 13. **Anything touching client NPI carries the compliance frame:** firm policy governs before vendor terms, and Reg S-P service-provider oversight applies. Teach *pseudonymize, not anonymize*: a key is retained, and student-facing materials say so explicitly.
 
 ---
@@ -110,7 +110,7 @@ Each is stated with its reason, because a principle understood can be applied to
 
 **3.11 Engagement follows commitment and co-construction, not practicality alone.** *New in v2.0.* The Fall 2026 peaks, in learner turns per 10 minutes: class co-writes a prompt (S2, about 15); live skill build with the class choosing options (S1, about 14); a poll whose answer was surprising and checkable, then argument (S4 breach deadline, 8, the only learner-to-learner exchange of the term; S2 advisor fees, about 8); a numeric prediction then reveal (S5). The practical-but-narrated stretches drew near zero: the Cole IDGT walkthrough (S1, 13.5 min), the portability citation chase (S2, then 37 minutes without learner speech), the Cole anonymization walkthrough (S4, 10.8 min). Rule: an applied example is only as engaging as the decision it forces on the learner before the reveal.
 
-**3.12 Case first, with a commitment.** *New in v2.0; amended v2.1 and v3.0.* Each session opens on its signature scene (§3.15), live on arrival. The session's client follows it: about ten bullets and one question (§5.0). The finished advisor deliverable is set up as a problem, the learner commits (rank, predict, flag, hotspot) before seeing the finished version, and only then does the session teach how it was built. The case is the value proposition; the lesson is the method. A case shown without a commitment step reverts to the narrated walkthrough of §3.11.
+**3.12 Case first, with a commitment.** *New in v2.0; amended v2.1 and v3.0.* Each session opens on its signature scene (§3.15), live on arrival. The session's client follows it: about ten bullets and one question (§5.0). The learner commits (rank, predict, flag, hotspot) before the client's answer or the finished document opens, and only then does the session teach how it was built. The client is the value proposition; the lesson is the method. A case shown without a commitment step reverts to the narrated walkthrough of §3.11.
 
 **3.13 Core is what always runs; the appendix is depth.** *New in v2.0.* Each session splits into a core of about one hour that is always taught and an appendix of optional depth, filtered by an on-page control (foundational, standard, advanced). Gold links in the core point to the appendix material for that moment; every appendix section links back. Anything the session cannot afford to skip (the case opener, the retrieval bridge, the named discussion, the stated objective and closing check) is core by definition.
 
@@ -145,15 +145,15 @@ Each is stated with its reason, because a principle understood can be applied to
 | Class block | 180 min | Fixed by institution |
 | Mid-session break | 10 min, posted as a clock time | Break spent on 1:1 tech support in S2; protect it |
 | Allocated instructional minutes | 150 | 10 break, 20 reserve for transition, failure, overrun |
-| **Core minutes (v2.0)** | **About 60; Session 5 about 45** | S5 presentations take about 105 min. Core includes case opener, retrieval bridge, named discussion, objective and closing check |
+| **Core minutes (v2.0)** | **About 60; Session 5 about 45** | S5 presentations take about 105 min. Core includes the client section, retrieval bridge, named discussion, objective and closing check |
 | **Appendix minutes (v2.0)** | **Uncapped, depth-tiered** | The instructor selects live up to the 150 allocated; reported separately from core (EDITORIAL D15) |
-| **Case opener (v2.0)** | **10 to 15 min, every session, from the case page** | Replaces the cold-open ritual (§13.1) |
+| **Client section (v3.2)** | **About 10 min, every session, inside the lesson, after the main scene** | §5.0. Ten bullets, one question, the learner's answer first |
 | Retrieval bridge | About 4 min, 4 ungraded one-pick items, Sessions 2+, in core; from Session 3 at least one item from two or more sessions back | Skipped in S2 when it sat outside core |
 | **Named discussion block (v2.0)** | **15 to 20 min, one per session, in core** | All six sat in the appendix in Fall 2026; zero ran in S1 or S2 |
 | **Scenes (v3.0)** | **One steerable scene per core section, tied to a familiar thing; one of them is the signature scene and opens the lesson.** Discussions, worksheets and administrative sections only where a scene sharpens them | §3.15, §3.16. A signature scene fills its frame; the others may be smaller |
 | **Words in view (v3.0)** | **Capped per page in `scripts/scenes-baseline.json`; a first rebuild cuts 50 to 60%**, folds and lifts closed, with the meaning kept in the lift and every cut line saved in `docs/content-bank/` | §3.14, §3.17. Text had grown back after every past cut |
 | **Baseline (v3.0)** | **Scenes and word caps change only on the instructor's instruction** | A scene may fold behind a visible opener. It may not disappear |
-| Student-completed interactions | One task per section, core and appendix; **at least 6 in core (v2.0)**; no upper band | No section at zero, and a core-only run still produces. Applies to lessons and case pages, not the hub or the change record |
+| Student-completed interactions | One task per section, core and appendix; **at least 6 in core (v2.0)**; no upper band | No section at zero, and a core-only run still produces. Applies to lessons, not the hub or the change record |
 | Per-section envelope | 3 to 16 min; named discussion exempt at 20 | From skill §4 |
 | Maximum unbroken exposition | 12 min | S2 observed a 70-min gap between commitment devices |
 | **New terms per session (v2.0)** | **About 12, each defined on first use, glossary card on page** | S1 introduced about 35 |
@@ -172,34 +172,30 @@ Each is stated with its reason, because a principle understood can be applied to
 
 ---
 
-## 5. The case spine standard
+## 5. The client standard
 
-**5.0 One client and one question per session (2026-12-28).** The instructor retired the single family. Each session has its own invented client, in about ten bullets, with one planning question the session answers: Session 1 an estate, 2 a tax choice, 3 debt, 4 a business exit, 5 retirement. The client sits inside the lesson, after the main scene. Session 1 has switched (`CLIENTS.md`); the other lessons keep the Cole family until each switches, and 5.1, 5.2, 5.4, 5.6 and 5.7 describe that older arrangement. 5.3 and 5.5 still hold, with one dated exception to 5.3 item 7: a large estate is fine when the question is one short calculation, as in Session 1.
+**5.0 One client and one question per session (2026-12-28).** Each session has its own invented client, in about ten bullets, with one planning question the session answers: Session 1 an estate, 2 a Roth conversion, 3 which debt first, 4 a business exit, 5 whether the savings last. A new client each time: nobody has to remember one from an earlier week. The client sits inside the lesson, after the main scene. `CLIENTS.md` holds all five, with the worked answers. The answer may be that nothing is keyed, as in Session 4, when the client's own wishes decide.
 
-A single synthetic case runs through every session. It is the highest-leverage cohesion device available and it is cheap: it changes example nouns, not exercise mechanics.
+**5.1 One source.** The ten bullets are written once, in `CLIENTS.md`. `scripts/build-clients.mjs` places them in Sessions 2 to 5, and `scripts/test-clients.mjs` works out every answer again and compares it with the page. Never retype or paraphrase a client figure.
 
-**5.1 Byte-identical replication.** The case block in `CASE.md` is generated into every session file by the case pipeline and hash-checked (`verify-case.mjs`). Never paraphrase it per session. Drift breaks exactly the cohesion the case exists to create.
-
-**5.2 A cast is not a spine; an unresolved question is.** What makes a case load-bearing is one live technical question the sessions each fail at differently. *v4 thread (retired):* an IDGT sale of a business interest. *v5 thread (open, §15):* to be ratified with the v5 case; candidate below.
+**5.2 The question carries the session, not the cast.** Names are few and stay in one lesson. What makes a client worth the time is one live question that the session's own method can get wrong: a wrong age in a citation, an old page that outranks a new one, a file with no name in it that still points to one person.
 
 **5.3 Case selection criteria, in priority order.**
 1. **Checkable numbers over doctrinal grey areas.** Defined mechanics give a model specific things to get wrong in verifiable ways (§13.2 R2).
 2. **An internal document conflict** the retrieval corpus can surface. The best retrieval failure is a fully sourced, materially wrong answer.
-3. **Three or more professional domains** touched by one household.
-4. **Exactly three confidentiality landmines**, each a fact a real practitioner would never enter into a consumer tool.
-5. **Simplicity.** Round totals. Fewer line items, fewer names. The case is an anchor, not the subject.
+3. **One professional domain per client (2026-12-28).** The five domains are covered across the term, not inside one household.
+4. **At least one fact told in confidence**, a fact a real practitioner would never enter into a consumer tool.
+5. **Simplicity.** About ten bullets. Round totals. Fewer line items, fewer names. The client is an anchor, not the subject.
 6. **Avoid health, diagnosis and recovery details** where a business or family-dynamics fact does the same work (§13.2 R8).
-7. **Audience fit (v2.0).** The case sits at or below the median learner's practice: a household the least experienced student could plausibly serve within a year. A case the room cannot parse cannot teach verification, because nobody can tell what is wrong (§13.2 R9).
+7. **Audience fit (v2.0).** The case sits at or below the median learner's practice: a household the least experienced student could plausibly serve within a year. A case the room cannot parse cannot teach verification, because nobody can tell what is wrong (§13.2 R9). A large estate is fine when the question is one short calculation, as in Session 1.
 
-**5.4 Escalating artifact chain, now case pages.** Each session's case page delivers one finished artifact; later cases may consume earlier ones. Every case page ships its own facts and a fallback so a student who missed a session is not stranded.
+**5.4 No chain between clients (2026-12-28).** A session never needs an earlier session's client. A student who missed a week loses nothing.
 
-**5.5 The case is a classroom anchor, never the assignment substrate.** State it wherever the case is introduced. Students build on their own recurring tasks with their own synthetic data; a shared case would make peer handoff artificial (§13.2 R5).
+**5.5 The client is a classroom anchor, never the assignment substrate.** Say it where the client is introduced. Students build on their own recurring tasks with their own synthetic data; a shared case would make peer handoff artificial (§13.2 R5).
 
-**5.6 Case pages are a separate component (v2.0).** One page per session (`cases/case-N.html`), visually distinct from lesson pages (a case-file identity), with this order: case brief and facts; the learner's commitment; the finished deliverable (labeled synthetic and AI-assisted, with model and capture date); how it was built (prompt, model tier and why, verification steps, one failure caught, human-judgment points); a short check; a "Continue to the lesson" link. Lesson pages keep their session > section scroll format. *Amended v2.1:* each lesson's case opener carries the case page's commitment and, behind its reveal, the finished deliverable, generated from the case page so the two cannot drift. The case page remains the pre-class reading and the fuller record: how it was built, and the check.
+**5.6 No separate case pages (2026-12-28).** Everything about a client is in the lesson. A finished document is a closed fold with its question first, and is labelled as a captured run, with model and date, or as illustrative, written for the page. An illustrative example is never called a model's output.
 
-**5.7 Renaming versus replacing (v2.0).** A case may keep its family name while every fact changes. When it does, every retired fact, entity and figure joins the purge list so no old fact survives anywhere served. Current state: Cole household v5 (Meg and David Cole, pre-retiree couple, about $2.45M investable, two children, an aging parent); v4 (IDGT sale, about $30M) retired.
-
-*v5 candidate thread (not ratified):* "How much should the Coles convert to Roth, and when, before RMDs and IRMAA bite?" S1 misses a fact at intake (the stale beneficiary designation); S2 cites a wrong RMD age or rule; S3 retrieves a 2024 memo that contradicts a current plan feature; S4 asks what was logged and what was pseudonymized.
+**5.7 Replacing a client.** Change `CLIENTS.md`, rebuild, run `test-clients`, then read the lesson, its polls, its run sheet and its teaching aid for the old name. A retired client joins the check in `test-clients.mjs` that no served page names them. The Cole family (versions 4 and 5, 2026-08 to 2026-12) is retired; the last commit that serves it whole is `c8d9a65`.
 
 ---
 
@@ -240,9 +236,9 @@ Full specs and code are in the skill's `component-bank.md`. Selection rules:
 | Check | Method | Pass condition |
 |---|---|---|
 | Gating removed | grep lock classes and unlock handlers | Zero |
-| Retired case names and facts purged | purge list grep over hub, lessons, cases, instructor notes | Zero |
+| Retired case names and facts purged | purge list grep over hub, lessons, instructor notes | Zero |
 | Grading/submission/LMS language | Tier A/B purge greps | Zero new hits |
-| Case block integrity | `verify-case.mjs` hash check; `verify-migration.mjs` | Exit 0 |
+| Clients | `build-clients.mjs --check`; `test-clients.mjs` recomputes every answer | Exit 0 |
 | Volatile facts | `verify-facts.mjs` (retired values, stale reverify dates, dangling FACTS ids) | Exit 0 |
 | Sources and chips | `verify-sources.mjs`, editorial checks | Exit 0, no new failures |
 | Interaction count | count `data-task` roots per section | ≥6 in core, ≥1 per section (§4) |
@@ -251,7 +247,7 @@ Full specs and code are in the skill's `component-bank.md`. Selection rules:
 | Rendered arithmetic | recompute every on-page number independently | Matches |
 | Charts | render pass | No NaN, undefined, or empty axes |
 | DOM and interaction logic | jsdom or headless Chromium | All handlers bind |
-| Visual | Playwright screenshot pass | Layout intact; case pages visibly distinct from lessons |
+| Visual | Playwright screenshot pass | Layout intact at desktop and phone width |
 | **Derived thresholds after any content swap** | re-derive from the new content | Never assume old thresholds carry |
 | Validator baselines | compare against prior run | Moved only on explicit instruction |
 
@@ -347,9 +343,9 @@ The lesson files and Canvas are one system. Check these every build.
 
 **12.2 Surface routing.** The Claude Project is the deliberation, verification, research and prompt-authoring surface; it also owns syllabus, Canvas and .docx/.pptx artifacts. Claude Code owns everything in the repo. A request to edit a repo artifact from the Project becomes a Claude Code prompt, not an edit.
 
-**12.3 Session-build isolation.** Build one session per pass; audit all at once. Cohesion lives in `CASE.md` and `FACTS.json`, not in context.
+**12.3 Session-build isolation.** Build one session per pass; audit all at once. Cohesion lives in `CLIENTS.md`, `ANALOGIES.md` and `FACTS.json`, not in context.
 
-**12.4 Shared components are built once** and reused byte-identically (discussion block, retrieval bridge, case viewer, live-console fences).
+**12.4 Shared components are built once** and reused byte-identically (discussion block, retrieval bridge, client panel, live-console fences).
 
 **12.5 Deliverable formats.** Curriculum artifacts ship as files. Analysis stays in chat unless longer than about a page. Copy-paste prompts ship as Markdown, never .docx (smart-quote corruption).
 
@@ -421,6 +417,7 @@ Append-only. Never delete an entry; supersede it with a newer dated one.
 | 2026-12-28 | **Scenes never lock** (§9.6, `LESSON-DESIGN.md` §4) | Instructor decision: a lock stops people from being drawn in |
 | 2026-12-28 | **One page with an optional class view** (`DESIGN.md`) | Instructor decision. Amends R18: it is the same page with larger type and fewer words, not a separate presenter page |
 | 2026-12-28 | **Every activity and scene has a reset** (`LESSON-DESIGN.md` §4) | Instructor decision: in a live class they must be able to go back |
+| 2026-12-28 | **The family and its case pages are gone from every lesson** (§5, §3.12, §4) | Instructor decision: way too much text and too complex. Ten bullets and one question fit inside the lesson |
 
 ### 13.2 Rejected and reversed: do not re-propose
 
@@ -459,6 +456,7 @@ Append-only. Never delete an entry; supersede it with a newer dated one.
 | 2.2 | 2026-12-25 | §1.8(b) names both console hosts; §3.4 and the §4 bridge row restated; §4 break and reserve row corrected to 10 and 20; §4 interaction rows folded into one. Three §13.1 entries. Section numbers cited elsewhere preserved. |
 | 3.0 | 2026-12-25 | The through-line. New §3.15 (teach the new through the known, by hand), §3.16 (steer it or cut it), §3.17 (words are found, not faced). §2 gains what adults bring. §3.12, §9.1, §9.2, §9.6 open on the signature scene. §4 gains three rows: scenes, words in view, baseline. §6 starts from the familiar thing. §7 allows one inlined 3D library. §8 gains the scenes check and drops a stale count. §13.1 six entries, §13.2 R18 to R20. No §1 line changed; no section renumbered. |
 | 3.1 | 2026-12-28 | §5.0 one client per session; §3.12, §9.0, §9.1, §9.6 follow it; scenes never lock; reset and class view. Four §13.1 entries, R9 and R18 amended. No section renumbered. |
+| 3.2 | 2026-12-28 | §5 rewritten for five short clients: one source, one domain each, no chain, no case pages. §3.12, the §4 client row, §8 and §12.3 follow it. One §13.1 entry; §15 items 3 and 10 closed. No section renumbered. |
 
 ---
 
@@ -468,11 +466,11 @@ Do not treat any of these as settled; ask before acting on them.
 
 1. **Small-N calibration of §4 and §9.** Parameters were written for N≈20 (the S2 audit called the protocol possibly "the wrong instrument for an eight-person room"). Interaction counts, split-the-room means and two-per-side defence may need N≈8 variants.
 2. **Validator semantics for core/appendix.** The skill validator sums 150 minutes exactly; v2.0 targets core about 60 with an uncapped appendix. The timing table and validator V5 need a core-sum rule before the next build passes cleanly.
-3. **The v5 case's unresolved question** (§5.2). Candidate thread written in §5.7; not ratified.
+3. *Closed 2026-12-28.* The family's open question went with the family (§5.0).
 4. **Interaction count as the parity metric.** A one-click reveal and a five-minute sandbox still count equally. No weighted measure yet.
 5. **Async density band.** Session 0.1 is now self-paced. It needs its own density figure and a component-substitution rule (no vote → revote).
 6. **Confidence-label read-aloud.** Amended to once per body block (§9.2); never observed live in Fall 2026. Validate next term.
 7. **Poll decision rules.** Designed but rarely fired; record which fire next term and prune.
 8. **Student sentiment evidence.** Fall 2026 evaluations, typed polls and chat exports were not in the evidence set; "Session 1 was too advanced" rests on instructor recall. Collect them next term.
 9. **Skill alignment.** The interactive-lesson-builder skill's `pedagogy.md` (v3.1) diverges from this file on the cold open, discussion placement, poll quota and timing semantics. Either update the skill to defer to the repo's `PEDAGOGY.md` on course parameters, or keep both and let §0 precedence decide.
-10. **Spoiler covers.** v1.0's open item: reveal controls plus Shift+U have served without them. Propose closing unless a case page needs one.
+10. **Spoiler covers.** v1.0's open item: reveal controls plus Shift+U have served without them. *Closed 2026-12-28:* no case page is left to need one.

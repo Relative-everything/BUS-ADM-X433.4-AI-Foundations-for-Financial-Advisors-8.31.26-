@@ -12,19 +12,18 @@ something the learner already knows, worked by hand. Earlier rounds kept undoing
 | `PEDAGOGY.md` | Learning design: what a lesson must do and why. §1 non-negotiables win; §4 parameters next. Instructor-owned. |
 | `LESSON-DESIGN.md` | What a learner sees and does: the analogy contract, scenes, the lift, word caps, and §8, what may not be undone. |
 | `ANALOGIES.md` | The familiar thing for each core section, all six lessons. Update the row with the scene. |
-| `MAINTAINING.md` | Repo mechanics: layout, validators, the pre-push gate, the purge list, the case and sources pipelines, the live-console rules. |
+| `MAINTAINING.md` | Repo mechanics: layout, validators, the pre-push gate, the purge list, the client and sources pipelines, the live-console rules. |
 | `EDITORIAL.md` | Prose and markup rules: dashes (D1: no new em dashes), chips, quotation, the editorial baseline and its ratchets. |
-| `CASE.md` | The canonical synthetic Cole household (v5.0). Generated extracts are injected; never retype a figure. |
-| `CLIENTS.md` | One client per session, each with one question. Session 1 has Frances Doyle; a lesson listed here carries no Cole material. |
+| `CLIENTS.md` | The five invented clients, one per session, each with one question and a worked answer. Edit here and run `build-clients`; never retype a figure. The Cole family is retired: no served page may name it. |
 | `facts/FACTS.json` | Every volatile external fact. Cite with `data-fact`; re-verify the week before each session. |
 | `SOURCES.md` | Every cited source. Footers are generated from it; `last_verified` is written only by a human at a terminal. |
 | `docs/deferred-work.md` | The single register of open work. Off-site term tasks live in `instructor-notes/term-start-checklist.md`. |
-| `docs/design/meridian/` | The Meridian design system, applied to all 13 styled pages on 2026-11-16: design rules, the style sheets the STYLE fence is built from (`assets/`), the outline script and its commit map, the migration record and the audits. |
+| `docs/design/meridian/` | The Meridian design system, applied to every styled page on 2026-11-16: design rules, the style sheets the STYLE fence is built from (`assets/`), the outline script and its commit map, the migration record and the audits. |
 
 Working rules that bite most often:
 
-- Served pages (`index.html`, `session-*/index.html`, `cases/*.html`) carry no grading, due-date, submission or LMS language, no text addressing the instructor, no browser storage, and no external request beyond Google Fonts and the opt-in live console.
-- Never edit inside a generated or versioned fence (`STYLE`, `CASE`, `SOURCES`, `READINGS`, appendix regions, `LM`/`LMBOX`/`LMSTYLE`). Change the source and regenerate; the console fences are byte-paired between Sessions 1 and 4.
+- Served pages (`index.html`, `session-*/index.html`) carry no grading, due-date, submission or LMS language, no text addressing the instructor, no browser storage, and no external request beyond Google Fonts and the opt-in live console.
+- Never edit inside a generated or versioned fence (`STYLE`, `CLIENT`, `CLIENTFILE`, `SOURCES`, `READINGS`, appendix regions, `LM`/`LMBOX`/`LMSTYLE`). Change the source and regenerate; the console fences are byte-paired between Sessions 1 and 4.
 - Run the gate before pushing: `NODE_PATH=$(npm root -g)` plus the skill path variables, then every `verify-*`, `test-*`, `build-* --check` script in `scripts/`, `docs/next-term/checks.mjs`, `verify-browser.mjs`, and `docs/design/meridian/test-outline.mjs`. MAINTAINING lists what is red by design.
 - Never remove or hide a scene, raise words in view, or change `scripts/scenes-baseline.json` without the instructor's say-so. A trim, a fact pass or a minutes change is not say-so.
 - Record every substantive change in `CHANGELOG.md` and rebuild `changelog/index.html`; every judgment call in `docs/next-term/DECISIONS.md`; every open item as a register row.

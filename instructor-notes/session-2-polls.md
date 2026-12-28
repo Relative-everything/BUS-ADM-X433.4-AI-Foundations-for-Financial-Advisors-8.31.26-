@@ -25,10 +25,10 @@ Four polls, each launched before the on-page step it mirrors. Build and test all
 
 ## Poll 4
 - **Section:** `s12d`, opens Phase one, ahead of the sealed vote. **Format:** single choice, the advisor-fee poll. **Zoom:** Single choice, four answers.
-- **Question:** A household with $2,446,000 to invest takes 30 hours of planner time a year. Which pay arrangement pays the planner the most per hour worked?
-- **Options:** A. $300 an hour / B. 1% of assets, $24,460 a year / C. A flat $12,000 annual retainer / D. About the same: it averages out.
-- **Expected:** B, about $815 an hour against $300 (A) and $400 (C). With 6 hours saved, B rises to about $1,019, C to $500, and A stays at $300 an hour on $1,800 less revenue. The 1%, $300 and $12,000 and $2,446,000 are hypotheticals. No FACTS record covers fee models; the answer rests on the stated inputs.
-- **Rule:** If more than half pick B, thirty seconds on the arithmetic, then the vote. If more than a third pick A or D, divide $24,460 by 30 on the board and ask who keeps the six hours under each arrangement. If one option passes three quarters, cap the fee exchange at three minutes.
+- **Question:** A household with $2,400,000 to invest takes 30 hours of planner time a year. Which pay arrangement pays the planner the most per hour worked?
+- **Options:** A. $300 an hour / B. 1% of assets, $24,000 a year / C. A flat $12,000 annual retainer / D. About the same: it averages out.
+- **Expected:** B, $800 an hour against $300 (A) and $400 (C). With 6 hours saved, B rises to $1,000, C to $500, and A stays at $300 an hour on $1,800 less revenue. The 1%, $300 and $12,000 and $2,400,000 are hypotheticals. No FACTS record covers fee models; the answer rests on the stated inputs.
+- **Rule:** If more than half pick B, thirty seconds on the arithmetic, then the vote. If more than a third pick A or D, divide $24,000 by 30 on the board and ask who keeps the six hours under each arrangement. If one option passes three quarters, cap the fee exchange at three minutes.
 - **Provenance:** Reused from Fall 2026 (Session 2, the compensation poll, one of the term's two best openers) in subject and form. The Fall wording was not saved and it had no reveal; the room agreed within a minute. This version adds the reveal and the cap.
 
 ## Bridge poll (optional)

@@ -141,7 +141,7 @@ def convert_page(html):
 
 def pages(root):
     out = ['index.html'] + sorted(d + '/index.html' for d in os.listdir(root) if d.startswith('session-'))
-    return out + sorted('cases/' + f for f in os.listdir(os.path.join(root, 'cases')) if f.endswith('.html'))
+    return out
 
 if __name__ == '__main__':
     args = sys.argv[1:]

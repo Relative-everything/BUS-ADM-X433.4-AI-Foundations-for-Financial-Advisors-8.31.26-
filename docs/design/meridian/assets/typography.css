@@ -61,7 +61,7 @@ section.slide{padding:clamp(44px,6vw,74px) 0;border-bottom:1px solid var(--line)
 #topbar[data-outline-bar]~.topbar-case a.casebtn{background:var(--surface);color:var(--primary);border-color:var(--primary)}
 #topbar[data-outline-bar]~.topbar-case a.casebtn:hover{background:var(--primary-bg)}
 #outlineToggle{display:none}
-/* Case panel: placed, sized and coloured by the CASE span (scripts/inject-case.mjs) */
+/* Case panel: placed, sized and coloured by the CLIENT span (scripts/build-clients.mjs) */
 #caseModal{position:fixed;display:none;overflow:auto}
 #caseModal.open{display:block}
 /* Outline sidebar: labelled sections, earned checks, core-time meter.

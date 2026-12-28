@@ -2,7 +2,8 @@
 
 The clients the lessons use, one per session, each with one question. Hand-edited. `scripts/test-clients.mjs`
 recomputes every figure below and fails if a lesson disagrees. All of them are invented: no real client, and nothing
-that could point to one (PEDAGOGY 5.0). A lesson that has its client here carries no Cole material.
+that could point to one (PEDAGOGY 5.0). Until 2026-12-28 one family,
+the Coles, ran through every session; no served page names it now.
 
 Tax figures are kept in `facts/FACTS.json`, with their sources, and change each year.
 
@@ -86,7 +87,7 @@ The ten lines on the page, exactly:
 - She asks: "Which one do I pay off first?"
 
 **The answer:** the card. Every order pays $1,120 a month. Card first takes 23 months and $3,331 of interest; the loan first
-24 months and $3,814; the car first 24 months and $4,775. Interest is added monthly, and a cleared debt's payment moves to the
+24 months and $3,814; the car first, with the card last, 24 months and $4,775. Interest is added monthly, and a cleared debt's payment moves to the
 next one.
 
 **What only she can decide:** whether to build a small cash cushion first.

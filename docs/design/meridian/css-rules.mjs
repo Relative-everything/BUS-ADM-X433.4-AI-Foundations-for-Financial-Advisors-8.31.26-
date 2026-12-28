@@ -25,8 +25,7 @@ export const END = '/* STYLE:END */';
 
 export function pages(root = REPO) {
   return ['index.html',
-    ...readdirSync(root).filter(d => /^session-/.test(d)).sort().map(d => d + '/index.html'),
-    ...readdirSync(join(root, 'cases')).filter(f => f.endsWith('.html')).sort().map(f => 'cases/' + f)];
+    ...readdirSync(root).filter(d => /^session-/.test(d)).sort().map(d => d + '/index.html')];
 }
 
 export function fenceCss(html) {
@@ -37,7 +36,7 @@ export function fenceCss(html) {
 
 export function localRegions(html) {
   const out = [];
-  const caseA = html.indexOf('<!-- CASE:BEGIN'), caseB = html.indexOf('<!-- CASE:END');
+  const caseA = html.indexOf('<!-- CLIENT:BEGIN'), caseB = html.indexOf('<!-- CLIENT:END');
   const re = /<style\b[^>]*>([\s\S]*?)<\/style>/gi;
   for (let m; (m = re.exec(html));) {
     const bodyStart = m.index + m[0].indexOf('>') + 1, bodyEnd = bodyStart + m[1].length;

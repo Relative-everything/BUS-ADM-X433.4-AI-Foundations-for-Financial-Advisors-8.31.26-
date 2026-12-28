@@ -16,7 +16,7 @@
  * Marking runs highest priority first and never overwrites an earlier claim, so
  * a nested span keeps the outer region. Order:
  *
- *     R6  injected CASE span        (owned by verify-case.mjs; read, never assert)
+ *     R6  generated client panel    (owned by build-clients.mjs; read, never assert)
  *     R10 captured transcripts      (verbatim third-party output; Class A2)
  *     R11 byte-shared boilerplate   (excluded from per-file consistency rules)
  *     R4  CSS                       (owned by verify-style.mjs)
@@ -111,9 +111,9 @@ export function classify(text) {
     for (let i = s; i < Math.min(e, text.length); i++) if (at[i] === 0) at[i] = id;
   };
 
-  /* R6 — the injected CASE span, sentinel to sentinel, inclusive. */
+  /* R6: the generated client panel, sentinel to sentinel, inclusive. */
   {
-    const rx = /<!--\s*CASE:BEGIN[\s\S]*?CASE:END[^>]*-->/g;
+    const rx = /<!--\s*CLIENT:BEGIN[\s\S]*?CLIENT:END[^>]*-->/g;
     let m; while ((m = rx.exec(text))) claim(m.index, m.index + m[0].length, 'R6');
   }
 

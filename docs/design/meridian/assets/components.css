@@ -353,8 +353,6 @@ svg.ch .deadzone{fill:var(--warn);opacity:.055}
 /* ---- promoted from the pages ---- rules that two or more pages carried word for word, moved here in step 1
    of the Meridian restyle and converted to tokens in step 2 by restyle-local.py. Page order is kept; an
    @media rule keeps its condition. */
-.cole-flow{max-width:100%;overflow-x:auto}
-.cole-flow svg{max-width:100%;height:auto}
 .mins{background:var(--gold-bg);color:var(--gold);border-radius:var(--radius-sm);padding:3px 8px;letter-spacing:.09em}
 .tg.on .knob{left:21px}
 .mpanel.has{background:var(--on-bg)}

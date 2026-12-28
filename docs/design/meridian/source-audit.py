@@ -19,7 +19,7 @@ render-audit.mjs.
 import difflib, os, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 ref = sys.argv[sys.argv.index('--ref') + 1] if '--ref' in sys.argv else open(os.path.join(HERE, 'FREEZE_REF')).read().strip()
-pages = ['index.html'] + sorted(d + '/index.html' for d in os.listdir(REPO) if d.startswith('session-')) + sorted('cases/' + f for f in os.listdir(os.path.join(REPO, 'cases')) if f.endswith('.html'))
+pages = ['index.html'] + sorted(d + '/index.html' for d in os.listdir(REPO) if d.startswith('session-'))
 UNDO = {'session-2/index.html': [("var(--muted)')+';font-family:JetBrains Mono,monospace", "var(--off)')+';font-family:JetBrains Mono,monospace", 3),
                                  ('<span class="dbmk" style="flex:none;color:var(--muted);', '<span class="dbmk" style="flex:none;color:var(--off);', 1),
                                  ("mk.style.color=on?'var(--on)':'var(--muted)';", "mk.style.color=on?'var(--on)':'var(--off)';", 1),

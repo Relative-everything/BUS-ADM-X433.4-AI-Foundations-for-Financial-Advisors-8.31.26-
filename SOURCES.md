@@ -3,8 +3,7 @@
 **Hand-edited. This file is the source of truth for every citation in the
 corpus, and it is not scraped** (D8). `scripts/build-sources.mjs` parses it,
 `scripts/inject-sources.mjs` writes the footer of every lesson from it, and
-`scripts/verify-sources.mjs` reports the same three failures `verify-case.mjs`
-reports, in the same words: **no sentinels**, **block was hand-edited**,
+`scripts/verify-sources.mjs` reports three failures: **no sentinels**, **block was hand-edited**,
 **stale against the current build**.
 
 **One record per work, not per citation.** A work cited by four lessons has one
@@ -58,7 +57,8 @@ chip-exempt set equals the checker's, so the two cannot drift apart:
 > `disclose_on_page: false`.** The flag makes the renderer print the record's
 > `scope` verbatim, and their `scope` is written to the maintainer — it ends in
 > an instruction in capitals about chips. That belongs in this register and not
-> in a footer a student reads. `src-case` is the one record the flag is for.
+> in a footer a student reads. `src-case`, the old family file, was the one record the
+> flag was for; it left with that file on 2026-12-28, and the flag stays for the next one.
 
 ---
 
@@ -74,7 +74,7 @@ find the reason.
 |---|---|---|---|
 | `src-wolfram` | 1, 2, 3, 4 | two date formats (`14 February` / `February 14`), two title capitalisations, publisher named in 2 of 4, `<b>` vs `<em>`, anchor nested differently, confidence chip in 2 | **session-2's identity, session-1's completeness.** Author-date-title-publisher, sentence case for the title as the essay itself sets it, publisher named. The four `used_for` clauses are all kept: they name genuinely different sections of one essay |
 | `src-aa` | 1, 2, 4 | **three different index versions and three different dates**: unversioned "as of 28 July 2026"; `v4.1.1` "retrieved August 2026"; `v4.1` "13 August 2026" | **NOT arbitrated. Recorded as a divergence and escalated to `DATA-PULL.md`.** A later version string carrying earlier data is not a formatting difference, it is a data-integrity finding. See `DATA-PULL.md` PULL-001 to PULL-003 |
-| `src-case` | 1, 2, 3, 4 | four descriptions of the same synthetic household, three with a chip and one without | **session-3's, which is the fullest** and names what the case actually supplies. The others said less about the same thing |
+| `src-case` | 1, 2, 3, 4 | four descriptions of the same synthetic household, three with a chip and one without | **session-3's, which is the fullest** and names what the case actually supplies. The others said less about the same thing. *Record removed 2026-12-28 with the family file.* |
 | `src-finra2409` | 1, 3, 4 | link present in 2 of 3; `Used for:` present in 2 of 3; session-3 gives the issue date and the others do not | **session-3's date, session-1's link and scope.** No field was dropped: the union is well defined because none of the three contradicts another |
 | `src-magesh` | 2, 3, 4 | volume and page in 2 of 3; title capitalisation differs; session-4 alone gives `Used for:` | **session-3's bibliographic precision** (`22(2), 216`), session-4's `used_for`. Title in the journal's own capitalisation |
 | `src-pricing` | 1, 2 | `retrieved 28 July 2026` against `retrieved August 2026` | **`2026-07-28`, the specific date.** "August 2026" is not a retrieval date, it is a month. The divergence is itself a `DATA-PULL.md` entry: two retrievals of a moving target under one key |
@@ -116,27 +116,6 @@ used_for.session-4: the temperature passage in "It's Just Adding One Word at a T
 used_for.session-5: the temperature passage in "It's Just Adding One Word at a Time", behind the sampled-differently failure type (Appendix E1); also named on the reading card as a reading to keep
 used_for.session-0.1: the Session 1 reading card (the assigned sections)
 last_retrieved.session-3: 2026-12-08
-```
-
-## src-case
-
-```source
-title:          The Cole household
-author:         not applicable
-publisher:      Constructed for this course as a classroom anchor, BUS ADM X433.4
-link:           not applicable
-published:      not applicable
-last_retrieved: not applicable
-last_verified:  not applicable
-confidence:     L
-kind:           case
-moving_target:  false
-disclose_on_page: true
-scope:          Entirely synthetic. Every figure, document and family fact is invented, including the 2011 wills, the 2009 beneficiary form and the 2024 Roth conversion memorandum. Not based on any client, living or dead.
-used_for.case-3: the household, the six-turn transcript and the three passages cut from it before it reached the tool, the two prompts and the checked list, the model's task list and email, the advisor's corrected versions, the seventeen statements checked against the turns, the second-look prompt, the six comparison rows and the five sentences in the check, all written for this page and synthetic
-used_for.case-2: the household facts behind the page, the exercise draft's four statements, the advisor's log, the pack and the prompts, all written for this page and synthetic
-used_for.case-4: the household, the review prep note, its pseudonymized copy and key, the three packs, the vendor and incident scenarios and every figure checked against the case file, all written for this page and synthetic
-used_for.case-5: the household file read from Parts C, D and F, the five-step workflow and its SKILL.md, the one-pager, the four log rows and the counts in them, the ten statements checked, the cost estimate for the 24 drafts and the four next-step options in the check, all written for this page and synthetic
 ```
 
 ## src-aa
@@ -232,10 +211,6 @@ figures.session-2: the Sonnet 5.5, Opus 5.5 and Fable 5.2 input and output rates
 used_for.session-4: the per-million-token API price of the smallest Claude model, $0.10 in and $0.50 out for a prompt up to 100K tokens, on the firm tag of the ladder (Appendix D2) and in the cost line under the live API box
 last_retrieved.session-4: 2026-10-11
 figures.session-4: input $0.10 and output $0.50 per million tokens for prompts up to 100K tokens, output at five times input (FACTS claude-api-price-haiku-5-5 and claude-output-input-ratio, read in full 2026-10-11)
-used_for.case-3: the Haiku 5.5, Sonnet 5.5, Opus 5.5 and Fable 5.2 input and output rates in the tier table, and the five-to-one output-to-input ratio behind the cost estimate for the two drafts
-used_for.case-2: the Haiku 5.5, Sonnet 5.5, Opus 5.5 and Fable 5.2 input and output rates, and the five-to-one output-to-input ratio, behind the cost estimate for the three captures
-used_for.case-4: the Haiku 5.5, Sonnet 5.5, Opus 5.5 and Fable 5.2 input and output rates, and the five-to-one output-to-input ratio, behind the cost estimate for the three captures
-used_for.case-5: the Haiku 5.5, Sonnet 5.5, Opus 5.5 and Fable 5.2 input and output rates in the tier table, and the five-to-one output-to-input ratio behind the per-draft cost estimate
 ```
 
 ## src-context-windows
@@ -311,8 +286,6 @@ used_for.session-1: that nonpublic personal information is the client informatio
 used_for.session-4: what counts as nonpublic personal information (section 02); that the firm oversees the vendor (Appendices D2 and D3); the written incident response program, the 30-day notice and the 72-hour policy sentence (sections 03 and 07)
 used_for.session-3: the privacy notice, and the rule text quoted in Appendix C9 as obligations owed apart from any note-taker and taught in Session 4: the written incident response program, 17 CFR 248.30(a)(3); the 30-day customer notice and the Attorney General's delay, 248.30(a)(4)(iii); the 72-hour sentence the firm's policies must secure from a service provider, 248.30(a)(5)(i)
 used_for.session-5: the firm's duty to oversee its service providers, which this lesson applies to an AI vendor under contract, behind the note-taker's Where answer (Appendix E9)
-used_for.case-4: the two quoted sentences, 17 CFR 248.30(a)(4)(iii) and 248.30(a)(5)(i), and the written incident response program at 248.30(a)(3), behind questions 3a and 3b, the basis sort on Document 4D, the check-log note and the capture c1 line on when the 72 hours count, and the three closing numbers
-used_for.case-5: that the firm's written policies and procedures must be reasonably designed to require oversight of its service providers, 17 CFR 248.30(a)(5)(i), which this case applies to an AI vendor under contract (section 4, the note in the household-file fold)
 ```
 
 ## src-secpri
@@ -337,7 +310,6 @@ figures.session-3: the no-legal-force statement, read in the document on 2026-11
 used_for.session-4: the fiscal 2027 examination priorities covering AI and Regulation S-P, which state that they have no legal force or effect (§02); that an AI use policy is an examination expectation named in no rule (Appendix D2, §04, §07); its line on AI-generated phishing and deepfake voice and video (Appendix D9)
 last_retrieved.session-4:2026-12-07
 figures.session-4: the no-legal-force statement and the §VII.A.2 wording, read in the document on 2026-11-14 (FACTS sec-exam-priorities-status and ai-policy-requirement)
-used_for.case-5: that the firm's compliance policies, Regulation S-P and Rule 204-2 recordkeeping govern AI use (FACTS ai-policy-requirement), behind the line that the firm's written policy decides first whether a tool and plan may see client data (section 4, the note in the household-file fold)
 ```
 
 ## src-kalai
@@ -1070,7 +1042,6 @@ kind:           assigned_reading
 moving_target:  false
 scope:          A checklist for CFP professionals using generative AI: safeguard confidentiality, including using pseudonyms and anonymisation to remove confidential information before uploading; verify the accuracy of output; confirm the platform stores output in compliance with recordkeeping rules; confirm the vendor commits to notice of data breaches; and keep professional judgment with the professional.
 used_for.session-4: using pseudonyms and removing identifying details before upload (§02, Appendix D1)
-used_for.case-4: pseudonyms, and confidential information removed, before upload, behind the plan matrix and the replacement step
 used_for.session-3: the Session 4 reading card (the assigned reading on the reading card)
 ```
 
@@ -1134,7 +1105,6 @@ retrieval_note: Opened directly on 2026-09-27: the Commercial Terms (effective 1
 used_for.session-4: the consumer training clause and its opt-out, and the business plans' exclusion from training (Appendices D2 and D3), and the Commercial Terms' exclusion of training behind a Claude API key in the Live API box (above section 00)
 used_for.session-1: the Commercial Terms' exclusion of training behind a Claude API key, in the live model console (above §01)
 used_for.session-5: the consumer training default behind the chat assistant's Where answer (Appendix E9)
-used_for.case-4: the consumer training clause and its opt-out, and the business plans' exclusion from training under the Commercial Terms, behind the second commit question and the vendor table
 used_for.session-0.1: what the model training setting decides, that Anthropic may use chats for training unless you opt out, and that you change it in your Privacy Settings (section 00)
 last_retrieved.session-0.1: 2026-12-08
 figures.session-0.1: training "unless you opt out of training through your account settings" (Consumer Terms) and "You can change your choice in your Privacy Settings at any time." (the 28 August 2025 news post), both read in full 2026-12-08 (findings/P5-batch-1.md); the plan list and the setting's name are cited to src-claude-pricing and FACTS claude-consumer-retention, not to this record; no default stated
@@ -1244,10 +1214,6 @@ figures.session-1: context window of 1M tokens on Fable 5.2, Opus 5.5, Sonnet 5.
 used_for.session-4: the 1M-token context window of the current Claude models, on the context-window card of the then-and-now deck (Appendix D5)
 last_retrieved.session-4: 2026-10-11
 figures.session-4: 1M tokens of context on the current Claude models, about 555,000 words (FACTS claude-context-window, read in full 2026-10-11)
-used_for.case-3: the words-per-token rule of thumb, about 555,000 words to the million tokens, behind the cost estimate for the two drafts
-used_for.case-2: the words-per-token rule of thumb, about 555,000 words to the million tokens, behind the cost estimate for the three captures
-used_for.case-4: the words-per-token rule of thumb, about 555,000 words to the million tokens, behind the cost estimate for the three captures
-used_for.case-5: the words-per-token rule of thumb, about 555,000 words to the million tokens, behind the per-draft cost estimate
 ```
 
 ## src-personalization
@@ -1314,7 +1280,6 @@ figure_class:   vendor_policy
 recheck_before: every teaching of session-4 Appendix D2
 scope: Article 5722486: "When you use our services for individuals (Free, Plus, Pro), we may use your content to train our models. You can choose whether your conversations help improve our models. To opt out, turn off Improve the model for everyone under Settings > Data controls in ChatGPT"; "By default, we don't use inputs or outputs from ChatGPT Business, ChatGPT Enterprise, ChatGPT Edu, or our API to improve our models." The article does not use the words "on by default". Retention is on article 8983778, Chat and file retention in ChatGPT: "Regular and archived chats remain saved to your account until you delete them or an applicable workspace retention policy removes them."; a deleted chat is scheduled "for permanent deletion from its systems within 30 days", with stated exceptions; a temporary chat may be kept "for up to 30 days for safety purposes". Every one of these is a term the vendor can change without notice.
 used_for.session-4: ChatGPT's consumer training switch and the business plans' exclusion from training (Appendix D2)
-used_for.case-4: ChatGPT's consumer training setting and the business plans' exclusion from training, in the vendor table of the reveal
 used_for.session-1: that ChatGPT consumer content may be used for training unless the setting is turned off, in the other-assistants table (Appendix A7)
 ```
 
@@ -1396,7 +1361,6 @@ figure_class:   vendor_policy
 recheck_before: every teaching of session-4 Appendix D2
 scope: The control is named "Gemini History". Help answer 13278892: "If you're 18 or over, History is on by default." and "Gemini history older than 18 months is auto-deleted by default."; the hub: "You can change your auto-delete setting in Gemini History from the default of 18 months to 3 months, 36 months, or indefinite." With History off: "future chats will still be saved for around 2 months". "If History is off and you don't submit feedback, Google also does not use your future chats to train generative AI models." Reviewed chats "are retained for up to three years". The hub warns: "Please don't enter confidential information that you wouldn't want a reviewer to see or Google to use to improve our services".
 used_for.session-4: Gemini History on by default for adults, the 18-month auto-delete, human review and the three-year keep of reviewed chats, and around two months with History off (Appendix D2)
-used_for.case-4: Gemini History, the 18-month auto-delete and around two months with History off, in the vendor table of the reveal
 ```
 
 ## src-gemini-workspace
@@ -1417,7 +1381,6 @@ figure_class:   vendor_policy
 recheck_before: every teaching of session-4 Appendix D2
 scope: "Your content is not human reviewed or otherwise used for Generative AI model training outside your domain without permission."; "Workspace does not use customer data for training models without customer's prior permission or instruction."; "User prompts are considered customer data under the Cloud Data Processing Addendum."
 used_for.session-4: Workspace prompts not used to train models and not reviewed by humans (Appendix D2)
-used_for.case-4: Workspace content not human reviewed and not used for model training outside the customer's domain without permission, in the vendor table of the reveal
 ```
 
 ## src-deepseek
@@ -1551,7 +1514,6 @@ last_retrieved.session-1: 2026-11-14
 figures.session-1: Pro $20 per month billed monthly; Max $100 and Ultra $200 (FACTS claude-plans, read in full 2026-11-14)
 last_retrieved.session-4: 2026-10-11
 figures.session-4: Pro $20 a month or $17 a month on annual billing; Team and Enterprise from $20 a seat a month billed annually (FACTS claude-plans, read in full 2026-10-11)
-used_for.case-4: the Claude plan prices in the vendor table of the reveal (Free, Pro, Max, Team, Enterprise) and the Team Standard seat price behind the vendor paragraph
 used_for.session-0.1: the plan prices (Free, Pro, Max, Ultra, Team, Enterprise), Pro as the course minimum, which models each plan includes, and the training label on the individual plans (section 00)
 last_retrieved.session-0.1: 2026-12-07
 figures.session-0.1: Free $0; Pro $20 a month or $17 a month billed annually; Max $100 and Ultra $200; Team Standard $25 ($20 annual) and Premium $125 ($100 annual); Enterprise $20 per seat billed annually plus usage; Free includes Sonnet and Haiku, Pro adds Opus with Fable through usage credits, Max, Ultra and Team Premium include Fable (FACTS claude-plans, page HTML read 2026-12-07)
@@ -1572,14 +1534,11 @@ confidence:     M
 kind:           evidence
 moving_target:  true
 figure_class:   vendor_pricing
-recheck_before: every teaching of session-1 Appendix A7 and case-4
+recheck_before: every teaching of session-1 Appendix A7 
 scope:          Google AI consumer plan prices: Google AI Plus $4.99, Google AI Pro $19.99, Google AI Ultra $99.99 (5x) or $199.99 (20x) a month. Training and retention terms for these plans are not in the register.
 used_for.session-1: the Gemini row of the other-assistants table, set beside Claude (Appendix A7)
 last_retrieved.session-1:2026-12-07
 figures.session-1: Google AI Plus $4.99; Google AI Pro $19.99; Google AI Ultra $99.99 (5x) or $199.99 (20x) a month (FACTS gemini-plans, primary-domain snippets read 2026-10-11)
-used_for.case-4: the Google plan prices in the vendor table of the reveal
-last_retrieved.case-4:2026-12-07
-figures.case-4: Google AI Plus $4.99; Google AI Pro $19.99; Google AI Ultra $99.99 (5x) or $199.99 (20x) a month (FACTS gemini-plans, primary-domain snippets read 2026-10-11)
 ```
 
 ## src-anthropic-retention
@@ -1662,7 +1621,6 @@ figure_class:   vendor_policy
 recheck_before: every teaching of session-4 Appendix D3
 scope:          Section G.1: "Anthropic will notify Customer in writing without undue delay, but in any event within 48 hours, after becoming aware of any Security Breach." Section H.1: within thirty days of termination or expiration, on request, return a copy of all Customer Data or provide self-service functionality to do the same, and delete all copies. Section F.1: "Upon Customer's written request, and subject to the confidentiality obligations set forth in the Agreement, Anthropic will provide Customer with such audit reports or certificates applicable to the Services (e.g., SOC 2 report), to the extent available". Section C.3: reasonable prior notice of a new subprocessor and fifteen days to object. Section B.2: processing only to provide or maintain the Services and on the Customer's documented instructions.
 used_for.session-4: the breach-notice, export and audit clauses of the contract view (Appendix D3) and the matching rungs of the ladder (Appendix D2)
-used_for.case-4: the 48-hour breach notice in the Data Processing Addendum, in the vendor table of the reveal and in the list of human decisions
 ```
 
 ## src-anthropic-certs
@@ -1965,7 +1923,6 @@ confidence:     H
 kind:           authority
 moving_target:  false
 scope:          Notice to affected Illinois residents "in the most expedient time possible and without unreasonable delay"; notice to the Attorney General when a single breach requires notice to more than 500 Illinois residents, 815 ILCS 530/10(e)(2).
-used_for.case-4: the Illinois notice standard and the Attorney General notice above 500 residents, in the list of human decisions
 ```
 
 ## src-equifax
@@ -2243,12 +2200,6 @@ last_retrieved.session-5: 2026-12-07
 figures.session-5: Sonnet 4.5 deprecated 30 September 2026 and retired 30 November 2026 with Sonnet 5.5 as the replacement; Opus 4.5 deprecated 23 November 2026, retiring 22 January 2027; the rows of the lifecycle table the §02 calendar draws from 1 June 2026 on; at least 60 days of notice (FACTS claude-model-lifecycle-table-2026-12, claude-model-ids-and-retirements and claude-opus-4-5-retirement, page read in full 2026-12-07, findings/P2-anthropic.md)
 last_retrieved.session-1: 2026-11-14
 figures.session-1: model names Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5 (FACTS claude-model-ids-and-retirements, read in full 2026-11-14)
-used_for.case-3: that claude-sonnet-5-5 is a current model id with an earliest retirement date of 2027-09-28, behind the model label on the two drafts and the re-run note
-used_for.case-2: that claude-sonnet-5-5 is a current model id with an earliest retirement date of 2027-09-28, behind the model label on the email and the re-run note
-used_for.case-4: that claude-sonnet-5-5 is a current model id with an earliest retirement date of 2027-09-28, behind the model label on the note, the vendor paragraph and the timeline, and the re-run note
-used_for.case-5: that claude-sonnet-4-5-20250929 was deprecated on 30 September 2026 and retired on 30 November 2026, the two lifecycle words and the notice of at least 60 days in the brief, that Anthropic names claude-sonnet-5-5 as its replacement, the earliest retirement dates of claude-haiku-5-5, claude-sonnet-5-5, claude-opus-5-5 and claude-fable-5-2 in the tier table, and the sentence "Requests to retired models fail."
-last_retrieved.case-5: 2026-12-07
-figures.case-5: deprecated 2026-09-30 and retired 2026-11-30, 61 days apart; not-sooner-than dates 7 October, 28 September, 22 September and 9 November 2027 (FACTS claude-model-ids-and-retirements and claude-model-lifecycle-table-2026-12, page read in full 2026-12-07, findings/P2-anthropic.md)
 used_for.session-0.1: the names of the four current Claude models, in the model-picker check (section 00)
 last_retrieved.session-0.1: 2026-12-07
 figures.session-0.1: model names Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5 (FACTS claude-model-ids-and-retirements, read in full 2026-11-14)
@@ -2678,7 +2629,6 @@ figures.session-3: the two compliance dates, the 30-day and 72-hour clocks (FACT
 used_for.session-4: the compliance dates 3 December 2025 and 3 June 2026, so the rule is in force for every covered firm (§02 and §03, Appendices D2 and D3); the firm's 30 days counted from its own awareness, and the one way out of the customer notice, a finding of no substantial harm or inconvenience (§03); the absence of a 24-hour clock for telling a chief compliance officer (§01 and §03)
 last_retrieved.session-4: 2026-10-11
 figures.session-4: the two compliance dates, the 30-day clock counted from the firm's awareness, the no-substantial-harm finding, and the absence of a 24-hour clock for telling a chief compliance officer (FACTS reg-sp-compliance, read 2026-10-11)
-used_for.case-4: the compliance dates behind the advisor's line on Document 4D, the absence of a 24-hour clock for the chief compliance officer behind question 3a's reveal and check 6, and the registry entry the timeline's two clocks were read from
 ```
 
 ## src-secure2-107
@@ -2702,8 +2652,6 @@ scope:          The statutory source of the applicable age for required minimum 
 used_for.session-2: named as the authority in statement D of the email and in the planted mis-citation of the citation triage; the birth-year cohorts are chipped to src-td10001
 last_retrieved.session-2: 2026-12-08
 figures.session-2: none (the item text carries the applicable ages)
-used_for.case-2: the section named in statement D of the exercise draft and in the log rows for the planted age 73 and the corrected age 75; the birth-year cohorts are chipped to src-td10001
-last_retrieved.case-2: 2026-12-08
 ```
 
 ## src-td10001
@@ -2727,7 +2675,6 @@ scope:          The 2024 final regulations on required minimum distributions, Tr
 used_for.session-2: the applicable ages by birth year in the key to the email (73 for births 1951 through 1958, the 1959 paragraph reserved, 75 for births on or after 1 January 1960), the sound citation in the triage, and one quoted sentence in workshop input F3
 last_retrieved.session-2: 2026-12-28
 figures.session-2: none
-used_for.case-2: the final regulations named beside SECURE 2.0 section 107 for the corrected age 75, in the log's corrected-D row; and that they set age 73 for people born 1951 through 1958 and reserve 1959
 ```
 
 ## src-irmaa-1395r
@@ -2768,7 +2715,6 @@ scope:          The IRS publication on IRA distributions, including required min
 used_for.session-2: named as a cited authority in the citation triage, with its own worked example ($100,000 divided by 24.6 is $4,065 for a 75-year-old in 2026); one sentence quoted in workshop input F3
 last_retrieved.session-2: 2026-12-28
 figures.session-2: $100,000, 24.6, $4,065, age 73
-used_for.case-2: the publication named for the 1 April timing of the first distribution, in the log's timing row and in the corrected statement D of the email
 ```
 
 ## src-irs-8606
@@ -2792,8 +2738,6 @@ scope:          The form on which a Roth conversion and any IRA basis are report
 used_for.session-2: named as a cited authority in the citation triage; the item says what kind of document it is
 last_retrieved.session-2: 2026-12-08
 figures.session-2: none
-used_for.case-2: linked in the log row for statement B as a page that was read and does not cover an in-plan conversion; the row is open
-last_retrieved.case-2: 2026-12-08
 ```
 
 ## src-usc-42-402
@@ -2879,8 +2823,6 @@ kind:           authority
 moving_target:  false
 figure_class:   none
 scope:          The income-tax treatment of a rollover into a designated Roth account inside the same employer plan.
-used_for.case-2: the income half of statement B in the Case 2 log
-last_retrieved.case-2: 2026-12-25
 ```
 
 ## src-notice-2010-84
@@ -2900,8 +2842,6 @@ kind:           authority
 moving_target:  false
 figure_class:   none
 scope:          Whether an in-plan Roth rollover can be undone, and how it is taxed.
-used_for.case-2: the "cannot be undone" half of statement B in the Case 2 log
-last_retrieved.case-2: 2026-12-25
 ```
 
 ## src-irm-4-10-7
@@ -3104,7 +3044,6 @@ scope:          "Deleted from our back-end storage systems within 30 days", for 
 used_for.session-0.1: how long a deleted chat stays in storage, and the retention figures behind the settings walk
 used_for.session-4: how long a personal Claude plan keeps chats: up to five years, de-identified, where training is allowed, and 30 days after a conversation is deleted (Appendix D2)
 used_for.session-5: the chat assistant's Where answer: five years where training is allowed, 30 days after deletion (Appendix E9)
-used_for.case-4: what a personal Claude plan keeps, in the vendor table of the reveal
 ```
 
 ## src-openai-provenance
@@ -3167,10 +3106,8 @@ confidence:     M
 kind:           authority
 moving_target:  false
 figure_class:   none
-recheck_before: any teaching of session-2 and case-2
-scope:          The Illinois provision behind CASE.md E.3's treatment of a Roth conversion as federally taxed and subtracted on the Illinois return; named as a citation inside the session-2 citation-triage items and the case-2 verification log, evidencing no page claim of its own.
-used_for.case-2: the Illinois row of the citation verification log, with the subparagraph quoted and the open point that it names section 408 and not 408A
-last_retrieved.case-2: 2026-12-08
+recheck_before: any teaching of session-2 
+scope:          The Illinois provision behind the treatment of a Roth conversion as federally taxed and subtracted on the Illinois return; named as a citation inside the session-2 citation-triage items and the case-2 verification log, evidencing no page claim of its own.
 ```
 
 ## src-idor-pub120
@@ -3190,8 +3127,6 @@ kind:           authority
 moving_target:  false
 figure_class:   none
 scope:          Which retirement income Illinois subtracts, by the Department's own description.
-used_for.case-2: the guidance that reads the Illinois subtraction onto a conversion, in the log row for statement C
-last_retrieved.case-2: 2026-12-25
 ```
 
 ## src-claude-skills-use

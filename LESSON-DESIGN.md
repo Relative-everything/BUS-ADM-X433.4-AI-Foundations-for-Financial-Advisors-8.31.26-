@@ -119,13 +119,13 @@ So, on every page in the baseline:
 
 `node scripts/verify-scenes.mjs` holds the line. Before any trim, audit, restyle or minutes change, read this section again and list the scenes the change touches.
 
-Case pages carry no scenes. Appendix sections get a word limit when their lesson is rebuilt.
+Appendix sections get a word limit when their lesson is rebuilt.
 
 ## 9. How to build one
 
 1. **Write the six parts.** Then write three different familiar things for the same idea and keep the best. The first is usually the obvious one.
 2. **Say the gesture in one sentence**: "They drag __ and __ happens." If you cannot, stop.
-3. **Rough it end to end**, on a phone and a desktop, with real case data.
+3. **Rough it end to end**, on a phone and a desktop, with the session's real client.
 4. **Then spend most of your time looking.** Screenshot it. Play it like a bored student, then like a hostile one. Fix the worst thing. Repeat, two full passes at least. Ask outright for richer light, better drawing, more life: the model keeps its work simple unless asked for more.
 5. **Critique it cold** against section 10, as someone who did not make it.
 6. **Add the scene to the baseline** and to `scripts/test-lesson-scenes.mjs`.

@@ -29,8 +29,7 @@ const chromium = (pw.chromium || pw.default.chromium);
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..');
 const LESSONS = ['index.html', 'session-0.1/index.html', 'session-1/index.html',
                  'session-2/index.html', 'session-3/index.html', 'session-4/index.html',
-                 'session-5/index.html',
-                 'cases/case-2.html', 'cases/case-3.html', 'cases/case-4.html', 'cases/case-5.html'];
+                 'session-5/index.html'];
 const SHOT = process.env.SHOT_DIR || join(REPO, '.verify-shots');
 const WIDTH = 1280;
 mkdirSync(SHOT, { recursive: true });
@@ -61,12 +60,8 @@ for (const rel of LESSONS) {
   console.log(`\n--- ${rel} ---`);
   say(errors.length === 0, `13  zero JS errors on load` + (errors.length ? `\n        ${errors.slice(0, 4).join('\n        ')}` : ''));
 
-  /* COLE INTERPOLATION, and this is the check that makes preference 3 safe.
-     An answer key that reads COLE.notePrincipal instead of typing 20020000
-     cannot drift from CASE.md — but a MISSPELLED key gives `undefined`, which
-     is not a JS error and renders as a word in a sentence a student is being
-     marked against. Reveal everything first (Shift+U is bound later, so the
-     reveal-all handlers are invoked directly), then read the rendered text. */
+  /* No figure renders as a hole. A misspelled key gives `undefined`, which is not a JS error and reads as a word
+     in a sentence a student is being marked against. Press every control first, then read the rendered text. */
   const interp = await page.evaluate(() => {
     const bad = [];
     const seen = new Set();
@@ -88,7 +83,7 @@ for (const rel of LESSONS) {
     return bad;
   });
   say(interp.length === 0, `13  no "undefined" or "NaN" in rendered text after every control is exercised`
-      + (interp.length ? `\n        ${interp.slice(0, 4).join('\n        ')}` : `  [COLE interpolation resolves]`));
+      + (interp.length ? `\n        ${interp.slice(0, 4).join('\n        ')}` : ``));
 
   const nonFont = external.filter((u) => !/fonts\.(googleapis|gstatic)\.com/.test(u));
   say(nonFont.length === 0, `14  zero network requests beyond Google Fonts (pedagogy R8)` + (nonFont.length ? `\n        ${nonFont.slice(0, 4).join('\n        ')}` : ` [${external.length} font request(s)]`));
@@ -105,8 +100,8 @@ for (const rel of LESSONS) {
     });
     say(sp.open && sp.left && sp.shut, `13  side panel opens beside the page from the topbar button, and closes`);
     say(sp.sources && sp.terms && sp.li > 5 && sp.words > 40, `13  side panel tabs switch: ${sp.words} words of terms, ${sp.li} sources`);
-  } else {
-  /* case modal + Structure tab */
+  } else if (rel !== 'index.html') {
+  /* the client panel (scripts/client-panel.html): Client, Terms and Sources tabs; the setup page has Sources only */
   const modal = await page.evaluate(() => {
     const btn = document.getElementById('caseBtn');
     const m = document.getElementById('caseModal');
@@ -115,25 +110,17 @@ for (const rel of LESSONS) {
        already been pressed once by this point, so read the state before pressing. */
     if (!m.classList.contains('open')) btn.click();
     const open = m.classList.contains('open');
-    const tf = document.getElementById('caseTabFacts'), ts = document.getElementById('caseTabStruct');
-    if (!tf || !ts) return { ok: false, why: 'no case tabs' };
-    ts.click();
-    const structVisible = !document.getElementById('casePanelStruct').classList.contains('case-off');
-    const factsHidden = document.getElementById('casePanelFacts').classList.contains('case-off');
-    const svgs = document.querySelectorAll('#casePanelStruct svg').length;
-    const titles = document.querySelectorAll('#casePanelStruct svg title').length;
-    const descs = document.querySelectorAll('#casePanelStruct svg desc').length;
-    const stamp = (document.querySelector('.case-stamp') || {}).textContent || '';
-    const focusable = ts.tabIndex === 0;
-    tf.click();
-    return { ok: true, open, structVisible, factsHidden, svgs, titles, descs, stamp: stamp.trim(), focusable };
+    const tabs = [...document.querySelectorAll('#caseTabs [role="tab"]')], panels = [...document.querySelectorAll('#caseModal .case-panel')];
+    const one = tabs.every((t, i) => { t.click(); return panels.every((p, k) => p.classList.contains('case-off') === (k !== i)) && t.tabIndex === 0; });
+    const facts = document.querySelectorAll('#clientFacts li').length, sources = document.querySelectorAll('#casePanelSources li').length;
+    if (tabs[0]) tabs[0].click();
+    document.getElementById('caseClose').click();
+    return { ok: true, open, names: tabs.map((t) => t.textContent.replace(/[^A-Za-z]/g, '')).join(' '), one, facts, sources, shut: !m.classList.contains('open') };
   });
-  say(modal.ok && modal.open, `13  case modal opens from the topbar button` + (modal.why ? `  (${modal.why})` : ''));
-  say(modal.ok && modal.structVisible && modal.factsHidden, `13  Structure tab switches panels`);
-  say(modal.svgs === 2 && modal.titles === 2 && modal.descs === 2,
-      `14  flowchart: ${modal.svgs} SVG, ${modal.titles} <title>, ${modal.descs} <desc> preserved`);
-  say(/^Case v5\.0 [0-9a-f]{7}$/.test(modal.stamp), `13  version stamp rendered: "${modal.stamp}"`);
-  say(modal.focusable === true, `13  Structure tab is keyboard reachable (tabIndex 0 when selected)`);
+  const setup = rel === 'session-0.1/index.html';
+  say(modal.ok && modal.open && modal.shut, `13  client panel opens from its button, and closes` + (modal.why ? `  (${modal.why})` : ''));
+  say(modal.names === (setup ? 'Sources' : 'Client Terms Sources') && modal.one, `13  client panel tabs switch one at a time and are keyboard reachable: ${modal.names}`);
+  say(modal.facts === (setup ? 0 : 10) && modal.sources > 5, `13  client panel holds ${modal.facts} facts and ${modal.sources} sources`);
   }
 
   /* Shift+U override */
@@ -150,7 +137,8 @@ for (const rel of LESSONS) {
   const after = await page.evaluate(() => ({
     hidden: document.querySelectorAll('.hidden').length,
     ovrText: (document.getElementById('ovr') || document.getElementById('pnum') || {}).textContent || '',
-    bothPanels: [['casePanelFacts', 'case-off', 'casePanelStruct'], ['spTerms', 'sp-off', 'spSources']].some(([x, off, y]) => { const p = document.getElementById(x); return p && !p.classList.contains(off) && !document.getElementById(y).classList.contains(off); }),
+    bothPanels: document.querySelectorAll('#caseModal .case-panel').length > 1 && document.querySelectorAll('#caseModal .case-panel:not(.case-off)').length > 1
+      || !!document.getElementById('spTerms') && !document.querySelector('#spTerms.sp-off,#spSources.sp-off'),
   }));
   /* A lesson whose source binds no shiftKey handler carries no override at
      all (session-2 since 2026-09-13, on the instructor's instruction; DW-116).
@@ -230,8 +218,7 @@ for (const rel of LESSONS) {
      standing count is reported either way. */
   const BASELINE = { 'index.html': 0, 'session-0.1/index.html': 0, 'session-1/index.html': 0,
                      'session-2/index.html': 0, 'session-3/index.html': 0, 'session-4/index.html': 0,
-                     'session-5/index.html': 0, 'cases/case-2.html': 0,
-                     'cases/case-3.html': 0, 'cases/case-4.html': 0, 'cases/case-5.html': 0 };
+                     'session-5/index.html': 0 };
   const base = BASELINE[rel] ?? 0;
   say(outside.length <= base,
       `14b SVG text outside viewBox: ${outside.length} (pre-migration baseline ${base}, no regression)` +
@@ -446,32 +433,6 @@ const TYPING = 'textarea, input[type="text"]';
     }
     await ctx.close();
   }
-}
-
-/* the flowchart fragment on its own, with no lesson around it */
-{
-  const ctx = await browser.newContext({ viewport: { width: WIDTH, height: 1000 } });
-  const page = await ctx.newPage();
-  const errors = [], external = [];
-  page.on('pageerror', (e) => errors.push(String(e)));
-  page.on('request', (r) => { const u = r.url(); if (!u.startsWith('file://') && !u.startsWith('data:')) external.push(u); });
-  const frag = readFileSync(join(REPO, 'scripts/case-flowchart.html'), 'utf8');
-  await page.setContent(`<!doctype html><meta charset="utf-8"><body>${frag}`, { waitUntil: 'load' });
-  await page.waitForTimeout(300);
-  console.log(`\n--- scripts/case-flowchart.html (standalone) ---`);
-  say(errors.length === 0, `14  zero JS errors` + (errors.length ? `: ${errors[0]}` : ''));
-  say(external.length === 0, `14  zero network requests` + (external.length ? `: ${external[0]}` : ''));
-  say(!/<script|unpkg|cdn\.|https?:\/\/[^"']*\.(js|css)/i.test(frag), `14  no <script>, unpkg or CDN reference in the source`);
-  const g = await page.evaluate(() => {
-    const svgs = [...document.querySelectorAll('svg')];
-    return { n: svgs.length, titles: document.querySelectorAll('svg title').length,
-             descs: document.querySelectorAll('svg desc').length,
-             wider: svgs.some((s) => s.getBoundingClientRect().width > document.documentElement.clientWidth + 2) };
-  });
-  say(g.n === 2 && g.titles === 2 && g.descs === 2, `14  2 sheets, ${g.titles} <title>, ${g.descs} <desc>`);
-  say(!g.wider, `15  flowchart fits ${WIDTH}px without overflowing`);
-  await page.screenshot({ path: join(SHOT, 'flowchart.png'), fullPage: true });
-  await ctx.close();
 }
 
 await browser.close();

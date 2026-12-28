@@ -8,7 +8,9 @@
  *  1. the ten lines on the page are the ten lines in CLIENTS.md, word for word;
  *  2. the assets add up to the total, and the bill is recomputed here from facts/FACTS.json, never read from the page;
  *  3. the figures the page computes with, and the ones it prints, are those figures;
- *  4. no name or figure of the Cole family is left on the page, apart from the console fence it shares with Session 4.
+ *  4. Sessions 2 to 5: the lines match, and each answer (the tax, the payoff months, the years the money lasts) is
+ *     worked out here; Session 3's own search is run on its papers and must give the four results the lesson teaches;
+ *  5. no name of the old family is left on any served page.
  */
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -48,10 +50,81 @@ for (const v of [usd(exempt), facts['estate-tax-rate'], usd(gift), usd(money('st
 const years = [...page.matchAll(/\$1[45],\d{3},\d{3}/g)].map((x) => x[0]).filter((x) => x !== usd(exempt));
 check(!years.length, 'no other exemption figure is on the page', years.join(', '));
 
-/* 4. nobody from the old case */
-const lines = page.replace(/<!-- LMBOX:BEGIN[\s\S]*?<!-- LMBOX:END[^>]*-->/, '').split('\n');
-const old_ = /\b(Coles?|COLE\w*|Meg|David|Dorothy|Ruth|Dunmore|Naperville|Harlan|Northlake)\b|cases\/case-1/;
-const left = lines.map((l, i) => [i + 1, l]).filter(([, l]) => old_.test(l));
-check(!left.length, 'no trace of the Coles on Session 1', left.slice(0, 6).map(([i, l]) => `${i}: ${old_.exec(l)[0]}`).join(', '));
+/* 4. Sessions 2 to 5: the ten lines, in the panel and in the client section */
+const P = {}, C = {};
+for (const n of [2, 3, 4, 5]) {
+  P[n] = read(`session-${n}/index.html`); C[n] = clients.split(`## Session ${n}:`)[1].split('\n## Session ')[0];
+  const lines = [...C[n].split('exactly:')[1].split('\n**')[0].matchAll(/^- (.+)$/gm)].map((x) => x[1].replace(/'/g, '\u2019'));
+  const lists = [...P[n].matchAll(/<div class="client"[^>]*>([\s\S]*?)<\/div>/g)].map((h) => [...h[1].matchAll(/<li>([\s\S]*?)<\/li>/g)].map((x) => plain(x[1]).replace(/[\u201c\u201d]/g, '"').replace(/'/g, '\u2019')));
+  const same = lists.filter((l) => JSON.stringify(l) === JSON.stringify(lines)).length;
+  check(lines.length === 10 && lists.length === 2 && same === 2, `Session ${n}: the ten lines on the page match CLIENTS.md, in both places`, `${lines.length} lines, ${same} of ${lists.length} lists match`);
+}
+/* a figure is worked out here, then looked for in CLIENTS.md and on the page */
+const states = (n, what, ...v) => v.forEach((s) => {
+  check(C[n].includes(s), `CLIENTS.md states ${what}: ${s}`);
+  check(plain(P[n]).includes(s), `Session ${n} states ${what}: ${s}`);
+});
+
+/* Session 2: what fits in the 12% bracket, and its tax. Her pension alone leaves $14,000 of taxable income, which is
+   past the 10% bracket, so every dollar converted is taxed at 12% and then at 22%. */
+const ded = money('standard-deduction-single-2027'), top12 = money('bracket-12-single-2027'), r22 = parseInt(facts['bracket-22-single-2027'], 10) / 100;
+const room = top12 - (30600 - ded), tax2 = (x) => Math.min(x, room) * 0.12 + Math.max(0, x - room) * r22;
+states(2, 'what fits in the 12% bracket', usd(room));
+states(2, 'the tax on it', usd(Math.round(tax2(room))));
+states(2, 'the tax on $80,000', '$' + tax2(80000).toLocaleString('en-US', { minimumFractionDigits: 2 }));
+
+/* Session 3: three payoff orders at $1,120 a month. Interest is monthly; a cleared debt's payment moves on. */
+const payoff = (names) => {
+  const d = [{ n: 'card', b: 9000, r: 0.26, m: 270 }, { n: 'loan', b: 5000, r: 0.15, m: 200 }, { n: 'car', b: 8000, r: 0.07, m: 250 }];
+  const order = names.map((n) => d.find((x) => x.n === n));
+  let months = 0, interest = 0;
+  while (d.some((x) => x.b > 0.005) && months < 600) {
+    months += 1;
+    let pot = 1120;
+    for (const x of d) { const i = x.b * x.r / 12; x.b += i; interest += i; }
+    for (const x of d) { const y = Math.min(x.m, x.b); x.b -= y; pot -= y; }
+    for (const x of order) { const y = Math.min(pot, x.b); x.b -= y; pot -= y; }
+  }
+  return [months, Math.round(interest)];
+};
+for (const [n, months, interest] of [['card, loan, car', 23, 3331], ['loan, card, car', 24, 3814], ['car, loan, card', 24, 4775]]) {
+  const g = payoff(n.split(', '));
+  check(g[0] === months && g[1] === interest, `Dana, in the order ${n}: ${g[0]} months and ${usd(g[1])} of interest`, `expected ${months} and ${interest}`);
+  states(3, `the interest in the order ${n}`, usd(g[1]));
+}
+
+/* the page's own ranker, run on the papers the page carries: the four results the lesson teaches */
+const s3 = P[3], cut = (x, y) => s3.slice(s3.indexOf(x), s3.indexOf(y, s3.indexOf(x)));
+const ranker = [cut('var DOCS=', '\n'), cut('var CORP=DOCS.corpus;', '/* ================= 4a.'), cut('var PRESET=[', '\n];') + '\n];'].join('\n');
+const R = Function(ranker + '\nreturn PRESET.map(function(p){return {p:p,r:rank(p.q)}})')().map(({ p, r }) => ({
+  id: r[0].id, next: r[1].id, a: (r[0].s * 100).toFixed(1), b: (r[1].s * 100).toFixed(1), m: ((r[0].s - r[1].s) / r[0].s * 100).toFixed(1), v: p.v, w: p.w,
+}));
+const says = (x, ...v) => v.every((s) => x.w.includes(s));
+check(R[0].id === 'D7' && R[0].next === 'D3' && Number(R[0].m) > 12 && says(R[0], R[0].a, R[0].b, R[0].m), `the old letter ranks first, with a margin that looks safe: ${R[0].a} to ${R[0].b}, ${R[0].m}%`);
+check(Number(R[1].m) < 12 && R[1].v === 'ambig' && says(R[1], R[1].a, R[1].b, R[1].m), `the shorter question is too close to call: ${R[1].a} to ${R[1].b}, ${R[1].m}%`);
+check(R[2].id === 'D4' && says(R[2], R[2].a, R[2].b), `the car question finds the car loan: ${R[2].a} to ${R[2].b}`);
+check(R[3].id === 'D8' && says(R[3], R[3].a) && R[3].b === '0.0', `the savings question finds the savings statement: ${R[3].a}`);
+
+/* Session 4: the three offers are on the page, and none of them is the right one */
+states(4, 'an offer', '$5 million', '$6 million', '$9 million');
+check(/none is keyed/.test(C[4]), 'Session 4: no exit is marked as the right one');
+for (const s of ['Bell Harbor', 'heating and cooling']) check(C[4].includes(s) && P[4].includes(s), `Session 4 uses "${s}", which points to him`);
+
+/* Session 5: how long $900,000 lasts, taken out at the start of each year */
+const lasts = (out, real) => { let b = 900000, y = 0; while (b > 0.5 && y < 200) { if (b < out) return y + b / out; b = (b - out) * (1 + real); y += 1; } return y; };
+const out = 84000 - 48000, trav = out + 11000;
+const yrs = [lasts(out, 0), lasts(out, 0.02), lasts(trav, 0), lasts(trav, 0.02)].map((x) => x.toFixed(1));
+check(yrs[0] === '25.0' && Math.round(yrs[1]) === 34 && Math.floor(yrs[2]) === 19 && Math.floor(yrs[3]) === 23, `the Parks: ${yrs.join(', ')} years (no growth, 2%, and the same with travel)`);
+check(lasts(out, 0.008) < 28 && lasts(out, 0.01) >= 28, 'reaching 95 takes about 1% a year above inflation', `${lasts(out, 0.008)}, ${lasts(out, 0.01)}`);
+states(5, 'the yearly draw', usd(out));
+states(5, 'the first-year rate', `${(out / 9000).toFixed(1)}%`, `${(trav / 9000).toFixed(1)}%`);
+states(5, 'the years', '25 years', '34 years', '19 years');
+
+/* 5. nobody from the old case, on any page the site serves */
+const old_ = /\b(Coles?|COLE\w*|Meg|Dorothy|Dunmore|Naperville|Harlan|Northlake)\b|cases\/case-\d/;
+for (const p of ['index.html', ...['0.1', 1, 2, 3, 4, 5].map((n) => `session-${n}/index.html`)]) {
+  const left = read(p).split('\n').map((l, i) => [i + 1, l]).filter(([, l]) => old_.test(l));
+  check(!left.length, `no trace of the old family on ${p}`, left.slice(0, 6).map(([i, l]) => `${i}: ${old_.exec(l)[0]}`).join(', '));
+}
 
 console.log(bad ? `FAIL  ${bad} problem(s)` : 'PASS  every client matches CLIENTS.md'); process.exit(bad ? 1 : 0);

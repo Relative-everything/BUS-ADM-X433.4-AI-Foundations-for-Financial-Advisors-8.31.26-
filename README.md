@@ -60,7 +60,7 @@ Three things worth knowing before you use it:
   which exclude training, and a key your instructor issues from the course
   workspace draws on a class balance that stops when it is spent; the rule is
   the same either way. Every prompt on those two pages is a public fact or
-  synthetic Cole household data that is already published on this site; Session
+  part of an invented client file that is already published on this site; Session
   4's box starts from the clean Prompt D, the pseudonymized prompt that page
   builds, and exists to show what one API request contains. That is why the
   box is on those pages and not on the ones built around your own practice.
@@ -87,49 +87,40 @@ Three things worth knowing before you use it:
   (foundational, standard and, where a lesson has it, advanced) or hides it
   entirely for the short version.
 - **Shift+U** is the reveal-all override, named by a label in the top bar of
-  each lesson and case file (hidden on a narrow screen): it shows every key at
+  each lesson (hidden on a narrow screen): it shows every key at
   once and cannot be undone until you reload.
-- Each session has a **case file** (`cases/case-N.html`) to open before class: a
-  finished advisor deliverable set up as a problem, your call first, then how it
-  was built, with the model and date of every captured output. The lesson opens
-  on the same case, and a link in that opening section takes you back to the
-  file. The Case facts button on every page opens the household's figures.
+- Each session has **one invented client** with one question, in ten lines, inside the
+  lesson after the opening scene. There is nothing to read before class. The button
+  at the top right opens the same ten lines beside the page, with the session's
+  terms and its sources.
 - Printing works. Print preview gives you a clean copy without the navigation.
 
 ## The sessions
 
-| # | Title | Link | Case file (open before class) |
+| # | Title | Link | Client and question |
 |---|---|---|---|
 | 0.1 | Start here: setup and click-along (self-paced, about 80 minutes) | [session-0.1](session-0.1/index.html) | none |
-| 1 | Prediction, Confident Errors, and What Never Enters a Tool | [session-1](session-1/index.html) | none: the client, Frances Doyle, is inside the lesson |
-| 2 | Practical AI Usage in Daily Advisory Workflows | [session-2](session-2/index.html) | [Case 2: Roth conversion email and citation log](cases/case-2.html) |
-| 3 | Gathering and Documenting Client Information | [session-3](session-3/index.html) | [Case 3: annual-review notes to CRM tasks and a follow-up email](cases/case-3.html) |
-| 4 | Compliance, Security and Responsible Use | [session-4](session-4/index.html) | [Case 4: pseudonymized file, vendor decision and breach timeline](cases/case-4.html) |
-| 5 | Final Project and Advisor Use Case Deep Dive | [session-5](session-5/index.html) | [Case 5: retirement-income one-pager and maintenance log](cases/case-5.html) |
+| 1 | Prediction, Confident Errors, and What Never Enters a Tool | [session-1](session-1/index.html) | Frances Doyle: what will the tax bill be, and can we shrink it? |
+| 2 | Practical AI Usage in Daily Advisory Workflows | [session-2](session-2/index.html) | Anita Rao: should I move some to Roth this year? |
+| 3 | Gathering and Documenting Client Information | [session-3](session-3/index.html) | Dana Ruiz: which one do I pay off first? |
+| 4 | Compliance, Security and Responsible Use | [session-4](session-4/index.html) | Luis Ortega: what would you do? |
+| 5 | Final Project and Advisor Use Case Deep Dive | [session-5](session-5/index.html) | Ellen and James Park: do we have enough? |
 
 Session dates, deadlines, submission and grading are set by the instructor
 outside this site. Lessons are updated in place across cohorts, so a date
 printed on a page goes stale the day the next cohort starts.
 
-## The Cole household
+## The clients
 
-Every worked example, exercise input and discussion prompt in the course draws
-on one client household: Meg and David Cole of Naperville, Illinois, two W-2
-earners in their late fifties (a nurse manager and a senior mechanical
-engineer) with $2,446,000 of investable assets, a mortgage, two children, and
-Meg's mother Ruth in a senior living community. One question runs through all
-five sessions and no session answers it: how much should the Coles convert to
-Roth, and in which years, between the day the second paycheck stops and the day
-required minimum distributions begin? The Cole household
-is **entirely synthetic**. It was constructed for this course, it is labelled as
-synthetic in every lesson that presents it, and it is not derived from, based
-on, or de-identified from any real household. The case files carry the same
-household, injected from the same `CASE.md` block, so a figure on a case page is
-the figure on every lesson.
+Each of the five sessions has its own client: an estate, a tax choice, a debt
+problem, a business exit and a retirement. Every one is **entirely synthetic**.
+They were made up for this course, they are labelled as synthetic where they
+appear, and none is derived from, based on, or de-identified from a real person.
+[CLIENTS.md](CLIENTS.md) holds all five with the answers worked out.
 
-It is also **not your final-project dataset**. Part 1 is built on a real
+They are also **not your final-project dataset**. Part 1 is built on a real
 recurring task from your own practice, using synthetic data you construct
-yourself. A workflow built around the Coles fails the handoff test, because
+yourself. A workflow built around a class client fails the handoff test, because
 your reviewer already knows every input.
 
 ## How claims are evidenced
@@ -142,7 +133,7 @@ themselves to the standard they teach.
   secondary reports, or on a primary source that could only be confirmed
   through excerpts rather than opened in full; **L** illustrative or contested.
   Each of those chips resolves to an entry in the Sources tab of that page's
-  Case facts panel, or to a source named in the same section.
+  side panel, or to a source named in the same section.
 - Where published sources disagree, both figures are shown rather than averaged
   or quietly resolved.
 - **Some exhibits are deliberately wrong.** Fabricated citations are planted as

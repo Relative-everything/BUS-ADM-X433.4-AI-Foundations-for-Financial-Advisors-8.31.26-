@@ -3,22 +3,20 @@
  * verify-style.mjs — the repo's entry point for the managed style fence.
  *
  * WHY THIS EXISTS. The skill's restyle_sweep.py globs every *.html under the
- * repo and requires each one to carry the STYLE:BEGIN/END fence. Two files here
- * are HTML *fragments*, not documents:
+ * repo and requires each one to carry the STYLE:BEGIN/END fence. One file here
+ * is an HTML *fragment*, not a document:
  *
- *     scripts/case-extract.html      generated, injected INTO the lessons
- *     scripts/case-flowchart.html    generated, injected INTO the lessons
+ *     scripts/client-panel.html      build-clients.mjs copies it INTO the lessons
  *
- * Giving them a fence would embed the entire 524-line stylesheet inside every
- * lesson six times over, because inject-case.mjs copies their contents. So the
- * raw sweep reports them and exits 1, and that exit code says nothing about
+ * Giving it a fence would embed the stylesheet inside every lesson twice. So the
+ * raw sweep reports it and exits 1, and that exit code says nothing about
  * whether the corpus is actually styled correctly.
  *
  * This wrapper asserts something STRICTER than the raw sweep, not weaker:
  *   1. every lesson document is CURRENT against the repository's style sheets
  *      (docs/design/meridian/assets, see ASSETS below), and
- *   2. the ONLY fenceless files in the tree are exactly those two generated
- *      fragments. A third fenceless file, or a renamed one, fails.
+ *   2. the ONLY fenceless files in the tree are exactly that one
+ *      fragment. A second fenceless file, or a renamed one, fails.
  *
  * Run the raw sweep to WRITE the fence:
  *     python3 <skill>/scripts/restyle_sweep.py . --assets docs/design/meridian/assets
@@ -89,7 +87,7 @@ const ASSETS = join(REPO, 'docs', 'design', 'meridian', 'assets');
 console.log(`assets ${relative(REPO, ASSETS)}  (the repository's copy, passed to the sweep as --assets)`);
 
 /* Fragments that are generated and injected, and therefore must NOT carry a fence. */
-const EXPECTED_FENCELESS = new Set(['scripts/case-extract.html', 'scripts/case-flowchart.html', 'scripts/client-panel.html']);
+const EXPECTED_FENCELESS = new Set(['scripts/client-panel.html']);
 
 if (!SWEEP) {
   console.error('FAIL  restyle_sweep.py not found. Tried, in order:');
