@@ -26,7 +26,7 @@ A mark judges the answer, not the learner, and nothing is counted or kept. Slide
 already called close. For the setup questions, green means "the same as this lesson suggests".
 
 ## Verification output
-- The battery in MAINTAINING.md, 37 scripts plus `test-lesson-scenes`: every one exits 0. In one crowded run `test-marks`
+- The battery in MAINTAINING.md, 38 runs plus `test-lesson-scenes`: every one passes. In one crowded run `test-marks`
   timed out opening a page (six suites at once); its time limit was raised, and it then passed at both widths.
 - `test-marks`: PASS 2470 of 2470 at 1366 px, and at 390 px.
 - `test-reset`: PASS 333 of 333 at 1366 px, and at 390 px.
