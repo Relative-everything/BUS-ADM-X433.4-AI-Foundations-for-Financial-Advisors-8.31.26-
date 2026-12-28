@@ -24,6 +24,7 @@ LESSON-DESIGN.md      What a learner sees and does; read before any lesson work
 ANALOGIES.md          The familiar thing each core section is taught through
 docs/content-bank/    Text taken off a lesson, kept word for word for later
 docs/deferred-work.md The single register of open work. Nothing else tracks it
+docs/deferred-work-history.md  Its old status blocks, moved whole; history only
 facts/FACTS.json      The volatile-fact registry: model names, prices, plans,
                       leaderboards, regulation dates. FACTS.md is generated from it
 audit/                Dated audit reports against the lesson-builder protocol
@@ -111,8 +112,8 @@ python3 scripts/validate_lesson.py <repo>/session-N/index.html --minutes M \
   --case Cole --purge "Okonkwo,Reyes,Adaeze,Ilesanmi" \
   --require-timing --require-tagging
 # M is the figure in the Allocated row of the page's minutes table, core plus
-# appendix. On 2026-12-11: session-0.1 80 (self-paced, no appendix),
-# session-1 102, session-2 120, session-3 131, session-4 164, session-5 128.
+# appendix. On 2026-12-28: session-0.1 80 (self-paced, no appendix),
+# session-1 102, session-2 120, session-3 130, session-4 164, session-5 128.
 NODE_PATH=$(npm root -g) node scripts/validate_dom.js <repo>/session-N/index.html  # DOM mode needs jsdom resolvable from the skill's directory; without it the script runs static-only and says so
 python3 scripts/restyle_sweep.py <repo> --assets <repo>/docs/design/meridian/assets   # WRITE the fence, from the repository's style sheets (see "Shared styling")
 ```
@@ -120,7 +121,9 @@ python3 scripts/restyle_sweep.py <repo> --assets <repo>/docs/design/meridian/ass
 Then the in-repo battery from the repo root, every one exiting 0 (`NODE_PATH=$(npm root -g)`):
 `build-case`, `inject-case --check`, `inject-deliverable --check`, `build-cardsort --check`, `build-appendix --check`,
 `build-outline --check`, `build-scene --check`, `test-scene`, `test-play`, `test-lesson-scenes`, `verify-scenes`, `build-handouts --check`,
-`build-readings --check`, `build-sources --check`, `build-unsourced --check`,
+`build-readings --check`, `build-sources --check`, `inject-sources --check`,
+`build-bibliography --check`, `build-unsourced --check`,
+`build-changelog.py --check`, `test-build-changelog.py`,
 `case-inventory --report-check`, `facts/build-facts-md --check`, `verify-case`,
 `verify-migration`, `verify-sources --check`, `verify-facts`, `verify-editorial`,
 `test-editorial-regions`, `test-case-viewer`, `verify-style`, `verify-stamps`,
@@ -128,32 +131,27 @@ Then the in-repo battery from the repo root, every one exiting 0 (`NODE_PATH=$(n
 `docs/design/meridian/test-outline.mjs` (the outline's earning rule, in Chromium; it lives
 outside `scripts/` because it shares `css-rules.mjs` with the Meridian audits).
 
-**What the skill validator says that this repository does not act on** (decided
-2026-10-27, DW-189, DW-029, DW-030, DW-051, DW-065, DW-112, DW-116). The skill's
-`references/pedagogy.md` v3.1 and this repository's `PEDAGOGY.md` v2.0 disagree
-on course parameters, and PEDAGOGY.md governs them (its §0). Until the skill
-reads a repo profile, these lines are red by design on every run and are not
-regressions:
+**What the skill validator says that this repository does not act on**
+(re-measured 2026-12-28 with the installed skill; the longer table of 2026-10-27
+is in this file's git history at `d7ec04a`). The skill has since fixed every line that table listed as
+red, so **nothing is red by design any more: a FAIL is a regression.** The six
+register rows behind it (DW-029, DW-030, DW-051, DW-065, DW-112, DW-116) are
+closed. What still prints:
 
-| Line | Where | Why it is red | Fix belongs |
-|---|---|---|---|
-| V2 *external request outside the fonts exception* | every page, one per footer citation link | the regex matches `<a href>`, which makes no request | skill |
-| V6 *distinct interactions (band 13-15)* | every lesson but session-0.1, which counts 14 (17 to 22 on 2026-12-12) | PEDAGOGY §4 uncaps the appendix; the band assumed a 150-minute flat page | skill, or a repo profile |
-| V5 timing | a lesson run without `--minutes` set to its Allocated row (above) | the validator assumes 150; no lesson allocates 150, because PEDAGOGY §4 leaves the appendix uncapped and §15 item 2 leaves the core-sum rule open | the flag, or a core-sum rule in the skill |
-| V4 *.conf chip(s) without data-src* | session-2 (2, the `zero-shot-definition` chips in appendix B6) | the chips carry `data-fact` (a FACTS record) and no `data-src`; the validator predates FACTS | skill, or a SOURCES.md record and `data-src` on both chips (`findings/P9-verify-S.md` S-08) |
-| `validate_dom.js` DOM mode, *#pnum did not flip to the revealed state* | every lesson, when jsdom resolves from the skill's directory (on 2026-12-12 it did not, and the script ran static-only) | the skill asserts `#pnum`, the label's name before the corpus renamed it `#ovr` (DW-112); no page carries an element `#pnum` | skill |
-| C2 em-dash INFO count | every page | counts the raw file and prints *policy unratified*; EDITORIAL D1 ratified it | skill |
-| `tokens.css:6` *instructor notes* | the STYLE fence, every page | skill-owned text (R4) inside a byte-exact fence | skill |
-| `pedagogy.md` s3.5 interleaving rule, uncited | the skill | the citation is `src-rohrer` (H) | skill |
+| Line | Where | What it means |
+|---|---|---|
+| V5 FAIL | any lesson run without `--minutes` set to its Allocated row (above) | the validator assumes 150 minutes; pass the page's own figure |
+| V6 WARN *distinct interactions (band 13-15)* | five lessons, 17 to 22 | PEDAGOGY §4 leaves the appendix uncapped; PEDAGOGY governs |
+| V2 WARN *Google Fonts request(s)* | every lesson | the permitted exception |
+| V4 WARN *footer sources never referenced by a chip* | two lessons | listed for A15 in `verify-editorial`, which owns the rule |
+| V10 WARN *title/footer session-number* | one lesson | could not be confirmed by the script; read by eye |
+| `validate_dom.js` static mode, *JS asks for #mfLine* | session-4, only when jsdom does not resolve | leftover lookup, guarded in the code (DW-333). With jsdom all six lessons pass |
 
-Two lines the table carried until 2026-12-12 pass on all six lessons that day
-and have left it: V6 *same component type in consecutive sections*
-(session-0.1's prediction-commit, session-2's builder-assembler and
-work-along-gate, accepted as shipped on 2026-10-27, DW-094) and V8 *Shift+U
-override missing* (session-2; see *`session-2` and Shift+U* below).
+`validate_dom.js` runs in DOM mode only when jsdom is installed on the `NODE_PATH`;
+a fresh cloud container has none and the script falls back to static mode. Install
+it first ("Change-folder checks, and jsdom" below).
 
-The upstream requests are recorded here and nowhere else in this repository; the
-skill is not edited from here.
+The skill is not edited from here; an upstream request opens a register row.
 
 **Where this repo looks for the skill.** Two scripts here call the skill's
 `restyle_sweep.py`, `scripts/verify-style.mjs` and `scripts/build-changelog.py`.
@@ -223,10 +221,8 @@ and says so in `notes`; nothing is filled from memory (PEDAGOGY §1.11).
 by instruction on 2026-09-13 (DW-116) and came back with the control standard,
 Decision 2 (D-261): on 2026-12-12 every lesson and case file carries `#ovr`,
 the override's label, and `validate_lesson.py` V8 passes on all six lessons.
-`validate_dom.js` still asserts `#pnum`, the label's name before the corpus
-renamed it `#ovr` (DW-112), so its DOM-mode Shift+U line is red on every
-lesson until the skill asserts `#ovr` (the table above). Read that line as
-known, not as a regression.
+`validate_dom.js` asserts `#ovr` too since the skill's update (DW-112, closed
+2026-12-28), and its DOM-mode Shift+U line passes on all six lessons.
 
 ## The CASE.md v5.0 migration checks
 
@@ -400,9 +396,7 @@ needs that the shared sheet lacks. Never edit between the sentinels: edit the ca
 page and run the script; `--check` is in the gate. `PAIRS` in the script lists the
 lessons that carry the region: Sessions 1 to 5. Where a case page shows the model's
 draft beside the filed document (`cf-model`, Case 3), the lesson takes the filed one.
-A link in the copy to a place on the case page is rewritten to point there. The
-copy's `<a href>` citation links add lines to the skill validator's V2, which is
-red by design (see the gate section). The commitment itself (facts, options,
+A link in the copy to a place on the case page is rewritten to point there. The commitment itself (facts, options,
 key) is still hand-kept in both places, with `docs/next-term/checks.mjs` comparing
 Case 1's two arrays.
 
@@ -525,7 +519,8 @@ skill still supplies `restyle_sweep.py` itself, found as "Where this repo looks
 for the skill" sets out; only the directory it inlines is overridden. A sweep run
 without `--assets` would write the skill's own sheets into every fence and
 `verify-style.mjs` would report all thirteen pages stale. The override comes out
-of both scripts when the skill's `assets/` match this directory again (DW-209).
+of both scripts when the instructor decides so: since 2026-12-28 the skill's
+`assets/` match this directory again (DW-209).
 Lesson-specific CSS lives after the fence and is never touched. A lesson without
 the fence is outside the sweep and will be reported by `--check`.
 
@@ -896,9 +891,8 @@ scaled, the labels were 4.3 to 5.7 px at 390 px). Their source is `CASE.md`
 Part L; `scripts/case-flowchart.html` is generated by `build-case.mjs`.
 
 The panel's rules are emitted into the span and follow the shared sheet's
-`#caseModal` rules in the cascade. The shared sheet still carries the old
-overlay rules, which the span overrides; removing them is a shared-sheet edit
-and a sweep (register row DW-221).
+`#caseModal` rules in the cascade. The shared sheet keeps only the panel's base
+and print rules; the old overlay rules are gone (DW-221).
 
 **The pages still carry the `.case-*` layout CSS in twelve copies** (the hub,
 `session-0.1`, sessions 1 to 5 and `cases/case-1` to `case-5`), because it
@@ -1569,7 +1563,8 @@ visible and diffable. A human edits it; nothing infers it at runtime.
 > **`docs/deferred-work.md` IS THE SINGLE DEFERRAL REGISTER. Every open item
 > in this repository is a row in it, and open work is tracked nowhere else.**
 >
-> **Since 2026-10-27 the register's Open table is empty.** Tasks that no change in
+> **The Open table holds open rows only, and nothing that is closed.** Status blocks
+> from earlier passes are in `docs/deferred-work-history.md`. Tasks that no change in
 > this repository can close (tags, Canvas, Zoom, the class key, the browser day for
 > source attestation, the week-before rituals) live in
 > `instructor-notes/term-start-checklist.md`; a new in-repo item opens a row.
@@ -1596,7 +1591,8 @@ visible and diffable. A human edits it; nothing infers it at runtime.
 - Self-host the three font families to retire the page-load external request,
   so a lesson renders with no network at all. The console's runtime request is
   separate and stays: it only fires on a key the reader supplies.
-- **`validate_lesson.py` V2 matches any `href`, so the documented pre-push gate
+- **Fixed in the skill, seen 2026-12-28 (DW-029); kept as the record.**
+  **`validate_lesson.py` V2 matches any `href`, so the documented pre-push gate
   above has never run clean as written.** Its regex is
   `(?:href|src)\s*=\s*["'](https?://[^"']+)["']` plus the two `url(...)` forms,
   which fires on a plain `<a href>`. **An `<a href>` makes no request.** So every
@@ -1618,7 +1614,8 @@ visible and diffable. A human edits it; nothing infers it at runtime.
   **The fix belongs in the skill, not this repo**, alongside C2 below, which is
   why it is written down here. An earlier handoff listed V2 as fixed; it is not.
   Do not route around the check and do not edit the skill from this repo.
-- **`validate_lesson.py` C2 must be corrected or retired upstream when A8 and A9
+- **Fixed in the skill, seen 2026-12-28 (DW-030); kept as the record.**
+  **`validate_lesson.py` C2 must be corrected or retired upstream when A8 and A9
   go hard.** It emits an INFO em-dash count over the raw file, so it includes
   CSS, comments, attribute values and the injected span and misses `\u2014` and
   `&#8212;` entirely, and its "policy unratified" parenthetical is now wrong
