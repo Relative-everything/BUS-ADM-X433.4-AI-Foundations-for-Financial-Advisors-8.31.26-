@@ -10,6 +10,27 @@ Format: `## YYYY-MM-DD` with changes grouped by session.
 
 ---
 
+## 2026-12-28 · Session 1's versions and appendix, always in reach
+
+Records in `docs/changes/2026-12-28-version-picker/`; decisions D-540 to D-545. The page before this work is at commit
+`1f08580`. Sessions 2 to 5 are unchanged.
+
+### Session 1
+
+- Core, Standard and Advanced are in the top bar on every screen, each with its minutes: 60, 93 and 102. They were a row
+  more than three screens down the page.
+- A new Appendix button opens a panel that lists the ten optional sections under the core section each one follows, with a
+  switch for each. One section can now be added on its own. The panel adds up the minutes.
+- Every appendix section has a head that says it is optional and how long it takes, and a "Take out" button.
+- The appendix can also be opened from the outline and from a "Go further" row at the end. The closed row in the middle of
+  the lesson and the three time tiles are gone; the minutes are in the bar.
+- With Terms and sources open on a laptop, the scenes are no longer cut off at the left.
+- No section was rewritten, moved, added or cut.
+
+### Rules and checks
+
+- New check, `scripts/test-picker.mjs`: every button, switch, link and "Take out", at desktop and phone width.
+
 ## 2026-12-28 · Session 1 shows right, wrong and why
 
 Records in `docs/changes/2026-12-28-right-wrong-and-why/`; decisions D-506 to D-516. The page before this work is at

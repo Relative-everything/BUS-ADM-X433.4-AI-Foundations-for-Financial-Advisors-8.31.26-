@@ -116,7 +116,7 @@ python3 scripts/restyle_sweep.py <repo> --assets <repo>/docs/design/meridian/ass
 ```
 
 Then the in-repo battery from the repo root, every one exiting 0 (`NODE_PATH=$(npm root -g)`):
-`build-clients --check`, `build-lesson-kit --check`, `test-clients`, `test-reset` (and `test-reset phone`), `test-marks` (and `test-marks phone`), `build-appendix --check`,
+`build-clients --check`, `build-lesson-kit --check`, `test-clients`, `test-reset` (and `test-reset phone`), `test-marks` (and `test-marks phone`), `test-picker`, `build-appendix --check`,
 `build-outline --check`, `build-scene --check`, `test-scene`, `test-play`, `test-lesson-scenes`, `verify-scenes`, `build-handouts --check`,
 `build-readings --check`, `build-sources --check`, `inject-sources --check`,
 `build-bibliography --check`, `build-unsourced --check`,
@@ -651,8 +651,8 @@ with a DECISIONS entry.
 
 ## The lesson kit
 
-The look, the class view, the side panel and the reset of a rebuilt lesson, in two files:
-`docs/design/meridian/assets/lesson-kit.css` and `lesson-kit.js`. Session 1 is the only page that carries them; a
+The look, the class view, the side panel, the reset and the version picker of a rebuilt lesson, in four files:
+`docs/design/meridian/assets/lesson-kit.css`, `lesson-kit.js`, `picker.css` and `picker.js`. Session 1 is the only page that carries them; a
 lesson takes them when it is rebuilt. `build-lesson-kit.mjs` writes them into the page's `KIT` fence, before `</head>`.
 Edit the source and rebuild, never the fence. It changes only pages that already have the fence, so to start a lesson on
 the kit, add the two `KIT` sentinels where Session 1 has them.
@@ -667,6 +667,18 @@ hides notes, sources and side text. It never hides a scene, a question or a cont
 
 **The side panel** has two tabs, Terms and Sources, and opens beside the lesson, not over it. The page marks the
 content with `data-case-terms` and `data-case-sources`.
+
+**The version picker** (`picker.js`) is in the top bar at all times: Core, Standard (foundational and standard sections),
+Advanced (all), each with its minutes, and an Appendix button that opens a panel with a switch for each section. A lesson
+opens on Core. At 1000 px and under, one button does both. A link to an appendix section, from anywhere, adds that section
+alone and goes to it. To give a lesson the picker when it takes the kit:
+
+- add it to `PICKER` in `scripts/build-appendix.mjs`, which then writes the panel, the section heads ("Take out") and the
+  "Go further" row at the end, and stops writing the closed row and the hidden-section stubs;
+- put `<div id="tierbar" role="group" aria-label="How much of the lesson to show"></div>` in its `#topbar`, and take out the
+  old Appendix depth row, its script, its styles and the `paceOut` panel. Anything the page hid under `body.core-only`
+  (`.deeper`, `.apxonly` in Sessions 2 to 5) needs a new home: the class is gone;
+- add its minutes, worked out by hand, to `WANT` in `scripts/test-picker.mjs`.
 
 **The reset.** One circular arrow in the corner of each `.q-h` and each `.fr-stage`. The API is in the header of
 `lesson-kit.js`. In short: `Fresh(task, {run, roots, vars})` runs the code that wires an activity, and on a reset puts
@@ -1045,8 +1057,8 @@ span between the sentinels belongs to the script.
 
 | Region | What it holds | Checked by |
 |---|---|---|
-| `APXPANEL` | `section.apxdiv#apx`, the contents panel, one closed row after the case opener `#sCase`, and its cards | A2, A3, A4, A5 |
-| `APXSTUB` | one per appendix section: what is hidden at the current depth and what it costs | the tier state |
+| `APXPANEL` | `section.apxdiv#apx`, the contents panel, one closed row after the case opener `#sCase`, and its cards; in a lesson with the version picker, the lesson's last row and the side panel | A2, A3, A4, A5 |
+| `APXSTUB` | one per appendix section: what is hidden at the current depth and what it costs; with the version picker, the section's head and "Take out" | the tier state |
 | `APXBUDGET` | `table.tbudget > tbody`, the instructor minute budget | `validate_lesson` V5, migration 16 |
 | `APXCORE` | `window.__coreMins` | nothing else; this is why it drifted |
 | `APXMAP` | optional. A student-facing time budget. `session-2` carried the only one until 2026-09-12, when the §00 trim retired it; the template stays in the script, so restoring the sentinel restores the table | nothing else |

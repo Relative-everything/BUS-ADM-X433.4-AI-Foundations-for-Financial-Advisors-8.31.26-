@@ -14,7 +14,7 @@ Core is 60 minutes. The ten appendix sections add 42 more, chosen live, so the a
 2. Polls built and format-tested in Zoom; nobody is set as co-host.
 3. Tabs open: the lesson page and the Zoom polls window. Reload the lesson page so every activity starts fresh.
 4. Connect the live-model key before you share your screen. Say the division aloud: the simulations teach the mechanism, the live call shows it is real.
-5. Leave the depth bar on Core only. Post any admin as a course-site announcement; the first minutes belong to the objective and the case, not to admin.
+5. Leave the version picker in the top bar on Core, where the page opens. Post any admin as a course-site announcement; the first minutes belong to the objective and the case, not to admin.
 
 **Going back.** Every scene and every question panel has a circular arrow in its top right corner. One press returns that one thing to how it was on arrival, opens its check in the outline again, and offers Undo for eight seconds if typed words were cleared. Nothing in a scene locks: a learner can keep playing after an answer is locked or a key is open. Reloading the page still clears everything.
 
@@ -80,7 +80,7 @@ Each poll has a decision rule keyed to its distribution in the polls file. Launc
 
 ## Appendix sections you may select live
 
-The depth bar at the top of s1 brings sections in place after the section each follows: Foundational, + Standard, + Advanced; Core only hides all of them. Forty-two minutes in all, by the December 2026 measure. Tiers are the page's. Each appendix section now opens with a short commit-then-reveal task and ends with a link back to the core section it follows.
+To add one section, press Appendix in the top bar and switch it on, or click its title to add it and go to it. It joins the lesson after the core section it follows, and the panel adds up the minutes. "Take out" on the section returns you to the core. The picker beside it sets the whole lesson: Core 60, Standard 93, Advanced 102 minutes. Forty-two appendix minutes in all, by the December 2026 measure. Tiers are the page's. Each appendix section now opens with a short commit-then-reveal task and ends with a link back to the core section it follows.
 
 | Id | Section | Mins | Tier | Follows | Reach for it when |
 |---|---|---|---|---|---|
