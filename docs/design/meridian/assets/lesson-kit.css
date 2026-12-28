@@ -23,7 +23,6 @@ p,.body>ul{max-width:68ch}
 .big,.lede{font-size:clamp(1.125rem,1.7vw,var(--fs-finding));line-height:1.45}
 .lede{max-width:52ch;margin-top:16px}
 section.slide{padding:clamp(32px,3.6vw,52px) 0;border-bottom:0}
-section.slide.apxdiv{border:0}
 .eyebrow{font-size:var(--fs-small);margin-bottom:8px;gap:4px 14px}
 .eyebrow>span:first-child,.slide.apx .eyebrow>span:first-child{background:none;padding:0;color:var(--primary)}
 .eyebrow .mins{background:none;border:0;padding:0;color:var(--muted);font-size:inherit;font-weight:500}
@@ -126,13 +125,6 @@ details.srcd>summary{font-size:var(--fs-small)}
 .sim{background:#EEF1F6;color:var(--muted);border-radius:99px;padding:3px 12px}
 table.dt th{text-transform:none;letter-spacing:0;border-bottom-width:1px;border-color:#AAB4C6}
 table.dt td,table.dt.tight td{font-size:var(--fs-small);padding-block:10px}
-.pace{background:#fff}.pace .pcell b{color:var(--ink)}
-#tierbar button{min-height:40px;border-radius:99px;padding:0 16px;font-size:var(--fs-small)}
-#tierbar button:hover{border-color:var(--primary);color:var(--primary)}
-#tierbar button.on{background:var(--ink);border-color:var(--ink)}#tierbar button.core.on{background:var(--primary);border-color:var(--primary)}
-#tierbar button.mem{border-color:var(--muted);color:var(--muted)}
-a.apxcard{border:0;border-radius:var(--kr);box-shadow:var(--shade);padding:18px 20px}a.apxcard .ac{color:var(--primary)}
-a.apxcard:hover{box-shadow:0 0 0 2px var(--primary)}
 .lm{border:0;border-radius:var(--kr);box-shadow:var(--shade);margin:24px 0 0;padding:14px 28px}
 .lmstat{font-size:var(--fs-label);text-transform:none;letter-spacing:0}
 .gt .gb i{font-size:13px}
@@ -202,7 +194,7 @@ button.vd-i{all:unset;box-sizing:border-box;position:relative;z-index:6;flex:non
 
 /* 8. class view */
 body.class-view{--page:#E9EDF3;--fs-label:1.125rem;--fs-small:1.1875rem;--fs-control:1.3125rem;--fs-body:1.375rem;--fs-finding:1.625rem;--fs-subhead:2.125rem;--fs-section:3.375rem;--fs-title:4.25rem;font-size:var(--fs-body);padding-left:0!important}
-.class-view .lede,.class-view .body>.eyebrow,.class-view .tsecs,.class-view :is(.src,.srcd,.backl,.apxterms,.hint,.wolf,.conf,.pgrid,#tierOut,#ovr,.lm,.body>p.dim,.body>.fold,footer):not(.lift *){display:none!important}
+.class-view .lede,.class-view .body>.eyebrow,.class-view .tsecs,.class-view :is(.src,.srcd,.backl,.apxterms,.hint,.wolf,.conf,#ovr,.lm,.body>p.dim,.body>.fold,footer):not(.lift *){display:none!important}
 .class-view .q .check:not(.q-q),.class-view #kalaiMode{display:none}
 /* the minutes are gone from the header here, so the arrow keeps the corner by itself */
 .class-view .q-h .tsecs~:is(.rs,.rs-u){margin-left:auto}.class-view .q-h .rs-u+.rs{margin-left:0}
@@ -257,4 +249,6 @@ body.class-view{--page:#E9EDF3;--fs-label:1.125rem;--fs-small:1.1875rem;--fs-con
 #caseModal .sp-p a{color:var(--on)}
 .sp-off{display:none}
 @media(min-width:1280px){body.case-docked{padding-right:min(440px,94vw)}}
+/* on a laptop there is no room for the outline, a scene and the panel: the outline steps aside while the panel is open */
+@media(min-width:1280px) and (max-width:1599px){body.case-docked.has-outline{padding-left:0}.case-docked #outline{display:none}}
 @media print{#caseModal,#caseModal.open,#caseBtn{display:none!important}body.case-docked{padding-right:0}}

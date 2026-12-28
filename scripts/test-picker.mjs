@@ -1,0 +1,110 @@
+#!/usr/bin/env node
+/**
+ * test-picker.mjs: the version picker and the appendix panel (docs/design/meridian/assets/picker.js), in Chromium.
+ *
+ *   NODE_PATH=$(npm root -g) node scripts/test-picker.mjs           desktop, 1366 px, then phone, 390 px
+ *   SHOTS=<folder> NODE_PATH=$(npm root -g) node scripts/test-picker.mjs     the same, with screenshots
+ *
+ * Every button, switch, link and "Take out" of each lesson that carries the picker, by mouse and by keyboard. The
+ * minutes in WANT are added up by hand from the sections' own figures (docs/changes/2026-12-28-version-picker/plan.md),
+ * never read from the page under test. A lesson joins WANT in the change that gives it the lesson kit.
+ */
+import { createRequire } from 'node:module';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+const { chromium } = createRequire(import.meta.url)('playwright');
+const REPO = join(dirname(fileURLToPath(import.meta.url)), '..'), SHOTS = process.env.SHOTS;
+const WANT = { 'session-1': { core: 60, standard: 93, advanced: 102, tiers: { foundational: 4, standard: 4, advanced: 2 } } };
+let n = 0, bad = 0;
+const ok = (c, m, got) => { n++; if (!c) { bad++; console.log('FAIL  ' + m + (got === undefined ? '' : '   got: ' + JSON.stringify(got))); } };
+const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] });
+
+async function play(lesson, want, phone) {
+  const at = lesson + (phone ? ' 390' : ' 1366');
+  const p = await b.newPage({ viewport: phone ? { width: 390, height: 844 } : { width: 1366, height: 768 }, reducedMotion: 'reduce' });
+  p.on('pageerror', e => ok(false, at + ' page error', e.message));
+  const url = 'file://' + join(REPO, lesson, 'index.html');
+  await p.route(/^https?:/, r => (SHOTS && /fonts\.g/.test(r.request().url()) ? r.continue() : r.abort()));
+  const fresh = async h => { await p.goto('about:blank'); await p.goto(url + (h || '')); await p.waitForTimeout(500); };
+  const wait = (t = 120) => p.waitForTimeout(t);
+  const state = () => p.evaluate(() => {
+    const vis = e => !!e && !!e.getClientRects().length, t = s => document.querySelector(s).textContent;
+    return { shown: [...document.querySelectorAll('section.slide.apx')].filter(vis).map(s => s.id),
+      sw: [...document.querySelectorAll('.sw')].filter(k => k.getAttribute('aria-checked') === 'true').map(k => k.closest('.ap-r').querySelector('a').getAttribute('href').slice(1)),
+      rows: [...document.querySelectorAll('#outline a.apx')].map(a => a.getAttribute('href').slice(1)),
+      pressed: [...document.querySelectorAll('#tierbar button')].filter(x => x.getAttribute('aria-pressed') === 'true').map(x => x.textContent),
+      count: t('#apxBtn b'), phone: t('#apxBtn .ph'), sum: t('.ap-f span'), total: t('.ap-f b'),
+      open: vis(document.getElementById('apxPanel')), side: document.documentElement.scrollWidth - innerWidth };
+  });
+  const top = id => p.evaluate(i => Math.round(document.getElementById(i).getBoundingClientRect().top), id);
+  const same = (x, y) => x.slice().sort().join() === y.slice().sort().join();
+  const agree = async (m, ids, total) => { let s = await state();
+    for (let i = 0; i < 20 && !same(s.rows, ids); i++) { await wait(50); s = await state(); }   /* outline.js lists the sections a moment later */
+    ok(same(s.shown, ids), at + ' ' + m + ': the sections in the lesson', s.shown); ok(same(s.sw, ids), at + ' ' + m + ': the switches', s.sw); ok(same(s.rows, ids), at + ' ' + m + ': the outline', s.rows);
+    ok(s.total === total + ' min' && s.sum === want.core + ' core + ' + (total - want.core) + ' appendix', at + ' ' + m + ': the minutes', [s.sum, s.total]);
+    ok(s.count === ids.length + ' of ' + all.length, at + ' ' + m + ': the count in the bar', s.count); ok(s.side <= 0, at + ' ' + m + ': nothing wider than the screen', s.side); return s; };
+  const shot = k => SHOTS ? p.screenshot({ path: join(SHOTS, lesson + (phone ? '-phone-' : '-desktop-') + k + '.png') }) : null;
+
+  await fresh();
+  const secs = await p.evaluate(() => [...document.querySelectorAll('section.slide.apx')].map(s => ({ id: s.id, tier: s.dataset.tier, after: s.dataset.insertAfter, mins: +s.querySelector('.mins').textContent.match(/\d+/)[0] })));
+  const all = secs.map(s => s.id), std = secs.filter(s => s.tier !== 'advanced').map(s => s.id);
+  for (const [t, k] of Object.entries(want.tiers)) ok(secs.filter(s => s.tier === t).length === k, at + ' has ' + k + ' ' + t + ' sections', secs.filter(s => s.tier === t).length);
+  const group = phone ? '#apSeg' : '#tierbar', set = i => p.locator(group + ' button').nth(i).click();
+  const panel = async y => { if ((await state()).open !== y) { await p.locator(y ? '#apxBtn' : '.ap-x').click(); await wait(); } };
+
+  /* 1. it opens on Core, in the bar, in view, and stays there when the page scrolls */
+  let s = await agree('on arrival', [], want.core); ok(phone ? s.phone === 'Core ' + want.core + ' min' : /^Core/.test(s.pressed[0]) && s.pressed.length === 1, at + ' says Core', [s.pressed, s.phone]); await shot('1-core');
+  await p.evaluate(() => scrollTo({ top: 9000, behavior: 'instant' })); await wait();
+  ok(await p.evaluate(sel => { const r = document.querySelector(sel).getBoundingClientRect(); return r.width > 40 && r.top >= 0 && r.bottom < 60 && r.left >= 0 && r.right <= innerWidth; }, phone ? '#apxBtn' : '#tierbar'), at + ' the control stays on the screen far down the page');
+  ok(await p.evaluate(() => { const r = [...document.querySelectorAll('#topbar>*')].filter(e => e.getClientRects().length).map(e => e.getBoundingClientRect()).filter(x => x.width).sort((x, y) => x.left - y.left); return r.every((x, i) => !i || x.left >= r[i - 1].right - 1) && r[r.length - 1].right <= innerWidth; }), at + ' nothing in the bar overlaps');
+  /* 2. the versions, each keeping the reader's place */
+  if (phone) await panel(true);
+  const fits = () => p.evaluate(() => { const r = [...document.querySelectorAll('#topbar>*')].filter(e => e.getClientRects().length).map(e => e.getBoundingClientRect()).filter(x => x.width).sort((x, y) => x.left - y.left); return r.every((x, i) => !i || x.left >= r[i - 1].right - 1) && r[0].left >= 0 && r[r.length - 1].right <= innerWidth; });
+  const anchor = () => p.evaluate(() => { const a = [...document.querySelectorAll('section.slide:not(.apx):not(.apxdiv)')].filter(x => x.getBoundingClientRect().top <= 140).pop(); return [a.id, a.getBoundingClientRect().top]; });
+  for (const [i, ids, total, name] of [[1, std, want.standard, 'Standard'], [2, all, want.advanced, 'Advanced'], [0, [], want.core, 'Core']]) {
+    const [id, y] = await anchor(); await set(i); await wait(200); s = await agree(name, ids, total);
+    if (phone) { await p.setViewportSize({ width: 360, height: 780 }); await wait(60); ok(await fits(), at + ' ' + name + ' fits the bar at 360 px'); await p.setViewportSize({ width: 390, height: 844 }); } ok(await fits(), at + ' ' + name + ' fits the bar');
+    if (!phone) ok(Math.abs(await top(id) - y) < 3, at + ' ' + name + ' keeps the place', [y, await top(id)]); ok(s.pressed.length === 1 && s.pressed[0].startsWith(name) && s.phone === name + ' ' + total + ' min', at + ' ' + name + ' is the one pressed', [s.pressed, s.phone]); }
+  /* 3. one switch at a time */
+  await panel(true); await shot('2-panel');
+  for (const x of secs) { const k = p.locator('.ap-r:has(a[href="#' + x.id + '"]) .sw'); const [id, y] = await anchor(); await k.click(); await wait(100); s = await agree('switch ' + x.id + ' on', [x.id], want.core + x.mins);
+    ok(!s.pressed.length && s.phone === want.core + x.mins + ' min', at + ' with only ' + x.id + ' no version is pressed', [s.pressed, s.phone]); ok(Math.abs(await top(id) - y) < 3, at + ' switch ' + x.id + ' keeps the place', [y, await top(id)]); await k.click(); await wait(); }
+  await agree('every switch off again', [], want.core);
+  /* 4. a title adds the section and goes to it */
+  for (const x of secs) { await panel(true); await p.locator('.ap-r a[href="#' + x.id + '"]').click(); await wait(200); await panel(false); await wait(80); const y = await top(x.id); ok(y > -5 && y < 80, at + ' the title of ' + x.id + ' goes to it', y); }
+  await agree('every title pressed', all, want.advanced); if (SHOTS) { await p.evaluate(i => document.getElementById(i).scrollIntoView({ behavior: 'instant' }), secs[1].id); await wait(200); await shot('3-section'); }
+  /* 5. Take out goes back to the section it followed */
+  for (const x of secs) { await p.locator('#' + x.id + ' .ap-b button').click(); await wait(80); const r = await p.evaluate(a => { const e = document.getElementById(a), q = e.getBoundingClientRect(); return [q.bottom > 0 && q.top < innerHeight, e.contains(document.activeElement)]; }, x.after); ok(r[0] && r[1], at + ' Take out on ' + x.id + ' returns to ' + x.after, r); }
+  await agree('every section taken out', [], want.core);
+  /* 6. links in the lesson, a link from another page, the same link twice */
+  const links = await p.evaluate(() => { const ids = [...document.querySelectorAll('section.slide.apx')].map(x => x.id); return [...document.querySelectorAll('.wrap a[href^="#"], main a[href^="#"], section a[href^="#"]')].map((a, i) => [i, a.getAttribute('href').slice(1), a.closest('#apxPanel')]).filter(l => ids.includes(l[1]) && !l[2]).map(l => l[1]); });
+  for (const id of new Set(links)) { await p.evaluate(i => [...document.querySelectorAll('section a[href="#' + i + '"]')].find(a => !a.closest('#apxPanel')).click(), id); await wait(150); const y = await top(id); ok(y > -5 && y < 80, at + ' a link in the lesson opens ' + id, y); }
+  ok(links.length > 0, at + ' has links in the lesson to its appendix', links.length);
+  for (const x of secs) { await fresh('#' + x.id); const y = await top(x.id); ok(y > -5 && y < 90, at + ' an address ending #' + x.id + ' opens it', y); await agree('address #' + x.id, [x.id], want.core + x.mins); }
+  /* 7. the other ways in, Escape, focus, and the panel beside it */
+  await fresh();
+  await p.locator('.ap-end .btn').scrollIntoViewIfNeeded(); await shot('4-end'); await p.locator('.ap-end .btn').click(); await wait(); ok((await state()).open && await p.evaluate(() => document.activeElement.className === 'ap-x'), at + ' "Open the appendix" opens the panel and moves the focus into it');
+  await p.keyboard.press('Escape'); await wait(); ok(!(await state()).open && await p.evaluate(() => !!document.activeElement.closest('.ap-end')), at + ' Escape closes it and gives the focus back');
+  if (phone) { await p.locator('#outlineToggle').click(); await wait(250); } await p.locator('#outline .ol-a').click(); await wait(); ok((await state()).open, at + ' the outline\'s Appendix row opens the panel');
+  const other = () => p.evaluate(() => document.getElementById('caseModal').classList.contains('open'));
+  await p.locator('#caseBtn').click(); await wait(); ok(await other() && !(await state()).open, at + ' Terms and sources takes the place of the appendix');
+  await p.locator('#apxBtn').click(); await wait(); ok(!(await other()) && (await state()).open, at + ' the appendix takes the place of Terms and sources');
+  if (!phone) { /* Terms and sources stands beside the lesson, so the scenes fit the room it leaves */
+    for (const k of ['#caseBtn']) { await p.locator(k).click(); await wait(250); const r = await p.evaluate(() => { const f = document.querySelector('.fr').getBoundingClientRect(), o = document.getElementById('outline').getBoundingClientRect(), q = document.getElementById('caseModal').getBoundingClientRect(); return [f.left >= o.right - 1 && f.width > 800, f.right <= q.left + 1]; }); ok(r[0] && r[1], at + ' the opening scene fits beside the panel of ' + k, r); } }
+  /* 8. keyboard only */
+  await fresh(); await p.focus(phone ? '#apxBtn' : '#tierbar button:nth-child(2)'); await p.keyboard.press('Enter'); await wait(150);
+  if (phone) ok((await state()).open, at + ' Enter opens the panel'); else await agree('Enter on Standard', std, want.standard);
+  await panel(true); if (!phone) await set(0); await p.focus('.sw'); await p.keyboard.press('Space'); await wait(); await agree('Space on the first switch', [all[0]], want.core + secs[0].mins);
+  /* 9. an answer survives a section leaving and coming back; nothing is stored */
+  await p.locator('.ap-r a').first().click(); await wait(); await panel(false);
+  const pick = p.locator('#' + all[0] + ' .q button.btn:visible').first(); await pick.click(); const lit = () => p.evaluate(i => document.getElementById(i).querySelector('.q-r').innerHTML, all[0]); const was = await lit();
+  await p.locator('#' + all[0] + ' .ap-b button').click(); await panel(true); await p.locator('.sw').first().click(); await wait(); ok(await lit() === was, at + ' an answer is still there when its section comes back');
+  ok(await p.evaluate(() => { try { return localStorage.length + sessionStorage.length + document.cookie.length === 0; } catch (e) { return true; } }), at + ' stores nothing');
+  /* 10. class view keeps the control */
+  await panel(false); await p.locator('.cv-b').click(); await wait(250); ok(await p.evaluate(sel => document.querySelector(sel).getClientRects().length > 0 && document.documentElement.scrollWidth <= innerWidth, phone ? '#apxBtn' : '#tierbar'), at + ' class view keeps the control'); await shot('5-class');
+  await p.close();
+}
+await Promise.all(Object.entries(WANT).flatMap(([l, w]) => [play(l, w, false), play(l, w, true)]).map(x => x.catch(e => ok(false, 'threw', String(e).slice(0, 300)))));
+await b.close();
+console.log(bad ? bad + ' of ' + n + ' checks failed' : 'PASS  test-picker: ' + n + ' of ' + n);
+process.exit(bad ? 1 : 0);

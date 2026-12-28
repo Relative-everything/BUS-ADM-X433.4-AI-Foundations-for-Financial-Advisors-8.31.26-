@@ -179,7 +179,8 @@ function model(raw) {
 
 /**
  * Reading order: the core in source order, the contents panel immediately after
- * the case opener #sCase (after the first core section where there is none), and each
+ * the case opener #sCase (after the first core section where there is none), or at the
+ * very end in a lesson with the version picker, and each
  * appendix section immediately after the core section its data-insert-after
  * names, tie-broken by tier then by source order.
  */
@@ -213,9 +214,10 @@ function reorder(ms, lesson) {
   const out = [];
   core.forEach((c) => {
     out.push(c);
-    if (c.id === anchor) out.push(div);   /* the panel, one closed row after the case opener */
+    if (c.id === anchor && !PICKER.has(lesson)) out.push(div);   /* the panel, one closed row after the case opener */
     for (const a of byAnchor.get(c.id) || []) out.push(a);
   });
+  if (PICKER.has(lesson)) out.push(div);
   if (out.length !== ms.length) throw new Error(`${lesson}: reorder lost a section`);
   return out;
 }
@@ -264,6 +266,35 @@ const PANEL = `<!-- APXPANEL:BEGIN generated-by=scripts/build-appendix.mjs -->
   </details>
 </section>
 <!-- APXPANEL:END -->`;
+
+/* A lesson that carries the lesson kit has the version picker (assets/picker.js) in place of the closed row. Its
+   panel and its last row are generated here, from the sections, in the same region and with the same card markup,
+   so EDITORIAL A1 to A5 read both forms. Session 1 since 2026-12-28; a lesson joins when it takes the kit. */
+const PICKER = new Set(['session-1']);
+
+const PANEL_KIT = `<!-- APXPANEL:BEGIN generated-by=scripts/build-appendix.mjs -->
+<section class="slide apxdiv" id="apx" data-nav="Appendix">
+ <div class="body">
+  <div class="ap-end"><div><h2>Go further</h2><div class="eyebrow"><span>Appendix &middot; {{APX_N}} optional sections</span><span class="mins">{{APX_MIN}} min</span></div></div><button type="button" class="btn">Open the appendix</button></div>
+ </div>
+ <aside id="apxPanel" aria-label="Appendix">
+  <div class="ap-h">
+   <div><h2>Appendix</h2><button type="button" class="ap-x" aria-label="Close the appendix">&times;</button></div>
+   <p>The {{CORE_N}} sections of the core session run in about {{CORE_MIN}} minutes. Switch an optional one on and it joins the lesson where it belongs.</p>
+   <div id="apSeg" role="group" aria-label="How much of the lesson to show"></div>
+  </div>
+  <div class="ap-l">
+{{CARDS}}
+  </div>
+  <div class="ap-f" role="status"><span></span><b></b></div>
+ </aside>
+</section>
+<!-- APXPANEL:END -->`;
+
+const GROUP_KIT = `   <h3>After {{NAV}}</h3>`;
+const CARD_KIT = `   <div class="ap-r"><a class="apxcard" href="#{{ID}}"><span class="ac">{{LABEL}} &middot; {{MIN}} min &middot; {{TIER}}</span><b>{{TITLE}}</b></a><button type="button" class="sw" role="switch" aria-checked="false" aria-label="{{LABEL}}, {{TITLE}}"></button></div>`;
+
+const HEAD_KIT = `  <!-- APXSTUB:BEGIN --><div class="ap-b"><i>Appendix {{LABEL}}</i><span>Optional, {{MIN}} min</span><button type="button" aria-label="Take {{LABEL}} out of the lesson">Take out</button></div><!-- APXSTUB:END -->`;
 
 const CARD = `    <a class="apxcard" href="#{{ID}}"><span class="ac">{{LABEL}} &middot; {{MIN}} min &middot; after &sect;{{AFTER}}</span><b>{{TITLE}}</b></a>`;
 
@@ -362,7 +393,7 @@ function build(lesson) {
 
   /* --- APXSTUB, one per appendix section, as its first child ------------- */
   for (const s of apx) {
-    const stub = fill(STUB, {
+    const stub = fill(PICKER.has(lesson) ? HEAD_KIT : STUB, {
       LABEL: apxLabel(s, lesson),
       TITLE: s.title,
       MIN: s.mins,
@@ -375,14 +406,22 @@ function build(lesson) {
   }
 
   /* --- APXPANEL --------------------------------------------------------- */
-  const cards = apx.map((s) => fill(CARD, {
+  const kit = PICKER.has(lesson);
+  const tierName = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+  const kitCards = () => core.flatMap((c) => {
+    const mine = apx.filter((s) => s.after === c.id);
+    return mine.length ? [fill(GROUP_KIT, { NAV: c.nav }), ...mine.map((s) => fill(CARD_KIT, {
+      ID: s.id, LABEL: apxLabel(s, lesson), MIN: s.mins, TIER: tierName(s.tier), TITLE: s.title,
+    }))] : [];
+  }).join('\n');
+  const cards = kit ? kitCards() : apx.map((s) => fill(CARD, {
     ID: s.id,
     LABEL: apxLabel(s, lesson),
     MIN: s.mins,
     AFTER: coreNumber(core.find((c) => c.id === s.after), core, lesson),
     TITLE: s.title,
   })).join('\n');
-  const panel = fill(PANEL, {
+  const panel = fill(kit ? PANEL_KIT : PANEL, {
     APX_N: apx.length,
     APX_N_WORD: Card(apx.length),
     APX_MIN: apxMin,
