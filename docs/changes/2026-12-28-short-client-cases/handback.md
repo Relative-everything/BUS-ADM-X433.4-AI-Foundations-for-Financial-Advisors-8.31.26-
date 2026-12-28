@@ -16,8 +16,9 @@ The state before this work is commit `c8d9a65`. One file: `git restore --source=
 - `test-clients`: every answer worked out again from `CLIENTS.md`; no served page names the old family.
 - `verify-browser` 0 failures; `test-scene` 141 of 141; `test-play` 193 of 193; `test-lesson-scenes` 361 of 361; `test-reset`
   333 of 333 at 1366 px and at 390 px; `test-outline` passes.
-- `test-lesson-scenes` failed 1 of 361 ("mouse curtain: the lift does not close") once, while three other browser suites ran at
-  the same time. It passed on the next two runs, alone.
+- `test-lesson-scenes` plays Session 1 only and is not steady on a busy machine. Of six runs, two failed: 1 of 361 beside three
+  other browser suites, and 2 of 361 while the machine was still under load. The last two runs, on a quiet machine, passed
+  361 of 361, and so did two runs of the page as it was at `c8d9a65`. The likely cause is its fixed waits; not proven.
 - Screenshots at 1366 and 390 px looked at for each client section, the answer folds, the side panel and the home page.
 
 ## The fresh reviewer
