@@ -8,8 +8,8 @@ set rather than a reconciliation between two files that will drift the way the
 appendix index drifted. Every row below is derived from a `moving_target` record
 in `SOURCES.md` and from the chips the corpus actually carries.
 
-**89 of 189 works are moving targets, feeding 465 of
-937 references.**
+**89 of 190 works are moving targets, feeding 463 of
+925 references.**
 
 
 ---
@@ -44,15 +44,15 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | Last retrieved | 2026-12-25 |
 | Last verified by the instructor | **EMPTY** |
 | Re-check before | each teaching of Session 5 |
-| References | 77 |
-| Feeds | case-2 `#deliverable` ×2 · case-2 `#built` ×2 · case-3 `#deliverable` ×5 · case-3 `#built` ×2 · case-4 `#deliverable` ×4 · case-4 `#built` ×3 · case-5 `#brief` ×3 · case-5 `#commit` · case-5 `#deliverable` ×4 · case-5 `#built` ×6 · case-5 `#next` ×3 · S0.1 `#s0` · S1 `#s1` ×2 · S1 `#s8` ×3 · S1 `#s10` · S2 `#s0` · S2 `#sCase` · S2 `#s3` ×3 · S2 `#s8` · S3 `#sCase` ×2 · S3 `#sOff` · S4 `#sCase` ×3 · S4 `#sWS` · S4 `#sCR` · S5 `#sCase` ×5 · S5 `#s1` ×5 · S5 `#sE2` ×2 · S5 `#sE6` ×4 · S5 `#sE5` ×5 |
+| References | 75 |
+| Feeds | case-2 `#deliverable` ×2 · case-2 `#built` ×2 · case-3 `#deliverable` ×5 · case-3 `#built` ×2 · case-4 `#deliverable` ×4 · case-4 `#built` ×3 · case-5 `#brief` ×3 · case-5 `#commit` · case-5 `#deliverable` ×4 · case-5 `#built` ×6 · case-5 `#next` ×3 · S0.1 `#s0` · S1 `#s1` ×2 · S1 `#s8` ×3 · S1 `#s10` · S2 `#s0` · S2 `#s3` ×3 · S3 `#sCase` ×2 · S3 `#sOff` · S4 `#sCase` ×3 · S4 `#sWS` · S4 `#sCR` · S5 `#sCase` ×5 · S5 `#s1` ×5 · S5 `#sE2` ×2 · S5 `#sE6` ×4 · S5 `#sE5` ×5 |
 
 **Registered retrievals**
 
 | Pull | Lesson | Retrieved | Index version | Figures it landed in |
 |---|---|---|---|---|
 | ANTHROPIC-DEPRECATIONS-001 | S1 | 2026-11-14 | **[UNVERIFIED, needs source]** | model names Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5 (FACTS claude-model-ids-and-retirements, read in full 2026-11-14) |
-| ANTHROPIC-DEPRECATIONS-002 | S2 | 2026-12-07 | **[UNVERIFIED, needs source]** | model names Fable 5.1, Opus 5.5, Sonnet 5.5 and Haiku 5.5, and the id claude-sonnet-5-5 (FACTS claude-model-ids-and-retirements, read in full 2026-10-11) |
+| ANTHROPIC-DEPRECATIONS-002 | S2 | 2026-12-07 | **[UNVERIFIED, needs source]** | none |
 | ANTHROPIC-DEPRECATIONS-003 | S5 | 2026-12-07 | **[UNVERIFIED, needs source]** | Sonnet 4.5 deprecated 30 September 2026 and retired 30 November 2026 with Sonnet 5.5 as the replacement; Opus 4.5 deprecated 23 November 2026, retiring 22 January 2027; the rows of the lifecycle table the §02 calendar draws from 1 June 2026 on; at least 60 days of notice (FACTS claude-model-lifecycle-table-2026-12, claude-model-ids-and-retirements and claude-opus-4-5-retirement, page read in full 2026-12-07, findings/P2-anthropic.md) |
 | ANTHROPIC-DEPRECATIONS-004 | case-5 | 2026-12-07 | **[UNVERIFIED, needs source]** | deprecated 2026-09-30 and retired 2026-11-30, 61 days apart; not-sooner-than dates 7 October, 28 September, 22 September and 9 November 2027 (FACTS claude-model-ids-and-retirements and claude-model-lifecycle-table-2026-12, page read in full 2026-12-07, findings/P2-anthropic.md) |
 | ANTHROPIC-DEPRECATIONS-005 | S0.1 | 2026-12-07 | **[UNVERIFIED, needs source]** | model names Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5 (FACTS claude-model-ids-and-retirements, read in full 2026-11-14) |
@@ -654,17 +654,17 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 |---|---|
 | Figure class | `none` |
 | Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | 2026-10-12 |
+| Last retrieved | 2026-12-28 |
 | Last verified by the instructor | **EMPTY** |
 | Re-check before | any teaching of session-2 §05 |
 | References | 3 |
-| Feeds | case-2 `#brief` · case-2 `#deliverable` · S2 `#sCase` |
+| Feeds | case-2 `#brief` · case-2 `#deliverable` · S2 `#s6b` |
 
 **Registered retrievals**
 
 | Pull | Lesson | Retrieved | Index version | Figures it landed in |
 |---|---|---|---|---|
-| IRS-590B-001 | S2 | 2026-10-12 | **[UNVERIFIED, needs source]** | none |
+| IRS-590B-001 | S2 | 2026-12-28 | **[UNVERIFIED, needs source]** | $100,000, 24.6, $4,065, age 73 |
 
 ### `src-claude-research` — Use research on Claude
 

@@ -133,7 +133,6 @@ kind:           case
 moving_target:  false
 disclose_on_page: true
 scope:          Entirely synthetic. Every figure, document and family fact is invented, including the 2011 wills, the 2009 beneficiary form and the 2024 Roth conversion memorandum. Not based on any client, living or dead.
-used_for.session-2: every client example, exercise input and discussion prompt, including the three §02 fixture inputs and their three deliberately weak starter prompts, which are exercise material
 used_for.session-3: the retrieval corpus, the meeting excerpt and the note-taker stage outputs written from it, the consent items, the said-or-recommended lines, the six review-update tasks and the three prompts in §05 with the summary they run on, the checklist, the illustrative meaning-space map whose coordinates were assigned rather than learned, and the six summary lines in Appendix C6, two of which are written wrong on purpose and labelled so on the page
 used_for.session-4: every client, prompt, message, record, incident and sample package in this session's exercises, all written for this lesson
 used_for.session-5: the sample meeting-prep package and its six inputs (Appendices E8, E6, E2, E3, E4 and E5), the Case 5 opener's five-step documented workflow, the one-pager it drafts and the counts of its two calls (§01), the firm's tool list in the stop-date task (§02), the eight meeting moments built from the injected transcript (§04), and the five-session frame (§00), all written for this lesson
@@ -2244,7 +2243,7 @@ used_for.session-3: that claude-sonnet-5-5, the model id on the two captured exa
 last_retrieved.session-3: 2026-12-25
 figures.session-3: the id claude-sonnet-5-5 (FACTS claude-model-ids-and-retirements, read in full 2026-10-11)
 last_retrieved.session-2: 2026-12-07
-figures.session-2: model names Fable 5.1, Opus 5.5, Sonnet 5.5 and Haiku 5.5, and the id claude-sonnet-5-5 (FACTS claude-model-ids-and-retirements, read in full 2026-10-11)
+figures.session-2: none
 used_for.session-5: the two lifecycle words (deprecated, retired), the notice of at least 60 days, the sentence "Requests to retired models fail.", and the deprecation, retirement and not-sooner-than dates behind the Case 5 opener and its since-then lines (§01), the stop-date task, its calendar and the gate panel (§02), and the dated rows in Appendices E6 and E7
 last_retrieved.session-5: 2026-12-07
 figures.session-5: Sonnet 4.5 deprecated 30 September 2026 and retired 30 November 2026 with Sonnet 5.5 as the replacement; Opus 4.5 deprecated 23 November 2026, retiring 22 January 2027; the rows of the lifecycle table the §02 calendar draws from 1 June 2026 on; at least 60 days of notice (FACTS claude-model-lifecycle-table-2026-12, claude-model-ids-and-retirements and claude-opus-4-5-retirement, page read in full 2026-12-07, findings/P2-anthropic.md)
@@ -2259,7 +2258,7 @@ figures.case-5: deprecated 2026-09-30 and retired 2026-11-30, 61 days apart; not
 used_for.session-0.1: the names of the four current Claude models, in the model-picker check (section 00)
 last_retrieved.session-0.1: 2026-12-07
 figures.session-0.1: model names Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5 (FACTS claude-model-ids-and-retirements, read in full 2026-11-14)
-used_for.session-2: that claude-sonnet-5-5, the model id on the captured email in the Case 2 opener (section 01) and on the captured interview run (Appendix B7), is a current Claude model id; and Appendix B4's list of what can differ between two runs and its third consequence card: temperature removed from the API, from the API parameter deprecations table
+used_for.session-2: Appendix B4's list of what can differ between two runs and its third consequence card: temperature removed from the API, from the API parameter deprecations table
 used_for.session-4: temperature, top_p and top_k removed in API version 2026-10-21, on the first stale claim and its flip card (Appendix D5)
 ```
 
@@ -2706,9 +2705,9 @@ moving_target:  false
 figure_class:   none
 recheck_before: any teaching of session-2 §05
 scope:          The statutory source of the applicable age for required minimum distributions; named as a citation inside the session-2 citation-triage items, evidencing no page claim.
-used_for.session-2: named as the authority in statement D of the Case 2 opener and in the planted mis-citation of the citation triage; the birth-year cohorts are chipped to src-td10001
+used_for.session-2: named as the authority in statement D of the email and in the planted mis-citation of the citation triage; the birth-year cohorts are chipped to src-td10001
 last_retrieved.session-2: 2026-12-08
-figures.session-2: none (the item text carries the applicable ages; the case facts carry Meg's and David's years)
+figures.session-2: none (the item text carries the applicable ages)
 used_for.case-2: the section named in statement D of the exercise draft and in the log rows for the planted age 73 and the corrected age 75; the birth-year cohorts are chipped to src-td10001
 last_retrieved.case-2: 2026-12-08
 ```
@@ -2731,8 +2730,8 @@ moving_target:  false
 figure_class:   none
 recheck_before: any teaching of session-2 §05
 scope:          The 2024 final regulations on required minimum distributions, Treas. Reg. §§ 1.401(a)(9)-1 to -9; named as a citation inside the session-2 citation-triage items.
-used_for.session-2: the applicable ages by birth year in the Case 2 opener key (73 for births 1951 through 1958, the 1959 paragraph reserved, 75 for births on or after 1 January 1960), and the sound citation in the triage
-last_retrieved.session-2: 2026-11-29
+used_for.session-2: the applicable ages by birth year in the key to the email (73 for births 1951 through 1958, the 1959 paragraph reserved, 75 for births on or after 1 January 1960), the sound citation in the triage, and one quoted sentence in workshop input F3
+last_retrieved.session-2: 2026-12-28
 figures.session-2: none
 used_for.case-2: the final regulations named beside SECURE 2.0 section 107 for the corrected age 75, in the log's corrected-D row; and that they set age 73 for people born 1951 through 1958 and reserve 1959
 ```
@@ -2762,19 +2761,19 @@ author:         Internal Revenue Service
 publisher:      Internal Revenue Service
 link:           https://www.irs.gov/publications/p590b
 published:      annual
-last_retrieved: 2026-10-12
+last_retrieved: 2026-12-28
 last_verified:
-retrieval_note: Title verified 2026-10-12 from the IRS Form 8606 instructions (which cite it) found by web search; irs.gov is not reachable from the build container, so the current edition was not fetched. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Current edition is the 2025 publication. Audit 2026-11-29: confirmed by publisher-domain search, page not read; the evergreen page now serves the 2025 edition (posted 2026-01-22) and a 2026 draft exists.
+retrieval_note: Title verified 2026-10-12 from the IRS Form 8606 instructions (which cite it) found by web search; irs.gov is not reachable from the build container, so the current edition was not fetched. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Current edition is the 2025 publication. Audit 2026-11-29: confirmed by publisher-domain search, page not read; the evergreen page now serves the 2025 edition (posted 2026-01-22) and a 2026 draft exists. Read 2026-12-28 in full text: the 2025 edition, the sentence quoted in F3 and the $100,000 example at age 75.
 content_changed:
-confidence:     M
+confidence:     H
 kind:           authority
 moving_target:  true
 figure_class:   none
 recheck_before: any teaching of session-2 §05
 scope:          The IRS publication on IRA distributions, including required minimum distributions and Roth IRA distribution rules; named as a citation inside the session-2 citation-triage items.
-used_for.session-2: named as a cited authority in the citation-triage items
-last_retrieved.session-2: 2026-10-12
-figures.session-2: none
+used_for.session-2: named as a cited authority in the citation triage, with its own worked example ($100,000 divided by 24.6 is $4,065 for a 75-year-old in 2026); one sentence quoted in workshop input F3
+last_retrieved.session-2: 2026-12-28
+figures.session-2: $100,000, 24.6, $4,065, age 73
 used_for.case-2: the publication named for the 1 April timing of the first distribution, in the log's timing row and in the corrected statement D of the email
 ```
 
@@ -2796,11 +2795,33 @@ moving_target:  true
 figure_class:   none
 recheck_before: any teaching of session-2 §05
 scope:          The form on which a Roth conversion and any IRA basis are reported; named as a citation inside the session-2 citation-triage items.
-used_for.session-2: not chipped since 2026-12-25; the Case 2 log once linked it in row B, which now cites IRC § 402A and Notice 2010-84
+used_for.session-2: named as a cited authority in the citation triage; the item says what kind of document it is
 last_retrieved.session-2: 2026-12-08
 figures.session-2: none
 used_for.case-2: linked in the log row for statement B as a page that was read and does not cover an in-plan conversion; the row is open
 last_retrieved.case-2: 2026-12-08
+```
+
+## src-irc-408a
+
+```source
+title:          26 U.S.C. § 408A, Roth IRAs
+author:         United States Congress
+publisher:      United States Code (govinfo.gov)
+link:           https://www.govinfo.gov/link/uscode/26/408A
+published:      not applicable
+last_retrieved: 2026-12-28
+last_verified:
+retrieval_note: Read 2026-12-28 in the 2023 edition of the Code (USCODE-2023-title26). Subsection (d)(3)(A) puts a conversion in gross income for the year; subsection (d)(6)(B)(iii) says the recharacterization rule does not apply to a conversion.
+content_changed:
+confidence:     H
+kind:           authority
+moving_target:  false
+figure_class:   none
+scope:          How a conversion from a traditional IRA to a Roth IRA is taxed, and that it cannot be undone.
+used_for.session-2: statements A and B of the email in section 01, and the meaning of a Roth conversion in the glossary
+last_retrieved.session-2: 2026-12-28
+figures.session-2: none
 ```
 
 ## src-irc-402a
@@ -2820,9 +2841,6 @@ kind:           authority
 moving_target:  false
 figure_class:   none
 scope:          The income-tax treatment of a rollover into a designated Roth account inside the same employer plan.
-used_for.session-2: the income half of statement B in the Case 2 log
-last_retrieved.session-2: 2026-12-25
-figures.session-2: none
 used_for.case-2: the income half of statement B in the Case 2 log
 last_retrieved.case-2: 2026-12-25
 ```
@@ -2844,9 +2862,6 @@ kind:           authority
 moving_target:  false
 figure_class:   none
 scope:          Whether an in-plan Roth rollover can be undone, and how it is taxed.
-used_for.session-2: the "cannot be undone" half of statement B in the Case 2 log
-last_retrieved.session-2: 2026-12-25
-figures.session-2: none
 used_for.case-2: the "cannot be undone" half of statement B in the Case 2 log
 last_retrieved.case-2: 2026-12-25
 ```
@@ -3116,10 +3131,7 @@ moving_target:  false
 figure_class:   none
 recheck_before: any teaching of session-2 and case-2
 scope:          The Illinois provision behind CASE.md E.3's treatment of a Roth conversion as federally taxed and subtracted on the Illinois return; named as a citation inside the session-2 citation-triage items and the case-2 verification log, evidencing no page claim of its own.
-used_for.session-2: named as a cited authority in the Case 2 opener's statement about the Illinois subtraction
 used_for.case-2: the Illinois row of the citation verification log, with the subparagraph quoted and the open point that it names section 408 and not 408A
-last_retrieved.session-2: 2026-12-08
-figures.session-2: none
 last_retrieved.case-2: 2026-12-08
 ```
 
@@ -3140,9 +3152,6 @@ kind:           authority
 moving_target:  false
 figure_class:   none
 scope:          Which retirement income Illinois subtracts, by the Department's own description.
-used_for.session-2: the guidance that reads the Illinois subtraction onto a conversion, in the log row for statement C
-last_retrieved.session-2: 2026-12-25
-figures.session-2: none
 used_for.case-2: the guidance that reads the Illinois subtraction onto a conversion, in the log row for statement C
 last_retrieved.case-2: 2026-12-25
 ```
@@ -3930,11 +3939,14 @@ confidence:     H
 kind:           evidence
 moving_target:  false
 figure_class:   regulatory_limit
-recheck_before: every teaching of session-1
-scope:          The inflation-adjusted amounts for 2027. Section 3.44 sets the basic exclusion amount for estate tax, section 3.46 the yearly gift amount, section 3.15 the standard deduction.
+recheck_before: every teaching of session-1 or session-2
+scope:          The inflation-adjusted amounts for 2027. Section 3.01 sets the income tax brackets. Section 3.44 sets the basic exclusion amount for estate tax, section 3.46 the yearly gift amount, section 3.15 the standard deduction.
 used_for.session-1: the 2027 estate tax exemption, the 2027 yearly gift amount and the 2027 joint standard deduction (sections 01, 03 and 04)
 last_retrieved.session-1: 2026-12-28
 figures.session-1: exemption $15,480,000 (3.44); yearly gift amount $20,000 (3.46); joint standard deduction $33,200 (3.15)
+used_for.session-2: the end of the 12% bracket and the 22% rate for a single filer, and the single standard deduction, 2027 (section 01)
+last_retrieved.session-2: 2026-12-28
+figures.session-2: 12% ends at $52,025 (3.01); 22% above it (3.01); single standard deduction $16,600 (3.15)
 ```
 
 ## src-i706
@@ -4009,7 +4021,7 @@ figures.session-1: none
 ## src-clients
 
 ```source
-title:          Frances Doyle and her family
+title:          The clients in these lessons
 author:         not applicable
 publisher:      Constructed for this course, BUS ADM X433.4
 link:           not applicable
@@ -4022,4 +4034,5 @@ moving_target:  false
 disclose_on_page: true
 scope:          Entirely synthetic. Every name, figure, document and family fact is invented. Not based on any client, living or dead.
 used_for.session-1: the client in this session: her file, the eight boxes, the documents on the desk, the private lines on the postcard and the six tasks in Appendix A9
+used_for.session-2: Anita Rao and every exercise built on her file: the email in section 01, the three workshop inputs, the seven jobs, the delegation brief and the test clients
 ```

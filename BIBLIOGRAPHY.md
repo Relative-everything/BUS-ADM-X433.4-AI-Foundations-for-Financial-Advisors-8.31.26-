@@ -5,7 +5,7 @@ the next run overwrites it.** To change an entry, change `SOURCES.md`. To change
 a reference count, change where the corpus cites the source — the counts here are
 read off the chips, never typed.
 
-**189 works, 937 references across 10 lessons.** 171 are
+**190 works, 925 references across 10 lessons.** 172 are
 cited by at least one claim; 18 are listed by a lesson without carrying a
 chip, and the reason each is exempt — or is not — is in the second table.
 
@@ -547,8 +547,8 @@ A standard for connecting assistants to the systems where data lives (November 2
 | Last retrieved | 2026-12-25 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **77** |
-| Cited in | case-2 `#deliverable` ×2 · case-2 `#built` ×2 · case-3 `#deliverable` ×5 · case-3 `#built` ×2 · case-4 `#deliverable` ×4 · case-4 `#built` ×3 · case-5 `#brief` ×3 · case-5 `#commit` · case-5 `#deliverable` ×4 · case-5 `#built` ×6 · case-5 `#next` ×3 · S0.1 `#s0` · S1 `#s1` ×2 · S1 `#s8` ×3 · S1 `#s10` · S2 `#s0` · S2 `#sCase` · S2 `#s3` ×3 · S2 `#s8` · S3 `#sCase` ×2 · S3 `#sOff` · S4 `#sCase` ×3 · S4 `#sWS` · S4 `#sCR` · S5 `#sCase` ×5 · S5 `#s1` ×5 · S5 `#sE2` ×2 · S5 `#sE6` ×4 · S5 `#sE5` ×5 |
+| **Total references** | **75** |
+| Cited in | case-2 `#deliverable` ×2 · case-2 `#built` ×2 · case-3 `#deliverable` ×5 · case-3 `#built` ×2 · case-4 `#deliverable` ×4 · case-4 `#built` ×3 · case-5 `#brief` ×3 · case-5 `#commit` · case-5 `#deliverable` ×4 · case-5 `#built` ×6 · case-5 `#next` ×3 · S0.1 `#s0` · S1 `#s1` ×2 · S1 `#s8` ×3 · S1 `#s10` · S2 `#s0` · S2 `#s3` ×3 · S3 `#sCase` ×2 · S3 `#sOff` · S4 `#sCase` ×3 · S4 `#sWS` · S4 `#sCR` · S5 `#sCase` ×5 · S5 `#s1` ×5 · S5 `#sE2` ×2 · S5 `#sE6` ×4 · S5 `#sE5` ×5 |
 
 Anthropic's lifecycle terms (active, legacy, deprecated, retired); that deprecated models get a recommended replacement and a retirement date; that requests to retired models fail; at least 60 days' notice before a publicly released model is retired; the advice to test applications against the replacement well before the retirement date; and the dated table of retirements the §02 calendar draws: Claude 2, 2.1 and Sonnet 3 retired 21 July 2025; Sonnet 3.5 models 28 October 2025; Opus 3 5 January 2026; Sonnet 3.7 and Haiku 3.5 19 February 2026; Haiku 3 20 April 2026; Sonnet 4 and Opus 4 15 June 2026; Opus 4.1 5 August 2026; Sonnet 4.5 deprecated 30 September 2026 and retired 30 November 2026 with Sonnet 5.5 as the replacement; Opus 4.5 deprecated 23 November 2026 with retirement on 22 January 2027; current and legacy models carry a not-sooner-than date: Haiku 4.5 15 October 2026, Opus 4.6 5 February 2027, Sonnet 4.6 17 February 2027, Opus 4.7 16 April 2027, Opus 4.8 28 May 2027, Fable 5 9 June 2027, Sonnet 5 30 June 2027, Opus 5 24 July 2027, Fable 5.1 1 September 2027, Opus 5.5 22 September 2027, Sonnet 5.5 28 September 2027, Haiku 5.5 7 October 2027. Dates are for Anthropic-operated platforms; partner platforms set their own. Since the 2026-10-21 API version the page also carries an API parameter deprecations table: temperature, top_p and top_k are removed in API version 2026-10-21, and a request that sends any of them returns a 400 error on every model; earlier API versions return a 400 when one is set to a non-default value on Claude 4.7 and later models; the recommended replacement is to omit them and guide the model by prompting.
 
@@ -1554,8 +1554,8 @@ NARROW. Speaking of a hypothetical "fund- or adviser-provided AI agent" that ans
 | Last retrieved | 2026-11-29 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **12** |
-| Cited in | case-2 `#brief` · case-2 `#deliverable` ×3 · case-2 `#built` ×2 · case-2 `#next` · S2 `#sCase` ×3 · S2 `#s12` ×2 |
+| **Total references** | **10** |
+| Cited in | case-2 `#brief` · case-2 `#deliverable` ×3 · case-2 `#built` ×2 · case-2 `#next` · S2 `#s6b` · S2 `#s12` ×2 |
 
 The 2024 final regulations on required minimum distributions, Treas. Reg. §§ 1.401(a)(9)-1 to -9; named as a citation inside the session-2 citation-triage items.
 
@@ -1806,25 +1806,6 @@ Members must make and preserve books and records under FINRA rules, the Exchange
 
 The AI topic of FINRA's 2027 report: a quarter of member firms report using generative AI; effective practices for privacy, hallucination, vendor AI and AI agents; Notice 24-09 listed as a current resource. FINRA regulates broker-dealers, so for an RIA-only adviser this is a practice reference.
 
-### Frances Doyle and her family
-
-**Frances Doyle and her family**  
-`src-clients` · case
-
-| | |
-|---|---|
-| Author | *not applicable* |
-| Publisher | Constructed for this course, BUS ADM X433.4 |
-| Link | *not applicable* |
-| Published | *not applicable* |
-| Last retrieved | *not applicable* |
-| Last verified by the instructor | *not applicable* |
-| Confidence | L |
-| **Total references** | **1** |
-| Cited in | S1 `#sCase` |
-
-Entirely synthetic. Every name, figure, document and family fact is invented. Not based on any client, living or dead.
-
 ### Google
 
 **Prompting guide 101: A quick-start handbook for effective prompts**  
@@ -2067,8 +2048,8 @@ IBM's release on the Cost of a Data Breach Report 2026: 602 organisations, breac
 | Last retrieved | 2026-12-25 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **4** |
-| Cited in | case-2 `#deliverable` · case-2 `#next` · S2 `#sCase` · S2 `#s12` |
+| **Total references** | **2** |
+| Cited in | case-2 `#deliverable` · case-2 `#next` |
 
 Which retirement income Illinois subtracts, by the Department's own description.
 
@@ -2105,8 +2086,8 @@ Notice to affected Illinois residents "in the most expedient time possible and w
 | Last retrieved | 2026-10-12 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
-| **Total references** | **4** |
-| Cited in | case-2 `#brief` · case-2 `#deliverable` · case-2 `#next` · S2 `#sCase` |
+| **Total references** | **3** |
+| Cited in | case-2 `#brief` · case-2 `#deliverable` · case-2 `#next` |
 
 The Illinois provision behind CASE.md E.3's treatment of a Roth conversion as federally taxed and subtracted on the Illinois return; named as a citation inside the session-2 citation-triage items and the case-2 verification log, evidencing no page claim of its own.
 
@@ -2140,11 +2121,11 @@ The simplified method for a late portability election: an estate not required to
 | Publisher | Internal Revenue Service |
 | Link | <https://www.irs.gov/publications/p590b> |
 | Published | annual |
-| Last retrieved | 2026-10-12 |
+| Last retrieved | 2026-12-28 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
-| Confidence | M |
+| Confidence | H |
 | **Total references** | **3** |
-| Cited in | case-2 `#brief` · case-2 `#deliverable` · S2 `#sCase` |
+| Cited in | case-2 `#brief` · case-2 `#deliverable` · S2 `#s6b` |
 
 The IRS publication on IRA distributions, including required minimum distributions and Roth IRA distribution rules; named as a citation inside the session-2 citation-triage items.
 
@@ -2162,8 +2143,8 @@ The IRS publication on IRA distributions, including required minimum distributio
 | Last retrieved | 2026-12-25 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **5** |
-| Cited in | case-2 `#deliverable` · case-2 `#check` · case-2 `#next` · S2 `#sCase` · S2 `#s12` |
+| **Total references** | **3** |
+| Cited in | case-2 `#deliverable` · case-2 `#check` · case-2 `#next` |
 
 Whether an in-plan Roth rollover can be undone, and how it is taxed.
 
@@ -2219,10 +2200,10 @@ Assigned reading for Session 2: the kinds of IRS guidance and what authority eac
 | Last retrieved | 2026-12-28 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **4** |
-| Cited in | S1 `#s1` · S1 `#sCase` · S1 `#s9` · S1 `#s13` |
+| **Total references** | **7** |
+| Cited in | S1 `#s1` · S1 `#sCase` · S1 `#s9` · S1 `#s13` · S2 `#sCase` ×2 · S2 `#s12` |
 
-The inflation-adjusted amounts for 2027. Section 3.44 sets the basic exclusion amount for estate tax, section 3.46 the yearly gift amount, section 3.15 the standard deduction.
+The inflation-adjusted amounts for 2027. Section 3.01 sets the income tax brackets. Section 3.44 sets the basic exclusion amount for estate tax, section 3.46 the yearly gift amount, section 3.15 the standard deduction.
 
 ### Internal Revenue Service
 
@@ -2946,6 +2927,25 @@ The two-party consent exposure behind the recording-consent section: the Califor
 
 Conversations shared from ChatGPT with the "make this chat discoverable" box ticked appeared in Google search results in late July 2025; OpenAI removed the option within days. The lesson uses it as the "caches" leak: a copy a search engine has made is the search engine's, whatever the vendor does next. The count of indexed chats (reported as about 4,500) is not stated on the page.
 
+### The clients in these lessons
+
+**The clients in these lessons**  
+`src-clients` · case
+
+| | |
+|---|---|
+| Author | *not applicable* |
+| Publisher | Constructed for this course, BUS ADM X433.4 |
+| Link | *not applicable* |
+| Published | *not applicable* |
+| Last retrieved | *not applicable* |
+| Last verified by the instructor | *not applicable* |
+| Confidence | L |
+| **Total references** | **6** |
+| Cited in | S1 `#sCase` · S2 `#sCase` · S2 `#s6b` · S2 `#sZ` · S2 `#s9` · S2 `#sDel` |
+
+Entirely synthetic. Every name, figure, document and family fact is invented. Not based on any client, living or dead.
+
 ### The Cole household
 
 **The Cole household**  
@@ -2960,8 +2960,8 @@ Conversations shared from ChatGPT with the "make this chat discoverable" box tic
 | Last retrieved | *not applicable* |
 | Last verified by the instructor | *not applicable* |
 | Confidence | L |
-| **Total references** | **103** |
-| Cited in | case-2 `#brief` ×2 · case-2 `#commit` · case-2 `#deliverable` ×2 · case-2 `#built` · case-3 `#brief` · case-3 `#commit` · case-3 `#deliverable` · case-3 `#built` · case-4 `#brief` · case-4 `#commit` · case-4 `#deliverable` · case-4 `#built` · case-4 `#next` · case-5 `#brief` · case-5 `#commit` · case-5 `#deliverable` ×2 · case-5 `#built` · case-5 `#next` · S2 `#s0` ×3 · S2 `#sCase` ×2 · S2 `#s6b` · S2 `#sZ` · S2 `#s9` · S2 `#sDel` · S3 `#sCase` · S3 `#s2` · S3 `#s4` ×2 · S3 `#sRag` · S3 `#s6` · S3 `#sPrep` ×2 · S3 `#s7` ×2 · S3 `#s9` · S3 `#s10` ×2 · S3 `#sChk` · S3 `#sOff` ×2 · S3 `#s12` · S3 `#s13` · S3 `#s16` · S4 `#s0` · S4 `#sCase` ×2 · S4 `#s1` ×2 · S4 `#sAnon` ×2 · S4 `#s3` · S4 `#s4` · S4 `#sRSP` ×2 · S4 `#s7` · S4 `#s6` · S4 `#sWS` · S4 `#sAud` · S4 `#sW1` · S4 `#sW2` · S4 `#s5` ×2 · S4 `#sDF` · S4 `#sD` · S4 `#s9` · S4 `#sCR` ×5 · S5 `#s0` · S5 `#sCase` · S5 `#s1` ×3 · S5 `#sE3` · S5 `#sE4` ×2 · S5 `#s2` ×3 · S5 `#s3` ×2 · S5 `#s4` · S5 `#sE2` ×2 · S5 `#sE6` ×3 · S5 `#sE1` · S5 `#s5` · S5 `#s7` · S5 `#s6` · S5 `#sLib` ×2 · S5 `#sE5` ×2 |
+| **Total references** | **94** |
+| Cited in | case-2 `#brief` ×2 · case-2 `#commit` · case-2 `#deliverable` ×2 · case-2 `#built` · case-3 `#brief` · case-3 `#commit` · case-3 `#deliverable` · case-3 `#built` · case-4 `#brief` · case-4 `#commit` · case-4 `#deliverable` · case-4 `#built` · case-4 `#next` · case-5 `#brief` · case-5 `#commit` · case-5 `#deliverable` ×2 · case-5 `#built` · case-5 `#next` · S3 `#sCase` · S3 `#s2` · S3 `#s4` ×2 · S3 `#sRag` · S3 `#s6` · S3 `#sPrep` ×2 · S3 `#s7` ×2 · S3 `#s9` · S3 `#s10` ×2 · S3 `#sChk` · S3 `#sOff` ×2 · S3 `#s12` · S3 `#s13` · S3 `#s16` · S4 `#s0` · S4 `#sCase` ×2 · S4 `#s1` ×2 · S4 `#sAnon` ×2 · S4 `#s3` · S4 `#s4` · S4 `#sRSP` ×2 · S4 `#s7` · S4 `#s6` · S4 `#sWS` · S4 `#sAud` · S4 `#sW1` · S4 `#sW2` · S4 `#s5` ×2 · S4 `#sDF` · S4 `#sD` · S4 `#s9` · S4 `#sCR` ×5 · S5 `#s0` · S5 `#sCase` · S5 `#s1` ×3 · S5 `#sE3` · S5 `#sE4` ×2 · S5 `#s2` ×3 · S5 `#s3` ×2 · S5 `#s4` · S5 `#sE2` ×2 · S5 `#sE6` ×3 · S5 `#sE1` · S5 `#s5` · S5 `#s7` · S5 `#s6` · S5 `#sLib` ×2 · S5 `#sE5` ×2 |
 
 Entirely synthetic. Every figure, document and family fact is invented, including the 2011 wills, the 2009 beneficiary form and the 2024 Roth conversion memorandum. Not based on any client, living or dead.
 
@@ -3188,10 +3188,29 @@ The compliance dates of the 2024 amendments, 3 December 2025 for larger entities
 | Last retrieved | 2026-10-12 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **7** |
-| Cited in | case-2 `#brief` · case-2 `#deliverable` ×3 · S2 `#sCase` ×3 |
+| **Total references** | **4** |
+| Cited in | case-2 `#brief` · case-2 `#deliverable` ×3 |
 
 The statutory source of the applicable age for required minimum distributions; named as a citation inside the session-2 citation-triage items, evidencing no page claim.
+
+### United States Congress
+
+**26 U.S.C. § 408A, Roth IRAs**  
+`src-irc-408a` · authority
+
+| | |
+|---|---|
+| Author | United States Congress |
+| Publisher | United States Code (govinfo.gov) |
+| Link | <https://www.govinfo.gov/link/uscode/26/408A> |
+| Published | *not applicable* |
+| Last retrieved | 2026-12-28 |
+| Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
+| Confidence | H |
+| **Total references** | **2** |
+| Cited in | S2 `#s0` · S2 `#s12` |
+
+How a conversion from a traditional IRA to a Roth IRA is taxed, and that it cannot be undone.
 
 ### United States Congress
 
@@ -3207,8 +3226,8 @@ The statutory source of the applicable age for required minimum distributions; n
 | Last retrieved | 2026-12-25 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **2** |
-| Cited in | case-2 `#deliverable` · S2 `#sCase` |
+| **Total references** | **1** |
+| Cited in | case-2 `#deliverable` |
 
 The income-tax treatment of a rollover into a designated Roth account inside the same employer plan.
 
@@ -3307,4 +3326,5 @@ lesson whose footer names it.
 
 | Source | Listed by | Cited in |
 |---|---|---|
+| `src-secure2-107` | S2 | case-2 |
 | `src-claude-retention` | S5 | case-4, S0.1, S4 |

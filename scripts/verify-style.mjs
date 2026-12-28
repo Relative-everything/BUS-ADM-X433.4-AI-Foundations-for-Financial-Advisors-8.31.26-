@@ -89,7 +89,7 @@ const ASSETS = join(REPO, 'docs', 'design', 'meridian', 'assets');
 console.log(`assets ${relative(REPO, ASSETS)}  (the repository's copy, passed to the sweep as --assets)`);
 
 /* Fragments that are generated and injected, and therefore must NOT carry a fence. */
-const EXPECTED_FENCELESS = new Set(['scripts/case-extract.html', 'scripts/case-flowchart.html']);
+const EXPECTED_FENCELESS = new Set(['scripts/case-extract.html', 'scripts/case-flowchart.html', 'scripts/client-panel.html']);
 
 if (!SWEEP) {
   console.error('FAIL  restyle_sweep.py not found. Tried, in order:');
