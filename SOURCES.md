@@ -133,7 +133,6 @@ kind:           case
 moving_target:  false
 disclose_on_page: true
 scope:          Entirely synthetic. Every figure, document and family fact is invented, including the 2011 wills, the 2009 beneficiary form and the 2024 Roth conversion memorandum. Not based on any client, living or dead.
-used_for.session-5: the sample meeting-prep package and its six inputs (Appendices E8, E6, E2, E3, E4 and E5), the Case 5 opener's five-step documented workflow, the one-pager it drafts and the counts of its two calls (§01), the firm's tool list in the stop-date task (§02), the eight meeting moments built from the injected transcript (§04), and the five-session frame (§00), all written for this lesson
 used_for.case-3: the household, the six-turn transcript and the three passages cut from it before it reached the tool, the two prompts and the checked list, the model's task list and email, the advisor's corrected versions, the seventeen statements checked against the turns, the second-look prompt, the six comparison rows and the five sentences in the check, all written for this page and synthetic
 used_for.case-2: the household facts behind the page, the exercise draft's four statements, the advisor's log, the pack and the prompts, all written for this page and synthetic
 used_for.case-4: the household, the review prep note, its pseudonymized copy and key, the three packs, the vendor and incident scenarios and every figure checked against the case file, all written for this page and synthetic
@@ -2239,7 +2238,7 @@ scope:          Anthropic's lifecycle terms (active, legacy, deprecated, retired
 used_for.session-1: the names of the four current Claude models in the tier table (Appendix A7); and that Claude models from Opus 4.7 on reject a temperature setting, so the live temperature panel runs on an older Claude model when a Claude key is connected (Appendix A6)
 last_retrieved.session-2: 2026-12-07
 figures.session-2: none
-used_for.session-5: the two lifecycle words (deprecated, retired), the notice of at least 60 days, the sentence "Requests to retired models fail.", and the deprecation, retirement and not-sooner-than dates behind the Case 5 opener and its since-then lines (§01), the stop-date task, its calendar and the gate panel (§02), and the dated rows in Appendices E6 and E7
+used_for.session-5: the two lifecycle words (deprecated, retired), the notice of at least 60 days, the sentence "Requests to retired models fail.", and the deprecation, retirement and not-sooner-than dates behind the opener and its since-then lines (§01), the stop-date task, its calendar and the gate panel (§02), and the dated rows in Appendices E6 and E7
 last_retrieved.session-5: 2026-12-07
 figures.session-5: Sonnet 4.5 deprecated 30 September 2026 and retired 30 November 2026 with Sonnet 5.5 as the replacement; Opus 4.5 deprecated 23 November 2026, retiring 22 January 2027; the rows of the lifecycle table the §02 calendar draws from 1 June 2026 on; at least 60 days of notice (FACTS claude-model-lifecycle-table-2026-12, claude-model-ids-and-retirements and claude-opus-4-5-retirement, page read in full 2026-12-07, findings/P2-anthropic.md)
 last_retrieved.session-1: 2026-11-14
@@ -2795,6 +2794,28 @@ last_retrieved.session-2: 2026-12-08
 figures.session-2: none
 used_for.case-2: linked in the log row for statement B as a page that was read and does not cover an in-plan conversion; the row is open
 last_retrieved.case-2: 2026-12-08
+```
+
+## src-usc-42-402
+
+```source
+title:          42 U.S.C. § 402, Old-age and survivors insurance benefit payments
+author:         United States Congress
+publisher:      United States Code (govinfo.gov)
+link:           https://www.govinfo.gov/link/uscode/42/402
+published:      not applicable
+last_retrieved: 2026-12-28
+last_verified:
+retrieval_note: Read 2026-12-28. Subsection (k)(3)(A): a person entitled to an old-age benefit and to any other monthly insurance benefit is paid the old-age benefit, and the other benefit is reduced, not below zero, by an amount equal to it. So a surviving spouse with a smaller benefit of their own receives, in total, the larger of the two. Reductions for claiming before full retirement age are in subsection (q), not used here.
+content_changed:
+confidence:     H
+kind:           authority
+moving_target:  false
+figure_class:   none
+scope:          That after the first death a couple's two benefits do not both continue: the household keeps the larger amount.
+used_for.session-5: the line in Document 5A and the note under the answer in section 01, that the larger Social Security benefit continues after the first death and the smaller one stops
+last_retrieved.session-5: 2026-12-28
+figures.session-5: none
 ```
 
 ## src-irc-2512
@@ -3560,7 +3581,7 @@ moving_target:  true
 figure_class:   regulatory_date
 recheck_before: every teaching of Session 5 section 00
 scope:          Shutdown date, notice date and named replacement for each retiring OpenAI API model; three groups fall between 11 December 2026 and 26 February 2027.
-used_for.session-5: the second vendor calendar: the three groups of OpenAI API models with shutdown dates between 11 December 2026 and 26 February 2027, in the Case 5 since-then lines (§01) and the stop-date task and its calendar (§02)
+used_for.session-5: the second vendor calendar: the three groups of OpenAI API models with shutdown dates between 11 December 2026 and 26 February 2027, in the since-then lines (§01) and the stop-date task and its calendar (§02)
 ```
 
 ## src-kitces-notetaker-risks
@@ -4054,4 +4075,5 @@ used_for.session-1: the client in this session: her file, the eight boxes, the d
 used_for.session-2: Anita Rao and every exercise built on her file: the email in section 01, the three workshop inputs, the seven jobs, the delegation brief and the test clients
 used_for.session-3: Dana Ruiz and every exercise built on her file: the ten papers the ranker searches, the meeting excerpt and the note-taker stage outputs written from it, the draft list with its planted mistake and gap in section 01, the seven faults in section 04, the consent items, the said-or-recommended lines, the three prompts in section 05 with the summary they run on and the two examples, the checklist, the illustrative meaning-space map whose coordinates were assigned rather than learned, and the six summary lines in Appendix C6, three of which are written wrong on purpose and labelled so on the page
 used_for.session-4: Luis Ortega and every exercise built on his file: the coded file, its key, the vendor paragraph and the breach timeline in section 01, Prompt D and the crowd, the note in Appendix D1, the audit trail, the inbox, the video call and the closing key; and every other prompt, message, record, incident and sample package in this session, all written for this lesson
+used_for.session-5: Ellen and James Park and every exercise built on their file: the five-step workflow, the one-page answer and the arithmetic in section 01, and the eight meeting moments in section 04; and the sample meeting-prep package with its six inputs (Appendices E2 to E6 and E8), the firm's tool list in section 02 and the five-session frame, all written for this lesson
 ```

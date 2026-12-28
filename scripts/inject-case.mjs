@@ -21,7 +21,6 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO = join(HERE, '..');
 /* Session 1 left the Cole case on 2026-12-28: its client is in CLIENTS.md. */
 export const LESSONS = ['index.html', 'session-0.1/index.html',
-                        'session-5/index.html',
                         'cases/case-2.html', 'cases/case-3.html', 'cases/case-4.html', 'cases/case-5.html'];
 
 const facts  = JSON.parse(readFileSync(join(HERE, 'case-facts.json'), 'utf8'));
