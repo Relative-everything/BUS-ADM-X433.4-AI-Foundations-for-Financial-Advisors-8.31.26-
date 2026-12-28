@@ -60,3 +60,10 @@ A real phone, a Zoom screen share, a class, and the live boxes with a real key.
 1. Merge when the instructor asks.
 2. Make the real runs once a model is signed in (DW-334, DW-338).
 3. Build the scenes, resets and look of Sessions 2 to 5 (DW-327 to DW-331).
+
+## Joined with the Session 1 marks (2026-12-28, later)
+`claude/project-thread-k7btkp` (`docs/changes/2026-12-28-right-wrong-and-why/`) is merged into this branch. The conflicts were in
+the four record files, `MAINTAINING.md`'s gate list and the generated changelog page; both sides were kept. On the result: the fast
+part of the gate, 37 commands, exit 0; `test-marks` 2470 of 2470 and `test-reset` 333 of 333, each at 1366 and 390 px;
+`test-lesson-scenes` 361 of 361; `test-scene` 141 of 141; `test-play` 193 of 193; `verify-browser` and `test-outline` pass.
+Merging this one branch into `main` brings both changes.

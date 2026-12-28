@@ -216,3 +216,37 @@ Kept word for word, from the page at commit `eb2ca54`. Case 1's own page, `cases
 - The Intake Summary and the Letter on Two Risk Profiles
 - Assigning a Tier and an Effort Level to Six Tasks From This Case
 - The Cole household is synthetic and constructed for this course as a classroom anchor only. No real client data appears anywhere in this document. Section 05 contains one custom-instruction element that is deliberately wrong; it is labelled where it appears. The read date of each board and price is in the source list below. Verify every benchmark and price before relying on it.
+
+# Text shortened or taken off the page on 2026-12-28
+
+The reasons moved behind an "i" (`docs/changes/2026-12-28-right-wrong-and-why/`). These lines were too long for it, or a mark now
+says the same. The page before is at commit `c8d9a65`.
+
+## The hotel, one line for the first thing out of place
+
+- “(name)” went out with the sheets.
+- “(name)” never left your pocket.
+- “(name)” now greets you in every room, wanted or not.
+- The concierge may bring up “(name)”. Or may not.
+- “(name)” only helps inside the studio.
+
+## Setup and predictions
+
+- The usual reply when a guess was close: “Close to the real figure.”
+- Setup comparison, effort: Leave it at the default, and write down that you did. Higher effort means more thorough responses that take longer and use your limit faster. For a one-page summary you will check line by line, raise it only after you have seen the default fall short.
+- Setup comparison, instructions: Removed at the lock. You left out the deliberately wrong element: client detail never goes in a standing instruction. Missing the single highest-value line for this work: the standing verification requirement.
+- Setup comparison, skill: Start without one. A standing instruction does this job inside one project; a skill is the same text made reusable across projects.
+- Three runs, when the prediction was the same wrong date each time: That happens too, and it is worse: a stable wrong answer survives being asked twice.
+
+## A9, tier choice
+
+- Defensible only after you have seen High fail on this exact task. Above High the vendor calls the gain uneven; on the December index the top model costs $26.54 a task at Max against $9.08 at High, for 65 points against 62. You also reach your usage limit sooner.
+- Templated is not the same as low-stakes. The draft goes out under your name, you answer for every factual detail in it, and the error a cheaper tier misses costs more than the tier saves; a mid-tier draft you read before sending is the match.
+- The tier does not protect you here; the check does. It is a published number with one right answer and many plausible wrong ones, and the model has seen several years of them in near-identical sentences. At any tier, the figure comes from the IRS, not the model.
+- The tier does not protect you here; the method does. An exact comparison across long documents is the shape these models are least reliable at, at any price. Have the tool pull out each address and policy line, then compare the two lists yourself.
+
+## A10, causes
+
+- The scoring rule plus stale training data. Abstention scores like a wrong answer, and years of annual thresholds sit in training in near-identical sentences with no signal about which is current.
+- An exact reconciliation across a long document. There is no loop in the machine, so it cannot hold a running comparison — it approximates one from local pattern and the approximation decays with length. Nine leases against an insurance schedule is exactly this shape.
+- Cost is per-token price times tokens consumed, and output tokens cost five times input tokens on every listed Claude model. H Verbose output, reasoning tokens and long context all move the second number. A tokenizer change moves it too.
