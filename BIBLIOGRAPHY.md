@@ -5,11 +5,11 @@ the next run overwrites it.** To change an entry, change `SOURCES.md`. To change
 a reference count, change where the corpus cites the source — the counts here are
 read off the chips, never typed.
 
-**174 works, 937 references across 11 lessons.** 158 are
-cited by at least one claim; 16 are listed by a lesson without carrying a
+**184 works, 955 references across 11 lessons.** 167 are
+cited by at least one claim; 17 are listed by a lesson without carrying a
 chip, and the reason each is exempt — or is not — is in the second table.
 
-**26 records carry at least one field this repository could not verify, and
+**24 records carry at least one field this repository could not verify, and
 every one of them is printed below as `[UNVERIFIED, needs source]` rather than omitted.** The
 rendered footer in a lesson omits an unknown field, because a footer in which
 thirty entries shout about a missing publisher helps nobody. This file is where a
@@ -91,8 +91,8 @@ In the 2026 survey, AI note-taking appeared as a tracked category for the first 
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **43** |
-| Cited in | case-1 `#built` ×6 · case-2 `#built` ×5 · case-3 `#built` ×5 · case-4 `#built` ×5 · case-5 `#built` ×5 · S1 `#s5` ×2 · S1 `#s10` ×2 · S1 `#s11` ×3 · S1 `#s15` ×4 · S2 `#s5` · S4 `#s3` · S4 `#sCR` ×4 |
+| **Total references** | **45** |
+| Cited in | case-1 `#built` ×6 · case-2 `#built` ×5 · case-3 `#built` ×5 · case-4 `#built` ×5 · case-5 `#built` ×5 · S1 `#s5` ×2 · S1 `#s10` ×2 · S1 `#s11` ×3 · S1 `#s15` ×4 · S2 `#s5` ×2 · S4 `#s3` · S4 `#sCR` ×5 |
 
 Per-token input and output rates by model, cache-hit and batch discounts.
 
@@ -107,7 +107,7 @@ Per-token input and output rates by model, cache-hit and batch discounts.
 | Publisher | Claude Platform Docs |
 | Link | <https://platform.claude.com/docs/en/build-with-claude/context-windows> |
 | Published | *not applicable* |
-| Last retrieved | 2026-12-07 |
+| Last retrieved | 2026-12-25 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **15** |
@@ -167,8 +167,8 @@ Claude models launched in the EU on or after 2 August 2026 mark generated text w
 | Last retrieved | 2026-10-27 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **20** |
-| Cited in | case-4 `#next` · S0.1 `#s0` · S1 `#(footer)` · S4 `#(footer)` · S4 `#s3` ×6 · S4 `#s4` ×2 · S4 `#sCR` ×7 · S5 `#s6` |
+| **Total references** | **21** |
+| Cited in | case-4 `#deliverable` · case-4 `#next` · S0.1 `#s0` · S1 `#(footer)` · S4 `#(footer)` · S4 `#s3` ×6 · S4 `#s4` ×2 · S4 `#sCR` ×7 · S5 `#s6` |
 
 Consumer plans: Anthropic may use chats "including training our models, unless you opt out of training through your account settings"; retention five years if training is allowed, 30 days if not; the Consumer Terms are a contract between the individual and Anthropic. Commercial plans (Team, Enterprise, the API): "Anthropic may not train models on Customer Content from Services" (Section B); the Customer "retains all rights to its Inputs, and owns its Outputs" (Section B); Confidential Information may be used only to exercise rights and perform obligations under the Terms and is destroyed promptly on request (Sections E.2, E.4); the Terms are an agreement between Anthropic and the organisation the signer represents, and nobody may accept for an organisation without legal authority to bind it.
 
@@ -240,7 +240,7 @@ Memory "is on by default for Free, Pro, Max, and Ultra plans on the web, Claude 
 | Publisher | Claude Platform Docs |
 | Link | <https://platform.claude.com/docs/en/models/overview> |
 | Published | *not applicable* |
-| Last retrieved | 2026-12-07 |
+| Last retrieved | 2026-12-25 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **11** |
@@ -262,8 +262,8 @@ The four current models (Claude Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5), 
 | Last retrieved | 2026-10-27 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **10** |
-| Cited in | S0.1 `#s1` ×2 · S0.1 `#s2` ×2 · S0.1 `#s3` · S0.1 `#s11` · S1 `#s1` · S1 `#s14b` · S2 `#s0` · S2 `#s3` |
+| **Total references** | **11** |
+| Cited in | S0.1 `#s1` ×2 · S0.1 `#s2` ×2 · S0.1 `#s3` · S0.1 `#s11` · S1 `#s1` · S1 `#s14b` ×2 · S2 `#s0` · S2 `#s3` |
 
 Profile instructions applying account-wide, project instructions, skills as a separate mechanism, and five projects on the free plan.
 
@@ -319,8 +319,8 @@ Anthropic's fourth threat-intelligence report, covering misuse disrupted between
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **19** |
-| Cited in | case-1 `#built` · case-4 `#built` · case-4 `#next` · S0.1 `#s0` ×6 · S1 `#s10` · S1 `#s11` · S1 `#s14b` · S4 `#(footer)` · S4 `#s3` ×4 · S4 `#sCR` ×2 |
+| **Total references** | **21** |
+| Cited in | case-1 `#built` · case-4 `#deliverable` · case-4 `#built` · case-4 `#next` · S0.1 `#s0` ×7 · S1 `#s10` · S1 `#s11` · S1 `#s14b` · S4 `#(footer)` · S4 `#s3` ×4 · S4 `#sCR` ×2 |
 
 Free $0. Pro $20 a month billed monthly, $17 a month on annual billing. Max $100 a month for five times Pro usage; Ultra $200 a month with no five-hour limit and ten times Pro weekly usage. Team: standard seat $25 a month or $20 annual, premium seat $125 or $100, teams of 2 to 150, with SSO, admin controls, enterprise search and no model training on content by default. Enterprise: $20 a seat a month billed annually plus usage at API rates, minimum 20 seats, adding SSO/SAML and domain capture, role-based access, SCIM, audit logs, a compliance API, custom data retention and a HIPAA-ready offering. API per million tokens, October 2026: from $0.10 in and $0.50 out for the smallest model, for prompts up to 100K tokens, to $10 in and $50 out for the largest (FACTS claude-api-price-haiku-5-5 and claude-api-price-fable-5-1).
 
@@ -392,7 +392,7 @@ Browser use of the SDK is "disabled by default to avoid exposing your secret API
 | Publisher | Anthropic, anthropic.com/legal |
 | Link | <https://www.anthropic.com/legal/data-processing-addendum> |
 | Published | 2025-02-24 |
-| Last retrieved | 2026-10-27 |
+| Last retrieved | 2026-12-25 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **13** |
@@ -543,12 +543,12 @@ A standard for connecting assistants to the systems where data lives (November 2
 | Author | Anthropic |
 | Publisher | Claude Platform Docs |
 | Link | <https://platform.claude.com/docs/en/about-claude/model-deprecations> |
-| Published | 2026-11-23 |
-| Last retrieved | 2026-12-07 |
+| Published | *not applicable* |
+| Last retrieved | 2026-12-25 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **84** |
-| Cited in | case-1 `#deliverable` ×3 · case-1 `#built` ×2 · case-2 `#deliverable` ×2 · case-2 `#built` ×2 · case-3 `#deliverable` ×5 · case-3 `#built` ×2 · case-4 `#deliverable` ×4 · case-4 `#built` ×3 · case-5 `#brief` ×3 · case-5 `#commit` · case-5 `#deliverable` ×4 · case-5 `#built` ×6 · case-5 `#next` ×3 · S0.1 `#s0` · S1 `#s1` · S1 `#sCase` ×2 · S1 `#s2` · S1 `#s8` ×3 · S1 `#s10` · S2 `#s0` · S2 `#sCase` · S2 `#s3` ×3 · S2 `#s8` · S3 `#sCase` ×2 · S3 `#sOff` · S4 `#sCase` ×3 · S4 `#sWS` · S4 `#sCR` · S5 `#sCase` ×5 · S5 `#s1` ×5 · S5 `#sE2` ×2 · S5 `#sE6` ×4 · S5 `#sE5` ×5 |
+| Cited in | case-1 `#deliverable` ×3 · case-1 `#built` ×2 · case-2 `#deliverable` ×2 · case-2 `#built` ×2 · case-3 `#deliverable` ×5 · case-3 `#built` ×2 · case-4 `#deliverable` ×4 · case-4 `#built` ×3 · case-5 `#brief` ×3 · case-5 `#commit` · case-5 `#deliverable` ×4 · case-5 `#built` ×6 · case-5 `#next` ×3 · S0.1 `#s0` · S1 `#s1` ×2 · S1 `#sCase` ×2 · S1 `#s8` ×3 · S1 `#s10` · S2 `#s0` · S2 `#sCase` · S2 `#s3` ×3 · S2 `#s8` · S3 `#sCase` ×2 · S3 `#sOff` · S4 `#sCase` ×3 · S4 `#sWS` · S4 `#sCR` · S5 `#sCase` ×5 · S5 `#s1` ×5 · S5 `#sE2` ×2 · S5 `#sE6` ×4 · S5 `#sE5` ×5 |
 
 Anthropic's lifecycle terms (active, legacy, deprecated, retired); that deprecated models get a recommended replacement and a retirement date; that requests to retired models fail; at least 60 days' notice before a publicly released model is retired; the advice to test applications against the replacement well before the retirement date; and the dated table of retirements the §02 calendar draws: Claude 2, 2.1 and Sonnet 3 retired 21 July 2025; Sonnet 3.5 models 28 October 2025; Opus 3 5 January 2026; Sonnet 3.7 and Haiku 3.5 19 February 2026; Haiku 3 20 April 2026; Sonnet 4 and Opus 4 15 June 2026; Opus 4.1 5 August 2026; Sonnet 4.5 deprecated 30 September 2026 and retired 30 November 2026 with Sonnet 5.5 as the replacement; Opus 4.5 deprecated 23 November 2026 with retirement on 22 January 2027; current and legacy models carry a not-sooner-than date: Haiku 4.5 15 October 2026, Opus 4.6 5 February 2027, Sonnet 4.6 17 February 2027, Opus 4.7 16 April 2027, Opus 4.8 28 May 2027, Fable 5 9 June 2027, Sonnet 5 30 June 2027, Opus 5 24 July 2027, Fable 5.1 1 September 2027, Opus 5.5 22 September 2027, Sonnet 5.5 28 September 2027, Haiku 5.5 7 October 2027. Dates are for Anthropic-operated platforms; partner platforms set their own. Since the 2026-10-21 API version the page also carries an API parameter deprecations table: temperature, top_p and top_k are removed in API version 2026-10-21, and a request that sends any of them returns a 400 error on every model; earlier API versions return a 400 when one is set to a non-default value on Claude 4.7 and later models; the recommended replacement is to omit them and guide the model by prompting.
 
@@ -698,11 +698,30 @@ Future Claude models generate text that contains a statistical watermark, announ
 | Published | *not applicable* |
 | Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
-| Confidence | M |
-| **Total references** | **15** |
-| Cited in | case-1 `#built` ×2 · case-4 `#next` · S0.1 `#s0` ×3 · S0.1 `#s8` · S0.1 `#s11` ×2 · S4 `#s3` ×3 · S4 `#sCR` ×3 |
+| Confidence | H |
+| **Total references** | **5** |
+| Cited in | case-1 `#built` · S0.1 `#s0` ×2 · S0.1 `#s11` · S4 `#s3` |
 
 Article 10023580 (dated March 16, 2026) covers "our consumer products such as Claude Free, Pro, Max"; it names no Ultra plan and states no default for the setting. The retention figures are on the sibling article 10023548, How long do you store my data? (dated July 1, 2026): "If you allow us to use your chats or coding sessions to improve Claude, we may retain your data in a de-identified format for up to 5 years in our model training pipelines."; a deleted conversation is "Deleted from our back-end storage systems within 30 days", stated for any deleted conversation; "We retain inputs and outputs for up to 2 years and trust and safety classification scores for up to 7 years if your chat or session is flagged"; thumbs feedback keeps the related conversation "for up to 5 years".
+
+### Anthropic
+
+**How long do you store my data?**  
+`src-claude-retention` · evidence · **moving target**
+
+| | |
+|---|---|
+| Author | Anthropic |
+| Publisher | Anthropic Privacy Center, article 10023548 |
+| Link | <https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data> |
+| Published | 2026-07-01 |
+| Last retrieved | 2026-12-25 |
+| Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
+| Confidence | H |
+| **Total references** | **11** |
+| Cited in | case-1 `#built` · case-4 `#next` · S0.1 `#s0` · S0.1 `#s8` · S0.1 `#s11` · S4 `#s3` ×3 · S4 `#sCR` ×3 |
+
+"Deleted from our back-end storage systems within 30 days", for any conversation the person deletes; "we may retain your data in a de-identified format for up to 5 years in our model training pipelines" where training is allowed; flagged inputs and outputs "for up to 2 years", safety scores "for up to 7 years"; feedback five years. Consumer plans only.
 
 ### Anthropic
 
@@ -828,14 +847,14 @@ Connectors let Claude access a user's apps and services, retrieve data and take 
 | Author | Anthropic |
 | Publisher | Anthropic |
 | Link | <https://www.anthropic.com/legal/aup> |
-| Published | 2026-11-12 |
-| Last retrieved | 2026-12-07 |
+| Published | 2026-12-08 |
+| Last retrieved | 2026-12-25 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **3** |
-| Cited in | S1 `#s14c` · S4 `#s1` · S4 `#sCR` |
+| **Total references** | **5** |
+| Cited in | S1 `#s14c` ×2 · S1 `#s15` · S4 `#s1` · S4 `#sCR` |
 
-The High-risk Use Case Requirements as rewritten for 12 November 2026: finance is named (personalized recommendations on specific investment products, individual tax advice, return preparation), with two duties, review by a qualified person before the output is delivered as advice and disclosure that AI was used. A vendor contract term, not a regulation.
+The High-risk Use Case Requirements as rewritten for 12 November 2026 and in the version effective 8 December 2026: finance is named (personalized recommendations on specific investment products, individual tax advice, return preparation), with two duties, review by a qualified person before the output is delivered as advice and disclosure that AI was used. A vendor contract term, not a regulation.
 
 ### Anthropic
 
@@ -1230,7 +1249,7 @@ What the Intelligence Index measures: a weighted average of 9 evaluations in fou
 | Published | 2025-07-10 |
 | Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
-| Confidence | M |
+| Confidence | H |
 | **Total references** | **3** |
 | Cited in | S5 `#s5` ×3 |
 
@@ -1306,7 +1325,7 @@ In early 2020 a branch manager of a Japanese company in Hong Kong received a cal
 | Published | 2025-11-17 |
 | Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
-| Confidence | M |
+| Confidence | H |
 | **Total references** | **2** |
 | Cited in | S5 `#s6` ×2 |
 
@@ -1340,13 +1359,13 @@ A checklist for CFP professionals using generative AI: safeguard confidentiality
 |---|---|
 | Author | CFP Board |
 | Publisher | Certified Financial Planner Board of Standards, Inc. |
-| Link | <https://www.cfp.net/-/media/files/cfp-board/standards-and-ethics/cfp-code-and-standards.pdf> |
+| Link | <https://www.cfp.net/ethics/code-of-ethics-and-standards-of-conduct> |
 | Published | 2019-10-01 |
-| Last retrieved | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-25 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
-| Confidence | M |
-| **Total references** | **2** |
-| Cited in | S4 `#s4` ×2 |
+| Confidence | H |
+| **Total references** | **3** |
+| Cited in | S3 `#s12` · S4 `#s4` ×2 |
 
 Standard A.14, Duties When Selecting, Using, and Recommending Technology: a CFP professional must exercise reasonable care and judgment when selecting, using or recommending technology in providing professional services. Standard A.9, Confidentiality and Privacy.
 
@@ -1363,7 +1382,7 @@ Standard A.14, Duties When Selecting, Using, and Recommending Technology: a CFP 
 | Published | 2021-03 |
 | Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
-| Confidence | M |
+| Confidence | H |
 | **Total references** | **3** |
 | Cited in | S5 `#s7` ×2 · S5 `#sE5` |
 
@@ -1437,7 +1456,7 @@ The attorney general's own summary of the act and of where its rules stand: "Sen
 | Publisher | Colorado General Assembly |
 | Link | <https://leg.colorado.gov/bills/sb26-189> |
 | Published | 2026-05-14 |
-| Last retrieved | 2026-12-07 |
+| Last retrieved | 2026-12-25 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **2** |
@@ -1535,8 +1554,8 @@ NARROW. Speaking of a hypothetical "fund- or adviser-provided AI agent" that ans
 | Last retrieved | 2026-11-29 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **13** |
-| Cited in | case-2 `#brief` · case-2 `#deliverable` ×3 · case-2 `#built` ×2 · case-2 `#next` · S1 `#s9` · S2 `#sCase` ×3 · S2 `#s12` ×2 |
+| **Total references** | **14** |
+| Cited in | case-2 `#brief` · case-2 `#deliverable` ×3 · case-2 `#built` ×2 · case-2 `#next` · S1 `#s9` · S1 `#s15` · S2 `#sCase` ×3 · S2 `#s12` ×2 |
 
 The 2024 final regulations on required minimum distributions, Treas. Reg. §§ 1.401(a)(9)-1 to -9; named as a citation inside the session-2 citation-triage items.
 
@@ -1551,7 +1570,7 @@ The 2024 final regulations on required minimum distributions, Treas. Reg. §§ 1
 | Publisher | Official Journal of the European Union, EUR-Lex |
 | Link | <https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng> |
 | Published | 2024-07-12 |
-| Last retrieved | 2026-12-07 |
+| Last retrieved | 2026-12-25 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **2** |
@@ -1630,8 +1649,8 @@ An email styled with HTML and CSS to set the font size to zero and the colour to
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **8** |
-| Cited in | S1 `#s14` · S1 `#s14c` · S4 `#s1` ×2 · S4 `#s7` · S4 `#sCR` ×3 |
+| **Total references** | **7** |
+| Cited in | S1 `#s14` · S1 `#s14c` · S4 `#s1` ×2 · S4 `#s7` · S4 `#sCR` ×2 |
 
 FINRA's position that existing rules reach generative AI and that supervision is not suspended by the technology. Creates no new obligations.
 
@@ -1649,8 +1668,8 @@ FINRA's position that existing rules reach generative AI and that supervision is
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **3** |
-| Cited in | S3 `#sPol` ×2 · S4 `#s1` |
+| **Total references** | **2** |
+| Cited in | S3 `#sPol` · S4 `#s1` |
 
 FINRA's July 2026 request for comment on modernising Rule 2210. A proposal, creating no obligation; it restates that members are responsible for their communications whether a human or AI generated them.
 
@@ -1675,6 +1694,25 @@ FINRA's April 2025 request for comment, which asks members about recordkeeping f
 
 ### Financial Industry Regulatory Authority
 
+**Regulatory Notice 24-10: FINRA reminds members that recording of calls with FINRA staff is not permitted**  
+`src-finra2410` · authority
+
+| | |
+|---|---|
+| Author | Financial Industry Regulatory Authority |
+| Publisher | FINRA |
+| Link | <https://www.finra.org/rules-guidance/notices/24-10> |
+| Published | 2024-07-30 |
+| Last retrieved | 2026-12-25 |
+| Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
+| Confidence | H |
+| **Total references** | **1** |
+| Cited in | S3 `#s12` |
+
+Recording conversations with FINRA staff.
+
+### Financial Industry Regulatory Authority
+
 **2026 FINRA Annual Regulatory Oversight Report**  
 `src-finra2026` · assigned_reading
 
@@ -1687,8 +1725,8 @@ FINRA's April 2025 request for comment, which asks members about recordkeeping f
 | Last retrieved | 2026-11-29 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **4** |
-| Cited in | S3 `#s16` · S4 `#s7` ×2 · S4 `#sCR` |
+| **Total references** | **3** |
+| Cited in | S3 `#s16` · S4 `#s7` ×2 |
 
 FINRA's first standalone generative-AI section: things firms "may want to consider" (enterprise-level supervisory processes; testing for accuracy and bias; cybersecurity and threat-actor use; monitoring that "may include storing prompt and output logs") and, for AI agents that take action, things firms "may wish to consider" (including "how to track agent actions and decisions"). The report says it creates no new legal or regulatory requirement.
 
@@ -1739,13 +1777,13 @@ A self-regulatory organisation publishing a standalone primer on an attack techn
 |---|---|
 | Author | Financial Industry Regulatory Authority |
 | Publisher | FINRA Rulebook |
-| Link | <https://www.finra.org/rules-guidance/rulebooks/finra-rules/4511> |
+| Link | <https://www.govinfo.gov/content/pkg/CFR-2024-title17-vol4/pdf/CFR-2024-title17-vol4-sec240-17a-4.pdf> |
 | Published | *not applicable* |
-| Last retrieved | 2026-12-08 |
+| Last retrieved | 2026-12-25 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
-| Confidence | M |
-| **Total references** | **2** |
-| Cited in | S4 `#s7` · S4 `#sCR` |
+| Confidence | H |
+| **Total references** | **1** |
+| Cited in | S4 `#s7` |
 
 Members must make and preserve books and records under FINRA rules, the Exchange Act and its rules, in a format consistent with Exchange Act Rule 17a-4; records with no stated period are kept at least six years; correspondence under Rule 17a-4(b)(4) for three years, the first two in an easily accessible place.
 
@@ -1817,9 +1855,9 @@ TEXT WATERMARKING ONLY. The boundary is load-bearing, because the sibling record
 | Publisher | Gemini Apps Help, answer 13594961 |
 | Link | <https://support.google.com/gemini/answer/13594961> |
 | Published | *not applicable* |
-| Last retrieved | 2026-12-08 |
+| Last retrieved | 2026-12-25 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
-| Confidence | M |
+| Confidence | H |
 | **Total references** | **6** |
 | Cited in | case-4 `#next` · S4 `#s3` ×4 · S4 `#sCR` |
 
@@ -1836,9 +1874,9 @@ The control is named "Gemini History". Help answer 13278892: "If you're 18 or ov
 | Publisher | Google Workspace Help, answer 15706919 |
 | Link | <https://knowledge.workspace.google.com/admin/generative-ai/generative-ai-in-google-workspace-privacy-hub> |
 | Published | *not applicable* |
-| Last retrieved | 2026-12-08 |
+| Last retrieved | 2026-12-25 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
-| Confidence | M |
+| Confidence | H |
 | **Total references** | **3** |
 | Cited in | case-4 `#next` · S4 `#s3` ×2 |
 
@@ -1934,8 +1972,8 @@ The Gemini 4 model names and ids, and the deprecation of Gemini 4 Argon effectiv
 | Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
-| **Total references** | **6** |
-| Cited in | S4 `#sW1` ×3 · S4 `#sCR` ×3 |
+| **Total references** | **5** |
+| Cited in | S4 `#sW1` ×2 · S4 `#sCR` ×3 |
 
 Read in full 2026-12-08: "SynthID embeds digital watermarks directly into AI-generated images, audio, text or video."; for images and video, "an invisible digital watermark", "designed to stand up to modifications like cropping, adding filters, changing frame rates, or lossy compression"; audio from Lyria and NotebookLM; text "generated by the Gemini app and web experience"; "Gemini, Search and Chrome will check for a SynthID watermark, and let you know if it finds one." The page does not mention pixels, screenshots, tournament sampling, Imagen or a frequency-domain method.
 
@@ -1996,6 +2034,25 @@ Note-taker adoption shares and category consolidation.
 
 IBM's release on the Cost of a Data Breach Report 2026: 602 organisations, breaches March 2025 to February 2026; global average breach cost $4.99 million; one in four malicious breaches AI-enabled, up 56%, at $6 million on average; financial services breaches $6.3 million on average. The release does not carry a US average or a shadow-AI share; those are in the full report, which was not read.
 
+### Illinois Department of Revenue
+
+**Publication 120, Retirement Income**  
+`src-idor-pub120` · authority
+
+| | |
+|---|---|
+| Author | Illinois Department of Revenue |
+| Publisher | Illinois Department of Revenue |
+| Link | <https://tax.illinois.gov/research/publications/pubs/retirement-income.html> |
+| Published | 2025-12 |
+| Last retrieved | 2026-12-25 |
+| Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
+| Confidence | H |
+| **Total references** | **4** |
+| Cited in | case-2 `#deliverable` · case-2 `#next` · S2 `#sCase` · S2 `#s12` |
+
+Which retirement income Illinois subtracts, by the Department's own description.
+
 ### Illinois General Assembly
 
 **Personal Information Protection Act, 815 ILCS 530/10**  
@@ -2029,8 +2086,8 @@ Notice to affected Illinois residents "in the most expedient time possible and w
 | Last retrieved | 2026-10-12 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
-| **Total references** | **5** |
-| Cited in | case-2 `#brief` · case-2 `#deliverable` · case-2 `#next` · S2 `#sCase` · S2 `#s12` |
+| **Total references** | **4** |
+| Cited in | case-2 `#brief` · case-2 `#deliverable` · case-2 `#next` · S2 `#sCase` |
 
 The Illinois provision behind CASE.md E.3's treatment of a Roth conversion as federally taxed and subtracted on the Illinois return; named as a citation inside the session-2 citation-triage items and the case-2 verification log, evidencing no page claim of its own.
 
@@ -2074,22 +2131,41 @@ The IRS publication on IRA distributions, including required minimum distributio
 
 ### Internal Revenue Service
 
-**Form 8606, Nondeductible IRAs, and its instructions**  
-`src-irs-8606` · authority · **moving target**
+**Notice 2010-84, Guidance on In-Plan Roth Rollovers, Internal Revenue Bulletin 2010-51**  
+`src-notice-2010-84` · authority
 
 | | |
 |---|---|
 | Author | Internal Revenue Service |
 | Publisher | Internal Revenue Service |
-| Link | <https://www.irs.gov/forms-pubs/about-form-8606> |
-| Published | annual |
-| Last retrieved | 2026-10-12 |
+| Link | <https://www.irs.gov/irb/2010-51_IRB> |
+| Published | 2010-12-20 |
+| Last retrieved | 2026-12-25 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
-| Confidence | M |
-| **Total references** | **2** |
-| Cited in | case-2 `#deliverable` · S2 `#sCase` |
+| Confidence | H |
+| **Total references** | **5** |
+| Cited in | case-2 `#deliverable` · case-2 `#check` · case-2 `#next` · S2 `#sCase` · S2 `#s12` |
 
-The form on which a Roth conversion and any IRA basis are reported; named as a citation inside the session-2 citation-triage items.
+Whether an in-plan Roth rollover can be undone, and how it is taxed.
+
+### Internal Revenue Service
+
+**Internal Revenue Manual 4.10.7, Issue Resolution**  
+`src-irm-4-10-7` · authority
+
+| | |
+|---|---|
+| Author | Internal Revenue Service |
+| Publisher | Internal Revenue Service |
+| Link | <https://www.irs.gov/irm/part4/irm_04-010-007> |
+| Published | *not applicable* |
+| Last retrieved | 2026-12-25 |
+| Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
+| Confidence | H |
+| **Total references** | **1** |
+| Cited in | S2 `#s0` |
+
+The weight of authority the IRS gives statutes, regulations and its own publications.
 
 ### Internal Revenue Service
 
@@ -2162,8 +2238,8 @@ ISS survey, n = 466, fielded June 2025: 48% of U.S. advisors use AI in their wor
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **6** |
-| Cited in | S1 `#s9` · S2 `#s0` · S5 `#sE3` ×2 · S5 `#s3` ×2 |
+| **Total references** | **7** |
+| Cited in | S1 `#s9` ×2 · S2 `#s0` · S5 `#sE3` ×2 · S5 `#s3` ×2 |
 
 Why a model guesses rather than abstains, and the two scoring rules. The model tested was DeepSeek-V3 on 11 May 2025 — a historical fixture; the finding is about that model on that date.
 
@@ -2333,8 +2409,8 @@ Over 200 preregistered legal queries, expert hand-scored, against Lexis+ AI, Wes
 | Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
-| **Total references** | **4** |
-| Cited in | S4 `#s3` ×3 · S4 `#sCR` |
+| **Total references** | **5** |
+| Cited in | S4 `#s3` ×4 · S4 `#sCR` |
 
 The FAQ now says its Model Training section "applies only to the older version of the Microsoft Copilot app": "An updated version of the Microsoft Copilot app for web, desktop, and mobile devices is available as of August 18, 2026." For the older app: "Except for certain categories of users or users who have opted out, Microsoft uses data from Bing, MSN, Copilot, and interactions with ads on Microsoft for AI training." and "By default, we store conversation activity for 18 months." For the current app, Microsoft's privacy pages (support.microsoft.com/en-us/privacy/microsoft-copilot/activity-history and /privacy-controls): "Prompts, responses, and your file contents when using the Microsoft Copilot app aren't used to train foundation models."; the controls page lists no model-training switch; no retention period is given on the pages read.
 
@@ -2446,11 +2522,30 @@ Preprint, abstract only: "even the strongest frontier models maintain link valid
 | Published | *not applicable* |
 | Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
-| Confidence | M |
-| **Total references** | **8** |
-| Cited in | case-4 `#next` · S1 `#s10` · S4 `#s3` ×5 · S4 `#sCR` |
+| Confidence | H |
+| **Total references** | **6** |
+| Cited in | case-4 `#next` · S1 `#s10` · S4 `#s3` ×3 · S4 `#sCR` |
 
 Article 5722486: "When you use our services for individuals (Free, Plus, Pro), we may use your content to train our models. You can choose whether your conversations help improve our models. To opt out, turn off Improve the model for everyone under Settings > Data controls in ChatGPT"; "By default, we don't use inputs or outputs from ChatGPT Business, ChatGPT Enterprise, ChatGPT Edu, or our API to improve our models." The article does not use the words "on by default". Retention is on article 8983778, Chat and file retention in ChatGPT: "Regular and archived chats remain saved to your account until you delete them or an applicable workspace retention policy removes them."; a deleted chat is scheduled "for permanent deletion from its systems within 30 days", with stated exceptions; a temporary chat may be kept "for up to 30 days for safety purposes". Every one of these is a term the vendor can change without notice.
+
+### OpenAI
+
+**Chat and file retention in ChatGPT**  
+`src-openai-retention` · evidence · **moving target**
+
+| | |
+|---|---|
+| Author | OpenAI |
+| Publisher | OpenAI Help Center, article 8983778 |
+| Link | <https://help.openai.com/en/articles/8983778-chat-and-file-retention-in-chatgpt> |
+| Published | *not applicable* |
+| Last retrieved | 2026-12-25 |
+| Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
+| Confidence | H |
+| **Total references** | **4** |
+| Cited in | S4 `#s3` ×3 · S4 `#sCR` |
+
+"Regular and archived chats remain saved to your account until you delete them or an applicable workspace retention policy removes them."; a deleted chat is scheduled "for permanent deletion from its systems within 30 days", with stated exceptions; a temporary chat may be kept "for up to 30 days for safety purposes".
 
 ### OpenAI
 
@@ -2466,8 +2561,8 @@ Article 5722486: "When you use our services for individuals (Free, Plus, Pro), w
 | Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
-| **Total references** | **3** |
-| Cited in | S4 `#sW1` ×3 |
+| **Total references** | **2** |
+| Cited in | S4 `#sW1` ×2 |
 
 "Images generated with ChatGPT or the OpenAI API include both signals" (Content Credentials and SynthID watermarks); "In the EU, ChatGPT-generated text includes an invisible change to the randomness used in the model's word choices to comply with the EU AI Act"; "API customers globally can turn on text watermarks". The article does not name Codex.
 
@@ -2543,7 +2638,7 @@ Shutdown date, notice date and named replacement for each retiring OpenAI API mo
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **2** |
-| Cited in | S1 `#s2` · S1 `#s8` |
+| Cited in | S1 `#s1` · S1 `#s8` |
 
 OpenAI's guide for its newest API models (GPT-6.2 Astra and Sol). Used for: "specify the outcome the model should complete and which decisions need the user's input"; revisit "be concise"; "Treat your final answer as the user's first look at your work"; and the unsupported sampling parameters (FACTS openai-sampling-params-unsupported). The longer GPT-5.6 guide (developers.openai.com/api/docs/guides/prompt-guidance-gpt-5p6, also read in full) carries "Describe the destination rather than prescribing every step" and "Avoid unnecessary absolute rules"; the current page does not repeat those lines.
 
@@ -2565,6 +2660,25 @@ OpenAI's guide for its newest API models (GPT-6.2 Astra and Sol). Used for: "spe
 | Cited in | S2 `#s6b` · S2 `#sDel` |
 
 OpenAI's plain-language guide. Used for the four parts of a clear assignment ("the result you want, who it's for, the relevant context and constraints, and what counts as done") and for decision boundaries ("State which actions can proceed independently and which require approval, replacing blanket \"always ask\" rules with clear boundaries.").
+
+### OpenAI
+
+**Finances in ChatGPT**  
+`src-chatgpt-finances` · evidence · **moving target**
+
+| | |
+|---|---|
+| Author | OpenAI |
+| Publisher | OpenAI Help Center, article 20001222 |
+| Link | <https://help.openai.com/en/articles/20001222> |
+| Published | *not applicable* |
+| Last retrieved | 2026-12-25 |
+| Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
+| Confidence | H |
+| **Total references** | **2** |
+| Cited in | S5 `#s6` ×2 |
+
+A consumer feature, "available in the U.S. to Free, Go, Plus, and Pro users", that connects accounts through Plaid and credit reports through Experian. The page says ChatGPT "is not a fiduciary, registered investment adviser, broker-dealer, tax preparer, or law firm." Quotations in FACTS chatgpt-finances.
 
 ### Palo Alto Networks Unit 42
 
@@ -2808,8 +2922,8 @@ Images that look benign at full size reveal an instruction once the AI platform 
 | Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **37** |
-| Cited in | case-1 `#built` ×2 · case-4 `#deliverable` · case-4 `#built` · case-4 `#next` ×2 · case-5 `#built` ×2 · S1 `#s1` · S1 `#s13` · S3 `#sPol` ×5 · S4 `#s0` · S4 `#sCase` · S4 `#s1` ×3 · S4 `#s4` ×2 · S4 `#sRSP` ×4 · S4 `#s9` ×2 · S4 `#sCR` ×8 · S5 `#s6` |
+| **Total references** | **35** |
+| Cited in | case-1 `#built` ×2 · case-4 `#deliverable` ×2 · case-4 `#built` · case-4 `#next` ×2 · case-5 `#built` ×2 · S1 `#s1` · S1 `#s13` · S3 `#sPol` ×2 · S4 `#s0` · S4 `#sCase` · S4 `#s1` ×3 · S4 `#s4` ×2 · S4 `#sRSP` ×4 · S4 `#s9` ×2 · S4 `#sCR` ×8 · S5 `#s6` |
 
 The 2024 amendments, read in the Federal Register (89 FR 47688, published 3 June 2024) and the codified text: a written incident response program with three procedures, 17 CFR 248.30(a)(3); customer notice "as soon as practicable, but not later than 30 days, after becoming aware that unauthorized access to or use of customer information has occurred or is reasonably likely to have occurred", 248.30(a)(4)(iii); written policies and procedures reasonably designed to require oversight of service providers and to ensure they notify the covered institution "as soon as possible, but no later than 72 hours after becoming aware that a breach in security has occurred resulting in unauthorized access to a customer information system maintained by the service provider", 248.30(a)(5)(i); recordkeeping. The definition and scope limits of nonpublic personal information at 17 CFR 248.3. The release gives compliance periods of 18 and 24 months after publication; the calendar dates 3 December 2025 and 3 June 2026 are from the SEC compliance guide (src-regsp-guide).
 
@@ -2860,15 +2974,34 @@ That the SEC withdrew its 2023 proposal on conflicts of interest from predictive
 |---|---|
 | Author | U.S. Securities and Exchange Commission |
 | Publisher | Code of Federal Regulations |
-| Link | <https://www.ecfr.gov/current/title-17/chapter-II/part-275/section-275.204-2> |
+| Link | <https://www.govinfo.gov/content/pkg/CFR-2024-title17-vol5/pdf/CFR-2024-title17-vol5-sec275-204-2.pdf> |
 | Published | *not applicable* |
-| Last retrieved | 2026-12-08 |
+| Last retrieved | 2026-12-25 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
-| Confidence | M |
+| Confidence | H |
 | **Total references** | **3** |
-| Cited in | case-1 `#built` · S4 `#s7` · S4 `#sCR` |
+| Cited in | case-1 `#built` · S3 `#sPol` · S4 `#s7` |
 
 Paragraph (a)(7): originals of written communications received and copies of those sent relating to any recommendation made or proposed or any advice given or proposed; paragraph (e)(1): kept for not less than five years from the end of the fiscal year of the last entry, the first two years in an appropriate office of the adviser.
+
+### U.S. Securities and Exchange Commission
+
+**Proposed amendments to the adviser and broker-dealer recordkeeping rules, Release No. 34-107098, 91 FR 82466**  
+`src-sec-34-107098` · authority · **moving target**
+
+| | |
+|---|---|
+| Author | U.S. Securities and Exchange Commission |
+| Publisher | Federal Register |
+| Link | <https://www.federalregister.gov/d/2026-25395> |
+| Published | 2026-12-14 |
+| Last retrieved | 2026-12-25 |
+| Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
+| Confidence | H |
+| **Total references** | **1** |
+| Cited in | S3 `#sPol` |
+
+The SEC's December 2026 proposal on what written communications an adviser must keep.
 
 ### U.S. Securities and Exchange Commission
 
@@ -2879,13 +3012,13 @@ Paragraph (a)(7): originals of written communications received and copies of tho
 |---|---|
 | Author | U.S. Securities and Exchange Commission |
 | Publisher | SEC |
-| Link | <https://sec.gov/rules/interp/2019/ia-5248.pdf> |
+| Link | <https://www.govinfo.gov/content/pkg/FR-2019-07-12/html/2019-12208.htm> |
 | Published | 2019-06-05 |
-| Last retrieved | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-25 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
-| Confidence | M |
+| Confidence | H |
 | **Total references** | **3** |
-| Cited in | S4 `#s7` ×2 · S4 `#sCR` |
+| Cited in | S1 `#s14c` · S4 `#s7` ×2 |
 
 The fiduciary duty of care under the Advisers Act includes a duty to provide advice that is in the client's best interest, resting on a reasonable inquiry into the client and a reasonable belief that the advice is in the client's best interest, which is why the source behind an AI-assisted answer belongs in the file.
 
@@ -2903,8 +3036,8 @@ The fiduciary duty of care under the Advisers Act includes a duty to provide adv
 | Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **2** |
-| Cited in | S4 `#s7` · S4 `#sCR` |
+| **Total references** | **1** |
+| Cited in | S4 `#s7` |
 
 A registered adviser must adopt and implement written policies and procedures reasonably designed to prevent violations, review them no less than annually, and designate a chief compliance officer; the compliance policies, including any AI-use policy adopted under them, and the record of their annual review are required records under Rule 204-2(a)(17).
 
@@ -2922,8 +3055,8 @@ A registered adviser must adopt and implement written policies and procedures re
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
-| **Total references** | **16** |
-| Cited in | case-4 `#deliverable` ×2 · case-4 `#built` · case-4 `#next` · S3 `#sPol` ×3 · S4 `#s1` · S4 `#s4` ×2 · S4 `#sRSP` ×3 · S4 `#sCR` ×3 |
+| **Total references** | **15** |
+| Cited in | case-4 `#deliverable` ×2 · case-4 `#built` · case-4 `#next` · S3 `#sPol` ×2 · S4 `#s1` · S4 `#s4` ×2 · S4 `#sRSP` ×3 · S4 `#sCR` ×3 |
 
 The compliance dates of the 2024 amendments, 3 December 2025 for larger entities and 3 June 2026 for smaller entities; the written incident response program; customer notice as soon as practicable and no later than 30 days after the firm becomes aware of unauthorized access to or use of customer information; and the 72-hour notice a service provider owes the firm.
 
@@ -2941,8 +3074,8 @@ The compliance dates of the 2024 amendments, 3 December 2025 for larger entities
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **18** |
-| Cited in | case-1 `#built` · case-5 `#built` · S1 `#s13` · S3 `#sPol` · S3 `#s16` · S4 `#s1` ×3 · S4 `#s7` · S4 `#sAud` ×2 · S4 `#sDF` · S4 `#s9` ×2 · S4 `#sCR` ×4 |
+| **Total references** | **17** |
+| Cited in | case-1 `#built` · case-5 `#built` · S1 `#s13` · S3 `#sPol` · S3 `#s16` · S4 `#s1` ×3 · S4 `#s7` · S4 `#sAud` ×2 · S4 `#sDF` · S4 `#s9` ×2 · S4 `#sCR` ×3 |
 
 §VII, Risk Areas Impacting Various Market Participants. A.1 cybersecurity, including ransomware, data loss prevention, incident response and third-party service providers; A.2 emerging financial technology, where the document calls AI "super intelligence (SI)": preparation for SI-related cyberattacks such as SI-generated phishing and synthetic or deepfake voice and video, policies and procedures relating to monitoring SI, and whether representations are fair and accurate; A.3 Regulation S-ID and Regulation S-P, including customer notification procedures and oversight of service providers under the amended rule. The disclaimer page states the document "has no legal force or effect".
 
@@ -2959,11 +3092,49 @@ The compliance dates of the 2024 amendments, 3 December 2025 for larger entities
 | Published | 2022-12-29 |
 | Last retrieved | 2026-10-12 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
-| Confidence | M |
+| Confidence | H |
 | **Total references** | **7** |
 | Cited in | case-2 `#brief` · case-2 `#deliverable` ×3 · S2 `#sCase` ×3 |
 
 The statutory source of the applicable age for required minimum distributions; named as a citation inside the session-2 citation-triage items, evidencing no page claim.
+
+### United States Congress
+
+**42 U.S.C. § 1395r(i), Reduction in premium subsidy based on income**  
+`src-irmaa-1395r` · authority
+
+| | |
+|---|---|
+| Author | United States Congress |
+| Publisher | United States Code (govinfo.gov, 2023 edition) |
+| Link | <https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap7-subchapXVIII-partB-sec1395r.htm> |
+| Published | *not applicable* |
+| Last retrieved | 2026-12-25 |
+| Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
+| Confidence | H |
+| **Total references** | **1** |
+| Cited in | S1 `#s12` |
+
+The income-related increase in the Medicare Part B premium and the two-year look-back that sets it.
+
+### United States Congress
+
+**26 U.S.C. § 402A, Optional treatment of elective deferrals as Roth contributions**  
+`src-irc-402a` · authority
+
+| | |
+|---|---|
+| Author | United States Congress |
+| Publisher | United States Code (govinfo.gov) |
+| Link | <https://www.govinfo.gov/link/uscode/26/402A> |
+| Published | *not applicable* |
+| Last retrieved | 2026-12-25 |
+| Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
+| Confidence | H |
+| **Total references** | **2** |
+| Cited in | case-2 `#deliverable` · S2 `#sCase` |
+
+The income-tax treatment of a rollover into a designated Roth account inside the same employer plan.
 
 ### Veres, B., & Bruckenstein, J.
 
@@ -2978,7 +3149,7 @@ The statutory source of the applicable age for required minimum distributions; n
 | Published | 2026-03 |
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
-| Confidence | M |
+| Confidence | H |
 | **Total references** | **7** |
 | Cited in | S2 `#s9` · S2 `#s12d` · S3 `#s11` ×3 · S5 `#s6` ×2 |
 
@@ -3041,6 +3212,7 @@ source that does not belong in that lesson's footer.
 | `src-capitalone` | background |  | yes, by kind |
 | `src-finra-agents-2026` | evidence |  | **NO — finding** |
 | `src-hallowell` | fabricated | S4 | yes, by kind |
+| `src-irs-8606` | authority | S2, case-2 | yes, by kind |
 | `src-kessler` | fabricated | S2 | yes, by kind |
 | `src-kitces-productivity` | evidence |  | **NO — finding** |
 | `src-morningstar` | background | S2 | yes, by kind |
@@ -3058,4 +3230,4 @@ lesson whose footer names it.
 
 | Source | Listed by | Cited in |
 |---|---|---|
-| `src-claude-privacy-training` | S5 | case-1, case-4, S0.1, S4 |
+| `src-claude-retention` | S5 | case-1, case-4, S0.1, S4 |
