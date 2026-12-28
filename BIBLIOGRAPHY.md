@@ -5,8 +5,8 @@ the next run overwrites it.** To change an entry, change `SOURCES.md`. To change
 a reference count, change where the corpus cites the source — the counts here are
 read off the chips, never typed.
 
-**184 works, 955 references across 11 lessons.** 167 are
-cited by at least one claim; 17 are listed by a lesson without carrying a
+**189 works, 932 references across 10 lessons.** 171 are
+cited by at least one claim; 18 are listed by a lesson without carrying a
 chip, and the reason each is exempt — or is not — is in the second table.
 
 **24 records carry at least one field this repository could not verify, and
@@ -91,8 +91,8 @@ In the 2026 survey, AI note-taking appeared as a tracked category for the first 
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **45** |
-| Cited in | case-1 `#built` ×6 · case-2 `#built` ×5 · case-3 `#built` ×5 · case-4 `#built` ×5 · case-5 `#built` ×5 · S1 `#s5` ×2 · S1 `#s10` ×2 · S1 `#s11` ×3 · S1 `#s15` ×4 · S2 `#s5` ×2 · S4 `#s3` · S4 `#sCR` ×5 |
+| **Total references** | **39** |
+| Cited in | case-2 `#built` ×5 · case-3 `#built` ×5 · case-4 `#built` ×5 · case-5 `#built` ×5 · S1 `#s5` ×2 · S1 `#s10` ×2 · S1 `#s11` ×3 · S1 `#s15` ×4 · S2 `#s5` ×2 · S4 `#s3` · S4 `#sCR` ×5 |
 
 Per-token input and output rates by model, cache-hit and batch discounts.
 
@@ -243,8 +243,8 @@ Memory "is on by default for Free, Pro, Max, and Ultra plans on the web, Claude 
 | Last retrieved | 2026-12-25 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **11** |
-| Cited in | case-1 `#built` · case-2 `#built` · case-3 `#built` · case-4 `#built` · case-5 `#built` · S0.1 `#s1` · S1 `#s5` · S2 `#s3` · S3 `#sRag` ×2 · S4 `#sCR` |
+| **Total references** | **10** |
+| Cited in | case-2 `#built` · case-3 `#built` · case-4 `#built` · case-5 `#built` · S0.1 `#s1` · S1 `#s5` · S2 `#s3` · S3 `#sRag` ×2 · S4 `#sCR` |
 
 The four current models (Claude Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5), each with a 1M context window; which models carry adaptive against extended thinking, and effort defaults; that every model ID is a pinned snapshot; about 555,000 words to the million tokens. The comparison table also carries each model's price per MTok and a reliable knowledge cutoff of June 2026; neither figure is quoted from this record in any lesson.
 
@@ -319,8 +319,8 @@ Anthropic's fourth threat-intelligence report, covering misuse disrupted between
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **21** |
-| Cited in | case-1 `#built` · case-4 `#deliverable` · case-4 `#built` · case-4 `#next` · S0.1 `#s0` ×7 · S1 `#s10` · S1 `#s11` · S1 `#s14b` · S4 `#(footer)` · S4 `#s3` ×4 · S4 `#sCR` ×2 |
+| **Total references** | **20** |
+| Cited in | case-4 `#deliverable` · case-4 `#built` · case-4 `#next` · S0.1 `#s0` ×7 · S1 `#s10` · S1 `#s11` · S1 `#s14b` · S4 `#(footer)` · S4 `#s3` ×4 · S4 `#sCR` ×2 |
 
 Free $0. Pro $20 a month billed monthly, $17 a month on annual billing. Max $100 a month for five times Pro usage; Ultra $200 a month with no five-hour limit and ten times Pro weekly usage. Team: standard seat $25 a month or $20 annual, premium seat $125 or $100, teams of 2 to 150, with SSO, admin controls, enterprise search and no model training on content by default. Enterprise: $20 a seat a month billed annually plus usage at API rates, minimum 20 seats, adding SSO/SAML and domain capture, role-based access, SCIM, audit logs, a compliance API, custom data retention and a HIPAA-ready offering. API per million tokens, October 2026: from $0.10 in and $0.50 out for the smallest model, for prompts up to 100K tokens, to $10 in and $50 out for the largest (FACTS claude-api-price-haiku-5-5 and claude-api-price-fable-5-1).
 
@@ -547,8 +547,8 @@ A standard for connecting assistants to the systems where data lives (November 2
 | Last retrieved | 2026-12-25 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **84** |
-| Cited in | case-1 `#deliverable` ×3 · case-1 `#built` ×2 · case-2 `#deliverable` ×2 · case-2 `#built` ×2 · case-3 `#deliverable` ×5 · case-3 `#built` ×2 · case-4 `#deliverable` ×4 · case-4 `#built` ×3 · case-5 `#brief` ×3 · case-5 `#commit` · case-5 `#deliverable` ×4 · case-5 `#built` ×6 · case-5 `#next` ×3 · S0.1 `#s0` · S1 `#s1` ×2 · S1 `#sCase` ×2 · S1 `#s8` ×3 · S1 `#s10` · S2 `#s0` · S2 `#sCase` · S2 `#s3` ×3 · S2 `#s8` · S3 `#sCase` ×2 · S3 `#sOff` · S4 `#sCase` ×3 · S4 `#sWS` · S4 `#sCR` · S5 `#sCase` ×5 · S5 `#s1` ×5 · S5 `#sE2` ×2 · S5 `#sE6` ×4 · S5 `#sE5` ×5 |
+| **Total references** | **77** |
+| Cited in | case-2 `#deliverable` ×2 · case-2 `#built` ×2 · case-3 `#deliverable` ×5 · case-3 `#built` ×2 · case-4 `#deliverable` ×4 · case-4 `#built` ×3 · case-5 `#brief` ×3 · case-5 `#commit` · case-5 `#deliverable` ×4 · case-5 `#built` ×6 · case-5 `#next` ×3 · S0.1 `#s0` · S1 `#s1` ×2 · S1 `#s8` ×3 · S1 `#s10` · S2 `#s0` · S2 `#sCase` · S2 `#s3` ×3 · S2 `#s8` · S3 `#sCase` ×2 · S3 `#sOff` · S4 `#sCase` ×3 · S4 `#sWS` · S4 `#sCR` · S5 `#sCase` ×5 · S5 `#s1` ×5 · S5 `#sE2` ×2 · S5 `#sE6` ×4 · S5 `#sE5` ×5 |
 
 Anthropic's lifecycle terms (active, legacy, deprecated, retired); that deprecated models get a recommended replacement and a retirement date; that requests to retired models fail; at least 60 days' notice before a publicly released model is retired; the advice to test applications against the replacement well before the retirement date; and the dated table of retirements the §02 calendar draws: Claude 2, 2.1 and Sonnet 3 retired 21 July 2025; Sonnet 3.5 models 28 October 2025; Opus 3 5 January 2026; Sonnet 3.7 and Haiku 3.5 19 February 2026; Haiku 3 20 April 2026; Sonnet 4 and Opus 4 15 June 2026; Opus 4.1 5 August 2026; Sonnet 4.5 deprecated 30 September 2026 and retired 30 November 2026 with Sonnet 5.5 as the replacement; Opus 4.5 deprecated 23 November 2026 with retirement on 22 January 2027; current and legacy models carry a not-sooner-than date: Haiku 4.5 15 October 2026, Opus 4.6 5 February 2027, Sonnet 4.6 17 February 2027, Opus 4.7 16 April 2027, Opus 4.8 28 May 2027, Fable 5 9 June 2027, Sonnet 5 30 June 2027, Opus 5 24 July 2027, Fable 5.1 1 September 2027, Opus 5.5 22 September 2027, Sonnet 5.5 28 September 2027, Haiku 5.5 7 October 2027. Dates are for Anthropic-operated platforms; partner platforms set their own. Since the 2026-10-21 API version the page also carries an API parameter deprecations table: temperature, top_p and top_k are removed in API version 2026-10-21, and a request that sends any of them returns a 400 error on every model; earlier API versions return a 400 when one is set to a non-default value on Claude 4.7 and later models; the recommended replacement is to omit them and guide the model by prompting.
 
@@ -699,8 +699,8 @@ Future Claude models generate text that contains a statistical watermark, announ
 | Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **5** |
-| Cited in | case-1 `#built` · S0.1 `#s0` ×2 · S0.1 `#s11` · S4 `#s3` |
+| **Total references** | **4** |
+| Cited in | S0.1 `#s0` ×2 · S0.1 `#s11` · S4 `#s3` |
 
 Article 10023580 (dated March 16, 2026) covers "our consumer products such as Claude Free, Pro, Max"; it names no Ultra plan and states no default for the setting. The retention figures are on the sibling article 10023548, How long do you store my data? (dated July 1, 2026): "If you allow us to use your chats or coding sessions to improve Claude, we may retain your data in a de-identified format for up to 5 years in our model training pipelines."; a deleted conversation is "Deleted from our back-end storage systems within 30 days", stated for any deleted conversation; "We retain inputs and outputs for up to 2 years and trust and safety classification scores for up to 7 years if your chat or session is flagged"; thumbs feedback keeps the related conversation "for up to 5 years".
 
@@ -718,8 +718,8 @@ Article 10023580 (dated March 16, 2026) covers "our consumer products such as Cl
 | Last retrieved | 2026-12-25 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **11** |
-| Cited in | case-1 `#built` · case-4 `#next` · S0.1 `#s0` · S0.1 `#s8` · S0.1 `#s11` · S4 `#s3` ×3 · S4 `#sCR` ×3 |
+| **Total references** | **10** |
+| Cited in | case-4 `#next` · S0.1 `#s0` · S0.1 `#s8` · S0.1 `#s11` · S4 `#s3` ×3 · S4 `#sCR` ×3 |
 
 "Deleted from our back-end storage systems within 30 days", for any conversation the person deletes; "we may retain your data in a de-identified format for up to 5 years in our model training pipelines" where training is allowed; flagged inputs and outputs "for up to 2 years", safety scores "for up to 7 years"; feedback five years. Consumer plans only.
 
@@ -1554,8 +1554,8 @@ NARROW. Speaking of a hypothetical "fund- or adviser-provided AI agent" that ans
 | Last retrieved | 2026-11-29 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **14** |
-| Cited in | case-2 `#brief` · case-2 `#deliverable` ×3 · case-2 `#built` ×2 · case-2 `#next` · S1 `#s9` · S1 `#s15` · S2 `#sCase` ×3 · S2 `#s12` ×2 |
+| **Total references** | **12** |
+| Cited in | case-2 `#brief` · case-2 `#deliverable` ×3 · case-2 `#built` ×2 · case-2 `#next` · S2 `#sCase` ×3 · S2 `#s12` ×2 |
 
 The 2024 final regulations on required minimum distributions, Treas. Reg. §§ 1.401(a)(9)-1 to -9; named as a citation inside the session-2 citation-triage items.
 
@@ -1805,6 +1805,25 @@ Members must make and preserve books and records under FINRA rules, the Exchange
 | Cited in | S1 `#s14` ×2 · S1 `#s15` · S3 `#sPol` ×2 · S4 `#s1` · S4 `#s7` ×2 · S4 `#sAud` ×2 · S4 `#s5` ×2 · S4 `#s9` · S4 `#sCR` ×2 |
 
 The AI topic of FINRA's 2027 report: a quarter of member firms report using generative AI; effective practices for privacy, hallucination, vendor AI and AI agents; Notice 24-09 listed as a current resource. FINRA regulates broker-dealers, so for an RIA-only adviser this is a practice reference.
+
+### Frances Doyle and her family
+
+**Frances Doyle and her family**  
+`src-clients` · case
+
+| | |
+|---|---|
+| Author | *not applicable* |
+| Publisher | Constructed for this course, BUS ADM X433.4 |
+| Link | *not applicable* |
+| Published | *not applicable* |
+| Last retrieved | *not applicable* |
+| Last verified by the instructor | *not applicable* |
+| Confidence | L |
+| **Total references** | **1** |
+| Cited in | S1 `#sCase` |
+
+Entirely synthetic. Every name, figure, document and family fact is invented. Not based on any client, living or dead.
 
 ### Google
 
@@ -2185,6 +2204,82 @@ The weight of authority the IRS gives statutes, regulations and its own publicat
 | Cited in | S1 `#s15` |
 
 Assigned reading for Session 2: the kinds of IRS guidance and what authority each carries, the frame for the citation-verification work.
+
+### Internal Revenue Service
+
+**Rev. Proc. 2026-35**  
+`src-rp-2026-35` · evidence
+
+| | |
+|---|---|
+| Author | Internal Revenue Service |
+| Publisher | Internal Revenue Service |
+| Link | <https://www.irs.gov/pub/irs-drop/rp-26-35.pdf> |
+| Published | 2026 |
+| Last retrieved | 2026-12-28 |
+| Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
+| Confidence | H |
+| **Total references** | **2** |
+| Cited in | S1 `#sCase` · S1 `#s9` |
+
+The inflation-adjusted amounts for 2027. Section 3.44 sets the basic exclusion amount for estate tax, section 3.46 the yearly gift amount, section 3.15 the standard deduction.
+
+### Internal Revenue Service
+
+**Instructions for Form 706 (Rev. July 2026)**  
+`src-i706` · evidence · **moving target**
+
+| | |
+|---|---|
+| Author | Internal Revenue Service |
+| Publisher | Internal Revenue Service |
+| Link | <https://www.irs.gov/instructions/i706> |
+| Published | 2026-07 |
+| Last retrieved | 2026-12-28 |
+| Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
+| Confidence | H |
+| **Total references** | **1** |
+| Cited in | S1 `#sCase` |
+
+How the federal estate tax is computed, with the unified rate schedule in Table A, whose top rate is 40%.
+
+### Internal Revenue Service
+
+**Estate and gift tax FAQs**  
+`src-irs-estate-faq` · evidence · **moving target**
+
+| | |
+|---|---|
+| Author | Internal Revenue Service |
+| Publisher | Internal Revenue Service |
+| Link | <https://www.irs.gov/newsroom/estate-and-gift-tax-faqs> |
+| Published | 2026-09-14 |
+| Last retrieved | 2026-12-28 |
+| Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
+| Confidence | H |
+| **Total references** | **3** |
+| Cited in | S1 `#s1` · S1 `#sCase` · S1 `#s9` |
+
+The page still describes the 2017 law, under which the exemption was due in 2026 to go back to $5 million as adjusted for inflation. That law was replaced in 2025; see Rev. Proc. 2026-35 for the current figure.
+
+### Internal Revenue Service
+
+**Internal Revenue Manual 5.5.2, Probate Proceedings**  
+`src-irm-5-5-2` · evidence · **moving target**
+
+| | |
+|---|---|
+| Author | Internal Revenue Service |
+| Publisher | Internal Revenue Service |
+| Link | <https://www.irs.gov/irm/part5/irm_05-005-002> |
+| Published | 2011-02-01 |
+| Last retrieved | 2026-12-28 |
+| Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
+| Confidence | H |
+| **Total references** | **1** |
+| Cited in | S1 `#sCase` |
+
+Section 5.5.2.8: an asset that has a beneficiary designation, such as a retirement account, is not controlled by a will, and beneficiary designations take precedence over the will.
 
 ### Iskowitz, Craig
 
@@ -2865,8 +2960,8 @@ Conversations shared from ChatGPT with the "make this chat discoverable" box tic
 | Last retrieved | *not applicable* |
 | Last verified by the instructor | *not applicable* |
 | Confidence | L |
-| **Total references** | **110** |
-| Cited in | case-1 `#brief` · case-1 `#commit` · case-1 `#deliverable` · case-1 `#built` · case-2 `#brief` ×2 · case-2 `#commit` · case-2 `#deliverable` ×2 · case-2 `#built` · case-3 `#brief` · case-3 `#commit` · case-3 `#deliverable` · case-3 `#built` · case-4 `#brief` · case-4 `#commit` · case-4 `#deliverable` · case-4 `#built` · case-4 `#next` · case-5 `#brief` · case-5 `#commit` · case-5 `#deliverable` ×2 · case-5 `#built` · case-5 `#next` · S1 `#sCase` · S1 `#s9` · S1 `#s15` · S2 `#s0` ×3 · S2 `#sCase` ×2 · S2 `#s6b` · S2 `#sZ` · S2 `#s9` · S2 `#sDel` · S3 `#sCase` · S3 `#s2` · S3 `#s4` ×2 · S3 `#sRag` · S3 `#s6` · S3 `#sPrep` ×2 · S3 `#s7` ×2 · S3 `#s9` · S3 `#s10` ×2 · S3 `#sChk` · S3 `#sOff` ×2 · S3 `#s12` · S3 `#s13` · S3 `#s16` · S4 `#s0` · S4 `#sCase` ×2 · S4 `#s1` ×2 · S4 `#sAnon` ×2 · S4 `#s3` · S4 `#s4` · S4 `#sRSP` ×2 · S4 `#s7` · S4 `#s6` · S4 `#sWS` · S4 `#sAud` · S4 `#sW1` · S4 `#sW2` · S4 `#s5` ×2 · S4 `#sDF` · S4 `#sD` · S4 `#s9` · S4 `#sCR` ×5 · S5 `#s0` · S5 `#sCase` · S5 `#s1` ×3 · S5 `#sE3` · S5 `#sE4` ×2 · S5 `#s2` ×3 · S5 `#s3` ×2 · S5 `#s4` · S5 `#sE2` ×2 · S5 `#sE6` ×3 · S5 `#sE1` · S5 `#s5` · S5 `#s7` · S5 `#s6` · S5 `#sLib` ×2 · S5 `#sE5` ×2 |
+| **Total references** | **103** |
+| Cited in | case-2 `#brief` ×2 · case-2 `#commit` · case-2 `#deliverable` ×2 · case-2 `#built` · case-3 `#brief` · case-3 `#commit` · case-3 `#deliverable` · case-3 `#built` · case-4 `#brief` · case-4 `#commit` · case-4 `#deliverable` · case-4 `#built` · case-4 `#next` · case-5 `#brief` · case-5 `#commit` · case-5 `#deliverable` ×2 · case-5 `#built` · case-5 `#next` · S2 `#s0` ×3 · S2 `#sCase` ×2 · S2 `#s6b` · S2 `#sZ` · S2 `#s9` · S2 `#sDel` · S3 `#sCase` · S3 `#s2` · S3 `#s4` ×2 · S3 `#sRag` · S3 `#s6` · S3 `#sPrep` ×2 · S3 `#s7` ×2 · S3 `#s9` · S3 `#s10` ×2 · S3 `#sChk` · S3 `#sOff` ×2 · S3 `#s12` · S3 `#s13` · S3 `#s16` · S4 `#s0` · S4 `#sCase` ×2 · S4 `#s1` ×2 · S4 `#sAnon` ×2 · S4 `#s3` · S4 `#s4` · S4 `#sRSP` ×2 · S4 `#s7` · S4 `#s6` · S4 `#sWS` · S4 `#sAud` · S4 `#sW1` · S4 `#sW2` · S4 `#s5` ×2 · S4 `#sDF` · S4 `#sD` · S4 `#s9` · S4 `#sCR` ×5 · S5 `#s0` · S5 `#sCase` · S5 `#s1` ×3 · S5 `#sE3` · S5 `#sE4` ×2 · S5 `#s2` ×3 · S5 `#s3` ×2 · S5 `#s4` · S5 `#sE2` ×2 · S5 `#sE6` ×3 · S5 `#sE1` · S5 `#s5` · S5 `#s7` · S5 `#s6` · S5 `#sLib` ×2 · S5 `#sE5` ×2 |
 
 Entirely synthetic. Every figure, document and family fact is invented, including the 2011 wills, the 2009 beneficiary form and the 2024 Roth conversion memorandum. Not based on any client, living or dead.
 
@@ -2922,8 +3017,8 @@ Images that look benign at full size reveal an instruction once the AI platform 
 | Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **35** |
-| Cited in | case-1 `#built` ×2 · case-4 `#deliverable` ×2 · case-4 `#built` · case-4 `#next` ×2 · case-5 `#built` ×2 · S1 `#s1` · S1 `#s13` · S3 `#sPol` ×2 · S4 `#s0` · S4 `#sCase` · S4 `#s1` ×3 · S4 `#s4` ×2 · S4 `#sRSP` ×4 · S4 `#s9` ×2 · S4 `#sCR` ×8 · S5 `#s6` |
+| **Total references** | **33** |
+| Cited in | case-4 `#deliverable` ×2 · case-4 `#built` · case-4 `#next` ×2 · case-5 `#built` ×2 · S1 `#s1` · S1 `#s13` · S3 `#sPol` ×2 · S4 `#s0` · S4 `#sCase` · S4 `#s1` ×3 · S4 `#s4` ×2 · S4 `#sRSP` ×4 · S4 `#s9` ×2 · S4 `#sCR` ×8 · S5 `#s6` |
 
 The 2024 amendments, read in the Federal Register (89 FR 47688, published 3 June 2024) and the codified text: a written incident response program with three procedures, 17 CFR 248.30(a)(3); customer notice "as soon as practicable, but not later than 30 days, after becoming aware that unauthorized access to or use of customer information has occurred or is reasonably likely to have occurred", 248.30(a)(4)(iii); written policies and procedures reasonably designed to require oversight of service providers and to ensure they notify the covered institution "as soon as possible, but no later than 72 hours after becoming aware that a breach in security has occurred resulting in unauthorized access to a customer information system maintained by the service provider", 248.30(a)(5)(i); recordkeeping. The definition and scope limits of nonpublic personal information at 17 CFR 248.3. The release gives compliance periods of 18 and 24 months after publication; the calendar dates 3 December 2025 and 3 June 2026 are from the SEC compliance guide (src-regsp-guide).
 
@@ -2979,8 +3074,8 @@ That the SEC withdrew its 2023 proposal on conflicts of interest from predictive
 | Last retrieved | 2026-12-25 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **3** |
-| Cited in | case-1 `#built` · S3 `#sPol` · S4 `#s7` |
+| **Total references** | **2** |
+| Cited in | S3 `#sPol` · S4 `#s7` |
 
 Paragraph (a)(7): originals of written communications received and copies of those sent relating to any recommendation made or proposed or any advice given or proposed; paragraph (e)(1): kept for not less than five years from the end of the fiscal year of the last entry, the first two years in an appropriate office of the adviser.
 
@@ -3074,8 +3169,8 @@ The compliance dates of the 2024 amendments, 3 December 2025 for larger entities
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **17** |
-| Cited in | case-1 `#built` · case-5 `#built` · S1 `#s13` · S3 `#sPol` · S3 `#s16` · S4 `#s1` ×3 · S4 `#s7` · S4 `#sAud` ×2 · S4 `#sDF` · S4 `#s9` ×2 · S4 `#sCR` ×3 |
+| **Total references** | **16** |
+| Cited in | case-5 `#built` · S1 `#s13` · S3 `#sPol` · S3 `#s16` · S4 `#s1` ×3 · S4 `#s7` · S4 `#sAud` ×2 · S4 `#sDF` · S4 `#s9` ×2 · S4 `#sCR` ×3 |
 
 §VII, Risk Areas Impacting Various Market Participants. A.1 cybersecurity, including ransomware, data loss prevention, incident response and third-party service providers; A.2 emerging financial technology, where the document calls AI "super intelligence (SI)": preparation for SI-related cyberattacks such as SI-generated phishing and synthetic or deepfake voice and video, policies and procedures relating to monitoring SI, and whether representations are fair and accurate; A.3 Regulation S-ID and Regulation S-P, including customer notification procedures and oversight of service providers under the amended rule. The disclaimer page states the document "has no legal force or effect".
 
@@ -3097,25 +3192,6 @@ The compliance dates of the 2024 amendments, 3 December 2025 for larger entities
 | Cited in | case-2 `#brief` · case-2 `#deliverable` ×3 · S2 `#sCase` ×3 |
 
 The statutory source of the applicable age for required minimum distributions; named as a citation inside the session-2 citation-triage items, evidencing no page claim.
-
-### United States Congress
-
-**42 U.S.C. § 1395r(i), Reduction in premium subsidy based on income**  
-`src-irmaa-1395r` · authority
-
-| | |
-|---|---|
-| Author | United States Congress |
-| Publisher | United States Code (govinfo.gov, 2023 edition) |
-| Link | <https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap7-subchapXVIII-partB-sec1395r.htm> |
-| Published | *not applicable* |
-| Last retrieved | 2026-12-25 |
-| Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
-| Confidence | H |
-| **Total references** | **1** |
-| Cited in | S1 `#s12` |
-
-The income-related increase in the Medicare Part B premium and the two-year look-back that sets it.
 
 ### United States Congress
 
@@ -3223,6 +3299,7 @@ source that does not belong in that lesson's footer.
 | `src-rao-2026` | evidence |  | **NO — finding** |
 | `src-rightcapital-iris` | evidence |  | **NO — finding** |
 | `src-equifax` | background |  | yes, by kind |
+| `src-irmaa-1395r` | authority |  | yes, by kind |
 
 **Cited elsewhere, listed without a chip here.** The corpus-wide count
 above hides these, because the source is genuinely used — just not in the
@@ -3230,4 +3307,4 @@ lesson whose footer names it.
 
 | Source | Listed by | Cited in |
 |---|---|---|
-| `src-claude-retention` | S5 | case-1, case-4, S0.1, S4 |
+| `src-claude-retention` | S5 | case-4, S0.1, S4 |

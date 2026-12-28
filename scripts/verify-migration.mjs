@@ -18,10 +18,10 @@ import { fileURLToPath } from 'node:url';
 import { classify } from './editorial-regions.mjs';
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..');
-const LESSONS = ['index.html', 'session-0.1/index.html', 'session-1/index.html',
+const LESSONS = ['index.html', 'session-0.1/index.html',
                  'session-2/index.html', 'session-3/index.html', 'session-4/index.html',
                  'session-5/index.html',
-                 'cases/case-1.html', 'cases/case-2.html', 'cases/case-3.html', 'cases/case-4.html', 'cases/case-5.html'];
+                 'cases/case-2.html', 'cases/case-3.html', 'cases/case-4.html', 'cases/case-5.html'];
 const F = JSON.parse(readFileSync(join(REPO, 'scripts/case-facts.json'), 'utf8')).figures;
 const CASE = readFileSync(join(REPO, 'CASE.md'), 'utf8');
 
@@ -533,9 +533,9 @@ for (const [id, name, rxs] of [
      (constraint 7 preserves chart implementations), so the check fails on a
      REGRESSION against that recorded baseline and reports the standing count
      either way. verify-browser.mjs measures whether it actually renders. */
-  const VAR_BASELINE = { 'index.html': 0, 'session-0.1/index.html': 8, 'session-1/index.html': 7,
+  const VAR_BASELINE = { 'index.html': 0, 'session-0.1/index.html': 8, 
                          'session-2/index.html': 0, 'session-3/index.html': 0, 'session-4/index.html': 0,
-                         'scripts/case-flowchart.html': 0, 'cases/case-1.html': 0, 'cases/case-2.html': 0,
+                         'scripts/case-flowchart.html': 0, 'cases/case-2.html': 0,
                          'cases/case-3.html': 0, 'cases/case-4.html': 0, 'cases/case-5.html': 0 };
   const varsBy = {};
   for (const b of bad) { const f = b.split(':')[0]; if (/var\(/.test(b)) varsBy[f] = (varsBy[f] || 0) + 1; }
@@ -623,13 +623,6 @@ for (const [id, name, rxs] of [
     /* Phase 4b (2026-10-12): the v5 figures a lesson types into prose rather
        than reading from COLE. Ages and years are not pinned (too short to be
        unambiguous); dollar amounts and percentages are. */
-    [/They hold \$([0-9,]+) of investable assets/g, 'investable', 'the investable total in the session-1 case panel'],
-    [/([0-9.]+)% of it in pre-tax accounts/g, 'preTaxPct', 'the pre-tax share in the session-1 case panel', (v) => v],
-    [/concentration is computed on the taxable account \(\$([0-9,]+) of \$[0-9,]+\)/g, 'esppValue', 'the Dunmore position in the session-1 appendix bullet'],
-    [/concentration is computed on the taxable account \(\$[0-9,]+ of \$([0-9,]+)\)/g, 'brokerage', 'the taxable account in the session-1 appendix bullet'],
-    [/\(2% of \$([0-9,]+)\)/g, 'investable', 'the investable total behind the 2% figure in the session-1 appendix bullet'],
-    [/Dunmore position at ([0-9.]+)% of the taxable account/g, 'esppPct', 'the concentration share in the session-1 CFP table', (v) => v],
-    [/taxable account but ([0-9]+)% of investable assets/g, 'allocEspp', 'the investable share in the session-1 CFP table', (v) => v],
     [/about \$([0-9,]+) of card debt/g, 'emmaDebt', 'Emma\'s card debt in the session-3 case panel'],
     [/credit card debt of about \$([0-9,]+)/g, 'emmaDebt', 'Emma\'s card debt in the session-3 note excerpt'],
   ];

@@ -1464,5 +1464,107 @@
   "reverify_before": "each-session",
   "retired_values": [],
   "notes": "Created 2026-12-07 at the request of the Session 4 interaction design (\"one record for the vendor's approval-mode names if the page prints them\"), from P2-practice-shifts F23 (permissions guide read in full) and P2-anthropic B3 (article 16761823, page HTML read). The registry pass re-read the permissions guide's markdown the same day and found the Manual, Skip and caution wording (the source sets the mode names in bold and uses a dash where the findings put parentheses); it did not re-read article 16761823, so the Auto and Manual default sentences rest on the research. Full caution sentence: \"For work with real consequences (money, messages sent as you, important files) stay close and review what Claude does or consider switching back to \\\"Manually approve.\\\"\" Related, from \"Use Claude Cowork safely\" (article 13364135): \"Connector tools you've set to \\\"Always allow\\\" aren't screened, unless the connector marks the tool as destructive.\" The names have already changed once (the \"formerly\" labels) and the rollout is staged by plan, so a learner's screen may differ: teach the distinction with generic labels and print vendor names only through this record. SOURCES: src-anthropic-chrome-permissions, src-anthropic-cowork-safely. 2026-12-25 (DW-243): kept for session-2 because its instructor card or the corrections register uses it; no chip on the page cites it."
+ },
+ {
+  "id": "estate-exemption-2027",
+  "statement": "Federal estate tax basic exclusion amount for a death in 2027",
+  "value": "$15,480,000",
+  "unit": "USD",
+  "applies_to": [
+   "session-1"
+  ],
+  "source_url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
+  "source_title": "Rev. Proc. 2026-35, section 3.44",
+  "retrieved": "2026-12-28",
+  "confidence": "H",
+  "volatility": "medium",
+  "reverify_before": "term-start",
+  "retired_values": [],
+  "notes": "Read in full text 2026-12-28. Confirmed by the instructor with the Session 1 plan, 2026-12-28. For a term that starts in 2028, read the next revenue procedure and change the page, CLIENTS.md and DOYLE.exempt together."
+ },
+ {
+  "id": "gift-exclusion-2027",
+  "statement": "Annual exclusion for gifts made in 2027",
+  "value": "$20,000 per recipient",
+  "unit": "USD",
+  "applies_to": [
+   "session-1"
+  ],
+  "source_url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
+  "source_title": "Rev. Proc. 2026-35, section 3.46",
+  "retrieved": "2026-12-28",
+  "confidence": "H",
+  "volatility": "medium",
+  "reverify_before": "term-start",
+  "retired_values": [],
+  "notes": "Read in full text 2026-12-28. Confirmed by the instructor 2026-12-28."
+ },
+ {
+  "id": "standard-deduction-joint-2027",
+  "statement": "Standard deduction for 2027, married filing jointly",
+  "value": "$33,200",
+  "unit": "USD",
+  "applies_to": [
+   "session-1"
+  ],
+  "source_url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
+  "source_title": "Rev. Proc. 2026-35, section 3.15",
+  "retrieved": "2026-12-28",
+  "confidence": "H",
+  "volatility": "medium",
+  "reverify_before": "term-start",
+  "retired_values": [],
+  "notes": "Read in full text 2026-12-28. Confirmed by the instructor 2026-12-28."
+ },
+ {
+  "id": "estate-tax-rate",
+  "statement": "Top federal estate tax rate, applied to the part of a taxable estate above the exemption",
+  "value": "40%",
+  "unit": "percent",
+  "applies_to": [
+   "session-1"
+  ],
+  "source_url": "https://www.irs.gov/instructions/i706",
+  "source_title": "Instructions for Form 706 (Rev. July 2026), Table A",
+  "retrieved": "2026-12-28",
+  "confidence": "H",
+  "volatility": "low",
+  "reverify_before": "term-start",
+  "retired_values": [],
+  "notes": "Read 2026-12-28. The lower brackets in Table A are absorbed by the credit, so 40% of the excess over the exemption is exact here. Confirmed by the instructor 2026-12-28."
+ },
+ {
+  "id": "estate-exemption-old-law",
+  "statement": "What the 2017 law scheduled for the estate tax exemption in 2026",
+  "value": "$5 million, adjusted for inflation",
+  "unit": "USD",
+  "applies_to": [
+   "session-1"
+  ],
+  "source_url": "https://www.irs.gov/newsroom/estate-and-gift-tax-faqs",
+  "source_title": "Estate and gift tax FAQs",
+  "retrieved": "2026-12-28",
+  "confidence": "H",
+  "volatility": "low",
+  "reverify_before": "term-start",
+  "retired_values": [],
+  "notes": "Read 2026-12-28. The page still prints the superseded schedule, which is the point the lesson makes. The lesson rounds the old-law exemption to $7 million as a stand-in and says so."
+ },
+ {
+  "id": "beneficiary-form-over-will",
+  "statement": "A beneficiary designation takes precedence over a will",
+  "value": "An asset with a beneficiary designation, such as a retirement account, is not controlled by a will",
+  "unit": "",
+  "applies_to": [
+   "session-1"
+  ],
+  "source_url": "https://www.irs.gov/irm/part5/irm_05-005-002",
+  "source_title": "Internal Revenue Manual 5.5.2.8",
+  "retrieved": "2026-12-28",
+  "confidence": "H",
+  "volatility": "low",
+  "reverify_before": "term-start",
+  "retired_values": [],
+  "notes": "Read 2026-12-28. Confirmed by the instructor 2026-12-28."
  }
 ]

@@ -19,8 +19,8 @@ const read = (p) => readFileSync(join(REPO, p), 'utf8');
 let fails = 0;
 const check = (ok, label, detail = '') => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${label}${detail && !ok ? '\n        ' + detail : ''}`); if (!ok) fails++; };
 
-/* 1. case pages: present, six sections, both generated spans filled, the lesson link */
-for (let n = 1; n <= 5; n++) {
+/* 1. case pages (Session 1's client is inside its lesson since 2026-12-28; CLIENTS.md): present, six sections, both generated spans filled, the lesson link */
+for (let n = 2; n <= 5; n++) {
   const p = `cases/case-${n}.html`;
   if (!existsSync(join(REPO, p))) { check(false, `${p} exists`); continue; }
   const t = read(p);
@@ -38,7 +38,8 @@ for (let n = 1; n <= 5; n++) {
 /* 2. lessons: the Case link, the sCase opener, a READINGS region, FACTS chips */
 for (let n = 1; n <= 5; n++) {
   const p = `session-${n}/index.html`, t = read(p);
-  check(t.includes(`href="../cases/case-${n}.html"`), `${p} links its case page`);
+  if (n === 1) check(!/cases\/case-/.test(t) && /<div class="client">/.test(t), `${p} holds its client and links no case page`);
+  else check(t.includes(`href="../cases/case-${n}.html"`), `${p} links its case page`);
   check(/<section[^>]*\sid="sCase"/.test(t), `${p} opens on the case (sCase)`);
   check((t.match(/<!-- READINGS:BEGIN s[0-9]+ -->/g) || []).length === 1, `${p} holds one READINGS region`);
   check(/data-fact="/.test(t), `${p} cites FACTS`);
@@ -48,7 +49,7 @@ for (let n = 1; n <= 5; n++) {
   const t = read('index.html');
   const first = t.indexOf('href="session-0.1/index.html"'), s1 = t.indexOf('href="session-1/index.html"');
   check(first >= 0 && first < s1, 'hub lists the setup page before Session 1');
-  check([1, 2, 3, 4, 5].every((n) => t.includes(`href="cases/case-${n}.html"`)), 'hub lists all five case pages');
+  check([2, 3, 4, 5].every((n) => t.includes(`href="cases/case-${n}.html"`)) && !t.includes('cases/case-1.html'), 'hub lists case pages 2 to 5');
 }
 /* 4. readings: json rows agree with the cards */
 {
@@ -92,13 +93,7 @@ const text = (html) => norm(html.replace(/<[^>]+>/g, ' '));
 const arr = (t, name) => { const m = new RegExp(`var ${name}=\\[[\\s\\S]*?\\}\\s*\\];`).exec(t); return m ? norm(m[0].replace(/^\s+/gm, '')) : null; };
 const strs = (src, key) => [...src.matchAll(new RegExp(`\\b${key}:'((?:[^'\\\\]|\\\\.)*)'`, 'g'))].map((m) => m[1]);
 const firstDiff = (a, b) => { let i = 0; while (i < a.length && a[i] === b[i]) i++; return `...${a.slice(Math.max(0, i - 40), i + 80)}\n        vs ...${b.slice(Math.max(0, i - 40), i + 80)}`; };
-{ /* Case 1: the eight facts to rank and the three-way prediction */
-  const L = read('session-1/index.html'), C = read('cases/case-1.html');
-  for (const name of ['CASEF', 'CASEV']) {
-    const a = arr(L, name), b = arr(C, name);
-    check(!!a && !!b && a === b, `session-1 ${name} (${name === 'CASEF' ? 'eight facts' : 'three predictions'}) matches cases/case-1.html`, a && b ? firstDiff(a, b) : `lesson ${a ? 'has' : 'lacks'} it, case page ${b ? 'has' : 'lacks'} it`);
-  }
-}
+/* Session 1 has its own client since 2026-12-28 (CLIENTS.md); scripts/test-clients.mjs checks it. */
 { /* Case 3: the six comparison rows. Same six items, same verdicts; the prose columns are written per page. */
   const rows = (t) => [...t.matchAll(/<tr>\s*<td[^>]*><(?:input type="checkbox" class="c3chk"|span class="c3mk)[\s\S]*?<\/tr>/g)].map((m) => {
     const cells = [...m[0].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((c) => text(c[1]));

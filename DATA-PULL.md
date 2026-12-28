@@ -8,8 +8,8 @@ set rather than a reconciliation between two files that will drift the way the
 appendix index drifted. Every row below is derived from a `moving_target` record
 in `SOURCES.md` and from the chips the corpus actually carries.
 
-**86 of 184 works are moving targets, feeding 476 of
-955 references.**
+**89 of 189 works are moving targets, feeding 464 of
+932 references.**
 
 
 ---
@@ -44,8 +44,8 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | Last retrieved | 2026-12-25 |
 | Last verified by the instructor | **EMPTY** |
 | Re-check before | each teaching of Session 5 |
-| References | 84 |
-| Feeds | case-1 `#deliverable` ×3 · case-1 `#built` ×2 · case-2 `#deliverable` ×2 · case-2 `#built` ×2 · case-3 `#deliverable` ×5 · case-3 `#built` ×2 · case-4 `#deliverable` ×4 · case-4 `#built` ×3 · case-5 `#brief` ×3 · case-5 `#commit` · case-5 `#deliverable` ×4 · case-5 `#built` ×6 · case-5 `#next` ×3 · S0.1 `#s0` · S1 `#s1` ×2 · S1 `#sCase` ×2 · S1 `#s8` ×3 · S1 `#s10` · S2 `#s0` · S2 `#sCase` · S2 `#s3` ×3 · S2 `#s8` · S3 `#sCase` ×2 · S3 `#sOff` · S4 `#sCase` ×3 · S4 `#sWS` · S4 `#sCR` · S5 `#sCase` ×5 · S5 `#s1` ×5 · S5 `#sE2` ×2 · S5 `#sE6` ×4 · S5 `#sE5` ×5 |
+| References | 77 |
+| Feeds | case-2 `#deliverable` ×2 · case-2 `#built` ×2 · case-3 `#deliverable` ×5 · case-3 `#built` ×2 · case-4 `#deliverable` ×4 · case-4 `#built` ×3 · case-5 `#brief` ×3 · case-5 `#commit` · case-5 `#deliverable` ×4 · case-5 `#built` ×6 · case-5 `#next` ×3 · S0.1 `#s0` · S1 `#s1` ×2 · S1 `#s8` ×3 · S1 `#s10` · S2 `#s0` · S2 `#sCase` · S2 `#s3` ×3 · S2 `#s8` · S3 `#sCase` ×2 · S3 `#sOff` · S4 `#sCase` ×3 · S4 `#sWS` · S4 `#sCR` · S5 `#sCase` ×5 · S5 `#s1` ×5 · S5 `#sE2` ×2 · S5 `#sE6` ×4 · S5 `#sE5` ×5 |
 
 **Registered retrievals**
 
@@ -67,8 +67,8 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** |
 | Re-check before | every teaching of session-1 Appendix A2, Appendix A7 and Appendix A8 |
-| References | 45 |
-| Feeds | case-1 `#built` ×6 · case-2 `#built` ×5 · case-3 `#built` ×5 · case-4 `#built` ×5 · case-5 `#built` ×5 · S1 `#s5` ×2 · S1 `#s10` ×2 · S1 `#s11` ×3 · S1 `#s15` ×4 · S2 `#s5` ×2 · S4 `#s3` · S4 `#sCR` ×5 |
+| References | 39 |
+| Feeds | case-2 `#built` ×5 · case-3 `#built` ×5 · case-4 `#built` ×5 · case-5 `#built` ×5 · S1 `#s5` ×2 · S1 `#s10` ×2 · S1 `#s11` ×3 · S1 `#s15` ×4 · S2 `#s5` ×2 · S4 `#s3` · S4 `#sCR` ×5 |
 
 **Registered retrievals**
 
@@ -105,8 +105,8 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** |
 | Re-check before | every teaching of session-4 Appendix D2 |
-| References | 21 |
-| Feeds | case-1 `#built` · case-4 `#deliverable` · case-4 `#built` · case-4 `#next` · S0.1 `#s0` ×7 · S1 `#s10` · S1 `#s11` · S1 `#s14b` · S4 `#(footer)` · S4 `#s3` ×4 · S4 `#sCR` ×2 |
+| References | 20 |
+| Feeds | case-4 `#deliverable` · case-4 `#built` · case-4 `#next` · S0.1 `#s0` ×7 · S1 `#s10` · S1 `#s11` · S1 `#s14b` · S4 `#(footer)` · S4 `#s3` ×4 · S4 `#sCR` ×2 |
 
 **Registered retrievals**
 
@@ -179,28 +179,6 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | References | 13 |
 | Feeds | case-4 `#built` · case-4 `#next` · S4 `#s3` ×2 · S4 `#s4` ×2 · S4 `#sCR` ×7 |
 
-### `src-models` — Models overview
-
-| | |
-|---|---|
-| Figure class | `vendor_policy` |
-| Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | 2026-12-25 |
-| Last verified by the instructor | **EMPTY** |
-| Re-check before | every teaching of session-0.1 |
-| References | 11 |
-| Feeds | case-1 `#built` · case-2 `#built` · case-3 `#built` · case-4 `#built` · case-5 `#built` · S0.1 `#s1` · S1 `#s5` · S2 `#s3` · S3 `#sRag` ×2 · S4 `#sCR` |
-
-**Registered retrievals**
-
-| Pull | Lesson | Retrieved | Index version | Figures it landed in |
-|---|---|---|---|---|
-| MODELS-001 | S2 | 2026-10-11 | **[UNVERIFIED, needs source]** | none typed; the version item paraphrases the page's statement that every model ID is a pinned snapshot |
-| MODELS-002 | S1 | 2026-10-11 | **[UNVERIFIED, needs source]** | context window of 1M tokens on Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5 (FACTS claude-context-window, read in full 2026-10-11) |
-| MODELS-003 | S4 | 2026-10-11 | **[UNVERIFIED, needs source]** | 1M tokens of context on the current Claude models, about 555,000 words (FACTS claude-context-window, read in full 2026-10-11) |
-| MODELS-004 | S0.1 | 2026-12-07 | **[UNVERIFIED, needs source]** | 1M tokens of context on the current Claude models (FACTS claude-context-window, read in full 2026-10-11) |
-| MODELS-005 | S3 | 2026-12-25 | **[UNVERIFIED, needs source]** | 1M tokens of context on the current Claude models (FACTS claude-context-window, read in full 2026-10-11) |
-
 ### `src-personalization` — Understanding Claude's personalization features
 
 | | |
@@ -219,6 +197,28 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 |---|---|---|---|---|
 | PERSONALIZATION-001 | S0.1 | 2026-12-08 | **[UNVERIFIED, needs source]** | instructions "will be applied to all of your conversations with Claude", under "Instructions" (or "Instructions for Claude" in the older Settings layout); project instructions "only apply to chats within that project"; Free accounts can create five projects (read in full 2026-12-08, findings/P5-batch-1.md) |
 
+### `src-models` — Models overview
+
+| | |
+|---|---|
+| Figure class | `vendor_policy` |
+| Index version | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-25 |
+| Last verified by the instructor | **EMPTY** |
+| Re-check before | every teaching of session-0.1 |
+| References | 10 |
+| Feeds | case-2 `#built` · case-3 `#built` · case-4 `#built` · case-5 `#built` · S0.1 `#s1` · S1 `#s5` · S2 `#s3` · S3 `#sRag` ×2 · S4 `#sCR` |
+
+**Registered retrievals**
+
+| Pull | Lesson | Retrieved | Index version | Figures it landed in |
+|---|---|---|---|---|
+| MODELS-001 | S2 | 2026-10-11 | **[UNVERIFIED, needs source]** | none typed; the version item paraphrases the page's statement that every model ID is a pinned snapshot |
+| MODELS-002 | S1 | 2026-10-11 | **[UNVERIFIED, needs source]** | context window of 1M tokens on Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5 (FACTS claude-context-window, read in full 2026-10-11) |
+| MODELS-003 | S4 | 2026-10-11 | **[UNVERIFIED, needs source]** | 1M tokens of context on the current Claude models, about 555,000 words (FACTS claude-context-window, read in full 2026-10-11) |
+| MODELS-004 | S0.1 | 2026-12-07 | **[UNVERIFIED, needs source]** | 1M tokens of context on the current Claude models (FACTS claude-context-window, read in full 2026-10-11) |
+| MODELS-005 | S3 | 2026-12-25 | **[UNVERIFIED, needs source]** | 1M tokens of context on the current Claude models (FACTS claude-context-window, read in full 2026-10-11) |
+
 ### `src-claude-retention` — How long do you store my data?
 
 | | |
@@ -228,8 +228,8 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | Last retrieved | 2026-12-25 |
 | Last verified by the instructor | **EMPTY** |
 | Re-check before | every teaching of session-4 Appendix D2 |
-| References | 11 |
-| Feeds | case-1 `#built` · case-4 `#next` · S0.1 `#s0` · S0.1 `#s8` · S0.1 `#s11` · S4 `#s3` ×3 · S4 `#sCR` ×3 |
+| References | 10 |
+| Feeds | case-4 `#next` · S0.1 `#s0` · S0.1 `#s8` · S0.1 `#s11` · S4 `#s3` ×3 · S4 `#sCR` ×3 |
 
 ### `src-effort` — Change the model, effort, and thinking settings
 
@@ -442,25 +442,6 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | References | 5 |
 | Feeds | S5 `#s1` ×2 · S5 `#sLib` ×3 |
 
-### `src-claude-privacy-training` — Is my data used for model training?
-
-| | |
-|---|---|
-| Figure class | `vendor_policy` |
-| Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | 2026-12-08 |
-| Last verified by the instructor | **EMPTY** |
-| Re-check before | every teaching of session-4 Appendix D2 |
-| References | 5 |
-| Feeds | case-1 `#built` · S0.1 `#s0` ×2 · S0.1 `#s11` · S4 `#s3` |
-
-**Registered retrievals**
-
-| Pull | Lesson | Retrieved | Index version | Figures it landed in |
-|---|---|---|---|---|
-| CLAUDE-PRIVACY-TRAINING-001 | S4 | 2026-12-08 | **[UNVERIFIED, needs source]** | — |
-| CLAUDE-PRIVACY-TRAINING-002 | S0.1 | 2026-12-08 | **[UNVERIFIED, needs source]** | — |
-
 ### `src-anthropic-aup` — Usage Policy
 
 | | |
@@ -588,6 +569,25 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 |---|---|---|---|---|
 | CLAUDE-WATERMARK-001 | S4 | 2026-10-11 | **[UNVERIFIED, needs source]** | the 14 August 2026 announcement date and the statement that the mark identifies no user (FACTS claude-text-watermark, read in full 2026-10-11) |
 
+### `src-claude-privacy-training` — Is my data used for model training?
+
+| | |
+|---|---|
+| Figure class | `vendor_policy` |
+| Index version | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-08 |
+| Last verified by the instructor | **EMPTY** |
+| Re-check before | every teaching of session-4 Appendix D2 |
+| References | 4 |
+| Feeds | S0.1 `#s0` ×2 · S0.1 `#s11` · S4 `#s3` |
+
+**Registered retrievals**
+
+| Pull | Lesson | Retrieved | Index version | Figures it landed in |
+|---|---|---|---|---|
+| CLAUDE-PRIVACY-TRAINING-001 | S4 | 2026-12-08 | **[UNVERIFIED, needs source]** | — |
+| CLAUDE-PRIVACY-TRAINING-002 | S0.1 | 2026-12-08 | **[UNVERIFIED, needs source]** | — |
+
 ### `src-claude-skills-use` — Use skills in Claude
 
 | | |
@@ -714,6 +714,24 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | Re-check before | every teaching of Session 5 and of the Session 0.1 skill exercise |
 | References | 3 |
 | Feeds | S5 `#sE2` ×3 |
+
+### `src-irs-estate-faq` — Estate and gift tax FAQs
+
+| | |
+|---|---|
+| Figure class | `regulatory_limit` |
+| Index version | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-28 |
+| Last verified by the instructor | **EMPTY** |
+| Re-check before | every teaching of session-1 |
+| References | 3 |
+| Feeds | S1 `#s1` · S1 `#sCase` · S1 `#s9` |
+
+**Registered retrievals**
+
+| Pull | Lesson | Retrieved | Index version | Figures it landed in |
+|---|---|---|---|---|
+| IRS-ESTATE-FAQ-001 | S1 | 2026-12-28 | **[UNVERIFIED, needs source]** | $5 million, adjusted for inflation, in 2026 under the old law |
 
 ### `src-finra2507` — Regulatory Notice 25-07 (request for comment, 14 April 2025)
 
@@ -1268,6 +1286,42 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 |---|---|---|---|---|
 | COLORADO-AG-AI-001 | S4 | 2026-12-08 | **[UNVERIFIED, needs source]** | — |
 
+### `src-i706` — Instructions for Form 706 (Rev. July 2026)
+
+| | |
+|---|---|
+| Figure class | `regulatory_limit` |
+| Index version | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-28 |
+| Last verified by the instructor | **EMPTY** |
+| Re-check before | every teaching of session-1 |
+| References | 1 |
+| Feeds | S1 `#sCase` |
+
+**Registered retrievals**
+
+| Pull | Lesson | Retrieved | Index version | Figures it landed in |
+|---|---|---|---|---|
+| I706-001 | S1 | 2026-12-28 | **[UNVERIFIED, needs source]** | 40% (Table A, top rate) |
+
+### `src-irm-5-5-2` — Internal Revenue Manual 5.5.2, Probate Proceedings
+
+| | |
+|---|---|
+| Figure class | `regulatory_date` |
+| Index version | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-28 |
+| Last verified by the instructor | **EMPTY** |
+| Re-check before | every teaching of session-1 |
+| References | 1 |
+| Feeds | S1 `#sCase` |
+
+**Registered retrievals**
+
+| Pull | Lesson | Retrieved | Index version | Figures it landed in |
+|---|---|---|---|---|
+| IRM-5-5-2-001 | S1 | 2026-12-28 | **[UNVERIFIED, needs source]** | none |
+
 ### `src-openai-pricing` — API pricing
 
 | | |
@@ -1382,13 +1436,12 @@ wrong when they go stale.
 | S3 | — | 0 |
 | S4 | `Fable 5`, `Opus 4.7`, `Opus 5`, `Sonnet 5` | 8 |
 | S5 | `Fable 5`, `Haiku 4.5`, `Opus 4.7`, `Opus 4.8`, `Opus 5`, `Sonnet 5` | 29 |
-| case-1 | `Fable 5`, `Opus 5`, `Sonnet 5` | 13 |
 | case-2 | `Fable 5`, `Opus 5`, `Sonnet 5` | 10 |
 | case-3 | `Fable 5`, `Opus 5`, `Sonnet 5` | 10 |
 | case-4 | `Fable 5`, `Opus 5`, `Sonnet 5` | 10 |
 | case-5 | `Fable 5`, `Opus 5`, `Sonnet 5` | 11 |
 
-**179 occurrences across 11 lessons.** This count is read off
+**166 occurrences across 10 lessons.** This count is read off
 the corpus on every run, so it cannot go stale the way a typed one would.
 
 

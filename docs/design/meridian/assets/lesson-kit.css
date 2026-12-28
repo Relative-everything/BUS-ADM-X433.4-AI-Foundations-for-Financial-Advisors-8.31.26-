@@ -138,6 +138,13 @@ a.apxcard:hover{box-shadow:0 0 0 2px var(--primary)}
 .gt .gb i{font-size:13px}
 svg.ch{max-width:880px;margin-inline:auto}svg.ch .axl{text-transform:none;letter-spacing:0}
 
+/* a client: one card, ten short lines, under the scene that uses them */
+.client{background:#fff;border-radius:var(--kr);box-shadow:var(--shade);padding:24px 28px;margin:24px 0}
+.client h3{margin:0 0 14px;font-size:var(--fs-finding)}
+.client ul{list-style:none;max-width:none;margin:0;padding:0;columns:2 340px;column-gap:44px;column-rule:1px solid var(--line)}
+.client li{break-inside:avoid;margin:0;padding:9px 0 9px 20px;position:relative;font-size:var(--fs-control);line-height:1.42}
+.client li::before{content:"";position:absolute;left:2px;top:1.25em;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--primary)}
+
 /* 6. reset: the same arrow in the same corner of every panel and scene */
 .rs{width:44px;height:44px;flex:none;padding:0;display:grid;place-items:center;border:1px solid #CFD6E2;border-radius:50%;background:#fff;color:var(--ink);cursor:pointer}
 .rs:hover{border-color:var(--primary);color:var(--primary)}
@@ -147,6 +154,7 @@ body .fr-stage .rs{position:absolute;z-index:6;top:14px;right:14px;border:0;back
 @media (max-width:700px){
   .q-h,.row.q-f{padding-inline:20px}.q-bd{padding:22px 20px}.q-fb{padding:0 20px 22px}.panel:not(.q),.chartbox:not(.q),.talk,.wolf,.inote,.rnote,.rule,.lm{padding:20px}
   .q-f+.check,.q-bd.solo+.check{padding:0 20px 20px}
+  .client{padding:20px}
   details.fold>summary{padding:14px 20px}details.fold>.foldin{padding:16px 20px 20px}
   .q.dock{border-radius:0;margin-inline:-20px}
   #topbar{gap:6px;padding:0 10px}#topbar #ovr{display:none}#topbar button,#caseBtn{padding:0 11px}
@@ -190,3 +198,20 @@ body.class-view{--page:#E9EDF3;--fs-label:1.125rem;--fs-small:1.1875rem;--fs-con
 .class-view .q .rngv{color:#fff}
 @media(min-width:0){.class-view #outline{transform:translateX(-100%)}.class-view #outline.open{transform:none;box-shadow:0 0 0 100vmax rgba(19,32,58,.35)}.class-view #outlineToggle{display:inline-block!important}}
 @media print{.rs,.cv-b{display:none}}
+
+/* THE SIDE PANEL: Terms and Sources, beside the lesson. It is empty in the page's own markup; lesson-kit.js moves the
+   glossary card and the source list into it. With no script both stay where they were written. */
+#caseModal{inset:var(--bar-h,46px) 0 0 auto;width:min(440px,94vw);background:var(--card);border-left:1px solid var(--line);box-shadow:-10px 0 28px rgba(19,32,58,.14);padding:0;z-index:55}
+#caseModal .inner{max-width:none;margin:0;border-radius:0;box-shadow:none;padding:18px 20px 28px}
+.sp-h{display:flex;align-items:center;gap:6px;margin:0 0 16px;border-bottom:1px solid var(--line)}
+.sp-h [role=tab]{font:500 16px var(--font-ui);background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);padding:10px 12px;margin-bottom:-1px;min-height:44px;cursor:pointer}
+.sp-h [aria-selected=true]{color:var(--on);border-bottom-color:var(--on);font-weight:700}
+.sp-h #caseClose{margin-left:auto}
+#caseModal .sp-p .panel{border:0;padding:0;margin:0;background:none;box-shadow:none}
+#caseModal .sp-p h3{margin-top:0!important}
+#caseModal .sp-p ol.srcs{padding-left:20px}
+#caseModal .sp-p li{font-size:14px;line-height:1.5;margin:0 0 10px;overflow-wrap:anywhere}
+#caseModal .sp-p a{color:var(--on)}
+.sp-off{display:none}
+@media(min-width:1280px){body.case-docked{padding-right:min(440px,94vw)}}
+@media print{#caseModal,#caseModal.open,#caseBtn{display:none!important}body.case-docked{padding-right:0}}

@@ -133,12 +133,10 @@ kind:           case
 moving_target:  false
 disclose_on_page: true
 scope:          Entirely synthetic. Every figure, document and family fact is invented, including the 2011 wills, the 2009 beneficiary form and the 2024 Roth conversion memorandum. Not based on any client, living or dead.
-used_for.session-1: every worked example in this session and the next four
 used_for.session-2: every client example, exercise input and discussion prompt, including the three §02 fixture inputs and their three deliberately weak starter prompts, which are exercise material
 used_for.session-3: the retrieval corpus, the meeting excerpt and the note-taker stage outputs written from it, the consent items, the said-or-recommended lines, the six review-update tasks and the three prompts in §05 with the summary they run on, the checklist, the illustrative meaning-space map whose coordinates were assigned rather than learned, and the six summary lines in Appendix C6, two of which are written wrong on purpose and labelled so on the page
 used_for.session-4: every client, prompt, message, record, incident and sample package in this session's exercises, all written for this lesson
 used_for.session-5: the sample meeting-prep package and its six inputs (Appendices E8, E6, E2, E3, E4 and E5), the Case 5 opener's five-step documented workflow, the one-pager it drafts and the counts of its two calls (§01), the firm's tool list in the stop-date task (§02), the eight meeting moments built from the injected transcript (§04), and the five-session frame (§00), all written for this lesson
-used_for.case-1: the household, the intake pack, the two drafts and every figure checked against the case file, all written for this page and synthetic
 used_for.case-3: the household, the six-turn transcript and the three passages cut from it before it reached the tool, the two prompts and the checked list, the model's task list and email, the advisor's corrected versions, the seventeen statements checked against the turns, the second-look prompt, the six comparison rows and the five sentences in the check, all written for this page and synthetic
 used_for.case-2: the household facts behind the page, the exercise draft's four statements, the advisor's log, the pack and the prompts, all written for this page and synthetic
 used_for.case-4: the household, the review prep note, its pseudonymized copy and key, the three packs, the vendor and incident scenarios and every figure checked against the case file, all written for this page and synthetic
@@ -229,7 +227,7 @@ moving_target:  true
 figure_class:   price
 recheck_before: every teaching of session-1 Appendix A2, Appendix A7 and Appendix A8
 scope:          Per-token input and output rates by model, cache-hit and batch discounts.
-used_for.session-1: per-token rates for the four current Claude models, the five-to-one output-to-input price ratio, cache and batch discounts, and the Cole document-pass arithmetic
+used_for.session-1: per-token rates for the four current Claude models, the five-to-one output-to-input price ratio, cache and batch discounts, and the document-pass arithmetic
 used_for.session-2: the published Sonnet 5.5, Opus 5.5 and Fable 5.2 input and output rates behind the cost estimator in Appendix B8
 last_retrieved.session-1: 2026-11-14
 figures.session-1: per-token input and output rates for Haiku 5.5 (tiered at 100K tokens), Sonnet 5.5, Opus 5.5 and Fable 5.2 ($8 in, $40 out); output at five times input on every listed model; cache-read multipliers (0.1x default, 0.05x Opus 5.5 and Sonnet 5.5, 0.025x Fable 5.2), cache-write multipliers and the 50% Batch API discount; all from FACTS claude-api-price-* , claude-output-input-ratio and claude-cache-and-batch-pricing, read in full 2026-10-11
@@ -238,7 +236,6 @@ figures.session-2: the Sonnet 5.5, Opus 5.5 and Fable 5.2 input and output rates
 used_for.session-4: the per-million-token API price of the smallest Claude model, $0.10 in and $0.50 out for a prompt up to 100K tokens, on the firm tag of the ladder (Appendix D2) and in the cost line under the live API box
 last_retrieved.session-4: 2026-10-11
 figures.session-4: input $0.10 and output $0.50 per million tokens for prompts up to 100K tokens, output at five times input (FACTS claude-api-price-haiku-5-5 and claude-output-input-ratio, read in full 2026-10-11)
-used_for.case-1: the Haiku 5.5, Sonnet 5.5, Opus 5.5 and Fable 5.2 input and output rates in the tier table, and the five-to-one output-to-input ratio behind the cost estimate for the two drafts
 used_for.case-3: the Haiku 5.5, Sonnet 5.5, Opus 5.5 and Fable 5.2 input and output rates in the tier table, and the five-to-one output-to-input ratio behind the cost estimate for the two drafts
 used_for.case-2: the Haiku 5.5, Sonnet 5.5, Opus 5.5 and Fable 5.2 input and output rates, and the five-to-one output-to-input ratio, behind the cost estimate for the three captures
 used_for.case-4: the Haiku 5.5, Sonnet 5.5, Opus 5.5 and Fable 5.2 input and output rates, and the five-to-one output-to-input ratio, behind the cost estimate for the three captures
@@ -314,12 +311,11 @@ kind:           evidence
 moving_target:  false
 figure_class:   regulatory_date
 scope: The 2024 amendments, read in the Federal Register (89 FR 47688, published 3 June 2024) and the codified text: a written incident response program with three procedures, 17 CFR 248.30(a)(3); customer notice "as soon as practicable, but not later than 30 days, after becoming aware that unauthorized access to or use of customer information has occurred or is reasonably likely to have occurred", 248.30(a)(4)(iii); written policies and procedures reasonably designed to require oversight of service providers and to ensure they notify the covered institution "as soon as possible, but no later than 72 hours after becoming aware that a breach in security has occurred resulting in unauthorized access to a customer information system maintained by the service provider", 248.30(a)(5)(i); recordkeeping. The definition and scope limits of nonpublic personal information at 17 CFR 248.3. The release gives compliance periods of 18 and 24 months after publication; the calendar dates 3 December 2025 and 3 June 2026 are from the SEC compliance guide (src-regsp-guide).
-used_for.session-1: that nonpublic personal information is the client information Regulation S-P protects, named in the glossary with Session 4 as where the rule is taught (the Terms tab of Case facts, which the opening section points to; section 04's sort uses the term); and that the rule requires written policies and procedures reasonably designed to require oversight of the firm's service providers (section 04, under the course rule)
+used_for.session-1: that nonpublic personal information is the client information Regulation S-P protects, named in the glossary with Session 4 as where the rule is taught (the Terms tab, which the opening section points to; section 04's sort uses the term); and that the rule requires written policies and procedures reasonably designed to require oversight of the firm's service providers (section 04, under the course rule)
 used_for.session-4: what counts as nonpublic personal information (section 02); that the firm oversees the vendor (Appendices D2 and D3); the written incident response program, the 30-day notice and the 72-hour policy sentence (sections 03 and 07)
 used_for.session-3: the privacy notice, and the rule text quoted in Appendix C9 as obligations owed apart from any note-taker and taught in Session 4: the written incident response program, 17 CFR 248.30(a)(3); the 30-day customer notice and the Attorney General's delay, 248.30(a)(4)(iii); the 72-hour sentence the firm's policies must secure from a service provider, 248.30(a)(5)(i)
 used_for.session-5: the firm's duty to oversee its service providers, which this lesson applies to an AI vendor under contract, behind the note-taker's Where answer (Appendix E9)
 used_for.case-4: the two quoted sentences, 17 CFR 248.30(a)(4)(iii) and 248.30(a)(5)(i), and the written incident response program at 248.30(a)(3), behind questions 3a and 3b, the basis sort on Document 4D, the check-log note and the capture c1 line on when the 72 hours count, and the three closing numbers
-used_for.case-1: that the firm's written policies and procedures must be reasonably designed to require oversight of its service providers, 17 CFR 248.30(a)(5)(i), which this case applies to an AI vendor under contract (section 4, beside the workflow's readme)
 used_for.case-5: that the firm's written policies and procedures must be reasonably designed to require oversight of its service providers, 17 CFR 248.30(a)(5)(i), which this case applies to an AI vendor under contract (section 4, the note in the household-file fold)
 ```
 
@@ -345,7 +341,6 @@ figures.session-3: the no-legal-force statement, read in the document on 2026-11
 used_for.session-4: the fiscal 2027 examination priorities covering AI and Regulation S-P, which state that they have no legal force or effect (§02); that an AI use policy is an examination expectation named in no rule (Appendix D2, §04, §07); its line on AI-generated phishing and deepfake voice and video (Appendix D9)
 last_retrieved.session-4:2026-12-07
 figures.session-4: the no-legal-force statement and the §VII.A.2 wording, read in the document on 2026-11-14 (FACTS sec-exam-priorities-status and ai-policy-requirement)
-used_for.case-1: that the firm's compliance policies, Regulation S-P and Rule 204-2 recordkeeping govern AI use (FACTS ai-policy-requirement), beside the workflow's readme (section 4)
 used_for.case-5: that the firm's compliance policies, Regulation S-P and Rule 204-2 recordkeeping govern AI use (FACTS ai-policy-requirement), behind the line that the firm's written policy decides first whether a tool and plan may see client data (section 4, the note in the household-file fold)
 ```
 
@@ -1253,7 +1248,6 @@ figures.session-1: context window of 1M tokens on Fable 5.2, Opus 5.5, Sonnet 5.
 used_for.session-4: the 1M-token context window of the current Claude models, on the context-window card of the then-and-now deck (Appendix D5)
 last_retrieved.session-4: 2026-10-11
 figures.session-4: 1M tokens of context on the current Claude models, about 555,000 words (FACTS claude-context-window, read in full 2026-10-11)
-used_for.case-1: the words-per-token rule of thumb, about 555,000 words to the million tokens, behind the cost estimate for the two drafts
 used_for.case-3: the words-per-token rule of thumb, about 555,000 words to the million tokens, behind the cost estimate for the two drafts
 used_for.case-2: the words-per-token rule of thumb, about 555,000 words to the million tokens, behind the cost estimate for the three captures
 used_for.case-4: the words-per-token rule of thumb, about 555,000 words to the million tokens, behind the cost estimate for the three captures
@@ -1561,7 +1555,6 @@ last_retrieved.session-1: 2026-11-14
 figures.session-1: Pro $20 per month billed monthly; Max $100 and Ultra $200 (FACTS claude-plans, read in full 2026-11-14)
 last_retrieved.session-4: 2026-10-11
 figures.session-4: Pro $20 a month or $17 a month on annual billing; Team and Enterprise from $20 a seat a month billed annually (FACTS claude-plans, read in full 2026-10-11)
-used_for.case-1: the Pro plan price named in the workflow readme
 used_for.case-4: the Claude plan prices in the vendor table of the reveal (Free, Pro, Max, Team, Enterprise) and the Team Standard seat price behind the vendor paragraph
 used_for.session-0.1: the plan prices (Free, Pro, Max, Ultra, Team, Enterprise), Pro as the course minimum, which models each plan includes, and the training label on the individual plans (section 00)
 last_retrieved.session-0.1: 2026-12-07
@@ -2146,7 +2139,6 @@ kind:           authority
 moving_target:  false
 scope:          Paragraph (a)(7): originals of written communications received and copies of those sent relating to any recommendation made or proposed or any advice given or proposed; paragraph (e)(1): kept for not less than five years from the end of the fiscal year of the last entry, the first two years in an appropriate office of the adviser.
 used_for.session-4: the rule behind the prompt-as-sent slot of the record (§04)
-used_for.case-1: that the firm keeps copies of the written communications it sends that relate to advice, paragraph (a)(7), beside the workflow's readme (section 4)
 used_for.session-3: the adviser rule on written communications and its five years (Appendix C9)
 last_retrieved.session-3: 2026-12-25
 ```
@@ -2258,7 +2250,6 @@ last_retrieved.session-5: 2026-12-07
 figures.session-5: Sonnet 4.5 deprecated 30 September 2026 and retired 30 November 2026 with Sonnet 5.5 as the replacement; Opus 4.5 deprecated 23 November 2026, retiring 22 January 2027; the rows of the lifecycle table the §02 calendar draws from 1 June 2026 on; at least 60 days of notice (FACTS claude-model-lifecycle-table-2026-12, claude-model-ids-and-retirements and claude-opus-4-5-retirement, page read in full 2026-12-07, findings/P2-anthropic.md)
 last_retrieved.session-1: 2026-11-14
 figures.session-1: model names Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5 (FACTS claude-model-ids-and-retirements, read in full 2026-11-14)
-used_for.case-1: that claude-sonnet-5-5 is a current model id with an earliest retirement date of 2027-09-28, behind the model label on the two drafts and the re-run note
 used_for.case-3: that claude-sonnet-5-5 is a current model id with an earliest retirement date of 2027-09-28, behind the model label on the two drafts and the re-run note
 used_for.case-2: that claude-sonnet-5-5 is a current model id with an earliest retirement date of 2027-09-28, behind the model label on the email and the re-run note
 used_for.case-4: that claude-sonnet-5-5 is a current model id with an earliest retirement date of 2027-09-28, behind the model label on the note, the vendor paragraph and the timeline, and the re-run note
@@ -2740,7 +2731,6 @@ moving_target:  false
 figure_class:   none
 recheck_before: any teaching of session-2 §05
 scope:          The 2024 final regulations on required minimum distributions, Treas. Reg. §§ 1.401(a)(9)-1 to -9; named as a citation inside the session-2 citation-triage items.
-used_for.session-1: the reason behind the case file's figure in section 03's planning version: the applicable age the final regulations confirm for births on or after 1 January 1960, the age of 73 they confirm for births 1951 through 1958, the 1959 paragraph they reserve for a proposed rule, and the earlier ages of 70½ and 72; and the ten-year and annual-distribution rules in task 4 of Appendix A9
 used_for.session-2: the applicable ages by birth year in the Case 2 opener key (73 for births 1951 through 1958, the 1959 paragraph reserved, 75 for births on or after 1 January 1960), and the sound citation in the triage
 last_retrieved.session-2: 2026-11-29
 figures.session-2: none
@@ -2762,7 +2752,6 @@ confidence:     H
 kind:           authority
 moving_target:  false
 scope:          The income-related increase in the Medicare Part B premium and the two-year look-back that sets it.
-used_for.session-1: what IRMAA is and that income two years earlier sets it (Appendix A9)
 ```
 
 ## src-irs-590b
@@ -3038,7 +3027,6 @@ recheck_before: every teaching of session-4 Appendix D2
 scope: Article 10023580 (dated March 16, 2026) covers "our consumer products such as Claude Free, Pro, Max"; it names no Ultra plan and states no default for the setting. The retention figures are on the sibling article 10023548, How long do you store my data? (dated July 1, 2026): "If you allow us to use your chats or coding sessions to improve Claude, we may retain your data in a de-identified format for up to 5 years in our model training pipelines."; a deleted conversation is "Deleted from our back-end storage systems within 30 days", stated for any deleted conversation; "We retain inputs and outputs for up to 2 years and trust and safety classification scores for up to 7 years if your chat or session is flagged"; thumbs feedback keeps the related conversation "for up to 5 years".
 used_for.session-4: that a personal Claude plan has a training setting the person controls (Appendix D2)
 last_retrieved.session-4: 2026-12-08
-used_for.case-1: that a personal Pro plan is a consumer plan with a training setting, beside the deliverable
 used_for.session-0.1: the name of the Help improve Claude setting, what it means on a personal plan, and that the article states no default
 last_retrieved.session-0.1: 2026-12-08
 ```
@@ -3063,7 +3051,6 @@ scope:          "Deleted from our back-end storage systems within 30 days", for 
 used_for.session-0.1: how long a deleted chat stays in storage, and the retention figures behind the settings walk
 used_for.session-4: how long a personal Claude plan keeps chats: up to five years, de-identified, where training is allowed, and 30 days after a conversation is deleted (Appendix D2)
 used_for.session-5: the chat assistant's Where answer: five years where training is allowed, 30 days after deletion (Appendix E9)
-used_for.case-1: what a personal plan keeps, in the readme beside the deliverable
 used_for.case-4: what a personal Claude plan keeps, in the vendor table of the reveal
 ```
 
@@ -3435,7 +3422,7 @@ moving_target:  true
 figure_class:   vendor_policy
 recheck_before: every teaching of the Session 1 disclosure discussion and Session 4 section 01
 scope:          The High-risk Use Case Requirements as rewritten for 12 November 2026 and in the version effective 8 December 2026: finance is named (personalized recommendations on specific investment products, individual tax advice, return preparation), with two duties, review by a qualified person before the output is delivered as advice and disclosure that AI was used. A vendor contract term, not a regulation.
-used_for.session-1: the two exclusions quoted in the key for the three Cole documents; the two quotations in the section 06 complication: the finance entry in the high-risk uses, and the duty to tell the person who receives the advice that AI was used; and that a qualified person reviews such an output before it is delivered as advice
+used_for.session-1: the two exclusions quoted in the key for the three documents; the two quotations in the section 06 complication: the finance entry in the high-risk uses, and the duty to tell the person who receives the advice that AI was used; and that a qualified person reviews such an output before it is delivered as advice
 used_for.session-4: the two duties quoted on card 6 and the finance definition under it (section 02)
 last_retrieved.session-4: 2026-12-25
 ```
@@ -3925,4 +3912,114 @@ figure_class:   vendor_policy
 recheck_before: every teaching of the Session 5 section that names it
 scope:          A consumer feature, "available in the U.S. to Free, Go, Plus, and Pro users", that connects accounts through Plaid and credit reports through Experian. The page says ChatGPT "is not a fiduciary, registered investment adviser, broker-dealer, tax preparer, or law firm." Quotations in FACTS chatgpt-finances.
 used_for.session-5: that a client-linked assistant is also on ChatGPT, Free plan included (Appendix E9)
+```
+
+## src-rp-2026-35
+
+```source
+title:          Rev. Proc. 2026-35
+author:         Internal Revenue Service
+publisher:      Internal Revenue Service
+link:           https://www.irs.gov/pub/irs-drop/rp-26-35.pdf
+published:      2026
+last_retrieved: 2026-12-28
+last_verified:
+retrieval_note: PDF read in full text 2026-12-28. Replaced each autumn by the next year’s revenue procedure.
+content_changed:
+confidence:     H
+kind:           evidence
+moving_target:  false
+figure_class:   regulatory_limit
+recheck_before: every teaching of session-1
+scope:          The inflation-adjusted amounts for 2027. Section 3.44 sets the basic exclusion amount for estate tax, section 3.46 the yearly gift amount, section 3.15 the standard deduction.
+used_for.session-1: the 2027 estate tax exemption, the 2027 yearly gift amount and the 2027 joint standard deduction (sections 01, 03 and 04)
+last_retrieved.session-1: 2026-12-28
+figures.session-1: exemption $15,480,000 (3.44); yearly gift amount $20,000 (3.46); joint standard deduction $33,200 (3.15)
+```
+
+## src-i706
+
+```source
+title:          Instructions for Form 706 (Rev. July 2026)
+author:         Internal Revenue Service
+publisher:      Internal Revenue Service
+link:           https://www.irs.gov/instructions/i706
+published:      2026-07
+last_retrieved: 2026-12-28
+last_verified:
+retrieval_note: Web page read 2026-12-28.
+content_changed:
+confidence:     H
+kind:           evidence
+moving_target:  true
+figure_class:   regulatory_limit
+recheck_before: every teaching of session-1
+scope:          How the federal estate tax is computed, with the unified rate schedule in Table A, whose top rate is 40%.
+used_for.session-1: the 40% rate on the part of an estate above the exemption (sections 01 and 04)
+last_retrieved.session-1: 2026-12-28
+figures.session-1: 40% (Table A, top rate)
+```
+
+## src-irs-estate-faq
+
+```source
+title:          Estate and gift tax FAQs
+author:         Internal Revenue Service
+publisher:      Internal Revenue Service
+link:           https://www.irs.gov/newsroom/estate-and-gift-tax-faqs
+published:      2026-09-14
+last_retrieved: 2026-12-28
+last_verified:
+retrieval_note: Read 2026-12-28; the page gives its last review as 14 September 2026. The $7 million stand-in on the page is the lesson’s rounding and is not on this source.
+content_changed:
+confidence:     H
+kind:           evidence
+moving_target:  true
+figure_class:   regulatory_limit
+recheck_before: every teaching of session-1
+scope:          The page still describes the 2017 law, under which the exemption was due in 2026 to go back to $5 million as adjusted for inflation. That law was replaced in 2025; see Rev. Proc. 2026-35 for the current figure.
+used_for.session-1: what the old law said would happen to the exemption in 2026 (the opening scene and sections 01 and 03)
+last_retrieved.session-1: 2026-12-28
+figures.session-1: $5 million, adjusted for inflation, in 2026 under the old law
+```
+
+## src-irm-5-5-2
+
+```source
+title:          Internal Revenue Manual 5.5.2, Probate Proceedings
+author:         Internal Revenue Service
+publisher:      Internal Revenue Service
+link:           https://www.irs.gov/irm/part5/irm_05-005-002
+published:      2011-02-01
+last_retrieved: 2026-12-28
+last_verified:
+retrieval_note: Read 2026-12-28. The quoted subsection carries the date 02-01-2011. Confirmed by the instructor 2026-12-28.
+content_changed:
+confidence:     H
+kind:           evidence
+moving_target:  true
+figure_class:   regulatory_date
+recheck_before: every teaching of session-1
+scope:          Section 5.5.2.8: an asset that has a beneficiary designation, such as a retirement account, is not controlled by a will, and beneficiary designations take precedence over the will.
+used_for.session-1: that an IRA form takes precedence over a will (section 01)
+last_retrieved.session-1: 2026-12-28
+figures.session-1: none
+```
+
+## src-clients
+
+```source
+title:          Frances Doyle and her family
+author:         not applicable
+publisher:      Constructed for this course, BUS ADM X433.4
+link:           not applicable
+published:      not applicable
+last_retrieved: not applicable
+last_verified:  not applicable
+confidence:     L
+kind:           case
+moving_target:  false
+disclose_on_page: true
+scope:          Entirely synthetic. Every name, figure, document and family fact is invented. Not based on any client, living or dead.
+used_for.session-1: the client in this session: her file, the eight boxes, the documents on the desk, the private lines on the postcard and the six tasks in Appendix A9
 ```

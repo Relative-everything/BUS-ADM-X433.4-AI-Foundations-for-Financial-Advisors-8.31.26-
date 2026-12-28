@@ -274,7 +274,7 @@ const BUDGET = `<!-- APXBUDGET:BEGIN generated-by=scripts/build-appendix.mjs -->
     <tbody>
 {{ROWS}}
       <tr class="nosum"><td>Break</td><td>Ten minutes, posted as a clock time</td><td class="n">10</td></tr>
-      <tr class="nosum"><td>Reserve</td><td>Transitions and overrun, inside the 180-minute block</td><td class="n">15</td></tr>
+      <tr class="nosum"><td>Reserve</td><td>Transitions and overrun, inside the 180-minute block</td><td class="n">{{RESERVE}}</td></tr>
       <tr class="alloc"><td>Allocated</td><td>Core {{CORE_MIN}} + appendix {{APX_MIN}}; the core alone runs {{CORE_MIN}} minutes, {{HOUR}}</td><td class="n">{{TOTAL}}</td></tr>
     </tbody>
 <!-- APXBUDGET:END -->`;
@@ -411,6 +411,8 @@ function build(lesson) {
     ? 'and fits the hour'
     : `${card(over)} ${over === 1 ? 'minute' : 'minutes'} over the hour`;
   const budget = fill(BUDGET, {
+    /* 20 minutes held back since 2026-12-28; the other lessons change with their rebuilds */
+    RESERVE: lesson === 'session-1' ? 20 : 15,
     ROWS: rows,
     CORE_MIN: coreMin,
     APX_MIN: apxMin,

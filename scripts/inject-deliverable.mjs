@@ -35,8 +35,9 @@ import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..');
-/* Session 1 was the pilot (D-149); Sessions 2 to 5 followed on 2026-11-29 (D-151). */
-export const PAIRS = [1, 2, 3, 4, 5].map((n) => ({ n, lesson: `session-${n}/index.html`, casePage: `cases/case-${n}.html` }));
+/* Session 1 was the pilot (D-149); Sessions 2 to 5 followed on 2026-11-29 (D-151).
+   Session 1 left with its case page on 2026-12-28: its client is in CLIENTS.md. */
+export const PAIRS = [2, 3, 4, 5].map((n) => ({ n, lesson: `session-${n}/index.html`, casePage: `cases/case-${n}.html` }));
 const END = '<!-- DELIVERABLE:END -->';
 const begin = (n) => `<!-- DELIVERABLE:BEGIN case-${n} -->`;
 const sha = (s) => createHash('sha256').update(s, 'utf8').digest('hex');

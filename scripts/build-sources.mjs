@@ -23,7 +23,7 @@ import { fileURLToPath } from 'node:url';
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const LESSONS = ['session-0.1', 'session-1', 'session-2', 'session-3', 'session-4', 'session-5',
-                        'case-1', 'case-2', 'case-3', 'case-4', 'case-5'];
+                        'case-2', 'case-3', 'case-4', 'case-5'];
 /* Where a lesson key's page lives. Sessions are directories with an index.html; the
    case pages (Phase 7, 2027 term) are files under cases/. Every reader of LESSONS
    that opens a page goes through this, so a new page kind is one line here. */
