@@ -6,7 +6,7 @@ Run sheet for the 2027 term. Teach from the lesson page (`session-1/index.html`)
 
 Say it aloud once, before minute 10 (the page prints it in short, under the title): by the end of this session you can name what you cannot conclude from a fluent, confident model answer, and the part of the machine that is the reason. You work in your own account, not on a demo. The closing check (s15) asks for the same two things in writing, so the check matches the objective.
 
-Core is 60 minutes. The ten appendix sections add 42 more, chosen live, so the allocation is 102 of the 180-minute block, with the 10-minute break and the 15-minute reserve outside it. The figures are the December 2026 measure: words on screen at 200 a minute, plus each task's stated time. If you are behind, cut appendix, never the discussion or the closing check. Session 1 opens with a retrieval bridge: four one-pick items on the setup page's core, answered on the page. Each item can also run as a poll (the bridge poll in the polls file).
+Core is 60 minutes. The ten appendix sections add 42 more, chosen live, so the allocation is 102 of the 180-minute block, with the 10-minute break and the 20-minute reserve outside it. The figures are the December 2026 measure: words on screen at 200 a minute, plus each task's stated time. If you are behind, cut appendix, never the discussion or the closing check. Session 1 opens with a retrieval bridge: four one-pick items on the setup page's core, answered on the page. Each item can also run as a poll (the bridge poll in the polls file).
 
 ## Before the room fills
 

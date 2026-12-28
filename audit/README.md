@@ -6,10 +6,13 @@ pedagogy decisions rest on transcripts and exports rather than recall
 
 ## Convention from the 2027 cohort on
 
-One sub-folder per taught session, created within 24 hours of teaching:
+**This repository is public. Never commit a transcript, chat export, poll report,
+course evaluation or anything that names a student (instructor rule, 2026-12-28).**
+Keep the raw files in the course's private project files, one folder per taught
+session, saved within 24 hours of teaching:
 
 ```
-audit/2027-session-N/
+2027-session-N/            (private, never in this repository)
   transcript.vtt        Zoom transcript with speaker labels switched on before the session
   chat.txt              the Zoom chat export
   polls.csv             the Zoom poll report (four polls per session)
@@ -18,8 +21,8 @@ audit/2027-session-N/
                         whether the confidence-label read-aloud happened, what ran long
 ```
 
-Then the `pedagogical-audit` skill runs on the folder and writes its scorecard
-beside it as `PEDAGOGICAL-AUDIT-SESSION-N-<date>.md`, the form the two Fall 2026
+Then the `pedagogical-audit` skill runs on that folder. Only its scorecard, with
+nothing in it that identifies a student, comes here as `PEDAGOGICAL-AUDIT-SESSION-N-<date>.md`, the form the two Fall 2026
 audits in this folder already take.
 
 Everything else here is the Fall 2026 record: the dated `AUDIT-*.md` repository

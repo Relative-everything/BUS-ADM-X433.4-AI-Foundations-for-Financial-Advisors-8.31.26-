@@ -21,8 +21,8 @@ D9); this file names the task, never the date.
 4. Switch on speaker-labelled transcripts before every session.
 5. Build the four polls per session ahead from `instructor-notes/session-N-polls.md`
    (`instructor-notes/zoom-poll-setup.md` has the formats); no student co-hosts.
-6. Within 24 hours of each session, export transcript, chat and poll report into
-   `audit/2027-session-N/` (`audit/README.md` has the layout).
+6. Within 24 hours of each session, save the transcript, chat and poll report in the
+   private project files, never in this public repository (`audit/README.md` has the layout).
 
 ## C. The class API key (instructor, once)
 

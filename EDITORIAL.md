@@ -1573,8 +1573,8 @@ files and must be re-derived, and the `.apxdiv` lede that **A4** checks.
 
 Sections whose minutes are fixed by ratified build parameters cannot be moved or
 reduced: the **cold-open ritual** (8 min, identical every session), the **named
-discussion block** (20 min; 15 in Session 1) and the **retrieval bridge** (7 min,
-Sessions 2+), all `references/pedagogy.md` §s4. The **per-section envelope of
+discussion block** (15 to 20 min) and the **retrieval bridge** (about 4 min,
+Sessions 2+), as `PEDAGOGY.md` §4 sets them (corrected 2026-12-28; this read 20 and 7). The **per-section envelope of
 3–16 minutes** bounds every REDUCE.
 
 ---

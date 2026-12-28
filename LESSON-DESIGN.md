@@ -49,9 +49,13 @@ Say where it breaks, on the page, every time. Analogies teach false things as ef
 4. **The lift.** The explanation, buried in the object (section 5).
 5. **The real task**, if the section has one, in plain Meridian under the frame.
 
-It runs the same for both audiences. In class, the instructor plays the scene with the lift closed, lets the room argue, then opens it when they should read. Alone, a learner finds it. There is one view and no presenter mode.
+It runs the same for both audiences. In class, the instructor plays the scene with the lift closed, lets the room argue, then opens it when they should read. Alone, a learner finds it. There is one page. A class view button enlarges its text and hides small notes; it never hides a scene or a question.
 
-**The lesson opens on its signature scene**, built on the Cole case, so the case is on screen at minute zero.
+**The lesson opens on its signature scene.** The session's client comes after it, in about ten bullets with one question (PEDAGOGY 5.0).
+
+**No scene ever waits behind a lock (2026-12-28).** It works on arrival. Where opening it could give away an answer, the question sits beside it as an optional guess. A scene does not freeze when its task is locked.
+
+**Everything resets (2026-12-28).** Every activity and every scene carries the same circular arrow in the same corner. It works before an answer, after a lock and after the key, returns that one thing to how it first loaded, and clears its check in the outline. Session 1 has it; each other lesson gets it when it is rebuilt. Mechanics: MAINTAINING, *The lesson kit*.
 
 ## 5. The lift
 
@@ -115,6 +119,8 @@ So, on every page in the baseline:
 
 `node scripts/verify-scenes.mjs` holds the line. Before any trim, audit, restyle or minutes change, read this section again and list the scenes the change touches.
 
+Case pages carry no scenes. Appendix sections get a word limit when their lesson is rebuilt.
+
 ## 9. How to build one
 
 1. **Write the six parts.** Then write three different familiar things for the same idea and keep the best. The first is usually the obvious one.
@@ -124,7 +130,7 @@ So, on every page in the baseline:
 5. **Critique it cold** against section 10, as someone who did not make it.
 6. **Add the scene to the baseline** and to `scripts/test-lesson-scenes.mjs`.
 
-**Session 1 is the reference build.** Open it and play all nine frames before starting another lesson. What building it taught:
+**Session 1 is the reference build once the instructor signs it off** (under revision since 2026-12-28). Open it and play all nine frames before starting another lesson. What building it taught:
 
 - **One lesson at a time, in this order:** list the page's scenes and tasks; settle the familiar things with the instructor, three choices each; build the opening scene; build the rest; then cut and bank the words.
 - **Copy a frame's markup from Session 1,** then give it a new world. Never copy the world.
@@ -148,7 +154,7 @@ Ask these of each scene. One "no" sends it back.
 - Is it this lesson's own world, and could you tell it from its neighbour across the room?
 - At 390px, with a thumb: does it work, and does the page still scroll?
 - By keyboard, and with motion reduced: is anything lost?
-- Projected on a video call: can the back row read the labels?
+- Shared over Zoom: can a student on a laptop read the labels? The class is taught from a desktop screen share.
 - Can the learner say the idea back in terms of the object?
 
 ## 11. Three worked examples

@@ -15,7 +15,8 @@ Phase 3.6 itself deferred.
 ## Start here: making the other lessons interactive
 
 **Written 2026-12-25** (`docs/changes/2026-12-25-teach-by-analogy/`, decisions D-479 to D-488). Session 1 is rebuilt around nine
-scenes and is the reference. Five lessons remain, one row each, suggested in teaching order:
+scenes. **Since 2026-12-28 it is under revision and becomes the reference when the instructor signs it off**
+(`docs/changes/2026-12-28-session-1-exemplar/`). Do not start another lesson's scenes before that. Five lessons remain, one row each, suggested in teaching order:
 
 | Lesson | Row | Scenes to build |
 |---|---|---|
@@ -28,7 +29,7 @@ scenes and is the reference. Five lessons remain, one row each, suggested in tea
 To begin, tell Claude Code: *"Read LESSON-DESIGN.md and ANALOGIES.md, play Session 1, then plan DW-327. Give me three
 familiar things for each section to choose from before you build."* One lesson to a chat.
 
-Waiting on the instructor: DW-324 (content review of the cut text) and DW-325 (try Session 1 on a real phone and a projector,
+Waiting on the instructor: DW-324 (content review of the cut text) and DW-325 (try Session 1 on a real phone and over a Zoom screen share,
 best done before Session 2 is built, since every later lesson copies its frames). The lesson-builder skill now knows this way of building (DW-326, closed 2026-12-28).
 
 **Clearing finished branches (DW-332): on hold.** The instructor asked on 2026-12-28 that nothing be deleted that could get in the way of
@@ -147,7 +148,7 @@ Code is blocked on nothing.
 | DW-321 | audit 2026-12-25 | **Meridian has no 12 px floor for chart labels.** `.chartlab` is 11 px and Session 3's six figures draw labels at 9 to 10.8 px on a phone, inside scroll boxes. Decision 3.9 of 2026-12-12 accepts that for this term and asks for the floor as a design-system task, so all figures move together. | `docs/design/meridian/assets/components.css`; `session-3/index.html` | S3 | Claude Code | open |
 | DW-322 | teach by analogy 2026-12-25 | **Five lessons still need their scenes rebuilt to `LESSON-DESIGN.md`.** Tracked one lesson to a row: DW-327 to DW-331. Close this when all five close. | `ANALOGIES.md`; `session-*/index.html` | S2 | instructor, then Claude Code | open |
 | DW-324 | teach by analogy 2026-12-25 | **Text taken off Session 1 waits for the content review.** Decide line by line what returns, and where. A line that returns needs its chip and a source check. | `docs/content-bank/session-1.md` | S3 | instructor | open |
-| DW-325 | teach by analogy 2026-12-25 | **The new scenes have not been used on a real phone or in a room.** Tested in Chromium with touch emulation and software drawing only. Check drag, scroll and frame rate on an iPhone, and one projected run, before the first class. | `session-1/index.html` | S2 | instructor | open |
+| DW-325 | teach by analogy 2026-12-25 | **The new scenes have not been used on a real phone or over a Zoom share.** Tested in Chromium with touch emulation and software drawing only. Check drag, scroll and frame rate on an iPhone, and one Zoom screen share from the desktop, before the first class. | `session-1/index.html` | S2 | instructor | open |
 | DW-327 | teach by analogy 2026-12-25 | **Session 2: rebuild to `LESSON-DESIGN.md`.** Scenes for `s0` (opening), `sCase`, `s6b`, `s9`, `sDel`, `s10`, `s12d`. The instructor picks each familiar thing from three choices; `ANALOGIES.md` has a proposal for each. Words in view now 3,322; aim for 1,350 to 1,650, cut text banked in `docs/content-bank/`. Keep: 3D scene `bxCv`, pictures `tr` (train) and `sv` (sieves). | `session-2/index.html`; `ANALOGIES.md`; `scripts/scenes-baseline.json`; `scripts/test-lesson-scenes.mjs` | S2 | instructor, then Claude Code | open |
 | DW-328 | teach by analogy 2026-12-25 | **Session 3: rebuild to `LESSON-DESIGN.md`.** Scenes for `s1` (opening), `sCase`, `s4`, `s6`, `s10`, `sOff`, `s15`. The instructor picks each familiar thing from three choices; `ANALOGIES.md` has a proposal for each. Words in view now 3,167; aim for 1,250 to 1,600, cut text banked in `docs/content-bank/`. Keep: 3D scene `dtCv`, pictures `wall` and `pipe`. `dtCv` opens only after an answer; the standard wants scenes live on arrival. | `session-3/index.html`; `ANALOGIES.md`; `scripts/scenes-baseline.json`; `scripts/test-lesson-scenes.mjs` | S2 | instructor, then Claude Code | open |
 | DW-329 | teach by analogy 2026-12-25 | **Session 4: rebuild to `LESSON-DESIGN.md`.** Scenes for `s0` (opening), `sCase`, `s1`, `sRSP`, `s7`, `s5`, `s9`. The instructor picks each familiar thing from three choices; `ANALOGIES.md` has a proposal for each. Words in view now 3,499; aim for 1,400 to 1,750, cut text banked in `docs/content-bank/`. Keep: 3D scene `tnCv` (opens only after an answer), pictures `rec` and `pol`. | `session-4/index.html`; `ANALOGIES.md`; `scripts/scenes-baseline.json`; `scripts/test-lesson-scenes.mjs` | S2 | instructor, then Claude Code | open |

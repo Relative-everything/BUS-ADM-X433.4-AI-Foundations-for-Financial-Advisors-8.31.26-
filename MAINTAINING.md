@@ -651,7 +651,7 @@ NODE_PATH=$(npm root -g) node scripts/test-scene.mjs   # the six scenes, in Chro
 | 4 | 05 | `tnCv` | turns an email edge-on to find the hidden sheet |
 | 5 | 01 | `cbCv` | cuts a block of 160 results by round or by check |
 
-Rules for a new one: the learner commits before the scene opens; it shows a consequence, since a
+Rules for a new one: it is live on arrival, never behind a lock (instructor decision, 2026-12-28; the scenes in Sessions 0.1, 2, 3, 4 and 5 that still wait for an answer change when each lesson is rebuilt); it shows a consequence, since a
 picture that only turns is decoration; it names the text it replaces; it works by touch, mouse and
 keyboard; it holds still under reduced motion; and a text line says what the picture says. No
 library, no request, no storage.
@@ -865,8 +865,7 @@ against the rendered page:
 - The selected tab is marked three ways that are not colour, plus
   `aria-selected`.
 - **The Terms tab.** A page that carries a glossary card marked `data-case-terms`
-  (Sessions 1 to 4 on 2026-12-12; Session 5's glossary is not marked, so its
-  panel has Facts, Map and Sources only) gets a third tab at load, and the card
+  (Sessions 1 to 5, re-checked 2026-12-28) gets a third tab at load, and the card
   is moved into it.
   The card is still written in the page, so the generated block stays the same
   in every file and a page with no script shows the card where it was written.

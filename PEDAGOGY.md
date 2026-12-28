@@ -110,7 +110,7 @@ Each is stated with its reason, because a principle understood can be applied to
 
 **3.11 Engagement follows commitment and co-construction, not practicality alone.** *New in v2.0.* The Fall 2026 peaks, in learner turns per 10 minutes: class co-writes a prompt (S2, about 15); live skill build with the class choosing options (S1, about 14); a poll whose answer was surprising and checkable, then argument (S4 breach deadline, 8, the only learner-to-learner exchange of the term; S2 advisor fees, about 8); a numeric prediction then reveal (S5). The practical-but-narrated stretches drew near zero: the Cole IDGT walkthrough (S1, 13.5 min), the portability citation chase (S2, then 37 minutes without learner speech), the Cole anonymization walkthrough (S4, 10.8 min). Rule: an applied example is only as engaging as the decision it forces on the learner before the reveal.
 
-**3.12 Case first, with a commitment.** *New in v2.0; amended v2.1 and v3.0.* Each session opens on its signature scene (§3.15), and that scene is built on a question from the case, so the case is on screen at minute zero. The case opener follows it: the finished advisor deliverable is set up as a problem, the learner commits (rank, predict, flag, hotspot) before seeing the finished version, and only then does the session teach how it was built. The case is the value proposition; the lesson is the method. A case shown without a commitment step reverts to the narrated walkthrough of §3.11.
+**3.12 Case first, with a commitment.** *New in v2.0; amended v2.1 and v3.0.* Each session opens on its signature scene (§3.15), live on arrival. The session's client follows it: about ten bullets and one question (§5.0). The finished advisor deliverable is set up as a problem, the learner commits (rank, predict, flag, hotspot) before seeing the finished version, and only then does the session teach how it was built. The case is the value proposition; the lesson is the method. A case shown without a commitment step reverts to the narrated walkthrough of §3.11.
 
 **3.13 Core is what always runs; the appendix is depth.** *New in v2.0.* Each session splits into a core of about one hour that is always taught and an appendix of optional depth, filtered by an on-page control (foundational, standard, advanced). Gold links in the core point to the appendix material for that moment; every appendix section links back. Anything the session cannot afford to skip (the case opener, the retrieval bridge, the named discussion, the stated objective and closing check) is core by definition.
 
@@ -173,6 +173,8 @@ Each is stated with its reason, because a principle understood can be applied to
 ---
 
 ## 5. The case spine standard
+
+**5.0 One client and one question per session (2026-12-28).** The instructor retired the single family. Each session has its own invented client, in about ten bullets, with one planning question the session answers: Session 1 an estate, 2 a tax choice, 3 debt, 4 a business exit, 5 retirement. The client sits inside the lesson, after the main scene. Session 1 has switched (`CLIENTS.md`); the other lessons keep the Cole family until each switches, and 5.1, 5.2, 5.4, 5.6 and 5.7 describe that older arrangement. 5.3 and 5.5 still hold, with one dated exception to 5.3 item 7: a large estate is fine when the question is one short calculation, as in Session 1.
 
 A single synthetic case runs through every session. It is the highest-leverage cohesion device available and it is cheap: it changes example nouns, not exercise mechanics.
 
@@ -263,11 +265,11 @@ The derived-threshold row is the most common silent regression: any answer that 
 
 1. **Verified-facts pass.** Re-check every threshold, statute, vendor capability, price and citation you will say aloud against the session's verified-facts card. Fall 2026 put 17 correctable claims in front of students, several repeated after the Session 1 audit flagged them.
 2. **Polls built in Zoom**, formats tested, students not set as co-hosts.
-3. **Lesson file open at its case opener** before the room fills (v2.1; the case page is no longer needed on screen).
+3. **Lesson file open at its signature scene** before the room fills, in class view if you use it (2026-12-28).
 
 ### 9.1 Session frame (v2.0)
 
-- **Open on the lesson's signature scene at minute zero** (v3.0). It asks a question from the case, so the case is already on screen; the case opener follows. Not the syllabus, not admin. Admin goes in a Canvas announcement. (S2 spent 9.7 minutes on admin and opened the lesson at minute 112.)
+- **Open on the lesson's signature scene at minute zero** (v3.0). The client and the question follow it. Not the syllabus, not admin. Admin goes in a Canvas announcement. (S2 spent 9.7 minutes on admin and opened the lesson at minute 112.)
 - **State one objective before minute 10** and close with a check at the matching Bloom tier. Neither happened in S1 or S2.
 - **Run core first, appendix by choice.** If behind, cut appendix, never the discussion or the closing check.
 
@@ -306,7 +308,7 @@ A zero delta is a finding. **The discussion lives in core** (§4); in Fall 2026 
 
 ### 9.6 Opening: case first (v2.0)
 
-*(v3.0: the signature scene carries the case question and comes first; everyone commits in writing on what it will do.)* The cold-open ritual ("paste your last prompt") is superseded by the case opener (§3.12): it was missed in two of two audited sessions, and the instructor finds the case opener easier to run consistently. The structural rule stays: **everyone contributes in writing, a minority speaks.** Written commitment gets 100% participation in minutes; verbal round-robin does not scale and invites status ladders.
+*(2026-12-28: the signature scene comes first and never waits for an answer. Everyone still writes down what it will do; the page asks and does not hold the scene back.)* The cold-open ritual ("paste your last prompt") is superseded by the case opener (§3.12): it was missed in two of two audited sessions, and the instructor finds the case opener easier to run consistently. The structural rule stays: **everyone contributes in writing, a minority speaks.** Written commitment gets 100% participation in minutes; verbal round-robin does not scale and invites status ladders.
 
 ---
 
@@ -415,6 +417,10 @@ Append-only. Never delete an entry; supersede it with a newer dated one.
 | 2026-12-25 | **The signature scene opens the lesson and carries the case question** (§3.12, §9.1, §9.6) | Instructor decision. Amends the 2026-10-11 and 2026-11-29 case-first entries |
 | 2026-12-25 | **three.js allowed, pinned and inlined, for true 3D** (§7) | Instructor decision; the single-file and no-request rules stand |
 | 2026-12-25 | **Scenes and word caps are held by a baseline only the instructor moves** (§4, §8) | Pictures in view fell from 18 to 5 (Session 4) and 14 to 2 (Session 5) between September and December through changes about something else |
+| 2026-12-28 | **One client and one question per session replaces one family for the course** (§5.0, §3.12) | Instructor decision: the students know too little planning to carry one complex family across five sessions |
+| 2026-12-28 | **Scenes never lock** (§9.6, `LESSON-DESIGN.md` §4) | Instructor decision: a lock stops people from being drawn in |
+| 2026-12-28 | **One page with an optional class view** (`DESIGN.md`) | Instructor decision. Amends R18: it is the same page with larger type and fewer words, not a separate presenter page |
+| 2026-12-28 | **Every activity and scene has a reset** (`LESSON-DESIGN.md` §4) | Instructor decision: in a live class they must be able to go back |
 
 ### 13.2 Rejected and reversed: do not re-propose
 
@@ -428,7 +434,7 @@ Append-only. Never delete an entry; supersede it with a newer dated one.
 | **R6** | Building all sessions in one conversation | Output arithmetic; cohesion belongs in files |
 | **R7** | .docx for copy-paste prompts | Smart-quote corruption |
 | **R8** | Health or recovery details where a family-dynamics fact works | Lower risk, equally sharp |
-| **R9** | A UHNW case (v4: about $30M IDGT business sale) as the spine for a mixed, early-career room | Silence where verification should happen; above the median learner's practice |
+| **R9** | A UHNW case (v4: about $30M IDGT business sale) as the spine for a mixed, early-career room | Silence where verification should happen; above the median learner's practice. *Narrowed 2026-12-28:* a large estate is allowed when the question is one short calculation (§5.0) |
 | **R10** | "One email, body See attached" as the handoff mechanism | No recipient defined; manual forwarding; one student without a package 7 days out |
 | **R11** | Weighted judgment-only rubrics (15/30/25/25/5; 35/25/30/10) as the grading instrument | Not observable from a submission; abandoned in practice for a spoken checklist |
 | **R12** | Named discussions placed in the optional appendix | Zero ran in S1 or S2 |
@@ -437,7 +443,7 @@ Append-only. Never delete an entry; supersede it with a newer dated one.
 | **R15** | Multi-agent fan-out in Claude Code | Exhausted the spend limit |
 | **R16** | 5 to 6 minute final-project presentations | 0 of 7 complied; 8 minutes adopted |
 | **R17** | Pasting a sequence of phase prompts into Claude Code | Replaced by one kickoff plus runbook |
-| **R18** | A separate presenter view | One view for the room and the student (2026-11-29) |
+| **R18** | A separate presenter view | One view for the room and the student (2026-11-29). *Amended 2026-12-28:* class view is a switch on the same page |
 | **R19** | Animations the learner only watches | The marble staircase, 2026-12-25: a number said it as well |
 | **R20** | Hiding a picture until an answer is locked | It turned pictures into rewards nobody saw; only the outcome waits |
 
@@ -452,6 +458,7 @@ Append-only. Never delete an entry; supersede it with a newer dated one.
 | 2.1 | 2026-11-29 | One-tab teaching: §3.12, §5.6, §9.0 item 3 and §9.1 first bullet reworded so the session opens on the lesson's case opener, which carries the generated deliverable; one §13.1 entry. No section renumbered. |
 | 2.2 | 2026-12-25 | §1.8(b) names both console hosts; §3.4 and the §4 bridge row restated; §4 break and reserve row corrected to 10 and 20; §4 interaction rows folded into one. Three §13.1 entries. Section numbers cited elsewhere preserved. |
 | 3.0 | 2026-12-25 | The through-line. New §3.15 (teach the new through the known, by hand), §3.16 (steer it or cut it), §3.17 (words are found, not faced). §2 gains what adults bring. §3.12, §9.1, §9.2, §9.6 open on the signature scene. §4 gains three rows: scenes, words in view, baseline. §6 starts from the familiar thing. §7 allows one inlined 3D library. §8 gains the scenes check and drops a stale count. §13.1 six entries, §13.2 R18 to R20. No §1 line changed; no section renumbered. |
+| 3.1 | 2026-12-28 | §5.0 one client per session; §3.12, §9.0, §9.1, §9.6 follow it; scenes never lock; reset and class view. Four §13.1 entries, R9 and R18 amended. No section renumbered. |
 
 ---
 
