@@ -10,6 +10,7 @@
  *            the controls and the counts must equal what they were on arrival. Scenes that hold no answer earn nothing.
  *   undo     where typed words would be lost, "Undo" appears and brings the words and the answer back.
  *   live     no scene control is disabled on arrival, after a lock or after a key.
+ * Runs at 1366 px; `phone` as the argument runs it at 390 px.
  */
 import { createRequire } from 'node:module';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
@@ -18,6 +19,7 @@ import { fileURLToPath } from 'node:url';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..');
 const pages = readdirSync(REPO).filter((d) => /^session-/.test(d) && existsSync(join(REPO, d, 'index.html')) && readFileSync(join(REPO, d, 'index.html'), 'utf8').includes('<!-- KIT:BEGIN')).sort();
+const PHONE = process.argv[2] === 'phone';
 let n = 0, bad = 0;
 const say = (ok, m) => { n++; if (!ok) { bad++; console.log('FAIL  ' + m); } };
 
@@ -43,7 +45,7 @@ const tools = () => {
 };
 
 async function open(b, pg) {
-  const p = await b.newPage({ viewport: { width: 1366, height: 800 }, reducedMotion: 'reduce' }), errs = []; p.errs = errs; p.setDefaultTimeout(4000);
+  const p = await b.newPage({ viewport: PHONE ? { width: 390, height: 844 } : { width: 1366, height: 800 }, reducedMotion: 'reduce' }), errs = []; p.errs = errs; p.setDefaultTimeout(4000);
   p.on('pageerror', (e) => errs.push(e.message)); await p.route(/^https?:/, (r) => r.abort()); await p.goto('file://' + join(REPO, pg, 'index.html')); await p.waitForTimeout(400);
   await p.evaluate(tools); const deep = p.locator('#tierbar [data-level="2"]'); if (await deep.count()) await deep.click(); await p.waitForTimeout(150); return p;
 }
@@ -103,5 +105,5 @@ for (const pg of pages) {
     await p.close(); } }));
 }
 await b.close();
-console.log(`${bad ? 'FAIL' : 'PASS'}  ${n - bad} of ${n} reset checks on ${pages.length} lesson(s)`);
+console.log(`${bad ? 'FAIL' : 'PASS'}  ${n - bad} of ${n} reset checks on ${pages.length} lesson(s) at ${PHONE ? 390 : 1366} px`);
 process.exit(bad ? 1 : 0);

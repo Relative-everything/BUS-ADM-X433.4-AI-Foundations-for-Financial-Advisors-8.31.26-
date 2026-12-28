@@ -15,6 +15,7 @@ something the learner already knows, worked by hand. Earlier rounds kept undoing
 | `MAINTAINING.md` | Repo mechanics: layout, validators, the pre-push gate, the purge list, the case and sources pipelines, the live-console rules. |
 | `EDITORIAL.md` | Prose and markup rules: dashes (D1: no new em dashes), chips, quotation, the editorial baseline and its ratchets. |
 | `CASE.md` | The canonical synthetic Cole household (v5.0). Generated extracts are injected; never retype a figure. |
+| `CLIENTS.md` | One client per session, each with one question. Session 1 has Frances Doyle; a lesson listed here carries no Cole material. |
 | `facts/FACTS.json` | Every volatile external fact. Cite with `data-fact`; re-verify the week before each session. |
 | `SOURCES.md` | Every cited source. Footers are generated from it; `last_verified` is written only by a human at a terminal. |
 | `docs/deferred-work.md` | The single register of open work. Off-site term tasks live in `instructor-notes/term-start-checklist.md`. |

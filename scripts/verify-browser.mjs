@@ -94,7 +94,7 @@ for (const rel of LESSONS) {
   say(nonFont.length === 0, `14  zero network requests beyond Google Fonts (pedagogy R8)` + (nonFont.length ? `\n        ${nonFont.slice(0, 4).join('\n        ')}` : ` [${external.length} font request(s)]`));
 
   /* the side panel of a lesson built on the kit (Session 1): two tabs, Terms and Sources, beside the page and never over it */
-  if (await page.locator('#caseModal [role=tab]').count()) {
+  if (await page.locator('#caseModal #spS').count()) {
     const sp = await page.evaluate(() => {
       const $ = (id) => document.getElementById(id), m = $('caseModal'), btn = $('caseBtn');
       if (!m.classList.contains('open')) btn.click();
@@ -150,8 +150,7 @@ for (const rel of LESSONS) {
   const after = await page.evaluate(() => ({
     hidden: document.querySelectorAll('.hidden').length,
     ovrText: (document.getElementById('ovr') || document.getElementById('pnum') || {}).textContent || '',
-    bothPanels: !document.getElementById('casePanelFacts').classList.contains('case-off') &&
-                !document.getElementById('casePanelStruct').classList.contains('case-off'),
+    bothPanels: [['casePanelFacts', 'case-off', 'casePanelStruct'], ['spTerms', 'sp-off', 'spSources']].some(([x, off, y]) => { const p = document.getElementById(x); return p && !p.classList.contains(off) && !document.getElementById(y).classList.contains(off); }),
   }));
   /* A lesson whose source binds no shiftKey handler carries no override at
      all (session-2 since 2026-09-13, on the instructor's instruction; DW-116).
@@ -169,7 +168,7 @@ for (const rel of LESSONS) {
     say(after.hidden < ovr.hidden || /revealed|every key shown/i.test(after.ovrText),
         `13  Shift+U reveals (.hidden ${ovr.hidden} -> ${after.hidden}, badge "${after.ovrText.trim()}")`);
   }
-  say(!after.bothPanels, `13  Shift+U does not reveal both case tabs at once`);
+  say(!after.bothPanels, `13  Shift+U does not reveal both side-panel tabs at once`);
 
   /* handlers actually bound */
   const bound = await page.evaluate(() => {

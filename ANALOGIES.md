@@ -20,6 +20,17 @@ The through-line of the course: one familiar thing for each AI idea, worked by h
 | `s14c` Disclosure | Stage helpers, calculator to ghostwriter, behind a curtain | When using a tool becomes something to tell the client | Draws the curtain, argues, draws it again | A person can be asked what they did | Built |
 | `s15` Closing check | The day's objects on one shelf | Fluent is not the same as true | Matches each object to its idea and its breaking point | The shelf is the check | Built |
 
+What each scene is about since 2026-12-28 (client: Frances Doyle, `CLIENTS.md`):
+
+| Scene | Its question | Why this one |
+|---|---|---|
+| River | Was the estate tax exemption cut in half in 2026? | Older text said it was coming, so the usual answer is confident and false |
+| Car | Which three of eight facts set her tax bill? | The IRA form stays on the curb: right for this question, and still worth raising |
+| Canoe | Who does her IRA form name? | Her children are the likely word; the form says her sister Joan |
+| Postcard | Which of eight lines may go to a tool? | Four public tax figures, four confidences, one of which names nobody |
+| Desk lamp | The same IRA question, answered from the papers in the light | The will alone gives a sourced, wrong answer; will and form together show the conflict |
+| Curtain | Which helpers would you name to Frances? | The seven helpers are unchanged |
+
 ## Session 0.1 (self-paced setup)
 
 | Section | Familiar thing | AI idea | The learner | Breaks at | Status |
