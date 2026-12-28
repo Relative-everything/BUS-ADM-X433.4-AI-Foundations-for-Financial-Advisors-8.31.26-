@@ -8,8 +8,8 @@ set rather than a reconciliation between two files that will drift the way the
 appendix index drifted. Every row below is derived from a `moving_target` record
 in `SOURCES.md` and from the chips the corpus actually carries.
 
-**89 of 189 works are moving targets, feeding 464 of
-932 references.**
+**89 of 189 works are moving targets, feeding 465 of
+937 references.**
 
 
 ---
@@ -962,6 +962,24 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | References | 2 |
 | Feeds | S5 `#s6` ×2 |
 
+### `src-i706` — Instructions for Form 706 (Rev. July 2026)
+
+| | |
+|---|---|
+| Figure class | `regulatory_limit` |
+| Index version | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-28 |
+| Last verified by the instructor | **EMPTY** |
+| Re-check before | every teaching of session-1 |
+| References | 2 |
+| Feeds | S1 `#sCase` · S1 `#s13` |
+
+**Registered retrievals**
+
+| Pull | Lesson | Retrieved | Index version | Figures it landed in |
+|---|---|---|---|---|
+| I706-001 | S1 | 2026-12-28 | **[UNVERIFIED, needs source]** | 40% (Table A, top rate) |
+
 ### `src-aa` — Artificial Analysis Intelligence Index and cost-per-task figures
 
 | | |
@@ -1285,24 +1303,6 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | Pull | Lesson | Retrieved | Index version | Figures it landed in |
 |---|---|---|---|---|
 | COLORADO-AG-AI-001 | S4 | 2026-12-08 | **[UNVERIFIED, needs source]** | — |
-
-### `src-i706` — Instructions for Form 706 (Rev. July 2026)
-
-| | |
-|---|---|
-| Figure class | `regulatory_limit` |
-| Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | 2026-12-28 |
-| Last verified by the instructor | **EMPTY** |
-| Re-check before | every teaching of session-1 |
-| References | 1 |
-| Feeds | S1 `#sCase` |
-
-**Registered retrievals**
-
-| Pull | Lesson | Retrieved | Index version | Figures it landed in |
-|---|---|---|---|---|
-| I706-001 | S1 | 2026-12-28 | **[UNVERIFIED, needs source]** | 40% (Table A, top rate) |
 
 ### `src-irm-5-5-2` — Internal Revenue Manual 5.5.2, Probate Proceedings
 

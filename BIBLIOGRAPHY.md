@@ -5,7 +5,7 @@ the next run overwrites it.** To change an entry, change `SOURCES.md`. To change
 a reference count, change where the corpus cites the source — the counts here are
 read off the chips, never typed.
 
-**189 works, 932 references across 10 lessons.** 171 are
+**189 works, 937 references across 10 lessons.** 171 are
 cited by at least one claim; 18 are listed by a lesson without carrying a
 chip, and the reason each is exempt — or is not — is in the second table.
 
@@ -1649,8 +1649,8 @@ An email styled with HTML and CSS to set the font size to zero and the colour to
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **7** |
-| Cited in | S1 `#s14` · S1 `#s14c` · S4 `#s1` ×2 · S4 `#s7` · S4 `#sCR` ×2 |
+| **Total references** | **8** |
+| Cited in | S1 `#s14` ×2 · S1 `#s14c` · S4 `#s1` ×2 · S4 `#s7` · S4 `#sCR` ×2 |
 
 FINRA's position that existing rules reach generative AI and that supervision is not suspended by the technology. Creates no new obligations.
 
@@ -2219,8 +2219,8 @@ Assigned reading for Session 2: the kinds of IRS guidance and what authority eac
 | Last retrieved | 2026-12-28 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **2** |
-| Cited in | S1 `#sCase` · S1 `#s9` |
+| **Total references** | **4** |
+| Cited in | S1 `#s1` · S1 `#sCase` · S1 `#s9` · S1 `#s13` |
 
 The inflation-adjusted amounts for 2027. Section 3.44 sets the basic exclusion amount for estate tax, section 3.46 the yearly gift amount, section 3.15 the standard deduction.
 
@@ -2238,8 +2238,8 @@ The inflation-adjusted amounts for 2027. Section 3.44 sets the basic exclusion a
 | Last retrieved | 2026-12-28 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **1** |
-| Cited in | S1 `#sCase` |
+| **Total references** | **2** |
+| Cited in | S1 `#sCase` · S1 `#s13` |
 
 How the federal estate tax is computed, with the unified rate schedule in Table A, whose top rate is 40%.
 
@@ -3036,8 +3036,8 @@ The 2024 amendments, read in the Federal Register (89 FR 47688, published 3 June
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **3** |
-| Cited in | S1 `#s14` · S4 `#s1` ×2 |
+| **Total references** | **4** |
+| Cited in | S1 `#s14` ×2 · S4 `#s1` ×2 |
 
 The two AI-washing settlements and their penalty amounts. Penalty figures are reported at two values across sources; the page states the majority figure.
 
