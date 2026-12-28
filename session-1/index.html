@@ -9438,7 +9438,7 @@ function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
 /* ---- 3. Packing one car: a summary is a choice of what to leave behind. Loading a box presses the ranked fact
    button from the opener above, so rank and key stay in one place; the hatch only shows what a reader can see. ---- */
 (function(){
-  var SH=['$40M: far over the limit','IRA names sister Joan','No large gifts yet','Divorced: one exemption','$9M in buildings','Will splits evenly','No state estate tax','Sold the company'],
+  var SH=['$40M: far over the limit','IRA names sister Joan','No large gifts yet','Divorced: one exemption','$9M in buildings','Will splits evenly','State: no estate tax','Sold the company'],
     CO=['#e9a23b','#d9573f','#3e8f8a','#c9708a','#6f86c9','#8d9a4b','#b98552','#7d6aa8'],K,hat,ob=[],hatch=0,at=[],bs=all('#caseFacts .caserank'),F;
   if(!bs.length)return;
   bs.forEach(function(b,i){var s=b.querySelectorAll('span')[1];b.title=s.textContent;b.setAttribute('aria-label',s.textContent);s.textContent=SH[i];b.classList.add('cr-b')});
