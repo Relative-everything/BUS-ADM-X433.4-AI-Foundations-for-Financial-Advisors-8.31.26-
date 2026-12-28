@@ -173,6 +173,7 @@ body .fr:not(.side) .fr-t{max-width:min(16em,calc(100% - 100px))}
 .vd-on::after{content:none!important}
 .vd-s{font-weight:800;color:var(--v);margin-right:6px}
 .vd-ok>.vd-s::before{content:"\2713"}.vd-no>.vd-s::before{content:"\2717"}.vd-half>.vd-s::before{content:"\2248"}
+.vd-s[data-t]::after{content:" " attr(data-t)}
 button.vd-i{all:unset;box-sizing:border-box;position:relative;z-index:6;flex:none;width:44px;height:44px;display:inline-grid;place-items:center;cursor:pointer;pointer-events:auto;vertical-align:middle}
 .vd-i::before{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--v);border:2px solid #fff;box-shadow:0 1px 5px #0006}
 .vd-i i{position:relative;font:italic 700 19px/1 Georgia,serif;color:#fff}

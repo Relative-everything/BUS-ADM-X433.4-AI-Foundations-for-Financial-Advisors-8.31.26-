@@ -19,9 +19,9 @@
                 Where typed words would be lost, "Undo" stands beside the arrow for eight seconds.
                 Every reset sends the page one 'lesson:fresh' event: {task, undo, earned}.
    Mark         right, wrong and why, on the answer itself. kind is 'ok', 'no' or 'half' (works, with a catch).
-     Mark.on(el, kind, {name, why, head, bare})   a border, a sign and the "i" on a control. name is what a screen reader
+     Mark.on(el, kind, {name, why, head, bare, tag})   a border, a sign and the "i" on a control. name is what a screen reader
                 hears; why is at most 40 words, may hold markup, and never holds what a learner typed. In a panel el gets
-                a wrapper; with bare the "i" is returned for a scene to pin, and stands straight after el.
+                a wrapper; tag is a word or two beside the sign, for a tick that means "leave it out"; with bare the "i" is returned for a scene to pin, and stands straight after el.
      Mark.off(el)   takes them away.       Mark.chip(kind, words, o)   the same round words, as markup, for a result.
      Only after the learner has committed: a scene's own finish, or the lock. A shown key marks the right answers alone. */
 (function(){
@@ -124,10 +124,11 @@
 /* right, wrong and why. One note for the page, one open at a time; a reset or a rewrite may take its button away. */
 var Mark=(function(){
   "use strict";
-  var W={ok:'Right',no:'Not this one',half:'Works, with a catch'},pop,by=null;
+  var W={ok:'Right',no:'Not this one',half:'Works, with a catch'},SAY={ok:'Right',no:'Wrong',half:'Works, with a catch'},pop,by=null;
   function esc(t){return String(t).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
-  var SIGN='<span class="vd-s" aria-hidden="true"></span>';   /* the style sheet draws it, so an answer's own words stay as they were */
-  function info(k,o){var h=o.head||W[k];return '<button type="button" class="vd-i vd-'+k+'" aria-expanded="false" aria-label="'+esc((o.name?o.name+': ':'')+h)+'. Why?" data-head="'+esc(h)+'" data-why="'+esc(o.why)+'"><i aria-hidden="true">i</i></button>'}
+  function sign(o){return '<span class="vd-s" aria-hidden="true"'+(o.tag?' data-t="'+esc(o.tag)+'"':'')+'></span>'}   /* the style sheet draws it, so an answer's own words stay as they were */
+  /* the name always says right or wrong, since the border and the sign are for the eye */
+  function info(k,o){var h=o.head||W[k],v=h.indexOf(SAY[k])===0?h:SAY[k]+'. '+h;return '<button type="button" class="vd-i vd-'+k+'" aria-expanded="false" aria-label="'+esc((o.name?o.name+': ':'')+(o.tag?o.tag+' ':'')+v)+'. Why?" data-head="'+esc(h)+'" data-why="'+esc(o.why)+'"><i aria-hidden="true">i</i></button>'}
   function close(back){if(!by)return;var b=by;by=null;pop.textContent='';b.setAttribute('aria-expanded','false');if(back&&b.isConnected)b.focus()}
   function open(b){
     close();by=b;b.setAttribute('aria-expanded','true');pop.className='vd-pop '+b.className.match(/vd-(ok|no|half)/)[0];
@@ -140,7 +141,7 @@ var Mark=(function(){
   function wrapped(el){return el.parentNode&&el.parentNode.classList.contains('vd-w')}
   function off(el){if(!el)return;bare(el);if(wrapped(el)){var w=el.parentNode;w.parentNode.insertBefore(el,w);w.remove()}}
   /* a second verdict on the same control keeps its wrapper, so the control keeps the focus */
-  function on(el,k,o){bare(el);el.classList.add('vd-on','vd-'+k);el.insertAdjacentHTML('afterbegin',SIGN);
+  function on(el,k,o){bare(el);el.classList.add('vd-on','vd-'+k);el.insertAdjacentHTML('afterbegin',sign(o));
     if(!o.bare&&!wrapped(el)){var w=document.createElement('span');w.className='vd-w';el.parentNode.insertBefore(w,el);w.appendChild(el)}
     el.insertAdjacentHTML('afterend',info(k,o));return el.nextElementSibling}
   function start(){pop=document.createElement('div');pop.className='vd-pop';pop.setAttribute('role','status');document.body.appendChild(pop);
@@ -149,4 +150,4 @@ var Mark=(function(){
     window.addEventListener('resize',function(){close()});
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&by){e.preventDefault();e.stopImmediatePropagation();close(true)}},true)}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
-  return {on:on,off:off,close:close,chip:function(k,t,o){return '<span class="vd-c vd-'+k+'">'+SIGN+'<span>'+t+'</span>'+info(k,o)+'</span>'}}})();
+  return {on:on,off:off,close:close,chip:function(k,t,o){return '<span class="vd-c vd-'+k+'">'+sign(o)+'<span>'+t+'</span>'+info(k,o)+'</span>'}}})();

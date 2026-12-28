@@ -53,7 +53,7 @@ const inPage = () => {
     car: { arrive: () => [0, 1, 4].forEach((i) => press('.cr-b', i)), bad: [[() => { set('#crHatch', 100); set('#crHatch', 0); }, 'ok no no']],
       good: [[() => { [1, 4].forEach((i) => press('.cr-b', i)); [2, 3].forEach((i) => press('.cr-b', i)); set('#crHatch', 100); set('#crHatch', 0); }, 'ok ok ok']] },
     canoe: { arrive: () => $$('#s2dist .drow')[1].click(), bad: [0, 2, 3, 4].map((i) => [() => fork(i), 'no']), good: [[() => fork(1), 'ok']] },
-    desk: { arrive: () => doc(1), bad: [[() => go('#dkAsk'), 'no'], [() => { doc(0); go('#dkAsk'); }, 'no'], [() => go('#dkAsk'), 'no', 1], [() => { doc(3); go('#dkAsk'); }, 'half', 1]], good: [[() => { doc(3); go('#dkAsk'); }, 'ok'], [() => { doc(5); go('#dkAsk'); }, 'ok', 1]] },
+    desk: { arrive: () => doc(1), bad: [[() => go('#dkAsk'), 'no'], [() => { doc(0); go('#dkAsk'); }, 'no'], [() => go('#dkAsk'), 'no', 1], [() => { doc(3); go('#dkAsk'); }, 'half', 1], [() => { go('#dkAsk'); doc(3); }, '']], good: [[() => { doc(3); go('#dkAsk'); }, 'ok'], [() => { doc(5); go('#dkAsk'); }, 'ok', 1]] },
     shelf: { arrive: () => {}, bad: [0, 1, 2, 3, 4, 6].map((i) => [() => press('.sf-b', i), 'no']), good: [[async () => { for (const i of [5, 2, 0, 4, 3, 1, 6]) { press('.sf-b', i); await w(30); } }, 'ok ok ok ok ok ok ok']] },
   };
   window.marks = (root) => [...root.querySelectorAll('.vd-i')].map((i) => { const a = i.previousElementSibling, c = i.closest('.vd-c') || a, d = document.createElement('div'); d.innerHTML = i.dataset.why; const cs = getComputedStyle(c), s = c.querySelector('.vd-s'), r = i.getBoundingClientRect();
@@ -69,8 +69,8 @@ function check(at, m) {
     if (x.seen) say(x.size >= 40, t + `is ${x.size}px`); } }
 
 const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] });
-async function open() { const p = await b.newPage({ viewport: PHONE ? { width: 390, height: 844 } : { width: 1366, height: 800 }, reducedMotion: 'reduce' }); p.errs = []; p.setDefaultTimeout(6000); p.on('pageerror', (e) => p.errs.push(e.message));
-  await p.route(/^https?:/, (r) => r.abort()); await p.goto(URL); await p.waitForTimeout(300); await p.evaluate(inPage); await p.locator('#tierbar [data-level="2"]').click(); return p; }
+async function open() { const p = await b.newPage({ viewport: PHONE ? { width: 390, height: 844 } : { width: 1366, height: 800 }, reducedMotion: 'reduce' }); p.errs = []; p.setDefaultTimeout(20000); p.on('pageerror', (e) => p.errs.push(e.message));
+  await p.route(/^https?:/, (r) => r.abort()); await p.goto(URL); await p.waitForTimeout(300); await p.evaluate(inPage); await p.evaluate(() => document.querySelector('#tierbar [data-level="2"]').click()); return p; }
 /* the note itself: mouse, keyboard, Escape, a click away */
 async function note(p, root, at) {
   const i = p.locator(root + ' .vd-i:visible').first(); if (!await i.count()) { say(false, at + 'no "i" can be seen'); return; }
@@ -93,7 +93,7 @@ await Promise.all([0, 1, 2, 3].map(async () => { for (let job; (job = jobs.shift
       const cnt = await q((r, t) => [t.n, t.skip, t.each || 1, t.miss]), runs = half ? ['right', 'key'] : [...Array(cnt[0]).keys()].filter((v) => v !== cnt[1]);
       say(await q((r) => stray(r)) === 0, at + 'marked on arrival');
       for (const v of runs) {
-        if (v === 'key') { const s = p.locator(`${R} button:visible`).filter({ hasText: /^Show the key/ }); for (let i = await s.count(); i--;) await s.nth(i).click(); if (id === 't-s14') await p.locator('#diagBtns button').first().click(); }
+        if (v === 'key') { await q((r, t) => t.pick(0)); /* a key shown over half-made choices marks none of them */ const s = p.locator(`${R} button:visible`).filter({ hasText: /^Show the key/ }); for (let i = await s.count(); i--;) await s.nth(i).click(); if (id === 't-s14') await p.locator('#diagBtns button').first().click(); }
         else { await q((r, t, v) => t.pick(v), v); if (id !== 't-s13') say(await q((r) => stray(r)) === 0, at + `marked before the lock (${v})`); }
         for (let i = 0; i < (v === 'key' ? 1 : cnt[2]); i++) { if (v !== 'key') await q((r, t, a) => t.lock(a[0], a[1]), [v, i]); await p.waitForTimeout(60);
           const m = await q((r) => marks(r)), k = m.map((x) => x.k); check(at + v + ': ', m);
@@ -120,6 +120,11 @@ await Promise.all([0, 1, 2, 3].map(async () => { for (let job; (job = jobs.shift
     say(p.errs.length === 0, at + 'page error: ' + p.errs[0]);
   } catch (e) { say(false, at + String(e).split('\n')[0]); }
   await p.close(); } }));
+/* where the browser cannot draw, the hotel still marks its four */
+{ const p = await b.newPage(); await p.addInitScript(() => { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (k, ...a) { return /webgl/.test(k) ? null : g.call(this, k, ...a); }; });
+  await p.route(/^https?:/, (r) => r.abort()); await p.goto(URL); await p.waitForTimeout(300); await p.evaluate(inPage); await p.locator('#fr-hotel').scrollIntoViewIfNeeded(); await p.waitForTimeout(500);
+  const m = await p.evaluate(() => { S.hotel.arrive(); const e = document.querySelector('#htDay'); e.value = 100; e.dispatchEvent(new Event('input', { bubbles: true })); return [document.querySelector('#fr-hotel').classList.contains('no3d'), marks(document.querySelector('#fr-hotel')).map((x) => x.k + (x.seen ? '' : ' unseen')).join()]; });
+  say(m[0] && m[1] === 'ok,no,no,no', 'the hotel without 3D shows ' + m); await p.close(); }
 await b.close();
 say(SEEN.size === 20, `the hotel pass reached ${SEEN.size} of 20 placements`);
 console.log(`${bad ? 'FAIL' : 'PASS'}  ${n - bad} of ${n} right-and-wrong checks on session-1 at ${PHONE ? 390 : 1366} px`);

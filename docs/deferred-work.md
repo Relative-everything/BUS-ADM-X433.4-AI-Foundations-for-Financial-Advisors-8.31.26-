@@ -46,7 +46,7 @@ Then turn on *Settings, General, Automatically delete head branches*. It covers 
 
 `docs/changes/2026-12-28-repo-cleanup/`. The Open table holds open rows only. The status blocks that used to stand here are in [deferred-work-history.md](deferred-work-history.md), word for word.
 
-39 rows are open, none upstream. What each group waits for:
+40 rows are open, none upstream. What each group waits for:
 
 | Waits for | Rows |
 |---|---|
@@ -55,7 +55,7 @@ Then turn on *Settings, General, Automatically delete head branches*. It covers 
 | A source read in a browser or a signed-in account | DW-203, DW-222, DW-224 |
 | The class API key, or a signed-in model | DW-206, DW-240, DW-248, DW-257, DW-334 |
 | A date | DW-205, DW-319 (before the term), DW-252 (about March 2027) |
-| Claude Code, no decision needed first | DW-214 (its shadows need the instructor), DW-219, DW-220, DW-221, DW-299, DW-313, DW-320, DW-321 |
+| Claude Code, no decision needed first | DW-214 (its shadows need the instructor), DW-219, DW-220, DW-221, DW-299, DW-313, DW-320, DW-321, DW-339 |
 | A decision | DW-209 (keep or drop the style override), DW-332 (branches, on hold) |
 
 To go back to the state before this cleanup, use commit `d7ec04a`.
@@ -159,6 +159,7 @@ Code is blocked on nothing.
 | DW-335 | Session 1 as the model 2026-12-28 | **The live-model box still says "synthetic Cole household data" in Session 1.** Its fence is byte-identical with Session 4's, so the two change together, when Session 4 gets its own client. | `session-1/index.html` and `session-4/index.html`, `LMBOX` | S3 | Claude Code | open |
 | DW-336 | Session 1 as the model 2026-12-28 | **The other lessons still use the Coles, and two looks are on the site.** Session 1 has its own client and the lesson kit; Sessions 0.1 and 2 to 5 have neither. The clients are planned; the kit, the reset arrows and Class view come with each lesson's rebuild (DW-327 to DW-331). When the last Cole lesson is changed, `CASE.md`, the case pages and their scripts can leave too. | `session-0.1`, `session-2` to `session-5`; `cases/`; `CLIENTS.md` | S2 | instructor, then Claude Code | open |
 | DW-337 | Session 1 as the model 2026-12-28 | **The instructor's detailed notes on Session 1 have not arrived.** They were promised for about a week after 2026-12-28. Session 1 is the reference for the other lessons once the instructor signs it off. | `session-1/index.html` | S2 | instructor | open |
+| DW-339 | Right, wrong and why 2026-12-28 | **With a key connected, one failed live call makes the birthday result speak as if all three runs were captured.** The marks no longer do this; the older line under the runs ("Three attempts, three different dates, all wrong") still does. What would close it: say how many runs were live, and claim nothing about those. | `session-1/index.html` `kVerdict`; Session 4 has its own console text | S3 | Claude Code | open |
 
 ## Open upstream
 

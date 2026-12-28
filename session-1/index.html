@@ -1405,6 +1405,7 @@ body .fr:not(.side) .fr-t{max-width:min(16em,calc(100% - 100px))}
 .vd-on::after{content:none!important}
 .vd-s{font-weight:800;color:var(--v);margin-right:6px}
 .vd-ok>.vd-s::before{content:"\2713"}.vd-no>.vd-s::before{content:"\2717"}.vd-half>.vd-s::before{content:"\2248"}
+.vd-s[data-t]::after{content:" " attr(data-t)}
 button.vd-i{all:unset;box-sizing:border-box;position:relative;z-index:6;flex:none;width:44px;height:44px;display:inline-grid;place-items:center;cursor:pointer;pointer-events:auto;vertical-align:middle}
 .vd-i::before{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--v);border:2px solid #fff;box-shadow:0 1px 5px #0006}
 .vd-i i{position:relative;font:italic 700 19px/1 Georgia,serif;color:#fff}
@@ -1512,9 +1513,9 @@ body.class-view{--page:#E9EDF3;--fs-label:1.125rem;--fs-small:1.1875rem;--fs-con
                 Where typed words would be lost, "Undo" stands beside the arrow for eight seconds.
                 Every reset sends the page one 'lesson:fresh' event: {task, undo, earned}.
    Mark         right, wrong and why, on the answer itself. kind is 'ok', 'no' or 'half' (works, with a catch).
-     Mark.on(el, kind, {name, why, head, bare})   a border, a sign and the "i" on a control. name is what a screen reader
+     Mark.on(el, kind, {name, why, head, bare, tag})   a border, a sign and the "i" on a control. name is what a screen reader
                 hears; why is at most 40 words, may hold markup, and never holds what a learner typed. In a panel el gets
-                a wrapper; with bare the "i" is returned for a scene to pin, and stands straight after el.
+                a wrapper; tag is a word or two beside the sign, for a tick that means "leave it out"; with bare the "i" is returned for a scene to pin, and stands straight after el.
      Mark.off(el)   takes them away.       Mark.chip(kind, words, o)   the same round words, as markup, for a result.
      Only after the learner has committed: a scene's own finish, or the lock. A shown key marks the right answers alone. */
 (function(){
@@ -1617,10 +1618,11 @@ body.class-view{--page:#E9EDF3;--fs-label:1.125rem;--fs-small:1.1875rem;--fs-con
 /* right, wrong and why. One note for the page, one open at a time; a reset or a rewrite may take its button away. */
 var Mark=(function(){
   "use strict";
-  var W={ok:'Right',no:'Not this one',half:'Works, with a catch'},pop,by=null;
+  var W={ok:'Right',no:'Not this one',half:'Works, with a catch'},SAY={ok:'Right',no:'Wrong',half:'Works, with a catch'},pop,by=null;
   function esc(t){return String(t).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
-  var SIGN='<span class="vd-s" aria-hidden="true"></span>';   /* the style sheet draws it, so an answer's own words stay as they were */
-  function info(k,o){var h=o.head||W[k];return '<button type="button" class="vd-i vd-'+k+'" aria-expanded="false" aria-label="'+esc((o.name?o.name+': ':'')+h)+'. Why?" data-head="'+esc(h)+'" data-why="'+esc(o.why)+'"><i aria-hidden="true">i</i></button>'}
+  function sign(o){return '<span class="vd-s" aria-hidden="true"'+(o.tag?' data-t="'+esc(o.tag)+'"':'')+'></span>'}   /* the style sheet draws it, so an answer's own words stay as they were */
+  /* the name always says right or wrong, since the border and the sign are for the eye */
+  function info(k,o){var h=o.head||W[k],v=h.indexOf(SAY[k])===0?h:SAY[k]+'. '+h;return '<button type="button" class="vd-i vd-'+k+'" aria-expanded="false" aria-label="'+esc((o.name?o.name+': ':'')+(o.tag?o.tag+' ':'')+v)+'. Why?" data-head="'+esc(h)+'" data-why="'+esc(o.why)+'"><i aria-hidden="true">i</i></button>'}
   function close(back){if(!by)return;var b=by;by=null;pop.textContent='';b.setAttribute('aria-expanded','false');if(back&&b.isConnected)b.focus()}
   function open(b){
     close();by=b;b.setAttribute('aria-expanded','true');pop.className='vd-pop '+b.className.match(/vd-(ok|no|half)/)[0];
@@ -1633,7 +1635,7 @@ var Mark=(function(){
   function wrapped(el){return el.parentNode&&el.parentNode.classList.contains('vd-w')}
   function off(el){if(!el)return;bare(el);if(wrapped(el)){var w=el.parentNode;w.parentNode.insertBefore(el,w);w.remove()}}
   /* a second verdict on the same control keeps its wrapper, so the control keeps the focus */
-  function on(el,k,o){bare(el);el.classList.add('vd-on','vd-'+k);el.insertAdjacentHTML('afterbegin',SIGN);
+  function on(el,k,o){bare(el);el.classList.add('vd-on','vd-'+k);el.insertAdjacentHTML('afterbegin',sign(o));
     if(!o.bare&&!wrapped(el)){var w=document.createElement('span');w.className='vd-w';el.parentNode.insertBefore(w,el);w.appendChild(el)}
     el.insertAdjacentHTML('afterend',info(k,o));return el.nextElementSibling}
   function start(){pop=document.createElement('div');pop.className='vd-pop';pop.setAttribute('role','status');document.body.appendChild(pop);
@@ -1642,7 +1644,7 @@ var Mark=(function(){
     window.addEventListener('resize',function(){close()});
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&by){e.preventDefault();e.stopImmediatePropagation();close(true)}},true)}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
-  return {on:on,off:off,close:close,chip:function(k,t,o){return '<span class="vd-c vd-'+k+'">'+SIGN+'<span>'+t+'</span>'+info(k,o)+'</span>'}}})();
+  return {on:on,off:off,close:close,chip:function(k,t,o){return '<span class="vd-c vd-'+k+'">'+sign(o)+'<span>'+t+'</span>'+info(k,o)+'</span>'}}})();
 </script>
 <!-- KIT:END v1 -->
 <!-- SCENE:BEGIN v2 generated-by=scripts/build-scene.mjs -->
@@ -8075,7 +8077,7 @@ var DOYLE={total:40000000,exempt:15480000,rate:.40,oldExempt:7000000,gift:20000}
       (made&&w?'<p style="margin:0 0 8px"><b>Your reason for your first box:</b> '+escH(w)+'</p>':'')+
       '<ul class="cf-sit">'+CASEF.map(function(f,i){var n=made?mine.indexOf(i):-1,sets=LEAD.indexOf(i)>=0;
         return '<li><span class="cf-where'+(sets?' lead':'')+'">'+f.at+'</span>'+(n>=0?'<span class="cf-where">Your #'+(n+1)+'</span>':'')+
-          Mark.chip(!made||sets===(n>=0)?'ok':'no',f.t,{name:f.t,why:f.w,head:!made?(sets?'Load it':'Leave it'):n>=0?(sets?'Right to load it':'It does not set the bill'):sets?'You left this one, and it sets the bill':'Right to leave it'})+'</li>'}).join('')+'</ul>';
+          Mark.chip(!made||sets===(n>=0)?'ok':'no',f.t,{name:f.t,why:f.w,tag:!sets&&n<0?'Leave out:':'',head:!made?(sets?'Load it':'Leave it'):n>=0?(sets?'Right to load it':'It does not set the bill'):sets?'You left this one, and it sets the bill':'Right to leave it'})+'</li>'}).join('')+'</ul>';
     $('caseReveal').classList.remove('hidden');tally()}
   function tally(){
     var c={},n=0;CASEV.forEach(function(o){var e=document.querySelector('[data-ct="'+o.k+'"]');c[o.k]=Math.max(0,parseFloat(e&&e.value)||0);n+=c[o.k]});
@@ -8443,7 +8445,7 @@ knobs();fitDraw();
 
   var O=['Only the straight line, a + bx','Only the curve, a + bx + cx²','Only the wave, a + b/x + c·sin(x)','All three, with enough turning'];
   var FB=['A straight line is the natural first guess, and it gets close: 0.053. It cannot bend, so it stops there.',
-          'The data bend, and only this form can.',
+          'The data bend, and only this form bends the same way.',
           'It has as many knobs as the curve. Knobs are not the point: its shape is wrong for this data, and its best is 0.41.',
           'This is the belief the section is here to break. More turning does not help a form that cannot take the shape. The line stops at 0.053 and the wave at 0.41.'];
   var locked=false,pr=pickRow($('formPick'),O,function(){if(!locked)setEmpty($('formLock'),false)});
@@ -8566,7 +8568,7 @@ Fresh('t-s6',{roots:['#s6 .body'],vars:function(v){if(v){embLocked=v[0];embMade=
     else{var d=dist(you,REV),off=dist(you,IRR).toFixed(0);
       t=gapHead({you:'You placed it '+d.toFixed(0)+' units away',close:d<=40,off:d<=40?'You placed it by the sentences it appears in, which is what the model does.'
         :d<=150?'You moved it away because the two mean different things. The layout does not know that.'
-        :'You placed it by meaning: opposite words, opposite ends. The model places by company, and these two share almost every neighbouring word.',key:key,why:why})+end+
+        :'You placed it by meaning, and far away. The model places by company, and these two share almost every neighbouring word.',key:key,why:why})+end+
         '<div class="fx">The line on the map joins your placement to the layout\u2019s point: '+off+' units. The dashed circle is 40 units round \u201crevocable\u201d.</div>';
       $('embFb').className='readout '+(d<=40?'on':'bad')}
     if(!made)$('embFb').className='readout on';
@@ -8805,7 +8807,7 @@ if(typeof LM!=='undefined'&&LM.on)lmOnConnect();
 function kClose(shown){if(KP.locked)return;KP.locked=true;if(KP.off)KP.off();KP.a.lock(null,false);KP.b.lock(null,false);$('kLock').disabled=true;setEmpty($('kLock'),true);
   $('kLockMsg').textContent=shown?'Key shown. No prediction was locked.':'No prediction was locked before the runs.'}
 function kGap(keyOnly){
-  var live=KLIVE.length>=3,runs=keyOnly?KAL:all('#kalaiRuns .r b').map(function(x){return x.textContent});
+  var live=!keyOnly&&KLIVE.length>0,runs=keyOnly?KAL:all('#kalaiRuns .r b').map(function(x){return x.textContent});
   function dot(t,c){return '<span class="dt2 '+c+'">'+t+'</span>'}
   var h='<span class="cz">Your prediction against the three runs</span><div class="dots"><span class="dl">You predicted</span><span class="dotsrow">';
   if(KP.made){var n=KP.a.get(),r=KP.b.get();
@@ -8982,7 +8984,7 @@ var TPOS=[[0,0],[1,1],[2,2],[2,3]];   /* [tier column, effort row] for options A
 Fresh('t-s12',{run:function(){
   var host=$('tierQuiz'),done=0,pick=[];
   var DTXT='Defensible only after High has failed on this exact task. On the December index the top model costs $26.54 a task at Max against $9.08 at High, for 65 points against 62.';
-  var UNDER23='The smallest tier suits reformatting text you already trust. This goes out under your name, or records a disagreement between a brother and sister; the error a cheaper tier misses costs more than the tier saves.';
+  var UNDER23=['This goes out under your name. The error a cheaper tier misses costs more than the tier saves.','This records a disagreement between a brother and sister. The error a cheaper tier misses costs more than the tier saves.'].map(function(t){return 'The smallest tier suits reformatting text you already trust. '+t});
   host.innerHTML=TQ.map(function(q,i){
     return '<div class="qitem" data-i="'+i+'"><span class="dom a">'+q.d+'</span><span class="qtext" style="margin-top:8px"><b>'+(i+1)+'.</b> '+q.t+'</span><div class="row qbtns">'+
       TLABEL.map(function(l,j){return '<button type="button" class="btn sel mini" data-j="'+j+'">'+l+'</button>'}).join('')+'</div><div class="vd-sr qfb" role="status"></div></div>'}).join('')+
@@ -8992,11 +8994,11 @@ Fresh('t-s12',{run:function(){
     if(q.any)return q.f[0];
     if(j===q.a)return q.f[0];
     if(j>q.a)return q.f[1];
-    if(i===1||i===2)return UNDER23;
+    if(i===1||i===2)return UNDER23[i-1];
     return q.f[1]+(i===5?' And no setting rescues this one: extract with the tool, compare by hand.':'')}
-  /* the pick, and the key where the pick missed it or none was made */
+  /* above the key an answer works and overpays, so it is amber; below it, red. The pick, and the key where the pick missed it or none was made */
   function seal(it,i,j){all('.qbtns button',it).forEach(function(x){var k=+x.dataset.j,key=tqKey(i,k);
-    if(k===j||(key&&!(j>=0&&tqKey(i,j))))Mark.on(x,key?'ok':'no',{name:TLABEL[k],why:fbFor(i,k),head:key?'Matches the key':'Not the key: here is what it costs'})})}
+    if(k===j||(key&&!(j>=0&&tqKey(i,j))))Mark.on(x,key?'ok':k>TQ[i].a?'half':'no',{name:TLABEL[k],why:fbFor(i,k),head:key?'Matches the key':k>TQ[i].a?'It works, and it costs more than it should':'Not enough for this task'})})}
   function grid(made){
     var E=['Max','High','Default','Low'],T=['Small tier','Mid tier','Top tier'],h='<table class="egrid"><thead><tr><th>Effort</th>'+T.map(function(t){return '<th>'+t+'</th>'}).join('')+'</tr></thead><tbody>';
     for(var r=3;r>=0;r--){h+='<tr><th>'+E[3-r]+'</th>';
@@ -9078,7 +9080,8 @@ Fresh('t-s12',{run:function(){
     Play.drag(c,function(dx){c.style.setProperty('--ink-w',Math.min(100,Math.abs(dx)/c.offsetWidth*160)+'%')},
       function(dx,dy,far){c.style.removeProperty('--ink-w');if(far&&Math.abs(dx)>c.offsetWidth*.25){place(i,0);swiped=1;setTimeout(function(){swiped=0},60)}else if(far){swiped=1;setTimeout(function(){swiped=0},60)}})});
   toBtns.forEach(function(b,bi){b.onclick=function(){place(sel,bi)}});
-  var off=stdShow('csShow',$('csCheck'),function(byBtn){if(locked)return;close();fillKey(false);
+  var off=stdShow('csShow',$('csCheck'),function(byBtn){if(locked)return;close();
+    put={};lines.forEach(function(c,i){c.classList.remove('bk','ok');name(i)});$('csPlaced').textContent='0';fillKey(false);
     $('csOut').textContent='Key shown. No sort was locked.';$('csKey').classList.remove('hidden');if(byBtn&&$('csKey').focus)$('csKey').focus()});
   $('csCheck').onclick=function(){
     if(locked)return;var p=placedCount();
@@ -9118,10 +9121,11 @@ Fresh('t-s14',{run:function(){
   $('diagBtns').innerHTML=DG.map(function(d,i){return '<button type="button" class="btn sel mini" data-d="'+i+'" aria-pressed="false">'+d.s+'</button>'}).join('');
   $('diagMechBtns').innerHTML='<div class="pkrow">'+DGM.map(function(m,j){return '<button type="button" class="btn sel mini" data-g="'+j+'">'+m+'</button>'}).join('')+'</div>';
   function wrongPrefix(i,j){
-    if(j===0&&(i===0||i===2))return 'Sampling is why two runs differ. It is not why either is wrong: the model would give a plausible citation at any setting, because it has nothing to look it up in. ';
+    if(j===0&&(i===0||i===2))return 'Sampling is why two runs differ. It is not why either is wrong: the model would give a plausible answer at any setting, because it has nothing to look it up in. ';
     if(j===1&&i===3)return 'Both documents were in front of it, so this is not recall. It is the comparison that failed. ';
     if((j===3&&i===3)||(j===2&&i===4))return 'Close cousins. A missed conflict between documents is a failed comparison; a smoothed-over argument between people is a preference for a tidy narrative. ';
-    return 'Not this one. Read the cause, then find the section it names. '}
+    return ['A ranked list explains two runs that differ. That is not what went wrong here.','This explains a made-up fact. That is not what went wrong here.','This explains a comparison that fails across long documents. Nothing was being compared here.',
+      'This explains a disagreement smoothed into a tidy story. There was none to smooth here.','This explains the size of a bill. It does not explain an answer.'][j]}
   function strip(){
     var n=0,ok=0,h='<thead><tr><th>Symptom</th><th>Your cause</th><th>The page’s cause</th></tr></thead><tbody>';
     DG.forEach(function(d,i){var g=got[i];
@@ -9321,7 +9325,7 @@ Fresh('t-s14b',{run:function(){
       Mark.on(b[k],'ok',{name:own[q[1]][k].l,why:why(q[1],k),head:made&&a===k?'Same as this lesson':'What this lesson suggests'})});
     [['verify',made&&!sel.verify?'half':'ok',made&&!sel.verify?'Missing: the most useful line of the seven':'Keep this one','The single highest-value line for this work. Without it, nothing tells you which figures to check.'],
      ['clients',made&&sel.clients?'no':'ok',made&&sel.clients?'Never put this in':'Right to leave out','A standing instruction rides along on every chat you ever start, including the ones about someone else. Section 04’s rule applies here first.']].forEach(function(q){
-      var l=document.querySelector('[data-ci="'+q[0]+'"]');Mark.on(l,q[1],{name:l.textContent,why:q[3],head:q[2]})});
+      var l=document.querySelector('[data-ci="'+q[0]+'"]');Mark.on(l,q[1],{name:l.textContent,why:q[3],head:q[2],tag:q[0]==='clients'?(q[1]==='ok'?'Leave out:':'Take out:'):''})});
     $('acCmp').className='readout on';
     $('acCmp').innerHTML='<span class="cz">'+(made?'Your setup against this lesson’s':'What this lesson suggests')+'</span>'+
       '<table class="yk"><thead><tr><th>Step</th><th>Your choice</th><th>What this lesson suggests</th><th></th></tr></thead><tbody>'+R.join('')+'</tbody></table>'+
@@ -9634,7 +9638,7 @@ function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
    [['no','Cleared with the room. Tomorrow\u2019s chat does not know there is a deadline.'],['half','Every chat will know it, and will go on knowing it after the date has passed, until you take it out.'],['ok','Memory can carry it into tomorrow. You can open it, check the date and cross it out when it has passed.'],['half','Fine if the deadline belongs to this one job. Chats outside the project will not know it.'],['no','Only you know it, so you have to remember to bring it up.']],
    [['no','The room is cleared, but the name was still typed into a tool. It should not go in at all.'],['no','Every new chat would carry this client\u2019s name, even chats about someone else.'],['no','Memory would keep the name and could bring it up later. It should not go in at all.'],['no','Fewer chats see it, but a tool still holds a client\u2019s name. Keep it out.'],['ok','Nothing here needs the name. Say \u201cthe client\u201d and keep the rest to yourself.']]];
   /* at morning, once anything has been moved: a border, a sign and an "i" on each of the four */
-  function marks(){var show=day>=.95&&ob.length>0&&at.some(function(p){return p!==0});
+  function marks(){var show=day>=.95&&at.some(function(p){return p!==0});
     IT.forEach(function(d,i){var b=btn[i],k=show?i+'/'+at[i]:'';if(b._k===k)return;b._k=k;if(!show){Mark.off(b);return}
       var v=WHY[i][at[i]];flag(F,b,v[0],{name:d.n+', '+PL[at[i]][0],why:v[1],head:(v[0]==='ok'?'Right place':v[0]==='half'?'Works, with a catch':'Wrong place')+': '+PL[at[i]][1]})})}
   /* labels that share a small room are stacked, so no verdict hides another */
@@ -9835,7 +9839,8 @@ function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
     var s=[[[0,0]],[[-1.3,0],[1.3,0]],[[-1.32,-1.45],[1.32,-1.45],[0,1.62]]][l.length-1]||[];l.forEach(function(o,k){o.userData.r=s[k];F.move(o,{x:L[0]+s[k][0],y:.06+o.userData.i*.004,z:L[1]+s[k][1],ry:0},380)});
     docs.forEach(function(o,i){if(!o.userData.in){var h=home(i);F.move(o,{x:h[0],y:.06+i*.004,z:h[1],ry:((i*37)%11-5)*(F.tall?.006:.022)},380)}});if(asked)ask();if(F.u>.02)mini()}
   function has(i){return docs.length>0&&docs[i].userData.in}
-  function ask(){asked=true;var f=has(3),k=has(1),m=has(0),r=has(5),n=lit().length,A,Y;
+  /* only the Ask button marks the answer; moving a paper changes the answer and clears the mark */
+  function ask(e){asked=true;var f=has(3),k=has(1),m=has(0),r=has(5),n=lit().length,A,Y;
     if(f&&k){A='Joan, her sister.'+(r?' Source: the 2008 form.':'')+' The will names Nora and Paul.';Y='Two papers side by side, and now it can show you the problem to raise.';F.title('No single paper showed the conflict.')}
     else{F.title('It reads only what is in the light.');
       if(f){A='Joan, her sister'+(r?'. Source: the 2008 form.':'.');Y='Right, and it has no idea that her will says something else.'}
@@ -9843,7 +9848,8 @@ function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
       else if(r){A='I do not have the beneficiary form. Can you add it?';Y='One standing instruction turned a guess into a question.'}
       else{A='Her children, Nora and Paul.';Y=n?'A guess. Nothing in the light says who is named.':'A guess, from an empty desk. It sounds just as sure.'}}
     $('dkA').textContent='\u201c'+A+'\u201d';F.say(Y);$('dkAsk').textContent='Ask again';
-    var V=f&&k?['ok','The form decides who gets this account, and with the will beside it you can see the two disagree.']:f?['half','The name is right. The will says something else, and it is not in the light, so nothing warns you.']
+    if(!e){Mark.off($('dkA'));return}
+    var V=f&&k?['ok','The form decides who gets this account, and with the will beside it you can see the two disagree.']:f&&m?['half','The name is right. Your notes say her children get everything, and it did not point out the difference.']:f?['half','The name is right. The will says something else, and it is not in the light, so nothing warns you.']
       :k||m?['no','The IRA form names Joan, and the form decides this account. The model never saw it.']:r?['ok','The form is not in the light, and it says so. That beats a guess.']:['no','The IRA form names Joan. With no form to read, it gave the usual answer.'];
     Mark.on($('dkA'),V[0],{name:'The model’s answer',why:V[1],bare:true,head:V[0]==='ok'?'Right':V[0]==='no'?'Wrong':'Right, with a catch'});hook()}
   function hook(){var a=$('dkA'),m=a.nextElementSibling;if(m.classList.contains('vd-i')){m.style.left=a.offsetLeft+a.offsetWidth-24+'px';m.style.top=a.offsetTop-20+'px'}}

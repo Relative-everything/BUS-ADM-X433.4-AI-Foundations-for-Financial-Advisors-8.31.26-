@@ -84,3 +84,10 @@ The new test gives every activity a right and a wrong answer, and checks the bor
 - **Riskiest step:** the canoe and river, where the answers are painted, not buttons. The mark has to follow the water.
 - **Crowding on a phone:** marks can cover labels when several things share a small room. I will check the crowded cases by eye.
 - **Rejected:** marking while the learner is still choosing (they would hunt for green without thinking), hover-only notes (they fail on a phone and over Zoom), and a score.
+
+## Departures from plan
+
+- Amber is also used in the tier question, for a tier that works and costs more than the task needs (D-514).
+- The words "Leave out:" stand beside a green tick where the right move is to leave something out (D-516). They appear only after the lock.
+- A postcard line turned over after the lock is marked again, not cleared (D-515).
+- No existing test needed a change.

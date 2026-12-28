@@ -12,14 +12,15 @@ Format: `## YYYY-MM-DD` with changes grouped by session.
 
 ## 2026-12-28 · Session 1 shows right, wrong and why
 
-Records in `docs/changes/2026-12-28-right-wrong-and-why/`; decisions D-506 to D-513. The page before this work is at
+Records in `docs/changes/2026-12-28-right-wrong-and-why/`; decisions D-506 to D-516. The page before this work is at
 commit `c8d9a65`.
 
 ### Session 1
 
 - Every activity with a possible wrong answer now marks the answer itself: green for right, red for wrong, amber for "works,
   with a catch". A small "i" on each mark opens the reason. Right answers have one too.
-- Marks appear only after an answer is locked or a scene is finished. Moving something in a scene clears or redraws them.
+- Marks appear only after an answer is locked or a scene is finished. Moving something clears them, except on the postcard,
+  where a line you turn over after the lock is marked again.
 - The hotel marks each of the four belongings at morning, for all twenty places they can be left.
 - The river, the car, the canoe, the postcard, the desk lamp and the shelf mark their answers in the scene.
 - Reasons that used to print under a question sit behind the "i". The sums, tables and charts stay in view.
