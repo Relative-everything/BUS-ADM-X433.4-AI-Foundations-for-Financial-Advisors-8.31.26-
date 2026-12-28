@@ -6,7 +6,7 @@ The records now match the pages. The register's Open table holds 36 open rows an
 
 ## What changed
 - **Source reports:** `BIBLIOGRAPHY.md`, `DATA-PULL.md` and `docs/source-verification-queue.md` regenerated (184 works, was 174).
-- **Register:** nine closed rows moved to Closed; DW-219 to DW-223 given an owner and status; nine rows closed on evidence (DW-208, 223, 326 and the six upstream rows DW-029, 030, 051, 065, 112, 116); DW-295 merged into DW-321; DW-333 opened; eleven narrowed or annotated, and DW-332 put on hold. A table at the top says what each open row waits for.
+- **Register:** nine closed rows moved to Closed; DW-219 to DW-223 given an owner and status; nine rows closed on evidence (DW-208, 223, 326 and the six upstream rows DW-029, 030, 051, 065, 112, 116); DW-295 merged into DW-321; DW-333 opened; twelve narrowed or annotated, and DW-332 put on hold. A table at the top says what each open row waits for.
 - **History:** the old status blocks are in `docs/deferred-work-history.md`, word for word.
 - **MAINTAINING:** nothing is red by design any more, so a validator FAIL is a real fault. Session 3 is 130 minutes.
 - **Term-start checklist:** items 10, 32, 34 and 35 marked done, with what is still yours.
