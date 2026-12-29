@@ -1170,18 +1170,19 @@ Rank* is genuinely Title Case. A script would flag both.
 
 ## B8 — spelling register
 
-**What a reviewer looks for.** British spelling, which the corpus already uses
-consistently.
+**What a reviewer looks for.** American spelling, in every lesson and every guidance
+file (the instructor's decision, 2026-12-29; before then this rule said British, and
+`docs/design/meridian/REFERENCE.md` rule 13 had already said American).
 
-**Measured, and this is the argument for keeping it in Part B**: over prose with
-`<script>` and `<style>` stripped, there are **zero** genuine American spellings in
-any lesson. Every apparent hit is exempt — `recapitalized` is inside the injected
-CASE span and comes from `CASE.md`; `personalization` is the name of an Anthropic
-product feature and a footer key; the 1,239 hits for `color` are CSS properties.
+**State of the pages.** Session 1 was brought to American spelling on 2026-12-29.
+Sessions 0.1 and 2 to 5 were written in British spelling and change when each is
+rebuilt, not before: a spelling-only edit to a page that is about to be rebuilt is
+not worth its risk. A quoted source, a document's own name and a product's own
+feature name keep their spelling.
 
-**A naive whole-file spelling check produces a twelve-hundred-hit false-positive
-storm on its first run.** That is the whole case for region classification, and the
-reason this rule stays with a reader rather than a script.
+**Why this stays with a reader, not a script.** A naive whole-file spelling check
+produces a twelve-hundred-hit false-positive storm on its first run: the 1,239 hits
+for `color` are CSS properties. That is the whole case for region classification.
 
 ## B9 — whether an exemption is still true
 

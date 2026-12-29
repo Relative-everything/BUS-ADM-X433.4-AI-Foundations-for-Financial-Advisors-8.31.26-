@@ -136,7 +136,7 @@ themselves to the standard they teach.
 - Where published sources disagree, both figures are shown rather than averaged
   or quietly resolved.
 - **Some exhibits are deliberately wrong.** Fabricated citations are planted as
-  exercise material, and every one is labelled as such on the page where it
+  exercise material, and every one is labeled as such on the page where it
   appears and again in the page's source list. If you find something that
   looks fabricated, check whether it is labelled before you report it.
 - Model prices and capability benchmarks carry an as-of date and move fast.
@@ -146,7 +146,7 @@ themselves to the standard they teach.
 
 This is course material for a continuing-education class. Nothing in this
 repository or on the live site is legal, tax, investment, or compliance advice.
-Legal and regulatory characterisations in the lessons are questions to verify,
+Legal and regulatory characterizations in the lessons are questions to verify,
 not holdings: each one needs checking against primary authority before anyone
 teaches or acts on it.
 
