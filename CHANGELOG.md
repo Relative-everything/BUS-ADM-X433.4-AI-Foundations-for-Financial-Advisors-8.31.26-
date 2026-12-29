@@ -10,6 +10,16 @@ Format: `## YYYY-MM-DD` with changes grouped by session.
 
 ---
 
+## 2026-12-29 · The records match the finished work
+
+Records in `docs/changes/2026-12-29-merge-readiness/`; decisions D-612 to D-614. No lesson page changed.
+
+### Repository
+
+- `ANALOGIES.md` lists the scenes the instructor chose for all 30 sections of the setup page and Sessions 2 to 5, in place of the old proposals.
+- `docs/deferred-work.md` has 13 new rows for items that had none, DW-366 to DW-378; one is already closed. Each lesson's rebuild row names its scenes.
+- `README.md` says that a confidence tag opens its source.
+
 ## 2026-12-29 · A register of why each Try it out is there
 
 Records in `docs/changes/2026-12-29-try-it-out-register/`; decisions D-605 to D-611. No lesson page changed.

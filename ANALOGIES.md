@@ -2,7 +2,7 @@
 
 The through-line of the course: one familiar thing for each AI idea, worked by hand. `LESSON-DESIGN.md` says how to choose and build one. This file says which, so no comparison is reused by accident and each session can call back to an earlier one.
 
-**Status.** *Built* is in the page. *Accepted* is approved and not yet built. *Proposed* is a starting point for the instructor, not a decision: write three alternatives before building it.
+**Status.** *Built* is in the page. *Accepted* is approved and not yet built. *Proposed* is a starting point for the instructor, not a decision: write three alternatives before building it. The instructor chose all 30 sections of Sessions 0.1 and 2 to 5 on 2026-12-29. The six that carry no comparison are plain or live by that choice; a build specification exists for each section (DW-367).
 
 **Rules.** One row per core section. No two rows share a world unless the second extends the first, and then it says so. Every row names where the comparison breaks. Update the row in the same commit as the scene.
 
@@ -35,15 +35,15 @@ What each scene is about since 2026-12-28 (client: Frances Doyle, `CLIENTS.md`):
 
 | Section | Familiar thing | AI idea | The learner | Breaks at | Status |
 |---|---|---|---|---|---|
-| `s0` Opening scene | To choose: the session's strongest row below, moved up | That row's idea | That row's action | That row's limit | Proposed: the big scene opens the lesson (`LESSON-DESIGN.md` §4) |
-| `s1` New chat | A freshly made hotel room (Session 1 extends it) | A new chat starts empty | Checks out and back in | Housekeeping is thorough; settings still follow you | Proposed |
-| `s2` Projects | A workshop with its own tools on the wall | Files and instructions scoped to one job | Hangs a tool in one shop and looks for it in another | A workshop holds more as it grows; context does not | Proposed |
-| `s3` Custom instructions | A standing order at a cafe | Rules applied to every chat | Edits the order and sees every cup change | A barista can use judgment about it | Proposed |
-| `s4` Search and research | Asking a friend, or sending them to the library | Answering from memory or from a search | Slides how far the friend may go | The friend remembers the trip | Proposed |
-| `s5` Connectors | A spare key to the house | A login opens every room it fits | Cuts the key's teeth and tries the doors | A house key cannot be read-only | Proposed |
-| `s6` Skills | A recipe card | Reusable steps loaded when needed | Swaps a card and tastes the result | A cook improvises around a bad card | Proposed |
-| `s7` Incognito | Paying cash | Less is kept, not nothing | Follows the receipt trail | The shop can still see you | Proposed |
-| `s8` Memory | A diary someone else keeps about you | Saved notes outlive the chat | Tears out a page and finds the copy | You can read and edit this diary | Proposed |
+| `s0` Opening scene | One of the rows below, moved to the top | That row's idea | That row's action | That row's limit | Settled when the lesson's rebuild is planned (DW-367) |
+| `s1` New chat | No comparison: shown live | A new chat starts empty | Tells Claude a fact, opens a new chat, asks for it back | Not a comparison | Accepted |
+| `s2` Projects | No comparison: shown live | What is in a project stays in it | Asks the same question inside the project and outside it | Not a comparison | Accepted |
+| `s3` Custom instructions | Your email signature | Written once, applied everywhere, including where it should not be | Writes a signature and finds the email it should not be on | A signature is pasted word for word; an instruction is interpreted | Accepted |
+| `s4` Search and research | Pantry, corner shop, big shop | Answering from memory, a quick search, or research | Chooses one for each of three dinners | You can read the date on a tin; a model does not flag what has gone stale | Accepted |
+| `s5` Connectors | One key, or the whole key ring | A connector opens whatever its login can reach | Hands over a key or the ring, then taps every door it opens | A key opens or it does not; a connector can be allowed to look and not touch | Accepted |
+| `s6` Skills | No comparison: shown live | Saved steps, loaded only when needed | Runs one task without the skill and with it, side by side | Not a comparison | Accepted |
+| `s7` Incognito | Paying cash | Less is kept, not nothing | Pays cash, then taps what still exists afterwards | A shop's footage is the shop's; here the retention period is published | Accepted |
+| `s8` Memory | The doctor's chart, with no medical content | Notes kept about you between chats, which you can read and correct | Asks to see the chart and has a wrong line corrected | A doctor writes with care and a duty to you; memory is automatic and can be wrong | Accepted |
 
 ## The clients since 2026-12-28
 
@@ -62,46 +62,46 @@ Since 2026-12-29 the core sections of Sessions 1 and 2 also build the client's a
 
 | Section | Familiar thing | AI idea | The learner | Breaks at | Status |
 |---|---|---|---|---|---|
-| `s0` Opening scene | To choose: the session's strongest row below, moved up | That row's idea | That row's action | That row's limit | Proposed: the big scene opens the lesson (`LESSON-DESIGN.md` §4) |
-| `sCase` Anita's email | A coin that rings true or dull | A citation can look right and be false | Drops each coin and listens | Real checking means opening the source | Proposed |
-| `s6b` Building prompts | Directions to a stranger in your town | Persona, task, context, format | Removes a direction and watches where they end up | A stranger can phone you | Proposed |
-| `s9` Seven steps | Railway signals | Where a person must say go | Sets signals and runs the train | A train cannot run a red; software can | Proposed: extends the built train |
-| `sDel` Delegation brief | A dimmer, not a switch | How much to hand over | Turns it per task | Trust in a person grows by itself | Proposed |
-| `s10` Citation failures | Gold pans and sieves | Four checks catch four kinds of error | Shakes one citation through each | A sieve never needs judgment | Proposed: extends the built sieves |
-| `s12d` Specification cost | A tailor: fittings against remakes | Time spent on the brief saves rework | Adds fittings and watches the total | A second draft is nearly free | Proposed |
+| `s0` Opening scene | One of the rows below, moved to the top | That row's idea | That row's action | That row's limit | Settled when the lesson's rebuild is planned (DW-367) |
+| `sCase` Anita's email | A prescription bottle with someone else's name on it | A real rule can be the wrong one for this client | Picks the bottle they would not take, then how to check it | A pharmacist checks the name; nothing checks a citation unless you do | Accepted |
+| `s6b` Building prompts | Directions to a stranger in your town | A prompt is four things the model would otherwise guess, plus what counts as done | Switches four parts on and off and sees where the stranger ends up | A lost stranger phones you; a model guesses and sounds sure | Accepted |
+| `s9` Seven steps | Someone else books your holiday | Three of seven steps wait for a person: what the client wants, the judgment, the act that cannot be undone | Marks seven jobs "alone" or "waits for me" | A travel agent is liable for a wrong booking; software is not | Accepted |
+| `sDel` Delegation brief | A child sent to the corner shop with a note | A brief has six parts; the one people skip is when to stop and ask | Fills six slots and sees what comes home | A child learns your household; a tool starts from the brief every time | Accepted |
+| `s10` Citation failures | Four checks at the boarding gate | Four checks catch four kinds of bad citation | Runs each check and sees which passenger it stops | A scanner is certain; reading a source takes judgment | Accepted |
+| `s12d` Specification cost | The flat-pack manual | Time on the brief can save rework, or be wasted | Builds a shelf and a wardrobe, reading the manual first or not; shown after the first vote, with no right answer | Taking a wardrobe apart costs an hour; a second draft costs seconds | Accepted |
 
 ## Session 3
 
 | Section | Familiar thing | AI idea | The learner | Breaks at | Status |
 |---|---|---|---|---|---|
-| `s1` Opening scene | To choose: the session's strongest row below, moved up | That row's idea | That row's action | That row's limit | Proposed: the big scene opens the lesson (`LESSON-DESIGN.md` §4) |
-| `sCase` Dana's meeting | A relay: the baton is a task | Notes only work if the next person can run with them | Hands off with parts missing | A runner sees a dropped baton | Proposed |
-| `s4` Retrieval | A librarian who brings three pages | Passages, indexing, ranking | Rewrites the request; the pages change | A librarian knows the book is out of date | Proposed: carries the built date map |
-| `s6` Grounding | A tent and its pegs | Sources hold an answer down in places | Pulls pegs and adds wind | Pegs hold or they do not; a source can half-support | Proposed |
-| `s10` Note-taker | A water filter | Each prompt line stops one kind of fault | Fits filters in a pipe | Filters clog; prompts are ignored | Proposed: extends the built filters |
-| `sOff` Files you already have | An editor with a red pen | Give it the source, and ask for changes marked, not silent | Switches the pen between red and invisible ink, then hunts the change | An editor signs the edit; a tool can say it changed nothing | Proposed |
-| `s15` Verification effort | Airport screening lanes | Check hardest where a miss costs most | Moves staff between lanes | Bags do not argue convincingly | Proposed |
+| `s1` Opening scene | One of the rows below, moved to the top | That row's idea | That row's action | That row's limit | Settled when the lesson's rebuild is planned (DW-367) |
+| `sCase` Dana's meeting | Pass it down the line | Each hand-off keeps the general and drops the specific | Sets the number of hands and reads what arrives; every hand drops the same kind of detail | The party game mishears at random; a summary's loss is systematic | Accepted |
+| `s4` Retrieval | The dog that fetches by smell | Search returns what is worded alike, not what is current or right | Rewords the question; the dog brings different papers | A person could read the date on the letter; neither the dog nor similarity can | Accepted |
+| `s6` Grounding | The sat-nav with an old map | Two failures remain: an old source, and a good source misread | Sets the date of the map and drives, then drives again on a current one | A sat-nav follows its map; a model can add a road that is on no map | Accepted |
+| `s10` Note-taker | Autocorrect | A note-taker writes the likely thing, not the said thing; each rule stops one kind of fault | Switches on three of five rules and types again | Autocorrect obeys a switch; a model can ignore a rule | Accepted |
+| `sOff` Files you already have | Spot the difference, with the real letter | A silent edit is nearly impossible to find; ask for changes marked | Hunts three edits by eye, then marks them; one was never asked for | The page holds both versions; with a real file you have that only if you asked | Accepted |
+| `s15` Verification effort | The blind-spot light in the side mirror | A citation is a handle to pull, and it also reads as finished work | Chooses "glance" or "go on the light" six times; shown after the first vote, with both safety figures | It is flipped: a dark light feels safe, a present footnote feels safe. And the light makes driving safer overall | Accepted |
 
 ## Session 4
 
 | Section | Familiar thing | AI idea | The learner | Breaks at | Status |
 |---|---|---|---|---|---|
-| `s0` Opening scene | To choose: the session's strongest row below, moved up | That row's idea | That row's action | That row's limit | Proposed: the big scene opens the lesson (`LESSON-DESIGN.md` §4) |
-| `sCase` Luis's file | A masquerade: the mask and the guest list | Pseudonymized is not anonymous | Swaps masks, then finds the list | Guests recognize a walk; so does data | Proposed |
-| `s1` The rules | A shared kitchen with three owners | Several rules cover one act | Cooks one meal and sees whose rules it touched | Owners can settle it by talking | Proposed |
-| `sRSP` Breach clocks | Two egg timers | 30 days and 72 hours start differently | Turns each timer at the right event | Verify every clock before class | Proposed |
-| `s7` The record | A recipe another cook can repeat | Prompt, model, date, output | Hands the card over with a line missing | The same recipe still varies a little here | Proposed |
-| `s5` Hidden instructions | A forged note in a stack of mail | Text the model reads can command it | Holds a page to the light | A mail clerk would find it odd | Proposed: carries the built hidden sheet |
-| `s9` Firm policy | A fence with a loose board | A clause holds only if it can be checked | Leans on each board | A fence does not need reading | Proposed: extends the built clauses |
+| `s0` Opening scene | One of the rows below, moved to the top | That row's idea | That row's action | That row's limit | Settled when the lesson's rebuild is planned (DW-367) |
+| `sCase` Luis's file | Who in a small town is Client A? Faces turn away as clues are left in | A file with the name replaced can still point to one person | Chooses which details stay and watches how many faces are left | The board has a few faces; real data narrows millions, with lists you cannot see | Accepted |
+| `s1` The rules | One party, three rulebooks | Several existing rules can cover one act | Taps what happened and predicts which rulebooks it touches | Neighbours settle things by talking; a regulator reads the record | Accepted |
+| `sRSP` Two clocks | A lost bank card, as a short opener only | Two clocks bind two parties, and each starts on becoming aware | Chooses when to phone the bank, then marks the two real clocks on a plain timeline | The lost card has one person and one clock | Accepted |
+| `s7` The record | The receipt at the returns desk | A record needs the prompt, the model, the date and the output | Taps the missing part that gets the return refused | A return goes through or it does not; a full record makes a re-run possible, not identical | Accepted |
+| `s5` Injection | A fake message from "your boss", read by the assistant | Whoever writes a document can try to command the assistant that reads it | Sets what the assistant may do, then asks it to summarize the inbox | You would phone your boss; the assistant has nobody to phone | Accepted |
+| `s9` Firm policy | No comparison, by the instructor's choice | A clause holds only if someone could check it | Reads six clauses beside what an examiner could check: a plain module with one graphic | Not a comparison | Accepted |
 
 ## Session 5
 
 | Section | Familiar thing | AI idea | The learner | Breaks at | Status |
 |---|---|---|---|---|---|
-| `s0` Opening scene | To choose: the session's strongest row below, moved up | That row's idea | That row's action | That row's limit | Proposed: the big scene opens the lesson (`LESSON-DESIGN.md` §4) |
-| `sCase` The Parks' page | A favorite recipe after the oven is replaced | A model change shifts results quietly | Swaps the oven and tastes again | An oven change is something you notice | Proposed |
-| `s1` Retirement | A lease with an end date | Models are retired on a schedule | Moves in and out along a calendar | A lease can be renewed | Proposed |
-| `s5` Felt faster | A back road that feels quicker | Felt speed is not measured speed | Drives both and reads the clock | Traffic changes; so do tools | Proposed: carries the built race |
-| `s7` Eight moments | A duet | Which part is yours and which is the tool's | Takes or gives each phrase | A duet partner listens | Proposed |
+| `s0` Opening scene | One of the rows below, moved to the top | That row's idea | That row's action | That row's limit | Settled when the lesson's rebuild is planned (DW-367) |
+| `sCase` The Parks' page | Your phone updated overnight | The tool you use may change with none of your steps changed; a saved test shows it | Runs three daily tasks before and after, and finds what changed | A phone tells you it updated; a chat product may not | Accepted |
+| `s1` Retirement | No comparison, by the instructor's choice | Every model has an end date | Marks which of a firm's tools are hit, and when, on a plain calendar | Not a comparison | Accepted |
+| `s5` Measure it | Two shelves, with and without the instructions | A tool is sometimes faster and sometimes a waste of time, so time it | Guesses the time, builds a shelf and a wardrobe each way, reads the clock | Instructions do not improve each year; the tools do | Accepted |
+| `s7` Eight moments | No comparison, by the instructor's choice | Which part a tool can draft, and which is only yours | Sorts eight moments of the Parks' meeting | Not a comparison | Accepted |
 
 Discussions, polls, worksheets and administrative sections need no scene unless one makes the argument sharper. As of 2026-12-25 those are Session 0.1 `s9` to `s11`, Session 2 `s12`, Session 3 `s16`, Session 4 `sD` and Session 5 `sE5`. Every other core section has a row above.
