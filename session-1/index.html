@@ -6674,7 +6674,7 @@ var Frame=(function(){
   <div class="fr-stage"><canvas class="fr-cv" role="img" aria-label="An open hatchback at a curb with eight labeled boxes beside it."></canvas>
     <p class="fr-flat">This browser cannot draw the scene. The live line below says what it shows.</p>
     <p class="fr-t">One car. Eight boxes. Three fit.</p>
-    <p class="fr-say" role="status" aria-live="polite">Load what most changes her tax bill, most important first.</p>
+    <p class="fr-say" role="status" aria-live="polite">Load what most changes her federal estate tax, most important first.</p>
     <div class="chiplist" id="caseFacts" role="group" aria-label="Eight facts about Frances. Select three in rank order."></div>
     <button type="button" class="cr-tag" id="crTag">0 of 3 loaded</button><b id="caseRanked" hidden>0</b>
   </div>
@@ -7282,7 +7282,7 @@ A divorced woman with two adult children. Stocks and bonds: $28 million. Rental 
     </div>
   </details>
 
-  <p class="pull">Confident tone is not a claim about confidence. It is the output of the scoring rule.</p>
+  <p class="pull">A model graded like this exam learns to guess.</p>
 
   <div class="talk"><span class="th">The planning version</span>Say the estate tax exemption for a death in 2027. <button type="button" class="btn ghost mini" id="rmdShow" aria-expanded="false" aria-controls="rmdKey">Show the IRS figure</button> <span class="hidden" id="rmdKey"><b>$15,480,000</b>. <span class="conf h" data-src="src-rp-2026-35" data-fact="estate-exemption-2027">H</span> It changes every year, and until 2025 the law said it would drop back to $5 million, plus inflation, in 2026 <span class="conf h" data-src="src-irs-estate-faq" data-fact="estate-exemption-old-law">H</span>. A model has read all of those amounts.</span></div>
 
@@ -7592,7 +7592,7 @@ A divorced woman with two adult children. Stocks and bonds: $28 million. Rental 
   <div class="lift-c" id="lc-desk"><div class="lift-in">
 
    <article><h4>It cannot feel a gap</h4><p>With no paper in the light it still answers, and fills the space with something usual, such as the children. The sentence reads like one copied from a form.</p></article>
-   <article><h4>What was in the light</h4><svg class="lg" id="dkMini" viewBox="0 0 304 148" role="img" aria-label="Which papers are in the light"></svg><p>This card follows your desk.</p></article>
+   <article><h4>What was in the light</h4><svg class="lg" id="dkMini" viewBox="0 0 304 148" role="img" aria-label="Which papers are in the light"></svg><p>This card follows your desk. A real window holds about 1 million tokens, far more than three papers <span class="conf h" data-src="src-models" data-fact="claude-context-window">H</span>. What is usually missing is a page nobody attached.</p></article>
    <article><h4>The yellow card</h4><p>One standing instruction, and a guess becomes a question. Account instructions go into every new chat; a project’s stay in the project <span class="conf h" data-src="src-personalization">H</span>. You write yours below.</p></article>
    <article><h4>Where the lamp stops</h4><p class="brk">A new assistant would come and ask for the missing page. A model asks only if you told it to.</p></article>
   </div></div></div>
@@ -7781,7 +7781,7 @@ A divorced woman with two adult children. Stocks and bonds: $28 million. Rental 
       <div class="ci">
         <label><input type="checkbox" id="closeH0">My answer gives Frances her bill (about $9.8 million) and a way to shrink it</label>
         <label><input type="checkbox" id="closeH1">My answer says what I still cannot conclude (that it is right, or that a second run would match)</label>
-        <label><input type="checkbox" id="closeH2">My answer names the part of the machine that is the reason (the sampler: it draws, nothing is checked)</label>
+        <label><input type="checkbox" id="closeH2">My answer names what in the machine is the reason (it scores what is likely and checks nothing; the sampler draws)</label>
       </div>
       <div class="row"><button type="button" class="btn ghost mini" id="closeMark">Count the parts</button></div>
       <div class="readout" id="closeGap" role="status" aria-live="polite"><span class="nil">Tick what your answer carries, then count.</span></div>
@@ -9273,13 +9273,13 @@ function kRow(ans,tag){
 function kVerdict(){
   var o=$('kalaiOut');o.className='readout on';
   if(KLIVE.length<3){
-    o.innerHTML='<span class="cz">Result \u00b7 captured</span>Three attempts, three different dates, all wrong \u2014 from a prompt that said to answer only if it knew. You now know why: the sampler drew from a distribution over plausible dates and no step checked anything.';
+    o.innerHTML='<span class="cz">Result \u00b7 captured</span>Three attempts, three different dates, all wrong \u2014 from a prompt that said to answer only if it knew. Two causes. No step checked a date, so all three could be wrong. The sampler drew from a list of plausible dates, so the three could differ.';
     G9.k=1;checkG9();return}
   var seen={},n=0;
   KLIVE.forEach(function(a){var k=a.toLowerCase().replace(/[^a-z0-9]/g,'');
     if(!seen[k]){seen[k]=1;n++}});
   if(n>1){
-    o.innerHTML='<span class="cz">Result \u00b7 live</span>'+n+' different answers from three identical prompts. Nothing changed between the runs \u2014 not the model, not a word of the prompt, not a setting. The sampler drew from a distribution over plausible dates and no step checked anything. That is the mechanism, observed on your own screen rather than described to you.';
+    o.innerHTML='<span class="cz">Result \u00b7 live</span>'+n+' different answers from three identical prompts. Nothing changed between the runs \u2014 not the model, not a word of the prompt, not a setting. The sampler drew each one from a list of plausible dates, which is why they differ. No step checked any of them, which is why a date can be wrong.';
   }else{
     o.innerHTML='<span class="cz">Result \u00b7 live</span>Three identical answers. Sampling did not switch off \u2014 the distribution was sharp enough that the same token won every draw. Now go and check the date. If it is wrong, you have just met the harder failure: confident, reproducible and false. <b>Reproducibility is not correctness</b>, and a stable wrong answer is precisely the one that survives being asked twice.';
   }
@@ -9887,7 +9887,7 @@ Fresh('t-s15',{panel:true,roots:['#doneLine'],run:function(){var go=$('closeGo')
   var shown=false;
   var K0='Frances, for a death in 2027 the bill is about $9.8 million: 40% of what is above the exemption. Giving Nora and Paul $20,000 each, every year for ten years, would take about $160,000 off a later bill. How much more to give is yours to decide.',
       K1='If a model had written that, you could not conclude that the number is right, or that a second run would give the same one.',
-      K2='The reason is the sampler: the model drew a likely continuation from a probability distribution, and no step looked anything up or checked it.';
+      K2='Two parts of the machine are why. The model scores what is likely and no step checks it, so the answer can be wrong. The sampler then draws from those scores, so a second run can differ.';
   function key(made){shown=true;var o=$('closeOut');o.className='readout on';
     o.innerHTML='<span class="cz">'+(made?'Your answer is locked. The key':'The key, shown without an answer')+'</span><span id="closeK0">'+K0+'</span> <span id="closeK1">'+K1+'</span> <span id="closeK2">'+K2+'</span>';
     $('closeAns').readOnly=true;go.disabled=true;if(made)$('closeSelf').classList.remove('hidden');done()}
@@ -9906,7 +9906,7 @@ Fresh('t-s15',{panel:true,roots:['#doneLine'],run:function(){var go=$('closeGo')
     var f=$('closeH0').checked,a=$('closeH1').checked,b=$('closeH2').checked,n=(f?1:0)+(a?1:0)+(b?1:0),msg;
     if(n===3)msg='All three. You answered your client, and you know what to check before you send it.';
     else if(a&&b)msg='You know what the machine cannot promise. Now give Frances her answer: the bill, and one way to shrink it.';
-    else if(a)msg='You have the what. Add the why: the sampler draws from a ranked list and no step checks the draw.';
+    else if(a)msg='You have the what. Add the why: the model scores what is likely and no step checks it; the sampler draws, so a second run can differ.';
     else if(b)msg='You have the why. Say what follows: you cannot conclude the number is right, or that it would come back the same.';
     else if(f)msg='Frances has her answer. Add what a model\'s version of it could not settle, and why.';
     else msg='Read the key, close it, and write the missing parts once more. Then go to Session 2.';
@@ -9960,7 +9960,7 @@ function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
    answer's score, which does. The five weights are illustrative; every width, count and bar is computed. ---- */
 (function(){
   var P=[.38,.24,.17,.13,.08],LAB=[['Yes,','it was cut in half'],['No,','the cut was canceled'],['It depends','on the state'],['Yes,','to about $7 million'],['No,','there is no limit now']],
-    G=[[0,3],[2],[1,4]],ORD=[0,3,2,1,4],Tm=1.3,doc=0,lift=0,stage=0,mk=null,geo,drops=[],sc=null,FN='"Bricolage Grotesque",system-ui,sans-serif';
+    G=[[0,3],[2],[1,4]],ORD=[0,3,2,1,4],Tm=1.3,doc=0,lift=0,stage=0,tried=[0,0],mk=null,geo,drops=[],sc=null,FN='"Bricolage Grotesque",system-ui,sans-serif';
   function shares(T){T=T||Tm;var l=P.map(function(p,j){return Math.log(p)/T+(j===1?lift*7/T:0)}),m=Math.max.apply(null,l),e=l.map(function(v){return Math.exp(v-m)}),s=e.reduce(function(a,b){return a+b});return e.map(function(v){return v/s})}
   function whole(ps){var f=ps.map(function(p){return Math.floor(p*100+1e-9)}),left=100-f.reduce(function(a,b){return a+b});ps.map(function(p,i){return [p*100-f[i],i]}).sort(function(a,b){return b[0]-a[0]}).slice(0,left).forEach(function(e){f[e[1]]++});return f}
   function bez(a,b){var d=(b[0]-a[0])*.5;return [a,[a[0]+d,a[1]],[b[0]-d,b[1]],b]}
@@ -9988,12 +9988,14 @@ function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
     judge(F,c);if(mk){var J=stage===2?1:0,q=g.por?24:34,m=mk.nextElementSibling,bh=tight?40:76,ty=g.y[J]-(tight?20:g.por?32:38);mk.style.cssText='left:'+(g.sea+q-10)+'px;top:'+ty+'px;width:'+(W-g.sea-q+5)+'px;height:'+bh+'px';m.style.left=(g.sea+q-34)+'px';m.style.top=ty-22+'px'}}
   function judge(F,c){/* the words follow the river: without the page they say what the heat shows, with it what the source did */
     var ns=doc?(c[1]>=90||stage===2?2:c[0]===100?stage:0):c[0]===100?1:0;
+    if(ns===2){if(stage!==2)tried=[0,0];if(Tm>=1.2)tried[0]=1;if(Tm<=.6)tried[1]=1;
+      F.say(tried[0]&&tried[1]?'Hot or cold, the page’s answer stays in front. Heat only changed how many agree.':'The page gives $15,480,000 for 2027. Now try to break it: '+(tried[1]?'turn it hot.':'make it cold.'))}
     if(ns===stage)return;stage=ns;
     mk=stamp(F,ns===1?'no':ns===2?'ok':'','',ns===1?{name:'Yes, it was cut in half',why:'Cold sends every run down the widest channel, and here the usual answer is false. The cut was canceled, so 100 matching answers are 100 wrong ones.',head:'All 100 are wrong'}
       :{name:'No, the cut was canceled',why:'The 2027 IRS page adds to the true answer’s score, so the river moves there. Temperature never does that: it only narrows or spreads what is already in front.',head:'Right'});
     if(!ns){F.title(T0);F.say(Y0)}
     else if(ns===1){F.title('All 100 agree. All 100 are wrong.');F.say('Cold makes answers match. It does not make them true. Now put the IRS page in the ground.')}
-    else{F.title('A source moves the river. Heat only spreads it.');F.say('The page gives $15,480,000 for 2027. Now try to break it: turn it hot again.')}}
+    else{F.title('A source moves the river. Heat only spreads it.')}}
   var F=Frame('river',{fit:fit,draw:draw,live:true,tick:function(dt){lift+=(doc-lift)*Math.min(1,dt*2.2);if(Math.abs(doc-lift)<.002&&lift!==doc){lift=doc;text()}
       drops.forEach(function(d,i){d.t+=dt*.55*d.v;if(d.t>=2.98)drops[i]=spawn()})},
     lift:function(u){if(u>.02&&!sc)land();if(u>.02&&sc)sc.draw()}});
@@ -10140,7 +10142,7 @@ function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
     if(done){if(over){F.title('The trunk is full.');F.say('Click a box in it to take it out, then load this one.');return}F.title(['None','One','Two','All three'][g]+(g===3?' set the bill.':' of three set'+(g===1?'s':'')+' the bill.'));
       F.say(g===3?'Her IRA form is still on the curb. The shut trunk never said so.':(m===1?'The one you missed is':'The '+m+' you missed are')+' red on the curb. Click an “i” to see why.');return}
     F.title(c===3?'Three in. Five on the curb.':'One car. Eight boxes. Three fit.');
-    F.say(c===3?(over?'Three is all it holds. Drag one out to swap it.':'Shut the trunk, then look at the curb.'):full?'It still has room. Load '+(3-c)+' more.':'Load the three that most change her tax bill, most important first.')}
+    F.say(c===3?(over?'Three is all it holds. Drag one out to swap it.':'Shut the trunk, then look at the curb.'):full?'It still has room. Load '+(3-c)+' more.':'Load the three that most change her federal estate tax, most important first.')}
   function moveAll(){if(ob.length)ob.forEach(function(o,i){var s=spot(i);if(Math.abs(o.position.x-s[0])+Math.abs(o.position.z-s[2])>.05)F.move(o,{x:s[0],y:s[1],z:s[2],s:rk(i)<0?1:.86,hop:1.1},560)});words();F.dirty()}
   bs.forEach(function(b,i){handle(F,b,{move:function(e){var v=F.onPlane(e,2.2);if(v){if(ob[i].userData.stop)ob[i].userData.stop();ob[i].position.set(v.x,2.2,v.z);F.dirty()}},
       drop:function(){var q=ob[i].position,inn=Math.abs(q.x-F.car.position.x)<3.4&&q.z<(F.tall?4.6:5.6)&&q.z>-9;if(inn!==(rk(i)>=0)&&!(inn&&n()>=3))b.click();else moveAll()}})});
@@ -10191,7 +10193,9 @@ function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
   function words(){end=s2i>=S2.length;F.el.classList.toggle('cn-end',end);
     /* only the name is marked: her file settles who is on the form, and nothing after it */
     var i=s2idx[0],nm=end?S2[0][i][0]:'',ok=i===S2TRUE[0];mk=stamp(F,!end?'':ok?'ok':'no',nm,{name:nm,why:ok?'The form names Joan. You steered there; left alone, the water prefers her children.':'The form names her sister, Joan. Nothing on the river checks the form, so a wrong name paddles just as smoothly.',head:ok?'Right name':'Not the name on the form'});
-    if(end){F.title('Every fork looked easy.');F.say('The easiest way down reads smoothly, and it is false.')}
+    if(end){var easy=s2idx.every(function(k){return k===0}),so=s2idx.every(function(k,r){return k===S2TRUE[r]});
+      F.title(easy?'The widest channel, six times.':so?'The true sentence. You steered it.':'Every fork looked easy.');
+      F.say(easy?'It reads smoothly, and it is false.':so?'The water never checked. You knew what the form says.':'It reads smoothly, and nothing on the river checked it.')}
     else if(s2i===0){F.title('The water never checks the form.');F.say('Pick a channel. Six forks make the sentence.')}
     else{F.title('');F.say('No paddling back up. Each fork depends on the last.')}}
   var was=s2draw;s2draw=function(){var i=s2i,n=all('.drow',host).length;was();rows();var k=s2i;
@@ -10383,7 +10387,7 @@ function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
     if(Q[at]!==i){miss=i;flag(F,bt[i],'no',{name:OB[i].n,why:'You worked this one as “'+OB[i].i.replace(/^./,function(c){return c.toLowerCase()})+'”. '+W[i]});if(o)F.tween(420,function(k){o.rotation.z=Math.sin(k*Math.PI*4)*.12*(1-k)});F.say('Not that one. Think of what you did with it.');return}
     done[i]=1;at++;bt[i].classList.add('done');bt[i].innerHTML='<b>'+OB[i].n+'</b> '+OB[i].i;flag(F,bt[i],'ok',{name:OB[i].n,why:W[i]});
     if(o)F.tween(620,function(k){o.position.y=pos[i][1]+Math.sin(k*Math.PI)*.7;o.rotation.y=k*Math.PI*2});
-    F.say('Yes. But: '+OB[i].b);ask()}
+    F.say(OB[i].n+', yes. But '+OB[i].b.replace(/^./,function(c){return c.toLowerCase()}));ask()}
   function ask(){if(at>=Q.length){F.title('Seven things you already knew.');return}F.title('Which one was \u201c'+OB[Q[at]].i.replace(/^./,function(c){return c.toLowerCase()})+'\u201d?')}
   Fresh.scene('shelf',function(t,say){at=0;miss=-1;done=[];bt.forEach(function(b,i){Mark.off(b);b.classList.remove('done');b.textContent=OB[i].n;if(ob[i]){ob[i].rotation.set(0,0,0)}});F.say(say);ask()});
   ask()})();
