@@ -80,7 +80,7 @@ Each poll has a decision rule keyed to its distribution in the polls file. Launc
 
 ## Appendix sections you may select live
 
-To add one section, press Appendix in the top bar and press Add beside it, or click its title to add it and go to it. It joins the lesson after the core section it follows, and the panel adds up the minutes. "Take out" on the section returns you to the core. The picker beside it sets the whole lesson: Core 60, Standard 93, Advanced 102 minutes. Forty-two appendix minutes in all, by the December 2026 measure. Tiers are the page's. Each appendix section now opens with a short commit-then-reveal task and ends with a link back to the core section it follows.
+To add one section, press Appendix in the top bar and press Add beside it, or click its title to add it and go to it. It joins the lesson after the core section it follows, and the panel adds up the minutes. "Take out" on the section returns you to the core. Drag a section by the three lines at its left to change the order, or to put it after another core section; the lesson follows when you let go. Labels such as A1 stay with their sections. "Reset order" puts them back. The order is lost on reload, so set it after opening the page for class. The picker beside it sets the whole lesson: Core 60, Standard 93, Advanced 102 minutes. Forty-two appendix minutes in all, by the December 2026 measure. Tiers are the page's. Each appendix section now opens with a short commit-then-reveal task and ends with a link back to the core section it follows.
 
 | Id | Section | Mins | Tier | Follows | Reach for it when |
 |---|---|---|---|---|---|

@@ -40,11 +40,22 @@ section.slide.apx .body>.eyebrow{display:none}
 #apSeg small{display:block;font-size:12px;font-weight:500;color:var(--muted)}
 #apSeg button.on{background:var(--primary);color:#fff}#apSeg button.on small{color:#fff}
 @media(max-width:1100px){.ap-h #apSeg{display:flex}}
-.ap-l{flex:1;overflow:auto;padding:4px 22px 20px}
+.ap-l{flex:1;overflow:auto;padding:4px 22px 20px;position:relative}
 .ap-l h3{margin:20px 0 2px;font-size:14px;font-weight:600;letter-spacing:0;color:var(--muted)}
 /* each section is a card with an Add button; a card that is in the lesson is highlighted, border and all */
-.ap-r{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;margin:8px 0;padding:10px 12px 10px 14px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.ap-r{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin:8px 0;padding:10px 12px 10px 4px;border:1px solid var(--line);border-radius:12px;background:#fff}
 .ap-r:has([aria-checked=true]){border-color:var(--primary);background:#EAF6F3;box-shadow:inset 0 0 0 1px var(--primary)}
+/* the handle: three lines. The row lifts while it is held, and an empty group says it can take one */
+.ap-g{all:unset;box-sizing:border-box;width:32px;height:44px;border-radius:8px;cursor:grab;touch-action:none;background:linear-gradient(#728098,#728098) 50% 16px/16px 2px no-repeat,linear-gradient(#728098,#728098) 50% 21px/16px 2px no-repeat,linear-gradient(#728098,#728098) 50% 26px/16px 2px no-repeat}
+.ap-g:hover{background-color:#E3E8F0}
+.ap-g:focus-visible{outline:3px solid var(--primary)}
+.ap-r.drag{position:relative;z-index:2;box-shadow:0 10px 26px rgba(19,32,58,.26);border-color:var(--primary)}
+.dragging,.dragging *{cursor:grabbing!important;user-select:none;-webkit-user-select:none}
+.ap-l h3:has(+h3)::after,.ap-l h3:last-child::after{content:"Drag a section here";display:block;margin:8px 0;padding:13px;border:1px dashed #A9B4C6;border-radius:12px;font-weight:500;text-align:center}
+.ap-u{min-height:36px;margin:-4px 8px -4px 0;padding:0 14px;border:1px solid #CFD6E2;border-radius:99px;background:#fff;color:var(--primary);font:600 14px/1 var(--font-ui);cursor:pointer}
+.ap-u:hover{border-color:var(--primary)}
+.ap-u:disabled{border-color:var(--line);color:#6B7688;cursor:default}
+.ap-say{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
 .sw{all:unset;box-sizing:border-box;position:relative;flex:none;width:94px;height:44px;cursor:pointer}
 .sw::before{content:"Add";position:absolute;inset:3px 0;box-sizing:border-box;padding-left:40px;border:1px solid #CFD6E2;border-radius:10px;background:#fff;font:600 15px/36px var(--font-ui);color:var(--primary);transition:background-color .15s,border-color .15s}
 .sw::after{content:"";position:absolute;left:18px;top:16px;width:12px;height:12px;background:linear-gradient(var(--primary),var(--primary)) 50%/2px 100% no-repeat,linear-gradient(var(--primary),var(--primary)) 50%/100% 2px no-repeat}
@@ -76,5 +87,5 @@ section.slide.apxdiv{padding:0 0 44px;border:0}
 #outline .ol-a:hover{border-color:var(--primary);color:var(--primary)}
 #outline .ol-a em{font-size:14px;font-style:normal;font-weight:500;color:var(--muted)}
 .class-view .ap-b,.class-view .ap-b button,.class-view :is(.ap-h p,.ap-l h3,.ap-f,.ap-r a.apxcard .ac){font-size:18px}
-.class-view .ap-r a.apxcard b{font-size:20px}.class-view .sw{width:112px}.class-view .sw::before{font-size:18px}.class-view :is(.ap-h h2,.ap-f b){font-size:26px}
+.class-view .ap-r a.apxcard b{font-size:20px}@media(max-width:480px){.class-view .ap-r a.apxcard b{font-size:17px}.class-view .ap-r a.apxcard .ac{font-size:15px}.class-view .sw{width:96px}.class-view .sw::before{font-size:16px}}.class-view .ap-u{font-size:16px}@media(min-width:481px){.class-view .sw{width:112px}.class-view .sw::before{font-size:18px}}.class-view :is(.ap-h h2,.ap-f b){font-size:26px}
 @media print{#apxPanel,.ap-b button,section.slide.apxdiv{display:none!important}}

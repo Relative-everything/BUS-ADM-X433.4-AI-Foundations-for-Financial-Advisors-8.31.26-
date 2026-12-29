@@ -7,6 +7,8 @@
      .ap-b button                   "Take out", in the head of each
      #apxPanel                      the panel, with one .ap-r row for each section
      .ap-end .btn                   the last row of the lesson
+   A row can be dragged by its handle, or moved with the arrow keys, and the lesson and the outline follow. Reset order
+   puts the ten back. The order, like the rest, clears on reload.
    A lesson opens on Core. Standard holds the foundational and standard sections, Advanced holds all of them. */
 (function(){
   "use strict";
@@ -35,7 +37,7 @@
     function land(s,block){var h=s.querySelector('h1,h2');function at(){s.scrollIntoView({block:block,behavior:'instant'})}
       at();requestAnimationFrame(function(){requestAnimationFrame(at)});return h}
     function focus(h){if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}
-    function back(s){return land(document.getElementById(s.getAttribute('data-insert-after')),'end')}
+    function back(s){return land(secs.filter(function(x){return apx.indexOf(x)<0&&(x.compareDocumentPosition(s)&4)}).pop(),'end')}
     function go(s){on[s.id]=1;paint();focus(land(s,'start'))}
     function paint(){
       var live=apx.filter(function(s){var y=!!on[s.id];s.classList.toggle('in',y);sw[s.id].setAttribute('aria-checked',y?'true':'false');return y}),all=cm+mins(live),name='';
@@ -69,9 +71,56 @@
     window.addEventListener('hashchange',hash);
     /* the way in from the outline, put back each time outline.js lists the sections again */
     var ol=document.getElementById('outline');
-    function row(){if(ol.querySelector('.ol-a')||!ol.children.length)return;var b=document.createElement('button');b.type='button';b.className='ol-a';b.innerHTML='Appendix <em>'+apx.length+' optional</em>';
+    function row(){if(!ol.children.length)return;relist();if(ol.querySelector('.ol-a'))return;var b=document.createElement('button');b.type='button';b.className='ol-a';b.innerHTML='Appendix <em>'+apx.length+' optional</em>';
       b.addEventListener('click',function(){var t=document.getElementById('outlineToggle');ol.classList.remove('open');if(t)t.setAttribute('aria-expanded','false');btn.focus({preventScroll:true});open(true)});ol.appendChild(b)}
     if(ol){new MutationObserver(row).observe(ol,{childList:true});row()}
-    paint();hash();window.addEventListener('load',hash)}
+    /* the order. The list in the panel is the one record of it: headings are core sections, and a row's section stands
+       after the heading it is under */
+    var L=P.querySelector('.ap-l'),first=[].slice.call(L.children),core=null,moved=false,say=document.createElement('p'),undo=document.createElement('button');
+    first.forEach(function(e,i){if(e.tagName==='H3')e.core=named(first[i+1].querySelector('a').getAttribute('href')).getAttribute('data-insert-after')});
+    function title(r){return r.querySelector('.ac').textContent.split(' ')[0]}
+    say.className='ap-say';say.setAttribute('aria-live','polite');P.appendChild(say);
+    undo.type='button';undo.className='ap-u';undo.textContent='Reset order';P.querySelector('.ap-x').before(undo);
+    function apply(){keep(function(){var at=null;
+        [].forEach.call(L.children,function(e){if(e.tagName==='H3'){at=document.getElementById(e.core);return}
+          var s=named(e.querySelector('a').getAttribute('href'));if(at.nextElementSibling!==s)at.after(s);at=s});
+        secs.sort(function(a,b){return a.compareDocumentPosition(b)&4?-1:1});
+        moved=first.some(function(e,i){return L.children[i]!==e});undo.disabled=!moved;paint()})}
+    function place(r){var h=r;while(h.tagName!=='H3')h=h.previousElementSibling;say.textContent=title(r)+' is now number '+([].indexOf.call(L.querySelectorAll('.ap-r'),r)+1)+' of '+apx.length+', '+h.textContent.toLowerCase()}
+    undo.addEventListener('click',function(){first.forEach(function(e){L.appendChild(e)});apply();say.textContent='The sections are in their first order';P.querySelector('.ap-x').focus({preventScroll:true})});
+    /* outline.js lists the sections in the order it first met them, and marks the place by that order; set both right */
+    function relist(){if(!moved)return;var l=secs.map(function(s){return ol.querySelector('a[href="#'+s.id+'"]')}).filter(Boolean),now=[].slice.call(ol.querySelectorAll('a'));
+      if(l.some(function(a,i){return a!==now[i]})){var end=ol.querySelector('.ol-a');l.forEach(function(a){ol.insertBefore(a,end)})}
+      mark()}
+    function mark(){if(!moved||!ol)return;var c=secs[0],done=0,before=true,m=document.getElementById('olMin'),i=document.getElementById('olBar');
+      secs.forEach(function(s){if(s.offsetParent&&s.getBoundingClientRect().top<=140)c=s});
+      secs.forEach(function(s){if(s===c)before=false;if(before&&apx.indexOf(s)<0)done+=mins([s])});
+      [].forEach.call(ol.querySelectorAll('a'),function(a){if(a.getAttribute('href')==='#'+c.id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
+      if(m)m.textContent=done+' of '+cm+' core min';if(i)i.style.setProperty('--pct',Math.round(100*done/cm)+'%')}
+    window.addEventListener('scroll',function(){requestAnimationFrame(mark)},{passive:true});
+    /* one step up or down the list; the first heading stays first. The neighbour is what moves: a row that left the page
+       for a moment would drop the pointer or the finger holding it */
+    function step(r,d){var o=d<0?r.previousElementSibling:r.nextElementSibling;if(!o||o===first[0])return false;if(d<0)r.after(o);else r.before(o);return true}
+    function drag(r,h){
+      var y,off,was,run=0,py;
+      function mid(e){return e.offsetTop+e.offsetHeight/2}
+      function follow(){r.style.transform='translateY('+(py-off-L.getBoundingClientRect().top+L.scrollTop-r.offsetTop)+'px)'}
+      function shift(){var c,o,n=0;do{c=py-off-L.getBoundingClientRect().top+L.scrollTop+r.offsetHeight/2;o=null;
+          if(r.nextElementSibling&&c>mid(r.nextElementSibling))o=step(r,1);else if(r.previousElementSibling!==first[0]&&c<mid(r.previousElementSibling))o=step(r,-1)}while(o&&++n<20);follow()}
+      function roll(){if(!run)return;var b=L.getBoundingClientRect(),v=py<b.top+50?py-b.top-50:py>b.bottom-50?py-b.bottom+50:0;
+        if(v){var t=L.scrollTop;L.scrollTop+=Math.max(-12,Math.min(12,v/4));if(L.scrollTop!==t)shift()}requestAnimationFrame(roll)}
+      function end(keepIt){if(!run)return;run=0;r.classList.remove('drag');P.classList.remove('dragging');r.style.transform='';
+        if(!keepIt)was.forEach(function(e){L.appendChild(e)});else if(was.some(function(e,i){return L.children[i]!==e})){apply();place(r)}}
+      h.addEventListener('pointerdown',function(e){if(e.button||run)return;e.preventDefault();h.focus({preventScroll:true});h.setPointerCapture(e.pointerId);
+        py=e.clientY;off=py-r.getBoundingClientRect().top;was=[].slice.call(L.children);run=1;r.classList.add('drag');P.classList.add('dragging');requestAnimationFrame(roll)});
+      window.addEventListener('pointermove',function(e){if(run){py=e.clientY;shift()}});
+      window.addEventListener('pointerup',function(){end(true)});window.addEventListener('pointercancel',function(){end(false)});
+      h.addEventListener('keydown',function(e){
+        if(run&&e.key==='Escape'){e.preventDefault();e.stopPropagation();end(false);return}
+        var d=e.key==='ArrowUp'?-1:e.key==='ArrowDown'?1:0;if(!d||run)return;e.preventDefault();
+        if(step(r,d)){h.focus({preventScroll:true});r.scrollIntoView({block:'nearest'});apply();place(r)}})}
+    first.forEach(function(r){if(r.tagName==='H3')return;var h=document.createElement('button');h.type='button';h.className='ap-g';h.title='Drag to move';
+      h.setAttribute('aria-label','Move '+title(r)+', up and down arrow keys');r.prepend(h);drag(r,h)});
+    undo.disabled=true;paint();hash();window.addEventListener('load',hash)}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();

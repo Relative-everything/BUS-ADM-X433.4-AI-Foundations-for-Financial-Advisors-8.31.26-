@@ -41,7 +41,7 @@ commit `574bd0f`. Sessions 3, 5 and 4 follow once these two have been played.
 
 ## 2026-12-29 · Session 1's versions and appendix, always in reach
 
-Records in `docs/changes/2026-12-28-version-picker/`; decisions D-540 to D-547. The page before this work is at commit
+Records in `docs/changes/2026-12-28-version-picker/`; decisions D-540 to D-549. The page before this work is at commit
 `1f08580`. Sessions 2 to 5 are unchanged.
 
 ### Session 1
@@ -50,6 +50,8 @@ Records in `docs/changes/2026-12-28-version-picker/`; decisions D-540 to D-547. 
   screens down the page. On a phone or a narrow window, one button shows the version in use and opens the choice.
 - A new Appendix button opens a panel that lists the ten optional sections under the core section each one follows, with an
   Add button for each. One section can now be added on its own, and its card turns green. The panel adds up the minutes.
+- The ten can be dragged into another order, or under another core section, by the three lines at the left of each. The lesson
+  and the outline follow at once, and "Reset order" puts them back. A reload also brings back the first order.
 - Every appendix section has a head that says it is optional and how long it takes, and a "Take out" button.
 - The appendix can also be opened from the outline and from a "Go further" row at the end. The closed row in the middle of
   the lesson and the three time tiles are gone; the minutes are in the bar.

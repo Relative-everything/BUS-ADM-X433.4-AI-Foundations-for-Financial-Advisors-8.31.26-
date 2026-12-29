@@ -670,7 +670,9 @@ content with `data-case-terms` and `data-case-sources`.
 
 **The version picker** (`picker.js`) is in the top bar at all times: Core, Standard (foundational and standard sections),
 Advanced (all), each with its minutes, and an Appendix button that opens a panel with an Add button for each section. A lesson
-opens on Core. At 1100 px and under, one button shows the version and its minutes and opens the panel, which holds both. A link to an appendix section, from anywhere, adds that section
+opens on Core. A row can be dragged by its handle, or moved with the arrow keys: the list in the panel is the one record of the
+order, the sections move in the page to match it, and `picker.js` puts the outline's rows and its place marker in the same order,
+because `outline.js`, which every lesson carries, keeps the order it first read. Nothing is stored. At 1100 px and under, one button shows the version and its minutes and opens the panel, which holds both. A link to an appendix section, from anywhere, adds that section
 alone and goes to it. To give a lesson the picker when it takes the kit:
 
 - add it to `PICKER` in `scripts/build-appendix.mjs`, which then writes the panel, the section heads ("Take out") and the
