@@ -19,13 +19,67 @@ Every H, M and L tag that names a source, in all six lessons, now opens that sou
 A link shows which source a tag names. It does not show that the source supports the sentence. The tag rates the claim and the list rates the source, so the two letters may differ: 38 do, listed in `letters-that-differ.md`.
 
 ## Verification output
-Run 2026-12-29 on the branch with the Session 1 scroll fix merged in.
+Run 2026-12-29 on the branch with `main` at `6601f31` merged in.
 
 ```
-GATE
+build-clients.mjs --check: PASS  every client is in its lesson
+build-lesson-kit.mjs --check: PASS  the lesson kit is current
+test-clients.mjs: PASS  every client matches CLIENTS.md
+test-reset.mjs: PASS  333 of 333 reset checks on 1 lesson(s) at 1366 px
+test-reset.mjs phone: PASS  333 of 333 reset checks on 1 lesson(s) at 390 px
+test-marks.mjs: PASS  2470 of 2470 right-and-wrong checks on session-1 at 1366 px
+test-marks.mjs phone: PASS  2470 of 2470 right-and-wrong checks on session-1 at 390 px
+test-picker.mjs: PASS  test-picker: 730 of 730
+test-tryit.mjs: PASS  every scene is followed by a Try it out
+test-source-links.mjs: PASS  222 of 222 source-link checks
+build-appendix.mjs --check: all generated regions agree with their sections
+build-outline.mjs --check: summary: outline region b60d813a1681 in 6 lessons
+build-scene.mjs --check: PASS  6 lessons carry the same two picture helpers
+test-scene.mjs: PASS  141 of 141 scene checks
+test-play.mjs: PASS  193 of 193 picture checks
+test-lesson-scenes.mjs mouse: PASS  92 of 92 frame checks
+test-lesson-scenes.mjs phone: PASS  99 of 99 frame checks
+test-lesson-scenes.mjs keys: PASS  90 of 90 frame checks
+test-lesson-scenes.mjs flat: PASS  80 of 80 frame checks
+test-frame-scroll.mjs: PASS  no lift handle covers a scene's controls
+verify-scenes.mjs: PASS  every scene is in place
+build-handouts.mjs --check: PASS  session-5-teaching-aid  htm current, pdf current, 2 page(s)
+build-readings.mjs --check: summary: 6 card region(s) across 7 page(s); 0 stale; 17 rows, 0 tentative
+build-sources.mjs --check: 
+inject-sources.mjs --check: every lesson carries the current SOURCES.md block
+build-bibliography.mjs --check: all three generated files are current
+build-unsourced.mjs --check: current       docs/unsourced-claims.md  (0 marked claim(s), 0 not a claim; A16 population 0, hub 0)
+build-changelog.py --check: OK    changelog/index.html matches CHANGELOG.md
+test-build-changelog.py: summary: 4 passed, 0 failed
+facts/build-facts-md.mjs --check: current       facts/FACTS.md
+verify-migration.mjs: summary: 6 passed, 0 failed
+verify-sources.mjs --check: summary: 6 of 6 lessons carry the current SOURCES.md block
+verify-facts.mjs: summary: clean; 24 high-volatility record(s) past their window, advisory until --as-of or --session names the 
+verify-editorial.mjs: summary: 16 rule(s) clean, 0 hard failure(s), 3 advisory
+test-editorial-regions.mjs: summary: 9 passed, 0 failed
+verify-style.mjs: summary: style fence clean
+verify-stamps.mjs: summary: 0 stale (today 2026-12-29)
+test_live_console.js:   137 passed, 0 failed
+verify-browser.mjs: summary: 0 failure(s).
+docs/next-term/checks.mjs: summary: 0 failure(s)
+docs/design/meridian/test-outline.mjs: summary: outline and earned checks behave as checkpoint 3 asks
+validate_lesson.py session-0.1/index.html --minutes 80 --case Doyle: RESULT: PASS (0 fail, 2 warn)
+validate_dom.js session-0.1/index.html: OK    the override label reflects the revealed state
+validate_lesson.py session-1/index.html --minutes 102 --case Doyle: RESULT: PASS (0 fail, 2 warn)
+validate_dom.js session-1/index.html: OK    the override label reflects the revealed state
+validate_lesson.py session-2/index.html --minutes 120 --case Anita: RESULT: PASS (0 fail, 3 warn)
+validate_dom.js session-2/index.html: OK    the override label reflects the revealed state
+validate_lesson.py session-3/index.html --minutes 130 --case Dana: RESULT: PASS (0 fail, 2 warn)
+validate_dom.js session-3/index.html: OK    the override label reflects the revealed state
+validate_lesson.py session-4/index.html --minutes 164 --case Luis: RESULT: PASS (0 fail, 3 warn)
+validate_dom.js session-4/index.html: OK    the override label reflects the revealed state
+validate_lesson.py session-5/index.html --minutes 128 --case Ellen: RESULT: PASS (0 fail, 2 warn)
+validate_dom.js session-5/index.html: OK    the override label reflects the revealed state
+
+53 of 53 commands exited 0.
 ```
 
-`verify-stamps` first reported 5 stale page dates; `--fix` wrote them and it then passed. An earlier full run, with four browser tests at once, failed one frame check ("keys curtain: the picture did not change"). The same tests passed in the two runs since. The page's scene code was not touched.
+An earlier full run, with four browser tests at once, failed one frame check ("keys curtain: the picture did not change"). The same tests passed in every run since. The page's scene code was not touched.
 
 The new test was broken on purpose three ways, in copies: a tag opening the next source, a tag opening nothing, and a tap area that reaches the next line. It failed each time.
 

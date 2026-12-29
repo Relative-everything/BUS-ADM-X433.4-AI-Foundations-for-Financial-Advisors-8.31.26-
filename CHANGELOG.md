@@ -13,7 +13,7 @@ Format: `## YYYY-MM-DD` with changes grouped by session.
 ## 2026-12-29 · All six lessons: a confidence tag opens its source
 
 Records in `docs/changes/2026-12-29-source-links/`; decisions D-596 to D-600; open item DW-363. The pages before this work are
-at commit `a14e323`.
+at commit `6601f31`.
 
 ### All sessions
 
