@@ -65,6 +65,7 @@ for (const [lesson, want] of Object.entries(WANT)) for (const phone of [false, t
     ok((await pb.evaluateAll(l => l.map(x => x.getAttribute('aria-pressed')))).filter(x => x === 'true').length === 1 && await pb.nth(0).getAttribute('aria-pressed') === 'true', me + 'one prediction at a time');
     for (let k = 0; k < f.prompts.length; k++) { const c = p.locator(`${T} .try-c[data-n="${k}"]`); await c.click(); await p.waitForTimeout(120);
       ok(await p.evaluate(() => navigator.clipboard.readText()) === f.prompts[k], me + 'Copy ' + (k + 1) + ' puts its own prompt on the clipboard'); ok(await c.textContent() === 'Copied', me + 'Copy says so'); }
+    if (f.prompts.length > 1) ok(await p.locator(`${T} .try-c[data-n="0"]`).textContent() === 'Copy', me + 'only the last Copy pressed says Copied');
     const i = p.locator(T + ' .try-i'), why = p.locator(T + ' .try-w');
     ok(!(await why.isVisible()), me + 'the reason waits'); await i.focus(); await p.keyboard.press('Enter');
     ok(await why.isVisible() && await i.getAttribute('aria-expanded') === 'true', me + 'the i opens the reason');

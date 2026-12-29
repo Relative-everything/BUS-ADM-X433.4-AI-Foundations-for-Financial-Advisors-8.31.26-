@@ -48,7 +48,7 @@ Say where it breaks, on the page, every time. Analogies teach false things as ef
 3. **The finding.** One sentence, after they act.
 4. **The lift.** The explanation, buried in the object (section 5).
 5. **The real task**, if the section has one, in plain Meridian under the frame.
-6. **Try it out.** The scene's question, put to Claude in the learner's own account: predict, send one short prompt, check. Closed, it is one line.
+6. **Try it out.** The scene's question, put to Claude in the learner's own account: predict, send one short prompt (two when the second is the comparison), check. Closed, it is one line.
 
 It runs the same for both audiences. In class, the instructor plays the scene with the lift closed, lets the room argue, then opens it when they should read. Alone, a learner finds it. There is one page. A class view button enlarges its text and hides small notes; it never hides a scene or a question.
 
@@ -56,7 +56,7 @@ It runs the same for both audiences. In class, the instructor plays the scene wi
 
 **No scene ever waits behind a lock (2026-12-28).** It works on arrival. Where opening it could give away an answer, the question sits beside it as an optional guess. A scene does not freeze when its task is locked.
 
-**Every scene ends in Claude (2026-12-29).** A scene that leaves no question to put to Claude is a game: send it back. The prediction comes before the prompt, so the room commits before it watches. A prompt holds no client name and nothing told in confidence, and a check is a question that works whatever Claude answers. Where a client step already builds a prompt, that prompt is the one. Mechanics: MAINTAINING, *The lesson kit*.
+**Every core section with a scene ends in Claude (2026-12-29).** A scene that leaves no question to put to Claude is a game: send it back. The prediction comes before the prompt, so the room commits before it watches. A prompt holds no client name and nothing told in confidence, and a check is a question that works whatever Claude answers. Where a client step already builds a prompt, that prompt is the one. Mechanics: MAINTAINING, *The lesson kit*.
 
 **Everything resets (2026-12-28).** Every activity and every scene carries the same circular arrow in the same corner. It works before an answer, after a lock and after the key, returns that one thing to how it first loaded, and clears its check in the outline. Session 1 has it; each other lesson gets it when it is rebuilt. Mechanics: MAINTAINING, *The lesson kit*.
 

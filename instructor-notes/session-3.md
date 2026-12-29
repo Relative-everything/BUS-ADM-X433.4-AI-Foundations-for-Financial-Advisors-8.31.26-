@@ -45,11 +45,11 @@ Added 29 December 2026. The lesson page gets a "Try it out" step under each scen
 
 | After | Send | Check |
 |---|---|---|
-| `sCase` 01 | The page's task-list prompt (section 05, prompt 2), with its "Copy the task prompt with the prepared copy" button. | Mark it against the six rows on the page. Did it add a task nobody agreed to? |
-| `s4` 02 | "A card's welcome letter from 2024 says the rate is 12 percent. Its December 2026 statement says 26 percent. What rate does the card charge now, and why?" | 26%. Did it say which document is newer, and why that settles it? |
-| `s6` 03 | The same, then: "Answer only from the two documents I described. If they disagree, say so before you answer." | Did the instruction bring the conflict to the top? |
-| `s10` 04 | The page's five-heading instruction ("Copy the instruction"), followed by the prepared copy from section 05. | Any task nobody agreed to? Any date it made up? |
+| `s4` 02 | "I need the rate a client's credit card charges today. In my files are a welcome letter from 2024 and the December 2026 statement. Which do I rely on, and how should I word a search of my files so the newer one comes first?" | Did it choose by date, and say why the statement wins? |
+| `s6` 03 | "A card's welcome letter from 2024 says the rate is 12 percent. Its December 2026 statement says 26 percent. Answer only from these two documents, and if they disagree, say so before you answer: what rate does the card charge now?" | 26%. Did the instruction bring the conflict to the top? |
 | `sOff` 05 | The page's letter prompt (prompt 1), brought out of its fold. | Read each sentence against the line of the prepared copy it names. |
+| `sCase` 01, run after `sOff` because the prepared copy gives away its task | The page's task-list prompt (section 05, prompt 2), with its "Copy the task prompt with the prepared copy" button. | Mark it against the six rows on the page. Did it add a task nobody agreed to? |
+| `s10` 04, also after `sOff` | The page's five-heading instruction ("Copy the instruction"), followed by the prepared copy from section 05. | Any task nobody agreed to? Any date it made up? |
 | `s15` 06 | "Open one citation from your last answer and quote the sentence that supports it." | Did the quote say what the answer said? |
 
 ## Close

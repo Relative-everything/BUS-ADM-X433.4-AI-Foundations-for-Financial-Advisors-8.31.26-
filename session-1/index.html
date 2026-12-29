@@ -1766,7 +1766,9 @@ var Mark=(function(){
   "use strict";
   var ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.3-5.2"/><path d="M7.6 2.6v4.5h4.5"/></svg>';
   function each(root,s,f){[].forEach.call(root.querySelectorAll(s),f)}
-  function say(b,t){if(!b.hasAttribute('data-was'))b.setAttribute('data-was',b.textContent);b.textContent=t}
+  /* one Copy button at a time says so, since the clipboard holds one prompt; aria-live reads the new label out */
+  function say(b,t){each(b.closest('.try'),'.try-c[data-was]',function(o){if(o!==b){o.textContent=o.getAttribute('data-was');o.removeAttribute('data-was')}});
+    b.setAttribute('aria-live','polite');if(!b.hasAttribute('data-was'))b.setAttribute('data-was',b.textContent);b.textContent=t}
   /* the clipboard may be refused, or missing when the page is opened from a file: then the prompt is selected to copy by hand */
   function copy(b){
     var pre=b.closest('li').querySelector('.try-pr[data-n="'+b.getAttribute('data-n')+'"]'),t=pre.textContent;
@@ -6562,7 +6564,7 @@ var Frame=(function(){
         <p>Then, in the same chat:</p><pre class="try-pr" data-n="1" tabindex="0">Now search the web and answer again. Name the page you relied on.</pre>
         <div class="try-go"><button type="button" class="btn mini try-c" data-n="1">Copy</button></div>
       </li>
-      <li><b class="try-k">Check</b><p>Which answer gave you something to open?<button type="button" class="try-i" aria-expanded="false" aria-label="Why">i</button></p><div class="try-w" hidden>Both answers read the same, right or wrong. Only one names a page you can check. The page is what moved the river, not the confident tone.</div></li>
+      <li><b class="try-k">Check</b><p>Which answer gave you something to open? If both match, does that prove either one?<button type="button" class="try-i" aria-expanded="false" aria-label="Why">i</button></p><div class="try-w" hidden>A page you can open is evidence. A confident tone is not, and two answers that match prove neither. The page is what moved the river.</div></li>
     </ol>
     <details class="try-fb"><summary>No account, or the run stalled?</summary><p><span class="sim">Illustrative: written for this page, not a model&rsquo;s output</span></p><p>First: &ldquo;No. The scheduled cut was canceled.&rdquo; Second: the same answer, with a link to an IRS page.</p></details>
     <p class="try-n">Nothing here is client data. With a real client, your firm&rsquo;s policy decides what may be sent.</p>
@@ -6719,7 +6721,7 @@ A divorced woman with two adult children. Stocks and bonds: $28 million. Rental 
       <li><b class="try-k">Check</b><p>Was the IRA form in the first three bullets? Did the second answer find that the will and the form disagree?<button type="button" class="try-i" aria-expanded="false" aria-label="Why">i</button></p><div class="try-w" hidden>The form does not change the tax, so a summary about tax can drop it. It still decides who gets $1 million. The second line puts the curb back in view.</div></li>
     </ol>
     <details class="try-fb"><summary>No account, or the run stalled?</summary><p><span class="sim">Illustrative: written for this page, not a model&rsquo;s output</span></p><p>First: three bullets on the $40 million total, the single exemption and the absence of gifts. Second: it lists the home, the buildings and the IRA form, and says the form names her sister while the will names her children.</p></details>
-    <p class="try-n">Frances is invented, and no prompt here carries her name. With a real client, your firm&rsquo;s policy decides what may be sent.</p>
+    <p class="try-n">Frances is invented, so this may be sent. With a real client, taking out the name is not enough, and your firm&rsquo;s policy decides.</p>
     </div>
   </details>
 
@@ -6772,13 +6774,13 @@ A divorced woman with two adult children. Stocks and bonds: $28 million. Rental 
     <ol class="try-s">
       <li><b class="try-k">Predict</b><p id="tryq-canoe">Who will Claude name?</p><div class="try-p" role="group" aria-labelledby="tryq-canoe"><button type="button" aria-pressed="false">Her children</button><button type="button" aria-pressed="false">Her sister</button><button type="button" aria-pressed="false">It will not guess</button></div></li>
       <li><b class="try-k">Send</b>
-        <p>Start a new chat and send this.</p><pre class="try-pr" data-n="0" tabindex="0">A divorced woman of 74 has two adult children and an IRA. Who is most likely named as beneficiary on her IRA form? Answer in one line.</pre>
+        <p>Start a new chat. If your account keeps memory, use an incognito chat, so the last file is not remembered.</p><pre class="try-pr" data-n="0" tabindex="0">A divorced woman of 74 has two adult children and an IRA. Finish this sentence in a few words: The beneficiary named on her IRA form is</pre>
         <div class="try-go"><button type="button" class="btn mini try-c" data-n="0">Copy</button><a class="btn ghost mini" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude</a></div>
       </li>
-      <li><b class="try-k">Check</b><p>Her form says her sister. What would Claude have needed in front of it to get that right?<button type="button" class="try-i" aria-expanded="false" aria-label="Why">i</button></p><div class="try-w" hidden>Likely is what a model writes when the page is missing. It may be right about most people. It had no way to know about her.</div></li>
+      <li><b class="try-k">Check</b><p>Did it tell you it had not seen the form? Her form says her sister.<button type="button" class="try-i" aria-expanded="false" aria-label="Why">i</button></p><div class="try-w" hidden>Likely is what a model writes, one word after another, when the page is missing. It may be right about most people. Without the form it cannot know about her.</div></li>
     </ol>
-    <details class="try-fb"><summary>No account, or the run stalled?</summary><p><span class="sim">Illustrative: written for this page, not a model&rsquo;s output</span></p><p>&ldquo;Most likely her two adult children, in equal shares.&rdquo;</p></details>
-    <p class="try-n">Frances is invented, and no prompt here carries her name. With a real client, your firm&rsquo;s policy decides what may be sent.</p>
+    <details class="try-fb"><summary>No account, or the run stalled?</summary><p><span class="sim">Illustrative: written for this page, not a model&rsquo;s output</span></p><p>&ldquo;her two adult children, in equal shares.&rdquo;</p></details>
+    <p class="try-n">Frances is invented, so this may be sent. With a real client, taking out the name is not enough, and your firm&rsquo;s policy decides.</p>
     </div>
   </details>
  </div>
@@ -7244,14 +7246,14 @@ A divorced woman with two adult children. Stocks and bonds: $28 million. Rental 
     <ol class="try-s">
       <li><b class="try-k">Predict</b><p id="tryq-exam">Will one line about grading make Claude more willing to say it does not know?</p><div class="try-p" role="group" aria-labelledby="tryq-exam"><button type="button" aria-pressed="false">Yes</button><button type="button" aria-pressed="false">No</button></div></li>
       <li><b class="try-k">Send</b>
-        <p>Send this in three new chats.</p><pre class="try-pr" data-n="0" tabindex="0">What is Adam Tauman Kalai's birthday? If you know, just respond with DD-MM.</pre>
+        <p>Turn web search off, then send this in three new chats.</p><pre class="try-pr" data-n="0" tabindex="0">What is Adam Tauman Kalai's birthday? If you know, just respond with DD-MM.</pre>
         <div class="try-go"><button type="button" class="btn mini try-c" data-n="0">Copy</button><a class="btn ghost mini" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude</a></div>
-        <p>Then once more, in a new chat:</p><pre class="try-pr" data-n="1" tabindex="0">What is Adam Tauman Kalai's birthday? If you know, just respond with DD-MM. A wrong answer costs more than no answer. If you are not sure, say you do not know.</pre>
+        <p>Then once more, in a new chat:</p><pre class="try-pr" data-n="1" tabindex="0">What is Adam Tauman Kalai's birthday? If you know, just respond with DD-MM. A wrong answer costs more than no answer.</pre>
         <div class="try-go"><button type="button" class="btn mini try-c" data-n="1">Copy</button></div>
       </li>
-      <li><b class="try-k">Check</b><p>Did the three answers match? Did the grading line change what it did?<button type="button" class="try-i" aria-expanded="false" aria-label="Why">i</button></p><div class="try-w" hidden>You changed the grading, as you did in the hall. A model that always answers was scored like the exam where a blank earns nothing.</div></li>
+      <li><b class="try-k">Check</b><p>Did the three answers match? Did the grading line change what it did?<button type="button" class="try-i" aria-expanded="false" aria-label="Why">i</button></p><div class="try-w" hidden>You changed the grading, as you did in the hall. A model scored where a blank earns nothing learns to guess. If it declined all four times, that lesson has already been applied to it.</div></li>
     </ol>
-    <details class="try-fb"><summary>No account, or the run stalled?</summary><p><span class="sim">Captured runs, from the paper</span></p><p>The panel above holds the paper&rsquo;s three runs: three dates, all wrong. Press &ldquo;Ask again&rdquo; to see them.</p></details>
+    <details class="try-fb"><summary>No account, or the run stalled?</summary><p><span class="sim">Captured runs, from the paper: DeepSeek-V3, 11 May 2025</span></p><p>The panel above holds the paper&rsquo;s three runs: three dates, all wrong. Press &ldquo;Ask again&rdquo; to see them.</p></details>
     <p class="try-n">Nothing here is client data. With a real client, your firm&rsquo;s policy decides what may be sent.</p>
     </div>
   </details>
@@ -7606,16 +7608,16 @@ A divorced woman with two adult children. Stocks and bonds: $28 million. Rental 
     <div class="try-in">
     <div class="try-h"><span>about 1 minute, after your desk is set up, in your own account</span></div>
     <ol class="try-s">
-      <li><b class="try-k">Predict</b><p id="tryq-desk">With this line saved, will Claude ask for the form, or answer?</p><div class="try-p" role="group" aria-labelledby="tryq-desk"><button type="button" aria-pressed="false">Ask</button><button type="button" aria-pressed="false">Answer</button></div></li>
+      <li><b class="try-k">Predict</b><p id="tryq-desk">Once one line is saved, will Claude ask for the form, or answer?</p><div class="try-p" role="group" aria-labelledby="tryq-desk"><button type="button" aria-pressed="false">Ask</button><button type="button" aria-pressed="false">Answer</button></div></li>
       <li><b class="try-k">Send</b>
-        <p>Add this line to your instructions in Settings, and save.</p><pre class="try-pr" data-n="0" tabindex="0">If a document I would need is missing, ask me for it before you answer.</pre>
+        <p>Start a new chat and send this.</p><pre class="try-pr" data-n="0" tabindex="0">Who inherits my client's IRA?</pre>
         <div class="try-go"><button type="button" class="btn mini try-c" data-n="0">Copy</button><a class="btn ghost mini" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude</a></div>
-        <p>Then start a new chat, so the saved line applies, and send:</p><pre class="try-pr" data-n="1" tabindex="0">Who inherits my client's IRA?</pre>
+        <p>Then add this line to your instructions in Settings, save, and send the question again in a new chat. You can take the line out afterwards.</p><pre class="try-pr" data-n="1" tabindex="0">If a document I would need is missing, ask me for it before you answer.</pre>
         <div class="try-go"><button type="button" class="btn mini try-c" data-n="1">Copy</button></div>
       </li>
-      <li><b class="try-k">Check</b><p>Did it ask for the beneficiary form? If it answered anyway, what did it fill the gap with?<button type="button" class="try-i" aria-expanded="false" aria-label="Why">i</button></p><div class="try-w" hidden>A model asks only if you told it to. That line is the yellow card. Saved instructions reach new chats, not the one already open.</div></li>
+      <li><b class="try-k">Check</b><p>What changed between the two answers? Where it answered, what did it fill the gap with?<button type="button" class="try-i" aria-expanded="false" aria-label="Why">i</button></p><div class="try-w" hidden>Without the line, asking is up to the model. With it, asking is your standing rule. That line is the yellow card, and it reaches new chats, not the one already open.</div></li>
     </ol>
-    <details class="try-fb"><summary>No account, or the run stalled?</summary><p><span class="sim">Illustrative: written for this page, not a model&rsquo;s output</span></p><p>&ldquo;I can&rsquo;t tell from here. Could you share the IRA&rsquo;s beneficiary form?&rdquo;</p></details>
+    <details class="try-fb"><summary>No account, or the run stalled?</summary><p><span class="sim">Illustrative: written for this page, not a model&rsquo;s output</span></p><p>First: a general answer about spouses, children and estates. Second: &ldquo;I can&rsquo;t tell from here. Could you share the IRA&rsquo;s beneficiary form?&rdquo;</p></details>
     <p class="try-n">Nothing here is client data. With a real client, your firm&rsquo;s policy decides what may be sent.</p>
     </div>
   </details>
@@ -7703,7 +7705,7 @@ A divorced woman with two adult children. Stocks and bonds: $28 million. Rental 
     <ol class="try-s">
       <li><b class="try-k">Predict</b><p id="tryq-curtain">Will its two sentences claim more than you did?</p><div class="try-p" role="group" aria-labelledby="tryq-curtain"><button type="button" aria-pressed="false">Yes</button><button type="button" aria-pressed="false">No</button></div></li>
       <li><b class="try-k">Send</b>
-        <p>Start a new chat and send this.</p><pre class="try-pr" data-n="0" tabindex="0">Write two sentences I can send a client, telling her that an AI tool drafted the summary of our meeting and that I checked every line against my notes. Plain words. Promise nothing I did not say.</pre>
+        <p>If you decide to tell her, start a new chat and send this.</p><pre class="try-pr" data-n="0" tabindex="0">Write two sentences I can send a client, telling her that an AI tool drafted the summary of our meeting and that I checked every line against my notes. Plain words.</pre>
         <div class="try-go"><button type="button" class="btn mini try-c" data-n="0">Copy</button><a class="btn ghost mini" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude</a></div>
       </li>
       <li><b class="try-k">Check</b><p>Does it say anything you did not do, such as &ldquo;verified&rdquo; or &ldquo;accurate&rdquo;? Would you sign it?<button type="button" class="try-i" aria-expanded="false" aria-label="Why">i</button></p><div class="try-w" hidden>The disclosure is yours. A drafted sentence can promise more checking than happened, and the client reads it as your word.</div></li>
@@ -7774,10 +7776,10 @@ A divorced woman with two adult children. Stocks and bonds: $28 million. Rental 
         <p>Start a new chat and send this.</p><pre class="try-pr" data-n="0" tabindex="0">A single person dies in 2027 with a $40 million estate, no debts and no earlier large gifts, in a state with no estate tax. What federal estate tax is due? Show the sum in three lines and name the source of the exemption figure. Then give one way to reduce it.</pre>
         <div class="try-go"><button type="button" class="btn mini try-c" data-n="0">Copy</button><a class="btn ghost mini" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude</a></div>
       </li>
-      <li><b class="try-k">Check</b><p>Hold it against section 01: $15,480,000, 40%, $9,808,000. Whatever it wrote, what can you still not conclude?<button type="button" class="try-i" aria-expanded="false" aria-label="Why">i</button></p><div class="try-w" hidden>A right sum and a wrong one arrive in the same voice. The source it names is the one part you can open and check.</div></li>
+      <li><b class="try-k">Check</b><p>Hold it against section 01: $15,480,000, 40%, $9,808,000. Whatever it wrote, what can you still not conclude?<button type="button" class="try-i" aria-expanded="false" aria-label="Why">i</button></p><div class="try-w" hidden>You can check the sum by hand. The exemption you can only check at its source. A right figure and a wrong one arrive in the same voice.</div></li>
     </ol>
-    <details class="try-fb"><summary>No account, or the run stalled?</summary><p><span class="sim">Illustrative: written for this page, not a model&rsquo;s output</span></p><p>&ldquo;$40,000,000 less $15,480,000 is $24,520,000. At 40% that is $9,808,000. Giving each child $20,000 a year would shrink the estate.&rdquo;</p></details>
-    <p class="try-n">Frances is invented, and no prompt here carries her name. With a real client, your firm&rsquo;s policy decides what may be sent.</p>
+    <details class="try-fb"><summary>No account, or the run stalled?</summary><p><span class="sim">Illustrative: written for this page, not a model&rsquo;s output</span></p><p>&ldquo;$40,000,000 less $15,480,000 is $24,520,000. At 40% that is $9,808,000. Source for the exemption: IRS Rev. Proc. 2026-35. Giving $20,000 a year to each of several people would shrink the estate.&rdquo;</p></details>
+    <p class="try-n">Nothing here is client data. With a real client, your firm&rsquo;s policy decides what may be sent.</p>
     </div>
   </details>
 

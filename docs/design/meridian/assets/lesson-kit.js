@@ -160,7 +160,9 @@ var Mark=(function(){
   "use strict";
   var ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.3-5.2"/><path d="M7.6 2.6v4.5h4.5"/></svg>';
   function each(root,s,f){[].forEach.call(root.querySelectorAll(s),f)}
-  function say(b,t){if(!b.hasAttribute('data-was'))b.setAttribute('data-was',b.textContent);b.textContent=t}
+  /* one Copy button at a time says so, since the clipboard holds one prompt; aria-live reads the new label out */
+  function say(b,t){each(b.closest('.try'),'.try-c[data-was]',function(o){if(o!==b){o.textContent=o.getAttribute('data-was');o.removeAttribute('data-was')}});
+    b.setAttribute('aria-live','polite');if(!b.hasAttribute('data-was'))b.setAttribute('data-was',b.textContent);b.textContent=t}
   /* the clipboard may be refused, or missing when the page is opened from a file: then the prompt is selected to copy by hand */
   function copy(b){
     var pre=b.closest('li').querySelector('.try-pr[data-n="'+b.getAttribute('data-n')+'"]'),t=pre.textContent;

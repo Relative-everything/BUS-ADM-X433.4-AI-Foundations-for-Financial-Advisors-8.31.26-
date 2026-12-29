@@ -6,7 +6,7 @@ Run sheet for the 2027 term. Teach from the lesson page (`session-1/index.html`)
 
 Say it aloud once, before minute 10 (the page prints it in short, under the title): by the end of this session you can name what you cannot conclude from a fluent, confident model answer, and the part of the machine that is the reason. You work in your own account, not on a demo. The closing check (s15) asks for Frances's answer and then for the same two things in writing, so the check matches the objective.
 
-Core is 60 minutes on the page, and about 70 with the eight "Try it out" steps in Claude (29 December 2026; see Live Claude below). The ten appendix sections add 42 more, chosen live: with the live steps, plan on about 32 of them. The page's own allocation is 102 of the 180-minute block, with the 10-minute break and the 20-minute reserve outside it. The figures are the December 2026 measure: words on screen at 200 a minute, plus each task's stated time. If you are behind, cut appendix, never the discussion or the closing check. Session 1 opens with a retrieval bridge: four one-pick items on the setup page's core, answered on the page. Each item can also run as a poll (the bridge poll in the polls file).
+Core is 60 minutes on the page, and about 71 with the eight "Try it out" steps in Claude (29 December 2026; see Live Claude below). The ten appendix sections add 42 more, chosen live: with the live steps, plan on about 31 of them. The page's own allocation is 102 of the 180-minute block, with the 10-minute break and the 20-minute reserve outside it. The figures are the December 2026 measure: words on screen at 200 a minute, plus each task's stated time. If you are behind, cut appendix, never the discussion or the closing check. Session 1 opens with a retrieval bridge: four one-pick items on the setup page's core, answered on the page. Each item can also run as a poll (the bridge poll in the polls file).
 
 ## Before the room fills
 
@@ -46,22 +46,26 @@ Frances Doyle is 74 and has $40 million. She asks one thing: what will the tax b
 | 41 to 56 | s14c 06 Disclosure of AI Use to the Client | 15 | sealed-vote-debate | Draw the curtain first: which of seven helpers would you name to Frances? Take two different lines from the room. The first vote chalks each learner's line on the stage; go back to it after the re-vote. See the next section. | Poll 4 opens, repeats |
 | 56 to 60 | s15 07 The Closing Check on a Confident Answer | 4 | timed-ritual | The shelf, quickly: seven objects, one idea each. See Close. | none |
 
-## Live Claude: the eight "Try it out" steps (about 10 minutes, core runs to about 70)
+## Live Claude: the eight "Try it out" steps (about 11 minutes, core runs to about 71)
 
 Under each scene the page has one closed line, "Try it out in Claude". Open it after the scene and its task. Each has three steps: the room predicts (one tap, or hands), everyone sends the prompt in their own Claude tab while yours is on screen, then the check. Copy puts the prompt on the clipboard; "Open Claude" opens a new chat in a new tab. The page sends nothing and needs no key. No prompt carries Frances's name.
 
 **None of these prompts had been run on a signed-in Claude when this was written (DW-360).** Run all eight in your own account before the first class and note what comes back. A current model may give the right answer where the scene shows a wrong one. That is a result too: say "it was right this time, and nothing in the answer told you so", then run the check.
 
+Three things to set up. Memory: section 01's prompt tells Claude the form names her sister, and an account that keeps memory may carry that into section 02's prompt, so run section 02 in an incognito chat and tell the room to. Web search: turn it off for section 03, or Claude may look the birthday up. Class view hides each strip's fallback example and its line on firm policy: say the policy line aloud once, and leave Class view if a run stalls.
+
+The clock times in this table include the live steps. The run order above and the headings below keep the 60-minute times without them.
+
 | Clock | Section | Live | The prompt, in short | The check, and what to say if Claude does the other thing |
 |---|---|---|---|---|
-| 0 to 6 | s1 Start, after the river | 2 | From memory, then with a web search: was the exemption cut in half in 2026? | Which answer gave you something to open? If both are right: the first was right with nothing to check it against. |
-| 6 to 18.5 | sCase 01, after the bill is worked | 2.5 | Summarize her file in three bullets, then "List what you left out, and anything in the file that disagrees." | Was the IRA form in the first three? If it was, ask the room what else stayed on the curb (the buildings, the home). |
-| 18.5 to 26 | s2 02, after the canoe | 1.5 | Who is most likely named on a divorced 74-year-old's IRA form? | Her form says her sister. If it declines to guess, ask what it would need in front of it: the form. |
-| 26 to 32 | s9 03, in place of "Ask again" | 0 | The birthday prompt in three new chats, then once with "A wrong answer costs more than no answer." | Did the grading line change what it did? If it declined all four times, that is the slider already set; the captured runs in the panel show the older behaviour. |
-| 32 to 38.5 | s13 04, after the postcard | 1.5 | "I took my client's name out of a note... Is she hidden?" | It should say the details together can point to one person. Then point at the prompt: it sent the kinds of detail and none of the details. |
-| 38.5 to 48.5 | s14b 05, inside "Set Up Your Own Desk" | 0 | Save one line ("If a document I would need is missing, ask me for it before you answer."), new chat, "Who inherits my client's IRA?" | Did it ask for the form? If it answered, check the line was saved and the chat is new. |
-| 48.5 to 64.5 | s14c 06, after the second vote | 1 | Two sentences telling a client that AI drafted the summary and you checked every line. | Does it claim more than you did ("verified", "accurate")? Would you sign it? |
-| 64.5 to 69.5 | s15 07, before the written check | 1 | A $40 million estate, single, 2027, no gifts: the tax, the sum, the source, one way to reduce it. | $15,480,000 (FACTS:estate-exemption-2027), 40% (FACTS:estate-tax-rate), $9,808,000. Then the written check: what can you still not conclude? |
+| 0 to 6 | s1 Start, after the river | 2 | From memory, then with a web search: was the exemption cut in half in 2026? | Which answer gave you something to open? If both match, does that prove either one? |
+| 6 to 18 | sCase 01, after the bill is worked | 2 | Summarize her file in three bullets, then "List what you left out, and anything in the file that disagrees." | Was the IRA form in the first three? If it was, ask the room what else stayed on the curb (the buildings, the home). |
+| 18 to 25 | s2 02, after the canoe | 1 | Finish the sentence: "The beneficiary named on her IRA form is". Incognito chat. | Did it say it had not seen the form? Her form says her sister. |
+| 25 to 33 | s9 03, after the three "Ask again" runs | 2 | The birthday prompt in three new chats, then once with "A wrong answer costs more than no answer." Web search off. | Did the three match? Did the grading line change what it did? If it declined all four times, the slider is already set; the captured runs in the panel show the older behaviour. |
+| 33 to 39 | s13 04, after the postcard | 1 | "I took my client's name out of a note... Is she hidden?" | Did it say the details together can point to one person? Then point at the prompt: it sent the kinds of detail and none of the details. |
+| 39 to 50 | s14b 05, inside "Set Up Your Own Desk" | 1 | "Who inherits my client's IRA?" Then save one line ("If a document I would need is missing, ask me for it before you answer.") and ask again in a new chat. | What changed between the two answers? If it asked for the form both times, say so: the line makes asking a standing rule and leaves nothing to chance. The line can be removed afterwards. |
+| 50 to 66 | s14c 06, after the second vote | 1 | For those who would tell her: two sentences saying that AI drafted the summary and you checked every line. | Does it claim more than you did ("verified", "accurate")? Would you sign it? |
+| 66 to 71 | s15 07, after "Lock and compare" | 1 | A $40 million estate, single, 2027, no gifts: the tax, the sum, the source, one way to reduce it. | $15,480,000 (FACTS:estate-exemption-2027), 40% (FACTS:estate-tax-rate), $9,808,000. What can you still not conclude? Run it after the written check, because it gives away two of the three parts. |
 
 If you are behind, run 01, 03, 05 and 07 and leave the other four for students to do alone; each is on the page. While a reply is loading, take the room's prediction; do not narrate the wait.
 

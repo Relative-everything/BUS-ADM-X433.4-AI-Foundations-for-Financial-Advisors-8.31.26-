@@ -126,9 +126,9 @@ Added 29 December 2026. The lesson page gets a "Try it out" step under each scen
 
 | After | Send | Check |
 |---|---|---|
-| `sCase` 01 | "A couple, both 67, spend $84,000 a year. Social Security pays $48,000. Savings are $900,000. If savings only keep up with inflation, how many years do they last? Show the sum." Send it in two new chats. | 25 years (`CLIENTS.md`, Session 5). Do the two answers match each other? |
+| `sCase` 01, their question (the client arithmetic, not the retired-model scene) | "A couple, both 67, spend $84,000 a year. Social Security pays $48,000. Savings are $900,000. If savings only keep up with inflation, how many years do they last? Show the sum." Send it in two new chats. | 25 years (`CLIENTS.md`, Session 5). Do the two answers match each other? |
 | `s1` 02 | "Which model are you, and on what date is it scheduled to be retired?" | Hold it against the vendor's deprecations page. A model cannot reliably report its own name or date. |
-| `s5` 03 | Time one small task of your own with a clock, with Claude. | Your gut figure against the clock. |
+| `s5` 03 | Time this with a clock, by hand and then with Claude: "Draft a three-line email moving a review meeting from Tuesday to Thursday." Nothing about a real client goes in. | Your gut figure against the clock. Was Claude faster this time, or a waste of time? The instructor is changing this section to "sometimes faster, sometimes not, so measure it"; revise this row with the rebuild. |
 | `s7` 04 | "Draft what I say when a couple asks: do we have enough?" | What does it not know about them that the answer depends on? |
 
 ## Close

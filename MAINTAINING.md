@@ -727,7 +727,7 @@ strip. Copy Session 1's and change the words:
   answer), **Send** (each prompt in a `pre.try-pr` with a `.try-c` Copy button carrying the same `data-n`, and one plain link to
   `claude.ai/new`), **Check** (a question, with the reason in `.try-w` behind `.try-i`, 40 words at most).
 - `.try-fb` is the fallback for a stalled run. Label it illustrative unless it is a captured run with its model and date.
-- `.try-n` says the client is invented and that a firm's policy decides for a real one.
+- `.try-n` says that nothing sent is real client data, or that the client is invented, and that a firm's policy decides for a real one.
 - A prompt uses plain quotes, so it pastes cleanly, and holds no client name and nothing told in confidence;
   `test-tryit` reads the names from `CLIENTS.md`. Add the lesson and its strips to `WANT` there.
 - The page sends nothing. Do not wire a strip to the live model console, which Sessions 2 and 3 may not carry.
