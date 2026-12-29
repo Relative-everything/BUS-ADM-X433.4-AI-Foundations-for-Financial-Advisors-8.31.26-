@@ -1512,20 +1512,23 @@ section.slide.apx .body>.eyebrow{display:none}
 @media(max-width:1100px){.ap-h #apSeg{display:flex}}
 .ap-l{flex:1;overflow:auto;padding:4px 22px 20px}
 .ap-l h3{margin:20px 0 2px;font-size:14px;font-weight:600;letter-spacing:0;color:var(--muted)}
-.ap-r{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;padding:11px 0;border-bottom:1px solid #E7EBF2}
+/* each section is a card with an Add button; a card that is in the lesson is highlighted, border and all */
+.ap-r{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;margin:8px 0;padding:10px 12px 10px 14px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.ap-r:has([aria-checked=true]){border-color:var(--primary);background:#EAF6F3;box-shadow:inset 0 0 0 1px var(--primary)}
+.sw{all:unset;box-sizing:border-box;position:relative;flex:none;width:94px;height:44px;cursor:pointer}
+.sw::before{content:"Add";position:absolute;inset:3px 0;box-sizing:border-box;padding-left:40px;border:1px solid #CFD6E2;border-radius:10px;background:#fff;font:600 15px/36px var(--font-ui);color:var(--primary);transition:background-color .15s,border-color .15s}
+.sw::after{content:"";position:absolute;left:18px;top:16px;width:12px;height:12px;background:linear-gradient(var(--primary),var(--primary)) 50%/2px 100% no-repeat,linear-gradient(var(--primary),var(--primary)) 50%/100% 2px no-repeat}
+.sw:hover::before{border-color:var(--primary)}
+.sw[aria-checked=true]::before{content:"Added";padding-left:34px;border-color:var(--primary);background:var(--primary);color:#fff}
+.sw[aria-checked=true]::after{left:16px;top:14px;width:7px;height:12px;box-sizing:border-box;border:solid #fff;border-width:0 2.5px 2.5px 0;background:none;transform:rotate(42deg)}
+.sw:focus-visible{outline:3px solid var(--primary);outline-offset:1px;border-radius:12px}
 .ap-r a.apxcard{display:flex;flex-direction:column-reverse;padding:0;border:0;border-radius:4px;background:none;box-shadow:none;color:var(--ink);text-decoration:none}
 .ap-r a.apxcard b{margin:0;font-family:var(--font-ui);font-size:16px;font-weight:600;letter-spacing:0;line-height:1.3}
 .ap-r a.apxcard:hover b{color:var(--primary);text-decoration:underline}
 .ap-r a.apxcard .ac{margin-top:3px;font-size:14px;font-weight:400;color:var(--muted)}
-.sw{all:unset;box-sizing:border-box;position:relative;flex:none;width:52px;height:44px;cursor:pointer}
-.sw::before{content:"";position:absolute;inset:8px 2px;border-radius:99px;background:#728098;transition:background .12s}
-.sw::after{content:"";position:absolute;top:11px;left:5px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0005;transition:transform .12s}
-.sw[aria-checked=true]::before{background:var(--primary)}
-.sw[aria-checked=true]::after{transform:translateX(20px)}
-.sw:focus-visible{outline:3px solid var(--primary);border-radius:12px}
 .ap-f{display:flex;justify-content:space-between;align-items:baseline;padding:14px 22px;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
 .ap-f b{font-size:22px;letter-spacing:-.01em;color:var(--ink)}
-@media(prefers-reduced-motion:reduce){.sw::before,.sw::after{transition:none}}
+@media(prefers-reduced-motion:reduce){.sw::before{transition:none}}
 /* the head of an appendix section */
 .ap-b{display:flex;align-items:center;gap:10px;margin:0 0 18px;font:600 14px/1 var(--font-ui)}
 .ap-b i{padding:8px 13px;border-radius:99px;background:#DCE4F2;color:#22365E;font-style:normal}
@@ -1543,7 +1546,7 @@ section.slide.apxdiv{padding:0 0 44px;border:0}
 #outline .ol-a:hover{border-color:var(--primary);color:var(--primary)}
 #outline .ol-a em{font-size:14px;font-style:normal;font-weight:500;color:var(--muted)}
 .class-view .ap-b,.class-view .ap-b button,.class-view :is(.ap-h p,.ap-l h3,.ap-f,.ap-r a.apxcard .ac){font-size:18px}
-.class-view .ap-r a.apxcard b{font-size:20px}.class-view :is(.ap-h h2,.ap-f b){font-size:26px}
+.class-view .ap-r a.apxcard b{font-size:20px}.class-view .sw{width:112px}.class-view .sw::before{font-size:18px}.class-view :is(.ap-h h2,.ap-f b){font-size:26px}
 @media print{#apxPanel,.ap-b button,section.slide.apxdiv{display:none!important}}
 </style>
 <script>
@@ -7527,7 +7530,7 @@ var Frame=(function(){
  <aside id="apxPanel" aria-label="Appendix">
   <div class="ap-h">
    <div><h2>Appendix</h2><button type="button" class="ap-x" aria-label="Close the appendix">&times;</button></div>
-   <p>The 8 sections of the core session run in about 60 minutes. Switch an optional one on and it joins the lesson where it belongs.</p>
+   <p>The 8 sections of the core session run in about 60 minutes. Add an optional one and it joins the lesson where it belongs.</p>
    <div id="apSeg" role="group" aria-label="How much of the lesson to show"></div>
   </div>
   <div class="ap-l">

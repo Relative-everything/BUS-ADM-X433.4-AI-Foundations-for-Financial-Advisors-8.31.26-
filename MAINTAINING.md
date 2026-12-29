@@ -669,7 +669,7 @@ hides notes, sources and side text. It never hides a scene, a question or a cont
 content with `data-case-terms` and `data-case-sources`.
 
 **The version picker** (`picker.js`) is in the top bar at all times: Core, Standard (foundational and standard sections),
-Advanced (all), each with its minutes, and an Appendix button that opens a panel with a switch for each section. A lesson
+Advanced (all), each with its minutes, and an Appendix button that opens a panel with an Add button for each section. A lesson
 opens on Core. At 1100 px and under, one button shows the version and its minutes and opens the panel, which holds both. A link to an appendix section, from anywhere, adds that section
 alone and goes to it. To give a lesson the picker when it takes the kit:
 

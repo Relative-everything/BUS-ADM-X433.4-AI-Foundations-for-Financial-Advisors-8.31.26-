@@ -280,7 +280,7 @@ const PANEL_KIT = `<!-- APXPANEL:BEGIN generated-by=scripts/build-appendix.mjs -
  <aside id="apxPanel" aria-label="Appendix">
   <div class="ap-h">
    <div><h2>Appendix</h2><button type="button" class="ap-x" aria-label="Close the appendix">&times;</button></div>
-   <p>The {{CORE_N}} sections of the core session run in about {{CORE_MIN}} minutes. Switch an optional one on and it joins the lesson where it belongs.</p>
+   <p>The {{CORE_N}} sections of the core session run in about {{CORE_MIN}} minutes. Add an optional one and it joins the lesson where it belongs.</p>
    <div id="apSeg" role="group" aria-label="How much of the lesson to show"></div>
   </div>
   <div class="ap-l">

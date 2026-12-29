@@ -5,6 +5,12 @@ Branch: claude/project-thread-pbhbr0. Change: docs/changes/2026-12-28-version-pi
 Session 1 now has Core, Standard and Advanced in the top bar on every screen, each with its minutes, and an Appendix panel that
 adds or removes one section at a time. Every check in the gate passes. Sessions 2 to 5 did not change by a byte. Nothing is merged.
 
+## Follow-up, 29 December 2026
+The instructor asked for a more current control than the switches. Each section in the panel is now a card with an Add button, and
+the card is highlighted once the section is in (D-547). What the control does is unchanged. It sits on top of
+`claude/project-thread-fhmtm0` (fe174fc, the clients solved by the core), and the whole gate passed on the two together: Session 1 is
+at 1,784 words, `test-picker` 608 of 608, `test-lesson-scenes` 361 of 361, and the rest as listed below.
+
 ## Going back
 The page before this work is at commit `1f08580`. Revert this branch's commits to return to it. The branch contains
 `claude/project-thread-zlhfm9` (the short client cases), which is not merged either: merging this one brings both.
@@ -34,7 +40,7 @@ label; small panel text in Class view; documents. Logged: Shift+U (D-546). `test
 
 ## Self-review
 - Bugs: nothing important left open. Security: no storage, no new request, no input from outside. Compliance: decisions D-540 to
-  D-546, register row DW-340, no scene removed, 1,786 words of 1,800.
+  D-547, register row DW-340, no scene removed, 1,786 words of 1,800.
 - Looked for and did not find: links to appendix sections that no longer open, lost answers after Take out, sideways scroll.
 
 ## Not checked
