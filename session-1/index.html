@@ -1144,7 +1144,16 @@ footer ol.srcs li b{color:var(--ink)}
 #fr-car{--fr-bg:#f2b8a2;--fr-ink:#fff6ec;--fr-act:#1f7f86;--fr-focus:#3a1f33;--lift-bg:#33303c;--lift-ink:#f6ede6}
 #fr-car .chiplist{display:block}.fr .chip.caserank.cr-b{position:absolute;left:0;top:0;width:auto;max-width:134px;min-height:44px;padding:6px 9px;border:0;border-radius:4px;background:#fff8ee;color:#3a1f33;font:700 16px/1.12 var(--font-ui);text-align:center;cursor:grab;touch-action:none;box-shadow:0 3px 8px #3a1f3355;display:block}
 .fr .cr-b .crk{position:absolute;left:-10px;top:-12px;transform:none;width:26px;height:26px;border:0;background:#3a1f33;color:#fff;font:700 14px/26px var(--font-ui);display:block;text-align:center}.fr .cr-b .crk:empty{display:none}.fr .cr-b.act{background:#ffe08a}
-.cr-n{font-weight:700}#fr-car .fr-t,#fr-car .fr-say{text-shadow:0 2px 12px #3a1f33,0 0 3px #3a1f33}
+/* the trunk's own sign says what a press does next; it is also the keyboard's way to the trunk */
+.fr .cr-tag{z-index:5;min-height:46px;padding:9px 18px;border:3px solid #3a1f33;border-radius:6px;background:#ffd84a;color:#3a1f33;font:800 19px/1.1 var(--font-ui);white-space:nowrap;cursor:pointer;box-shadow:0 6px 16px #3a1f3388}
+.fr .cr-tag.dim{border-color:#0000;background:#3a1f33e0;color:#fff6ec;font:700 16px/1.1 var(--font-ui);box-shadow:none}
+.cr-go .cr-tag::before{content:"";position:absolute;inset:-3px;border:4px solid #ffd84a;border-radius:9px;animation:crp 1.5s ease-out infinite;pointer-events:none}
+@keyframes crp{from{transform:scale(1);opacity:1}to{transform:scale(1.22,1.7);opacity:0}}
+@media(prefers-reduced-motion:reduce){.cr-go .cr-tag::before{animation:none;inset:-9px}}
+@media(max-width:700px){.fr .chip.caserank.cr-b.act{max-width:none;width:138px}.fr .cr-tag{font-size:17px;padding:9px 13px}}
+#fr-car .cr-b .vd-s[data-t]{display:block;margin:0}
+.fr.up .cr-tag{visibility:hidden}
+#fr-car .fr-t,#fr-car .fr-say{text-shadow:0 2px 12px #3a1f33,0 0 3px #3a1f33}
 /* 4 canoe */
 #fr-canoe{--fr-bg:#2f7d58;--fr-ink:#fffbe8;--fr-act:#ffd98a;--fr-actink:#14382a;--lift-bg:#143f2f;--lift-ink:#f2fbe9}
 #fr-canoe .fr-t,#fr-canoe .fr-say{text-shadow:0 1px 10px #0d3524,0 0 3px #0d3524}#fr-canoe .fr-say{max-width:min(19em,86%)}
@@ -1205,7 +1214,7 @@ body #fr-curtain .fr-t{max-width:calc(100% - 100px)}
 .oneby{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:14px 0 4px}.oneby button{min-width:40px;min-height:40px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface);color:var(--muted);font:600 var(--fs-small)/1 var(--font-ui);cursor:pointer}.oneby [aria-current=true]{border:2px solid var(--primary);color:var(--primary)}.oneby .dn{background:var(--primary-bg);color:var(--primary)}.oneby .nx{padding:0 14px;color:var(--primary)}
 .acst h4{margin:14px 0 6px}
 #fr-river,#fr-exam,#fr-shelf{--fr-track:#0002}#fr-river{--fr-track:#0b1a3a55}
-#fr-exam .fr-ctl label{flex-wrap:wrap;gap:0 10px}@container (min-width:900px){#fr-exam .fr-ctl{width:290px}#fr-exam .fr-ctl input{flex:1 1 100%;order:3}.side .cr-n{flex:1 1 100%}}
+#fr-exam .fr-ctl label{flex-wrap:wrap;gap:0 10px}@container (min-width:900px){#fr-exam .fr-ctl{width:290px}#fr-exam .fr-ctl input{flex:1 1 100%;order:3}}
 #fr-river{--cb:46px}
 #fr-curtain .fr-stage p.fr-say{max-width:min(46em,88%)}
 .pc-f{padding-top:14px;padding-bottom:14px}
@@ -6660,13 +6669,13 @@ var Frame=(function(){
   <div class="eyebrow"><span>01 &middot; One client, one question</span><span class="mins">10 min</span></div>
   <h2>What a Summary Leaves on the Curb</h2>
 <div class="fr side" id="fr-car" data-scene="car" data-engine="three"
-  data-familiar="Packing one car for a move" data-idea="A summary is a choice about what to leave behind" data-map="the trunk = the page | a box = a fact | the curb = what was left out" data-steer="Load three boxes, then pull the hatch down and watch the curb disappear" data-breaks="A mover knows what was left on the curb; a summary does not say" data-work="Ask what was left out, every time">
+  data-familiar="Packing one car for a move" data-idea="A summary is a choice about what to leave behind" data-map="the trunk = the page | a box = a fact | the curb = what was left out" data-steer="Load three boxes, shut the trunk and watch the curb empty, then open it on what was left out" data-breaks="A mover knows what was left on the curb; a summary does not say" data-work="Ask what was left out, every time">
   <div class="fr-stage"><canvas class="fr-cv" role="img" aria-label="An open hatchback at a curb with eight labeled boxes beside it."></canvas>
     <p class="fr-flat">This browser cannot draw the scene. The live line below says what it shows.</p>
     <p class="fr-t">One car. Eight boxes. Three fit.</p>
     <p class="fr-say" role="status" aria-live="polite">Load what most changes her tax bill, most important first.</p>
     <div class="chiplist" id="caseFacts" role="group" aria-label="Eight facts about Frances. Select three in rank order."></div>
-    <div class="fr-ctl"><label><span>Open</span><input type="range" id="crHatch" min="0" max="100" step="1" value="0" aria-label="Trunk hatch"><span>Shut</span></label><span class="cr-n">loaded: <b id="caseRanked">0</b> of 3</span></div>
+    <button type="button" class="cr-tag dim" id="crTag">0 of 3 loaded</button><b id="caseRanked" hidden>0</b>
   </div>
   <div class="lift"><button type="button" class="lift-h" aria-expanded="false" aria-controls="lc-car" data-close="Put the floor back"><svg width="46" height="22" viewBox="0 0 46 22" aria-hidden="true"><path d="M6 20V12a8 8 0 0 1 8-8h18a8 8 0 0 1 8 8v8" fill="none" stroke="#f2b8a2" stroke-width="5" stroke-linecap="round"/></svg><span class="lift-q">What is under the trunk floor?</span></button>
   <div class="lift-c" id="lc-car"><div class="lift-in">
@@ -6698,7 +6707,7 @@ var Frame=(function(){
   <div class="panel q" data-task="t-case" data-comp="prediction-commit">
     <div class="q-h"><span class="plab q-t">Guess the bill</span><span class="tsecs">about 5 minutes</span></div>
     <div class="q-bd">
-    <div class="q-l"><p class="q-q">If Frances died in 2027, what federal estate tax would be due?</p><div class="check" data-gate="gcase"><span class="mk">&middot;</span><div class="ct">Load three boxes, shut the hatch, set your guess, then lock.</div></div></div>
+    <div class="q-l"><p class="q-q">If Frances died in 2027, what federal estate tax would be due?</p><div class="check" data-gate="gcase"><span class="mk">&middot;</span><div class="ct">Load three boxes, shut the trunk, set your guess, then lock.</div></div></div>
     <div class="q-r">
     <div class="rngrow"><input type="range" class="rng" id="caseTax" min="0" max="16" step="0.1" value="8" aria-label="Your guess at the tax, in millions of dollars"><span class="rngv" id="caseTaxV" aria-live="polite">?</span></div>
     <label class="pklab" for="caseWhy">Why does your first box lead?</label>
@@ -10083,7 +10092,7 @@ function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
   F.dirty()})();
 
 /* ---- 3. Packing one car: a summary is a choice of what to leave behind. Loading a box presses the ranked fact
-   button from the opener above, so rank and key stay in one place; the hatch only shows what a reader can see. ---- */
+   button from the opener above, so rank and key stay in one place; shutting the trunk shows what a reader can see. ---- */
 (function(){
   var SH=['$40M: far over the limit','IRA names sister Joan','No large gifts yet','Divorced: one exemption','$9M in buildings','Will splits evenly','State: no estate tax','Sold the company'],
     CO=['#e9a23b','#d9573f','#3e8f8a','#c9708a','#6f86c9','#8d9a4b','#b98552','#7d6aa8'],K,hat,ob=[],hatch=0,at=[],bs=all('#caseFacts .caserank'),F;
@@ -10102,6 +10111,7 @@ function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
         K.round(.62,.5,.14,'#ff6a4d',-2.5,1.55,2.33,.08,{emissive:'#a02312',emissiveIntensity:.5}),K.round(.62,.5,.14,'#ff6a4d',2.5,1.55,2.33,.08,{emissive:'#a02312',emissiveIntensity:.5}));
       [[-2.5,1.4],[2.5,1.4],[-2.5,-3.2],[2.5,-3.2]].forEach(function(p){var w=K.cyl(.78,.78,.6,'#26232e',p[0],.72,p[1]);w.rotation.z=Math.PI/2;var h=K.cyl(.36,.36,.64,'#d9d3cc',p[0],.72,p[1]);h.rotation.z=Math.PI/2;g.add(w,h)});
       hat=new T.Group();hat.position.set(0,3.72,2.1);hat.add(K.round(5.1,1.85,.22,c,0,-.98,0,.2),K.round(4.3,.95,.1,'#0f3438',0,-.72,.12,.12,{roughness:.2}),K.box(1,.12,.12,'#e8e2da',0,-1.62,.16));g.add(hat);f.scene.add(g);f.car=g;
+      var pad=K.box(7.4,5,9.4,'#000',0,2.2,-.4);pad.visible=false;g.add(pad);   /* unseen: a press close to the trunk counts */
       SH.forEach(function(t,i){var b=K.group(K.round(1.8,1.12,1.25,CO[i],0,.56,0,.07),K.box(.34,.02,1.27,'#f7ead2',0,1.13,0),K.box(.34,.5,.02,'#f7ead2',0,.88,.64));f.scene.add(b);ob.push(b)})}});
   if(!F)return;
   function home(i){return F.tall?[-3.5+(i%3)*3.5+(i>5?1.75:0),.28,5.1+Math.floor(i/3)*2.6]:[4.6+(i%2)*3.3,.28,-3.5+Math.floor(i/2)*2.45]}
@@ -10111,23 +10121,38 @@ function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
     if(t)K.aim(F,[0,1.7,3.6],10.6,15.4,[0,.7,1],[0,84,0,F.foot]);else K.aim(F,[1.5,1.7,.2],15,10.8,[.1,.62,1],F.side?[312,20,44,14]:[0,80,0,120]);
     ob.forEach(function(o,i){var s=spot(i);o.position.set(s[0],s[1],s[2]);o.scale.setScalar(rk(i)<0?1:.86);F.pin(bs[i],o,0,dy(i),.75);hang(F,bs[i])});shut()}
   function shut(){if(!hat){words();return}hat.rotation.x=-lerp(2.45,.02,hatch);var out=clamp((hatch-.45)/.5,0,1);ob.forEach(function(o,i){var r=rk(i);if(r<0)o.scale.setScalar(Math.max(.001,1-out));bs[i].style.opacity=r<0?1-out:1-clamp(hatch*1.6-.6,0,1);bs[i].style.pointerEvents=out>.5?'none':''});words()}
-  /* shut on three, then opened: each loaded box is marked, from the same key as the question. Loading another clears it. */
-  var sent='',told='';
-  function dy(i){return told&&rk(i)>=0?(rk(i)-1)*52:0}   /* marked labels step down the trunk, so none hides another's "i" */
-  function marks(){var now=bs.map(function(b,i){return rk(i)<0?'':i}).join();if(hatch>.92&&n()===3)sent=now;if(sent!==now)sent='';
-    var k=sent&&hatch<.3?now:'';if(k===told)return;told=k;
-    bs.forEach(function(b,i){F.pin(b,ob[i]||[0,0,0],0,dy(i),.75);if(!k||rk(i)<0){Mark.off(b);return}var w=window.boxWhy(i);flag(F,b,w[0],{name:SH[i],why:w[1],head:w[0]==='ok'?'It sets the bill':'It does not set the bill'})})}
+  /* The trunk is the control. Shut on three, it hides the curb; opened again, every box that matters is marked from
+     the question's own key. Moving a box clears the marks. */
+  var sent='',told='',goal=0,full=false,halt=null,tag=$('crTag');
+  function dy(i){return rk(i)>=0?(rk(i)-1)*52-(F.tall?50:44)*(1-F.u):0}   /* labels step down and sit high, so the trunk under them stays clickable */
   function n(){return bs.filter(function(b,i){return rk(i)>=0}).length}
-  function words(){marks();var c=n();if(hatch>.92){F.title(c?'It drives off looking full.':'It drives off empty.');F.say(c?'A summary reads this way too: '+(c===1?'one fact':c+' facts')+', and no sign of the '+(8-c)+' left on the curb.':'Open it again and load something.')}
-    else{F.title(c===3?'Three in. Five on the curb.':'One car. Eight boxes. Three fit.');F.say(told?'Tap an “i” to see why.':c===3?'Now shut the hatch, and look at the curb.':'Load what most changes her tax bill, most important first.')}}
+  function good(){return bs.filter(function(b,i){return rk(i)>=0&&window.boxWhy(i)[0]==='ok'}).length}
+  function marks(){var now=bs.map(function(b,i){return rk(i)}).join();if(hatch>.92&&n()===3)sent=now;if(sent!==now)sent='';
+    var k=sent&&!goal&&hatch<.3?'told':'',key=now+k;if(key===told)return;told=key;
+    bs.forEach(function(b,i){F.pin(b,ob[i]||[0,0,0],0,dy(i),.75);var inn=rk(i)>=0,w=window.boxWhy(i),ok=w[0]==='ok';if(!k||(!inn&&!ok)){Mark.off(b);return}
+      flag(F,b,inn&&ok?'ok':'no',{name:SH[i],why:w[1],tag:inn?'':'Missed',head:inn?(ok?'It sets the bill':'It does not set the bill'):'Left behind, and it sets the bill'})})}
+  function words(){marks();var c=n(),g=good(),done=sent&&!goal,m=3-g;
+    F.el.classList.toggle('cr-go',c===3&&!done);tag.classList.toggle('dim',c<3||!!done);
+    tag.textContent=goal?'Click the trunk to open it':c===3?(done?'Click to shut it again':'Click the trunk to shut it'):c+' of 3 loaded';
+    F.pin(tag,F.car||[0,0,0],0,goal?0:F.tall?28:22,goal?2.2:.75);
+    if(goal){F.title('It drives off looking full.');F.say('No sign of the five left behind.');return}
+    if(done){F.title(['None','One','Two','All three'][g]+(g===3?' set the bill.':' of three set'+(g===1?'s':'')+' the bill.'));
+      F.say(g===3?'Her IRA form is still on the curb. The shut trunk never said so.':(m===1?'The one you missed is':'The '+m+' you missed are')+' red on the curb. Click an “i” to see why.');return}
+    F.title(c===3?'Three in. Five on the curb.':'One car. Eight boxes. Three fit.');
+    F.say(c===3?'Then look at the curb.':full?'It still has room. Load '+(3-c)+' more.':'Load the three that most change her tax bill.')}
   function moveAll(){if(ob.length)ob.forEach(function(o,i){var s=spot(i);if(Math.abs(o.position.x-s[0])+Math.abs(o.position.z-s[2])>.05)F.move(o,{x:s[0],y:s[1],z:s[2],s:rk(i)<0?1:.86,hop:1.1},560)});words();F.dirty()}
-  bs.forEach(function(b,i){handle(F,b,{move:function(e){if(hatch>.3)set(0);var v=F.onPlane(e,2.2);if(v){if(ob[i].userData.stop)ob[i].userData.stop();ob[i].position.set(v.x,2.2,v.z);F.dirty()}},
+  bs.forEach(function(b,i){handle(F,b,{move:function(e){var v=F.onPlane(e,2.2);if(v){if(ob[i].userData.stop)ob[i].userData.stop();ob[i].position.set(v.x,2.2,v.z);F.dirty()}},
       drop:function(){var q=ob[i].position,inn=Math.abs(q.x-F.car.position.x)<3.4&&q.z<(F.tall?4.6:5.6)&&q.z>-9;if(inn!==(rk(i)>=0)&&!(inn&&n()>=3))b.click();else moveAll()}})});
-  $('caseFacts').addEventListener('click',function(){if(hatch>.3)set(0);moveAll()});
-  var s=$('crHatch');function set(v){hatch=v;s.value=v*100;s.setAttribute('aria-valuetext',v>.92?'shut':v<.1?'open':'closing');shut();F.dirty()}
-  s.addEventListener('input',function(){hatch=+s.value/100;set(hatch)});
-  function empty(){window.unload();set(0);moveAll()}
-  Fresh.scene('car',empty);document.addEventListener('lesson:fresh',function(e){if(e.detail.task==='t-case'&&!e.detail.undo){set(0)}moveAll()});
+  $('caseFacts').addEventListener('click',function(e){if(!e.target.closest('.caserank'))return;full=false;moveAll()});
+  function set(v){hatch=v;shut();F.dirty()}
+  function swing(){if(!goal&&n()<3){full=true;words();return}if(halt)halt();goal=goal?0:1;var a=hatch;words();halt=F.tween(620,function(k){set(a+(goal-a)*k)})}
+  tag.addEventListener('click',swing);
+  F.cv.addEventListener('click',function(e){if(F.car&&F.hit(e,[F.car]))swing()});
+  F.cv.addEventListener('pointermove',function(e){if(e.pointerType==='mouse')F.cv.style.cursor=F.car&&F.hit(e,[F.car])?'pointer':''});
+  /* until it has been shut once, a click that lands on a loaded label is meant for the trunk; dragging still takes a box out */
+  $('caseFacts').addEventListener('click',function(e){var b=e.target.closest('.caserank');if(b&&e.isTrusted&&e.detail&&n()===3&&!sent&&b.classList.contains('act')){e.stopPropagation();swing()}},true);
+  function empty(){if(halt)halt();goal=0;full=false;sent='';window.unload();set(0);moveAll()}
+  Fresh.scene('car',empty);document.addEventListener('lesson:fresh',function(e){if(e.detail.task==='t-case'&&!e.detail.undo){if(halt)halt();goal=0;sent='';set(0)}moveAll()});
   words()})();
 
 /* ---- 4. The canoe: the river again, one fork at a time. S2 holds the six forks and their weights; the channel
@@ -10334,7 +10359,7 @@ function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
 /* ---- 9. The shelf: the day's objects, and which idea each one was. ---- */
 (function(){
   var OB=[{n:'River stone',i:'Temperature, and what a source does',b:'A river has one bed. A model scores again after every word.'},{n:'Room key',i:'What a new chat still has',b:'A concierge forgets by accident. Memory has a switch.'},{n:'Suitcase',i:'A summary is a choice',b:'A mover knows what was left. A summary does not say.'},{n:'Exam pencil',i:'Why it guesses',b:'Students know when they are guessing.'},{n:'Postcard',i:'What never goes in',b:'A contract can add an envelope. Firm policy decides.'},{n:'Desk lamp',i:'Context',b:'A person would ask for the missing page.'},{n:'Curtain cord',i:'When to tell the client',b:'A person can be asked what they did.'}],
-    W=['Heat only spread the river, and cold only narrowed it. The IRS page is what moved it.','Housekeeping cleared the room. What you left with the hotel was there in the morning.','Three boxes fit, and the shut hatch gave no sign of the five on the curb.',
+    W=['Heat only spread the river, and cold only narrowed it. The IRS page is what moved it.','Housekeeping cleared the room. What you left with the hotel was there in the morning.','Three boxes fit, and the shut trunk gave no sign of the five on the curb.',
       'A blank scores zero, and so does a wrong answer. A guess can only help, so the hall guesses.','Anyone who carries the card can read it.','It answered from the papers in the light, and from nothing else.','You drew it back to where she should know who helped.'],
     Q=[5,2,0,4,3,1,6],miss=-1,at=0,done=[],K,F,ob=[],bt=[],pos=[];
   F=Frame('shelf',{three:true,fit:function(F){lay()},build:function(f,T){K=kit(T);f.cam.fov=28;f.scene.background=new T.Color('#a9c3b4');K.light(f,'#ffffff','#7d9486',1.9,'#fff1d6',2.6,[-6,10,12],11);f.wall=K.box(60,40,.3,'#b9d0c2',0,0,-1.3);f.s1=K.box(1,.24,2.1,'#a8683a',0,0,-.1);f.s2=K.box(1,.24,2.1,'#a8683a',0,0,-.1);f.scene.add(f.wall,f.s1,f.s2);

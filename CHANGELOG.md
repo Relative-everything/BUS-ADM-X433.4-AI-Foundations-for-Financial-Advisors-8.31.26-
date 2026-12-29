@@ -10,6 +10,21 @@ Format: `## YYYY-MM-DD` with changes grouped by session.
 
 ---
 
+## 2026-12-29 · Session 1: click the trunk to shut it, click it again for the answers
+
+Records in `docs/changes/2026-12-29-trunk-scene/`; decisions D-601 to D-603. The pages before this work are at commit `67a7166`.
+
+### Session 1
+
+- "What a Summary Leaves on the Curb" has no slider now. Load three boxes and a sign on the trunk says "Click the trunk to
+  shut it". Shut, it says "Click the trunk to open it". Any part of the trunk works, and so does the keyboard.
+- It opens with the answers. The three loaded boxes are marked as before, and a box left on the curb that sets the tax bill is
+  now marked "Missed", with its reason behind the "i". Before, the marks appeared only after sliding to Shut and back to Open,
+  and nothing on the page said so.
+- With all three right, the line under the scene points to the IRA form still on the curb.
+- The labels in the trunk no longer cover each other.
+- The run sheet says when to click.
+
 ## 2026-12-29 · All six lessons: a confidence tag opens its source
 
 Records in `docs/changes/2026-12-29-source-links/`; decisions D-596 to D-600; open item DW-363. The pages before this work are
