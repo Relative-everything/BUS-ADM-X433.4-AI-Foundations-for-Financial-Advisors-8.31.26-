@@ -102,19 +102,21 @@
        for a moment would drop the pointer or the finger holding it */
     function step(r,d){var o=d<0?r.previousElementSibling:r.nextElementSibling;if(!o||o===first[0])return false;if(d<0)r.after(o);else r.before(o);return true}
     function drag(r,h){
-      var y,off,was,run=0,py;
+      var off,was,run=0,py,y0,who;   /* run: 1 pressed, 2 moving. A press that never moves changes nothing */
       function mid(e){return e.offsetTop+e.offsetHeight/2}
       function follow(){r.style.transform='translateY('+(py-off-L.getBoundingClientRect().top+L.scrollTop-r.offsetTop)+'px)'}
       function shift(){var c,o,n=0;do{c=py-off-L.getBoundingClientRect().top+L.scrollTop+r.offsetHeight/2;o=null;
           if(r.nextElementSibling&&c>mid(r.nextElementSibling))o=step(r,1);else if(r.previousElementSibling!==first[0]&&c<mid(r.previousElementSibling))o=step(r,-1)}while(o&&++n<20);follow()}
-      function roll(){if(!run)return;var b=L.getBoundingClientRect(),v=py<b.top+50?py-b.top-50:py>b.bottom-50?py-b.bottom+50:0;
+      function roll(){if(run<2)return;var b=L.getBoundingClientRect(),v=py<b.top+50?py-b.top-50:py>b.bottom-50?py-b.bottom+50:0;
         if(v){var t=L.scrollTop;L.scrollTop+=Math.max(-12,Math.min(12,v/4));if(L.scrollTop!==t)shift()}requestAnimationFrame(roll)}
-      function end(keepIt){if(!run)return;run=0;r.classList.remove('drag');P.classList.remove('dragging');r.style.transform='';
-        if(!keepIt)was.forEach(function(e){L.appendChild(e)});else if(was.some(function(e,i){return L.children[i]!==e})){apply();place(r)}}
+      function end(keepIt){if(!run)return;var held=run===2;run=0;if(!held)return;r.classList.remove('drag');P.classList.remove('dragging');r.style.transform='';
+        if(!keepIt){was.forEach(function(e){L.appendChild(e)});h.focus({preventScroll:true})}else if(was.some(function(e,i){return L.children[i]!==e})){apply();place(r)}}
       h.addEventListener('pointerdown',function(e){if(e.button||run)return;e.preventDefault();h.focus({preventScroll:true});h.setPointerCapture(e.pointerId);
-        py=e.clientY;off=py-r.getBoundingClientRect().top;was=[].slice.call(L.children);run=1;r.classList.add('drag');P.classList.add('dragging');requestAnimationFrame(roll)});
-      window.addEventListener('pointermove',function(e){if(run){py=e.clientY;shift()}});
-      window.addEventListener('pointerup',function(){end(true)});window.addEventListener('pointercancel',function(){end(false)});
+        who=e.pointerId;y0=py=e.clientY;off=py-r.getBoundingClientRect().top;was=[].slice.call(L.children);run=1});
+      window.addEventListener('pointermove',function(e){if(!run||e.pointerId!==who)return;py=e.clientY;
+        if(run===1){if(Math.abs(py-y0)<5)return;run=2;r.classList.add('drag');P.classList.add('dragging');requestAnimationFrame(roll)}
+        shift()});
+      window.addEventListener('pointerup',function(e){if(e.pointerId===who)end(true)});window.addEventListener('pointercancel',function(e){if(e.pointerId===who)end(false)});
       h.addEventListener('keydown',function(e){
         if(run&&e.key==='Escape'){e.preventDefault();e.stopPropagation();end(false);return}
         var d=e.key==='ArrowUp'?-1:e.key==='ArrowDown'?1:0;if(!d||run)return;e.preventDefault();

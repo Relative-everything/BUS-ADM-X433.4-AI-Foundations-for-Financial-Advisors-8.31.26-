@@ -14,7 +14,11 @@ at 1,784 words, `test-picker` 608 of 608, `test-lesson-scenes` 361 of 361, and t
 ## Second follow-up, 29 December 2026
 The instructor asked to drag the sections into another order, with a button to put them back, saw it working and accepted it
 (D-548, D-549). `test-picker` drags by mouse, moves by key, crosses headings, calls a drag off with Escape, resets and reloads, and
-after each move checks the list, the page from top to bottom, and the outline against each other. Touch was simulated by hand.
+after each move checks the list, the page from top to bottom, and the outline against each other: 730 of 730.
+A second reviewer read this part (source only) and found seven things. Fixed: a press that never moved could reorder near the list's
+edge; Escape dropped the keyboard focus; a second finger could drop the row; two small targets; missing tests; stale totals here.
+Logged: reordering by tap alone (DW-341). Touch is tested with simulated fingers, not on a phone. The figures under *Verification
+output* and *Self-review* below are from the first round; the whole gate passed again after this one.
 
 ## Going back
 The page before this work is at commit `1f08580`. Revert this branch's commits to return to it. The branch contains
