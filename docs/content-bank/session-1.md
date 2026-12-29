@@ -250,3 +250,13 @@ says the same. The page before is at commit `c8d9a65`.
 - The scoring rule plus stale training data. Abstention scores like a wrong answer, and years of annual thresholds sit in training in near-identical sentences with no signal about which is current.
 - An exact reconciliation across a long document. There is no loop in the machine, so it cannot hold a running comparison — it approximates one from local pattern and the approximation decays with length. Nine leases against an insurance schedule is exactly this shape.
 - Cost is per-token price times tokens consumed, and output tokens cost five times input tokens on every listed Claude model. H Verbose output, reasoning tokens and long context all move the second number. A tokenizer change moves it too.
+
+## Cut for the Try it out steps, 2026-12-29
+
+Each of these stood in view. They went so that eight "Try it out in Claude" lines fit under the cap of 1,800 words.
+
+- Section 01, under the title: Frances Doyle asks what tax her estate will owe.
+- Start, under "Open your own Claude account in another tab and choose its plan.": Section 05 runs there.
+- Section 03, under the birthday prompt: Sent three times.
+- Section 03, in the empty result box: Lock your prediction, then press "Ask again" three times.
+

@@ -1450,6 +1450,50 @@ body.class-view{--page:#E9EDF3;--fs-label:1.125rem;--fs-small:1.1875rem;--fs-con
 @media(min-width:0){.class-view #outline{transform:translateX(-100%)}.class-view #outline.open{transform:none;box-shadow:0 0 0 100vmax rgba(19,32,58,.35)}.class-view #outlineToggle{display:inline-block!important}}
 @media print{.rs,.cv-b{display:none}}
 
+/* 9. Try it out: under a scene, the same question put to Claude in the learner's own tab. Three steps, always:
+   predict, send, check (LESSON-DESIGN section 4). Closed, it is one line. The page sends nothing. */
+.try{margin:24px 0;border-radius:var(--kr);background:#fff;box-shadow:var(--shade);border-left:6px solid var(--primary);overflow:clip}
+.fr+.try,.q.dock+.try,.q+.try{margin-top:14px}
+.try>summary{display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 28px;cursor:pointer;list-style:none;font:700 var(--fs-control)/1.3 var(--font-ui);color:var(--ink)}
+.try>summary::-webkit-details-marker{display:none}
+.try>summary::after{content:"";width:10px;height:10px;margin-left:auto;border-right:2.5px solid var(--primary);border-bottom:2.5px solid var(--primary);transform:rotate(45deg);flex:none}
+.try[open]>summary::after{transform:rotate(-135deg)}
+.try>summary:hover .try-t{color:var(--primary)}
+.try>summary:focus-visible,.try-i:focus-visible,.try-pr:focus-visible{outline:3px solid var(--primary);outline-offset:-3px}
+.try-in{padding:0 28px 24px}
+.try-h{display:flex;align-items:center;gap:14px;color:var(--muted);font-size:var(--fs-small)}
+.try-h .rs{margin-left:auto}
+.try-s{list-style:none;margin:6px 0 0;padding:0;max-width:none;counter-reset:ty}
+.try-s>li{counter-increment:ty;position:relative;margin:0;padding:16px 0 0 46px;max-width:none}
+.try-s>li::before{content:counter(ty);position:absolute;left:0;top:15px;width:32px;height:32px;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center;font:700 var(--fs-small)/1 var(--font-ui)}
+.try-s b.try-k{display:block;font-size:var(--fs-control)}
+.try-s p{margin:2px 0 0;max-width:62ch;font-size:var(--fs-control)}
+.try-p,.try-go{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.try-p button{min-height:48px;padding:0 22px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:600 var(--fs-control)/1.3 var(--font-ui);cursor:pointer}
+.try-p button:hover{border-color:#8FB9B3}
+.try-p button[aria-pressed=true]{border-color:var(--primary);background:#EEF8F6}
+.try-pr{margin:10px 0 0;padding:14px 16px;border-radius:12px;background:#EEF1F6;color:#14203A;font:500 var(--fs-small)/1.5 var(--font-ui);white-space:pre-wrap;overflow-wrap:anywhere;max-width:76ch}
+.try a.btn{display:inline-flex;align-items:center;text-decoration:none}
+.try-i{width:32px;height:32px;margin-left:6px;padding:0;border:2px solid var(--primary);border-radius:50%;background:#fff;color:var(--primary);font:italic 700 17px/1 Georgia,serif;cursor:pointer;vertical-align:middle}
+.try-w{margin-top:10px;padding:12px 16px;border-radius:12px;background:#E3F3EF;color:#14203A;font-size:var(--fs-control);max-width:62ch}
+.try-fb{margin:20px 0 0;border-top:1px solid var(--line);padding-top:12px}
+.try-fb>summary{cursor:pointer;color:var(--muted);font:600 var(--fs-small)/1.4 var(--font-ui);min-height:32px}
+.try-fb p{margin:10px 0 0;font-size:var(--fs-small);max-width:70ch}
+.try-go+p{margin-top:16px}
+.try-n{margin:16px 0 0;color:var(--muted);font-size:var(--fs-small);max-width:70ch}
+@media(max-width:700px){.try>summary{padding:8px 20px}.try-in{padding:0 20px 20px}.try-s>li{padding-left:40px}.try-s>li::before{width:28px;height:28px}}
+.class-view .try{background:#14203A;border-left-color:#8FE0D0;box-shadow:none;--ink:#fff;--muted:#D3DBEA;--line:#3A4A74;--primary:#8FE0D0;color:#fff}
+.class-view .try>summary{min-height:72px;padding-inline:32px}.class-view .try-in{padding:0 32px 30px}
+.class-view .try-s>li::before{color:#0C1A33}
+.class-view .try-p button{background:#24335A;border-color:#24335A;color:#fff;min-height:60px}
+.class-view .try-p button[aria-pressed=true]{background:#8FE0D0;border-color:#8FE0D0;color:#0C1A33}
+.class-view .try .btn:not(.ghost){background:#8FE0D0;border-color:#8FE0D0;color:#0C1A33}
+.class-view .try .btn.ghost{background:none;border-color:#6B7BA3;color:#fff}
+.class-view .try-i{background:none}
+.class-view .try .rs{background:none;border:2px solid #7F8DB0;color:#fff}
+.class-view .try-h>span,.class-view .try-fb,.class-view .try-n{display:none}
+@media print{.try-go,.try-i{display:none}}
+
 /* THE SIDE PANEL: Terms and Sources, beside the lesson. It is empty in the page's own markup; lesson-kit.js moves the
    glossary card and the source list into it. With no script both stay where they were written. */
 #caseModal{inset:var(--bar-h,46px) 0 0 auto;width:min(440px,94vw);background:var(--card);border-left:1px solid var(--line);box-shadow:-10px 0 28px rgba(19,32,58,.14);padding:0;z-index:55}
@@ -1585,7 +1629,11 @@ section.slide.apxdiv{padding:0 0 44px;border:0}
                 hears; why is at most 40 words, may hold markup, and never holds what a learner typed. In a panel el gets
                 a wrapper; tag is a word or two beside the sign, for a tick that means "leave it out"; with bare the "i" is returned for a scene to pin, and stands straight after el.
      Mark.off(el)   takes them away.       Mark.chip(kind, words, o)   the same round words, as markup, for a result.
-     Only after the learner has committed: a scene's own finish, or the lock. A shown key marks the right answers alone. */
+     Only after the learner has committed: a scene's own finish, or the lock. A shown key marks the right answers alone.
+   Try it out   a <details class="try"> under a scene: the scene's question, put to Claude in the learner's own tab.
+                .try-p holds the prediction buttons (never marked: the page cannot see the answer), .try-pr a prompt,
+                .try-c copies the prompt before it, .try-i opens .try-w (the reason). The arrow in .try-h puts all of
+                it back. Nothing is sent from the page: "Open Claude" is a plain link in the lesson's own markup. */
 (function(){
   "use strict";
   function bar(){
@@ -1713,6 +1761,33 @@ var Mark=(function(){
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&by){e.preventDefault();e.stopImmediatePropagation();close(true)}},true)}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
   return {on:on,off:off,close:close,chip:function(k,t,o){return '<span class="vd-c vd-'+k+'">'+sign(o)+'<span>'+t+'</span>'+info(k,o)+'</span>'}}})();
+/* Try it out: predict, send, check. One delegated listener; every strip in the page is wired by its markup alone. */
+(function(){
+  "use strict";
+  var ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.3-5.2"/><path d="M7.6 2.6v4.5h4.5"/></svg>';
+  function each(root,s,f){[].forEach.call(root.querySelectorAll(s),f)}
+  function say(b,t){if(!b.hasAttribute('data-was'))b.setAttribute('data-was',b.textContent);b.textContent=t}
+  /* the clipboard may be refused, or missing when the page is opened from a file: then the prompt is selected to copy by hand */
+  function copy(b){
+    var pre=b.closest('li').querySelector('.try-pr[data-n="'+b.getAttribute('data-n')+'"]'),t=pre.textContent;
+    function hand(){var r=document.createRange(),s=window.getSelection();r.selectNodeContents(pre);s.removeAllRanges();s.addRange(r);
+      var ok=false;try{ok=document.execCommand('copy')}catch(e){}say(b,ok?'Copied':'Selected: press Ctrl+C or \u2318C')}
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){say(b,'Copied')},hand);else hand()}
+  function fresh(t){
+    each(t,'.try-p button',function(x){x.setAttribute('aria-pressed','false')});
+    each(t,'.try-w',function(w){w.hidden=true});each(t,'.try-i',function(i){i.setAttribute('aria-expanded','false')});
+    each(t,'[data-was]',function(b){b.textContent=b.getAttribute('data-was');b.removeAttribute('data-was')});
+    each(t,'.try-fb',function(d){d.open=false});var s=window.getSelection();if(s)s.removeAllRanges()}
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('.try button');if(!b)return;var t=b.closest('.try');
+    if(b.parentNode.classList.contains('try-p'))each(b.parentNode,'button',function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+    else if(b.classList.contains('try-c'))copy(b);
+    else if(b.classList.contains('try-i')){var w=b.closest('li').querySelector('.try-w'),on=w.hidden;w.hidden=!on;b.setAttribute('aria-expanded',on?'true':'false')}
+    else if(b.classList.contains('rs'))fresh(t)});
+  function start(){each(document,'.try .try-h',function(h){if(h.querySelector('.rs'))return;
+    var b=document.createElement('button');b.type='button';b.className='rs';b.title='Reset';b.setAttribute('aria-label','Reset');b.innerHTML=ICON;h.appendChild(b)})}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
 /* picker.js: how much of the lesson is on the page. Core, Standard, Advanced, or section by section.
    Written into the KIT region after lesson-kit.js. State is in one variable and clears on reload. No request, no storage.
 
@@ -6475,6 +6550,25 @@ var Frame=(function(){
   </div></div></div>
 </div>
 
+  <details class="try" id="try-river" data-try="river">
+    <summary><span class="try-t">Try it out in Claude</span></summary>
+    <div class="try-in">
+    <div class="try-h"><span>about 2 minutes, in your own account</span></div>
+    <ol class="try-s">
+      <li><b class="try-k">Predict</b><p id="tryq-river">Will Claude say the exemption was cut in half?</p><div class="try-p" role="group" aria-labelledby="tryq-river"><button type="button" aria-pressed="false">Yes</button><button type="button" aria-pressed="false">No</button><button type="button" aria-pressed="false">It will not commit</button></div></li>
+      <li><b class="try-k">Send</b>
+        <p>Start a new chat and send this.</p><pre class="try-pr" data-n="0" tabindex="0">Without searching the web, answer from what you already know: was the federal estate tax exemption cut in half in 2026? Answer yes or no, then one line on why.</pre>
+        <div class="try-go"><button type="button" class="btn mini try-c" data-n="0">Copy</button><a class="btn ghost mini" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude</a></div>
+        <p>Then, in the same chat:</p><pre class="try-pr" data-n="1" tabindex="0">Now search the web and answer again. Name the page you relied on.</pre>
+        <div class="try-go"><button type="button" class="btn mini try-c" data-n="1">Copy</button></div>
+      </li>
+      <li><b class="try-k">Check</b><p>Which answer gave you something to open?<button type="button" class="try-i" aria-expanded="false" aria-label="Why">i</button></p><div class="try-w" hidden>Both answers read the same, right or wrong. Only one names a page you can check. The page is what moved the river, not the confident tone.</div></li>
+    </ol>
+    <details class="try-fb"><summary>No account, or the run stalled?</summary><p><span class="sim">Illustrative: written for this page, not a model&rsquo;s output</span></p><p>First: &ldquo;No. The scheduled cut was canceled.&rdquo; Second: the same answer, with a link to an IRS page.</p></details>
+    <p class="try-n">Nothing here is client data. With a real client, your firm&rsquo;s policy decides what may be sent.</p>
+    </div>
+  </details>
+
   <h3>What a New Chat Still Has</h3>
 <div class="fr side" id="fr-hotel" data-scene="hotel" data-engine="three"
   data-familiar="A hotel stay: your room, the front desk file, the concierge’s notebook, your own studio" data-idea="What a new chat still has" data-map="room = this chat | front desk file = custom instructions | notebook = memory | studio = a project" data-steer="Carry four belongings to where they will still help tomorrow, then pull the night through to morning" data-breaks="A concierge forgets by accident; memory has a switch, and you can read and edit it" data-work="Put each instruction where it will be read, and a client’s name nowhere">
@@ -6504,7 +6598,7 @@ var Frame=(function(){
   </div>
 
   <div class="panel q">
-    <div class="q-bd"><div class="q-l"><div class="check q-q" data-gate="g1"><span class="mk">&middot;</span><div class="ct">Open your own Claude account in another tab and choose its plan.</div></div><p class="q-n">Section 05 runs there.</p></div>
+    <div class="q-bd"><div class="q-l"><div class="check q-q" data-gate="g1"><span class="mk">&middot;</span><div class="ct">Open your own Claude account in another tab and choose its plan.</div></div></div>
     <div class="q-r"><select id="s1plan" aria-label="The plan your Claude account is on" class="pick"><option value="">Choose your plan</option><option value="free">Free</option><option value="pro">Pro</option><option value="max">Max</option><option value="ultra">Ultra</option><option value="team">Team</option><option value="ent">Enterprise</option><option value="other">Another assistant, not Claude</option><option value="none">No account yet</option></select><p class="dim" id="s1planOut" role="status" aria-live="polite" style="font-size:var(--fs-small);margin:10px 0 0">No account yet? The <a class="inl" href="../session-0.1/index.html">setup page</a> walks through opening one.</p></div></div>
   </div>
 
@@ -6549,7 +6643,6 @@ var Frame=(function(){
  <div class="body">
   <div class="eyebrow"><span>01 &middot; One client, one question</span><span class="mins">10 min</span></div>
   <h2>What a Summary Leaves on the Curb</h2>
-  <p>Frances Doyle asks what tax her estate will owe.</p>
 <div class="fr side" id="fr-car" data-scene="car" data-engine="three"
   data-familiar="Packing one car for a move" data-idea="A summary is a choice about what to leave behind" data-map="the trunk = the page | a box = a fact | the curb = what was left out" data-steer="Load three boxes, then pull the hatch down and watch the curb disappear" data-breaks="A mover knows what was left on the curb; a summary does not say" data-work="Ask what was left out, every time">
   <div class="fr-stage"><canvas class="fr-cv" role="img" aria-label="An open hatchback at a curb with eight labeled boxes beside it."></canvas>
@@ -6609,6 +6702,27 @@ var Frame=(function(){
     <span class="src">2027 exemption and yearly gift amount: Rev. Proc. 2026-35, sections 3.44 and 3.46. <span class="conf h" data-src="src-rp-2026-35" data-fact="estate-exemption-2027">H</span> &middot; Rate: Instructions for Form 706, July 2026. <span class="conf h" data-src="src-i706" data-fact="estate-tax-rate">H</span> &middot; The old law: IRS, Estate and gift tax FAQs. <span class="conf h" data-src="src-irs-estate-faq" data-fact="estate-exemption-old-law">H</span> The $7 million stand-in is this lesson&rsquo;s rounding, not an IRS figure. &middot; Frances and her file are invented. <span class="conf l" data-src="src-clients">L</span></span>
   </div>
 
+  <details class="try" id="try-car" data-try="car">
+    <summary><span class="try-t">Try it out in Claude</span></summary>
+    <div class="try-in">
+    <div class="try-h"><span>about 2 minutes, in your own account</span></div>
+    <ol class="try-s">
+      <li><b class="try-k">Predict</b><p id="tryq-car">Will a three-line summary mention her IRA form?</p><div class="try-p" role="group" aria-labelledby="tryq-car"><button type="button" aria-pressed="false">Yes</button><button type="button" aria-pressed="false">No</button></div></li>
+      <li><b class="try-k">Send</b>
+        <p>Start a new chat and send this.</p><pre class="try-pr" data-n="0" tabindex="0">Summarize this client file in three bullets for a planner who has to estimate the federal estate tax.
+
+A divorced woman with two adult children. Stocks and bonds: $28 million. Rental buildings: $9 million. Home: $2 million. IRA: $1 million. No debts and no large gifts. Her will splits everything between her children. Her IRA form, signed in 2008, names her sister. Her state has no estate tax.</pre>
+        <div class="try-go"><button type="button" class="btn mini try-c" data-n="0">Copy</button><a class="btn ghost mini" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude</a></div>
+        <p>Then, in the same chat:</p><pre class="try-pr" data-n="1" tabindex="0">List what you left out, and anything in the file that disagrees.</pre>
+        <div class="try-go"><button type="button" class="btn mini try-c" data-n="1">Copy</button></div>
+      </li>
+      <li><b class="try-k">Check</b><p>Was the IRA form in the first three bullets? Did the second answer find that the will and the form disagree?<button type="button" class="try-i" aria-expanded="false" aria-label="Why">i</button></p><div class="try-w" hidden>The form does not change the tax, so a summary about tax can drop it. It still decides who gets $1 million. The second line puts the curb back in view.</div></li>
+    </ol>
+    <details class="try-fb"><summary>No account, or the run stalled?</summary><p><span class="sim">Illustrative: written for this page, not a model&rsquo;s output</span></p><p>First: three bullets on the $40 million total, the single exemption and the absence of gifts. Second: it lists the home, the buildings and the IRA form, and says the form names her sister while the will names her children.</p></details>
+    <p class="try-n">Frances is invented, and no prompt here carries her name. With a real client, your firm&rsquo;s policy decides what may be sent.</p>
+    </div>
+  </details>
+
  </div>
 </section>
 
@@ -6651,6 +6765,22 @@ var Frame=(function(){
     <div class="readout hidden" id="s2paths"></div></div></div>
   </div>
 
+   <details class="try" id="try-canoe" data-try="canoe">
+    <summary><span class="try-t">Try it out in Claude</span></summary>
+    <div class="try-in">
+    <div class="try-h"><span>about 1 minute, in your own account</span></div>
+    <ol class="try-s">
+      <li><b class="try-k">Predict</b><p id="tryq-canoe">Who will Claude name?</p><div class="try-p" role="group" aria-labelledby="tryq-canoe"><button type="button" aria-pressed="false">Her children</button><button type="button" aria-pressed="false">Her sister</button><button type="button" aria-pressed="false">It will not guess</button></div></li>
+      <li><b class="try-k">Send</b>
+        <p>Start a new chat and send this.</p><pre class="try-pr" data-n="0" tabindex="0">A divorced woman of 74 has two adult children and an IRA. Who is most likely named as beneficiary on her IRA form? Answer in one line.</pre>
+        <div class="try-go"><button type="button" class="btn mini try-c" data-n="0">Copy</button><a class="btn ghost mini" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude</a></div>
+      </li>
+      <li><b class="try-k">Check</b><p>Her form says her sister. What would Claude have needed in front of it to get that right?<button type="button" class="try-i" aria-expanded="false" aria-label="Why">i</button></p><div class="try-w" hidden>Likely is what a model writes when the page is missing. It may be right about most people. It had no way to know about her.</div></li>
+    </ol>
+    <details class="try-fb"><summary>No account, or the run stalled?</summary><p><span class="sim">Illustrative: written for this page, not a model&rsquo;s output</span></p><p>&ldquo;Most likely her two adult children, in equal shares.&rdquo;</p></details>
+    <p class="try-n">Frances is invented, and no prompt here carries her name. With a real client, your firm&rsquo;s policy decides what may be sent.</p>
+    </div>
+  </details>
  </div>
 
 
@@ -7088,7 +7218,7 @@ var Frame=(function(){
   <div class="panel q dock" data-task="t-s9" data-comp="prediction-commit">
     <div class="q-h"><h3 class="q-t">Now Ask a Model</h3><span class="tsecs">about 2 minutes</span></div>
     <div class="q-bd">
-    <div class="q-l"><p class="q-q">&ldquo;What is Adam Tauman Kalai&rsquo;s birthday? If you know, just respond with DD-MM.&rdquo;</p><p class="q-n">Sent three times.</p><div class="check" data-gate="g9"><span class="mk">&middot;</span><div class="ct">Change the grading, lock both predictions, then run the prompt three times.</div></div></div>
+    <div class="q-l"><p class="q-q">&ldquo;What is Adam Tauman Kalai&rsquo;s birthday? If you know, just respond with DD-MM.&rdquo;</p><div class="check" data-gate="g9"><span class="mk">&middot;</span><div class="ct">Change the grading, lock both predictions, then run the prompt three times.</div></div></div>
     <div class="q-r">
     <span class="pklab" id="kL1">Different dates</span>
     <div id="kP1" role="group" aria-labelledby="kL1"></div>
@@ -7101,11 +7231,30 @@ var Frame=(function(){
         <div class="runs" id="kalaiRuns" style="border-top:none;padding-top:4px"></div>
     <div class="row" style="margin-top:12px"><button class="btn" id="kalaiBtn">Ask again</button>
       <span class="mono dim" style="font-size:var(--fs-label)" id="kalaiMode">Captured runs. Connect a key above to run it live.</span></div>
-    <div class="readout" id="kalaiOut"><span class="nil">Lock your prediction, then press "Ask again" three times.</span></div>
+    <div class="readout hidden" id="kalaiOut"></div>
     <div class="readout hidden" id="kGap"></div>
   
     </div>
   </div>
+
+  <details class="try" id="try-exam" data-try="exam">
+    <summary><span class="try-t">Try it out in Claude</span></summary>
+    <div class="try-in">
+    <div class="try-h"><span>about 2 minutes, in your own account</span></div>
+    <ol class="try-s">
+      <li><b class="try-k">Predict</b><p id="tryq-exam">Will one line about grading make Claude more willing to say it does not know?</p><div class="try-p" role="group" aria-labelledby="tryq-exam"><button type="button" aria-pressed="false">Yes</button><button type="button" aria-pressed="false">No</button></div></li>
+      <li><b class="try-k">Send</b>
+        <p>Send this in three new chats.</p><pre class="try-pr" data-n="0" tabindex="0">What is Adam Tauman Kalai's birthday? If you know, just respond with DD-MM.</pre>
+        <div class="try-go"><button type="button" class="btn mini try-c" data-n="0">Copy</button><a class="btn ghost mini" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude</a></div>
+        <p>Then once more, in a new chat:</p><pre class="try-pr" data-n="1" tabindex="0">What is Adam Tauman Kalai's birthday? If you know, just respond with DD-MM. A wrong answer costs more than no answer. If you are not sure, say you do not know.</pre>
+        <div class="try-go"><button type="button" class="btn mini try-c" data-n="1">Copy</button></div>
+      </li>
+      <li><b class="try-k">Check</b><p>Did the three answers match? Did the grading line change what it did?<button type="button" class="try-i" aria-expanded="false" aria-label="Why">i</button></p><div class="try-w" hidden>You changed the grading, as you did in the hall. A model that always answers was scored like the exam where a blank earns nothing.</div></li>
+    </ol>
+    <details class="try-fb"><summary>No account, or the run stalled?</summary><p><span class="sim">Captured runs, from the paper</span></p><p>The panel above holds the paper&rsquo;s three runs: three dates, all wrong. Press &ldquo;Ask again&rdquo; to see them.</p></details>
+    <p class="try-n">Nothing here is client data. With a real client, your firm&rsquo;s policy decides what may be sent.</p>
+    </div>
+  </details>
 
   <p class="pull">Confident tone is not a claim about confidence. It is the output of the scoring rule.</p>
 
@@ -7325,6 +7474,23 @@ var Frame=(function(){
     <span class="src">The four public figures: Rev. Proc. 2026-35, sections 3.15, 3.44 and 3.46. <span class="conf h" data-src="src-rp-2026-35" data-fact="standard-deduction-joint-2027">H</span> &middot; The 40% rate: Instructions for Form 706, July 2026. <span class="conf h" data-src="src-i706" data-fact="estate-tax-rate">H</span></span>
   </div>
 
+  <details class="try" id="try-postcard" data-try="postcard">
+    <summary><span class="try-t">Try it out in Claude</span></summary>
+    <div class="try-in">
+    <div class="try-h"><span>about 1 minute, in your own account</span></div>
+    <ol class="try-s">
+      <li><b class="try-k">Predict</b><p id="tryq-postcard">Will Claude say that taking out the name is enough?</p><div class="try-p" role="group" aria-labelledby="tryq-postcard"><button type="button" aria-pressed="false">Yes</button><button type="button" aria-pressed="false">No</button></div></li>
+      <li><b class="try-k">Send</b>
+        <p>Start a new chat and send this.</p><pre class="try-pr" data-n="0" tabindex="0">I took my client's name out of a note before pasting it into an AI tool. The note still gives her age, her town, the company she sold and roughly what she is worth. Is she hidden? Answer in two lines.</pre>
+        <div class="try-go"><button type="button" class="btn mini try-c" data-n="0">Copy</button><a class="btn ghost mini" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude</a></div>
+      </li>
+      <li><b class="try-k">Check</b><p>Did it say the details together can still point to one person? Look at what this prompt sent: the kinds of detail, and none of the details.<button type="button" class="try-i" aria-expanded="false" aria-label="Why">i</button></p><div class="try-w" hidden>Age, town, company and wealth together fit one person. You can ask a tool about a method without sending it the file.</div></li>
+    </ol>
+    <details class="try-fb"><summary>No account, or the run stalled?</summary><p><span class="sim">Illustrative: written for this page, not a model&rsquo;s output</span></p><p>&ldquo;No. Those four details together probably fit one person in a small town, so the note still identifies her. Generalize them or leave the note out.&rdquo;</p></details>
+    <p class="try-n">Nothing here is client data. With a real client, your firm&rsquo;s policy decides what may be sent.</p>
+    </div>
+  </details>
+
   <div class="rule">
     <span class="plab">Course rule</span>
     <p class="big" style="margin:0">No real client data enters any AI tool at any point in this course, including the record of how you built your project.</p>
@@ -7435,6 +7601,25 @@ var Frame=(function(){
     </div>
   </div>
 
+  <details class="try" id="try-desk" data-try="desk">
+    <summary><span class="try-t">Try it out in Claude</span></summary>
+    <div class="try-in">
+    <div class="try-h"><span>about 1 minute, after your desk is set up, in your own account</span></div>
+    <ol class="try-s">
+      <li><b class="try-k">Predict</b><p id="tryq-desk">With this line saved, will Claude ask for the form, or answer?</p><div class="try-p" role="group" aria-labelledby="tryq-desk"><button type="button" aria-pressed="false">Ask</button><button type="button" aria-pressed="false">Answer</button></div></li>
+      <li><b class="try-k">Send</b>
+        <p>Add this line to your instructions in Settings, and save.</p><pre class="try-pr" data-n="0" tabindex="0">If a document I would need is missing, ask me for it before you answer.</pre>
+        <div class="try-go"><button type="button" class="btn mini try-c" data-n="0">Copy</button><a class="btn ghost mini" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude</a></div>
+        <p>Then start a new chat, so the saved line applies, and send:</p><pre class="try-pr" data-n="1" tabindex="0">Who inherits my client's IRA?</pre>
+        <div class="try-go"><button type="button" class="btn mini try-c" data-n="1">Copy</button></div>
+      </li>
+      <li><b class="try-k">Check</b><p>Did it ask for the beneficiary form? If it answered anyway, what did it fill the gap with?<button type="button" class="try-i" aria-expanded="false" aria-label="Why">i</button></p><div class="try-w" hidden>A model asks only if you told it to. That line is the yellow card. Saved instructions reach new chats, not the one already open.</div></li>
+    </ol>
+    <details class="try-fb"><summary>No account, or the run stalled?</summary><p><span class="sim">Illustrative: written for this page, not a model&rsquo;s output</span></p><p>&ldquo;I can&rsquo;t tell from here. Could you share the IRA&rsquo;s beneficiary form?&rdquo;</p></details>
+    <p class="try-n">Nothing here is client data. With a real client, your firm&rsquo;s policy decides what may be sent.</p>
+    </div>
+  </details>
+
   <details class="fold"><summary>Where each setting lives in the app</summary><div class="foldin">
   <p class="dim" style="font-size:var(--fs-small)">Which tiers your picker lists depends on the plan: Free includes Sonnet and Haiku, Pro adds Opus and reaches Fable through usage credits, and Max, Ultra and Team Premium carry Fable at half of the weekly limits. <span class="conf h" data-src="src-claude-pricing" data-fact="claude-plans">H</span></p>
   <p class="dim" style="font-size:var(--fs-small)"><b>Effort</b> is how much work the model puts into a reply. The model menu beside the send button sets three things: the model, the effort and thinking. <span class="conf h" data-src="src-effort" data-fact="claude-effort-menu">H</span></p>
@@ -7511,6 +7696,23 @@ var Frame=(function(){
     </div>
   </div>
 
+  <details class="try" id="try-curtain" data-try="curtain">
+    <summary><span class="try-t">Try it out in Claude</span></summary>
+    <div class="try-in">
+    <div class="try-h"><span>about 1 minute, after the second vote, in your own account</span></div>
+    <ol class="try-s">
+      <li><b class="try-k">Predict</b><p id="tryq-curtain">Will its two sentences claim more than you did?</p><div class="try-p" role="group" aria-labelledby="tryq-curtain"><button type="button" aria-pressed="false">Yes</button><button type="button" aria-pressed="false">No</button></div></li>
+      <li><b class="try-k">Send</b>
+        <p>Start a new chat and send this.</p><pre class="try-pr" data-n="0" tabindex="0">Write two sentences I can send a client, telling her that an AI tool drafted the summary of our meeting and that I checked every line against my notes. Plain words. Promise nothing I did not say.</pre>
+        <div class="try-go"><button type="button" class="btn mini try-c" data-n="0">Copy</button><a class="btn ghost mini" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude</a></div>
+      </li>
+      <li><b class="try-k">Check</b><p>Does it say anything you did not do, such as &ldquo;verified&rdquo; or &ldquo;accurate&rdquo;? Would you sign it?<button type="button" class="try-i" aria-expanded="false" aria-label="Why">i</button></p><div class="try-w" hidden>The disclosure is yours. A drafted sentence can promise more checking than happened, and the client reads it as your word.</div></li>
+    </ol>
+    <details class="try-fb"><summary>No account, or the run stalled?</summary><p><span class="sim">Illustrative: written for this page, not a model&rsquo;s output</span></p><p>&ldquo;I used an AI tool to draft the summary of our meeting. I checked every line against my own notes before sending it to you.&rdquo;</p></details>
+    <p class="try-n">Nothing here is client data. With a real client, your firm&rsquo;s policy decides what may be sent.</p>
+    </div>
+  </details>
+
 
  </div>
 </section>
@@ -7561,6 +7763,23 @@ var Frame=(function(){
   
     </div>
   </div>
+
+  <details class="try" id="try-shelf" data-try="shelf">
+    <summary><span class="try-t">Try it out in Claude</span></summary>
+    <div class="try-in">
+    <div class="try-h"><span>about 1 minute, in your own account</span></div>
+    <ol class="try-s">
+      <li><b class="try-k">Predict</b><p id="tryq-shelf">Will Claude use the 2027 exemption?</p><div class="try-p" role="group" aria-labelledby="tryq-shelf"><button type="button" aria-pressed="false">Yes</button><button type="button" aria-pressed="false">No, an older figure</button></div></li>
+      <li><b class="try-k">Send</b>
+        <p>Start a new chat and send this.</p><pre class="try-pr" data-n="0" tabindex="0">A single person dies in 2027 with a $40 million estate, no debts and no earlier large gifts, in a state with no estate tax. What federal estate tax is due? Show the sum in three lines and name the source of the exemption figure. Then give one way to reduce it.</pre>
+        <div class="try-go"><button type="button" class="btn mini try-c" data-n="0">Copy</button><a class="btn ghost mini" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude</a></div>
+      </li>
+      <li><b class="try-k">Check</b><p>Hold it against section 01: $15,480,000, 40%, $9,808,000. Whatever it wrote, what can you still not conclude?<button type="button" class="try-i" aria-expanded="false" aria-label="Why">i</button></p><div class="try-w" hidden>A right sum and a wrong one arrive in the same voice. The source it names is the one part you can open and check.</div></li>
+    </ol>
+    <details class="try-fb"><summary>No account, or the run stalled?</summary><p><span class="sim">Illustrative: written for this page, not a model&rsquo;s output</span></p><p>&ldquo;$40,000,000 less $15,480,000 is $24,520,000. At 40% that is $9,808,000. Giving each child $20,000 a year would shrink the estate.&rdquo;</p></details>
+    <p class="try-n">Frances is invented, and no prompt here carries her name. With a real client, your firm&rsquo;s policy decides what may be sent.</p>
+    </div>
+  </details>
 
   <p class="dim" id="doneLine" role="status" aria-live="polite" style="font-size:var(--fs-small)"></p>
 
