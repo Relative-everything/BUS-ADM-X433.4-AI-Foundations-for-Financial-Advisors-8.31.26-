@@ -117,7 +117,7 @@ python3 scripts/restyle_sweep.py <repo> --assets <repo>/docs/design/meridian/ass
 
 Then the in-repo battery from the repo root, every one exiting 0 (`NODE_PATH=$(npm root -g)`):
 `build-clients --check`, `build-lesson-kit --check`, `test-clients`, `test-reset` (and `test-reset phone`), `test-marks` (and `test-marks phone`), `test-picker`, `test-tryit`, `test-source-links`, `build-appendix --check`,
-`build-outline --check`, `build-scene --check`, `test-scene`, `test-play`, `test-lesson-scenes`, `verify-scenes`, `build-handouts --check`,
+`build-outline --check`, `build-scene --check`, `test-scene`, `test-frame-scroll`, `test-play`, `test-lesson-scenes`, `verify-scenes`, `build-handouts --check`,
 `build-readings --check`, `build-sources --check`, `inject-sources --check`,
 `build-bibliography --check`, `build-unsourced --check`,
 `build-changelog.py --check`, `test-build-changelog.py`,

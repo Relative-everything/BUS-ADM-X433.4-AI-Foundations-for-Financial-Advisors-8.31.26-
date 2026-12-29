@@ -66,6 +66,8 @@ for (const pg of pages) {
         const count = await p.locator(R).count(); say(count >= 1, at + 'no reset button'); if (!count) { await p.close(); continue; }
         const btn = p.locator(R).last(), box = await btn.evaluate((e) => { const r = e.getBoundingClientRect(), h = e.closest('.q-h,.fr-stage').getBoundingClientRect(); return { w: r.width, h: r.height, right: h.right - r.right, name: e.getAttribute('aria-label'), text: e.textContent.trim() }; });
         say(box.w >= 40 && box.h >= 40 && box.right < 40 && box.name === 'Reset' && !box.text, at + 'the button is not the 44 px arrow in the corner, named Reset: ' + JSON.stringify(box));
+        /* a scene builds its labels the first time it comes into view; show the section's scene first, so the fresh state is taken after that and not before (2026-12-29: the stage no longer stays stuck in view while its task is read) */
+        const scn = p.locator(`section:has(${T}) .fr`).first(); if (await scn.count()) { await scn.scrollIntoViewIfNeeded(); await p.waitForTimeout(700); }
         await p.locator(T).scrollIntoViewIfNeeded(); await p.waitForTimeout(500);
         const fresh = await F(p, T, area), o0 = await F(p, T, (e) => __sec(e));
         const cycle = async (key) => {

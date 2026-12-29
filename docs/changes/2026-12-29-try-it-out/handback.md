@@ -1,6 +1,6 @@
 # Handback: Try it out in Claude
 
-**Status: unverified, partial.** Every check the repository declares ran and passed, except `validate_dom.js` on the setup page and Session 4, which ran in static mode because jsdom is not installed in this container and fail there before this change too. No prompt was run on a signed-in Claude. Sessions 2 to 5 have run-sheet prompts only.
+**Status: refuted (one test edited, D-594, see the end), partial.** Every check the repository declares ran and passed, except `validate_dom.js` on the setup page and Session 4, which ran in static mode because jsdom is not installed in this container and fail there before this change too. No prompt was run on a signed-in Claude. Sessions 2 to 5 have run-sheet prompts only.
 
 Branch `claude/project-thread-8g2biy`, from `main` at `acad0df`. No pull request, no merge.
 
@@ -69,10 +69,18 @@ Self-review. Bugs: Copy falls back to selecting the text when the clipboard is r
 | Low | The desk strip asks learners to save an instruction line in their own account | It may colour later chats | The strip says it can be taken out |
 | Low | Session 5 section 03 is changing its claim (instructor, 2026-12-29) | Run-sheet row notes it | Rewrite the row at the rebuild |
 
+## Added after the instructor's review, 2026-12-29
+
+The instructor reported that the bar at the foot of a scene covered its slider after scrolling. Cause: the stage was sticky at all times (`frame.css`), older than this change. Fixed so it is sticky only while the lift is open (D-593), with a new check, `scripts/test-frame-scroll.mjs`: 32 of 160 before the fix, 160 of 160 after. The full gate was run again afterwards.
+
+**A test was edited so the code passes (D-594).** After the fix, `test-reset.mjs phone` failed on the disclosure task: the curtain scene adds its hidden labels the first time it comes into view, and the test recorded the task's fresh state before that. The test now scrolls the section's scene into view first. The comparison it makes is unchanged, and it passes 333 of 333 at both widths. By the loop's own rule this makes the status **refuted until the instructor accepts the test edit.**
+
+Three wording fixes from the research check were applied (D-595).
+
 ## Not checked
 
 A real phone, a Zoom screen share, a live class, a signed-in Claude, a screen reader, and how long the eight steps take with a room.
 
 ## Next session should
 
-Start from this branch's head. Free numbers: D-593 and DW-363. Add strips to another lesson only inside that lesson's rebuild, and add it to `WANT` in `test-tryit.mjs`.
+Start from this branch's head. Free numbers: D-596 and DW-363. Add strips to another lesson only inside that lesson's rebuild, and add it to `WANT` in `test-tryit.mjs`.

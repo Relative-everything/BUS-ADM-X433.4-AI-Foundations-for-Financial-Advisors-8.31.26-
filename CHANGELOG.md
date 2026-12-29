@@ -13,7 +13,7 @@ Format: `## YYYY-MM-DD` with changes grouped by session.
 ## 2026-12-29 · All six lessons: a confidence tag opens its source
 
 Records in `docs/changes/2026-12-29-source-links/`; decisions D-596 to D-600; open item DW-363. The pages before this work are
-at commit `730ad50`.
+at commit `a14e323`.
 
 ### All sessions
 
@@ -30,7 +30,7 @@ at commit `730ad50`.
 
 ## 2026-12-29 · Session 1: a "Try it out in Claude" under every scene
 
-Records in `docs/changes/2026-12-29-try-it-out/`; decisions D-580 to D-592; open items DW-360 to DW-362. The pages before
+Records in `docs/changes/2026-12-29-try-it-out/`; decisions D-580 to D-595; open items DW-360 to DW-362. The pages before
 this work are at commit `acad0df`.
 
 ### Session 1
@@ -41,6 +41,8 @@ this work are at commit `acad0df`.
 - No prompt holds the client's name or anything she told in confidence. Each strip has a reset arrow and a fallback
   example for a stalled run, labelled as illustrative.
 - Four lines came off the page so the words in view stay under 1,800 (1,799). They are in `docs/content-bank/session-1.md`.
+- Fixed: after scrolling part-way down a scene, the bar at its foot covered the scene's slider. The scene now holds still
+  under the top bar only while its drawer is open. New check, `scripts/test-frame-scroll.mjs`.
 - The page still says 60 core minutes. With the live steps the core runs about 71; the run sheet carries the clock.
 
 ### All sessions

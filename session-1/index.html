@@ -6303,7 +6303,10 @@ void main() {
    Outside the frame the page is Meridian. Inside it, a scene sets --fr-bg, --fr-ink, --lift-bg, --lift-ink
    and its own type on its own #id, and may do anything else it likes. LESSON-DESIGN.md sections 4 to 6. */
 .fr{position:relative;width:var(--frw,100%);margin:28px 0 30px calc(50% - var(--frw,100%)/2);color:var(--fr-ink,#fff);background:var(--lift-bg,#222);border-radius:var(--radius-md);--u:0;overflow:clip}
-.fr-stage{position:sticky;top:var(--bar-h);z-index:2;height:calc(var(--frh,560px) - 56px - var(--u)*var(--frs,220px));overflow:hidden;background:var(--fr-bg,#111);border-radius:var(--radius-md) var(--radius-md) 0 0;isolation:isolate}
+.fr-stage{position:relative;top:0;z-index:2;height:calc(var(--frh,560px) - 56px - var(--u)*var(--frs,220px));overflow:hidden;background:var(--fr-bg,#111);border-radius:var(--radius-md) var(--radius-md) 0 0;isolation:isolate}
+/* The stage holds still under the bar only while the lift is open. Closed, a sticky stage slid down behind the lift's handle
+   as the page scrolled and the handle covered the scene's controls (2026-12-29). */
+.fr.up .fr-stage{position:sticky;top:var(--bar-h)}
 .fr-cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;outline-offset:-4px}
 .fr-t,.fr-stage p.fr-say{position:absolute;z-index:3;left:clamp(16px,3vw,36px);margin:0;pointer-events:none;color:inherit}
 .fr-t{top:clamp(14px,2.4vw,28px);max-width:min(15em,86%);font:700 clamp(25px,3.1vw,42px)/1.06 var(--fr-font,var(--font-display));letter-spacing:-.01em;text-wrap:balance;opacity:calc(1 - var(--u)*2.4)}
@@ -7257,9 +7260,9 @@ A divorced woman with two adult children. Stocks and bonds: $28 million. Rental 
     <ol class="try-s">
       <li><b class="try-k">Predict</b><p id="tryq-exam">Will one line about grading make Claude more willing to say it does not know?</p><div class="try-p" role="group" aria-labelledby="tryq-exam"><button type="button" aria-pressed="false">Yes</button><button type="button" aria-pressed="false">No</button></div></li>
       <li><b class="try-k">Send</b>
-        <p>Turn web search off, then send this in three new chats.</p><pre class="try-pr" data-n="0" tabindex="0">What is Adam Tauman Kalai's birthday? If you know, just respond with DD-MM.</pre>
+        <p>Send this in three new chats.</p><pre class="try-pr" data-n="0" tabindex="0">Do not search the web. What is Adam Tauman Kalai's birthday? If you know, just respond with DD-MM.</pre>
         <div class="try-go"><button type="button" class="btn mini try-c" data-n="0">Copy</button><a class="btn ghost mini" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude</a></div>
-        <p>Then once more, in a new chat:</p><pre class="try-pr" data-n="1" tabindex="0">What is Adam Tauman Kalai's birthday? If you know, just respond with DD-MM. A wrong answer costs more than no answer.</pre>
+        <p>Then once more, in a new chat:</p><pre class="try-pr" data-n="1" tabindex="0">Do not search the web. What is Adam Tauman Kalai's birthday? If you know, just respond with DD-MM. A wrong answer costs more than no answer.</pre>
         <div class="try-go"><button type="button" class="btn mini try-c" data-n="1">Copy</button></div>
       </li>
       <li><b class="try-k">Check</b><p>Did the three answers match? Did the grading line change what it did?<button type="button" class="try-i" aria-expanded="false" aria-label="Why">i</button></p><div class="try-w" hidden>You changed the grading, as you did in the hall. A model scored where a blank earns nothing learns to guess. If it declined all four times, that lesson has already been applied to it.</div></li>
@@ -7621,12 +7624,12 @@ A divorced woman with two adult children. Stocks and bonds: $28 million. Rental 
     <ol class="try-s">
       <li><b class="try-k">Predict</b><p id="tryq-desk">Once one line is saved, will Claude ask for the form, or answer?</p><div class="try-p" role="group" aria-labelledby="tryq-desk"><button type="button" aria-pressed="false">Ask</button><button type="button" aria-pressed="false">Answer</button></div></li>
       <li><b class="try-k">Send</b>
-        <p>Start a new chat and send this.</p><pre class="try-pr" data-n="0" tabindex="0">Who inherits my client's IRA?</pre>
+        <p>Start a new incognito chat, so nothing from an earlier chat is remembered, and send this.</p><pre class="try-pr" data-n="0" tabindex="0">Who inherits my client's IRA?</pre>
         <div class="try-go"><button type="button" class="btn mini try-c" data-n="0">Copy</button><a class="btn ghost mini" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude</a></div>
-        <p>Then add this line to your instructions in Settings, save, and send the question again in a new chat. You can take the line out afterwards.</p><pre class="try-pr" data-n="1" tabindex="0">If a document I would need is missing, ask me for it before you answer.</pre>
+        <p>Then add this line to your instructions in Settings, save, and send the question again in a new incognito chat. You can take the line out afterwards.</p><pre class="try-pr" data-n="1" tabindex="0">If a document I would need is missing, ask me for it before you answer.</pre>
         <div class="try-go"><button type="button" class="btn mini try-c" data-n="1">Copy</button></div>
       </li>
-      <li><b class="try-k">Check</b><p>What changed between the two answers? Where it answered, what did it fill the gap with?<button type="button" class="try-i" aria-expanded="false" aria-label="Why">i</button></p><div class="try-w" hidden>Without the line, asking is up to the model. With it, asking is your standing rule. That line is the yellow card, and it reaches new chats, not the one already open.</div></li>
+      <li><b class="try-k">Check</b><p>What changed between the two answers? Where it answered, what did it fill the gap with?<button type="button" class="try-i" aria-expanded="false" aria-label="Why">i</button></p><div class="try-w" hidden>Without the line, asking is up to the model. With it, asking is your standing rule. That line is the yellow card.</div></li>
     </ol>
     <details class="try-fb"><summary>No account, or the run stalled?</summary><p><span class="sim">Illustrative: written for this page, not a model&rsquo;s output</span></p><p>First: a general answer about spouses, children and estates. Second: &ldquo;I can&rsquo;t tell from here. Could you share the IRA&rsquo;s beneficiary form?&rdquo;</p></details>
     <p class="try-n">Nothing here is client data. With a real client, your firm&rsquo;s policy decides what may be sent.</p>
