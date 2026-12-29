@@ -80,9 +80,7 @@ convention; the seven `[UNVERIFIED, needs source]` markers in session 0.1 were
 deliberate. A rule expressed per character will be wrong. A rule expressed per
 region class will be right.
 
-The precedent is already in the repo. `verify-migration.mjs` check 20 slices out
-the `CASE:BEGIN` / `CASE:END` span and asserts only on what remains. Generalise
-that into one shared classifier and give every rule its population.
+`scripts/editorial-regions.mjs` is the one shared classifier, and it gives every rule its population.
 
 ## The eleven regions
 
@@ -93,7 +91,7 @@ that into one shared classifier and give every rule its population.
 | R3 | **Attribute value** | inside a tag | out of scope unless a rule names it (e.g. `data-tier`) |
 | R4 | **CSS** | inside `<style>`, including the managed fence | **never** in scope. Owned by `verify-style.mjs` |
 | R5 | **HTML or JS comment** | `<!-- … -->`, `/* … */`, `// …` | out of scope, except where a comment declares a convention (see A16) |
-| R6 | **Injected span** | between `<!-- CASE:BEGIN … -->` and `<!-- CASE:END … -->` | **read, never assert.** Owned by `verify-case.mjs` |
+| R6 | **Injected span** | between `<!-- CLIENT:BEGIN … -->` and `<!-- CLIENT:END -->` | **read, never assert.** Owned by `build-clients.mjs --check` |
 | R7 | **Footer source entry** | `<li id="src-…">` | in scope for citation rules only |
 | R8 | **Source note** | `<span class="src">`, `<p class="src">`, `<div class="csrc">` | in scope for citation rules |
 | R9 | **Assigned-reading block** | `<div class="wolf">` | in scope for quotation and citation rules |
@@ -216,74 +214,19 @@ the capturer's spaced-hyphen note at `session-0.1:1979`.
 ## Class B in detail — where a generated dash actually lives
 
 
-**Confirmed against the generators.** The span between `<!-- CASE:BEGIN
-cole-household v4.0 -->` and `<!-- CASE:END cole-household -->` in all six HTML
-files is written by `scripts/inject-case.mjs` and hash-guarded by
-`scripts/verify-case.mjs`, which reads the recorded `sha256` after the opening
-sentinel and reports three distinct failures — no sentinels, **`block was
-hand-edited`**, and *stale against the current build*. So editing a dash inside an
-injected region in a lesson file produces a hard `verify-case.mjs` failure and is
-overwritten by the next `inject-case.mjs` run.
+*Rewritten 2026-12-28, when `CASE.md` and its generators left. The old text, with D5's count of 177 dashes, is at
+`c8d9a65`.* The `CLIENT` and `CLIENTFILE` spans are written by `scripts/build-clients.mjs` from `CLIENTS.md`, and
+`--check` fails when a page differs from what the script would write. To change a dash there, change `CLIENTS.md` or
+`scripts/client-panel.html` and rebuild. `CLIENTS.md` is lesson copy, so D1 applies to it. D5 has nothing left to exempt.
 
-There are **three** different upstream homes, and the right one depends on which
-dash you are fixing:
+## Class C2: retired 2026-12-28
 
-| Where the dash renders | Real source | How to change it |
-|---|---|---|
-| Case block prose | `CASE.md` | edit `CASE.md`, run `build-case.mjs` then `inject-case.mjs` |
-| The case spine paragraph | **`scripts/inject-case.mjs:57-60`, a JS string literal** | edit the generator |
-| The flowchart SVG caption (`Synthetic case — nothing here has been executed…`) | `scripts/case-flowchart.html` | edit the generated fragment's source |
-
-`CASE.md` itself carries **177 literal em dashes** — by a wide margin the largest
-single concentration in the repo. Any em-dash policy that reaches student-facing
-copy reaches `CASE.md` prose, because that prose renders inside every lesson.
-
-**This is a decision, and it is the one with the widest blast radius in item 1.**
-`CASE.md` is a *case document*, not lesson copy — its register is a legal
-memorandum and em dashes belong there. My recommendation: **exempt `CASE.md`
-wholesale, and exempt the injected regions as a consequence.** The alternative,
-bringing 177 dashes in a legal-memorandum register into a no-em-dash policy, buys
-consistency in a document nobody reads as prose and costs a rebuild-and-reinject
-cycle on every edit.
-
-
-
-**Ratified as D5: `CASE.md` is exempt wholesale, and the injected regions are
-exempt as a consequence.** §1.8 makes that non-optional.
-
-## Class C2 — CASE.md's parser anchors. EXEMPT unless build-case.mjs changes in the same commit.
-
-**The finding that hardens §1.5: `CASE.md` has load-bearing dashes.**
-`build-case.mjs` parses `CASE.md` with regexes that **anchor on em and en dashes**,
-and its own header says *"A pattern that no longer matches is a hard failure, not a
-warning."*
-
-- **14 em dashes are section-index anchors.** `build-case.mjs:48` matches
-  `/^# PART ([A-N]) —/` against every `# PART X — …` heading. Change one and its
-  whole section silently merges into the previous key, cascading `grab()` failures.
-- **10 em dashes and 1 en dash are figure-extraction anchors** — e.g.
-  `/Meg — inherited IRA \(Walter Hensley, decedent\) \| \$([0-9,]+) \|/` at :115, and
-  `/2004–present \| ([^,]+), Illinois/` at :95, which uses an **en dash**.
-  `build-case.mjs:87` is the sharpest: `/Prior occupation \| — \| ([^|]+?) \|/` —
-  that dash is **simultaneously a table empty-cell placeholder and a parser anchor**.
-
-So of `CASE.md`'s 177 em dashes: 9 are inside Part L and injected verbatim into six
-lessons, 14 are section-index anchors, 10 are figure anchors, 15 are table
-placeholders (one of which is also an anchor), and 25 sit in sub-headings.
-
-**The rule is procedural, not textual.** There is no way to look at a dash in
-`CASE.md` and tell whether it is prose or a parser anchor — `build-case.mjs:87`
-proves it, because there one dash is both. So:
-
-> **Change a dash in `CASE.md`, then run `node scripts/build-case.mjs` and confirm
-> it exits 0 before doing anything else.** A pattern that no longer matches is a
-> hard failure, not a warning, and the failure surfaces in the generated artifacts
-> rather than in the file you edited.
+It covered the dashes that `build-case.mjs` read in `CASE.md`. Both files are gone.
 
 ## Class C in detail
 
 `IRC §§ 671–679` appears **12 times** across the hub and the five lessons (twice
-per file), plus 3 more in `CASE.md`. Report §1.7 says 13; 12 is correct.
+per file), plus 3 more in the retired `CASE.md`. Report §1.7 says 13; 12 is correct.
 `Persona&ndash;Task&ndash;Context&ndash;Format` appears once, at `session-2:1921`.
 
 ## Class D in detail
@@ -702,7 +645,7 @@ balanced quote marks today, so line-local parity is exact.
 
 **Regions.** R1, R2, R7, R8, R9.
 
-**Exemptions.** R6 and R10 — the injected span is owned by `verify-case.mjs`, and
+**Exemptions.** R6 and R10 — the injected span is owned by `build-clients.mjs --check`, and
 the captured transcripts are Class A2.
 
 **Verdict.** HARD FAIL.
@@ -832,8 +775,8 @@ under a shift — and both instances in the corpus match it exactly.
 about an external, real work.
 
 **Matches.** Build the exclusion set from footer entries declaring themselves
-synthetic — today that is `src-case`, whose own entry reads *"entirely synthetic,
-not based on any client living or dead"*. Fire when such a key chips a sentence
+synthetic: today that is `src-clients`, whose own entry says it is entirely synthetic
+(until 2026-12-28 it was `src-case`). Fire when such a key chips a sentence
 containing an external-work signal: a year in parentheses, a journal or reporter
 name, a statute or regulation citation, a DOI or arXiv id, or a `Rev. Rul.` /
 `T.C.` / `CFR` / `U.S.C.` / `ILCS` reference.
@@ -844,11 +787,11 @@ name, a statute or regulation citation, a DOI or arXiv id, or a `Rev. Rul.` /
 
 **Message.**
 ```
-FAIL  A14  session-3/index.html:1463  src-case is declared synthetic and is chipping a claim
+FAIL  A14  session-3/index.html:1463  src-clients is declared synthetic and is chipping a claim
            about Regulation S-P compliance dates
 ```
 
-**Currently violated at least twice.** `src-case` is the stated authority for a
+**Violated twice when the rule was written.** `src-case` was the stated authority for a
 peer-reviewed CHI 2025 paper and for the compliance dates of a federal regulation.
 No reading is required to catch either: the key is on an exclusion list and the
 claim carries an external-work signal.
@@ -925,8 +868,6 @@ them, and in the exact form the convention declares.
 **The rule is not "no markers".** Session 0.1 carries eight occurrences of
 `[UNVERIFIED, needs source]` across seven lines, and **every one is deliberate**:
 the file's declared standard is to print the marker rather than invent a figure.
-`CASE.md` states the same standard in its header — *"Unverifiable figures are
-marked `[UNVERIFIED — needs source]` rather than filled in."*
 
 So the rule is **register-aware**: the marker must use one of the declared forms,
 and it must sit in a region the file's convention covers. Session 0.1's
@@ -937,13 +878,12 @@ eight pass. Report §9.2 concern #16 says seven; it counted lines, not occurrenc
 
 ### The declared forms
 
-**Four, and the distinctions between them are load-bearing.** A marker outside
+**Three, and the distinctions between them are load-bearing.** A marker outside
 this list fires, which is what makes the list worth keeping.
 
 | Form | Where | What it asserts |
 |---|---|---|
 | `[UNVERIFIED, needs source]` | lessons | the pre-existing register. Session 0.1's eight occurrences and `SOURCES.md`'s unfilled fields |
-| `[UNVERIFIED — needs source]` | `CASE.md` | the same standard, in `CASE.md`'s own punctuation |
 | **`[NEEDS SOURCE]`** | lessons | **the claim is right; a citation has not been attached.** Added 2026-08-25 |
 | **`[UNCONFIRMED]`** | lessons | **no source corroborates it. The claim itself is in question.** Added 2026-08-25 |
 
@@ -984,7 +924,7 @@ lesson, after the last appendix section** — term, definition, and a "read more
 link. Those links join the bibliography.
 
 **One source, generated (D10).** Tooltip text and table text come from one record,
-on the `CASE.md` pattern: a hand-edited source file, a generator, sentinels, a hash
+on one pattern: a hand-edited source file, a generator, sentinels, a hash
 guard. Across five lessons the design puts roughly two hundred definitions in two
 places each, and they would drift silently, because nothing on the page ever shows
 both at once.
@@ -1016,7 +956,7 @@ sentence-terminating marks, counting `.`, `?` and `!` outside abbreviations,
 decimals and quoted matter.
 
 **Regions.** the source file only. The rendered text is generated and must not be
-asserted on — the same discipline `verify-case.mjs` enforces for the case block.
+asserted on.
 
 **Verdict.** HARD FAIL at build time, in the generator, so a third sentence never
 reaches a lesson.
@@ -1243,8 +1183,7 @@ corpus, and claims go stale.
 
 **What a reviewer looks for**, once per audit: is Class A still empty? Are the four
 captured transcripts still the only verbatim third-party output? Has a new
-generated region appeared that nobody has routed? Has `build-case.mjs` gained or
-lost a dash-anchored pattern?
+generated region appeared that nobody has routed? 
 
 **The failure mode this prevents** is an exemption that outlives its reason, which
 is indistinguishable from a checker that has quietly stopped looking.
@@ -1265,7 +1204,7 @@ reading.
 |---|---|
 | Chip resolves to a footer entry; orphan footer entries; the un-keyed chip cap | `validate_lesson.py` **V4** + `verify-migration.mjs` **18** |
 | The footer time table summing to its `alloc` row | `validate_lesson.py` **V5** + `verify-migration.mjs` **16** |
-| Anything inside the `CASE:BEGIN` / `CASE:END` span — read it, never assert on it | `verify-case.mjs` |
+| Anything inside the `CLIENT:BEGIN` / `CLIENT:END` span: read it, never assert on it | `build-clients.mjs --check` |
 | The managed CSS fence, and the `&#8212;` inside the swept payload | `verify-style.mjs` / `restyle_sweep.py` |
 | Browser storage and section gating | `validate_lesson.py` **V3** / `verify-migration.mjs` **10** |
 | The retired-name purge | `validate_lesson.py` **V7** / `verify-migration.mjs` **1, 2, 3** |
@@ -1349,7 +1288,7 @@ Ratified against `docs/editorial-gap-report.md` §11.
 | D3 | **Leave session 3 alone.** The literal-character convention is the original author's, present at 77/0 before any model pass | A8 |
 | D3b | **Leave the 22 crept-in entities.** Reverting breaks byte-identity in blocks that depend on it | R11, A8 |
 | D4 | **Adopt all four exemption classes as written** | exemption register |
-| D5 | **Exempt `CASE.md` wholesale**, and the injected regions as a consequence | Classes B, C2 |
+| D5 | **Exempt `CASE.md` wholesale**, and the injected regions as a consequence. *Nothing left to exempt since 2026-12-28* | Classes B, C2 |
 | D6 | **Every direct quotation and every quoted figure carries a section name.** Bare attributions do not | A12 |
 | D7 | **Deferred.** The §2.3 mapping awaits sign-off. Rule only, no application | A12, B4 |
 | D7b | **Split, against the report's recommendation.** Cascades and declared-synthetic keys are mechanical; the residue is a human read | A13, A14, B5. **Mechanical half done 2026-08-25**: A13 and A14 at 0, 20 chips rewired, residue in `docs/chip-rewiring.md` |
@@ -1366,7 +1305,7 @@ Ratified against `docs/editorial-gap-report.md` §11.
 | **D18** | **The core minute band is 60–70, ratified 2026-08-25.** 150 allocated with tolerance 0 is unchanged and remains the only hard time constraint | `docs/repo-updates-plan.md`, below |
 | **D19** | **Supersedes D13. The §5 rubric is approved as corrected**: true population 86 sections / 82 content, the 0–4 anchors declared, the normaliser fixed at ×25, C5 banded within stratum | `docs/repo-updates-plan.md`, below |
 | **D20** | **Answers D14 as branch (b) with a changed reason.** `session-0.1` is out of scope *for the appendix/tier architecture* — standalone async, different delivery mode. It is **in** scope for every other rule | A1–A7, below |
-| **D22** | **Every quantitative case fact appears once, injected from `CASE.md`; every other reference to it is qualitative.** Instructor decision, ratified 2026-08-25, and structural rather than editorial. Reconciling twelve copies of a number leaves twelve copies to drift; removing eleven of them removes the drift surface. Applied in order: delete the restatement, else make it qualitative, else bring it inside the injected span, else pin it in `verify-migration` check 20 | `scripts/case-inventory.mjs`, `docs/case-fact-inventory.md`, check 20, `docs/repo-updates-plan.md` §16 |
+| **D22** | **Every quantitative case fact appears once, injected from `CASE.md`; every other reference to it is qualitative.** Instructor decision, ratified 2026-08-25, and structural rather than editorial. Reconciling twelve copies of a number leaves twelve copies to drift; removing eleven of them removes the drift surface. Applied in order: delete the restatement, else make it qualitative, else bring it inside the injected span, else pin it in `verify-migration` check 20 | `scripts/case-inventory.mjs`, `docs/case-fact-inventory.md`, check 20, `docs/repo-updates-plan.md` §16. *Since 2026-12-28 the source is `CLIENTS.md` and the check is `test-clients.mjs`* |
 | **D23** | **Two markers, and `[NEEDS SOURCE]` is the stronger claim.** `[NEEDS SOURCE]` = the claim is right, a citation has not been attached. `[UNCONFIRMED]` = no source corroborates it, the claim itself is in question. **Default to `[UNCONFIRMED]` when unsure**: a wrong `[UNCONFIRMED]` gets read and downgraded, a wrong `[NEEDS SOURCE]` gets read and believed. Ratified 2026-08-25 | A16, `scripts/build-unsourced.mjs`, `docs/unsourced-claims.md` |
 | **D24** | **`last_verified` is the instructor's field and nothing may write it.** A human attestation that the instructor read the source, distinct from `last_retrieved`, which records only that a machine fetched it and when. EMPTY is the honest value wherever the repo carries no evidence a human read the source. Wired rather than conventional: a notarised lock that every generator checks, and a writer that refuses without a TTY. Ratified 2026-08-25 | `SOURCES.md`, `scripts/attest-verified.mjs`, `scripts/sources-verified.lock.json`, `docs/source-verification-queue.md` |
 | **D21** | **Every retrieval-bridge item tests material taught in the prior session's CORE.** Ratified 2026-08-25. A durable principle, not a one-time repair | below; candidate Part A rule |

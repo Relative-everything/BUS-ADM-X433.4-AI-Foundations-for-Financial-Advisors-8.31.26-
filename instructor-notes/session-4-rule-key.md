@@ -1,6 +1,6 @@
 # Session 4 rule key and companion reference, 2027 term
 
-Page 1 is the run of show, built from `session-4.md` (the run sheet, which stays the full version); its marks are elapsed minutes and do not count the break. Page 2 is the key to the six texts of section 02. Every quotation on page 2 is copied from the page, which quotes the source. Two second beats of the core sit in folds the page marks "Then, if there is time": Hide Her in the Crowd in §02 and The Two Clocks in the Rule in §03. They are outside the core's 60 minutes, and the marks below assume both stay closed. Nothing in this file addresses a learner. The printed copy (`.pdf`) and the `.htm` are built from this file by `scripts/build-handouts.mjs`; edit here, never there.
+Page 1 is the run of show, built from `session-4.md` (the run sheet, which stays the full version); its marks are elapsed minutes and do not count the break. Page 2 is the key to the six texts of section 02. Every quotation on page 2 is copied from the page, which quotes the source. Two second beats of the core sit in folds the page marks "Then, if there is time": Hide Him in the Crowd in §02 and The Two Clocks in the Rule in §03. They are outside the core's 60 minutes, and the marks below assume both stay closed. Nothing in this file addresses a learner. The printed copy (`.pdf`) and the `.htm` are built from this file by `scripts/build-handouts.mjs`; edit here, never there.
 
 ASK = say it, count four, then answer it yourself. The answer follows each step in bold. GATE = asked and answered, never skipped. Steps never dropped: 2, 4, 6, 8, 12, 14.
 
@@ -8,11 +8,11 @@ ASK = say it, count four, then answer it yourself. The answer follows each step 
 
 **Before the break · Tab 1, Core only**
 
-1. **0:00 Zoom.** OPEN. "Setup questions at the break, not now." Case 4 and Session 4 tabs up, Core only.
+1. **0:00 Zoom.** OPEN. "Setup questions at the break, not now." The Session 4 tab up, Core only.
 2. **0:01 §00.** OBJECTIVE. Read "Session 4's one thing." Four stops: **In · Where · Check · Keep.** Non-advisors: "any recurring task at work."
-3. **0:03 §00.** BRIDGE. Four multiple-choice questions on Session 3's core; a letter said aloud, then clicked, and the first click locks. **b · a · d · c** A wrong letter's feedback names the Session 3 section that teaches it. Optional bridge poll in the polls file. Then **Zoom out**: the model inside four stops.
-4. **0:07 §01.** CASE 4. Silent picks, two letters and a number in chat, **Lock my three**, the reveal. **C · B · 72 hours** "Pseudonymized, not anonymized." Read the rule's sentence off the reveal. The case link is for anyone who skipped the page.
-5. **0:17 §02.** POLL 1. ASK, as the page words it: "In how many is the SEC or FINRA setting a new requirement for AI?" (of the six texts). **Lock my guess**, sort. Lanes **1 = cards 1-3 · 2 = cards 4-5 · 3 = card 6** Page's count: in **0 of these six** is the SEC or FINRA setting a new requirement for AI (waits on your confirmation). A guess of 1 gets card 4's reason; 2 or more, cards 5 and 6. **Page 2.** If there is time, open the fold Hide Her in the Crowd (2 min): ASK "Name and employer gone. Can someone still find her?" **A, yes.** Meter to No: **9 of 9**. Copy to chat.
+3. **0:03 §00.** BRIDGE. Four multiple-choice questions, three on Session 3's core and one on Session 2's; a letter said aloud, then clicked, and the first click locks. **b · a · d · c** A wrong letter's feedback names the Session 3 section that teaches it. Optional bridge poll in the polls file. Then **Zoom out**: the model inside four stops.
+4. **0:07 §01.** LUIS'S FILE. Silent picks, two letters and a number in chat, **Lock my three**, the reveal. **C · B · 72 hours** "Pseudonymized, not anonymized." Read the rule's sentence off the reveal. Then "What would you do?": no exit is keyed.
+5. **0:17 §02.** POLL 1. ASK, as the page words it: "In how many is the SEC or FINRA setting a new requirement for AI?" (of the six texts). **Lock my guess**, sort. Lanes **1 = cards 1-3 · 2 = cards 4-5 · 3 = card 6** Page's count: in **0 of these six** is the SEC or FINRA setting a new requirement for AI (waits on your confirmation). A guess of 1 gets card 4's reason; 2 or more, cards 5 and 6. **Page 2.** If there is time, open the fold Hide Him in the Crowd (2 min): ASK "Name and company gone. Can someone still find him?" **A, yes.** Meter to No: **8 of 8**. Copy to chat.
 6. **0:23 §03.** POLL 3 Which moment started the 30 days? **The key is a range (your decision 4.3): event 2, Day 33, is the latest start the words allow; event 1, Day 30, is the cautious plan; event 3 gives the right date from the wrong event; events 4 and 5 are late on any reading.** Dates: event 1 Day 30 · events 2 and 3 Day 33 · event 4 Day 39 · event 5 Day 51. Key the counts in. If there is time, open the fold The Two Clocks in the Rule (3 min): Day 3, Day 30. Then the story.
 7. **0:34 Break.** BREAK, 10 minutes, as the page's minutes table has it. Post "back at" a clock time, in their zone.
 
@@ -27,7 +27,7 @@ ASK = say it, count four, then answer it yourself. The answer follows each step 
 14. **1:17 §07.** CLOSING CHECK, written on the page: one line each for In, Where, Check, Keep, then **Lock and compare**. Read three aloud from chat. No "keep"? Say so, kindly; name §04. **Do not skip.**
 15. **1:18 Zoom.** APPENDIX AND RESERVE. The core is done at 60 minutes plus D4 and D6. "What do you want to see?" D1 (13, Poll 2), D2 (12), D3 (9), D9 (4), D5 (12), D7 (14), D8 (11), D10 (14): more than the time left, so choose.
 
-**Setup before class:** **Tab 1** Session 4, Core only, at §00; **Tab 2** Case 4; **Polls** four built · Poll 3 not anonymous · Poll 2 only if D1 is taken · the bridge poll optional; **Chat lines** case commit, break, closing · speaker labels on.
+**Setup before class:** **Tab 1** Session 4, Core only, at §00; **Polls** four built · Poll 3 not anonymous · Poll 2 only if D1 is taken · the bridge poll optional; **Chat lines** case commit, break, closing · speaker labels on.
 
 **Checkpoints:** **0:17** case opener done; **0:34** break started; **1:00** discussion begun; **1:17** closing check
 **After:** Transcript, chat, polls: 24 h

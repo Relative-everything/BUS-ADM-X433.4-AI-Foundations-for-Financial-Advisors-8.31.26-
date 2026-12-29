@@ -28,11 +28,11 @@ const t = (id, name, ok, detail = '') => {
 /* ---------------------------------------------------------------- T1  R6 */
 {
   const bad = [];
-  for (const f of ['index.html', ...LESSONS.map((l) => `${l}/index.html`)]) {
+  for (const f of LESSONS.map((l) => `${l}/index.html`)) {
     const src = readFileSync(join(REPO, f), 'utf8');
     const c = classify(src);
-    const a = src.indexOf('<!-- CASE:BEGIN'), b = src.indexOf('CASE:END');
-    /* a lesson with its own client carries no CASE span (CLIENTS.md, 2026-12-28), and then no R6 span either */
+    const a = src.indexOf('<!-- CLIENT:BEGIN'), b = src.indexOf('CLIENT:END');
+    /* Session 1 uses the lesson kit's panel, so it has no CLIENT region and no R6 span */
     if (a < 0 && src.includes('<!-- KIT:BEGIN')) { if ((c.spans.R6 || []).length) bad.push(`${f}: an R6 span with no sentinel`); continue; }
     if (a < 0) { bad.push(`${f}: no sentinel`); continue; }
     if (c.regionOf(a) !== 'R6') bad.push(`${f}: sentinel start is ${c.regionOf(a)}, want R6`);
@@ -40,7 +40,7 @@ const t = (id, name, ok, detail = '') => {
     const spans = c.spans.R6 || [];
     if (spans.length !== 1) bad.push(`${f}: ${spans.length} R6 spans, want 1`);
   }
-  t('T1', 'R6 claims exactly one CASE span per file, sentinel to sentinel', bad.length === 0, bad.join('\n'));
+  t('T1', 'R6 claims exactly one client panel per lesson, sentinel to sentinel', bad.length === 0, bad.join('\n'));
 }
 
 /* ---------------------------------------------------------------- T2  R10 */

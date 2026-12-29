@@ -371,7 +371,7 @@ async function connect(page, key) {
       await page.locator('[data-lm-live]').evaluateAll(ns => ns.every(n => n.classList.contains('hidden'))));
     await page.click('#lmToggle'); await page.waitForTimeout(80);
     const pre = await page.locator('#lmPrompt').inputValue();
-    ok('s4: prompt starts as the clean Prompt D (no client name)', /the client/.test(pre) && !/Meg Cole/.test(pre), pre.slice(0, 60));
+    ok('s4: prompt starts as the clean Prompt D (no client name)', /the client/.test(pre) && !/Luis/.test(pre), pre.slice(0, 60));
     await page.click('#lmShowReq'); await page.waitForTimeout(80);
     const req = await page.locator('#lmReq').textContent();
     ok('s4: the request names the one endpoint', /generativelanguage\.googleapis\.com\/v1beta\/models\/.+:generateContent/.test(req));

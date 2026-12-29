@@ -22,12 +22,9 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..');
-export const LESSONS = ['session-0.1', 'session-1', 'session-2', 'session-3', 'session-4', 'session-5',
-                        'case-2', 'case-3', 'case-4', 'case-5'];
-/* Where a lesson key's page lives. Sessions are directories with an index.html; the
-   case pages (Phase 7, 2027 term) are files under cases/. Every reader of LESSONS
-   that opens a page goes through this, so a new page kind is one line here. */
-export const pagePath = (lesson) => (/^case-\d+$/.test(lesson) ? `cases/${lesson}.html` : `${lesson}/index.html`);
+export const LESSONS = ['session-0.1', 'session-1', 'session-2', 'session-3', 'session-4', 'session-5'];
+/* Where a lesson key's page lives. Every reader of LESSONS that opens a page goes through this. */
+export const pagePath = (lesson) => `${lesson}/index.html`;
 
 /* The three kinds that are exempt from carrying a confidence chip, and that A15
    accepts as a data-nochip reason. THIS LIST IS ASSERTED AGAINST THE CHECKER'S
@@ -49,7 +46,7 @@ export const isAbsent = (v) => v === undefined || v === null || v === '' || isUn
  * SOURCES.md is markdown with one `## src-key` heading per work, each followed
  * by a fenced ```source block of `field: value` lines. The parser is strict on
  * purpose: an unknown field, a duplicate key, a missing block or an unknown
- * `kind` throws rather than being skipped. build-case.mjs's lesson is that a
+ * `kind` throws rather than being skipped: a
  * pattern that no longer matches has to be a hard failure, because the damage
  * otherwise surfaces in the generated artifact rather than in the edited file.
  */

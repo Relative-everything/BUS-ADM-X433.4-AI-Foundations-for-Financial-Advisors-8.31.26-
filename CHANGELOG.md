@@ -10,6 +10,72 @@ Format: `## YYYY-MM-DD` with changes grouped by session.
 
 ---
 
+## 2026-12-28 · Session 1 shows right, wrong and why
+
+Records in `docs/changes/2026-12-28-right-wrong-and-why/`; decisions D-506 to D-516. The page before this work is at
+commit `c8d9a65`.
+
+### Session 1
+
+- Every activity with a possible wrong answer now marks the answer itself: green for right, red for wrong, amber for "works,
+  with a catch". A small "i" on each mark opens the reason. Right answers have one too.
+- Marks appear only after an answer is locked or a scene is finished. Moving something clears them, except on the postcard,
+  where a line you turn over after the lock is marked again.
+- The hotel marks each of the four belongings at morning, for all twenty places they can be left.
+- The river, the car, the canoe, the postcard, the desk lamp and the shelf mark their answers in the scene.
+- Reasons that used to print under a question sit behind the "i". The sums, tables and charts stay in view.
+- "Show the key without answering" marks the right answers and nothing else.
+- The vote on telling the client, the curtain and the closing answer are not marked: they are opinions, or marked by the learner.
+
+### Rules and checks
+
+- `LESSON-DESIGN.md` 1.1: if an answer can be wrong, the answer says so, and says why behind an "i".
+- New check, `scripts/test-marks.mjs`: it answers every activity wrongly and rightly, at desktop and phone width.
+
+## 2026-12-28 · A new client in every session
+
+Records in `docs/changes/2026-12-28-short-client-cases/`; decisions D-521 to D-539. The site before this work is at
+commit `c8d9a65`.
+
+### Every lesson
+
+- The Cole family is gone from the site. Each session has its own client, in ten lines, with one question. The client
+  comes after the opening scene, inside the lesson, and there is nothing to read before class.
+- The button at the top right opens the client, the terms and the sources beside the page.
+- The scenes, the sections, the minutes and the word limits are unchanged.
+- Examples written for a page say so. The real runs are still to be made (DW-338).
+
+### Session 2: Anita Rao, "Should I move some to Roth this year?"
+
+- $38,025 fits in the 12% bracket in 2027, and costs $4,563. The email that says her withdrawals begin at 73 is wrong for
+  her: they begin at 75.
+
+### Session 3: Dana Ruiz, "Which one do I pay off first?"
+
+- The card, at 26%. An old letter in her file says 12%, and the page's own search ranks that letter first.
+
+### Session 4: Luis Ortega, "What would you do?"
+
+- Three ways out of a business, with different prices and different costs to him and his family. No answer is marked right.
+
+### Session 5: Ellen and James Park, "Do we have enough?"
+
+- Yes, with little to spare: their savings last 25 years if they only match inflation, and about 34 if they beat it by 2%.
+- New source: the statute behind what a survivor keeps of two Social Security benefits.
+
+### Session 0.1 and the home page
+
+- The setup page's examples name Session 1's client. The home page lists the five clients and their questions, and the
+  links to the case pages are gone.
+
+### Repository
+
+- Removed: `CASE.md`, `cases/case-2.html` to `case-5.html`, and the scripts that served them.
+- New: `scripts/build-clients.mjs`. `scripts/test-clients.mjs` now covers all five clients and fails if any served page
+  names the old family.
+- PEDAGOGY 3.2, EDITORIAL, MAINTAINING, README and the notes follow. Register: DW-240, DW-248, DW-257, DW-335 and DW-336
+  closed, DW-338 opened.
+
 ## 2026-12-28 · Session 1, with one client, a new look and a way back
 
 Records in `docs/changes/2026-12-28-session-1-exemplar/`; decisions D-493 to D-505. The page before this work is at

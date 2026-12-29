@@ -3,9 +3,7 @@
  * verify-sources.mjs — recompute the SHA-256 of every injected source list and
  * fail on drift. Non-zero exit is the point.
  *
- * THREE INDEPENDENT FAILURES, REPORTED SEPARATELY AND IN THE SAME WORDS
- * verify-case.mjs uses, because a maintainer reading a failure should not have
- * to learn a second vocabulary:
+ * THREE INDEPENDENT FAILURES, REPORTED SEPARATELY:
  *   1. a lesson has no sentinels                     -> inject-sources has never run there
  *   2. the recorded hash does not match the content  -> somebody hand-edited inside
  *   3. the content does not match the current build  -> SOURCES.md changed, rebuild

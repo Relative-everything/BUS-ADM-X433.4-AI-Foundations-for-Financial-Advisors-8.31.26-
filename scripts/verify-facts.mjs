@@ -24,7 +24,7 @@
  *       record is past its window by design, and a check that is red on main
  *       for months is a check nobody reads. (a) and (c) are hard always.
  *   (c) a page cites a FACTS id that does not exist. A chip cites a record with
- *       data-fact="<id>" on any element (lessons, case pages, the hub); an
+ *       data-fact="<id>" on any element (lessons, the hub); an
  *       instructor note cites one as FACTS:<id>. A dangling id is a chip
  *       pointing at nothing, the same defect class verify-sources.mjs catches
  *       for data-src.
@@ -36,14 +36,14 @@
  *       case, either quote or none, spaces around "=": all are read, and a
  *       data-fact-date the check cannot read is a failure, never a silent pass.
  *
- * Scope: index.html, session-* /index.html, cases/*.html (when present),
+ * Scope: index.html, session-* /index.html,
  * instructor-notes/*.md and *.htm. CHANGELOG.md, changelog/, audit/ and docs/
  * are the record of what was retired and are never scanned.
  *
  *   node scripts/verify-facts.mjs                    # exit 1 on any (a), (c) or (d); (b)-high is ADVISE
  *   node scripts/verify-facts.mjs --report           # list everything, exit 0
  *   node scripts/verify-facts.mjs --as-of 2027-01-25 # the week-before ritual: (b)-high is a hard FAIL
- *   node scripts/verify-facts.mjs --session 4        # session-4, cases/case-4, its notes; (b)-high hard
+ *   node scripts/verify-facts.mjs --session 4        # session-4 and its notes; (b)-high hard
  *
  * Node built-ins only. Every hit prints file:line: context.
  */
@@ -90,9 +90,6 @@ function listFiles() {
   for (const d of readdirSync(REPO)) {
     if (/^session-[\d.]+$/.test(d) && existsSync(join(REPO, d, 'index.html'))) out.push(`${d}/index.html`);
   }
-  if (existsSync(join(REPO, 'cases'))) {
-    for (const f of readdirSync(join(REPO, 'cases'))) if (/\.html$/.test(f)) out.push(`cases/${f}`);
-  }
   if (existsSync(join(REPO, 'instructor-notes'))) {
     for (const f of readdirSync(join(REPO, 'instructor-notes'))) if (/\.(md|htm)$/.test(f)) out.push(`instructor-notes/${f}`);
   }
@@ -101,7 +98,7 @@ function listFiles() {
 let FILES = listFiles();
 if (sessionArg) {
   const n = sessionArg.replace(/^session-/, '');
-  FILES = FILES.filter((f) => f === `session-${n}/index.html` || f === `cases/case-${n}.html` ||
+  FILES = FILES.filter((f) => f === `session-${n}/index.html` ||
                               new RegExp(`^instructor-notes/session-${n.replace('.', '\\.')}(\\b|[-.])`).test(f));
 }
 

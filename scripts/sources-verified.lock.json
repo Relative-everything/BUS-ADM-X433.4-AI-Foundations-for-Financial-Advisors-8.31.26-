@@ -1,7 +1,7 @@
 {
   "note": "NOTARISED. Every last_verified date in SOURCES.md, frozen. build-sources.mjs recomputes this digest on every parse and refuses to build if a date moved. Only scripts/attest-verified.mjs writes this file, and only at an interactive terminal. Do not hand-edit: a hand edit here and a matching hand edit in SOURCES.md is the one thing this pair cannot catch, and it is a lie about a human having read a source.",
   "updated_by": "--sync (records with an empty last_verified only)",
-  "digest": "a454939867c11d958df89be7d8bc9547afbd5960214863884da415697529ae49",
+  "digest": "047caec51183ed3297457946942d30d84021d68509f4f884ce2cd7507beab069",
   "entries": {
     "src-0din-gemini": {
       "last_verified": "",
@@ -181,10 +181,6 @@
     },
     "src-capitalone": {
       "last_verified": "",
-      "verified_by": ""
-    },
-    "src-case": {
-      "last_verified": "not applicable",
       "verified_by": ""
     },
     "src-cfp-code": {
@@ -467,7 +463,15 @@
       "last_verified": "",
       "verified_by": ""
     },
+    "src-irc-2512": {
+      "last_verified": "",
+      "verified_by": ""
+    },
     "src-irc-402a": {
+      "last_verified": "",
+      "verified_by": ""
+    },
+    "src-irc-408a": {
       "last_verified": "",
       "verified_by": ""
     },
@@ -740,6 +744,10 @@
       "verified_by": ""
     },
     "src-unit42-ipi": {
+      "last_verified": "",
+      "verified_by": ""
+    },
+    "src-usc-42-402": {
       "last_verified": "",
       "verified_by": ""
     },

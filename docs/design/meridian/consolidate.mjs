@@ -40,7 +40,7 @@ const isRule = r => r.kind === 'rule' || r.kind === 'at';
 /* every rule of every <style> element of a page, in cascade order, with offsets; local ones flagged */
 function allRules(html) {
   const out = [], regs = localRegions(html);
-  const caseA = html.indexOf('<!-- CASE:BEGIN');
+  const caseA = html.indexOf('<!-- CLIENT:BEGIN');
   const re = /<style\b[^>]*>([\s\S]*?)<\/style>/gi;
   for (let m; (m = re.exec(html));) {
     const before = html.slice(0, m.index).replace(/<!--[\s\S]*?-->/g, '');
@@ -274,7 +274,7 @@ async function promote() {
   for (const [key, m] of cands) {
     const r0 = [...m.values()][0][0], why = [];
     if (skip.has(key)) why.push(['other', 'moved back after the snapshot']);
-    if (/(^|[\s,>+~(])\.case-|#caseBtn|#caseModal|\.casefab/.test(r0.sel)) why.push(['other', 'a case-viewer rule: verify-case.mjs requires it in the page']);
+    if (/(^|[\s,>+~(])\.case-|#caseBtn|#caseModal|\.casefab/.test(r0.sel)) why.push(['other', 'a client-panel rule: the page needs it in place']);
     if (fenceSkeys.has(r0.skey)) why.push(['other', 'a variation of a fence rule that was kept']);
     if (r0.kind === 'at' && !/^@(-webkit-)?keyframes/.test(r0.sel)) why.push(['other', 'a face or page rule']);
     if (r0.kind === 'rule' && r0.sel === ':root') why.push(['other', 'page tokens']);

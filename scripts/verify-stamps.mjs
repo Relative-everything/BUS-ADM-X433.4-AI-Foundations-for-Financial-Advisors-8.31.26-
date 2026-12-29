@@ -3,7 +3,7 @@
  * verify-stamps.mjs — the footer "Last updated YYYY-MM-DD" stamp check (DW-140; D-05 in
  * docs/changes/2026-10-11-deferred-work-catchup/plan.md).
  *
- * Every served page (index.html, session-* /index.html, cases/*.html) carries a
+ * Every served page (index.html, session-* /index.html) carries a
  * <p class="stamp"> whose "Last updated YYYY-MM-DD" date is hand-maintained and has been
  * behind on every page at least twice. This check derives the date the stamp SHOULD carry
  * from git and compares:
@@ -49,9 +49,6 @@ const git = (...args) => execFileSync('git', args, { cwd: REPO, encoding: 'utf8'
 const FILES = ['index.html'];
 for (const d of readdirSync(REPO).filter((n) => /^session-/.test(n)).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))) {
   if (existsSync(join(REPO, d, 'index.html'))) FILES.push(`${d}/index.html`);
-}
-if (existsSync(join(REPO, 'cases'))) {
-  for (const f of readdirSync(join(REPO, 'cases')).filter((n) => /\.html$/.test(n)).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))) FILES.push(`cases/${f}`);
 }
 
 const STAMP = /(<p class="stamp">[\s\S]*?Last updated )(\d{4}-\d{2}-\d{2})([\s\S]*?<\/p>)/;

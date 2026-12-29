@@ -24,7 +24,7 @@
  * check owns is how a suite stops being read (EDITORIAL.md, "Explicit non-goals"):
  *   chip -> footer resolution, orphan entries    validate_lesson V4 + migration 18
  *   the footer time table                        validate_lesson V5 + migration 16
- *   anything inside the CASE span                verify-case.mjs
+ *   anything inside the CLIENT span              build-clients.mjs --check
  *   the managed CSS fence                        verify-style.mjs / restyle_sweep
  *   storage and gating                           validate_lesson V3 / migration 10
  *   the retired-name purge                       validate_lesson V7 / migration 1,2,3
@@ -52,7 +52,7 @@ const D14_REASON = 'D20 2026-08-25: out of scope for the appendix/tier architect
 /* Run as a script, not when imported. Every rule below sits in an `if (enabled(…))`
    block and `enabled` is false when this file is imported, so an importer gets
    ALL_LESSONS and countSentences and no check runs. Both sides are compared as
-   REAL paths, as verify-case.mjs does: import.meta.url is the real path of the
+   REAL paths: import.meta.url is the real path of the
    entry module and argv[1] is the path as typed, so through a symlinked checkout
    a plain comparison was false. If argv[1] cannot be resolved, the file name
    decides, so a guard that cannot tell errs towards running the checks. */
@@ -341,9 +341,8 @@ if (enabled('A7')) {
    defaulting rule lives in EDITORIAL.md and in the reviewer, not here.
    TRANSCRIPTION NOTE. EDITORIAL.md says the marker "must use the declared form
    and sit in a region the file's convention covers", and records that session
-   0.1's eight occurrences all pass. The declared forms are the two the corpus
-   states: "[UNVERIFIED, needs source]" in the lessons and "[UNVERIFIED — needs
-   source]" in CASE.md. A bare marker outside those brackets is the violation. */
+   0.1's eight occurrences all pass. The declared form
+   is "[UNVERIFIED, needs source]". A bare marker outside those brackets is the violation. */
 if (enabled('A16')) {
   /* TRANSCRIPTION DECISION, recorded because EDITORIAL.md does not spell it out.
      A MARKER is bracket-delimited: [UNVERIFIED, needs source]. The bare word
@@ -476,7 +475,7 @@ if (enabled('A9')) {
 /* No em or en dash between the quote marks of an attributed quotation.
    Population: quotationScope — deliberately wider than authoredProse, because a
    quotation guard has to reach footer entries and script literals.
-   Exemptions: R6 (verify-case.mjs owns it) and R10 (Class A2), both excluded by
+   Exemptions: R6 (build-clients.mjs --check owns it) and R10 (Class A2), both excluded by
    the mask. Quote-mark parity is line-local, which EDITORIAL.md records as exact
    because every line in every file has balanced quote marks. */
 const ATTRIB = /Wolfram|Kalai|Laplace|FINRA|SEC|Anthropic|Kitces|Magesh|Vectara|Dahl|Iskowitz|Gartner|Deloitte|Surfshark|OWASP|Daly|Charlotin|Zheng|Morningstar|Lee/;
@@ -945,7 +944,7 @@ if (enabled('A17')) {
 }
 if (enabled('A18')) {
   /* Every definition is at most two sentences, asserted on the SOURCE record, not
-     on the rendered page — the same discipline verify-case.mjs enforces. */
+     on the rendered page — not on what the page shows. */
   ran('A18', `not built: no ${VOCAB_SOURCE}`);
 }
 if (enabled('A19')) {

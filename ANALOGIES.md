@@ -45,12 +45,23 @@ What each scene is about since 2026-12-28 (client: Frances Doyle, `CLIENTS.md`):
 | `s7` Incognito | Paying cash | Less is kept, not nothing | Follows the receipt trail | The shop can still see you | Proposed |
 | `s8` Memory | A diary someone else keeps about you | Saved notes outlive the chat | Tears out a page and finds the copy | You can read and edit this diary | Proposed |
 
+## The clients since 2026-12-28
+
+Sessions 2 to 5 have a new client in `sCase` and the sections that use one. The scenes and the rows below did not change; only what they carry did.
+
+| Session | Client and question | The mistake the session turns on |
+|---|---|---|
+| 2 | Anita Rao: should I move some to Roth this year? | An email gives 73 as the age her withdrawals begin. The section it cites is real, and the age is not hers |
+| 3 | Dana Ruiz: which one do I pay off first? | A 2024 letter says the card charges 12%. The December statement says 26% |
+| 4 | Luis Ortega: what would you do? | The file carries no name and still points to him: one trade, one town |
+| 5 | Ellen and James Park: do we have enough? | The words read well. The years depend on one number nobody stated |
+
 ## Session 2
 
 | Section | Familiar thing | AI idea | The learner | Breaks at | Status |
 |---|---|---|---|---|---|
 | `s0` Opening scene | To choose: the session's strongest row below, moved up | That row's idea | That row's action | That row's limit | Proposed: the big scene opens the lesson (`LESSON-DESIGN.md` §4) |
-| `sCase` Roth email | A coin that rings true or dull | A citation can look right and be false | Drops each coin and listens | Real checking means opening the source | Proposed |
+| `sCase` Anita's email | A coin that rings true or dull | A citation can look right and be false | Drops each coin and listens | Real checking means opening the source | Proposed |
 | `s6b` Building prompts | Directions to a stranger in your town | Persona, task, context, format | Removes a direction and watches where they end up | A stranger can phone you | Proposed |
 | `s9` Seven steps | Railway signals | Where a person must say go | Sets signals and runs the train | A train cannot run a red; software can | Proposed: extends the built train |
 | `sDel` Delegation brief | A dimmer, not a switch | How much to hand over | Turns it per task | Trust in a person grows by itself | Proposed |
@@ -62,7 +73,7 @@ What each scene is about since 2026-12-28 (client: Frances Doyle, `CLIENTS.md`):
 | Section | Familiar thing | AI idea | The learner | Breaks at | Status |
 |---|---|---|---|---|---|
 | `s1` Opening scene | To choose: the session's strongest row below, moved up | That row's idea | That row's action | That row's limit | Proposed: the big scene opens the lesson (`LESSON-DESIGN.md` §4) |
-| `sCase` Annual review | A relay: the baton is a task | Notes only work if the next person can run with them | Hands off with parts missing | A runner sees a dropped baton | Proposed |
+| `sCase` Dana's meeting | A relay: the baton is a task | Notes only work if the next person can run with them | Hands off with parts missing | A runner sees a dropped baton | Proposed |
 | `s4` Retrieval | A librarian who brings three pages | Passages, indexing, ranking | Rewrites the request; the pages change | A librarian knows the book is out of date | Proposed: carries the built date map |
 | `s6` Grounding | A tent and its pegs | Sources hold an answer down in places | Pulls pegs and adds wind | Pegs hold or they do not; a source can half-support | Proposed |
 | `s10` Note-taker | A water filter | Each prompt line stops one kind of fault | Fits filters in a pipe | Filters clog; prompts are ignored | Proposed: extends the built filters |
@@ -74,7 +85,7 @@ What each scene is about since 2026-12-28 (client: Frances Doyle, `CLIENTS.md`):
 | Section | Familiar thing | AI idea | The learner | Breaks at | Status |
 |---|---|---|---|---|---|
 | `s0` Opening scene | To choose: the session's strongest row below, moved up | That row's idea | That row's action | That row's limit | Proposed: the big scene opens the lesson (`LESSON-DESIGN.md` §4) |
-| `sCase` Pseudonymized file | A masquerade: the mask and the guest list | Pseudonymized is not anonymous | Swaps masks, then finds the list | Guests recognize a walk; so does data | Proposed |
+| `sCase` Luis's file | A masquerade: the mask and the guest list | Pseudonymized is not anonymous | Swaps masks, then finds the list | Guests recognize a walk; so does data | Proposed |
 | `s1` The rules | A shared kitchen with three owners | Several rules cover one act | Cooks one meal and sees whose rules it touched | Owners can settle it by talking | Proposed |
 | `sRSP` Breach clocks | Two egg timers | 30 days and 72 hours start differently | Turns each timer at the right event | Verify every clock before class | Proposed |
 | `s7` The record | A recipe another cook can repeat | Prompt, model, date, output | Hands the card over with a line missing | The same recipe still varies a little here | Proposed |
@@ -86,7 +97,7 @@ What each scene is about since 2026-12-28 (client: Frances Doyle, `CLIENTS.md`):
 | Section | Familiar thing | AI idea | The learner | Breaks at | Status |
 |---|---|---|---|---|---|
 | `s0` Opening scene | To choose: the session's strongest row below, moved up | That row's idea | That row's action | That row's limit | Proposed: the big scene opens the lesson (`LESSON-DESIGN.md` §4) |
-| `sCase` One-pager | A favorite recipe after the oven is replaced | A model change shifts results quietly | Swaps the oven and tastes again | An oven change is something you notice | Proposed |
+| `sCase` The Parks' page | A favorite recipe after the oven is replaced | A model change shifts results quietly | Swaps the oven and tastes again | An oven change is something you notice | Proposed |
 | `s1` Retirement | A lease with an end date | Models are retired on a schedule | Moves in and out along a calendar | A lease can be renewed | Proposed |
 | `s5` Felt faster | A back road that feels quicker | Felt speed is not measured speed | Drives both and reads the clock | Traffic changes; so do tools | Proposed: carries the built race |
 | `s7` Eight moments | A duet | Which part is yours and which is the tool's | Takes or gives each phrase | A duet partner listens | Proposed |

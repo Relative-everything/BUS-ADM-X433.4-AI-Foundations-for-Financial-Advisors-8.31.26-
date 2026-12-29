@@ -1,6 +1,6 @@
 # LESSON-DESIGN.md
 
-**Version 1.0 · 2026-12-25 · Good through August 2027.** Read this whole file before you design, redesign, trim or audit any lesson page. It governs what a learner sees and does. `PEDAGOGY.md` governs why and wins if they collide; `ANALOGIES.md` lists the comparison each section uses.
+**Version 1.1 · 2026-12-28 · Good through August 2027.** Read this whole file before you design, redesign, trim or audit any lesson page. It governs what a learner sees and does. `PEDAGOGY.md` governs why and wins if they collide; `ANALOGIES.md` lists the comparison each section uses.
 
 ## 1. The one idea
 
@@ -61,13 +61,21 @@ It runs the same for both audiences. In class, the instructor plays the scene wi
 
 Museums hide the label under a rock because people read what they uncover. Here, the words live inside something in the scene that physically opens: the ground lifts, a drawer pulls out, a card turns over, a trunk lid rises.
 
-- **It belongs to the object.** A drawer in a desk. Never an accordion, a "Learn more" link, an info icon or a panel from nowhere.
+- **It belongs to the object.** A drawer in a desk. Never an accordion, a "Learn more" link, an info icon or a panel from nowhere. An *i* has one use, below.
 - **The opener is a question worth asking.** "Why is the wrong answer so popular?" Not "Details".
 - **Drag it or tap it.** Dragging is the pleasure; tapping, Enter and Escape must work too. It follows the finger.
 - **The scene stays alive above.** Move the slider and something in the lift moves with it. That link is what turns text back into teaching.
 - **Make it worth opening.** 80 to 200 words in two to four short pieces, at least one chart or small drawing, one thing they would repeat to a colleague, and the "breaks at" line. Set it in the material of the world: strata, index cards, a luggage tag.
 - Sources and chips for claims made there live there.
 - Shift+U opens every lift. A lift never holds the only copy of an instruction.
+
+### Right, wrong and why
+
+If an answer can be wrong, the answer says so, and says why behind an *i*.
+
+- The mark sits on the thing itself: a border, a sign and an *i*. Red ✗ is wrong, green ✓ is right, amber ≈ works with a catch.
+- The *i* holds only the reason, in 40 words at most. Right answers get one too.
+- Mark only after the learner commits. Never mark an opinion.
 
 ## 6. Craft inside the frame
 
@@ -119,13 +127,13 @@ So, on every page in the baseline:
 
 `node scripts/verify-scenes.mjs` holds the line. Before any trim, audit, restyle or minutes change, read this section again and list the scenes the change touches.
 
-Case pages carry no scenes. Appendix sections get a word limit when their lesson is rebuilt.
+Appendix sections get a word limit when their lesson is rebuilt.
 
 ## 9. How to build one
 
 1. **Write the six parts.** Then write three different familiar things for the same idea and keep the best. The first is usually the obvious one.
 2. **Say the gesture in one sentence**: "They drag __ and __ happens." If you cannot, stop.
-3. **Rough it end to end**, on a phone and a desktop, with real case data.
+3. **Rough it end to end**, on a phone and a desktop, with the session's real client.
 4. **Then spend most of your time looking.** Screenshot it. Play it like a bored student, then like a hostile one. Fix the worst thing. Repeat, two full passes at least. Ask outright for richer light, better drawing, more life: the model keeps its work simple unless asked for more.
 5. **Critique it cold** against section 10, as someone who did not make it.
 6. **Add the scene to the baseline** and to `scripts/test-lesson-scenes.mjs`.
@@ -151,6 +159,7 @@ Ask these of each scene. One "no" sends it back.
 - Would a sentence have done as well?
 - Is the opener something you want to pull, and is what is under it worth the pull?
 - Does it say where the comparison breaks?
+- If an answer can be wrong, does it show that, and why, on the spot?
 - Is it this lesson's own world, and could you tell it from its neighbour across the room?
 - At 390px, with a thumb: does it work, and does the page still scroll?
 - By keyboard, and with motion reduced: is anything lost?

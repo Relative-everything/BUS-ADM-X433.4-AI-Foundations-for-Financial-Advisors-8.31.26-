@@ -48,8 +48,7 @@ const ALLOW = existsSync(join(HERE, 'freeze-allow.json')) ? JSON.parse(readFileS
 
 const sha = s => createHash('sha256').update(s).digest('hex').slice(0, 12);
 const pages = ['index.html',
-  ...readdirSync(REPO).filter(d => /^session-/.test(d)).sort().map(d => d + '/index.html'),
-  ...readdirSync(join(REPO, 'cases')).filter(f => f.endsWith('.html')).sort().map(f => 'cases/' + f)];
+  ...readdirSync(REPO).filter(d => /^session-/.test(d)).sort().map(d => d + '/index.html')];
 
 function parse(html) {
   const fences = {};

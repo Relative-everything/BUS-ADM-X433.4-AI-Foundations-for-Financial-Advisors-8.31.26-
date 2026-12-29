@@ -14,8 +14,7 @@
  *   node scripts/build-appendix.mjs --file session-2/index.html
  *
  * IDEMPOTENT. Running it twice is a no-op; --check is "run it and diff", which is
- * how a hand-edit inside a generated region is detected. Same contract as
- * verify-case.mjs: the generated span is the script's, and editing it by hand is
+ * how a hand-edit inside a generated region is detected. The generated span is the script's, and editing it by hand is
  * a finding rather than a merge.
  *
  * FOUR GENERATED REGIONS per lesson, each sentinel-delimited so the next

@@ -11,7 +11,7 @@
  *
  * The opening sentinel carries the SHA-256 of the block it introduces.
  * verify-sources.mjs recomputes it and reports the same three failures
- * verify-case.mjs reports, in the same words.
+ * build-clients.mjs --check reports for the client panel.
  *
  * WHAT IS NOT INJECTED. Each lesson wraps its list differently — `ol.srcs`,
  * a bare `ol`, a `ul`, an `ol` with inline style — and the wrapper, the heading
@@ -159,7 +159,7 @@ export function buildBlock(sources, lesson) {
    OPEN, CLOSE, sha256 and buildBlock, and until DW-159 the loop below ran at
    import, so a plain `node scripts/verify-sources.mjs` repaired the drift it was
    about to report and then called the tree current. Both sides are compared as
-   REAL paths, as verify-case.mjs does: import.meta.url is the real path of the
+   REAL paths: import.meta.url is the real path of the
    entry module and argv[1] is the path as typed, so through a symlinked checkout
    a plain comparison was false. If argv[1] cannot be resolved, the file name
    decides, so a guard that cannot tell errs towards running the injector. */

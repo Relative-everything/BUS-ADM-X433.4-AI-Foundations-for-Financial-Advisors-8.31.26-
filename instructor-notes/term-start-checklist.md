@@ -75,10 +75,10 @@ D9); this file names the task, never the date.
     `node scripts/verify-facts.mjs --as-of <session date> --session <N>`, then the
     ritual in MAINTAINING "The week-before-each-session ritual". Between terms the
     same check reports the stale records as ADVISE and exits 0.
-13. **Captures.** The week before each session, re-run that case page's captures
-    with `scripts/recapture.mjs` and relabel the model id and date on the page
-    (MAINTAINING "Re-capturing a model output"). Case 5's pre-change baseline ran
-    on `claude-sonnet-4-5-20250929`, retired 2026-11-30.
+13. **Captured runs.** Once a signed-in Claude command line or a key is to hand, run the
+    prompts listed in DW-334 and DW-338 with `scripts/recapture.mjs`, and replace each
+    example marked "Illustrative" with the real run, its model and its date
+    (MAINTAINING "Re-capturing a model output").
 
 ## E. For the record only
 
@@ -118,24 +118,10 @@ repository, the register row it names holds that change.
     `leaderboard-snapshot-arena`, `leaderboard-snapshot-aa` and
     `aa-frontier-scatter-2026-12`. The A7 chart plots no Argon point. (Pass C
     open item 9; `instructor-notes/session-1.md` carries the same line.)
-17. **Captures that need an API key.** Run `scripts/recapture.mjs` from a
-    directory outside the repository (MAINTAINING "Re-capturing a model output")
-    for: Case 2's extracts e2 and e3 on the corrected pack, after which the pack
-    note's line that they ran on the earlier wording and have not been re-run
-    is brought to the new captures (DW-240; Pass I proposed checklist item 2);
-    Session 3's three `sOff` examples on the prepared copy and the current
-    prompt 1, and the Case 3 captures (DW-248); Case 4's Pack B and Document
-    4C, then Pack B and Pack C, then the check log, and capture a0 if its model
-    and date stay unknown (DW-257, DW-206); Case 5's one-pager at its next
-    capture, with item 18's task. The baseline rows of Case 5's maintenance log
-    stay as written: they ran on a retired model and are a dated record
-    (D-281). Relabel each capture's model id and date as the helper prints them,
-    and bring any task built on the old capture to the new one.
-18. **Case 5's task, version 4.** At Case 5's next capture, send the task block
-    `#preTask` without the line `Address them as "you".`, so that the prompt and
-    the draft agree. Until that capture replaces it, `#preTask` stays verbatim:
-    it is the prompt sent for the 2026-10-12 capture (prompt sha256
-    a8d11455f8e1). (Instructor answers, item 4; D-285.)
+17. *Replaced 2026-12-28.* The case pages and their captures are gone; item 13 holds
+    what is left to run.
+18. *Replaced 2026-12-28.* It concerned Case 5's prompt. The baseline rows of Session 5's
+    maintenance log stay as written: a dated record of a retired model (D-281).
 19. **The Session 1 console and temperature.** With the class key (item 7), send
     a value from the Session 1 console's temperature slider to the default model
     and note whether the model accepts it. The code path that drops
@@ -208,33 +194,13 @@ repository, the register row it names holds that change.
     procedure, then change the record, the page, `CLIENTS.md` and the constant
     `DOYLE` in the page together; `scripts/test-clients.mjs` fails until they
     agree.
-28. **The hub on a phone.** *Changed 2026-12-25: the band now runs to 1099 px wide,
-    not 480 (DW-302), so a phone held sideways shows it too.* Open the published hub on a phone held upright
-    (480 px wide or less), in Safari on an iPhone if one is at hand. At load the
-    Case facts button sits top right, 40 px tall, in a band of page colour with
-    a thin line under it, and covers no text. Scroll down and back up, quickly
-    too: text passes under the whole band, never beside the button alone, and
-    nothing shows above the band. Open Case facts: the panel covers the band and
-    the button hides. Open Map: each sheet keeps its drawn width of 720 px and
-    scrolls sideways inside the panel, under the line "On a narrow screen,
-    scroll each sheet sideways."; the panel names Show detail once, beside its
-    button. "Open in a new tab" fits the screen, with no band across its top and
-    no sentence naming Show detail. Print preview the hub: no Case facts button
-    and no band on paper. Then turn the phone sideways: the screen is wider than
-    480 px, there is no band, and the button floats at the top right, with text
-    passing under it while the page scrolls (DW-302). (Pass S proposed checklist
-    item 1; amended by Pass RS for S-06 and S-11, and for a phone held sideways
-    by its verifier, RS-V02.)
-29. **The map in Helvetica Neue.** On a Mac or an iPhone, open Case facts, then
-    Map, and check that no label runs past its box. The sheets name Helvetica
-    Neue first; the build measured another face, in which the tightest label,
-    "independent living, Wheaton · Meg holds her POA", ended 1.4 units inside
-    its box. A label that runs past goes to the register; the fix is made in
-    `CASE.md` Part L and regenerated into the CASE fence of all twelve pages.
-    (Pass S open item 11 and proposed checklist item 2.)
+28. *Replaced 2026-12-28.* The hub has no Case facts button and no map any more. On a
+    phone, check that the table "One client in each session" reads without sideways
+    scrolling.
+29. *Replaced 2026-12-28.* The map left with the family.
 30. **From a folder.** Unzip the repository, open `index.html` from the folder
-    and click the hub's eleven links (the setup page, the five sessions, the
-    four case files and the changelog): each opens a page, none a directory
+    and click the hub's links (the setup page, the five sessions and the
+    changelog): each opens a page, none a directory
     listing. (Pass S proposed checklist item 3.)
 31. **The hub's cards.** The week before Session 1, read the six session cards
     on the hub against the pages as merged; each describes its core as it stood
@@ -249,9 +215,7 @@ repository, the register row it names holds that change.
     and a terminal: read IRC §408A(d)(3) and §402A(c)(4) against statement B
     (DW-239), and the Illinois Department of Revenue's guidance on conversion
     income under 35 ILCS 5/203(a)(2)(F) against statement C (DW-241). Record each
-    quotation in `SOURCES.md`, set rows B and C of Case 2's check log, which
-    hold both open, run `node scripts/inject-deliverable.mjs` so that Session 2's
-    copy of the log follows, and, where a marker goes, run
+    quotation in `SOURCES.md`, set rows B and C of the check log, and, where a marker goes, run
     `node scripts/build-unsourced.mjs`. (Pass I proposed checklist item 1.)
 33. **Session 2's estimator rates.** The week before Session 2, with item 12: if
     the `--session 2` run shows that a Claude price moved, change the three
@@ -285,7 +249,7 @@ repository, the register row it names holds that change.
     item 5 and open item 9.)
 36. **Session 4's rules and reports.** The week before Session 4, re-read 17 CFR
     248.30(a)(4)(iii) and (a)(5)(i) and the AI topic of FINRA's 2027 Annual
-    Regulatory Oversight Report against the quotations on Session 4 and Case 4
+    Regulatory Oversight Report against the quotations on Session 4
     (FACTS `reg-sp-compliance` and `finra-2027-oversight-report`), and the
     Colorado attorney general's page on Senate Bill 26-189 and its rules:
     Session 4's card 5 says the rules adopted on 19 November 2026 were not yet

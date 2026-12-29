@@ -6,18 +6,18 @@ In print: a black number = never skip; a tinted row = a poll. Stop times are wri
 
 ## The flow, top to bottom
 
-1. **0:00 Zoom.** OPEN. "Setup questions at the break." Case 4 and Session 4 tabs up. Admin goes in the course-site announcement, not in the room.
-2. **0:01 s0.** OBJECTIVE. Read "Session 4's one thing" off the page, once, before minute 10. NEVER SKIP. Non-advisors: "pick any recurring task at work." The Coles in two lines, aloud.
+1. **0:00 Zoom.** OPEN. "Setup questions at the break." The Session 4 tab up. Admin goes in the course-site announcement, not in the room.
+2. **0:01 s0.** OBJECTIVE. Read "Session 4's one thing" off the page, once, before minute 10. NEVER SKIP. Non-advisors: "pick any recurring task at work." Luis in two lines, aloud.
 3. **0:03 s0.** BRIDGE: four multiple-choice questions, three on Session 3 and item 2 on Session 2, **b, a, d, c**. The first click locks; a wrong letter's feedback names the Session 3 section. Then **Zoom out**. In, Where, Check, Keep. Click stop 4: it lists the four questions.
 4. **0:08 Lecture 1.** The four stops are your CCO's four questions. Duty of care attaches to the advice, not the tool. Every deliverable has an in, a where, a check and a keep. Segment E1.
-5. **0:10 §01 sCase.** CASE 4 OPENER. Read the big paragraph. Three minutes silent: a pick on questions 1 and 2, a number and a unit on question 3. NEVER SKIP. Answers in chat on "go"; lock the majority with **Lock my three**, type the counts, read the reveal: **C, B, 72 hours**. Read the rule's sentence off the reveal. A wrong guess is the design. The case link is for anyone who skipped the page.
+5. **0:10 §01 sCase.** LUIS'S FILE. Read the big paragraph. Three minutes silent: a pick on questions 1 and 2, a number and a unit on question 3. NEVER SKIP. Answers in chat on "go"; lock the majority with **Lock my three**, type the counts, read the reveal: **C, B, 72 hours**. Read the rule's sentence off the reveal. A wrong guess is the design. Then his question, "What would you do?": vote in chat, open the fold; no exit is keyed.
 6. **0:20 §02 s1.** POLL 1, ranking, first. Lock the guess, then six cards into three lanes by each text's own words. Lane 1 takes cards 1 to 3, lane 2 takes 4 and 5, lane 3 takes 6. The page asks "In how many is the SEC or FINRA setting a new requirement for AI?"; its count is **0 of these six** (waits on your confirmation; run sheet, "Check before teaching"). A guess of 1 gets card 4's reason; 2 or more, cards 5 and 6.
 7. **0:23 Lecture 2.** The duty you already have. Cards 1 and 2 say they add nothing; card 3 says the existing rules apply to AI as to any other technology; the rule underneath is what binds. Your AI policy is a supervision document, not a tech document. Segment E2.
-8. **0:25 §02 s1, beat 2.** Hide Her in the Crowd, in the fold the page marks "Then, if there is time" (outside the core's 60; this run takes it): guess **A**, click phrases until the meter reads No, **9 of 9** (seven replaced, two confidences out whole). Optional: if behind, it goes first (drop order). GATE "Name and employer gone: what still points to her?" Job plus town. Copy the clean prompt. The note with no names left is Appendix D1; POLL 2 opens it if it is taken.
-9. **0:28 Demo A.** LIVE WORK-ALONG: pseudonymize the transcript. (segment A) NEVER SKIP. Replaces Appendix D1. Synthetic Cole transcript in a Workspace Google Doc → clean it live → banker test → training switch OFF on screen → three questions in personal Claude. Stop 0:38.
+8. **0:25 §02 s1, beat 2.** Hide Him in the Crowd, in the fold the page marks "Then, if there is time" (outside the core's 60; this run takes it): guess **A**, click phrases until the meter reads No, **8 of 8** (seven replaced, one confidence out whole). Optional: if behind, it goes first (drop order). GATE "Name and company gone: what still points to him?" Trade plus town. Copy the clean prompt. The note with no names left is Appendix D1; POLL 2 opens it if it is taken.
+9. **0:28 Demo A.** LIVE WORK-ALONG: pseudonymize the client note. (segment A) NEVER SKIP. Replaces Appendix D1. Luis's note, synthetic, in a Workspace Google Doc → clean it live → banker test → training switch OFF on screen → three questions in personal Claude. Stop 0:38.
 10. **0:38 D2 s3.** WHERE YOUR PROMPT GOES, 12 min. First the locked guess: how long does each of four vendors keep a personal-plan chat? Compare with each vendor's own sentence; no guess is marked wrong. Then the room's vendor, plan **A**, the switch, then **B** and **C**. Places 2 and 5 of "Six places it gets out". The ladder: rungs 1 to 6; **Climb all**. Run flow: segment F. Land: "the plan buys the contract, not the model."
-11. **0:50 API box.** LIVE API: **1 · See the request**, then **2 · Send**. (segment D) "This is all that leaves the laptop." Tokens in, tokens out, the cost line. The box's note says "Prompt D from §03"; Prompt D is now in section 02.
-12. **0:56 D3 s4.** SIX LOCKS, 9 min. First pass on Document 4C: lock 2 on paper; locks 1, 3 and 4 still to get in writing; 5 and 6 the paragraph does not say. Verdict for the Coles' firm: not yet. Then pick a data card and answer the locks for the tool you use. Lock 4: the vendor's 48 hours sits inside the 72 the rule makes the firm's policies require.
+11. **0:50 API box.** LIVE API: **1 · See the request**, then **2 · Send**. (segment D) "This is all that leaves the laptop." Tokens in, tokens out, the cost line.
+12. **0:56 D3 s4.** SIX LOCKS, 9 min. First pass on Document 4C: lock 2 on paper; locks 1, 3 and 4 still to get in writing; 5 and 6 the paragraph does not say. Verdict for the firm: not yet. Then pick a data card and answer the locks for the tool you use. Lock 4: the vendor's 48 hours sits inside the 72 the rule makes the firm's policies require.
 13. **1:05 Lecture 3.** Approved means on paper. Vendor review is custodian review. An officer with authority signs, never you. Under Regulation S-P the duty to oversee the vendor is the firm's. Segment E3.
 14. **1:07 §03 sRSP.** POLL 3, the breach-deadline poll, first. Everyone picks one of five events. NEVER SKIP. Key the counts into the boxes. **The key is a range (your decision 4.3): event 2, Day 33, is the latest start the words allow; event 1, Day 30, is the cautious plan; event 3 gives the right date from the wrong event; events 4 and 5 are late on any reading.**: read the notice date each gives (event 1 Day 30, events 2 and 3 Day 33, event 4 Day 39, event 5 Day 51). If ahead, open the fold **The Two Clocks** (marked "Then, if there is time", 3 min): Day 3 and Day 30. Say the rule from segment G.
 15. **1:15 Story.** The adviser you know who had a breach. (segment G) Three minutes, no name, no firm. End on: which day did their clock start, and who owned the date?
@@ -35,7 +35,7 @@ In print: a black number = never skip; a tinted row = a poll. Stop times are wri
 
 **Setup before class**
 - **Tab 1** Session 4, Core only, Live API box collapsed; a fresh key in a text file (never in the page until step 11): the course workspace's Claude key, which shows the browser-access header and bills the class balance, or a free Gemini key
-- **Tab 2** Case 4; **Tab 3** a Workspace Google Doc with the synthetic Cole transcript; **Tab 4** personal Claude, Privacy settings open, training switch visible and off
+- **Tab 3** a Workspace Google Doc with Luis's note (his ten facts from CLIENTS.md, with his name, his company's and the town); **Tab 4** personal Claude, Privacy settings open, training switch visible and off
 - **Tab 5** a doc with a hidden white line in 1-point font; **Tab 6** claude.com/check-content plus a PNG made in Claude and a screenshot of it
 - Four polls, and the optional bridge poll, built from session-4-polls.md, Poll 3 not anonymous, students not co-hosts; three chat lines ready; speaker labels on
 
@@ -60,20 +60,20 @@ In print: a black number = never skip; a tinted row = a poll. Stop times are wri
 - **Never drop:** objective · case opener · §03 · discussion · closing check
 
 **Answers**
-- Bridge b, a, d, c · Case 4: C, B, 72 hours · §02 "In how many is the SEC or FINRA setting a new requirement for AI?": 0 of these six; lanes 1-3, 4-5, 6
-- §02 Prompt D: 9 of 9; D1 the note: all 8 · §03 events 1 and 2 defensible (Day 30, Day 33); 3 same date; 4 and 5 late (Day 39, Day 51)
+- Bridge b, a, d, c · Luis's file: C, B, 72 hours; no exit keyed · §02 "In how many is the SEC or FINRA setting a new requirement for AI?": 0 of these six; lanes 1-3, 4-5, 6
+- §02 Prompt D: 8 of 8; D1 the note: all 7 · §03 events 1 and 2 defensible (Day 30, Day 33); 3 same date; 4 and 5 late (Day 39, Day 51)
 - §04 B B B B A A; record 6 NOT FOUND · §05 send off a, ask b, always allow c · D9 call c · D4 about 61
 - §06 70 against 19; shared by 12 saves 41, tips at 3 · §07 78%; vague 1, 2, 4, 6
 
 ## The live segments, by letter
 
-**A · 0:28 · 10 min.** Live work-along: pseudonymize a client transcript. Real transcript on screen: not allowed. Synthetic or cleaned off-screen, then a personal account: allowed with conditions.
-1. **Say why the transcript is synthetic.** Read Regulation S-P sections 248.10 and 248.13 to 248.15 and CFP Standard A.9 yourself first, and give the reason in their words; this file does not characterise them. A Zoom recording makes any share permanent. "So this is the Cole transcript, and the Coles are invented."
-2. **Tab 3.** The six turns of the Cole meeting in a Workspace Google Doc. Read one aloud. ASK "What here points to a person, or was told in confidence?" (Her mother's community, the graduation, David's division, Emma's card debt, the form that names his mother.)
-3. **Clean it live.** Replace identifiers, do not delete them: [the client], [her daughter, a college senior], [her mother's community], [her husband's employer], [the 2009 form]. Take the two confidences out as whole sentences; nothing replaces them (CASE.md Part J). Keep every fact the advice turns on.
-4. **The banker test.** "Could a Naperville banker name this family from what is left?" If yes, replace more. This is Appendix D1 in one question.
+**A · 0:28 · 10 min.** Live work-along: pseudonymize a client note. Real client material on screen: not allowed. Synthetic or cleaned off-screen, then a personal account: allowed with conditions.
+1. **Say why the note is synthetic.** Read Regulation S-P sections 248.10 and 248.13 to 248.15 and CFP Standard A.9 yourself first, and give the reason in their words; this file does not characterise them. A Zoom recording makes any share permanent. "So this is Luis's note, and Luis is invented."
+2. **Tab 3.** Luis's note in a Workspace Google Doc. Read it aloud. ASK "What here points to a person, or was told in confidence?" (His name, his age, his company, "the only" one in Bell Harbor, the 40 employees, Sofia, Marco, Ben, and the outside offer.)
+3. **Clean it live.** Replace identifiers, do not delete them: [the client], [in his sixties], [a local services company], [a small town], [a few dozen employees], [a family member who works there], [a long-serving manager]. Take the confidence out as a whole sentence; nothing replaces it. Keep every fact the advice turns on: the $4 million he needs, and the terms of the two inside offers.
+4. **The banker test.** "Could a banker in Bell Harbor name him from what is left?" If yes, replace more. This is Appendix D1 in one question.
 5. **Tab 4.** Personal Claude, Privacy settings on screen: the training switch is **off**. Say what the facts card says (FACTS:claude-consumer-retention): where training is allowed, de-identified data may be kept up to five years; a conversation you delete leaves back-end storage within 30 days whichever way the switch is; training is opt-out on personal plans. "This is plan A on the Appendix D2 map. My firm signed nothing."
-6. **Three questions**, pasted with the cleaned text: "What should I raise at the next meeting?" · "What does a 2009 beneficiary form that names a parent who has died risk?" · "Which of these needs the Roth numbers re-run first?" Read one answer; say what you would check before it reaches the client (§05).
+6. **Three questions**, pasted with the cleaned text: "What should I ask him at the next meeting?" · "What does he give up if a family member pays over ten years?" · "What would I need to know before he compares the offers?" Read one answer; say what you would check before it reaches the client (§05).
 7. **Close with the two conditions** the class must carry home: cleaned before pasting, by you, off-screen; and your firm's written procedures permit personal-account use at all, which many do not. "If in doubt, the firm's Team or Enterprise seat, or nothing."
 
 **D · 0:50 · 6 min.** The Live API box: one request, read aloud.
@@ -112,7 +112,7 @@ In print: a black number = never skip; a tinted row = a poll. Stop times are wri
 **P · Polls.** Four, plus the optional bridge poll, written out in session-4-polls.md.
 - Bridge, optional, **0:03 s0.** The page's four questions as one poll; keys b, a, d, c; its decision rule is in the polls file.
 - 1 **0:20 §02.** Rank four by legal force over a US adviser's AI use. Regulation S-P first, the withdrawn proposal last; the middle two are not keyed.
-- 2 **Appendix D1, only if taken.** Select every phrase that still points to her or is a confidence. Lands all eight.
+- 2 **Appendix D1, only if taken.** Select every phrase that still points to him or is a confidence. Lands all seven.
 - 3 **1:07 §03.** Which moment started the firm's 30 days? Keyed: 1 and 2 defensible, 4 and 5 late. Not anonymous: the smallest group opens the defence in §06.
 - 4 **2:15 §07.** What share of RIAs said their firm has no written AI policy? Lands 75% or more: 78%. Launch it before scrolling to §07.
 
@@ -126,5 +126,5 @@ In print: a black number = never skip; a tinted row = a poll. Stop times are wri
 - **Three readings:** FINRA Regulatory Notice 24-09 (June 2024): no new requirement, still published (FACTS:finra-24-09-status); the AI topic of FINRA's 2027 Annual Regulatory Oversight Report (7 December 2026) (FACTS:finra-2027-oversight-report); SEC Examination Priorities FY2027 (October 2026), which states it has no legal force or effect and writes "super intelligence (SI)" (FACTS:sec-exam-priorities-status). Then Daly's February 2026 remarks if you have twenty minutes more.
 - **Verify before teaching:** the four vendors' pages; the three keys that wait on you (run sheet, "Check before teaching"); whether your firm's manual permits personal-account use even with pseudonymized text; whether the university records the Zoom.
 - **Do not say on the page's authority:** the Gemini app's own SynthID image check (not verified from this build); any OpenAI dates; that every Claude reply is marked.
-- **The work-along, in one line:** real transcript on a shared screen, no; synthetic or cleaned off-screen, then a personal account with training off and the firm's permission, yes. No rule names a tool or a plan (FACTS:ai-policy-requirement).
+- **The work-along, in one line:** real client material on a shared screen, no; synthetic or cleaned off-screen, then a personal account with training off and the firm's permission, yes. No rule names a tool or a plan (FACTS:ai-policy-requirement).
 - **The rule key** (`session-4-rule-key.md`): the run of show and the six §02 texts, each with its own quoted sentence.
