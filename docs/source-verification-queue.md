@@ -50,11 +50,11 @@ Each one cites the evidence in the repository that records the confirmation.
 | 3 | `src-wolfram` | What is ChatGPT doing … and why does it work? | **2026-08-23** | 2026-12-07 | 31 | no | S0.1 `#s11` · S1 `#s2` · S1 `#s3`×3 · S1 `#s5` · S1 `#s4` · S1 `#s15` · S2 `#s0` · S2 `#s1`×2 · S2 `#s2`×2 · S2 `#s3`×2 · S2 `#s4`×2 · S2 `#s12`×2 · S3 `#s2`×4 · S3 `#s7`×2 · S3 `#s16` · S4 `#sWS` · S4 `#s9` · S4 `#sCR` · S5 `#sE3`×2 |
 | 4 | `src-regsp` | Regulation S-P: Privacy of consumer financial information and safeguarding customer information, 2024 amendments | **EMPTY** | 2026-12-08 | 25 | no | S1 `#s1` · S1 `#s13` · S3 `#sPol`×2 · S4 `#s0` · S4 `#s1`×3 · S4 `#s4`×2 · S4 `#sRSP`×4 · S4 `#s9`×2 · S4 `#sCR`×8 · S5 `#s6` |
 | 5 | `src-anthropic-terms` | Consumer Terms of Service, Commercial Terms of Service and Privacy Policy | **EMPTY** | 2026-10-27 | 19 | yes | S0.1 `#s0` · S1 `#(footer)` · S4 `#(footer)` · S4 `#s3`×6 · S4 `#s4`×2 · S4 `#sCR`×7 · S5 `#s6` |
-| 6 | `src-pricing` | Pricing | **EMPTY** | 2026-12-07 | 19 | yes | S1 `#s5`×2 · S1 `#s10`×2 · S1 `#s11`×3 · S1 `#s15`×4 · S2 `#s5`×2 · S4 `#s3` · S4 `#sCR`×5 |
+| 6 | `src-pricing` | Pricing | **EMPTY** | 2026-12-07 | 19 | yes | S1 `#s5`×2 · S1 `#s10`×2 · S1 `#s11`×3 · S1 `#apx`×4 · S2 `#s5`×2 · S4 `#s3` · S4 `#sCR`×5 |
 | 7 | `src-claude-marks` | How Claude marks AI-generated content | **EMPTY** | 2026-12-07 | 18 | yes | S4 `#sW1`×6 · S4 `#sW2`×6 · S4 `#sCR`×6 |
 | 8 | `src-claude-pricing` | Plans and pricing | **EMPTY** | 2026-12-07 | 17 | yes | S0.1 `#s0`×7 · S1 `#s10` · S1 `#s11` · S1 `#s14b` · S4 `#(footer)` · S4 `#s3`×4 · S4 `#sCR`×2 |
 | 9 | `src-context-windows` | Context windows | **EMPTY** | 2026-12-25 | 15 | yes | S0.1 `#s1`×3 · S0.1 `#s10` · S1 `#s1`×2 · S1 `#s5`×3 · S2 `#s3` · S3 `#s1` · S3 `#sRag`×2 · S4 `#sWS` · S4 `#sCR` |
-| 10 | `src-finra2027` | 2027 FINRA Annual Regulatory Oversight Report: Artificial Intelligence, continuing and emerging trends | **EMPTY** | 2026-12-07 | 15 | no | S1 `#s14`×2 · S1 `#s15` · S3 `#sPol`×2 · S4 `#s1` · S4 `#s7`×2 · S4 `#sAud`×2 · S4 `#s5`×2 · S4 `#s9` · S4 `#sCR`×2 |
+| 10 | `src-finra2027` | 2027 FINRA Annual Regulatory Oversight Report: Artificial Intelligence, continuing and emerging trends | **EMPTY** | 2026-12-07 | 15 | no | S1 `#s14`×2 · S1 `#apx` · S3 `#sPol`×2 · S4 `#s1` · S4 `#s7`×2 · S4 `#sAud`×2 · S4 `#s5`×2 · S4 `#s9` · S4 `#sCR`×2 |
 | 11 | `src-memory` | Use Claude's chat search and memory to build on previous context | **EMPTY** | 2026-12-08 | 15 | yes | S0.1 `#s1`×2 · S0.1 `#s7`×2 · S0.1 `#s8`×5 · S0.1 `#s11` · S1 `#s1` · S2 `#s3` · S4 `#sCR` · S5 `#sE6`×2 |
 | 12 | `src-secpri` | Examination priorities: Fiscal year 2027, §VII | **EMPTY** | 2026-12-07 | 15 | no | S1 `#s13` · S3 `#sPol` · S3 `#s16` · S4 `#s1`×3 · S4 `#s7` · S4 `#sAud`×2 · S4 `#sDF` · S4 `#s9`×2 · S4 `#sCR`×3 |
 | 13 | `src-magesh` | Hallucination-free? Assessing the reliability of leading AI legal research tools | **EMPTY** | **none** | 14 | no | S2 `#s10`×2 · S3 `#s1` · S3 `#s6`×3 · S3 `#s15` · S3 `#s16`×2 · S4 `#s6`×3 · S4 `#sCR` · S5 `#sE3` |
@@ -79,7 +79,7 @@ Each one cites the evidence in the repository that records the confirmation.
 | 32 | `src-claude-projects` | How can I create and manage projects? | **EMPTY** | 2026-10-27 | 6 | yes | S0.1 `#s1` · S0.1 `#s2`×4 · S0.1 `#s11` |
 | 33 | `src-models` | Models overview | **EMPTY** | 2026-12-25 | 6 | yes | S0.1 `#s1` · S1 `#s5` · S2 `#s3` · S3 `#sRag`×2 · S4 `#sCR` |
 | 34 | `src-openai-deprecations` | Deprecations | **EMPTY** | 2026-12-07 | 6 | yes | S5 `#sCase` · S5 `#s1`×4 · S5 `#sE5` |
-| 35 | `src-anthropic-aup` | Usage Policy | **EMPTY** | 2026-12-25 | 5 | yes | S1 `#s14c`×2 · S1 `#s15` · S4 `#s1` · S4 `#sCR` |
+| 35 | `src-anthropic-aup` | Usage Policy | **EMPTY** | 2026-12-25 | 5 | yes | S1 `#s14c`×2 · S1 `#apx` · S4 `#s1` · S4 `#sCR` |
 | 36 | `src-anthropic-cowork-safely` | Use Claude Cowork safely | **EMPTY** | 2026-12-07 | 5 | yes | S0.1 `#s5` · S4 `#s5`×3 · S4 `#sCR` |
 | 37 | `src-anthropic-prompting-newest` | Prompting Claude Fable 5.2 | **EMPTY** | 2026-12-07 | 5 | yes | S1 `#s12` · S2 `#sDel` · S2 `#s12`×3 |
 | 38 | `src-cfp-genai` | Generative AI Ethics Guide: A Checklist for Upholding the Code and Standards | **EMPTY** | 2026-12-07 | 5 | no | S3 `#s16` · S4 `#s1`×2 · S4 `#sAnon`×2 |

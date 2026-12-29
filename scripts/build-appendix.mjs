@@ -273,7 +273,7 @@ const PANEL = `<!-- APXPANEL:BEGIN generated-by=scripts/build-appendix.mjs -->
 const PICKER = new Set(['session-1']);
 
 const PANEL_KIT = `<!-- APXPANEL:BEGIN generated-by=scripts/build-appendix.mjs -->
-<section class="slide apxdiv" id="apx" data-nav="Appendix">
+<section class="slide apxdiv" id="apx" data-nav="Appendix contents">
  <div class="body">
   <div class="ap-end"><div><h2>Go further</h2><div class="eyebrow"><span>Appendix &middot; {{APX_N}} optional sections</span><span class="mins">{{APX_MIN}} min</span></div></div><button type="button" class="btn">Open the appendix</button></div>
  </div>
@@ -294,7 +294,7 @@ const PANEL_KIT = `<!-- APXPANEL:BEGIN generated-by=scripts/build-appendix.mjs -
 const GROUP_KIT = `   <h3>After {{NAV}}</h3>`;
 const CARD_KIT = `   <div class="ap-r"><a class="apxcard" href="#{{ID}}"><span class="ac">{{LABEL}} &middot; {{MIN}} min &middot; {{TIER}}</span><b>{{TITLE}}</b></a><button type="button" class="sw" role="switch" aria-checked="false" aria-label="{{LABEL}}, {{TITLE}}"></button></div>`;
 
-const HEAD_KIT = `  <!-- APXSTUB:BEGIN --><div class="ap-b"><i>Appendix {{LABEL}}</i><span>Optional, {{MIN}} min</span><button type="button" aria-label="Take {{LABEL}} out of the lesson">Take out</button></div><!-- APXSTUB:END -->`;
+const HEAD_KIT = `  <!-- APXSTUB:BEGIN --><div class="ap-b"><i>Appendix {{LABEL}}</i><span>Optional &middot; {{TIER}} &middot; {{MIN}} min</span><button type="button" aria-label="Take out {{LABEL}}">Take out</button></div><!-- APXSTUB:END -->`;
 
 const CARD = `    <a class="apxcard" href="#{{ID}}"><span class="ac">{{LABEL}} &middot; {{MIN}} min &middot; after &sect;{{AFTER}}</span><b>{{TITLE}}</b></a>`;
 
@@ -397,7 +397,7 @@ function build(lesson) {
       LABEL: apxLabel(s, lesson),
       TITLE: s.title,
       MIN: s.mins,
-      TIER: s.tier,
+      TIER: PICKER.has(lesson) ? s.tier.charAt(0).toUpperCase() + s.tier.slice(1) : s.tier,
     });
     const open = s.raw.slice(0, s.raw.indexOf('\n'));
     const rest = s.raw.slice(s.raw.indexOf('\n') + 1);

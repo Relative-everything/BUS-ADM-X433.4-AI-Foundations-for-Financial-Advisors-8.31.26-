@@ -47,7 +47,7 @@ const tools = () => {
 async function open(b, pg) {
   const p = await b.newPage({ viewport: PHONE ? { width: 390, height: 844 } : { width: 1366, height: 800 }, reducedMotion: 'reduce' }), errs = []; p.errs = errs; p.setDefaultTimeout(9000);
   p.on('pageerror', (e) => errs.push(e.message)); await p.route(/^https?:/, (r) => r.abort()); await p.goto('file://' + join(REPO, pg, 'index.html')); await p.waitForTimeout(400);
-  await p.evaluate(tools); const deep = p.locator('#tierbar [data-level="2"]'); if (await deep.count()) await deep.click(); await p.waitForTimeout(150); return p;
+  await p.evaluate(tools); const deep = p.locator('#tierbar [data-level="2"]'); if (await deep.count()) await deep.evaluate((b) => b.click()); await p.waitForTimeout(150); return p;
 }
 const F = (p, t, fn, a) => p.evaluate(([t, src, a]) => (0, eval)('(' + src + ')')(document.querySelector(t), a), [t, fn.toString(), a]);
 /* the state of everything an activity can change: its panel and what it opens, anywhere in its section outside the scene */

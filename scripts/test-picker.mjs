@@ -33,7 +33,7 @@ async function play(lesson, want, phone) {
       sw: [...document.querySelectorAll('.sw')].filter(k => k.getAttribute('aria-checked') === 'true').map(k => k.closest('.ap-r').querySelector('a').getAttribute('href').slice(1)),
       rows: [...document.querySelectorAll('#outline a.apx')].map(a => a.getAttribute('href').slice(1)),
       pressed: [...document.querySelectorAll('#tierbar button')].filter(x => x.getAttribute('aria-pressed') === 'true').map(x => x.textContent),
-      count: t('#apxBtn b'), phone: t('#apxBtn .ph'), sum: t('.ap-f span'), total: t('.ap-f b'),
+      count: t('#apxBtn b'), phone: document.querySelector('#apxBtn .ph').innerText.replace(/\s+/g, ' ').trim(), sum: t('.ap-f span'), total: t('.ap-f b'),
       open: vis(document.getElementById('apxPanel')), side: document.documentElement.scrollWidth - innerWidth };
   });
   const top = id => p.evaluate(i => Math.round(document.getElementById(i).getBoundingClientRect().top), id);
@@ -64,15 +64,22 @@ async function play(lesson, want, phone) {
   for (const [i, ids, total, name] of [[1, std, want.standard, 'Standard'], [2, all, want.advanced, 'Advanced'], [0, [], want.core, 'Core']]) {
     const [id, y] = await anchor(); await set(i); await wait(200); s = await agree(name, ids, total);
     if (phone) { await p.setViewportSize({ width: 360, height: 780 }); await wait(60); ok(await fits(), at + ' ' + name + ' fits the bar at 360 px'); await p.setViewportSize({ width: 390, height: 844 }); } ok(await fits(), at + ' ' + name + ' fits the bar');
-    if (!phone) ok(Math.abs(await top(id) - y) < 3, at + ' ' + name + ' keeps the place', [y, await top(id)]); ok(s.pressed.length === 1 && s.pressed[0].startsWith(name) && s.phone === name + ' ' + total + ' min', at + ' ' + name + ' is the one pressed', [s.pressed, s.phone]); }
+    if (!phone) ok(Math.abs(await top(id) - y) < 3, at + ' ' + name + ' keeps the place', [y, await top(id)]); ok(s.pressed.length === 1 && s.pressed[0].startsWith(name) && (!phone || s.phone === name + ' ' + total + ' min'), at + ' ' + name + ' is the one pressed', [s.pressed, s.phone]); }
   /* 3. one switch at a time */
   await panel(true); await shot('2-panel');
   for (const x of secs) { const k = p.locator('.ap-r:has(a[href="#' + x.id + '"]) .sw'); const [id, y] = await anchor(); await k.click(); await wait(100); s = await agree('switch ' + x.id + ' on', [x.id], want.core + x.mins);
-    ok(!s.pressed.length && s.phone === want.core + x.mins + ' min', at + ' with only ' + x.id + ' no version is pressed', [s.pressed, s.phone]); ok(Math.abs(await top(id) - y) < 3, at + ' switch ' + x.id + ' keeps the place', [y, await top(id)]); await k.click(); await wait(); }
+    ok(!s.pressed.length && (!phone || s.phone === want.core + x.mins + ' min'), at + ' with only ' + x.id + ' no version is pressed', [s.pressed, s.phone]); ok(Math.abs(await top(id) - y) < 3, at + ' switch ' + x.id + ' keeps the place', [y, await top(id)]); await k.click(); await wait(); }
   await agree('every switch off again', [], want.core);
   /* 4. a title adds the section and goes to it */
-  for (const x of secs) { await panel(true); await p.locator('.ap-r a[href="#' + x.id + '"]').click(); await wait(200); await panel(false); await wait(80); const y = await top(x.id); ok(y > -5 && y < 80, at + ' the title of ' + x.id + ' goes to it', y); }
+  for (const x of secs) { await panel(true); await p.locator('.ap-r a[href="#' + x.id + '"]').click(); await wait(200); const y = await top(x.id); ok(y > -5 && y < 80 && !(await state()).open, at + ' the title of ' + x.id + ' closes the panel and goes to it', y); ok(await p.evaluate(i => document.activeElement.closest('section.slide') === document.getElementById(i), x.id), at + ' and takes the focus to ' + x.id); }
   await agree('every title pressed', all, want.advanced); if (SHOTS) { await p.evaluate(i => document.getElementById(i).scrollIntoView({ behavior: 'instant' }), secs[1].id); await wait(200); await shot('3-section'); }
+  /* 4b. when the section being read leaves by the picker or its switch, the reader lands on the section it followed */
+  const landed = x => p.evaluate(a => { const q = document.getElementById(a).getBoundingClientRect(); return q.bottom > 60 && q.top < innerHeight; }, x.after);
+  for (const x of secs) for (const how of ['Core', 'its switch']) {
+    if (phone) await panel(true); await set(2); await wait(80); await p.evaluate(i => { const e = document.getElementById(i); scrollTo({ top: e.getBoundingClientRect().top + scrollY + 200, behavior: 'instant' }); }, x.id); await wait(60);
+    if (how === 'Core') await set(0); else { await panel(true); await p.locator('.ap-r:has(a[href="#' + x.id + '"]) .sw').click(); }
+    await wait(120); ok(await landed(x), at + ' reading ' + x.id + ', then ' + how + ': lands on ' + x.after); await panel(false); }
+  if (phone) await panel(true); await set(2); await panel(false); await wait();
   /* 5. Take out goes back to the section it followed */
   for (const x of secs) { await p.locator('#' + x.id + ' .ap-b button').click(); await wait(80); const r = await p.evaluate(a => { const e = document.getElementById(a), q = e.getBoundingClientRect(); return [q.bottom > 0 && q.top < innerHeight, e.contains(document.activeElement)]; }, x.after); ok(r[0] && r[1], at + ' Take out on ' + x.id + ' returns to ' + x.after, r); }
   await agree('every section taken out', [], want.core);
@@ -96,12 +103,16 @@ async function play(lesson, want, phone) {
   if (phone) ok((await state()).open, at + ' Enter opens the panel'); else await agree('Enter on Standard', std, want.standard);
   await panel(true); if (!phone) await set(0); await p.focus('.sw'); await p.keyboard.press('Space'); await wait(); await agree('Space on the first switch', [all[0]], want.core + secs[0].mins);
   /* 9. an answer survives a section leaving and coming back; nothing is stored */
-  await p.locator('.ap-r a').first().click(); await wait(); await panel(false);
+  await p.locator('.ap-r a').first().click(); await wait();
   const pick = p.locator('#' + all[0] + ' .q button.btn:visible').first(); await pick.click(); const lit = () => p.evaluate(i => document.getElementById(i).querySelector('.q-r').innerHTML, all[0]); const was = await lit();
   await p.locator('#' + all[0] + ' .ap-b button').click(); await panel(true); await p.locator('.sw').first().click(); await wait(); ok(await lit() === was, at + ' an answer is still there when its section comes back');
   ok(await p.evaluate(() => { try { return localStorage.length + sessionStorage.length + document.cookie.length === 0; } catch (e) { return true; } }), at + ' stores nothing');
   /* 10. class view keeps the control */
   await panel(false); await p.locator('.cv-b').click(); await wait(250); ok(await p.evaluate(sel => document.querySelector(sel).getClientRects().length > 0 && document.documentElement.scrollWidth <= innerWidth, phone ? '#apxBtn' : '#tierbar'), at + ' class view keeps the control'); await shot('5-class');
+  /* 11. the bar holds at every width, in both views, with the longest version name on */
+  if (!phone) for (const cv of [true, false]) { if (!cv) await p.locator('.cv-b').click();
+    for (const w of [1920, 1440, 1366, 1280, 1201, 1200, 1101, 1100, 1050, 1027, 1010, 1000, 860, 768, 701, 700, 481, 480, 390, 385, 360]) { await p.setViewportSize({ width: w, height: 800 }); await wait(40);
+      if (w === 1920) await p.evaluate(() => document.querySelector('#tierbar [data-level="2"]').click()); ok(await fits(), at + ' the bar fits ' + w + ' px' + (cv ? ' in class view' : '')); } }
   await p.close();
 }
 await Promise.all(Object.entries(WANT).flatMap(([l, w]) => [play(l, w, false), play(l, w, true)]).map(x => x.catch(e => ok(false, 'threw', String(e).slice(0, 300)))));

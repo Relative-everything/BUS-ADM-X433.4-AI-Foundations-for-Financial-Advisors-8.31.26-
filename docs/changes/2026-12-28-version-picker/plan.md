@@ -1,7 +1,7 @@
 # Plan: one version picker in Session 1, always in view, with the appendix behind it
 
-From: the instructor's message of 28 December 2026. Tier: Lite (it reworks a control the lesson already has). Status: accepted 28 December 2026, for Session 1 only.
-Starts from branch `claude/project-thread-zlhfm9` (1f08580). Working preview: `session-1-preview.html`, beside this file.
+From: the instructor's message of 28 December 2026. Tier: Lite (it reworks a control the lesson already has). Status: accepted 28 December 2026, for Session 1 only; built 29 December 2026.
+Starts from branch `claude/project-thread-zlhfm9` (1f08580). The working preview is kept in the project's files, not here.
 
 ## What is wrong today
 - Session 1's Core/Advanced buttons sit about three and a half screens down, under the river and the setup questions. Sessions 2 to 5 have them on the first screen, in the old look.
@@ -59,3 +59,11 @@ With the Terms and sources panel open on a desktop, Session 1's scenes do not sh
 
 ## Not checked, and yours to try
 A real phone, a Zoom share, a live class.
+
+## Departures from plan
+- The appendix panel lies over the lesson instead of beside it (D-543).
+- From 1280 to 1599 px the outline steps aside while Terms and sources is open (D-544), in the named `lesson-kit.css` and `frame.js`.
+- Words in view are 1,786 of 1,800.
+- "Shift+U" gives way to the picker from 1101 to 1200 px (D-546).
+- `BIBLIOGRAPHY.md`, `DATA-PULL.md` and `docs/source-verification-queue.md` were regenerated: they name the last section before the source list, and that is now the "Go further" row.
+- `PEDAGOGY.md` also gained one version-log row.

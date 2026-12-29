@@ -665,12 +665,12 @@ above it. The minutes and the small notes sit out of the way, and class view hid
 **Class view** is a class on `body`, set by the button in the top bar. It enlarges the question and the answers and
 hides notes, sources and side text. It never hides a scene, a question or a control, and it holds the reader's place.
 
-**The side panel** has two tabs, Terms and Sources, and opens beside the lesson, not over it. The page marks the
+**The side panel** has two tabs, Terms and Sources, and opens beside the lesson, not over it; from 1280 to 1599 px the outline steps aside while it is open. The page marks the
 content with `data-case-terms` and `data-case-sources`.
 
 **The version picker** (`picker.js`) is in the top bar at all times: Core, Standard (foundational and standard sections),
 Advanced (all), each with its minutes, and an Appendix button that opens a panel with a switch for each section. A lesson
-opens on Core. At 1000 px and under, one button does both. A link to an appendix section, from anywhere, adds that section
+opens on Core. At 1100 px and under, one button shows the version and its minutes and opens the panel, which holds both. A link to an appendix section, from anywhere, adds that section
 alone and goes to it. To give a lesson the picker when it takes the kit:
 
 - add it to `PICKER` in `scripts/build-appendix.mjs`, which then writes the panel, the section heads ("Take out") and the

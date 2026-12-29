@@ -27,12 +27,16 @@
     btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','apxPanel');bar.after(btn);
     /* a reader stays where they are when a section arrives or leaves above them */
     function keep(f){var a=null,y;secs.forEach(function(s){if(s.offsetParent&&s.getBoundingClientRect().top<=140)a=s});if(a)y=a.getBoundingClientRect().top;f();
+      if(a&&!a.offsetParent){back(a);return}   /* the section being read has left: go to the one it followed */
       function hold(){if(a&&a.offsetParent)window.scrollBy({top:a.getBoundingClientRect().top-y,behavior:'instant'})}
       hold();requestAnimationFrame(function(){requestAnimationFrame(hold)})}
     function flip(id){keep(function(){if(on[id])delete on[id];else on[id]=1;paint()})}
-    function go(s){on[s.id]=1;paint();
-      function at(){s.scrollIntoView({block:'start',behavior:'instant'})}
-      at();requestAnimationFrame(function(){requestAnimationFrame(at)})}
+    /* the reader and the focus, together */
+    function land(s,block){var h=s.querySelector('h1,h2');function at(){s.scrollIntoView({block:block,behavior:'instant'})}
+      at();requestAnimationFrame(function(){requestAnimationFrame(at)});return h}
+    function focus(h){if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}
+    function back(s){return land(document.getElementById(s.getAttribute('data-insert-after')),'end')}
+    function go(s){on[s.id]=1;paint();focus(land(s,'start'))}
     function paint(){
       var live=apx.filter(function(s){var y=!!on[s.id];s.classList.toggle('in',y);sw[s.id].setAttribute('aria-checked',y?'true':'false');return y}),all=cm+mins(live),name='';
       SETS.forEach(function(s,i){var y=s[1].length===live.length&&s[1].every(function(x){return on[x.id]});if(y)name=s[0]+' ';
@@ -56,19 +60,17 @@
     [].forEach.call(P.querySelectorAll('.ap-r'),function(r){
       var a=r.querySelector('a'),k=r.querySelector('.sw'),id=a.getAttribute('href').slice(1);sw[id]=k;
       k.addEventListener('click',function(){flip(id)})});
-    apx.forEach(function(s){s.querySelector('.ap-b button').addEventListener('click',function(){
-      var back=document.getElementById(s.getAttribute('data-insert-after')),h;delete on[s.id];paint();
-      back.scrollIntoView({block:'end',behavior:'instant'});h=back.querySelector('h1,h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}})});
+    apx.forEach(function(s){s.querySelector('.ap-b button').addEventListener('click',function(){delete on[s.id];paint();focus(back(s))})});
     /* a link to an appendix section, from this page or another, brings that section in and goes to it */
     function named(h){var s=h&&h.length>1&&document.getElementById(h.slice(1));return s&&apx.indexOf(s)>=0?s:null}
     document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]'),s=a&&named(a.getAttribute('href'));if(!s)return;
-      e.preventDefault();if(P.contains(a)&&window.innerWidth<1280)open(false,true);go(s)});
+      e.preventDefault();if(P.contains(a))open(false,true);go(s)});
     function hash(){var s=named(location.hash);if(s)go(s)}
     window.addEventListener('hashchange',hash);
     /* the way in from the outline, put back each time outline.js lists the sections again */
     var ol=document.getElementById('outline');
     function row(){if(ol.querySelector('.ol-a')||!ol.children.length)return;var b=document.createElement('button');b.type='button';b.className='ol-a';b.innerHTML='Appendix <em>'+apx.length+' optional</em>';
-      b.addEventListener('click',function(){ol.classList.remove('open');open(true)});ol.appendChild(b)}
+      b.addEventListener('click',function(){var t=document.getElementById('outlineToggle');ol.classList.remove('open');if(t)t.setAttribute('aria-expanded','false');btn.focus({preventScroll:true});open(true)});ol.appendChild(b)}
     if(ol){new MutationObserver(row).observe(ol,{childList:true});row()}
     paint();hash();window.addEventListener('load',hash)}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();

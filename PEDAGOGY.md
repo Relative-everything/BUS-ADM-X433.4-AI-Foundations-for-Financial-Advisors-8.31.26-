@@ -457,6 +457,7 @@ Append-only. Never delete an entry; supersede it with a newer dated one.
 | 3.0 | 2026-12-25 | The through-line. New §3.15 (teach the new through the known, by hand), §3.16 (steer it or cut it), §3.17 (words are found, not faced). §2 gains what adults bring. §3.12, §9.1, §9.2, §9.6 open on the signature scene. §4 gains three rows: scenes, words in view, baseline. §6 starts from the familiar thing. §7 allows one inlined 3D library. §8 gains the scenes check and drops a stale count. §13.1 six entries, §13.2 R18 to R20. No §1 line changed; no section renumbered. |
 | 3.1 | 2026-12-28 | §5.0 one client per session; §3.12, §9.0, §9.1, §9.6 follow it; scenes never lock; reset and class view. Four §13.1 entries, R9 and R18 amended. No section renumbered. |
 | 3.2 | 2026-12-28 | §5 rewritten for five short clients: one source, one domain each, no chain, no case pages. §3.12, the §4 client row, §8 and §12.3 follow it. One §13.1 entry; §15 items 3 and 10 closed. No section renumbered. |
+| 3.3 | 2026-12-28 | §3.13: in a rebuilt lesson the appendix control is a picker in the top bar that can add one section at a time. Nothing else changed. |
 
 ---
 

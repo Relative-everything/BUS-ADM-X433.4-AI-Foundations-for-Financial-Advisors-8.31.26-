@@ -92,7 +92,7 @@ In the 2026 survey, AI note-taking appeared as a tracked category for the first 
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **19** |
-| Cited in | S1 `#s5` ×2 · S1 `#s10` ×2 · S1 `#s11` ×3 · S1 `#s15` ×4 · S2 `#s5` ×2 · S4 `#s3` · S4 `#sCR` ×5 |
+| Cited in | S1 `#s5` ×2 · S1 `#s10` ×2 · S1 `#s11` ×3 · S1 `#apx` ×4 · S2 `#s5` ×2 · S4 `#s3` · S4 `#sCR` ×5 |
 
 Per-token input and output rates by model, cache-hit and batch discounts.
 
@@ -852,7 +852,7 @@ Connectors let Claude access a user's apps and services, retrieve data and take 
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **5** |
-| Cited in | S1 `#s14c` ×2 · S1 `#s15` · S4 `#s1` · S4 `#sCR` |
+| Cited in | S1 `#s14c` ×2 · S1 `#apx` · S4 `#s1` · S4 `#sCR` |
 
 The High-risk Use Case Requirements as rewritten for 12 November 2026 and in the version effective 8 December 2026: finance is named (personalized recommendations on specific investment products, individual tax advice, return preparation), with two duties, review by a qualified person before the output is delivered as advice and disclosure that AI was used. A vendor contract term, not a regulation.
 
@@ -1802,7 +1802,7 @@ Members must make and preserve books and records under FINRA rules, the Exchange
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **15** |
-| Cited in | S1 `#s14` ×2 · S1 `#s15` · S3 `#sPol` ×2 · S4 `#s1` · S4 `#s7` ×2 · S4 `#sAud` ×2 · S4 `#s5` ×2 · S4 `#s9` · S4 `#sCR` ×2 |
+| Cited in | S1 `#s14` ×2 · S1 `#apx` · S3 `#sPol` ×2 · S4 `#s1` · S4 `#s7` ×2 · S4 `#sAud` ×2 · S4 `#s5` ×2 · S4 `#s9` · S4 `#sCR` ×2 |
 
 The AI topic of FINRA's 2027 report: a quarter of member firms report using generative AI; effective practices for privacy, hallucination, vendor AI and AI agents; Notice 24-09 listed as a current resource. FINRA regulates broker-dealers, so for an RIA-only adviser this is a practice reference.
 

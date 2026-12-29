@@ -66,7 +66,7 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | Last verified by the instructor | **EMPTY** |
 | Re-check before | every teaching of session-1 Appendix A2, Appendix A7 and Appendix A8 |
 | References | 19 |
-| Feeds | S1 `#s5` ×2 · S1 `#s10` ×2 · S1 `#s11` ×3 · S1 `#s15` ×4 · S2 `#s5` ×2 · S4 `#s3` · S4 `#sCR` ×5 |
+| Feeds | S1 `#s5` ×2 · S1 `#s10` ×2 · S1 `#s11` ×3 · S1 `#apx` ×4 · S2 `#s5` ×2 · S4 `#s3` · S4 `#sCR` ×5 |
 
 **Registered retrievals**
 
@@ -450,7 +450,7 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | Last verified by the instructor | **EMPTY** |
 | Re-check before | every teaching of the Session 1 disclosure discussion and Session 4 section 01 |
 | References | 5 |
-| Feeds | S1 `#s14c` ×2 · S1 `#s15` · S4 `#s1` · S4 `#sCR` |
+| Feeds | S1 `#s14c` ×2 · S1 `#apx` · S4 `#s1` · S4 `#sCR` |
 
 **Registered retrievals**
 
