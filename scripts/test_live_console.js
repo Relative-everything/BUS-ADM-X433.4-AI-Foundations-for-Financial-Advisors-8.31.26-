@@ -14,6 +14,9 @@
  * sends the browser-access header Anthropic requires. A Gemini key must still
  * send nothing to Anthropic, and a Claude key nothing to Google.
  *
+ * Section X (added 2026-12-29) covers a brand new Google key, which is shown
+ * models it may not use.
+ *
  * The two cases that matter most are A and N: with no key connected, both
  * lessons must behave exactly as they did before the console existed. If those
  * regress, the console has broken the lesson for every student who never
@@ -41,13 +44,22 @@ function makeRoute(opts) {
     const u = route.request().url();
     const key = route.request().headers()['x-goog-api-key'] || '';
     if (u.includes('/models') && !u.includes(':generateContent')) {
+      opts.lists && opts.lists.push(u);
+      if (opts.tooNew) {
+        return route.fulfill({ status: 401, contentType: 'application/json',
+          body: JSON.stringify({ error: { message: 'Request had invalid authentication credentials', status: 'UNAUTHENTICATED' } }) });
+      }
       if (opts.badKey || key === 'BADKEY') {
         return route.fulfill({ status: 400, contentType: 'application/json',
           body: JSON.stringify({ error: { message: 'API key not valid', status: 'INVALID_ARGUMENT',
             details: [{ reason: 'API_KEY_INVALID' }] } }) });
       }
       return route.fulfill({ status: 200, contentType: 'application/json',
-        body: JSON.stringify({ models: [
+        body: JSON.stringify({ models: opts.list ? opts.list.map(m => ({ name: 'models/' + m, supportedGenerationMethods: ['generateContent'] })) : [
+          { name: 'models/gemini-3.1-flash-lite', supportedGenerationMethods: ['generateContent'] },
+          { name: 'models/gemini-3.5-flash-lite', supportedGenerationMethods: ['generateContent'] },
+          { name: 'models/gemini-3.6-flash', supportedGenerationMethods: ['generateContent'] },
+          { name: 'models/gemini-omni-1.2-flash', supportedGenerationMethods: ['generateContent'] },
           { name: 'models/gemini-2.5-flash', supportedGenerationMethods: ['generateContent'] },
           { name: 'models/gemini-2.5-flash-lite', supportedGenerationMethods: ['generateContent'] },
           { name: 'models/gemini-2.5-flash-image', supportedGenerationMethods: ['generateContent'] },
@@ -55,6 +67,12 @@ function makeRoute(opts) {
           { name: 'models/text-embedding-004', supportedGenerationMethods: ['embedContent'] } ] }) });
     }
     if (u.includes(':generateContent')) {
+      const model = (u.match(/models\/(.+?):generateContent/) || [])[1];
+      opts.used && opts.used.push(model);
+      if (opts.refuse && opts.refuse.test(model)) {
+        return route.fulfill({ status: 404, contentType: 'application/json',
+          body: JSON.stringify({ error: { code: 404, status: 'NOT_FOUND', message: 'This model is no longer available to new users.' } }) });
+      }
       if (opts.rateLimit) {
         return route.fulfill({ status: 429, contentType: 'application/json',
           body: JSON.stringify({ error: { message: 'Quota exceeded' } }) });
@@ -197,9 +215,9 @@ async function connect(page, key) {
     ok('key field cleared after connect', (await page.locator('#lmKey').inputValue()) === '');
     const opts = await page.locator('#lmModel option').allTextContents();
     ok('model list filtered to flash, no image/embedding/pro',
-      opts.includes('gemini-2.5-flash') && opts.includes('gemini-2.5-flash-lite')
+      opts.includes('gemini-2.5-flash') && opts.includes('gemini-2.5-flash-lite') && !opts.includes('gemini-omni-1.2-flash')
       && !opts.includes('gemini-2.5-pro') && !opts.includes('gemini-2.5-flash-image'), JSON.stringify(opts));
-    ok('default model is gemini-2.5-flash', (await page.locator('#lmModel').inputValue()) === 'gemini-2.5-flash');
+    ok('default model is gemini-3.5-flash-lite', (await page.locator('#lmModel').inputValue()) === 'gemini-3.5-flash-lite');
     ok('live blocks revealed',
       await page.locator('[data-lm-live]').evaluateAll(ns => ns.every(n => !n.classList.contains('hidden'))));
     ok('kalai hint switched to live', (await page.locator('#kalaiMode').textContent()).includes('Live'));
@@ -564,7 +582,7 @@ async function connect(page, key) {
     const before = toA.length;
     // the box is already open after the first connect, so no toggle here
     await page.fill('#lmKey', 'GOODKEY'); await page.click('#lmConnect'); await page.waitForTimeout(300);
-    ok('gemini after claude: connects to Google', (await page.locator('#lmModel').inputValue()) === 'gemini-2.5-flash');
+    ok('gemini after claude: connects to Google', (await page.locator('#lmModel').inputValue()) === 'gemini-3.5-flash-lite');
     await page.click('#kalaiBtn'); await page.waitForTimeout(220);
     ok('gemini after claude: no further request to Anthropic', toA.length === before, String(toA.length - before));
     ok('gemini after claude: live row from Google', /live/.test(await page.locator('#kalaiRuns .r').first().textContent()));
@@ -624,6 +642,83 @@ async function connect(page, key) {
     await page.click('#lmSend'); await page.waitForTimeout(250);
     ok('claude: model output is not executed as HTML', await page.evaluate(() => !window.__pwned));
     ok('claude: output shown literally', (await page.locator('#lmFreeOut').textContent()).includes('<img src=x'));
+    await page.close();
+  }
+
+  // =====================================================================
+  // X. A brand new Google key. Google lists the 2.5 models to keys it will not
+  // let use them, so being listed is not permission (2026-12-29).
+  const NOW = ['gemini-3.1-flash-lite', 'gemini-3.5-flash-lite', 'gemini-3.6-flash', 'gemini-3.8-flash'];
+  const OLD = /^gemini-2\.5/;
+  async function freshKey(lesson, opts) {
+    const page = await browser.newPage();
+    await page.route('**generativelanguage.googleapis.com/**', makeRoute(opts));
+    await blockFonts(page); await page.goto(url(lesson), {waitUntil:'domcontentloaded'});
+    await connect(page, 'GOODKEY');
+    return page;
+  }
+  async function send(page) { await page.fill('#lmPrompt', 'x'); await page.click('#lmSend'); await page.waitForTimeout(400);
+    return page.locator('#lmFreeOut').textContent(); }
+  for (const lesson of ['session-1/index.html', 'session-4/index.html']) {
+    const L = lesson.slice(0, 9);
+    console.log('\n--- X. ' + L + ', a brand new Google key ---');
+    for (const [name, list] of [['2.5 Flash listed but refused', ['gemini-2.5-flash', 'gemini-2.5-flash-lite'].concat(NOW)],
+                                ['2.5 Flash gone, 2.5 Flash-Lite listed but refused', ['gemini-2.5-flash-lite'].concat(NOW)]]) {
+      const used = [], lists = [];
+      const page = await freshKey(lesson, { list, refuse: OLD, used, lists, answers: ['LIVE ANSWER'] });
+      const out = await send(page);
+      ok(L + ' new key, ' + name + ': the first prompt gets a live answer', out.includes('LIVE ANSWER'), used.join() + ' ' + out);
+      ok(L + ' new key, ' + name + ': one call, to 3.5 Flash-Lite', used.join() === 'gemini-3.5-flash-lite', used.join());
+      ok(L + ' new key, ' + name + ': the full model list is asked for', /pageSize=1000/.test(lists[0]), lists[0]);
+      await page.close();
+    }
+    {
+      const used = [], seen = [];
+      const page = await freshKey(lesson, { list: NOW, refuse: /3\.5-flash-lite/, used, seen, answers: ['LIVE ANSWER'] });
+      if (L === 'session-4') await page.click('#lmShowReq');
+      const out = await send(page);
+      ok(L + ' preferred model refused: retried once, live answer', out.includes('LIVE ANSWER') && used.join() === 'gemini-3.5-flash-lite,gemini-3.6-flash', used.join() + ' ' + out);
+      const m = await page.locator('#lmMsg').textContent();
+      ok(L + ' preferred model refused: said in plain words', m === 'Google does not offer gemini-3.5-flash-lite to this key. Now using gemini-3.6-flash.', m);
+      ok(L + ' preferred model refused: selector and status follow', (await page.locator('#lmModel').inputValue()) === 'gemini-3.6-flash' && /gemini-3\.6-flash$/.test(await page.locator('#lmStat').textContent()));
+      ok(L + ' both calls are counted', /2 \/ 40/.test(await page.locator('#lmCount').textContent()));
+      ok(L + ' a model that thinks gets room for it', seen[0] && seen[0].generationConfig.maxOutputTokens === 2048);
+      if (L === 'session-4') {
+        const req = await page.locator('#lmReq').textContent();
+        ok(L + ' the shown request is the one sent after the move', /models\/gemini-3\.6-flash:generateContent/.test(req)
+          && JSON.stringify(JSON.parse(req.slice(req.indexOf('{'), req.lastIndexOf('}') + 1)).generationConfig) === JSON.stringify(seen[0].generationConfig));
+      }
+      await page.close();
+    }
+    {
+      const used = [];
+      const page = await freshKey(lesson, { list: NOW, refuse: /./, used });
+      const out = await send(page);
+      ok(L + ' every model refused: two calls at most, then the plain error', used.length === 2 && /not available to this key/.test(out), used.join() + ' ' + out);
+      if (L === 'session-1') {
+        await page.click('#kalaiBtn'); await page.waitForTimeout(300);
+        const row = await page.locator('#kalaiRuns .r').first().textContent();
+        ok(L + ' every model refused: the captured output runs', row.includes('03-07') && used.length === 3, row);
+      }
+      await page.close();
+    }
+    {
+      const page = await freshKey(lesson, { tooNew: true });
+      const m = await page.locator('#lmMsg').textContent();
+      ok(L + ' 401: a key that is too new is told to wait a minute', /can take a minute/.test(m), m);
+      await page.close();
+    }
+  }
+  {
+    const used = [], seen = [];
+    const page = await freshKey('session-1/index.html', { list: NOW, used, seen, answers: ['Cold.'] });
+    await page.evaluate(() => { const b = document.querySelector('#tierbar [data-level="2"]'); if (b) b.click(); });
+    await page.waitForTimeout(150);
+    await page.locator('#lmTemp').fill('0'); await page.click('#lmTempRun'); await page.waitForTimeout(300);
+    ok('session-1 A6: a varied temperature goes to the model that takes one, and the row names it',
+      used.join() === 'gemini-3.1-flash-lite' && seen[0].generationConfig.temperature === 0
+      && /gemini-3\.1-flash-lite/.test(await page.locator('#lmTempRuns .r').first().textContent()), used.join());
+    ok('session-1 A6: the selector is left as it was', (await page.locator('#lmModel').inputValue()) === 'gemini-3.5-flash-lite');
     await page.close();
   }
 
