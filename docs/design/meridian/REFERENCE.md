@@ -58,8 +58,8 @@ Run these from the repository root with `NODE_PATH=$(npm root -g)`. All pass, or
 |---|---|
 | `node scripts/test-reference.mjs session-N` | As each scene opens, none of its labels covers another at 390, 720, 860, 1024, 1140, 1200 and 1366 px, lift shut and open; the first control is on the first screen. Not measured: a finished scene, Class view |
 | `node scripts/verify-scenes.mjs` | Every scene is in place and the words in view are under the cap |
-| `node scripts/test-lesson-scenes.mjs` (alone) | Each scene plays by mouse, touch and keyboard, and without WebGL. **Session 1 only today** |
-| `node scripts/test-marks.mjs`, `test-reset.mjs` | Every answer is marked right or wrong with a reason; every reset restores the start. `test-marks` is **Session 1 only today** |
+| `node scripts/test-lesson-scenes.mjs session-N` (alone) | Each scene plays by mouse, touch and keyboard, and without WebGL. **Holds Session 1's frames only today: any other lesson fails until its own are added** |
+| `node scripts/test-marks.mjs session-N`, `test-reset.mjs` | Every answer is marked right or wrong with a reason; every reset restores the start. `test-marks` **holds Session 1's answers only today: any other lesson fails until its own are added** |
 | `node scripts/test-tryit.mjs`, `verify-tryit-register.mjs` | Every core section has its strip, and every strip its row |
 | The full gate in `MAINTAINING.md` | Nothing else moved |
 
@@ -79,6 +79,6 @@ Left to the instructor: a real phone, a Zoom share, each prompt in a signed-in C
 3. Give the lesson the kit first; the starter will not run without it. Add the page to `LESSONS` in `build-lesson-kit.mjs`, put the `KIT` fence where Session 1 has it, and bring over Session 1's helper block (`$`, `el`, `mark`, `setEmpty`, `stdShow`, `pickRow`, `OTHER`) and its `Fresh.page` line. An older lesson's own `pickRow` draws no marks: replace it.
 4. Copy `section-starter.html` once per section. Rename the ids, fill the six `data-` lines, add the sources fold, and put the same row in `ANALOGIES.md`.
 5. Draw the scene. Copy a frame's wiring from Session 1 and never its world.
-6. Add the lesson to `WANT` in `test-tryit.mjs` and `test-picker.mjs`. `test-lesson-scenes.mjs` and `test-marks.mjs` open Session 1 only: extend both to the new lesson before trusting a pass. A new scene enters `scenes-baseline.json` on the instructor's word only.
+6. Add the lesson to `WANT` in `test-tryit.mjs` and `test-picker.mjs`. `test-lesson-scenes.mjs` and `test-marks.mjs` hold Session 1's expectations only, and fail when run with another lesson's name: extend both to the new lesson before trusting a pass. A new scene enters `scenes-baseline.json` on the instructor's word only.
 7. Write the lesson's run sheet in `instructor-notes/` with the page: where the room predicts, when to switch to Class view, when to reset.
 8. Run the sign-off list above.
