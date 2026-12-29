@@ -39,6 +39,25 @@ fresh source check, and it pays for itself in words (EDITORIAL B10).
 - F3 · Plan summary
 - Synthetic case Exercise material Three inputs from the Cole file .
 - Rewrite the weakest of your own three templates in the editor below, or start from one of the three above. The rewrite, not the original, is what carries forward into your Part 1 template library. To run it, paste the input and the prompt into your own tool, score the output against the facts in the Case facts panel, and write down what the model assumed that the input never said.
+- (Removed 2026-12-28, when the workshop became one prompt built in steps for Anita. The next lines are its three inputs and the best level of each prompt.)
+- F1 · Client email. Hi Anita, following up on the conversion question. As discussed, whatever you convert gets added to your taxable income this year, so converting more sooner is not free. Your pension is $30,600 and the 12% bracket goes up to $52,025. I think we should probably convert some this year but not all, it depends on a few things. Let me know what you think and we can discuss. Also you asked about required withdrawals, we should look at that at some point. Thanks
+- F1 · Client email, Persona: You are Anita’s advisor writing to Anita, a new retiree who follows plain English and has not seen conversion arithmetic before. Assume nothing she was not told in the draft.
+- F1 · Client email, Task: Rewrite this draft email keeping every figure and every recommendation the draft contains, adding none. List any claim you dropped.
+- F1 · Client email, Context: Use only the facts in the draft below. Do not introduce any figure, date or authority the draft does not contain. If a fact the reader would expect is missing, write MISSING and name it. No client-identifying detail beyond the first name in the draft.
+- F1 · Client email, Format: Under 150 words. Three paragraphs: what a conversion does, what it costs in tax this year, what we decide next. End with one yes-or-no question. Return the word count on the last line.
+- F1 · Client email, Done: You are done when (1) every figure and recommendation in the draft appears in the rewrite, (2) nothing has been added, (3) the word count is on the last line. If you cannot meet one of these, say which and stop.
+- F2 · Meeting notes. Advisor: if you convert $38,000 this year it all stays in the 12% bracket. Anita: I would hate to pay 22% on anything, but I also hate the idea of big withdrawals at 75. Advisor: let us run both and talk again in two weeks.
+- F2 · Meeting notes, Persona: You are the advisor who attended, writing for a colleague who was not present and will act on the note without asking you anything.
+- F2 · Meeting notes, Task: Turn these three lines into a case note with three labelled parts, said, decided and open, and attribute every statement to the speaker named in the lines.
+- F2 · Meeting notes, Context: Use only the three lines below. Do not infer a decision, a figure or a reason that is not stated; list the inferences you were tempted to make as QUESTIONS for the next meeting. No names beyond those in the lines.
+- F2 · Meeting notes, Format: Under 200 words. Headings: Said, Decided, Open. Bullets only, each one sentence, each with the speaker in brackets. No bullet without a speaker.
+- F2 · Meeting notes, Done: You are done when (1) every line of the notes appears under exactly one heading, (2) every bullet names its speaker, (3) the QUESTIONS list holds each inference you did not make. If a line fits no heading, list it under Open and say why.
+- F3 · Two rules. IRS Publication 590-B: “you must begin receiving required minimum distributions by April 1 of the year following the year you reach age 73”  Treasury final rules: “In the case of an employee born on or after January 1, 1960, the applicable age is age 75.”
+- F3 · Two rules, Persona: You are the planner writing for Anita, born in 1965, who will read this once and needs to know which rule is hers.
+- F3 · Two rules, Task: Compare the two lines in four labelled parts, publication, final rules, who each covers and conflict, and end with the one statement the two documents disagree on.
+- F3 · Two rules, Context: Use only the two lines below. Every figure you state must appear in them, quoted as written. Where the two documents disagree, say so in one sentence rather than reconciling them. No client-identifying detail beyond what appears in the text.
+- F3 · Two rules, Format: Under 300 words. Four headed sections in the order publication, final rules, who each covers, conflict. Define every technical term at first use in brackets. Close with one sentence beginning The two documents disagree on.
+- F3 · Two rules, Done: You are done when (1) all four headed parts are present, (2) every figure appears in the two lines exactly as written, (3) the last sentence begins ‘The two documents disagree on’. List any figure you wanted to use and could not find.
 
 ## Appendix B6 · Vocabulary
 

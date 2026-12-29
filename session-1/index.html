@@ -1000,13 +1000,6 @@ a.btn{text-decoration:none;display:inline-block}
 .egrid .ek{background:var(--on);color:var(--on-primary);border:2px solid var(--on)}
 .egrid .ey{background:var(--surface);color:var(--ink);border:2px dashed var(--ink)}
 .fax{font-family:var(--font-ui);font-size:var(--fs-label);color:var(--muted);margin:0}
-/* ===== CORE / APPENDIX ARCHITECTURE ===== */
-a.apxcard .ac{font-family:var(--font-ui);font-size:var(--fs-label);color:var(--gold);font-weight:600}
-a.apxcard b{display:block;font-family:var(--font-display);font-size:var(--fs-control);font-weight:600;letter-spacing:-.015em;margin-top:4px;line-height:1.2}
-.pace{border-color:var(--gold)!important;background:var(--gold-bg)}
-.pace .pcell b{display:block;font-family:var(--font-display);font-size:var(--fs-subhead);font-weight:700;letter-spacing:-.02em;line-height:1.05;color:var(--gold)}
-.pace .pcell span{font-family:var(--font-ui);font-size:var(--fs-label);color:var(--muted);font-weight:600}
-.pace p{margin:13px 0 0;font-size:var(--fs-small);line-height:1.5;color:var(--muted);max-width:70ch}
 /* ===== family 17: standing cold-open ritual — identical in every session ===== */
 .ritual{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-md);padding:20px 24px;margin:22px 0}
 .ritual textarea{width:100%;min-height:96px;font-family:var(--font-code);font-size:var(--fs-small);line-height:1.55;padding:12px 14px;border:1px solid var(--line);border-radius:var(--radius-md);background:var(--page);color:var(--ink);resize:vertical}
@@ -1016,12 +1009,6 @@ a.apxcard b{display:block;font-family:var(--font-display);font-size:var(--fs-con
 footer ol.srcs{margin:14px 0 0;padding-left:22px;max-width:78ch}
 footer ol.srcs li{margin:9px 0;font-size:var(--fs-small);line-height:1.52;color:var(--muted)}
 footer ol.srcs li b{color:var(--ink)}
-/* ===== tier filter + core-only mode (appendix depth control) ===== */
-section.apx.dim>*{display:none}
-.apxstub{display:none;background:var(--card);border:1.5px dashed var(--line);border-radius:var(--radius-md);padding:11px 15px;margin:0}
-.apxstub b{display:block;font-family:var(--font-display);font-size:var(--fs-small);font-weight:600;letter-spacing:-.01em;color:var(--muted)}
-body.core-only section.apx{display:none}
-@media print{body.core-only section.apx,body.core-only section.apxdiv{display:none}}
 .stamp{font-family:var(--font-ui);font-size:var(--fs-label);color:var(--muted);margin:18px 0 0;font-weight:600}
 
 /* ---- section 04 card sort, withheld key ---- */
@@ -1065,7 +1052,6 @@ body.core-only section.apx{display:none}
 #bridge1 .qbtns button.picked.ok{background:var(--on);border-color:var(--on);color:var(--on-primary);opacity:1}
 .ytag{font-weight:600;white-space:nowrap}
 .gline{font-size:var(--fs-small);line-height:1.5;margin:10px 0 0}
-#tierbar button.mem{border-color:var(--gold);color:var(--gold)}
 .scrolls::before{content:"Wider than the screen: scroll sideways \2192";display:block;position:sticky;left:0;width:max-content;font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;color:var(--muted);margin:0 0 4px}
 .scrolls:focus-visible{outline:2.5px solid var(--on);outline-offset:2px}
 /* The four older appendix charts keep their size on a phone and scroll sideways (P6 D6). */
@@ -1076,12 +1062,12 @@ body.core-only section.apx{display:none}
 .scrollx>#fitCh{min-width:0}
 @media(max-width:880px){.scrollx>#fitCh{min-width:460px}}
 @media (max-width:640px){
-  .btn,.btn.mini,.vopt,.chip,.drow,#tierbar button,#caseBtn,#topbar .casebtn,#outlineToggle,.cscard{min-height:40px}
+  .btn,.btn.mini,.vopt,.chip,.drow,#caseBtn,#topbar .casebtn,#outlineToggle,.cscard{min-height:40px}
   .fsc .fpt{width:40px;height:40px;margin:-20px 0 0 -20px}
   .ci label{min-height:40px;display:flex;align-items:center;gap:8px}
   .smod .sh{min-height:40px}
   input[type=range]{min-height:40px;margin:2px 0}
-  section.apxdiv summary,details.tfold>summary{min-height:40px;padding:8px 0;box-sizing:border-box}
+  details.tfold>summary{min-height:40px;padding:8px 0;box-sizing:border-box}
 }
 @media (max-width:600px){
   table.mtx,table.mtx tbody,table.mtx tr,table.mtx td{display:block;width:auto;max-width:none}
@@ -1253,7 +1239,6 @@ p,.body>ul{max-width:68ch}
 .big,.lede{font-size:clamp(1.125rem,1.7vw,var(--fs-finding));line-height:1.45}
 .lede{max-width:52ch;margin-top:16px}
 section.slide{padding:clamp(32px,3.6vw,52px) 0;border-bottom:0}
-section.slide.apxdiv{border:0}
 .eyebrow{font-size:var(--fs-small);margin-bottom:8px;gap:4px 14px}
 .eyebrow>span:first-child,.slide.apx .eyebrow>span:first-child{background:none;padding:0;color:var(--primary)}
 .eyebrow .mins{background:none;border:0;padding:0;color:var(--muted);font-size:inherit;font-weight:500}
@@ -1356,13 +1341,6 @@ details.srcd>summary{font-size:var(--fs-small)}
 .sim{background:#EEF1F6;color:var(--muted);border-radius:99px;padding:3px 12px}
 table.dt th{text-transform:none;letter-spacing:0;border-bottom-width:1px;border-color:#AAB4C6}
 table.dt td,table.dt.tight td{font-size:var(--fs-small);padding-block:10px}
-.pace{background:#fff}.pace .pcell b{color:var(--ink)}
-#tierbar button{min-height:40px;border-radius:99px;padding:0 16px;font-size:var(--fs-small)}
-#tierbar button:hover{border-color:var(--primary);color:var(--primary)}
-#tierbar button.on{background:var(--ink);border-color:var(--ink)}#tierbar button.core.on{background:var(--primary);border-color:var(--primary)}
-#tierbar button.mem{border-color:var(--muted);color:var(--muted)}
-a.apxcard{border:0;border-radius:var(--kr);box-shadow:var(--shade);padding:18px 20px}a.apxcard .ac{color:var(--primary)}
-a.apxcard:hover{box-shadow:0 0 0 2px var(--primary)}
 .lm{border:0;border-radius:var(--kr);box-shadow:var(--shade);margin:24px 0 0;padding:14px 28px}
 .lmstat{font-size:var(--fs-label);text-transform:none;letter-spacing:0}
 .gt .gb i{font-size:13px}
@@ -1432,7 +1410,7 @@ button.vd-i{all:unset;box-sizing:border-box;position:relative;z-index:6;flex:non
 
 /* 8. class view */
 body.class-view{--page:#E9EDF3;--fs-label:1.125rem;--fs-small:1.1875rem;--fs-control:1.3125rem;--fs-body:1.375rem;--fs-finding:1.625rem;--fs-subhead:2.125rem;--fs-section:3.375rem;--fs-title:4.25rem;font-size:var(--fs-body);padding-left:0!important}
-.class-view .lede,.class-view .body>.eyebrow,.class-view .tsecs,.class-view :is(.src,.srcd,.backl,.apxterms,.hint,.wolf,.conf,.pgrid,#tierOut,#ovr,.lm,.body>p.dim,.body>.fold,footer):not(.lift *){display:none!important}
+.class-view .lede,.class-view .body>.eyebrow,.class-view .tsecs,.class-view :is(.src,.srcd,.backl,.apxterms,.hint,.wolf,.conf,#ovr,.lm,.body>p.dim,.body>.fold,footer):not(.lift *){display:none!important}
 .class-view .q .check:not(.q-q),.class-view #kalaiMode{display:none}
 /* the minutes are gone from the header here, so the arrow keeps the corner by itself */
 .class-view .q-h .tsecs~:is(.rs,.rs-u){margin-left:auto}.class-view .q-h .rs-u+.rs{margin-left:0}
@@ -1487,7 +1465,99 @@ body.class-view{--page:#E9EDF3;--fs-label:1.125rem;--fs-small:1.1875rem;--fs-con
 #caseModal .sp-p a{color:var(--on)}
 .sp-off{display:none}
 @media(min-width:1280px){body.case-docked{padding-right:min(440px,94vw)}}
+/* on a laptop there is no room for the outline, a scene and the panel: the outline steps aside while the panel is open */
+@media(min-width:1280px) and (max-width:1599px){body.case-docked.has-outline{padding-left:0}.case-docked #outline{display:none}}
 @media print{#caseModal,#caseModal.open,#caseBtn{display:none!important}body.case-docked{padding-right:0}}
+/* picker.css: how much of the lesson is on the page. The control in the bar, the appendix panel, the head of an
+   appendix section and the last row of the lesson. Written into the KIT region after lesson-kit.css. */
+section.slide.apx{border-top:2px solid #C9D2E0}
+section.slide.apx:not(.in){display:none}
+section.slide.apx .body>.eyebrow{display:none}
+/* in the bar */
+#ptrack{display:none}
+#topbar #tierbar{display:flex;gap:0;margin:0;padding:3px;border-radius:99px;background:#ffffff1f;flex-wrap:nowrap}
+#topbar #tierbar button{min-height:32px;padding:0 14px;border:0;border-radius:99px;background:none;color:#fff;font-size:14px;display:inline-flex;align-items:center;gap:7px}
+#topbar #tierbar button small{font-size:13px;font-weight:500;color:#C9D3E6}
+#topbar #tierbar button:hover{background:#ffffff26}
+#topbar #tierbar button.on{background:#BFEBDF;color:#0F1D38}
+#topbar #tierbar button.on small{color:#24505A}
+#topbar #apxBtn{display:inline-flex;align-items:center;gap:8px}
+#apxBtn b{min-width:22px;height:22px;padding:0 7px;border-radius:99px;background:#ffffff2e;font-size:13px;line-height:22px;text-align:center;box-sizing:border-box}
+#apxBtn:hover b{background:#14203a1f}
+#apxBtn.custom b{background:#BFEBDF;color:#0F1D38}
+#apxBtn .ph{display:none}
+#topbar :is(#tierbar button,#apxBtn):focus-visible{outline:3px solid #BFEBDF;outline-offset:2px;border-radius:99px}
+@media(min-width:1101px) and (max-width:1200px){#topbar #ovr{display:none}}
+@media(max-width:1100px){#topbar #tierbar,#apxBtn .dt,#apxBtn b{display:none}#apxBtn .ph{display:inline}}
+#apxBtn .ph::after{content:"";width:7px;height:7px;margin:0 1px 3px 8px;display:inline-block;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg)}
+@media(max-width:700px){#topbar{justify-content:space-between}#topbar .ttl,#caseBtn .lg{display:none}}
+/* sized so the bar also fits in the fallback font, before the web font arrives */
+@media(max-width:480px){body #topbar{padding:0 6px;gap:3px}body #topbar button,body #topbar #apxBtn,body #topbar #caseBtn{padding:0 6px;font-size:13px}#apxBtn .ph::after{margin-left:5px}}
+@media(max-width:385px){body #topbar{padding:0 4px;gap:2px}body #topbar button,body #topbar #apxBtn,body #topbar #caseBtn{padding:0 4px;font-size:12px}}
+.ap-b>:not(:nth-child(2)){white-space:nowrap;flex:none}
+@media(max-width:480px){body .ap-b{flex-wrap:wrap;row-gap:4px}body .ap-b span{order:3;flex:0 0 100%}body .ap-b button{margin-left:auto}}
+/* the panel */
+#apxPanel{position:fixed;inset:var(--bar-h,46px) 0 0 auto;width:min(440px,100vw);box-sizing:border-box;display:none;flex-direction:column;z-index:56;background:#fff;border-left:1px solid var(--line);box-shadow:-10px 0 28px rgba(19,32,58,.14);font-family:var(--font-ui)}
+#apxPanel.open{display:flex}
+.ap-h{padding:18px 22px 16px;border-bottom:1px solid var(--line)}
+.ap-h div:first-child{display:flex;align-items:center}
+.ap-h h2{flex:1;margin:0;font-size:22px;letter-spacing:-.015em}
+.ap-h p{margin:12px 0 0;font-size:15px;line-height:1.45;color:var(--muted)}
+.ap-x{width:44px;height:44px;margin:-8px -10px -8px 0;border:0;border-radius:50%;background:none;color:var(--ink);font-size:26px;line-height:1;cursor:pointer}
+.ap-x:hover{background:#EEF1F6}
+#apSeg{display:none;margin-top:14px;padding:3px;border-radius:99px;background:#EEF1F6}
+#apSeg button{flex:1;min-height:44px;border:0;border-radius:99px;background:none;color:var(--ink);font:600 14px/1.15 var(--font-ui);cursor:pointer}
+#apSeg small{display:block;font-size:12px;font-weight:500;color:var(--muted)}
+#apSeg button.on{background:var(--primary);color:#fff}#apSeg button.on small{color:#fff}
+@media(max-width:1100px){.ap-h #apSeg{display:flex}}
+.ap-l{flex:1;overflow:auto;padding:4px 22px 20px;position:relative}
+.ap-l h3{margin:20px 0 2px;font-size:14px;font-weight:600;letter-spacing:0;color:var(--muted)}
+/* each section is a card with an Add button; a card that is in the lesson is highlighted, border and all */
+.ap-r{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin:8px 0;padding:10px 12px 10px 4px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.ap-r:has([aria-checked=true]){border-color:var(--primary);background:#EAF6F3;box-shadow:inset 0 0 0 1px var(--primary)}
+/* the handle: three lines. The row lifts while it is held, and an empty group says it can take one */
+.ap-g{all:unset;box-sizing:border-box;width:44px;margin:0 -6px 0 -4px;height:44px;border-radius:8px;cursor:grab;touch-action:none;background:linear-gradient(#728098,#728098) 50% 16px/16px 2px no-repeat,linear-gradient(#728098,#728098) 50% 21px/16px 2px no-repeat,linear-gradient(#728098,#728098) 50% 26px/16px 2px no-repeat}
+.ap-g:focus-visible{outline:3px solid var(--primary)}
+.ap-r.drag{position:relative;z-index:2;box-shadow:0 10px 26px rgba(19,32,58,.26);border-color:var(--primary)}
+.dragging,.dragging *{cursor:grabbing!important;user-select:none;-webkit-user-select:none}
+.ap-l h3:has(+h3)::after,.ap-l h3:last-child::after{content:"Drag a section here";display:block;margin:8px 0;padding:13px;border:1px dashed #A9B4C6;border-radius:12px;font-weight:500;text-align:center}
+.ap-u{min-height:44px;margin:-8px 8px -8px 0;padding:0 14px;border:1px solid #CFD6E2;border-radius:99px;background:#fff;color:var(--primary);font:600 14px/1 var(--font-ui);cursor:pointer}
+.ap-u:hover{border-color:var(--primary)}
+.ap-u:disabled{border-color:var(--line);color:#6B7688;cursor:default}
+.ap-say{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+.sw{all:unset;box-sizing:border-box;position:relative;flex:none;width:94px;height:44px;cursor:pointer}
+.sw::before{content:"Add";position:absolute;inset:3px 0;box-sizing:border-box;padding-left:40px;border:1px solid #CFD6E2;border-radius:10px;background:#fff;font:600 15px/36px var(--font-ui);color:var(--primary);transition:background-color .15s,border-color .15s}
+.sw::after{content:"";position:absolute;left:18px;top:16px;width:12px;height:12px;background:linear-gradient(var(--primary),var(--primary)) 50%/2px 100% no-repeat,linear-gradient(var(--primary),var(--primary)) 50%/100% 2px no-repeat}
+.sw:hover::before{border-color:var(--primary)}
+.sw[aria-checked=true]::before{content:"Added";padding-left:34px;border-color:var(--primary);background:var(--primary);color:#fff}
+.sw[aria-checked=true]::after{left:16px;top:14px;width:7px;height:12px;box-sizing:border-box;border:solid #fff;border-width:0 2.5px 2.5px 0;background:none;transform:rotate(42deg)}
+.sw:focus-visible{outline:3px solid var(--primary);outline-offset:1px;border-radius:12px}
+.ap-r a.apxcard{display:flex;flex-direction:column-reverse;padding:0;border:0;border-radius:4px;background:none;box-shadow:none;color:var(--ink);text-decoration:none}
+.ap-r a.apxcard b{margin:0;font-family:var(--font-ui);font-size:16px;font-weight:600;letter-spacing:0;line-height:1.3}
+.ap-r a.apxcard:hover b{color:var(--primary);text-decoration:underline}
+.ap-r a.apxcard .ac{margin-top:3px;font-size:14px;font-weight:400;color:var(--muted)}
+.ap-f{display:flex;justify-content:space-between;align-items:baseline;padding:14px 22px;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+.ap-f b{font-size:22px;letter-spacing:-.01em;color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.sw::before{transition:none}}
+/* the head of an appendix section */
+.ap-b{display:flex;align-items:center;gap:10px;margin:0 0 18px;font:600 14px/1 var(--font-ui)}
+.ap-b i{padding:8px 13px;border-radius:99px;background:#DCE4F2;color:#22365E;font-style:normal}
+.ap-b span{font-weight:500;color:var(--muted)}
+.ap-b button{margin-left:auto;min-height:44px;padding:0 16px;border:1px solid #CFD6E2;border-radius:99px;background:#fff;color:var(--ink);font:600 14px/1 var(--font-ui);cursor:pointer}
+.ap-b button:hover{border-color:var(--primary);color:var(--primary)}
+/* the last row of the lesson, and the row under the outline */
+section.slide.apxdiv{padding:0 0 44px;border:0}
+.ap-end{display:flex;align-items:center;gap:20px;padding:24px 28px;border-radius:var(--kr);background:#fff;box-shadow:var(--shade)}
+.ap-end h2{margin:0;font-size:24px;letter-spacing:-.015em}
+.ap-end .eyebrow{margin:6px 0 0}
+.ap-end .btn{margin-left:auto;flex:none}
+@media(max-width:700px){.ap-end{display:block;padding:20px}.ap-end .btn{margin:16px 0 0}}
+#outline .ol-a{display:flex;justify-content:space-between;align-items:center;box-sizing:border-box;width:100%;min-height:44px;margin-top:12px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:600 15px/1 var(--font-ui);cursor:pointer}
+#outline .ol-a:hover{border-color:var(--primary);color:var(--primary)}
+#outline .ol-a em{font-size:14px;font-style:normal;font-weight:500;color:var(--muted)}
+.class-view .ap-b,.class-view .ap-b button,.class-view :is(.ap-h p,.ap-l h3,.ap-f,.ap-r a.apxcard .ac){font-size:18px}
+.class-view .ap-r a.apxcard b{font-size:20px}@media(max-width:480px){.class-view .ap-r a.apxcard b{font-size:17px}.class-view .ap-r a.apxcard .ac{font-size:15px}.class-view .sw{width:96px}.class-view .sw::before{font-size:16px}}.class-view .ap-u{font-size:16px}@media(min-width:481px){.class-view .sw{width:112px}.class-view .sw::before{font-size:18px}}.class-view :is(.ap-h h2,.ap-f b){font-size:26px}
+@media print{#apxPanel,.ap-b button,section.slide.apxdiv{display:none!important}}
 </style>
 <script>
 /* lesson-kit.js: class view and reset, for a lesson that carries lesson-kit.css.
@@ -1643,6 +1713,134 @@ var Mark=(function(){
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&by){e.preventDefault();e.stopImmediatePropagation();close(true)}},true)}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
   return {on:on,off:off,close:close,chip:function(k,t,o){return '<span class="vd-c vd-'+k+'">'+sign(o)+'<span>'+t+'</span>'+info(k,o)+'</span>'}}})();
+/* picker.js: how much of the lesson is on the page. Core, Standard, Advanced, or section by section.
+   Written into the KIT region after lesson-kit.js. State is in one variable and clears on reload. No request, no storage.
+
+   Markup it reads (build-appendix.mjs writes the last three):
+     #tierbar                       an empty group in the top bar; the three buttons go in it
+     section.slide.apx[data-tier][data-insert-after]   an appendix section; class "in" puts it in the lesson
+     .ap-b button                   "Take out", in the head of each
+     #apxPanel                      the panel, with one .ap-r row for each section
+     .ap-end .btn                   the last row of the lesson
+   A row can be dragged by its handle, or moved with the arrow keys, and the lesson and the outline follow. Reset order
+   puts the ten back. The order, like the rest, clears on reload.
+   A lesson opens on Core. Standard holds the foundational and standard sections, Advanced holds all of them. */
+(function(){
+  "use strict";
+  function start(){
+    var bar=document.getElementById('tierbar'),P=document.getElementById('apxPanel'),top=document.getElementById('topbar');if(!bar||!P||!top)return;
+    var ORDER=['foundational','standard','advanced'];
+    var secs=[].slice.call(document.querySelectorAll('section.slide:not(.apxdiv)')),apx=secs.filter(function(s){return s.classList.contains('apx')});
+    var on={},cm=window.__coreMins,cb=document.getElementById('caseBtn'),veil=document.getElementById('caseModal'),sw={};
+    function mins(l){return l.reduce(function(a,s){return a+parseInt(s.querySelector('.mins').textContent,10)},0)}
+    function upTo(n){return apx.filter(function(s){return ORDER.indexOf(s.getAttribute('data-tier'))<=n})}
+    var SETS=[['Core',[]],['Standard',upTo(1)],['Advanced',upTo(2)]];
+    if(SETS[1][1].length===SETS[2][1].length)SETS.pop();   /* a lesson with no advanced section offers no such button */
+    function fill(g){SETS.forEach(function(s,i){var b=document.createElement('button');b.type='button';b.innerHTML=s[0]+' <small>'+(cm+mins(s[1]))+' min</small>';
+      if(i)b.setAttribute('data-level',i);else b.setAttribute('data-core','');
+      b.addEventListener('click',function(){keep(function(){on={};s[1].forEach(function(x){on[x.id]=1});paint()})});g.appendChild(b)})}
+    fill(bar);fill(document.getElementById('apSeg'));
+    var btn=document.createElement('button');btn.type='button';btn.id='apxBtn';btn.innerHTML='<span class="dt">Appendix</span><b></b><span class="ph"></span>';
+    btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','apxPanel');bar.after(btn);
+    /* a reader stays where they are when a section arrives or leaves above them */
+    function keep(f){var a=null,y;secs.forEach(function(s){if(s.offsetParent&&s.getBoundingClientRect().top<=140)a=s});if(a)y=a.getBoundingClientRect().top;f();
+      if(a&&!a.offsetParent){back(a);return}   /* the section being read has left: go to the one it followed */
+      function hold(){if(a&&a.offsetParent)window.scrollBy({top:a.getBoundingClientRect().top-y,behavior:'instant'})}
+      hold();requestAnimationFrame(function(){requestAnimationFrame(hold)})}
+    function flip(id){keep(function(){if(on[id])delete on[id];else on[id]=1;paint()})}
+    /* the reader and the focus, together */
+    function land(s,block){var h=s.querySelector('h1,h2');function at(){s.scrollIntoView({block:block,behavior:'instant'})}
+      at();requestAnimationFrame(function(){requestAnimationFrame(at)});return h}
+    function focus(h){if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}
+    function back(s){return land(secs.filter(function(x){return apx.indexOf(x)<0&&(x.compareDocumentPosition(s)&4)}).pop(),'end')}
+    function go(s){on[s.id]=1;paint();focus(land(s,'start'))}
+    function paint(){
+      var live=apx.filter(function(s){var y=!!on[s.id];s.classList.toggle('in',y);sw[s.id].setAttribute('aria-checked',y?'true':'false');return y}),all=cm+mins(live),name='';
+      SETS.forEach(function(s,i){var y=s[1].length===live.length&&s[1].every(function(x){return on[x.id]});if(y)name=s[0]+' ';
+        [bar,document.getElementById('apSeg')].forEach(function(g){g.children[i].classList.toggle('on',y);g.children[i].setAttribute('aria-pressed',y?'true':'false')})});
+      btn.querySelector('b').textContent=live.length+' of '+apx.length;btn.querySelector('.ph').innerHTML=(name?'<span class="nm">'+name+'</span>':'')+'<span class="mn">'+all+' min</span>';btn.classList.toggle('custom',!name);
+      btn.setAttribute('aria-label','Appendix: '+live.length+' of '+apx.length+' sections on. '+name+all+' min');
+      P.querySelector('.ap-f span').textContent=cm+' core + '+mins(live)+' appendix';P.querySelector('.ap-f b').textContent=all+' min';
+      bar.dispatchEvent(new Event('click'));   /* outline.js lists the sections again when this control is used */
+      window.dispatchEvent(new Event('resize'))}
+    var from=btn;
+    function open(y,quiet){
+      if(y===P.classList.contains('open'))return;
+      if(y){from=document.activeElement&&document.activeElement!==document.body?document.activeElement:btn;if(veil&&veil.classList.contains('open'))document.getElementById('caseClose').click()}
+      P.classList.toggle('open',y);btn.setAttribute('aria-expanded',y?'true':'false');   /* it lies over the lesson: nothing behind it moves */
+      if(y)P.querySelector('.ap-x').focus({preventScroll:true});else if(!quiet)(document.contains(from)&&from.offsetParent?from:btn).focus({preventScroll:true})}
+    btn.addEventListener('click',function(){open(!P.classList.contains('open'))});
+    P.querySelector('.ap-x').addEventListener('click',function(){open(false)});
+    P.addEventListener('keydown',function(e){if(e.key==='Escape'){e.preventDefault();open(false)}});
+    document.querySelector('.ap-end .btn').addEventListener('click',function(){open(true)});
+    if(cb){cb.innerHTML=cb.textContent.replace(/^(\S+)(.*)$/,'$1<span class="lg">$2</span>');cb.addEventListener('click',function(){open(false,true)},true)}
+    [].forEach.call(P.querySelectorAll('.ap-r'),function(r){
+      var a=r.querySelector('a'),k=r.querySelector('.sw'),id=a.getAttribute('href').slice(1);sw[id]=k;
+      k.addEventListener('click',function(){flip(id)})});
+    apx.forEach(function(s){s.querySelector('.ap-b button').addEventListener('click',function(){delete on[s.id];paint();focus(back(s))})});
+    /* a link to an appendix section, from this page or another, brings that section in and goes to it */
+    function named(h){var s=h&&h.length>1&&document.getElementById(h.slice(1));return s&&apx.indexOf(s)>=0?s:null}
+    document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]'),s=a&&named(a.getAttribute('href'));if(!s)return;
+      e.preventDefault();if(P.contains(a))open(false,true);go(s)});
+    function hash(){var s=named(location.hash);if(s)go(s)}
+    window.addEventListener('hashchange',hash);
+    /* the way in from the outline, put back each time outline.js lists the sections again */
+    var ol=document.getElementById('outline');
+    function row(){if(!ol.children.length)return;relist();if(ol.querySelector('.ol-a'))return;var b=document.createElement('button');b.type='button';b.className='ol-a';b.innerHTML='Appendix <em>'+apx.length+' optional</em>';
+      b.addEventListener('click',function(){var t=document.getElementById('outlineToggle');ol.classList.remove('open');if(t)t.setAttribute('aria-expanded','false');btn.focus({preventScroll:true});open(true)});ol.appendChild(b)}
+    if(ol){new MutationObserver(row).observe(ol,{childList:true});row()}
+    /* the order. The list in the panel is the one record of it: headings are core sections, and a row's section stands
+       after the heading it is under */
+    var L=P.querySelector('.ap-l'),first=[].slice.call(L.children),core=null,moved=false,say=document.createElement('p'),undo=document.createElement('button');
+    first.forEach(function(e,i){if(e.tagName==='H3')e.core=named(first[i+1].querySelector('a').getAttribute('href')).getAttribute('data-insert-after')});
+    function title(r){return r.querySelector('.ac').textContent.split(' ')[0]}
+    say.className='ap-say';say.setAttribute('aria-live','polite');P.appendChild(say);
+    undo.type='button';undo.className='ap-u';undo.textContent='Reset order';P.querySelector('.ap-x').before(undo);
+    function apply(){keep(function(){var at=null;
+        [].forEach.call(L.children,function(e){if(e.tagName==='H3'){at=document.getElementById(e.core);return}
+          var s=named(e.querySelector('a').getAttribute('href'));if(at.nextElementSibling!==s)at.after(s);at=s});
+        secs.sort(function(a,b){return a.compareDocumentPosition(b)&4?-1:1});
+        moved=first.some(function(e,i){return L.children[i]!==e});undo.disabled=!moved;paint()})}
+    function place(r){var h=r;while(h.tagName!=='H3')h=h.previousElementSibling;say.textContent=title(r)+' is now number '+([].indexOf.call(L.querySelectorAll('.ap-r'),r)+1)+' of '+apx.length+', '+h.textContent.toLowerCase()}
+    undo.addEventListener('click',function(){first.forEach(function(e){L.appendChild(e)});apply();say.textContent='The sections are in their first order';P.querySelector('.ap-x').focus({preventScroll:true})});
+    /* outline.js lists the sections in the order it first met them, and marks the place by that order; set both right */
+    function relist(){if(!moved)return;var l=secs.map(function(s){return ol.querySelector('a[href="#'+s.id+'"]')}).filter(Boolean),now=[].slice.call(ol.querySelectorAll('a'));
+      if(l.some(function(a,i){return a!==now[i]})){var end=ol.querySelector('.ol-a');l.forEach(function(a){ol.insertBefore(a,end)})}
+      mark()}
+    function mark(){if(!moved||!ol)return;var c=secs[0],done=0,before=true,m=document.getElementById('olMin'),i=document.getElementById('olBar');
+      secs.forEach(function(s){if(s.offsetParent&&s.getBoundingClientRect().top<=140)c=s});
+      secs.forEach(function(s){if(s===c)before=false;if(before&&apx.indexOf(s)<0)done+=mins([s])});
+      [].forEach.call(ol.querySelectorAll('a'),function(a){if(a.getAttribute('href')==='#'+c.id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
+      if(m)m.textContent=done+' of '+cm+' core min';if(i)i.style.setProperty('--pct',Math.round(100*done/cm)+'%')}
+    window.addEventListener('scroll',function(){requestAnimationFrame(mark)},{passive:true});
+    /* one step up or down the list; the first heading stays first. The neighbour is what moves: a row that left the page
+       for a moment would drop the pointer or the finger holding it */
+    function step(r,d){var o=d<0?r.previousElementSibling:r.nextElementSibling;if(!o||o===first[0])return false;if(d<0)r.after(o);else r.before(o);return true}
+    function drag(r,h){
+      var off,was,run=0,py,y0,who;   /* run: 1 pressed, 2 moving. A press that never moves changes nothing */
+      function mid(e){return e.offsetTop+e.offsetHeight/2}
+      function follow(){r.style.transform='translateY('+(py-off-L.getBoundingClientRect().top+L.scrollTop-r.offsetTop)+'px)'}
+      function shift(){var c,o,n=0;do{c=py-off-L.getBoundingClientRect().top+L.scrollTop+r.offsetHeight/2;o=null;
+          if(r.nextElementSibling&&c>mid(r.nextElementSibling))o=step(r,1);else if(r.previousElementSibling!==first[0]&&c<mid(r.previousElementSibling))o=step(r,-1)}while(o&&++n<20);follow()}
+      function roll(){if(run<2)return;var b=L.getBoundingClientRect(),v=py<b.top+50?py-b.top-50:py>b.bottom-50?py-b.bottom+50:0;
+        if(v){var t=L.scrollTop;L.scrollTop+=Math.max(-12,Math.min(12,v/4));if(L.scrollTop!==t)shift()}requestAnimationFrame(roll)}
+      function end(keepIt){if(!run)return;var held=run===2;run=0;if(!held)return;r.classList.remove('drag');P.classList.remove('dragging');r.style.transform='';
+        if(!keepIt){was.forEach(function(e){L.appendChild(e)});h.focus({preventScroll:true})}else if(was.some(function(e,i){return L.children[i]!==e})){apply();place(r)}}
+      h.addEventListener('pointerdown',function(e){if(e.button||run)return;e.preventDefault();h.focus({preventScroll:true});h.setPointerCapture(e.pointerId);
+        who=e.pointerId;y0=py=e.clientY;off=py-r.getBoundingClientRect().top;was=[].slice.call(L.children);run=1});
+      window.addEventListener('pointermove',function(e){if(!run||e.pointerId!==who)return;py=e.clientY;
+        if(run===1){if(Math.abs(py-y0)<5)return;run=2;r.classList.add('drag');P.classList.add('dragging');requestAnimationFrame(roll)}
+        shift()});
+      window.addEventListener('pointerup',function(e){if(e.pointerId===who)end(true)});window.addEventListener('pointercancel',function(e){if(e.pointerId===who)end(false)});
+      h.addEventListener('keydown',function(e){
+        if(run&&e.key==='Escape'){e.preventDefault();e.stopPropagation();end(false);return}
+        var d=e.key==='ArrowUp'?-1:e.key==='ArrowDown'?1:0;if(!d||run)return;e.preventDefault();
+        if(step(r,d)){h.focus({preventScroll:true});r.scrollIntoView({block:'nearest'});apply();place(r)}})}
+    first.forEach(function(r){if(r.tagName==='H3')return;var h=document.createElement('button');h.type='button';h.className='ap-g';h.title='Drag to move';
+      h.setAttribute('aria-label','Move '+title(r)+', up and down arrow keys');r.prepend(h);drag(r,h)});
+    undo.disabled=true;paint();hash();window.addEventListener('load',hash)}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
 </script>
 <!-- KIT:END v1 -->
 <!-- SCENE:BEGIN v2 generated-by=scripts/build-scene.mjs -->
@@ -6076,8 +6274,8 @@ var Frame=(function(){
   function renderer(){if(gl!==undefined)return gl;
     try{gl=new T3.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});gl.shadowMap.enabled=true;gl.shadowMap.type=T3.PCFShadowMap}catch(e){gl=null}
     return gl}
-  function measure(F){var root=document.documentElement,vw=root.clientWidth,vh=window.innerHeight,wide=vw>=1100&&document.body.classList.contains('has-outline'),
-      side=wide?parseFloat(getComputedStyle(root).getPropertyValue('--outline-w'))||0:0,room=vw-side,w=room<700?room:Math.min(1240,room-40),
+  function measure(F){var root=document.documentElement,vw=root.clientWidth,vh=window.innerHeight,pad=getComputedStyle(document.body),
+      room=vw-(parseFloat(pad.paddingLeft)||0)-(parseFloat(pad.paddingRight)||0),w=room<700?room:Math.min(1240,room-40),
       big=F.el.hasAttribute('data-signature'),h=room<700?Math.max(500,Math.min(vh*.86,740)):Math.max(520,Math.min(vh*(big?.88:.78),big?900:780));
     F.el.style.setProperty('--frw',w+'px');F.el.style.setProperty('--frh',Math.round(h)+'px');F.el.style.setProperty('--frs',Math.round(h*(room<700?.46:.42))+'px')}
   function Frame(id,o){
@@ -6161,6 +6359,7 @@ var Frame=(function(){
 <body>
 <div id="topbar">
   <a class="ttl" href="../index.html">BUS ADM X433.4 &middot; Session 1</a>
+  <div id="tierbar" role="group" aria-label="How much of the lesson to show"></div>
   <div id="ptrack"></div>
   <span id="ovr" class="mono">Shift+U: show every key</span>
   <button id="caseBtn">Terms and sources</button>
@@ -6309,17 +6508,6 @@ var Frame=(function(){
     <div class="q-r"><select id="s1plan" aria-label="The plan your Claude account is on" class="pick"><option value="">Choose your plan</option><option value="free">Free</option><option value="pro">Pro</option><option value="max">Max</option><option value="ultra">Ultra</option><option value="team">Team</option><option value="ent">Enterprise</option><option value="other">Another assistant, not Claude</option><option value="none">No account yet</option></select><p class="dim" id="s1planOut" role="status" aria-live="polite" style="font-size:var(--fs-small);margin:10px 0 0">No account yet? The <a class="inl" href="../session-0.1/index.html">setup page</a> walks through opening one.</p></div></div>
   </div>
 
-  <div class="panel pace"><div id="paceOut"></div>
-  <div id="tierbar">
-    <span class="tl">Appendix depth</span>
-    <button data-level="0">Foundational</button>
-    <button data-level="1">+ Standard</button>
-    <button data-level="2">+ Advanced</button>
-    <button class="core on" data-core>Core only</button>
-  </div>
-  <p class="dim mono" id="tierOut" style="font-size:var(--fs-label);letter-spacing:.04em;margin:9px 0 0"></p>
-</div>
-
   <details class="fold"><summary>What the marks mean, and this session&rsquo;s terms</summary><div class="foldin">
   <p class="dim" style="font-size:var(--fs-small);margin:10px 0 0"><b>Terms and sources</b>, in the top bar, holds this session&rsquo;s terms and every source. Beside a claim, <span class="lgd h">H</span> means directly verified against the cited source, <span class="lgd m">M</span> reported by a secondary source or derived from a stated relationship, <span class="lgd l">L</span> an illustrative construction, such as Frances Doyle.</p>
   <div class="panel" id="gloss" data-case-terms>
@@ -6424,35 +6612,6 @@ var Frame=(function(){
  </div>
 </section>
 
-<!-- APXPANEL:BEGIN generated-by=scripts/build-appendix.mjs -->
-<section class="slide apxdiv" id="apx" data-nav="Appendix contents">
-  <style>
-  section.apxdiv{padding:14px 0}
-  section.apxdiv summary{cursor:pointer;list-style-position:inside}
-  section.apxdiv summary .eyebrow{display:inline-flex;margin:0;vertical-align:middle}
-  section.apxdiv summary:focus-visible{outline:2px solid var(--on);outline-offset:3px}
-  section.apxdiv details[open] summary{margin-bottom:14px}
-  </style>
-  <details>
-  <summary><div class="eyebrow"><span>Appendix &middot; 10 optional sections</span><span class="mins">42 min</span></div></summary>
-  <h2>Appendix contents</h2>
-  <p>The 8 sections of the core session run in about 60 minutes. Each card names the core section its appendix section follows.</p>
-  <div class="apxgrid">
-    <a class="apxcard" href="#s3"><span class="ac">A1 &middot; 2 min &middot; after &sect;02</span><b>N-gram Counting and Its Limits</b></a>
-    <a class="apxcard" href="#s5"><span class="ac">A2 &middot; 5 min &middot; after &sect;02</span><b>Token Counts and the Cost of a Document Pass</b></a>
-    <a class="apxcard" href="#s6"><span class="ac">A3 &middot; 2 min &middot; after &sect;02</span><b>Words Laid Out So That Nearby Means Similar</b></a>
-    <a class="apxcard" href="#s7"><span class="ac">A4 &middot; 2 min &middot; after &sect;02</span><b>The Task a Transformer Cannot Reliably Learn</b></a>
-    <a class="apxcard" href="#s4"><span class="ac">A5 &middot; 3 min &middot; after &sect;02</span><b>Fitting a Model by Hand</b></a>
-    <a class="apxcard" href="#s8"><span class="ac">A6 &middot; 6 min &middot; after &sect;02</span><b>The Nine Controls Between the Model and Your Answer</b></a>
-    <a class="apxcard" href="#s10"><span class="ac">A7 &middot; 7 min &middot; after &sect;03</span><b>Tiers, Leaderboards, and the Other Assistants</b></a>
-    <a class="apxcard" href="#s11"><span class="ac">A8 &middot; 3 min &middot; after &sect;03</span><b>What a Practice Pays in a Year</b></a>
-    <a class="apxcard" href="#s12"><span class="ac">A9 &middot; 6 min &middot; after &sect;03</span><b>Assigning a Tier and an Effort Level to Six Planning Tasks</b></a>
-    <a class="apxcard" href="#s14"><span class="ac">A10 &middot; 6 min &middot; after &sect;04</span><b>Existing FINRA Rules as Applied to AI</b></a>
-  </div>
-  </details>
-</section>
-<!-- APXPANEL:END -->
-
 <section class="slide" id="s2" data-nav="Prediction">
  <div class="body">
   <div class="eyebrow"><span>02 &middot; Wolfram, &ldquo;It&rsquo;s Just Adding One Word at a Time&rdquo;</span><span class="mins">6 min</span></div>
@@ -6498,7 +6657,7 @@ var Frame=(function(){
 </section>
 
 <section class="slide apx" id="s3" data-nav="A1 · n-grams" data-insert-after="s2" data-tier="foundational">
-  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>A1 &middot; N-gram Counting and Its Limits</b><span>2 min &middot; foundational &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
+  <!-- APXSTUB:BEGIN --><div class="ap-b"><i>Appendix A1</i><span>Optional &middot; Foundational &middot; 2 min</span><button type="button" aria-label="Take out A1">Take out</button></div><!-- APXSTUB:END -->
  <div class="body">
   <div class="eyebrow"><span>Appendix A1 &middot; Mechanism, deeper</span><span class="mins">2 min</span></div>
   <h2>N-gram Counting and Its Limits</h2>
@@ -6570,7 +6729,7 @@ var Frame=(function(){
 </section>
 
 <section class="slide apx" id="s5" data-nav="A2 · Tokens" data-insert-after="s2" data-tier="foundational">
-  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>A2 &middot; Token Counts and the Cost of a Document Pass</b><span>5 min &middot; foundational &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
+  <!-- APXSTUB:BEGIN --><div class="ap-b"><i>Appendix A2</i><span>Optional &middot; Foundational &middot; 5 min</span><button type="button" aria-label="Take out A2">Take out</button></div><!-- APXSTUB:END -->
  <div class="body">
   <div class="eyebrow"><span>Appendix A2 &middot; Tokens and price</span><span class="mins">5 min</span></div>
   <h2>Token Counts and the Cost of a Document Pass</h2>
@@ -6633,7 +6792,7 @@ var Frame=(function(){
 </section>
 
 <section class="slide apx" id="s6" data-nav="A3 · Meaning space" data-insert-after="s2" data-tier="foundational">
-  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>A3 &middot; Words Laid Out So That Nearby Means Similar</b><span>2 min &middot; foundational &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
+  <!-- APXSTUB:BEGIN --><div class="ap-b"><i>Appendix A3</i><span>Optional &middot; Foundational &middot; 2 min</span><button type="button" aria-label="Take out A3">Take out</button></div><!-- APXSTUB:END -->
  <div class="body">
   <div class="eyebrow"><span>Appendix A3 &middot; Mechanism, deeper</span><span class="mins">2 min</span></div>
   <h2>Words Laid Out So That Nearby Means Similar</h2>
@@ -6672,7 +6831,7 @@ var Frame=(function(){
 </section>
 
 <section class="slide apx" id="s7" data-nav="A4 · Counting failure" data-insert-after="s2" data-tier="standard">
-  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>A4 &middot; The Task a Transformer Cannot Reliably Learn</b><span>2 min &middot; standard &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
+  <!-- APXSTUB:BEGIN --><div class="ap-b"><i>Appendix A4</i><span>Optional &middot; Standard &middot; 2 min</span><button type="button" aria-label="Take out A4">Take out</button></div><!-- APXSTUB:END -->
  <div class="body">
   <div class="eyebrow"><span>Appendix A4 &middot; Failure mode</span><span class="mins">2 min</span></div>
   <h2>The Task a Transformer Cannot Reliably Learn</h2>
@@ -6727,7 +6886,7 @@ var Frame=(function(){
 </section>
 
 <section class="slide apx" id="s4" data-nav="A5 · Fitting a model" data-insert-after="s2" data-tier="advanced">
-  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>A5 &middot; Fitting a Model by Hand</b><span>3 min &middot; advanced &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
+  <!-- APXSTUB:BEGIN --><div class="ap-b"><i>Appendix A5</i><span>Optional &middot; Advanced &middot; 3 min</span><button type="button" aria-label="Take out A5">Take out</button></div><!-- APXSTUB:END -->
  <div class="body">
   <div class="eyebrow"><span>Appendix A5 &middot; Mechanism, deeper</span><span class="mins">3 min</span></div>
   <h2>Fitting a Model by Hand</h2>
@@ -6794,7 +6953,7 @@ var Frame=(function(){
 </section>
 
 <section class="slide apx" id="s8" data-nav="A6 · SAMPLER LAB" data-insert-after="s2" data-tier="advanced">
-  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>A6 &middot; The Nine Controls Between the Model and Your Answer</b><span>6 min &middot; advanced &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
+  <!-- APXSTUB:BEGIN --><div class="ap-b"><i>Appendix A6</i><span>Optional &middot; Advanced &middot; 6 min</span><button type="button" aria-label="Take out A6">Take out</button></div><!-- APXSTUB:END -->
  <div class="body">
   <div class="eyebrow"><span>Appendix A6 &middot; Lab</span><span class="mins">6 min</span></div>
   <h2>The Nine Controls Between the Model and Your Answer</h2>
@@ -6958,7 +7117,7 @@ var Frame=(function(){
 </section>
 
 <section class="slide apx" id="s10" data-nav="A7 · Tiers and leaderboards" data-insert-after="s9" data-tier="standard">
-  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>A7 &middot; Tiers, Leaderboards, and the Other Assistants</b><span>7 min &middot; standard &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
+  <!-- APXSTUB:BEGIN --><div class="ap-b"><i>Appendix A7</i><span>Optional &middot; Standard &middot; 7 min</span><button type="button" aria-label="Take out A7">Take out</button></div><!-- APXSTUB:END -->
  <div class="body">
   <div class="eyebrow"><span>Appendix A7 &middot; Capability against price</span><span class="mins">7 min</span></div>
   <h2>Tiers, Leaderboards, and the Other Assistants</h2>
@@ -7042,7 +7201,7 @@ var Frame=(function(){
 </section>
 
 <section class="slide apx" id="s11" data-nav="A8 · Practice cost" data-insert-after="s9" data-tier="standard">
-  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>A8 &middot; What a Practice Pays in a Year</b><span>3 min &middot; standard &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
+  <!-- APXSTUB:BEGIN --><div class="ap-b"><i>Appendix A8</i><span>Optional &middot; Standard &middot; 3 min</span><button type="button" aria-label="Take out A8">Take out</button></div><!-- APXSTUB:END -->
  <div class="body">
   <div class="eyebrow"><span>Appendix A8 &middot; Your firm</span><span class="mins">3 min</span></div>
   <h2>What a Practice Pays in a Year</h2>
@@ -7104,7 +7263,7 @@ var Frame=(function(){
 </section>
 
 <section class="slide apx" id="s12" data-nav="A9 · Tier choice" data-insert-after="s9" data-tier="standard">
-  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>A9 &middot; Assigning a Tier and an Effort Level to Six Planning Tasks</b><span>6 min &middot; standard &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
+  <!-- APXSTUB:BEGIN --><div class="ap-b"><i>Appendix A9</i><span>Optional &middot; Standard &middot; 6 min</span><button type="button" aria-label="Take out A9">Take out</button></div><!-- APXSTUB:END -->
  <div class="body">
   <div class="eyebrow"><span>Appendix A9 &middot; Judgment</span><span class="mins">6 min</span></div>
   <h2>Assigning a Tier and an Effort Level to Six Planning Tasks</h2>
@@ -7177,7 +7336,7 @@ var Frame=(function(){
 </section>
 
 <section class="slide apx" id="s14" data-nav="A10 · Regulation" data-insert-after="s13" data-tier="foundational">
-  <!-- APXSTUB:BEGIN --><div class="apxstub"><b>A10 &middot; Existing FINRA Rules as Applied to AI</b><span>6 min &middot; foundational &middot; hidden at the current appendix depth</span></div><!-- APXSTUB:END -->
+  <!-- APXSTUB:BEGIN --><div class="ap-b"><i>Appendix A10</i><span>Optional &middot; Foundational &middot; 6 min</span><button type="button" aria-label="Take out A10">Take out</button></div><!-- APXSTUB:END -->
  <div class="body">
   <div class="eyebrow"><span>Appendix A10 &middot; Regulation</span><span class="mins">6 min</span></div>
   <h2>Existing FINRA Rules as Applied to AI</h2>
@@ -7381,9 +7540,9 @@ var Frame=(function(){
   <div class="panel q dock" data-task="t-s15" data-comp="timed-ritual">
     <div class="q-h"><span class="plab q-t">In writing, then compare</span><span class="tsecs">about 3 minutes</span></div>
     <div class="q-bd">
-    <div class="q-l"><p class="q-pre">A model has just handed you a clean, confident, well-written answer about how much Frances should give away.</p><p class="q-q">Name the one thing this session said you still cannot conclude from that, and say which part of the machine is the reason.</p><div class="check" data-gate="g17"><span class="mk">&middot;</span><div class="ct">Write, then compare.</div></div></div>
+    <div class="q-l"><p class="q-pre">Answer Frances: what will the tax bill be, and can we shrink it?</p><p class="q-q">Then suppose a model wrote that answer for you. Say what you still could not conclude from it, and which part of the machine is why.</p><div class="check" data-gate="g17"><span class="mk">&middot;</span><div class="ct">Write, then compare.</div></div></div>
     <div class="q-r">
-    <textarea id="closeAns" aria-label="Your answer to the closing check" placeholder="One or two sentences, in your own words."></textarea>
+    <textarea id="closeAns" aria-label="Your answer to Frances, and to the closing check" placeholder="Two or three sentences, in your own words."></textarea>
     
     </div></div>
     <div class="row q-f"><button type="button" class="btn" id="closeGo" data-empty data-commit data-commit-needs="textarea">Lock and compare</button><button type="button" class="btn ghost mini" id="closeShow">Show the key without answering</button></div>
@@ -7392,10 +7551,11 @@ var Frame=(function(){
     <div class="hidden" id="closeSelf">
       <span class="plab" style="margin-top:16px">Mark your own answer against the key</span>
       <div class="ci">
+        <label><input type="checkbox" id="closeH0">My answer gives Frances her bill (about $9.8 million) and a way to shrink it</label>
         <label><input type="checkbox" id="closeH1">My answer says what I still cannot conclude (that it is right, or that a second run would match)</label>
         <label><input type="checkbox" id="closeH2">My answer names the part of the machine that is the reason (the sampler: it draws, nothing is checked)</label>
       </div>
-      <div class="row"><button type="button" class="btn ghost mini" id="closeMark">Count the halves</button></div>
+      <div class="row"><button type="button" class="btn ghost mini" id="closeMark">Count the parts</button></div>
       <div class="readout" id="closeGap" role="status" aria-live="polite"><span class="nil">Tick what your answer carries, then count.</span></div>
     </div>
   
@@ -7422,6 +7582,37 @@ var Frame=(function(){
 <!-- READINGS:END -->
  </div>
 </section>
+
+<!-- APXPANEL:BEGIN generated-by=scripts/build-appendix.mjs -->
+<section class="slide apxdiv" id="apx" data-nav="Appendix contents">
+ <div class="body">
+  <div class="ap-end"><div><h2>Go further</h2><div class="eyebrow"><span>Appendix &middot; 10 optional sections</span><span class="mins">42 min</span></div></div><button type="button" class="btn">Open the appendix</button></div>
+ </div>
+ <aside id="apxPanel" aria-label="Appendix">
+  <div class="ap-h">
+   <div><h2>Appendix</h2><button type="button" class="ap-x" aria-label="Close the appendix">&times;</button></div>
+   <p>The 8 sections of the core session run in about 60 minutes. Add an optional one and it joins the lesson in this order. Drag to change the order.</p>
+   <div id="apSeg" role="group" aria-label="How much of the lesson to show"></div>
+  </div>
+  <div class="ap-l">
+   <h3>After Prediction</h3>
+   <div class="ap-r"><a class="apxcard" href="#s3"><span class="ac">A1 &middot; 2 min &middot; Foundational</span><b>N-gram Counting and Its Limits</b></a><button type="button" class="sw" role="switch" aria-checked="false" aria-label="A1, N-gram Counting and Its Limits"></button></div>
+   <div class="ap-r"><a class="apxcard" href="#s5"><span class="ac">A2 &middot; 5 min &middot; Foundational</span><b>Token Counts and the Cost of a Document Pass</b></a><button type="button" class="sw" role="switch" aria-checked="false" aria-label="A2, Token Counts and the Cost of a Document Pass"></button></div>
+   <div class="ap-r"><a class="apxcard" href="#s6"><span class="ac">A3 &middot; 2 min &middot; Foundational</span><b>Words Laid Out So That Nearby Means Similar</b></a><button type="button" class="sw" role="switch" aria-checked="false" aria-label="A3, Words Laid Out So That Nearby Means Similar"></button></div>
+   <div class="ap-r"><a class="apxcard" href="#s7"><span class="ac">A4 &middot; 2 min &middot; Standard</span><b>The Task a Transformer Cannot Reliably Learn</b></a><button type="button" class="sw" role="switch" aria-checked="false" aria-label="A4, The Task a Transformer Cannot Reliably Learn"></button></div>
+   <div class="ap-r"><a class="apxcard" href="#s4"><span class="ac">A5 &middot; 3 min &middot; Advanced</span><b>Fitting a Model by Hand</b></a><button type="button" class="sw" role="switch" aria-checked="false" aria-label="A5, Fitting a Model by Hand"></button></div>
+   <div class="ap-r"><a class="apxcard" href="#s8"><span class="ac">A6 &middot; 6 min &middot; Advanced</span><b>The Nine Controls Between the Model and Your Answer</b></a><button type="button" class="sw" role="switch" aria-checked="false" aria-label="A6, The Nine Controls Between the Model and Your Answer"></button></div>
+   <h3>After Hallucination</h3>
+   <div class="ap-r"><a class="apxcard" href="#s10"><span class="ac">A7 &middot; 7 min &middot; Standard</span><b>Tiers, Leaderboards, and the Other Assistants</b></a><button type="button" class="sw" role="switch" aria-checked="false" aria-label="A7, Tiers, Leaderboards, and the Other Assistants"></button></div>
+   <div class="ap-r"><a class="apxcard" href="#s11"><span class="ac">A8 &middot; 3 min &middot; Standard</span><b>What a Practice Pays in a Year</b></a><button type="button" class="sw" role="switch" aria-checked="false" aria-label="A8, What a Practice Pays in a Year"></button></div>
+   <div class="ap-r"><a class="apxcard" href="#s12"><span class="ac">A9 &middot; 6 min &middot; Standard</span><b>Assigning a Tier and an Effort Level to Six Planning Tasks</b></a><button type="button" class="sw" role="switch" aria-checked="false" aria-label="A9, Assigning a Tier and an Effort Level to Six Planning Tasks"></button></div>
+   <h3>After Confidentiality</h3>
+   <div class="ap-r"><a class="apxcard" href="#s14"><span class="ac">A10 &middot; 6 min &middot; Foundational</span><b>Existing FINRA Rules as Applied to AI</b></a><button type="button" class="sw" role="switch" aria-checked="false" aria-label="A10, Existing FINRA Rules as Applied to AI"></button></div>
+  </div>
+  <div class="ap-f" role="status"><span></span><b></b></div>
+ </aside>
+</section>
+<!-- APXPANEL:END -->
 
 <footer>
   <details class="tfold">
@@ -7514,7 +7705,7 @@ var Frame=(function(){
   <p style="font-size:var(--fs-small);margin-top:26px">Confidence labels: <span class="lgd h">H</span> directly verified against the cited source. <span class="lgd m">M</span> reported by a secondary source or derived from a stated relationship. <span class="lgd l">L</span> illustrative construction, not a published figure.</p>
   </div>
 
-  <p class="stamp">Last updated 2026-12-28. <a href="../changelog/index.html">What changed</a> &middot; <a href="../index.html">Course hub</a></p>
+  <p class="stamp">Last updated 2026-12-29. <a href="../changelog/index.html">What changed</a> &middot; <a href="../index.html">Course hub</a></p>
 </footer>
 
 </div>
@@ -9449,10 +9640,11 @@ Fresh('t-s14c',{panel:true,roots:['#defencePanel','#vote2Panel'],run:function(){
    timed-ritual. A written answer first, then the key. Nothing is stored. */
 Fresh('t-s15',{panel:true,roots:['#doneLine'],run:function(){var go=$('closeGo');
   var shown=false;
-  var K1='You cannot conclude that the number is right, or that a second run would give the same one.',
+  var K0='Frances, for a death in 2027 the bill is about $9.8 million: 40% of what is above the exemption. Giving Nora and Paul $20,000 each, every year for ten years, would take about $160,000 off a later bill. How much more to give is yours to decide.',
+      K1='If a model had written that, you could not conclude that the number is right, or that a second run would give the same one.',
       K2='The reason is the sampler: the model drew a likely continuation from a probability distribution, and no step looked anything up or checked it.';
   function key(made){shown=true;var o=$('closeOut');o.className='readout on';
-    o.innerHTML='<span class="cz">'+(made?'Your answer is locked. The key':'The key, shown without an answer')+'</span><span id="closeK1">'+K1+'</span> <span id="closeK2">'+K2+'</span> For this question there is also nothing to look up: how much to give is a judgment.';
+    o.innerHTML='<span class="cz">'+(made?'Your answer is locked. The key':'The key, shown without an answer')+'</span><span id="closeK0">'+K0+'</span> <span id="closeK1">'+K1+'</span> <span id="closeK2">'+K2+'</span>';
     $('closeAns').readOnly=true;go.disabled=true;if(made)$('closeSelf').classList.remove('hidden');done()}
   /* The done line reads the outline's earned checks from the page in memory. Nothing is stored. */
   function done(){
@@ -9466,14 +9658,16 @@ Fresh('t-s15',{panel:true,roots:['#doneLine'],run:function(){var go=$('closeGo')
     if(words()<2){$('closeOut').className='readout';$('closeOut').innerHTML='<span class="nil">Nothing written yet. Write a sentence or two first,'+OTHER+'</span>';return}      /* something written first; length is not the point */
     off();key(true);mark('g17')};
   $('closeMark').onclick=function(){
-    var a=$('closeH1').checked,b=$('closeH2').checked,n=(a?1:0)+(b?1:0),msg;
-    if(n===2)msg='Both halves. That sentence is the session.';
+    var f=$('closeH0').checked,a=$('closeH1').checked,b=$('closeH2').checked,n=(f?1:0)+(a?1:0)+(b?1:0),msg;
+    if(n===3)msg='All three. You answered your client, and you know what to check before you send it.';
+    else if(a&&b)msg='You know what the machine cannot promise. Now give Frances her answer: the bill, and one way to shrink it.';
     else if(a)msg='You have the what. Add the why: the sampler draws from a ranked list and no step checks the draw.';
     else if(b)msg='You have the why. Say what follows: you cannot conclude the number is right, or that it would come back the same.';
-    else msg='Read the key, close it, and write the two halves once more. Then go to Session 2.';
-    $('closeK1').style.background=a?'':'var(--warn-bg,#fdf1d8)';$('closeK2').style.background=b?'':'var(--warn-bg,#fdf1d8)';
+    else if(f)msg='Frances has her answer. Add what a model\'s version of it could not settle, and why.';
+    else msg='Read the key, close it, and write the missing parts once more. Then go to Session 2.';
+    $('closeK0').style.background=f?'':'var(--warn-bg,#fdf1d8)';$('closeK1').style.background=a?'':'var(--warn-bg,#fdf1d8)';$('closeK2').style.background=b?'':'var(--warn-bg,#fdf1d8)';
     $('closeGap').className='readout on';
-    $('closeGap').innerHTML='<span class="cz">Your answer carries '+n+' of 2 halves</span>'+msg+(n<2?'<div class="fx">The half you are missing is highlighted in the key above.</div>':'');
+    $('closeGap').innerHTML='<span class="cz">Your answer carries '+n+' of 3 parts</span>'+msg+(n<3?'<div class="fx">What you are missing is highlighted in the key above.</div>':'');
     done()};
 }});
 
@@ -9946,73 +10140,6 @@ function onePer(items,host,noun,isDone,names){var k=0,nav=el('div','oneby'),head
 window.__coreMins=60;
 /* APXCORE:END */
 
-/* ===== appendix depth control: tier filter + core-only mode ===== */
-(function(){
-  var bar=document.getElementById('tierbar'); if(!bar) return;
-  var apx=[].slice.call(document.querySelectorAll('section.apx'));
-  var cards=[].slice.call(document.querySelectorAll('a.apxcard'));
-  var ORDER=['foundational','standard','advanced'];
-  var level=1, coreOnly=true;    /* core only at load; "+ Standard" is the depth the bar falls back to */
-  function minutes(el){var m=el.querySelector('.mins');return m?(parseInt(m.textContent,10)||0):0}
-  function idOf(a){var h=a.getAttribute('href')||'';return h.charAt(0)==='#'?h.slice(1):''}
-  function apply(){
-    document.body.classList.toggle('core-only',coreOnly);
-    /* P7-27: one filled button, the one in force; while Core only is on, the depth it falls
-       back to is drawn as an outline (class mem). */
-    [].slice.call(bar.querySelectorAll('button[data-level]')).forEach(function(x){var me=parseInt(x.dataset.level,10)===level;
-      x.classList.toggle('on',me&&!coreOnly);x.classList.toggle('mem',me&&coreOnly);x.setAttribute('aria-pressed',me&&!coreOnly?'true':'false')});
-    [].slice.call(bar.querySelectorAll('button.core')).forEach(function(x){x.classList.toggle('on',coreOnly);x.setAttribute('aria-pressed',coreOnly?'true':'false')});
-    var shown=0,mins=0;
-    apx.forEach(function(sec){
-      var t=sec.dataset.tier||'standard';
-      var inScope=ORDER.indexOf(t)<=level;
-      sec.classList.toggle('dim',!inScope);
-      if(inScope){shown++;mins+=minutes(sec)}
-    });
-    function sync(list){list.forEach(function(a){
-      var sec=document.getElementById(idOf(a));
-      a.classList.toggle('dim', !!(sec&&sec.classList.contains('dim')));
-    })}
-    sync(cards);
-    var out=document.getElementById('tierOut');
-    if(out){
-      out.textContent = coreOnly
-        ? 'Core only: appendix hidden. '+(window.__coreMins||0)+' core minutes.'
-        : shown+' of '+apx.length+' appendix sections in scope \u00b7 '+mins+' appendix minutes \u00b7 '+
-          (window.__coreMins||0)+' core minutes \u00b7 '+((window.__coreMins||0)+mins)+' total.';
-    }
-  }
-  bar.addEventListener('click',function(e){
-    var b=e.target.closest('button'); if(!b) return;
-    if(b.dataset.core!==undefined){ coreOnly=!coreOnly; }
-    else { level=parseInt(b.dataset.level,10); coreOnly=false; }
-    apply();
-  });
-
-  /* A link from another lesson can target an appendix section by id. The
-     core-only filter hides those, so the browser lands on a section it cannot
-     scroll to. Open the depth that reveals the target, then scroll to it. */
-  function revealHash(){
-    var id=(location.hash||'').slice(1); if(!id) return;
-    var sec=document.getElementById(id);
-    if(!sec||!sec.classList.contains('apx')) return;
-    var want=ORDER.indexOf(sec.dataset.tier||'standard'); if(want<0) want=1;
-    if(coreOnly||level<want){ coreOnly=false; level=Math.max(level,want); apply(); }
-    sec.scrollIntoView();
-  }
-  /* A second click on the same in-page link changes no hash, so handle the click itself. */
-  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');
-    if(!a)return;var id=a.getAttribute('href').slice(1),sec=id&&document.getElementById(id);
-    if(sec&&sec.classList.contains('apx')&&location.hash==='#'+id)revealHash()});
-  apply();
-  revealHash();
-  window.addEventListener('hashchange',revealHash);
-  /* charts render into their containers after this runs and grow the sections
-     above the target, so the first scroll lands short. Repeat once everything
-     has rendered; revealHash is idempotent. */
-  window.addEventListener('load',revealHash);
-})();
-
 /* ===== LIVE HOOKS, page-specific =====================================
    Appendix A6: the same temperature control the lab simulates, applied to a
    live model. The simulator above is untouched \u2014 it teaches the mechanism,
@@ -10041,28 +10168,6 @@ function lmOnConnect(){
   var n=$('kalaiMode');
   if(n)n.textContent='Live. Each press issues the prompt against ' + LM.model + '.';
 }
-
-})();
-</script>
-
-<script>
-/* ===== pacing readout: core vs appendix, computed from the minute chips ===== */
-(function(){
-  var host=document.getElementById('paceOut'); if(!host) return;
-  var chip='.mins,.clock';
-  var secs=[].slice.call(document.querySelectorAll('section.slide'));
-  function mins(s){var m=s.querySelector(chip);if(!m)return 0;var v=parseInt(m.textContent,10);return isNaN(v)?0:v}
-  var core=0,apx=0,nc=0,na=0;
-  secs.forEach(function(s){
-    if(s.classList.contains('apxdiv'))return;
-    if(s.classList.contains('apx')){apx+=mins(s);na++}else{core+=mins(s);nc++}
-  });
-  host.innerHTML=
-    '<div class="pgrid">'+
-      '<div class="pcell"><b>'+core+' min</b><span>'+nc+' core sections</span></div>'+
-      '<div class="pcell"><b>'+apx+' min</b><span>'+na+' appendix sections</span></div>'+
-      '<div class="pcell"><b>'+(core+apx)+' min</b><span>everything</span></div>'+
-    '</div>';
 
 })();
 </script>

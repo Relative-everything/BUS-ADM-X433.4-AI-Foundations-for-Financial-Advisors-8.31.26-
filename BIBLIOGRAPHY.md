@@ -5,8 +5,8 @@ the next run overwrites it.** To change an entry, change `SOURCES.md`. To change
 a reference count, change where the corpus cites the source — the counts here are
 read off the chips, never typed.
 
-**191 works, 791 references across 6 lessons.** 167 are
-cited by at least one claim; 24 are listed by a lesson without carrying a
+**193 works, 794 references across 6 lessons.** 168 are
+cited by at least one claim; 25 are listed by a lesson without carrying a
 chip, and the reason each is exempt — or is not — is in the second table.
 
 **24 records carry at least one field this repository could not verify, and
@@ -92,7 +92,7 @@ In the 2026 survey, AI note-taking appeared as a tracked category for the first 
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **19** |
-| Cited in | S1 `#s5` ×2 · S1 `#s10` ×2 · S1 `#s11` ×3 · S1 `#s15` ×4 · S2 `#s5` ×2 · S4 `#s3` · S4 `#sCR` ×5 |
+| Cited in | S1 `#s5` ×2 · S1 `#s10` ×2 · S1 `#s11` ×3 · S1 `#apx` ×4 · S2 `#s5` ×2 · S4 `#s3` · S4 `#sCR` ×5 |
 
 Per-token input and output rates by model, cache-hit and batch discounts.
 
@@ -852,7 +852,7 @@ Connectors let Claude access a user's apps and services, retrieve data and take 
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **5** |
-| Cited in | S1 `#s14c` ×2 · S1 `#s15` · S4 `#s1` · S4 `#sCR` |
+| Cited in | S1 `#s14c` ×2 · S1 `#apx` · S4 `#s1` · S4 `#sCR` |
 
 The High-risk Use Case Requirements as rewritten for 12 November 2026 and in the version effective 8 December 2026: finance is named (personalized recommendations on specific investment products, individual tax advice, return preparation), with two duties, review by a qualified person before the output is delivered as advice and disclosure that AI was used. A vendor contract term, not a regulation.
 
@@ -1554,8 +1554,8 @@ NARROW. Speaking of a hypothetical "fund- or adviser-provided AI agent" that ans
 | Last retrieved | 2026-11-29 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **3** |
-| Cited in | S2 `#s6b` · S2 `#s12` ×2 |
+| **Total references** | **2** |
+| Cited in | S2 `#s12` ×2 |
 
 The 2024 final regulations on required minimum distributions, Treas. Reg. §§ 1.401(a)(9)-1 to -9; named as a citation inside the session-2 citation-triage items.
 
@@ -1802,7 +1802,7 @@ Members must make and preserve books and records under FINRA rules, the Exchange
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **15** |
-| Cited in | S1 `#s14` ×2 · S1 `#s15` · S3 `#sPol` ×2 · S4 `#s1` · S4 `#s7` ×2 · S4 `#sAud` ×2 · S4 `#s5` ×2 · S4 `#s9` · S4 `#sCR` ×2 |
+| Cited in | S1 `#s14` ×2 · S1 `#apx` · S3 `#sPol` ×2 · S4 `#s1` · S4 `#s7` ×2 · S4 `#sAud` ×2 · S4 `#s5` ×2 · S4 `#s9` · S4 `#sCR` ×2 |
 
 The AI topic of FINRA's 2027 report: a quarter of member firms report using generative AI; effective practices for privacy, hallucination, vendor AI and AI agents; Notice 24-09 listed as a current resource. FINRA regulates broker-dealers, so for an RIA-only adviser this is a practice reference.
 
@@ -2055,22 +2055,41 @@ The simplified method for a late portability election: an estate not required to
 
 ### Internal Revenue Service
 
-**Publication 590-B, Distributions from Individual Retirement Arrangements (IRAs)**  
-`src-irs-590b` · authority · **moving target**
+**Traditional IRAs**  
+`src-irs-traditional-iras` · authority · **moving target**
 
 | | |
 |---|---|
 | Author | Internal Revenue Service |
 | Publisher | Internal Revenue Service |
-| Link | <https://www.irs.gov/publications/p590b> |
-| Published | annual |
+| Link | <https://www.irs.gov/retirement-plans/traditional-iras> |
+| Published | *not applicable* |
 | Last retrieved | 2026-12-28 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **1** |
-| Cited in | S2 `#s6b` |
+| **Total references** | **2** |
+| Cited in | S2 `#s10` · S2 `#s12` |
 
-The IRS publication on IRA distributions, including required minimum distributions and Roth IRA distribution rules; named as a citation inside the session-2 citation-triage items.
+What a traditional IRA is and when it is taxed: "amounts in your traditional IRA (including earnings and gains) are not taxed until you take a distribution (withdrawal) from your IRA".
+
+### Internal Revenue Service
+
+**Roth IRAs**  
+`src-irs-roth-iras` · authority · **moving target**
+
+| | |
+|---|---|
+| Author | Internal Revenue Service |
+| Publisher | Internal Revenue Service |
+| Link | <https://www.irs.gov/retirement-plans/roth-iras> |
+| Published | *not applicable* |
+| Last retrieved | 2026-12-28 |
+| Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
+| Confidence | H |
+| **Total references** | **2** |
+| Cited in | S2 `#s10` · S2 `#s12` |
+
+What a Roth IRA is: "If you satisfy the requirements, qualified distributions are tax-free."
 
 ### Internal Revenue Service
 
@@ -2124,8 +2143,8 @@ Assigned reading for Session 2: the kinds of IRS guidance and what authority eac
 | Last retrieved | 2026-12-28 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **7** |
-| Cited in | S1 `#s1` · S1 `#sCase` · S1 `#s9` · S1 `#s13` · S2 `#sCase` ×2 · S2 `#s12` |
+| **Total references** | **8** |
+| Cited in | S1 `#s1` · S1 `#sCase` · S1 `#s9` · S1 `#s13` · S2 `#s10` ×2 · S2 `#s12` ×2 |
 
 The inflation-adjusted amounts for 2027. Section 3.01 sets the income tax brackets. Section 3.44 sets the basic exclusion amount for estate tax, section 3.46 the yearly gift amount, section 3.15 the standard deduction.
 
@@ -3215,6 +3234,7 @@ source that does not belong in that lesson's footer.
 | `src-idor-pub120` | authority |  | yes, by kind |
 | `src-il-pipa` | authority |  | yes, by kind |
 | `src-il-retirement-subtraction` | authority |  | yes, by kind |
+| `src-irs-590b` | authority | S2 | yes, by kind |
 | `src-irs-8606` | authority | S2 | yes, by kind |
 | `src-notice-2010-84` | authority |  | yes, by kind |
 | `src-kessler` | fabricated | S2 | yes, by kind |

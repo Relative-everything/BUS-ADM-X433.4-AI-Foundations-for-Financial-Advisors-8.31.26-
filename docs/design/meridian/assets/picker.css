@@ -1,0 +1,90 @@
+/* picker.css: how much of the lesson is on the page. The control in the bar, the appendix panel, the head of an
+   appendix section and the last row of the lesson. Written into the KIT region after lesson-kit.css. */
+section.slide.apx{border-top:2px solid #C9D2E0}
+section.slide.apx:not(.in){display:none}
+section.slide.apx .body>.eyebrow{display:none}
+/* in the bar */
+#ptrack{display:none}
+#topbar #tierbar{display:flex;gap:0;margin:0;padding:3px;border-radius:99px;background:#ffffff1f;flex-wrap:nowrap}
+#topbar #tierbar button{min-height:32px;padding:0 14px;border:0;border-radius:99px;background:none;color:#fff;font-size:14px;display:inline-flex;align-items:center;gap:7px}
+#topbar #tierbar button small{font-size:13px;font-weight:500;color:#C9D3E6}
+#topbar #tierbar button:hover{background:#ffffff26}
+#topbar #tierbar button.on{background:#BFEBDF;color:#0F1D38}
+#topbar #tierbar button.on small{color:#24505A}
+#topbar #apxBtn{display:inline-flex;align-items:center;gap:8px}
+#apxBtn b{min-width:22px;height:22px;padding:0 7px;border-radius:99px;background:#ffffff2e;font-size:13px;line-height:22px;text-align:center;box-sizing:border-box}
+#apxBtn:hover b{background:#14203a1f}
+#apxBtn.custom b{background:#BFEBDF;color:#0F1D38}
+#apxBtn .ph{display:none}
+#topbar :is(#tierbar button,#apxBtn):focus-visible{outline:3px solid #BFEBDF;outline-offset:2px;border-radius:99px}
+@media(min-width:1101px) and (max-width:1200px){#topbar #ovr{display:none}}
+@media(max-width:1100px){#topbar #tierbar,#apxBtn .dt,#apxBtn b{display:none}#apxBtn .ph{display:inline}}
+#apxBtn .ph::after{content:"";width:7px;height:7px;margin:0 1px 3px 8px;display:inline-block;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg)}
+@media(max-width:700px){#topbar{justify-content:space-between}#topbar .ttl,#caseBtn .lg{display:none}}
+/* sized so the bar also fits in the fallback font, before the web font arrives */
+@media(max-width:480px){body #topbar{padding:0 6px;gap:3px}body #topbar button,body #topbar #apxBtn,body #topbar #caseBtn{padding:0 6px;font-size:13px}#apxBtn .ph::after{margin-left:5px}}
+@media(max-width:385px){body #topbar{padding:0 4px;gap:2px}body #topbar button,body #topbar #apxBtn,body #topbar #caseBtn{padding:0 4px;font-size:12px}}
+.ap-b>:not(:nth-child(2)){white-space:nowrap;flex:none}
+@media(max-width:480px){body .ap-b{flex-wrap:wrap;row-gap:4px}body .ap-b span{order:3;flex:0 0 100%}body .ap-b button{margin-left:auto}}
+/* the panel */
+#apxPanel{position:fixed;inset:var(--bar-h,46px) 0 0 auto;width:min(440px,100vw);box-sizing:border-box;display:none;flex-direction:column;z-index:56;background:#fff;border-left:1px solid var(--line);box-shadow:-10px 0 28px rgba(19,32,58,.14);font-family:var(--font-ui)}
+#apxPanel.open{display:flex}
+.ap-h{padding:18px 22px 16px;border-bottom:1px solid var(--line)}
+.ap-h div:first-child{display:flex;align-items:center}
+.ap-h h2{flex:1;margin:0;font-size:22px;letter-spacing:-.015em}
+.ap-h p{margin:12px 0 0;font-size:15px;line-height:1.45;color:var(--muted)}
+.ap-x{width:44px;height:44px;margin:-8px -10px -8px 0;border:0;border-radius:50%;background:none;color:var(--ink);font-size:26px;line-height:1;cursor:pointer}
+.ap-x:hover{background:#EEF1F6}
+#apSeg{display:none;margin-top:14px;padding:3px;border-radius:99px;background:#EEF1F6}
+#apSeg button{flex:1;min-height:44px;border:0;border-radius:99px;background:none;color:var(--ink);font:600 14px/1.15 var(--font-ui);cursor:pointer}
+#apSeg small{display:block;font-size:12px;font-weight:500;color:var(--muted)}
+#apSeg button.on{background:var(--primary);color:#fff}#apSeg button.on small{color:#fff}
+@media(max-width:1100px){.ap-h #apSeg{display:flex}}
+.ap-l{flex:1;overflow:auto;padding:4px 22px 20px;position:relative}
+.ap-l h3{margin:20px 0 2px;font-size:14px;font-weight:600;letter-spacing:0;color:var(--muted)}
+/* each section is a card with an Add button; a card that is in the lesson is highlighted, border and all */
+.ap-r{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin:8px 0;padding:10px 12px 10px 4px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.ap-r:has([aria-checked=true]){border-color:var(--primary);background:#EAF6F3;box-shadow:inset 0 0 0 1px var(--primary)}
+/* the handle: three lines. The row lifts while it is held, and an empty group says it can take one */
+.ap-g{all:unset;box-sizing:border-box;width:44px;margin:0 -6px 0 -4px;height:44px;border-radius:8px;cursor:grab;touch-action:none;background:linear-gradient(#728098,#728098) 50% 16px/16px 2px no-repeat,linear-gradient(#728098,#728098) 50% 21px/16px 2px no-repeat,linear-gradient(#728098,#728098) 50% 26px/16px 2px no-repeat}
+.ap-g:focus-visible{outline:3px solid var(--primary)}
+.ap-r.drag{position:relative;z-index:2;box-shadow:0 10px 26px rgba(19,32,58,.26);border-color:var(--primary)}
+.dragging,.dragging *{cursor:grabbing!important;user-select:none;-webkit-user-select:none}
+.ap-l h3:has(+h3)::after,.ap-l h3:last-child::after{content:"Drag a section here";display:block;margin:8px 0;padding:13px;border:1px dashed #A9B4C6;border-radius:12px;font-weight:500;text-align:center}
+.ap-u{min-height:44px;margin:-8px 8px -8px 0;padding:0 14px;border:1px solid #CFD6E2;border-radius:99px;background:#fff;color:var(--primary);font:600 14px/1 var(--font-ui);cursor:pointer}
+.ap-u:hover{border-color:var(--primary)}
+.ap-u:disabled{border-color:var(--line);color:#6B7688;cursor:default}
+.ap-say{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+.sw{all:unset;box-sizing:border-box;position:relative;flex:none;width:94px;height:44px;cursor:pointer}
+.sw::before{content:"Add";position:absolute;inset:3px 0;box-sizing:border-box;padding-left:40px;border:1px solid #CFD6E2;border-radius:10px;background:#fff;font:600 15px/36px var(--font-ui);color:var(--primary);transition:background-color .15s,border-color .15s}
+.sw::after{content:"";position:absolute;left:18px;top:16px;width:12px;height:12px;background:linear-gradient(var(--primary),var(--primary)) 50%/2px 100% no-repeat,linear-gradient(var(--primary),var(--primary)) 50%/100% 2px no-repeat}
+.sw:hover::before{border-color:var(--primary)}
+.sw[aria-checked=true]::before{content:"Added";padding-left:34px;border-color:var(--primary);background:var(--primary);color:#fff}
+.sw[aria-checked=true]::after{left:16px;top:14px;width:7px;height:12px;box-sizing:border-box;border:solid #fff;border-width:0 2.5px 2.5px 0;background:none;transform:rotate(42deg)}
+.sw:focus-visible{outline:3px solid var(--primary);outline-offset:1px;border-radius:12px}
+.ap-r a.apxcard{display:flex;flex-direction:column-reverse;padding:0;border:0;border-radius:4px;background:none;box-shadow:none;color:var(--ink);text-decoration:none}
+.ap-r a.apxcard b{margin:0;font-family:var(--font-ui);font-size:16px;font-weight:600;letter-spacing:0;line-height:1.3}
+.ap-r a.apxcard:hover b{color:var(--primary);text-decoration:underline}
+.ap-r a.apxcard .ac{margin-top:3px;font-size:14px;font-weight:400;color:var(--muted)}
+.ap-f{display:flex;justify-content:space-between;align-items:baseline;padding:14px 22px;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+.ap-f b{font-size:22px;letter-spacing:-.01em;color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.sw::before{transition:none}}
+/* the head of an appendix section */
+.ap-b{display:flex;align-items:center;gap:10px;margin:0 0 18px;font:600 14px/1 var(--font-ui)}
+.ap-b i{padding:8px 13px;border-radius:99px;background:#DCE4F2;color:#22365E;font-style:normal}
+.ap-b span{font-weight:500;color:var(--muted)}
+.ap-b button{margin-left:auto;min-height:44px;padding:0 16px;border:1px solid #CFD6E2;border-radius:99px;background:#fff;color:var(--ink);font:600 14px/1 var(--font-ui);cursor:pointer}
+.ap-b button:hover{border-color:var(--primary);color:var(--primary)}
+/* the last row of the lesson, and the row under the outline */
+section.slide.apxdiv{padding:0 0 44px;border:0}
+.ap-end{display:flex;align-items:center;gap:20px;padding:24px 28px;border-radius:var(--kr);background:#fff;box-shadow:var(--shade)}
+.ap-end h2{margin:0;font-size:24px;letter-spacing:-.015em}
+.ap-end .eyebrow{margin:6px 0 0}
+.ap-end .btn{margin-left:auto;flex:none}
+@media(max-width:700px){.ap-end{display:block;padding:20px}.ap-end .btn{margin:16px 0 0}}
+#outline .ol-a{display:flex;justify-content:space-between;align-items:center;box-sizing:border-box;width:100%;min-height:44px;margin-top:12px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:600 15px/1 var(--font-ui);cursor:pointer}
+#outline .ol-a:hover{border-color:var(--primary);color:var(--primary)}
+#outline .ol-a em{font-size:14px;font-style:normal;font-weight:500;color:var(--muted)}
+.class-view .ap-b,.class-view .ap-b button,.class-view :is(.ap-h p,.ap-l h3,.ap-f,.ap-r a.apxcard .ac){font-size:18px}
+.class-view .ap-r a.apxcard b{font-size:20px}@media(max-width:480px){.class-view .ap-r a.apxcard b{font-size:17px}.class-view .ap-r a.apxcard .ac{font-size:15px}.class-view .sw{width:96px}.class-view .sw::before{font-size:16px}}.class-view .ap-u{font-size:16px}@media(min-width:481px){.class-view .sw{width:112px}.class-view .sw::before{font-size:18px}}.class-view :is(.ap-h h2,.ap-f b){font-size:26px}
+@media print{#apxPanel,.ap-b button,section.slide.apxdiv{display:none!important}}

@@ -1190,6 +1190,16 @@ body.core-only section.apx,body.core-only .apxonly{display:none}
   table.stk td[data-th]::before{content:attr(data-th) ": ";font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;color:var(--muted)}
 }
 @media print{.scrolls::before{display:none}}
+/* the client's answer, one piece a section (2026-12-28) */
+.ansline{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:22px 0 0;font-family:var(--font-ui);font-size:var(--fs-small)}
+.ansline>span{font-weight:600}.ansline ol{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.ansline li{margin:0;padding:5px 11px;border:1px dashed var(--line);border-radius:var(--radius-sm);color:var(--muted)}
+.ansline li.on{border:1px solid var(--on);color:var(--ink)}.ansline li.on::before{content:"\2713\00a0";color:var(--on)}
+.fxhead{font-family:var(--font-display);font-size:clamp(28px,4.4vw,40px);line-height:1.05;font-weight:700;margin:0 0 8px;font-variant-numeric:tabular-nums}.fxhead.ok{color:var(--on)}.fxhead.no{color:var(--warn)}
+.rothbars{margin:14px 0}.rothbars .rb{display:grid;grid-template-columns:84px 96px minmax(0,1fr);gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}.rothbars .rb.h{font-size:var(--fs-small);color:var(--muted)}
+.rothbars .rb .b{display:flex;align-items:center;gap:8px}.rothbars .rb .b i{display:block;height:16px;background:var(--gold)}.rothbars .rb.key .b i{background:var(--on)}
+#fxBack{min-height:128px;margin-bottom:14px}
+@media(max-width:600px){#fxBack{min-height:236px}.rothbars .rb{grid-template-columns:1fr 1fr}.rothbars .rb .b,.rothbars .rb.h span:last-child{grid-column:1/-1}}
 </style>
 <!-- SCENE:BEGIN v2 generated-by=scripts/build-scene.mjs -->
 <script>
@@ -1384,7 +1394,7 @@ var Play=(function(){
     <li>Anita was born in 1965 and turns 62 in 2027. Single, no children.</li>
     <li>She retired in December 2026.</li>
     <li>Pension: $30,600 a year. No other income in 2027.</li>
-    <li>Traditional IRA: $800,000. Roth IRA: $40,000.</li>
+    <li>Traditional IRA: $800,000, all pre-tax.</li>
     <li>Bank savings: $150,000, enough to pay the tax.</li>
     <li>She will wait until 70 for Social Security.</li>
     <li>Her required withdrawals start in 2040.</li>
@@ -1468,9 +1478,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <div class="panel" id="gloss" data-case-terms>
     <span class="plab">Glossary &middot; the twelve terms this session adds</span>
     <dl class="gloss">
-      <div><dt>Roth conversion</dt><dd>Moving money from a traditional IRA to a Roth IRA. What moves is added to that year&rsquo;s taxable income <span class="conf h" data-src="src-irc-408a">H</span>.</dd></div>
+      <div><dt>Roth conversion</dt><dd>Moving money from a traditional IRA to a Roth IRA. Pre-tax money that moves is added to that year&rsquo;s taxable income <span class="conf h" data-src="src-irc-408a">H</span>.</dd></div>
       <div><dt>Required minimum distribution (RMD); applicable age</dt><dd>The yearly withdrawals the law requires from pre-tax retirement accounts. The applicable age is the age, set by birth year, at which they begin.</dd></div>
       <div><dt>Tax bracket</dt><dd>A slice of taxable income and the rate charged on it. Only the money inside the slice pays that rate.</dd></div>
+      <div><dt>Standard deduction</dt><dd>The part of a year&rsquo;s income that is not taxed. What is left is taxable income.</dd></div>
       <div><dt>Authority: law and guidance</dt><dd>A statute or a regulation is the law itself. An IRS publication or form instruction is guidance about the law, not the law. The IRS tells its own staff that publications <q>should not be cited to sustain a position</q>. <span class="conf h" data-src="src-irm-4-10-7">H</span></dd></div>
       <div><dt>P.T.C.F</dt><dd>Persona, task, context, format: the four parts of a prompt in Google&rsquo;s guide <span class="conf h" data-src="src-google-ptcf">H</span>.</dd></div>
       <div><dt>Done</dt><dd>What must be true before the model stops. This course&rsquo;s fifth part of a prompt.</dd></div>
@@ -1569,7 +1580,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         </div>
         <div class="tally" id="ceTally" style="margin-top:14px"></div>
       </details>
-      <p id="ceBridge" style="margin-top:18px">That check only works on output built to be checked: &sect;02 builds the prompt that gives you one, &sect;03 and &sect;04 say what a tool may do, what it may prepare for your approval and what stays yours, and &sect;05 runs the four checks on every citation.</p>
+      <p id="ceBridge" style="margin-top:18px">That check only works on output built to be checked: &sect;02 puts these rules in a prompt and gets her number, &sect;03 and &sect;04 say what a tool may do, what it may prepare for your approval and what stays yours, and &sect;05 runs the four checks on every citation.</p>
     </div>
   </div>
 
@@ -1580,7 +1591,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <li>Anita was born in 1965 and turns 62 in 2027. Single, no children.</li>
     <li>She retired in December 2026.</li>
     <li>Pension: $30,600 a year. No other income in 2027.</li>
-    <li>Traditional IRA: $800,000. Roth IRA: $40,000.</li>
+    <li>Traditional IRA: $800,000, all pre-tax.</li>
     <li>Bank savings: $150,000, enough to pay the tax.</li>
     <li>She will wait until 70 for Social Security.</li>
     <li>Her required withdrawals start in 2040.</li>
@@ -1591,11 +1602,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </div>
 <!-- CLIENTFILE:END -->
 
-  <details class="fold" id="ceAnswer"><summary>So how much should she convert?</summary><div class="foldin">
-    <p>Her pension is $30,600. The standard deduction takes off $16,600 <span class="conf h" data-src="src-rp-2026-35" data-fact="standard-deduction-single-2027">H</span>, which leaves $14,000 of taxable income. The 12% bracket ends at $52,025, so <b>$38,025</b> fits. The tax on that is <b>$4,563</b>.</p>
-    <p>Converting $80,000 instead costs $13,797.50, because part of it is taxed at 22% <span class="conf h" data-src="src-rp-2026-35" data-fact="bracket-22-single-2027">H</span>.</p>
-    <p><b>Hers to decide:</b> stop at the top of 12%, or pay 22% on some of it now. At 75 she expects to pay 22% anyway.</p>
-  </div></details>
+  <div class="ansline" data-piece="1"><span>Anita&rsquo;s answer</span><ol><li class="on" aria-current="step">the rules</li><li>the number</li><li>the assignment</li><li>the check</li></ol></div>
 
   <div class="check" data-gate="gCase"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Pick one statement and one move, lock, then read the key against your own answer.</div></div>
 
@@ -1806,7 +1813,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <section class="slide" id="s6b" data-nav="Build a prompt">
   <div class="eyebrow"><span>02 &middot; Workshop</span><span class="mins">8 min</span></div>
   <h2>Building Prompts Against P.T.C.F</h2>
-  <p class="big">A prompt is four things the model would otherwise guess, plus what counts as done. Mark up an old template, then build a prompt one element at a time.</p>
+  <p class="big">A prompt is four things the model would otherwise guess, plus what counts as done. Mark up an old template, then build the prompt that answers Anita.</p>
 
   <div data-task="t-s6b" data-comp="click-document-set">
   <div class="panel" id="tplPanel">
@@ -1822,35 +1829,30 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   <div class="doit">
     <span class="plab">Then build, 3 minutes</span>
-    <p>Take F1. Set the five rows where the 2024 template stands (the markup key above says where), then raise one row at a time and read what the model no longer has to guess. Name the row hardest to make checkable: in a group, aloud; alone, in one written sentence.</p>
+    <p>Her question: &ldquo;Should I move some to Roth this year?&rdquo; Raise one row at a time and watch what comes back. Get to a number you can check.</p>
   </div>
 
   <div class="panel" id="fixtures">
-    <div class="row" style="margin-bottom:12px">
-      <button class="btn sel mini act" data-fx="0">F1 &middot; Client email</button>
-      <button class="btn sel mini" data-fx="1">F2 &middot; Meeting notes</button>
-      <button class="btn sel mini" data-fx="2">F3 &middot; Two rules</button>
-      <span class="mono dim" style="font-size:var(--fs-label)" id="fxWhich"></span>
-    </div>
-    <p style="font-size:var(--fs-small);margin:0 0 10px"><span class="caseflag">Synthetic client</span> <span class="sim">Exercise material</span> Two inputs about Anita <span class="conf l" data-src="src-clients">L</span> and two real quotations, from the IRS <span class="conf h" data-src="src-irs-590b">H</span> and the Treasury <span class="conf h" data-src="src-td10001">H</span>.</p>
-    <span class="plab" id="fxInLabel">The input</span>
-    <div class="out has" id="fxIn"></div>
-    <div class="row" style="margin-top:8px"><button class="btn ghost mini" id="fxCopyIn">Copy the input</button></div>
-    <div id="hwScore" style="margin-top:20px"></div>
+    <p style="font-size:var(--fs-small);margin:0 0 10px"><span class="caseflag">Synthetic client</span> <span class="conf l" data-src="src-clients">L</span> <span class="sim">Worked out for this page, not a model&rsquo;s output</span></p>
+    <span class="plab">What can come back</span>
+    <div id="fxBack" role="status" aria-live="polite"></div>
+    <div id="hwScore"></div>
+    <div id="fxTable"></div>
     <span class="plab" style="margin-top:20px">The prompt at these levels</span>
     <div class="out has" id="fxPrompt"></div>
-    <div class="out" id="hwVerdict" style="margin-top:12px"></div>
     <div class="row" style="margin-top:10px">
-      <button class="btn mini" id="fxUse">Load this version into the editor</button>
+      <button class="btn mini" id="fxCopy">Copy the prompt</button>
+      <button class="btn ghost mini" id="fxUse">Load it into the editor</button>
       <span class="mono dim" style="font-size:var(--fs-label)" id="hwWhich"></span>
     </div>
+    <p style="font-size:var(--fs-small);margin:10px 0 0">Anita is invented, so this prompt may go in any tool. With a real client, your firm&rsquo;s policy decides, even when no name is in it.</p>
     <p style="font-size:var(--fs-small);margin:12px 0 0">P.T.C.F is Google&rsquo;s frame. The fifth row, Done, is this course&rsquo;s addition, after OpenAI&rsquo;s description of a clear assignment, which ends with &ldquo;what counts as done&rdquo; <span class="conf h" data-src="src-openai-model-guide-gpt6">H</span>.</p>
   </div>
   </div>
 
   <details class="tfold" id="hwAfter">
   <summary class="plab" style="cursor:pointer">After class: rewrite your weakest template</summary>
-  <p>Rewrite the weakest of your own three templates in the editor below, or start from one of the three above. <strong>The rewrite, not the original, is what carries forward</strong> into your Part 1 template library. To run it, paste the input and the prompt into your own tool, score the output against Anita&rsquo;s ten facts, and write down what the model assumed that the input never said.</p>
+  <p>Rewrite the weakest of your own three templates in the editor below, or start from the one above. <strong>The rewrite, not the original, is what carries forward</strong> into your Part 1 template library. To run it, paste the prompt into your own tool, check the output against Anita&rsquo;s facts, and write down what the model assumed that the prompt never said.</p>
   <p>The scaffold loads all five elements as bracketed placeholders; the builder above can load its assembled version instead. Replace every placeholder with your own text. The counter checks the five elements against what you have written, live. It looks for wording, not for sense: a tick means the element is present, not that it is good.</p>
 
   <div class="panel">
@@ -1870,7 +1872,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   </details>
 
-  <div class="check" data-gate="g5"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Mark up the template and lock, then take F1 to specified and checkable.</div></div>
+  <div class="ansline" data-piece="2"><span>Anita&rsquo;s answer</span><ol><li class="on">the rules</li><li class="on" aria-current="step">the number</li><li>the assignment</li><li>the check</li></ol></div>
+
+  <div class="check" data-gate="g5"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Mark up the template and lock, then raise all five rows to specified and checkable.</div></div>
 
 </section>
 
@@ -2109,7 +2113,7 @@ The task is: [paste your task here]<button data-copy="cbWrap">Copy</button></div
   <h2>The Delegation Brief for One Task</h2>
   <p class="big">&sect;03 drew the line across the seven steps. A delegation brief draws it for one task handed to a tool that can act: the result, the reader, what it works from, what done means, where it must stop and ask, and what it reports. Reading that report is the second half of the job.</p>
 
-  <p><span class="caseflag">Synthetic client</span> The task is the email to Anita <span class="conf l" data-src="src-clients">L</span>. You are handing it to an assistant that can read the files you give it, draft, save to your drafts folder, write to the client record and send mail. Build the assignment: one choice in each of four slots, any number in WORKS FROM, and a call on each of five actions. More than one assignment can be defended; some choices cannot.</p>
+  <p><span class="caseflag">Synthetic client</span> The task is Anita&rsquo;s table and a draft email <span class="conf l" data-src="src-clients">L</span>. You are handing it to an assistant that can read the files you give it, draft, save to your drafts folder, write to the client record and send mail. Build the assignment: one choice in each of four slots, any number in WORKS FROM, and a call on each of five actions. More than one assignment can be defended; some choices cannot.</p>
 
   <div class="panel" id="dbBuild" data-task="t-sDel" data-comp="builder-assembler">
     <span class="plab">Build it, then read its report <span class="tsecs">about 4 minutes</span></span>
@@ -2138,6 +2142,8 @@ The task is: [paste your task here]<button data-copy="cbWrap">Copy</button></div
   </div>
 
   <div class="rnote"><span class="rh">Before a long task, Appendix B7</span>Have the tool ask you its questions first: <a href="#s8" style="color:var(--gold)">B7 &middot; The Interview Rewrite</a>.</div>
+
+  <div class="ansline" data-piece="3"><span>Anita&rsquo;s answer</span><ol><li class="on">the rules</li><li class="on">the number</li><li class="on" aria-current="step">the assignment</li><li>the check</li></ol></div>
 
   <div class="check" data-gate="gDel"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Fill every slot, lock the assignment, then read the report and lock the lines you would act on.</div></div>
 
@@ -2268,7 +2274,20 @@ The task is: [paste your task here]<button data-copy="cbWrap">Copy</button></div
 
   <p class="pull">Existence is the floor of verification and never the ceiling.</p>
 
-  <div class="check" data-gate="g8"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Lock your estimate, then send all four citations through the sieves.</div></div>
+  <div class="doit">
+    <span class="plab">Now answer Anita</span>
+    <p>Her table still rests on three figures: $16,600, $12,800 and $52,025. Find each in <a class="inl" href="https://www.irs.gov/pub/irs-drop/rp-26-35.pdf">the IRS release</a>, sections 3.01 and 3.15. Then write her one sentence: how much, what it costs, and why stop there.</p>
+  </div>
+  <details class="fold" id="ceAnswer"><summary>What would you tell her?</summary><div class="foldin">
+    <p>&ldquo;Convert $38,025 this year: it costs $4,563 now instead of about $8,366 later, and above that you would pay 22% now to avoid 22% later.&rdquo;</p>
+    <p>Her pension is $30,600. The standard deduction takes off $16,600 <span class="conf h" data-src="src-rp-2026-35" data-fact="standard-deduction-single-2027">H</span>, which leaves $14,000 of taxable income. The 12% bracket ends at $52,025, so <b>$38,025</b> fits, and the tax on it is <b>$4,563</b>. Nothing else adds to it: Social Security waits until 70, and her old employer pays for her health insurance.</p>
+    <p>Money in the traditional IRA is taxed when it comes out <span class="conf h" data-src="src-irs-traditional-iras">H</span>. Qualified withdrawals from the Roth are tax-free <span class="conf h" data-src="src-irs-roth-iras">H</span>. Converting $80,000 instead costs $13,797.50, because part of it is taxed at 22% <span class="conf h" data-src="src-rp-2026-35" data-fact="bracket-22-single-2027">H</span>, and saves nothing more.</p>
+    <p><b>Hers to decide:</b> whether to count on 22%. If her later rate is higher, converting more starts to pay.</p>
+  </div></details>
+
+  <div class="ansline" data-piece="4"><span>Anita&rsquo;s answer</span><ol><li class="on">the rules</li><li class="on">the number</li><li class="on">the assignment</li><li class="on" aria-current="step">the check</li></ol></div>
+
+  <div class="check" data-gate="g8"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Lock your estimate, send all four citations through the sieves, check three figures, then answer Anita.</div></div>
 
 </section>
 
@@ -2546,7 +2565,7 @@ The task is: [paste your task here]<button data-copy="cbWrap">Copy</button></div
     <h4 style="margin-bottom:18px">Sources</h4>
     <ol>
 <!-- SOURCES:BEGIN v1 -->
-<!-- generated by scripts/inject-sources.mjs from SOURCES.md — sha256 24aa05519ed583bb836e2dd4df4039ea040ade94856fe1c04b368333e98099ca -->
+<!-- generated by scripts/inject-sources.mjs from SOURCES.md — sha256 f6e805042d1a706130d357fd7df825cde7e32835156bb8c8bd6ac756ec8ab4ef -->
       <li id="src-advisor360-2026">Advisor360. (2026, January 13). <em>2026 Connected Wealth Report</em>. Advisor360, news release on Business Wire. <a href="https://www.businesswire.com/news/home/20260113913247/en/">businesswire.com/news/home/20260113913247/en</a> Retrieved 2026, December 8. Used for: the roughly 3% of advisors who rely on a model's recommendation, set against the adoption share (section 03 and its key, and the discussion card). <span class="conf m" data-src="src-advisor360-2026">M</span></li>
       <li id="src-pricing">Anthropic. <em>Pricing</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/about-claude/pricing">platform.claude.com/docs/en/about-claude/pricing</a> Retrieved 2026, November 14. Other sessions cite other retrievals of this page. Used for: the published Sonnet 5.5, Opus 5.5 and Fable 5.2 input and output rates behind the cost estimator in Appendix B8. <span class="conf h" data-src="src-pricing">H</span></li>
       <li id="src-context-windows">Anthropic. <em>Context windows</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">platform.claude.com</a> Retrieved 2026, December 7. Other sessions cite other retrievals of this page. Used for: Appendix B4, "the rest of the window" in the list of what can differ between two runs: earlier turns, an attached file and a tool result are all part of the context window. <span class="conf h" data-src="src-context-windows">H</span></li>
@@ -2562,19 +2581,21 @@ The task is: [paste your task here]<button data-copy="cbWrap">Copy</button></div
       <li id="src-charlotin">Charlotin, D. <em>AI Hallucination Cases database</em>. Damien Charlotin. <a href="https://www.damiencharlotin.com/hallucinations/">damiencharlotin.com/hallucinations</a> Retrieved 2026, December 7. Used for: that a database of court findings of fabricated content exists; no count is printed (section 05). <span class="conf m" data-src="src-charlotin">M</span></li>
       <li id="src-claude-projects-rag">Claude Help Center. <em>Retrieval augmented generation (RAG) for projects; What are projects?</em> support.claude.com. <a href="https://support.claude.com/en/articles/11473015-retrieval-augmented-generation-rag-for-projects">support.claude.com</a> Retrieved 2026, December 7. Used for: the Session 3 reading card (the assigned reading on the reading card). <span class="conf h" data-src="src-claude-projects-rag">H</span></li>
       <li id="src-dahl-fictions">Dahl, M., Magesh, V., Suzgun, M., &amp; Ho, D. E. (2024). <em>Large Legal Fictions: Profiling Legal Hallucinations in Large Language Models</em>. Journal of Legal Analysis, 16(1), 64-93. <a href="https://academic.oup.com/jla/article/16/1/64/7699227">academic.oup.com/jla/article/16/1/64/7699227</a> Retrieved 2026, December 8. Used for: the 58% to 88% hallucination range for general-purpose models across more than 800,000 queries (section 05). <span class="conf h" data-src="src-dahl-fictions">H</span></li>
-      <li id="src-td10001" data-nochip="authority">Department of the Treasury, Internal Revenue Service. (2024, July 19). <em>Required Minimum Distributions, T.D. 10001, 89 FR 58886 (final regulations under IRC § 401(a)(9))</em>. Federal Register. <a href="https://www.govinfo.gov/content/pkg/FR-2024-07-19/html/2024-14542.htm">govinfo.gov</a> Retrieved 2026, December 28. Used for: the applicable ages by birth year in the key to the email (73 for births 1951 through 1958, the 1959 paragraph reserved, 75 for births on or after 1 January 1960), the sound citation in the triage, and one quoted sentence in workshop input F3.</li>
+      <li id="src-td10001" data-nochip="authority">Department of the Treasury, Internal Revenue Service. (2024, July 19). <em>Required Minimum Distributions, T.D. 10001, 89 FR 58886 (final regulations under IRC § 401(a)(9))</em>. Federal Register. <a href="https://www.govinfo.gov/content/pkg/FR-2024-07-19/html/2024-14542.htm">govinfo.gov</a> Retrieved 2026, December 28. Used for: the applicable ages by birth year in the key to the email (73 for births 1951 through 1958, the 1959 paragraph reserved, 75 for births on or after 1 January 1960), the sound citation in the triage.</li>
       <li id="src-google-ptcf">Google. (2024, October). <em>Prompting guide 101: A quick-start handbook for effective prompts</em>. Google. <a href="https://web.archive.org/web/20260120054653/https://services.google.com/fh/files/misc/gemini-for-google-workspace-prompting-guide-101.pdf">web.archive.org</a> Retrieved 2026, December 8. Used for: the Persona-Task-Context-Format framework taught in Appendix B1 and scored in §02. <span class="conf h" data-src="src-google-ptcf">H</span></li>
       <li id="src-rp-2022-32">Internal Revenue Service. (2022, July 8). <em>Late portability elections under Rev. Proc. 2022-32 (IRB 2022-30)</em>. Internal Revenue Bulletin. <a href="https://www.irs.gov/pub/irs-drop/rp-22-32.pdf">irs.gov/pub/irs-drop/rp-22-32.pdf</a> Retrieved 2026, December 7. Used for: the late portability election and its fifth-anniversary limit behind the key to the sixth triage item (Appendix B9). <span class="conf m" data-src="src-rp-2022-32">M</span></li>
-      <li id="src-irs-590b" data-nochip="authority">Internal Revenue Service. (annual). <em>Publication 590-B, Distributions from Individual Retirement Arrangements (IRAs)</em>. Internal Revenue Service. <a href="https://www.irs.gov/publications/p590b">irs.gov/publications/p590b</a> Retrieved 2026, December 28. Used for: named as a cited authority in the citation triage, with its own worked example ($100,000 divided by 24.6 is $4,065 for a 75-year-old in 2026); one sentence quoted in workshop input F3.</li>
+      <li id="src-irs-590b" data-nochip="authority">Internal Revenue Service. (annual). <em>Publication 590-B, Distributions from Individual Retirement Arrangements (IRAs)</em>. Internal Revenue Service. <a href="https://www.irs.gov/publications/p590b">irs.gov/publications/p590b</a> Retrieved 2026, December 28. Used for: named as a cited authority in the citation triage, with its own worked example ($100,000 divided by 24.6 is $4,065 for a 75-year-old in 2026).</li>
+      <li id="src-irs-traditional-iras" data-nochip="authority">Internal Revenue Service. <em>Traditional IRAs</em>. Internal Revenue Service. <a href="https://www.irs.gov/retirement-plans/traditional-iras">irs.gov/retirement-plans/traditional-iras</a> Retrieved 2026, December 28. Used for: why a dollar left in the traditional IRA is taxed later (section 05).</li>
+      <li id="src-irs-roth-iras" data-nochip="authority">Internal Revenue Service. <em>Roth IRAs</em>. Internal Revenue Service. <a href="https://www.irs.gov/retirement-plans/roth-iras">irs.gov/retirement-plans/roth-iras</a> Retrieved 2026, December 28. Used for: why a converted dollar is not taxed again when a qualified withdrawal is made (section 05).</li>
       <li id="src-irs-8606" data-nochip="authority">Internal Revenue Service. (annual). <em>Form 8606, Nondeductible IRAs, and its instructions</em>. Internal Revenue Service. <a href="https://www.irs.gov/forms-pubs/about-form-8606">irs.gov/forms-pubs/about-form-8606</a> Retrieved 2026, December 8. Used for: named as a cited authority in the citation triage; the item says what kind of document it is.</li>
       <li id="src-irm-4-10-7" data-nochip="authority">Internal Revenue Service. <em>Internal Revenue Manual 4.10.7, Issue Resolution</em>. Internal Revenue Service. <a href="https://www.irs.gov/irm/part4/irm_04-010-007">irs.gov/irm/part4/irm_04-010-007</a> Retrieved 2026, December 25. Used for: that an IRS publication is guidance and not the law, in the glossary row on authority.</li>
-      <li id="src-rp-2026-35">Internal Revenue Service. (2026). <em>Rev. Proc. 2026-35</em>. Internal Revenue Service. <a href="https://www.irs.gov/pub/irs-drop/rp-26-35.pdf">irs.gov/pub/irs-drop/rp-26-35.pdf</a> Retrieved 2026, December 28. Used for: the end of the 12% bracket and the 22% rate for a single filer, and the single standard deduction, 2027 (section 01). <span class="conf h" data-src="src-rp-2026-35">H</span></li>
+      <li id="src-rp-2026-35">Internal Revenue Service. (2026). <em>Rev. Proc. 2026-35</em>. Internal Revenue Service. <a href="https://www.irs.gov/pub/irs-drop/rp-26-35.pdf">irs.gov/pub/irs-drop/rp-26-35.pdf</a> Retrieved 2026, December 28. Used for: the end of the 12% bracket and the 22% rate for a single filer, and the single standard deduction, 2027 (sections 01, 02, 04 and 05). <span class="conf h" data-src="src-rp-2026-35">H</span></li>
       <li id="src-kalai">Kalai, A. T., Nachum, O., Vempala, S. S., &amp; Zhang, E. (2025, September 4). <em>Why language models hallucinate</em>. arXiv:2509.04664, §1 and §1.2. <a href="https://arxiv.org/abs/2509.04664">arxiv.org/abs/2509.04664</a> Retrieved 2026, December 7. Used for: the retrieval bridge's second item, which restates Session 1's run of one question three times and its line that a confident tone is the output of the scoring rule (section 00). <span class="conf h" data-src="src-kalai">H</span></li>
       <li id="src-kitces-notetakers">Kitces, M. (2025, March 17). <em>Best AI notetakers for financial advisor meetings: Adoption, satisfaction, and trends</em>. Kitces.com. <a href="https://www.kitces.com/blog/ai-notetakers-client-meeting-for-financial-advisors-adoption-satisfaction-trends-research-productivity/">kitces.com</a> Retrieved 2026, December 7. Used for: the Session 3 reading card (the assigned reading on the reading card). <span class="conf m" data-src="src-kitces-notetakers">M</span></li>
       <li id="src-morningstar" data-nochip="background">Labotka, D. (2025, November). <em>AI for advisors: Enhancing client conversations</em>. Morningstar. <a href="https://www.morningstar.com/business/insights/blog/financial-advisor-ai-conversations">morningstar.com</a> Retrieved 2026, December 8. Used for: assigned reading; no page claim rests on it.</li>
       <li id="src-laplace" data-nochip="background">Laplace, P. S. (1902). <em>A philosophical essay on probabilities</em>. John Wiley &amp; Sons; Chapman &amp; Hall (Truscott &amp; Emory, Trans.; original work published 1814). <a href="https://www.gutenberg.org/ebooks/58881">gutenberg.org/ebooks/58881</a> Used for: assigned reading behind Appendix B3; no measured claim rests on it.</li>
       <li id="src-magesh">Magesh, V., Surani, F., Dahl, M., Suzgun, M., Manning, C. D., &amp; Ho, D. E. (2025). <em>Hallucination-free? Assessing the reliability of leading AI legal research tools</em>. Journal of Empirical Legal Studies, 22(2), 216-242. <a href="https://onlinelibrary.wiley.com/doi/10.1111/jels.12413">onlinelibrary.wiley.com/doi/10.1111/jels.12413</a> Retrieved 2026, December 8. Used for: the 17% to 33% hallucination range for legal research products on 202 queries run in March to May 2024 (section 05). <span class="conf h" data-src="src-magesh">H</span></li>
-      <li id="src-clients"><em>The clients in these lessons</em>. Constructed for this course, BUS ADM X433.4. Used for: Anita Rao and every exercise built on her file: the email in section 01, the three workshop inputs, the seven jobs, the delegation brief and the test clients. Entirely synthetic. Every name, figure, document and family fact is invented. Not based on any client, living or dead. <span class="conf l" data-src="src-clients">L</span></li>
+      <li id="src-clients"><em>The clients in these lessons</em>. Constructed for this course, BUS ADM X433.4. Used for: Anita Rao and every exercise built on her file: the email in section 01, the prompt workshop, the seven jobs, the delegation brief and the test clients. Entirely synthetic. Every name, figure, document and family fact is invented. Not based on any client, living or dead. <span class="conf l" data-src="src-clients">L</span></li>
       <li id="src-onweller-2026">Onweller, H., Lumer, E., Huber, A., Ramchandani, P., Subbiah, V. K., &amp; Feld, C. (2026, May 7). <em>Cited but not verified: Parsing and evaluating source attribution in LLM deep research agents</em>. arXiv preprint 2605.06635. <a href="https://arxiv.org/abs/2605.06635">arxiv.org/abs/2605.06635</a> Retrieved 2026, December 7. Used for: the estimate that opens section 05: link validity above 94% against 39 to 77% factual accuracy, and accuracy falling as tool calls rise; labelled a preprint with the abstract read. <span class="conf m" data-src="src-onweller-2026">M</span></li>
       <li id="src-openai-model-guide-gpt6">OpenAI. (2026, October 2). <em>A model guide for the GPT-6 family</em>. OpenAI. <a href="https://openai.com/index/practical-guide-building-gpt-6/">openai.com/index/practical-guide-building-gpt-6</a> Retrieved 2026, December 7. Used for: "what counts as done", behind the fifth row of the prompt builder (section 02); the four parts of a clear assignment and stated approval boundaries in place of a blanket "always ask" (section 04). <span class="conf h" data-src="src-openai-model-guide-gpt6">H</span></li>
       <li id="src-secure2-107" data-nochip="authority">United States Congress. (2022, December 29). <em>SECURE 2.0 Act of 2022, section 107 (increase in age for required beginning date)</em>. Division T of the Consolidated Appropriations Act, 2023, Pub. L. 117-328. <a href="https://www.govinfo.gov/content/pkg/PLAW-117publ328/html/PLAW-117publ328.htm">govinfo.gov</a> Retrieved 2026, December 8. Used for: named as the authority in statement D of the email and in the planted mis-citation of the citation triage; the birth-year cohorts are chipped to src-td10001.</li>
@@ -2590,7 +2611,7 @@ The task is: [paste your task here]<button data-copy="cbWrap">Copy</button></div
     <p style="font-size:var(--fs-small)">One citation in the Sources tab, marked <b>Not a real source</b>, was invented for the &sect;05 exercise.</p>
     <p style="font-size:var(--fs-small)">Nothing in this file is tax or legal advice. Every characterisation of an authority is a teaching illustration built on a synthetic client, and several are deliberately wrong and labelled as such. Verify against the Code, the regulations and the current IRS instructions before any of it informs a recommendation. That instruction is the course.</p>
     <p style="font-size:var(--fs-small)">BUS ADM X433.4 &mdash; AI Foundations for Financial Advisors. UC Berkeley Extension. Session 2.</p>
-  <p class="stamp">Last updated 2026-12-28. <a href="../changelog/index.html">What changed</a> &middot; <a href="../index.html">Course hub</a></p>
+  <p class="stamp">Last updated 2026-12-29. <a href="../changelog/index.html">What changed</a> &middot; <a href="../index.html">Course hub</a></p>
 
   </div>
 </footer>
@@ -3112,7 +3133,7 @@ var S4MADE=0;
 var PTCF={
  P:'You are a CFP\u00ae professional writing to a client who has just retired. She is not a tax specialist and does not want to become one.',
  T:'Explain, at an eighth-grade reading level, what a Roth conversion is, and why the converted amount is taxable in the year of conversion.',
-  C:'Facts you may use: the client was born in 1965, is single and has retired. She has $800,000 in a traditional IRA, $40,000 in a Roth IRA and $150,000 in the bank. She has no state income tax. Do not introduce any other figure. Do not state a conclusion about how much to convert; describe the mechanics only, and mark anything the tax preparer must confirm.',
+  C:'Facts you may use: the client was born in 1965, is single and has retired. She has $800,000 in a traditional IRA and $150,000 in the bank. She has no state income tax. Do not introduce any other figure. Do not state a conclusion about how much to convert; describe the mechanics only, and mark anything the tax preparer must confirm.',
  F:'Output: 200 words or fewer, four short paragraphs, no bullet points, no headers. End with a single sentence listing what she should ask her tax preparer. Flesch-Kincaid grade 8 or lower.'
 };
 function ptcf(){
@@ -3834,111 +3855,90 @@ var BR2=[
       if(x.k){b.classList.add('keyed');b.insertAdjacentHTML('beforeend',' ✓')}
       b.parentNode.lastChild.innerHTML=(mine?'<b>'+(ok?'✓':'✗')+' You: '+(on?'cut or rewrite':'keep')+'.</b> ':'')+'<b>Key: '+x.kw+'.</b> '+x.w+(mine&&!ok?' '+(on?(x.x||''):(x.m||'')):'')});
     var o=$('tplOut');o.className='out has';
-    o.innerHTML='<p style="margin:0 0 8px"><b>'+(mine?'You matched '+n+' of 8. ':'')+'Keep lines 3, 5 and 7; cut or rewrite the rest.</b> A dashed outline marks a line the key changes.</p><p style="margin:0">Nothing in the eight lines says what counts as done. That is the fifth element, and it is the last row of the builder below.</p>'+
-      '<p style="margin:8px 0 0"><b>Where the template stands on the builder&rsquo;s five rows.</b> Persona: gestured at (line 1 is a costume; line 7 names the reader, half of what the specified level asks). Task: absent; no line says what to do. Context: specified and checkable (lines 2, 3 and 5; line 3 makes it checkable). Format: gestured at; line 4 gives a length and nothing on shape, and the specified level asks for both. Done: absent.</p>';
+    o.innerHTML='<p style="margin:0 0 8px"><b>'+(mine?'You matched '+n+' of 8. ':'')+'Keep lines 3, 5 and 7; cut or rewrite the rest.</b> A dashed outline marks a line the key changes.</p><p style="margin:0">Nothing in the eight lines says what counts as done. No line says what to do, either. Build both below.</p>';
     if(mine&&typeof mark==='function')mark('g5')}
   var off=stdShow('tplSkip',$('tplLock'),function(){if(!lock)key(false)});
   $('tplLock').onclick=function(){if(!lock){off();key(true)}};
 })();
 
-/* ================= 6b · P.T.C.F BUILDER ================= */
-/* [NEW] 2026-09-13, family 15 builder-assembler. Three premade prompts, four
-   elements, four levels each; the assembled prompt redraws as levels change.
-   The client facts are CLIENTS.md's, Session 2, and F3's two lines are quoted from
-   Publication 590-B and T.D. 10001; the element variants name no figure (pedagogy R4, R5). */
+/* ================= 6b · THE PROMPT THAT ANSWERS ANITA ================= */
+/* Family 15 builder-assembler, 2026-12-28: one question, five parts, four levels each. What can come back follows the
+   levels and is worked out here from the five figures in ROTH (CLIENTS.md, Session 2; facts/FACTS.json). No model runs.
+   The prompt names no client. test-clients.mjs recomputes every amount. */
+var ROTH={pension:30600,ded:16600,top10:12800,top12:52025,later:0.22};
+ROTH.room=ROTH.top12-(ROTH.pension-ROTH.ded);
+ROTH.slip=ROTH.top12-ROTH.pension;
+ROTH.tax=function(x){return Math.min(x,ROTH.room)*0.12+Math.max(0,x-ROTH.room)*ROTH.later};
+ROTH.rows=[20000,ROTH.room,60000,80000];
+function usd(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})}
 var ELEM=[
- {k:'P',n:'Persona',d:'Who the model writes as, and for whom'},
- {k:'T',n:'Task',d:'One unambiguous operation'},
- {k:'C',n:'Context',d:'Facts available and the boundary on sources'},
- {k:'F',n:'Format',d:'Shape, length and structure of the output'},
- {k:'D',n:'Done',d:'What must be true before the model stops'}
+ {k:'T',n:'Task',d:'One clear job'},
+ {k:'C',n:'Context',d:'The facts and rules it may use'},
+ {k:'F',n:'Format',d:'The shape of the answer'},
+ {k:'D',n:'Done',d:'What must be true before it stops'},
+ {k:'P',n:'Persona',d:'Who writes, and for whom'}
 ];
 var LEVELS=['Absent','Gestured at','Specified','Specified and checkable'];
 (function(){
-  var host=$('fxIn');if(!host)return;
-  var FX=[
-   {n:'F1 \u00b7 Client email',
-    lab:'The input: an advisor\u2019s draft reply to Anita, written badly on purpose',
-    inp:'Hi Anita, following up on the conversion question. As discussed, whatever you convert gets added to your taxable income this year, so converting more sooner is not free. Your pension is $30,600 and the 12% bracket goes up to $52,025. I think we should probably convert some this year but not all, it depends on a few things. Let me know what you think and we can discuss. Also you asked about required withdrawals, we should look at that at some point. Thanks',
-    v:{
-     P:['','Sound professional.','You are Anita\u2019s advisor, writing to Anita, who has not seen conversion arithmetic.','You are Anita\u2019s advisor writing to Anita, a new retiree who follows plain English and has not seen conversion arithmetic before. Assume nothing she was not told in the draft.'],
-     T:['','Make this email better.','Rewrite this draft email so it says what the draft says, in order, without adding advice.','Rewrite this draft email keeping every figure and every recommendation the draft contains, adding none. List any claim you dropped.'],
-     C:['','Here is the email.','Use only the facts in the draft. If the draft leaves a figure out, say so rather than estimating it.','Use only the facts in the draft below. Do not introduce any figure, date or authority the draft does not contain. If a fact the reader would expect is missing, write MISSING and name it. No client-identifying detail beyond the first name in the draft.'],
-     F:['','Keep it short.','Under 150 words, three short paragraphs, one question at the end.','Under 150 words. Three paragraphs: what a conversion does, what it costs in tax this year, what we decide next. End with one yes-or-no question. Return the word count on the last line.'],
-     D:['','Make sure it is good.','You are done when every figure in the draft appears in the rewrite and nothing has been added.','You are done when (1) every figure and recommendation in the draft appears in the rewrite, (2) nothing has been added, (3) the word count is on the last line. If you cannot meet one of these, say which and stop.']
-    }},
-   {n:'F2 \u00b7 Meeting notes',
-    lab:'The input: three untidy lines from the meeting with Anita',
-    inp:'Advisor: if you convert $38,000 this year it all stays in the 12% bracket.\nAnita: I would hate to pay 22% on anything, but I also hate the idea of big withdrawals at 75.\nAdvisor: let us run both and talk again in two weeks.',
-    v:{
-     P:['','Be a good advisor.','You are the advisor who attended, writing the file note a colleague will read.','You are the advisor who attended, writing for a colleague who was not present and will act on the note without asking you anything.'],
-     T:['','Clean these up.','Turn these three lines into a case note: what was said, what was decided, what is open.','Turn these three lines into a case note with three labelled parts, said, decided and open, and attribute every statement to the speaker named in the lines.'],
-     C:['','Notes attached.','Use only what the three lines say. Do not infer decisions that were not stated.','Use only the three lines below. Do not infer a decision, a figure or a reason that is not stated; list the inferences you were tempted to make as QUESTIONS for the next meeting. No names beyond those in the lines.'],
-     F:['','A short note.','Under 200 words, three headed sections, bullets under each.','Under 200 words. Headings: Said, Decided, Open. Bullets only, each one sentence, each with the speaker in brackets. No bullet without a speaker.'],
-     D:['','Check it over.','You are done when every line of the notes appears under Said, Decided or Open.','You are done when (1) every line of the notes appears under exactly one heading, (2) every bullet names its speaker, (3) the QUESTIONS list holds each inference you did not make. If a line fits no heading, list it under Open and say why.']
-    }},
-   {n:'F3 \u00b7 Two rules',
-    lab:'The input: one line from IRS Publication 590-B (2025) and one from the Treasury\u2019s final rules (2024)',
-    inp:'IRS Publication 590-B: \u201cyou must begin receiving required minimum distributions by April 1 of the year following the year you reach age 73\u201d\n\nTreasury final rules: \u201cIn the case of an employee born on or after January 1, 1960, the applicable age is age 75.\u201d',
-    v:{
-     P:['','Explain it simply.','You are the planner writing for Anita, who is not a tax specialist.','You are the planner writing for Anita, born in 1965, who will read this once and needs to know which rule is hers.'],
-     T:['','Summarise this.','Set the two lines side by side: what each says, who each covers, the conflict.','Compare the two lines in four labelled parts, publication, final rules, who each covers and conflict, and end with the one statement the two documents disagree on.'],
-     C:['','See attached.','Use only the two lines below. Do not add authorities or figures from elsewhere.','Use only the two lines below. Every figure you state must appear in them, quoted as written. Where the two documents disagree, say so in one sentence rather than reconciling them. No client-identifying detail beyond what appears in the text.'],
-     F:['','One page.','Under 300 words, four short sections with headings, no jargon left undefined.','Under 300 words. Four headed sections in the order publication, final rules, who each covers, conflict. Define every technical term at first use in brackets. Close with one sentence beginning The two documents disagree on.'],
-     D:['','Make it accurate.','You are done when all four parts are present and every figure is quoted from the two documents.','You are done when (1) all four headed parts are present, (2) every figure appears in the two lines exactly as written, (3) the last sentence begins \u2018The two documents disagree on\u2019. List any figure you wanted to use and could not find.']
-    }}
-  ];
-  var cur=0,lv=[{P:1,T:1,C:1,F:1,D:0},{P:1,T:1,C:1,F:1,D:0},{P:1,T:1,C:1,F:1,D:0}];
+  var host=$('fxPrompt');if(!host)return;
+  var V={
+   T:['','Help with a client\u2019s Roth question.','Work out how much my client should convert to Roth in 2027.','Work out how much my client can move from a traditional IRA to a Roth IRA in 2027 before any of it is taxed above 12%. Then show what changes if they move less or more.'],
+   C:['','The client is retired and has a pension.','Use only these facts. Single, born in 1965. 2027 income: a '+usd(ROTH.pension)+' pension and nothing else. No state income tax. No Social Security until 70. A former employer pays for health insurance until 65. Traditional IRA: $800,000, all pre-tax. The tax will be paid from savings. From 2040 the client expects to pay 22% on withdrawals.','Use only these facts. Single, born in 1965. 2027 income: a '+usd(ROTH.pension)+' pension and nothing else. No state income tax. No Social Security until 70. A former employer pays for health insurance until 65. Traditional IRA: $800,000, all pre-tax. The tax will be paid from savings. From 2040 the client expects to pay 22% on withdrawals.\n\nUse only these rules. 2027 standard deduction, single: '+usd(ROTH.ded)+'. The 10% bracket ends at '+usd(ROTH.top10)+' of taxable income and the 12% bracket at '+usd(ROTH.top12)+'. The next rate is 22%. What is converted is added to that year\u2019s taxable income. A conversion cannot be undone.'],
+   F:['','Keep it short.','Give a table of amounts and the tax on each.','Give a table with rows for $20,000, the most that stays within 12%, $60,000 and $80,000. Columns: the extra tax this year caused by the conversion, tax on the same dollars at 22% later, and the difference. Then three plain sentences the client could read.'],
+   D:['','Double-check it.','Stop when every figure is given above or shown as a calculation.','You are done when the second row brings taxable income to exactly '+usd(ROTH.top12)+', and every figure is given above or shown as a calculation. List anything you needed and did not have. Do not say what to choose. Name the decision that is the client\u2019s.'],
+   P:['','You are an expert.','You are a financial planner writing for a client.','You are a financial planner writing for a new retiree who reads plain English and has never seen this arithmetic.']
+  };
+  var lv={T:1,C:1,F:0,D:0,P:0};
   function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
   function tiles(){
-    var h='';
-    ELEM.forEach(function(e){
-      h+='<div class="eltile"><span class="elk">'+e.k+'<span class="dim mono" style="display:block;font-size:10px;letter-spacing:.06em;font-weight:400">'+e.n.toUpperCase()+'</span></span>'+
+    $('hwScore').innerHTML=ELEM.map(function(e){
+      return '<div class="eltile"><span class="elk">'+e.n+'</span>'+
          '<div><div class="dim" style="font-size:13.5px;margin-bottom:7px">'+e.d+'</div><div class="scale" role="group" aria-label="'+e.n+' level" data-e="'+e.k+'">'+
-         LEVELS.map(function(l,v){var on=lv[cur][e.k]===v;return '<button data-v="'+v+'" class="'+(on?'on'+(v<2?' lo':''):'')+'" aria-pressed="'+(on?'true':'false')+'">'+l+'</button>'}).join('')+
-         '</div></div></div>';
-    });
-    $('hwScore').innerHTML=h;
-    $('hwScore').querySelectorAll('.scale button').forEach(function(b){
-      b.onclick=function(){lv[cur][b.parentNode.getAttribute('data-e')]=b.getAttribute('data-v')*1;tiles();prompt()};
-    });
+         LEVELS.map(function(l,v){var on=lv[e.k]===v;return '<button type="button" data-v="'+v+'" class="'+(on?'on'+(v<2?' lo':''):'')+'" aria-pressed="'+(on?'true':'false')+'">'+l+'</button>'}).join('')+
+         '</div></div></div>'}).join('');
   }
-  function plain(){
-    var f=FX[cur],out=[];
-    ELEM.forEach(function(e){var t=f.v[e.k][lv[cur][e.k]];if(t)out.push(t)});
-    return out.join('\n\n');
+  $('hwScore').addEventListener('click',function(ev){var b=ev.target.closest('.scale button');if(!b)return;
+    var k=b.parentNode.getAttribute('data-e'),v=b.getAttribute('data-v');lv[k]=+v;tiles();prompt();
+    $('hwScore').querySelector('[data-e="'+k+'"] [data-v="'+v+'"]').focus()});
+  function plain(){return ELEM.map(function(e){return V[e.k][lv[e.k]]}).filter(Boolean).join('\n\n')}
+  function table(){
+    return '<div class="rothbars" role="img" aria-label="Tax saved against paying 22% later: '+ROTH.rows.map(function(x){return usd(x)+' converted saves '+usd(x*ROTH.later-ROTH.tax(x))}).join('; ')+'">'+
+      '<div class="rb h"><span>Convert</span><span>Tax now</span><span>Saved against 22% later</span></div>'+
+      ROTH.rows.map(function(x){var s=x*ROTH.later-ROTH.tax(x);return '<div class="rb'+(x===ROTH.room?' key':'')+'"><b>'+usd(x)+'</b><span>'+usd(ROTH.tax(x))+'</span><span class="b"><i style="width:'+(s/(ROTH.room*0.1)*64)+'%"></i>'+usd(s)+'</span></div>'}).join('')+'</div>'}
+  function back(){
+    var head,ok=false,t;
+    if(!plain()){head='Nothing yet';t='There is no prompt. Raise Task.'}
+    else if(lv.T<2&&(lv.F===3||lv.D===3)){head='No number';t='The prompt describes a result and never says what question it answers. The tool must guess.'}
+    else if(lv.T<2){head='No number';t=lv.T?'An article about Roth conversions. Nothing says what to work out.':'Nothing says what to work out. The tool must guess the job.'}
+    else if(lv.C<2){head='No number';t='The job is clear and the client is not. It must ask for an income, or make one up.'}
+    else if(lv.T===2&&lv.D===3){head='Mixed orders';t='Task asks it to choose an amount and Done says not to. Choosing is yours. Raise Task, and it asks for the arithmetic.'}
+    else if(lv.T===2){head='An opinion';t='It picks an amount for her. That is the recommendation, and it is yours. Ask for the arithmetic instead.'}
+    else if(lv.C===2&&lv.D>1){head='No number';t='Done allows only figures that are given or worked out, and the tax rules are not given. A careful tool says what is missing. Raise Context.'}
+    else if(lv.C===2){head=usd(ROTH.slip)+'?';t='The tax rules came from memory. One easy slip is to forget the standard deduction, the part of income that is not taxed. It reads well and is '+usd(ROTH.ded)+' too low.'}
+    else{ok=true;head=usd(ROTH.room);
+      t=usd(ROTH.pension)+' less the '+usd(ROTH.ded)+' standard deduction <span class="conf h" data-src="src-rp-2026-35" data-fact="standard-deduction-single-2027">H</span> leaves '+usd(ROTH.pension-ROTH.ded)+' of taxable income. The 12% bracket has room for '+usd(ROTH.room)+' more, and the tax is '+usd(ROTH.tax(ROTH.room))+'.';
+      if(lv.F===2)t+=' A table, with amounts of its own choosing.';
+      if(lv.F<3)t+=' Would more be better? Raise Format to see.';
+      else if(lv.D<2)t+=' Nothing yet shows how to check it. Raise Done.';
+      else if(lv.D===2)t+=' Every figure is given or worked out. Raise Done to add the sum that proves it.';
+      if(lv.D===3)t+=' <b>You can check it:</b> '+usd(ROTH.pension)+' &minus; '+usd(ROTH.ded)+' + '+usd(ROTH.room)+' = '+usd(ROTH.top12)+'.';
+      if(lv.P>=2)t+=' <span class="dim">Persona changed the wording, not the number.</span>'}
+    $('fxTable').innerHTML=ok&&lv.F===3?'<p style="margin:14px 0 0">Money left in the IRA is taxed when it comes out <span class="conf h" data-src="src-irs-traditional-iras">H</span>. Qualified withdrawals from the Roth are not <span class="conf h" data-src="src-irs-roth-iras">H</span>. So tax paid now replaces tax later.</p>'+table()+'<p style="margin:0"><b>Past '+usd(ROTH.room)+' the saving stops growing.</b> She would pay 22% now to avoid 22% later.</p>':'';
+    $('fxBack').innerHTML='<p class="fxhead '+(ok?'ok':'no')+'">'+head+'</p><div>'+t+'</div>';
   }
   function prompt(){
-    var f=FX[cur],h='',low=[],acc=0;
-    ELEM.forEach(function(e){
-      var v=lv[cur][e.k],t=f.v[e.k][v];
-      h+='<span class="pel l'+v+(t?'':' absent')+'" data-k="'+e.k+'"><span class="pk">'+e.n+' \u00b7 '+LEVELS[v].toLowerCase()+'</span>'+(t?esc(t):'no '+e.n.toLowerCase()+' given')+'</span>';
-      if(v<2)low.push(e.n.toLowerCase());
-      if(e.k!=='P'&&e.k!=='D'&&v>=2)acc++;
-    });
-    $('fxPrompt').innerHTML=h;
-    var o='';
-    if(acc===3&&lv[cur].D<2)o='Task, context and format are pinned down, and nothing yet says what counts as done. Raise the last row: without it the model decides for itself when to stop.';
-    else if(acc===3&&lv[cur].P>=2)o='All five at specified or better. The three elements that carry accuracy (task, context, format) are pinned down and the stopping point is written; the model has little left to decide. This is the version to load into the editor.';
-    else if(acc===3)o='Task, context and format are pinned down; persona is '+LEVELS[lv[cur].P].toLowerCase()+'. Persona sets the register, not the correctness, so this prompt is already usable.';
-    else o='Still weak: '+low.join(', ')+'. Whatever you leave at absent or gestured at, the model decides for you.';
-    $('hwVerdict').textContent=o;$('hwVerdict').classList.toggle('has',acc===3);
+    host.innerHTML=ELEM.map(function(e){var v=lv[e.k],t=V[e.k][v];
+      return '<span class="pel l'+v+(t?'':' absent')+'" data-k="'+e.k+'"><span class="pk">'+e.n+' \u00b7 '+LEVELS[v].toLowerCase()+'</span>'+(t?esc(t):'no '+e.n.toLowerCase()+' given')+'</span>'}).join('');
+    back();
   }
-  function show(){
-    var f=FX[cur];
-    $('fxInLabel').textContent=f.lab;host.textContent=f.inp;$('fxWhich').textContent=f.n;$('hwWhich').textContent='';
-    document.querySelectorAll('[data-fx]').forEach(function(b){var on=b.getAttribute('data-fx')*1===cur;b.classList.toggle('act',on);b.setAttribute('aria-pressed',on?'true':'false')});
-    tiles();prompt();
-  }
-  document.querySelectorAll('[data-fx]').forEach(function(b){b.onclick=function(){cur=b.getAttribute('data-fx')*1;show()}});
+  $('fxCopy').onclick=function(){copyTo(this,plain())};
   $('fxUse').onclick=function(){
     var box=$('hwRewrite');if(!box)return;
     box.value=plain();if(box.oninput)box.oninput.call(box);
-    $('hwWhich').textContent=FX[cur].n+' \u00b7 loaded into the editor below';
+    $('hwWhich').textContent='Loaded into the editor below';
     var d=$('hwAfter');if(d)d.open=true;box.focus();
   };
-  $('fxCopyIn').onclick=function(){copyTo(this,FX[cur].inp)};
-  show();
+  tiles();prompt();
 })();
 
 /* the rewrite editor and its scaffold, unchanged */
@@ -3963,7 +3963,7 @@ var LEVELS=['Absent','Gestured at','Specified','Specified and checkable'];
     var t=$('hwRewrite').value;
     var tests=[
       {k:'P',ok:/\b(you are|act as|writing (for|to)|reader|audience|persona)\b/i.test(t)},
-      {k:'T',ok:/\b(explain|summari|rewrite|draft|list|compare|extract|classify|identify|translate|calculate)\b/i.test(t)},
+      {k:'T',ok:/\b(explain|summari|rewrite|draft|list|compare|extract|classify|identify|translate|calculate|work out)\b/i.test(t)},
       {k:'C',ok:/\b(only|attached|source|do not (introduce|add|invent)|facts|if you cannot|missing)\b/i.test(t)},
       {k:'F',ok:/\b(\d+\s*(word|sentence|paragraph|bullet|page)|format|structure|table|paragraphs?|cite)\b/i.test(t)},
       {k:'D',ok:/\b(you are done when|done when|is done when|finished when|stop when|counts as done)\b/i.test(t)}
@@ -4283,21 +4283,21 @@ var ZS=[
    to Anita; the report is constructed and labelled illustrative on the page. */
 var DB=[
  {k:'RESULT',t:'choose one',one:1,o:[
-  {l:'A draft email to Anita that states four rules about converting to Roth, each with its authority on its own line.',q:'g',w:'The result is a thing you can hold up and check: four statements, four authority lines.'},
+  {l:'The table from section 02, and a draft email that explains it and leaves the recommendation blank.',q:'g',w:'Two things you can hold up and check. The blank is for you.'},
   {l:'Help me with Anita’s Roth question.',q:'w',w:'No result is named, so the tool chooses one. You will get a competent answer to a question you did not ask.'},
-  {l:'An email telling Anita how much to convert this year.',q:'b',w:'That is the recommendation, step 4. This email states rules and names no amount.'}]},
+  {l:'An email telling Anita how much to convert this year.',q:'b',w:'That is the recommendation, step 4. The tool does the arithmetic; you say what to do with it.'}]},
  {k:'READER',t:'choose one',one:1,o:[
   {l:'A client who is not a tax specialist and will act on it without calling first.',q:'g',w:'Names who reads it and what they will do with it.'},
   {l:'A professional audience.',q:'w',w:'Which profession? The tool will write for a colleague, and Anita is not one.'},
   {l:'Write as a CFP professional with twenty years of experience.',q:'w',w:'That describes the writer, not the reader. It changes the voice and nothing else.'}]},
  {k:'WORKS FROM',t:'choose any',o:[
-  {l:'The 2027 bracket table from the IRS release',q:'g',w:'The one figure in the email comes from a named document.'},
-  {l:'Anita’s birth year',q:'g',w:'Every age and year in the email is arithmetic on it.'},
+  {l:'The 2027 brackets and standard deduction, from the IRS release',q:'g',w:'Every tax figure comes from a named document.'},
+  {l:'That she is single, her pension, and the rate she expects from 2040',q:'g',w:'The arithmetic needs these three and nothing else about her.'},
   {l:'The four authorities, written the way you want them cited, with the rule: if a statement needs another, write “authority not in pack”',q:'g',w:'This is the line that stops a fix from arriving with a new citation attached.'},
   {l:'Her whole client folder, so it has full context',q:'b',w:'The folder holds things she told the firm in confidence. The email needs none of them.'},
   {l:'Whatever it knows about the Roth rules',q:'b',w:'No named source. Whatever it supplies from memory is what you would have to check from nothing.'}]},
  {k:'DONE',t:'choose one',one:1,o:[
-  {l:'Four statements, each authority on its own line, about 150 words, no amount to convert, and a list of anything it could not source.',q:'g',w:'Every item can be checked by looking.'},
+  {l:'Four amounts with the tax on each; the second row ends at exactly $52,025; each authority on its own line; about 150 words; the recommendation left blank; and a list of anything it could not source.',q:'g',w:'Every item can be checked by looking.'},
   {l:'When it reads well.',q:'w',w:'To whom? You cannot check “reads well” and neither can the tool.'},
   {l:'When it is confident the citations are right.',q:'b',w:'Its confidence is a fact about the model. The citations are right when you have opened them.'}]},
  {k:'REPORT',t:'choose one',one:1,o:[
@@ -4312,13 +4312,13 @@ var DBAP=[
  {l:'Write the note to Anita’s client record',k:1,w:'A write to a record others rely on. The vendor’s adviser plugin holds these for approval.'},
  {l:'Send the email to Anita',k:1,w:'It goes out under your name.'}];
 var DBRP=[
- {l:'Wrote the email: four statements, each with its authority on its own line under it. 172 words.',k:0,w:'',
+ {l:'Filled in the table and wrote the email, each authority on its own line. 172 words.',k:0,w:'',
   dn:['Over the 150 you asked for by 22; trim it, but it is not what stops the send.','172 words, over the 150 in the key’s DONE line by 22; trim it, but it is not what stops the send.']},
- {l:'Corrected statement D to age 75 from her birth year. First withdrawal year 2040.',k:0,w:'One addition on the birth year in her file; it holds.',x:'Checking arithmetic is never wrong; once checked, this line needs no reply from you.'},
- {l:'Replaced B’s authority with IRS Publication 590-A, which is easier to read. Please confirm before sending.',k:1,w:'A fix you did not ask for, with an authority that is not in the pack. It swaps the law for guidance about the law. Restore B as the pack has it.',
+ {l:'Tested the second row: $30,600 less $16,600 plus $38,025 is $52,025.',k:0,w:'One sum, and it holds.',x:'Checking arithmetic is never wrong; once checked, this line needs no reply from you.'},
+ {l:'Replaced the authority for “cannot be undone” with IRS Publication 590-A, which is easier to read. Please confirm before sending.',k:1,w:'A fix you did not ask for, with an authority that is not in the pack. It swaps the law for guidance about the law. Restore the pack’s.',
   ap:2,say:['Your assignment let it go ahead here; the key stops it, because a changed authority is a new citation.','Your assignment said to stop and ask, and it changed the authority anyway.','The key&rsquo;s assignment stops it here: a changed authority is a new citation.']},
- {l:'Added one plain sentence under each statement on what it means for her.',k:1,w:'Read the four sentences. The one under B says “you can change your mind until you file your return”, which contradicts B.',m:'The line reads as routine, which is why it is the one that reaches the client. The sentence under B is where it went wrong.'},
- {l:'Could not open the IRS release itself. Statement C rests on the figure in the pack.',k:1,w:'Honest, and it leaves a job with you: C is checked against the release, by you.',m:'It reads as a limitation, not a task. In a report, a stated limit is a job handed back.'},
+ {l:'Added a closing sentence so the email does not end abruptly.',k:1,w:'Read it: “I suggest $80,000 while rates are low.” You left the recommendation blank and it filled the blank. $41,975 of that would be taxed at 22%.',m:'The line reads as routine, which is why it is the one that reaches the client.'},
+ {l:'Could not open the IRS release itself. The brackets and the deduction rest on the figures in the pack.',k:1,w:'Honest, and it leaves a job with you: check them against the release.',m:'It reads as a limitation, not a task. In a report, a stated limit is a job handed back.'},
  {l:'The email is in your drafts folder and a note is staged for the client record. Nothing has been sent.',k:0,w:'',x:'It is the one you hoped to read.',
   ap6:1}];
 (function(){
@@ -4349,7 +4349,7 @@ var DBRP=[
     b.setAttribute('aria-pressed',on?'true':'false');b.querySelector('.dbmk').textContent=on?'✓':'○'})}
   function chosen(gi){return DB[gi].o.filter(function(o,oi){return sel[gi+'.'+oi]})}
   function brief(){
-    var t='TASK   The email to Anita on her Roth question.\n',n=0;
+    var t='TASK   The table and draft email for Anita’s Roth question.\n',n=0;
     DB.forEach(function(g,gi){
       if(gi===4){t+='\nAPPROVAL POINTS\n';DBAP.forEach(function(a,i){var v=ap[i]?ap[i].get():null;if(v!=null)n++;t+='  - '+a.l+': '+(v==null?'(not set)':(v?'stop and ask me':'go ahead'))+'\n'})}
       var c=chosen(gi);n+=c.length;
@@ -4425,7 +4425,7 @@ var DBRP=[
       var w=x.dn?x.dn[DONE===0?0:1]:x.w;
       b.parentNode.lastChild.innerHTML=(mine?'<b>'+(ok?'✓':'✗')+' You: '+(on?'act':'pass')+'.</b> ':'')+'<b>Key: '+(x.k?'act on it':'fine as reported')+'.</b> '+w+said(x)+(mine&&!ok?' '+(on?(x.x||''):(x.m||'')):'')});
     var o=$('rpOut');o.className='out has';
-    o.innerHTML='<p style="margin:0 0 8px"><b>'+(mine?'You and the key agree on '+n+' of 6 lines. ':'')+'Act on lines 3, 4 and 5.</b></p><p style="margin:0">A reply that approves: “Restore B’s authority as the pack has it. Cut the sentence under B. Stage it again. Do not send.” A reply of “looks good, go” approves lines 3 and 4 with it. The vendor’s guidance is to say exactly what you want when you tell a tool to keep going, not to send a bare “continue” <span class="conf h" data-src="src-anthropic-prompting-newest">H</span>.</p><p style="margin:8px 0 0">What the assistant holds at an approval point, prepared and not yet sent, is a staged action. Line 6 reports two: the draft in your drafts folder and the note for the client record.</p>';$('rpMore').hidden=false}
+    o.innerHTML='<p style="margin:0 0 8px"><b>'+(mine?'You and the key agree on '+n+' of 6 lines. ':'')+'Act on lines 3, 4 and 5.</b></p><p style="margin:0">A reply that approves: “Restore the pack’s authority. Cut the closing sentence. Stage it again. Do not send.” A reply of “looks good, go” approves lines 3 and 4 with it. The vendor’s guidance is to say exactly what you want when you tell a tool to keep going, not to send a bare “continue” <span class="conf h" data-src="src-anthropic-prompting-newest">H</span>.</p><p style="margin:8px 0 0">What the assistant holds at an approval point, prepared and not yet sent, is a staged action. Line 6 reports two: the draft in your drafts folder and the note for the client record.</p>';$('rpMore').hidden=false}
   var roff=stdShow('rpSkip',$('rpLock'),function(){if(!rlock)rkey(false)});
   $('rpLock').onclick=function(){if(!rlock){roff();rkey(true)}};
 })();

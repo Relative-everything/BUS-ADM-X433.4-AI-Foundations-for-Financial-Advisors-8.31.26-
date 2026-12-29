@@ -362,6 +362,10 @@ existing gate touches them** — `verify-migration.mjs` check 16 and
 `validate_lesson.py` V5 both verify the *footer time table*, which sums correctly
 in every lesson and therefore passes.
 
+**In a lesson with the version picker** (Session 1 since 2026-12-28) the same cards are the rows of the side panel, and
+the same two sentences stand in its head and in the lesson's last row. `build-appendix.mjs` writes both forms, and the
+rules read them unchanged.
+
 ### A1 — appendix card minutes match their section
 
 **Asserts.** For every `a.apxcard` in `section.apxdiv`, the minute figure in its

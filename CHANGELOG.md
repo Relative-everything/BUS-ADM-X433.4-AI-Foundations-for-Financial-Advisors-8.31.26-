@@ -10,6 +10,59 @@ Format: `## YYYY-MM-DD` with changes grouped by session.
 
 ---
 
+## 2026-12-29 · Sessions 1 and 2: the core lesson answers the client
+
+Records in `docs/changes/2026-12-29-client-solved-by-core/`; decisions D-560 to D-566. The pages before this work are at
+commit `574bd0f`. Sessions 3, 5 and 4 follow once these two have been played.
+
+### Session 2
+
+- Anita's question, how much to move to a Roth account this year, is now answered in four steps: the rules (01), the number
+  (02), the assignment (04) and the check (05). A small strip at the end of each of those sections shows which are done.
+- The prompt workshop builds one prompt for her question. Raising each of the five parts changes what comes back: no number,
+  an opinion, a wrong figure from memory, then $38,025 with a sum that can be checked. The results are worked out on the
+  page and labelled so; no model runs. The three practice inputs it replaces are in `docs/content-bank/session-2.md`.
+- The delegation task hands over the table and the draft email, with the recommendation left blank. One line of the report
+  hides that the tool filled it in.
+- The full answer moved from section 01 to the end of section 05, after the citations
+  and the three IRS figures behind the table are checked.
+- Her file no longer lists a Roth balance, which no step used, and says the traditional IRA is all pre-tax.
+
+### Session 1
+
+- The closing check asks for Frances's answer first, then what a model's version of it could not settle, and why.
+
+### Rules and checks
+
+- PEDAGOGY 5.8: two to four core sections each give one piece of the client's answer. A client has 8 to 10 lines.
+- `test-clients.mjs` works out the workshop's table, its wrong figure and the order of the steps, and fails if the first
+  section gives the answer away.
+- Added from the IRS: the end of the 10% bracket for 2027, and how traditional and Roth withdrawals are taxed.
+
+## 2026-12-29 · Session 1's versions and appendix, always in reach
+
+Records in `docs/changes/2026-12-28-version-picker/`; decisions D-540 to D-549. The page before this work is at commit
+`1f08580`. Sessions 2 to 5 are unchanged.
+
+### Session 1
+
+- Core, Standard and Advanced stay in the top bar, each with its minutes: 60, 93 and 102. They were a row more than three
+  screens down the page. On a phone or a narrow window, one button shows the version in use and opens the choice.
+- A new Appendix button opens a panel that lists the ten optional sections under the core section each one follows, with an
+  Add button for each. One section can now be added on its own, and its card turns green. The panel adds up the minutes.
+- The ten can be dragged into another order, or under another core section, by the three lines at the left of each. The lesson
+  and the outline follow at once, and "Reset order" puts them back. A reload also brings back the first order.
+- Every appendix section has a head that says it is optional and how long it takes, and a "Take out" button.
+- The appendix can also be opened from the outline and from a "Go further" row at the end. The closed row in the middle of
+  the lesson and the three time tiles are gone; the minutes are in the bar.
+- With Terms and sources open on a laptop, the scenes are no longer cut off at the left: the outline steps aside while
+  that panel is open.
+- No section was rewritten, moved, added or cut.
+
+### Rules and checks
+
+- New check, `scripts/test-picker.mjs`: every button, switch, link and "Take out", at desktop and phone width.
+
 ## 2026-12-28 · Session 1 shows right, wrong and why
 
 Records in `docs/changes/2026-12-28-right-wrong-and-why/`; decisions D-506 to D-516. The page before this work is at

@@ -56,6 +56,8 @@ Sessions 2 to 5 have a new client in `sCase` and the sections that use one. The 
 | 4 | Luis Ortega: what would you do? | The file carries no name and still points to him: one trade, one town |
 | 5 | Ellen and James Park: do we have enough? | The words read well. The years depend on one number nobody stated |
 
+Since 2026-12-29 the core sections of Sessions 1 and 2 also build the client's answer in steps (PEDAGOGY 5.8). The steps sit under the scenes and change no familiar thing: Session 1 in `sCase`, `s9` and `s15`; Session 2 in `sCase`, `s6b`, `sDel` and `s10`.
+
 ## Session 2
 
 | Section | Familiar thing | AI idea | The learner | Breaks at | Status |

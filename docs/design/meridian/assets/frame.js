@@ -15,8 +15,8 @@ var Frame=(function(){
   function renderer(){if(gl!==undefined)return gl;
     try{gl=new T3.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});gl.shadowMap.enabled=true;gl.shadowMap.type=T3.PCFShadowMap}catch(e){gl=null}
     return gl}
-  function measure(F){var root=document.documentElement,vw=root.clientWidth,vh=window.innerHeight,wide=vw>=1100&&document.body.classList.contains('has-outline'),
-      side=wide?parseFloat(getComputedStyle(root).getPropertyValue('--outline-w'))||0:0,room=vw-side,w=room<700?room:Math.min(1240,room-40),
+  function measure(F){var root=document.documentElement,vw=root.clientWidth,vh=window.innerHeight,pad=getComputedStyle(document.body),
+      room=vw-(parseFloat(pad.paddingLeft)||0)-(parseFloat(pad.paddingRight)||0),w=room<700?room:Math.min(1240,room-40),
       big=F.el.hasAttribute('data-signature'),h=room<700?Math.max(500,Math.min(vh*.86,740)):Math.max(520,Math.min(vh*(big?.88:.78),big?900:780));
     F.el.style.setProperty('--frw',w+'px');F.el.style.setProperty('--frh',Math.round(h)+'px');F.el.style.setProperty('--frs',Math.round(h*(room<700?.46:.42))+'px')}
   function Frame(id,o){
