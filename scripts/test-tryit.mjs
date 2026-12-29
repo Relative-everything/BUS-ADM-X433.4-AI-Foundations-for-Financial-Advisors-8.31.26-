@@ -51,8 +51,8 @@ for (const [lesson, want] of Object.entries(WANT)) for (const phone of [false, t
   for (const f of found) {
     const w = want[f.id] || [], T = `#try-${f.id}`, me = at + f.id + ': ';
     ok(f.sec === w[0] && f.core, me + 'its section', f.sec); ok(f.scene === w[1] && f.after, me + 'it follows its scene', [f.scene, f.after]);
-    ok(!f.open && f.line === 'Try it out in Claude', me + 'closed, it shows one line', f.line); ok(!f.task, me + 'it is no outline task');
-    ok(f.pred >= 2 && f.pred <= 3, me + 'two or three predictions', f.pred); ok(f.prompts.length >= 1 && f.prompts.length === f.copies, me + 'a Copy for each prompt', [f.prompts.length, f.copies]);
+    ok(!f.open && /^Try it out in Claude: [^?]{4,40}\?$/.test(f.line), me + 'closed, it shows one line that asks its question', f.line); ok(!f.task, me + 'it is no outline task');
+    ok(f.pred >= 2 && f.pred <= 4, me + 'two to four predictions', f.pred); ok(f.prompts.length >= 1 && f.prompts.length === f.copies, me + 'a Copy for each prompt', [f.prompts.length, f.copies]);
     ok(f.links.length === 1 && f.links[0][0] === 'https://claude.ai/new' && f.links[0][1] === '_blank' && /noopener/.test(f.links[0][2]), me + 'one link, to a new Claude chat, in a new tab', f.links);
     ok(f.i === 1 && f.why.length === 1 && f.why[0] <= 40, me + 'one reason of 40 words at most', f.why); ok(f.fb === 1 && f.rs === 1, me + 'a fallback and a reset', [f.fb, f.rs]);
     ok(/firm.s policy decides/.test(f.note), me + 'the line on real clients', f.note);

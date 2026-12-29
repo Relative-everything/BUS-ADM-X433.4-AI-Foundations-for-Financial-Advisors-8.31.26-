@@ -819,7 +819,7 @@ the element ids the call layer binds are the same in both:
 | Fence | Where in the file | What |
 |---|---|---|
 | `LMSTYLE:BEGIN v1` | After `/* STYLE:END */`, so the sweep never touches it | Console CSS |
-| `LMBOX:BEGIN v2` | First child of `.wrap` | Console markup |
+| `LMBOX:BEGIN v2` | Session 1: in section 03 (`#s9`), above its key line, where the birthday task uses it (moved 2026-12-29, bytes unchanged). Session 4: first child of `.wrap` | Console markup |
 | `LM:BEGIN v3` | Inside the main IIFE, after the `all()` helper (Session 4 defines `all()` and `el()` just above the block) | Call layer |
 
 Page-specific wiring lives under a `LIVE HOOKS, page-specific` comment near the

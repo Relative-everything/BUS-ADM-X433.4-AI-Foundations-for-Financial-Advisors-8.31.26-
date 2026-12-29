@@ -63,6 +63,10 @@ const closing = async () => { const p = await open(b, 1366, 800);
   for (const [path, want, not] of [[[0, 0, 0, 0, 0, 0], /false/, /true sentence/i], [[1, 2, 1, 1, 1, 1], /true sentence/i, /false/], [[2, 0, 0, 0, 0, 0], /nothing on the river checked/, /it is false|true sentence/i]]) {
     for (const k of path) await tap('#s2dist .drow', k); t = await live('canoe'); say(want.test(t) && !not.test(t), 'canoe, path ' + path.join('') + ': ' + t); await tap('#fr-canoe .rs'); }
   await see(p, 'shelf'); await tap('.sf-b', 5); t = await live('shelf'); say(/Desk lamp/.test(t.split('|')[1]), 'shelf: the comment names the object just chosen: ' + t);
+  /* the discussion opens one step at a time, and the bill leads its result (golden reference, 2026-12-29) */
+  const shown = s => p.$eval(s, e => !!e.getClientRects().length);
+  await tap('#vote1 .vopt'); await tap('#toDefence'); say(await shown('#defencePanel') && !await shown('#compPanel') && !await shown('#vote2Panel'), 'discussion: the lock opens the defenses and nothing after them');
+  await tap('#toComp'); say(await shown('#compPanel') && !await shown('#vote2Panel'), 'discussion: the complication opens before the second vote'); await tap('#toVote2'); say(await shown('#vote2Panel'), 'discussion: then the second vote');
   await p.context().close(); };
 const jobs = [...WIDTHS.map(w => () => width(w)), first, ...(S === 'session-1' ? [closing] : [])];
 await Promise.all([0, 1, 2].map(async () => { while (jobs.length) await jobs.shift()(); }));
