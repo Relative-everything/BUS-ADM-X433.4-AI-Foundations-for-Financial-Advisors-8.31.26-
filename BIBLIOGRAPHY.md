@@ -5,7 +5,7 @@ the next run overwrites it.** To change an entry, change `SOURCES.md`. To change
 a reference count, change where the corpus cites the source — the counts here are
 read off the chips, never typed.
 
-**193 works, 794 references across 6 lessons.** 168 are
+**194 works, 796 references across 6 lessons.** 169 are
 cited by at least one claim; 25 are listed by a lesson without carrying a
 chip, and the reason each is exempt — or is not — is in the second table.
 
@@ -1292,6 +1292,25 @@ The Meta AI app's Discover feed showed conversations people had shared with a Sh
 | Cited in | S4 `#sDF` · S4 `#sCR` |
 
 In early 2020 a branch manager of a Japanese company in Hong Kong received a call from a voice he recognised as the director of his parent business; criminals had "cloned the voice of a company director in the U.A.E. to steal as much as $35 million", backed by emails from the director and a hired lawyer about an acquisition; the figure is an upper bound from a court document in which the UAE sought US investigators' help.
+
+### Brown, T., Mann, B., Ryder, N., et al.
+
+**Language Models are Few-Shot Learners**  
+`src-brown-few-shot` · evidence
+
+| | |
+|---|---|
+| Author | Brown, T., Mann, B., Ryder, N., et al. |
+| Publisher | arXiv:2005.14165v4, sections 1 and 2 |
+| Link | <https://arxiv.org/abs/2005.14165> |
+| Published | 2020-05-28 |
+| Last retrieved | 2026-12-29 |
+| Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
+| Confidence | H |
+| **Total references** | **2** |
+| Cited in | S2 `#sZ` ×2 |
+
+The definitions of zero-shot, one-shot and few-shot prompting. The FACTS record is zero-shot-definition.
 
 ### Brynjolfsson, E., Li, D., & Raymond, L.
 

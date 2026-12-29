@@ -116,7 +116,7 @@ python3 scripts/restyle_sweep.py <repo> --assets <repo>/docs/design/meridian/ass
 ```
 
 Then the in-repo battery from the repo root, every one exiting 0 (`NODE_PATH=$(npm root -g)`):
-`build-clients --check`, `build-lesson-kit --check`, `test-clients`, `test-reset` (and `test-reset phone`), `test-marks` (and `test-marks phone`), `test-picker`, `test-tryit`, `build-appendix --check`,
+`build-clients --check`, `build-lesson-kit --check`, `test-clients`, `test-reset` (and `test-reset phone`), `test-marks` (and `test-marks phone`), `test-picker`, `test-tryit`, `test-source-links`, `build-appendix --check`,
 `build-outline --check`, `build-scene --check`, `test-scene`, `test-frame-scroll`, `test-play`, `test-lesson-scenes`, `verify-scenes`, `build-handouts --check`,
 `build-readings --check`, `build-sources --check`, `inject-sources --check`,
 `build-bibliography --check`, `build-unsourced --check`,
@@ -521,8 +521,15 @@ NODE_PATH=$(npm root -g) node docs/design/meridian/test-outline.mjs   # the beha
 | What | Where it comes from | Where it lands |
 |---|---|---|
 | The script | `docs/design/meridian/assets/outline.js` | `<!-- OUTLINE:BEGIN v2 ... -->` to `<!-- OUTLINE:END v2 -->`, just before the page's own `</body>` (before `</html>` in `session-5`, which never closes its body), byte-identical in all six |
+| The source links | `docs/design/meridian/assets/source-links.js` | `<!-- SRCLINKS:BEGIN v1 ... -->` to `<!-- SRCLINKS:END v1 -->`, straight after the outline, byte-identical in all six |
 | The commit markers | `docs/design/meridian/outline-commits.json`, one entry per `data-task` | `data-commit` on a control that is in the markup; `data-commit-in="<selector>"` on the task root when a page script builds the control; `data-commit-needs` beside either |
 | The bar | nothing | an empty `<div id="topbar" data-outline-bar></div>` first in `<body>` on sessions 3 to 5, which float their controls and had no bar; `outline.js` writes the page's `<title>` into it |
+
+**A confidence tag is a link to its source** (2026-12-29). `source-links.js` reads `data-src` on each `.conf` tag and, on a
+click or Enter, opens the side panel at the list item with that id, with a "Back to the tag" button. Write the tag as before,
+`class="conf h"` with a `data-src` that `SOURCES.md` lists for the lesson, and the link is there, also for a tag a page script draws
+later. A tag inside a button works by click or tap only, so keep new tags out of buttons (DW-363). `scripts/test-source-links.mjs`
+clicks every tag and fails on one that names no source.
 
 Rules for changing it:
 

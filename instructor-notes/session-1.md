@@ -24,7 +24,7 @@ Every section, same moves: read the literal title aloud, set the task before the
 
 Frances Doyle is 74 and has $40 million. She asks one thing: what will the tax bill be, and can we shrink it? The room needs no preparation; her whole file is ten bullets under the scene. She is invented.
 
-- 1 min: the car first. Eight facts on the curb, three fit. Ask the room which three most change the bill, load them in that order, and shut the hatch. Let the empty curb sit for a few seconds: a summary looks like that too.
+- 1 min: the car first. Eight facts on the curb, three fit. Ask the room which three most change the bill, load them in that order, and click the trunk to shut it. Let the empty curb sit for a few seconds: a summary looks like that too. Click the trunk again: it opens with each box marked, and any that were missed are red on the curb.
 - 1 min: read the ten bullets aloud. Two of the facts that set the bill are easy to miss: she is divorced, so there is one exemption, and she has made no large gifts.
 - 3 min: silent. Everyone sets the slider (0 to $16 million) and may write why their first box leads. "Lock my guess" needs three boxes and a moved slider, and says which is missing. "Show the key without answering" opens the same reveal and earns no outline tick.
 - 1 min: chat waterfall on "go": A under $5 million, B $5 million to $12 million, C over $12 million. Key the counts into the tally under the reveal. This is not a poll.

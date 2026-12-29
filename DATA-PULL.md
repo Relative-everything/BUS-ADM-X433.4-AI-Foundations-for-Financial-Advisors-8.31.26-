@@ -8,8 +8,8 @@ set rather than a reconciliation between two files that will drift the way the
 appendix index drifted. Every row below is derived from a `moving_target` record
 in `SOURCES.md` and from the chips the corpus actually carries.
 
-**91 of 193 works are moving targets, feeding 385 of
-794 references.**
+**91 of 194 works are moving targets, feeding 385 of
+796 references.**
 
 
 ---

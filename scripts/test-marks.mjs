@@ -50,8 +50,8 @@ const inPage = () => {
   window.S = {
     river: { arrive: () => set('#tpT', 4), bad: [[() => set('#tpT', 0.25), 'no']], good: [[() => { set('#tpT', 0.25); go('#rvDoc'); }, 'ok']] },
     hotel: { arrive: () => press('.ht-i', 0, 1), bad: [], good: [] },
-    car: { arrive: () => [0, 1, 4].forEach((i) => press('.cr-b', i)), bad: [[() => { set('#crHatch', 100); set('#crHatch', 0); }, 'ok no no']],
-      good: [[() => { [1, 4].forEach((i) => press('.cr-b', i)); [2, 3].forEach((i) => press('.cr-b', i)); set('#crHatch', 100); set('#crHatch', 0); }, 'ok ok ok']] },
+    car: { arrive: () => [0, 1, 4].forEach((i) => press('.cr-b', i)), bad: [[() => { press('#crTag', 0, 2); }, 'ok no no no no']],   /* loaded: one right, two wrong; on the curb: two missed */
+      good: [[() => { [1, 4].forEach((i) => press('.cr-b', i)); [2, 3].forEach((i) => press('.cr-b', i)); press('#crTag', 0, 2); }, 'ok ok ok']] },
     canoe: { arrive: () => $$('#s2dist .drow')[1].click(), bad: [0, 2, 3, 4].map((i) => [() => fork(i), 'no']), good: [[() => fork(1), 'ok']] },
     desk: { arrive: () => doc(1), bad: [[() => go('#dkAsk'), 'no'], [() => { doc(0); go('#dkAsk'); }, 'no'], [() => go('#dkAsk'), 'no', 1], [() => { doc(3); go('#dkAsk'); }, 'half', 1], [() => { go('#dkAsk'); doc(3); }, '']], good: [[() => { doc(3); go('#dkAsk'); }, 'ok'], [() => { doc(5); go('#dkAsk'); }, 'ok', 1]] },
     shelf: { arrive: () => {}, bad: [0, 1, 2, 3, 4, 6].map((i) => [() => press('.sf-b', i), 'no']), good: [[async () => { for (const i of [5, 2, 0, 4, 3, 1, 6]) { press('.sf-b', i); await w(30); } }, 'ok ok ok ok ok ok ok']] },

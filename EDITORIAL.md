@@ -811,6 +811,9 @@ its source's scope. That needs a reader.
 
 **Regions.** R7.
 
+**The other direction, tag to source,** is `scripts/test-source-links.mjs`: since 2026-12-29 every tag is a link, so one with no
+source, or with a key the page does not list, fails there.
+
 > **POPULATION CORRECTION, 2026-08-25. A footer entry's own terminal chip is no
 > longer counted as a citation of that entry.** The rule built its set of chipped
 > keys over the whole file, so an entry carrying `data-src` pointing at its own

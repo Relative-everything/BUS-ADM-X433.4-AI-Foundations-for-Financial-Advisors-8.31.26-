@@ -2299,6 +2299,24 @@ scope:          758 Boston Consulting Group consultants, about 7% of the firm's 
 used_for.session-5: that on 18 tasks inside the frontier people with AI completed 12.2% more tasks and did them 25.1% more quickly, and that on a task chosen to be outside it they were 19% less likely to produce a correct solution (§03 context bar, bullet and trial card; the evidence card in §05)
 ```
 
+## src-brown-few-shot
+
+```source
+title:          Language Models are Few-Shot Learners
+author:         Brown, T., Mann, B., Ryder, N., et al.
+publisher:      arXiv:2005.14165v4, sections 1 and 2
+link:           https://arxiv.org/abs/2005.14165
+published:      2020-05-28
+last_retrieved: 2026-12-29
+last_verified:
+retrieval_note: Added 2026-12-29 (source links): Session 2's two definition tags named only a FACTS id, so they had no entry to open. Abstract page and PDF read that day. "Few-shot" allows "as many demonstrations as will fit into the model's context window (typically 10 to 100)"; "One-Shot (1S) is the same as few-shot except that only one demonstration is allowed"; "Zero-Shot (0S) is the same as one-shot except that no demonstrations are allowed, and the model is only given a natural language instruction describing the task". Submitted 28 May 2020; v4 22 July 2020.
+confidence:     H
+kind:           evidence
+moving_target:  false
+scope:          The definitions of zero-shot, one-shot and few-shot prompting. The FACTS record is zero-shot-definition.
+used_for.session-2: the definitions of zero-shot, one-shot and few-shot prompting (the labelling task in Appendix B6)
+```
+
 ## src-brynjolfsson
 
 ```source
