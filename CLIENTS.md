@@ -54,7 +54,7 @@ The ten lines on the page, exactly:
 - Anita was born in 1965 and turns 62 in 2027. Single, no children.
 - She retired in December 2026.
 - Pension: $30,600 a year. No other income in 2027.
-- Traditional IRA: $800,000.
+- Traditional IRA: $800,000, all pre-tax.
 - Bank savings: $150,000, enough to pay the tax.
 - She will wait until 70 for Social Security.
 - Her required withdrawals start in 2040.
@@ -72,9 +72,10 @@ saves $3,802.50. The 10% bracket ends at $12,800, below her $14,000, so no conve
 **The slip the builder shows:** forgetting the standard deduction gives $21,425, which is $16,600 too low.
 
 **The steps:** section 01 checks the rules, 02 gets the number, 04 hands over the table and the draft email, 05 checks the
-sources and answers her. The full answer opens only in section 05.
+sources, then the three IRS figures behind the table, and answers her. The full answer opens only in section 05.
 
-**What only she can decide:** whether to stop at the top of 12%, or pay 22% on some of it now.
+**What only she can decide:** whether to count on 22% later. At 22% both ways, converting more than $38,025 saves nothing
+more. If her later rate is higher, converting more starts to pay.
 
 **The wrong citation** (section 01): an email says her withdrawals begin at 73. The section it cites is real. Age 73 is for people
 born from 1951 to 1958. Her first is for 2040, and she may take it as late as 1 April 2041.

@@ -1196,10 +1196,10 @@ body.core-only section.apx,body.core-only .apxonly{display:none}
 .ansline li{margin:0;padding:5px 11px;border:1px dashed var(--line);border-radius:var(--radius-sm);color:var(--muted)}
 .ansline li.on{border:1px solid var(--on);color:var(--ink)}.ansline li.on::before{content:"\2713\00a0";color:var(--on)}
 .fxhead{font-family:var(--font-display);font-size:clamp(28px,4.4vw,40px);line-height:1.05;font-weight:700;margin:0 0 8px;font-variant-numeric:tabular-nums}.fxhead.ok{color:var(--on)}.fxhead.no{color:var(--warn)}
-.rothbars{margin:14px 0}.rb{display:grid;grid-template-columns:84px 96px minmax(0,1fr);gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}.rb.h{font-size:var(--fs-small);color:var(--muted)}
-.rb .b{display:flex;align-items:center;gap:8px}.rb .b i{display:block;height:16px;background:var(--gold)}.rb.key .b i{background:var(--on)}
+.rothbars{margin:14px 0}.rothbars .rb{display:grid;grid-template-columns:84px 96px minmax(0,1fr);gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}.rothbars .rb.h{font-size:var(--fs-small);color:var(--muted)}
+.rothbars .rb .b{display:flex;align-items:center;gap:8px}.rothbars .rb .b i{display:block;height:16px;background:var(--gold)}.rothbars .rb.key .b i{background:var(--on)}
 #fxBack{min-height:128px;margin-bottom:14px}
-@media(max-width:600px){#fxBack{min-height:236px}.rb{grid-template-columns:1fr 1fr}.rb .b,.rb.h span:last-child{grid-column:1/-1}}
+@media(max-width:600px){#fxBack{min-height:236px}.rothbars .rb{grid-template-columns:1fr 1fr}.rothbars .rb .b,.rothbars .rb.h span:last-child{grid-column:1/-1}}
 </style>
 <!-- SCENE:BEGIN v2 generated-by=scripts/build-scene.mjs -->
 <script>
@@ -1394,7 +1394,7 @@ var Play=(function(){
     <li>Anita was born in 1965 and turns 62 in 2027. Single, no children.</li>
     <li>She retired in December 2026.</li>
     <li>Pension: $30,600 a year. No other income in 2027.</li>
-    <li>Traditional IRA: $800,000.</li>
+    <li>Traditional IRA: $800,000, all pre-tax.</li>
     <li>Bank savings: $150,000, enough to pay the tax.</li>
     <li>She will wait until 70 for Social Security.</li>
     <li>Her required withdrawals start in 2040.</li>
@@ -1478,9 +1478,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <div class="panel" id="gloss" data-case-terms>
     <span class="plab">Glossary &middot; the twelve terms this session adds</span>
     <dl class="gloss">
-      <div><dt>Roth conversion</dt><dd>Moving money from a traditional IRA to a Roth IRA. What moves is added to that year&rsquo;s taxable income <span class="conf h" data-src="src-irc-408a">H</span>.</dd></div>
+      <div><dt>Roth conversion</dt><dd>Moving money from a traditional IRA to a Roth IRA. Pre-tax money that moves is added to that year&rsquo;s taxable income <span class="conf h" data-src="src-irc-408a">H</span>.</dd></div>
       <div><dt>Required minimum distribution (RMD); applicable age</dt><dd>The yearly withdrawals the law requires from pre-tax retirement accounts. The applicable age is the age, set by birth year, at which they begin.</dd></div>
       <div><dt>Tax bracket</dt><dd>A slice of taxable income and the rate charged on it. Only the money inside the slice pays that rate.</dd></div>
+      <div><dt>Standard deduction</dt><dd>The part of a year&rsquo;s income that is not taxed. What is left is taxable income.</dd></div>
       <div><dt>Authority: law and guidance</dt><dd>A statute or a regulation is the law itself. An IRS publication or form instruction is guidance about the law, not the law. The IRS tells its own staff that publications <q>should not be cited to sustain a position</q>. <span class="conf h" data-src="src-irm-4-10-7">H</span></dd></div>
       <div><dt>P.T.C.F</dt><dd>Persona, task, context, format: the four parts of a prompt in Google&rsquo;s guide <span class="conf h" data-src="src-google-ptcf">H</span>.</dd></div>
       <div><dt>Done</dt><dd>What must be true before the model stops. This course&rsquo;s fifth part of a prompt.</dd></div>
@@ -1590,7 +1591,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <li>Anita was born in 1965 and turns 62 in 2027. Single, no children.</li>
     <li>She retired in December 2026.</li>
     <li>Pension: $30,600 a year. No other income in 2027.</li>
-    <li>Traditional IRA: $800,000.</li>
+    <li>Traditional IRA: $800,000, all pre-tax.</li>
     <li>Bank savings: $150,000, enough to pay the tax.</li>
     <li>She will wait until 70 for Social Security.</li>
     <li>Her required withdrawals start in 2040.</li>
@@ -1844,6 +1845,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <button class="btn ghost mini" id="fxUse">Load it into the editor</button>
       <span class="mono dim" style="font-size:var(--fs-label)" id="hwWhich"></span>
     </div>
+    <p style="font-size:var(--fs-small);margin:10px 0 0">Anita is invented, so this prompt may go in any tool. With a real client, your firm&rsquo;s policy decides, even when no name is in it.</p>
     <p style="font-size:var(--fs-small);margin:12px 0 0">P.T.C.F is Google&rsquo;s frame. The fifth row, Done, is this course&rsquo;s addition, after OpenAI&rsquo;s description of a clear assignment, which ends with &ldquo;what counts as done&rdquo; <span class="conf h" data-src="src-openai-model-guide-gpt6">H</span>.</p>
   </div>
   </div>
@@ -2274,18 +2276,18 @@ The task is: [paste your task here]<button data-copy="cbWrap">Copy</button></div
 
   <div class="doit">
     <span class="plab">Now answer Anita</span>
-    <p>The table is checked. Write her one sentence: how much, what it costs, and why stop there.</p>
+    <p>Her table still rests on three figures: $16,600, $12,800 and $52,025. Find each in <a class="inl" href="https://www.irs.gov/pub/irs-drop/rp-26-35.pdf">the IRS release</a>, sections 3.01 and 3.15. Then write her one sentence: how much, what it costs, and why stop there.</p>
   </div>
   <details class="fold" id="ceAnswer"><summary>What would you tell her?</summary><div class="foldin">
-    <p>&ldquo;Convert about $38,000 this year. It costs about $4,560 now, against about $8,370 at 22% later.&rdquo;</p>
-    <p>Her pension is $30,600. The standard deduction takes off $16,600 <span class="conf h" data-src="src-rp-2026-35" data-fact="standard-deduction-single-2027">H</span>, which leaves $14,000 of taxable income. The 12% bracket ends at $52,025, so <b>$38,025</b> fits, and the tax on it is <b>$4,563</b>.</p>
+    <p>&ldquo;Convert $38,025 this year: it costs $4,563 now instead of about $8,366 later, and above that you would pay 22% now to avoid 22% later.&rdquo;</p>
+    <p>Her pension is $30,600. The standard deduction takes off $16,600 <span class="conf h" data-src="src-rp-2026-35" data-fact="standard-deduction-single-2027">H</span>, which leaves $14,000 of taxable income. The 12% bracket ends at $52,025, so <b>$38,025</b> fits, and the tax on it is <b>$4,563</b>. Nothing else adds to it: Social Security waits until 70, and her old employer pays for her health insurance.</p>
     <p>Money in the traditional IRA is taxed when it comes out <span class="conf h" data-src="src-irs-traditional-iras">H</span>. Qualified withdrawals from the Roth are tax-free <span class="conf h" data-src="src-irs-roth-iras">H</span>. Converting $80,000 instead costs $13,797.50, because part of it is taxed at 22% <span class="conf h" data-src="src-rp-2026-35" data-fact="bracket-22-single-2027">H</span>, and saves nothing more.</p>
     <p><b>Hers to decide:</b> whether to count on 22%. If her later rate is higher, converting more starts to pay.</p>
   </div></details>
 
   <div class="ansline" data-piece="4"><span>Anita&rsquo;s answer</span><ol><li class="on">the rules</li><li class="on">the number</li><li class="on">the assignment</li><li class="on" aria-current="step">the check</li></ol></div>
 
-  <div class="check" data-gate="g8"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Lock your estimate, send all four citations through the sieves, then answer Anita.</div></div>
+  <div class="check" data-gate="g8"><span class="mk">&middot;</span><div class="ct"><b>Work along</b>Lock your estimate, send all four citations through the sieves, check three figures, then answer Anita.</div></div>
 
 </section>
 
@@ -2563,7 +2565,7 @@ The task is: [paste your task here]<button data-copy="cbWrap">Copy</button></div
     <h4 style="margin-bottom:18px">Sources</h4>
     <ol>
 <!-- SOURCES:BEGIN v1 -->
-<!-- generated by scripts/inject-sources.mjs from SOURCES.md — sha256 5c06c03e43735beeb5dac9f512197d2ef6e67fdb2d6e54669a9a09b172e25675 -->
+<!-- generated by scripts/inject-sources.mjs from SOURCES.md — sha256 f6e805042d1a706130d357fd7df825cde7e32835156bb8c8bd6ac756ec8ab4ef -->
       <li id="src-advisor360-2026">Advisor360. (2026, January 13). <em>2026 Connected Wealth Report</em>. Advisor360, news release on Business Wire. <a href="https://www.businesswire.com/news/home/20260113913247/en/">businesswire.com/news/home/20260113913247/en</a> Retrieved 2026, December 8. Used for: the roughly 3% of advisors who rely on a model's recommendation, set against the adoption share (section 03 and its key, and the discussion card). <span class="conf m" data-src="src-advisor360-2026">M</span></li>
       <li id="src-pricing">Anthropic. <em>Pricing</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/about-claude/pricing">platform.claude.com/docs/en/about-claude/pricing</a> Retrieved 2026, November 14. Other sessions cite other retrievals of this page. Used for: the published Sonnet 5.5, Opus 5.5 and Fable 5.2 input and output rates behind the cost estimator in Appendix B8. <span class="conf h" data-src="src-pricing">H</span></li>
       <li id="src-context-windows">Anthropic. <em>Context windows</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">platform.claude.com</a> Retrieved 2026, December 7. Other sessions cite other retrievals of this page. Used for: Appendix B4, "the rest of the window" in the list of what can differ between two runs: earlier turns, an attached file and a tool result are all part of the context window. <span class="conf h" data-src="src-context-windows">H</span></li>
@@ -2593,7 +2595,7 @@ The task is: [paste your task here]<button data-copy="cbWrap">Copy</button></div
       <li id="src-morningstar" data-nochip="background">Labotka, D. (2025, November). <em>AI for advisors: Enhancing client conversations</em>. Morningstar. <a href="https://www.morningstar.com/business/insights/blog/financial-advisor-ai-conversations">morningstar.com</a> Retrieved 2026, December 8. Used for: assigned reading; no page claim rests on it.</li>
       <li id="src-laplace" data-nochip="background">Laplace, P. S. (1902). <em>A philosophical essay on probabilities</em>. John Wiley &amp; Sons; Chapman &amp; Hall (Truscott &amp; Emory, Trans.; original work published 1814). <a href="https://www.gutenberg.org/ebooks/58881">gutenberg.org/ebooks/58881</a> Used for: assigned reading behind Appendix B3; no measured claim rests on it.</li>
       <li id="src-magesh">Magesh, V., Surani, F., Dahl, M., Suzgun, M., Manning, C. D., &amp; Ho, D. E. (2025). <em>Hallucination-free? Assessing the reliability of leading AI legal research tools</em>. Journal of Empirical Legal Studies, 22(2), 216-242. <a href="https://onlinelibrary.wiley.com/doi/10.1111/jels.12413">onlinelibrary.wiley.com/doi/10.1111/jels.12413</a> Retrieved 2026, December 8. Used for: the 17% to 33% hallucination range for legal research products on 202 queries run in March to May 2024 (section 05). <span class="conf h" data-src="src-magesh">H</span></li>
-      <li id="src-clients"><em>The clients in these lessons</em>. Constructed for this course, BUS ADM X433.4. Used for: Anita Rao and every exercise built on her file: the email in section 01, the three workshop inputs, the seven jobs, the delegation brief and the test clients. Entirely synthetic. Every name, figure, document and family fact is invented. Not based on any client, living or dead. <span class="conf l" data-src="src-clients">L</span></li>
+      <li id="src-clients"><em>The clients in these lessons</em>. Constructed for this course, BUS ADM X433.4. Used for: Anita Rao and every exercise built on her file: the email in section 01, the prompt workshop, the seven jobs, the delegation brief and the test clients. Entirely synthetic. Every name, figure, document and family fact is invented. Not based on any client, living or dead. <span class="conf l" data-src="src-clients">L</span></li>
       <li id="src-onweller-2026">Onweller, H., Lumer, E., Huber, A., Ramchandani, P., Subbiah, V. K., &amp; Feld, C. (2026, May 7). <em>Cited but not verified: Parsing and evaluating source attribution in LLM deep research agents</em>. arXiv preprint 2605.06635. <a href="https://arxiv.org/abs/2605.06635">arxiv.org/abs/2605.06635</a> Retrieved 2026, December 7. Used for: the estimate that opens section 05: link validity above 94% against 39 to 77% factual accuracy, and accuracy falling as tool calls rise; labelled a preprint with the abstract read. <span class="conf m" data-src="src-onweller-2026">M</span></li>
       <li id="src-openai-model-guide-gpt6">OpenAI. (2026, October 2). <em>A model guide for the GPT-6 family</em>. OpenAI. <a href="https://openai.com/index/practical-guide-building-gpt-6/">openai.com/index/practical-guide-building-gpt-6</a> Retrieved 2026, December 7. Used for: "what counts as done", behind the fifth row of the prompt builder (section 02); the four parts of a clear assignment and stated approval boundaries in place of a blanket "always ask" (section 04). <span class="conf h" data-src="src-openai-model-guide-gpt6">H</span></li>
       <li id="src-secure2-107" data-nochip="authority">United States Congress. (2022, December 29). <em>SECURE 2.0 Act of 2022, section 107 (increase in age for required beginning date)</em>. Division T of the Consolidated Appropriations Act, 2023, Pub. L. 117-328. <a href="https://www.govinfo.gov/content/pkg/PLAW-117publ328/html/PLAW-117publ328.htm">govinfo.gov</a> Retrieved 2026, December 8. Used for: named as the authority in statement D of the email and in the planted mis-citation of the citation triage; the birth-year cohorts are chipped to src-td10001.</li>
@@ -3131,7 +3133,7 @@ var S4MADE=0;
 var PTCF={
  P:'You are a CFP\u00ae professional writing to a client who has just retired. She is not a tax specialist and does not want to become one.',
  T:'Explain, at an eighth-grade reading level, what a Roth conversion is, and why the converted amount is taxable in the year of conversion.',
-  C:'Facts you may use: the client was born in 1965, is single and has retired. She has $800,000 in a traditional IRA, $40,000 in a Roth IRA and $150,000 in the bank. She has no state income tax. Do not introduce any other figure. Do not state a conclusion about how much to convert; describe the mechanics only, and mark anything the tax preparer must confirm.',
+  C:'Facts you may use: the client was born in 1965, is single and has retired. She has $800,000 in a traditional IRA and $150,000 in the bank. She has no state income tax. Do not introduce any other figure. Do not state a conclusion about how much to convert; describe the mechanics only, and mark anything the tax preparer must confirm.',
  F:'Output: 200 words or fewer, four short paragraphs, no bullet points, no headers. End with a single sentence listing what she should ask her tax preparer. Flesch-Kincaid grade 8 or lower.'
 };
 function ptcf(){
@@ -3881,8 +3883,8 @@ var LEVELS=['Absent','Gestured at','Specified','Specified and checkable'];
   var host=$('fxPrompt');if(!host)return;
   var V={
    T:['','Help with a client\u2019s Roth question.','Work out how much my client should convert to Roth in 2027.','Work out how much my client can move from a traditional IRA to a Roth IRA in 2027 before any of it is taxed above 12%. Then show what changes if they move less or more.'],
-   C:['','The client is retired and has a pension.','Use only these facts. Single, born in 1965. 2027 income: a '+usd(ROTH.pension)+' pension and nothing else. No state income tax. Traditional IRA: $800,000. The tax will be paid from savings. From 2040 the client expects to pay 22% on withdrawals.','Use only these facts. Single, born in 1965. 2027 income: a '+usd(ROTH.pension)+' pension and nothing else. No state income tax. Traditional IRA: $800,000. The tax will be paid from savings. From 2040 the client expects to pay 22% on withdrawals.\n\nUse only these rules, already checked. 2027 standard deduction, single: '+usd(ROTH.ded)+'. The 10% bracket ends at '+usd(ROTH.top10)+' of taxable income and the 12% bracket at '+usd(ROTH.top12)+'. The next rate is 22%. What is converted is added to that year\u2019s taxable income. A conversion cannot be undone.'],
-   F:['','Keep it short.','Give a table of amounts and the tax on each.','Give a table with rows for $20,000, the most that stays within 12%, $60,000 and $80,000. Columns: tax this year, tax on the same dollars at 22% later, and the difference. Then three plain sentences the client could read.'],
+   C:['','The client is retired and has a pension.','Use only these facts. Single, born in 1965. 2027 income: a '+usd(ROTH.pension)+' pension and nothing else. No state income tax. No Social Security until 70. A former employer pays for health insurance until 65. Traditional IRA: $800,000, all pre-tax. The tax will be paid from savings. From 2040 the client expects to pay 22% on withdrawals.','Use only these facts. Single, born in 1965. 2027 income: a '+usd(ROTH.pension)+' pension and nothing else. No state income tax. No Social Security until 70. A former employer pays for health insurance until 65. Traditional IRA: $800,000, all pre-tax. The tax will be paid from savings. From 2040 the client expects to pay 22% on withdrawals.\n\nUse only these rules. 2027 standard deduction, single: '+usd(ROTH.ded)+'. The 10% bracket ends at '+usd(ROTH.top10)+' of taxable income and the 12% bracket at '+usd(ROTH.top12)+'. The next rate is 22%. What is converted is added to that year\u2019s taxable income. A conversion cannot be undone.'],
+   F:['','Keep it short.','Give a table of amounts and the tax on each.','Give a table with rows for $20,000, the most that stays within 12%, $60,000 and $80,000. Columns: the extra tax this year caused by the conversion, tax on the same dollars at 22% later, and the difference. Then three plain sentences the client could read.'],
    D:['','Double-check it.','Stop when every figure is given above or shown as a calculation.','You are done when the second row brings taxable income to exactly '+usd(ROTH.top12)+', and every figure is given above or shown as a calculation. List anything you needed and did not have. Do not say what to choose. Name the decision that is the client\u2019s.'],
    P:['','You are an expert.','You are a financial planner writing for a client.','You are a financial planner writing for a new retiree who reads plain English and has never seen this arithmetic.']
   };
@@ -3905,18 +3907,23 @@ var LEVELS=['Absent','Gestured at','Specified','Specified and checkable'];
       ROTH.rows.map(function(x){var s=x*ROTH.later-ROTH.tax(x);return '<div class="rb'+(x===ROTH.room?' key':'')+'"><b>'+usd(x)+'</b><span>'+usd(ROTH.tax(x))+'</span><span class="b"><i style="width:'+(s/(ROTH.room*0.1)*64)+'%"></i>'+usd(s)+'</span></div>'}).join('')+'</div>'}
   function back(){
     var head,ok=false,t;
-    if(lv.T<2){head='No number';t='An article about Roth conversions. Nothing says what to work out.'}
+    if(!plain()){head='Nothing yet';t='There is no prompt. Raise Task.'}
+    else if(lv.T<2&&(lv.F===3||lv.D===3)){head='No number';t='The prompt describes a result and never says what question it answers. The tool must guess.'}
+    else if(lv.T<2){head='No number';t=lv.T?'An article about Roth conversions. Nothing says what to work out.':'Nothing says what to work out. The tool must guess the job.'}
     else if(lv.C<2){head='No number';t='The job is clear and the client is not. It must ask for an income, or make one up.'}
+    else if(lv.T===2&&lv.D===3){head='Mixed orders';t='Task asks it to choose an amount and Done says not to. Choosing is yours. Raise Task, and it asks for the arithmetic.'}
     else if(lv.T===2){head='An opinion';t='It picks an amount for her. That is the recommendation, and it is yours. Ask for the arithmetic instead.'}
-    else if(lv.C===2){head=usd(ROTH.slip)+'?';t='The tax rules came from memory. One easy slip is to forget the standard deduction. It reads well and is '+usd(ROTH.ded)+' too low.'}
+    else if(lv.C===2&&lv.D>1){head='No number';t='Done allows only figures that are given or worked out, and the tax rules are not given. A careful tool says what is missing. Raise Context.'}
+    else if(lv.C===2){head=usd(ROTH.slip)+'?';t='The tax rules came from memory. One easy slip is to forget the standard deduction, the part of income that is not taxed. It reads well and is '+usd(ROTH.ded)+' too low.'}
     else{ok=true;head=usd(ROTH.room);
-      t=usd(ROTH.pension)+' less '+usd(ROTH.ded)+' leaves '+usd(ROTH.pension-ROTH.ded)+' of taxable income. The 12% bracket has room for '+usd(ROTH.room)+' more, and the tax is '+usd(ROTH.tax(ROTH.room))+'. The bracket came from \u00a701.';
+      t=usd(ROTH.pension)+' less the '+usd(ROTH.ded)+' standard deduction <span class="conf h" data-src="src-rp-2026-35" data-fact="standard-deduction-single-2027">H</span> leaves '+usd(ROTH.pension-ROTH.ded)+' of taxable income. The 12% bracket has room for '+usd(ROTH.room)+' more, and the tax is '+usd(ROTH.tax(ROTH.room))+'.';
       if(lv.F===2)t+=' A table, with amounts of its own choosing.';
       if(lv.F<3)t+=' Would more be better? Raise Format to see.';
-      else if(lv.D<3)t+=' Nothing yet shows how to check it. Raise Done.';
-      if(lv.D===3)t+=' <b>You can check it:</b> '+usd(ROTH.pension)+' &minus; '+usd(ROTH.ded)+' + '+usd(ROTH.room)+' = '+usd(ROTH.top12)+'.'}
-    $('fxTable').innerHTML=ok&&lv.F===3?table()+'<p style="margin:0"><b>Past '+usd(ROTH.room)+' the saving stops growing.</b> She would pay 22% now to avoid 22% later.</p>':'';
-    if(lv.P>=2)t+=' <span class="dim">Persona changed the wording, not the number.</span>';
+      else if(lv.D<2)t+=' Nothing yet shows how to check it. Raise Done.';
+      else if(lv.D===2)t+=' Every figure is given or worked out. Raise Done to add the sum that proves it.';
+      if(lv.D===3)t+=' <b>You can check it:</b> '+usd(ROTH.pension)+' &minus; '+usd(ROTH.ded)+' + '+usd(ROTH.room)+' = '+usd(ROTH.top12)+'.';
+      if(lv.P>=2)t+=' <span class="dim">Persona changed the wording, not the number.</span>'}
+    $('fxTable').innerHTML=ok&&lv.F===3?'<p style="margin:14px 0 0">Money left in the IRA is taxed when it comes out <span class="conf h" data-src="src-irs-traditional-iras">H</span>. Qualified withdrawals from the Roth are not <span class="conf h" data-src="src-irs-roth-iras">H</span>. So tax paid now replaces tax later.</p>'+table()+'<p style="margin:0"><b>Past '+usd(ROTH.room)+' the saving stops growing.</b> She would pay 22% now to avoid 22% later.</p>':'';
     $('fxBack').innerHTML='<p class="fxhead '+(ok?'ok':'no')+'">'+head+'</p><div>'+t+'</div>';
   }
   function prompt(){
@@ -4285,7 +4292,7 @@ var DB=[
   {l:'Write as a CFP professional with twenty years of experience.',q:'w',w:'That describes the writer, not the reader. It changes the voice and nothing else.'}]},
  {k:'WORKS FROM',t:'choose any',o:[
   {l:'The 2027 brackets and standard deduction, from the IRS release',q:'g',w:'Every tax figure comes from a named document.'},
-  {l:'Her birth year, her pension, and the rate she expects from 2040',q:'g',w:'The arithmetic needs these three and nothing else about her.'},
+  {l:'That she is single, her pension, and the rate she expects from 2040',q:'g',w:'The arithmetic needs these three and nothing else about her.'},
   {l:'The four authorities, written the way you want them cited, with the rule: if a statement needs another, write “authority not in pack”',q:'g',w:'This is the line that stops a fix from arriving with a new citation attached.'},
   {l:'Her whole client folder, so it has full context',q:'b',w:'The folder holds things she told the firm in confidence. The email needs none of them.'},
   {l:'Whatever it knows about the Roth rules',q:'b',w:'No named source. Whatever it supplies from memory is what you would have to check from nothing.'}]},

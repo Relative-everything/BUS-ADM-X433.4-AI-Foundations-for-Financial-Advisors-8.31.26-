@@ -24,8 +24,9 @@ commit `574bd0f`. Sessions 3, 5 and 4 follow once these two have been played.
   page and labelled so; no model runs. The three practice inputs it replaces are in `docs/content-bank/session-2.md`.
 - The delegation task hands over the table and the draft email, with the recommendation left blank. One line of the report
   hides that the tool filled it in.
-- The full answer moved from section 01 to the end of section 05, after the sources are checked.
-- Her file no longer lists a Roth balance, which no step used.
+- The full answer moved from section 01 to the end of section 05, after the citations
+  and the three IRS figures behind the table are checked.
+- Her file no longer lists a Roth balance, which no step used, and says the traditional IRA is all pre-tax.
 
 ### Session 1
 

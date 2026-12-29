@@ -5,7 +5,7 @@ the next run overwrites it.** To change an entry, change `SOURCES.md`. To change
 a reference count, change where the corpus cites the source — the counts here are
 read off the chips, never typed.
 
-**193 works, 791 references across 6 lessons.** 168 are
+**193 works, 794 references across 6 lessons.** 168 are
 cited by at least one claim; 25 are listed by a lesson without carrying a
 chip, and the reason each is exempt — or is not — is in the second table.
 
@@ -2067,8 +2067,8 @@ The simplified method for a late portability election: an estate not required to
 | Last retrieved | 2026-12-28 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **1** |
-| Cited in | S2 `#s10` |
+| **Total references** | **2** |
+| Cited in | S2 `#s10` · S2 `#s12` |
 
 What a traditional IRA is and when it is taxed: "amounts in your traditional IRA (including earnings and gains) are not taxed until you take a distribution (withdrawal) from your IRA".
 
@@ -2086,8 +2086,8 @@ What a traditional IRA is and when it is taxed: "amounts in your traditional IRA
 | Last retrieved | 2026-12-28 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **1** |
-| Cited in | S2 `#s10` |
+| **Total references** | **2** |
+| Cited in | S2 `#s10` · S2 `#s12` |
 
 What a Roth IRA is: "If you satisfy the requirements, qualified distributions are tax-free."
 
@@ -2143,8 +2143,8 @@ Assigned reading for Session 2: the kinds of IRS guidance and what authority eac
 | Last retrieved | 2026-12-28 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **7** |
-| Cited in | S1 `#s1` · S1 `#sCase` · S1 `#s9` · S1 `#s13` · S2 `#s10` ×2 · S2 `#s12` |
+| **Total references** | **8** |
+| Cited in | S1 `#s1` · S1 `#sCase` · S1 `#s9` · S1 `#s13` · S2 `#s10` ×2 · S2 `#s12` ×2 |
 
 The inflation-adjusted amounts for 2027. Section 3.01 sets the income tax brackets. Section 3.44 sets the basic exclusion amount for estate tax, section 3.46 the yearly gift amount, section 3.15 the standard deduction.
 

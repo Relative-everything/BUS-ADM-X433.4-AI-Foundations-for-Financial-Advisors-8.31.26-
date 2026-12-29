@@ -8,8 +8,8 @@ set rather than a reconciliation between two files that will drift the way the
 appendix index drifted. Every row below is derived from a `moving_target` record
 in `SOURCES.md` and from the chips the corpus actually carries.
 
-**91 of 193 works are moving targets, feeding 383 of
-791 references.**
+**91 of 193 works are moving targets, feeding 385 of
+794 references.**
 
 
 ---
@@ -791,6 +791,42 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | References | 2 |
 | Feeds | S5 `#sLib` ×2 |
 
+### `src-irs-traditional-iras` — Traditional IRAs
+
+| | |
+|---|---|
+| Figure class | `none` |
+| Index version | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-28 |
+| Last verified by the instructor | **EMPTY** |
+| Re-check before | any teaching of session-2 §05 |
+| References | 2 |
+| Feeds | S2 `#s10` · S2 `#s12` |
+
+**Registered retrievals**
+
+| Pull | Lesson | Retrieved | Index version | Figures it landed in |
+|---|---|---|---|---|
+| IRS-TRADITIONAL-IRAS-001 | S2 | 2026-12-28 | **[UNVERIFIED, needs source]** | none |
+
+### `src-irs-roth-iras` — Roth IRAs
+
+| | |
+|---|---|
+| Figure class | `none` |
+| Index version | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-28 |
+| Last verified by the instructor | **EMPTY** |
+| Re-check before | any teaching of session-2 §05 |
+| References | 2 |
+| Feeds | S2 `#s10` · S2 `#s12` |
+
+**Registered retrievals**
+
+| Pull | Lesson | Retrieved | Index version | Figures it landed in |
+|---|---|---|---|---|
+| IRS-ROTH-IRAS-001 | S2 | 2026-12-28 | **[UNVERIFIED, needs source]** | none |
+
 ### `src-livebench` — LiveBench leaderboard and question releases
 
 | | |
@@ -1132,42 +1168,6 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | Re-check before | each teaching of Session 5 |
 | References | 1 |
 | Feeds | S5 `#sLib` |
-
-### `src-irs-traditional-iras` — Traditional IRAs
-
-| | |
-|---|---|
-| Figure class | `none` |
-| Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | 2026-12-28 |
-| Last verified by the instructor | **EMPTY** |
-| Re-check before | any teaching of session-2 §05 |
-| References | 1 |
-| Feeds | S2 `#s10` |
-
-**Registered retrievals**
-
-| Pull | Lesson | Retrieved | Index version | Figures it landed in |
-|---|---|---|---|---|
-| IRS-TRADITIONAL-IRAS-001 | S2 | 2026-12-28 | **[UNVERIFIED, needs source]** | none |
-
-### `src-irs-roth-iras` — Roth IRAs
-
-| | |
-|---|---|
-| Figure class | `none` |
-| Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | 2026-12-28 |
-| Last verified by the instructor | **EMPTY** |
-| Re-check before | any teaching of session-2 §05 |
-| References | 1 |
-| Feeds | S2 `#s10` |
-
-**Registered retrievals**
-
-| Pull | Lesson | Retrieved | Index version | Figures it landed in |
-|---|---|---|---|---|
-| IRS-ROTH-IRAS-001 | S2 | 2026-12-28 | **[UNVERIFIED, needs source]** | none |
 
 ### `src-aa-index` — Intelligence Index methodology
 
