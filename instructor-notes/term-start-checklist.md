@@ -280,3 +280,11 @@ repository, the register row it names holds that change.
     OpenAI's "Finances in ChatGPT" article (FACTS `chatgpt-finances`) with
     Claude's Personal Finance article: plans, and what a client can link.
     (Decision 5.6 of 2026-12-12, DW-263.)
+41. **The live console's Google models.** Before the first class, re-read Google's
+    [models](https://aistudio.google.com/docs/models) and
+    [deprecations](https://aistudio.google.com/docs/deprecations) pages. If a model
+    in `LMPREF` is gone, or a better free Flash model is open to new projects,
+    change that line in Session 1, copy the `LM` fence to Session 4 and run
+    `scripts/test_live_console.js`. Gemini 3.1 Flash-Lite, which the Appendix A6
+    temperature panel uses, shuts down on 7 May 2027 at the earliest. Then do the
+    real-key check of DW-384.

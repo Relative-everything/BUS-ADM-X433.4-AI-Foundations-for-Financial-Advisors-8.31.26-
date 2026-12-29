@@ -896,6 +896,13 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:22px;font-si
 <p>Each entry corresponds to one or more commits. For the exact character-level diff of any change, see the <a href="https://github.com/Relative-everything/BUS-ADM-X433.4-AI-Foundations-for-Financial-Advisors-8.31.26-/commits/main">commit history</a> on GitHub.</p>
 <p>Format: <code>## YYYY-MM-DD</code> with changes grouped by session.</p>
 <hr>
+<h2>2026-12-29 · A brand new Google key gets an answer in Sessions 1 and 4</h2>
+<p>Records in <code>docs/changes/2026-12-29-new-google-keys/</code>; decisions D-628 to D-631; new open item DW-384. The pages before this work are at commit <code>f4fad06</code>.</p>
+<h3>Sessions 1 and 4, the live-model box</h3>
+<ul><li>A Google key now connects to Gemini 3.5 Flash-Lite. The box used to pick Gemini 2.5 Flash whenever Google listed it, but since 18 September 2026 Google lets only earlier users call the 2.5 models, so a new key could connect and then fail.</li><li>If Google refuses the chosen model, the box moves once to the next one, sends the prompt again and says so.</li><li>A key that is too new to work says to wait a minute and connect again.</li><li>Models that think before they answer get enough room to finish.</li><li>In Session 1's Appendix A6, a changed temperature goes to an older Gemini model that still takes one, named on the row.</li><li>The Claude key and the captured outputs work as before.</li></ul>
+<h3>Repository</h3>
+<ul><li><code>scripts/test_live_console.js</code> has 30 new checks for a new Google key. Google's replies are mocked; a real key is still to be tried (DW-384).</li></ul>
+<hr>
 <h2>2026-12-29 · Session 1 brought to a standard the other lessons can copy</h2>
 <p>Records in <code>docs/changes/2026-12-29-golden-reference/</code>; decisions D-615 to D-627; closes DW-362 and DW-371; new open items DW-379 to DW-383. The pages before this work are at commit <code>cd4d847</code>.</p>
 <h3>Session 1</h3>
