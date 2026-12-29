@@ -116,7 +116,7 @@ python3 scripts/restyle_sweep.py <repo> --assets <repo>/docs/design/meridian/ass
 ```
 
 Then the in-repo battery from the repo root, every one exiting 0 (`NODE_PATH=$(npm root -g)`):
-`build-clients --check`, `build-lesson-kit --check`, `test-clients`, `test-reset` (and `test-reset phone`), `test-marks` (and `test-marks phone`), `test-picker`, `build-appendix --check`,
+`build-clients --check`, `build-lesson-kit --check`, `test-clients`, `test-reset` (and `test-reset phone`), `test-marks` (and `test-marks phone`), `test-picker`, `test-tryit`, `build-appendix --check`,
 `build-outline --check`, `build-scene --check`, `test-scene`, `test-play`, `test-lesson-scenes`, `verify-scenes`, `build-handouts --check`,
 `build-readings --check`, `build-sources --check`, `inject-sources --check`,
 `build-bibliography --check`, `build-unsourced --check`,
@@ -714,7 +714,23 @@ node scripts/test-reset.mjs                  # plays, resets and replays every a
 node scripts/test-reset.mjs phone            # the same at 390 px
 node scripts/test-marks.mjs                  # answers every activity wrongly and rightly and reads each mark (about 60 s)
 node scripts/test-marks.mjs phone            # the same at 390 px
+node scripts/test-tryit.mjs                  # every scene is followed by a Try it out; copies each prompt and resets it, at 1366 and 390 px
 ```
+
+**Try it out.** A `<details class="try" data-try="NAME">` after a scene, in the same section: the scene's question, put to
+Claude in the learner's own tab (LESSON-DESIGN §4, PEDAGOGY 3.18). It is markup only; one listener in `lesson-kit.js` wires every
+strip. Copy Session 1's and change the words:
+
+- `summary` holds the one line in view, "Try it out in Claude". It counts toward the page's word cap; nothing inside does.
+- `.try-h` holds the minutes; the kit adds the reset arrow there. It is not a `data-task`, so it earns no outline tick.
+- Three list items, always: **Predict** (`.try-p`, two or three buttons, never marked, because the page cannot see the
+  answer), **Send** (each prompt in a `pre.try-pr` with a `.try-c` Copy button carrying the same `data-n`, and one plain link to
+  `claude.ai/new`), **Check** (a question, with the reason in `.try-w` behind `.try-i`, 40 words at most).
+- `.try-fb` is the fallback for a stalled run. Label it illustrative unless it is a captured run with its model and date.
+- `.try-n` says the client is invented and that a firm's policy decides for a real one.
+- A prompt uses plain quotes, so it pastes cleanly, and holds no client name and nothing told in confidence;
+  `test-tryit` reads the names from `CLIENTS.md`. Add the lesson and its strips to `WANT` there.
+- The page sends nothing. Do not wire a strip to the live model console, which Sessions 2 and 3 may not carry.
 
 ## The live model console
 

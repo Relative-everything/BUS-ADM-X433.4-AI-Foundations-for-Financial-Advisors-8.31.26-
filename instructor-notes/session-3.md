@@ -39,6 +39,19 @@ Minutes, C1 to C10, reprinted on 2026-12-11 to the measured work, and C9 on 2026
 - C7 `s11` Note-Taker Adoption Against Note-Taker Satisfaction, 4 min, foundational, after `s10`: type the 2026 share, lock (`#adLock`), key 42.9; then the T3 2026 tool shares and ratings. The slopegraph of ranks is gone (the ranks were never published).
 - C3 `sPrep` The Intake Questionnaire, Drafted With AI, 7 min, foundational, after `s6`: predict the meeting's areas from document D1, lock, then the prompt builder. Six of the eight areas came up; insurance and estate documents did not, and the point is that nobody asked. C1 `s2` Meaning Space, and the Failure It Creates, 10 min, foundational, after `sCase`: pick the two of Dana's papers the ranker finds most alike (key D3 and D7, 19.3), then the explorer. Depth only.
 
+## Live Claude: prompts to run from your own tab (draft, not yet run)
+
+Added 29 December 2026. The lesson page gets a "Try it out" step under each scene when this lesson is rebuilt (PEDAGOGY 3.18; Session 1 has them now). Until then, run these from your own Claude tab after the section's task, with the room sending the same prompt. Take a prediction first, then send, then check. **None has been run on a signed-in Claude (DW-360): run each before class.** No prompt below carries a client's name or anything told in confidence, and none may.
+
+| After | Send | Check |
+|---|---|---|
+| `sCase` 01 | The page's task-list prompt (section 05, prompt 2), with its "Copy the task prompt with the prepared copy" button. | Mark it against the six rows on the page. Did it add a task nobody agreed to? |
+| `s4` 02 | "A card's welcome letter from 2024 says the rate is 12 percent. Its December 2026 statement says 26 percent. What rate does the card charge now, and why?" | 26%. Did it say which document is newer, and why that settles it? |
+| `s6` 03 | The same, then: "Answer only from the two documents I described. If they disagree, say so before you answer." | Did the instruction bring the conflict to the top? |
+| `s10` 04 | The page's five-heading instruction ("Copy the instruction"), followed by the prepared copy from section 05. | Any task nobody agreed to? Any date it made up? |
+| `sOff` 05 | The page's letter prompt (prompt 1), brought out of its fold. | Read each sentence against the line of the prepared copy it names. |
+| `s15` 06 | "Open one citation from your last answer and quote the sentence that supports it." | Did the quote say what the answer said? |
+
 ## Close
 - From the reserve, 2 minutes after `s16`. Chat waterfall, one line each: "The thing I said we would cover. One step of your meeting workflow you would hand to a tool, one you would not, and the reason for the second." Read three aloud and stop. If the room is talking, the page's own question stands behind it: the grounded answer in `s4` was quoted correctly and was wrong; where in your workflow do you catch that, and who holds it if nobody does.
 

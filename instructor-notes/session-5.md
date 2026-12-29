@@ -120,6 +120,17 @@ Every task on the page has the same two controls: a lock that says what is missi
 
 The core measures at about 43 minutes the way the December 2026 review counted it (words on screen at 200 a minute, plus each task's stated time), and each section chip is set at or above its own measure so the six add to 45: s0 7 (measured 7.0), sCase 7 (5.8), s1 4 (3.8), s5 6 (5.9), s7 5 (4.9), sE5 16 (15.5). The glossary, the Part 2 paragraph, the clients in two lines, the gate builder in section 02, the own-task timer in section 03, the ranking in section 04 and "Five sessions, one workflow" in section 05 open from closed panels and are not in the count; the five-stop ring opens once the bridge is answered. The opener is 7 minutes here, under PEDAGOGY's 10 to 15, for the same reason the discussion is 12: the core is held at 45.
 
+## Live Claude: prompts to run from your own tab (draft, not yet run)
+
+Added 29 December 2026. The lesson page gets a "Try it out" step under each scene when this lesson is rebuilt (PEDAGOGY 3.18; Session 1 has them now). Until then, run these from your own Claude tab after the section's task, with the room sending the same prompt. Take a prediction first, then send, then check. **None has been run on a signed-in Claude (DW-360): run each before class.** No prompt below carries a client's name or anything told in confidence, and none may.
+
+| After | Send | Check |
+|---|---|---|
+| `sCase` 01 | "A couple, both 67, spend $84,000 a year. Social Security pays $48,000. Savings are $900,000. If savings only keep up with inflation, how many years do they last? Show the sum." Send it in two new chats. | 25 years (`CLIENTS.md`, Session 5). Do the two answers match each other? |
+| `s1` 02 | "Which model are you, and on what date is it scheduled to be retired?" | Hold it against the vendor's deprecations page. A model cannot reliably report its own name or date. |
+| `s5` 03 | Time one small task of your own with a clock, with Claude. | Your gut figure against the clock. |
+| `s7` 04 | "Draft what I say when a couple asks: do we have enough?" | What does it not know about them that the answer depends on? |
+
 ## Close
 
 Closing check, minutes 156 to 159, written; it is the last step of section 05 and counts in the core. The page's last panel, "You Are Done With the Core When" ("Last step: 2 minutes"), asks for one sentence: what do you do for a client that the tool does not? Each person types it on their own page and holds it up to the panel's three tests (it names a judgment, not a task; it says what you check before anything reaches the client; a client would understand it with no term explained). Then the same sentence goes in chat, one line each. Read three aloud, the third minute. A sentence that names a task ("I run the numbers"): name section 04. Nothing typed on the page is stored or sent.

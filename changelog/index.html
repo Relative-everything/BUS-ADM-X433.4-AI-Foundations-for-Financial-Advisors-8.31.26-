@@ -885,6 +885,12 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:22px;font-si
 <p>Each entry corresponds to one or more commits. For the exact character-level diff of any change, see the <a href="https://github.com/Relative-everything/BUS-ADM-X433.4-AI-Foundations-for-Financial-Advisors-8.31.26-/commits/main">commit history</a> on GitHub.</p>
 <p>Format: <code>## YYYY-MM-DD</code> with changes grouped by session.</p>
 <hr>
+<h2>2026-12-29 · Session 1: a "Try it out in Claude" under every scene</h2>
+<p>Records in <code>docs/changes/2026-12-29-try-it-out/</code>; decisions D-580 to D-589; open items DW-360 to DW-362. The pages before this work are at commit <code>acad0df</code>.</p>
+<h3>Session 1</h3>
+<ul><li>Each of the eight scenes is now followed by one closed line, "Try it out in Claude". Opened, it has three steps: predict what Claude will do, send one short prompt in your own Claude tab, and check the answer against what the scene taught. A Copy button and a link to a new chat do the carrying. The page sends nothing and asks for no key.</li><li>No prompt holds the client's name or anything she told in confidence. Each strip has a reset arrow and a fallback example for a stalled run, labelled as illustrative.</li><li>Four lines came off the page so the words in view stay under 1,800 (1,799). They are in <code>docs/content-bank/session-1.md</code>.</li><li>The page still says 60 core minutes. With the live steps the core runs about 70; the run sheet carries the clock.</li></ul>
+<h3>All sessions</h3>
+<ul><li>New rule: every core section with a scene ends in Claude (<code>PEDAGOGY.md</code> 3.18; <code>LESSON-DESIGN.md</code> 1.2, section 4). A scene that leaves no question to put to Claude is a game.</li><li>The run sheets of Sessions 2 to 5 each gain a "Live Claude" table of prompts to run from the instructor's own tab until the lesson is rebuilt. None has been run on a signed-in Claude yet (DW-360).</li><li>New check, <code>scripts/test-tryit.mjs</code>, in the pre-push gate.</li></ul>
 <h2>2026-12-29 · Sessions 1 and 2: the core lesson answers the client</h2>
 <p>Records in <code>docs/changes/2026-12-29-client-solved-by-core/</code>; decisions D-560 to D-566. The pages before this work are at commit <code>574bd0f</code>. Sessions 3, 5 and 4 follow once these two have been played.</p>
 <h3>Session 2</h3>
