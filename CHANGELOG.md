@@ -12,7 +12,7 @@ Format: `## YYYY-MM-DD` with changes grouped by session.
 
 ## 2026-12-29 · Session 1 brought to a standard the other lessons can copy
 
-Records in `docs/changes/2026-12-29-golden-reference/`; decisions D-615 to D-626; closes DW-362 and DW-371; new open items
+Records in `docs/changes/2026-12-29-golden-reference/`; decisions D-615 to D-627; closes DW-362 and DW-371; new open items
 DW-379 to DW-383. The pages before this work are at commit `cd4d847`.
 
 ### Session 1
@@ -24,8 +24,8 @@ DW-379 to DW-383. The pages before this work are at commit `cd4d847`.
   The shelf names the object you tapped. The car says "federal estate tax".
 - The first slider is on the first screen of a 1366 x 768 laptop. The title is one line, and the live-model box moved to
   section 03, where it is used.
-- Labels no longer cover each other in the hotel, the car or the exam hall at any window width from 390 to 1366 px, with the
-  words under a scene open or shut.
+- As each scene opens, its labels no longer cover each other in the hotel, the car or the exam hall at seven measured widths
+  from 390 to 1366 px, with the words under a scene open or shut. A finished scene and Class view were checked by eye only.
 - The postcard takes one gesture: tap a line to black it out, tap again to undo. Whatever is not blacked out goes out.
 - The discussion opens one step at a time: position, defense, complication, second vote.
 - Section 01's result leads with the worked bill. The list of all eight facts is in a fold.
@@ -34,13 +34,14 @@ DW-379 to DW-383. The pages before this work are at commit `cd4d847`.
 - Six fallback answers are now real: Claude Opus 5.6, run once on 29 December 2026 in a coding tool, and labelled as that.
   The desk lamp's is still illustrative.
 - The minutes count the live steps: core 71, standard 104, advanced 113.
-- American spelling throughout; "1 point", not "1.0 point".
+- American spelling in what a learner reads; "1 point", not "1.0 point".
+- A live birthday run that declines is reported as declining. The canoe no longer credits you with a turn the current took.
 
 ### Repository
 
 - New: `docs/design/meridian/REFERENCE.md` (the parts of a section, thirteen rules learned on Session 1, the sign-off list)
   and `section-starter.html` beside it, one wired section to copy.
-- New check in the gate: `scripts/test-reference.mjs`. It failed 50 of 140 on the old page and passes 154 of 154 now.
+- New check in the gate: `scripts/test-reference.mjs`. It failed 50 of 140 on the old page and passes 160 of 160 now.
 - A scene chooses its layout by its own width, not the window's (`frame.js`, `frame.css`).
 
 ---

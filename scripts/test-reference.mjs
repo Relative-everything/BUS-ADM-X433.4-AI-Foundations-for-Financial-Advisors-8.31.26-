@@ -94,6 +94,8 @@ const starter = async () => {
   say(r[0] === 0 && !r[1] && !r[2], 'starter: the reset clears the marks and the tick: ' + r);
   await p.click('#try-new > summary'); say(await p.$eval('#try-new', e => e.open && !!e.querySelector('.try-h .rs')), 'starter: the strip opens and has its reset');
   await c.close(); };
+/* no served page may carry the starter's placeholder words */
+for (const l of ['session-0.1', 'session-1', 'session-2', 'session-3', 'session-4', 'session-5']) { const h = readFileSync(join(REPO, l, 'index.html'), 'utf8'), m = h.match(/THE FAMILIAR THING|THE AI IDEA|REPLACE WITH A CAPTURED RUN|id="sNEW"|fr-new\b|THE PROMPT, IN PLAIN QUOTES|ANSWER ONE/); say(!m, l + ' still carries starter text: ' + (m && m[0])); }
 const jobs = [...WIDTHS.map(w => () => width(w)), first, ...(S === 'session-1' ? [closing, starter] : [])];
 await Promise.all([0, 1, 2].map(async () => { while (jobs.length) await jobs.shift()(); }));
 await b.close();

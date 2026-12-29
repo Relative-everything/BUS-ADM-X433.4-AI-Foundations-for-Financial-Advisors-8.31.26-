@@ -47,17 +47,17 @@ Then turn on *Settings, General, Automatically delete head branches*. It covers 
 
 `docs/changes/2026-12-28-repo-cleanup/`. The Open table holds open rows only. The status blocks that used to stand here are in [deferred-work-history.md](deferred-work-history.md), word for word.
 
-58 rows are open, none upstream (39 at the cleanup; on the same day the client change closed five and opened one, the Session 1 marks opened one, the version picker opened two, and the client steps opened two; the Try it out steps opened three, the source links opened one, the Try it out register opened two, and the merge check of 2026-12-29 opened thirteen and closed one). What each group waits for:
+61 rows are open, none upstream (39 at the cleanup; on the same day the client change closed five and opened one, the Session 1 marks opened one, the version picker opened two, and the client steps opened two; the Try it out steps opened three, the source links opened one, the Try it out register opened two, and the merge check of 2026-12-29 opened thirteen and closed one; the golden-reference pass of 2026-12-29 closed two and opened five). What each group waits for:
 
 | Waits for | Rows |
 |---|---|
 | A lesson rebuild, one lesson to a chat | DW-322 (the group), DW-327 to DW-331; DW-333 and DW-363 go with Session 4; DW-346 (the clients of Sessions 3, 5 and 4); DW-340 and DW-361 go with each of Sessions 2 to 5; DW-370 goes with Session 4 and DW-374 with Session 5; DW-373 waits for Session 1's sign-off |
-| The instructor's eye, a device or a room | DW-212, DW-213, DW-216, DW-217, DW-237, DW-275, DW-324, DW-325, DW-337, DW-367, DW-369 |
+| The instructor's eye, a device or a room | DW-212, DW-213, DW-216, DW-217, DW-237, DW-275, DW-324, DW-325, DW-337, DW-367, DW-369, DW-380 |
 | A source read in a browser or a signed-in account | DW-203, DW-222, DW-224, DW-365 |
-| The class API key, or a signed-in model | DW-206, DW-334, DW-338, DW-345, DW-360, DW-364 |
+| The class API key, or a signed-in model | DW-206, DW-334, DW-338, DW-345, DW-360, DW-364, DW-381 |
 | A date | DW-205, DW-319 (before the term), DW-252 (about March 2027) |
-| Claude Code, no decision needed first | DW-214 (its shadows need the instructor), DW-219, DW-220, DW-221, DW-299, DW-313, DW-320, DW-321, DW-339, DW-341, DW-371, DW-377 |
-| A decision | DW-209 (keep or drop the style override), DW-332 (branches, on hold), DW-362 (60 or 70 on Session 1's page), DW-368, DW-372, DW-375, DW-376, DW-378 |
+| Claude Code, no decision needed first | DW-214 (its shadows need the instructor), DW-219, DW-220, DW-221, DW-299, DW-313, DW-320, DW-321, DW-339, DW-341, DW-377, DW-382, DW-383 |
+| A decision | DW-209 (keep or drop the style override), DW-332 (branches, on hold), DW-368, DW-379, DW-372, DW-375, DW-376, DW-378 |
 
 To go back to the state before this cleanup, use commit `d7ec04a`.
 
@@ -182,8 +182,8 @@ Code is blocked on nothing.
 | DW-379 | golden reference 2026-12-29 | **In the car strip Claude used the 2026 exemption.** The prompt gives no year, so the 2026-12-29 agent run worked the bill with $15 million and put the IRA form third. The check works either way, but the page's bill is for 2027. What would close it: the instructor says whether the prompt should name the year. | `session-1/index.html` `#try-car` | S3 | instructor | open |
 | DW-380 | golden reference 2026-12-29 | **Nobody has timed Session 1 at 71 minutes.** The figure adds the live steps to the old 60 (D-618). What would close it: one timed run, and the chips corrected if it is off. | `session-1/index.html`; `instructor-notes/session-1.md` | S2 | instructor | open |
 | DW-381 | golden reference 2026-12-29 | **Two Try it out predictions may no longer split a room.** On 2026-12-29 Claude Opus 5.6 hedged the canoe sentence ("most likely her two children, but possibly still her ex-husband") and declined the birthday four times of four. Both checks work either way; the surprise may be gone. What would close it: the signed-in runs of DW-360, then keep or reword. | `session-1/index.html` `#try-canoe`, `#try-exam` | S3 | instructor | open |
-| DW-382 | golden reference 2026-12-29 | **Three small accessibility notes remain on Session 1.** axe-core, 2026-12-29: the generated readings list jumps a heading level; the footer sits inside the main landmark; the top bar is in no landmark. None blocks a reader. What would close it: the readings builder writes the right level, and the footer and bar get their landmarks, in every lesson at once. | `scripts/build-readings.mjs`; `docs/design/meridian/assets/` | S3 | Claude Code | open |
-| DW-383 | golden reference 2026-12-29 | **`test-reference.mjs` cannot see words painted on a canvas.** It measures labels that are elements. The exam hall's desk marks and the river's counts are drawn. What would close it: nothing cheap; read them in screenshots, as `REFERENCE.md` says. | `scripts/test-reference.mjs` | S3 | Claude Code | open |
+| DW-382 | golden reference 2026-12-29 | **Three small accessibility notes remain on Session 1.** axe-core, 2026-12-29: the generated readings list jumps a heading level; the footer sits inside the main landmark; the top bar is in no landmark; and each lift's headings go from the section title to a fourth-level heading, which the starter copies. None blocks a reader. What would close it: the readings builder writes the right level, and the footer and bar get their landmarks, in every lesson at once. | `scripts/build-readings.mjs`; `docs/design/meridian/assets/` | S3 | Claude Code | open |
+| DW-383 | golden reference 2026-12-29 | **`test-reference.mjs` measures each scene only as it opens.** Not measured: a finished scene, where marks are added and the shelf's labels grow; Class view, which the class is taught from; and words painted on a canvas. On 2026-12-29 the river, hotel and car were looked at in Class view at 1366 px and were clean. What would close it: the same measurement after each scene is played to its end and in Class view. | `scripts/test-reference.mjs` | S2 | Claude Code | open |
 
 ## Open upstream
 

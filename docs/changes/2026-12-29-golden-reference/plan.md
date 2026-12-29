@@ -52,3 +52,10 @@ A, then B, C, D, one commit per group. Riskiest: item 9, because the 3D cameras 
 
 ## Proof
 Full gate in MAINTAINING.md, the new test, screenshots at 1366, 1140 and 390 looked at twice, then one fresh reviewer who did not build it. Undo: revert the group's commit.
+
+## Departures from plan (recorded during the build)
+- Item 9: the side layout starts at a frame width of 600 px, or 760 px when the frame is taller than wide, not at 760 px flat. A 720 px frame in the side layout was too cramped.
+- Item 8: the opening frame is also capped to the height of the first screen; the one-line title and the moved box alone left the slider at 857 px.
+- Item 18: six strips got a captured answer and the exam strip its four refusals. The desk strip stays illustrative, as planned.
+- Four files the plan did not name changed: `scripts/verify-style.mjs`, `docs/design/meridian/test-outline.mjs`, `SOURCES.md`, `scripts/editorial-baseline.json` (D-625, D-626). The last moved a pinned figure, 38 to 35, on the instructor's word by card.
+- After the fresh review (D-627): a live birthday run that declines gets its own result line, and the canoe tells a drifted fork from a steered one. Neither was in the plan; both are the plan's rule (a line matches what the learner did) applied to places the review found.

@@ -11,7 +11,7 @@ Session 1 was brought to this standard on 2026-12-29. Whether it is signed off a
 | 1 | Kicker, minutes, title | Where you are and how long it takes. The minutes count the Try it out | page markup; `build-appendix.mjs` adds them up |
 | 2 | Scene (`.fr`) | One AI idea as one familiar thing, worked by hand | `frame.js`, `frame.css`, the scene's own script |
 | 3 | Lift (`.lift`) | The words under the scene, ending on where the likeness stops | `frame.js` |
-| 4 | Task (`.panel.q.dock`) | The same idea asked about the session's client: commit, then the key | `lesson-kit`: `Fresh`, `pickRow`, `stdShow`, `Mark` |
+| 4 | Task (`.panel.q.dock`) | The same idea asked about the session's client: commit, then the key | `lesson-kit` (`Fresh`, `Mark`) and the page script's helpers (`pickRow`, `stdShow`) |
 | 5 | Try it out (`details.try`) | The scene's question put to Claude: predict, send, check | `lesson-kit`; a row in `TRY-IT-OUT.md` |
 | 6 | Sources fold | Where each claim comes from | chips with `data-src`; `inject-sources.mjs` |
 
@@ -41,17 +41,17 @@ Run these from the repository root with `NODE_PATH=$(npm root -g)`. All pass, or
 
 | Check | What a pass means |
 |---|---|
-| `node scripts/test-reference.mjs session-N` | No words cover other words in any scene at 390, 720, 860, 1024, 1140, 1200 and 1366 px, lift shut and open; the first control is on the first screen |
+| `node scripts/test-reference.mjs session-N` | As each scene opens, none of its labels covers another at 390, 720, 860, 1024, 1140, 1200 and 1366 px, lift shut and open; the first control is on the first screen. Not measured: a finished scene, Class view |
 | `node scripts/verify-scenes.mjs` | Every scene is in place and the words in view are under the cap |
-| `node scripts/test-lesson-scenes.mjs` (alone) | Each scene plays by mouse, touch and keyboard, and without WebGL |
-| `node scripts/test-marks.mjs`, `test-reset.mjs` | Every answer is marked right or wrong with a reason; every reset restores the start |
-| `node scripts/test-tryit.mjs`, `verify-tryit-register.mjs` | Every scene has its strip, and every strip its row |
+| `node scripts/test-lesson-scenes.mjs` (alone) | Each scene plays by mouse, touch and keyboard, and without WebGL. **Session 1 only today** |
+| `node scripts/test-marks.mjs`, `test-reset.mjs` | Every answer is marked right or wrong with a reason; every reset restores the start. `test-marks` is **Session 1 only today** |
+| `node scripts/test-tryit.mjs`, `verify-tryit-register.mjs` | Every core section has its strip, and every strip its row |
 | The full gate in `MAINTAINING.md` | Nothing else moved |
 
 Then by eye, because scripts miss most of it:
 
 - Screenshots of every scene at 1366, 1140 and 390 px, lift shut and open, looked at twice.
-- Play each scene to every ending and read the live line each time.
+- Play each scene to every ending and read the live line each time. Do it once in Class view.
 - Words painted on a canvas are invisible to the label test. Read them in the screenshots.
 - One fresh reviewer who did not build the lesson.
 
@@ -61,7 +61,8 @@ Left to the instructor: a real phone, a Zoom share, each prompt in a signed-in C
 
 1. Read `LESSON-DESIGN.md` in full, then play Session 1 to the end.
 2. Settle each scene with the instructor: three familiar things, your pick first.
-3. Copy `section-starter.html` once per section. Rename the ids, fill the six `data-` lines, and put the same row in `ANALOGIES.md`.
-4. Draw the scene. Copy a frame's wiring from Session 1 and never its world.
-5. Add the lesson to `WANT` in `test-tryit.mjs` and `test-picker.mjs`, its scenes to `scenes-baseline.json` and `test-lesson-scenes.mjs`, its tasks to `test-marks.mjs`.
-6. Run the sign-off list above.
+3. Give the lesson the kit first; the starter will not run without it. Add the page to `LESSONS` in `build-lesson-kit.mjs`, put the `KIT` fence where Session 1 has it, and bring over Session 1's helper block (`$`, `el`, `mark`, `setEmpty`, `stdShow`, `pickRow`, `OTHER`) and its `Fresh.page` line. An older lesson's own `pickRow` draws no marks: replace it.
+4. Copy `section-starter.html` once per section. Rename the ids, fill the six `data-` lines, add the sources fold, and put the same row in `ANALOGIES.md`.
+5. Draw the scene. Copy a frame's wiring from Session 1 and never its world.
+6. Add the lesson to `WANT` in `test-tryit.mjs` and `test-picker.mjs`. `test-lesson-scenes.mjs` and `test-marks.mjs` open Session 1 only: extend both to the new lesson before trusting a pass. A new scene enters `scenes-baseline.json` on the instructor's word only.
+7. Run the sign-off list above.

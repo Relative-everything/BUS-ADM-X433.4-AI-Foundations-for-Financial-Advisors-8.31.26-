@@ -667,8 +667,9 @@ with a DECISIONS entry.
 The look, the class view, the side panel, the reset and the version picker of a rebuilt lesson, in four files:
 `docs/design/meridian/assets/lesson-kit.css`, `lesson-kit.js`, `picker.css` and `picker.js`. Session 1 is the only page that carries them; a
 lesson takes them when it is rebuilt. `build-lesson-kit.mjs` writes them into the page's `KIT` fence, before `</head>`.
-Edit the source and rebuild, never the fence. It changes only pages that already have the fence, so to start a lesson on
-the kit, add the two `KIT` sentinels where Session 1 has them.
+Edit the source and rebuild, never the fence. It writes only the pages in its `LESSONS` list, so to start a lesson on
+the kit, add the page to that list and the two `KIT` sentinels where Session 1 has them. The lesson's own script also needs Session 1's
+helper block and its `Fresh.page` line (`docs/design/meridian/REFERENCE.md`, "Starting the next lesson").
 
 **The question panel.** Every activity is one `.panel.q`: `.q-h` (steps or a short name, minutes, the reset arrow),
 `.q-bd` with `.q-l` (`.q-q` is the question, the largest thing in it) and `.q-r` (what the learner answers with), `.q-f`
