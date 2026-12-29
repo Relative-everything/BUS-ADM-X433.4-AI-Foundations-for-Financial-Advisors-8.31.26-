@@ -741,7 +741,8 @@ strip. Copy Session 1's and change the words:
   `test-tryit` reads the names from `CLIENTS.md`. Add the lesson and its strips to `WANT` there.
 - The page sends nothing. Do not wire a strip to the live model console, which Sessions 2 and 3 may not carry.
 - Give the strip a row in `TRY-IT-OUT.md` in the same commit: what it tests, why this prompt, the `SOURCES.md` keys the reason
-  rests on, and Status Built. Copy the Predict and Check questions from the strip, and no prompt. `verify-tryit-register`
+  rests on, and Status Built. Copy the Predict and Check questions from the strip, and no prompt. Give a row H only when the
+  record's scope states the point. `verify-tryit-register`
   fails on a strip with no Built row, a Built row with no strip, a source key that does not exist, or a reason over 40 words.
   When you run a prompt on a signed-in Claude, write the date and the plan under "Last run"; nobody else fills it. A source
   cited only there is a `SOURCES.md` record of kind `background` with no `used_for` line (then `attest-verified --sync` and

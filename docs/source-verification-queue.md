@@ -28,7 +28,7 @@ never-fabricate rule exists to prevent.
 | `last_verified` populated | 1 |
 | `last_verified` *not applicable* (synthetic or fabricated) | 3 |
 | References standing behind an EMPTY `last_verified` | **687** of 796 |
-| Moving targets | 91 |
+| Moving targets | 93 |
 | Lock | notarised, digest `b0522001941b7992` |
 
 
@@ -217,12 +217,12 @@ Each one cites the evidence in the repository that records the confirmation.
 | 170 | `src-anthropic-deprecation-commitments` | Commitments on model deprecation and preservation | **EMPTY** | 2026-11-29 | 0 | no | *listed by no lesson, cited by none* |
 | 171 | `src-anthropic-fluency-index` | The AI Fluency Index | **EMPTY** | 2026-12-29 | 0 | no | *listed by no lesson, cited by none* |
 | 172 | `src-anthropic-models-overview` | Models overview | **EMPTY** | 2026-12-07 | 0 | yes | *listed by no lesson, cited by none* |
-| 173 | `src-anthropic-reduce-hallucinations` | Reduce hallucinations | **EMPTY** | 2026-12-29 | 0 | no | *listed by no lesson, cited by none* |
+| 173 | `src-anthropic-reduce-hallucinations` | Reduce hallucinations | **EMPTY** | 2026-12-29 | 0 | yes | *listed by no lesson, cited by none* |
 | 174 | `src-bostrom-superintelligence` | How long before superintelligence? | **EMPTY** | 2026-11-29 | 0 | no | *listed by no lesson, cited by none* |
 | 175 | `src-bucinca-trust` | To trust or to think: cognitive forcing functions can reduce overreliance on AI in AI-assisted decision-making | **EMPTY** | 2026-12-29 | 0 | no | *listed by no lesson, cited by none* |
 | 176 | `src-capitalone` | Information on the Capital One Cyber Incident | **EMPTY** | **none** | 0 | no | *listed by no lesson, cited by none* |
 | 177 | `src-clark-path` | Putting students on the path to learning: the case for fully guided instruction | **EMPTY** | 2026-12-29 | 0 | no | *listed by no lesson, cited by none* |
-| 178 | `src-claude-skills-what` | What are skills? | **EMPTY** | 2026-12-29 | 0 | no | *listed by no lesson, cited by none* |
+| 178 | `src-claude-skills-what` | What are skills? | **EMPTY** | 2026-12-29 | 0 | yes | *listed by no lesson, cited by none* |
 | 179 | `src-equifax` | Data protection: actions taken by Equifax and federal agencies in response to the 2017 breach (GAO-18-559) | **EMPTY** | **none** | 0 | no | *listed by no lesson, cited by none* |
 | 180 | `src-finra-agents-2026` | Emerging trend in GenAI: Observations on AI agents | **EMPTY** | 2026-12-07 | 0 | no | *listed by no lesson, cited by none* |
 | 181 | `src-hallowell` | Hallowell v. Commissioner, T.C. Memo. 2023-217 | *n/a* | *n/a* | 0 | no | *listed by S4, cited by none* |
@@ -236,7 +236,7 @@ Each one cites the evidence in the repository that records the confirmation.
 | 189 | `src-kessler` | Kessler v. Commissioner, 152 T.C. 88 (2019) | *n/a* | *n/a* | 0 | no | *listed by S2, cited by none* |
 | 190 | `src-kitces-productivity` | Kitces Research on Advisor Productivity (fourth edition, 2024 survey data) | **EMPTY** | 2026-11-29 | 0 | no | *listed by no lesson, cited by none* |
 | 191 | `src-laplace` | A philosophical essay on probabilities | **EMPTY** | *n/a* | 0 | no | *listed by S2, cited by none* |
-| 192 | `src-metr-uplift-update` | Update on the developer productivity study | **EMPTY** | 2026-12-29 | 0 | no | *listed by no lesson, cited by none* |
+| 192 | `src-metr-uplift-update` | We are changing our developer productivity experiment design | **EMPTY** | 2026-12-29 | 0 | no | *listed by no lesson, cited by none* |
 | 193 | `src-morningstar` | AI for advisors: Enhancing client conversations | **EMPTY** | **none** | 0 | no | *listed by S2, cited by none* |
 | 194 | `src-notice-2010-84` | Notice 2010-84, Guidance on In-Plan Roth Rollovers, Internal Revenue Bulletin 2010-51 | **EMPTY** | 2026-12-25 | 0 | no | *listed by no lesson, cited by none* |
 | 195 | `src-openai-pricing` | API pricing | **EMPTY** | **none** | 0 | yes | *listed by no lesson, cited by none* |

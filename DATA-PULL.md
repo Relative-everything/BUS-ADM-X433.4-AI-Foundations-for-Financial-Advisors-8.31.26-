@@ -8,7 +8,7 @@ set rather than a reconciliation between two files that will drift the way the
 appendix index drifted. Every row below is derived from a `moving_target` record
 in `SOURCES.md` and from the chips the corpus actually carries.
 
-**91 of 202 works are moving targets, feeding 385 of
+**93 of 202 works are moving targets, feeding 385 of
 796 references.**
 
 
@@ -1432,6 +1432,30 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | Pull | Lesson | Retrieved | Index version | Figures it landed in |
 |---|---|---|---|---|
 | IRS-8606-001 | S2 | 2026-12-08 | **[UNVERIFIED, needs source]** | none |
+
+### `src-anthropic-reduce-hallucinations` — Reduce hallucinations
+
+| | |
+|---|---|
+| Figure class | `vendor product documentation` |
+| Index version | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-29 |
+| Last verified by the instructor | **EMPTY** |
+| Re-check before | any rebuild that leans on a row of TRY-IT-OUT.md citing it |
+| References | 0 |
+| Feeds | *nothing on the page* |
+
+### `src-claude-skills-what` — What are skills?
+
+| | |
+|---|---|
+| Figure class | `vendor product documentation` |
+| Index version | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-29 |
+| Last verified by the instructor | **EMPTY** |
+| Re-check before | the rebuild of the setup page's skill step |
+| References | 0 |
+| Feeds | *nothing on the page* |
 
 
 ---

@@ -6,11 +6,12 @@
  *
  * It reads the register and the served lessons as text; no browser.
  *  1. every "Try it out" strip on a served page has one Built row with the same name, in that lesson's table;
- *  2. every Built row names a strip that is on the page, and its Predict and Check cells are words the strip shows;
+ *  2. every Built row names a strip that is on the page, in the section the row names, and its Predict and Check
+ *     cells are the strip's own two questions, word for word;
  *  3. a row that is not Built names no strip ("none yet");
  *  4. every source is a SOURCES.md key or a PEDAGOGY.md section that exists, or the cell says "none read";
  *  5. "Why this one" is 40 words or fewer, Status is Built, Draft or Proposed, and Last run is "never" or a date;
- *  6. no prompt from a page is copied into the register: the page holds the only copy.
+ *  6. no prompt from a page, and no sentence of one, is copied into the register: the page holds the only copy.
  * It writes nothing.
  */
 import { readFileSync, existsSync } from 'node:fs';
@@ -21,8 +22,8 @@ const read = f => readFileSync(join(REPO, f), 'utf8');
 const LESSONS = { 'Session 0.1': 'session-0.1', 'Session 1': 'session-1', 'Session 2': 'session-2', 'Session 3': 'session-3', 'Session 4': 'session-4', 'Session 5': 'session-5' };
 const COLS = ['Section', 'Strip', 'Tests', 'Predict', 'Check for', 'Why this one', 'Sources', 'Confidence', 'Status', 'Last run'];
 let bad = 0, n = 0; const fail = m => { bad++; console.log('FAIL  ' + m); }, ok = (c, m) => { n++; if (!c) fail(m); };
-const ents = { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'", '&nbsp;': ' ', '&ldquo;': '\u201c', '&rdquo;': '\u201d', '&rsquo;': '\u2019', '&mdash;': '\u2014' };
-const text = h => h.replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/g, e => ents[e] ?? e).replace(/\s+/g, ' ').trim();
+const ents = { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'", '&nbsp;': ' ', '&ldquo;': '\u201c', '&rdquo;': '\u201d', '&rsquo;': '\u2019', '&mdash;': '\u2014', '&hellip;': '\u2026', '&ndash;': '\u2013', '&lsquo;': '\u2018' };
+const text = h => h.replace(/<[^>]+>/g, ' ').replace(/&#(x?)([0-9a-f]+);/gi, (_, x, d) => String.fromCodePoint(parseInt(d, x ? 16 : 10))).replace(/&[a-z]+;/g, e => ents[e] ?? e).replace(/\s+/g, ' ').trim();
 const squash = s => s.replace(/\s+/g, ' ').trim();
 
 /* the strips on the pages */
@@ -32,7 +33,10 @@ for (const [, dir] of Object.entries(LESSONS)) {
   const at = []; let m; while ((m = re.exec(html))) at.push([m[1], m.index]);
   at.forEach(([name, i], k) => {
     const chunk = html.slice(i, k + 1 < at.length ? at[k + 1][1] : Math.min(html.length, i + 20000)).split('</section>')[0];
-    found[name] = { shown: text(chunk), prompts: [...chunk.matchAll(/<pre class="try-pr"[^>]*>([\s\S]*?)<\/pre>/g)].map(x => text(x[1])) };
+    const sec = [...html.slice(0, i).matchAll(/<section\b[^>]*\bid="([^"]+)"/g)].pop();
+    const q = chunk.match(/<p id="tryq-[^"]*">([\s\S]*?)<\/p>/), c = chunk.match(/<b class="try-k">Check<\/b>\s*<p>([\s\S]*?)<\/p>/);
+    found[name] = { sec: sec && sec[1], predict: q && text(q[1]), check: c && text(c[1].replace(/<button[\s\S]*?<\/button>/g, '')),
+      prompts: [...chunk.matchAll(/<pre class="try-pr"[^>]*>([\s\S]*?)<\/pre>/g)].map(x => text(x[1])) };
   });
   strips[dir] = found;
 }
@@ -67,13 +71,16 @@ for (const r of rows) {
   if (status === 'Built') {
     const st = r.strip && strips[r.dir][r.strip];
     ok(!!st, me + `Built, and the page has no strip named ${strip}`);
-    if (st) for (const [what, cell] of [['Predict', predict], ['Check for', check]]) ok(st.shown.includes(squash(cell)), me + `the ${what} cell is not on the page word for word`);
+    if (st) {
+      ok(sec.startsWith('`' + st.sec + '`'), me + `the strip ${strip} is in section ${st.sec} on the page`);
+      for (const [what, cell, page] of [['Predict', predict, st.predict], ['Check for', check, st.check]]) ok(!!page && squash(cell) === page, me + `the ${what} cell is not the strip's question word for word`);
+    }
   } else ok(strip === 'none yet', me + `not Built, so the Strip cell should say "none yet", not ${strip}`);
 }
 for (const [dir, found] of Object.entries(strips)) for (const [name, st] of Object.entries(found)) {
   const mine = rows.filter(r => r.dir === dir && r.strip === name && r.cells[8] === 'Built');
   ok(mine.length === 1, `${dir}: the strip "${name}" has ${mine.length} Built rows in TRY-IT-OUT.md; it needs one`);
-  for (const pr of st.prompts) ok(pr.length < 40 || !squash(reg).includes(pr), `${dir}: the prompt of "${name}" is copied into TRY-IT-OUT.md; the page holds the only copy`);
+  for (const pr of st.prompts) for (const part of [pr, ...pr.split(/(?<=[.?!:])\s+/)]) ok(part.length < 20 || !squash(reg).includes(part), `${dir}: the prompt of "${name}", or a sentence of it, is copied into TRY-IT-OUT.md; the page holds the only copy`);
 }
 const built = rows.filter(r => r.cells[8] === 'Built').length;
 console.log(bad ? `FAIL  ${bad} of ${n} register checks` : `PASS  ${n} of ${n} register checks: ${rows.length} rows, ${built} built, ${Object.values(strips).reduce((a, f) => a + Object.keys(f).length, 0)} strips on the pages`);

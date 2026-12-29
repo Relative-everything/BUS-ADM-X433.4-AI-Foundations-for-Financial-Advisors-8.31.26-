@@ -12,13 +12,13 @@ Format: `## YYYY-MM-DD` with changes grouped by session.
 
 ## 2026-12-29 · A register of why each Try it out is there
 
-Records in `docs/changes/2026-12-29-try-it-out-register/`; decisions D-605 to D-610. No lesson page changed.
+Records in `docs/changes/2026-12-29-try-it-out-register/`; decisions D-605 to D-611. No lesson page changed.
 
 ### Repository
 
 - New file `TRY-IT-OUT.md`, beside `ANALOGIES.md`. One row for each Try it out in all six lessons: what it tests, the question
   before the prompt, the question after it, why that prompt was chosen, the sources the reason rests on, and how well each
-  source was read. 8 rows are built (Session 1); 30 are drafts or proposals for the lessons not yet rebuilt.
+  source was read. 8 rows are built (Session 1); 30 are drafts or proposals for the lessons not yet rebuilt (26 and 4).
 - Each row has a "Last run" date for a run on a signed-in Claude. Every one says "never" today.
 - The register holds no prompt. The page keeps the only copy.
 - Eight sources were added to `SOURCES.md` for it. None is cited on a lesson page, so no footer changed.

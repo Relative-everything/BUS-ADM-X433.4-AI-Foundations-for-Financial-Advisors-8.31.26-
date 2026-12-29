@@ -4085,7 +4085,9 @@ last_verified:
 retrieval_note: Read in full on 2026-12-29 for TRY-IT-OUT.md. A vendor guide that is edited without notice; the list of techniques is as read that day.
 confidence:     H
 kind:           background
-moving_target:  false
+moving_target:  true
+figure_class:   vendor product documentation
+recheck_before: any rebuild that leans on a row of TRY-IT-OUT.md citing it
 scope:          The vendor's techniques for fewer invented answers: allow the model to say it does not know; ask for direct quotes before the answer; make the answer auditable with citations, and retract a claim with no supporting quote; run the same prompt several times and compare (best-of-N); refine over several turns; restrict the answer to the documents supplied. Cited by TRY-IT-OUT.md only; no page claim rests on it.
 ```
 
@@ -4102,7 +4104,9 @@ last_verified:
 retrieval_note: Read on 2026-12-29 for TRY-IT-OUT.md. A Help Center page that changes with the product; re-read before the setup page's skill step is rebuilt.
 confidence:     H
 kind:           background
-moving_target:  false
+moving_target:  true
+figure_class:   vendor product documentation
+recheck_before: the rebuild of the setup page's skill step
 scope:          That a skill is loaded only when it is relevant to the task, where saved instructions apply to every conversation, and that skills need code execution switched on. Cited by TRY-IT-OUT.md only; no page claim rests on it.
 ```
 
@@ -4177,7 +4181,7 @@ scope:          The worked-example effect: novices learn more from studying a wo
 ## src-metr-uplift-update
 
 ```source
-title:          Update on the developer productivity study
+title:          We are changing our developer productivity experiment design
 author:         METR
 publisher:      METR, metr.org
 link:           https://metr.org/blog/2026-02-24-uplift-update/
