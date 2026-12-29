@@ -12,9 +12,15 @@
  * 3. Closing lines (Session 1). Each scene that can end in more than one way says what this learner did. The lines
  *    expected here come from the lesson's keys (LESSON-DESIGN section 9), not from the scene's code.
  *
+ * 4. The starter (Session 1 run only). docs/design/meridian/section-starter.html is put into a copy of Session 1 in a
+ *    temporary folder and played: the scene draws and answers the hand, the lift opens, a wrong pick and the key are
+ *    marked, the reset puts everything back, and the Try it out strip opens. Nothing in the repository is written.
+ *
  * Run it with no other browser open (DW-377).
  */
 import { createRequire } from 'node:module';
+import { readFileSync, writeFileSync, mkdtempSync, mkdirSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -68,7 +74,27 @@ const closing = async () => { const p = await open(b, 1366, 800);
   await tap('#vote1 .vopt'); await tap('#toDefence'); say(await shown('#defencePanel') && !await shown('#compPanel') && !await shown('#vote2Panel'), 'discussion: the lock opens the defenses and nothing after them');
   await tap('#toComp'); say(await shown('#compPanel') && !await shown('#vote2Panel'), 'discussion: the complication opens before the second vote'); await tap('#toVote2'); say(await shown('#vote2Panel'), 'discussion: then the second vote');
   await p.context().close(); };
-const jobs = [...WIDTHS.map(w => () => width(w)), first, ...(S === 'session-1' ? [closing] : [])];
+const starter = async () => {
+  const st = readFileSync(join(REPO, 'docs/design/meridian/section-starter.html'), 'utf8'), part = (a, b) => st.slice(st.indexOf(a) + a.length, b ? st.indexOf(b) : undefined);
+  const css = part('<!-- STARTER:CSS -->', '<!-- STARTER:MARKUP -->'), html = part('<!-- STARTER:MARKUP -->', '<!-- STARTER:SCRIPT -->'), js = part('<!-- STARTER:SCRIPT -->').replace(/<\/?script>/g, '');
+  let t = readFileSync(join(REPO, 'session-1/index.html'), 'utf8'); const put = (mark, add) => { const i = t.indexOf(mark); say(i > 0, 'starter: Session 1 has no ' + mark); t = t.slice(0, i) + add + t.slice(i); };
+  put('<!-- KIT:BEGIN', css); put('<section class="slide" id="s15"', html); put('/* ===== THE SCENES', js);
+  const dir = mkdtempSync(join(tmpdir(), 'starter-')); mkdirSync(join(dir, 'session-1')); writeFileSync(join(dir, 'session-1/index.html'), t);
+  const c = await b.newContext({ viewport: { width: 1366, height: 800 }, reducedMotion: 'reduce' }), p = await c.newPage(); p.on('pageerror', e => say(false, 'starter, page error: ' + e.message));
+  await p.route(/^https?:/, r => r.abort()); await p.goto('file://' + join(dir, 'session-1/index.html')); await p.waitForTimeout(500);
+  await see(p, 'new'); const live = () => p.$eval('#fr-new .fr-say', e => e.textContent), ink = () => p.$eval('#fr-new .fr-cv', cv => { const d = cv.getContext('2d').getImageData(cv.width * .7, cv.height * .3, 1, 1).data; return d[0] + d[1]; });
+  const before = await ink(); await p.$eval('#newDial', e => { e.value = 90; e.dispatchEvent(new Event('input', { bubbles: true })); }); await p.waitForTimeout(200);
+  say(/GOAL/.test(await live()) && await ink() !== before, 'starter: the slider changes the picture and the live line'); say(!(await p.evaluate(clash, 'new')).length, 'starter: nothing covered in its stage');
+  await p.click('#fr-new .lift-h'); await p.waitForTimeout(150); say(await p.$eval('#lc-new', e => e.offsetHeight > 40), 'starter: the lift opens'); await p.click('#fr-new .lift-h');
+  await p.click('#fr-new .rs'); say(await p.$eval('#newDial', e => e.value) === '20', 'starter: the scene resets');
+  await p.click('#newLock'); say(/Nothing picked yet/.test(await p.$eval('#newMsg', e => e.textContent)), 'starter: an empty lock is declined in words');
+  await p.click('#newPick button >> nth=0'); await p.click('#newLock'); const m = await p.evaluate(() => [document.querySelectorAll('#newPick .vd-on.vd-no').length, document.querySelectorAll('#newPick .vd-on.vd-ok').length, document.querySelector('[data-gate=gnew]').classList.contains('done')]);
+  say(m[0] === 1 && m[1] === 1 && m[2], 'starter: a wrong pick and the key are marked, and the lock earns the tick: ' + m);
+  await p.click('[data-task="t-new"] .rs'); const r = await p.evaluate(() => [document.querySelectorAll('#newPick .vd-no,#newPick .vd-ok').length, document.querySelector('[data-gate=gnew]').classList.contains('done'), document.getElementById('newLock').disabled]);
+  say(r[0] === 0 && !r[1] && !r[2], 'starter: the reset clears the marks and the tick: ' + r);
+  await p.click('#try-new > summary'); say(await p.$eval('#try-new', e => e.open && !!e.querySelector('.try-h .rs')), 'starter: the strip opens and has its reset');
+  await c.close(); };
+const jobs = [...WIDTHS.map(w => () => width(w)), first, ...(S === 'session-1' ? [closing, starter] : [])];
 await Promise.all([0, 1, 2].map(async () => { while (jobs.length) await jobs.shift()(); }));
 await b.close();
 console.log(bad ? `FAIL  ${bad} of ${n}` : `PASS  ${n} of ${n}: ${S} holds the reference at ${WIDTHS.length} widths`);

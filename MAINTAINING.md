@@ -111,14 +111,14 @@ python3 scripts/validate_lesson.py <repo>/session-N/index.html --minutes M \
 # NAME is the page's client: 0.1 and 1 Doyle, 2 Anita, 3 Dana, 4 Luis, 5 Ellen.
 # M is the figure in the Allocated row of the page's minutes table, core plus
 # appendix. On 2026-12-28: session-0.1 80 (self-paced, no appendix),
-# session-1 102, session-2 120, session-3 130, session-4 164, session-5 128.
+# session-1 113, session-2 120, session-3 130, session-4 164, session-5 128.
 NODE_PATH=$(npm root -g) node scripts/validate_dom.js <repo>/session-N/index.html  # DOM mode needs jsdom resolvable from the skill's directory; without it the script runs static-only and says so
 python3 scripts/restyle_sweep.py <repo> --assets <repo>/docs/design/meridian/assets   # WRITE the fence, from the repository's style sheets (see "Shared styling")
 ```
 
 Then the in-repo battery from the repo root, every one exiting 0 (`NODE_PATH=$(npm root -g)`):
 `build-clients --check`, `build-lesson-kit --check`, `test-clients`, `test-reset` (and `test-reset phone`), `test-marks` (and `test-marks phone`), `test-picker`, `test-tryit`, `verify-tryit-register`, `test-source-links`, `build-appendix --check`,
-`build-outline --check`, `build-scene --check`, `test-scene`, `test-frame-scroll`, `test-play`, `test-lesson-scenes`, `verify-scenes`, `build-handouts --check`,
+`build-outline --check`, `build-scene --check`, `test-scene`, `test-frame-scroll`, `test-play`, `test-lesson-scenes`, `test-reference` (both alone, with no other browser open), `verify-scenes`, `build-handouts --check`,
 `build-readings --check`, `build-sources --check`, `inject-sources --check`,
 `build-bibliography --check`, `build-unsourced --check`,
 `build-changelog.py --check`, `test-build-changelog.py`,
@@ -649,7 +649,11 @@ export NODE_PATH=$(npm root -g)
 node scripts/verify-scenes.mjs               # every scene still there, words at or under the cap (seconds)
 node scripts/test-lesson-scenes.mjs          # plays each frame by mouse, touch, keyboard, and without WebGL (about 45 s)
 node scripts/test-lesson-scenes.mjs phone    # one of mouse, phone, keys, flat
+node scripts/test-reference.mjs              # no words cover words at seven widths, lift shut and open; the first control on the first screen; closing lines; the starter section (about 40 s, alone)
+node scripts/test-reference.mjs session-2    # the width and first-screen parts on another lesson, once it is rebuilt
 ```
+
+**The reference standard.** `docs/design/meridian/REFERENCE.md` lists the parts of a section, the rules found by playing Session 1 and the sign-off list; `section-starter.html` beside it is one wired section to copy. `test-reference.mjs` measures the words in every stage as drawn, so a label that collides at a middle width fails here. It cannot see words painted on a canvas: read those in screenshots. A frame is `F.tall` on a phone or when narrow and taller than wide; anything else is `F.side` and carries the class `wide`, and `mid` too under 960 px. Size a scene's labels with those classes or a container query.
 
 **`verify-scenes.mjs` is the guard against pictures being undone.** `scripts/scenes-baseline.json` lists every
 scene in all six lessons and the most words each may show at 1366 x 800 with folds closed. A scene may be folded
@@ -730,9 +734,9 @@ node scripts/verify-tryit-register.mjs       # every strip has its row in TRY-IT
 Claude in the learner's own tab (LESSON-DESIGN §4, PEDAGOGY 3.18). It is markup only; one listener in `lesson-kit.js` wires every
 strip. Copy Session 1's and change the words:
 
-- `summary` holds the one line in view, "Try it out in Claude". It counts toward the page's word cap; nothing inside does.
+- `summary` holds the one line in view: "Try it out in Claude:" and the strip's own question in a few words. It counts toward the page's word cap; nothing inside does.
 - `.try-h` holds the minutes; the kit adds the reset arrow there. It is not a `data-task`, so it earns no outline tick.
-- Three list items, always: **Predict** (`.try-p`, two or three buttons, never marked, because the page cannot see the
+- Three list items, always: **Predict** (`.try-p`, two to four buttons, never marked, because the page cannot see the
   answer), **Send** (each prompt in a `pre.try-pr` with a `.try-c` Copy button carrying the same `data-n`, and one plain link to
   `claude.ai/new`), **Check** (a question, with the reason in `.try-w` behind `.try-i`, 40 words at most).
 - `.try-fb` is the fallback for a stalled run. Label it illustrative unless it is a captured run with its model and date.
