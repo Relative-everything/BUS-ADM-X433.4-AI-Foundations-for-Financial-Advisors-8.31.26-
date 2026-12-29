@@ -12,6 +12,7 @@ something the learner already knows, worked by hand. Earlier rounds kept undoing
 | `PEDAGOGY.md` | Learning design: what a lesson must do and why. §1 non-negotiables win; §4 parameters next. Instructor-owned. |
 | `LESSON-DESIGN.md` | What a learner sees and does: the analogy contract, scenes, the lift, word caps, and §8, what may not be undone. |
 | `ANALOGIES.md` | The familiar thing for each core section, all six lessons. Update the row with the scene. |
+| `TRY-IT-OUT.md` | Why each "Try it out" is there, with its sources and the date it was last run on a real Claude. Update the row with the strip; it holds no prompt text. |
 | `MAINTAINING.md` | Repo mechanics: layout, validators, the pre-push gate, the purge list, the client and sources pipelines, the live-console rules. |
 | `EDITORIAL.md` | Prose and markup rules: dashes (D1: no new em dashes), chips, quotation, the editorial baseline and its ratchets. |
 | `CLIENTS.md` | The five invented clients, one per session, each with one question and a worked answer. Edit here and run `build-clients`; never retype a figure. The Cole family is retired: no served page may name it. |

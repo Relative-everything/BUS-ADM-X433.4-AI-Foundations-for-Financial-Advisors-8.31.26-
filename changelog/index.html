@@ -896,6 +896,14 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:22px;font-si
 <p>Each entry corresponds to one or more commits. For the exact character-level diff of any change, see the <a href="https://github.com/Relative-everything/BUS-ADM-X433.4-AI-Foundations-for-Financial-Advisors-8.31.26-/commits/main">commit history</a> on GitHub.</p>
 <p>Format: <code>## YYYY-MM-DD</code> with changes grouped by session.</p>
 <hr>
+<h2>2026-12-29 · The records match the finished work</h2>
+<p>Records in <code>docs/changes/2026-12-29-merge-readiness/</code>; decisions D-612 to D-614. No lesson page changed.</p>
+<h3>Repository</h3>
+<ul><li><code>ANALOGIES.md</code> lists the scenes the instructor chose for all 30 sections of the setup page and Sessions 2 to 5, in place of the old proposals.</li><li><code>docs/deferred-work.md</code> has 13 new rows for items that had none, DW-366 to DW-378; one is already closed. Each lesson's rebuild row names its scenes.</li><li><code>README.md</code> says that a confidence tag opens its source.</li></ul>
+<h2>2026-12-29 · A register of why each Try it out is there</h2>
+<p>Records in <code>docs/changes/2026-12-29-try-it-out-register/</code>; decisions D-605 to D-611. No lesson page changed.</p>
+<h3>Repository</h3>
+<ul><li>New file <code>TRY-IT-OUT.md</code>, beside <code>ANALOGIES.md</code>. One row for each Try it out in all six lessons: what it tests, the question before the prompt, the question after it, why that prompt was chosen, the sources the reason rests on, and how well each source was read. 8 rows are built (Session 1); 30 are drafts or proposals for the lessons not yet rebuilt (26 and 4).</li><li>Each row has a "Last run" date for a run on a signed-in Claude. Every one says "never" today.</li><li>The register holds no prompt. The page keeps the only copy.</li><li>Eight sources were added to <code>SOURCES.md</code> for it. None is cited on a lesson page, so no footer changed.</li><li>A new check, <code>scripts/verify-tryit-register.mjs</code>, is in the gate. It fails when a strip has no row, a row names a strip that is not on the page, a source does not exist, or a reason runs past 40 words.</li><li>Two open items: nobody has confirmed that a saved instruction applies in an incognito chat, which Session 1's desk lamp step relies on (DW-364), and some sources were read only in part (DW-365).</li></ul>
 <h2>2026-12-29 · Session 1: click the trunk to shut it, click it again for the answers</h2>
 <p>Records in <code>docs/changes/2026-12-29-trunk-scene/</code>; decisions D-601 to D-604. The pages before this work are at commit <code>67a7166</code>.</p>
 <h3>Session 1</h3>

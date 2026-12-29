@@ -18,6 +18,7 @@ CHANGELOG.md          Human-readable record of every revision
 MAINTAINING.md        This file
 LESSON-DESIGN.md      What a learner sees and does; read before any lesson work
 ANALOGIES.md          The familiar thing each core section is taught through
+TRY-IT-OUT.md         Why each "Try it out" is there, its sources, and when it was last run
 docs/content-bank/    Text taken off a lesson, kept word for word for later
 docs/deferred-work.md The single register of open work. Nothing else tracks it
 docs/deferred-work-history.md  Its old status blocks, moved whole; history only
@@ -116,7 +117,7 @@ python3 scripts/restyle_sweep.py <repo> --assets <repo>/docs/design/meridian/ass
 ```
 
 Then the in-repo battery from the repo root, every one exiting 0 (`NODE_PATH=$(npm root -g)`):
-`build-clients --check`, `build-lesson-kit --check`, `test-clients`, `test-reset` (and `test-reset phone`), `test-marks` (and `test-marks phone`), `test-picker`, `test-tryit`, `test-source-links`, `build-appendix --check`,
+`build-clients --check`, `build-lesson-kit --check`, `test-clients`, `test-reset` (and `test-reset phone`), `test-marks` (and `test-marks phone`), `test-picker`, `test-tryit`, `verify-tryit-register`, `test-source-links`, `build-appendix --check`,
 `build-outline --check`, `build-scene --check`, `test-scene`, `test-frame-scroll`, `test-play`, `test-lesson-scenes`, `verify-scenes`, `build-handouts --check`,
 `build-readings --check`, `build-sources --check`, `inject-sources --check`,
 `build-bibliography --check`, `build-unsourced --check`,
@@ -722,6 +723,7 @@ node scripts/test-reset.mjs phone            # the same at 390 px
 node scripts/test-marks.mjs                  # answers every activity wrongly and rightly and reads each mark (about 60 s)
 node scripts/test-marks.mjs phone            # the same at 390 px
 node scripts/test-tryit.mjs                  # every scene is followed by a Try it out; copies each prompt and resets it, at 1366 and 390 px
+node scripts/verify-tryit-register.mjs       # every strip has its row in TRY-IT-OUT.md, and every source there exists; no browser
 ```
 
 **Try it out.** A `<details class="try" data-try="NAME">` after a scene, in the same section: the scene's question, put to
@@ -738,6 +740,13 @@ strip. Copy Session 1's and change the words:
 - A prompt uses plain quotes, so it pastes cleanly, and holds no client name and nothing told in confidence;
   `test-tryit` reads the names from `CLIENTS.md`. Add the lesson and its strips to `WANT` there.
 - The page sends nothing. Do not wire a strip to the live model console, which Sessions 2 and 3 may not carry.
+- Give the strip a row in `TRY-IT-OUT.md` in the same commit: what it tests, why this prompt, the `SOURCES.md` keys the reason
+  rests on, and Status Built. Copy the Predict and Check questions from the strip, and no prompt. Give a row H only when the
+  record's scope states the point. `verify-tryit-register`
+  fails on a strip with no Built row, a Built row with no strip, a source key that does not exist, or a reason over 40 words.
+  When you run a prompt on a signed-in Claude, write the date and the plan under "Last run"; nobody else fills it. A source
+  cited only there is a `SOURCES.md` record of kind `background` with no `used_for` line (then `attest-verified --sync` and
+  `build-bibliography`).
 
 ## The live model console
 

@@ -4055,6 +4055,146 @@ last_retrieved.session-1: 2026-12-28
 figures.session-1: none
 ```
 
+## src-anthropic-fluency-index
+
+```source
+title:          The AI Fluency Index
+author:         Anthropic
+publisher:      Anthropic Academy
+link:           https://academy.claude.com/tutorials/the-ai-fluency-index
+published:      2026-02-23
+last_retrieved: 2026-12-29
+last_verified:
+retrieval_note: Read in full on 2026-12-29 for TRY-IT-OUT.md (docs/changes/2026-12-29-try-it-out-register/). The PDF version at www-cdn.anthropic.com redirects to a host the build could not reach and was not read. Correlational by the report's own account.
+confidence:     H
+kind:           background
+moving_target:  false
+scope:          A study of 9,830 Claude conversations from one week. Conversations that iterate show about twice the fluency behaviours of those that do not (2.67 more against 1.33) and are 5.6 times more likely to question the reasoning. When Claude produced an artifact, users checked facts less (3.7 points), questioned reasoning less (3.1) and identified missing context less (5.2). Cited by TRY-IT-OUT.md only; no page claim rests on it.
+```
+
+## src-anthropic-reduce-hallucinations
+
+```source
+title:          Reduce hallucinations
+author:         Anthropic
+publisher:      Claude Platform documentation
+link:           https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations
+published:      not applicable
+last_retrieved: 2026-12-29
+last_verified:
+retrieval_note: Read in full on 2026-12-29 for TRY-IT-OUT.md. A vendor guide that is edited without notice; the list of techniques is as read that day.
+confidence:     H
+kind:           background
+moving_target:  true
+figure_class:   vendor product documentation
+recheck_before: any rebuild that leans on a row of TRY-IT-OUT.md citing it
+scope:          The vendor's techniques for fewer invented answers: allow the model to say it does not know; ask for direct quotes before the answer; make the answer auditable with citations, and retract a claim with no supporting quote; run the same prompt several times and compare (best-of-N); refine over several turns; restrict the answer to the documents supplied. Cited by TRY-IT-OUT.md only; no page claim rests on it.
+```
+
+## src-claude-skills-what
+
+```source
+title:          What are skills?
+author:         Anthropic
+publisher:      Claude Help Center, article 12512176
+link:           https://support.claude.com/en/articles/12512176-what-are-skills
+published:      not applicable
+last_retrieved: 2026-12-29
+last_verified:
+retrieval_note: Read on 2026-12-29 for TRY-IT-OUT.md. A Help Center page that changes with the product; re-read before the setup page's skill step is rebuilt.
+confidence:     H
+kind:           background
+moving_target:  true
+figure_class:   vendor product documentation
+recheck_before: the rebuild of the setup page's skill step
+scope:          That a skill is loaded only when it is relevant to the task, where saved instructions apply to every conversation, and that skills need code execution switched on. Cited by TRY-IT-OUT.md only; no page claim rests on it.
+```
+
+## src-zamfirescu-johnny
+
+```source
+title:          Why Johnny can't prompt: how non-AI experts try (and fail) to design LLM prompts
+author:         Zamfirescu-Pereira, J. D., Wong, R. Y., Hartmann, B., & Yang, Q.
+publisher:      Proceedings of the 2023 CHI Conference on Human Factors in Computing Systems
+link:           https://people.eecs.berkeley.edu/~bjoern/papers/zamfirescu-johnny-chi2023.pdf
+published:      2023
+last_retrieved: 2026-12-29
+last_verified:
+retrieval_note: The authors' copy was read in full on 2026-12-29 for TRY-IT-OUT.md. The publisher's page (dl.acm.org) was not opened.
+confidence:     H
+kind:           background
+moving_target:  false
+scope:          A qualitative study of ten non-experts designing prompts for one chatbot task. Participants over-generalised from single observations and from habits of talking to people, and most declared success after a single instance. Small and qualitative. Cited by TRY-IT-OUT.md only; no page claim rests on it.
+```
+
+## src-bucinca-trust
+
+```source
+title:          To trust or to think: cognitive forcing functions can reduce overreliance on AI in AI-assisted decision-making
+author:         Buçinca, Z., Malaya, M. B., & Gajos, K. Z.
+publisher:      arXiv 2102.09692
+link:           https://arxiv.org/abs/2102.09692
+published:      2021
+last_retrieved: 2026-12-29
+last_verified:
+retrieval_note: The abstract and the first pages were read on 2026-12-29 for TRY-IT-OUT.md; the full paper was not.
+confidence:     M
+kind:           background
+moving_target:  false
+scope:          An experiment with 199 participants: designs that force a pause before the AI's suggestion is accepted reduced over-reliance compared with simple explanations, and participants rated those designs least favourably. Cited by TRY-IT-OUT.md only; no page claim rests on it.
+```
+
+## src-rosenshine-principles
+
+```source
+title:          Principles of instruction: research-based strategies that all teachers should know
+author:         Rosenshine, B.
+publisher:      American Educator, Spring 2012
+link:           https://files.eric.ed.gov/fulltext/EJ971753.pdf
+published:      2012
+last_retrieved: 2026-12-29
+last_verified:
+retrieval_note: Principles 2, 4, 5, 6 and 7 were read on 2026-12-29 for TRY-IT-OUT.md; the other principles were not.
+confidence:     H
+kind:           background
+moving_target:  false
+scope:          Present new material in small steps with practice after each; provide models and worked examples; guide practice; check for understanding; obtain a high success rate. Cited by TRY-IT-OUT.md only; no page claim rests on it.
+```
+
+## src-clark-path
+
+```source
+title:          Putting students on the path to learning: the case for fully guided instruction
+author:         Clark, R. E., Kirschner, P. A., & Sweller, J.
+publisher:      American Educator, Spring 2012
+link:           https://files.eric.ed.gov/fulltext/EJ971752.pdf
+published:      2012
+last_retrieved: 2026-12-29
+last_verified:
+retrieval_note: The worked-example section was read on 2026-12-29 for TRY-IT-OUT.md; the rest was not. A review written by advocates of guided instruction.
+confidence:     H
+kind:           background
+moving_target:  false
+scope:          The worked-example effect: novices learn more from studying a worked example than from solving the same problem unaided. Cited by TRY-IT-OUT.md only; no page claim rests on it.
+```
+
+## src-metr-uplift-update
+
+```source
+title:          We are changing our developer productivity experiment design
+author:         METR
+publisher:      METR, metr.org
+link:           https://metr.org/blog/2026-02-24-uplift-update/
+published:      2026-02-24
+last_retrieved: 2026-12-29
+last_verified:
+retrieval_note: Read on 2026-12-29 for TRY-IT-OUT.md. It revises src-metr-2025; Session 5 does not cite it yet, and a served page that does needs its own chip and used_for line.
+confidence:     H
+kind:           background
+moving_target:  false
+scope:          METR's re-run of its 2025 developer trial. For developers returning from the first study the raw estimate moved from 19% slower with AI to about 18% faster, with a confidence interval from 38% faster to 9% slower, and METR describes the new data as unreliable. Cited by TRY-IT-OUT.md only; no page claim rests on it.
+```
+
 ## src-clients
 
 ```source

@@ -132,7 +132,7 @@ themselves to the standard they teach.
   secondary reports, or on a primary source that could only be confirmed
   through excerpts rather than opened in full; **L** illustrative or contested.
   Each of those chips resolves to an entry in the Sources tab of that page's
-  side panel, or to a source named in the same section.
+  side panel, and opens it there when you click it.
 - Where published sources disagree, both figures are shown rather than averaged
   or quietly resolved.
 - **Some exhibits are deliberately wrong.** Fabricated citations are planted as
