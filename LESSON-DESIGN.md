@@ -37,7 +37,7 @@ Say where it breaks, on the page, every time. Analogies teach false things as ef
 
 ## 3. Two tests that kill a scene
 
-**The steering test.** The learner moves something and the outcome answers them as they move it. A tap or a pick passes when each one changes what they are watching and can be undone (the instructor, 2026-12-29). Press-and-watch fails. If a sentence or a number says it as well, use the sentence. The benchmark failure: 100 marbles rolling down a staircase to show that 95% ten times over is 60%. Handsome, and pointless; the number had already said it.
+**The steering test.** The learner moves something and the outcome answers them as they move it. A tap or a pick passes when each one changes what they are watching and can be undone, by its own control or the reset arrow (the instructor, 2026-12-29). Press-and-watch fails. If a sentence or a number says it as well, use the sentence. The benchmark failure: 100 marbles rolling down a staircase to show that 95% ten times over is 60%. Handsome, and pointless; the number had already said it.
 
 **The name-back test.** Close the scene. Can a learner say the AI idea in terms of the object? "Cold only makes the river run in one bed. It could be the wrong bed." If all they can say is what the page looked like, it failed.
 
@@ -56,7 +56,7 @@ It runs the same for both audiences. In class, the instructor plays the scene wi
 
 **No scene ever waits behind a lock (2026-12-28).** It works on arrival. Where opening it could give away an answer, the question sits beside it as an optional guess. A scene does not freeze when its task is locked.
 
-**A section may have no comparison (2026-12-29).** Where the instructor chose none (`ANALOGIES.md`), a plain graphic or a live demonstration stands in for the scene. It still ends in Claude.
+**A section may have no comparison (2026-12-29).** Where the instructor chose none (`ANALOGIES.md`), a plain graphic or a live demonstration stands in for the scene, with a task an answer can be wrong on. It still ends in Claude.
 
 **Every core section with a scene ends in Claude (2026-12-29).** A scene that leaves no question to put to Claude is a game: send it back. The prediction comes before the prompt, so the room commits before it watches. A prompt holds no client name and nothing told in confidence, and a check is a question that works whatever Claude answers. Where a client step already builds a prompt, that prompt is the one. Mechanics: MAINTAINING, *The lesson kit*.
 
@@ -85,7 +85,7 @@ If an answer can be wrong, the answer says so, and says why behind an *i*.
 
 ## 6. Craft inside the frame
 
-**The page is Meridian. The frame is its own world.** Outline, titles, buttons, chips, body type and the space between sections never change, so a student always knows they are in the same software. Inside the frame, a scene chooses its own palette, setting, material and light. Neighbouring scenes should be impossible to confuse at arm's length.
+**The page is Meridian. The frame is its own world.** Outline, titles, buttons, chips, body type and the space between sections never change, so a student always knows they are in the same software. Inside the frame, a scene chooses its own palette, setting, material and light. Neighboring scenes should be impossible to confuse at arm's length.
 
 **Commit to a world.** Pick a place and a material before a color: wet clay, a lamplit desk, a hotel corridor at night, a printed map. Two or three colors in large flat fields, one that means something. If the scene could illustrate any topic, start over.
 
@@ -104,7 +104,9 @@ If an answer can be wrong, the answer says so, and says why behind an *i*.
 ### Do not ship these
 Left alone, a model falls back on the same few looks, and "avoid a generic look" only swaps one for another. So they are named. Inside a frame, none of:
 
-rows of cards or tiles · an off-white panel with a thin border · pill buttons as the main interaction · numbered 01/02/03 labels · monospace captions · emoji or stock icons · glowing gradients, glass, neon on navy · a multiple-choice question with an illustration beside it · a button that makes a paragraph appear · a slider whose only effect is a different number · before-and-after toggles · confetti, points, badges · a robot, a brain, or a network of dots · a toggle switch to add or remove content · sound (not yet: too risky over Zoom; not ruled out).
+rows of cards or tiles · an off-white panel with a thin border · pill buttons as the main interaction · numbered 01/02/03 labels · monospace captions · emoji or stock icons · glowing gradients, glass, neon on navy · a multiple-choice question with an illustration beside it · a button that makes a paragraph appear · a slider whose only effect is a different number · before-and-after toggles · confetti, points, badges · a robot, a brain, or a network of dots · sound (not yet: too risky over Zoom; not ruled out).
+
+Outside the frame: no toggle switch to add or take out a section of the page; an Add button does it (D-547).
 
 When a new habit appears twice, add it here.
 
@@ -128,7 +130,7 @@ So, on every page in the baseline:
 
 1. A scene may not be removed, or hidden without a visible, named opener where it stood.
 2. Words in view may not rise above the cap.
-3. Every core section keeps a scene with all six parts of the contract.
+3. Every core section keeps a scene with all six parts of the contract, except one `ANALOGIES.md` marks "No comparison".
 4. Only the instructor changes the baseline. Never lower it to make a check pass; report it and stop.
 
 `node scripts/verify-scenes.mjs` holds the line. Before any trim, audit, restyle or minutes change, read this section again and list the scenes the change touches.
@@ -138,7 +140,7 @@ Appendix sections get a word limit when their lesson is rebuilt.
 ## 9. How to build one
 
 1. **Write the six parts.** Then write three different familiar things for the same idea and keep the best. The first is usually the obvious one.
-2. **Say the gesture in one sentence**: "They drag __ and __ happens." If you cannot, stop.
+2. **Say the gesture in one sentence**: "They drag or tap __ and __ happens." If you cannot, stop.
 3. **Rough it end to end**, on a phone and a desktop, with the session's real client.
 4. **Then spend most of your time looking.** Screenshot it. Play it like a bored student, then like a hostile one. Fix the worst thing. Repeat, two full passes at least. Ask outright for richer light, better drawing, more life: the model keeps its work simple unless asked for more.
 5. **Critique it cold** against section 10, as someone who did not make it.
@@ -160,13 +162,13 @@ Ask these of each scene. One "no" sends it back.
 
 - Could a stranger name the familiar thing in two seconds, without reading?
 - Does it behave like the AI idea, not just resemble it?
-- Does the outcome change while the hand is moving?
+- Does each move of the hand change the outcome?
 - Is there a moment that surprises, or a goal that turns out to be the wrong one?
 - Would a sentence have done as well?
 - Is the opener something you want to pull, and is what is under it worth the pull?
 - Does it say where the comparison breaks?
 - If an answer can be wrong, does it show that, and why, on the spot?
-- Is it this lesson's own world, and could you tell it from its neighbour across the room?
+- Is it this lesson's own world, and could you tell it from its neighbor across the room?
 - At 390px, with a thumb: does it work, and does the page still scroll?
 - By keyboard, and with motion reduced: is anything lost?
 - Shared over Zoom: can a student on a laptop read the labels? The class is taught from a desktop screen share.
@@ -181,7 +183,7 @@ The river, the desk lamp and the rejected staircase, each with why it works or f
 
 The sources, each with a confidence, are in the same file.
 
-**The gap.** No study was found of analogies for adults learning AI. That this works here is a design bet, `[INF 65-80%]`, from the general evidence above. The course is the test: ask students to say the idea back.
+**The gap.** No study was found of analogies for adults learning AI. That this works here is a design bet, `[INF 65-80%]`, from the general evidence in that file. The course is the test: ask students to say the idea back.
 
 ## 13. Changing this file
 The instructor changes it. A session proposes, with a reason and an example. Log the change in `docs/next-term/DECISIONS.md`, bump the version, keep it under 3,000 words: if it stops being read, it stops working. Review it in August 2027 or when a new model changes what is easy to build.

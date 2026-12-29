@@ -86,6 +86,8 @@ async function run(b, mode) {
     say(!errs.length, mode + ' ' + part + ': ' + errs.join('; ')); await c.close();
   }));
 }
-const only = ARGS.find((a) => !/^session-/.test(a)), modes = only ? [only] : ['mouse', 'phone', 'keys', 'flat'];
+const ALL = ['mouse', 'phone', 'keys', 'flat'], only = ARGS.find((a) => !/^session-/.test(a));
+if (only && !ALL.includes(only)) { console.log(`FAIL  test-lesson-scenes does not know "${only}". Use a lesson (session-1) or one of: ${ALL.join(', ')}.`); process.exit(1); }
+const modes = only ? [only] : ALL;
 await Promise.all(modes.map(async m => { const b = await chromium.launch({ args: m === 'flat' ? ['--disable-gpu', '--disable-3d-apis'] : GL }); await run(b, m); await b.close(); }));
-console.log((bad ? 'FAIL  ' : 'PASS  ') + (n - bad) + ' of ' + n + ' frame checks'); process.exit(bad ? 1 : 0);
+console.log((bad ? 'FAIL  ' : 'PASS  ') + (n - bad) + ' of ' + n + ' frame checks on ' + LESSON); process.exit(bad ? 1 : 0);

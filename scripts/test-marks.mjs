@@ -21,6 +21,8 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 const ARGS = process.argv.slice(2), LESSON = ARGS.find((a) => /^session-/.test(a)) || 'session-1';
 if (LESSON !== 'session-1') { console.log(`FAIL  test-marks holds the right and wrong answers for session-1 only. ${LESSON} has none here: add its activities and scenes to scripts/test-marks.mjs before trusting a pass.`); process.exit(1); }
 const URL = 'file://' + join(dirname(fileURLToPath(import.meta.url)), '..', LESSON, 'index.html'), PHONE = ARGS.includes('phone');
+const ODD = ARGS.find((a) => a !== 'phone' && !/^session-/.test(a));
+if (ODD) { console.log(`FAIL  test-marks does not know "${ODD}". Use a lesson (session-1) or phone.`); process.exit(1); }
 let n = 0, bad = 0; const SEEN = new Set();
 const say = (ok, m) => { n++; if (!ok) { bad++; console.log('FAIL  ' + m); } };
 

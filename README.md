@@ -40,14 +40,14 @@ out.
 
 Session 1 has an optional box in section 03 marked **Live model**, and Session 4
 has one marked **Live API**. The setup page and Sessions 2, 3 and 5 have neither:
-they run in your own account or on your own work. Leave the box alone and those pages behave like every other: they transmit nothing. An example on a page is either a real run, labelled
-with its model and date, or labelled as illustrative and written for the page.
+they run in your own account or on your own work. Leave the box alone and those pages behave like every other: they transmit nothing. An example on a page is either a real run, labeled
+with its model and date, or labeled as illustrative and written for the page.
 
 Paste your own API key into it, a free Gemini key or a Claude key, and the
 exercises call a live model instead, so you watch it happen rather than read a
 recording. Then, and only then, those two pages send something: whatever is in
 the box you pressed the button on, to the one vendor your key belongs to, over
-the connection your key authorises. Your key is held in one JavaScript variable,
+the connection your key authorizes. Your key is held in one JavaScript variable,
 is never stored, never appears in a link, and is gone the moment you reload.
 
 Three things worth knowing before you use it:
@@ -114,7 +114,7 @@ printed on a page goes stale the day the next cohort starts.
 
 Each of the five sessions has its own client: an estate, a tax choice, a debt
 problem, a business exit and a retirement. Every one is **entirely synthetic**.
-They were made up for this course, they are labelled as synthetic where they
+They were made up for this course, they are labeled as synthetic where they
 appear, and none is derived from, based on, or de-identified from a real person.
 [CLIENTS.md](CLIENTS.md) holds all five with the answers worked out.
 
@@ -139,7 +139,7 @@ themselves to the standard they teach.
 - **Some exhibits are deliberately wrong.** Fabricated citations are planted as
   exercise material, and every one is labeled as such on the page where it
   appears and again in the page's source list. If you find something that
-  looks fabricated, check whether it is labelled before you report it.
+  looks fabricated, check whether it is labeled before you report it.
 - Model prices and capability benchmarks carry an as-of date and move fast.
   Verify any figure before relying on it outside the classroom.
 

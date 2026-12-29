@@ -25,9 +25,9 @@ A page has one opening scene marked `data-signature`, then its sections, then a 
 | 2 | Opening scene, its first control on the first screen | Yes: the river |
 | 3 | Bridge: a few one-pick items on earlier sessions, asking about the earlier object as well as the term (PEDAGOGY 3.15) | No. First built in Session 2 |
 | 4 | The session's client: about ten lines and one question, from `CLIENTS.md` | Yes: Frances Doyle |
-| 5 | Core sections, each as in the table above. Two to four of them end in a named piece of the client's answer (PEDAGOGY 5.8) | Yes |
+| 5 | Core sections, each as in the table above. Two to four of them end in a named piece of the client's answer, and the full answer opens at the last piece (PEDAGOGY 5.8) | Yes. Session 1 is the exception on the last point: its one sum is worked in section 01 |
 | 6 | The named discussion, one step at a time (rule 8) | Yes: the curtain |
-| 7 | Closing scene and the written check, where the client's full answer opens | Yes: the shelf |
+| 7 | Closing scene and the written check, which ask the client's answer back | Yes: the shelf |
 | 8 | Appendix sections, added from the picker | Yes |
 
 A section the instructor chose to teach with no comparison (`ANALOGIES.md` says so) has a plain graphic or a live demonstration in row 2 of the section table. Session 1 has none.
@@ -47,7 +47,7 @@ Each of these was a fault found by playing the page, not by reading it.
 9. **The result leads with the answer.** The worked figure first; the full table of reasons in a fold.
 10. **A cause is the right cause.** Before a line says "the reason is", check it against what the scenes showed. Session 1 once blamed the sampler for a false answer that its own river gave with no randomness at all.
 11. **A sentence says no more than its source.** A pull line is a claim. If the paper says "rewards guessing", the line does not say "confident tone is the output of the scoring rule".
-12. **Each Try it out line asks its question,** and its fallback is a captured run with model and date, or is labelled illustrative.
+12. **Each Try it out line asks its question,** and its fallback is a captured run with model and date, or is labeled illustrative.
 13. **American spelling, plain numbers** ("1 point", not "1.0 point"), one `main` landmark, headings in order.
 
 ## Signing a lesson off
@@ -73,6 +73,8 @@ Then by eye, because scripts miss most of it:
 Left to the instructor: a real phone, a Zoom share, each prompt in a signed-in Claude, and a class.
 
 ## Starting the next lesson
+
+Planning may start now. Building waits for the instructor's sign-off of Session 1 (`docs/deferred-work.md`, *Start here*).
 
 1. Read `LESSON-DESIGN.md` in full, then play Session 1 to the end.
 2. Settle each scene that has none with the instructor: three familiar things, your pick first. A row marked Accepted or Built in `ANALOGIES.md` is settled. Each lesson's opening scene is not.

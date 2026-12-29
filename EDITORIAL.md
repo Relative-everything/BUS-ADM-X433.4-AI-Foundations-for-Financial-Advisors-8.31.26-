@@ -1171,7 +1171,7 @@ Rank* is genuinely Title Case. A script would flag both.
 ## B8 — spelling register
 
 **What a reviewer looks for.** American spelling, in every lesson and every guidance
-file (the instructor's decision, 2026-12-29; before then this rule said British, and
+file, each guidance file as it is next edited (the instructor's decision, 2026-12-29; before then this rule said British, and
 `docs/design/meridian/REFERENCE.md` rule 13 had already said American).
 
 **State of the pages.** Session 1 was brought to American spelling on 2026-12-29.

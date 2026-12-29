@@ -1,6 +1,6 @@
 # Meridian: the visual system
 
-Meridian is the visual system for the BUS ADM X433.4 course site: eight self-contained pages (the home page, the changelog and six lessons) that are taught live over a Zoom screen share and then used by students as reference. Build every page from these rules.
+Meridian is the visual system for the BUS ADM X433.4 course site: eight self-contained pages (the home page, the changelog and six lessons) whose five class lessons are taught live over a Zoom screen share and then used by students as reference. Build every page from these rules.
 
 ## Principles
 
@@ -13,7 +13,7 @@ Meridian is the visual system for the BUS ADM X433.4 course site: eight self-con
 
 ## The scene frame
 
-Every core section holds one scene in a frame. `LESSON-DESIGN.md` at the repo root governs what goes in it; this section governs the edge.
+Every core section holds one scene in a frame, except one `ANALOGIES.md` marks "No comparison". `LESSON-DESIGN.md` at the repo root governs what goes in it; this section governs the edge.
 
 - **Outside the frame, Meridian. Inside, the scene's own world.** The rules on this page for color, dark grounds, shadow and borders stop at the frame's edge and nowhere else. A page never takes a scene's palette.
 - The frame spans the content area, past the 64-character prose column, and is at least 60% of the window's height on a desktop. On a phone it runs edge to edge and is taller than it is wide.
@@ -62,16 +62,16 @@ Three hosted families, loaded from Google Fonts in one request, with local fallb
 
 ## Figures
 
-Follow the Figure component: the title is the finding, grey is context, `primary` is the subject, values are labelled in `ink`, one axis, sources with chips underneath.
+Follow the Figure component: the title is the finding, gray is context, `primary` is the subject, values are labeled in `ink`, one axis, sources with chips underneath.
 
 ## Progress
 
-Checks are earned by committing answers, shown per section in the outline, held in memory only and labelled "this sitting". They never gate scrolling.
+Checks are earned by committing answers, shown per section in the outline, held in memory only and labeled "this sitting". They never gate scrolling.
 
 ## Content rules that the visual system depends on
 
 - Every factual claim carries an EvidenceChip and a footer source.
-- Synthetic case material and deliberately defective artifacts are labelled where they appear.
+- Synthetic case material and deliberately defective artifacts are labeled where they appear.
 - Served pages carry no grading, due-date, submission or LMS language, and nothing addressed to the instructor.
 - No new em dashes (EDITORIAL D1).
 

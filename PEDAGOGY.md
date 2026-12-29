@@ -244,7 +244,7 @@ Full specs and code are in the skill's `component-bank.md`. Selection rules:
 
 ## 8. Verification battery
 
-**Run programmatically before delivery. Never verify by inspection. Scripts are evidence, not verdict: report what each check proves and what remains unverified.** For a rebuilt lesson the sign-off list in `docs/design/meridian/REFERENCE.md` is the full set (marks, reset, Try it out and its register, picker, source links, the reference test); the table below is the floor.
+**Run programmatically before delivery. Never verify by inspection. Scripts are evidence, not verdict: report what each check proves and what remains unverified.** For a rebuilt lesson the sign-off list in `docs/design/meridian/REFERENCE.md` is the full set (marks, reset, Try it out and its register, the reference test, then the full gate); the table below is the floor.
 
 | Check | Method | Pass condition |
 |---|---|---|
@@ -363,7 +363,7 @@ The lesson files and Canvas are one system. Check these every build.
 **12.5 Deliverable formats.** Curriculum artifacts ship as files. Analysis stays in chat unless longer than about a page. Copy-paste prompts ship as Markdown, never .docx (smart-quote corruption).
 
 **12.6 Claude Code execution rules (v2.0).**
-- Single-threaded; no subagent fan-out (a multi-agent run exhausted the monthly spend limit). One exception (2026-12-29): one fresh reviewer that did not build the work is allowed, and is required for a finished lesson (`docs/design/meridian/REFERENCE.md`).
+- Single-threaded; no subagent fan-out (a multi-agent run exhausted the monthly spend limit). One exception (2026-12-29): one fresh reviewer that did not build the work is required for a finished lesson and allowed for other finished work; no other subagent unless the instructor asks (`docs/design/meridian/REFERENCE.md`).
 - Multi-phase work runs from **one kickoff prompt plus a runbook** saved to the repo, autonomous to completion, with `PROGRESS.md` and `DECISIONS.md` as the resume and audit trail. Never five prompts in succession.
 - One branch per run; never commit to `main`; Jared merges.
 - Validator baselines move only on explicit instruction.
@@ -475,7 +475,7 @@ Append-only. Never delete an entry; supersede it with a newer dated one.
 | 3.2 | 2026-12-28 | §5 rewritten for five short clients: one source, one domain each, no chain, no case pages. §3.12, the §4 client row, §8 and §12.3 follow it. One §13.1 entry; §15 items 3 and 10 closed. No section renumbered. |
 | 3.3 | 2026-12-28 | §3.13: in a rebuilt lesson the appendix control is a picker in the top bar that can add one section at a time. Nothing else changed. |
 | 3.4 | 2026-12-28 | New §5.8: the core sections solve the client in steps. §5.0 allows 8 to 10 bullets. One §13.1 entry. No section renumbered. |
-| 3.5 | 2026-12-29 | Records what 2026-12-29 added without a row: §3.18 (every core section with a scene ends in a Try it out), the §4 Try it out row (minutes count the live steps; Session 1 reads 71) and two §13.1 entries. Stale lines corrected, no rule changed: this header, the §4 case page row (retired), the §9.6 title, the §7 picker clause, the §8 pointer to the reference sign-off list, §12.6 and R15 (one fresh reviewer), §15 item 9. No section renumbered. |
+| 3.5 | 2026-12-29 | Records what 2026-12-29 added without a row: §3.18 (every core section with a scene ends in a Try it out), the §4 Try it out row (minutes count the live steps; Session 1 reads 71) and two §13.1 entries. Stale lines corrected, and no rule changed but one exception added to §12.6: this header, the §4 case page row (retired), the §9.6 title, the §7 picker clause, the §8 pointer to the reference sign-off list, §12.6 and R15 (one fresh reviewer), §15 item 9. No section renumbered. |
 
 ---
 
