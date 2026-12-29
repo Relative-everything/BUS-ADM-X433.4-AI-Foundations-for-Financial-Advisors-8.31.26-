@@ -1,7 +1,7 @@
 {
   "note": "NOTARISED. Every last_verified date in SOURCES.md, frozen. build-sources.mjs recomputes this digest on every parse and refuses to build if a date moved. Only scripts/attest-verified.mjs writes this file, and only at an interactive terminal. Do not hand-edit: a hand edit here and a matching hand edit in SOURCES.md is the one thing this pair cannot catch, and it is a lie about a human having read a source.",
   "updated_by": "--sync (records with an empty last_verified only)",
-  "digest": "3d99cc84a25c35555e4e293251b3c17bc0fd06d3b189f6865ba04935ed40bfc8",
+  "digest": "b0522001941b799249d3336f6db18068aaf448dcb3e213ee5ae2c3fc370b36c4",
   "entries": {
     "src-0din-gemini": {
       "last_verified": "",
@@ -103,6 +103,10 @@
       "last_verified": "",
       "verified_by": ""
     },
+    "src-anthropic-fluency-index": {
+      "last_verified": "",
+      "verified_by": ""
+    },
     "src-anthropic-injection": {
       "last_verified": "",
       "verified_by": ""
@@ -124,6 +128,10 @@
       "verified_by": ""
     },
     "src-anthropic-prompting-newest": {
+      "last_verified": "",
+      "verified_by": ""
+    },
+    "src-anthropic-reduce-hallucinations": {
       "last_verified": "",
       "verified_by": ""
     },
@@ -183,6 +191,10 @@
       "last_verified": "",
       "verified_by": ""
     },
+    "src-bucinca-trust": {
+      "last_verified": "",
+      "verified_by": ""
+    },
     "src-capitalone": {
       "last_verified": "",
       "verified_by": ""
@@ -212,6 +224,10 @@
       "verified_by": ""
     },
     "src-chatgpt-pricing": {
+      "last_verified": "",
+      "verified_by": ""
+    },
+    "src-clark-path": {
       "last_verified": "",
       "verified_by": ""
     },
@@ -292,6 +308,10 @@
       "verified_by": ""
     },
     "src-claude-skills-use": {
+      "last_verified": "",
+      "verified_by": ""
+    },
+    "src-claude-skills-what": {
       "last_verified": "",
       "verified_by": ""
     },
@@ -587,6 +607,10 @@
       "last_verified": "",
       "verified_by": ""
     },
+    "src-metr-uplift-update": {
+      "last_verified": "",
+      "verified_by": ""
+    },
     "src-models": {
       "last_verified": "",
       "verified_by": ""
@@ -691,6 +715,10 @@
       "last_verified": "",
       "verified_by": ""
     },
+    "src-rosenshine-principles": {
+      "last_verified": "",
+      "verified_by": ""
+    },
     "src-rp-2022-32": {
       "last_verified": "",
       "verified_by": ""
@@ -774,6 +802,10 @@
     "src-wolfram": {
       "last_verified": "2026-08-23",
       "verified_by": "EDITORIAL.md, \"Seventeen names. Instructor-verified.\" — the locked 17 section names of this essay, entered 2026-08-23 in commit bd8f458 and enforced by A11. Enumerating the seventeen section names requires having opened the essay."
+    },
+    "src-zamfirescu-johnny": {
+      "last_verified": "",
+      "verified_by": ""
     },
     "src-zheng-persona": {
       "last_verified": "",

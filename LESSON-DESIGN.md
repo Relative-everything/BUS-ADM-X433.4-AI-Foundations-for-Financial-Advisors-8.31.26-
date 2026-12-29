@@ -48,7 +48,7 @@ Say where it breaks, on the page, every time. Analogies teach false things as ef
 3. **The finding.** One sentence, after they act.
 4. **The lift.** The explanation, buried in the object (section 5).
 5. **The real task**, if the section has one, in plain Meridian under the frame.
-6. **Try it out.** The scene's question, put to Claude in the learner's own account: predict, send one short prompt (two when the second is the comparison), check. Closed, it is one line.
+6. **Try it out.** The scene's question, put to Claude in the learner's own account: predict, send one short prompt (two when the second is the comparison), check. Closed, it is one line. Why each one was chosen is in `TRY-IT-OUT.md`; update its row with the strip.
 
 It runs the same for both audiences. In class, the instructor plays the scene with the lift closed, lets the room argue, then opens it when they should read. Alone, a learner finds it. There is one page. A class view button enlarges its text and hides small notes; it never hides a scene or a question.
 
