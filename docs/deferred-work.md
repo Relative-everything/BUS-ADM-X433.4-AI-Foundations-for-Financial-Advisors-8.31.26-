@@ -50,7 +50,7 @@ Then turn on *Settings, General, Automatically delete head branches*. It covers 
 
 | Waits for | Rows |
 |---|---|
-| A lesson rebuild, one lesson to a chat | DW-322 (the group), DW-327 to DW-331; DW-333 goes with Session 4; DW-346 (the clients of Sessions 3, 5 and 4); DW-340 and DW-361 go with each of Sessions 2 to 5 |
+| A lesson rebuild, one lesson to a chat | DW-322 (the group), DW-327 to DW-331; DW-333 and DW-363 go with Session 4; DW-346 (the clients of Sessions 3, 5 and 4); DW-340 and DW-361 go with each of Sessions 2 to 5 |
 | The instructor's eye, a device or a room | DW-212, DW-213, DW-216, DW-217, DW-237, DW-275, DW-324, DW-325, DW-337 |
 | A source read in a browser or a signed-in account | DW-203, DW-222, DW-224 |
 | The class API key, or a signed-in model | DW-206, DW-334, DW-338, DW-345, DW-360 |
@@ -163,6 +163,7 @@ Code is blocked on nothing.
 | DW-360 | try it out 2026-12-29 | **No Try it out prompt has been run on a signed-in Claude.** The eight on Session 1's page and the drafts on the run sheets of Sessions 2 to 5 were written and checked by hand. A current model may answer rightly where a scene shows a wrong answer; each check is worded to work either way. What would close it: run each once, note what came back on the run sheet, and replace any fallback labelled illustrative with the captured run, its model and date. | `session-1/index.html` (`details.try`); `instructor-notes/session-1.md` to `session-5.md`, *Live Claude* | S1 | Instructor, in a signed-in account | open |
 | DW-361 | try it out 2026-12-29 | **Sessions 2 to 5 and the setup page have no Try it out on the page** (PEDAGOGY 3.18). Their prompts are on the run sheets. What would close it: add the strips at each rebuild and add the lesson to `WANT` in `scripts/test-tryit.mjs`. Session 4 sits at its word cap, so a line must be cut there first. | `scripts/test-tryit.mjs`; MAINTAINING, *The lesson kit* | S2 | Claude Code, with each rebuild | open |
 | DW-362 | try it out 2026-12-29 | **Session 1's page says 60 core minutes; with the live steps the core runs about 71.** The instructor chose about 70. The chips were left alone because they are ratified in `build-appendix.mjs` and expected by `test-picker.mjs` (D-586). What would close it: the instructor says whether the page should read 70, after timing a run. Also untested: a link that opens Claude with the prompt filled in (D-587). | `session-1/index.html`; `instructor-notes/session-1.md` | S3 | Instructor decision | open |
+| DW-363 | source links 2026-12-29 | **14 confidence tags on Session 4's flip cards open their source by mouse or touch only.** Each sits inside the button that turns the card, and a link may not sit in a button. What would close it: at Session 4's rebuild, move those tags out of the buttons. | `session-4/index.html` `#sWS`; `docs/design/meridian/assets/source-links.js` | S3 | Claude Code, with the rebuild (DW-329) | open |
 
 ## Open upstream
 

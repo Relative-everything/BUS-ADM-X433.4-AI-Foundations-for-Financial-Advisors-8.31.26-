@@ -5,7 +5,7 @@
  *   node scripts/build-outline.mjs            write
  *   node scripts/build-outline.mjs --check    exit 1 if a lesson would change, or the six regions differ
  *
- * Two things, both generated, neither edited by hand:
+ * Three things, all generated, none edited by hand:
  *
  * 1. THE REGION. docs/design/meridian/assets/outline.js is inlined into each lesson as
  *
@@ -29,6 +29,9 @@
  *    It only ever ADDS these three attributes, and removes ones the map no longer asks for. A task the
  *    map does not name, or a control it names that the page does not have, is an error, so the map
  *    cannot drift from the pages.
+ *
+ * 3. THE SOURCE LINKS. docs/design/meridian/assets/source-links.js goes in straight after the outline, in its own
+ *    region, SRCLINKS v1, byte-identical in all six. It turns each confidence tag into a link to its source.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -41,9 +44,12 @@ const JS = readFileSync(join(REPO, 'docs/design/meridian/assets/outline.js'), 'u
 const MAP = JSON.parse(readFileSync(join(REPO, 'docs/design/meridian/outline-commits.json'), 'utf8'));
 const BEGIN = '<!-- OUTLINE:BEGIN v2 generated-by=scripts/build-outline.mjs -->', END = '<!-- OUTLINE:END v2 -->';
 const ANY_REGION = /\n?<!-- OUTLINE:BEGIN v\d+ generated-by=scripts\/build-outline\.mjs -->[\s\S]*?<!-- OUTLINE:END v\d+ -->/;
-if (/localStorage|sessionStorage|indexedDB|document\.cookie|fetch\(|XMLHttpRequest/.test(JS)) { console.error('FAIL  outline.js names a storage or network API'); process.exit(1); }
+const LINKS = readFileSync(join(REPO, 'docs/design/meridian/assets/source-links.js'), 'utf8').trim();
+const LBEGIN = '<!-- SRCLINKS:BEGIN v1 generated-by=scripts/build-outline.mjs -->', LEND = '<!-- SRCLINKS:END v1 -->';
+const ANY_LINKS = /\n?<!-- SRCLINKS:BEGIN v\d+ generated-by=scripts\/build-outline\.mjs -->[\s\S]*?<!-- SRCLINKS:END v\d+ -->/;
+if (/localStorage|sessionStorage|indexedDB|document\.cookie|fetch\(|XMLHttpRequest/.test(JS + LINKS)) { console.error('FAIL  outline.js or source-links.js names a storage or network API'); process.exit(1); }
 const BAR = '<div id="topbar" data-outline-bar></div>';
-const REGION = BEGIN + '\n<script>\n' + JS + '\n</script>\n' + END;
+const REGION = BEGIN + '\n<script>\n' + JS + '\n</script>\n' + END + '\n' + LBEGIN + '\n<script>\n' + LINKS + '\n</script>\n' + LEND;
 const LESSONS = Object.keys(MAP).filter(k => !k.startsWith('_'));
 const ATTR = /\s+data-commit(?:-in|-needs)?(?:="[^"]*")?/g;
 const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
@@ -52,7 +58,7 @@ let fail = 0, stale = 0; const hashes = new Set();
 for (const p of LESSONS) {
   const file = join(REPO, p), was = readFileSync(file, 'utf8'); let html = was;
   /* 1. strip every marker and the region, so the run is idempotent */
-  html = html.replace(ANY_REGION, '');
+  html = html.replace(ANY_LINKS, '').replace(ANY_REGION, '');
   html = html.replace(BAR + '\n', '');
   /* markers live only on opening tags outside scripts, styles and comments */
   const guard = []; html.replace(/<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>|<!--[\s\S]*?-->/gi, (m, i) => { guard.push([i, i + m.length]); return m; });
@@ -89,11 +95,11 @@ for (const p of LESSONS) {
   const lastOutside = lit => { for (let i = html.lastIndexOf(lit); i >= 0; i = html.lastIndexOf(lit, i - 1)) if (!g4.some(([x, y]) => i >= x && i < y)) return i; return -1; };
   let k = lastOutside('</body>'); if (k < 0) k = lastOutside('</html>'); if (k < 0) k = html.length;
   html = html.slice(0, k).replace(/\n*$/, '\n') + REGION + '\n' + html.slice(k);
-  hashes.add(createHash('sha256').update(html.slice(html.indexOf(BEGIN), html.indexOf(END) + END.length)).digest('hex').slice(0, 12));
+  hashes.add(createHash('sha256').update(html.slice(html.indexOf(BEGIN), html.indexOf(LEND) + LEND.length)).digest('hex').slice(0, 12));
   const changed = html !== was; if (changed) stale++;
   if (changed && !CHECK) writeFileSync(file, html);
   console.log((changed ? (CHECK ? 'STALE ' : 'WROTE ') : 'OK    ') + p + '  ' + nTask + ' task(s) earn a check: ' + nCtl + ' control(s) marked, ' + nRoot + ' task root(s) marked' + (barAdded ? ', app bar element added' : ''));
 }
-if (hashes.size > 1) { console.log('FAIL  the OUTLINE region is not identical across the lessons'); fail++; }
+if (hashes.size > 1) { console.log('FAIL  the OUTLINE and SRCLINKS regions are not identical across the lessons'); fail++; }
 console.log('\nsummary: ' + (fail ? fail + ' failure(s)' : CHECK && stale ? stale + ' lesson(s) stale; run node scripts/build-outline.mjs' : 'outline region ' + [...hashes][0] + ' in ' + LESSONS.length + ' lessons'));
 process.exit(fail || (CHECK && stale) ? 1 : 0);

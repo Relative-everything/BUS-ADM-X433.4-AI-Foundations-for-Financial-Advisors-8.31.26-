@@ -10,6 +10,24 @@ Format: `## YYYY-MM-DD` with changes grouped by session.
 
 ---
 
+## 2026-12-29 · All six lessons: a confidence tag opens its source
+
+Records in `docs/changes/2026-12-29-source-links/`; decisions D-593 to D-597; open item DW-363. The pages before this work are
+at commit `730ad50`.
+
+### All sessions
+
+- Click an H, M or L tag and the Sources panel opens at the source behind it, highlighted, with its web link. "Back to the
+  tag" returns to the sentence. Enter does the same from the keyboard, and it works in class view.
+- The links are made from the key each tag already carries, so none is typed by hand and a rebuilt lesson keeps them.
+- A tag with no source stays a plain label. Only the samples in the legends have none.
+- New check, `scripts/test-source-links.mjs`, in the pre-push gate: it clicks every tag in every lesson at two widths.
+
+### Session 2
+
+- The definitions of zero-shot, one-shot and few-shot in Appendix B6 now name their paper in the source list (Brown and
+  others, 2020). It was read on 29 December 2026, so both tags go from M to H.
+
 ## 2026-12-29 · Session 1: a "Try it out in Claude" under every scene
 
 Records in `docs/changes/2026-12-29-try-it-out/`; decisions D-580 to D-592; open items DW-360 to DW-362. The pages before
