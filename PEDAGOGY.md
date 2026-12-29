@@ -1,6 +1,6 @@
 # PEDAGOGY.md
 
-**Version 3.5 · 2026-12-29 · Jared Winkers**
+**Version 3.6 · 2026-12-29 · Jared Winkers**
 Instructional design standard for the lesson artifacts and course materials of BUS ADM X433.4, *AI Foundations for Financial Advisors* (UC Berkeley Extension), and for any course built on the same method. Read this file in full before building, editing or auditing any lesson file.
 
 Version 2.0 folds in everything learned building the repo (August to October 2026) and teaching the Fall 2026 cohort (five sessions, transcripts of Sessions 1, 2, 4 and 5, two formal audits, the Canvas export, and the post-term debrief). Where v1.0 was a design hypothesis, v2.0 marks which parts survived contact with a live room and which did not.
@@ -116,7 +116,7 @@ Each is stated with its reason, because a principle understood can be applied to
 
 **3.14 Coverage is the binding constraint: cut before you add.** *New in v2.0.* Session 2 delivered 6 of 17 sections, about 49 of 150 allocated minutes and 0 of 19 designed interactions; the lesson file opened at minute 112 because Session 1 overflowed (H, audit). More material does not fix that; less material in core does. Every proposal to add content names what leaves core first. This now covers words in view as well as minutes (§4).
 
-**3.15 Teach the new through the known, by hand.** *New in v3.0. This is the through-line of the course.* Every core section ties one AI idea to one familiar thing, and the learner operates the familiar thing until the AI idea is obvious.
+**3.15 Teach the new through the known, by hand.** *New in v3.0. This is the through-line of the course.* Every core section ties one AI idea to one familiar thing, and the learner operates the familiar thing until the AI idea is obvious. One exception (2026-12-29): where the instructor chose no comparison for a section, and `ANALOGIES.md` marks its row so, a plain graphic or a live demonstration stands in, with a task an answer can be wrong on and a Try it out.
 
 *Why.* An abstract idea has nowhere to land in memory unless something already there holds it. A familiar source gives it a place, and working the source by hand, with the outcome changing under the hand, is what fixes the match between the two. A learner told that low temperature gives consistent answers will forget it. A learner who cooled a river until all 100 answers agreed, and then found all 100 were wrong, has a picture to think with.
 
@@ -152,7 +152,7 @@ Each is stated with its reason, because a principle understood can be applied to
 | **Client section (v3.2)** | **About 10 min, every session, inside the lesson, after the main scene** | §5.0. Ten bullets, one question, the learner's answer first |
 | Retrieval bridge | About 4 min, 4 ungraded one-pick items, Sessions 2+, in core; from Session 3 at least one item from two or more sessions back | Skipped in S2 when it sat outside core |
 | **Named discussion block (v2.0)** | **15 to 20 min, one per session, in core** | All six sat in the appendix in Fall 2026; zero ran in S1 or S2 |
-| **Scenes (v3.0)** | **One steerable scene per core section, tied to a familiar thing; one of them is the signature scene and opens the lesson.** Discussions, worksheets and administrative sections only where a scene sharpens them | §3.15, §3.16. A signature scene fills its frame; the others may be smaller |
+| **Scenes (v3.0)** | **One steerable scene per core section, tied to a familiar thing; one of them is the signature scene and opens the lesson.** A section marked No comparison in `ANALOGIES.md` carries a plain graphic or a live demonstration in place of the scene (§3.15). Discussions, worksheets and administrative sections only where a scene sharpens them | §3.15, §3.16. A signature scene fills its frame; the others may be smaller |
 | **Words in view (v3.0)** | **Capped per page in `scripts/scenes-baseline.json`; a first rebuild cuts 50 to 60%**, folds and lifts closed, with the meaning kept in the lift and every cut line saved in `docs/content-bank/` | §3.14, §3.17. Text had grown back after every past cut |
 | **Baseline (v3.0)** | **Scenes and word caps change only on the instructor's instruction** | A scene may fold behind a visible opener. It may not disappear |
 | Student-completed interactions | One task per section, core and appendix; **at least 6 in core (v2.0)**; no upper band | No section at zero, and a core-only run still produces. Applies to lessons, not the hub or the change record |
@@ -476,6 +476,7 @@ Append-only. Never delete an entry; supersede it with a newer dated one.
 | 3.3 | 2026-12-28 | §3.13: in a rebuilt lesson the appendix control is a picker in the top bar that can add one section at a time. Nothing else changed. |
 | 3.4 | 2026-12-28 | New §5.8: the core sections solve the client in steps. §5.0 allows 8 to 10 bullets. One §13.1 entry. No section renumbered. |
 | 3.5 | 2026-12-29 | Records what 2026-12-29 added without a row: §3.18 (every core section with a scene ends in a Try it out), the §4 Try it out row (minutes count the live steps; Session 1 reads 71) and two §13.1 entries. Stale lines corrected, and no rule changed but one exception added to §12.6: this header, the §4 case page row (retired), the §9.6 title, the §7 picker clause, the §8 pointer to the reference sign-off list, §12.6 and R15 (one fresh reviewer), §15 item 9. No section renumbered. |
+| 3.6 | 2026-12-29 | One exception, on the instructor's word: a section marked No comparison in `ANALOGIES.md` carries a plain graphic or a live demonstration in place of the scene, with a task an answer can be wrong on and a Try it out (§3.15, §4 Scenes row). Six sections are marked so today. D-641. |
 
 ---
 

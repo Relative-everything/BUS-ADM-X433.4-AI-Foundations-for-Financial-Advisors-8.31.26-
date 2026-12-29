@@ -5,7 +5,7 @@ The status rests on the last run of every check. One check, `test-lesson-scenes`
 
 ## Summary
 
-The instructor accepted an 11-step plan to bring the repository's own guidance into line with the design choices of 25 to 29 December 2026, so that the rebuild of Sessions 2 to 5 can be planned from files that agree. All 11 steps are built. Nineteen files changed: thirteen guidance and record files edited, two new guidance files, two tests, and the changelog and its page. No lesson page, scene, word cap, figure or baseline changed. Nine decisions (D-632 to D-640) and five open items (DW-385 to DW-389) are recorded. One fresh reviewer found twelve points; eleven are fixed and one is a question for the instructor (Flags, blocking).
+The instructor accepted an 11-step plan to bring the repository's own guidance into line with the design choices of 25 to 29 December 2026, so that the rebuild of Sessions 2 to 5 can be planned from files that agree. All 11 steps are built. Nineteen files changed: thirteen guidance and record files edited, two new guidance files, two tests, and the changelog and its page. No lesson page, scene, word cap, figure or baseline changed. Ten decisions (D-632 to D-641) and five open items (DW-385 to DW-389) are recorded. One fresh reviewer found twelve points; eleven are fixed and one is a question for the instructor (Flags, blocking).
 
 ## What changed
 
@@ -128,6 +128,21 @@ Not run on the final files, because nothing they read changed after their pass: 
 - A change in what the two tests do when called as before (`test-marks`, `test-marks phone`, `test-lesson-scenes`, `test-lesson-scenes keys`): same page, widths, modes and counts.
 - A new dependency: none. jsdom was installed in a scratch folder outside the repository to run the skill's DOM check.
 
+## Addendum: the no-comparison exception (same day)
+
+Accepted plan: `plan-pedagogy-exception.md`. Two sentences added to `PEDAGOGY.md` (§3.15 and the §4 Scenes row), a 3.6 version row, D-641 and a changelog line. Checks after it:
+
+```
+build-changelog.py --check    OK    changelog/index.html matches CHANGELOG.md
+test-build-changelog.py       summary: 4 passed, 0 failed
+docs/next-term/checks.mjs     summary: 0 failure(s)
+verify-editorial              summary: 16 rule(s) clean, 0 hard failure(s), 2 advisory
+verify-stamps                 summary: 0 stale (today 2026-12-29)
+verify-style                  summary: style fence clean
+```
+
+Self-review: the two sentences match the plan word for word; no page, scene or baseline touched; no em dash added. Looked for a third place in `PEDAGOGY.md` that states the every-section rule without the exception: a search for "every", "each" and "per core section" finds only §3.15 and the §4 row as rules; §3.18 and the §4 Try it out row say "with a scene", and the 2026-12-25 line in §13 is a dated record. The file was not reread end to end. The browser tests were not rerun, since no file they read changed.
+
 ## Departures from plan
 
 - `LESSON-DESIGN.md`: the plan moved only the source table out. The additions took the file to 3,198 words, so the three worked examples moved too and the Engineering paragraph was shortened (D-636).
@@ -144,6 +159,7 @@ Carried from `plan.md`: writing the cohesion check into the rule files before th
 ## Flags
 
 ### Blocking
+None. The one blocking flag was answered on 2026-12-29: the instructor chose to add the exception to `PEDAGOGY.md`, and it is in §3.15 and the §4 Scenes row as version 3.6 (D-641, `plan-pedagogy-exception.md`). The flag as it was put:
 - **`PEDAGOGY.md` still requires a familiar thing and a steerable scene in every core section, and six of your Accepted sections have neither.** `PEDAGOGY.md` 3.15 says "Every core section ties one AI idea to one familiar thing", and its section 4 table says "One steerable scene per core section". You chose "No comparison" for six sections (Session 0.1 new chat, projects and skills; Session 4 firm policy; Session 5 retirement and eight moments). `LESSON-DESIGN.md` and `DESIGN.md` now carry the exception, but PEDAGOGY outranks both, so a builder following precedence would reject those six. Options: add the same exception to PEDAGOGY 3.15 and section 4 (recommended; it matches what you chose), or give the six sections a comparison after all. This blocks building those six sections, not the planning.
 
 ### Non-blocking
@@ -157,5 +173,5 @@ Carried from `plan.md`: writing the cohesion check into the rule files before th
 ## Next session should
 
 1. Read this file, then `docs/design/WHY.md` and `docs/deferred-work.md`, "Start here".
-2. If the instructor has answered the blocking flag, write the exception into `PEDAGOGY.md` 3.15 and section 4 under a short accepted plan.
+2. Take the non-blocking flags to the instructor if they are still unanswered.
 3. Not merge. The branch is pushed and waits for the instructor's word. To undo after a merge, revert the merge commit with `git revert -m 1`; before a merge, nothing needs undoing.

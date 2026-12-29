@@ -12,7 +12,7 @@ Format: `## YYYY-MM-DD` with changes grouped by session.
 
 ## 2026-12-29 · The guidance files agree with the December design
 
-Records in `docs/changes/2026-12-29-design-alignment/`; decisions D-632 to D-640; new open items DW-385 to DW-389. No lesson
+Records in `docs/changes/2026-12-29-design-alignment/`; decisions D-632 to D-641; new open items DW-385 to DW-389. No lesson
 page, scene, word cap or figure changed. The files before this work are at commit `b035723`.
 
 ### Guidance
@@ -23,7 +23,8 @@ page, scene, word cap or figure changed. The files before this work are at commi
   undone. A section may have no comparison where the instructor chose none. Written into this file: no sound yet,
   no toggle switch to add or take out a section, "Leave out:" beside the tick. Its worked examples and source table moved to
   `docs/design/lesson-design-sources.md`, unchanged, so the file is back under its 3,000-word limit.
-- `PEDAGOGY.md` 3.5: stale lines corrected, and one exception added (one fresh reviewer). The case page row is marked retired, section 9.6 is
+- `PEDAGOGY.md` 3.5: stale lines corrected, and one exception added (one fresh reviewer). Then 3.6, on the instructor's word: a section
+  marked No comparison carries a plain graphic or a live demonstration in place of the scene. The case page row is marked retired, section 9.6 is
   retitled, one fresh reviewer is allowed, and the 29 December additions have a version row.
 - Spelling is American, in `EDITORIAL.md` B8. Sessions 0.1 and 2 to 5 change when each is rebuilt.
 - `docs/design/meridian/REFERENCE.md` gains "A page, in order" and a run-sheet step. A scene marked Accepted or Built is
