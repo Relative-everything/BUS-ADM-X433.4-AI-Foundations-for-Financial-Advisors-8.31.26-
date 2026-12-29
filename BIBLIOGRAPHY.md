@@ -1301,7 +1301,7 @@ In early 2020 a branch manager of a Japanese company in Hong Kong received a cal
 | | |
 |---|---|
 | Author | Brown, T., Mann, B., Ryder, N., et al. |
-| Publisher | arXiv:2005.14165v4, section 2 |
+| Publisher | arXiv:2005.14165v4, sections 1 and 2 |
 | Link | <https://arxiv.org/abs/2005.14165> |
 | Published | 2020-05-28 |
 | Last retrieved | 2026-12-29 |

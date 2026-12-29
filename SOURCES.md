@@ -2304,7 +2304,7 @@ used_for.session-5: that on 18 tasks inside the frontier people with AI complete
 ```source
 title:          Language Models are Few-Shot Learners
 author:         Brown, T., Mann, B., Ryder, N., et al.
-publisher:      arXiv:2005.14165v4, section 2
+publisher:      arXiv:2005.14165v4, sections 1 and 2
 link:           https://arxiv.org/abs/2005.14165
 published:      2020-05-28
 last_retrieved: 2026-12-29

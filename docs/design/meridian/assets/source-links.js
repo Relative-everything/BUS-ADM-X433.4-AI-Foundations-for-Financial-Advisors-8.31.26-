@@ -15,18 +15,22 @@
       var w=li.querySelector('em');
       t.tabIndex=0;t.setAttribute('role','link');
       t.setAttribute('aria-label',t.textContent.trim()+' confidence. Source: '+(w?w.textContent:li.textContent.slice(0,80)))})}
-  function back(){
-    /* where the panel covers the lesson (a phone), going back closes it */
-    var m=document.getElementById('caseModal'),x=document.getElementById('caseClose');
-    if(m&&x&&m.classList.contains('open')&&m.getBoundingClientRect().width>innerWidth*.6)x.click();
-    if(from&&document.contains(from)){from.scrollIntoView({block:'nearest'});from.focus({preventScroll:true})}drop()}
+  function panel(){return document.getElementById('caseModal')}
+  function tabOf(el){var m=panel(),p=el.closest('[role=tabpanel]');return m&&p&&m.contains(p)?m.querySelector('[role=tab][aria-controls="'+p.id+'"]'):null}
   function drop(){if(lit){lit.classList.remove('src-on');var b=lit.querySelector('.src-back');if(b)b.remove()}lit=null}
+  function back(){
+    var t=from,m=panel(),tab=t&&tabOf(t);drop();
+    /* a tag in the panel's own Terms tab: turn back to it. Where the panel lies over the lesson, close it */
+    if(tab)tab.click();
+    else if(m&&m.classList.contains('open')&&!matchMedia('(min-width:1280px)').matches)document.getElementById('caseClose').click();
+    if(t&&document.contains(t)){t.scrollIntoView({block:'nearest'});t.focus({preventScroll:true})}}
   function go(t){
     var li=entry(t);if(!li)return;drop();from=t;
-    var m=document.getElementById('caseModal'),btn=document.getElementById('caseBtn'),p=li.closest('[role=tabpanel]');
+    var m=panel(),btn=document.getElementById('caseBtn'),tab=tabOf(li);
     if(m&&m.contains(li)){
-      if(!m.classList.contains('open')&&btn)btn.click();
-      var tab=p&&m.querySelector('[role=tab][aria-controls="'+p.id+'"]');if(tab)tab.click()}
+      /* the panel gives focus back to whatever had it when it opened: the bar's button, so closing never scrolls the lesson */
+      if(!m.classList.contains('open')&&btn){btn.focus({preventScroll:true});btn.click()}
+      if(tab)tab.click()}
     lit=li;li.classList.add('src-on');
     var b=document.createElement('button');b.type='button';b.className='src-back';b.textContent='Back to the tag';b.addEventListener('click',back);li.appendChild(b);
     li.tabIndex=-1;li.scrollIntoView({block:'center'});li.focus({preventScroll:true})}
@@ -35,5 +39,7 @@
   document.addEventListener('keydown',function(e){
     if((e.key==='Enter')&&e.target.matches&&e.target.matches('.conf[data-go]')){e.preventDefault();go(e.target)}});
   dress(document);
+  /* closed by its own button or Escape: the source is no longer lit */
+  if(panel())new MutationObserver(function(){if(!panel().classList.contains('open'))drop()}).observe(panel(),{attributes:true,attributeFilter:['class']});
   new MutationObserver(function(l){l.forEach(function(r){[].forEach.call(r.addedNodes,function(n){if(n.nodeType===1&&n.parentNode)dress(n.parentNode)})})}).observe(document.body,{childList:true,subtree:true})
 })();

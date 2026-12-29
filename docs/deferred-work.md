@@ -46,7 +46,7 @@ Then turn on *Settings, General, Automatically delete head branches*. It covers 
 
 `docs/changes/2026-12-28-repo-cleanup/`. The Open table holds open rows only. The status blocks that used to stand here are in [deferred-work-history.md](deferred-work-history.md), word for word.
 
-43 rows are open, none upstream (39 at the cleanup; on the same day the client change closed five and opened one, the Session 1 marks opened one, the version picker opened two, and the client steps opened two; the Try it out steps opened three). What each group waits for:
+44 rows are open, none upstream (39 at the cleanup; on the same day the client change closed five and opened one, the Session 1 marks opened one, the version picker opened two, and the client steps opened two; the Try it out steps opened three, and the source links opened one). What each group waits for:
 
 | Waits for | Rows |
 |---|---|

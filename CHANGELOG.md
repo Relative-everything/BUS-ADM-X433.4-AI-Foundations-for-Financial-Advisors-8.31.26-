@@ -12,7 +12,7 @@ Format: `## YYYY-MM-DD` with changes grouped by session.
 
 ## 2026-12-29 · All six lessons: a confidence tag opens its source
 
-Records in `docs/changes/2026-12-29-source-links/`; decisions D-593 to D-597; open item DW-363. The pages before this work are
+Records in `docs/changes/2026-12-29-source-links/`; decisions D-596 to D-600; open item DW-363. The pages before this work are
 at commit `730ad50`.
 
 ### All sessions
@@ -21,7 +21,7 @@ at commit `730ad50`.
   tag" returns to the sentence. Enter does the same from the keyboard, and it works in class view.
 - The links are made from the key each tag already carries, so none is typed by hand and a rebuilt lesson keeps them.
 - A tag with no source stays a plain label. Only the samples in the legends have none.
-- New check, `scripts/test-source-links.mjs`, in the pre-push gate: it clicks every tag in every lesson at two widths.
+- New check, `scripts/test-source-links.mjs`, in the pre-push gate: it clicks every tag in every lesson at three widths.
 
 ### Session 2
 
