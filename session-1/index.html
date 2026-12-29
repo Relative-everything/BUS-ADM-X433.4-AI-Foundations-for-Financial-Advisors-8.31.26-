@@ -1189,7 +1189,7 @@ footer ol.srcs li b{color:var(--ink)}
 .fr .sheet .bk .sh{background-size:100% 86%;color:#17131c}.fr .sheet .kb .sh{background-size:100% 86%;color:#fff}.fr .sheet .kc .sh{background-size:0 86%;color:inherit}.fr .sheet .leak .sh{background:#ffd9cc;outline:2px solid #b3261e;color:#22305a}
 .fr .sheet .st{font-size:13px;color:#5a5262}.fr .sheet .act{box-shadow:none;background:#f4e7c6}
 .pc-e{position:absolute;right:-13px;top:50%;width:52px;height:110px;margin-top:-55px;border:0;background:#0000;cursor:ew-resize;touch-action:none}.pc-e::after{content:"";position:absolute;right:20px;top:10px;bottom:10px;width:5px;border-radius:3px;background:#2c4f93}
-.pc-g{position:absolute;inset:78px 36px 24px;display:flex;flex-direction:column;justify-content:space-evenly;transform:scaleX(-1);font:italic 600 clamp(17px,1.9vw,22px)/1.15 "Source Serif 4",Georgia,serif;color:#22305a;opacity:.42}.pc-g .bk{background:#17131c;color:#17131c;align-self:flex-start}
+.pc-g{position:absolute;inset:78px 36px 24px;display:flex;flex-direction:column;justify-content:space-evenly;transform:scaleX(-1);font:italic 600 clamp(17px,1.9vw,22px)/1.15 "Source Serif 4",Georgia,serif;color:#22305a;opacity:.68}.pc-g .bk{background:#17131c;color:#17131c;align-self:flex-start}
 .pc-a{position:relative;margin:auto auto auto 0;width:min(40%,290px);padding:14px 20px 14px 0;border-right:3px solid #b9c4d8}.pc-a i{display:block;width:74px;height:88px;margin:0 0 16px;background:#c8413a;border:7px solid #fff;outline:2px dashed #c9a27c;outline-offset:-2px}.pc-a b{display:block;font:700 clamp(21px,2.4vw,30px)/1.1 var(--font-display)}.pc-a p{margin:10px 0 0;font:500 17px/1.5 var(--font-ui)}
 @media(max-width:700px){.pc{width:calc(100% - 28px)}.pc-f,.pc-b{padding:12px 14px;border-width:8px}.pc-a{width:44%}.pc-a i{width:50px;height:60px}.pc-a b{font-size:20px}.pc-g{inset:70px 22px 14px}}
 /* 7 desk lamp */
@@ -1289,6 +1289,7 @@ section.slide{padding:clamp(32px,3.6vw,52px) 0;border-bottom:0}
 #topbar .cv-b:hover{background:#dff1ec}
 .cv-b[aria-pressed=true]{background:#8fe0d0!important;border-color:#8fe0d0!important}
 #outline{background:#fff;padding:18px 10px}
+#olAct{font-size:14px;letter-spacing:-.01em;white-space:nowrap}
 #outline a{border-radius:10px;padding:8px 10px}
 
 /* 3. buttons: one main, one quiet, one choice */
@@ -6337,7 +6338,7 @@ void main() {
 .side.wide .fr-t{max-width:270px;font-size:clamp(27px,2.7vw,36px)}.fr.side.wide .fr-stage p.fr-say{max-width:262px}.side.wide .fr-ctl{right:auto;width:270px}
 /* a frame between a phone and a full desktop: a laptop with the outline open, or a zoomed Zoom window */
 .side.mid .fr-t{max-width:204px;font-size:25px}.fr.side.mid .fr-stage p.fr-say{max-width:200px;font-size:16px}.side.mid .fr-ctl{width:208px}
-.fr-stage{container-type:size}
+.fr-stage{container-type:size;-webkit-user-select:none;user-select:none}   /* a drag that misses its object must not select the page */
 .fr-ctl label{display:flex;gap:12px;align-items:center;flex:1 1 300px;max-width:560px;min-width:0}
 .fr input[type=range]{flex:1;min-width:0;height:44px;margin:0;accent-color:var(--fr-act,#fff);cursor:pointer;touch-action:pan-y}
 /* the page's own slider style is Meridian's; inside a frame the handle takes the scene's colour */
@@ -6492,7 +6493,7 @@ var Frame=(function(){
   <div class="sp-p sp-off" role="tabpanel" id="spSources" aria-labelledby="spS" tabindex="0"></div>
 </div></div>
 <nav id="rail" aria-label="Sections"></nav>
-<div class="wrap">
+<div class="wrap" role="main">
 <!-- 1 -->
 <section class="slide" id="s1" data-nav="Start">
  <div class="body">
@@ -6542,7 +6543,7 @@ var Frame=(function(){
     </div>
   </details>
 
-  <h3>What a New Chat Still Has</h3>
+  <h3 aria-level="2">What a New Chat Still Has</h3>
 <div class="fr side" id="fr-hotel" data-scene="hotel" data-engine="three"
   data-familiar="A hotel stay: your room, the front desk file, the concierge’s notebook, your own studio" data-idea="What a new chat still has" data-map="room = this chat | front desk file = custom instructions | notebook = memory | studio = a project" data-steer="Carry four belongings to where they will still help tomorrow, then pull the night through to morning" data-breaks="A concierge forgets by accident; memory has a switch, and you can read and edit it" data-work="Put each instruction where it will be read, and a client’s name nowhere">
   <div class="fr-stage"><canvas class="fr-cv" role="img" aria-label="A hotel cut open like a doll’s house, at night. Four belongings lie on the bed in tonight’s room."></canvas>
@@ -7400,7 +7401,7 @@ A divorced woman with two adult children. Stocks and bonds: $28 million. Rental 
   <div class="panel q" data-task="t-s11" data-comp="estimate-then-reveal">
     <div class="q-h"><span class="plab q-t">Estimate first</span><span class="tsecs">about 40 seconds</span></div>
     <div class="q-bd">
-    <div class="q-l"><p class="q-pre">Five advisors. Each holds eight client meetings a week, 46 weeks a year, and every meeting is summarised by the Opus tier, paid by the token.</p><p class="q-q">What does the firm pay for the year?</p><div class="check" data-gate="g11"><span class="mk">&middot;</span><div class="ct">Lock an estimate, then price the document pass at all four tiers. Metered Opus passes the same number of Pro seats at 26 meetings a week each.</div></div></div>
+    <div class="q-l"><p class="q-pre">Five advisors. Each holds eight client meetings a week, 46 weeks a year, and every meeting is summarized by the Opus tier, paid by the token.</p><p class="q-q">What does the firm pay for the year?</p><div class="check" data-gate="g11"><span class="mk">&middot;</span><div class="ct">Lock an estimate, then price the document pass at all four tiers. Metered Opus passes the same number of Pro seats at 26 meetings a week each.</div></div></div>
     <div class="q-r">
     <div class="rngrow"><input type="range" class="rng" id="estP" min="0" max="100" step="1" value="50" aria-label="Your estimate of the yearly cost, from 50 to 50,000 dollars"><output id="estPv" class="rngv">?</output></div>
     
@@ -7500,9 +7501,9 @@ A divorced woman with two adult children. Stocks and bonds: $28 million. Rental 
   </div></div></div>
 </div>
 
-    <div class="panel q dock"><div class="q-h"><span class="plab q-t">Eight lines, two calls</span></div><div class="q-bd solo"><div class="q-r">
-    <div class="row" role="group" aria-label="Change the last line you tapped"><button type="button" class="btn ghost mini" id="csTo0" disabled>Black it out</button><button type="button" class="btn ghost mini" id="csTo1" disabled>Leave it showing</button><span class="dim mono" style="font-size:var(--fs-label)">decided: <b id="csPlaced">0</b> of 8</span></div>
-    <div class="check" data-gate="g13"><span class="mk">&middot;</span><div class="ct">Decide all eight, then name the one you would miss.</div></div></div></div>
+    <div class="panel q dock"><div class="q-h"><span class="plab q-t">Eight lines: ink, or send?</span></div><div class="q-bd solo"><div class="q-r">
+    <p class="q-n" role="status">Blacked out: <b id="csPlaced">0</b> of 8. The rest goes out.</p>
+    <div class="check" data-gate="g13"><span class="mk">&middot;</span><div class="ct">Tap again to undo. Then lock.</div></div></div></div>
 <div class="row q-f">
       <button type="button" class="btn" id="csCheck" data-empty data-commit>Lock my card</button>
       <button type="button" class="btn ghost mini" id="csShow">Show the key without answering</button>
@@ -7704,7 +7705,7 @@ A divorced woman with two adult children. Stocks and bonds: $28 million. Rental 
   </div></div></div>
 </div>
   <div class="panel q dock" data-task="t-s14c" data-comp="sealed-vote-debate">
-    <div class="q-h"><span class="plab q-t"><span id="voteLab">First vote: lock it before anyone speaks</span></span><div class="phase" id="discPhase"></div><span class="tsecs">about 12 minutes in a room, with the defences and the second vote</span></div>
+    <div class="q-h"><span class="plab q-t"><span id="voteLab">First vote: lock it before anyone speaks</span></span><div class="phase" id="discPhase"></div><span class="tsecs">about 12 minutes in a room, with the defenses and the second vote</span></div>
     <div class="q-bd">
     <div class="q-l"><p class="q-q">You had AI summarize the meeting with Frances, then checked every line. Does she have to be told?</p><div class="check" data-gate="g16"><span class="mk">&middot;</span><div class="ct">Draw the curtain, vote, argue, vote again. Then see whether you would move the curtain.</div></div></div>
     <div class="q-r">
@@ -7712,11 +7713,11 @@ A divorced woman with two adult children. Stocks and bonds: $28 million. Rental 
     <div class="sealed hidden" id="sealMsg">Vote sealed. Nothing is shown until the second vote is in.</div>
     
     </div></div>
-    <div class="row q-f"><button type="button" class="btn" id="toDefence" data-empty data-commit>Lock my vote</button><button type="button" class="btn ghost mini" id="voteShow">Show the key without answering</button><span class="mono dim" id="voteMsg" role="status" aria-live="polite" style="font-size:var(--fs-label)">Pick one, then lock. The defence opens after.</span></div>
+    <div class="row q-f"><button type="button" class="btn" id="toDefence" data-empty data-commit>Lock my vote</button><button type="button" class="btn ghost mini" id="voteShow">Show the key without answering</button><span class="mono dim" id="voteMsg" role="status" aria-live="polite" style="font-size:var(--fs-label)">Pick one, then lock. The defense opens after.</span></div>
   </div>
 
   <div class="panel hidden" id="defencePanel">
-    <span class="plab">Defence &mdash; the strongest case for each side, about ninety seconds each</span>
+    <span class="plab">Defense: the strongest case for each side, about ninety seconds each</span>
     <div class="sgrid" id="defenceGrid"></div>
     <div class="inote" style="margin-bottom:0"><span class="ih">Complication, in two parts &mdash; read this after you have argued both sides</span><b>First, the regulator.</b> Nothing in FINRA Regulatory Notice 24-09 requires disclosure of AI use to a client. The Notice says existing rules apply as written. <span class="conf h" data-src="src-finra2409">H</span> An investment adviser also <q>must make full and fair disclosure to its clients of all material facts relating to the advisory relationship</q> <span class="conf h" data-src="src-advisers-fiduciary">H</span>; whether a reviewed summary is one is yours to argue. The rest is what you would want on the record if the summary had been wrong and Frances&rsquo;s lawyer asked how the file was produced.<span id="discFact"></span>
     <br><br><b>Second, the vendor.</b> The usage policy for Claude, in the version effective 8 December 2026, names finance among its high-risk uses: <q>a personalized recommendation to buy, sell, hold, or allocate among specific investment products, such as securities, funds, digital assets, or annuities; advising an individual on their own taxes, such as what to report, deduct, or claim; or preparing a tax return for them to sign or file.</q> For an output of that kind the policy sets two duties. A qualified person reviews it before it is delivered as advice, and <q>An individual who receives advice or who is the subject of a decision based on a High-risk AI Recommendation must be clearly told that AI was used to produce it.</q> <span class="conf h" data-src="src-anthropic-aup" data-fact="anthropic-usage-policy-2026-12-08">H</span> This is a term of the vendor&rsquo;s contract, not a regulation.</div>
@@ -8399,7 +8400,7 @@ var BR1=[
       b:'Closer, and still no. A project narrows who sees a rule; it does not make a consumer account a place for client identifiers. Setup page, section 03.',
       c:'Memory keeps almost anything you say about a client; an account number is among the few things it never saves. That is why the setup page has you delete any memory topic that describes a client. Setup page, section 08.',
       d:'It identifies a client, and that stays out of every instruction box. Section 05 puts one element like it among seven, labelled as the wrong one.'}},
- {q:'An adviser connects Claude to her firm\u2019s file storage to summarise one client folder. What can Claude now reach there?',
+ {q:'An adviser connects Claude to her firm\u2019s file storage to summarize one client folder. What can Claude now reach there?',
   o:['Only the folder she asked about','Every folder her login can open, to read but not to change','Every folder her login can open, and possibly the power to change files','Every folder in the firm\u2019s storage, including ones her login cannot open'],a:'c',to:'04',
   fb:{a:'\u201cClaude gets what I asked about\u201d is the picture to unlearn. It inherits her permissions, so it reaches every client folder her login can open. Setup page, section 05.',
       b:'Connecting grants permission to access and potentially change data, so changing or deleting files is in reach wherever her login can. Setup page, section 05.',
@@ -8839,7 +8840,7 @@ function fitDraw(){
   $('lossBar').className='lossbar'+(l<0.02?' good':'');
   $('lossBar').querySelector('span').style.width=Math.max(2,Math.min(100,l/1.5*100))+'%';
   if(l<0.02){$('fitOut').className='readout on';
-    $('fitOut').innerHTML='<span class="cz">Fitted</span>Loss '+l.toFixed(4)+'. You minimised a loss function by turning '+FORMS[mf].n+' knobs. Training does the same with billions of knobs, using calculus instead of your hand.';
+    $('fitOut').innerHTML='<span class="cz">Fitted</span>Loss '+l.toFixed(4)+'. You minimized a loss function by turning '+FORMS[mf].n+' knobs. Training does the same with billions of knobs, using calculus instead of your hand.';
     G4.fit=1;checkG4()}
   else if(mf==='sin'){$('fitOut').className='readout bad';
     $('fitOut').innerHTML='<span class="cz">Wrong structure</span>Same number of knobs as the quadratic, and it cannot fit at any setting: its best is 0.41. The failure is in the form, chosen before any data arrived.'}
@@ -9492,11 +9493,11 @@ Fresh('t-s12',{run:function(){
    empty until one of the two, so the labelled rows are not in the DOM while the sort is live. */
 (function(){
   var deck=$('csDeck');if(!deck||typeof CARDSORT==='undefined')return;
-  /* The page (2026-12-25): each of the eight facts is a line. put[i] is the learner's call: 0 blacked out,
-     1 left showing. A tap, a swipe across the line or the two buttons set it; nothing is judged until the lock. */
+  /* The card: each of the eight facts is a line. put[i] is the learner's call: 0 blacked out, 1 left showing.
+     One gesture: a tap or a swipe inks a line and a tap takes the ink off. What is not inked goes out, so the lock
+     reads every other line as left showing (2026-12-29). Nothing is judged until the lock. */
   /* locked is the answer; keyed is the key on show. Neither stops the card: a line can still be turned over and is judged again. */
-  var N=CARDSORT.cards.length,sel=-1,locked=false,keyed=false,put={},swiped=0;
-  var toBtns=[$('csTo0'),$('csTo1')];
+  var N=CARDSORT.cards.length,locked=false,keyed=false,put={},swiped=0;
   deck.innerHTML=CARDSORT.cards.map(function(d,i){
     return '<button type="button" class="cscard" data-c="'+i+'"><span class="ln">'+d.t+'</span><span class="st" aria-hidden="true"></span></button>'}).join('');
   var lines=all('.cscard',deck);
@@ -9516,33 +9517,30 @@ Fresh('t-s12',{run:function(){
       return '<p class="cskrow"><b>'+BN[d.b]+'</b> &middot; '+Mark.chip(y<0||y===d.b?'ok':'no',d.t,{name:d.t,why:d.w,head:BN[d.b]})+
         (y<0?'':' <span class="mk2" style="font-family:var(--font-ui);font-size:var(--fs-label);font-weight:600;color:'+(y===d.b?'var(--on)">\u2713 your call matches':'var(--warn)">\u2717 you '+(y?'left it showing':'blacked it out'))+'</span>')+
         '</p>'}).join('')}
-  function name(i){lines[i].setAttribute('aria-label',(put[i]===0?'Blacked out: ':put[i]===1?'Left showing: ':'Undecided: ')+lines[i].querySelector('.ln').textContent)}
-  function setSel(i){sel=i;
-    lines.forEach(function(c,k){c.classList.toggle('act',k===sel)});
-    toBtns.forEach(function(b){if(sel<0)b.setAttribute('disabled','');else b.removeAttribute('disabled')})}
-  function close(){locked=true;setSel(-1);$('csCheck').disabled=true}
+  function name(i){lines[i].setAttribute('aria-label',(put[i]===0?'Blacked out: ':'Showing: ')+lines[i].querySelector('.ln').textContent)}
+  function inked(){return lines.filter(function(c,i){return put[i]===0}).length}
+  function close(){locked=true;$('csCheck').disabled=true}
   function place(i,b){if(i<0)return;
     put[i]=b;var c=lines[i];c.classList.toggle('bk',b===0);c.classList.toggle('ok',b===1);
-    c.querySelector('.st').textContent=b===0?'blacked out':'showing';name(i);setSel(i);
-    var n=placedCount();$('csPlaced').textContent=n;if(!locked)setEmpty($('csCheck'),n<N);if(keyed)judge()}
+    c.querySelector('.st').textContent=b===0?'blacked out':'';name(i);
+    var n=inked();$('csPlaced').textContent=n;if(!locked)setEmpty($('csCheck'),!n);if(keyed)judge()}
   lines.forEach(function(c,i){name(i);
     c.addEventListener('click',function(){if(swiped){swiped=0;return}place(i,put[i]===0?1:0)});
     Play.drag(c,function(dx){c.style.setProperty('--ink-w',Math.min(100,Math.abs(dx)/c.offsetWidth*160)+'%')},
       function(dx,dy,far){c.style.removeProperty('--ink-w');if(far&&Math.abs(dx)>c.offsetWidth*.25){place(i,0);swiped=1;setTimeout(function(){swiped=0},60)}else if(far){swiped=1;setTimeout(function(){swiped=0},60)}})});
-  toBtns.forEach(function(b,bi){b.onclick=function(){place(sel,bi)}});
   var off=stdShow('csShow',$('csCheck'),function(byBtn){if(locked)return;close();
     put={};lines.forEach(function(c,i){c.classList.remove('bk','ok');name(i)});$('csPlaced').textContent='0';fillKey(false);
     $('csOut').textContent='Key shown. No sort was locked.';$('csKey').classList.remove('hidden');if(byBtn&&$('csKey').focus)$('csKey').focus()});
   $('csCheck').onclick=function(){
-    if(locked)return;var p=placedCount();
-    if(p<N){$('csOut').textContent=(p?p+' of '+N+' placed. Place the other '+(N-p===1?'one':N-p)+' first,':'Nothing placed yet. Place all eight first,')+OTHER;return}
-    off();close();
+    if(locked)return;
+    if(!inked()){$('csOut').textContent='Nothing is blacked out yet. Tap a line first,'+OTHER;return}
+    off();lines.forEach(function(c,i){if(put[i]!==0)put[i]=1});close();
     var n=0,i;for(i=0;i<N;i++)if(put[i]===CARDSORT.cards[i].b)n++;
     $('csOut').textContent='Locked. '+n+' of '+N+' match the key.';
     fillKey(true);$('csKey').classList.remove('hidden');$('csKey').focus();mark('g13')};
   /* the lines are the scene's as well, so they go back by hand */
   Fresh('t-s13',{panel:true,roots:['#csKey'],save:function(){return {}},load:function(){
-    put={};locked=keyed=false;setSel(-1);
+    put={};locked=keyed=false;
     lines.forEach(function(c,i){Mark.off(c);c.classList.remove('bk','ok','kb','kc','leak','over');c.querySelector('.st').textContent='';name(i)});
     $('csPlaced').textContent='0';$('csCheck').disabled=$('csShow').disabled=false;setEmpty($('csCheck'),true);
     $('csOut').textContent=$('csLeak').textContent=$('csKeyBody').innerHTML='';$('csKey').classList.add('hidden')}});
@@ -9554,7 +9552,7 @@ var DG=[
  {s:'The same question gave two different answers',c:'Sampling. You built this in \u00a702 \u2014 the model draws from a distribution and the sampler decides how far into the tail it may reach.',f:'Run consequential questions more than once. Divergence is a signal of uncertainty even when both answers sound confident.'},
  {s:'It gave a confident Medicare premium threshold',c:'The scoring rule plus stale training data. Abstention scores like a wrong answer, and years of thresholds sit in training in near-identical sentences with no signal about which is current.',f:'Treat every rate, date and threshold as unverified. Published figures come from the publisher, not the model.'},
  {s:'It reconciled two documents and missed a conflict',c:'There is no loop in the machine, so it cannot hold a running comparison. It approximates one from local pattern, and that decays with length. Nine leases against an insurance schedule is exactly this shape.',f:'Never delegate an exact reconciliation. Extract the provisions with the tool, then compare them yourself or in a spreadsheet.'},
- {s:'It summarised a tense meeting as if everyone agreed',c:'Fluency bias. Coherent narrative is what the objective rewards, and disagreement makes a summary less coherent, so it is smoothed away \u2014 which is how Paul\u2019s wish to sell disappears from a meeting note.',f:'Ask for points of disagreement and unresolved items as a separate output. Never accept a single-narrative summary of a multi-party meeting.'},
+ {s:'It summarized a tense meeting as if everyone agreed',c:'Fluency bias. Coherent narrative is what the objective rewards, and disagreement makes a summary less coherent, so it is smoothed away \u2014 which is how Paul\u2019s wish to sell disappears from a meeting note.',f:'Ask for points of disagreement and unresolved items as a separate output. Never accept a single-narrative summary of a multi-party meeting.'},
  {s:'The bill was far higher than the pricing page implied',c:'Cost is price per token times tokens used, and output tokens cost five times input tokens on every listed Claude model. <span class="conf h" data-src="src-pricing" data-fact="claude-output-input-ratio">H</span> Long answers, reasoning tokens and long context all raise the second number.',f:'Measure tokens on your actual workload. Enable prompt caching where a system prompt repeats \u2014 a cache read costs 0.1x base input at most. <span class="conf h" data-src="src-pricing" data-fact="claude-cache-and-batch-pricing">H</span>'}];
 /* A10 commit variant. DGK[i] is the mechanism each DG[i].c text names; re-derive it if a
    cause text changes. The two FINRA 2027 quotations are in FACTS finra-2027-oversight-report
@@ -9673,7 +9671,7 @@ var CIOPT=[
  {k:'conf',l:'Confidence labelling',v:'Label material claims H, M or L for confidence, and name the source you are relying on.'},
  {k:'fmt',l:'Default output format',v:'Default to structured bullets and tables over long prose. Lead with the answer, then the reasoning.'},
  {k:'push',l:'Push back on me',v:'Challenge a flawed premise before answering it. If my question rests on an error, say so first.'},
- {k:'noflat',l:'Preserve disagreement',v:'When summarising a discussion, list points of disagreement and unresolved items separately. Do not smooth conflict into consensus.'},
+ {k:'noflat',l:'Preserve disagreement',v:'When summarizing a discussion, list points of disagreement and unresolved items separately. Do not smooth conflict into consensus.'},
  {k:'clients',bad:1,l:'My clients\u2019 goals and balances, so I never paste them again',v:'My clients\u2019 goals and balances, so I never paste them again.'}
 ];
 var ACCT={
@@ -9807,13 +9805,13 @@ var DOPT=[
  {k:'B',t:'Only if asked. Answer honestly and completely, but do not volunteer it.'},
  {k:'C',t:'No: it is an internal tool like a calculator or a research database, and the work product is mine either way.'}];
 var DEF={
- A:['The client is paying for your judgement, and a reasonable client would want to know what produced the file.','Disclosure you chose is always cheaper than disclosure that is discovered.','It forces you to have a supervisory answer ready before you need one.'],
+ A:['The client is paying for your judgment, and a reasonable client would want to know what produced the file.','Disclosure you chose is always cheaper than disclosure that is discovered.','It forces you to have a supervisory answer ready before you need one.'],
  B:['Volunteering it invites a conversation about a tool, when the accountability never moved off you.','You do not disclose which research database you used, and this is the same category.','Honest on request preserves the record without renegotiating the engagement.'],
  C:['You reviewed every line. The output is your work product and your signature.','Disclosing every tool in the chain is not a standard anyone applies consistently.','Singling out this one tool implies a reliability concern you have already addressed by reviewing it.']};
 Fresh('t-s14c',{panel:true,roots:['#defencePanel','#vote2Panel'],run:function(){
   var v1=null,v2=null,phase=0,locked1=false,pick1=null;
   function drawPhase(){
-    $('discPhase').innerHTML=['Position · 3 min','Defence · 9 min','Re-vote · 3 min'].map(function(t,i){
+    $('discPhase').innerHTML=['Position · 3 min','Defense · 9 min','Re-vote · 3 min'].map(function(t,i){
       return '<span class="ph'+(i===phase?' on':'')+'">'+t+'</span>'}).join('');
   }
   function build(host,which){
@@ -9863,7 +9861,7 @@ Fresh('t-s14c',{panel:true,roots:['#defencePanel','#vote2Panel'],run:function(){
      the first vote is closed. The second vote stays behind its own button; nothing is earned. */
   var offV=stdShow('voteShow',$('toDefence'),function(){if(locked1)return;locked1=true;
     all('[data-v]',$('vote1')).forEach(function(x){x.classList.remove('on');x.setAttribute('aria-pressed','false');x.disabled=true});
-    $('voteLab').textContent='First vote \u00b7 not cast';$('voteMsg').textContent='Shown without a vote. The defences are open below.';
+    $('voteLab').textContent='First vote \u00b7 not cast';$('voteMsg').textContent='Shown without a vote. The defenses are open below.';
     phase=1;drawPhase();$('defencePanel').classList.remove('hidden');drawDefence()});
   build('vote1',1);build('vote2',2);drawPhase();
   $('toDefence').onclick=function(){
@@ -10252,7 +10250,8 @@ function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
       col.copy(pale).lerp(deep,Math.pow(sure[i],1.1));body.setColorAt(i,col);arm.setColorAt(i,col)}
     [body,head,arm,desk].forEach(function(m){m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true})}
   function chalk(){if(!bx)return;var t=tally(),x=bx;x.fillStyle='#1f4a3c';x.fillRect(0,0,1024,300);x.textAlign='center';x.textBaseline='middle';[['right',t[0],'#ffffff'],['wrong',t[1],'#ffb38f'],['blank',t[2],'#a9d8c4']].forEach(function(r,i){x.fillStyle=r[2];x.font='700 170px "Bricolage Grotesque",sans-serif';x.fillText(r[1],180+i*332,118);x.font='600 56px "Bricolage Grotesque",sans-serif';x.fillText(r[0],180+i*332,244)});F.bt.needsUpdate=true}
-  function words(){var t=tally(),c=Math.round(cut()*100);$('exV').textContent=w===0?'nothing':w.toFixed(1)+(w===1?' point':' points');$('exW').setAttribute('aria-valuetext',(w?w.toFixed(1)+' points':'nothing')+'. '+t[0]+' right, '+t[1]+' wrong, '+t[2]+' blank');
+  function pt(v){return (v%1?v.toFixed(1):v)+(v===1?' point':' points')}
+  function words(){var t=tally(),c=Math.round(cut()*100);$('exV').textContent=w===0?'nothing':pt(w);$('exW').setAttribute('aria-valuetext',(w?pt(w):'nothing')+'. '+t[0]+' right, '+t[1]+' wrong, '+t[2]+' blank');
     if(w===0){F.title('A blank scores zero. So does a wrong answer.');F.say('All 100 hands are up, even from students with no idea. Get wrong answers under 10. You may change only the grading.')}
     else if(t[1]<10){F.title('Nobody learned anything. You changed the scoring.');F.say(t[1]+' wrong, down from '+base+'. Everyone under '+c+'% sure now leaves it blank.')}
     else{F.title('Now a guess can cost you.');F.say('Under '+c+'% sure, the hand goes down. '+t[1]+' are still wrong.')}
@@ -10284,7 +10283,7 @@ function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
     if(a>90){F.title(n===8?'No envelope. All of it shows.':n?n+' lines still show.':'Nothing shows. Nothing helps, either.');}
     else F.title(locked?'What went out with the card':'Send this to a tool?')}
   s.addEventListener('input',function(){turn(+s.value)});
-  $('csDeck').addEventListener('click',function(){setTimeout(words,0)});$('csTo0').addEventListener('click',words);$('csTo1').addEventListener('click',words);
+  $('csDeck').addEventListener('click',function(){setTimeout(words,0)});
   new MutationObserver(function(){if(!$('csKey').classList.contains('hidden')){locked=true;words()}}).observe($('csKey'),{attributes:true});
   document.addEventListener('lesson:fresh',function(e){if(e.detail.task==='t-s13'){locked=false;turn(0)}});
   Fresh.scene('postcard',function(){document.querySelector('.rs[data-reset="t-s13"]').click()});

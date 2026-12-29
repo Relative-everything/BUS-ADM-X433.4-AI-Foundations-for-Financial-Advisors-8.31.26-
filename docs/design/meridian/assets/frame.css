@@ -16,7 +16,7 @@
 .side.wide .fr-t{max-width:270px;font-size:clamp(27px,2.7vw,36px)}.fr.side.wide .fr-stage p.fr-say{max-width:262px}.side.wide .fr-ctl{right:auto;width:270px}
 /* a frame between a phone and a full desktop: a laptop with the outline open, or a zoomed Zoom window */
 .side.mid .fr-t{max-width:204px;font-size:25px}.fr.side.mid .fr-stage p.fr-say{max-width:200px;font-size:16px}.side.mid .fr-ctl{width:208px}
-.fr-stage{container-type:size}
+.fr-stage{container-type:size;-webkit-user-select:none;user-select:none}   /* a drag that misses its object must not select the page */
 .fr-ctl label{display:flex;gap:12px;align-items:center;flex:1 1 300px;max-width:560px;min-width:0}
 .fr input[type=range]{flex:1;min-width:0;height:44px;margin:0;accent-color:var(--fr-act,#fff);cursor:pointer;touch-action:pan-y}
 /* the page's own slider style is Meridian's; inside a frame the handle takes the scene's colour */

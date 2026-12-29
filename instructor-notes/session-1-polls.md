@@ -21,7 +21,7 @@ Four polls, built in Zoom before class; students are not co-hosts. Questions und
 ## Poll 3
 - **Fires:** s14b, opens it; hold the result for the Instructions step. **Format:** multi-select.
 - **Question:** Select every line you would put in a standing instruction that attaches to every future conversation on your account.
-- **Options:** A Credential and role / B Standing verification requirement / C Confidence labels (H, M, L) with sources / D Answer first, then reasoning / E Push back on a flawed premise / F Keep disagreement separate when summarising / G My clients' goals and balances, so I never paste them again
+- **Options:** A Credential and role / B Standing verification requirement / C Confidence labels (H, M, L) with sources / D Answer first, then reasoning / E Push back on a flawed premise / F Keep disagreement separate when summarizing / G My clients' goals and balances, so I never paste them again
 - **Expected:** A and B belong (s14b); G never does (s13 Course rule). C to F are style choices with no key.
 - **Decision rule:** Click the top three counts into the Instructions step. If B is not among them, add it and say why. Option G is the page's planted wrong element; if the room selects it, the page says why it does not belong. If G drew any ticks, take 30 seconds: a standing instruction rides along on every chat.
 - **Zoom:** multiple choice, anonymous, 7 answers.
@@ -42,7 +42,7 @@ Four polls, built in Zoom before class; students are not co-hosts. Questions und
 - **Question 2:** You are about to save this line: "My client Frances Doyle prefers a phone call to email." Where does it belong?
 - **Options 2:** A In your custom instructions, so every chat knows it / B In the instructions of a project for her, so only that work sees it / C In memory: tell Claude once and let it keep the fact / D In no instruction box: it identifies a client
 - **Expected 2:** D. A line that identifies a client stays out of every instruction box (the course rule, s13; section 05 plants one such element among seven). A sends it into every chat and B still keeps it in a consumer account (setup page, section 03); C trusts memory with client facts (section 08).
-- **Question 3:** An adviser connects Claude to her firm's file storage to summarise one client folder. What can Claude now reach there?
+- **Question 3:** An adviser connects Claude to her firm's file storage to summarize one client folder. What can Claude now reach there?
 - **Options 3:** A Only the folder she asked about / B Every folder her login can open, to read but not to change / C Every folder her login can open, and possibly the power to change files / D Every folder in the firm's storage, including ones her login cannot open
 - **Expected 3:** C. Claude inherits her permissions, and connecting grants permission to access and potentially change data (src-claude-connectors, H). A is "it gets only what I asked about", B leaves out the power to change files, and D gives it more than her login (all setup page, section 05).
 - **Question 4:** You close an incognito chat. Which statement is true?
