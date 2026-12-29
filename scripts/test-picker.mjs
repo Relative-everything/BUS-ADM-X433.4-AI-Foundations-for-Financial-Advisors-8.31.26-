@@ -14,7 +14,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..'), SHOTS = process.env.SHOTS;
-const WANT = { 'session-1': { core: 60, standard: 93, advanced: 102, tiers: { foundational: 4, standard: 4, advanced: 2 } } };
+const WANT = { 'session-1': { core: 71, standard: 104, advanced: 113, tiers: { foundational: 4, standard: 4, advanced: 2 } } };
 let n = 0, bad = 0;
 const ok = (c, m, got) => { n++; if (!c) { bad++; console.log('FAIL  ' + m + (got === undefined ? '' : '   got: ' + JSON.stringify(got))); } };
 const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] });

@@ -1,0 +1,97 @@
+<!-- section-starter.html: one empty core section with every part wired, to copy into a lesson being rebuilt.
+     Not a page and not served in navigation. REFERENCE.md, beside this file, says what each part is for.
+     It has three parts, and each goes to a different place in the lesson:
+       STARTER:CSS     into the lesson's own <style> block, after the STYLE fence
+       STARTER:MARKUP  into .wrap, where the section belongs
+       STARTER:SCRIPT  into the lesson's main script, with the other scenes
+     Then replace every word in capitals, rename the ids (NEW, new) and follow LESSON-DESIGN.md section 9:
+     the instructor picks the familiar thing from three before anything is drawn.
+     scripts/test-reference.mjs puts this file into a copy of Session 1 and plays it, so it cannot rot. -->
+
+<!-- STARTER:CSS -->
+<style>
+/* one world per scene: its colours live on its own id, and nothing here names another scene */
+#fr-new{--fr-bg:#20304f;--fr-ink:#fff;--fr-act:#ffd98a;--fr-actink:#20304f;--lift-bg:#16223a;--lift-ink:#fff}
+</style>
+
+<!-- STARTER:MARKUP -->
+<section class="slide" id="sNEW" data-nav="SHORT NAME">
+ <div class="body">
+  <div class="eyebrow"><span>00 &middot; KICKER</span><span class="mins">5 min</span></div>
+  <h2>THE SECTION TITLE, AS A CLAIM</h2>
+
+<!-- 1. The scene. The six data- lines are the analogy contract (LESSON-DESIGN 2); ANALOGIES.md holds the same row.
+     class="fr side" puts the words in a left column on anything wider than a phone. -->
+<div class="fr" id="fr-new" data-scene="new"
+  data-familiar="THE FAMILIAR THING" data-idea="THE AI IDEA" data-map="PART = PART | PART = PART" data-steer="WHAT THE HAND DOES AND WHAT HAPPENS" data-breaks="WHERE THE LIKENESS STOPS" data-work="WHAT TO DO AT WORK">
+  <div class="fr-stage"><canvas class="fr-cv" role="img" aria-label="WHAT THE PICTURE SHOWS, IN ONE SENTENCE."></canvas>
+    <p class="fr-flat">This browser cannot draw the scene. The live line below says what it shows.</p>
+    <p class="fr-t">THE GOAL, IN SIX WORDS.</p>
+    <p class="fr-say" role="status" aria-live="polite">WHAT TO DO FIRST.</p>
+    <div class="fr-ctl"><label><span>LESS</span><input type="range" id="newDial" min="0" max="100" step="1" value="20" aria-label="WHAT THE SLIDER SETS"><span>MORE</span></label></div>
+  </div>
+  <!-- 2. The lift: the words under the scene. Never a control the learner needs. Ends on where the likeness stops. -->
+  <div class="lift"><button type="button" class="lift-h" aria-expanded="false" aria-controls="lc-new" data-close="CLOSE IT AGAIN"><span class="lift-q">A QUESTION WORTH THE PULL?</span></button>
+  <div class="lift-c" id="lc-new"><div class="lift-in">
+   <div><h4>WHAT YOU JUST SAW</h4><p>THE IDEA IN ITS OWN TERMS, WITH ITS SOURCE CHIP.</p></div>
+   <div><h4>Where the THING stops</h4><p class="brk">THE ONE WAY THE FAMILIAR THING MISLEADS.</p></div>
+  </div></div></div>
+</div>
+
+  <!-- 3. The task. .q.dock hangs under the scene. One lock, one "Show the key", marks only after the lock. -->
+  <div class="panel q dock" data-task="t-new" data-comp="prediction-commit">
+    <div class="q-h"><span class="plab q-t">A SHORT NAME</span><span class="tsecs">about 2 minutes</span></div>
+    <div class="q-bd">
+    <div class="q-l"><p class="q-q">THE QUESTION, ABOUT THE SESSION'S CLIENT?</p><div class="check" data-gate="gnew"><span class="mk">&middot;</span><div class="ct">Pick one, then lock.</div></div></div>
+    <div class="q-r"><div id="newPick" role="group" aria-label="Your answer"></div></div></div>
+    <div class="row q-f"><button type="button" class="btn" id="newLock" data-empty data-commit>Lock my answer</button><button type="button" class="btn ghost mini" id="newShow">Show the key without answering</button><span class="mono dim" id="newMsg" role="status" aria-live="polite" style="font-size:var(--fs-label)">Pick one, then lock.</span></div>
+    <div class="q-fb"><div class="readout hidden" id="newOut"></div></div>
+  </div>
+
+  <!-- 4. Try it out: the scene's question, put to Claude. Its row goes into TRY-IT-OUT.md in the same commit. -->
+  <details class="try" id="try-new" data-try="new">
+    <summary><span class="try-t">Try it out in Claude: THE QUESTION, IN FIVE WORDS?</span></summary>
+    <div class="try-in">
+    <div class="try-h"><span>about 1 minute, in your own account</span></div>
+    <ol class="try-s">
+      <li><b class="try-k">Predict</b><p id="tryq-new">WHAT WILL CLAUDE DO?</p><div class="try-p" role="group" aria-labelledby="tryq-new"><button type="button" aria-pressed="false">ONE</button><button type="button" aria-pressed="false">THE OTHER</button></div></li>
+      <li><b class="try-k">Send</b>
+        <p>Start a new chat and send this.</p><pre class="try-pr" data-n="0" tabindex="0">THE PROMPT, IN PLAIN QUOTES, WITH NO CLIENT NAME AND NOTHING TOLD IN CONFIDENCE.</pre>
+        <div class="try-go"><button type="button" class="btn mini try-c" data-n="0">Copy</button><a class="btn ghost mini" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude</a></div>
+      </li>
+      <li><b class="try-k">Check</b><p>A QUESTION THAT WORKS WHICHEVER WAY CLAUDE ANSWERED?<button type="button" class="try-i" aria-expanded="false" aria-label="Why">i</button></p><div class="try-w" hidden>THE REASON, FORTY WORDS AT MOST.</div></li>
+    </ol>
+    <details class="try-fb"><summary>No account, or the run stalled?</summary><p><span class="sim">Illustrative: written for this page, not a model&rsquo;s output</span></p><p>REPLACE WITH A CAPTURED RUN, ITS MODEL AND ITS DATE.</p></details>
+    <p class="try-n">Nothing here is client data. With a real client, your firm&rsquo;s policy decides what may be sent.</p>
+    </div>
+  </details>
+ </div>
+</section>
+
+<!-- STARTER:SCRIPT -->
+<script>
+/* ---- The scene. Frame draws; Fresh.scene gives it the reset arrow; the live line follows the hand and says what
+   this learner did, never one fixed sentence (REFERENCE.md, rule 3). ---- */
+(function(){
+  var v=20,F=Frame('new',{fit:function(){},draw:function(F){var x=F.x,W=F.w,H=F.h;x.fillStyle='#20304f';x.fillRect(0,0,W,H);
+      /* F.side: leave the left column to the words. F.foot: stay clear of the controls. */
+      var L=F.side?W*.36:24,B=H-F.foot-20;x.fillStyle='#ffd98a';x.fillRect(L,B-(B-110)*v/100,W-L-24,(B-110)*v/100)}});
+  if(!F)return;
+  var s=$('newDial');
+  function words(){s.setAttribute('aria-valuetext',v+' of 100');F.say(v>=80?'WHAT REACHING THE GOAL SHOWED.':v<=5?'WHAT THE OTHER END SHOWED.':'WHAT TO DO FIRST.')}
+  s.addEventListener('input',function(){v=+s.value;words();F.dirty()});
+  Fresh.scene('new',function(title,say){v=20;s.value=20;F.title(title);F.say(say);words();F.dirty()});
+  words()})();
+
+/* ---- The task. Everything it wires is inside run, so the reset can run it again. The key marks the right answer
+   and a wrong pick, each with its reason behind an "i"; a shown key earns no outline tick. ---- */
+Fresh('t-new',{run:function(){
+  var KEY=1,WHY=['WHY THE FIRST IS WRONG.','WHY THE SECOND IS RIGHT.','WHY THE THIRD IS WRONG.'],locked=false;
+  var pick=pickRow($('newPick'),['ANSWER ONE','ANSWER TWO','ANSWER THREE'],function(){if(!locked){setEmpty($('newLock'),false);$('newMsg').textContent='Ready. Lock my answer.'}});
+  function open(made){locked=true;$('newLock').disabled=true;pick.lock(KEY,made,WHY);
+    $('newOut').className='readout on';$('newOut').innerHTML='<span class="cz">'+(made?(pick.get()===KEY?'Right':'Not this one'):'The key')+'</span>THE ANSWER, AND WHAT IT MEANS FOR THE CLIENT.'}
+  var off=stdShow('newShow',$('newLock'),function(){if(!locked){open(false);$('newMsg').textContent='Key shown. Nothing was locked.'}});
+  $('newLock').onclick=function(){if(locked)return;
+    if(pick.get()==null){$('newMsg').textContent='Nothing picked yet. Pick one first,'+OTHER;return}
+    off();open(true);$('newMsg').textContent='Locked.';mark('gnew')}}});
+</script>

@@ -87,7 +87,7 @@ const ASSETS = join(REPO, 'docs', 'design', 'meridian', 'assets');
 console.log(`assets ${relative(REPO, ASSETS)}  (the repository's copy, passed to the sweep as --assets)`);
 
 /* Fragments that are generated and injected, and therefore must NOT carry a fence. */
-const EXPECTED_FENCELESS = new Set(['scripts/client-panel.html']);
+const EXPECTED_FENCELESS = new Set(['scripts/client-panel.html', 'docs/design/meridian/section-starter.html']);   // the second is the section to copy into a lesson (REFERENCE.md), 2026-12-29
 
 if (!SWEEP) {
   console.error('FAIL  restyle_sweep.py not found. Tried, in order:');

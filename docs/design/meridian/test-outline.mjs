@@ -111,7 +111,7 @@ try { const { ctx, page } = await open('session-1', 1440); const click = sel => 
   r = await row(page, 'sCase'); ok(r.n === '0/1', 'session-1 loading three boxes and moving the guess, before the lock, earns nothing', r.n);
   await click('#caseCommit'); r = await row(page, 'sCase'); ok(r.n === '1/1' && /done/.test(r.cls), 'session-1 C3 "Lock my guess" earns the check', r.n + ' ' + r.cls);
   await click('.rs[data-reset="t-case"]'); r = await row(page, 'sCase'); ok(r.n === '0/1' && !/done/.test(r.cls), 'session-1 the reset arrow opens the check again', r.n + ' ' + r.cls);
-  await click('#csCheck'); r = await row(page, 's13'); ok(r.n === '0/1' && /Place all eight/.test(await say('csOut')), 'session-1 C2 "Lock my sort" with no card placed earns nothing and says what is missing', r.n + ' ' + await say('csOut'));
+  await click('#csCheck'); r = await row(page, 's13'); ok(r.n === '0/1' && /Nothing is blacked out yet/.test(await say('csOut')), 'session-1 C2 "Lock my sort" with no line blacked out earns nothing and says what is missing', r.n + ' ' + await say('csOut'));
   await click('#csShow'); r = await row(page, 's13');
   const csOff = await page.evaluate(() => document.getElementById('csCheck').disabled);
   ok(r.n === '0/1' && csOff, 'session-1 C1 "Show the key without answering" on the sort earns nothing and disables the lock', r.n + ', lock disabled: ' + csOff);

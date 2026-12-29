@@ -4,7 +4,8 @@
 
    var F=Frame('river',{fit(F),draw(F,t),live:false,lift(u,F)})   a 2D scene draws on F.x
    var F=Frame('desk',{three:true,build(F,T),fit(F),lift})         a 3D scene fills F.scene and aims F.cam
-   F.w F.h   size in CSS pixels; F.tall a phone; F.side room for a text column F.dirty()  draw once more
+   F.w F.h   size in CSS pixels; F.tall a phone, or a narrow frame taller than it is wide; F.side everything else: room
+             for a text column. The frame carries class "wide" then, and "mid" too below 960 px  F.dirty()  draw once more
    F.tween(ms,step,done)  eased; one jump under reduced motion  F.move(obj,{x,y,z,rx,ry,rz,s},ms,done)
    F.say(text) F.title(text)  the live line and the big line    F.pin(el,obj or [x,y,z],dx,dy)  a DOM label on a 3D point
    F.hit(event,objects)  what is under the finger               F.onPlane(event,y)  the point on a level plane
@@ -18,6 +19,9 @@ var Frame=(function(){
   function measure(F){var root=document.documentElement,vw=root.clientWidth,vh=window.innerHeight,pad=getComputedStyle(document.body),
       room=vw-(parseFloat(pad.paddingLeft)||0)-(parseFloat(pad.paddingRight)||0),w=room<700?room:Math.min(1240,room-40),
       big=F.el.hasAttribute('data-signature'),h=room<700?Math.max(500,Math.min(vh*.86,740)):Math.max(520,Math.min(vh*(big?.88:.78),big?900:780));
+    /* the opening scene fills what its heading leaves of the first screen; the lift's handle sits below the fold */
+    if(big&&room>=700)h=Math.max(520,Math.min(h,vh-F.el.getBoundingClientRect().top-window.scrollY+48));
+    F.sh=h-56;
     F.el.style.setProperty('--frw',w+'px');F.el.style.setProperty('--frh',Math.round(h)+'px');F.el.style.setProperty('--frs',Math.round(h*(room<700?.46:.42))+'px')}
   function Frame(id,o){
     var el=document.querySelector('.fr[data-scene="'+id+'"]');if(!el)return null;
@@ -25,7 +29,7 @@ var Frame=(function(){
     if(cv)F.x=cv.getContext('2d');
     function size(){measure(F);if(F.u===1)el.querySelector('.lift-c').style.height='auto';fitNow()}
     function fitNow(){if(!cv)return;var w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;
-      var d=Math.min(window.devicePixelRatio||1,2);if(F.w!==w||F.h!==h||F.d!==d){F.w=w;F.h=h;F.d=d;foot();F.tall=w<760;F.side=w>=900;cv.width=Math.round(w*d);cv.height=Math.round(h*d);
+      var d=Math.min(window.devicePixelRatio||1,2);if(F.w!==w||F.h!==h||F.d!==d){F.w=w;F.h=h;F.d=d;foot();F.tall=w<600||w<760&&F.sh>=w;F.side=!F.tall;el.classList.toggle('wide',F.side);el.classList.toggle('mid',F.side&&w<960);cv.width=Math.round(w*d);cv.height=Math.round(h*d);
         if(F.cam){F.cam.clearViewOffset();F.cam.aspect=w/h;F.cam.updateProjectionMatrix()}if(built&&o.fit)o.fit(F);if(F.cam)F.cam.updateProjectionMatrix()}
       want=true;kick()}
     /* F.foot: the height the controls and two live lines take at the bottom, so a scene can stay clear of them */

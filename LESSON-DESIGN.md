@@ -141,7 +141,7 @@ Appendix sections get a word limit when their lesson is rebuilt.
 5. **Critique it cold** against section 10, as someone who did not make it.
 6. **Add the scene to the baseline** and to `scripts/test-lesson-scenes.mjs`.
 
-**Session 1 is the reference build once the instructor signs it off** (under revision since 2026-12-28). Open it and play all nine frames before starting another lesson. What building it taught:
+**Session 1 is the reference build once the instructor signs it off** (brought to the reference standard on 2026-12-29). Open it and play all nine frames before starting another lesson. The parts of a section, the rules found by playing it and the sign-off list are in `docs/design/meridian/REFERENCE.md`; `section-starter.html` beside it is a section to copy. What building it taught:
 
 - **One lesson at a time, in this order:** list the page's scenes and tasks; settle the familiar things with the instructor, three choices each; build the opening scene; build the rest; then cut and bank the words.
 - **Copy a frame's markup from Session 1,** then give it a new world. Never copy the world.

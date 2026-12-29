@@ -111,14 +111,14 @@ python3 scripts/validate_lesson.py <repo>/session-N/index.html --minutes M \
 # NAME is the page's client: 0.1 and 1 Doyle, 2 Anita, 3 Dana, 4 Luis, 5 Ellen.
 # M is the figure in the Allocated row of the page's minutes table, core plus
 # appendix. On 2026-12-28: session-0.1 80 (self-paced, no appendix),
-# session-1 102, session-2 120, session-3 130, session-4 164, session-5 128.
+# session-1 113, session-2 120, session-3 130, session-4 164, session-5 128.
 NODE_PATH=$(npm root -g) node scripts/validate_dom.js <repo>/session-N/index.html  # DOM mode needs jsdom resolvable from the skill's directory; without it the script runs static-only and says so
 python3 scripts/restyle_sweep.py <repo> --assets <repo>/docs/design/meridian/assets   # WRITE the fence, from the repository's style sheets (see "Shared styling")
 ```
 
 Then the in-repo battery from the repo root, every one exiting 0 (`NODE_PATH=$(npm root -g)`):
 `build-clients --check`, `build-lesson-kit --check`, `test-clients`, `test-reset` (and `test-reset phone`), `test-marks` (and `test-marks phone`), `test-picker`, `test-tryit`, `verify-tryit-register`, `test-source-links`, `build-appendix --check`,
-`build-outline --check`, `build-scene --check`, `test-scene`, `test-frame-scroll`, `test-play`, `test-lesson-scenes`, `verify-scenes`, `build-handouts --check`,
+`build-outline --check`, `build-scene --check`, `test-scene`, `test-frame-scroll`, `test-play`, `test-lesson-scenes`, `test-reference` (both alone, with no other browser open), `verify-scenes`, `build-handouts --check`,
 `build-readings --check`, `build-sources --check`, `inject-sources --check`,
 `build-bibliography --check`, `build-unsourced --check`,
 `build-changelog.py --check`, `test-build-changelog.py`,
@@ -238,7 +238,8 @@ node scripts/verify-style.mjs            # CHECK the managed style fence, see be
 **Why `verify-style.mjs` instead of `restyle_sweep.py --check`.** The sweep globs
 every `*.html` in the tree and wants a fence in each. One file here is an HTML
 *fragment*, not a document: `scripts/client-panel.html` is copied *into* the lessons, so
-giving it a fence would embed the whole stylesheet in every lesson twice.
+giving it a fence would embed the whole stylesheet in every lesson twice. Since 2026-12-29 there is a second,
+`docs/design/meridian/section-starter.html`, the section a rebuilt lesson copies in.
 The wrapper asserts something stricter than the raw sweep: every lesson document
 must be current, **and** the only fenceless file in the tree must be exactly
 that fragment. A second fenceless file fails it. Use the raw sweep to
@@ -649,7 +650,11 @@ export NODE_PATH=$(npm root -g)
 node scripts/verify-scenes.mjs               # every scene still there, words at or under the cap (seconds)
 node scripts/test-lesson-scenes.mjs          # plays each frame by mouse, touch, keyboard, and without WebGL (about 45 s)
 node scripts/test-lesson-scenes.mjs phone    # one of mouse, phone, keys, flat
+node scripts/test-reference.mjs              # no words cover words at seven widths, lift shut and open; the first control on the first screen; closing lines; the starter section (about 40 s, alone)
+node scripts/test-reference.mjs session-2    # the width and first-screen parts on another lesson, once it is rebuilt
 ```
+
+**The reference standard.** `docs/design/meridian/REFERENCE.md` lists the parts of a section, the rules found by playing Session 1 and the sign-off list; `section-starter.html` beside it is one wired section to copy. `test-reference.mjs` measures the words in every stage as drawn, so a label that collides at a middle width fails here. It cannot see words painted on a canvas: read those in screenshots. A frame is `F.tall` on a phone or when narrow and taller than wide; anything else is `F.side` and carries the class `wide`, and `mid` too under 960 px. Size a scene's labels with those classes or a container query.
 
 **`verify-scenes.mjs` is the guard against pictures being undone.** `scripts/scenes-baseline.json` lists every
 scene in all six lessons and the most words each may show at 1366 x 800 with folds closed. A scene may be folded
@@ -662,8 +667,9 @@ with a DECISIONS entry.
 The look, the class view, the side panel, the reset and the version picker of a rebuilt lesson, in four files:
 `docs/design/meridian/assets/lesson-kit.css`, `lesson-kit.js`, `picker.css` and `picker.js`. Session 1 is the only page that carries them; a
 lesson takes them when it is rebuilt. `build-lesson-kit.mjs` writes them into the page's `KIT` fence, before `</head>`.
-Edit the source and rebuild, never the fence. It changes only pages that already have the fence, so to start a lesson on
-the kit, add the two `KIT` sentinels where Session 1 has them.
+Edit the source and rebuild, never the fence. It writes only the pages in its `LESSONS` list, so to start a lesson on
+the kit, add the page to that list and the two `KIT` sentinels where Session 1 has them. The lesson's own script also needs Session 1's
+helper block and its `Fresh.page` line (`docs/design/meridian/REFERENCE.md`, "Starting the next lesson").
 
 **The question panel.** Every activity is one `.panel.q`: `.q-h` (steps or a short name, minutes, the reset arrow),
 `.q-bd` with `.q-l` (`.q-q` is the question, the largest thing in it) and `.q-r` (what the learner answers with), `.q-f`
@@ -730,9 +736,9 @@ node scripts/verify-tryit-register.mjs       # every strip has its row in TRY-IT
 Claude in the learner's own tab (LESSON-DESIGN §4, PEDAGOGY 3.18). It is markup only; one listener in `lesson-kit.js` wires every
 strip. Copy Session 1's and change the words:
 
-- `summary` holds the one line in view, "Try it out in Claude". It counts toward the page's word cap; nothing inside does.
+- `summary` holds the one line in view: "Try it out in Claude:" and the strip's own question in a few words. It counts toward the page's word cap; nothing inside does.
 - `.try-h` holds the minutes; the kit adds the reset arrow there. It is not a `data-task`, so it earns no outline tick.
-- Three list items, always: **Predict** (`.try-p`, two or three buttons, never marked, because the page cannot see the
+- Three list items, always: **Predict** (`.try-p`, two to four buttons, never marked, because the page cannot see the
   answer), **Send** (each prompt in a `pre.try-pr` with a `.try-c` Copy button carrying the same `data-n`, and one plain link to
   `claude.ai/new`), **Check** (a question, with the reason in `.try-w` behind `.try-i`, 40 words at most).
 - `.try-fb` is the fallback for a stalled run. Label it illustrative unless it is a captured run with its model and date.
@@ -819,7 +825,7 @@ the element ids the call layer binds are the same in both:
 | Fence | Where in the file | What |
 |---|---|---|
 | `LMSTYLE:BEGIN v1` | After `/* STYLE:END */`, so the sweep never touches it | Console CSS |
-| `LMBOX:BEGIN v2` | First child of `.wrap` | Console markup |
+| `LMBOX:BEGIN v2` | Session 1: in section 03 (`#s9`), above its key line, where the birthday task uses it (moved 2026-12-29, bytes unchanged). Session 4: first child of `.wrap` | Console markup |
 | `LM:BEGIN v3` | Inside the main IIFE, after the `all()` helper (Session 4 defines `all()` and `el()` just above the block) | Call layer |
 
 Page-specific wiring lives under a `LIVE HOOKS, page-specific` comment near the

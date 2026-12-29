@@ -16,6 +16,8 @@ body{line-height:1.55}
 .wrap{max-width:1280px;padding:0 20px}
 h1,h2{font-weight:700;letter-spacing:-.025em;text-wrap:balance}
 h1{font-size:clamp(2.125rem,4.6vw,var(--fs-title));max-width:18em}
+/* the first scene's control is on the first screen of a laptop: the title above it takes one line, or two on a phone */
+section.slide:has([data-signature]){padding-top:18px}section.slide:has([data-signature]) h1{font-size:clamp(1.9rem,2.9vw,2.6rem);max-width:none}section.slide:has([data-signature]) .lede{margin-top:6px;max-width:none}
 h2{font-size:clamp(1.75rem,3.6vw,var(--fs-section));line-height:1.08;max-width:22em}
 h3{font-size:clamp(1.3125rem,2.2vw,var(--fs-subhead));line-height:1.15;font-weight:700;letter-spacing:-.015em}
 .body>h3{margin-top:44px}
@@ -41,6 +43,7 @@ section.slide{padding:clamp(32px,3.6vw,52px) 0;border-bottom:0}
 #topbar .cv-b:hover{background:#dff1ec}
 .cv-b[aria-pressed=true]{background:#8fe0d0!important;border-color:#8fe0d0!important}
 #outline{background:#fff;padding:18px 10px}
+#olAct{font-size:14px;letter-spacing:-.01em;white-space:nowrap}
 #outline a{border-radius:10px;padding:8px 10px}
 
 /* 3. buttons: one main, one quiet, one choice */

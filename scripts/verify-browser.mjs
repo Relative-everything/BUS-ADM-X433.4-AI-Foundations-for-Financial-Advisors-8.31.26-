@@ -238,7 +238,8 @@ for (const rel of LESSONS) {
     await page.waitForTimeout(400);
 
     /* s08: the card sort is one lock (control standard, instructor decision 2026-12-10).
-       The lock is live from the start and declines in words until all eight are placed,
+       One gesture since 2026-12-29 (D-617): a tap inks a line, a second tap takes the ink off, and a line without
+       ink goes out. The lock is live from the start and declines in words until one line is inked,
        opening nothing; the lock reports the count and opens all eight key rows with the
        learner's bucket beside each; a second press changes nothing. The lines stay live
        after the lock (instructor, 2026-12-28: a scene never locks).
@@ -253,15 +254,12 @@ for (const rel of LESSONS) {
       $('csCheck').click();
       res.declined = $('csOut').textContent;
       res.sealedAfterDecline = $('csKey').classList.contains('hidden');
-      const placeVia = (i, b) => {
-        document.querySelector('.cscard[data-c="' + i + '"]').click();
-        $(b === 0 ? 'csTo0' : 'csTo1').click();
-      };
-      key.forEach((b, i) => { if (i > 0) placeVia(i, b); }); /* seven placed, all right */
+      const tap = (i) => document.querySelector('.cscard[data-c="' + i + '"]').click();
+      tap(0); tap(0);                                        /* inked, then undone: nothing is blacked out again */
       $('csCheck').click();
-      res.seven = $('csOut').textContent;
-      res.sealedAtSeven = $('csKey').classList.contains('hidden') && $('csKeyBody').querySelectorAll('.cskrow').length === 0;
-      placeVia(0, 1 - key[0]);                               /* the eighth placed wrong */
+      res.undone = $('csOut').textContent;
+      res.sealedUndone = $('csKey').classList.contains('hidden') && $('csKeyBody').querySelectorAll('.cskrow').length === 0;
+      key.forEach((b, i) => { if ((b === 0) !== (i === 0)) tap(i); }); /* line 0 wrong, the other seven right */
       res.readyWhenComplete = !$('csCheck').hasAttribute('data-empty');
       $('csCheck').click();
       res.locked = $('csOut').textContent;
@@ -275,10 +273,10 @@ for (const rel of LESSONS) {
       return res;
     });
     say(cs.deck === 8 && cs.hiddenAtLoad && cs.lockLiveAtLoad, `s08 card sort renders 8 cards, the key sealed and the lock live`);
-    say(/^Nothing placed yet\. Place all eight first, or use the other button/.test(cs.declined) && cs.sealedAfterDecline,
+    say(/^Nothing is blacked out yet\. Tap a line first, or use the other button/.test(cs.declined) && cs.sealedAfterDecline,
         `s08 an empty lock is declined in words and opens nothing (got "${cs.declined}")`);
-    say(/^7 of 8 placed\. Place the other one first/.test(cs.seven) && cs.sealedAtSeven,
-        `s08 seven placed is declined and the key stays sealed and unrendered (got "${cs.seven}")`);
+    say(/^Nothing is blacked out yet/.test(cs.undone) && cs.sealedUndone,
+        `s08 a second tap takes the ink off, and the key stays sealed and unrendered (got "${cs.undone}")`);
     say(cs.readyWhenComplete && cs.locked === 'Locked. 7 of 8 match the key.' && cs.revealed && cs.keyRows === 8 && cs.marks === 8 && cs.live && cs.gateDone,
         `s08 the lock leaves the lines live, reports the count and opens all 8 key rows with the bucket beside each (got "${cs.locked}")`);
     say(cs.again === cs.locked, `s08 a second press changes nothing`);
