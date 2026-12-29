@@ -10,6 +10,23 @@ Format: `## YYYY-MM-DD` with changes grouped by session.
 
 ---
 
+## 2026-12-29 · A register of why each Try it out is there
+
+Records in `docs/changes/2026-12-29-try-it-out-register/`; decisions D-605 to D-611. No lesson page changed.
+
+### Repository
+
+- New file `TRY-IT-OUT.md`, beside `ANALOGIES.md`. One row for each Try it out in all six lessons: what it tests, the question
+  before the prompt, the question after it, why that prompt was chosen, the sources the reason rests on, and how well each
+  source was read. 8 rows are built (Session 1); 30 are drafts or proposals for the lessons not yet rebuilt (26 and 4).
+- Each row has a "Last run" date for a run on a signed-in Claude. Every one says "never" today.
+- The register holds no prompt. The page keeps the only copy.
+- Eight sources were added to `SOURCES.md` for it. None is cited on a lesson page, so no footer changed.
+- A new check, `scripts/verify-tryit-register.mjs`, is in the gate. It fails when a strip has no row, a row names a strip that
+  is not on the page, a source does not exist, or a reason runs past 40 words.
+- Two open items: nobody has confirmed that a saved instruction applies in an incognito chat, which Session 1's desk lamp
+  step relies on (DW-364), and some sources were read only in part (DW-365).
+
 ## 2026-12-29 · Session 1: click the trunk to shut it, click it again for the answers
 
 Records in `docs/changes/2026-12-29-trunk-scene/`; decisions D-601 to D-604. The pages before this work are at commit `67a7166`.

@@ -23,13 +23,13 @@ never-fabricate rule exists to prevent.
 
 | | |
 |---|---|
-| Source records | **194** |
-| `last_verified` **EMPTY** | **190** |
+| Source records | **202** |
+| `last_verified` **EMPTY** | **198** |
 | `last_verified` populated | 1 |
 | `last_verified` *not applicable* (synthetic or fabricated) | 3 |
 | References standing behind an EMPTY `last_verified` | **687** of 796 |
-| Moving targets | 91 |
-| Lock | notarised, digest `3d99cc84a25c3555` |
+| Moving targets | 93 |
+| Lock | notarised, digest `b0522001941b7992` |
 
 
 ## Already attested
@@ -215,30 +215,38 @@ Each one cites the evidence in the repository that records the confirmation.
 | 168 | `src-trailofbits-image` | Weaponizing image scaling against production AI systems | **EMPTY** | 2026-12-08 | 1 | no | S4 `#sCR` |
 | 169 | `src-unit42-ipi` | Fooling AI agents: web-based indirect prompt injection observed in the wild | **EMPTY** | 2026-12-08 | 1 | no | S4 `#sCR` |
 | 170 | `src-anthropic-deprecation-commitments` | Commitments on model deprecation and preservation | **EMPTY** | 2026-11-29 | 0 | no | *listed by no lesson, cited by none* |
-| 171 | `src-anthropic-models-overview` | Models overview | **EMPTY** | 2026-12-07 | 0 | yes | *listed by no lesson, cited by none* |
-| 172 | `src-bostrom-superintelligence` | How long before superintelligence? | **EMPTY** | 2026-11-29 | 0 | no | *listed by no lesson, cited by none* |
-| 173 | `src-capitalone` | Information on the Capital One Cyber Incident | **EMPTY** | **none** | 0 | no | *listed by no lesson, cited by none* |
-| 174 | `src-equifax` | Data protection: actions taken by Equifax and federal agencies in response to the 2017 breach (GAO-18-559) | **EMPTY** | **none** | 0 | no | *listed by no lesson, cited by none* |
-| 175 | `src-finra-agents-2026` | Emerging trend in GenAI: Observations on AI agents | **EMPTY** | 2026-12-07 | 0 | no | *listed by no lesson, cited by none* |
-| 176 | `src-hallowell` | Hallowell v. Commissioner, T.C. Memo. 2023-217 | *n/a* | *n/a* | 0 | no | *listed by S4, cited by none* |
-| 177 | `src-idor-pub120` | Publication 120, Retirement Income | **EMPTY** | 2026-12-25 | 0 | no | *listed by no lesson, cited by none* |
-| 178 | `src-il-pipa` | Personal Information Protection Act, 815 ILCS 530/10 | **EMPTY** | 2026-12-08 | 0 | no | *listed by no lesson, cited by none* |
-| 179 | `src-il-retirement-subtraction` | Illinois Income Tax Act, 35 ILCS 5/203(a)(2)(F): the subtraction for federally taxed retirement income | **EMPTY** | 2026-10-12 | 0 | no | *listed by no lesson, cited by none* |
-| 180 | `src-irc-402a` | 26 U.S.C. § 402A, Optional treatment of elective deferrals as Roth contributions | **EMPTY** | 2026-12-25 | 0 | no | *listed by no lesson, cited by none* |
-| 181 | `src-irmaa-1395r` | 42 U.S.C. § 1395r(i), Reduction in premium subsidy based on income | **EMPTY** | 2026-12-25 | 0 | no | *listed by no lesson, cited by none* |
-| 182 | `src-irs-590b` | Publication 590-B, Distributions from Individual Retirement Arrangements (IRAs) | **EMPTY** | 2026-12-28 | 0 | yes | *listed by S2, cited by none* |
-| 183 | `src-irs-8606` | Form 8606, Nondeductible IRAs, and its instructions | **EMPTY** | 2026-10-12 | 0 | yes | *listed by S2, cited by none* |
-| 184 | `src-kessler` | Kessler v. Commissioner, 152 T.C. 88 (2019) | *n/a* | *n/a* | 0 | no | *listed by S2, cited by none* |
-| 185 | `src-kitces-productivity` | Kitces Research on Advisor Productivity (fourth edition, 2024 survey data) | **EMPTY** | 2026-11-29 | 0 | no | *listed by no lesson, cited by none* |
-| 186 | `src-laplace` | A philosophical essay on probabilities | **EMPTY** | *n/a* | 0 | no | *listed by S2, cited by none* |
-| 187 | `src-morningstar` | AI for advisors: Enhancing client conversations | **EMPTY** | **none** | 0 | no | *listed by S2, cited by none* |
-| 188 | `src-notice-2010-84` | Notice 2010-84, Guidance on In-Plan Roth Rollovers, Internal Revenue Bulletin 2010-51 | **EMPTY** | 2026-12-25 | 0 | no | *listed by no lesson, cited by none* |
-| 189 | `src-openai-pricing` | API pricing | **EMPTY** | **none** | 0 | yes | *listed by no lesson, cited by none* |
-| 190 | `src-openai-retire-4o` | Retiring GPT-4o and other ChatGPT models | **EMPTY** | **none** | 0 | yes | *listed by no lesson, cited by none* |
-| 191 | `src-owasp` | OWASP GenAI LLM Top 10 2026 and OWASP Top 10 for Agentic Applications 2026 | **EMPTY** | 2026-12-07 | 0 | yes | *listed by no lesson, cited by none* |
-| 192 | `src-rao-2026` | Detecting and correcting reference hallucinations in commercial LLMs and deep research agents | **EMPTY** | 2026-12-07 | 0 | no | *listed by no lesson, cited by none* |
-| 193 | `src-rightcapital-iris` | RightCapital launches Iris, the first planning-focused AI agent designed to transform the financial planning process | **EMPTY** | **none** | 0 | yes | *listed by no lesson, cited by none* |
-| 194 | `src-secure2-107` | SECURE 2.0 Act of 2022, section 107 (increase in age for required beginning date) | **EMPTY** | 2026-10-12 | 0 | no | *listed by S2, cited by none* |
+| 171 | `src-anthropic-fluency-index` | The AI Fluency Index | **EMPTY** | 2026-12-29 | 0 | no | *listed by no lesson, cited by none* |
+| 172 | `src-anthropic-models-overview` | Models overview | **EMPTY** | 2026-12-07 | 0 | yes | *listed by no lesson, cited by none* |
+| 173 | `src-anthropic-reduce-hallucinations` | Reduce hallucinations | **EMPTY** | 2026-12-29 | 0 | yes | *listed by no lesson, cited by none* |
+| 174 | `src-bostrom-superintelligence` | How long before superintelligence? | **EMPTY** | 2026-11-29 | 0 | no | *listed by no lesson, cited by none* |
+| 175 | `src-bucinca-trust` | To trust or to think: cognitive forcing functions can reduce overreliance on AI in AI-assisted decision-making | **EMPTY** | 2026-12-29 | 0 | no | *listed by no lesson, cited by none* |
+| 176 | `src-capitalone` | Information on the Capital One Cyber Incident | **EMPTY** | **none** | 0 | no | *listed by no lesson, cited by none* |
+| 177 | `src-clark-path` | Putting students on the path to learning: the case for fully guided instruction | **EMPTY** | 2026-12-29 | 0 | no | *listed by no lesson, cited by none* |
+| 178 | `src-claude-skills-what` | What are skills? | **EMPTY** | 2026-12-29 | 0 | yes | *listed by no lesson, cited by none* |
+| 179 | `src-equifax` | Data protection: actions taken by Equifax and federal agencies in response to the 2017 breach (GAO-18-559) | **EMPTY** | **none** | 0 | no | *listed by no lesson, cited by none* |
+| 180 | `src-finra-agents-2026` | Emerging trend in GenAI: Observations on AI agents | **EMPTY** | 2026-12-07 | 0 | no | *listed by no lesson, cited by none* |
+| 181 | `src-hallowell` | Hallowell v. Commissioner, T.C. Memo. 2023-217 | *n/a* | *n/a* | 0 | no | *listed by S4, cited by none* |
+| 182 | `src-idor-pub120` | Publication 120, Retirement Income | **EMPTY** | 2026-12-25 | 0 | no | *listed by no lesson, cited by none* |
+| 183 | `src-il-pipa` | Personal Information Protection Act, 815 ILCS 530/10 | **EMPTY** | 2026-12-08 | 0 | no | *listed by no lesson, cited by none* |
+| 184 | `src-il-retirement-subtraction` | Illinois Income Tax Act, 35 ILCS 5/203(a)(2)(F): the subtraction for federally taxed retirement income | **EMPTY** | 2026-10-12 | 0 | no | *listed by no lesson, cited by none* |
+| 185 | `src-irc-402a` | 26 U.S.C. § 402A, Optional treatment of elective deferrals as Roth contributions | **EMPTY** | 2026-12-25 | 0 | no | *listed by no lesson, cited by none* |
+| 186 | `src-irmaa-1395r` | 42 U.S.C. § 1395r(i), Reduction in premium subsidy based on income | **EMPTY** | 2026-12-25 | 0 | no | *listed by no lesson, cited by none* |
+| 187 | `src-irs-590b` | Publication 590-B, Distributions from Individual Retirement Arrangements (IRAs) | **EMPTY** | 2026-12-28 | 0 | yes | *listed by S2, cited by none* |
+| 188 | `src-irs-8606` | Form 8606, Nondeductible IRAs, and its instructions | **EMPTY** | 2026-10-12 | 0 | yes | *listed by S2, cited by none* |
+| 189 | `src-kessler` | Kessler v. Commissioner, 152 T.C. 88 (2019) | *n/a* | *n/a* | 0 | no | *listed by S2, cited by none* |
+| 190 | `src-kitces-productivity` | Kitces Research on Advisor Productivity (fourth edition, 2024 survey data) | **EMPTY** | 2026-11-29 | 0 | no | *listed by no lesson, cited by none* |
+| 191 | `src-laplace` | A philosophical essay on probabilities | **EMPTY** | *n/a* | 0 | no | *listed by S2, cited by none* |
+| 192 | `src-metr-uplift-update` | We are changing our developer productivity experiment design | **EMPTY** | 2026-12-29 | 0 | no | *listed by no lesson, cited by none* |
+| 193 | `src-morningstar` | AI for advisors: Enhancing client conversations | **EMPTY** | **none** | 0 | no | *listed by S2, cited by none* |
+| 194 | `src-notice-2010-84` | Notice 2010-84, Guidance on In-Plan Roth Rollovers, Internal Revenue Bulletin 2010-51 | **EMPTY** | 2026-12-25 | 0 | no | *listed by no lesson, cited by none* |
+| 195 | `src-openai-pricing` | API pricing | **EMPTY** | **none** | 0 | yes | *listed by no lesson, cited by none* |
+| 196 | `src-openai-retire-4o` | Retiring GPT-4o and other ChatGPT models | **EMPTY** | **none** | 0 | yes | *listed by no lesson, cited by none* |
+| 197 | `src-owasp` | OWASP GenAI LLM Top 10 2026 and OWASP Top 10 for Agentic Applications 2026 | **EMPTY** | 2026-12-07 | 0 | yes | *listed by no lesson, cited by none* |
+| 198 | `src-rao-2026` | Detecting and correcting reference hallucinations in commercial LLMs and deep research agents | **EMPTY** | 2026-12-07 | 0 | no | *listed by no lesson, cited by none* |
+| 199 | `src-rightcapital-iris` | RightCapital launches Iris, the first planning-focused AI agent designed to transform the financial planning process | **EMPTY** | **none** | 0 | yes | *listed by no lesson, cited by none* |
+| 200 | `src-rosenshine-principles` | Principles of instruction: research-based strategies that all teachers should know | **EMPTY** | 2026-12-29 | 0 | no | *listed by no lesson, cited by none* |
+| 201 | `src-secure2-107` | SECURE 2.0 Act of 2022, section 107 (increase in age for required beginning date) | **EMPTY** | 2026-10-12 | 0 | no | *listed by S2, cited by none* |
+| 202 | `src-zamfirescu-johnny` | Why Johnny can't prompt: how non-AI experts try (and fail) to design LLM prompts | **EMPTY** | 2026-12-29 | 0 | no | *listed by no lesson, cited by none* |
 
 
 ---
@@ -417,9 +425,14 @@ Each one cites the evidence in the repository that records the confirmation.
 | `src-trailofbits-image` | https://blog.trailofbits.com/2025/08/21/weaponizing-image-scaling-against-production-ai-systems/ |
 | `src-unit42-ipi` | https://unit42.paloaltonetworks.com/ai-agent-prompt-injection/ |
 | `src-anthropic-deprecation-commitments` | https://www.anthropic.com/news/deprecation-commitments |
+| `src-anthropic-fluency-index` | https://academy.claude.com/tutorials/the-ai-fluency-index |
 | `src-anthropic-models-overview` | https://platform.claude.com/docs/en/models/overview |
+| `src-anthropic-reduce-hallucinations` | https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations |
 | `src-bostrom-superintelligence` | https://nickbostrom.com/papers/how-long-before-superintelligence/ |
+| `src-bucinca-trust` | https://arxiv.org/abs/2102.09692 |
 | `src-capitalone` | https://www.capitalone.com/digital/facts2019/ |
+| `src-clark-path` | https://files.eric.ed.gov/fulltext/EJ971752.pdf |
+| `src-claude-skills-what` | https://support.claude.com/en/articles/12512176-what-are-skills |
 | `src-equifax` | https://www.gao.gov/products/gao-18-559 |
 | `src-finra-agents-2026` | https://www.finra.org/media-center/blog/observations-on-ai-agents |
 | `src-hallowell` | *not applicable* |
@@ -433,6 +446,7 @@ Each one cites the evidence in the repository that records the confirmation.
 | `src-kessler` | *not applicable* |
 | `src-kitces-productivity` | https://www.kitces.com/blog/advisor-productivity-key-drivers-practice-management-team-structure-revenue-client-pricing-success/ |
 | `src-laplace` | https://www.gutenberg.org/ebooks/58881 |
+| `src-metr-uplift-update` | https://metr.org/blog/2026-02-24-uplift-update/ |
 | `src-morningstar` | https://www.morningstar.com/business/insights/blog/financial-advisor-ai-conversations |
 | `src-notice-2010-84` | https://www.irs.gov/irb/2010-51_IRB |
 | `src-openai-pricing` | https://developers.openai.com/api/docs/pricing |
@@ -440,7 +454,9 @@ Each one cites the evidence in the repository that records the confirmation.
 | `src-owasp` | https://genai.owasp.org/2026/09/01/owasp-genai-security-project-unveils-2026-top-10-for-llm-applications-new-agent-control-standard-and-sponsors-as-community-tops-30000-members/ |
 | `src-rao-2026` | https://arxiv.org/abs/2604.03173 |
 | `src-rightcapital-iris` | https://www.accessnewswire.com/newsroom/en/business-and-professional-services/rightcapital-launches-iristm-the-first-planning-focused-ai-agent-designed-to-transform-the-fin-1180326 |
+| `src-rosenshine-principles` | https://files.eric.ed.gov/fulltext/EJ971753.pdf |
 | `src-secure2-107` | https://www.govinfo.gov/content/pkg/PLAW-117publ328/html/PLAW-117publ328.htm |
+| `src-zamfirescu-johnny` | https://people.eecs.berkeley.edu/~bjoern/papers/zamfirescu-johnny-chi2023.pdf |
 
 
 ---
@@ -1126,17 +1142,37 @@ NOT RETRIEVED. unit42.paloaltonetworks.com is egress-blocked from this build env
 
 OPENED on 2026-10-02 (anthropic.com is reachable from this build). Audit 2026-10-27 (fetched in full): verified. Audit 2026-11-29: the link redirected to https://www.anthropic.com/news/deprecation-commitments; the record now carries the final URL, fetched by this build (HTTP 200, page title matches the record). Audit 2026-12-10: (semester overhaul, pass G, Session 5 and Case 5 rebuild) the rebuilt §02 of Session 5 no longer carries the sentence on preserved weights, so the session-5 use is removed.
 
+### `src-anthropic-fluency-index`
+
+Read in full on 2026-12-29 for TRY-IT-OUT.md (docs/changes/2026-12-29-try-it-out-register/). The PDF version at www-cdn.anthropic.com redirects to a host the build could not reach and was not read. Correlational by the report's own account.
+
 ### `src-anthropic-models-overview`
 
 OPENED on 2026-10-04 (platform.claude.com is reachable from this build). The page carries no publication date of its own; it is updated in place with each model release, so the year is recorded and the retrieval date is the one to read. RE-OPENED on 2026-10-12 (the old address redirects to platform.claude.com/docs/en/models/overview), after FACTS claude-model-ids-and-retirements read the same page on 2026-10-11. Audit 2026-10-27 (fetched in full): verified with corrections. Link updated to the address the old one redirected to. Same page as src-models; not merged in this pass (see that record). Audit 2026-11-14 (fetched in full): the four latest models are now Claude Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5; the Session 5 §02 calendar still shows Fable 5.1 in the lineup row and is a dated snapshot until its next re-pull (register). Later on 2026-11-14 the Session 5 §02 calendar was brought to the page as read that day: Fable 5.1 is a legacy row and Fable 5.2 (not sooner than 9 November 2027) is the fourth lineup row. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Moving target: last_retrieved is not advanced, because the figures it supports were not re-read (that is the FACTS week-before check). Audit 2026-12-07: (semester overhaul, Phase 2 research) models overview read in full; the four current ids and their not-sooner-than dates are unchanged (FACTS claude-model-ids-and-retirements). Audit 2026-12-10: (semester overhaul, pass G, Session 5 and Case 5 rebuild) the rebuilt §02 of Session 5 draws its calendar from the deprecations page alone (FACTS claude-model-lifecycle-table-2026-12) and no longer names a set of four current models, so the session-5 use is removed.
+
+### `src-anthropic-reduce-hallucinations`
+
+Read in full on 2026-12-29 for TRY-IT-OUT.md. A vendor guide that is edited without notice; the list of techniques is as read that day.
 
 ### `src-bostrom-superintelligence`
 
 The author's page fetched and read 2026-11-14: written 1997, revised 25 October 1998, with postscripts to 2008. Definition, verbatim: "By a 'superintelligence' we mean an intellect that is much smarter than the best human brains in practically every field, including scientific creativity, general wisdom and social skills." The page is cited for an early definition, not as the first use of the word: who coined it was not established, and I. J. Good's 1965 "ultraintelligent machine" is the usual earlier reference by secondary sources only. Audit 2026-11-29: the link redirected to https://nickbostrom.com/papers/how-long-before-superintelligence/; the record now carries the final URL, fetched by this build (HTTP 200, page title matches the record). Pass F (2026-12-09): no served page cites this record now; the Session 4 note on the SEC's "super intelligence (SI)" wording no longer names Bostrom.
 
+### `src-bucinca-trust`
+
+The abstract and the first pages were read on 2026-12-29 for TRY-IT-OUT.md; the full paper was not.
+
 ### `src-capitalone`
 
 NOT RETRIEVED. capitalone.com is egress-blocked from this build environment (2026-09-27). Dates and figures consistent across search snippets of Capital One's page, CBS News and SiliconANGLE (August 2020, the $80 million OCC penalty), Banking Dive and the Department of Justice's case page. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Supplement: Capital One's Form 10-Q for the quarter ended 31 March 2020 (EDGAR) and contemporaneous wire coverage. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read.
+
+### `src-clark-path`
+
+The worked-example section was read on 2026-12-29 for TRY-IT-OUT.md; the rest was not. A review written by advocates of guided instruction.
+
+### `src-claude-skills-what`
+
+Read on 2026-12-29 for TRY-IT-OUT.md. A Help Center page that changes with the product; re-read before the setup page's skill step is rebuilt.
 
 ### `src-equifax`
 
@@ -1182,6 +1218,10 @@ Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web searc
 
 Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Project Gutenberg #58881; Chapter II, Concerning Probability, begins on p. 3. Audit 2026-11-29: host not reachable from this build and not re-searched, being a stable identifier (DOI, statute, regulation, government or archive publication, or a fixed video); last confirmed 2026-10-27. Audit 2026-12-08 (browser read B17): the Project Gutenberg page lists the translators as Frederick Wilson Truscott and Frederick Lincoln Emory, eBook 58881; the page itself does not print 1902.
 
+### `src-metr-uplift-update`
+
+Read on 2026-12-29 for TRY-IT-OUT.md. It revises src-metr-2025; Session 5 does not cite it yet, and a served page that does needs its own chip and used_for line.
+
 ### `src-morningstar`
 
 Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Listed as November 2025 (2025-11-06 in one index); the earlier 2025-10-15 date is not supported. Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read. Audit 2026-12-08 (browser read B35): the page was read at its final URL (the /client-engagement/ segment is gone): "AI for Advisors: Enhancing Client Conversations November 6, 2025 Danielle Labotka".
@@ -1210,9 +1250,17 @@ Added 2026-12-07 at the request of the interaction designs, from the semester ov
 
 NOT RETRIEVED. accessnewswire.com and rightcapital.com are egress-blocked from this build environment (2026-10-02; unchanged on 2026-10-04). The facts in scope are consistent across four reports found (InvestmentNews, WealthManagement.com, Pulse 2.0, the Eagle-Tribune syndication of the release), which is why the confidence is M. A vendor's description of its own product; the page uses it as one example of a planning-software agent, not as an endorsement. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. ACCESS Newswire release confirmed with the features named (Double Check, Cash Flow Reviews, Plan Builder); the 70 percent Smart Import claim is the vendor's; the Premium and Platinum no-cost detail was not seen (GAP). Supplement: InvestmentNews, RightCapital claims industry first with AI agent for financial planning (investmentnews.com, article 267144). Audit 2026-11-29: host not reachable from this build; existence and URL confirmed by publisher-domain web search the same day, page not read. Audit 2026-12-10: (semester overhaul, pass G, Session 5 and Case 5 rebuild) the planning-agent tool card was removed from Appendix E9 of Session 5 (the source was never read: findings/P5-batch-1.md, UNREADABLE), so no served page cites this record now.
 
+### `src-rosenshine-principles`
+
+Principles 2, 4, 5, 6 and 7 were read on 2026-12-29 for TRY-IT-OUT.md; the other principles were not.
+
 ### `src-secure2-107`
 
 Citation and effect verified 2026-10-12 from three secondary summaries (Milliman, Foley, Kilpatrick Townsend) found by web search; congress.gov is not reachable from the build container, so the statutory text itself was not fetched. Applicable age 73 for those born 1951 to 1959 and 75 for 1960 and later; the 1959 cohort was clarified by the May 2023 chairs' letter and the July 2024 proposed regulations. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Audit 2026-11-29: host not reachable from this build and not re-searched, being a stable identifier (DOI, statute, regulation, government or archive publication, or a fixed video); last confirmed 2026-10-27. Audit 2026-12-08 (overhaul Phase 5, batch 2): the statute text was read at the Government Publishing Office, https://www.govinfo.gov/content/pkg/PLAW-117publ328/html/PLAW-117publ328.htm; section 107 reads "(I) In the case of an individual who attains age 72 after December 31, 2022, and age 73 before January 1, 2033, the applicable age is 73. (II) In the case of an individual who attains age 74 after December 31, 2032, the applicable age is 75." congress.gov was still behind a challenge page on the 2026-12-08 browser read. Audit 2026-12-09 (Pass D): the statement that 73 applies to births 1951 to 1959 in the note above is superseded; the birth-year cohorts on the pages (1951 through 1958 at 73, 1959 reserved, 1960 and later at 75) are those of the final regulations and are chipped to src-td10001, not to this record. Session 2 and Case 2 now agree. Confidence raised from M to H on 2026-12-25 by the instructor's ruling of 2026-12-12 (decision 6.1, DW-245): the full primary read logged above is what PEDAGOGY 1.2 asks of an H.
+
+### `src-zamfirescu-johnny`
+
+The authors' copy was read in full on 2026-12-29 for TRY-IT-OUT.md. The publisher's page (dl.acm.org) was not opened.
 
 
 

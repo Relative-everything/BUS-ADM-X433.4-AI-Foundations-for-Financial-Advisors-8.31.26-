@@ -5,8 +5,8 @@ the next run overwrites it.** To change an entry, change `SOURCES.md`. To change
 a reference count, change where the corpus cites the source — the counts here are
 read off the chips, never typed.
 
-**194 works, 796 references across 6 lessons.** 169 are
-cited by at least one claim; 25 are listed by a lesson without carrying a
+**202 works, 796 references across 6 lessons.** 169 are
+cited by at least one claim; 33 are listed by a lesson without carrying a
 chip, and the reason each is exempt — or is not — is in the second table.
 
 **24 records carry at least one field this repository could not verify, and
@@ -3246,8 +3246,13 @@ source that does not belong in that lesson's footer.
 |---|---|---|---|
 | `src-anthropic-deprecation-commitments` | evidence |  | **NO — finding** |
 | `src-anthropic-models-overview` | evidence |  | **NO — finding** |
+| `src-anthropic-fluency-index` | background |  | yes, by kind |
+| `src-anthropic-reduce-hallucinations` | background |  | yes, by kind |
+| `src-claude-skills-what` | background |  | yes, by kind |
 | `src-bostrom-superintelligence` | evidence |  | **NO — finding** |
+| `src-bucinca-trust` | background |  | yes, by kind |
 | `src-capitalone` | background |  | yes, by kind |
+| `src-clark-path` | background |  | yes, by kind |
 | `src-finra-agents-2026` | evidence |  | **NO — finding** |
 | `src-hallowell` | fabricated | S4 | yes, by kind |
 | `src-idor-pub120` | authority |  | yes, by kind |
@@ -3260,15 +3265,18 @@ source that does not belong in that lesson's footer.
 | `src-kitces-productivity` | evidence |  | **NO — finding** |
 | `src-morningstar` | background | S2 | yes, by kind |
 | `src-laplace` | background | S2 | yes, by kind |
+| `src-metr-uplift-update` | background |  | yes, by kind |
 | `src-openai-pricing` | evidence |  | **NO — finding** |
 | `src-openai-retire-4o` | evidence |  | **NO — finding** |
 | `src-owasp` | evidence |  | **NO — finding** |
 | `src-rao-2026` | evidence |  | **NO — finding** |
 | `src-rightcapital-iris` | evidence |  | **NO — finding** |
+| `src-rosenshine-principles` | background |  | yes, by kind |
 | `src-equifax` | background |  | yes, by kind |
 | `src-secure2-107` | authority | S2 | yes, by kind |
 | `src-irmaa-1395r` | authority |  | yes, by kind |
 | `src-irc-402a` | authority |  | yes, by kind |
+| `src-zamfirescu-johnny` | background |  | yes, by kind |
 
 **Cited elsewhere, listed without a chip here.** The corpus-wide count
 above hides these, because the source is genuinely used — just not in the
