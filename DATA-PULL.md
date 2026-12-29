@@ -8,7 +8,7 @@ set rather than a reconciliation between two files that will drift the way the
 appendix index drifted. Every row below is derived from a `moving_target` record
 in `SOURCES.md` and from the chips the corpus actually carries.
 
-**89 of 191 works are moving targets, feeding 382 of
+**91 of 193 works are moving targets, feeding 383 of
 791 references.**
 
 
@@ -1133,7 +1133,7 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | References | 1 |
 | Feeds | S5 `#sLib` |
 
-### `src-irs-590b` — Publication 590-B, Distributions from Individual Retirement Arrangements (IRAs)
+### `src-irs-traditional-iras` — Traditional IRAs
 
 | | |
 |---|---|
@@ -1143,13 +1143,31 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | Last verified by the instructor | **EMPTY** |
 | Re-check before | any teaching of session-2 §05 |
 | References | 1 |
-| Feeds | S2 `#s6b` |
+| Feeds | S2 `#s10` |
 
 **Registered retrievals**
 
 | Pull | Lesson | Retrieved | Index version | Figures it landed in |
 |---|---|---|---|---|
-| IRS-590B-001 | S2 | 2026-12-28 | **[UNVERIFIED, needs source]** | $100,000, 24.6, $4,065, age 73 |
+| IRS-TRADITIONAL-IRAS-001 | S2 | 2026-12-28 | **[UNVERIFIED, needs source]** | none |
+
+### `src-irs-roth-iras` — Roth IRAs
+
+| | |
+|---|---|
+| Figure class | `none` |
+| Index version | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-28 |
+| Last verified by the instructor | **EMPTY** |
+| Re-check before | any teaching of session-2 §05 |
+| References | 1 |
+| Feeds | S2 `#s10` |
+
+**Registered retrievals**
+
+| Pull | Lesson | Retrieved | Index version | Figures it landed in |
+|---|---|---|---|---|
+| IRS-ROTH-IRAS-001 | S2 | 2026-12-28 | **[UNVERIFIED, needs source]** | none |
 
 ### `src-aa-index` — Intelligence Index methodology
 
@@ -1378,6 +1396,24 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | Re-check before | each teaching of Session 5 |
 | References | 0 |
 | Feeds | *nothing on the page* |
+
+### `src-irs-590b` — Publication 590-B, Distributions from Individual Retirement Arrangements (IRAs)
+
+| | |
+|---|---|
+| Figure class | `none` |
+| Index version | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-28 |
+| Last verified by the instructor | **EMPTY** |
+| Re-check before | any teaching of session-2 §05 |
+| References | 0 |
+| Feeds | *nothing on the page* |
+
+**Registered retrievals**
+
+| Pull | Lesson | Retrieved | Index version | Figures it landed in |
+|---|---|---|---|---|
+| IRS-590B-001 | S2 | 2026-12-28 | **[UNVERIFIED, needs source]** | $100,000, 24.6, $4,065, age 73 |
 
 ### `src-irs-8606` — Form 8606, Nondeductible IRAs, and its instructions
 

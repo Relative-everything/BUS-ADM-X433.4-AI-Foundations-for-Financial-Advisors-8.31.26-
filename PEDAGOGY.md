@@ -174,7 +174,7 @@ Each is stated with its reason, because a principle understood can be applied to
 
 ## 5. The client standard
 
-**5.0 One client and one question per session (2026-12-28).** Each session has its own invented client, in about ten bullets, with one planning question the session answers: Session 1 an estate, 2 a Roth conversion, 3 which debt first, 4 a business exit, 5 whether the savings last. A new client each time: nobody has to remember one from an earlier week. The client sits inside the lesson, after the main scene. `CLIENTS.md` holds all five, with the worked answers. The answer may be that nothing is keyed, as in Session 4, when the client's own wishes decide.
+**5.0 One client and one question per session (2026-12-28).** Each session has its own invented client, in 8 to 10 bullets, with one planning question the session answers: Session 1 an estate, 2 a Roth conversion, 3 which debt first, 4 a business exit, 5 whether the savings last. A new client each time: nobody has to remember one from an earlier week. The client sits inside the lesson, after the main scene. `CLIENTS.md` holds all five, with the worked answers. The answer may be that nothing is keyed, as in Session 4, when the client's own wishes decide.
 
 **5.1 One source.** The ten bullets are written once, in `CLIENTS.md`. `scripts/build-clients.mjs` places them in Sessions 2 to 5, and `scripts/test-clients.mjs` works out every answer again and compares it with the page. Never retype or paraphrase a client figure.
 
@@ -196,6 +196,16 @@ Each is stated with its reason, because a principle understood can be applied to
 **5.6 No separate case pages (2026-12-28).** Everything about a client is in the lesson. A finished document is a closed fold with its question first, and is labelled as a captured run, with model and date, or as illustrative, written for the page. An illustrative example is never called a model's output.
 
 **5.7 Replacing a client.** Change `CLIENTS.md`, rebuild, run `test-clients`, then read the lesson, its polls, its run sheet and its teaching aid for the old name. A retired client joins the check in `test-clients.mjs` that no served page names them. The Cole family (versions 4 and 5, 2026-08 to 2026-12) is retired; the last commit that serves it whole is `c8d9a65`.
+
+**5.8 The core sections solve the client (2026-12-28).** A client is as simple as it can be while the skills of the 60-minute core are still needed to answer the question.
+1. Two to four core sections each end with a named piece of the client's answer.
+2. The next piece needs the one before it. A section that does not help says nothing about the client's answer.
+3. Section 01 asks the question and gives the facts. The full answer opens only at the last piece. (Session 1 is the exception: its one sum is worked in section 01, and the close asks for it back.)
+4. The tool does the arithmetic. The planner makes the recommendation.
+5. Every client line is used by a step, by the answer, or by the confidentiality lesson. Otherwise it goes.
+6. The scene still comes first in its section. The client task sits under it.
+
+Sessions 1 and 2 follow this. Sessions 3, 4 and 5 follow it when their steps are built.
 
 ---
 
@@ -418,6 +428,7 @@ Append-only. Never delete an entry; supersede it with a newer dated one.
 | 2026-12-28 | **One page with an optional class view** (`DESIGN.md`) | Instructor decision. Amends R18: it is the same page with larger type and fewer words, not a separate presenter page |
 | 2026-12-28 | **Every activity and scene has a reset** (`LESSON-DESIGN.md` §4) | Instructor decision: in a live class they must be able to go back |
 | 2026-12-28 | **The family and its case pages are gone from every lesson** (§5, §3.12, §4) | Instructor decision: way too much text and too complex. Ten bullets and one question fit inside the lesson |
+| 2026-12-28 | **The core sections solve the client, two to four steps a session** (§5.8) | Instructor decision: each client simple, and each step a skill of the core lesson, ending in a prompt good enough to answer the question |
 
 ### 13.2 Rejected and reversed: do not re-propose
 
@@ -458,6 +469,7 @@ Append-only. Never delete an entry; supersede it with a newer dated one.
 | 3.1 | 2026-12-28 | §5.0 one client per session; §3.12, §9.0, §9.1, §9.6 follow it; scenes never lock; reset and class view. Four §13.1 entries, R9 and R18 amended. No section renumbered. |
 | 3.2 | 2026-12-28 | §5 rewritten for five short clients: one source, one domain each, no chain, no case pages. §3.12, the §4 client row, §8 and §12.3 follow it. One §13.1 entry; §15 items 3 and 10 closed. No section renumbered. |
 | 3.3 | 2026-12-28 | §3.13: in a rebuilt lesson the appendix control is a picker in the top bar that can add one section at a time. Nothing else changed. |
+| 3.4 | 2026-12-28 | New §5.8: the core sections solve the client in steps. §5.0 allows 8 to 10 bullets. One §13.1 entry. No section renumbered. |
 
 ---
 

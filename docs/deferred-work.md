@@ -46,14 +46,14 @@ Then turn on *Settings, General, Automatically delete head branches*. It covers 
 
 `docs/changes/2026-12-28-repo-cleanup/`. The Open table holds open rows only. The status blocks that used to stand here are in [deferred-work-history.md](deferred-work-history.md), word for word.
 
-37 rows are open, none upstream (39 at the cleanup; on the same day the client change closed five and opened one, the Session 1 marks opened one, and the version picker opened one). What each group waits for:
+39 rows are open, none upstream (39 at the cleanup; on the same day the client change closed five and opened one, the Session 1 marks opened one, the version picker opened one, and the client steps opened two). What each group waits for:
 
 | Waits for | Rows |
 |---|---|
-| A lesson rebuild, one lesson to a chat | DW-322 (the group), DW-327 to DW-331; DW-333 goes with Session 4; DW-340 goes with each of Sessions 2 to 5 |
+| A lesson rebuild, one lesson to a chat | DW-322 (the group), DW-327 to DW-331; DW-333 goes with Session 4; DW-346 (the clients of Sessions 3, 5 and 4); DW-340 goes with each of Sessions 2 to 5 |
 | The instructor's eye, a device or a room | DW-212, DW-213, DW-216, DW-217, DW-237, DW-275, DW-324, DW-325, DW-337 |
 | A source read in a browser or a signed-in account | DW-203, DW-222, DW-224 |
-| The class API key, or a signed-in model | DW-206, DW-334, DW-338 |
+| The class API key, or a signed-in model | DW-206, DW-334, DW-338, DW-345 |
 | A date | DW-205, DW-319 (before the term), DW-252 (about March 2027) |
 | Claude Code, no decision needed first | DW-214 (its shadows need the instructor), DW-219, DW-220, DW-221, DW-299, DW-313, DW-320, DW-321, DW-339 |
 | A decision | DW-209 (keep or drop the style override), DW-332 (branches, on hold) |
@@ -157,6 +157,8 @@ Code is blocked on nothing.
 | DW-338 | short client cases 2026-12-28 | **Sessions 2 to 5 show examples no model wrote.** No signed-in model was to hand, so these are written for the page and labelled "Illustrative": Session 2's email with its four citations; Session 3's draft task list, the note-taker's seven faults and the two examples in `sOff`; Session 4's vendor paragraph (Document 4C, which leaves out one plan on purpose, and D3's key quotes it); Session 5's one-page answer (Document 5A). Session 5's second call and its 160 tries stay as the real runs of 12 October 2026, described as made for an earlier invented client. What would close it: each prompt run with `scripts/recapture.mjs`, checked line by line, labelled with the model and the date, and every task keyed to the old text re-keyed. | `session-2` `sCase`; `session-3` `sCase`, `s10`, `sOff`; `session-4` Document 4C and D3; `session-5` `sCase` | S2 | instructor (sign-in), then Claude Code | open |
 | DW-339 | Right, wrong and why 2026-12-28 | **With a key connected, one failed live call makes the birthday result speak as if all three runs were captured.** The marks no longer do this; the older line under the runs ("Three attempts, three different dates, all wrong") still does. What would close it: say how many runs were live, and claim nothing about those. | `session-1/index.html` `kVerdict`; Session 4 has its own console text | S3 | Claude Code | open |
 | DW-340 | version picker 2026-12-28 | **Sessions 2 to 5 still have the old Appendix depth row.** Session 1 has the version picker and the appendix panel; the instructor kept the others out for now. What would close it: each lesson takes the picker with the lesson kit in its rebuild (MAINTAINING, *The lesson kit*), and its instructor notes stop naming the depth bar. | `session-2` to `session-5`; `scripts/build-appendix.mjs` `PICKER`; `instructor-notes/` | S3 | Claude Code | open |
+| DW-345 | client solved by core 2026-12-29 | **Anita's finished prompt has never been run on a real model.** Session 2 section 02 shows results worked out on the page. What would close it: run it on a signed-in model, compare the table with `CLIENTS.md`, and keep the run with its model and date. Goes with DW-338. | `session-2/index.html` `s6b` | S2 | Instructor, or Claude Code with a signed-in model | open |
+| DW-346 | client solved by core 2026-12-29 | **Sessions 3, 5 and 4 do not yet build the client's answer in steps** (PEDAGOGY 5.8). The plan is accepted; the instructor plays Sessions 1 and 2 first. What would close it: build the three chains in the plan. | `docs/changes/2026-12-29-client-solved-by-core/plan.md`; `session-3` to `session-5`; `CLIENTS.md` | S2 | Claude Code | open |
 
 ## Open upstream
 

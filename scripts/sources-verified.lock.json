@@ -1,7 +1,7 @@
 {
   "note": "NOTARISED. Every last_verified date in SOURCES.md, frozen. build-sources.mjs recomputes this digest on every parse and refuses to build if a date moved. Only scripts/attest-verified.mjs writes this file, and only at an interactive terminal. Do not hand-edit: a hand edit here and a matching hand edit in SOURCES.md is the one thing this pair cannot catch, and it is a lie about a human having read a source.",
   "updated_by": "--sync (records with an empty last_verified only)",
-  "digest": "047caec51183ed3297457946942d30d84021d68509f4f884ce2cd7507beab069",
+  "digest": "8daf22c1bff19c75a93e025bce2d49c8bcb828126b8dd93c4e9bf3a24902a784",
   "entries": {
     "src-0din-gemini": {
       "last_verified": "",
@@ -500,6 +500,14 @@
       "verified_by": ""
     },
     "src-irs-guidance-primer": {
+      "last_verified": "",
+      "verified_by": ""
+    },
+    "src-irs-roth-iras": {
+      "last_verified": "",
+      "verified_by": ""
+    },
+    "src-irs-traditional-iras": {
       "last_verified": "",
       "verified_by": ""
     },

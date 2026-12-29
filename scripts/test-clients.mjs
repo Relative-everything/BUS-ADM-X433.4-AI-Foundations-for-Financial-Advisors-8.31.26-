@@ -57,7 +57,7 @@ for (const n of [2, 3, 4, 5]) {
   const lines = [...C[n].split('exactly:')[1].split('\n**')[0].matchAll(/^- (.+)$/gm)].map((x) => x[1].replace(/'/g, '\u2019'));
   const lists = [...P[n].matchAll(/<div class="client"[^>]*>([\s\S]*?)<\/div>/g)].map((h) => [...h[1].matchAll(/<li>([\s\S]*?)<\/li>/g)].map((x) => plain(x[1]).replace(/[\u201c\u201d]/g, '"').replace(/'/g, '\u2019')));
   const same = lists.filter((l) => JSON.stringify(l) === JSON.stringify(lines)).length;
-  check(lines.length === 10 && lists.length === 2 && same === 2, `Session ${n}: the ten lines on the page match CLIENTS.md, in both places`, `${lines.length} lines, ${same} of ${lists.length} lists match`);
+  check(lines.length >= 8 && lines.length <= 10 && lists.length === 2 && same === 2, `Session ${n}: the ${lines.length} lines on the page match CLIENTS.md, in both places`, `${lines.length} lines, ${same} of ${lists.length} lists match`);
 }
 /* a figure is worked out here, then looked for in CLIENTS.md and on the page */
 const states = (n, what, ...v) => v.forEach((s) => {
@@ -72,6 +72,25 @@ const room = top12 - (30600 - ded), tax2 = (x) => Math.min(x, room) * 0.12 + Mat
 states(2, 'what fits in the 12% bracket', usd(room));
 states(2, 'the tax on it', usd(Math.round(tax2(room))));
 states(2, 'the tax on $80,000', '$' + tax2(80000).toLocaleString('en-US', { minimumFractionDigits: 2 }));
+
+/* Session 2, the prompt builder: it computes with the same five figures, and its table and its slip are these. */
+const RO = Function(`return ${/var ROTH=(\{[^}]*\})/.exec(P[2])[1]}`)(), cents = (x) => '$' + x.toLocaleString('en-US', { minimumFractionDigits: x % 1 ? 2 : 0 });
+check(RO.pension === 30600 && RO.ded === ded && RO.top10 === money('bracket-10-single-2027') && RO.top12 === top12 && RO.later === r22, 'the builder computes with the pension and the IRS figures', JSON.stringify(RO));
+check(30600 - ded > RO.top10, 'her pension alone is past the 10% bracket, so no converted dollar is taxed at 10%');
+for (const x of [20000, room, 60000, 80000]) for (const v of [cents(tax2(x)), cents(x * r22 - tax2(x))]) check(C[2].includes(v), `CLIENTS.md states ${v}, for ${usd(x)} converted`);
+check(C[2].includes(usd(top12 - 30600)), `CLIENTS.md states the slip, ${usd(top12 - 30600)}`);
+check(P[2].includes(usd(80000 - room)), `the report's hidden fault taxes ${usd(80000 - room)} at 22%`);
+
+/* the client is answered in steps: at least two core sections carry a piece, and section 01 does not give the answer away */
+const sect = (n, id) => (new RegExp(`<section[^>]*id="${id}"[\\s\\S]*?</section>`).exec(P[n]) || [''])[0];
+for (const n of [2]) {
+  const at = [...P[n].matchAll(/<section[^>]*id="(\w+)"[\s\S]*?<\/section>/g)].map((x) => [x[1], (/data-piece="(\d)"/.exec(x[0]) || [])[1]]).filter((x) => x[1]);
+  check(at.length >= 2 && at.every((x, i) => Number(x[1]) === i + 1), `Session ${n}: the answer is built in ${at.length} sections, in order`, JSON.stringify(at));
+  const own = plain(sect(n, at[0][0]).replace(/<!-- CLIENTFILE:BEGIN[\s\S]*?CLIENTFILE:END -->/, ''));
+  check(!own.includes(usd(room)) && !own.includes(usd(Math.round(tax2(room)))), `Session ${n}: its first section does not give the answer away`);
+  check(plain(sect(n, at[at.length - 1][0])).includes(usd(room)), `Session ${n}: its last piece gives the answer`);
+}
+check(page.includes('about $9.8 million') && page.includes(usd(gift * 20 * rate)), 'Session 1: the closing check answers Frances with the bill and the yearly gifts');
 
 /* Session 3: three payoff orders at $1,120 a month. Interest is monthly; a cleared debt's payment moves on. */
 const payoff = (names) => {

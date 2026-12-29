@@ -226,7 +226,7 @@ the override's label, and `validate_lesson.py` V8 passes on all six lessons.
 These live in this repo, not the skill, and all exit 0. Run them from the repo root after any edit to a lesson.
 
 ```bash
-node scripts/build-clients.mjs --check   # the ten lines and the side panel are what CLIENTS.md says
+node scripts/build-clients.mjs --check   # the client's lines and the side panel are what CLIENTS.md says
 node scripts/test-clients.mjs            # every client answer worked out again, Session 3's search run on its
                                          # papers, and no served page naming the retired family
 node scripts/verify-migration.mjs        # interactions, storage, charts, drawings, arithmetic, outline, chips
@@ -316,7 +316,7 @@ model's output.
 
 ## The clients (`CLIENTS.md`)
 
-One invented client per session (PEDAGOGY §5). `CLIENTS.md` holds each one's ten lines, question, worked answer and, for
+One invented client per session (PEDAGOGY §5). `CLIENTS.md` holds each one's lines (8 to 10), question, worked answer and, for
 Session 3, ten papers and a six-turn meeting.
 
 - `scripts/build-clients.mjs` writes two spans in Sessions 2 to 5: `CLIENT` (the side panel, from `scripts/client-panel.html`)

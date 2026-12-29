@@ -32,6 +32,9 @@ The ten lines on the page, exactly:
 **Two usual wrong answers:** $13,200,000, if the old law had come back (exemption rounded to $7,000,000, a stand-in that is
 not an IRS figure), and $16,000,000, if all of it were taxed.
 
+**The steps:** section 01 works out the bill and the yearly gifts, 03 sorts what can be looked up from what is a judgment, and
+07 answers her in the closing check.
+
 **Yearly gifts:** $20,000 to each of two children for ten years is $400,000, which saves $160,000.
 
 **Told in confidence** (the postcard, section 04): her children do not know that the IRA form names Joan. Paul quietly
@@ -51,7 +54,7 @@ The ten lines on the page, exactly:
 - Anita was born in 1965 and turns 62 in 2027. Single, no children.
 - She retired in December 2026.
 - Pension: $30,600 a year. No other income in 2027.
-- Traditional IRA: $800,000. Roth IRA: $40,000.
+- Traditional IRA: $800,000.
 - Bank savings: $150,000, enough to pay the tax.
 - She will wait until 70 for Social Security.
 - Her required withdrawals start in 2040.
@@ -61,6 +64,15 @@ The ten lines on the page, exactly:
 
 **The answer, for 2027:** $30,600 less the standard deduction of $16,600 is $14,000 of taxable income. The 12% bracket ends at
 $52,025, so $38,025 fits. The tax on that is **$4,563**. Converting $80,000 costs $13,797.50, because part of it is taxed at 22%.
+
+**The table the prompt asks for** (section 02), tax now and what it saves against paying 22% later: $20,000 costs $2,400 and
+saves $2,000; $38,025 costs $4,563 and saves $3,802.50; $60,000 costs $9,397.50 and $80,000 costs $13,797.50, and each still
+saves $3,802.50. The 10% bracket ends at $12,800, below her $14,000, so no converted dollar is taxed at 10%.
+
+**The slip the builder shows:** forgetting the standard deduction gives $21,425, which is $16,600 too low.
+
+**The steps:** section 01 checks the rules, 02 gets the number, 04 hands over the table and the draft email, 05 checks the
+sources and answers her. The full answer opens only in section 05.
 
 **What only she can decide:** whether to stop at the top of 12%, or pay 22% on some of it now.
 

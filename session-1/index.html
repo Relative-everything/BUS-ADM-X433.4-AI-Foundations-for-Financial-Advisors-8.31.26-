@@ -7476,9 +7476,9 @@ var Frame=(function(){
   <div class="panel q dock" data-task="t-s15" data-comp="timed-ritual">
     <div class="q-h"><span class="plab q-t">In writing, then compare</span><span class="tsecs">about 3 minutes</span></div>
     <div class="q-bd">
-    <div class="q-l"><p class="q-pre">A model has just handed you a clean, confident, well-written answer about how much Frances should give away.</p><p class="q-q">Name the one thing this session said you still cannot conclude from that, and say which part of the machine is the reason.</p><div class="check" data-gate="g17"><span class="mk">&middot;</span><div class="ct">Write, then compare.</div></div></div>
+    <div class="q-l"><p class="q-pre">Answer Frances: what will the tax bill be, and can we shrink it?</p><p class="q-q">Then suppose a model wrote that answer for you. Say what you still could not conclude from it, and which part of the machine is why.</p><div class="check" data-gate="g17"><span class="mk">&middot;</span><div class="ct">Write, then compare.</div></div></div>
     <div class="q-r">
-    <textarea id="closeAns" aria-label="Your answer to the closing check" placeholder="One or two sentences, in your own words."></textarea>
+    <textarea id="closeAns" aria-label="Your answer to Frances, and to the closing check" placeholder="Two or three sentences, in your own words."></textarea>
     
     </div></div>
     <div class="row q-f"><button type="button" class="btn" id="closeGo" data-empty data-commit data-commit-needs="textarea">Lock and compare</button><button type="button" class="btn ghost mini" id="closeShow">Show the key without answering</button></div>
@@ -7487,10 +7487,11 @@ var Frame=(function(){
     <div class="hidden" id="closeSelf">
       <span class="plab" style="margin-top:16px">Mark your own answer against the key</span>
       <div class="ci">
+        <label><input type="checkbox" id="closeH0">My answer gives Frances her bill (about $9.8 million) and a way to shrink it</label>
         <label><input type="checkbox" id="closeH1">My answer says what I still cannot conclude (that it is right, or that a second run would match)</label>
         <label><input type="checkbox" id="closeH2">My answer names the part of the machine that is the reason (the sampler: it draws, nothing is checked)</label>
       </div>
-      <div class="row"><button type="button" class="btn ghost mini" id="closeMark">Count the halves</button></div>
+      <div class="row"><button type="button" class="btn ghost mini" id="closeMark">Count the parts</button></div>
       <div class="readout" id="closeGap" role="status" aria-live="polite"><span class="nil">Tick what your answer carries, then count.</span></div>
     </div>
   
@@ -9575,10 +9576,11 @@ Fresh('t-s14c',{panel:true,roots:['#defencePanel','#vote2Panel'],run:function(){
    timed-ritual. A written answer first, then the key. Nothing is stored. */
 Fresh('t-s15',{panel:true,roots:['#doneLine'],run:function(){var go=$('closeGo');
   var shown=false;
-  var K1='You cannot conclude that the number is right, or that a second run would give the same one.',
+  var K0='Frances, for a death in 2027 the bill is about $9.8 million: 40% of what is above the exemption. Giving Nora and Paul $20,000 each, every year for ten years, takes $160,000 off it. How much more to give is yours to decide.',
+      K1='You cannot conclude that the number is right, or that a second run would give the same one.',
       K2='The reason is the sampler: the model drew a likely continuation from a probability distribution, and no step looked anything up or checked it.';
   function key(made){shown=true;var o=$('closeOut');o.className='readout on';
-    o.innerHTML='<span class="cz">'+(made?'Your answer is locked. The key':'The key, shown without an answer')+'</span><span id="closeK1">'+K1+'</span> <span id="closeK2">'+K2+'</span> For this question there is also nothing to look up: how much to give is a judgment.';
+    o.innerHTML='<span class="cz">'+(made?'Your answer is locked. The key':'The key, shown without an answer')+'</span><span id="closeK0">'+K0+'</span> <span id="closeK1">'+K1+'</span> <span id="closeK2">'+K2+'</span>';
     $('closeAns').readOnly=true;go.disabled=true;if(made)$('closeSelf').classList.remove('hidden');done()}
   /* The done line reads the outline's earned checks from the page in memory. Nothing is stored. */
   function done(){
@@ -9592,14 +9594,16 @@ Fresh('t-s15',{panel:true,roots:['#doneLine'],run:function(){var go=$('closeGo')
     if(words()<2){$('closeOut').className='readout';$('closeOut').innerHTML='<span class="nil">Nothing written yet. Write a sentence or two first,'+OTHER+'</span>';return}      /* something written first; length is not the point */
     off();key(true);mark('g17')};
   $('closeMark').onclick=function(){
-    var a=$('closeH1').checked,b=$('closeH2').checked,n=(a?1:0)+(b?1:0),msg;
-    if(n===2)msg='Both halves. That sentence is the session.';
+    var f=$('closeH0').checked,a=$('closeH1').checked,b=$('closeH2').checked,n=(f?1:0)+(a?1:0)+(b?1:0),msg;
+    if(n===3)msg='All three. You answered your client, and you know what to check before you send it.';
+    else if(a&&b)msg='You know what the machine cannot promise. Now give Frances her answer: the bill, and one way to shrink it.';
     else if(a)msg='You have the what. Add the why: the sampler draws from a ranked list and no step checks the draw.';
     else if(b)msg='You have the why. Say what follows: you cannot conclude the number is right, or that it would come back the same.';
-    else msg='Read the key, close it, and write the two halves once more. Then go to Session 2.';
-    $('closeK1').style.background=a?'':'var(--warn-bg,#fdf1d8)';$('closeK2').style.background=b?'':'var(--warn-bg,#fdf1d8)';
+    else if(f)msg='Frances has her answer. Add what a model\'s version of it could not settle, and why.';
+    else msg='Read the key, close it, and write the missing parts once more. Then go to Session 2.';
+    $('closeK0').style.background=f?'':'var(--warn-bg,#fdf1d8)';$('closeK1').style.background=a?'':'var(--warn-bg,#fdf1d8)';$('closeK2').style.background=b?'':'var(--warn-bg,#fdf1d8)';
     $('closeGap').className='readout on';
-    $('closeGap').innerHTML='<span class="cz">Your answer carries '+n+' of 2 halves</span>'+msg+(n<2?'<div class="fx">The half you are missing is highlighted in the key above.</div>':'');
+    $('closeGap').innerHTML='<span class="cz">Your answer carries '+n+' of 3 parts</span>'+msg+(n<3?'<div class="fx">What you are missing is highlighted in the key above.</div>':'');
     done()};
 }});
 

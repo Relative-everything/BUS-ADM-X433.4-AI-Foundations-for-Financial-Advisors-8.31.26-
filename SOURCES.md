@@ -2672,7 +2672,7 @@ moving_target:  false
 figure_class:   none
 recheck_before: any teaching of session-2 §05
 scope:          The 2024 final regulations on required minimum distributions, Treas. Reg. §§ 1.401(a)(9)-1 to -9; named as a citation inside the session-2 citation-triage items.
-used_for.session-2: the applicable ages by birth year in the key to the email (73 for births 1951 through 1958, the 1959 paragraph reserved, 75 for births on or after 1 January 1960), the sound citation in the triage, and one quoted sentence in workshop input F3
+used_for.session-2: the applicable ages by birth year in the key to the email (73 for births 1951 through 1958, the 1959 paragraph reserved, 75 for births on or after 1 January 1960), the sound citation in the triage
 last_retrieved.session-2: 2026-12-28
 figures.session-2: none
 ```
@@ -2704,7 +2704,7 @@ link:           https://www.irs.gov/publications/p590b
 published:      annual
 last_retrieved: 2026-12-28
 last_verified:
-retrieval_note: Title verified 2026-10-12 from the IRS Form 8606 instructions (which cite it) found by web search; irs.gov is not reachable from the build container, so the current edition was not fetched. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Current edition is the 2025 publication. Audit 2026-11-29: confirmed by publisher-domain search, page not read; the evergreen page now serves the 2025 edition (posted 2026-01-22) and a 2026 draft exists. Read 2026-12-28 in full text: the 2025 edition, the sentence quoted in F3 and the $100,000 example at age 75.
+retrieval_note: Title verified 2026-10-12 from the IRS Form 8606 instructions (which cite it) found by web search; irs.gov is not reachable from the build container, so the current edition was not fetched. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Current edition is the 2025 publication. Audit 2026-11-29: confirmed by publisher-domain search, page not read; the evergreen page now serves the 2025 edition (posted 2026-01-22) and a 2026 draft exists. Read 2026-12-28 in full text: the 2025 edition, the sentence once quoted in a workshop input, since removed and the $100,000 example at age 75.
 content_changed:
 confidence:     H
 kind:           authority
@@ -2712,9 +2712,55 @@ moving_target:  true
 figure_class:   none
 recheck_before: any teaching of session-2 §05
 scope:          The IRS publication on IRA distributions, including required minimum distributions and Roth IRA distribution rules; named as a citation inside the session-2 citation-triage items.
-used_for.session-2: named as a cited authority in the citation triage, with its own worked example ($100,000 divided by 24.6 is $4,065 for a 75-year-old in 2026); one sentence quoted in workshop input F3
+used_for.session-2: named as a cited authority in the citation triage, with its own worked example ($100,000 divided by 24.6 is $4,065 for a 75-year-old in 2026)
 last_retrieved.session-2: 2026-12-28
 figures.session-2: $100,000, 24.6, $4,065, age 73
+```
+
+## src-irs-traditional-iras
+
+```source
+title:          Traditional IRAs
+author:         Internal Revenue Service
+publisher:      Internal Revenue Service
+link:           https://www.irs.gov/retirement-plans/traditional-iras
+published:      not applicable
+last_retrieved: 2026-12-28
+last_verified:
+retrieval_note: Page read 2026-12-28; the quoted sentence is on it.
+content_changed:
+confidence:     H
+kind:           authority
+moving_target:  true
+figure_class:   none
+recheck_before: any teaching of session-2 §05
+scope:          What a traditional IRA is and when it is taxed: "amounts in your traditional IRA (including earnings and gains) are not taxed until you take a distribution (withdrawal) from your IRA".
+used_for.session-2: why a dollar left in the traditional IRA is taxed later (section 05)
+last_retrieved.session-2: 2026-12-28
+figures.session-2: none
+```
+
+## src-irs-roth-iras
+
+```source
+title:          Roth IRAs
+author:         Internal Revenue Service
+publisher:      Internal Revenue Service
+link:           https://www.irs.gov/retirement-plans/roth-iras
+published:      not applicable
+last_retrieved: 2026-12-28
+last_verified:
+retrieval_note: Page read 2026-12-28; the quoted sentence is on it.
+content_changed:
+confidence:     H
+kind:           authority
+moving_target:  true
+figure_class:   none
+recheck_before: any teaching of session-2 §05
+scope:          What a Roth IRA is: "If you satisfy the requirements, qualified distributions are tax-free."
+used_for.session-2: why a converted dollar is not taxed again when a qualified withdrawal is made (section 05)
+last_retrieved.session-2: 2026-12-28
+figures.session-2: none
 ```
 
 ## src-irs-8606
@@ -3917,9 +3963,9 @@ scope:          The inflation-adjusted amounts for 2027. Section 3.01 sets the i
 used_for.session-1: the 2027 estate tax exemption, the 2027 yearly gift amount and the 2027 joint standard deduction (sections 01, 03 and 04)
 last_retrieved.session-1: 2026-12-28
 figures.session-1: exemption $15,480,000 (3.44); yearly gift amount $20,000 (3.46); joint standard deduction $33,200 (3.15)
-used_for.session-2: the end of the 12% bracket and the 22% rate for a single filer, and the single standard deduction, 2027 (section 01)
+used_for.session-2: the end of the 12% bracket and the 22% rate for a single filer, and the single standard deduction, 2027 (sections 01, 02, 04 and 05)
 last_retrieved.session-2: 2026-12-28
-figures.session-2: 12% ends at $52,025 (3.01); 22% above it (3.01); single standard deduction $16,600 (3.15)
+figures.session-2: 10% ends at $12,800 (3.01); 12% ends at $52,025 (3.01); 22% above it (3.01); single standard deduction $16,600 (3.15)
 ```
 
 ## src-i706
