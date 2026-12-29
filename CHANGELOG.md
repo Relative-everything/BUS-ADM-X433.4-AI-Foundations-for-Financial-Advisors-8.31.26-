@@ -10,6 +10,28 @@ Format: `## YYYY-MM-DD` with changes grouped by session.
 
 ---
 
+## 2026-12-29 · A brand new Google key gets an answer in Sessions 1 and 4
+
+Records in `docs/changes/2026-12-29-new-google-keys/`; decisions D-628 to D-631; new open item DW-384. The pages before this
+work are at commit `f4fad06`.
+
+### Sessions 1 and 4, the live-model box
+
+- A Google key now connects to Gemini 3.5 Flash-Lite. The box used to pick Gemini 2.5 Flash whenever Google listed it, but
+  since 18 September 2026 Google lets only earlier users call the 2.5 models, so a new key could connect and then fail.
+- If Google refuses the chosen model, the box moves once to the next one, sends the prompt again and says so.
+- A key that is too new to work says to wait a minute and connect again.
+- Models that think before they answer get enough room to finish.
+- In Session 1's Appendix A6, a changed temperature goes to an older Gemini model that still takes one, named on the row.
+- The Claude key and the captured outputs work as before.
+
+### Repository
+
+- `scripts/test_live_console.js` has 30 new checks for a new Google key. Google's replies are mocked; a real key is still to
+  be tried (DW-384).
+
+---
+
 ## 2026-12-29 · Session 1 brought to a standard the other lessons can copy
 
 Records in `docs/changes/2026-12-29-golden-reference/`; decisions D-615 to D-627; closes DW-362 and DW-371; new open items

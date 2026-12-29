@@ -50,7 +50,7 @@ hits, the key is being persisted and the design has been violated. Do not add th
 console to Sessions 2 or 3: their exercises run on students' own client work,
 and the free tier's terms permit Google to train on what is submitted. Session 4
 carries it since 2026-09-27 for one reason, to show the request itself: its box
-(`LMBOX-S4:BEGIN v3`, a page-specific variant of the shared box markup) sends
+(`LMBOX-S4:BEGIN v4`, a page-specific variant of the shared box markup) sends
 only what the reader types, starts from the synthetic clean Prompt D, and says on
 its face that a free key is the training tier. Session 0.1 carried it until
 2026-10-12 and dropped it with the probes it ran (see "The live model console").
@@ -284,8 +284,8 @@ grep -l 'generativelanguage.googleapis.com\|api.anthropic.com' \
   | grep -Ev 'session-(1|4)/index.html'                        # must be empty
 # session-4 shares the style and the call layer with session-1, not the box
 # (each fence is opened and closed by its own versioned marker, and the two
-# fences are on different versions: LMSTYLE v1, LM v3 since 2026-12-25)
-for m in 'LMSTYLE:BEGIN v1,LMSTYLE:END v1' 'LM:BEGIN v3,LM:END v3'; do
+# fences are on different versions: LMSTYLE v1, LM v4 since 2026-12-29)
+for m in 'LMSTYLE:BEGIN v1,LMSTYLE:END v1' 'LM:BEGIN v4,LM:END v4'; do
   sed -n "/${m%,*}/,/${m#*,}/p" session-1/index.html | md5sum
   sed -n "/${m%,*}/,/${m#*,}/p" session-4/index.html | md5sum
 done                                                          # each pair must match
@@ -769,12 +769,13 @@ API credit can carry a class through a workspace key.
 
 **Two vendors, one box, since 2026-10-16 (fences `LMBOX v2`, `LM v2`,
 `LMBOX-S4 v2`; `LMSTYLE` stays at v1; `LM` and `LMBOX-S4` went to v3 on
-2026-12-25 for wording only, DW-230).** The call layer reads the vendor off the
+2026-12-25 for wording only, DW-230; `LM` and `LMBOX-S4` to v4 and `LMBOX` to
+v3 on 2026-12-29 for new Google keys, below).** The call layer reads the vendor off the
 key before anything is sent: a key beginning `sk-ant-` goes to
 `api.anthropic.com`, anything else to `generativelanguage.googleapis.com`, and
 nothing ever goes to both. Connect validates against each vendor's model list
 (`GET /v1/models`, no generation quota or credit spent) and fills the selector
-from it: the Gemini list filtered to `flash` text models as before, the Claude
+from it: the Gemini list filtered to `flash` text models, best first, the Claude
 list every `active` model the key reaches in the API's newest-first order, with
 `claude-opus-5-5` as the default when present. `lmBuild()` is the one place a
 request is assembled; `lmCall()` sends exactly what it returns and Session 4's
@@ -804,6 +805,21 @@ test in the suite below:
   errors rather than as an empty reply. 401, 402 (an empty balance), 403, 404,
   429 and 529 each have their own sentence; the Gemini sentences are unchanged.
 
+**Google models, since 2026-12-29 (`docs/changes/2026-12-29-new-google-keys/`).**
+Being on Google's list does not mean a key may use the model: since 18 September
+2026 the 2.5 models answer only people who used them before. Four rules follow,
+each tested in section X:
+
+- **Order.** `LMPREF` names the models to try, best first; any other listed Flash
+  model comes next and every 2.5 model last. Re-read Google's models page before
+  each term (term-start checklist, item 41) and change that one line.
+- **One fallback.** A 404 on the selected Google model moves once per connection to
+  the next listed one, resends the prompt and says so. Both calls count.
+- **Room for thinking.** Every Gemini model but Flash-Lite gets a ceiling of at
+  least 2048 tokens, because thinking counts against it.
+- **Temperature.** Gemini models from 3.5 on ignore it, so Appendix A6's panel
+  routes to an older Flash-Lite when the key lists one, and names it on the row.
+
 A Gemini key must still send nothing to Anthropic and a Claude key nothing to
 Google; the suite asserts both. Session 4's cost line still prices the tokens at
 the smallest Claude model (`LM_PRICE`); under a Claude key it says the model's own
@@ -819,14 +835,14 @@ byte pairing between Sessions 0.1 and 1 ended with the fences.
 
 Three fenced blocks. Session 1 carries all three. Session 4 carries the first and
 the third byte-identical to Session 1's, and its own box under
-`LMBOX-S4:BEGIN v3`, because its copy teaches the request rather than a probe;
+`LMBOX-S4:BEGIN v4`, because its copy teaches the request rather than a probe;
 the element ids the call layer binds are the same in both:
 
 | Fence | Where in the file | What |
 |---|---|---|
 | `LMSTYLE:BEGIN v1` | After `/* STYLE:END */`, so the sweep never touches it | Console CSS |
-| `LMBOX:BEGIN v2` | Session 1: in section 03 (`#s9`), above its key line, where the birthday task uses it (moved 2026-12-29, bytes unchanged). Session 4: first child of `.wrap` | Console markup |
-| `LM:BEGIN v3` | Inside the main IIFE, after the `all()` helper (Session 4 defines `all()` and `el()` just above the block) | Call layer |
+| `LMBOX:BEGIN v3` | Session 1: in section 03 (`#s9`), above its key line, where the birthday task uses it (moved 2026-12-29). Session 4: first child of `.wrap` | Console markup |
+| `LM:BEGIN v4` | Inside the main IIFE, after the `all()` helper (Session 4 defines `all()` and `el()` just above the block) | Call layer |
 
 Page-specific wiring lives under a `LIVE HOOKS, page-specific` comment near the
 end of the same IIFE. **Session 1 has two `<script>` blocks** — the hooks must go
@@ -857,7 +873,7 @@ Rules for changing it:
 
 The browser test suite in `scripts/test_live_console.js` covers all of this
 against mocked endpoints for both vendors. Run it before pushing a console
-change (about five minutes; sections P to W are the Claude key):
+change (about five minutes; sections P to W are the Claude key, section X a brand new Google key):
 
 ```bash
 NODE_PATH=$(npm root -g) node scripts/test_live_console.js
