@@ -450,8 +450,11 @@ skill still supplies `restyle_sweep.py` itself, found as "Where this repo looks
 for the skill" sets out; only the directory it inlines is overridden. A sweep run
 without `--assets` would write the skill's own sheets into every fence and
 `verify-style.mjs` would report all thirteen pages stale. The override comes out
-of both scripts when the instructor decides so: since 2026-12-28 the skill's
-`assets/` match this directory again (DW-209).
+of both scripts when the instructor decides so. The skill's `assets/` matched this
+directory on 2026-12-28 and have not since 2026-12-29 (`frame.js`, `frame.css`,
+`outline.js`, `components.css` and `typography.css` differ, and the skill has no
+lesson kit, picker or source links): keep the override until the skill is
+updated (DW-209, DW-385).
 Lesson-specific CSS lives after the fence and is never touched. A lesson without
 the fence is outside the sweep and will be reported by `--check`.
 

@@ -38,7 +38,7 @@ out.
 
 ### The one exception, and it is off unless you switch it on
 
-Session 1 has an optional box at the top marked **Live model**, and Session 4
+Session 1 has an optional box in section 03 marked **Live model**, and Session 4
 has one marked **Live API**. The setup page and Sessions 2, 3 and 5 have neither:
 they run in your own account or on your own work. Leave the box alone and those pages behave like every other: they transmit nothing. An example on a page is either a real run, labelled
 with its model and date, or labelled as illustrative and written for the page.
@@ -85,6 +85,7 @@ Three things worth knowing before you use it:
 - A control at the top of each lesson filters the appendix by depth
   (foundational, standard and, where a lesson has it, advanced) or hides it
   entirely for the short version.
+- **Session 1 is rebuilt, and the others follow.** There each idea is a scene you work by hand; an answer that can be wrong is marked right or wrong, with the reason behind a small *i*; a circular arrow puts any scene or task back to how it started; each core section ends in a **Try it out** that you send to your own Claude; and **Class view** in the top bar enlarges the page for a shared screen. In Session 1 the depth control is three buttons in the top bar (Core, Standard, Advanced) with an Appendix panel.
 - **Shift+U** is the reveal-all override, named by a label in the top bar of
   each lesson (hidden on a narrow screen): it shows every key at
   once and cannot be undone until you reload.

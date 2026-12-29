@@ -16,7 +16,7 @@ Phase 3.6 itself deferred.
 
 **Written 2026-12-25** (`docs/changes/2026-12-25-teach-by-analogy/`, decisions D-479 to D-488). Session 1 is rebuilt around nine
 scenes. **It was brought to the reference standard on 2026-12-29 and becomes the reference when the instructor signs it off**
-(`docs/changes/2026-12-29-golden-reference/`; the standard is `docs/design/meridian/REFERENCE.md`). Do not start another lesson's scenes before that. Five lessons remain, one row each, suggested in teaching order:
+(`docs/changes/2026-12-29-golden-reference/`; the standard is `docs/design/meridian/REFERENCE.md`). Do not start building another lesson's scenes before that; plans and specifications may use Session 1 as the working reference meanwhile. Why each choice was made: `docs/design/WHY.md`. Five lessons remain, one row each, suggested in teaching order:
 
 | Lesson | Row | Scenes to build |
 |---|---|---|
@@ -31,7 +31,7 @@ I chose."* One lesson to a chat. The instructor settled the familiar thing for e
 Accepted. Offer three choices only for a scene that has none. The open choices inside each scene are DW-367.
 
 Waiting on the instructor: DW-324 (content review of the cut text) and DW-325 (try Session 1 on a real phone and over a Zoom screen share,
-best done before Session 2 is built, since every later lesson copies its frames). The lesson-builder skill now knows this way of building (DW-326, closed 2026-12-28).
+best done before Session 2 is built, since every later lesson copies its frames). The lesson-builder skill knows the design of 2026-12-25 only (DW-326, closed 2026-12-28): not the Try it out, the marks, the reset, the picker, Class view, the short clients or `REFERENCE.md`. Until it is updated (DW-385), follow this repository's files over the skill's references.
 
 **Clearing finished branches (DW-332): on hold.** The instructor asked on 2026-12-28 that nothing be deleted that could get in the way of
 going back to an earlier state. When that changes: from a clone on your own computer. It deletes only branches already in `main`:

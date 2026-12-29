@@ -1,6 +1,6 @@
 # Meridian: the visual system
 
-Meridian is the visual system for the BUS ADM X433.4 course site: twelve self-contained lesson and case pages that are taught live over a Zoom screen share and then used by students as reference. Build every page from these rules.
+Meridian is the visual system for the BUS ADM X433.4 course site: eight self-contained pages (the home page, the changelog and six lessons) that are taught live over a Zoom screen share and then used by students as reference. Build every page from these rules.
 
 ## Principles
 

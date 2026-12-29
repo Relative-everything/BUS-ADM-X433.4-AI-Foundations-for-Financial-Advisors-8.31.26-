@@ -1,3 +1,5 @@
+> **Note, 2026-12-29.** Where this record says "projector": the course is taught from a desktop over a Zoom screen share. No projector check is ever needed.
+
 > **Archived 2026-10-27 (DW-182). Historical record, not current guidance:** the console it studied shipped on 2026-09-28 and was rebuilt for two vendors on 2026-10-16; `docs/changes/2026-10-16-claude-api-keys/` and MAINTAINING "The live model console" govern. Its two `[UNVERIFIED]` rate-limit figures reach no served page (DW-151).
 
 # Feasibility: a live Gemini API inside the lesson pages
