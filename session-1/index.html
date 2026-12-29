@@ -1215,7 +1215,7 @@ body #fr-curtain .fr-t{max-width:calc(100% - 100px)}
 .oneby{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:14px 0 4px}.oneby button{min-width:40px;min-height:40px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface);color:var(--muted);font:600 var(--fs-small)/1 var(--font-ui);cursor:pointer}.oneby [aria-current=true]{border:2px solid var(--primary);color:var(--primary)}.oneby .dn{background:var(--primary-bg);color:var(--primary)}.oneby .nx{padding:0 14px;color:var(--primary)}
 .acst h4{margin:14px 0 6px}
 #fr-river,#fr-exam,#fr-shelf{--fr-track:#0002}#fr-river{--fr-track:#0b1a3a55}
-#fr-exam .fr-ctl label{flex-wrap:wrap;gap:0 10px}@container (min-width:900px){#fr-exam .fr-ctl{width:290px}#fr-exam .fr-ctl input{flex:1 1 100%;order:3}}
+#fr-exam .fr-ctl label{flex-wrap:wrap;gap:0 10px}#fr-exam.wide .fr-ctl{width:290px}#fr-exam.mid .fr-ctl{width:212px}#fr-exam.wide .fr-ctl input{flex:1 1 100%;order:3}
 #fr-river{--cb:46px}
 #fr-curtain .fr-stage p.fr-say{max-width:min(46em,88%)}
 .pc-f{padding-top:14px;padding-bottom:14px}
@@ -1226,12 +1226,21 @@ body #fr-curtain .fr-t{max-width:calc(100% - 100px)}
 @media(max-width:700px){.vd-w>.cscard .st{display:none}.sheet .vd-w>.cscard{padding-right:40px}}
 #fr-desk p#dkA.vd-on{bottom:calc(var(--fc,48px) + 98px);margin:0;background:#fff;color:#14203a;text-shadow:none;padding:10px 26px 10px 14px;border-radius:8px}
 #fr-river .fr-stage p.fr-say{background:#fff1dfd9;padding:7px 12px;margin-left:-12px;border-radius:6px}#fr-river.up .fr-ctl{background:#fff1dfe6;border-radius:6px;padding:4px 12px;right:auto;bottom:38px}
-#fr-curtain.up .ct-l,#fr-hotel.up .ht-i{opacity:0!important}#fr-hotel.up .ht-p{font-size:0;padding:3px 6px}#fr-hotel.up .ht-p b{font-size:12px}
+#fr-curtain.up .ct-l,#fr-hotel.up .ht-i{opacity:0!important}
 #fr-shelf .fr-stage p.fr-say{max-width:88%}
 @media(max-width:700px){.ht-p{font-size:14px;padding:4px 7px}.ht-p b{font-size:14px}.fr .chip.caserank.cr-b{font-size:14px;max-width:98px;padding:5px 3px}#fr-hotel .fr-t{font-size:21px}.ht-i{padding:0 8px;font-size:14px}#fr-desk p.dk-a{background:#120b08e0;padding:6px 10px;margin-left:-10px;border-radius:5px;font-size:20px}.pc-a{border:0;padding-right:6px}#fr-river.up .fr-ctl{padding:4px 10px}}
 .no3d .dk-ks{height:auto;display:flex;flex-wrap:wrap;gap:6px}.no3d .dk-k{position:static;opacity:1;pointer-events:auto}
 @media(max-width:700px){#s2lockMsg{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 #s13 .row{margin-top:12px}
+/* middle widths: the frame, not the window, decides (test-reference.mjs measures seven of them) */
+@container (max-width:959px){.ht-p{font-size:14px;padding:4px 7px}.ht-p b,.sf-b b{font-size:14px}.ht-i{padding:0 8px;font-size:14px}.fr .chip.caserank.cr-b{font-size:14px;max-width:98px;padding:5px 3px}.ct-l{font-size:14px}.sf-b{font-size:14px;padding:4px 7px;max-width:122px}}
+#fr-canoe .fr-t{max-width:calc(100% - 100px)}
+@container (min-width:960px) and (max-width:1099px){.ht-i{font-size:15px;padding:0 9px}}@container (min-width:600px) and (max-width:1099px){.ht-i,.fr .chip.caserank.cr-b{min-height:40px}}
+/* words on a ground of their own where the picture behind them changes colour */
+#fr-hotel.wide .fr-t,#fr-hotel.wide .fr-stage p.fr-say{background:#1b1230d9;border-radius:6px;padding:8px 12px;margin-left:-12px}#fr-postcard .fr-t{background:#4a0d0c;border-radius:6px;padding:6px 14px 8px;margin:-6px 0 0 -14px}
+@container (min-width:600px) and (max-height:540px){.pc-f{padding-top:8px;padding-bottom:6px}#csDeck{flex:1;min-height:0;display:grid;grid-auto-rows:minmax(28px,40px)}#csDeck .cscard{min-height:0;padding-block:0}}
+/* an open lift leaves the scene as a picture: names that no longer fit step aside */
+.ht-p,.cr-b,.sf-b{transition:opacity .15s}#fr-hotel.up .ht-p,.fr.up .chip.caserank.cr-b,#fr-shelf.up .sf-b{opacity:0!important;pointer-events:none!important}
 </style>
 <!-- KIT:BEGIN v1 generated-by=scripts/build-lesson-kit.mjs -->
 <style>
@@ -1253,6 +1262,8 @@ body{line-height:1.55}
 .wrap{max-width:1280px;padding:0 20px}
 h1,h2{font-weight:700;letter-spacing:-.025em;text-wrap:balance}
 h1{font-size:clamp(2.125rem,4.6vw,var(--fs-title));max-width:18em}
+/* the first scene's control is on the first screen of a laptop: the title above it takes one line, or two on a phone */
+section.slide:has([data-signature]){padding-top:18px}section.slide:has([data-signature]) h1{font-size:clamp(1.9rem,2.9vw,2.6rem);max-width:none}section.slide:has([data-signature]) .lede{margin-top:6px;max-width:none}
 h2{font-size:clamp(1.75rem,3.6vw,var(--fs-section));line-height:1.08;max-width:22em}
 h3{font-size:clamp(1.3125rem,2.2vw,var(--fs-subhead));line-height:1.15;font-weight:700;letter-spacing:-.015em}
 .body>h3{margin-top:44px}
@@ -6323,7 +6334,9 @@ void main() {
 .fr-stage p.fr-say{bottom:calc(var(--cb,clamp(18px,3.4%,30px)) + var(--fc,44px) + 14px);max-width:min(26em,88%);font:500 clamp(16px,1.5vw,20px)/1.35 var(--fr-font,var(--font-ui));opacity:calc(1 - var(--u)*2.4)}
 .fr-ctl{position:absolute;z-index:4;left:clamp(16px,3vw,36px);right:clamp(16px,3vw,36px);bottom:var(--cb,clamp(18px,3.4%,30px));display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;font:700 16px/1.2 var(--fr-font,var(--font-ui))}
 /* class="fr side": on a wide screen the words take a column on the left and the camera leaves it free */
-@container (min-width:900px){.side .fr-t{max-width:270px;font-size:clamp(27px,2.7vw,36px)}.fr.side .fr-stage p.fr-say{max-width:262px}.side .fr-ctl{right:auto;width:270px}}
+.side.wide .fr-t{max-width:270px;font-size:clamp(27px,2.7vw,36px)}.fr.side.wide .fr-stage p.fr-say{max-width:262px}.side.wide .fr-ctl{right:auto;width:270px}
+/* a frame between a phone and a full desktop: a laptop with the outline open, or a zoomed Zoom window */
+.side.mid .fr-t{max-width:204px;font-size:25px}.fr.side.mid .fr-stage p.fr-say{max-width:200px;font-size:16px}.side.mid .fr-ctl{width:208px}
 .fr-stage{container-type:size}
 .fr-ctl label{display:flex;gap:12px;align-items:center;flex:1 1 300px;max-width:560px;min-width:0}
 .fr input[type=range]{flex:1;min-width:0;height:44px;margin:0;accent-color:var(--fr-act,#fff);cursor:pointer;touch-action:pan-y}
@@ -6364,7 +6377,8 @@ void main() {
 
    var F=Frame('river',{fit(F),draw(F,t),live:false,lift(u,F)})   a 2D scene draws on F.x
    var F=Frame('desk',{three:true,build(F,T),fit(F),lift})         a 3D scene fills F.scene and aims F.cam
-   F.w F.h   size in CSS pixels; F.tall a phone; F.side room for a text column F.dirty()  draw once more
+   F.w F.h   size in CSS pixels; F.tall a phone, or a narrow frame taller than it is wide; F.side everything else: room
+             for a text column. The frame carries class "wide" then, and "mid" too below 960 px  F.dirty()  draw once more
    F.tween(ms,step,done)  eased; one jump under reduced motion  F.move(obj,{x,y,z,rx,ry,rz,s},ms,done)
    F.say(text) F.title(text)  the live line and the big line    F.pin(el,obj or [x,y,z],dx,dy)  a DOM label on a 3D point
    F.hit(event,objects)  what is under the finger               F.onPlane(event,y)  the point on a level plane
@@ -6378,6 +6392,9 @@ var Frame=(function(){
   function measure(F){var root=document.documentElement,vw=root.clientWidth,vh=window.innerHeight,pad=getComputedStyle(document.body),
       room=vw-(parseFloat(pad.paddingLeft)||0)-(parseFloat(pad.paddingRight)||0),w=room<700?room:Math.min(1240,room-40),
       big=F.el.hasAttribute('data-signature'),h=room<700?Math.max(500,Math.min(vh*.86,740)):Math.max(520,Math.min(vh*(big?.88:.78),big?900:780));
+    /* the opening scene fills what its heading leaves of the first screen; the lift's handle sits below the fold */
+    if(big&&room>=700)h=Math.max(520,Math.min(h,vh-F.el.getBoundingClientRect().top-window.scrollY+48));
+    F.sh=h-56;
     F.el.style.setProperty('--frw',w+'px');F.el.style.setProperty('--frh',Math.round(h)+'px');F.el.style.setProperty('--frs',Math.round(h*(room<700?.46:.42))+'px')}
   function Frame(id,o){
     var el=document.querySelector('.fr[data-scene="'+id+'"]');if(!el)return null;
@@ -6385,7 +6402,7 @@ var Frame=(function(){
     if(cv)F.x=cv.getContext('2d');
     function size(){measure(F);if(F.u===1)el.querySelector('.lift-c').style.height='auto';fitNow()}
     function fitNow(){if(!cv)return;var w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;
-      var d=Math.min(window.devicePixelRatio||1,2);if(F.w!==w||F.h!==h||F.d!==d){F.w=w;F.h=h;F.d=d;foot();F.tall=w<760;F.side=w>=900;cv.width=Math.round(w*d);cv.height=Math.round(h*d);
+      var d=Math.min(window.devicePixelRatio||1,2);if(F.w!==w||F.h!==h||F.d!==d){F.w=w;F.h=h;F.d=d;foot();F.tall=w<600||w<760&&F.sh>=w;F.side=!F.tall;el.classList.toggle('wide',F.side);el.classList.toggle('mid',F.side&&w<960);cv.width=Math.round(w*d);cv.height=Math.round(h*d);
         if(F.cam){F.cam.clearViewOffset();F.cam.aspect=w/h;F.cam.updateProjectionMatrix()}if(built&&o.fit)o.fit(F);if(F.cam)F.cam.updateProjectionMatrix()}
       want=true;kick()}
     /* F.foot: the height the controls and two live lines take at the bottom, so a scene can stay clear of them */
@@ -6476,76 +6493,6 @@ var Frame=(function(){
 </div></div>
 <nav id="rail" aria-label="Sections"></nav>
 <div class="wrap">
-<!-- LMBOX:BEGIN v2 keep byte-identical across lessons. Optional live model
-     console. No key is stored anywhere: it lives in one JS variable and dies
-     on reload, like every other piece of state in this file. Takes a Gemini
-     key or a Claude key; the key's own prefix decides which vendor is called. -->
-<div id="lmbox" class="lm">
-  <div class="lmhead">
-    <span class="plab">Live model &mdash; optional</span>
-    <span class="lmstat" id="lmStat">Not connected</span>
-    <button class="btn ghost mini" id="lmToggle" aria-expanded="false" aria-controls="lmBody">Set up</button>
-  </div>
-
-  <div class="hidden" id="lmBody">
-    <p class="lmnote">Every exercise on this page works without a key. The outputs
-    you see are real runs, captured and dated. Connect a key and the same
-    exercises call a live model instead, so you watch it happen rather than read
-    a recording. Nothing is graded on it and nothing breaks without it.</p>
-
-    <p class="lmnote"><b>Check the page before you paste anything into it.</b>
-    This file is static and its source is readable &mdash; View Source, or the
-    Network tab in your browser&rsquo;s developer tools. It sends to one of two
-    addresses and never both: <span class="mono">generativelanguage.googleapis.com</span>
-    for a Gemini key, <span class="mono">api.anthropic.com</span> for a Claude key,
-    which is any key beginning <span class="mono">sk-ant-</span>. Your key is held
-    in one JavaScript variable, is never written to storage, never appears in a
-    link, and is gone the moment you reload. Verifying that for yourself, rather
-    than taking this paragraph&rsquo;s word for it, is the habit Session 4 is about.</p>
-
-    <p class="lmnote warn"><b>Do not send client information.</b> Google&rsquo;s
-    terms for the free tier let it use what you submit to improve its products,
-    and let human reviewers read it. A Claude API key runs under Anthropic&rsquo;s
-    Commercial Terms instead, which exclude training <span class="conf h" data-src="src-anthropic-terms">H</span>
-    and retain nothing you send by default, 30 days on the newest models <span class="conf h" data-src="src-anthropic-retention" data-fact="claude-api-retention">H</span>;
-    a key your instructor issued from the course workspace draws on a class
-    balance that stops when it is spent, and nothing is charged to you <span class="conf h" data-src="src-anthropic-api-credits">H</span>.
-    The rule is the same either way. Every prompt on this page is either a public
-    fact or part of an invented client file already published on this site,
-    which is why the console is here and not in the sessions that use your own
-    practice.</p>
-
-    <label class="plab" for="lmKey" style="margin-top:16px">Gemini API key &mdash; free, from <span class="mono">aistudio.google.com/apikey</span>, or Claude API key from <span class="mono">platform.claude.com/settings/keys</span></label>
-    <input type="password" id="lmKey" class="lmkey" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="Paste the key here. It is not saved.">
-
-    <div class="row" style="margin-top:12px">
-      <button class="btn mini" id="lmConnect">Connect</button>
-      <button class="btn sel mini" id="lmForget">Forget the key</button>
-      <select id="lmModel" class="lmsel" aria-label="Model"><option value="gemini-2.5-flash">gemini-2.5-flash</option></select>
-      <span class="mono dim" style="font-size:11.5px" id="lmCount"></span>
-    </div>
-
-    <div class="readout" id="lmMsg" style="margin-top:14px" aria-live="polite"><span class="nil">No key connected. Captured outputs are in use.</span></div>
-
-    <div class="lmdiv hidden" data-lm-live>
-      <span class="plab">Send your own prompt</span>
-      <p class="lmnote" style="margin-top:0">Goes straight to the model with nothing
-      wrapped around it &mdash; no system prompt, no instructions, no memory of the
-      last one. The same warning above applies to whatever you type here.</p>
-      <label class="plab" for="lmPrompt" style="margin-top:12px">Prompt</label>
-      <textarea id="lmPrompt" placeholder="Ask it anything the room can see on screen."></textarea>
-      <div class="row" style="margin-top:12px">
-        <button class="btn mini" id="lmSend">Send</button>
-        <button class="btn sel mini" id="lmClear">Clear</button>
-        <span class="mono dim" style="font-size:11.5px">Temperature 1.0 &middot; up to 700 tokens back</span>
-      </div>
-      <div class="sampler lmout" id="lmFreeOut" style="margin-top:14px;font-size:13.5px;line-height:1.75"><span class="dim">Nothing sent yet.</span></div>
-      <span class="lmusage" id="lmFreeUse"></span>
-    </div>
-  </div>
-</div>
-<!-- LMBOX:END v2 -->
-
 <!-- 1 -->
 <section class="slide" id="s1" data-nav="Start">
  <div class="body">
@@ -7256,7 +7203,7 @@ A divorced woman with two adult children. Stocks and bonds: $28 million. Rental 
     <div class="q-fb">
         <div class="runs" id="kalaiRuns" style="border-top:none;padding-top:4px"></div>
     <div class="row" style="margin-top:12px"><button class="btn" id="kalaiBtn">Ask again</button>
-      <span class="mono dim" style="font-size:var(--fs-label)" id="kalaiMode">Captured runs. Connect a key above to run it live.</span></div>
+      <span class="mono dim" style="font-size:var(--fs-label)" id="kalaiMode">Captured runs. Connect a key below to run it live.</span></div>
     <div class="readout hidden" id="kalaiOut"></div>
     <div class="readout hidden" id="kGap"></div>
   
@@ -7282,6 +7229,75 @@ A divorced woman with two adult children. Stocks and bonds: $28 million. Rental 
     </div>
   </details>
 
+<!-- LMBOX:BEGIN v2 keep byte-identical across lessons. Optional live model
+     console. No key is stored anywhere: it lives in one JS variable and dies
+     on reload, like every other piece of state in this file. Takes a Gemini
+     key or a Claude key; the key's own prefix decides which vendor is called. -->
+<div id="lmbox" class="lm">
+  <div class="lmhead">
+    <span class="plab">Live model &mdash; optional</span>
+    <span class="lmstat" id="lmStat">Not connected</span>
+    <button class="btn ghost mini" id="lmToggle" aria-expanded="false" aria-controls="lmBody">Set up</button>
+  </div>
+
+  <div class="hidden" id="lmBody">
+    <p class="lmnote">Every exercise on this page works without a key. The outputs
+    you see are real runs, captured and dated. Connect a key and the same
+    exercises call a live model instead, so you watch it happen rather than read
+    a recording. Nothing is graded on it and nothing breaks without it.</p>
+
+    <p class="lmnote"><b>Check the page before you paste anything into it.</b>
+    This file is static and its source is readable &mdash; View Source, or the
+    Network tab in your browser&rsquo;s developer tools. It sends to one of two
+    addresses and never both: <span class="mono">generativelanguage.googleapis.com</span>
+    for a Gemini key, <span class="mono">api.anthropic.com</span> for a Claude key,
+    which is any key beginning <span class="mono">sk-ant-</span>. Your key is held
+    in one JavaScript variable, is never written to storage, never appears in a
+    link, and is gone the moment you reload. Verifying that for yourself, rather
+    than taking this paragraph&rsquo;s word for it, is the habit Session 4 is about.</p>
+
+    <p class="lmnote warn"><b>Do not send client information.</b> Google&rsquo;s
+    terms for the free tier let it use what you submit to improve its products,
+    and let human reviewers read it. A Claude API key runs under Anthropic&rsquo;s
+    Commercial Terms instead, which exclude training <span class="conf h" data-src="src-anthropic-terms">H</span>
+    and retain nothing you send by default, 30 days on the newest models <span class="conf h" data-src="src-anthropic-retention" data-fact="claude-api-retention">H</span>;
+    a key your instructor issued from the course workspace draws on a class
+    balance that stops when it is spent, and nothing is charged to you <span class="conf h" data-src="src-anthropic-api-credits">H</span>.
+    The rule is the same either way. Every prompt on this page is either a public
+    fact or part of an invented client file already published on this site,
+    which is why the console is here and not in the sessions that use your own
+    practice.</p>
+
+    <label class="plab" for="lmKey" style="margin-top:16px">Gemini API key &mdash; free, from <span class="mono">aistudio.google.com/apikey</span>, or Claude API key from <span class="mono">platform.claude.com/settings/keys</span></label>
+    <input type="password" id="lmKey" class="lmkey" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="Paste the key here. It is not saved.">
+
+    <div class="row" style="margin-top:12px">
+      <button class="btn mini" id="lmConnect">Connect</button>
+      <button class="btn sel mini" id="lmForget">Forget the key</button>
+      <select id="lmModel" class="lmsel" aria-label="Model"><option value="gemini-2.5-flash">gemini-2.5-flash</option></select>
+      <span class="mono dim" style="font-size:11.5px" id="lmCount"></span>
+    </div>
+
+    <div class="readout" id="lmMsg" style="margin-top:14px" aria-live="polite"><span class="nil">No key connected. Captured outputs are in use.</span></div>
+
+    <div class="lmdiv hidden" data-lm-live>
+      <span class="plab">Send your own prompt</span>
+      <p class="lmnote" style="margin-top:0">Goes straight to the model with nothing
+      wrapped around it &mdash; no system prompt, no instructions, no memory of the
+      last one. The same warning above applies to whatever you type here.</p>
+      <label class="plab" for="lmPrompt" style="margin-top:12px">Prompt</label>
+      <textarea id="lmPrompt" placeholder="Ask it anything the room can see on screen."></textarea>
+      <div class="row" style="margin-top:12px">
+        <button class="btn mini" id="lmSend">Send</button>
+        <button class="btn sel mini" id="lmClear">Clear</button>
+        <span class="mono dim" style="font-size:11.5px">Temperature 1.0 &middot; up to 700 tokens back</span>
+      </div>
+      <div class="sampler lmout" id="lmFreeOut" style="margin-top:14px;font-size:13.5px;line-height:1.75"><span class="dim">Nothing sent yet.</span></div>
+      <span class="lmusage" id="lmFreeUse"></span>
+    </div>
+  </div>
+</div>
+<!-- LMBOX:END v2 -->
   <p class="pull">A model graded like this exam learns to guess.</p>
 
   <div class="talk"><span class="th">The planning version</span>Say the estate tax exemption for a death in 2027. <button type="button" class="btn ghost mini" id="rmdShow" aria-expanded="false" aria-controls="rmdKey">Show the IRS figure</button> <span class="hidden" id="rmdKey"><b>$15,480,000</b>. <span class="conf h" data-src="src-rp-2026-35" data-fact="estate-exemption-2027">H</span> It changes every year, and until 2025 the law said it would drop back to $5 million, plus inflation, in 2026 <span class="conf h" data-src="src-irs-estate-faq" data-fact="estate-exemption-old-law">H</span>. A model has read all of those amounts.</span></div>
@@ -9983,7 +9999,7 @@ function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
     x.fillStyle='#fff';x.globalAlpha=.9;drops.forEach(function(d){if(s[d.j]<.004)return;var k=Math.min(2,Math.floor(d.t)),p=at(R[d.j][k],Math.min(.999,d.t-k));x.beginPath();x.arc(p[0],p[1]+d.o*w(s[d.j])*.8,g.por?1.8:2.7,0,7);x.fill()});x.globalAlpha=1;
     var c=whole(s),tight=(g.y[3]-g.y[0])<48;x.textBaseline='middle';x.textAlign='left';
     LAB.forEach(function(L,j){var X=g.sea+(g.por?24:34),Y=g.y[j],n=c[j],big=tight?18+n*.1:g.por?21+n*.14:25+n*.36;x.globalAlpha=n?1:.5;x.fillStyle='#fff';x.font='700 '+big+'px '+FN;x.fillText(n,X,Y-(g.por&&!tight?10:0));
-      var tw=g.por&&!tight?0:Math.max(tight?38:54,x.measureText(n).width+14),max=W-X-tw-8;x.font=(g.por?'600 14px ':'600 17px ')+FN;var lines=[''];(L[0]+(tight?'':' '+L[1])).split(' ').forEach(function(o){var t=(lines[lines.length-1]+' '+o).trim();if(x.measureText(t).width>max&&lines[lines.length-1])lines.push(o);else lines[lines.length-1]=t});
+      var tw=g.por&&!tight?0:Math.max(tight?38:54,x.measureText(n).width+14),max=W-X-tw-(Y<70&&!g.por?64:8);x.font=(g.por?'600 14px ':'600 17px ')+FN;var lines=[''];(L[0]+(tight?'':' '+L[1])).split(' ').forEach(function(o){var t=(lines[lines.length-1]+' '+o).trim();if(x.measureText(t).width>max&&lines[lines.length-1])lines.push(o);else lines[lines.length-1]=t});
       lines.forEach(function(t,i){x.fillText(t,X+tw,g.por&&!tight?Y+12+n*.06+i*15:Y+(i-(lines.length-1)/2)*20)});x.globalAlpha=1});
     judge(F,c);if(mk){var J=stage===2?1:0,q=g.por?24:34,m=mk.nextElementSibling,bh=tight?40:76,ty=g.y[J]-(tight?20:g.por?32:38);mk.style.cssText='left:'+(g.sea+q-10)+'px;top:'+ty+'px;width:'+(W-g.sea-q+5)+'px;height:'+bh+'px';m.style.left=(g.sea+q-34)+'px';m.style.top=ty-22+'px'}}
   function judge(F,c){/* the words follow the river: without the page they say what the heat shows, with it what the source did */
@@ -10047,15 +10063,16 @@ function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
   function cellOf(p){return p===0?cells[0]:p===4?null:cells[p]}
   function spot(i,p){p=p==null?at[i]:p;var n=0,k=0;at.forEach(function(q,j){if((j===i?p:q)===p){if(j<i)n++;k++}});var tall=F.tall;
     if(p===4)return [lerp(tall?-1.6:-2.4,tall?1.6:2.4,(n+.5)/k),F.gy+.45,2.6];
-    var c=cellOf(p),w=c.userData.w,H=F.H;if(p===0){var q=[[-1.55,.42],[1.5,.42],[-1.55,-.92],[1.5,-.92]][i];return [c.position.x+q[0]*(tall?1.5:1),c.position.y+q[1]*(tall?.72:1)+(tall?.52:.25),c.position.z+1.35]}return [c.position.x+(n-(k-1)/2)*Math.min(1.9,(w-.6)/Math.max(1,k)),c.position.y+(p===1?-.02:p===2?.12:-.16)-(k>2&&n%2?1.1:0),c.position.z+.75]}
+    var c=cellOf(p),w=c.userData.w,H=F.H;if(p===0){var q=[[-1.55,.42],[1.5,.42],[-1.55,-.92],[1.5,-.92]][i];return [c.position.x+q[0]*(tall?1.5:w/6.5),c.position.y+q[1]*(tall?.86:1)+(tall?.55:.45),c.position.z+1.35]}return [c.position.x+(n-(k-1)/2)*Math.min(1.9,(w-.6)/Math.max(1,k)),c.position.y+(p===1?-.02:p===2?.12:-.16)-(k>2&&n%2?1.1:0),c.position.z+.75]}
   function spot2(i){var n=0;for(var j=0;j<i;j++)if(at[j]===1||at[j]===2)n++;var c=cells[4];return [c.position.x+1.1+n*.72,c.position.y-.3,c.position.z+.1]}
   function place(tall){var H=F.H=tall?3.5:4.1,row=tall?[[0],[1,2],[3,4]]:[[0,4],[1,2,3]],W=tall?8.6:14.4;
-    row.forEach(function(r,y){r.forEach(function(ci,x){var w=W/r.length,g=cells[ci];g.position.set(-W/2+w*(x+.5),(row.length-1-y)*H,0);g.userData.w=w;g.userData.back.scale.set(w-.12,H-.1,1);g.userData.floor.scale.set(w-.12,1,1);g.userData.floor.position.y=-H/2+.1})});
+    var cut=function(y,x){return -W/2+W*(!y&&F.side&&F.w<960&&x===1?.6:x/row[y].length)};   /* in a middle width tonight's room, which holds all four, gets three fifths of its floor */
+    row.forEach(function(r,y){r.forEach(function(ci,x){var w=cut(y,x+1)-cut(y,x),g=cells[ci];g.position.set(cut(y,x)+w/2,(row.length-1-y)*H,0);g.userData.w=w;g.userData.back.scale.set(w-.12,H-.1,1);g.userData.floor.scale.set(w-.12,1,1);g.userData.floor.position.y=-H/2+.1})});
     F.gy=-H/2-1.5;
     if(!F.bld){F.bld=1;var T=T3;F.shell=new T.Group();F.scene.add(F.shell)}
     F.shell.clear();var top=(row.length-.5)*H;F.shell.add(K.box(W+.5,.3,3.6,'#f0e4d2',0,top+.1,-.1),K.box(W+1,1.2,3.8,'#2b2350',0,-H/2-.72,-.3),K.box(60,.3,40,'#1d2348',0,F.gy-.15,8));
-    row.forEach(function(r,y){F.shell.add(K.box(W+.3,.2,3.3,'#f0e4d2',0,(row.length-1-y)*H-H/2,-.05));for(var x=0;x<=r.length;x++)F.shell.add(K.box(.2,H,3.3,'#f0e4d2',-W/2+W/r.length*x,(row.length-1-y)*H,-.05))});
-    K.aim(F,[0,tall?H*.72:H*.2,0],tall?9.4:15.4,tall?H*3+2.9:H*2+3.9,[0,.07,1],tall?[0,F.u>.02?0:96,0,F.foot]:F.side?[322,14,26,14]:[0,90,0,120]);
+    row.forEach(function(r,y){F.shell.add(K.box(W+.3,.2,3.3,'#f0e4d2',0,(row.length-1-y)*H-H/2,-.05));for(var x=0;x<=r.length;x++)F.shell.add(K.box(.2,H,3.3,'#f0e4d2',cut(y,x),(row.length-1-y)*H,-.05))});
+    K.aim(F,[0,tall?H*.72:H*.2,0],tall?9.4:15.4,tall?H*3+2.9:H*2+3.9,[0,.07,1],tall?[0,F.u>.02?0:96,0,F.foot]:F.side?(F.w<960?[222,14,8,14]:[322,14,26,14]):[0,90,0,120]);
     IT.forEach(function(d,i){if(i!==held){var s=spot(i);ob[i].position.set(s[0],s[1],s[2])}});ghost.forEach(function(g,i){var s=spot2(i);g.position.set(s[0],s[1],s[2])});
     lab.forEach(function(e,i){var c=i===4?null:cells[i===5?4:i];F.pin(e,c?[c.position.x,c.position.y+H/2-.42,1.5]:[0,tall?-H/2-.75:F.gy-.42,tall?1.9:3.4],0,0)});
     pins();light()}
@@ -10117,11 +10134,11 @@ function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
       var pad=K.box(7.4,5,9.4,'#000',0,2.2,-.4);pad.visible=false;g.add(pad);   /* unseen: a press close to the trunk counts */
       SH.forEach(function(t,i){var b=K.group(K.round(1.8,1.12,1.25,CO[i],0,.56,0,.07),K.box(.34,.02,1.27,'#f7ead2',0,1.13,0),K.box(.34,.5,.02,'#f7ead2',0,.88,.64));f.scene.add(b);ob.push(b)})}});
   if(!F)return;
-  function home(i){return F.tall?[-3.5+(i%3)*3.5+(i>5?1.75:0),.28,5.1+Math.floor(i/3)*2.6]:[4.6+(i%2)*3.3,.28,-3.5+Math.floor(i/2)*2.45]}
+  function home(i){return F.tall?[-3.5+(i%3)*3.5+(i>5?1.75:0),.28,5.1+Math.floor(i/3)*2.6]:[4.6+(i%2)*(F.w<1000?3.9:3.3),.28,-3.5+Math.floor(i/2)*2.45]}
   function spot(i){var r=rk(i);return r<0?home(i):[F.car.position.x+(r-1)*1.68,2.06,F.car.position.z+.75]}
   function lay(){var t=F.tall;F.car.position.x=t?0:-2.6;F.car.scale.setScalar(1);
-    if(t){F.curb.scale.set(10.2,1,8.4);F.curb.position.set(0,.08,7.6)}else{F.curb.scale.set(6.6,1,10.4);F.curb.position.set(6.25,.08,.2)}
-    if(t)K.aim(F,[0,1.7,3.6],10.6,15.4,[0,.7,1],[0,84,0,F.foot]);else K.aim(F,[1.5,1.7,.2],15,10.8,[.1,.62,1],F.side?[312,20,44,14]:[0,80,0,120]);
+    if(t){F.curb.scale.set(10.2,1,8.4);F.curb.position.set(0,.08,7.6)}else{F.curb.scale.set(F.w<1000?7.2:6.6,1,10.4);F.curb.position.set(F.w<1000?6.55:6.25,.08,.2)}
+    if(t)K.aim(F,[0,1.7,3.6],10.6,15.4,[0,.7,1],[0,84,0,F.foot]);else K.aim(F,[F.w<1000?1.8:1.5,1.7,.2],F.w<1000?15.6:15,10.8,[.1,F.w<1000?1.05:.62,1],F.side?(F.w<960?[196,20,24,14]:[312,20,44,14]):[0,80,0,120]);
     ob.forEach(function(o,i){var s=spot(i);o.position.set(s[0],s[1],s[2]);o.scale.setScalar(rk(i)<0?1:.86);F.pin(bs[i],o,0,dy(i),.75);hang(F,bs[i])});shut()}
   function shut(){if(!hat){bs.forEach(function(b){b.style.visibility=hatch>.95?'hidden':''});words();return}hat.rotation.x=-lerp(2.45,.02,hatch);var out=clamp((hatch-.45)/.5,0,1);ob.forEach(function(o,i){var r=rk(i);if(r<0)o.scale.setScalar(Math.max(.001,1-out));bs[i].style.opacity=r<0?1-out:1-clamp(hatch*1.6-.6,0,1);bs[i].style.pointerEvents=out>.5?'none':'';bs[i].style.visibility=out>.95?'hidden':''});words()}
   /* The trunk is the control. Shut on three, it hides the curb; opened again, every box that matters is marked from
@@ -10228,7 +10245,7 @@ function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
   if(!F)return;
   function pos(i){var c=F.tall?8:11,s=seat[i],n=Math.ceil(N/c),col=Math.floor(s/n),row=s%n;return [(col-(c-1)/2)*1.32,(row-(n-1)/2)*(F.tall?1.12:1.25)]}
   function lay(){var t=F.tall;F.fr.position.set(0,t?7.6:5.2,t?-9:-6.2);F.bm.position.set(0,t?7.6:5.2,t?-8.88:-6.08);F.wall.position.z=t?-9.3:-6.5;pose();chalk();
-    if(t)K.aim(F,[0,2.7,-1.4],11.4,17,[0,.85,1],[0,100,0,F.foot]);else K.aim(F,[0,2.3,-.4],16,12.6,[0,.68,1],F.side?[318,10,16,14]:[0,90,0,150])}
+    if(t)K.aim(F,[0,2.7,-1.4],11.4,17,[0,.85,1],[0,100,0,F.foot]);else K.aim(F,[0,2.3,-.4],16,12.6,[0,.68,1],F.side?F.w<960?[232,10,8,14]:[318,10,16,14]:[0,90,0,150])}
   function pose(){if(!body)return;var c=cut(),col=new T_.Color(),pale=new T_.Color('#dfe6ea'),deep=new T_.Color('#1f5fa8');for(var i=0;i<N;i++){var p=pos(i),up=ang[i],q=sure[i]>=c-1e-9;
       dum.rotation.set(up?-.05:.32*(1-up),0,0);dum.position.set(p[0],.72,p[1]);dum.updateMatrix();body.setMatrixAt(i,dum.matrix);dum.position.set(p[0],1.32-(1-up)*.06,p[1]+(1-up)*.16);dum.updateMatrix();head.setMatrixAt(i,dum.matrix);
       dum.position.set(p[0]+.33,.98,p[1]+.02);dum.rotation.set(lerp(1.75,-.06,up),0,lerp(0,-.12,up));dum.updateMatrix();arm.setMatrixAt(i,dum.matrix);dum.rotation.set(0,0,0);dum.position.set(p[0],.62,p[1]+.5);dum.updateMatrix();desk.setMatrixAt(i,dum.matrix);
@@ -10343,7 +10360,7 @@ function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
       HP.forEach(function(t,i){var s=el('span','ct-l',t);s.setAttribute('aria-hidden','true');F.stage.appendChild(s);lb.push(s)})}});
   if(!F)return;
   function lay(){var t=F.tall,W=t?8.4:15.4,s=W/7,z=.0;HP.forEach(function(h,i){if(t){var r=i<4?0:1;X[i]=null}X[i]=-W/2+s*(i+.5);ob[i].position.set(X[i],0,-.9);ob[i].scale.setScalar(t?.68:1.02);F.pin(lb[i],[X[i],t?-1-(i%3)*.95:-.55,3.1],0,t?6:14)});
-    F.W=W;F.s=s;F.floor.scale.x=W+3;F.lip.scale.x=W+3;F.back.scale.x=W+8;rod.scale.y=W+2;rod.position.set(0,t?4.4:4.6,1.4);spot.position.set(0,15,13);spot.target.position.set(0,1,-1);
+    lb.forEach(function(l){l.style.width=t?'':Math.floor(Math.min(132,F.w*s/17-8))+'px'});F.W=W;F.s=s;F.floor.scale.x=W+3;F.lip.scale.x=W+3;F.back.scale.x=W+8;rod.scale.y=W+2;rod.position.set(0,t?4.4:4.6,1.4);spot.position.set(0,15,13);spot.target.position.set(0,1,-1);
     F.client.position.set(t?2.2:5.2,t?-3.9:-2.7,6.5);F.client.scale.setScalar(t?.8:1);
     if(t)K.aim(F,[0,1.1,0],10.2,9.4,[0,.12,1],[0,96,0,F.foot+40]);else K.aim(F,[0,1.6,0],17,7.6,[0,.14,1],[0,64,0,112]);draw(line)}
   function draw(v){if(!cloth)return;var x0=-F.W/2-.6,x=-F.W/2+F.s*v,h=F.tall?4.3:4.5,w=Math.max(.5,x-x0);cloth.scale.set(w,h,1+1.2*(1-w/(F.W+.6)));cloth.position.set(x0+w/2,h/2+.02,1.4);tass.position.set(x0+w+.05,1.4,1.75);
