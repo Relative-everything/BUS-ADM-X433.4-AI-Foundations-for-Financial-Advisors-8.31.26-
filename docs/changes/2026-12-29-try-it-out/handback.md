@@ -9,7 +9,7 @@ Branch `claude/project-thread-8g2biy`, from `main` at `acad0df`. No pull request
 - Session 1: each of the eight scenes is followed by one closed line, "Try it out in Claude". Opened: predict, send one short prompt in your own Claude tab (Copy, Open Claude), check. A reset arrow and a fallback on each. The page sends nothing.
 - The strip is part of the lesson kit (`lesson-kit.css` section 9, `lesson-kit.js` last block). It is markup only.
 - New rule: PEDAGOGY 3.18 and its section 4 row, LESSON-DESIGN 1.2 section 4, MAINTAINING "The lesson kit".
-- New check in the gate: `scripts/test-tryit.mjs` (394 checks at 1366 and 390 px).
+- New check in the gate: `scripts/test-tryit.mjs` (401 checks at 1366 and 390 px).
 - Run sheets: Session 1 has the eight live steps with clock times; Sessions 2 to 5 each have a "Live Claude" table of draft prompts.
 - Words in view: 1,799 of 1,800. Cap and `scenes-baseline.json` unchanged. Four lines cut and banked (D-585).
 
