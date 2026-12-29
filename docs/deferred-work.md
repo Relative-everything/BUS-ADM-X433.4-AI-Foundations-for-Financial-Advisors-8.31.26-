@@ -47,7 +47,7 @@ Then turn on *Settings, General, Automatically delete head branches*. It covers 
 
 `docs/changes/2026-12-28-repo-cleanup/`. The Open table holds open rows only. The status blocks that used to stand here are in [deferred-work-history.md](deferred-work-history.md), word for word.
 
-67 rows are open, none upstream (39 at the cleanup; on the same day the client change closed five and opened one, the Session 1 marks opened one, the version picker opened two, and the client steps opened two; the Try it out steps opened three, the source links opened one, the Try it out register opened two, and the merge check of 2026-12-29 opened thirteen and closed one; the golden-reference pass of 2026-12-29 closed two and opened five; the new-Google-key fix opened one; the design alignment of 2026-12-29 opened five). What each group waits for:
+68 rows are open, none upstream (39 at the cleanup; on the same day the client change closed five and opened one, the Session 1 marks opened one, the version picker opened two, and the client steps opened two; the Try it out steps opened three, the source links opened one, the Try it out register opened two, and the merge check of 2026-12-29 opened thirteen and closed one; the golden-reference pass of 2026-12-29 closed two and opened five; the new-Google-key fix opened one; the design alignment of 2026-12-29 opened six). What each group waits for:
 
 | Waits for | Rows |
 |---|---|
@@ -56,7 +56,7 @@ Then turn on *Settings, General, Automatically delete head branches*. It covers 
 | A source read in a browser or a signed-in account | DW-203, DW-222, DW-224, DW-365 |
 | The class API key, or a signed-in model | DW-206, DW-334, DW-338, DW-345, DW-360, DW-364, DW-381, DW-384 |
 | A date | DW-205, DW-319 (before the term), DW-252 (about March 2027) |
-| Claude Code, no decision needed first | DW-214 (its shadows need the instructor), DW-219, DW-220, DW-221, DW-299, DW-313, DW-320, DW-321, DW-339, DW-341, DW-377, DW-382, DW-383 |
+| Claude Code, no decision needed first | DW-214 (its shadows need the instructor), DW-219, DW-220, DW-221, DW-299, DW-313, DW-320, DW-321, DW-339, DW-341, DW-377, DW-382, DW-383, DW-390 |
 | A decision | DW-209 (keep or drop the style override), DW-332 (branches, on hold), DW-368, DW-379, DW-372, DW-375, DW-376, DW-378, DW-385 (how the skill update is applied), DW-386, DW-387, DW-388 |
 
 To go back to the state before this cleanup, use commit `d7ec04a`.
@@ -190,6 +190,7 @@ Code is blocked on nothing.
 | DW-387 | design alignment 2026-12-29 | **Core minutes for the rebuilt Sessions 2 to 5 are not set.** `PEDAGOGY.md` §4 says about 60 (Session 5 about 45); Session 1's core now reads 71 after its rebuild, and each later lesson gains scenes and Try it outs. What would close it: the instructor sets a core figure for each of Sessions 2 to 5 in the rebuild plan, and §4 says the same. | `PEDAGOGY.md` §4, each lesson's run sheet | S2 | instructor | open |
 | DW-388 | design alignment 2026-12-29 | **The opening scenes of Sessions 0.1 and 2 to 5 are not chosen.** The thirty Accepted rows in `ANALOGIES.md` are section scenes; `REFERENCE.md` asks each page for one opening scene whose first control is on the first screen. What would close it: for each lesson the instructor picks from three familiar things, and the row is in `ANALOGIES.md`. | `ANALOGIES.md`, `session-0.1/`, `session-2/` to `session-5/` | S2 | instructor | open |
 | DW-389 | design alignment 2026-12-29 | **Four tests know Session 1 only.** `test-tryit.mjs` and `test-picker.mjs` take a list for each lesson in `WANT`, and each rebuilt lesson needs its rows there. `test-marks.mjs` and `test-lesson-scenes.mjs` now take a lesson name and fail on any lesson but Session 1 until its right and wrong answers and scenes are written in. What would close it: all four cover every rebuilt lesson. Goes with each rebuild. | `scripts/test-tryit.mjs`, `scripts/test-picker.mjs`, `scripts/test-marks.mjs`, `scripts/test-lesson-scenes.mjs` | S2 | Claude Code | open |
+| DW-390 | design alignment 2026-12-29 | **`test-lesson-scenes` failed once in four runs with no page change.** The line was "mouse hotel: the lift does not close" (372 of 373); the run before and the run after passed 373 of 373 on the same files, and the failing run followed six other browser tests in one script. Either the test's timing is loose or the lift sometimes misses a close. What would close it: the cause found, by running the hotel's mouse steps many times, and the test or the lift fixed. | `scripts/test-lesson-scenes.mjs`, `session-1/index.html` | S2 | Claude Code | open |
 
 ## Open upstream
 

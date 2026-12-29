@@ -12,7 +12,7 @@ Format: `## YYYY-MM-DD` with changes grouped by session.
 
 ## 2026-12-29 · The guidance files agree with the December design
 
-Records in `docs/changes/2026-12-29-design-alignment/`; decisions D-632 to D-640; new open items DW-385 to DW-389. No lesson
+Records in `docs/changes/2026-12-29-design-alignment/`; decisions D-632 to D-640; new open items DW-385 to DW-390. No lesson
 page, scene, word cap or figure changed. The files before this work are at commit `b035723`.
 
 ### Guidance
