@@ -3,7 +3,10 @@
    Outside the frame the page is Meridian. Inside it, a scene sets --fr-bg, --fr-ink, --lift-bg, --lift-ink
    and its own type on its own #id, and may do anything else it likes. LESSON-DESIGN.md sections 4 to 6. */
 .fr{position:relative;width:var(--frw,100%);margin:28px 0 30px calc(50% - var(--frw,100%)/2);color:var(--fr-ink,#fff);background:var(--lift-bg,#222);border-radius:var(--radius-md);--u:0;overflow:clip}
-.fr-stage{position:sticky;top:var(--bar-h);z-index:2;height:calc(var(--frh,560px) - 56px - var(--u)*var(--frs,220px));overflow:hidden;background:var(--fr-bg,#111);border-radius:var(--radius-md) var(--radius-md) 0 0;isolation:isolate}
+.fr-stage{position:relative;top:0;z-index:2;height:calc(var(--frh,560px) - 56px - var(--u)*var(--frs,220px));overflow:hidden;background:var(--fr-bg,#111);border-radius:var(--radius-md) var(--radius-md) 0 0;isolation:isolate}
+/* The stage holds still under the bar only while the lift is open. Closed, a sticky stage slid down behind the lift's handle
+   as the page scrolled and the handle covered the scene's controls (2026-12-29). */
+.fr.up .fr-stage{position:sticky;top:var(--bar-h)}
 .fr-cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;outline-offset:-4px}
 .fr-t,.fr-stage p.fr-say{position:absolute;z-index:3;left:clamp(16px,3vw,36px);margin:0;pointer-events:none;color:inherit}
 .fr-t{top:clamp(14px,2.4vw,28px);max-width:min(15em,86%);font:700 clamp(25px,3.1vw,42px)/1.06 var(--fr-font,var(--font-display));letter-spacing:-.01em;text-wrap:balance;opacity:calc(1 - var(--u)*2.4)}

@@ -23,7 +23,11 @@
                 hears; why is at most 40 words, may hold markup, and never holds what a learner typed. In a panel el gets
                 a wrapper; tag is a word or two beside the sign, for a tick that means "leave it out"; with bare the "i" is returned for a scene to pin, and stands straight after el.
      Mark.off(el)   takes them away.       Mark.chip(kind, words, o)   the same round words, as markup, for a result.
-     Only after the learner has committed: a scene's own finish, or the lock. A shown key marks the right answers alone. */
+     Only after the learner has committed: a scene's own finish, or the lock. A shown key marks the right answers alone.
+   Try it out   a <details class="try"> under a scene: the scene's question, put to Claude in the learner's own tab.
+                .try-p holds the prediction buttons (never marked: the page cannot see the answer), .try-pr a prompt,
+                .try-c copies the prompt before it, .try-i opens .try-w (the reason). The arrow in .try-h puts all of
+                it back. Nothing is sent from the page: "Open Claude" is a plain link in the lesson's own markup. */
 (function(){
   "use strict";
   function bar(){
@@ -151,3 +155,32 @@ var Mark=(function(){
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&by){e.preventDefault();e.stopImmediatePropagation();close(true)}},true)}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
   return {on:on,off:off,close:close,chip:function(k,t,o){return '<span class="vd-c vd-'+k+'">'+sign(o)+'<span>'+t+'</span>'+info(k,o)+'</span>'}}})();
+/* Try it out: predict, send, check. One delegated listener; every strip in the page is wired by its markup alone. */
+(function(){
+  "use strict";
+  var ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.3-5.2"/><path d="M7.6 2.6v4.5h4.5"/></svg>';
+  function each(root,s,f){[].forEach.call(root.querySelectorAll(s),f)}
+  /* one Copy button at a time says so, since the clipboard holds one prompt; aria-live reads the new label out */
+  function say(b,t){each(b.closest('.try'),'.try-c[data-was]',function(o){if(o!==b){o.textContent=o.getAttribute('data-was');o.removeAttribute('data-was')}});
+    b.setAttribute('aria-live','polite');if(!b.hasAttribute('data-was'))b.setAttribute('data-was',b.textContent);b.textContent=t}
+  /* the clipboard may be refused, or missing when the page is opened from a file: then the prompt is selected to copy by hand */
+  function copy(b){
+    var pre=b.closest('li').querySelector('.try-pr[data-n="'+b.getAttribute('data-n')+'"]'),t=pre.textContent;
+    function hand(){var r=document.createRange(),s=window.getSelection();r.selectNodeContents(pre);s.removeAllRanges();s.addRange(r);
+      var ok=false;try{ok=document.execCommand('copy')}catch(e){}say(b,ok?'Copied':'Selected: press Ctrl+C or \u2318C')}
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){say(b,'Copied')},hand);else hand()}
+  function fresh(t){
+    each(t,'.try-p button',function(x){x.setAttribute('aria-pressed','false')});
+    each(t,'.try-w',function(w){w.hidden=true});each(t,'.try-i',function(i){i.setAttribute('aria-expanded','false')});
+    each(t,'[data-was]',function(b){b.textContent=b.getAttribute('data-was');b.removeAttribute('data-was')});
+    each(t,'.try-fb',function(d){d.open=false});var s=window.getSelection();if(s)s.removeAllRanges()}
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('.try button');if(!b)return;var t=b.closest('.try');
+    if(b.parentNode.classList.contains('try-p'))each(b.parentNode,'button',function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+    else if(b.classList.contains('try-c'))copy(b);
+    else if(b.classList.contains('try-i')){var w=b.closest('li').querySelector('.try-w'),on=w.hidden;w.hidden=!on;b.setAttribute('aria-expanded',on?'true':'false')}
+    else if(b.classList.contains('rs'))fresh(t)});
+  function start(){each(document,'.try .try-h',function(h){if(h.querySelector('.rs'))return;
+    var b=document.createElement('button');b.type='button';b.className='rs';b.title='Reset';b.setAttribute('aria-label','Reset');b.innerHTML=ICON;h.appendChild(b)})}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();

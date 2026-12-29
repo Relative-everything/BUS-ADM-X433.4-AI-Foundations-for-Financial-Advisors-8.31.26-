@@ -134,6 +134,8 @@ Each is stated with its reason, because a principle understood can be applied to
 
 **3.17 Words are found, not faced.** *New in v3.0.* The scene comes first and stays in view. The explanation is inside the object and the learner opens it: the ground lifts, a drawer pulls out. Live, the instructor lets the room work with it closed, then opens it when everyone should read. Self-paced learners find it. Curiosity does the work a heading cannot, provided what is underneath is worth finding (`LESSON-DESIGN.md` §5).
 
+**3.18 The scene, then the real tool.** *New 2026-12-29.* Every core section with a scene ends in one "Try it out": the learner puts the scene's question to Claude, in their own account, and checks the answer against what the scene taught. *Why.* Fall 2026 feedback asked for more live Claude time, and a scene with no real tool after it teaches a picture of AI, not AI. The scene earns its place by setting up the prompt. *What it requires.* A prediction before the prompt, because a demonstration with no commitment is exposition (§3.11, §6). One short prompt, or two when the second is the comparison. A check written as a question that works whatever comes back, since a live answer varies. No client name and nothing told in confidence in any prompt (§1.4, §1.13). The prompt a client step already builds is the one used (§5.8). *What it is not.* A tool tour (§13.2 R14), or the instructor driving while the room watches.
+
 ---
 
 ## 4. Build parameters
@@ -168,6 +170,7 @@ Each is stated with its reason, because a principle understood can be applied to
 | **Final-project presentation slot (v2.0)** | **8 min talk + 2 min builder response + 3 min questions** | 0 of 7 met the old 5 to 6 min |
 | **Fact re-verification (v2.0)** | **Week before each session, against FACTS.json sources** | Four Claude models launched in five weeks of fall 2026 |
 | **Assignment rubric shape (v2.0)** | **About 80 points binary checklist + about 20 points one anchored judgment (3 written levels)** | §10 |
+| **Try it out (2026-12-29)** | **One per core section with a scene; about 1 to 3 minutes each, about 10 a session, on top of the core's about 60.** The page's minute chips and top bar count the sections; the run sheet counts both | §3.18. The instructor chose "core about 70 minutes" for Session 1. The ratified client and bridge minutes are unchanged |
 | Prompt-engineering level for Claude Code prompts | L2 light edits; L3 structural; L4 research-backed autonomous; L5 interactive | prompt-engineer skill rubric |
 
 ---
@@ -429,6 +432,7 @@ Append-only. Never delete an entry; supersede it with a newer dated one.
 | 2026-12-28 | **Every activity and scene has a reset** (`LESSON-DESIGN.md` §4) | Instructor decision: in a live class they must be able to go back |
 | 2026-12-28 | **The family and its case pages are gone from every lesson** (§5, §3.12, §4) | Instructor decision: way too much text and too complex. Ten bullets and one question fit inside the lesson |
 | 2026-12-28 | **The core sections solve the client, two to four steps a session** (§5.8) | Instructor decision: each client simple, and each step a skill of the core lesson, ending in a prompt good enough to answer the question |
+| 2026-12-29 | **Every scene is followed by a Try it out in the learner's own Claude** (§3.18, §4, `LESSON-DESIGN.md` §4) | Instructor decision: the lessons must not turn into mini games, and feedback asked for more live Claude time. Session 1's core runs about 70 minutes with it |
 
 ### 13.2 Rejected and reversed: do not re-propose
 

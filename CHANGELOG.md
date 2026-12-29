@@ -10,6 +10,31 @@ Format: `## YYYY-MM-DD` with changes grouped by session.
 
 ---
 
+## 2026-12-29 · Session 1: a "Try it out in Claude" under every scene
+
+Records in `docs/changes/2026-12-29-try-it-out/`; decisions D-580 to D-595; open items DW-360 to DW-362. The pages before
+this work are at commit `acad0df`.
+
+### Session 1
+
+- Each of the eight scenes is now followed by one closed line, "Try it out in Claude". Opened, it has three steps: predict
+  what Claude will do, send one short prompt in your own Claude tab, and check the answer against what the scene taught.
+  A Copy button and a link to a new chat do the carrying. The page sends nothing and asks for no key.
+- No prompt holds the client's name or anything she told in confidence. Each strip has a reset arrow and a fallback
+  example for a stalled run, labelled as illustrative.
+- Four lines came off the page so the words in view stay under 1,800 (1,799). They are in `docs/content-bank/session-1.md`.
+- Fixed: after scrolling part-way down a scene, the bar at its foot covered the scene's slider. The scene now holds still
+  under the top bar only while its drawer is open. New check, `scripts/test-frame-scroll.mjs`.
+- The page still says 60 core minutes. With the live steps the core runs about 71; the run sheet carries the clock.
+
+### All sessions
+
+- New rule: every core section with a scene ends in Claude (`PEDAGOGY.md` 3.18; `LESSON-DESIGN.md` 1.2, section 4). A
+  scene that leaves no question to put to Claude is a game.
+- The run sheets of Sessions 2 to 5 each gain a "Live Claude" table of prompts to run from the instructor's own tab until
+  the lesson is rebuilt. None has been run on a signed-in Claude yet (DW-360).
+- New check, `scripts/test-tryit.mjs`, in the pre-push gate.
+
 ## 2026-12-29 · Sessions 1 and 2: the core lesson answers the client
 
 Records in `docs/changes/2026-12-29-client-solved-by-core/`; decisions D-560 to D-566. The pages before this work are at
