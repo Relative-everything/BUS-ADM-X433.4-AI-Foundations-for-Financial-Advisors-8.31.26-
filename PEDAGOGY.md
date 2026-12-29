@@ -1,6 +1,6 @@
 # PEDAGOGY.md
 
-**Version 3.6 · 2026-12-29 · Jared Winkers**
+**Version 3.7 · 2026-12-29 · Jared Winkers**
 Instructional design standard for the lesson artifacts and course materials of BUS ADM X433.4, *AI Foundations for Financial Advisors* (UC Berkeley Extension), and for any course built on the same method. Read this file in full before building, editing or auditing any lesson file.
 
 Version 2.0 folds in everything learned building the repo (August to October 2026) and teaching the Fall 2026 cohort (five sessions, transcripts of Sessions 1, 2, 4 and 5, two formal audits, the Canvas export, and the post-term debrief). Where v1.0 was a design hypothesis, v2.0 marks which parts survived contact with a live room and which did not.
@@ -94,7 +94,7 @@ Each is stated with its reason, because a principle understood can be applied to
 
 **3.3 Prediction beats presentation, and the gap must be visible.** A prediction component that does not render the discrepancy graphically has thrown away most of its effect (Kim, Reinecke & Hullman 2017).
 
-**3.4 Space and call back.** Each session after the first opens with retrieval on prior material (Cepeda et al. 2006). Session 2 reaches back one session across the 14-day gap; Sessions 3 onward carry at least one item from two or more sessions back. *Fall 2026:* the retrieval bridge was designed but not run in Session 2 (audit F02). A designed callback that is skipped is worth nothing; it belongs in core, not appendix.
+**3.4 Space and call back.** Each session after the first runs retrieval on prior material straight after its opening module (Cepeda et al. 2006; the placement is the instructor's, 2026-12-29: the opening module runs whole, then the look-back questions. Before then this line said a session opens with retrieval). Session 2 reaches back one session across the 14-day gap; Sessions 3 onward carry at least one item from two or more sessions back. *Fall 2026:* the retrieval bridge was designed but not run in Session 2 (audit F02). A designed callback that is skipped is worth nothing; it belongs in core, not appendix.
 
 **3.5 Interleave domains; flag violations rather than reordering.** Interleaving forces strategy *selection* (Rohrer, Dedrick & Stershic 2015). In a short single-subject course it operates within sessions across the professional domains the case touches.
 
@@ -147,10 +147,10 @@ Each is stated with its reason, because a principle understood can be applied to
 | Class block | 180 min | Fixed by institution |
 | Mid-session break | 10 min, posted as a clock time | Break spent on 1:1 tech support in S2; protect it |
 | Allocated instructional minutes | 150 | 10 break, 20 reserve for transition, failure, overrun |
-| **Core minutes (v2.0)** | **About 60; Session 5 about 45** | S5 presentations take about 105 min. Core includes the client section, retrieval bridge, named discussion, objective and closing check |
+| **Core minutes (v2.0; restated 2026-12-29)** | **Near 60 is the aim; Session 5 about 50. A longer core that holds together is preferred to a shallow 60. A planned time is a round ten** | S5 presentations take about 105 min. Core includes the client section, retrieval bridge, named discussion, objective and closing check. The instructor, 2026-12-29: "i want it near 60", "id rather have a longer core that is cohesive than a shallow core at 60 minutes", "just say 60 or 70 minutes or round to nearest 10". Each rebuild plan states its own round figure. The advanced sections are planned as taught: the class is three hours. Session 5 read about 45 before the round-ten rule |
 | **Appendix minutes (v2.0)** | **Uncapped, depth-tiered** | The instructor selects live up to the 150 allocated; reported separately from core (EDITORIAL D15) |
 | **Client section (v3.2)** | **About 10 min, every session, inside the lesson, after the main scene** | §5.0. Ten bullets, one question, the learner's answer first |
-| Retrieval bridge | About 4 min, 4 ungraded one-pick items, Sessions 2+, in core; from Session 3 at least one item from two or more sessions back | Skipped in S2 when it sat outside core |
+| Retrieval bridge | About 4 min, 4 ungraded one-pick items, Sessions 2+, in core, straight after the opening module (§3.4); from Session 3 at least one item from two or more sessions back | Skipped in S2 when it sat outside core |
 | **Named discussion block (v2.0)** | **15 to 20 min, one per session, in core** | All six sat in the appendix in Fall 2026; zero ran in S1 or S2 |
 | **Scenes (v3.0)** | **One steerable scene per core section, tied to a familiar thing; one of them is the signature scene and opens the lesson.** A section marked No comparison in `ANALOGIES.md` carries a plain graphic or a live demonstration in place of the scene (§3.15). Discussions, worksheets and administrative sections only where a scene sharpens them | §3.15, §3.16. A signature scene fills its frame; the others may be smaller |
 | **Words in view (v3.0)** | **Capped per page in `scripts/scenes-baseline.json`; a first rebuild cuts 50 to 60%**, folds and lifts closed, with the meaning kept in the lift and every cut line saved in `docs/content-bank/` | §3.14, §3.17. Text had grown back after every past cut |
@@ -434,6 +434,8 @@ Append-only. Never delete an entry; supersede it with a newer dated one.
 | 2026-12-28 | **The core sections solve the client, two to four steps a session** (§5.8) | Instructor decision: each client simple, and each step a skill of the core lesson, ending in a prompt good enough to answer the question |
 | 2026-12-29 | **Every scene is followed by a Try it out in the learner's own Claude** (§3.18, §4, `LESSON-DESIGN.md` §4) | Instructor decision: the lessons must not turn into mini games, and feedback asked for more live Claude time. Session 1's core runs about 70 minutes with it |
 | 2026-12-29 | **The page's minutes count the live steps** (§4) | Instructor decision (golden-reference plan, step 17; D-618). A reader plans on what the page says, and 60 was not what the hour took. Session 1 reads 71, 104 and 113. Closes DW-362 |
+| 2026-12-29 | **The look-back questions follow the whole opening module** (§3.4, §4) | Instructor decision on a card. The opening scene is what a learner meets on arrival (§3.12); a quiz ahead of it or inside it breaks the scene |
+| 2026-12-29 | **Core minutes: near 60 is the aim, a cohesive longer core beats a shallow 60, times in round tens** (§4) | Instructor decision, typed. The class is three hours and the advanced sections are almost certainly taught |
 
 ### 13.2 Rejected and reversed: do not re-propose
 
@@ -477,6 +479,7 @@ Append-only. Never delete an entry; supersede it with a newer dated one.
 | 3.4 | 2026-12-28 | New §5.8: the core sections solve the client in steps. §5.0 allows 8 to 10 bullets. One §13.1 entry. No section renumbered. |
 | 3.5 | 2026-12-29 | Records what 2026-12-29 added without a row: §3.18 (every core section with a scene ends in a Try it out), the §4 Try it out row (minutes count the live steps; Session 1 reads 71) and two §13.1 entries. Stale lines corrected, and no rule changed but one exception added to §12.6: this header, the §4 case page row (retired), the §9.6 title, the §7 picker clause, the §8 pointer to the reference sign-off list, §12.6 and R15 (one fresh reviewer), §15 item 9. No section renumbered. |
 | 3.6 | 2026-12-29 | One exception, on the instructor's word: a section marked No comparison in `ANALOGIES.md` carries a plain graphic or a live demonstration in place of the scene, with a task an answer can be wrong on and a Try it out (§3.15, §4 Scenes row). Six sections are marked so today. D-641. |
+| 3.7 | 2026-12-29 | Two of the instructor's planning answers: the look-back questions follow the whole opening module (§3.4, §4 bridge row), and the §4 core minutes row is restated (near 60 as the aim, a longer core that holds together over a shallow 60, planned times in round tens, Session 5 about 50, advanced sections planned as taught). D-642, D-643. |
 
 ---
 

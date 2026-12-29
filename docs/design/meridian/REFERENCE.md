@@ -23,14 +23,14 @@ A page has one opening scene marked `data-signature`, then its sections, then a 
 |---|---|---|
 | 1 | Top bar: version picker (Core, Standard, Advanced, Appendix), Class view, the side panel button | Yes |
 | 2 | Opening scene, its first control on the first screen | Yes: the river |
-| 3 | Bridge: a few one-pick items on earlier sessions, asking about the earlier object as well as the term (PEDAGOGY 3.15) | No. First built in Session 2 |
+| 3 | Bridge: a few one-pick items on earlier sessions, asking about the earlier object as well as the term (PEDAGOGY 3.15). It follows the whole opening module, never sits ahead of it or inside it (PEDAGOGY 3.4) | No. First built in Session 2 |
 | 4 | The session's client: about ten lines and one question, from `CLIENTS.md` | Yes: Frances Doyle |
 | 5 | Core sections, each as in the table above. Two to four of them end in a named piece of the client's answer, and the full answer opens at the last piece (PEDAGOGY 5.8) | Yes. Session 1 is the exception on the last point: its one sum is worked in section 01 |
 | 6 | The named discussion, one step at a time (rule 8) | Yes: the curtain |
 | 7 | Closing scene and the written check, which ask the client's answer back | Yes: the shelf |
 | 8 | Appendix sections, added from the picker | Yes |
 
-A section the instructor chose to teach with no comparison (`ANALOGIES.md` says so) has a plain graphic or a live demonstration in row 2 of the section table. Session 1 has none.
+A section the instructor chose to teach with no comparison (`ANALOGIES.md` says so) has a plain graphic or a live demonstration in row 2 of the section table. Its graphic is entered in `scripts/scenes-baseline.json` as a `picture:`, not a `frame:`, on the instructor's word like any other entry; `verify-scenes` fails it as a frame. Session 1 has none.
 
 ## Rules learned on Session 1
 

@@ -28,7 +28,7 @@ Session 1 was brought to the reference standard on 2026-12-29. Whether it is sig
 | No mini games. Every core section with a scene ends in a Try it out | "Make sure that this repo does not turn into mini games"; class feedback asked for more live Claude time | Live Claude in 2 of 7 Session 1 sections | LESSON-DESIGN 4; PEDAGOGY 3.18 | All |
 | Predict, send, check, in the learner's own Claude | Accepted as a plan; the instructor asked that it be "simple to do" and fit the look of the page | The page's key console; a chat box in the page | MAINTAINING, *The lesson kit* | All |
 | The reason for each Try it out is written down with its sources | The instructor asked for "the rationale behind every single try it out along with sources" | Nothing | `TRY-IT-OUT.md` | All |
-| Session 1's core runs about 70 minutes | The instructor chose all eight in class over four in class and four alone | A 60-minute core | PEDAGOGY 4 | Session 1. The other sessions' minutes are set in their rebuild plans |
+| Core minutes: near 60 is the aim, and a longer core that holds together is fine. Times are round tens. Session 1's core runs about 70 | "I'd rather have a longer core that is cohesive than a shallow core at 60 minutes"; "just say 60 or 70 minutes or round to nearest 10"; the class is three hours and the advanced sections are almost certainly taught. For Session 1 the instructor chose all eight Try it outs in class over four in class and four alone | A fixed 60-minute core; times to the half minute | PEDAGOGY 4 | All |
 
 ## Feedback and control
 
@@ -61,4 +61,5 @@ Session 1 was brought to the reference standard on 2026-12-29. Whether it is sig
 | Choice | Why | Replaced or rejected | Lives in | Reach |
 |---|---|---|---|---|
 | Cohesion comes first: Sessions 1 to 5 build one line, each section leads to the next, and inside a section the scene leads to the detail and then to the Try it out | "Each module cannot just be good"; the setup page stands alone | Sections judged one at a time | The rebuild plan; a check is being designed (DW-386) | All |
+| The look-back questions come after the whole opening module | The instructor's choice on a card, 2026-12-29, between that and a bridge ahead of or inside the opening | A session that opens with retrieval | PEDAGOGY 3.4 | Sessions 2 to 5, at rebuild |
 | A new feature reaches an older lesson when that lesson is rebuilt | "I don't like how it is a mix of old and updates" | Partial retrofits | No one rule; LESSON-DESIGN 4 (*Everything resets*) and DW-340 say it for their part | All |

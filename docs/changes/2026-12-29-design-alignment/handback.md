@@ -1,6 +1,8 @@
 # Handback: the guidance files agree with the December design
 Branch: `claude/project-thread-te3meo`, from `main` at `b035723`. Change: `docs/changes/2026-12-29-design-alignment/`. Tier: Lite. Status: verified.
 
+Two addenda below were built later the same day, each from its own accepted plan: the no-comparison exception in `PEDAGOGY.md`, and the instructor's planning answers. Decisions now run D-632 to D-648 and open items DW-385 to DW-391.
+
 The status rests on the last run of every check. One check, `test-lesson-scenes`, failed once in four runs with no file changed between them and passed on the runs before and after; it is a known loose test (DW-377) and is reported below in full.
 
 ## Summary
@@ -142,6 +144,32 @@ verify-style                  summary: style fence clean
 ```
 
 Self-review: the two sentences match the plan word for word; no page, scene or baseline touched; no em dash added. Looked for a third place in `PEDAGOGY.md` that states the every-section rule without the exception: a search for "every", "each" and "per core section" finds only §3.15 and the §4 row as rules; §3.18 and the §4 Try it out row say "with a scene", and the 2026-12-25 line in §13 is a dated record. The file was not reread end to end. The browser tests were not rerun, since no file they read changed.
+
+## Addendum 2: the planning answers (same day)
+
+Accepted plan: `plan-planning-answers.md`. The instructor answered the rebuild planning's questions on 2026-12-29, and the guidance now says the same.
+
+- `PEDAGOGY.md` 3.7. §3.4: the look-back questions run straight after the opening module (it said a session opens with them). §4: core minutes restated in the instructor's words, near 60 as the aim, a longer core that holds together over a shallow 60, planned times in round tens, Session 5 about 50, advanced sections planned as taught.
+- `REFERENCE.md`: the bridge follows the whole opening module; a no-comparison graphic enters the baseline as a picture.
+- `WHY.md`: the minutes row widened to every lesson; a row for the look-back placement.
+- Register: DW-346 and DW-387 updated; DW-390 (reserve printed as 15, rule 20) and DW-391 (Session 4's notice wording, a source for the instructor to confirm) opened. 69 rows open.
+- Decisions D-642 to D-648, five of them the instructor's own choices recorded before the rebuilds.
+
+Checks after it:
+
+```
+build-changelog.py --check    OK    changelog/index.html matches CHANGELOG.md
+test-build-changelog.py       summary: 4 passed, 0 failed
+docs/next-term/checks.mjs     summary: 0 failure(s)
+verify-editorial              summary: 16 rule(s) clean, 0 hard failure(s), 2 advisory
+verify-stamps                 summary: 0 stale (today 2026-12-29)
+verify-style                  summary: style fence clean
+verify-scenes                 PASS  every scene is in place
+```
+
+`git diff --stat b035723 -- index.html 'session-*' scripts/scenes-baseline.json` still prints nothing. Added em dashes: 0. The browser tests were not rerun, since no file they read changed.
+
+Self-review. Compliance: the four files the plan names, and the records, are the only files changed. Departure: `README.md` and `MAINTAINING.md` also say Session 5's core is about 45; they were not in the plan and were left, and DW-387 now names them (D-648). The plan text names a planning file that is kept in the private project files, not here. Looked for and did not find: any Regulation S-P wording written into a page or a rule (DW-391 states a reading and asks for confirmation); a figure above 60 written as a rule; a baseline change. What to check: in `PEDAGOGY.md` §4, the core minutes row quotes you three times; if "Session 5 about 50" is not what you want, say the figure.
 
 ## Departures from plan
 
