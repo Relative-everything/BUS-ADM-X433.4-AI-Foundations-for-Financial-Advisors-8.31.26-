@@ -8,8 +8,8 @@ set rather than a reconciliation between two files that will drift the way the
 appendix index drifted. Every row below is derived from a `moving_target` record
 in `SOURCES.md` and from the chips the corpus actually carries.
 
-**93 of 202 works are moving targets, feeding 385 of
-796 references.**
+**93 of 202 works are moving targets, feeding 386 of
+797 references.**
 
 
 ---
@@ -86,7 +86,7 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | Last verified by the instructor | **EMPTY** |
 | Re-check before | every teaching of session-4 Appendix D2 |
 | References | 19 |
-| Feeds | S0.1 `#s0` · S1 `#(footer)` · S4 `#(footer)` · S4 `#s3` ×6 · S4 `#s4` ×2 · S4 `#sCR` ×7 · S5 `#s6` |
+| Feeds | S0.1 `#s0` · S1 `#s9` · S4 `#(footer)` · S4 `#s3` ×6 · S4 `#s4` ×2 · S4 `#sCR` ×7 · S5 `#s6` |
 
 **Registered retrievals**
 
@@ -253,7 +253,29 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | Last verified by the instructor | **EMPTY** |
 | Re-check before | every teaching of session-4 Appendix D2 |
 | References | 8 |
-| Feeds | S1 `#(footer)` · S4 `#(footer)` · S4 `#s3` ×2 · S4 `#s4` · S4 `#sCR` ×3 |
+| Feeds | S1 `#s9` · S4 `#(footer)` · S4 `#s3` ×2 · S4 `#s4` · S4 `#sCR` ×3 |
+
+### `src-models` — Models overview
+
+| | |
+|---|---|
+| Figure class | `vendor_policy` |
+| Index version | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-25 |
+| Last verified by the instructor | **EMPTY** |
+| Re-check before | every teaching of session-0.1 |
+| References | 7 |
+| Feeds | S0.1 `#s1` · S1 `#s5` · S1 `#s14b` · S2 `#s3` · S3 `#sRag` ×2 · S4 `#sCR` |
+
+**Registered retrievals**
+
+| Pull | Lesson | Retrieved | Index version | Figures it landed in |
+|---|---|---|---|---|
+| MODELS-001 | S2 | 2026-10-11 | **[UNVERIFIED, needs source]** | none typed; the version item paraphrases the page's statement that every model ID is a pinned snapshot |
+| MODELS-002 | S1 | 2026-10-11 | **[UNVERIFIED, needs source]** | context window of 1M tokens on Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5 (FACTS claude-context-window, read in full 2026-10-11) |
+| MODELS-003 | S4 | 2026-10-11 | **[UNVERIFIED, needs source]** | 1M tokens of context on the current Claude models, about 555,000 words (FACTS claude-context-window, read in full 2026-10-11) |
+| MODELS-004 | S0.1 | 2026-12-07 | **[UNVERIFIED, needs source]** | 1M tokens of context on the current Claude models (FACTS claude-context-window, read in full 2026-10-11) |
+| MODELS-005 | S3 | 2026-12-25 | **[UNVERIFIED, needs source]** | 1M tokens of context on the current Claude models (FACTS claude-context-window, read in full 2026-10-11) |
 
 ### `src-agent-skills` — Agent Skills
 
@@ -291,28 +313,6 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 |---|---|---|---|---|
 | AA-LEADERBOARD-001 | S2 | 2026-12-07 | **[UNVERIFIED, needs source]** | — |
 | AA-LEADERBOARD-002 | S1 | 2026-12-08 | v5.0.1 | four index scores with their effort settings, 2026-11-14 (FACTS leaderboard-snapshot-aa) |
-
-### `src-models` — Models overview
-
-| | |
-|---|---|
-| Figure class | `vendor_policy` |
-| Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | 2026-12-25 |
-| Last verified by the instructor | **EMPTY** |
-| Re-check before | every teaching of session-0.1 |
-| References | 6 |
-| Feeds | S0.1 `#s1` · S1 `#s5` · S2 `#s3` · S3 `#sRag` ×2 · S4 `#sCR` |
-
-**Registered retrievals**
-
-| Pull | Lesson | Retrieved | Index version | Figures it landed in |
-|---|---|---|---|---|
-| MODELS-001 | S2 | 2026-10-11 | **[UNVERIFIED, needs source]** | none typed; the version item paraphrases the page's statement that every model ID is a pinned snapshot |
-| MODELS-002 | S1 | 2026-10-11 | **[UNVERIFIED, needs source]** | context window of 1M tokens on Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5 (FACTS claude-context-window, read in full 2026-10-11) |
-| MODELS-003 | S4 | 2026-10-11 | **[UNVERIFIED, needs source]** | 1M tokens of context on the current Claude models, about 555,000 words (FACTS claude-context-window, read in full 2026-10-11) |
-| MODELS-004 | S0.1 | 2026-12-07 | **[UNVERIFIED, needs source]** | 1M tokens of context on the current Claude models (FACTS claude-context-window, read in full 2026-10-11) |
-| MODELS-005 | S3 | 2026-12-25 | **[UNVERIFIED, needs source]** | 1M tokens of context on the current Claude models (FACTS claude-context-window, read in full 2026-10-11) |
 
 ### `src-claude-projects` — How can I create and manage projects?
 
@@ -753,7 +753,7 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | Last verified by the instructor | **EMPTY** |
 | Re-check before | every teaching of session-1 and session-4 |
 | References | 2 |
-| Feeds | S1 `#(footer)` · S4 `#(footer)` |
+| Feeds | S1 `#s9` · S4 `#(footer)` |
 
 ### `src-anthropic-certs` — What certifications has Anthropic obtained?
 
@@ -1487,13 +1487,13 @@ wrong when they go stale.
 | Lesson | Distinct model names in prose | Occurrences |
 |---|---|---|
 | S0.1 | `Fable 5`, `Opus 5`, `Sonnet 5` | 3 |
-| S1 | `Fable 5`, `Luna`, `Opus 4.7`, `Opus 5`, `Sol`, `Sonnet 5`, `Terra` | 61 |
+| S1 | `Fable 5`, `Luna`, `Opus 4.7`, `Opus 5`, `Sol`, `Sonnet 5`, `Terra` | 68 |
 | S2 | `Fable 5`, `Opus 5`, `Sol`, `Sonnet 5`, `Terra` | 24 |
 | S3 | — | 0 |
 | S4 | `Fable 5`, `Opus 4.7`, `Opus 5`, `Sonnet 5` | 8 |
 | S5 | `Fable 5`, `Haiku 4.5`, `Opus 4.7`, `Opus 4.8`, `Opus 5`, `Sonnet 5` | 29 |
 
-**125 occurrences across 6 lessons.** This count is read off
+**132 occurrences across 6 lessons.** This count is read off
 the corpus on every run, so it cannot go stale the way a typed one would.
 
 

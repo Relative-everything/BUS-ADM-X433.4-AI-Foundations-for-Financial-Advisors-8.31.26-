@@ -238,7 +238,8 @@ node scripts/verify-style.mjs            # CHECK the managed style fence, see be
 **Why `verify-style.mjs` instead of `restyle_sweep.py --check`.** The sweep globs
 every `*.html` in the tree and wants a fence in each. One file here is an HTML
 *fragment*, not a document: `scripts/client-panel.html` is copied *into* the lessons, so
-giving it a fence would embed the whole stylesheet in every lesson twice.
+giving it a fence would embed the whole stylesheet in every lesson twice. Since 2026-12-29 there is a second,
+`docs/design/meridian/section-starter.html`, the section a rebuilt lesson copies in.
 The wrapper asserts something stricter than the raw sweep: every lesson document
 must be current, **and** the only fenceless file in the tree must be exactly
 that fragment. A second fenceless file fails it. Use the raw sweep to
