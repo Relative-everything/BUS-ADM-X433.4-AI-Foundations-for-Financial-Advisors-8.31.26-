@@ -1145,14 +1145,15 @@ footer ol.srcs li b{color:var(--ink)}
 #fr-car .chiplist{display:block}.fr .chip.caserank.cr-b{position:absolute;left:0;top:0;width:auto;max-width:134px;min-height:44px;padding:6px 9px;border:0;border-radius:4px;background:#fff8ee;color:#3a1f33;font:700 16px/1.12 var(--font-ui);text-align:center;cursor:grab;touch-action:none;box-shadow:0 3px 8px #3a1f3355;display:block}
 .fr .cr-b .crk{position:absolute;left:-10px;top:-12px;transform:none;width:26px;height:26px;border:0;background:#3a1f33;color:#fff;font:700 14px/26px var(--font-ui);display:block;text-align:center}.fr .cr-b .crk:empty{display:none}.fr .cr-b.act{background:#ffe08a}
 /* the trunk's own sign says what a press does next; it is also the keyboard's way to the trunk */
-.fr .cr-tag{z-index:5;min-height:46px;padding:9px 18px;border:3px solid #3a1f33;border-radius:6px;background:#ffd84a;color:#3a1f33;font:800 19px/1.1 var(--font-ui);white-space:nowrap;cursor:pointer;box-shadow:0 6px 16px #3a1f3388}
-.fr .cr-tag.dim{border-color:#0000;background:#3a1f33e0;color:#fff6ec;font:700 16px/1.1 var(--font-ui);box-shadow:none}
+.fr .cr-tag{z-index:5;min-height:46px;padding:9px 18px;border:3px solid #0000;border-radius:6px;background:#3a1f33e0;color:#fff6ec;font:700 16px/1.1 var(--font-ui);white-space:nowrap;cursor:pointer}
+.cr-go.fr .cr-tag{border-color:#3a1f33;background:#ffd84a;color:#3a1f33;font:800 19px/1.1 var(--font-ui);box-shadow:0 6px 16px #3a1f3388}
 .cr-go .cr-tag::before{content:"";position:absolute;inset:-3px;border:4px solid #ffd84a;border-radius:9px;animation:crp 1.5s ease-out infinite;pointer-events:none}
 @keyframes crp{from{transform:scale(1);opacity:1}to{transform:scale(1.22,1.7);opacity:0}}
 @media(prefers-reduced-motion:reduce){.cr-go .cr-tag::before{animation:none;inset:-9px}}
-@media(max-width:700px){.fr .chip.caserank.cr-b.act{max-width:none;width:138px}.fr .cr-tag{font-size:17px;padding:9px 13px}}
+@media(max-width:700px){.fr .chip.caserank.cr-b.act{max-width:none;width:138px}.cr-go.fr .cr-tag{font-size:17px;padding:9px 13px}}
 #fr-car .cr-b .vd-s[data-t]{display:block;margin:0}
 .fr.up .cr-tag{visibility:hidden}
+#fr-car.no3d .fr-stage #caseFacts{display:flex;flex-flow:row wrap;gap:14px;width:100%;max-width:680px}.fr.no3d .chip.caserank.cr-b{position:relative;transform:none!important}.no3d #caseFacts .vd-i{position:static;margin:0 0 0 -14px;transform:none!important}.no3d .cr-tag{transform:none!important}
 #fr-car .fr-t,#fr-car .fr-say{text-shadow:0 2px 12px #3a1f33,0 0 3px #3a1f33}
 /* 4 canoe */
 #fr-canoe{--fr-bg:#2f7d58;--fr-ink:#fffbe8;--fr-act:#ffd98a;--fr-actink:#14382a;--lift-bg:#143f2f;--lift-ink:#f2fbe9}
@@ -6675,7 +6676,7 @@ var Frame=(function(){
     <p class="fr-t">One car. Eight boxes. Three fit.</p>
     <p class="fr-say" role="status" aria-live="polite">Load what most changes her tax bill, most important first.</p>
     <div class="chiplist" id="caseFacts" role="group" aria-label="Eight facts about Frances. Select three in rank order."></div>
-    <button type="button" class="cr-tag dim" id="crTag">0 of 3 loaded</button><b id="caseRanked" hidden>0</b>
+    <button type="button" class="cr-tag" id="crTag">0 of 3 loaded</button><b id="caseRanked" hidden>0</b>
   </div>
   <div class="lift"><button type="button" class="lift-h" aria-expanded="false" aria-controls="lc-car" data-close="Put the floor back"><svg width="46" height="22" viewBox="0 0 46 22" aria-hidden="true"><path d="M6 20V12a8 8 0 0 1 8-8h18a8 8 0 0 1 8 8v8" fill="none" stroke="#f2b8a2" stroke-width="5" stroke-linecap="round"/></svg><span class="lift-q">What is under the trunk floor?</span></button>
   <div class="lift-c" id="lc-car"><div class="lift-in">
@@ -10120,11 +10121,11 @@ function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
     if(t){F.curb.scale.set(10.2,1,8.4);F.curb.position.set(0,.08,7.6)}else{F.curb.scale.set(6.6,1,10.4);F.curb.position.set(6.25,.08,.2)}
     if(t)K.aim(F,[0,1.7,3.6],10.6,15.4,[0,.7,1],[0,84,0,F.foot]);else K.aim(F,[1.5,1.7,.2],15,10.8,[.1,.62,1],F.side?[312,20,44,14]:[0,80,0,120]);
     ob.forEach(function(o,i){var s=spot(i);o.position.set(s[0],s[1],s[2]);o.scale.setScalar(rk(i)<0?1:.86);F.pin(bs[i],o,0,dy(i),.75);hang(F,bs[i])});shut()}
-  function shut(){if(!hat){words();return}hat.rotation.x=-lerp(2.45,.02,hatch);var out=clamp((hatch-.45)/.5,0,1);ob.forEach(function(o,i){var r=rk(i);if(r<0)o.scale.setScalar(Math.max(.001,1-out));bs[i].style.opacity=r<0?1-out:1-clamp(hatch*1.6-.6,0,1);bs[i].style.pointerEvents=out>.5?'none':''});words()}
+  function shut(){if(!hat){bs.forEach(function(b){b.style.visibility=hatch>.95?'hidden':''});words();return}hat.rotation.x=-lerp(2.45,.02,hatch);var out=clamp((hatch-.45)/.5,0,1);ob.forEach(function(o,i){var r=rk(i);if(r<0)o.scale.setScalar(Math.max(.001,1-out));bs[i].style.opacity=r<0?1-out:1-clamp(hatch*1.6-.6,0,1);bs[i].style.pointerEvents=out>.5?'none':'';bs[i].style.visibility=out>.95?'hidden':''});words()}
   /* The trunk is the control. Shut on three, it hides the curb; opened again, every box that matters is marked from
      the question's own key. Moving a box clears the marks. */
-  var sent='',told='',goal=0,full=false,halt=null,tag=$('crTag');
-  function dy(i){return rk(i)>=0?(rk(i)-1)*52-(F.tall?50:44)*(1-F.u):0}   /* labels step down and sit high, so the trunk under them stays clickable */
+  var sent='',told='',goal=0,full=false,over=false,halt=null,tag=$('crTag');
+  function dy(i){return rk(i)>=0?(rk(i)-1)*52-(F.tall?50:44)*(1-F.u):told.slice(-4)==='told'?(F.tall?(i<3?-6:i<6?6:12):i<2?-32:i<4?-6:0):0}   /* labels step down and sit high, so the trunk under them stays clickable */
   function n(){return bs.filter(function(b,i){return rk(i)>=0}).length}
   function good(){return bs.filter(function(b,i){return rk(i)>=0&&window.boxWhy(i)[0]==='ok'}).length}
   function marks(){var now=bs.map(function(b,i){return rk(i)}).join();if(hatch>.92&&n()===3)sent=now;if(sent!==now)sent='';
@@ -10132,27 +10133,28 @@ function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
     bs.forEach(function(b,i){F.pin(b,ob[i]||[0,0,0],0,dy(i),.75);var inn=rk(i)>=0,w=window.boxWhy(i),ok=w[0]==='ok';if(!k||(!inn&&!ok)){Mark.off(b);return}
       flag(F,b,inn&&ok?'ok':'no',{name:SH[i],why:w[1],tag:inn?'':'Missed',head:inn?(ok?'It sets the bill':'It does not set the bill'):'Left behind, and it sets the bill'})})}
   function words(){marks();var c=n(),g=good(),done=sent&&!goal,m=3-g;
-    F.el.classList.toggle('cr-go',c===3&&!done);tag.classList.toggle('dim',c<3||!!done);
+    F.el.classList.toggle('cr-go',c===3&&!done);
     tag.textContent=goal?'Click the trunk to open it':c===3?(done?'Click to shut it again':'Click the trunk to shut it'):c+' of 3 loaded';
     F.pin(tag,F.car||[0,0,0],0,goal?0:F.tall?28:22,goal?2.2:.75);
     if(goal){F.title('It drives off looking full.');F.say('No sign of the five left behind.');return}
-    if(done){F.title(['None','One','Two','All three'][g]+(g===3?' set the bill.':' of three set'+(g===1?'s':'')+' the bill.'));
+    if(done){if(over){F.title('The trunk is full.');F.say('Click a box in it to take it out, then load this one.');return}F.title(['None','One','Two','All three'][g]+(g===3?' set the bill.':' of three set'+(g===1?'s':'')+' the bill.'));
       F.say(g===3?'Her IRA form is still on the curb. The shut trunk never said so.':(m===1?'The one you missed is':'The '+m+' you missed are')+' red on the curb. Click an “i” to see why.');return}
     F.title(c===3?'Three in. Five on the curb.':'One car. Eight boxes. Three fit.');
-    F.say(c===3?'Then look at the curb.':full?'It still has room. Load '+(3-c)+' more.':'Load the three that most change her tax bill.')}
+    F.say(c===3?(over?'Three is all it holds. Drag one out to swap it.':'Shut the trunk, then look at the curb.'):full?'It still has room. Load '+(3-c)+' more.':'Load the three that most change her tax bill, most important first.')}
   function moveAll(){if(ob.length)ob.forEach(function(o,i){var s=spot(i);if(Math.abs(o.position.x-s[0])+Math.abs(o.position.z-s[2])>.05)F.move(o,{x:s[0],y:s[1],z:s[2],s:rk(i)<0?1:.86,hop:1.1},560)});words();F.dirty()}
   bs.forEach(function(b,i){handle(F,b,{move:function(e){var v=F.onPlane(e,2.2);if(v){if(ob[i].userData.stop)ob[i].userData.stop();ob[i].position.set(v.x,2.2,v.z);F.dirty()}},
       drop:function(){var q=ob[i].position,inn=Math.abs(q.x-F.car.position.x)<3.4&&q.z<(F.tall?4.6:5.6)&&q.z>-9;if(inn!==(rk(i)>=0)&&!(inn&&n()>=3))b.click();else moveAll()}})});
-  $('caseFacts').addEventListener('click',function(e){if(!e.target.closest('.caserank'))return;full=false;moveAll()});
+  $('caseFacts').addEventListener('click',function(e){if(!e.target.closest('.caserank'))return;full=false;over=n()===3&&rk(bs.indexOf(e.target.closest('.caserank')))<0;moveAll()});
   function set(v){hatch=v;shut();F.dirty()}
-  function swing(){if(!goal&&n()<3){full=true;words();return}if(halt)halt();goal=goal?0:1;var a=hatch;words();halt=F.tween(620,function(k){set(a+(goal-a)*k)})}
+  function swing(){if(goal&&hatch<.92)return;over=false;if(!goal&&n()<3){full=true;words();return}if(halt)halt();goal=goal?0:1;var a=hatch;words();halt=F.tween(620,function(k){set(a+(goal-a)*k)})}
   tag.addEventListener('click',swing);
   F.cv.addEventListener('click',function(e){if(F.car&&F.hit(e,[F.car]))swing()});
   F.cv.addEventListener('pointermove',function(e){if(e.pointerType==='mouse')F.cv.style.cursor=F.car&&F.hit(e,[F.car])?'pointer':''});
-  /* until it has been shut once, a click that lands on a loaded label is meant for the trunk; dragging still takes a box out */
-  $('caseFacts').addEventListener('click',function(e){var b=e.target.closest('.caserank');if(b&&e.isTrusted&&e.detail&&n()===3&&!sent&&b.classList.contains('act')){e.stopPropagation();swing()}},true);
-  function empty(){if(halt)halt();goal=0;full=false;sent='';window.unload();set(0);moveAll()}
-  Fresh.scene('car',empty);document.addEventListener('lesson:fresh',function(e){if(e.detail.task==='t-case'&&!e.detail.undo){if(halt)halt();goal=0;sent='';set(0)}moveAll()});
+  /* until it has been shut once, a click that lands on a loaded label is meant for the trunk. It is bound on the box, after
+     handle(), so the click that ends a drag is already gone */
+  bs.forEach(function(b,i){b.addEventListener('click',function(e){if(e.isTrusted&&e.detail&&n()===3&&!sent&&rk(i)>=0){e.stopPropagation();swing()}},true)});
+  function empty(){if(halt)halt();goal=0;full=over=false;sent='';window.unload();set(0);moveAll()}
+  Fresh.scene('car',empty);document.addEventListener('lesson:fresh',function(e){if(e.detail.task==='t-case'&&!e.detail.undo){if(halt)halt();goal=0;full=over=false;sent='';set(0)}moveAll()});
   words()})();
 
 /* ---- 4. The canoe: the river again, one fork at a time. S2 holds the six forks and their weights; the channel

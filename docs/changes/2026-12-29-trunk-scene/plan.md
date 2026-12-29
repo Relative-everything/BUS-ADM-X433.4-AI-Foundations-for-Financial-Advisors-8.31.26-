@@ -45,3 +45,9 @@ Wait until the two threads ahead are done, start from their latest commit, save 
 
 ## Tried on the mock-up
 Clicking the sign, the car body and a label; dragging a box out; five fast clicks; keyboard; reset; two and three right; 1366 and 390 px, in an automated browser. Not tried: a real phone, a Zoom share.
+
+## Departures from plan
+All inside the named files.
+- A click on a loaded label counts as the trunk only when three are in. With one or two in, it takes the box out, as before.
+- A fourth box is now answered in words, and the boxes lie in rows where the browser cannot draw the scene. Both came from the fresh review.
+- MAINTAINING.md needed no change: it never described the slider.

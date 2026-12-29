@@ -12,7 +12,7 @@ Format: `## YYYY-MM-DD` with changes grouped by session.
 
 ## 2026-12-29 · Session 1: click the trunk to shut it, click it again for the answers
 
-Records in `docs/changes/2026-12-29-trunk-scene/`; decisions D-601 to D-603. The pages before this work are at commit `67a7166`.
+Records in `docs/changes/2026-12-29-trunk-scene/`; decisions D-601 to D-604. The pages before this work are at commit `67a7166`.
 
 ### Session 1
 
@@ -23,6 +23,8 @@ Records in `docs/changes/2026-12-29-trunk-scene/`; decisions D-601 to D-603. The
   and nothing on the page said so.
 - With all three right, the line under the scene points to the IRA form still on the curb.
 - The labels in the trunk no longer cover each other.
+- A fourth box is answered: "The trunk is full", and how to swap. It used to do nothing.
+- Where the browser cannot draw the scene, the eight boxes now sit in rows. They used to lie on top of one another.
 - The run sheet says when to click.
 
 ## 2026-12-29 · All six lessons: a confidence tag opens its source
