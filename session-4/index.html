@@ -3532,7 +3532,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </div></div>
 <div class="wrap">
 
-<!-- LMBOX-S4:BEGIN v3 Session 4's own copy of the console box. The call layer
+<!-- LMBOX-S4:BEGIN v4 Session 4's own copy of the console box. The call layer
      and the style are the shared fences, byte identical with Session 1;
      only this markup differs, because this page teaches the request
      itself. The element ids the shared call layer binds (lmStat, lmToggle,
@@ -3578,7 +3578,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div class="row" style="margin-top:12px">
       <button class="btn mini" id="lmConnect">Connect</button>
       <button class="btn sel mini" id="lmForget">Forget the key</button>
-      <select id="lmModel" class="lmsel" aria-label="Model"><option value="gemini-2.5-flash">gemini-2.5-flash</option></select>
+      <select id="lmModel" class="lmsel" aria-label="Model"><option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option></select>
       <span class="mono dim" style="font-size:11.5px" id="lmCount"></span>
     </div>
 
@@ -3611,7 +3611,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     </div>
   </div>
 </div>
-<!-- LMBOX-S4:END v3 -->
+<!-- LMBOX-S4:END v4 -->
 
 <!-- ============ 0 ============ -->
 <section class="slide" id="s0" data-nav="Bridge + frame">
@@ -5065,7 +5065,7 @@ var esc=function(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').
 function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
 function all(s,r){return [].slice.call((r||document).querySelectorAll(s))}
 
-/* ===== LM:BEGIN v3 =====================================================
+/* ===== LM:BEGIN v4 =====================================================
    Live model console. Keep byte-identical across lessons; bump the version
    in this fence on any change and diff the two blocks before pushing.
 
@@ -5088,7 +5088,13 @@ function all(s,r){return [].slice.call((r||document).querySelectorAll(s))}
 var LMBASE='https://generativelanguage.googleapis.com/v1beta';
 var LMBASE_A='https://api.anthropic.com/v1';
 var LMVER_A='2023-06-01';
-var LM={key:'',provider:'google',model:'gemini-2.5-flash',models:[],caps:{},on:false,calls:0,cap:40};
+/* The Gemini models to try, best first. Being listed does not mean a key may
+   use a model: Google limits the 2.5 models to people who used them before
+   18 September 2026, so any 2.5 model sorts last. Flash-Lite leads because it
+   is free and barely thinks by default, so a short ceiling is a short answer.
+   Re-read Google's models page before each term. */
+var LMPREF=['gemini-3.5-flash-lite','gemini-3.6-flash','gemini-3.8-flash','gemini-3.1-flash-lite'];
+var LM={key:'',provider:'google',model:LMPREF[0],models:[],caps:{},on:false,fell:false,calls:0,cap:40};
 
 function lmEsc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 
@@ -5116,9 +5122,10 @@ function lmCap(model,path){
 
 /* Claude models from Opus 4.7 on reject temperature, top_p and top_k; 4.6
    and earlier accept them. Read off the id: claude-<line>-<major>-<minor>,
-   or the older claude-<major>-<minor>-<line>. Gemini takes them throughout. */
+   or the older claude-<major>-<minor>-<line>. Gemini models from 3.5 on
+   accept a temperature and ignore it, so only the older Flash-Lites count. */
 function lmSamplingOK(id){
-  if(LM.provider!=='anthropic')return true;
+  if(LM.provider!=='anthropic')return /^gemini-(3\.1|2\.5)-flash-lite$/.test(id);
   if(/fable|mythos/.test(id))return false;
   var m=/-(\d+)-(\d+)/.exec(id);if(!m)return false;
   var maj=+m[1],min=+m[2];
@@ -5156,11 +5163,15 @@ function lmBuild(prompt,opts){
       headers:{'Content-Type':'application/json','anthropic-version':LMVER_A,
         'anthropic-dangerous-direct-browser-access':'true','x-api-key':LM.key}};
   }
+  if(opts.temperature!=null&&opts.temperature!==1&&!lmSamplingOK(model)){var old=lmSamplingModel();if(old)model=old}
   var body={contents:[{parts:[{text:prompt}]}]},gc={};
   if(opts.temperature!=null)gc.temperature=opts.temperature;
   if(opts.topP!=null)gc.topP=opts.topP;
   if(opts.topK!=null)gc.topK=opts.topK;
   gc.maxOutputTokens=opts.maxTokens||512;
+  /* Thinking counts against this ceiling. Flash-Lite barely thinks by
+     default; every other Gemini model needs the room. */
+  if(!/flash-lite/.test(model)&&gc.maxOutputTokens<2048)gc.maxOutputTokens=2048;
   body.generationConfig=gc;
   if(opts.system)body.systemInstruction={parts:[{text:opts.system}]};
   return {url:LMBASE+'/models/'+encodeURIComponent(model)+':generateContent',model:model,body:body,
@@ -5171,6 +5182,8 @@ function lmErrG(code,body){
   if(code===400&&/API_KEY_INVALID/.test(body))
     return'That key was rejected. Check you copied the whole string, with no trailing space.';
   if(code===400)return'Google rejected the request (400). Check the model selection.';
+  if(code===401)
+    return'Google did not accept that key yet. A new key can take a minute to start working: wait, then connect again. If it still fails, copy the whole string again.';
   if(code===403)
     return'Key refused. Either the Generative Language API is not enabled on it, or the key is restricted to a different site.';
   if(code===404)return'That model is not available to this key. Pick another from the list.';
@@ -5219,13 +5232,29 @@ function lmReadA(j){
   return{text:txt,usage:{promptTokenCount:u.input_tokens||0,candidatesTokenCount:u.output_tokens||0},finish:stop};
 }
 
+/* A Google model that is listed but refused (404): move once per connection to
+   the best other model on the list and say so. False when there is none, or
+   when the refused model was not the selected one. */
+function lmFall(refused){
+  if(LM.provider!=='google'||LM.fell||refused!==LM.model)return false;
+  var next=null;
+  for(var i=0;i<LM.models.length&&!next;i++)if(LM.models[i]!==refused)next=LM.models[i];
+  if(!next)return false;
+  LM.fell=true;LM.model=next;
+  var sel=$('lmModel');if(sel)sel.value=next;
+  lmStat('Connected \u00b7 '+next,'ok');
+  lmMsg('Google does not offer '+lmEsc(refused)+' to this key. Now using '+lmEsc(next)+'.');
+  if(typeof lmOnConnect==='function')lmOnConnect();
+  return true;
+}
+
 /* One call site for the whole page. cb(err,res); err is a display string. */
 function lmCall(prompt,opts,cb){
   if(!LM.on){cb('No key connected.',null);return}
   if(LM.calls>=LM.cap){cb('You have used this page\u2019s '+LM.cap+'-call ceiling. Reload to reset it.',null);return}
   LM.calls++;lmCount();
   opts=opts||{};
-  var r=lmBuild(prompt,opts);
+  var r=lmBuild(prompt,opts),key=LM.key;
   var wait=opts.timeout||(LM.provider==='anthropic'?45000:30000);
   var ctl=('AbortController' in window)?new AbortController():null;
   var timer=setTimeout(function(){if(ctl)ctl.abort()},wait);
@@ -5236,6 +5265,7 @@ function lmCall(prompt,opts,cb){
       signal:ctl?ctl.signal:undefined})
     .then(function(x){return x.text().then(function(tx){return{code:x.status,tx:tx}})})
     .then(function(o){clearTimeout(timer);
+      if(o.code===404&&LM.on&&LM.key===key&&lmFall(r.model)){lmCall(prompt,opts,cb);return}
       if(o.code!==200){cb(lmErr(o.code,o.tx),null);return}
       var j;try{j=JSON.parse(o.tx)}catch(e){cb('Unreadable response from '+lmVendor()+'.',null);return}
       var res=LM.provider==='anthropic'?lmReadA(j):lmReadG(j);
@@ -5260,7 +5290,7 @@ function lmConnect(){
   lmStat('Checking the key\u2026','wait');
   var req=prov==='anthropic'
     ?{url:LMBASE_A+'/models?limit=1000',headers:{'anthropic-version':LMVER_A,'anthropic-dangerous-direct-browser-access':'true','x-api-key':k}}
-    :{url:LMBASE+'/models',headers:{'x-goog-api-key':k}};
+    :{url:LMBASE+'/models?pageSize=1000',headers:{'x-goog-api-key':k}};
   fetch(req.url,{headers:req.headers})
     .then(function(r){return r.text().then(function(tx){return{code:r.status,tx:tx}})})
     .then(function(o){
@@ -5278,16 +5308,17 @@ function lmConnect(){
           var n=String(m.name||'').replace(/^models\//,'');
           if((m.supportedGenerationMethods||[]).indexOf('generateContent')<0)return;
           if(n.indexOf('flash')<0)return;
-          if(/vision|embedding|tts|image|audio|live|native/.test(n))return;
+          if(/vision|embedding|tts|image|audio|live|native|omni/.test(n))return;
           if(names.indexOf(n)<0)names.push(n)});
-        names.sort();
-        dflt='gemini-2.5-flash';
+        var rank=function(x){var i=LMPREF.indexOf(x);return i>=0?i:(/^gemini-2\.5/.test(x)?99:50)};
+        names.sort(function(a,b){return rank(a)-rank(b)||(a<b?-1:1)});
+        dflt=LMPREF[0];
       }
       if(!names.length)names=[dflt];
       var sel=$('lmModel');sel.innerHTML='';
       names.forEach(function(n){var op=el('option',null,n);op.value=n;sel.appendChild(op)});
       sel.value=names.indexOf(dflt)>=0?dflt:names[0];
-      LM.model=sel.value;LM.models=names;LM.caps=caps;LM.key=k;LM.on=true;
+      LM.model=sel.value;LM.models=names;LM.caps=caps;LM.key=k;LM.on=true;LM.fell=false;
       if(f)f.value='';                       /* off the screen and out of the DOM */
       lmStat('Connected \u00b7 '+LM.model,'ok');
       lmMsg('Live on '+lmVendor()+'. The key is held in memory only and is gone when you reload. '+
@@ -5338,7 +5369,7 @@ function lmForget(){
   if(clr)clr.onclick=function(){$('lmPrompt').value='';
     $('lmFreeOut').innerHTML='<span class="dim">Nothing sent yet.</span>';$('lmFreeUse').textContent=''};
 })();
-/* ===== LM:END v3 ===== */
+/* ===== LM:END v4 ===== */
 
 
 /* ---------- global guard: one failing widget must not kill the rest ---------- */
