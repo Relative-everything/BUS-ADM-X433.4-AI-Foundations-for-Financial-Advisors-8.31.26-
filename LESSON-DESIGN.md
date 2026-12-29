@@ -1,6 +1,6 @@
 # LESSON-DESIGN.md
 
-**Version 1.2 · 2026-12-29 · Good through August 2027.** Read this whole file before you design, redesign, trim or audit any lesson page. It governs what a learner sees and does. `PEDAGOGY.md` governs why and wins if they collide; `ANALOGIES.md` lists the comparison each section uses.
+**Version 1.3 · 2026-12-29 · Good through August 2027.** Read this whole file before you design, redesign, trim or audit any lesson page. It governs what a learner sees and does. `PEDAGOGY.md` governs why and wins if they collide; `ANALOGIES.md` lists the comparison each section uses.
 
 ## 1. The one idea
 
@@ -37,7 +37,7 @@ Say where it breaks, on the page, every time. Analogies teach false things as ef
 
 ## 3. Two tests that kill a scene
 
-**The steering test.** The learner moves something continuously and the outcome answers them as they move it. Press-and-watch fails. If a sentence or a number says it as well, use the sentence. The benchmark failure: 100 marbles rolling down a staircase to show that 95% ten times over is 60%. Handsome, and pointless; the number had already said it.
+**The steering test.** The learner moves something and the outcome answers them as they move it. A tap or a pick passes when each one changes what they are watching and can be undone (the instructor, 2026-12-29). Press-and-watch fails. If a sentence or a number says it as well, use the sentence. The benchmark failure: 100 marbles rolling down a staircase to show that 95% ten times over is 60%. Handsome, and pointless; the number had already said it.
 
 **The name-back test.** Close the scene. Can a learner say the AI idea in terms of the object? "Cold only makes the river run in one bed. It could be the wrong bed." If all they can say is what the page looked like, it failed.
 
@@ -56,6 +56,8 @@ It runs the same for both audiences. In class, the instructor plays the scene wi
 
 **No scene ever waits behind a lock (2026-12-28).** It works on arrival. Where opening it could give away an answer, the question sits beside it as an optional guess. A scene does not freeze when its task is locked.
 
+**A section may have no comparison (2026-12-29).** Where the instructor chose none (`ANALOGIES.md`), a plain graphic or a live demonstration stands in for the scene. It still ends in Claude.
+
 **Every core section with a scene ends in Claude (2026-12-29).** A scene that leaves no question to put to Claude is a game: send it back. The prediction comes before the prompt, so the room commits before it watches. A prompt holds no client name and nothing told in confidence, and a check is a question that works whatever Claude answers. Where a client step already builds a prompt, that prompt is the one. Mechanics: MAINTAINING, *The lesson kit*.
 
 **Everything resets (2026-12-28).** Every activity and every scene carries the same circular arrow in the same corner. It works before an answer, after a lock and after the key, returns that one thing to how it first loaded, and clears its check in the outline. Session 1 has it; each other lesson gets it when it is rebuilt. Mechanics: MAINTAINING, *The lesson kit*.
@@ -64,7 +66,7 @@ It runs the same for both audiences. In class, the instructor plays the scene wi
 
 Museums hide the label under a rock because people read what they uncover. Here, the words live inside something in the scene that physically opens: the ground lifts, a drawer pulls out, a card turns over, a trunk lid rises.
 
-- **It belongs to the object.** A drawer in a desk. Never an accordion, a "Learn more" link, an info icon or a panel from nowhere. An *i* has one use, below.
+- **It belongs to the object.** A drawer in a desk. Never an accordion, a "Learn more" link, an info icon or a panel from nowhere. An *i* has one use, below. The Try it out strip and the sources list may fold; the explanation may not.
 - **The opener is a question worth asking.** "Why is the wrong answer so popular?" Not "Details".
 - **Drag it or tap it.** Dragging is the pleasure; tapping, Enter and Escape must work too. It follows the finger.
 - **The scene stays alive above.** Move the slider and something in the lift moves with it. That link is what turns text back into teaching.
@@ -79,6 +81,7 @@ If an answer can be wrong, the answer says so, and says why behind an *i*.
 - The mark sits on the thing itself: a border, a sign and an *i*. Red ✗ is wrong, green ✓ is right, amber ≈ works with a catch.
 - The *i* holds only the reason, in 40 words at most. Right answers get one too.
 - Mark only after the learner commits. Never mark an opinion.
+- Where the right move is to leave something out, print "Leave out:" beside the tick.
 
 ## 6. Craft inside the frame
 
@@ -101,7 +104,7 @@ If an answer can be wrong, the answer says so, and says why behind an *i*.
 ### Do not ship these
 Left alone, a model falls back on the same few looks, and "avoid a generic look" only swaps one for another. So they are named. Inside a frame, none of:
 
-rows of cards or tiles · an off-white panel with a thin border · pill buttons as the main interaction · numbered 01/02/03 labels · monospace captions · emoji or stock icons · glowing gradients, glass, neon on navy · a multiple-choice question with an illustration beside it · a button that makes a paragraph appear · a slider whose only effect is a different number · before-and-after toggles · confetti, points, badges · a robot, a brain, or a network of dots.
+rows of cards or tiles · an off-white panel with a thin border · pill buttons as the main interaction · numbered 01/02/03 labels · monospace captions · emoji or stock icons · glowing gradients, glass, neon on navy · a multiple-choice question with an illustration beside it · a button that makes a paragraph appear · a slider whose only effect is a different number · before-and-after toggles · confetti, points, badges · a robot, a brain, or a network of dots · a toggle switch to add or remove content · sound (not yet: too risky over Zoom; not ruled out).
 
 When a new habit appears twice, add it here.
 
@@ -141,15 +144,15 @@ Appendix sections get a word limit when their lesson is rebuilt.
 5. **Critique it cold** against section 10, as someone who did not make it.
 6. **Add the scene to the baseline** and to `scripts/test-lesson-scenes.mjs`.
 
-**Session 1 is the reference build once the instructor signs it off** (brought to the reference standard on 2026-12-29). Open it and play all nine frames before starting another lesson. The parts of a section, the rules found by playing it and the sign-off list are in `docs/design/meridian/REFERENCE.md`; `section-starter.html` beside it is a section to copy. What building it taught:
+**Session 1 is the reference build once the instructor signs it off** (brought to the reference standard on 2026-12-29). Plans may use it before then; building another lesson waits. Open it and play all nine frames before starting another lesson. The parts of a section, the rules found by playing it and the sign-off list are in `docs/design/meridian/REFERENCE.md`; `section-starter.html` beside it is a section to copy. What building it taught:
 
-- **One lesson at a time, in this order:** list the page's scenes and tasks; settle the familiar things with the instructor, three choices each; build the opening scene; build the rest; then cut and bank the words.
+- **One lesson at a time, in this order:** list the page's scenes and tasks; settle the familiar things with the instructor, three choices each, your pick first (an Accepted or Built row in `ANALOGIES.md` is settled); build the opening scene; build the rest; then cut and bank the words.
 - **Copy a frame's markup from Session 1,** then give it a new world. Never copy the world.
 - **Stage the existing answer controls.** Keep their ids, keys and minutes. The scene goes around the task, not in place of it.
 - **An older picture may be drawn into its section's new frame** (Session 1's postcard holds the old black-out task). Replacing one outright needs the instructor's yes, because the baseline names it.
 - **Look at it with the lift open and closed, at 1366 and 390 px.** Most faults were labels under controls and text over the picture, and no script caught them.
 
-Engineering: one file, no request, no storage, no gate. The shared frame and lift are `docs/design/meridian/assets/frame.js` and `frame.css`. True 3D uses the pinned three.js subset (`three.min.js`), written in by `scripts/build-scene.mjs` only on pages that ask for it with `data-engine="three"`; it adds about 570 KB, 148 KB compressed. Draw only when something changed and the scene is on screen. A scene with no WebGL still shows its text line and its lift. Mechanics: MAINTAINING, *The lesson frames*.
+Engineering: one file, no request, no storage, no gate. Draw only when something changed and the scene is on screen. A scene with no WebGL still shows its text line and its lift. The shared frame, the lift and the pinned 3D engine: MAINTAINING, *The lesson frames*.
 
 ## 10. Review checklist
 
@@ -172,26 +175,11 @@ Ask these of each scene. One "no" sends it back.
 
 ## 11. Three worked examples
 
-**The river (temperature, 2D).** A river crosses hot land and splits into six answers. The learner cools it until all 100 agree, and learns all 100 are wrong. Then they add one page of the 2026 plan and the river changes its bed. Heat spreads; a source steers. Lift: the ground itself, with a chart in the soil that follows the slider. *Why it works:* the learner reaches the goal and the goal was the mistake.
-
-**The desk lamp (context, 3D).** A dark desk, eight papers, one pool of light that holds three. Ask who inherits an account. With the wrong papers the answer is fluent and false. *Why it works:* the 3D is the idea. Light is what the model can see; everything else is truly in the dark. Lift: the desk drawer.
-
-**The staircase (compounding error, rejected).** Marbles roll down ten steps and some turn red. *Why it fails:* nothing to steer while it runs, and "0.95 ten times is 0.60" had already made the point.
+The river, the desk lamp and the rejected staircase, each with why it works or fails: `docs/design/lesson-design-sources.md`.
 
 ## 12. What this rests on
 
-| Claim | Source | Confidence |
-|---|---|---|
-| Use a source the learner knows well and explain every correspondence; show shared cause with visuals and gesture; keep both sides in view to cut load; ask for inferences once they have footing; point out the limits to prevent misconceptions | Gray and Holyoak (2021), *Mind, Brain, and Education* 15(3), 250 to 263, read in full | H |
-| Do not assume the familiar half is familiar, least of all in a mixed room | same, p. 255 | H |
-| Teaching steps that include mapping and saying where the analogy breaks down | Glynn, Teaching-With-Analogies model, summaries only | M |
-| Comparing cases beats other instruction (57 experiments), more so when the principle comes after | Alfieri, Nokes-Malach and Schunn (2013), abstract only | M |
-| Guidance can be built into what an object allows, in place of written instructions | PhET, Podolefsky and others (arXiv 1306.6544) | M |
-| A guess first makes the answer land; a sandbox without a guide is not a lesson | Case (2018); Victor (2011); Hohman and others, Distill (2020) | M |
-| No 3D without a reason; depth distorts comparison | Munzner, *Rules of Thumb* | M |
-| Interesting but irrelevant detail harms learning | Sundararajan and Adesope (2020), search extract only | L |
-| Models keep visuals simple unless asked for more, and respond to named patterns to avoid | Anthropic prompting guides for Opus 5.6 and 5.5, read 2026-12-25 | H |
-| Adults bring experience that learning should build on | Knowles; widely used, thinly tested | L |
+The sources, each with a confidence, are in the same file.
 
 **The gap.** No study was found of analogies for adults learning AI. That this works here is a design bet, `[INF 65-80%]`, from the general evidence above. The course is the test: ask students to say the idea back.
 
