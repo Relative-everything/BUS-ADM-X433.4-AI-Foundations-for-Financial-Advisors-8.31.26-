@@ -246,7 +246,7 @@ Read first: CASE.md (all of it), MAINTAINING.md (The case spine, The retrieval c
 
 Task: Draft CASE.md v5.0 as a NEW file docs/next-term/CASE-v5-draft.md. The Cole household keeps its name but becomes a mainstream pre-retiree couple. Do not touch CASE.md itself.
 
-Why: Fall 2026 evidence showed the v4 case (a ~$30M IDGT business sale) sat far above the room (several students had sent fewer than 20 prompts ever; estate jargon met silence in S1 at 1:21 and 1:24; one learner wrote the case was "far beyond anything she had met"). Every student final project this term was a mainstream planning task: risk-profile questionnaire, new-client packet, CFP study prompt, Roth conversion analysis, retirement plan, annual-review notes to CRM. The new case must serve the five case pages:
+Why: Fall 2026 evidence showed the v4 case (a ~$30M IDGT business sale) sat far above the room (several students had sent fewer than 20 prompts ever; estate jargon met silence in S1 at 1:21 and 1:24). The final projects this term were mainstream planning tasks. The new case must serve the five case pages:
   S1 onboarding intake summary + risk-profile explainer
   S2 Roth conversion client email with IRS-cited facts verified
   S3 annual-review meeting notes -> CRM tasks + follow-up email (also the S3 retrieval corpus)
@@ -449,11 +449,11 @@ Hard rules for every proposal:
 
 Evidence brief (Fall 2026, from transcripts; use it, do not re-derive it):
 - Engagement came from learner production and commitment, not from instructor-narrated cases. Peaks: S1 2:28 live co-built skill (about 14 learner turns per 10 min); S2 0:34 class co-writes a prompt (about 15); S4 0:43 Reg S-P breach-deadline poll (only learner-to-learner argument of the term); S2 0:12 advisor-fee poll then discussion (about 8); S5 productivity-study prediction. Dead zones: S1 Cole IDGT walkthrough (13.5 min); S2 portability citation chase followed by 37 min with no learner speech (final-project explanation, cost per task, benchmarks); S4 Cole anonymization walkthrough (10.8 min); S4 watermarking (24 min); S5 post-break demos (GitHub, MCP, routines) about 73% lecture.
-- S1: no student had a Claude account at 0:17; about 35 new terms; estate jargon met silence; interface tour about 27 of 169 min. Jeremiah: "show us briefly on building the skill and the plugin". Overflow pushed the S2 lesson start to minute 112.
+- S1: no student had a Claude account at 0:17; about 35 new terms; estate jargon met silence; interface tour about 27 of 169 min. The room asked to see a skill built. Overflow pushed the S2 lesson start to minute 112.
 - S2: the seven-step planning process and delegation (a stated learning objective), interview rewrite and templates got 0 minutes; nobody had read Laplace.
 - S3: no transcript; treat proposals as lower confidence.
 - S4: AI use policy homework never debriefed; hallucination risk and audit trails got little time; image real-vs-AI game drew participation; the Will Smith video drew none.
-- Students' own workflows: risk profile, new-client packet, CFP study prompt, Roth conversion, retirement plan, annual-review notes to CRM.
+- Students' own workflows: mainstream planning tasks.
 - Instructor decisions: S1 hands-on in each student's own paid account; tiers + leaderboards (LiveBench, Arena, Artificial Analysis) as one section; other vendors (ChatGPT, Gemini, Copilot, Perplexity, Grok) as one comparison section; session 0.1 becomes pre-course setup; baseline timing moves to homework 1; Laplace dropped from readings.
 
 Starting hypotheses to evaluate (accept, modify or reject each with reasons):

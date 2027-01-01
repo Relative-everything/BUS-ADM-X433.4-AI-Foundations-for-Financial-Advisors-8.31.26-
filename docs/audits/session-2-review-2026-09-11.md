@@ -583,7 +583,7 @@ F-077 | §04 | `hwText` 1617; JS 2853 to 2875 | Non-informative | Medium | H
   evidence: the scorer reads only the tiles; the paste box is never parsed (harness: verdict "Score all four elements" with text pasted); "the original is the measurement" measures nothing.
   known: S2-29.
 F-078 | §04 | whole section | Inapplicable | High | H
-  evidence: no path for a learner without three templates or an input; PR B (DW-090) is not on the tree; one learner asked exactly this in writing.
+  evidence: no path for a learner without three templates or an input; PR B (DW-090) is not on the tree.
   known: DW-090.
 F-079 | §04 | 1643 | Accuracy | Low | H
   evidence: "Your discernment statement predicted ..." after D4 dropped the clause.

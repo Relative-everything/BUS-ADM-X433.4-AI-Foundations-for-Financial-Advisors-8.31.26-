@@ -7,8 +7,8 @@ that comes out of it is `instructor-notes/session-3-teaching-aid.pdf`.
 ## 0. The premise, the room, and the dose
 
 **The room.** Eight learners, six who speak, three with no client meeting to apply this to,
-self-reported fewer than twenty prompts ever and two to three out of ten on competence. One learner
-wrote after Session 1 that the case was beyond her.
+self-reported fewer than twenty prompts ever and two to three out of ten on competence. Session 1's
+case sat above the room.
 
 **The measured failure.** Session 1: 2 of 17 interactions demonstrated by the instructor, 0
 executed by a learner. Session 2: 3 whole-room commitments in 178 minutes, 0 silent-work intervals,
@@ -51,8 +51,8 @@ and the four checks were listed in the correct order top to bottom. A learner ha
 commit to and the answer was on the screen. **Changed (FF-019):** the checks render in a fixed
 scrambled order with a letter each; the room says four letters; the instructor clicks the room's
 order; the key is C A D B. **Changed (FF-006, FF-028):** the objective is printed on the page in
-the run sheet's words, and one sentence says who the Coles are, with no figure in it, for the
-learner who said the case was beyond her.
+the run sheet's words, and one sentence says who the Coles are, with no figure in it, for
+anyone new to the case.
 
 **Exposed to.** Opening on administration (S2: 9.7 minutes of Canvas before any content; 22.1
 minutes of administration in total). The page cannot fix that. The aid's step 1 is one sentence,

@@ -349,7 +349,7 @@ NODE_PATH=$(npm root -g) node scripts/build-handouts.mjs --pdf
 
 `--check` runs in the pre-push gate and fails when a `.htm` or `.pdf` is older than its
 `.md` (`instructor-notes/handouts.json` keeps the hash each PDF was printed from, and its
-page count). `session-3-notetaker-pipeline.htm` is a one-off demonstration with no `.md`.
+page count).
 
 ## Change-folder checks, and jsdom
 

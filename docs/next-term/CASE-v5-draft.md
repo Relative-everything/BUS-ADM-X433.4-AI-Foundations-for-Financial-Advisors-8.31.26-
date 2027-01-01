@@ -12,7 +12,7 @@
 
 **Never the assignment substrate** (PEDAGOGY §5.5). Students build their own work on their own recurring tasks with their own synthetic data.
 
-**Audience fit** (PEDAGOGY §5.3.7, §13.2 R9). Version 5.0 replaces the v4 household (a business owner selling a large company to a trust) with a household the least experienced student in the room could plausibly serve within a year: two W-2 earners in their late fifties, about $2,450,000 of investable assets, a mortgage, two children, and an aging parent. The planning questions it raises are the ones the Fall 2026 students brought to their own final projects: a risk profile, a new-client intake, a Roth conversion, a retirement income plan, annual-review notes to a CRM.
+**Audience fit** (PEDAGOGY §5.3.7, §13.2 R9). Version 5.0 replaces the v4 household (a business owner selling a large company to a trust) with a household the least experienced student in the room could plausibly serve within a year: two W-2 earners in their late fifties, about $2,450,000 of investable assets, a mortgage, two children, and an aging parent. The planning questions it raises are mainstream ones: a risk profile, a new-client intake, a Roth conversion, a retirement income plan, annual-review notes to a CRM.
 
 **Confidence labels.** Every external fact (a tax parameter, a benefit rule, a statutory figure) carries **[H]** verified against a fully read primary or first-party source in the build that dated this file, **[M]** confirmed from a primary-domain search excerpt or a fully read secondary source, or **[L]** weakly sourced. Unverifiable figures are marked `[UNVERIFIED — needs source]` rather than filled in. Household figures (balances, salaries, dates of birth) are synthetic by construction and carry no label.
 

@@ -90,15 +90,11 @@ Zero of seventeen. Not zero of one. The card sorts did not fire. The commit-firs
 fire. The sliders did not fire. A complexity theory has to explain why the *easy* interactions also
 produced zero, and it cannot.
 
-The variable that does explain it is in your own email to a learner, recorded at
-`audit/AUDIT-2026-09-07.md:239`: the site is "his version of slides, a visual aid that need never be
-opened and is not to be worked through independently."
+The variable that does explain it is your stated model of the site: a visual aid, not something to
+be worked through independently.
 
 That is a coherent delivery model. It is simply incompatible with a page carrying seventeen
-"Work along" gates. `audit/AUDIT-2026-09-07.md:250` named the contradiction eleven days ago:
-
-> "every 'Work along' line on Session 2's page addresses a learner who has been told she need not
-> do it."
+"Work along" gates. `audit/AUDIT-2026-09-07.md` §2.6 named the contradiction eleven days ago.
 
 Session 3 carries seventeen of those gates.
 
@@ -588,11 +584,9 @@ learner-doing. If those timers ran as written, the core could not fit its own ey
 reserve the run sheet calls generous is the gap between what the page asks for and what the room has
 ever done.
 
-**On DW-100, which connects to the only student feedback the course has.** Learner B wrote after
-Session 1 that the case was "far beyond anything she had met." The 2026-09-13 pass then deleted this
+**On DW-100.** Session 1 showed that the case sat above the room. The 2026-09-13 pass then deleted this
 page's household restatement, leaving the injected modal as the sole explanation. That is a
-defensible edit made for length, and it moved in the opposite direction from the one piece of
-learner evidence on file. It is not fixable by Monday. **It belongs in the run sheet instead**: open
+defensible edit made for length, and it moved in the opposite direction from the evidence on file. It is not fixable by Monday. **It belongs in the run sheet instead**: open
 the Case facts panel once, unprompted, at 6:19, and say in two sentences who the Coles are.
 
 ### 6.3 The handback's sixteen flags
@@ -858,7 +852,7 @@ proves it landed.
 | B2 | RUNSHEET | Write the B4 slot: open the Session 2 page, set depth to +Standard, run the sorter, reveal the key, two minutes on steps 2 and 4 | `instructor-notes/session-3.md` | A5, B1 | 20 | BUILDABLE | Slot present at 7:36 |
 | B3 | VERIFY | Confirm the seven-step objective's exact wording against the syllabus PDF. The string F15 quotes appears nowhere in the repository. | syllabus | — | 5 | **JARED** | Wording recorded in the ledger |
 | B4 | CANVAS | Post the §7.1 corrections in writing, plus the exact Session 4 reading list | Canvas | — | 15 | **JARED** | Post visible |
-| B5 | CANVAS | Announce the standing pre-class support window, 5:45 to 6:00 PT, every week. Session 2 spent its whole break on one learner's screen-share. | Canvas | — | 5 | **JARED** | Post visible |
+| B5 | CANVAS | Announce the standing pre-class support window, 5:45 to 6:00 PT, every week. Session 2 spent its whole break on tech support. | Canvas | — | 5 | **JARED** | Post visible |
 | B6 | RECORDS | Close the eight stale register rows of §6.1 in one commit with dated notes | `docs/deferred-work.md` | — | 30 | BUILDABLE | Rows read closed; notes name the manual-pass commit |
 | B7 | PAGE | DW-053: re-record A8's `session-3` minority from 15 to 3 | `scripts/editorial-baseline.json` | — | 5 | BUILDABLE | `node scripts/test-editorial-regions.mjs` green |
 | B8 | CANVAS | Resolve the Part 1 due-date contradiction **in the syllabus and Canvas only**. Do not add a date to any page (§7.4). | syllabus, Canvas | — | 15 | **JARED** | One date, stated once, off-site |
@@ -873,7 +867,7 @@ proves it landed.
 | C1 | RUNSHEET | Name reverse prompting aloud at §10 and A2. Fifteen seconds; discharges F17, which is a delivery failure against a complete Session 2 core section, not a build gap. | 5 | BUILDABLE |
 | C2 | RUNSHEET | Write the three non-advisors a parallel instruction for §06, §07 and §11: run the workflow against a recurring task they do have, not a client meeting. Three of eight cannot apply an advisor workflow and no audit has addressed it. | 25 | BUILDABLE |
 | C3 | RUNSHEET | Name Wolfram at §01 and Kitces at §06 aloud. Converts an assertion into evidence for an audience trained to ask for it. **Do not** add Morningstar or the 4 Ds: neither is a Session 3 reading and both are unverified sources (§3.2). | 10 | BUILDABLE |
-| C4 | RUNSHEET | Open the Case facts panel once, unprompted, at 6:19 and say in two sentences who the Coles are. DW-100: the household restatement was deleted on 09-13 and the modal is now the only explanation on the page, against the one piece of learner feedback on file. | 5 | BUILDABLE |
+| C4 | RUNSHEET | Open the Case facts panel once, unprompted, at 6:19 and say in two sentences who the Coles are. DW-100: the household restatement was deleted on 09-13 and the modal is now the only explanation on the page, against the evidence that the case sat above the room. | 5 | BUILDABLE |
 | C5 | RECORDS | **DW-117: record the divergence, do not propagate.** Removing Shift+U from Session 3 turns V8 and the DOM override line red and costs you the one-key reveal on a 17-gate page. Write the decision into the register. | 10 | JARED |
 
 ### Group D: after the session

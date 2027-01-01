@@ -139,8 +139,6 @@ repository, the register row it names holds that change.
 21. **Instructor PDFs.** Before printing a teaching aid or the rule key, run
     `node scripts/build-handouts.mjs --check`. Each `.htm` and `.pdf` is built
     from its `.md`; if a line says STALE, run the script with `--pdf`.
-    `session-3-notetaker-pipeline.htm` has no `.md` and describes the page
-    before the December 2026 rebuild: use it only as a dated demonstration.
 
 22. **Browser reads still open.** In
     `docs/changes/2026-12-07-semester-overhaul/browser-read-results.md`, four
