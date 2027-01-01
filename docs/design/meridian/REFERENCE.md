@@ -17,6 +17,21 @@ Session 1 was brought to this standard on 2026-12-29. Whether it is signed off a
 
 A page has one opening scene marked `data-signature`, then its sections, then a closing scene that asks for every idea back and a written check with a key in parts.
 
+## A page, in order
+
+| # | Part | In Session 1 |
+|---|---|---|
+| 1 | Top bar: version picker (Core, Standard, Advanced, Appendix), Class view, the side panel button | Yes |
+| 2 | Opening scene, its first control on the first screen | Yes: the river |
+| 3 | Bridge: a few one-pick items on earlier sessions, asking about the earlier object as well as the term (PEDAGOGY 3.15). It follows the whole opening module, never sits ahead of it or inside it (PEDAGOGY 3.4) | No. First built in Session 2 |
+| 4 | The session's client: about ten lines and one question, from `CLIENTS.md` | Yes: Frances Doyle |
+| 5 | Core sections, each as in the table above. Two to four of them end in a named piece of the client's answer, and the full answer opens at the last piece (PEDAGOGY 5.8) | Yes. Session 1 is the exception on the last point: its one sum is worked in section 01 |
+| 6 | The named discussion, one step at a time (rule 8) | Yes: the curtain |
+| 7 | Closing scene and the written check, which ask the client's answer back | Yes: the shelf |
+| 8 | Appendix sections, added from the picker | Yes |
+
+A section the instructor chose to teach with no comparison (`ANALOGIES.md` says so) has a plain graphic or a live demonstration in row 2 of the section table. Its graphic is entered in `scripts/scenes-baseline.json` as a `picture:`, not a `frame:`, on the instructor's word like any other entry; `verify-scenes` fails it as a frame. Session 1 has none.
+
 ## Rules learned on Session 1
 
 Each of these was a fault found by playing the page, not by reading it.
@@ -32,7 +47,7 @@ Each of these was a fault found by playing the page, not by reading it.
 9. **The result leads with the answer.** The worked figure first; the full table of reasons in a fold.
 10. **A cause is the right cause.** Before a line says "the reason is", check it against what the scenes showed. Session 1 once blamed the sampler for a false answer that its own river gave with no randomness at all.
 11. **A sentence says no more than its source.** A pull line is a claim. If the paper says "rewards guessing", the line does not say "confident tone is the output of the scoring rule".
-12. **Each Try it out line asks its question,** and its fallback is a captured run with model and date, or is labelled illustrative.
+12. **Each Try it out line asks its question,** and its fallback is a captured run with model and date, or is labeled illustrative.
 13. **American spelling, plain numbers** ("1 point", not "1.0 point"), one `main` landmark, headings in order.
 
 ## Signing a lesson off
@@ -43,8 +58,8 @@ Run these from the repository root with `NODE_PATH=$(npm root -g)`. All pass, or
 |---|---|
 | `node scripts/test-reference.mjs session-N` | As each scene opens, none of its labels covers another at 390, 720, 860, 1024, 1140, 1200 and 1366 px, lift shut and open; the first control is on the first screen. Not measured: a finished scene, Class view |
 | `node scripts/verify-scenes.mjs` | Every scene is in place and the words in view are under the cap |
-| `node scripts/test-lesson-scenes.mjs` (alone) | Each scene plays by mouse, touch and keyboard, and without WebGL. **Session 1 only today** |
-| `node scripts/test-marks.mjs`, `test-reset.mjs` | Every answer is marked right or wrong with a reason; every reset restores the start. `test-marks` is **Session 1 only today** |
+| `node scripts/test-lesson-scenes.mjs session-N` (alone) | Each scene plays by mouse, touch and keyboard, and without WebGL. **Holds Session 1's frames only today: any other lesson fails until its own are added** |
+| `node scripts/test-marks.mjs session-N`, `test-reset.mjs` | Every answer is marked right or wrong with a reason; every reset restores the start. `test-marks` **holds Session 1's answers only today: any other lesson fails until its own are added** |
 | `node scripts/test-tryit.mjs`, `verify-tryit-register.mjs` | Every core section has its strip, and every strip its row |
 | The full gate in `MAINTAINING.md` | Nothing else moved |
 
@@ -59,10 +74,13 @@ Left to the instructor: a real phone, a Zoom share, each prompt in a signed-in C
 
 ## Starting the next lesson
 
+Planning may start now. Building waits for the instructor's sign-off of Session 1 (`docs/deferred-work.md`, *Start here*).
+
 1. Read `LESSON-DESIGN.md` in full, then play Session 1 to the end.
-2. Settle each scene with the instructor: three familiar things, your pick first.
+2. Settle each scene that has none with the instructor: three familiar things, your pick first. A row marked Accepted or Built in `ANALOGIES.md` is settled. Each lesson's opening scene is not.
 3. Give the lesson the kit first; the starter will not run without it. Add the page to `LESSONS` in `build-lesson-kit.mjs`, put the `KIT` fence where Session 1 has it, and bring over Session 1's helper block (`$`, `el`, `mark`, `setEmpty`, `stdShow`, `pickRow`, `OTHER`) and its `Fresh.page` line. An older lesson's own `pickRow` draws no marks: replace it.
 4. Copy `section-starter.html` once per section. Rename the ids, fill the six `data-` lines, add the sources fold, and put the same row in `ANALOGIES.md`.
 5. Draw the scene. Copy a frame's wiring from Session 1 and never its world.
-6. Add the lesson to `WANT` in `test-tryit.mjs` and `test-picker.mjs`. `test-lesson-scenes.mjs` and `test-marks.mjs` open Session 1 only: extend both to the new lesson before trusting a pass. A new scene enters `scenes-baseline.json` on the instructor's word only.
-7. Run the sign-off list above.
+6. Add the lesson to `WANT` in `test-tryit.mjs` and `test-picker.mjs`. `test-lesson-scenes.mjs` and `test-marks.mjs` hold Session 1's expectations only, and fail when run with another lesson's name: extend both to the new lesson before trusting a pass. A new scene enters `scenes-baseline.json` on the instructor's word only.
+7. Write the lesson's run sheet in `instructor-notes/` with the page: where the room predicts, when to switch to Class view, when to reset.
+8. Run the sign-off list above.

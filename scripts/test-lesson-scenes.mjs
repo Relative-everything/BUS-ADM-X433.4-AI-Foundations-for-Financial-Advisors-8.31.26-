@@ -15,7 +15,11 @@ import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const { chromium } = createRequire(import.meta.url)('playwright');
-const REPO = join(dirname(fileURLToPath(import.meta.url)), '..'), URL_ = 'file://' + join(REPO, 'session-1/index.html');
+/* A lesson may be named (`session-2`, with or without a mode). The frames and figures below are Session 1's, so any
+   other lesson fails here until its own are added: a pass must never mean "not opened". */
+const ARGS = process.argv.slice(2), LESSON = ARGS.find((a) => /^session-/.test(a)) || 'session-1';
+if (LESSON !== 'session-1') { console.log(`FAIL  test-lesson-scenes holds the frames and expected figures for session-1 only. ${LESSON} has none here: add its frames to scripts/test-lesson-scenes.mjs before trusting a pass.`); process.exit(1); }
+const REPO = join(dirname(fileURLToPath(import.meta.url)), '..'), URL_ = 'file://' + join(REPO, LESSON, 'index.html');
 let n = 0, bad = 0; const say = (ok, m) => { n++; if (!ok) { bad++; console.log('FAIL  ' + m); } };
 const GL = ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'];
 const T = {
@@ -82,6 +86,8 @@ async function run(b, mode) {
     say(!errs.length, mode + ' ' + part + ': ' + errs.join('; ')); await c.close();
   }));
 }
-const only = process.argv[2], modes = only ? [only] : ['mouse', 'phone', 'keys', 'flat'];
+const ALL = ['mouse', 'phone', 'keys', 'flat'], only = ARGS.find((a) => !/^session-/.test(a));
+if (only && !ALL.includes(only)) { console.log(`FAIL  test-lesson-scenes does not know "${only}". Use a lesson (session-1) or one of: ${ALL.join(', ')}.`); process.exit(1); }
+const modes = only ? [only] : ALL;
 await Promise.all(modes.map(async m => { const b = await chromium.launch({ args: m === 'flat' ? ['--disable-gpu', '--disable-3d-apis'] : GL }); await run(b, m); await b.close(); }));
-console.log((bad ? 'FAIL  ' : 'PASS  ') + (n - bad) + ' of ' + n + ' frame checks'); process.exit(bad ? 1 : 0);
+console.log((bad ? 'FAIL  ' : 'PASS  ') + (n - bad) + ' of ' + n + ' frame checks on ' + LESSON); process.exit(bad ? 1 : 0);

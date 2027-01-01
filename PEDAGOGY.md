@@ -1,6 +1,6 @@
 # PEDAGOGY.md
 
-**Version 3.0 · 2026-12-25 · Jared Winkers**
+**Version 3.7 · 2026-12-29 · Jared Winkers**
 Instructional design standard for the lesson artifacts and course materials of BUS ADM X433.4, *AI Foundations for Financial Advisors* (UC Berkeley Extension), and for any course built on the same method. Read this file in full before building, editing or auditing any lesson file.
 
 Version 2.0 folds in everything learned building the repo (August to October 2026) and teaching the Fall 2026 cohort (five sessions, transcripts of Sessions 1, 2, 4 and 5, two formal audits, the Canvas export, and the post-term debrief). Where v1.0 was a design hypothesis, v2.0 marks which parts survived contact with a live room and which did not.
@@ -94,7 +94,7 @@ Each is stated with its reason, because a principle understood can be applied to
 
 **3.3 Prediction beats presentation, and the gap must be visible.** A prediction component that does not render the discrepancy graphically has thrown away most of its effect (Kim, Reinecke & Hullman 2017).
 
-**3.4 Space and call back.** Each session after the first opens with retrieval on prior material (Cepeda et al. 2006). Session 2 reaches back one session across the 14-day gap; Sessions 3 onward carry at least one item from two or more sessions back. *Fall 2026:* the retrieval bridge was designed but not run in Session 2 (audit F02). A designed callback that is skipped is worth nothing; it belongs in core, not appendix.
+**3.4 Space and call back.** Each session after the first runs retrieval on prior material straight after its opening module (Cepeda et al. 2006; the placement is the instructor's, 2026-12-29: the opening module runs whole, then the look-back questions. Before then this line said a session opens with retrieval). Session 2 reaches back one session across the 14-day gap; Sessions 3 onward carry at least one item from two or more sessions back. *Fall 2026:* the retrieval bridge was designed but not run in Session 2 (audit F02). A designed callback that is skipped is worth nothing; it belongs in core, not appendix.
 
 **3.5 Interleave domains; flag violations rather than reordering.** Interleaving forces strategy *selection* (Rohrer, Dedrick & Stershic 2015). In a short single-subject course it operates within sessions across the professional domains the case touches.
 
@@ -116,7 +116,7 @@ Each is stated with its reason, because a principle understood can be applied to
 
 **3.14 Coverage is the binding constraint: cut before you add.** *New in v2.0.* Session 2 delivered 6 of 17 sections, about 49 of 150 allocated minutes and 0 of 19 designed interactions; the lesson file opened at minute 112 because Session 1 overflowed (H, audit). More material does not fix that; less material in core does. Every proposal to add content names what leaves core first. This now covers words in view as well as minutes (§4).
 
-**3.15 Teach the new through the known, by hand.** *New in v3.0. This is the through-line of the course.* Every core section ties one AI idea to one familiar thing, and the learner operates the familiar thing until the AI idea is obvious.
+**3.15 Teach the new through the known, by hand.** *New in v3.0. This is the through-line of the course.* Every core section ties one AI idea to one familiar thing, and the learner operates the familiar thing until the AI idea is obvious. One exception (2026-12-29): where the instructor chose no comparison for a section, and `ANALOGIES.md` marks its row so, a plain graphic or a live demonstration stands in, with a task an answer can be wrong on and a Try it out.
 
 *Why.* An abstract idea has nowhere to land in memory unless something already there holds it. A familiar source gives it a place, and working the source by hand, with the outcome changing under the hand, is what fixes the match between the two. A learner told that low temperature gives consistent answers will forget it. A learner who cooled a river until all 100 answers agreed, and then found all 100 were wrong, has a picture to think with.
 
@@ -147,12 +147,12 @@ Each is stated with its reason, because a principle understood can be applied to
 | Class block | 180 min | Fixed by institution |
 | Mid-session break | 10 min, posted as a clock time | Break spent on 1:1 tech support in S2; protect it |
 | Allocated instructional minutes | 150 | 10 break, 20 reserve for transition, failure, overrun |
-| **Core minutes (v2.0)** | **About 60; Session 5 about 45** | S5 presentations take about 105 min. Core includes the client section, retrieval bridge, named discussion, objective and closing check |
+| **Core minutes (v2.0; restated 2026-12-29)** | **Near 60 is the aim; Session 5 about 50. A longer core that holds together is preferred to a shallow 60. A planned time is a round ten** | S5 presentations take about 105 min. Core includes the client section, retrieval bridge, named discussion, objective and closing check. The instructor, 2026-12-29: "i want it near 60", "id rather have a longer core that is cohesive than a shallow core at 60 minutes", "just say 60 or 70 minutes or round to nearest 10". Each rebuild plan states its own round figure. The advanced sections are planned as taught: the class is three hours. Session 5 read about 45 before the round-ten rule |
 | **Appendix minutes (v2.0)** | **Uncapped, depth-tiered** | The instructor selects live up to the 150 allocated; reported separately from core (EDITORIAL D15) |
 | **Client section (v3.2)** | **About 10 min, every session, inside the lesson, after the main scene** | §5.0. Ten bullets, one question, the learner's answer first |
-| Retrieval bridge | About 4 min, 4 ungraded one-pick items, Sessions 2+, in core; from Session 3 at least one item from two or more sessions back | Skipped in S2 when it sat outside core |
+| Retrieval bridge | About 4 min, 4 ungraded one-pick items, Sessions 2+, in core, straight after the opening module (§3.4); from Session 3 at least one item from two or more sessions back | Skipped in S2 when it sat outside core |
 | **Named discussion block (v2.0)** | **15 to 20 min, one per session, in core** | All six sat in the appendix in Fall 2026; zero ran in S1 or S2 |
-| **Scenes (v3.0)** | **One steerable scene per core section, tied to a familiar thing; one of them is the signature scene and opens the lesson.** Discussions, worksheets and administrative sections only where a scene sharpens them | §3.15, §3.16. A signature scene fills its frame; the others may be smaller |
+| **Scenes (v3.0)** | **One steerable scene per core section, tied to a familiar thing; one of them is the signature scene and opens the lesson.** A section marked No comparison in `ANALOGIES.md` carries a plain graphic or a live demonstration in place of the scene (§3.15). Discussions, worksheets and administrative sections only where a scene sharpens them | §3.15, §3.16. A signature scene fills its frame; the others may be smaller |
 | **Words in view (v3.0)** | **Capped per page in `scripts/scenes-baseline.json`; a first rebuild cuts 50 to 60%**, folds and lifts closed, with the meaning kept in the lift and every cut line saved in `docs/content-bank/` | §3.14, §3.17. Text had grown back after every past cut |
 | **Baseline (v3.0)** | **Scenes and word caps change only on the instructor's instruction** | A scene may fold behind a visible opener. It may not disappear |
 | Student-completed interactions | One task per section, core and appendix; **at least 6 in core (v2.0)**; no upper band | No section at zero, and a core-only run still produces. Applies to lessons, not the hub or the change record |
@@ -166,7 +166,7 @@ Each is stated with its reason, because a principle understood can be applied to
 | Split-the-room trigger | Rating-scale mean < 3.5, max 2 per session | Designed for N=20; under review for N≈8 (§15) |
 | Section gating | NONE, removed course-wide | §1.10, §13.2 R1 |
 | Instructor override | Shift+U, one-way, labeled in the top bar | Findable by a substitute |
-| **Case page (v2.0)** | **One per session, 20 to 30 min of student work, visually distinct from lessons** | §5.6 |
+| **Case page (v2.0)** | **Retired 2026-12-28. No separate case pages: the session's client sits inside the lesson** | §5.6 |
 | **Final-project presentation slot (v2.0)** | **8 min talk + 2 min builder response + 3 min questions** | 0 of 7 met the old 5 to 6 min |
 | **Fact re-verification (v2.0)** | **Week before each session, against FACTS.json sources** | Four Claude models launched in five weeks of fall 2026 |
 | **Assignment rubric shape (v2.0)** | **About 80 points binary checklist + about 20 points one anchored judgment (3 written levels)** | §10 |
@@ -231,7 +231,7 @@ Full specs and code are in the skill's `component-bank.md`. Selection rules:
 ## 7. HTML build standard
 
 - One self-contained file per page, inline styles and scripts, plain functions, editable in a text editor. *(v3.0)* One library is allowed, three.js, pinned, written into the page by `scripts/build-scene.mjs` and only on a page with a true 3D scene. It makes no request, so §1.8 holds. No other framework.
-- Core/appendix architecture (§3.13): appendix sections carry `data-tier` (foundational, standard, advanced), a depth filter at the top of the page, gold links from core and back-links from appendix. Appendix counts and minutes are generated, never hand-typed.
+- Core/appendix architecture (§3.13): appendix sections carry `data-tier` (foundational, standard, advanced), a depth filter at the top of the page (in a rebuilt lesson, the version picker of §3.13), gold links from core and back-links from appendix. Appendix counts and minutes are generated, never hand-typed.
 - No section gating; reveal controls plus Shift+U, which also opens every lift. A scene is never gated, blurred or hidden behind an answer: only its outcome waits for the learner's move (v3.0).
 - Accessibility: keyboard-reachable interactions, visible focus, semantic controls, sufficient contrast, non-color success indicators.
 - Inline H/M/L chips on every factual claim, keyed to the generated footer. Volatile facts cite their FACTS id.
@@ -244,7 +244,7 @@ Full specs and code are in the skill's `component-bank.md`. Selection rules:
 
 ## 8. Verification battery
 
-**Run programmatically before delivery. Never verify by inspection. Scripts are evidence, not verdict: report what each check proves and what remains unverified.**
+**Run programmatically before delivery. Never verify by inspection. Scripts are evidence, not verdict: report what each check proves and what remains unverified.** For a rebuilt lesson the sign-off list in `docs/design/meridian/REFERENCE.md` is the full set (marks, reset, Try it out and its register, the reference test, then the full gate); the table below is the floor.
 
 | Check | Method | Pass condition |
 |---|---|---|
@@ -315,7 +315,7 @@ Select topics on one criterion: the room will actually divide. Ship a predicted 
 
 A zero delta is a finding. **The discussion lives in core** (§4); in Fall 2026 all six were appendix and none ran in S1 or S2.
 
-### 9.6 Opening: case first (v2.0)
+### 9.6 Opening: scene first (v2.0; retitled 2026-12-29)
 
 *(2026-12-28: the signature scene comes first and never waits for an answer. Everyone still writes down what it will do; the page asks and does not hold the scene back.)* The cold-open ritual ("paste your last prompt") is superseded by the case opener (§3.12): it was missed in two of two audited sessions, and the instructor finds the case opener easier to run consistently. The structural rule stays: **everyone contributes in writing, a minority speaks.** Written commitment gets 100% participation in minutes; verbal round-robin does not scale and invites status ladders.
 
@@ -363,7 +363,7 @@ The lesson files and Canvas are one system. Check these every build.
 **12.5 Deliverable formats.** Curriculum artifacts ship as files. Analysis stays in chat unless longer than about a page. Copy-paste prompts ship as Markdown, never .docx (smart-quote corruption).
 
 **12.6 Claude Code execution rules (v2.0).**
-- Single-threaded; no subagent fan-out (a multi-agent run exhausted the monthly spend limit).
+- Single-threaded; no subagent fan-out (a multi-agent run exhausted the monthly spend limit). One exception (2026-12-29): one fresh reviewer that did not build the work is required for a finished lesson and allowed for other finished work; no other subagent unless the instructor asks (`docs/design/meridian/REFERENCE.md`).
 - Multi-phase work runs from **one kickoff prompt plus a runbook** saved to the repo, autonomous to completion, with `PROGRESS.md` and `DECISIONS.md` as the resume and audit trail. Never five prompts in succession.
 - One branch per run; never commit to `main`; Jared merges.
 - Validator baselines move only on explicit instruction.
@@ -434,6 +434,8 @@ Append-only. Never delete an entry; supersede it with a newer dated one.
 | 2026-12-28 | **The core sections solve the client, two to four steps a session** (§5.8) | Instructor decision: each client simple, and each step a skill of the core lesson, ending in a prompt good enough to answer the question |
 | 2026-12-29 | **Every scene is followed by a Try it out in the learner's own Claude** (§3.18, §4, `LESSON-DESIGN.md` §4) | Instructor decision: the lessons must not turn into mini games, and feedback asked for more live Claude time. Session 1's core runs about 70 minutes with it |
 | 2026-12-29 | **The page's minutes count the live steps** (§4) | Instructor decision (golden-reference plan, step 17; D-618). A reader plans on what the page says, and 60 was not what the hour took. Session 1 reads 71, 104 and 113. Closes DW-362 |
+| 2026-12-29 | **The look-back questions follow the whole opening module** (§3.4, §4) | Instructor decision on a card. The opening scene is what a learner meets on arrival (§3.12); a quiz ahead of it or inside it breaks the scene |
+| 2026-12-29 | **Core minutes: near 60 is the aim, a cohesive longer core beats a shallow 60, times in round tens** (§4) | Instructor decision, typed. The class is three hours and the advanced sections are almost certainly taught |
 
 ### 13.2 Rejected and reversed: do not re-propose
 
@@ -453,7 +455,7 @@ Append-only. Never delete an entry; supersede it with a newer dated one.
 | **R12** | Named discussions placed in the optional appendix | Zero ran in S1 or S2 |
 | **R13** | A full session dedicated to other AI vendors | Breadth caused the S1 overload; one comparison section instead |
 | **R14** | The Claude interface feature tour as Session 1 core, demonstrated to a room without accounts | About 27 minutes of tour inside a 41-minute walkthrough (0:31 to 1:12) with no learner turns; moved to the self-paced setup page |
-| **R15** | Multi-agent fan-out in Claude Code | Exhausted the spend limit |
+| **R15** | Multi-agent fan-out in Claude Code | Exhausted the spend limit. One fresh reviewer per finished lesson is not fan-out (§12.6) |
 | **R16** | 5 to 6 minute final-project presentations | 0 of 7 complied; 8 minutes adopted |
 | **R17** | Pasting a sequence of phase prompts into Claude Code | Replaced by one kickoff plus runbook |
 | **R18** | A separate presenter view | One view for the room and the student (2026-11-29). *Amended 2026-12-28:* class view is a switch on the same page |
@@ -475,6 +477,9 @@ Append-only. Never delete an entry; supersede it with a newer dated one.
 | 3.2 | 2026-12-28 | §5 rewritten for five short clients: one source, one domain each, no chain, no case pages. §3.12, the §4 client row, §8 and §12.3 follow it. One §13.1 entry; §15 items 3 and 10 closed. No section renumbered. |
 | 3.3 | 2026-12-28 | §3.13: in a rebuilt lesson the appendix control is a picker in the top bar that can add one section at a time. Nothing else changed. |
 | 3.4 | 2026-12-28 | New §5.8: the core sections solve the client in steps. §5.0 allows 8 to 10 bullets. One §13.1 entry. No section renumbered. |
+| 3.5 | 2026-12-29 | Records what 2026-12-29 added without a row: §3.18 (every core section with a scene ends in a Try it out), the §4 Try it out row (minutes count the live steps; Session 1 reads 71) and two §13.1 entries. Stale lines corrected, and no rule changed but one exception added to §12.6: this header, the §4 case page row (retired), the §9.6 title, the §7 picker clause, the §8 pointer to the reference sign-off list, §12.6 and R15 (one fresh reviewer), §15 item 9. No section renumbered. |
+| 3.6 | 2026-12-29 | One exception, on the instructor's word: a section marked No comparison in `ANALOGIES.md` carries a plain graphic or a live demonstration in place of the scene, with a task an answer can be wrong on and a Try it out (§3.15, §4 Scenes row). Six sections are marked so today. D-641. |
+| 3.7 | 2026-12-29 | Two of the instructor's planning answers: the look-back questions follow the whole opening module (§3.4, §4 bridge row), and the §4 core minutes row is restated (near 60 as the aim, a longer core that holds together over a shallow 60, planned times in round tens, Session 5 about 50, advanced sections planned as taught). D-642, D-643. |
 
 ---
 
@@ -490,5 +495,5 @@ Do not treat any of these as settled; ask before acting on them.
 6. **Confidence-label read-aloud.** Amended to once per body block (§9.2); never observed live in Fall 2026. Validate next term.
 7. **Poll decision rules.** Designed but rarely fired; record which fire next term and prune.
 8. **Student sentiment evidence.** Fall 2026 evaluations, typed polls and chat exports were not in the evidence set; "Session 1 was too advanced" rests on instructor recall. Collect them next term.
-9. **Skill alignment.** The interactive-lesson-builder skill's `pedagogy.md` (v3.1) diverges from this file on the cold open, discussion placement, poll quota and timing semantics. Either update the skill to defer to the repo's `PEDAGOGY.md` on course parameters, or keep both and let §0 precedence decide.
+9. **Skill alignment.** *(Restated 2026-12-29.)* The interactive-lesson-builder skill defers to this repository ("the host wins"), and its own references were last distilled on 2026-12-25. They do not know the Try it out, right and wrong marks, the reset, the version picker, class view, one client per session or `REFERENCE.md`, and they still carry the cold open, a course-long case and 150 minutes as defaults. Until the skill is updated, read the repository's files, not the skill's references (register row DW-385).
 10. **Spoiler covers.** v1.0's open item: reveal controls plus Shift+U have served without them. *Closed 2026-12-28:* no case page is left to need one.

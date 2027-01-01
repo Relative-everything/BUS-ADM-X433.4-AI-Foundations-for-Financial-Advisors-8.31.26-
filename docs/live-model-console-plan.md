@@ -1,3 +1,5 @@
+> **Note, 2026-12-29.** Where this record says "projector": the course is taught from a desktop over a Zoom screen share. No projector check is ever needed.
+
 # Implementation plan: a bring-your-own-key live model console in Sessions 0.1 and 1
 
 > **Addendum, 2026-10-16.** The console now takes a Claude API key as well as a

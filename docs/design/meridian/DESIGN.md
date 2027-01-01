@@ -1,32 +1,32 @@
 # Meridian: the visual system
 
-Meridian is the visual system for the BUS ADM X433.4 course site: twelve self-contained lesson and case pages that are taught live over a Zoom screen share and then used by students as reference. Build every page from these rules.
+Meridian is the visual system for the BUS ADM X433.4 course site: eight self-contained pages (the home page, the changelog and six lessons) whose five class lessons are taught live over a Zoom screen share and then used by students as reference. Build every page from these rules.
 
 ## Principles
 
 - **One view.** The page the instructor shares is the page students work in. There is no separate presenter page and no dark theme. A **class view** button switches the same page to larger type, large answer tiles and fewer small notes (instructor decision, 2026-12-28). Dark text on a light ground is the more legible polarity, so `ink` on `page` is the only reading surface.
-- **Colour is a cue, so ration it.** Each role colour has one job. Everything else is `ink`, `muted` and `chart-context`.
-- **Text is dark, colour is in fills.** Shared screens compress colour detail. Set prose, labels and chart values in `ink` or `muted`. Put role colour in backgrounds, bars and glyphs. Role text colours appear only on their own tint.
-- **Never hue alone.** Every state has a shape or a letter as well as a colour: the EvidenceChip dot, the EarnedCheck glyph, a bold lead-in on a callout.
+- **Color is a cue, so ration it.** Each role color has one job. Everything else is `ink`, `muted` and `chart-context`.
+- **Text is dark, color is in fills.** Shared screens compress color detail. Set prose, labels and chart values in `ink` or `muted`. Put role color in backgrounds, bars and glyphs. Role text colors appear only on their own tint.
+- **Never hue alone.** Every state has a shape or a letter as well as a color: the EvidenceChip dot, the EarnedCheck glyph, a bold lead-in on a callout.
 - **Structure is orientation.** Every section has a title in the outline, minutes, and one stated finding.
 - **Same software, different modules.** A student should always know they are in this course and never confuse one scene with another. The shell does the first job and the scene does the second.
 
 ## The scene frame
 
-Every core section holds one scene in a frame. `LESSON-DESIGN.md` at the repo root governs what goes in it; this section governs the edge.
+Every core section holds one scene in a frame, except one `ANALOGIES.md` marks "No comparison". `LESSON-DESIGN.md` at the repo root governs what goes in it; this section governs the edge.
 
-- **Outside the frame, Meridian. Inside, the scene's own world.** The rules on this page for colour, dark grounds, shadow and borders stop at the frame's edge and nowhere else. A page never takes a scene's palette.
+- **Outside the frame, Meridian. Inside, the scene's own world.** The rules on this page for color, dark grounds, shadow and borders stop at the frame's edge and nowhere else. A page never takes a scene's palette.
 - The frame spans the content area, past the 64-character prose column, and is at least 60% of the window's height on a desktop. On a phone it runs edge to edge and is taller than it is wide.
 - Corners are `radius-md`. No border, no caption bar, no card around it.
-- The section title, the finding, the real task and its buttons sit outside, in Meridian type and colour. Text inside a frame is at least 16px and holds 4.5:1 on its own ground.
+- The section title, the finding, the real task and its buttons sit outside, in Meridian type and color. Text inside a frame is at least 16px and holds 4.5:1 on its own ground.
 - **The lift** is part of the frame. It opens to its natural height below the scene. The scene shrinks by under half and stays pinned under the top bar while the lift is read, so the two are seen together and nothing scrolls inside a box.
 - The focus ring inside a frame is 3px and must be visible on that scene's ground.
 
-## Colour
+## Color
 
 | Role | Tokens | Use for | Never use for |
 |---|---|---|---|
-| Teaching voice and action | `primary`, `primary-bg`, `on-primary` | Primary buttons, the current outline item, section badges, the emphasised marks in a figure, earned checks, H chips | Decoration, long passages of text |
+| Teaching voice and action | `primary`, `primary-bg`, `on-primary` | Primary buttons, the current outline item, section badges, the emphasized marks in a figure, earned checks, H chips | Decoration, long passages of text |
 | Work-along | `attention`, `attention-bg`, `attention-fill` | Timed "do this now" callouts, M chips | Emphasis, warnings, chart series |
 | Caution | `caution`, `caution-bg` | Deliberately defective artifacts, failure states, compliance warnings, L chips | Timers, ordinary notes |
 | Frame | `chrome`, `on-chrome`, `chrome-muted` | The app bar only | Cards, callouts, section backgrounds |
@@ -52,26 +52,26 @@ Three hosted families, loaded from Google Fonts in one request, with local fallb
 - Spacing steps are 4, 8, 12, 16, 24, 32, 48, 72. Sections are `space-8` apart, cards pad `space-5`, controls sit `space-2` apart.
 - Radii are `radius-sm` (chips, badges, callouts, bar ends), `radius-md` (cards, figures, buttons) and `radius-pill` (round glyphs).
 - Borders are 1px `line`. There are no shadows.
-- Callouts are full tints. Do not add a coloured stripe down one side.
+- Callouts are full tints. Do not add a colored stripe down one side.
 
 ## Layout
 
 - App bar across the top, outline sidebar at the left, a prose column capped at 64 characters, and a 200px margin column for sources and definitions.
-- Below 1100 CSS px the outline becomes a drawer and the margin notes fold under their paragraph. A 1440px window zoomed to about 130% crosses that line, which is the intended behaviour when zooming in for a class.
+- Below 1100 CSS px the outline becomes a drawer and the margin notes fold under their paragraph. A 1440px window zoomed to about 130% crosses that line, which is the intended behavior when zooming in for a class.
 - At 320px everything is one column with no horizontal scroll.
 
 ## Figures
 
-Follow the Figure component: the title is the finding, grey is context, `primary` is the subject, values are labelled in `ink`, one axis, sources with chips underneath.
+Follow the Figure component: the title is the finding, gray is context, `primary` is the subject, values are labeled in `ink`, one axis, sources with chips underneath.
 
 ## Progress
 
-Checks are earned by committing answers, shown per section in the outline, held in memory only and labelled "this sitting". They never gate scrolling.
+Checks are earned by committing answers, shown per section in the outline, held in memory only and labeled "this sitting". They never gate scrolling.
 
 ## Content rules that the visual system depends on
 
 - Every factual claim carries an EvidenceChip and a footer source.
-- Synthetic case material and deliberately defective artifacts are labelled where they appear.
+- Synthetic case material and deliberately defective artifacts are labeled where they appear.
 - Served pages carry no grading, due-date, submission or LMS language, and nothing addressed to the instructor.
 - No new em dashes (EDITORIAL D1).
 

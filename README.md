@@ -38,16 +38,16 @@ out.
 
 ### The one exception, and it is off unless you switch it on
 
-Session 1 has an optional box at the top marked **Live model**, and Session 4
+Session 1 has an optional box in section 03 marked **Live model**, and Session 4
 has one marked **Live API**. The setup page and Sessions 2, 3 and 5 have neither:
-they run in your own account or on your own work. Leave the box alone and those pages behave like every other: they transmit nothing. An example on a page is either a real run, labelled
-with its model and date, or labelled as illustrative and written for the page.
+they run in your own account or on your own work. Leave the box alone and those pages behave like every other: they transmit nothing. An example on a page is either a real run, labeled
+with its model and date, or labeled as illustrative and written for the page.
 
 Paste your own API key into it, a free Gemini key or a Claude key, and the
 exercises call a live model instead, so you watch it happen rather than read a
 recording. Then, and only then, those two pages send something: whatever is in
 the box you pressed the button on, to the one vendor your key belongs to, over
-the connection your key authorises. Your key is held in one JavaScript variable,
+the connection your key authorizes. Your key is held in one JavaScript variable,
 is never stored, never appears in a link, and is gone the moment you reload.
 
 Three things worth knowing before you use it:
@@ -85,6 +85,7 @@ Three things worth knowing before you use it:
 - A control at the top of each lesson filters the appendix by depth
   (foundational, standard and, where a lesson has it, advanced) or hides it
   entirely for the short version.
+- **Session 1 is rebuilt, and the others follow.** There each idea is a scene you work by hand; an answer that can be wrong is marked right or wrong, with the reason behind a small *i*; a circular arrow puts any scene or task back to how it started; each core section ends in a **Try it out** that you send to your own Claude; and **Class view** in the top bar enlarges the page for a shared screen. In Session 1 the depth control is three buttons in the top bar (Core, Standard, Advanced) with an Appendix panel.
 - **Shift+U** is the reveal-all override, named by a label in the top bar of
   each lesson (hidden on a narrow screen): it shows every key at
   once and cannot be undone until you reload.
@@ -113,7 +114,7 @@ printed on a page goes stale the day the next cohort starts.
 
 Each of the five sessions has its own client: an estate, a tax choice, a debt
 problem, a business exit and a retirement. Every one is **entirely synthetic**.
-They were made up for this course, they are labelled as synthetic where they
+They were made up for this course, they are labeled as synthetic where they
 appear, and none is derived from, based on, or de-identified from a real person.
 [CLIENTS.md](CLIENTS.md) holds all five with the answers worked out.
 
@@ -136,9 +137,9 @@ themselves to the standard they teach.
 - Where published sources disagree, both figures are shown rather than averaged
   or quietly resolved.
 - **Some exhibits are deliberately wrong.** Fabricated citations are planted as
-  exercise material, and every one is labelled as such on the page where it
+  exercise material, and every one is labeled as such on the page where it
   appears and again in the page's source list. If you find something that
-  looks fabricated, check whether it is labelled before you report it.
+  looks fabricated, check whether it is labeled before you report it.
 - Model prices and capability benchmarks carry an as-of date and move fast.
   Verify any figure before relying on it outside the classroom.
 
@@ -146,7 +147,7 @@ themselves to the standard they teach.
 
 This is course material for a continuing-education class. Nothing in this
 repository or on the live site is legal, tax, investment, or compliance advice.
-Legal and regulatory characterisations in the lessons are questions to verify,
+Legal and regulatory characterizations in the lessons are questions to verify,
 not holdings: each one needs checking against primary authority before anyone
 teaches or acts on it.
 

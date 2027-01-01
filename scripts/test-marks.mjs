@@ -10,12 +10,19 @@
  *   reason    opens on the spot by mouse and by keyboard, stays inside the window, one at a time; Escape hands the focus back.
  * The hotel's twenty verdicts are held here as the instructor accepted them on 2026-12-28.
  * Runs at 1366 px; `phone` as the argument runs it at 390 px.
+ * `session-N` as an argument names the lesson; only session-1 has answers here, and any other fails loudly.
  */
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const { chromium } = createRequire(import.meta.url)('playwright');
-const URL = 'file://' + join(dirname(fileURLToPath(import.meta.url)), '..', 'session-1', 'index.html'), PHONE = process.argv[2] === 'phone';
+/* A lesson may be named (`session-2`, with or without `phone`). The answers below are Session 1's, so any other lesson
+   fails here until its own are added: a pass must never mean "not opened". */
+const ARGS = process.argv.slice(2), LESSON = ARGS.find((a) => /^session-/.test(a)) || 'session-1';
+if (LESSON !== 'session-1') { console.log(`FAIL  test-marks holds the right and wrong answers for session-1 only. ${LESSON} has none here: add its activities and scenes to scripts/test-marks.mjs before trusting a pass.`); process.exit(1); }
+const URL = 'file://' + join(dirname(fileURLToPath(import.meta.url)), '..', LESSON, 'index.html'), PHONE = ARGS.includes('phone');
+const ODD = ARGS.find((a) => a !== 'phone' && !/^session-/.test(a));
+if (ODD) { console.log(`FAIL  test-marks does not know "${ODD}". Use a lesson (session-1) or phone.`); process.exit(1); }
 let n = 0, bad = 0; const SEEN = new Set();
 const say = (ok, m) => { n++; if (!ok) { bad++; console.log('FAIL  ' + m); } };
 
