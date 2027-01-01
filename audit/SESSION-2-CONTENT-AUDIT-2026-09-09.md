@@ -296,7 +296,7 @@ every case figure interpolated from `COLE` at parse time, and its Zheng study
 description (162 roles, four families, 2,410 questions) matches the record; it
 carries DW-073's `[NEEDS SOURCE]` in bold on the page, the decorative persona
 bars (S2-33) and the Format contradiction (S2-30). s6b is the graded-adjacent
-piece and the answer to the learner's written question; until PR B lands it can
+piece and the answer for anyone without a prompt to test; until PR B lands it can
 score nothing real with nothing pasted, and its paste box is read by no code
 (S2-29). By mechanism the two are family 15 twice in a row at 6:45 to 7:10 PM.
 
