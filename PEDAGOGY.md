@@ -69,9 +69,9 @@ Credentialed or credential-track adult professionals. Assume competence; assume 
 
 **What Fall 2026 added (evidence, not assumption).**
 - The room is small: 6 attended Session 1; enrollment about 8. Participation concentrated in 2 to 3 learners per session; in Session 4 four learners spoke at all (about 4% of 179 minutes) (H, transcripts).
-- The AI floor is lower than v1.0 assumed. At Session 1, minute 17, no one had yet bought the required subscription ("that's everybody"). Several students had sent fewer than 20 prompts ever (instructor note). The instructor's own estimate: page complexity 7 to 8 out of 10 against a room at 2 to 3 (H).
-- The finance floor is uneven. Roughly 3 of 8 were not practicing advisors. Questions included "what would be a commission?" and "what's brokerage export?" (S2) (H).
-- Students' own workflows were mainstream planning tasks: risk-profile questionnaire, new-client packet, CFP study prompt, Roth conversion, retirement plan, annual-review notes to CRM (S5) (H). Nobody brought UHNW work.
+- The AI floor is lower than v1.0 assumed. At Session 1, minute 17, no one had yet bought the required subscription. Several students had sent fewer than 20 prompts ever (instructor note). The instructor's own estimate: page complexity 7 to 8 out of 10 against a room at 2 to 3 (H).
+- The finance floor is uneven. Roughly 3 of 8 were not practicing advisors. Questions included basic industry terms (S2) (H).
+- Students' own workflows were mainstream planning tasks (S5) (H). Nobody brought UHNW work.
 
 **What adults bring (v3.0).** Every person in the room has decades of working knowledge about how ordinary things behave: rivers, hotels, moving day, exams, the post. That is the one floor this uneven room shares, and it is higher than any technical floor we could assume. Andragogy names experience as the adult learner's main resource (Knowles; L, widely used and thinly tested). The stronger evidence is on analogy itself: instruction works better when it starts from a source the learner already understands well and the matching parts are made explicit (Gray & Holyoak 2021, H). So build on life experience first, professional experience second, and technical experience never. The same evidence carries a warning for a mixed room: do not assume the familiar half is familiar to everyone. Explain it on the object.
 
@@ -450,7 +450,7 @@ Append-only. Never delete an entry; supersede it with a newer dated one.
 | **R7** | .docx for copy-paste prompts | Smart-quote corruption |
 | **R8** | Health or recovery details where a family-dynamics fact works | Lower risk, equally sharp |
 | **R9** | A UHNW case (v4: about $30M IDGT business sale) as the spine for a mixed, early-career room | Silence where verification should happen; above the median learner's practice. *Narrowed 2026-12-28:* a large estate is allowed when the question is one short calculation (§5.0) |
-| **R10** | "One email, body See attached" as the handoff mechanism | No recipient defined; manual forwarding; one student without a package 7 days out |
+| **R10** | "One email, body See attached" as the handoff mechanism | No recipient defined; manual forwarding; a package still missing 7 days out |
 | **R11** | Weighted judgment-only rubrics (15/30/25/25/5; 35/25/30/10) as the grading instrument | Not observable from a submission; abandoned in practice for a spoken checklist |
 | **R12** | Named discussions placed in the optional appendix | Zero ran in S1 or S2 |
 | **R13** | A full session dedicated to other AI vendors | Breadth caused the S1 overload; one comparison section instead |

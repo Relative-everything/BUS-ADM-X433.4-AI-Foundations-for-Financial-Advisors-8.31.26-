@@ -124,22 +124,12 @@ instruction. It is **absent from session-3/index.html**, whose §11 assigns Fina
 handoff package) and the AI usage policy. Staged AUDIT-SESSION-2.md F08 rated the identical omission
 High in Session 2.
 
-## 10. The learner's own written feedback
+## 10. What Session 1 showed about fit
 
-`audit/AUDIT-2026-09-07.md:224-233`, paraphrased in the audit, learner B, after Session 1: her head
-was spinning; the pace felt very swift; she is five classes into the programme and the case was far
-beyond anything she had met; she asked how much of the site is covered in class versus
-independently. Two days later, as a former teacher: if one learner feels it others do; what depth is
-expected; and **"how she can test whether a prompt works for a workflow she does not run and has no
-client notes for."**
-
-The instructor's written reply (same section): the case is synthetic and need not be understood; the
-site is "his version of slides, a visual aid that need never be opened and is not to be worked
-through independently"; all graded content is submitted outside the site.
-
-`audit/AUDIT-2026-09-07.md:250-252` names the contradiction this creates: "every 'Work along' line on
-Session 2's page addresses a learner who has been told she need not do it." Session 3 carries the
-same "Work along" gates (17 of them, per the DOM validator).
+`audit/AUDIT-2026-09-07.md` §2.6: the pace was fast, the case sat above the room, and the page had
+no path for anyone with no prompt or no input to test. The instructor's model of the site is a
+visual aid, while the page carries "Work along" gates. Session 3 carries the same gates (17 of
+them, per the DOM validator).
 
 ## 11. The Session 2 audit's blocking finding F15 rests on a false premise
 

@@ -53,7 +53,7 @@ Formal peer-review lecture observation. Reviewer stance: professor of learning s
 
 ### 0.4 Verdict
 
-This session is a good class about the wrong week. The teaching itself is often excellent: the grounding walkthrough at 2:19 to 2:32, where a live model answer is chased down through §2010(c)(5)(A) on screen with the instructor openly saying "I don't actually know the governing authority citation here," is genuinely exemplary and is the single best twelve minutes in either session so far. The room is engaged: six of roughly eight attendees speak, unprompted, with substantive content, and one learner's opening tip visibly restructured the first half hour with the instructor saying so out loud.
+This session is a good class about the wrong week. The teaching itself is often excellent: the grounding walkthrough at 2:19 to 2:32, where a live model answer is chased down through §2010(c)(5)(A) on screen with the instructor openly saying "I don't actually know the governing authority citation here," is genuinely exemplary and is the single best twelve minutes in either session so far. The room is engaged: six of roughly eight attendees speak, unprompted, with substantive content, and a tip from the room visibly restructured the first half hour with the instructor saying so out loud.
 
 The problem is allocation. By measured block, **26 to 30% of the 178 minutes landed on the nine topics the syllabus assigns to Session 2.** 20% went to Session 1 carryover, 5.6% to a Session 4 topic pulled forward, 12.4% to administration, and 26% to final-project scaffolding that is valuable and is not on any session's topic list. Three designated Session 2 topics received zero minutes, including one that is a stated course Learning Objective with no remaining home in Sessions 3, 4, or 5.
 
@@ -67,7 +67,7 @@ The most useful measurement in this review is not a score. Session 1's red team 
 
 ### 1.1 Content-Accuracy Audit
 
-Learners are anonymized as Learner A through F. The mapping is withheld from this file on purpose; timestamps allow reconstruction.
+No learner is named, labelled or quoted in this file.
 
 | # | Claim | Location | Verdict | Conf. | Correction and citation |
 |---|---|---|---|---|---|
@@ -110,11 +110,11 @@ No lesson file, so sections are derived from topical transitions in the transcri
 | 0:22 | 10.0 | 1,586 | 159 | Claude for Financial Advisors, connectors, Cowork | **SESSION 4 TOPIC** | none | F04 |
 | 0:32 | 50.5 | 7,347 | 145 | Live skill build, meta-prompting, PTCF, side-by-side, versioning | S2 partial (PTCF ~7 min) + project scaffold | **Poll 2** (0:50) | F05, F11 |
 | 1:23 | 21.0 | 3,198 | 152 | Model-selection exercise (5 items), cost per token, system instructions | **SESSION 1 CARRYOVER** | none | F06 |
-| 1:44 | 8.0 | 1,300 | 162 | Break window, spent on 1:1 tech support on shared screen | ADMIN | none | F07 |
+| 1:44 | 8.0 | 1,300 | 162 | Break window, spent on tech support on a shared screen | ADMIN | none | F07 |
 | 1:52 | 8.0 | 1,108 | 138 | Input/output token cost, context-window composition | **S2** | none | C01 |
 | 2:00 | 9.0 | 1,334 | 148 | Three-cups probability, Laplace, hallucination origin | **S2** | **Poll 3** | strength |
 | 2:09 | 7.0 | 898 | 128 | Next-token probability, n-grams, temperature | **S2** | none | strength |
-| 2:16 | 3.0 | 384 | 128 | Learner Q: reasoning as a truth proxy | **S2** | none | strength |
+| 2:16 | 3.0 | 384 | 128 | Question from the room: reasoning as a truth proxy | **S2** | none | strength |
 | 2:19 | 13.0 | 2,098 | 161 | Grounding demo, portability, §2010(c)(5)(A) | **S2** | none | **best block**, C02 |
 | 2:32 | 9.0 | 1,442 | 160 | Final Project Part 1 brief and timeline | PROJECT | none | **F08, High** |
 | 2:41 | 15.0 | 2,378 | 159 | Cost per task, efficient frontier, model and effort | **SESSION 1 CARRYOVER** | none | F06 |
@@ -176,7 +176,7 @@ Four consecutive questions with a single predetermined answer. These produce low
 
 **Question restatement before anyone can answer** appears repeatedly (0:35: "Anyone change this prompt at all? Is there anything they can make this prompt better in any way?"; 0:36: "What are you doing? What should I change? What should I define?"; 1:26: "What are the downsides of having 62%? Have people explored that problem very much?"). This is the 5 to 6 anchor behavior for D6 and it is unchanged from Session 1.
 
-**Learner participation.** Six distinct learner voices are identifiable (Learners A through F) against roughly eight attendees ("seven people, believe we're only waiting on a couple others," 0:01). Contributions are substantive and unprompted: Learner A surfaced the Anthropic release before class started; Learner D introduced an Anthropic prompt-engineering roundtable finding on positive-language prompting that the instructor then taught from for three minutes; Learner B pushed back correctly on the "summarize a 90-minute meeting" item by distinguishing human notes from AI-transcribed notes (1:34). **A 75% voice-participation rate in a three-hour online session is well above what this reference population typically achieves.**
+**Learner participation.** Six distinct voices are heard against roughly eight attendees. Contributions are substantive and unprompted: they brought in a same-day product release, a finding on positive-language prompting that the instructor then taught from, and a correct challenge to one of the exercise items. **A 75% voice-participation rate in a three-hour online session is well above what this reference population typically achieves.**
 
 **Silent work: zero intervals.** No task in 178 minutes was set with a stated duration followed by silence. The two gaps above 20 seconds are the waiting room (0:01) and the break (1:51).
 
@@ -256,12 +256,12 @@ Evidence: (1) segmenting fails: one 50.5-minute block and one 70-minute stretch 
 Unscored for lack of the lesson file: redundancy (reading on-screen text), per-section word counts, prose density, coherence, on-page confidence labels, footer source list. **5, with half the dimension explicitly uninspected.**
 
 **D4, Engagement and active processing, weight 15. Score 5, confidence M.**
-Evidence: (1) prediction-before-reveal executed twice and executed well: the three-cups poll at 2:00 and the five model-selection items at 1:26 to 1:38, where the instructor states the design intent out loud ("this is where I think it's good to get it wrong, because Claude is not some omniscient being"). That is the prequestion contract delivered correctly. (2) 26 elicitations answered by a learner, 6 of ~8 learners voicing. (3) Zero silent-work intervals. (4) 70-minute maximum gap between whole-room commitments against a 12-minute exposition ceiling. (5) Delivered ICAP mode is Constructive for the one or two answering, Passive for the remaining six.
+Evidence: (1) prediction-before-reveal executed twice and executed well: the three-cups poll at 2:00 and the five model-selection items at 1:26 to 1:38, where the instructor states the design intent out loud ("this is where I think it's good to get it wrong, because Claude is not some omniscient being"). That is the prequestion contract delivered correctly. (2) 26 elicitations answered by a learner, 6 of ~8 learners voicing. (3) Zero silent-work intervals. (4) 70-minute maximum gap between whole-room commitments against a 12-minute exposition ceiling. (5) Delivered ICAP mode is Constructive for those answering, Passive for the rest.
 Anchor: two of the four criteria in the 7 row are met (prediction-before-reveal, at least one production event per block), two fail hard (no silent-work time given, exposition blocks far over maximum). **5.**
 
 **D5, Audience calibration and andragogy, weight 10. Score 8, confidence H.**
-Evidence, three instances of the 8+ criterion, each acknowledged aloud: (1) Learner A's pre-class tip about the Anthropic release restructured the first half hour, and the instructor said so at 0:01 ("that was a great call out, because that's actually what we're gonna go through as one of the very first things in class"). (2) The practicing-advisor headcount at 0:12 explicitly reset the framing for the rest of the session ("I wanna make sure I'm focusing on what's gonna matter to you guys, most of what you can actually apply in your day-to-day"). (3) Learner D's contribution on positive-language prompting was amplified into a three-minute segment with attribution and connected to the instructor's own tooling (1:02 to 1:06). Additionally: jargon defined inline on first use (portability, commission, pro rata, per stirpes versus per capita) with no dumbing-down; examples are practitioner-grade throughout, notably the "I wasn't there" case-note anecdote at 1:33, which is the best teaching example in the session.
-Counter-evidence: eight minutes of 1:1 tech support on shared screen serving one learner (1:44 to 1:52); ten and a half minutes of fee philosophy whose relevance to a mixed cohort was asserted rather than demonstrated. **8**, consistent with Session 1, which keeps the trend line honest.
+Evidence, three instances of the 8+ criterion, each acknowledged aloud: (1) A tip from the room about the Anthropic release restructured the first half hour, and the instructor said so. (2) The practicing-advisor headcount at 0:12 explicitly reset the framing for the rest of the session ("I wanna make sure I'm focusing on what's gonna matter to you guys, most of what you can actually apply in your day-to-day"). (3) A contribution on positive-language prompting was amplified into a short segment with attribution and connected to the instructor's own tooling. Additionally: jargon defined inline on first use (portability, commission, pro rata, per stirpes versus per capita) with no dumbing-down; examples are practitioner-grade throughout, notably the "I wasn't there" case-note anecdote at 1:33, which is the best teaching example in the session.
+Counter-evidence: eight minutes of the break spent on tech support on a shared screen; ten and a half minutes of fee philosophy whose relevance to a mixed cohort was asserted rather than demonstrated. **8**, consistent with Session 1, which keeps the trend line honest.
 
 **D6, Delivery mechanics, weight 10. Score 5, confidence M.**
 Evidence: (1) gaps ≥3 s rose from 8 to 13 across comparable session lengths, a 59% improvement, but zero gaps reached 5 s and the improvement is entirely confined to the AI-mechanics content (1.5.3). (2) Question restatement before anyone can answer persists, at least four clear instances. (3) The narrow-funnel guess sequence at 0:37 to 0:41. (4) Lexical filler rate 0.81 per 100, inside band, though ASR-floored. Own-answer rate, WPM and talk share unmeasurable.
@@ -320,7 +320,7 @@ Session 1 fired 2 polls. Session 2 fired 3. Movement in the right direction, sti
 
 | Parameter | Expected | Actual |
 |---|---|---|
-| Break | 10 min, posted as a clock time | **Clock time given correctly** ("regroup at 9:50," 1:44). Duration 8 min. Spent on 1:1 tech support on shared screen, so the instructor took no break |
+| Break | 10 min, posted as a clock time | **Clock time given correctly** ("regroup at 9:50," 1:44). Duration 8 min. Spent on tech support on a shared screen, so the instructor took no break |
 | Allocated instructional minutes | 150 | ~148 non-admin, but only ~47 on designated content |
 | Maximum unbroken exposition | 12 min | **70 min** between commitment devices |
 | Interactions | 13 to 15, ≥1 per section | 26 verbal elicitations, **3 whole-room commitments**, 0 silent-work tasks |
@@ -347,7 +347,7 @@ Session 1 fired 2 polls. Session 2 fired 3. Movement in the right direction, sti
 | F04 | 10 min on Claude for Financial Advisors connectors, which is Session 4 content (approved vs non-approved vendors, enterprise vs consumer tiers) | 0:22 to 0:32 | Medium | H |
 | F05 | 50.5-min continuous block with one commitment device inside it | 0:32 to 1:23 | High | H |
 | F06 | 36 min (20.2%) on Session 1 carryover: model tiers, cost per token, cost per task, system instructions | 1:23 to 1:44, 2:41 to 2:56 | High | H |
-| F07 | Break spent on 1:1 tech support on shared screen; one learner served, seven idle, instructor unrested | 1:44 to 1:52 | Low | H |
+| F07 | Break spent on tech support on a shared screen; the room idle, instructor unrested | the break | Low | H |
 | F08 | **Final Project Part 1 assigned with no restatement of the no-client-data rule**, at the exact moment students were told to build on their own recurring tasks. The syllabus makes submitting a transcript containing client NPI an academic-integrity violation | 2:32 to 2:41 | **High** | H |
 | F09 | Kalai et al. (2025) hallucination thesis taught accurately and at length without naming the assigned reading | 2:04 to 2:09 | Medium | H |
 | F10 | No closing check; two open verbal asks returned silence; no objective to check against | 2:41, 2:57 | High | H |
@@ -373,7 +373,7 @@ Session 1 fired 2 polls. Session 2 fired 3. Movement in the right direction, sti
 | F30 | Prompt-template homework listed on the syllabus as due *before* Session 2; treated in class as due the day after, so its artifacts were unavailable as in-class material | 0:09 | Medium | H |
 | **S01** | **Strength.** Grounding walkthrough: live citation chase through §2010(c)(5)(A) with the nesting-doll problem named, the publications-are-not-law distinction taught, and the instructor admitting up front he did not know the authority | 2:19 to 2:32 | — | H |
 | **S02** | **Strength.** Prequestion contract executed and explained: "this is where I think it's good to get it wrong, because Claude is not some omniscient being" | 1:30 | — | H |
-| **S03** | **Strength.** Three learner contributions visibly changed the session, each acknowledged aloud | 0:01, 0:12, 1:02 | — | H |
+| **S03** | **Strength.** Three learner contributions visibly changed the session, each acknowledged aloud | throughout | — | H |
 | **S04** | **Strength.** Call-on-the-distribution executed twice, correctly, including "that's not a rhetorical question" | 0:15, 2:01 | — | H |
 | **S05** | **Strength.** Practitioner-grade example: the "I wasn't there" case-note anecdote, teaching what an AI notetaker cannot capture | 1:33 | — | H |
 | **S06** | **Strength.** Uncertainty modeled aloud at least four times on live claims, which is 8+ behavior on D1 | 1:04, 1:28, 1:38, 2:20 | — | H |

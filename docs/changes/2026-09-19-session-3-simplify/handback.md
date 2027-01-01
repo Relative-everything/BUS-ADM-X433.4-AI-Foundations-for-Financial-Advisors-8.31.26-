@@ -125,7 +125,7 @@ slightly longer, and shorter in the places that were not for them. The page byte
 223,025 to 223,588. `validate_lesson` C1 density 85.1 to 84.8 words per allocated minute.
 
 The alternative, a one-line pointer to the Case facts dialog instead of the panel, was rejected:
-one learner said the case was beyond her after Session 1, nobody opens the dialog, and the
+Session 1's case sat above the room, nobody opens the dialog, and the
 instruction was that no interaction may need it.
 
 ## 4. How the findings were produced

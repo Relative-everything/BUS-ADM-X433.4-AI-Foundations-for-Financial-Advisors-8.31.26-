@@ -61,8 +61,7 @@ In this order:
 
 Eight learners. Six speak. Three are not practising advisors and have no client meeting to apply
 this to. The cohort self-reports fewer than twenty prompts ever written and two to three out of ten
-on competence, in the instructor's own words. One learner wrote after Session 1 that her head was
-spinning, the pace was very swift, and the case was far beyond anything she had met.
+on competence, in the instructor's own words. Session 1 moved too fast and the case sat above the room.
 
 Session 1 measured 2 of 17 interactions demonstrated by the instructor and ZERO executed by a
 learner. That is the number that matters. The page is not failing because it is too complex; it is

@@ -10,6 +10,17 @@ Format: `## YYYY-MM-DD` with changes grouped by session.
 
 ---
 
+## 2027-01-01 · The public records describe the class, never one student
+
+Records in `docs/changes/2027-01-01-student-privacy/`; decisions D-649 to D-651; DW-372 closed. No lesson page changed.
+The files before this work are at commit `b289bff`.
+
+### Repository
+
+- Audits, plans and notes from Fall 2026 now carry whole-class findings only. Scores, counts and findings are unchanged.
+- One dated note-taker demonstration file left `instructor-notes/`. Nothing in the current Session 3 plan uses it.
+- `PEDAGOGY.md` has three small wording changes in its Fall 2026 evidence and one in the list of retired ideas. No rule changed.
+
 ## 2026-12-29 · The guidance files agree with the December design
 
 Records in `docs/changes/2026-12-29-design-alignment/`; decisions D-632 to D-648; new open items DW-385 to DW-391. No lesson
@@ -1964,10 +1975,7 @@ at §03. The instructor materials now describe that night rather than the page's
   and 4b demoted to spoken asks under the five-poll ceiling.
 - `session-3-before-monday.md` amended: the aid to reprint, the polls to build, and the 5:45
   setup list rewritten for the five surfaces.
-- `session-3-notetaker-pipeline.htm` added: the repository copy of the claude.ai artifact shown
-  at 6:34, a 457-word excerpt of the Session 2 recording run through the five note-taker stages,
-  with the portability error and its three downstream copies as the Step 5 reveal. Instructor
-  material, `.htm` so the lesson sweep leaves it alone.
+- A note-taker demonstration file was added for the instructor; removed on 2027-01-01.
 
 ## 2026-09-21 · Session 3 visual pass: the mechanisms are drawn, the firm's paperwork has a section, and the sorter link opens what it points at
 
@@ -2638,8 +2646,8 @@ model. No figure changed and `session-1`'s A9 holds at its pinned 67 (DW-072).
 README told a reader that the Session 1 baseline and the Session 2 rewrites are
 graded components of the final project. Nothing here is graded and nothing ever
 will be; README sat outside the 2026-08-27 purge population, so it was the last
-surface saying otherwise, and it became a contradiction when the instructor told
-a learner in writing that nothing on the site is graded. The replacement names
+surface saying otherwise, and it contradicted the rule that nothing on the
+site is graded. The replacement names
 no session, because the baseline the old sentence assigned to Session 1 was
 never captured there. Under D8 the date column and the contact line are deleted
 rather than filled in, and three lines say where dates and grading live and why
@@ -2746,10 +2754,8 @@ pages said Session 1 would produce against what it did, and the dependency of
 `session-2`'s retrieval bridge on it: two of its four items retrieve content
 the room never received.
 
-One learner's written feedback after the session (pace, the case, and how to
-test a prompt for a workflow she does not run) and the instructor's reply are
-paraphrased without names; three things in that exchange turned out to be the
-repository's business, and each has a row.
+Three things the session showed turned out to be the repository's business, and
+each has a row.
 
 ### Repository · Twelve rows, one raised, eleven dated
 
@@ -2762,8 +2768,7 @@ pass returns (DW-092); `session-2`'s prose density and its two adjacent-componen
 repeats (DW-093, DW-094); the one-line instructor note (DW-095); the missing
 delivered tag (DW-096); the forty-one minutes of `session-0.1` content delivered
 from the product (DW-097); and README's residue (DW-098). DW-078 rises to
-MAJOR: the instructor has told a learner in writing that nothing on the site
-is graded, and README is now the one surface saying otherwise. Dated notes on
+MAJOR: nothing on the site is graded, and README is now the one surface saying otherwise. Dated notes on
 DW-005, DW-021, DW-041, DW-050, DW-062, DW-064, DW-066, DW-072, DW-073, DW-074
 and DW-075 record what the delivery changed for each.
 
