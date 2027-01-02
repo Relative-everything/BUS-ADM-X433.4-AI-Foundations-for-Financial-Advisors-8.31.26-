@@ -10,6 +10,39 @@ Format: `## YYYY-MM-DD` with changes grouped by session.
 
 ---
 
+## 2027-01-02 · Session 2 is rebuilt on six things you already know
+
+Records in `docs/changes/2027-01-02-session-2-build/`; decisions D-652 to D-663; DW-327 and DW-345 closed, DW-392 to DW-394
+opened. The files before this work are at commit `5ce2b20`.
+
+### Session 2
+
+- Six scenes carry the core, each worked by hand: four pharmacy bottles, one with someone else's name; a stranger sent across
+  town with your directions; a vacation somebody else booked; a child sent to the corner store with a note; four checks at a
+  boarding gate; and two flat packs with two manuals. They replace the train and the sieves.
+- Anita's question is answered in four pieces across the core: the rules, the number, the assignment and the check.
+- The seven planning steps are recalled from memory at the start of section 03 and again at the close.
+- Citations get a fourth check: does it fit this client?
+- Five sections end in a Try it out. Every answer that can be wrong, in the core and in the ten advanced sections, shows right or
+  wrong on itself, with the reason behind an "i". Every activity and scene has a reset.
+- The page takes Session 1's look, Class view and version picker. It runs 80, 132 or 139 minutes.
+- The last activity drafts three headings of the learner's own Final Project.
+- Text taken off the page is kept in `docs/content-bank/session-2.md`.
+
+### Session 1
+
+- The lesson closes on a question that leads into Session 2.
+
+### Reading cards, Sessions 1 to 3
+
+- Each card carries the 2027 list: one video, named pages, and one question to read for on each item.
+
+### Repository
+
+- `test-marks`, `test-reset`, `test-lesson-scenes`, `test-picker`, `test-tryit` and the outline test now play Session 2 too. A new
+  test, `test-class-view`, fails when words take the color of what they stand on.
+- `PEDAGOGY.md` is 3.8: one entry, on readings. `SOURCES.md` drops four pulls Session 2 no longer makes.
+
 ## 2027-01-01 · The public records describe the class, never one student
 
 Records in `docs/changes/2027-01-01-student-privacy/`; decisions D-649 to D-651; DW-372 closed. No lesson page changed.

@@ -8,8 +8,8 @@ set rather than a reconciliation between two files that will drift the way the
 appendix index drifted. Every row below is derived from a `moving_target` record
 in `SOURCES.md` and from the chips the corpus actually carries.
 
-**93 of 202 works are moving targets, feeding 386 of
-797 references.**
+**96 of 207 works are moving targets, feeding 383 of
+796 references.**
 
 
 ---
@@ -165,24 +165,6 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 |---|---|---|---|---|
 | MEMORY-001 | S0.1 | 2026-12-08 | **[UNVERIFIED, needs source]** | memory on by default for Free, Pro, Max and Ultra; on Team and Enterprise most organizations created on or after 31 October 2026 start with it on for each member and older ones with it off until the member turns it on; managed under Settings > Your Claude (Settings > Memory in the older layout); never saved: government ID numbers, criminal history, financial account numbers, immigration status; deleting a chat does not delete the memory made from it (read in full 2026-12-08, findings/P5-batch-4.md) |
 
-### `src-personalization` — Understanding Claude's personalization features
-
-| | |
-|---|---|
-| Figure class | `vendor_policy` |
-| Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | 2026-10-27 |
-| Last verified by the instructor | **EMPTY** |
-| Re-check before | every teaching of session-0.1 |
-| References | 11 |
-| Feeds | S0.1 `#s1` ×2 · S0.1 `#s2` ×2 · S0.1 `#s3` · S0.1 `#s11` · S1 `#s1` · S1 `#s14b` ×2 · S2 `#s0` · S2 `#s3` |
-
-**Registered retrievals**
-
-| Pull | Lesson | Retrieved | Index version | Figures it landed in |
-|---|---|---|---|---|
-| PERSONALIZATION-001 | S0.1 | 2026-12-08 | **[UNVERIFIED, needs source]** | instructions "will be applied to all of your conversations with Claude", under "Instructions" (or "Instructions for Claude" in the older Settings layout); project instructions "only apply to chats within that project"; Free accounts can create five projects (read in full 2026-12-08, findings/P5-batch-1.md) |
-
 ### `src-anthropic-dpa` — Data Processing Addendum
 
 | | |
@@ -194,6 +176,24 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | Re-check before | every teaching of session-4 Appendix D3 |
 | References | 11 |
 | Feeds | S4 `#s3` ×2 · S4 `#s4` ×2 · S4 `#sCR` ×7 |
+
+### `src-personalization` — Understanding Claude's personalization features
+
+| | |
+|---|---|
+| Figure class | `vendor_policy` |
+| Index version | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-10-27 |
+| Last verified by the instructor | **EMPTY** |
+| Re-check before | every teaching of session-0.1 |
+| References | 10 |
+| Feeds | S0.1 `#s1` ×2 · S0.1 `#s2` ×2 · S0.1 `#s3` · S0.1 `#s11` · S1 `#s1` · S1 `#s14b` ×2 · S2 `#s3` |
+
+**Registered retrievals**
+
+| Pull | Lesson | Retrieved | Index version | Figures it landed in |
+|---|---|---|---|---|
+| PERSONALIZATION-001 | S0.1 | 2026-12-08 | **[UNVERIFIED, needs source]** | instructions "will be applied to all of your conversations with Claude", under "Instructions" (or "Instructions for Claude" in the older Settings layout); project instructions "only apply to chats within that project"; Free accounts can create five projects (read in full 2026-12-08, findings/P5-batch-1.md) |
 
 ### `src-effort` — Change the model, effort, and thinking settings
 
@@ -344,24 +344,6 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | References | 6 |
 | Feeds | S5 `#sCase` · S5 `#s1` ×4 · S5 `#sE5` |
 
-### `src-anthropic-prompting` — Prompting best practices
-
-| | |
-|---|---|
-| Figure class | `vendor_policy` |
-| Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | 2026-12-07 |
-| Last verified by the instructor | **EMPTY** |
-| Re-check before | every teaching of Session 2 sections 01 and the delegation section |
-| References | 6 |
-| Feeds | S2 `#s9` · S2 `#s12` ×5 |
-
-**Registered retrievals**
-
-| Pull | Lesson | Retrieved | Index version | Figures it landed in |
-|---|---|---|---|---|
-| ANTHROPIC-PROMPTING-001 | S2 | 2026-12-07 | **[UNVERIFIED, needs source]** | — |
-
 ### `src-synthid` — SynthID
 
 | | |
@@ -458,25 +440,6 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 |---|---|---|---|---|
 | ANTHROPIC-AUP-001 | S4 | 2026-12-25 | **[UNVERIFIED, needs source]** | — |
 
-### `src-claude-financial-advisors` — Claude for Financial Advisors
-
-| | |
-|---|---|
-| Figure class | `vendor_policy` |
-| Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | 2026-12-07 |
-| Last verified by the instructor | **EMPTY** |
-| Re-check before | every teaching of the Session 3 and Session 5 sections that name the plugin |
-| References | 5 |
-| Feeds | S2 `#s12` · S3 `#sOff` · S5 `#s7` · S5 `#s6` ×2 |
-
-**Registered retrievals**
-
-| Pull | Lesson | Retrieved | Index version | Figures it landed in |
-|---|---|---|---|---|
-| CLAUDE-FINANCIAL-ADVISORS-001 | S2 | 2026-12-07 | **[UNVERIFIED, needs source]** | — |
-| CLAUDE-FINANCIAL-ADVISORS-002 | S3 | 2026-12-07 | **[UNVERIFIED, needs source]** | — |
-
 ### `src-anthropic-prompting-newest` — Prompting Claude Fable 5.2
 
 | | |
@@ -487,7 +450,7 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | Last verified by the instructor | **EMPTY** |
 | Re-check before | every teaching of Session 2; the page is replaced when a newer model ships |
 | References | 5 |
-| Feeds | S1 `#s12` · S2 `#sDel` · S2 `#s12` ×3 |
+| Feeds | S1 `#s12` · S2 `#sDel` ×2 · S2 `#apx` ×2 |
 
 **Registered retrievals**
 
@@ -622,6 +585,24 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 |---|---|---|---|---|
 | CLAUDE-CONNECTORS-001 | S0.1 | 2026-12-08 | **[UNVERIFIED, needs source]** | none typed |
 
+### `src-claude-financial-advisors` — Claude for Financial Advisors
+
+| | |
+|---|---|
+| Figure class | `vendor_policy` |
+| Index version | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-07 |
+| Last verified by the instructor | **EMPTY** |
+| Re-check before | every teaching of the Session 3 and Session 5 sections that name the plugin |
+| References | 4 |
+| Feeds | S3 `#sOff` · S5 `#s7` · S5 `#s6` ×2 |
+
+**Registered retrievals**
+
+| Pull | Lesson | Retrieved | Index version | Figures it landed in |
+|---|---|---|---|---|
+| CLAUDE-FINANCIAL-ADVISORS-001 | S3 | 2026-12-07 | **[UNVERIFIED, needs source]** | — |
+
 ### `src-claude-code-org` — Manage Claude Code plugins for your organization
 
 | | |
@@ -651,6 +632,24 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | Pull | Lesson | Retrieved | Index version | Figures it landed in |
 |---|---|---|---|---|
 | CLAUDE-RESEARCH-001 | S0.1 | 2026-12-08 | **[UNVERIFIED, needs source]** | none typed |
+
+### `src-anthropic-prompting` — Prompting best practices
+
+| | |
+|---|---|
+| Figure class | `vendor_policy` |
+| Index version | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-07 |
+| Last verified by the instructor | **EMPTY** |
+| Re-check before | every teaching of Session 2 sections 01 and the delegation section |
+| References | 3 |
+| Feeds | S2 `#s6b` · S2 `#s9` · S2 `#apx` |
+
+**Registered retrievals**
+
+| Pull | Lesson | Retrieved | Index version | Figures it landed in |
+|---|---|---|---|---|
+| ANTHROPIC-PROMPTING-001 | S2 | 2026-12-07 | **[UNVERIFIED, needs source]** | — |
 
 ### `src-anthropic-chrome-safely` — Use Claude in Chrome safely
 
@@ -801,7 +800,7 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | Last verified by the instructor | **EMPTY** |
 | Re-check before | any teaching of session-2 §05 |
 | References | 2 |
-| Feeds | S2 `#s10` · S2 `#s12` |
+| Feeds | S2 `#s10` · S2 `#apx` |
 
 **Registered retrievals**
 
@@ -819,7 +818,7 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | Last verified by the instructor | **EMPTY** |
 | Re-check before | any teaching of session-2 §05 |
 | References | 2 |
-| Feeds | S2 `#s10` · S2 `#s12` |
+| Feeds | S2 `#s10` · S2 `#apx` |
 
 **Registered retrievals**
 
@@ -1229,18 +1228,6 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | References | 1 |
 | Feeds | S1 `#s15` |
 
-### `src-anthropic-prompting-101` — Prompting 101, Code w/ Claude (video, about 25 minutes)
-
-| | |
-|---|---|
-| Figure class | `none` |
-| Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | 2026-12-08 |
-| Last verified by the instructor | **EMPTY** |
-| Re-check before | the week before the session that assigns it |
-| References | 1 |
-| Feeds | S1 `#s15` |
-
 ### `src-claude-projects-rag` — Retrieval augmented generation (RAG) for projects; What are projects?
 
 | | |
@@ -1337,6 +1324,42 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 |---|---|---|---|---|
 | IRM-5-5-2-001 | S1 | 2026-12-28 | **[UNVERIFIED, needs source]** | none |
 
+### `src-ibm-rag-video` — What is Retrieval-Augmented Generation (RAG)? (video, about 7 minutes)
+
+| | |
+|---|---|
+| Figure class | `none` |
+| Index version | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2027-01-02 |
+| Last verified by the instructor | **EMPTY** |
+| Re-check before | the week before the session that assigns it |
+| References | 1 |
+| Feeds | S2 `#s12` |
+
+### `src-sec-recordkeeping-2026` — Off-Channel Communications Safe Harbor for Investment Advisers, Broker-Dealers, and others; Investment Adviser Recordkeeping Rule (proposed rule)
+
+| | |
+|---|---|
+| Figure class | `regulatory_date` |
+| Index version | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2027-01-02 |
+| Last verified by the instructor | **EMPTY** |
+| Re-check before | the week before the session that assigns it: a proposal can be adopted, changed or withdrawn |
+| References | 1 |
+| Feeds | S2 `#s12` |
+
+### `src-irs-premium-credit` — Questions and answers on the Premium Tax Credit
+
+| | |
+|---|---|
+| Figure class | `none` |
+| Index version | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2027-01-02 |
+| Last verified by the instructor | **EMPTY** |
+| Re-check before | the week before the session that uses it |
+| References | 1 |
+| Feeds | S2 `#s6b` |
+
 ### `src-openai-pricing` — API pricing
 
 | | |
@@ -1427,11 +1450,17 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | References | 0 |
 | Feeds | *nothing on the page* |
 
-**Registered retrievals**
+### `src-anthropic-prompting-101` — Prompting 101, Code w/ Claude (video, about 25 minutes)
 
-| Pull | Lesson | Retrieved | Index version | Figures it landed in |
-|---|---|---|---|---|
-| IRS-8606-001 | S2 | 2026-12-08 | **[UNVERIFIED, needs source]** | none |
+| | |
+|---|---|
+| Figure class | `none` |
+| Index version | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-08 |
+| Last verified by the instructor | **EMPTY** |
+| Re-check before | the week before the session that assigns it |
+| References | 0 |
+| Feeds | *nothing on the page* |
 
 ### `src-anthropic-reduce-hallucinations` — Reduce hallucinations
 

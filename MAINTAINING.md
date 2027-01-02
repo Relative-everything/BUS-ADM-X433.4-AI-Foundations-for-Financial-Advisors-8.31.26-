@@ -110,15 +110,15 @@ python3 scripts/validate_lesson.py <repo>/session-N/index.html --minutes M \
   --require-timing --require-tagging
 # NAME is the page's client: 0.1 and 1 Doyle, 2 Anita, 3 Dana, 4 Luis, 5 Ellen.
 # M is the figure in the Allocated row of the page's minutes table, core plus
-# appendix. On 2026-12-28: session-0.1 80 (self-paced, no appendix),
-# session-1 113, session-2 120, session-3 130, session-4 164, session-5 128.
+# appendix. On 2027-01-02: session-0.1 80 (self-paced, no appendix),
+# session-1 113, session-2 139, session-3 130, session-4 164, session-5 128.
 NODE_PATH=$(npm root -g) node scripts/validate_dom.js <repo>/session-N/index.html  # DOM mode needs jsdom resolvable from the skill's directory; without it the script runs static-only and says so
 python3 scripts/restyle_sweep.py <repo> --assets <repo>/docs/design/meridian/assets   # WRITE the fence, from the repository's style sheets (see "Shared styling")
 ```
 
 Then the in-repo battery from the repo root, every one exiting 0 (`NODE_PATH=$(npm root -g)`):
-`build-clients --check`, `build-lesson-kit --check`, `test-clients`, `test-reset` (and `test-reset phone`), `test-marks` (and `test-marks phone`), `test-picker`, `test-tryit`, `verify-tryit-register`, `test-source-links`, `build-appendix --check`,
-`build-outline --check`, `build-scene --check`, `test-scene`, `test-frame-scroll`, `test-play`, `test-lesson-scenes`, `test-reference` (both alone, with no other browser open), `verify-scenes`, `build-handouts --check`,
+`build-clients --check`, `build-lesson-kit --check`, `test-clients`, `test-reset` (and `test-reset phone`), `test-marks` (and `test-marks phone`, and both again with `session-2`), `test-class-view`, `test-picker`, `test-tryit`, `verify-tryit-register`, `test-source-links`, `build-appendix --check`,
+`build-outline --check`, `build-scene --check`, `test-scene`, `test-frame-scroll`, `test-play`, `test-lesson-scenes`, `test-reference` (each for `session-1` and `session-2`, both alone, with no other browser open), `verify-scenes`, `build-handouts --check`,
 `build-readings --check`, `build-sources --check`, `inject-sources --check`,
 `build-bibliography --check`, `build-unsourced --check`,
 `build-changelog.py --check`, `test-build-changelog.py`,
@@ -596,8 +596,8 @@ picture that only turns is decoration; it names the text it replaces; it works b
 keyboard; it holds still under reduced motion; and a text line says what the picture says. No
 library, no request, no storage.
 
-**The eleven hand-worked pictures (2026-12-25).** Beside its scene, each lesson has two core sections
-(Session 1 has one, plus nine frames: see "The lesson frames") where the learner works a picture by hand. They share `docs/design/meridian/assets/play.js` (eased and
+**The nine hand-worked pictures (2026-12-25).** Beside its scene, each lesson not yet rebuilt has two core sections
+(Session 1 has one, plus nine frames; Session 2 gave up its two for six frames on 2027-01-02: see "The lesson frames") where the learner works a picture by hand. They share `docs/design/meridian/assets/play.js` (eased and
 even motion, a drag, a key that turns), which `build-scene.mjs` puts in the same `SCENE` fence (`v2`).
 
 | Lesson | Section | `data-play` | What the learner does |
@@ -605,8 +605,6 @@ even motion, a drag, a key that turns), which `build-scene.mjs` puts in the same
 | 0.1 | 05 `s5` | `cn` | turns a login key after tapping the drawers it opens |
 | 0.1 | 08 `s8` | `mm` | rolls four chats through two trays |
 | 1 | 04 `s13` | `cs` | blacks out facts on a postcard (inside the `postcard` frame) |
-| 2 | 03 `s9` | `tr` | sets seven signals and runs a train |
-| 2 | 05 `s10` | `sv` | drops a citation through four sieves |
 | 3 | 03 `s6` | `wall` | pulls a line across 100 answers |
 | 3 | 04 `s10` | `pipe` | fits three filters in a pipe |
 | 4 | 04 `s7` | `rec` | loads a record into a machine |
@@ -625,7 +623,7 @@ Colours in the drawings go in `style="fill:var(--x)"`: check 14b counts `fill="v
 ## The lesson frames
 
 A frame is one scene in its own world: a stage, a live line, controls, and a lift that opens under it with
-the words. LESSON-DESIGN.md says what one must do; this says how it is made. Session 1 has nine, listed in
+the words. LESSON-DESIGN.md says what one must do; this says how it is made. Session 1 has nine and Session 2 six, listed in
 ANALOGIES.md. The other lessons get theirs when they are rebuilt.
 
 | File in `docs/design/meridian/assets/` | What it is |
@@ -668,7 +666,7 @@ with a DECISIONS entry.
 ## The lesson kit
 
 The look, the class view, the side panel, the reset and the version picker of a rebuilt lesson, in four files:
-`docs/design/meridian/assets/lesson-kit.css`, `lesson-kit.js`, `picker.css` and `picker.js`. Session 1 is the only page that carries them; a
+`docs/design/meridian/assets/lesson-kit.css`, `lesson-kit.js`, `picker.css` and `picker.js`. Sessions 1 and 2 carry them; a
 lesson takes them when it is rebuilt. `build-lesson-kit.mjs` writes them into the page's `KIT` fence, before `</head>`.
 Edit the source and rebuild, never the fence. It writes only the pages in its `LESSONS` list, so to start a lesson on
 the kit, add the page to that list and the two `KIT` sentinels where Session 1 has them. The lesson's own script also needs Session 1's
@@ -681,6 +679,8 @@ above it. The minutes and the small notes sit out of the way, and class view hid
 
 **Class view** is a class on `body`, set by the button in the top bar. It enlarges the question and the answers and
 hides notes, sources and side text. It never hides a scene, a question or a control, and it holds the reader's place.
+Every panel turns dark, so a light box inside one needs its own ink: add it to the list of light islands in `lesson-kit.css`, or in the
+page's own style block. `test-class-view.mjs` fails on any words that vanish.
 
 **The side panel** has two tabs, Terms and Sources, and opens beside the lesson, not over it; from 1280 to 1599 px the outline steps aside while it is open. The page marks the
 content with `data-case-terms` and `data-case-sources`.
@@ -705,6 +705,7 @@ back the starting markup of `roots` and the starting values of `vars`, then runs
 
 - Put all of an activity's wiring inside `run`. A listener added outside it is lost, or doubled.
 - List in `roots` every element the activity writes to outside its own panel.
+- `data-each` marks a button the reset test may press one after another (a tray); `data-take` one that takes an answer back.
 - `vars` is one function that reads the variables or, when given a list, sets them. The page script is one closed
   function, so nothing can reach them by name.
 - An activity that shares parts with a scene uses `Fresh(task, {load, save})`; a scene uses `Fresh.scene(name, back)`.
@@ -719,7 +720,8 @@ API is in the file's header. In short:
 - In a scene, call `flag(F, button, kind, o)` for a pinned label and `stamp(F, kind, words, o)` for words the canvas paints.
 - Never put what a learner typed into `why`; it may hold markup.
 - An activity reset with `run` clears its marks by itself. One that uses `load`, and every scene, calls `Mark.off`.
-- A new activity needs a wrong and a right answer in `scripts/test-marks.mjs`, which fails if one is missing.
+- A new activity needs a wrong and a right answer in `scripts/test-marks.mjs`, which fails if one is missing. Session 2's answers are in
+  `scripts/marks-session-2.mjs`, and its scenes' expected outcomes in `scripts/lesson-scenes-session-2.mjs`.
 
 `outline.js` listens for the `lesson:fresh` event, so a reset opens the check again and Undo returns it.
 
@@ -728,9 +730,10 @@ node scripts/build-lesson-kit.mjs            # write the fence; --check exits 1 
 export NODE_PATH=$(npm root -g)
 node scripts/test-clients.mjs                # recomputes CLIENTS.md; no served page names the retired family
 node scripts/test-reset.mjs                  # plays, resets and replays every activity and scene (about 60 s)
-node scripts/test-reset.mjs phone            # the same at 390 px
+node scripts/test-reset.mjs phone            # the same at 390 px; RESET_ONLY=session-2:t-s9r,session-2:gate plays only those two
 node scripts/test-marks.mjs                  # answers every activity wrongly and rightly and reads each mark (about 60 s)
-node scripts/test-marks.mjs phone            # the same at 390 px
+node scripts/test-marks.mjs phone            # the same at 390 px; add session-2 for that lesson
+node scripts/test-class-view.mjs             # no words the color of what they stand on, class view on and off (a few seconds)
 node scripts/test-tryit.mjs                  # every scene is followed by a Try it out; copies each prompt and resets it, at 1366 and 390 px
 node scripts/verify-tryit-register.mjs       # every strip has its row in TRY-IT-OUT.md, and every source there exists; no browser
 ```

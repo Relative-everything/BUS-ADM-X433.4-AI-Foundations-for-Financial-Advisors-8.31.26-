@@ -5,11 +5,11 @@ the next run overwrites it.** To change an entry, change `SOURCES.md`. To change
 a reference count, change where the corpus cites the source — the counts here are
 read off the chips, never typed.
 
-**202 works, 797 references across 6 lessons.** 169 are
-cited by at least one claim; 33 are listed by a lesson without carrying a
+**207 works, 796 references across 6 lessons.** 173 are
+cited by at least one claim; 34 are listed by a lesson without carrying a
 chip, and the reason each is exempt — or is not — is in the second table.
 
-**24 records carry at least one field this repository could not verify, and
+**23 records carry at least one field this repository could not verify, and
 every one of them is printed below as `[UNVERIFIED, needs source]` rather than omitted.** The
 rendered footer in a lesson omits an unknown field, because a footer in which
 thirty entries shout about a missing publisher helps nobody. This file is where a
@@ -34,8 +34,8 @@ reader comes for completeness, so here the gap is the point.
 | Last retrieved | **[UNVERIFIED, needs source]** |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
-| **Total references** | **3** |
-| Cited in | S2 `#s9` · S2 `#s12d` · S2 `#s12` |
+| **Total references** | **1** |
+| Cited in | S2 `#s9` |
 
 Advisor360's survey of 300 financial advisors, fielded in fall 2025 and released 13 January 2026: 3% rely on AI-generated financial recommendations. A vendor survey; the figure is directional.
 
@@ -262,8 +262,8 @@ The four current models (Claude Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5), 
 | Last retrieved | 2026-10-27 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **11** |
-| Cited in | S0.1 `#s1` ×2 · S0.1 `#s2` ×2 · S0.1 `#s3` · S0.1 `#s11` · S1 `#s1` · S1 `#s14b` ×2 · S2 `#s0` · S2 `#s3` |
+| **Total references** | **10** |
+| Cited in | S0.1 `#s1` ×2 · S0.1 `#s2` ×2 · S0.1 `#s3` · S0.1 `#s11` · S1 `#s1` · S1 `#s14b` ×2 · S2 `#s3` |
 
 Profile instructions applying account-wide, project instructions, skills as a separate mechanism, and five projects on the free plan.
 
@@ -870,8 +870,8 @@ The High-risk Use Case Requirements as rewritten for 12 November 2026 and in the
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **5** |
-| Cited in | S2 `#s12` · S3 `#sOff` · S5 `#s7` · S5 `#s6` ×2 |
+| **Total references** | **4** |
+| Cited in | S3 `#sOff` · S5 `#s7` · S5 `#s6` ×2 |
 
 What the plugin is in the vendor's words: a bundle of connectors and workflow skills installed from the plugin directory, not a model or an app; it drafts and holds notes, emails and CRM updates for approval, places no trades and gives no investment advice. The connector list changes.
 
@@ -889,8 +889,8 @@ What the plugin is in the vendor's words: a bundle of connectors and workflow sk
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **6** |
-| Cited in | S2 `#s9` · S2 `#s12` ×5 |
+| **Total references** | **3** |
+| Cited in | S2 `#s6b` · S2 `#s9` · S2 `#apx` |
 
 Anthropic's general prompting guide. Used for: soften emphasis written for older models; explain why instead of bare commands; a one-sentence role sets focus and tone; examples steer format, tone and structure; and the system-prompt block "Payments, account numbers, and financial records" ("Never initiate, send or release a payment, withdrawal or transfer of money yourself ... Prepare the payment request and leave the release to a person"; "The block guides Claude and doesn't enforce anything, so have a person approve each call to any tool that can move money.").
 
@@ -909,7 +909,7 @@ Anthropic's general prompting guide. Used for: soften emphasis written for older
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **5** |
-| Cited in | S1 `#s12` · S2 `#sDel` · S2 `#s12` ×3 |
+| Cited in | S1 `#s12` · S2 `#sDel` ×2 · S2 `#apx` ×2 |
 
 The vendor's prompting page for its newest model; the title and link change with each release, so name the model on a page only through a FACTS chip. Used for: prefer general instructions over prescriptive steps; an instruction containing "never" is treated as absolute; stale cautions build up through memory and instruction files; most of the capability gain arrives by high effort; write the final report "for an intelligent but low-context reader"; approve specifically ("Yes, run the migration on the staging database") instead of "continue".
 
@@ -1064,25 +1064,6 @@ The click path changed: "One Plugins page now replaces the separate Skills, Conn
 | Cited in | S5 `#s6` ×2 |
 
 A consumer feature, in beta on Pro, Max and Ultra in the US only, that links a person's bank, card, loan and investment accounts read-only through Plaid. It is not on Team or Enterprise, so it is what a client may bring to a meeting, not an adviser tool. Quotations in FACTS claude-personal-finance.
-
-### Anthropic (Moran, H., & Ryan, C.)
-
-**Prompting 101, Code w/ Claude (video, about 25 minutes)**  
-`src-anthropic-prompting-101` · assigned_reading · **moving target**
-
-| | |
-|---|---|
-| Author | Anthropic (Moran, H., & Ryan, C.) |
-| Publisher | YouTube |
-| Link | <https://www.youtube.com/watch?v=ysPbXH0LpIE> |
-| Published | 2025-07-31 |
-| Last retrieved | 2026-12-08 |
-| Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
-| Confidence | H |
-| **Total references** | **1** |
-| Cited in | S1 `#s15` |
-
-Assigned optional video for Session 2 (watch before class): prompt structure as Anthropic teaches it.
 
 ### Anthropic (the page credits "Erik S. and Barry Zhang")
 
@@ -1364,8 +1345,8 @@ A guest post on how advisers can be found through AI search tools. The page carr
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
-| **Total references** | **5** |
-| Cited in | S3 `#s16` · S4 `#s1` ×2 · S4 `#sAnon` ×2 |
+| **Total references** | **6** |
+| Cited in | S0.1 `#s11` · S3 `#s16` · S4 `#s1` ×2 · S4 `#sAnon` ×2 |
 
 A checklist for CFP professionals using generative AI: safeguard confidentiality, including using pseudonyms and anonymisation to remove confidential information before uploading; verify the accuracy of output; confirm the platform stores output in compliance with recordkeeping rules; confirm the vendor commits to notice of data breaches; and keep professional judgment with the professional.
 
@@ -1406,6 +1387,25 @@ Standard A.14, Duties When Selecting, Using, and Recommending Technology: a CFP 
 | Cited in | S5 `#s7` ×2 · S5 `#sE5` |
 
 "The following Principal Knowledge Topics are based on the results of CFP Board's 2021 Practice Analysis Study. The Principal Knowledge Domains will serve as the blueprint for the March 2022 CFP® Certification Examination and subsequent administrations of the exam." Domain H, the last of eight, is "Psychology of Financial Planning (7%)": client and planner attitudes, values, biases; behavioral finance; sources of money conflict; principles of counseling; general principles of effective communication; crisis events with severe consequences.
+
+### CFP Board
+
+**Guide to the 7-Step Financial Planning Process: A case study illustration for solo practitioners**  
+`src-cfp-7step` · assigned_reading
+
+| | |
+|---|---|
+| Author | CFP Board |
+| Publisher | Certified Financial Planner Board of Standards, Inc. |
+| Link | <https://www.cfp.net/-/media/files/cfp-board/standards-and-ethics/compliance-resources/guide-to-financial-planning-process.pdf> |
+| Published | 2022-01 |
+| Last retrieved | 2027-01-02 |
+| Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
+| Confidence | H |
+| **Total references** | **2** |
+| Cited in | S1 `#s15` · S2 `#apx` |
+
+Page 2 only: the seven steps of the financial planning process, named and numbered. Assigned before Session 2.
 
 ### Charlotin, D.
 
@@ -1573,8 +1573,8 @@ NARROW. Speaking of a hypothetical "fund- or adviser-provided AI agent" that ans
 | Last retrieved | 2026-11-29 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **2** |
-| Cited in | S2 `#s12` ×2 |
+| **Total references** | **3** |
+| Cited in | S2 `#apx` ×3 |
 
 The 2024 final regulations on required minimum distributions, Treas. Reg. §§ 1.401(a)(9)-1 to -9; named as a citation inside the session-2 citation-triage items.
 
@@ -1839,8 +1839,8 @@ The AI topic of FINRA's 2027 report: a quarter of member firms report using gene
 | Last retrieved | **[UNVERIFIED, needs source]** |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **5** |
-| Cited in | S2 `#s0` · S2 `#s6` · S5 `#s0` · S5 `#s2` ×2 |
+| **Total references** | **6** |
+| Cited in | S2 `#s0` · S2 `#s6` · S2 `#s6b` · S5 `#s0` · S5 `#s2` ×2 |
 
 The Persona-Task-Context-Format framework that session-2 Appendix B1 teaches and §02 scores against.
 
@@ -2034,6 +2034,25 @@ PROMPTFLUX, a VBScript dropper that called the Gemini API to request obfuscated 
 
 Note-taker adoption shares and category consolidation.
 
+### Henry-Moreland, B.
+
+**The risks of AI meeting notetakers: Evaluating accuracy**  
+`src-kitces-notetaker-risks` · assigned_reading
+
+| | |
+|---|---|
+| Author | Henry-Moreland, B. |
+| Publisher | Kitces.com |
+| Link | <https://www.kitces.com/blog/artificial-intelligence-ai-meeting-notetakers-note-tools-client-communication-accuracy-domentation/> |
+| Published | 2025-08-27 |
+| Last retrieved | 2026-12-07 |
+| Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
+| Confidence | M |
+| **Total references** | **5** |
+| Cited in | S2 `#s12` · S3 `#s10` ×2 · S3 `#s11` ×2 |
+
+"The 2024 Kitces Research on Advisor Productivity found that around 18% of advisory teams use some type of AI meeting notes tool." Also an Oasis Group test of six adviser notetakers, reported second hand: key data points captured with about 85% to 96% accuracy and action items 62% to 87%.
+
 ### IBM
 
 **IBM study: one in four malicious breaches are AI-enabled, costing companies $6 million on average**  
@@ -2052,6 +2071,25 @@ Note-taker adoption shares and category consolidation.
 | Cited in | S4 `#sCR` |
 
 IBM's release on the Cost of a Data Breach Report 2026: 602 organisations, breaches March 2025 to February 2026; global average breach cost $4.99 million; one in four malicious breaches AI-enabled, up 56%, at $6 million on average; financial services breaches $6.3 million on average. The release does not carry a US average or a shadow-AI share; those are in the full report, which was not read.
+
+### IBM Technology
+
+**What is Retrieval-Augmented Generation (RAG)? (video, about 7 minutes)**  
+`src-ibm-rag-video` · assigned_reading · **moving target**
+
+| | |
+|---|---|
+| Author | IBM Technology |
+| Publisher | YouTube |
+| Link | <https://www.youtube.com/watch?v=T-D1OfcDW1M> |
+| Published | 2023-08-23 |
+| Last retrieved | 2027-01-02 |
+| Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
+| Confidence | M |
+| **Total references** | **1** |
+| Cited in | S2 `#s12` |
+
+Assigned video for Session 3: why a model that fetches documents can answer with current facts, and what it needs for that.
 
 ### Internal Revenue Service
 
@@ -2087,7 +2125,7 @@ The simplified method for a late portability election: an estate not required to
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **2** |
-| Cited in | S2 `#s10` · S2 `#s12` |
+| Cited in | S2 `#s10` · S2 `#apx` |
 
 What a traditional IRA is and when it is taxed: "amounts in your traditional IRA (including earnings and gains) are not taxed until you take a distribution (withdrawal) from your IRA".
 
@@ -2106,7 +2144,7 @@ What a traditional IRA is and when it is taxed: "amounts in your traditional IRA
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
 | **Total references** | **2** |
-| Cited in | S2 `#s10` · S2 `#s12` |
+| Cited in | S2 `#s10` · S2 `#apx` |
 
 What a Roth IRA is: "If you satisfy the requirements, qualified distributions are tax-free."
 
@@ -2162,8 +2200,8 @@ Assigned reading for Session 2: the kinds of IRS guidance and what authority eac
 | Last retrieved | 2026-12-28 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **8** |
-| Cited in | S1 `#s1` · S1 `#sCase` · S1 `#s9` · S1 `#s13` · S2 `#s10` ×2 · S2 `#s12` ×2 |
+| **Total references** | **7** |
+| Cited in | S1 `#s1` · S1 `#sCase` · S1 `#s9` · S1 `#s13` · S2 `#s10` ×2 · S2 `#apx` |
 
 The inflation-adjusted amounts for 2027. Section 3.01 sets the income tax brackets. Section 3.44 sets the basic exclusion amount for estate tax, section 3.46 the yearly gift amount, section 3.15 the standard deduction.
 
@@ -2223,6 +2261,25 @@ The page still describes the 2017 law, under which the exemption was due in 2026
 | Cited in | S1 `#sCase` |
 
 Section 5.5.2.8: an asset that has a beneficiary designation, such as a retirement account, is not controlled by a will, and beneficiary designations take precedence over the will.
+
+### Internal Revenue Service
+
+**Questions and answers on the Premium Tax Credit**  
+`src-irs-premium-credit` · evidence · **moving target**
+
+| | |
+|---|---|
+| Author | Internal Revenue Service |
+| Publisher | irs.gov |
+| Link | <https://www.irs.gov/affordable-care-act/individuals-and-families/questions-and-answers-on-the-premium-tax-credit> |
+| Published | not stated |
+| Last retrieved | 2027-01-02 |
+| Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
+| Confidence | M |
+| **Total references** | **1** |
+| Cited in | S2 `#s6b` |
+
+The credit depends on household income, so a year of higher income can reduce or end it.
 
 ### Iskowitz, Craig
 
@@ -2333,8 +2390,8 @@ Vanguard's framework attributes about 3 percentage points a year of potential ne
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
-| **Total references** | **8** |
-| Cited in | S2 `#s12` · S3 `#s9` · S3 `#s10` ×2 · S3 `#s11` ×4 |
+| **Total references** | **7** |
+| Cited in | S3 `#s9` · S3 `#s10` ×2 · S3 `#s11` ×4 |
 
 Drawing on Kitces Research on Advisor Productivity, fielded autumn 2024: the greater-than-1:1 prep-and-follow-up ratio, the solo-versus-team adoption pattern, the UHNW drop-off, and the roughly fourfold rate for most-extensive against most-targeted plans.
 
@@ -2542,8 +2599,8 @@ A publicly reachable ClickHouse database belonging to DeepSeek held over a milli
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
-| **Total references** | **2** |
-| Cited in | S2 `#s10` · S2 `#s12` |
+| **Total references** | **3** |
+| Cited in | S2 `#s10` ×2 · S2 `#apx` |
 
 Preprint, abstract only: "even the strongest frontier models maintain link validity above 94% and relevance above 80%, yet achieve only 39-77% factual accuracy"; accuracy falls as tool calls rise from 2 to 150. Not peer reviewed; an LLM-as-judge method; the models tested are earlier than the December 2026 flagships. Label it a preprint wherever it is cited.
 
@@ -2694,8 +2751,8 @@ OpenAI's guide for its newest API models (GPT-6.2 Astra and Sol). Used for: "spe
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **2** |
-| Cited in | S2 `#s6b` · S2 `#sDel` |
+| **Total references** | **3** |
+| Cited in | S2 `#s6b` · S2 `#sDel` ×2 |
 
 OpenAI's plain-language guide. Used for the four parts of a clear assignment ("the result you want, who it's for, the relevant context and constraints, and what counts as done") and for decision boundaries ("State which actions can proceed independently and which require approval, replacing blanket \"always ask\" rules with clear boundaries.").
 
@@ -2903,29 +2960,10 @@ Conversations shared from ChatGPT with the "make this chat discoverable" box tic
 | Last retrieved | *not applicable* |
 | Last verified by the instructor | *not applicable* |
 | Confidence | L |
-| **Total references** | **78** |
-| Cited in | S1 `#sCase` · S2 `#sCase` · S2 `#s6b` · S2 `#sZ` · S2 `#s9` · S2 `#sDel` · S3 `#sCase` · S3 `#s2` · S3 `#s4` ×2 · S3 `#sRag` · S3 `#s6` · S3 `#sPrep` ×2 · S3 `#s7` ×2 · S3 `#s9` · S3 `#s10` ×2 · S3 `#sChk` · S3 `#sOff` ×2 · S3 `#s12` · S3 `#s13` · S3 `#s16` · S4 `#s0` · S4 `#sCase` · S4 `#s1` ×2 · S4 `#sAnon` ×2 · S4 `#s3` · S4 `#s4` · S4 `#sRSP` ×2 · S4 `#s7` · S4 `#s6` · S4 `#sWS` · S4 `#sAud` · S4 `#sW1` · S4 `#sW2` · S4 `#s5` ×2 · S4 `#sDF` · S4 `#sD` · S4 `#s9` · S4 `#sCR` ×5 · S5 `#s0` · S5 `#sCase` · S5 `#s1` ×3 · S5 `#sE3` · S5 `#sE4` ×2 · S5 `#s2` ×3 · S5 `#s3` ×2 · S5 `#s4` · S5 `#sE2` ×2 · S5 `#sE6` ×3 · S5 `#sE1` · S5 `#s5` · S5 `#s7` · S5 `#s6` · S5 `#sLib` ×2 · S5 `#sE5` ×2 |
+| **Total references** | **76** |
+| Cited in | S1 `#sCase` · S2 `#s6b` · S2 `#sZ` · S2 `#sDel` · S3 `#sCase` · S3 `#s2` · S3 `#s4` ×2 · S3 `#sRag` · S3 `#s6` · S3 `#sPrep` ×2 · S3 `#s7` ×2 · S3 `#s9` · S3 `#s10` ×2 · S3 `#sChk` · S3 `#sOff` ×2 · S3 `#s12` · S3 `#s13` · S3 `#s16` · S4 `#s0` · S4 `#sCase` · S4 `#s1` ×2 · S4 `#sAnon` ×2 · S4 `#s3` · S4 `#s4` · S4 `#sRSP` ×2 · S4 `#s7` · S4 `#s6` · S4 `#sWS` · S4 `#sAud` · S4 `#sW1` · S4 `#sW2` · S4 `#s5` ×2 · S4 `#sDF` · S4 `#sD` · S4 `#s9` · S4 `#sCR` ×5 · S5 `#s0` · S5 `#sCase` · S5 `#s1` ×3 · S5 `#sE3` · S5 `#sE4` ×2 · S5 `#s2` ×3 · S5 `#s3` ×2 · S5 `#s4` · S5 `#sE2` ×2 · S5 `#sE6` ×3 · S5 `#sE1` · S5 `#s5` · S5 `#s7` · S5 `#s6` · S5 `#sLib` ×2 · S5 `#sE5` ×2 |
 
 Entirely synthetic. Every name, figure, document and family fact is invented. Not based on any client, living or dead.
-
-### The risks of AI meeting notetakers: Evaluating accuracy
-
-**The risks of AI meeting notetakers: Evaluating accuracy**  
-`src-kitces-notetaker-risks` · evidence
-
-| | |
-|---|---|
-| Author | **[UNVERIFIED, needs source]** |
-| Publisher | Kitces.com |
-| Link | <https://www.kitces.com/blog/artificial-intelligence-ai-meeting-notetakers-note-tools-client-communication-accuracy-domentation/> |
-| Published | 2025-08-27 |
-| Last retrieved | 2026-12-07 |
-| Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
-| Confidence | M |
-| **Total references** | **4** |
-| Cited in | S3 `#s10` ×2 · S3 `#s11` ×2 |
-
-"The 2024 Kitces Research on Advisor Productivity found that around 18% of advisory teams use some type of AI meeting notes tool." Also an Oasis Group test of six adviser notetakers, reported second hand: key data points captured with about 85% to 96% accuracy and action items 62% to 87%.
 
 ### Trail of Bits
 
@@ -3098,6 +3136,25 @@ A registered adviser must adopt and implement written policies and procedures re
 
 The compliance dates of the 2024 amendments, 3 December 2025 for larger entities and 3 June 2026 for smaller entities; the written incident response program; customer notice as soon as practicable and no later than 30 days after the firm becomes aware of unauthorized access to or use of customer information; and the 72-hour notice a service provider owes the firm.
 
+### U.S. Securities and Exchange Commission
+
+**Off-Channel Communications Safe Harbor for Investment Advisers, Broker-Dealers, and others; Investment Adviser Recordkeeping Rule (proposed rule)**  
+`src-sec-recordkeeping-2026` · assigned_reading · **moving target**
+
+| | |
+|---|---|
+| Author | U.S. Securities and Exchange Commission |
+| Publisher | Federal Register, 91 FR 82466; File No. S7-2026-42 |
+| Link | <https://www.federalregister.gov/d/2026-25395> |
+| Published | 2026-12-14 |
+| Last retrieved | 2027-01-02 |
+| Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
+| Confidence | H |
+| **Total references** | **1** |
+| Cited in | S2 `#s12` |
+
+A proposal, not a rule in force. Assigned for Session 3: section II.B.1.d, on automatic transcripts and summaries of oral communications, pages 82494 to 82495.
+
 ### U.S. Securities and Exchange Commission, Division of Examinations
 
 **Examination priorities: Fiscal year 2027, §VII**  
@@ -3169,10 +3226,29 @@ That a sale for less than full value counts partly as a gift.
 | Last retrieved | 2026-12-28 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **2** |
-| Cited in | S2 `#s0` · S2 `#s12` |
+| **Total references** | **1** |
+| Cited in | S2 `#s0` |
 
 How a conversion from a traditional IRA to a Roth IRA is taxed, and that it cannot be undone.
+
+### United States Congress
+
+**26 U.S.C. § 401(a)(9)(C)(v), Applicable age**  
+`src-irc-401a9` · evidence
+
+| | |
+|---|---|
+| Author | United States Congress |
+| Publisher | United States Code, 2023 edition, govinfo.gov |
+| Link | <https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapD-partI-subpartA-sec401.htm> |
+| Published | 2023 |
+| Last retrieved | 2027-01-02 |
+| Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
+| Confidence | H |
+| **Total references** | **1** |
+| Cited in | S2 `#apx` |
+
+The applicable age for required minimum distributions, set by the year a person attains an age.
 
 ### Veres, B., & Bruckenstein, J.
 
@@ -3182,14 +3258,14 @@ How a conversion from a traditional IRA to a Roth IRA is taxed, and that it cann
 | | |
 |---|---|
 | Author | Veres, B., & Bruckenstein, J. |
-| Publisher | T3 Technology Hub and Inside Information; summarised in Kitces.com Weekend Reading, 14 to 15 March 2026 |
+| Publisher | T3 Technology Hub and Inside Information; summarized in Kitces.com Weekend Reading, 14 to 15 March 2026 |
 | Link | <https://t3technologyhub.com/wp-content/uploads/2026/03/2026-T3_Inside-Information-Software-Survey.pdf> |
 | Published | 2026-03 |
 | Last retrieved | 2026-12-07 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **7** |
-| Cited in | S2 `#s9` · S2 `#s12d` · S3 `#s11` ×3 · S5 `#s6` ×2 |
+| **Total references** | **6** |
+| Cited in | S2 `#s9` · S3 `#s11` ×3 · S5 `#s6` ×2 |
 
 n = 2,906 advisors, 95% at fee-only RIA or dually registered firms. 52.2% using AI search and generative language, 42.9% using AI notetaking.
 
@@ -3208,7 +3284,7 @@ n = 2,906 advisors, 95% at fee-only RIA or dually registered firms. 52.2% using 
 | Last verified by the instructor | **2026-08-23** |
 | Confidence | H |
 | **Total references** | **31** |
-| Cited in | S0.1 `#s11` · S1 `#s2` · S1 `#s3` ×3 · S1 `#s5` · S1 `#s4` · S1 `#s15` · S2 `#s0` · S2 `#s1` ×2 · S2 `#s2` ×2 · S2 `#s3` ×2 · S2 `#s4` ×2 · S2 `#s12` ×2 · S3 `#s2` ×4 · S3 `#s7` ×2 · S3 `#s16` · S4 `#sWS` · S4 `#s9` · S4 `#sCR` · S5 `#sE3` ×2 |
+| Cited in | S0.1 `#s11` · S1 `#s2` · S1 `#s3` ×3 · S1 `#s5` · S1 `#s4` · S1 `#s15` · S2 `#s0` · S2 `#s1` ×2 · S2 `#s2` ×2 · S2 `#s3` ×2 · S2 `#s4` ×2 · S2 `#s12` · S2 `#apx` · S3 `#s2` ×4 · S3 `#s7` ×2 · S3 `#s16` · S4 `#sWS` · S4 `#s9` · S4 `#sCR` · S5 `#sE3` ×2 |
 
 The mechanism of next-token prediction, the temperature passage, tokenisation and the GPT-2 token values, embeddings and vector lengths, the parenthesis-counting limit, and the brain-scale comparison. A February 2023 essay describing a 2020-era model; three of its structural claims are stale and session-4 Appendix D5 is about exactly that.
 
@@ -3226,8 +3302,8 @@ The mechanism of next-token prediction, the temperature passage, tokenisation an
 | Last retrieved | **[UNVERIFIED, needs source]** |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | H |
-| **Total references** | **3** |
-| Cited in | S2 `#s6` · S2 `#s12` ×2 |
+| **Total references** | **4** |
+| Cited in | S2 `#s6` · S2 `#s6b` · S2 `#apx` ×2 |
 
 The study design and its null result: adding a persona to a system prompt did not improve measured performance.
 
@@ -3249,6 +3325,7 @@ source that does not belong in that lesson's footer.
 | `src-anthropic-fluency-index` | background |  | yes, by kind |
 | `src-anthropic-reduce-hallucinations` | background |  | yes, by kind |
 | `src-claude-skills-what` | background |  | yes, by kind |
+| `src-anthropic-prompting-101` | assigned_reading | S1 | **NO — finding** |
 | `src-bostrom-superintelligence` | evidence |  | **NO — finding** |
 | `src-bucinca-trust` | background |  | yes, by kind |
 | `src-capitalone` | background |  | yes, by kind |
@@ -3259,9 +3336,9 @@ source that does not belong in that lesson's footer.
 | `src-il-pipa` | authority |  | yes, by kind |
 | `src-il-retirement-subtraction` | authority |  | yes, by kind |
 | `src-irs-590b` | authority | S2 | yes, by kind |
-| `src-irs-8606` | authority | S2 | yes, by kind |
+| `src-irs-8606` | authority |  | yes, by kind |
 | `src-notice-2010-84` | authority |  | yes, by kind |
-| `src-kessler` | fabricated | S2 | yes, by kind |
+| `src-kessler` | fabricated |  | yes, by kind |
 | `src-kitces-productivity` | evidence |  | **NO — finding** |
 | `src-morningstar` | background | S2 | yes, by kind |
 | `src-laplace` | background | S2 | yes, by kind |

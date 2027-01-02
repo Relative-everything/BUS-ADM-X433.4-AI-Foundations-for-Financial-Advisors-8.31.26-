@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * test-play.mjs: the eleven hand-worked pictures, driven in a browser (PEDAGOGY 3.1, 3.7 and 3.11).
+ * test-play.mjs: the nine hand-worked pictures, driven in a browser (PEDAGOGY 3.1, 3.7 and 3.11).
  *
  * Each picture is a [data-play] block with a caption in words, [data-play-cap]. For each, by mouse at 1280 px and
  * by keyboard alone at 390 px: nothing in it moves while it is left alone; the outcome is not on the page before

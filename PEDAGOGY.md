@@ -1,6 +1,6 @@
 # PEDAGOGY.md
 
-**Version 3.7 · 2026-12-29 · Jared Winkers**
+**Version 3.8 · 2027-01-02 · Jared Winkers**
 Instructional design standard for the lesson artifacts and course materials of BUS ADM X433.4, *AI Foundations for Financial Advisors* (UC Berkeley Extension), and for any course built on the same method. Read this file in full before building, editing or auditing any lesson file.
 
 Version 2.0 folds in everything learned building the repo (August to October 2026) and teaching the Fall 2026 cohort (five sessions, transcripts of Sessions 1, 2, 4 and 5, two formal audits, the Canvas export, and the post-term debrief). Where v1.0 was a design hypothesis, v2.0 marks which parts survived contact with a live room and which did not.
@@ -436,6 +436,7 @@ Append-only. Never delete an entry; supersede it with a newer dated one.
 | 2026-12-29 | **The page's minutes count the live steps** (§4) | Instructor decision (golden-reference plan, step 17; D-618). A reader plans on what the page says, and 60 was not what the hour took. Session 1 reads 71, 104 and 113. Closes DW-362 |
 | 2026-12-29 | **The look-back questions follow the whole opening module** (§3.4, §4) | Instructor decision on a card. The opening scene is what a learner meets on arrival (§3.12); a quiz ahead of it or inside it breaks the scene |
 | 2026-12-29 | **Core minutes: near 60 is the aim, a cohesive longer core beats a shallow 60, times in round tens** (§4) | Instructor decision, typed. The class is three hours and the advanced sections are almost certainly taught |
+| 2027-01-01 | **Readings: one required video before every session, Wolfram before Sessions 1 to 3, a required page or two from the CFP Board or a regulator where the topic has one, and one question to read for on each item** | Instructor decision, typed: one video to a lesson, named pages and never a whole document, and the course keeps the CFP content its approval rests on. Settled for Sessions 1 to 3; Sessions 4 and 5 wait. Supersedes the 2026-10-11 readings entry above |
 
 ### 13.2 Rejected and reversed: do not re-propose
 
@@ -480,6 +481,7 @@ Append-only. Never delete an entry; supersede it with a newer dated one.
 | 3.5 | 2026-12-29 | Records what 2026-12-29 added without a row: §3.18 (every core section with a scene ends in a Try it out), the §4 Try it out row (minutes count the live steps; Session 1 reads 71) and two §13.1 entries. Stale lines corrected, and no rule changed but one exception added to §12.6: this header, the §4 case page row (retired), the §9.6 title, the §7 picker clause, the §8 pointer to the reference sign-off list, §12.6 and R15 (one fresh reviewer), §15 item 9. No section renumbered. |
 | 3.6 | 2026-12-29 | One exception, on the instructor's word: a section marked No comparison in `ANALOGIES.md` carries a plain graphic or a live demonstration in place of the scene, with a task an answer can be wrong on and a Try it out (§3.15, §4 Scenes row). Six sections are marked so today. D-641. |
 | 3.7 | 2026-12-29 | Two of the instructor's planning answers: the look-back questions follow the whole opening module (§3.4, §4 bridge row), and the §4 core minutes row is restated (near 60 as the aim, a longer core that holds together over a shallow 60, planned times in round tens, Session 5 about 50, advanced sections planned as taught). D-642, D-643. |
+| 3.8 | 2027-01-02 | One §13.1 entry, on readings: one required video a session, one question to read for. No rule in §1 to §12 changed. D-655. |
 
 ---
 

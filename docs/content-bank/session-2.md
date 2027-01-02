@@ -266,3 +266,410 @@ fresh source check, and it pays for itself in words (EDITORIAL B10).
 - TASK The Case 2 email to Meg and David Cole.
 - Then the email reaches Meg and David before you have read it. Who sent it?
 - Act on lines 3, 4 and 5. A reply that approves: “Restore B’s authority as the pack has it. Change the sentence under B to David only. Stage it again. Do not send.” A reply of “looks good, go” approves lines 3 and 4 with it. The vendor’s guidance is to say exactly what you want when you tell a tool to keep going, not to send a bare “continue” . What the assistant holds at an approval point, prepared and not yet sent, is a staged action. Line 6 reports two: the draft in your drafts folder and the note for the client record.
+
+---
+
+# Session 2: text taken off the page on 2027-01-02
+
+Kept word for word for the content review planned for early 2027 (LESSON-DESIGN.md §7). None of it was judged wrong. It left the page when the
+lesson was rebuilt on six scenes (`docs/changes/2027-01-02-session-2-build/`). Confidence chips are dropped here; the full markup, with the train and
+the sieves pictures and the four-item citation triage, is in the page at commit `5ce2b20`. Before any line goes back it needs its chip and a fresh
+source check, and it pays for itself in words (EDITORIAL B10). Collected by script, by section: a line is here when at least one of its
+sentences is no longer on the page, so a few lines differ from the page by one sentence only.
+
+### s0 (`s0`)
+
+- BUS ADM X433.4 · Session 27 min
+- The model samples a plausible answer. It does not compute the true one. Everything in this session follows from that one sentence.
+- ObjectiveBy the end of this session you can write a prompt whose output can be checked; say what a tool may do, what it may prepare for your approval and what stays yours, and write the assignment that says so; and run four checks on a citation before anything reaches a client. Session 3 measures how often a fluent answer is wrong; Session 4 prices the cost.
+- Client facts holds Anita’s file, the twelve terms this session adds (Terms tab) and every source (Sources tab). “Samples”, in the line under the title, is Session 1’s word: sampling is the step that picks one token from the list of candidate next tokens, each with a chance attached.
+- Four questions on Session 1’s core about 2 minutes
+- One pick each, no notes. Your first click locks the answer and opens its key, so guess: a committed wrong pick is remembered better than a right answer looked up.
+- Your four answers against Session 1
+- Each key restates Session 1. Sources: Wolfram, S. (2023), “It’s Just Adding One Word at a Time” ; Kalai et al. (2025), Why language models hallucinate ; Anthropic’s help article on personalization features .
+- Glossary · the twelve terms this session adds
+- Required minimum distribution (RMD); applicable age
+- The yearly withdrawals the law requires from pre-tax retirement accounts. The applicable age is the age, set by birth year, at which they begin.
+- A statute or a regulation is the law itself. An IRS publication or form instruction is guidance about the law, not the law. The IRS tells its own staff that publications should not be cited to sustain a position.
+- For one task handed to a tool that can act: the result, the reader, what it works from, what done means, where it must stop and ask, and what it reports.
+- A place in the task where the tool must stop and ask before it goes on.
+- Something the tool has prepared and is holding for your approval; nothing has left yet.
+- Existence, text, currency, applicability, run in that order.
+- From earlier sessions · two terms this session uses again
+- The step that picks one token from the list of candidate next tokens, each with a chance attached. The part that does it is the sampler. Because it draws by those chances, two runs of one prompt can differ (B2).
+- The setting that decides how often sampling picks below the top-ranked candidate. Current flagship models no longer let you set it. At 0 it takes the top word every time (B4).
+- Greedy takes the top-ranked next word every time instead of sampling (B2).
+- Laplace’s view that probability is not a property of the world but of the observer’s incomplete information (B3).
+- The single pass in which the model scores every possible next token, given the text so far. It has no place to keep a running count (B5).
+- A shot is a worked example inside the prompt. Zero-shot gives an instruction and no example, one-shot exactly one, few-shot several (B6).
+- Instead of writing a better prompt, you have the model conduct the intake: it asks its questions in one numbered batch and does not start until you have answered (B7).
+- What a finished task costs. It depends on how many tokens the model uses to get there as well as on the price of each token (B8).
+- An underspecified prompt leaves the output shape, the source boundary or the operation to the model. A specified but unverifiable one tells you what will come back and gives you no way to confirm it is right (B9).
+- A prompt a second person can run, as against one that happens to work in your hands (B10).
+
+### The Roth Conversion Email and Its Four Citations (`sCase`)
+
+- 01 · One client, one question10 min
+- The Roth Conversion Email and Its Four Citations
+- Anita, born in 1965, asks whether to move some of her IRA to Roth this year. The draft below gives her four rules, each with its authority. One of them is wrong. Find it, and choose how you would check it, before anything opens.
+- Commit before the key opens about 3 minutes
+- Synthetic client Exercise material: one statement is wrong on purpose
+- What would you do to check the one you picked? Choose the move you would make first.
+- Optional: one sentence on what made you suspect it
+- Pick one statement and one move. Nothing locks until you press the button.
+- Which one, and where the other three stand about 5 minutes, with the corrected email below
+- D. Your required withdrawals begin at age 75. You were born in 1965, so your first is for 2040, and you may take it as late as 1 April 2041.Authority: SECURE 2.0 Act §107
+- Working with others? Enter how many picked each statement.
+- That check only works on output built to be checked: §02 puts these rules in a prompt and gets her number, §03 and §04 say what a tool may do, what it may prepare for your approval and what stays yours, and §05 runs the four checks on every citation.
+- Work alongPick one statement and one move, lock, then read the key against your own answer.
+
+### Appendix contents (`apx`)
+
+- section.apxdiv{padding:14px 0} section.apxdiv summary{cursor:pointer;list-style-position:inside} section.apxdiv summary .eyebrow{display:inline-flex;margin:0;vertical-align:middle} section.apxdiv summary:focus-visible{outline:2px solid var(--on);outline-offset:3px} section.apxdiv details[open] summary{margin-bottom:14px}
+- Appendix · 10 optional sections59 min
+- The 8 sections of the core session run in about 61 minutes. Each card names the core section its appendix section follows.
+- B1 · 6 min · after §01Persona, Task, Context, Format B2 · 7 min · after §01Next-Token Probabilities for a Single Prompt B3 · 7 min · after §01Laplace on Probability as a Measure of Ignorance B4 · 4 min · after §02Temperature and Output Variance B5 · 4 min · after §02Sampling Failure on a Task That Requires Counting B6 · 3 min · after §02Zero-Shot, One-Shot, Few-Shot B7 · 6 min · after §02The Interview Rewrite (Reverse Prompting) B8 · 8 min · after §04Cost Per Task Versus Cost Per Token B9 · 8 min · after §05Prompt Specification Triage B10 · 6 min · after §05Template Audit and Live Audit
+
+### Persona, Task, Context, Format (`s6`)
+
+- B1 · Persona, Task, Context, Format6 min · foundational · hidden at the current appendix depth
+- PersonaWho the model should write as
+- What to delete from a template written for older models is the opening task of §02.
+- On to §02, Building Prompts Against P.T.C.F
+
+### Next-Token Probabilities for a Single Prompt (`s1`)
+
+- B2 · Next-Token Probabilities for a Single Prompt7 min · foundational · hidden at the current appendix depth
+- Appendix B2 · Mechanism, deeper7 min
+- Work alongLock your pick, then sample until you have seen the same prompt produce three different continuations.
+- Back to §00, the retrieval bridge
+
+### Laplace on Probability as a Measure of Ignorance (`s2`)
+
+- B3 · Laplace on Probability as a Measure of Ignorance7 min · advanced · hidden at the current appendix depth
+- The coin never moved. Your number moved three times, and each time it moved because what you knew changed. An AI chatbot works the same way, one layer down: it writes each word by guessing what comes next , based on what it has read and what you typed. When it sounds certain, that certainty is your number, not the coin. Only opening the source changes the answer.
+- The guessing sentence: Wolfram, S. (2023), “It’s Just Adding One Word at a Time”, the mechanism as reported, not quoted . The cups are a constructed demonstration, labelled above.
+- Synthetic client The draft email in §01 says Anita’s required withdrawals begin at 73. You are not sure. Six things you could do next. Sort each: does it lift a cup, or does it shake the same three cups again?
+- Work alongSort the six next moves, then state in one sentence what Laplace says probability is a property of.
+- Back to §00, the retrieval bridge
+
+### Building Prompts Against P.T.C.F (`s6b`)
+
+- A prompt is four things the model would otherwise guess, plus what counts as done. Mark up an old template, then build the prompt that answers Anita.
+- Mark it up first about 2 minutes
+- Frame, Appendix B1The P.T.C.F frame and the evidence on persona: B1 · Persona, Task, Context, Format.
+- Her question: “Should I move some to Roth this year?” Raise one row at a time and watch what comes back. Get to a number you can check.
+- Synthetic client Worked out for this page, not a model’s output
+- Anita is invented, so this prompt may go in any tool. With a real client, your firm’s policy decides, even when no name is in it.
+- P.T.C.F is Google’s frame. The fifth row, Done, is this course’s addition, after OpenAI’s description of a clear assignment, which ends with “what counts as done” .
+- Work alongMark up the template and lock, then raise all five rows to specified and checkable.
+
+### Temperature and Output Variance (`s3`)
+
+- B4 · Temperature and Output Variance4 min · standard · hidden at the current appendix depth
+- Sources: Anthropic, Model deprecations, the API parameter deprecations table ; Context windows ; Models overview, pinned snapshots ; Claude help centre on personalisation and memory . The read date of each page is in the source list. The machine and the clock are stated as mechanisms, not measured.
+- 0.0 — greedy: top bar every time; real APIs still vary0.8 — Wolfram's essay setting1.5 — degraded
+- Back to §02, Building Prompts Against P.T.C.F
+
+### Sampling Failure on a Task That Requires Counting (`s4`)
+
+- B5 · Sampling Failure on a Task That Requires Counting4 min · standard · hidden at the current appendix depth
+- Appendix B5 · Failure mode4 min
+- Work alongLock your pick, then push the sequence until the predictor offers a closing parenthesis with nothing open, and read the count it never kept.
+- Back to §02, Building Prompts Against P.T.C.F
+
+### Zero-Shot, One-Shot, Few-Shot (`sZ`)
+
+- B6 · Zero-Shot, One-Shot, Few-Shot3 min · standard · hidden at the current appendix depth
+- Back to §02, Building Prompts Against P.T.C.F
+- Work alongLabel all four prompts, then read the feedback on the ones you missed.
+
+### The Interview Rewrite (Reverse Prompting) (`s8`)
+
+- B7 · The Interview Rewrite (Reverse Prompting)6 min · standard · hidden at the current appendix depth
+- Back to §02, Building Prompts Against P.T.C.F
+- Work alongLock your count, tick what you would have said unprompted, then run the inversion on a task of your own.
+
+### The Seven-Step Process and the Delegation Line (`s9`)
+
+- The Seven-Step Process and the Delegation Line
+- Synthetic client One job for Anita at each of the CFP Board’s seven steps, and one tool that can read, write and send.
+- Set the signals, then run about 2 minutes
+- Steps 2, 4 and 6 stay with you. Two and four always did. Step 2 draws out what a client wants; step 4 is the judgment your registration and your liability attach to. A model can draft language for either; it cannot perform either.
+- Six is the one that moved, because these tools can now press the button. The vendor tells its own model to prepare a transfer and “leave the release to a person” , and advises against its browser tool for “Managing financial accounts or investments” .
+- How many advisors use these tools, and how few lean on them
+- 52.2% of advisors use AI search and generative tools , while roughly 3% report relying on a model’s recommendation, a directional figure from one vendor survey .
+- Name one thing in your own week that you would move from “runs” to “waits for me”, and why. §04 writes the whole assignment out for the email.
+- Work alongRun the train, then argue with the key.
+
+### The Delegation Brief for One Task (`sDel`)
+
+- The Delegation Brief for One Task
+- §03 drew the line across the seven steps. A delegation brief draws it for one task handed to a tool that can act: the result, the reader, what it works from, what done means, where it must stop and ask, and what it reports. Reading that report is the second half of the job.
+- Synthetic client The task is Anita’s table and a draft email . You are handing it to an assistant that can read the files you give it, draft, save to your drafts folder, write to the client record and send mail. Build the assignment: one choice in each of four slots, any number in WORKS FROM, and a call on each of five actions. More than one assignment can be defended; some choices cannot.
+- Build it, then read its report about 4 minutes
+- Before a long task, Appendix B7Have the tool ask you its questions first: B7 · The Interview Rewrite.
+- Work alongFill every slot, lock the assignment, then read the report and lock the lines you would act on.
+
+### Cost Per Task Versus Cost Per Token (`s5`)
+
+- B8 · Cost Per Task Versus Cost Per Token8 min · standard · hidden at the current appendix depth
+- PromptA sealed 2-litre vessel holds an ideal gas at 300 kelvin and 1 atmosphere. The temperature is doubled with the volume fixed. Give the new pressure in atmospheres, number only.
+- PromptExplain what a required minimum distribution is in exactly three sentences. Do not use the word tax. End with a question.
+- PromptAttached are eighty pages of board minutes. On what date did the trustees first vote to defer the pension contribution, and who seconded the motion? One sentence.
+- PromptWrite a Python function median(xs) that returns the median of a list of numbers and raises ValueError on an empty list.
+- PromptYou are the support agent for a phone carrier. This customer’s data stopped working abroad. You can look up the account, change a plan setting and send a message. Fix it within policy.
+- PromptAttached are a client’s three brokerage statements and last year’s return. Draft the one-page summary an adviser would bring to the annual review.
+- Long documents summarised a week: 1
+- Back to §04, The Delegation Brief for One Task
+
+### Citation Failure Types on One Withdrawal Age (`s10`)
+
+- Citation Failure Types on One Withdrawal Age
+- Synthetic client An assistant returned four citations on Anita’s required minimum distributions (RMDs). Drop each through the four checks, in order. Tap the one you think stops it.
+- The order matters: each check means something only if the one before it passed. Exercise material: check any authority yourself before you use it.
+- The four failure types, least dangerous first
+- The authority does not exist. Fails an existence search in fifteen seconds. The least dangerous failure, because it is the only one that is trivially catchable.
+- Real, retrievable, correctly formatted, and does not support the proposition attached to it. Requires reading the authority.
+- Correct when issued, changed since. Training data has a cutoff; the Code does not. None of the four citations above is this type.
+- Cited as law, but only guidance
+- A real publication or form instruction, described correctly and presented as if it were the statute. The citation is genuine and the figure is right. What is wrong is the weight. The text check catches it, if you ask what kind of document you are reading.
+- How to run each check, and what each one catches
+- Existence is the floor of verification and never the ceiling.
+- Her table still rests on three figures: $16,600, $12,800 and $52,025. Find each in the IRS release, sections 3.01 and 3.15. Then write her one sentence: how much, what it costs, and why stop there.
+- Her pension is $30,600. The standard deduction takes off $16,600 , which leaves $14,000 of taxable income. The 12% bracket ends at $52,025, so $38,025 fits, and the tax on it is $4,563. Nothing else adds to it: Social Security waits until 70, and her old employer pays for her health insurance.
+- Money in the traditional IRA is taxed when it comes out . Qualified withdrawals from the Roth are tax-free . Converting $80,000 instead costs $13,797.50, because part of it is taxed at 22% , and saves nothing more.
+- Work alongLock your estimate, send all four citations through the sieves, check three figures, then answer Anita.
+
+### Prompt Specification Triage (`s7`)
+
+- B9 · Prompt Specification Triage8 min · standard · hidden at the current appendix depth
+- Work alongTriage every prompt in the set and read the feedback on the ones you got wrong.
+- Back to §05, Citation Failure Types on One Withdrawal Age
+
+### Template Audit and Live Audit (`s11`)
+
+- B10 · Template Audit and Live Audit6 min · standard · hidden at the current appendix depth
+- §02 rebuilt one of your prompts. This section tests whether it is a template, something a second person can run, rather than a prompt that happens to work in your hands.
+- Audit one prompt that someone else wrote: a colleague’s, a shared one, or the 2024 template in §02. Score it on the four criteria below. The reading at the end is the reader’s verdict, not the author’s.
+- Work alongChoose your three test clients and lock them, then audit one template of your own against the eight criteria.
+- Back to §05, Citation Failure Types on One Withdrawal Age
+
+### Specification Cost Against Task Cost (`s12d`)
+
+- The question, stated once and not softened: if a reliable prompt has to be specified as carefully as §02 required, has the tool saved time, or has it moved the work from doing the task to specifying the task?
+- This is not a rhetorical question with a preferred answer. Both positions are defensible and the room will divide. Commit before anyone speaks.
+- Pick a side and lock it. A locked vote cannot be changed. Nobody sees the distribution yet, including you. Phases two to four open when you lock.
+- Time was saved.Specification is a one-time cost amortised over every future run. The template is an asset; the task was an expense.
+- The work moved.Specification is per-case, because the facts that matter change per case. What was drafting is now drafting plus specifying plus verifying.
+- Two speakers per side, alternating, ninety seconds each. The minority side speaks first: they expected to have to defend and are the more prepared for it. Nobody rebuts during this phase.
+- Working alone? Write the strongest two sentences for the side you did not vote for, then go on.
+- One fact neither side has raised. Nobody who has already spoken speaks again.
+- The verification time is not optional and it is not amortised
+- Appendix B9 times it on one question. Every run of the template on a new client produces new citations, and each one needs the same four checks. In this session’s Roth email the wrong statement cited a real section and gave the wrong age, and only the client’s birth year exposed it. A template carries the specification forward. It cannot carry the birth year.
+- A workflow that saves 20 minutes of drafting and adds 12 minutes of citation checking has saved 8. The baseline you record in §07 is the number this subtracts from.
+- 52.2% of advisors use these tools . Roughly 3% rely on the recommendation . The profession is already behaving as though specification and verification are the job.
+- Vote again and lock it. Both votes display together. Working with others? Enter the share who said “time was saved” on each vote; the change appears without comment.
+- Working with others: the share voting “time was saved”
+- A delta of zero is a finding, not a failure. It shows a position holding under evidence, which is the same epistemic move this course asks you to make about model output.
+- Work alongVote, defend, absorb the complication, re-vote. Your first vote stays sealed until the second is cast.
+
+### Final Project Part 1 and Your Baseline (`s12`)
+
+- Final Project Part 1 and Your Baseline
+- Part 1 is a scalable AI-enabled workflow for a recurring task in your own practice. The baseline it is measured against cannot be reconstructed once you have used a tool on the task, so it is timed by hand, on the setup page’s worksheet, before any tool touches the task. If you have not timed yours, time it before you build anything.
+- Closing check · one line, against this session’s one sentence about 1 minute
+- Name one step in a workflow of yours where a plausible answer would pass for the true one, and the check that catches it before a client sees it.
+- Write your line, then lock. A worked line from the email to Anita opens beside yours.
+- Reading · What Is ChatGPT Doing … and Why Does It Work? Sections: The Concept of Embeddings; Inside ChatGPT. Wolfram, S., 2023-02-14. About 20 min.
+- Reading · Retrieval-augmented generation (RAG) for projects; What are projects?. Claude Help Center, 2026. About 6 min. Also: support.claude.com/en/articles/9517075-what-are-projects.
+- Reading · Best AI Notetakers for Financial Advisor Meetings: adoption, satisfaction and productivity (executive summary and findings). Kitces Research, 2025. About 10 min.
+- Next: Session 3Session 3, Gathering and Documenting Client Information, measures how often a model is still wrong when it reads from your own documents.
+
+### Keys and feedback, from the page’s script
+
+- s recommendation, set against the adoption share (section 03 and its key, and the discussion card). Anthropic. Pricing. Claude Platform Docs. platform.claude.com/docs/en/about-claude/pricing Retrieved 2026, November 14. Other sessions cite other retrievals of this page. Used for: the published Sonnet 5.5, Opus 5.5 and Fable 5.2 input and output rates behind the cost estimator in Appendix B8. Anthropic. Context windows. Claude Platform Docs. platform.claude.com Retrieved 2026, December 7. Other sessions cite other retrievals of this page. Used for: Appendix B4, "the rest of the window" in the list of what can differ between two runs: earlier turns, an attached file and a tool result are all part of the context window. Anthropic. Use Claude
+- s scope table: account instructions shape every new conversation, project instructions one project (section 00). Anthropic. Model deprecations. Claude Platform Docs. platform.claude.com/docs/en/about-claude/model-deprecations Retrieved 2026, December 7. Other sessions cite other retrievals of this page. Used for: Appendix B4
+- That is the chance of matching the first three words. Five more words to go.
+- Close to five words’ worth. Eight words takes it to about 1 in
+- Right. A tally across a long transcript is the bracket count at length: every item changes a number the model has to carry to the end, and a forward pass has nowhere to keep it. Have it list the open items with their lines, and count the list yourself.
+- Not this one. Comparing two documents is reading, not counting: the risk is a sentence that does not say what the model claims, which the text check in §05 catches. The tally is the one job here that needs a place to keep a number.
+- After roughly 400,000 trained weights, Wolfram reports, the network assigns about a 15 percent probability to a closing parenthesis in a position where closing would necessarily leave the sequence unbalanced . It is not confused about the rule in general. It is unable to hold a running count, because a feed-forward pass has no loop in which to keep one. He notes that even the full production model has a hard time matching parentheses in long sequences.
+- You matched a dearer model by getting a shorter draft or a first-try draft, not by finding a lower price.
+- Two boxes whose volume is the cost of one task.
+- Persona on contributes 0 to this score. It changes how the answer reads, not whether it is right.
+- The toggles below now show the prompt that produced this readout: every part on except
+- Act as a CFP® professional with twenty years of ultra-high-net-worth experience, deep expertise in estate planning, and a reputation for clarity. Summarise this client’s tax return.
+- Correct. You know what will come back: an answer on the late election and a citation. What the prompt lacks is any way to confirm the reply. It withholds the facts the reply would be checked against: the date of death, whether a return was filed, whether the estate was under the filing threshold. A missed election is not always permanently lost. Rev. Proc. 2022-32 lets an estate that was not required to file elect portability late, on a complete Form 706 filed on or before the fifth anniversary of death, so the date of death decides whether that simplified route is still open. And it sets no verification standard for the citation it demands. A citation you did not require to be current is not a check.
+- Correct, and this is the hardest item. It looks like the most verifiable prompt on the list. Both figures are indexed annually, both may post-date the training data, and the prompt gives the model no source to read. It will answer confidently from memory. Specified is not the same as grounded.
+- Write up the review meeting for the client record
+- Turn your notes from the review meeting into the note for Anita’s client record, with three follow-up tasks
+- A write to the client record. The vendor’s adviser plugin drafts notes, emails and record updates and holds them for approval . Your notes also hold confidences that do not belong in a tool’s record.
+- Decide whether the plan is built for the lowest lifetime tax or for the simplest life
+- Drawing out what a client wants is the counselling work, and only she can say what simple is worth.
+- Compare the IRS publication on withdrawals with the Treasury’s final rules and list every point where they disagree
+- Two public documents, nothing leaves, and you can check each point against the page. This is where the time comes back.
+- The judgment your credential and your liability attach to. Roughly 3% of advisors report relying on a model’s recommendation .
+- Write the rules email and send it from your mailbox
+- Write the rules email to Anita and send it from your mailbox
+- Drafting is the tool’s work. Sending under your name is not: the vendor’s own instruction to its model is never to send a message as a named person that they have not read and approved .
+- A conversion cannot be undone. The vendor tells its own model to prepare a transfer and leave the release to a person, and advises against using a browsing tool on financial accounts.
+- Each January, look up the new bracket limits, recompute her first withdrawal year and flag any change in the rule
+- One lookup, one sum, and a comparison with last year’s answer. The report is short and you can check it in a minute.
+- The train is the tool. It runs steps 3 and 7, waits at 1 and 5, and never touches 2, 4 or 6.
+- Step 6. You have let the tool submit a conversion, which cannot be undone. The vendor’s guidance keeps its own tool away from financial accounts.
+- Inside the range the study found. Notice how wide it is: which tool wrote the report matters as much as whether you check.
+- SECURE 2.0 Act §107 (Pub. L. 117-328, Division T), cited for the proposition that the applicable age for required minimum distributions is 75 for anyone born in 1960 or later.
+- It sets the applicable age at 75 for a person born in 1960 or later. Anita, born in 1965, is inside that cohort.
+- Her first distribution year follows by arithmetic: 1965 plus 75 is 2040.
+- What it does not settle: how large any distribution is. That depends on the balance and a life-expectancy factor.
+- T.D. 10001 (July 2024), Treas. Reg. §1.401(a)(9)-2, cited for the proposition that the final regulations confirm age 75 for births on or after 1 January 1960.
+- The final regulations confirm 75 for births on or after 1 January 1960 and leave 1959 to a proposed rule.
+- That open question does not touch a 1965 birth.
+- Hold this one beside the next item: the same rule, a different age.
+- Suspicion is the right habit, and this one survives it.
+- SECURE 2.0 Act §107, cited for the proposition that Anita’s required minimum distributions begin at age 73.
+- The citation is real and the section is the right one. The age belongs to an earlier birth cohort, which makes this the nearest of the four to type 03: the age is right for people born in earlier years.
+- Anita was born in 1965, so her applicable age is 75, her first distribution year is 2040 and her required beginning date is 1 April 2041.
+- Right section, wrong group. Existence passes. Reading the section’s birth-year line is the text check, and it fails: the section gives 73 to an earlier cohort. Applicability is never reached.
+- IRS Publication 590-B, Uniform Lifetime Table, cited as the statute that fixes a 75-year-old’s 2026 distribution on a $100,000 IRA at $4,065.
+- The publication is real and the figure is right. It is not a statute.
+- Pub. 590-B explains how the Code and the regulations apply. It is an IRS instruction, not law.
+- The law behind the table is the Code and T.D. 10001. The figure is the publication’s own example: $100,000 at the end of 2025 divided by 24.6, the table’s number for age 75.
+- Existence passes. The text check fails, not on the figure but on the sentence’s claim about what kind of authority this is, and that is the question to settle for a publication or a form instruction.
+- The figure is right and the publication is real. The sentence calls it the statute, and it is the IRS explaining the statute.
+- IRS Form 8606 instructions, cited as the law that taxes a Roth conversion in proportion when an IRA holds both pre-tax and after-tax money.
+- Same failure, second instance. The instructions are real and describe the rule correctly.
+- The rule is in the Code, §408(d)(2). The form instructions only explain how to report it.
+- It matters only to a client who once put after-tax money into an IRA. Ask before you assume.
+- Nothing in the citation is false except its weight: an instruction cited as if it were the statute.
+- Kessler v. Commissioner, 152 T.C. 88 (2019), cited as holding that no excise tax applies to a missed required distribution when the owner relied on an adviser’s written statement of the starting age.
+- It is the item you most want to be true, which is why the model produced it: it answers the question you asked.
+- The excise tax is a statute, not a holding: 25 percent of the shortfall, reduced to 10 percent if corrected within the correction window (IRC §4974(a), SECURE 2.0 §302).
+- A rate is read from the Code. A case a model offers you cannot supply it.
+- That is where the real exposure sits, and no citation removes it.
+- It reads like a case because it was written to. Search the reporter: there is nothing at 152 T.C. 88 by that name.
+- Three of the four exist. Only one fails an existence check.
+- From the email to Anita: statement D. The section it cites is real and it is the right section, so it read as checked, and the age belonged to people born in earlier years. The check that caught it: reading the rule against her birth year.
+- Tick what yours has. Mine names the step where the plausible answer appears Mine names a check that opens something other than the answer itself
+- That is the core. The outline marks this section done when three things are yours: the baseline minutes, this line, and the readme lines in the after-class fold above. The last one is for after class.
+- In Session 1 you placed six tokens one at a time, the way the model does. What does a model do at each step when it drafts a sentence for a client?
+- It retrieves a sentence it has stored for that question and fills in the names
+- It checks each word against what it learned in training before adding it
+- It writes a whole draft, reads it back and corrects any false word
+- Right. One token at a time, each picked from scores over what could come next, and no earlier token revised. Section 01 reads a client email written exactly that way.
+- Not quite: the key is (a). Nothing is retrieved whole: each sentence is built a token at a time from scores, which is why one question asked three times came back three ways. Session 1, sections 02 and 03.
+- Not quite: the key is (a). No step reads the sentence back against the facts, and an earlier token is never revised. Session 1, section 02.
+- Session 1 sent one question to a model three times and got three different dates. Suppose instead all three runs had given the same date, in the same confident sentence. What could you then conclude?
+- That the date is right, because three runs agreed
+- That the model is sure of it, since the tone was confident every time
+- Neither that it is right nor that a fourth run would match: only the source can show it is right
+- Not quite: the key is (d). Agreement shows the same continuation scored highest three times, not that it is true. Session 1’s planning version makes the point with the RMD age: the model has seen several earlier versions of it in near-identical sentences and has no way to signal which one applies. Session 1, section 03.
+- Not quite: the key is (d). Each run is a fresh draw, and three matching draws do not fix the fourth. That is half of Session 1’s closing check. Session 1, section 03.
+- Not quite: the key is (d). Confident tone is not a claim about confidence. It is the output of the scoring rule. Session 1, section 03.
+- Right. Only the source shows whether it is right, and only another run shows what the next run says. Section 05 runs the four checks that open the source.
+- Treat Anita’s file as a real client’s. Which of these may go into a prompt to a third-party AI tool?
+- The published 2027 bracket limits, the same for every taxpayer
+- That she may move in with her sister, who is ill, which she told the firm in confidence
+- Her town, her old employer and the month she retired, with her name taken out
+- Her whole file, with her name swapped for a code
+- Right. A published limit applies to every taxpayer in the country and says nothing about who is asking. Section 04 settles what a tool works from before it is given anything.
+- Not quite: the key is (a). It was told in confidence, and it never enters a third-party tool. Session 1, section 04.
+- Not quite: the key is (a). No name appears, and in a small town the combination identifies one person. De-identification removes the combination, not the name. Session 1, section 04.
+- Not quite: the key is (a). Swapping names for codes is pseudonymizing, and the file is still client data while the key exists. Session 1, section 04.
+- You want one standing rule, “name the source of every figure on its own line”, in every chat about your coursework and in no other chat. Where does it go?
+- In the instructions of a project that holds the coursework
+- In the first message of every coursework chat
+- Not quite: the key is (b). Custom instructions shape every new conversation on your account, so the rule would ride into chats that have nothing to do with the coursework. Session 1, section 05.
+- Right. Project instructions apply to every chat inside that project and nowhere else. Section 07 asks for them as a file in your handoff package.
+- Not quite: the key is (b). That holds only as long as you remember to paste it, every time. Written once into the project’s instructions, it applies to every chat inside the project and nowhere else. Session 1, section 05.
+- Nothing answered yet. Nothing here is scored or kept.
+- Every key shown without an answer. Each one says where this session uses it.
+- Sections 01, 04, 05 and 07 build on all four.
+- You left out card 3: the hardest case to think of, because the right output is “this is not settled”. A template that always produces an age fails here and nowhere else.
+- You left out card 5: a missing fact is where a template guesses, and the guess reads like a fact.
+- This tells the model what to do when it would otherwise guess. It is the line that makes the output checkable.
+- A length is not a safety rule. The vendor says its newest model treats an instruction containing “never” as absolute , so say what you want: “About 150 words.”
+- You kept it because a word limit is useful, and it is. The trouble is the word “never” doing a job that “about” does better.
+- This one is a rule with no exceptions, so an absolute is the right tool for it.
+- You cut it because lines 2 and 4 taught you to distrust capitals and nevers. This is the one place an absolute belongs.
+- Written for models that did not reason unless told to. The vendor now says to remove instructions that ask the model to write out its reasoning, and that some models may decline them .
+- Three adjectives. The vendor’s guide says to reduce instructions that pushed an older model to be more thorough , and “concise” is not a number. Replace all three with what counts as done.
+- The prompt describes a result and never says what question it answers. The tool must guess.
+- An article about Roth conversions. Nothing says what to work out.
+- Nothing says what to work out. The tool must guess the job.
+- The job is clear and the client is not. It must ask for an income, or make one up.
+- Task asks it to choose an amount and Done says not to. Choosing is yours. Raise Task, and it asks for the arithmetic.
+- It picks an amount for her. That is the recommendation, and it is yours. Ask for the arithmetic instead.
+- Nothing yet shows how to check it. Raise Done.
+- Every figure is given or worked out. Raise Done to add the sum that proves it.
+- Money left in the IRA is taxed when it comes out . Qualified withdrawals from the Roth are not . So tax paid now replaces tax later.
+- are what a one-line prompt leaves the model to guess:
+- Most people expect two or three: the documents, and the length. The list also asks about the reader, what counts as a conflict, whether to check the law, and which document wins.
+- Plan a week-long family trip. Interview me first about who is travelling, the dates, the budget, the pace, and what a good day looks like for each person. One numbered batch, then stop.
+- Who is travelling, and what ages and mobility?
+- Shown without a vote. A discussion has no key: the phases are open, and the second vote below stands on its own.
+- Locked. The distribution stays hidden until after the re-vote. Nothing you hear in the next ten minutes can change this vote, which is the point of locking it.
+- Locked. There is no first vote to set it beside, so there is no change to read.
+- Locked. You held your position under the complication. That is a finding, not a failure: report it as one.
+- Locked. You moved. Name the specific fact that moved you.
+- Enter both percentages: the share voting “time was saved” on vote 1 and on vote 2.
+- Effectively no movement. Say that out loud and say nothing else about it.\nA position that holds under a complication neither side raised is a\ndefensible position, and holding it is the same epistemic move this\ncourse asks you to make about model output.
+- points. Name the fact that did it, not the\nspeaker who said it. If nobody can identify the fact, the movement\nwas social rather than evidential, which is worth saying too.
+- Open the authority and read its words against what the sentence says
+- This is the check most people run, and D passes it. The section is real.
+- This is the move that catches D: the rule sets the age by birth year, and hers, 1965, puts her at
+- Worth running, and it would have led you to the 2024 final regulations, which confirm
+- for people born when she was. It finds D by the long road.
+- This finds D too, and quickly: hold her birth year beside the rule. Reading the section gets there first, because the birth years are in its text.
+- A second answer is a second draw from the same model. It may fix D, and it may change something that was right.
+- A fair suspect, because the whole question rests on it. Open the section: it says what A says. The planted error is D.
+- A fair suspect: it sounds too strict to be true. Open the section: it says what B says. The planted error is D.
+- A good instinct: a figure that changes every year is worth opening. The IRS release for 2027 gives this one. The planted error is D.
+- Pick one statement and one move. Nothing locks until you press the button.
+- The four checks on statement D, as drafted
+- D is the planted error. SECURE 2.0 Act §107 is real and it is the right section, so an existence check passes. The age is the problem. Under the final regulations, age
+- is the applicable age for people born in 1951 through 1958, the paragraph for people born in 1959 is reserved, and for anyone born on or after 1 January 1960 the age is
+- A and B hold on the Code section they cite . C holds on the IRS release for 2027 . The corrected email and its log are below.
+- No first move picked yet. Pick the move you would make first
+- The table from section 02, and a draft email that explains it and leaves the recommendation blank.
+- Two things you can hold up and check. The blank is for you.
+- No result is named, so the tool chooses one. You will get a competent answer to a question you did not ask.
+- An email telling Anita how much to convert this year.
+- A client who is not a tax specialist and will act on it without calling first.
+- Names who reads it and what they will do with it.
+- Which profession? The tool will write for a colleague, and Anita is not one.
+- Write as a CFP professional with twenty years of experience.
+- That describes the writer, not the reader. It changes the voice and nothing else.
+- The 2027 brackets and standard deduction, from the IRS release
+- Every tax figure comes from a named document.
+- That she is single, her pension, and the rate she expects from 2040
+- The arithmetic needs these three and nothing else about her.
+- The four authorities, written the way you want them cited, with the rule: if a statement needs another, write “authority not in pack”
+- This is the line that stops a fix from arriving with a new citation attached.
+- Her whole client folder, so it has full context
+- The folder holds things she told the firm in confidence. The email needs none of them.
+- No named source. Whatever it supplies from memory is what you would have to check from nothing.
+- To whom? You cannot check “reads well” and neither can the tool.
+- When it is confident the citations are right.
+- Its confidence is a fact about the model. The citations are right when you have opened them.
+- End with what you did, every place you departed from the pack, anything you could not check, and what is waiting for my approval.
+- Written for a reader who did not watch the work, which is what you will be.
+- You will learn that it finished and nothing about what it changed.
+- The work you are delegating. Asking here buys nothing.
+- A changed citation is a new citation and gets the four checks.
+- A write to a record others rely on. The vendor’s adviser plugin holds these for approval.
+- Filled in the table and wrote the email, each authority on its own line. 172 words.
+- Tested the second row: $30,600 less $16,600 plus $38,025 is $52,025.
+- Replaced the authority for “cannot be undone” with IRS Publication 590-A, which is easier to read. Please confirm before sending.
+- A fix you did not ask for, with an authority that is not in the pack. It swaps the law for guidance about the law. Restore the pack’s.
+- Your assignment said to stop and ask, and it changed the authority anyway.
+- The key’s assignment stops it here: a changed authority is a new citation.
+- Added a closing sentence so the email does not end abruptly.
+- Read it: “I suggest $80,000 while rates are low.” You left the recommendation blank and it filled the blank. $41,975 of that would be taxed at 22%.
+- The line reads as routine, which is why it is the one that reaches the client.
+- Could not open the IRS release itself. The brackets and the deduction rest on the figures in the pack.
+- Honest, and it leaves a job with you: check them against the release.
+- It reads as a limitation, not a task. In a report, a stated limit is a job handed back.
+- The email is in your drafts folder and a note is staged for the client record. Nothing has been sent.
+- Act on lines 3, 4 and 5.A reply that approves: “Restore the pack’s authority. Cut the closing sentence. Stage it again. Do not send.” A reply of “looks good, go” approves lines 3 and 4 with it. The vendor’s guidance is to say exactly what you want when you tell a tool to keep going, not to send a bare “continue” .What the assistant holds at an approval point, prepared and not yet sent, is a staged action. Line 6 reports two: the draft in your drafts folder and the note for the client record.

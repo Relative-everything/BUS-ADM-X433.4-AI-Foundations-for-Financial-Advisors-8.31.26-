@@ -329,7 +329,7 @@ moving_target:  false
 scope:          Why a model guesses rather than abstains, and the two scoring rules. The model tested was DeepSeek-V3 on 11 May 2025 — a historical fixture; the finding is about that model on that date.
 used_for.session-1: why a model guesses rather than abstains, and the two scoring rules
 used_for.session-5: why a model fills a missing field with a plausible guess rather than saying the field is missing (Appendices E1 and E4)
-used_for.session-2: the retrieval bridge's second item, which restates Session 1's run of one question three times and its line that a confident tone is the output of the scoring rule (section 00)
+used_for.session-2: the look-back's exam hall item: most tests pay for a guess and give a blank nothing (section 00)
 ```
 
 ## src-rohrer
@@ -423,7 +423,6 @@ kind:           assigned_reading
 moving_target:  false
 scope:          Drawing on Kitces Research on Advisor Productivity, fielded autumn 2024: the greater-than-1:1 prep-and-follow-up ratio, the solo-versus-team adoption pattern, the UHNW drop-off, and the roughly fourfold rate for most-extensive against most-targeted plans.
 used_for.session-3: the prep-and-follow-up ratio in the author's words (section 04), the whole-cycle tooling (Appendix C5), and the adoption-against-satisfaction observation with the $60 to $80 pricing (Appendix C7)
-used_for.session-2: the Session 3 reading card (the assigned reading on the reading card)
 ```
 
 ## src-lee-cognitive
@@ -626,17 +625,17 @@ figures.session-2: the cumulative count the page states as of 9 June 2026; the d
 ```source
 title:          2026 T3/Inside Information Software Survey
 author:         Veres, B., & Bruckenstein, J.
-publisher:      T3 Technology Hub and Inside Information; summarised in Kitces.com Weekend Reading, 14 to 15 March 2026
+publisher:      T3 Technology Hub and Inside Information; summarized in Kitces.com Weekend Reading, 14 to 15 March 2026
 link:           https://t3technologyhub.com/wp-content/uploads/2026/03/2026-T3_Inside-Information-Software-Survey.pdf
 published:      2026-03
 last_retrieved: 2026-12-07
 last_verified:
-retrieval_note: As summarised by Kitces.com Weekend Reading, March 2026. Re-checked 2026-10-04: kitces.com, investmentnews.com and dwealth.news were egress-blocked from this build; a fresh search returned 2,906 responses, 52.2%, 42.9% and 14 note-taking tools, unchanged. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Primary PDF found; 2,906 responses, 95 percent RIA, 52.2 percent (from 41.8) and 42.9 percent confirmed by Kitces, BusinessWire (2026-03-10) and InvestmentNews. Could be raised to H; one chip is in session-5, which this pass does not touch. Audit 2026-11-14 (PDF fetched and read, 91 pages): 2,906 responses; AI search and generative language at 52.15% total category market penetration against 41.78% a year earlier; AI notetaking solutions at 42.86%. The page figures are these, rounded to one decimal. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Audit 2026-12-07: (semester overhaul, Phase 2 research) PDF downloaded and text-extracted, the second full read: 2,906 responses, 52.15% against 41.78%, AI notetaking 42.86% (FACTS adoption-t3-2026, now H; per-tool shares in FACTS t3-2026-notetaker-shares). The record could be raised to H; left at M here because the inline chips on Sessions 2 and 5 are M and page markup is a later pass. Audit 2026-12-08 (semester overhaul, Chrome read of the PDF, browser-read-results A11): printed page 61 table "AI Notetaking Solutions" read on screen, "Total Category Market Penetration 42.86%", "Category Average Rating: 7.58"; fielded "November and December, 2025, January and the first half of February, 2026"; the methodology says "any rating of 7.00 or above represents user satisfaction" and never states a maximum, so pages say "average user rating", not "out of 10". Confidence raised from M to H on 2026-12-25 by the instructor's ruling of 2026-12-12 (decision 6.1, DW-245): the full primary read logged above is what PEDAGOGY 1.2 asks of an H.
+retrieval_note: As summarized by Kitces.com Weekend Reading, March 2026. Re-checked 2026-10-04: kitces.com, investmentnews.com and dwealth.news were egress-blocked from this build; a fresh search returned 2,906 responses, 52.2%, 42.9% and 14 note-taking tools, unchanged. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified with corrections. Primary PDF found; 2,906 responses, 95 percent RIA, 52.2 percent (from 41.8) and 42.9 percent confirmed by Kitces, BusinessWire (2026-03-10) and InvestmentNews. Could be raised to H; one chip is in session-5, which this pass does not touch. Audit 2026-11-14 (PDF fetched and read, 91 pages): 2,906 responses; AI search and generative language at 52.15% total category market penetration against 41.78% a year earlier; AI notetaking solutions at 42.86%. The page figures are these, rounded to one decimal. Audit 2026-11-29: fetched by this build (HTTP 200, page title matches the record). Audit 2026-12-07: (semester overhaul, Phase 2 research) PDF downloaded and text-extracted, the second full read: 2,906 responses, 52.15% against 41.78%, AI notetaking 42.86% (FACTS adoption-t3-2026, now H; per-tool shares in FACTS t3-2026-notetaker-shares). The record could be raised to H; left at M here because the inline chips on Sessions 2 and 5 are M and page markup is a later pass. Audit 2026-12-08 (semester overhaul, Chrome read of the PDF, browser-read-results A11): printed page 61 table "AI Notetaking Solutions" read on screen, "Total Category Market Penetration 42.86%", "Category Average Rating: 7.58"; fielded "November and December, 2025, January and the first half of February, 2026"; the methodology says "any rating of 7.00 or above represents user satisfaction" and never states a maximum, so pages say "average user rating", not "out of 10". Confidence raised from M to H on 2026-12-25 by the instructor's ruling of 2026-12-12 (decision 6.1, DW-245): the full primary read logged above is what PEDAGOGY 1.2 asks of an H.
 confidence: H
 kind:           evidence
 moving_target:  false
 scope:          n = 2,906 advisors, 95% at fee-only RIA or dually registered firms. 52.2% using AI search and generative language, 42.9% using AI notetaking.
-used_for.session-2: the adoption shares in the §03 adoption-gap discussion
+used_for.session-2: the adoption share in the lift of the vacation scene (section 03)
 used_for.session-5: the 42.9% note-taking and 52.2% AI-search adoption shares among 2,906 advisors (Appendix E9)
 used_for.session-3: the 42.9% note-taking share among 2,906 advisers and the 2026 shares and average user ratings of the named note-takers (Appendix C7); the report never states the top of its rating scale
 last_retrieved.session-3: 2026-12-08
@@ -811,8 +810,8 @@ confidence:     not applicable
 kind:           fabricated
 moving_target:  false
 disclose_on_page: false
+retrieval_note: Retired from Session 2 on 2027-01-02, when the boarding gate scene took the place of the four-item triage. Kept so the name is never reused as a real case.
 scope:          A deliberately fabricated citation, appearing in the session-2 §05 citation triage as exercise material so that students practise failing to catch it. Its invented holding is that no excise tax applies to a missed required minimum distribution when the owner relied on an adviser's written statement of the starting age; the real rule is the excise tax of IRC §4974(a), 25% of the shortfall and 10% if corrected in the correction window (CASE.md §F.4). MUST NEVER CARRY A CONFIDENCE CHIP: a chip asserts the claim is evidenced, and the whole point is that it is not.
-used_for.session-2: the §05 citation triage on the required minimum distribution age, where it is one of the four citations to check and the page labels it as fabricated
 ```
 
 ## src-hallowell
@@ -1237,7 +1236,7 @@ scope:          Profile instructions applying account-wide, project instructions
 used_for.session-0.1: what custom instructions and project instructions are, where each applies, the setting's label on the current and the older Settings layout, and that a Free account can hold five projects (sections 02 and 03)
 last_retrieved.session-0.1: 2026-12-08
 figures.session-0.1: instructions "will be applied to all of your conversations with Claude", under "Instructions" (or "Instructions for Claude" in the older Settings layout); project instructions "only apply to chats within that project"; Free accounts can create five projects (read in full 2026-12-08, findings/P5-batch-1.md)
-used_for.session-2: Appendix B4, standing instructions as a source of run-to-run difference; and the retrieval bridge's fourth item, which restates Session 1's scope table: account instructions shape every new conversation, project instructions one project (section 00)
+used_for.session-2: Appendix B4, standing instructions as a source of run-to-run difference
 used_for.session-1: the opening recall, item 2: account instructions apply to every conversation and project instructions to one project; and section 05: where custom instructions are set, under Instructions (Instructions for Claude on the older Settings layout)
 ```
 
@@ -2668,7 +2667,7 @@ moving_target:  false
 figure_class:   none
 recheck_before: any teaching of session-2 §05
 scope:          The statutory source of the applicable age for required minimum distributions; named as a citation inside the session-2 citation-triage items, evidencing no page claim.
-used_for.session-2: named as the authority in statement D of the email and in the planted mis-citation of the citation triage; the birth-year cohorts are chipped to src-td10001
+used_for.session-2: named as the authority for the rule in the draft email that is not Anita's (section 01), and one of the four papers sorted in section 05; the ages by birth year are chipped to src-td10001
 last_retrieved.session-2: 2026-12-08
 figures.session-2: none (the item text carries the applicable ages)
 ```
@@ -2691,7 +2690,7 @@ moving_target:  false
 figure_class:   none
 recheck_before: any teaching of session-2 §05
 scope:          The 2024 final regulations on required minimum distributions, Treas. Reg. §§ 1.401(a)(9)-1 to -9; named as a citation inside the session-2 citation-triage items.
-used_for.session-2: the applicable ages by birth year in the key to the email (73 for births 1951 through 1958, the 1959 paragraph reserved, 75 for births on or after 1 January 1960), the sound citation in the triage
+used_for.session-2: the applicable ages by birth year: in the key to the email (section 01), in the citation chase (section 05) and in the test clients (Appendix B10). 73 for births 1951 through 1958, the 1959 paragraph reserved, 75 for births on or after 1 January 1960
 last_retrieved.session-2: 2026-12-28
 figures.session-2: none
 ```
@@ -2731,7 +2730,7 @@ moving_target:  true
 figure_class:   none
 recheck_before: any teaching of session-2 §05
 scope:          The IRS publication on IRA distributions, including required minimum distributions and Roth IRA distribution rules; named as a citation inside the session-2 citation-triage items.
-used_for.session-2: named as a cited authority in the citation triage, with its own worked example ($100,000 divided by 24.6 is $4,065 for a 75-year-old in 2026)
+used_for.session-2: one of the two places to look first in the citation chase, and one of the four papers sorted, as guidance that is not law (section 05)
 last_retrieved.session-2: 2026-12-28
 figures.session-2: $100,000, 24.6, $4,065, age 73
 ```
@@ -2754,7 +2753,7 @@ moving_target:  true
 figure_class:   none
 recheck_before: any teaching of session-2 §05
 scope:          What a traditional IRA is and when it is taxed: "amounts in your traditional IRA (including earnings and gains) are not taxed until you take a distribution (withdrawal) from your IRA".
-used_for.session-2: why a dollar left in the traditional IRA is taxed later (section 05)
+used_for.session-2: why a dollar left in the traditional IRA is taxed later (section 02)
 last_retrieved.session-2: 2026-12-28
 figures.session-2: none
 ```
@@ -2777,7 +2776,7 @@ moving_target:  true
 figure_class:   none
 recheck_before: any teaching of session-2 §05
 scope:          What a Roth IRA is: "If you satisfy the requirements, qualified distributions are tax-free."
-used_for.session-2: why a converted dollar is not taxed again when a qualified withdrawal is made (section 05)
+used_for.session-2: why a converted dollar is not taxed again when a qualified withdrawal is made (section 02)
 last_retrieved.session-2: 2026-12-28
 figures.session-2: none
 ```
@@ -2800,9 +2799,6 @@ moving_target:  true
 figure_class:   none
 recheck_before: any teaching of session-2 §05
 scope:          The form on which a Roth conversion and any IRA basis are reported; named as a citation inside the session-2 citation-triage items.
-used_for.session-2: named as a cited authority in the citation triage; the item says what kind of document it is
-last_retrieved.session-2: 2026-12-08
-figures.session-2: none
 ```
 
 ## src-usc-42-402
@@ -3491,8 +3487,6 @@ moving_target:  true
 figure_class:   vendor_policy
 recheck_before: every teaching of the Session 3 and Session 5 sections that name the plugin
 scope:          What the plugin is in the vendor's words: a bundle of connectors and workflow skills installed from the plugin directory, not a model or an app; it drafts and holds notes, emails and CRM updates for approval, places no trades and gives no investment advice. The connector list changes.
-used_for.session-2: that the adviser plugin drafts notes, emails and record updates and holds them for approval (section 03 key and section 04)
-last_retrieved.session-2: 2026-12-07
 used_for.session-3: the named pattern in section 05: a vendor plugin that does meeting preparation and follow-up, drafts and holds notes, emails and record updates until the adviser approves them, and is neither a new model nor a separate app
 last_retrieved.session-3: 2026-12-07
 used_for.session-5: that the adviser plugin drafts notes, emails and record updates and holds each until the adviser approves it, in the gold link from §04 and on the wiring desk (Appendix E9)
@@ -3620,7 +3614,7 @@ moving_target:  true
 figure_class:   vendor_policy
 recheck_before: every teaching of Session 2 sections 01 and the delegation section
 scope:          Anthropic's general prompting guide. Used for: soften emphasis written for older models; explain why instead of bare commands; a one-sentence role sets focus and tone; examples steer format, tone and structure; and the system-prompt block "Payments, account numbers, and financial records" ("Never initiate, send or release a payment, withdrawal or transfer of money yourself ... Prepare the payment request and leave the release to a person"; "The block guides Claude and doesn't enforce anything, so have a person approve each call to any tool that can move money.").
-used_for.session-2: the old-template key in section 02 (a one-sentence role sets focus and tone; soften language written to get an older model's attention; give the reason behind an instruction; reduce instructions that pushed older models to be thorough), and the vendor's instruction to its own model to prepare a payment and leave the release to a person, and never to send a message as a named person who has not read and approved it (section 03)
+used_for.session-2: the old-template key in Appendix B10, part three (a one-sentence role sets focus and tone; soften language written to get an older model's attention; give the reason behind an instruction; reduce instructions that pushed older models to be thorough), and the vendor's instruction to its own model to prepare a payment and leave the release to a person, and never to send a message as a named person who has not read and approved it (section 03)
 last_retrieved.session-2: 2026-12-07
 ```
 
@@ -3642,7 +3636,7 @@ figure_class:   vendor product documentation
 recheck_before: every teaching of Session 2; the page is replaced when a newer model ships
 scope:          The vendor's prompting page for its newest model; the title and link change with each release, so name the model on a page only through a FACTS chip. Used for: prefer general instructions over prescriptive steps; an instruction containing "never" is treated as absolute; stale cautions build up through memory and instruction files; most of the capability gain arrives by high effort; write the final report "for an intelligent but low-context reader"; approve specifically ("Yes, run the migration on the staging database") instead of "continue".
 used_for.session-1: that most of the capability gain comes at High effort and that above High the gain is uneven, behind the Max option in Appendix A9
-used_for.session-2: an instruction containing "never" is treated as absolute, and remove instructions that ask for written-out reasoning (the old-template key, section 02); "ask for approval before deleting files" in place of "never delete files", and say exactly what you want when telling a tool to keep going (section 04)
+used_for.session-2: an instruction containing "never" is treated as absolute, and remove instructions that ask for written-out reasoning (the old-template key, Appendix B10, part three); "ask for approval before deleting files" in place of "never delete files", and say exactly what you want when telling a tool to keep going (section 04)
 last_retrieved.session-2: 2026-12-07
 ```
 
