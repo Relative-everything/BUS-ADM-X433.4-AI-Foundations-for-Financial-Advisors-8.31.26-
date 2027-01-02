@@ -27,7 +27,7 @@ never-fabricate rule exists to prevent.
 | `last_verified` **EMPTY** | **203** |
 | `last_verified` populated | 1 |
 | `last_verified` *not applicable* (synthetic or fabricated) | 3 |
-| References standing behind an EMPTY `last_verified` | **689** of 796 |
+| References standing behind an EMPTY `last_verified` | **690** of 797 |
 | Moving targets | 96 |
 | Lock | notarised, digest `5cffde121900ce8b` |
 
@@ -156,56 +156,56 @@ Each one cites the evidence in the repository that records the confirmation.
 | 109 | `src-gtig-ai` | GTIG AI Threat Tracker: Advances in threat actor usage of AI tools | **EMPTY** | 2026-11-29 | 2 | no | S4 `#sDF` · S4 `#sCR` |
 | 110 | `src-i706` | Instructions for Form 706 (Rev. July 2026) | **EMPTY** | 2026-12-28 | 2 | yes | S1 `#sCase` · S1 `#s13` |
 | 111 | `src-irc-2512` | 26 U.S.C. § 2512, Valuation of gifts | **EMPTY** | 2026-12-28 | 2 | no | S4 `#sCase`×2 |
-| 112 | `src-irs-roth-iras` | Roth IRAs | **EMPTY** | 2026-12-28 | 2 | yes | S2 `#s10` · S2 `#apx` |
-| 113 | `src-irs-traditional-iras` | Traditional IRAs | **EMPTY** | 2026-12-28 | 2 | yes | S2 `#s10` · S2 `#apx` |
-| 114 | `src-iss-ai-policy` | AI Adoption Set to Rise Amongst Advisors | **EMPTY** | 2026-10-11 | 2 | no | S4 `#s9`×2 |
-| 115 | `src-joa-prompt` | Writing an effective AI prompt for an audit | **EMPTY** | **none** | 2 | no | S4 `#s7`×2 |
-| 116 | `src-kitces-aisearch` | Ways advisors can optimize for AI search (AI SEO) | **EMPTY** | 2026-12-08 | 2 | no | S5 `#s6`×2 |
-| 117 | `src-livebench` | LiveBench leaderboard and question releases | **EMPTY** | 2026-12-08 | 2 | yes | S1 `#s10`×2 |
-| 118 | `src-meta-feed` | Meta AI's discover feed is full of revealing personal info: here's how to protect your privacy | **EMPTY** | **none** | 2 | no | S4 `#s3` · S4 `#sCR` |
-| 119 | `src-ms-copilot-edp` | Enterprise data protection in Microsoft Copilot and Microsoft Copilot Chat | **EMPTY** | 2026-12-08 | 2 | yes | S4 `#s3`×2 |
-| 120 | `src-noy-zhang` | Experimental evidence on the productivity effects of generative artificial intelligence | **EMPTY** | **none** | 2 | no | S5 `#s5`×2 |
-| 121 | `src-openai-prompt-guidance` | Using GPT-6.2 | **EMPTY** | 2026-12-07 | 2 | yes | S1 `#s1` · S1 `#s8` |
-| 122 | `src-openai-provenance` | Provenance signals in content processed by OpenAI tools | **EMPTY** | 2026-12-08 | 2 | yes | S4 `#sW1`×2 |
-| 123 | `src-sec-withdraw` | Withdrawal of proposed regulatory actions, including Conflicts of Interest Associated with the Use of Predictive Data Analytics (S7-12-23) | **EMPTY** | 2026-12-07 | 2 | no | S4 `#s1`×2 |
-| 124 | `src-sg-deepfake-2026` | Fake Zoom call with PM Wong: police release deepfake footage of scam that caused victim to hand over S$4.9 million | **EMPTY** | 2026-12-08 | 2 | no | S4 `#sDF` · S4 `#sCR` |
-| 125 | `src-uae-voice` | Fraudsters cloned company director's voice in $35 million heist, police find | **EMPTY** | 2026-12-08 | 2 | no | S4 `#sDF` · S4 `#sCR` |
-| 126 | `src-0din-gemini` | Phishing for Gemini | **EMPTY** | 2026-12-08 | 1 | no | S4 `#sCR` |
-| 127 | `src-3b1b-llm` | Large Language Models explained briefly (video, about 8 minutes) | **EMPTY** | 2026-10-13 | 1 | yes | S0.1 `#s11` |
-| 128 | `src-aa` | Artificial Analysis Intelligence Index and cost-per-task figures | **EMPTY** | 2026-08-13 | 1 | yes | S4 `#sWS` |
-| 129 | `src-aa-index` | Intelligence Index methodology | **EMPTY** | 2026-12-08 | 1 | yes | S1 `#s10` |
-| 130 | `src-advisers-206-4-7` | Compliance procedures and practices, 17 CFR 275.206(4)-7 | **EMPTY** | 2026-12-08 | 1 | no | S4 `#s7` |
-| 131 | `src-advisor360-2026` | 2026 Connected Wealth Report | **EMPTY** | **none** | 1 | no | S2 `#s9` |
-| 132 | `src-anthropic-browser-access` | TypeScript SDK | **EMPTY** | 2026-10-27 | 1 | yes | S4 `#(footer)` |
-| 133 | `src-anthropic-fluency` | AI Fluency: Framework and foundations | **EMPTY** | 2026-12-08 | 1 | no | S1 `#s15` |
-| 134 | `src-anthropic-injection` | Mitigating prompt injections in browser use | **EMPTY** | 2026-12-08 | 1 | yes | S4 `#s5` |
-| 135 | `src-anthropic-threat-aug25` | Detecting and countering misuse of AI: August 2025 | **EMPTY** | 2026-11-29 | 1 | no | S4 `#sCR` |
-| 136 | `src-api-migration-2026-10-21` | Migrating to API version 2026-10-21 | **EMPTY** | 2026-12-08 | 1 | yes | S1 `#s8` |
-| 137 | `src-arena-rename` | LMArena is now Arena | **EMPTY** | 2026-12-07 | 1 | no | S1 `#s10` |
-| 138 | `src-ascii-smuggling` | Microsoft Copilot: From Prompt Injection to Exfiltration of Personal Information | **EMPTY** | 2026-12-08 | 1 | no | S4 `#sCR` |
-| 139 | `src-charlotin` | AI Hallucination Cases database | **EMPTY** | 2026-12-07 | 1 | yes | S2 `#s10` |
-| 140 | `src-chatgpt-pricing` | ChatGPT pricing | **EMPTY** | 2026-12-08 | 1 | yes | S1 `#s10` |
-| 141 | `src-claude-code-host` | Host and maintain a marketplace | **EMPTY** | 2026-10-27 | 1 | yes | S5 `#sLib` |
-| 142 | `src-claude-projects-rag` | Retrieval augmented generation (RAG) for projects; What are projects? | **EMPTY** | 2026-12-07 | 1 | yes | S2 `#s12` |
-| 143 | `src-claude-web-search` | Enable and use web search | **EMPTY** | 2026-10-27 | 1 | yes | S0.1 `#s4` |
-| 144 | `src-colorado-ag-ai` | Artificial Intelligence (the Colorado Attorney General's page on Senate Bill 26-189 and its rules) | **EMPTY** | 2026-12-08 | 1 | yes | S4 `#sCR` |
-| 145 | `src-deloitte` | Generative AI is expected to magnify the risk of deepfakes and other fraud in banking | **EMPTY** | 2026-12-08 | 1 | no | S4 `#sCR` |
-| 146 | `src-directory` | Browse skills, connectors, and plugins in one directory | **EMPTY** | 2026-10-27 | 1 | yes | S0.1 `#s5` |
-| 147 | `src-drift` | Cybersecurity Alert: Salesloft Drift AI Supply Chain Attack | **EMPTY** | 2026-12-08 | 1 | no | S4 `#sCR` |
-| 148 | `src-finra-4511` | FINRA Rule 4511, General Requirements, and Exchange Act Rule 17a-4 | **EMPTY** | 2026-12-25 | 1 | no | S4 `#s7` |
-| 149 | `src-finra2410` | Regulatory Notice 24-10: FINRA reminds members that recording of calls with FINRA staff is not permitted | **EMPTY** | 2026-12-25 | 1 | no | S3 `#s12` |
-| 150 | `src-gemini-api-terms` | Gemini API Additional Terms of Service | **EMPTY** | **none** | 1 | yes | S4 `#(footer)` |
-| 151 | `src-gemini-models` | Gemini models | **EMPTY** | 2026-12-08 | 1 | yes | S1 `#s10` |
-| 152 | `src-gemini-plans` | Gemini subscriptions | **EMPTY** | 2026-12-07 | 1 | yes | S1 `#s10` |
-| 153 | `src-gemini-ratelimits` | Rate limits | **EMPTY** | **none** | 1 | yes | S4 `#(footer)` |
-| 154 | `src-ibm-breach-2026` | IBM study: one in four malicious breaches are AI-enabled, costing companies $6 million on average | **EMPTY** | 2026-12-07 | 1 | yes | S4 `#sCR` |
-| 155 | `src-ibm-rag-video` | What is Retrieval-Augmented Generation (RAG)? (video, about 7 minutes) | **EMPTY** | 2027-01-02 | 1 | yes | S2 `#s12` |
-| 156 | `src-investmentnews-t3-2026` | AI moves from novelty to backbone as advisors reshape their fintech stacks | **EMPTY** | **none** | 1 | no | S5 `#s6` |
-| 157 | `src-irc-401a9` | 26 U.S.C. § 401(a)(9)(C)(v), Applicable age | **EMPTY** | 2027-01-02 | 1 | no | S2 `#apx` |
-| 158 | `src-irc-408a` | 26 U.S.C. § 408A, Roth IRAs | **EMPTY** | 2026-12-28 | 1 | no | S2 `#s0` |
-| 159 | `src-irm-4-10-7` | Internal Revenue Manual 4.10.7, Issue Resolution | **EMPTY** | 2026-12-25 | 1 | no | S2 `#s0` |
-| 160 | `src-irm-5-5-2` | Internal Revenue Manual 5.5.2, Probate Proceedings | **EMPTY** | 2026-12-28 | 1 | yes | S1 `#sCase` |
-| 161 | `src-irs-guidance-primer` | Understanding IRS guidance: a brief primer | **EMPTY** | 2026-12-08 | 1 | yes | S1 `#s15` |
+| 112 | `src-irs-guidance-primer` | Understanding IRS guidance: a brief primer | **EMPTY** | 2026-12-08 | 2 | yes | S1 `#s15` · S2 `#s10` |
+| 113 | `src-irs-roth-iras` | Roth IRAs | **EMPTY** | 2026-12-28 | 2 | yes | S2 `#s10` · S2 `#apx` |
+| 114 | `src-irs-traditional-iras` | Traditional IRAs | **EMPTY** | 2026-12-28 | 2 | yes | S2 `#s10` · S2 `#apx` |
+| 115 | `src-iss-ai-policy` | AI Adoption Set to Rise Amongst Advisors | **EMPTY** | 2026-10-11 | 2 | no | S4 `#s9`×2 |
+| 116 | `src-joa-prompt` | Writing an effective AI prompt for an audit | **EMPTY** | **none** | 2 | no | S4 `#s7`×2 |
+| 117 | `src-kitces-aisearch` | Ways advisors can optimize for AI search (AI SEO) | **EMPTY** | 2026-12-08 | 2 | no | S5 `#s6`×2 |
+| 118 | `src-livebench` | LiveBench leaderboard and question releases | **EMPTY** | 2026-12-08 | 2 | yes | S1 `#s10`×2 |
+| 119 | `src-meta-feed` | Meta AI's discover feed is full of revealing personal info: here's how to protect your privacy | **EMPTY** | **none** | 2 | no | S4 `#s3` · S4 `#sCR` |
+| 120 | `src-ms-copilot-edp` | Enterprise data protection in Microsoft Copilot and Microsoft Copilot Chat | **EMPTY** | 2026-12-08 | 2 | yes | S4 `#s3`×2 |
+| 121 | `src-noy-zhang` | Experimental evidence on the productivity effects of generative artificial intelligence | **EMPTY** | **none** | 2 | no | S5 `#s5`×2 |
+| 122 | `src-openai-prompt-guidance` | Using GPT-6.2 | **EMPTY** | 2026-12-07 | 2 | yes | S1 `#s1` · S1 `#s8` |
+| 123 | `src-openai-provenance` | Provenance signals in content processed by OpenAI tools | **EMPTY** | 2026-12-08 | 2 | yes | S4 `#sW1`×2 |
+| 124 | `src-sec-withdraw` | Withdrawal of proposed regulatory actions, including Conflicts of Interest Associated with the Use of Predictive Data Analytics (S7-12-23) | **EMPTY** | 2026-12-07 | 2 | no | S4 `#s1`×2 |
+| 125 | `src-sg-deepfake-2026` | Fake Zoom call with PM Wong: police release deepfake footage of scam that caused victim to hand over S$4.9 million | **EMPTY** | 2026-12-08 | 2 | no | S4 `#sDF` · S4 `#sCR` |
+| 126 | `src-uae-voice` | Fraudsters cloned company director's voice in $35 million heist, police find | **EMPTY** | 2026-12-08 | 2 | no | S4 `#sDF` · S4 `#sCR` |
+| 127 | `src-0din-gemini` | Phishing for Gemini | **EMPTY** | 2026-12-08 | 1 | no | S4 `#sCR` |
+| 128 | `src-3b1b-llm` | Large Language Models explained briefly (video, about 8 minutes) | **EMPTY** | 2026-10-13 | 1 | yes | S0.1 `#s11` |
+| 129 | `src-aa` | Artificial Analysis Intelligence Index and cost-per-task figures | **EMPTY** | 2026-08-13 | 1 | yes | S4 `#sWS` |
+| 130 | `src-aa-index` | Intelligence Index methodology | **EMPTY** | 2026-12-08 | 1 | yes | S1 `#s10` |
+| 131 | `src-advisers-206-4-7` | Compliance procedures and practices, 17 CFR 275.206(4)-7 | **EMPTY** | 2026-12-08 | 1 | no | S4 `#s7` |
+| 132 | `src-advisor360-2026` | 2026 Connected Wealth Report | **EMPTY** | **none** | 1 | no | S2 `#s9` |
+| 133 | `src-anthropic-browser-access` | TypeScript SDK | **EMPTY** | 2026-10-27 | 1 | yes | S4 `#(footer)` |
+| 134 | `src-anthropic-fluency` | AI Fluency: Framework and foundations | **EMPTY** | 2026-12-08 | 1 | no | S1 `#s15` |
+| 135 | `src-anthropic-injection` | Mitigating prompt injections in browser use | **EMPTY** | 2026-12-08 | 1 | yes | S4 `#s5` |
+| 136 | `src-anthropic-threat-aug25` | Detecting and countering misuse of AI: August 2025 | **EMPTY** | 2026-11-29 | 1 | no | S4 `#sCR` |
+| 137 | `src-api-migration-2026-10-21` | Migrating to API version 2026-10-21 | **EMPTY** | 2026-12-08 | 1 | yes | S1 `#s8` |
+| 138 | `src-arena-rename` | LMArena is now Arena | **EMPTY** | 2026-12-07 | 1 | no | S1 `#s10` |
+| 139 | `src-ascii-smuggling` | Microsoft Copilot: From Prompt Injection to Exfiltration of Personal Information | **EMPTY** | 2026-12-08 | 1 | no | S4 `#sCR` |
+| 140 | `src-charlotin` | AI Hallucination Cases database | **EMPTY** | 2026-12-07 | 1 | yes | S2 `#s10` |
+| 141 | `src-chatgpt-pricing` | ChatGPT pricing | **EMPTY** | 2026-12-08 | 1 | yes | S1 `#s10` |
+| 142 | `src-claude-code-host` | Host and maintain a marketplace | **EMPTY** | 2026-10-27 | 1 | yes | S5 `#sLib` |
+| 143 | `src-claude-projects-rag` | Retrieval augmented generation (RAG) for projects; What are projects? | **EMPTY** | 2026-12-07 | 1 | yes | S2 `#s12` |
+| 144 | `src-claude-web-search` | Enable and use web search | **EMPTY** | 2026-10-27 | 1 | yes | S0.1 `#s4` |
+| 145 | `src-colorado-ag-ai` | Artificial Intelligence (the Colorado Attorney General's page on Senate Bill 26-189 and its rules) | **EMPTY** | 2026-12-08 | 1 | yes | S4 `#sCR` |
+| 146 | `src-deloitte` | Generative AI is expected to magnify the risk of deepfakes and other fraud in banking | **EMPTY** | 2026-12-08 | 1 | no | S4 `#sCR` |
+| 147 | `src-directory` | Browse skills, connectors, and plugins in one directory | **EMPTY** | 2026-10-27 | 1 | yes | S0.1 `#s5` |
+| 148 | `src-drift` | Cybersecurity Alert: Salesloft Drift AI Supply Chain Attack | **EMPTY** | 2026-12-08 | 1 | no | S4 `#sCR` |
+| 149 | `src-finra-4511` | FINRA Rule 4511, General Requirements, and Exchange Act Rule 17a-4 | **EMPTY** | 2026-12-25 | 1 | no | S4 `#s7` |
+| 150 | `src-finra2410` | Regulatory Notice 24-10: FINRA reminds members that recording of calls with FINRA staff is not permitted | **EMPTY** | 2026-12-25 | 1 | no | S3 `#s12` |
+| 151 | `src-gemini-api-terms` | Gemini API Additional Terms of Service | **EMPTY** | **none** | 1 | yes | S4 `#(footer)` |
+| 152 | `src-gemini-models` | Gemini models | **EMPTY** | 2026-12-08 | 1 | yes | S1 `#s10` |
+| 153 | `src-gemini-plans` | Gemini subscriptions | **EMPTY** | 2026-12-07 | 1 | yes | S1 `#s10` |
+| 154 | `src-gemini-ratelimits` | Rate limits | **EMPTY** | **none** | 1 | yes | S4 `#(footer)` |
+| 155 | `src-ibm-breach-2026` | IBM study: one in four malicious breaches are AI-enabled, costing companies $6 million on average | **EMPTY** | 2026-12-07 | 1 | yes | S4 `#sCR` |
+| 156 | `src-ibm-rag-video` | What is Retrieval-Augmented Generation (RAG)? (video, about 7 minutes) | **EMPTY** | 2027-01-02 | 1 | yes | S2 `#s12` |
+| 157 | `src-investmentnews-t3-2026` | AI moves from novelty to backbone as advisors reshape their fintech stacks | **EMPTY** | **none** | 1 | no | S5 `#s6` |
+| 158 | `src-irc-401a9` | 26 U.S.C. § 401(a)(9)(C)(v), Applicable age | **EMPTY** | 2027-01-02 | 1 | no | S2 `#apx` |
+| 159 | `src-irc-408a` | 26 U.S.C. § 408A, Roth IRAs | **EMPTY** | 2026-12-28 | 1 | no | S2 `#s0` |
+| 160 | `src-irm-4-10-7` | Internal Revenue Manual 4.10.7, Issue Resolution | **EMPTY** | 2026-12-25 | 1 | no | S2 `#s0` |
+| 161 | `src-irm-5-5-2` | Internal Revenue Manual 5.5.2, Probate Proceedings | **EMPTY** | 2026-12-28 | 1 | yes | S1 `#sCase` |
 | 162 | `src-irs-premium-credit` | Questions and answers on the Premium Tax Credit | **EMPTY** | 2027-01-02 | 1 | yes | S2 `#s6b` |
 | 163 | `src-karpathy-intro` | [1hr Talk] Intro to Large Language Models, the segment 45:43 to 58:37 (video) | **EMPTY** | 2026-10-13 | 1 | yes | S3 `#s16` |
 | 164 | `src-openai-hallucinate-post` | Why language models hallucinate | **EMPTY** | 2026-12-08 | 1 | no | S0.1 `#s11` |
@@ -371,6 +371,7 @@ Each one cites the evidence in the repository that records the confirmation.
 | `src-gtig-ai` | https://cloud.google.com/blog/topics/threat-intelligence/threat-actor-usage-of-ai-tools |
 | `src-i706` | https://www.irs.gov/instructions/i706 |
 | `src-irc-2512` | https://www.govinfo.gov/link/uscode/26/2512 |
+| `src-irs-guidance-primer` | https://www.irs.gov/newsroom/understanding-irs-guidance-a-brief-primer |
 | `src-irs-roth-iras` | https://www.irs.gov/retirement-plans/roth-iras |
 | `src-irs-traditional-iras` | https://www.irs.gov/retirement-plans/traditional-iras |
 | `src-iss-ai-policy` | https://www.issmarketintelligence.com/resources/ai-adoption-set-to-rise-amongst-advisors/ |
@@ -420,7 +421,6 @@ Each one cites the evidence in the repository that records the confirmation.
 | `src-irc-408a` | https://www.govinfo.gov/link/uscode/26/408A |
 | `src-irm-4-10-7` | https://www.irs.gov/irm/part4/irm_04-010-007 |
 | `src-irm-5-5-2` | https://www.irs.gov/irm/part5/irm_05-005-002 |
-| `src-irs-guidance-primer` | https://www.irs.gov/newsroom/understanding-irs-guidance-a-brief-primer |
 | `src-irs-premium-credit` | https://www.irs.gov/affordable-care-act/individuals-and-families/questions-and-answers-on-the-premium-tax-credit |
 | `src-karpathy-intro` | https://www.youtube.com/watch?v=zjkBMFhNj_g |
 | `src-openai-hallucinate-post` | https://openai.com/index/why-language-models-hallucinate/ |
@@ -916,6 +916,10 @@ Web page read 2026-12-28.
 
 Read 2026-12-28 in the 2023 edition of the Code (USCODE-2023-title26). Subsection (b): where property is transferred for less than an adequate and full consideration in money or money's worth, the amount by which the value of the property exceeded the value of the consideration is a gift. A sale made in the ordinary course of business is treated separately in 26 CFR 25.2512-8, not read.
 
+### `src-irs-guidance-primer`
+
+Existence and content (revenue rulings, revenue procedures, notices, announcements, and their place in the Internal Revenue Bulletin) verified 2026-10-13 from the IRS newsroom listing and two law-library guides found by web search; irs.gov is not reachable from the build container. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Audit 2026-11-29: host not reachable from this build and not re-searched, being a stable identifier (DOI, statute, regulation, government or archive publication, or a fixed video); last confirmed 2026-10-27. Read in full 2026-12-08 (findings/P5-batch-4.md): confirmed; the page says it was last reviewed 28 February 2026.
+
 ### `src-irs-roth-iras`
 
 Page read 2026-12-28; the quoted sentence is on it.
@@ -1111,10 +1115,6 @@ Read 2026-12-25, section 4.10.7.2.7 (dated 1 January 2006): "Publications are no
 ### `src-irm-5-5-2`
 
 Read 2026-12-28. The quoted subsection carries the date 02-01-2011. Confirmed by the instructor 2026-12-28.
-
-### `src-irs-guidance-primer`
-
-Existence and content (revenue rulings, revenue procedures, notices, announcements, and their place in the Internal Revenue Bulletin) verified 2026-10-13 from the IRS newsroom listing and two law-library guides found by web search; irs.gov is not reachable from the build container. Audit 2026-10-27 (existence and metadata confirmed by publisher-domain web search, page not fetched): verified. Audit 2026-11-29: host not reachable from this build and not re-searched, being a stable identifier (DOI, statute, regulation, government or archive publication, or a fixed video); last confirmed 2026-10-27. Read in full 2026-12-08 (findings/P5-batch-4.md): confirmed; the page says it was last reviewed 28 February 2026.
 
 ### `src-irs-premium-credit`
 

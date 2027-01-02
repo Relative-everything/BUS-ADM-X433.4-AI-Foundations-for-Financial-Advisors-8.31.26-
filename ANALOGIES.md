@@ -62,7 +62,7 @@ Since 2026-12-29 the core sections of Sessions 1 and 2 also build the client's a
 
 | Section | Familiar thing | AI idea | The learner | Breaks at | Status |
 |---|---|---|---|---|---|
-| `sCase` Anita's email (the opening scene) | A prescription bottle with someone else's name on it | A real rule can be the wrong one for this client | Turns three bottles to read the label, and keeps the one that is theirs | A pharmacist checks the name; nothing checks a citation unless you do | Built |
+| `sCase` Anita's email (the opening scene) | A prescription bottle with someone else's name on it | A real rule can be the wrong one for this client | Turns four bottles to read the side of each label, and finds the one that is not theirs | A pharmacist checks the name; nothing checks a citation unless you do | Built |
 | `s6b` Building prompts | Directions to a stranger in your town | A prompt is four things the model would otherwise guess, plus what counts as done | Sets five parts of the note and watches where the stranger ends up | A lost stranger phones you; a model guesses and sounds sure | Built |
 | `s9` Seven steps | Someone else books your vacation; the learner is the traveler | Some steps wait for a person: what the client wants, the judgment, the act that cannot be undone | Tags seven jobs: they do it, they draft it, or it stays with you | A travel agent is liable for a wrong booking; software is not | Built |
 | `sDel` Delegation brief | Someone sent to the corner store with a note | A brief has six parts; the one people skip is when to stop and ask | Fills six slots and sees what comes home | The person you send learns your household; a tool starts from the brief every time | Built |

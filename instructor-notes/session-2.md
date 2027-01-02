@@ -1,6 +1,6 @@
 # Session 2 · Practical AI Usage in Daily Advisory Workflows
 
-Run sheet for the 2027 term, rewritten on 2027-01-02 for the rebuilt page. Teach from `session-2/index.html` and press **Class view** before you share: larger type, one thing at a time. It hides source labels, folds and saved runs; press it again to show one. The client is Anita Rao (`CLIENTS.md`); the polls are in `instructor-notes/session-2-polls.md`. Core is 80 minutes as planned; the ten appendix sections hold 59 more, nearly all self-study. Nothing in this file addresses a learner.
+Run sheet for the 2027 term, rewritten on 2027-01-02 for the rebuilt page. Teach from `session-2/index.html` and press **Class view** before you share: larger type, one thing at a time. It hides source labels and most folds; Anita's full prompt, her full answer and the two saved runs of step 5 stay. The client is Anita Rao (`CLIENTS.md`); the polls are in `instructor-notes/session-2-polls.md`. Core is 80 minutes as planned; the ten appendix sections hold 59 more, nearly all self-study. Nothing in this file addresses a learner.
 
 **Objective, said once:** by the end you can say what a tool would otherwise guess, say where it must stop, and check what comes back.
 
@@ -14,14 +14,14 @@ The clock is built for 1.7 times the planned minutes, last fall's working rate f
 |---|---|---|---|
 | 0:00 | Open | 10 | Link in chat, a two-minute account check, the objective. File and account questions wait for the break. Say: nothing you type into the page is kept |
 | 0:10 | 1. The bottles and Anita's email (`sCase`, 01) | 15 | Open on the bottle. One learner turns each bottle; the room says which one is not theirs. Then the email: silent, one rule and one first move, lock, letters in chat on "go". Key: D. Then Claude, everyone, two messages |
-| | 2. Look back (`s0`) | 5 | The exam hall question is typed in chat from memory before you show its choices. Then the other three, one at a time. Keys: b, c, a, b. If a scene did not run last week, say its item is a first guess |
+| | 2. Look back (`s0`) | 5 | Before you scroll to it, read the exam hall question aloud (in the exam hall, why did every hand go up?) and have it typed in chat from memory: the choices show as soon as the panel does. Then the other three, one at a time. Keys: b, c, a, b. If a scene did not run last week, say its item is a first guess |
 | **0:45** | **Checkpoint 1** | | |
 | 0:45 | 3. Directions (`s6b`, 02) | 10 | Send the stranger with everything missing, then raise one part at a time. Poll 1. Ask the planners what they would ask Anita first, before the answer shows. Then Claude, everyone, and the second message. Say: "This is the interview rewrite" |
 | | 4. Seven steps (`s9`, 03) | 10 | One minute on paper, silent, all seven. Then the room orders them. Then the vacation: pull back what should wait, book it, change seats, tag Anita's seven jobs. Poll 2. The Claude prompt is yours to send |
 | **1:20** | **Checkpoint 2, then the break** | 10 | Post the return time as a clock time |
 | 1:30 | The final project | 5 | Part 1 is three lines tonight and a package later. Read the no-client-data rule aloud |
 | 1:35 | 5. Delegating (`sDel`, 04) | 10 | The room writes the note; walk them to the store and back, once with no "if" line. Then the stop line for Anita. Then Claude, everyone, with no stop line; show the saved second run |
-| | 6. Citations (`s10`, 05) | 10 | Scan all five passes and decide each. Then chase one citation on screen, asking at each turn. Poll 3 and the sort. Then Claude: each student opens one paper and types two times in chat, the answer's and the check's. Anita's full answer opens |
+| | 6. Citations (`s10`, 05) | 10 | Scan all five passes and decide each. Then chase one citation on screen, asking at each turn. Poll 3 and the sort. Then Claude, yours to drive: send the prompt on screen, ask "where next?" once at each paper, and type two times in chat, how long the answer took and how long the check took. Anita's full answer opens |
 | **2:10** | **Checkpoint 3** | | Decide the one advanced slot now (below) |
 | 2:10 | Their questions | 20 | And one thing shown live in Claude that a student asked about. Last fall this was the room's most active time |
 | **2:30** | 7. Discussion (`s12d`, 06), whatever is unfinished | 15 | Poll 4 is the sealed first vote. Two speakers a side, 90 seconds each, smaller side first. Type tonight's two times. Open the two manuals. Vote again, then say nothing about the change |

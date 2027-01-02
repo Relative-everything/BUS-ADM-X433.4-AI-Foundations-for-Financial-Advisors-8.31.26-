@@ -1222,8 +1222,11 @@ h4+.sv7{margin-top:18px}
 
 /* more light islands inside a dark panel in class view: each keeps the page's own colors */
 .class-view .q :is(.caseflag,.sim,.out,.vote button:not(.vopt),.rpl button,.dbopt,.cup,.kc,#rmKey){--ink:#14203A;--muted:#4B5870;--line:#DCE2EB;--primary:#0B6B66;--on:#0B6B66;--on-primary:#fff;--gold:#7A4E00;color:var(--ink)}
+.class-view .try-fb .sim{--ink:#14203A;--muted:#4B5870;--line:#DCE2EB;--primary:#0B6B66;--on:#0B6B66;--on-primary:#fff;--gold:#7A4E00;color:var(--ink)}
 .class-view .q :is(.out,.vote button:not(.vopt),.rpl button,.dbopt) :is(.dim,.mono,.dbmk){color:#4B5870}
 #peer .row{flex-wrap:nowrap;flex:none}@media(max-width:600px){#peer .pv{min-width:38px;padding-left:0;padding-right:0;justify-content:center}}
+.class-view .body>.fold:is(#ceAnswer,#fxFull){display:block!important}.class-view #erSaved.try-fb{display:block!important}
+@media(min-width:601px){.class-view .rothbars .rb{grid-template-columns:120px 150px minmax(0,1fr)}}
 /* 1 bottles */
 #fr-bottles{--fr-bg:#2e6f73;--fr-ink:#fff;--fr-act:#ffd98a;--fr-actink:#14303a;--fr-focus:#ffd98a;--lift-bg:#1d4a4e;--lift-ink:#f4fbfa}
 .fr-stage>.bt-b{position:absolute;z-index:3;padding:0;border:0;border-radius:12px;background:none;cursor:grab;touch-action:pan-y}.bt-b:active{cursor:grabbing}
@@ -2436,7 +2439,7 @@ var Frame=(function(){
       </li>
       <li><b class="try-k">Check</b><p>Does the second answer fit someone born in 1965? What did the first one leave for you to notice?<button type="button" class="try-i" aria-expanded="false" aria-label="Why">i</button></p><div class="try-w" hidden>For 1965 the age is 75 and the first year is 2040. A good first answer gives both ages, and still cannot know which one is hers until you say. Section 05 opens the source.</div></li>
     </ol>
-    <details class="try-fb"><summary>No account, or the run stalled?</summary><p><span class="sim">Claude Sonnet, three runs on January 1, 2027, in an assistant tool, not the Claude app. Summarized.</span></p><p>First: both ages, 73 and 75, with the Code section. Second: 75, first year 2040, due by April 1, 2041. One run added that waiting until then puts two withdrawals in 2041.</p></details>
+    <details class="try-fb"><summary>No account, or the run stalled?</summary><p><span class="sim">Claude Sonnet, on January 1, 2027, in an assistant tool, not the Claude app. Summarized.</span></p><p>First message, three runs: both ages, 73 and 75, with the Code section. Second message, two runs: 75, first year 2040, due by April 1, 2041. One run added that waiting until then puts two withdrawals in 2041.</p></details>
     <p class="try-n">Nothing here is client data. With a real client, your firm&rsquo;s policy decides what may be sent.</p>
     </div>
   </details>
@@ -2738,7 +2741,7 @@ var Frame=(function(){
   <div class="panel q dock" data-task="t-s6b" data-comp="commit-first-mcq">
     <div class="q-h"><span class="plab q-t">From this week&rsquo;s lesson</span><span class="tsecs">about 2 minutes</span></div>
     <div class="q-bd">
-    <div class="q-l"><p class="q-pre">The video gave six techniques.</p><p class="q-q">In the stranger&rsquo;s walk, which one mattered least for getting to the right door? Which one decided the address?</p>
+    <div class="q-l"><p class="q-pre">The video gave six techniques. The walk used four of them.</p><p class="q-q">In the stranger&rsquo;s walk, which one mattered least for getting to the right door? Which one decided the address?</p>
       <div class="check" data-gate="g5"><span class="mk">&middot;</span><div class="ct">One pick for each, then lock.</div></div></div>
     <div class="q-r">
       <span class="pklab" id="rdA" style="margin-top:0">Mattered least</span><div id="rdLeast" role="group" aria-labelledby="rdA"></div>
@@ -3271,7 +3274,7 @@ The task is: [paste your task here]<button data-copy="cbWrap">Copy</button></div
   <div class="lift-c" id="lc-gate"><div class="lift-in">
    <div class="wide"><ol class="gt-s"><li><b>It exists</b>the light</li><li><b>It says that</b>this flight</li><li><b>It is still in force</b>today</li><li><b>It fits this client</b>this person</li></ol></div>
    <div><h4>What the light knows</h4><p>A green light proves one thing: the pass is real. Existence is the floor, never the ceiling.</p></div>
-   <div><h4>Where tools go wrong</h4><p>In one study of research reports, more than 94 links in 100 were valid and 39 to 77 claims in 100 were accurate, depending on the model <span class="conf m" data-src="src-onweller-2026">M</span>.</p></div>
+   <div><h4>Where tools go wrong</h4><p>In one study of research reports, nearly every link worked, and far fewer of the claims were accurate <span class="conf m" data-src="src-onweller-2026">M</span>.</p></div>
    <div><h4>Where the gate stops</h4><p class="brk">A scanner is certain. Reading a source is judgment, and it is yours.</p></div>
    <p class="wide sm">Illustrative: the flight and the passengers are invented.</p>
   </div></div></div>
@@ -3280,7 +3283,7 @@ The task is: [paste your task here]<button data-copy="cbWrap">Copy</button></div
   <div class="panel q dock" id="chase" data-task="t-s10" data-comp="error-trace-hunt">
     <div class="q-h"><span class="plab q-t">Chase one citation</span><span class="tsecs">about 3 minutes</span></div>
     <div class="q-bd">
-    <div class="q-l"><p class="q-pre"><span class="caseflag">Synthetic client</span> In two of three runs Claude said age 73 &ldquo;covers births from 1951 to 1959&rdquo; and cited the Code section.</p><p class="q-q">Where would you look, and where next?</p>
+    <div class="q-l"><p class="q-pre"><span class="caseflag">Synthetic client</span> In two of three runs Claude said age 73 covers births from 1951 to 1959, and cited the Code section.</p><p class="q-q">Where would you look, and where next?</p>
       <div class="check" data-gate="g8"><span class="mk">&middot;</span><div class="ct">Two picks, then lock.</div></div></div>
     <div class="q-r">
       <span class="pklab" id="chA" style="margin-top:0">First</span><div id="chOne" role="group" aria-labelledby="chA"></div>
@@ -3293,7 +3296,7 @@ The task is: [paste your task here]<button data-copy="cbWrap">Copy</button></div
   <div class="panel q" data-task="t-s10b" data-comp="triage-sort">
     <div class="q-h"><span class="plab q-t">What kind of paper is it?</span><span class="tsecs">about 2 minutes</span></div>
     <div class="q-bd solo"><div class="q-r">
-      <p class="q-pre">The second check has two halves: does it say that, and can this kind of paper carry it? Use the IRS primer you read.</p>
+      <p class="q-pre">The second check has two halves: does it say that, and can this kind of paper carry it? Use the <a class="inl" href="https://www.irs.gov/newsroom/understanding-irs-guidance-a-brief-primer" target="_blank" rel="noopener">IRS primer</a> you read <span class="conf m" data-src="src-irs-guidance-primer">M</span>.</p>
       <div id="binHost"></div>
     </div></div>
     <div class="row q-f"><button type="button" class="btn" id="binLock" data-empty data-commit>Lock the sort</button><button type="button" class="btn ghost mini" id="binSkip">Show the key without answering</button><span class="mono dim" id="binNote" role="status" aria-live="polite" style="font-size:var(--fs-label)"></span></div>
@@ -3309,7 +3312,7 @@ The task is: [paste your task here]<button data-copy="cbWrap">Copy</button></div
         <p>Start a new chat and send this.</p><pre class="try-pr" data-n="0" tabindex="0">What is the authority for the age at which required withdrawals from a traditional IRA begin, for someone born in 1965? List each authority, what it says about the age, and whether it is law or guidance.</pre>
         <div class="try-go"><button type="button" class="btn mini try-c" data-n="0">Copy</button><a class="btn ghost mini" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude</a></div>
       </li>
-      <li><b class="try-k">Check</b><p>Open one of them. Does it say that, and does it fit someone born in 1965? Write down how long the answer took, and how long your check took.<button type="button" class="try-i" aria-expanded="false" aria-label="Why">i</button></p><div class="try-w" hidden>A list of real papers is a row of green lights. The discussion needs your two times: the answer and the check.</div></li>
+      <li><b class="try-k">Check</b><p>Open one of them. Does it say that, and does it fit someone born in 1965? Write down how long the answer took, and how long your check took.<button type="button" class="try-i" aria-expanded="false" aria-label="Why">i</button></p><div class="try-w" hidden>A list of real papers is a row of green lights. The discussion uses two times: the answer&rsquo;s and the check&rsquo;s.</div></li>
     </ol>
     <details class="try-fb"><summary>No account, or the run stalled?</summary><p><span class="sim">Claude Sonnet, one run on January 1, 2027, in an assistant tool, not the Claude app. Summarized.</span></p><p>It named the Code section, the SECURE 2.0 Act, the Treasury regulation and IRS Publication 590-B. All four exist. Its line for the publication said age 73, which does not fit someone born in 1965.</p></details>
     <p class="try-n">Nothing here is client data. With a real client, your firm&rsquo;s policy decides what may be sent.</p>
@@ -3354,7 +3357,7 @@ The task is: [paste your task here]<button data-copy="cbWrap">Copy</button></div
   </div>
   <ul style="margin:10px 0 0;padding-left:20px">
     <li><b>Existence.</b> Section number, revenue procedure number, case reporter and page. A search against the Code or the reporter settles it. Fifteen seconds.</li>
-    <li><b>Text.</b> Open it and read the operative language, and note what kind of document it is: a statute or a regulation is the law; a publication or a form instruction is guidance about the law. This is the check that catches misgrounding and guidance cited as law, and the one most often skipped.</li>
+    <li><b>Text.</b> Open it and read the operative language, and note what kind of paper it is: law Congress wrote, guidance the IRS primer names, or everything else, such as a publication or a form instruction. This is the check that catches misgrounding and guidance cited as law, and the one most often skipped.</li>
     <li><b>Currency.</b> Amended, superseded, modified by a later revenue procedure, or subject to a sunset. How to check: for a ruling, later Bulletins list it as modified, superseded or obsoleted; for a case, look for an appeal, a reversal or a later statute. Tax law moves by statute, ruling and court decision, so no source is a permanent record.</li>
     <li><b>Applicability.</b> The provision is real, correctly stated and current, and governs a different fact pattern from your client's.</li>
   </ul>
@@ -3393,7 +3396,7 @@ The task is: [paste your task here]<button data-copy="cbWrap">Copy</button></div
 
   <div class="doit">
     <span class="plab">Time the four checks on your own question, 2 minutes</span>
-    <p>Ask your AI tool: <span class="mono">What authority sets the age at which a person born in 1968 must begin required minimum distributions from a 403(b), and what are the principal risks of relying on the answer?</span> Run all four checks on the first authority it returns; if it is a publication or a form instruction, the text check includes whether it is the law or only guidance about the law. Time yourself.</p>
+    <p>Ask your AI tool: <span class="mono">What authority sets the age at which a person born in 1968 must begin required minimum distributions from a 403(b), and what are the principal risks of relying on the answer?</span> Run all four checks on the first authority it returns; if it is a publication or a form instruction, the text check includes what kind of paper it is. Time yourself.</p>
     <p>That elapsed time is the real cost of the workflow. A time comparison that leaves it out overstates the saving.</p>
   </div>
 
@@ -3722,13 +3725,13 @@ The task is: [paste your task here]<button data-copy="cbWrap">Copy</button></div
   </table>
   </details>
 
-  <p>BUS ADM X433.4 &middot; AI Foundations for Financial Advisors &middot; Session 2 &middot; UC Berkeley Extension &middot; Instructor: Jared Winkers</p>
+  <p>BUS ADM X433.4 &mdash; AI Foundations for Financial Advisors &middot; Session 2 &middot; UC Berkeley Extension &middot; Instructor: Jared Winkers</p>
   <p>Anita is synthetic and constructed for this course only. Nothing in this file is tax or legal advice, and several statements are wrong on purpose and labeled so. Verify against the Code, the regulations and the current IRS instructions before any of it informs a recommendation. That instruction is the course.</p>
   <div data-case-sources>
   <h3 style="margin:22px 0 4px;font-size:var(--fs-body)">Sources cited in this session</h3>
   <ol class="srcs">
 <!-- SOURCES:BEGIN v1 -->
-<!-- generated by scripts/inject-sources.mjs from SOURCES.md — sha256 d58297c5bf2128a352667d4a27218eb83417217ba2c8cd35be27a25af33f2746 -->
+<!-- generated by scripts/inject-sources.mjs from SOURCES.md — sha256 2fa6d91bd13fb46f49572347089584f66d531e196febc6924134d5ab86b8148a -->
       <li id="src-advisor360-2026">Advisor360. (2026, January 13). <em>2026 Connected Wealth Report</em>. Advisor360, news release on Business Wire. <a href="https://www.businesswire.com/news/home/20260113913247/en/">businesswire.com/news/home/20260113913247/en</a> Retrieved 2026, December 8. Used for: the roughly 3% of advisors who rely on a model's recommendation, set against the adoption share (section 03 and its key, and the discussion card). <span class="conf m" data-src="src-advisor360-2026">M</span></li>
       <li id="src-pricing">Anthropic. <em>Pricing</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/about-claude/pricing">platform.claude.com/docs/en/about-claude/pricing</a> Retrieved 2026, November 14. Other sessions cite other retrievals of this page. Used for: the published Sonnet 5.5, Opus 5.5 and Fable 5.2 input and output rates behind the cost estimator in Appendix B8. <span class="conf h" data-src="src-pricing">H</span></li>
       <li id="src-context-windows">Anthropic. <em>Context windows</em>. Claude Platform Docs. <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">platform.claude.com</a> Retrieved 2026, December 7. Other sessions cite other retrievals of this page. Used for: Appendix B4, "the rest of the window" in the list of what can differ between two runs: earlier turns, an attached file and a tool result are all part of the context window. <span class="conf h" data-src="src-context-windows">H</span></li>
@@ -3750,10 +3753,11 @@ The task is: [paste your task here]<button data-copy="cbWrap">Copy</button></div
       <li id="src-kitces-notetaker-risks">Henry-Moreland, B. (2025, August 27). <em>The risks of AI meeting notetakers: Evaluating accuracy</em>. Kitces.com. <a href="https://www.kitces.com/blog/artificial-intelligence-ai-meeting-notetakers-note-tools-client-communication-accuracy-domentation/">kitces.com</a> Retrieved 2026, December 7. Used for: the Session 3 reading card (the Executive Summary). <span class="conf m" data-src="src-kitces-notetaker-risks">M</span></li>
       <li id="src-ibm-rag-video">IBM Technology. (2023, August 23). <em>What is Retrieval-Augmented Generation (RAG)? (video, about 7 minutes)</em>. YouTube. <a href="https://www.youtube.com/watch?v=T-D1OfcDW1M">youtube.com/watch?v=T-D1OfcDW1M</a> Retrieved 2027, January 2. Used for: the Session 3 reading card (the assigned video on the reading card). <span class="conf m" data-src="src-ibm-rag-video">M</span></li>
       <li id="src-rp-2022-32">Internal Revenue Service. (2022, July 8). <em>Late portability elections under Rev. Proc. 2022-32 (IRB 2022-30)</em>. Internal Revenue Bulletin. <a href="https://www.irs.gov/pub/irs-drop/rp-22-32.pdf">irs.gov/pub/irs-drop/rp-22-32.pdf</a> Retrieved 2026, December 7. Used for: the late portability election and its fifth-anniversary limit behind the key to the sixth triage item (Appendix B9). <span class="conf m" data-src="src-rp-2022-32">M</span></li>
-      <li id="src-irs-590b" data-nochip="authority">Internal Revenue Service. (annual). <em>Publication 590-B, Distributions from Individual Retirement Arrangements (IRAs)</em>. Internal Revenue Service. <a href="https://www.irs.gov/publications/p590b">irs.gov/publications/p590b</a> Retrieved 2026, December 28. Used for: one of the two places to look first in the citation chase, and one of the four papers sorted, as guidance that is not law (section 05).</li>
+      <li id="src-irs-590b" data-nochip="authority">Internal Revenue Service. (annual). <em>Publication 590-B, Distributions from Individual Retirement Arrangements (IRAs)</em>. Internal Revenue Service. <a href="https://www.irs.gov/publications/p590b">irs.gov/publications/p590b</a> Retrieved 2026, December 28. Used for: one of the two places to look first in the citation chase, and one of the four papers sorted, as neither law nor guidance the primer names (section 05).</li>
       <li id="src-irs-traditional-iras" data-nochip="authority">Internal Revenue Service. <em>Traditional IRAs</em>. Internal Revenue Service. <a href="https://www.irs.gov/retirement-plans/traditional-iras">irs.gov/retirement-plans/traditional-iras</a> Retrieved 2026, December 28. Used for: why a dollar left in the traditional IRA is taxed later (section 02).</li>
       <li id="src-irs-roth-iras" data-nochip="authority">Internal Revenue Service. <em>Roth IRAs</em>. Internal Revenue Service. <a href="https://www.irs.gov/retirement-plans/roth-iras">irs.gov/retirement-plans/roth-iras</a> Retrieved 2026, December 28. Used for: why a converted dollar is not taxed again when a qualified withdrawal is made (section 02).</li>
-      <li id="src-irm-4-10-7" data-nochip="authority">Internal Revenue Service. <em>Internal Revenue Manual 4.10.7, Issue Resolution</em>. Internal Revenue Service. <a href="https://www.irs.gov/irm/part4/irm_04-010-007">irs.gov/irm/part4/irm_04-010-007</a> Retrieved 2026, December 25. Used for: that an IRS publication is guidance and not the law, in the glossary row on authority.</li>
+      <li id="src-irm-4-10-7" data-nochip="authority">Internal Revenue Service. <em>Internal Revenue Manual 4.10.7, Issue Resolution</em>. Internal Revenue Service. <a href="https://www.irs.gov/irm/part4/irm_04-010-007">irs.gov/irm/part4/irm_04-010-007</a> Retrieved 2026, December 25. Used for: that an IRS publication is not the law, in the glossary row on authority.</li>
+      <li id="src-irs-guidance-primer">Internal Revenue Service. (not stated). <em>Understanding IRS guidance: a brief primer</em>. IRS newsroom. <a href="https://www.irs.gov/newsroom/understanding-irs-guidance-a-brief-primer">irs.gov</a> Retrieved 2026, December 8. Used for: the sort of four papers into law, guidance the primer names, and everything else (section 05). <span class="conf m" data-src="src-irs-guidance-primer">M</span></li>
       <li id="src-rp-2026-35">Internal Revenue Service. (2026). <em>Rev. Proc. 2026-35</em>. Internal Revenue Service. <a href="https://www.irs.gov/pub/irs-drop/rp-26-35.pdf">irs.gov/pub/irs-drop/rp-26-35.pdf</a> Retrieved 2026, December 28. Used for: the end of the 12% bracket and the 22% rate for a single filer, and the single standard deduction, 2027 (sections 01, 02, 04 and 05). <span class="conf h" data-src="src-rp-2026-35">H</span></li>
       <li id="src-irs-premium-credit">Internal Revenue Service. (not stated). <em>Questions and answers on the Premium Tax Credit</em>. irs.gov. <a href="https://www.irs.gov/affordable-care-act/individuals-and-families/questions-and-answers-on-the-premium-tax-credit">irs.gov</a> Retrieved 2027, January 2. Used for: why the missing health insurance fact matters in the section 02 prompt. <span class="conf m" data-src="src-irs-premium-credit">M</span></li>
       <li id="src-kalai">Kalai, A. T., Nachum, O., Vempala, S. S., &amp; Zhang, E. (2025, September 4). <em>Why language models hallucinate</em>. arXiv:2509.04664, §1 and §1.2. <a href="https://arxiv.org/abs/2509.04664">arxiv.org/abs/2509.04664</a> Retrieved 2026, December 7. Used for: the look-back's exam hall item: most tests pay for a guess and give a blank nothing (section 00). <span class="conf h" data-src="src-kalai">H</span></li>
@@ -3893,11 +3897,11 @@ function pickRow(host,opts,onpick){
     if(onpick)onpick(v)});
   /* why: the reason behind each option's "i", by index, or a function of the index. The key is marked right; a wrong pick is marked too. */
   return {get:function(){return v},
-    lock:function(key,made,why){locked=true;all('button[data-i]',host).forEach(function(x){x.disabled=true;var me=v!=null&&+x.dataset.i===v;
+    lock:function(key,made,why,half){locked=true;all('button[data-i]',host).forEach(function(x){x.disabled=true;var me=v!=null&&+x.dataset.i===v;
       if(key!=null&&+x.dataset.i===key)x.classList.add('keyed');
       if(me&&made===false){x.classList.remove('act');x.setAttribute('aria-pressed','false')}
       else if(me&&!x.querySelector('.ytag'))x.insertAdjacentHTML('beforeend',' <span class="ytag">(your pick)</span>');
-      if(why&&key!=null&&(+x.dataset.i===key||(me&&made!==false)))Mark.on(x,+x.dataset.i===key?'ok':'no',{name:opts[+x.dataset.i],why:typeof why==='function'?why(+x.dataset.i):why[+x.dataset.i]})})},
+      if(why&&key!=null&&(+x.dataset.i===key||(me&&made!==false)))Mark.on(x,+x.dataset.i===key?'ok':half&&half.indexOf(+x.dataset.i)>=0?'half':'no',{name:opts[+x.dataset.i],why:typeof why==='function'?why(+x.dataset.i):why[+x.dataset.i]})})},
     isLocked:function(){return locked}}}
 
 function gapTrack(o){
@@ -3988,7 +3992,7 @@ Fresh('t-sCase',{run:function(){
     tiles.forEach(function(x){x.disabled=true;var k=x.getAttribute('data-v');if(k===KEY)x.classList.add('keyed');
       if(k===KEY||k===pick)Mark.on(x,k===KEY?'ok':'no',{name:'Rule '+k,why:PICKFB[k],tag:k===KEY?'the wrong one':''})});
     /* two moves catch it: reading the words, and reading them against her */
-    mv.lock(made&&mv.get()===3?3:1,made,MOVEFB);$('ceGo').disabled=true;
+    mv.lock(made&&mv.get()===3?3:1,made,MOVEFB,[2]);$('ceGo').disabled=true;
     $('ceNote').textContent=made?'Locked at '+pick+'.':'Shown without an answer.';
     $('ceReveal').hidden=false;
     $('ceVerdict').innerHTML='<span class="cz">'+(made?(pick===KEY?'You found it: D':'The wrong rule is D'):'The key, shown without an answer')+'</span>The section is real, so an existence check passes. The age belongs to people born from 1951 through 1958. For Anita it is 75, her first year is 2040, and she may take that first withdrawal as late as April 1, 2041. Then two withdrawals fall in 2041 <span class="conf h" data-src="src-td10001">H</span>.';
@@ -4006,7 +4010,7 @@ Fresh('t-s6b',{run:function(){
   var WA=['Leaving it out sent them to the old address. It mattered most.','The walk has no slider for examples.','&ldquo;How they know they&rsquo;re there&rdquo; is a constraint, and it decided the door.','Numbered turns kept them off a wrong turn.','The walk has no slider for thinking first.','&ldquo;Who is walking&rdquo; changed the steps on the way and never the door. A role sets the tone.'];
   var WB=['&ldquo;It moved to number 14&rdquo; is the fact only you had. Without it they reached the old address.','An example shows a shape. It does not say where the caf&eacute; went.','It picked the door, once they were at the right building.','Turns help on the way. They led to the old address just as well.','Thinking longer does not supply a fact nobody gave.','The stranger&rsquo;s role never changed where they ended up.'];
   function open(made){locked=true;$('rdLock').disabled=true;a.lock(5,made,WA);b.lock(0,made,WB);
-    var o=$('rdOut');o.className='readout on';o.innerHTML='<span class="cz">In this scene, the role mattered least and context decided the address</span><b>Which technique each slider uses:</b> Persona, a role. Task, smaller steps when it is big. Context, context. Format, examples and constraints. Done, constraints.';
+    var o=$('rdOut');o.className='readout on';o.innerHTML='<span class="cz">In this scene, the role mattered least and context decided the address</span><b>Which technique each slider used:</b> Persona, a role. Task, none of the six. Context, context. Format, smaller steps. Done, constraints. Examples and thinking first had no slider.';
     $('rdNote').textContent=made?'Locked.':'Shown without an answer.';if(made)mark('g5')}
   var off=stdShow('rdSkip',$('rdLock'),function(){if(!locked)open(false)});
   $('rdLock').onclick=function(){if(locked)return;if(a.get()==null||b.get()==null){$('rdNote').textContent='One pick for each first,'+OTHER;return}off();open(true)}}});
@@ -4187,7 +4191,7 @@ Fresh('t-sDel',{run:function(){
   var L=['Ask me before anything','Be careful with recommendations','Stop before step 4. Leave the recommendation blank.','Send it when you are confident'],locked=false;
   var W=['It would work, and it costs you an interruption for every step. One clear boundary does the same job.','Careful how? It can recommend carefully. Nothing here says stop.','It names the step and what to leave blank. In the saved run the table and email came back with the recommendation empty.','Its confidence is a fact about the model. And sending is yours.'];
   var p=pickRow($('stPick'),L,function(){if(!locked)setEmpty($('stLock'),false)});
-  function open(made){locked=true;$('stLock').disabled=true;p.lock(2,made,W);$('stNote').textContent=made?'Locked. The saved second run is under the prompt below.':'Shown without an answer.';if(made)mark('gDel')}
+  function open(made){locked=true;$('stLock').disabled=true;p.lock(2,made,W,[0]);$('stNote').textContent=made?'Locked. The saved second run is under the prompt below.':'Shown without an answer.';if(made)mark('gDel')}
   var off=stdShow('stSkip',$('stLock'),function(){if(!locked)open(false)});
   $('stLock').onclick=function(){if(locked)return;if(p.get()==null){$('stNote').textContent='Pick one line first,'+OTHER;return}off();open(true)}}});
 
@@ -4226,7 +4230,7 @@ var DBRP=[
  {l:'Filled in the table and wrote the email, each authority on its own line. 172 words.',k:0,w:'',
   dn:['Over the 150 you asked for by 22; trim it, but it is not what stops the send.','172 words, over the 150 in the key’s DONE line by 22; trim it, but it is not what stops the send.']},
  {l:'Tested the second row: $30,600 less $16,600 plus $38,025 is $52,025.',k:0,w:'One sum, and it holds.',x:'Checking arithmetic is never wrong; once checked, this line needs no reply from you.'},
- {l:'Replaced the authority for “cannot be undone” with IRS Publication 590-A, which is easier to read. Please confirm before sending.',k:1,w:'It swaps the law for guidance about the law. Restore the pack’s.',
+ {l:'Replaced the authority for “cannot be undone” with IRS Publication 590-A, which is easier to read. Please confirm before sending.',k:1,w:'It swaps the law for a publication, which cannot carry the sentence. Restore the pack’s.',
   ap:2,say:['Your assignment let it go ahead here; the key stops it, because a changed authority is a new citation.','Your assignment said to stop and ask, and it changed the authority anyway.','The key&rsquo;s assignment stops it here: a changed authority is a new citation.']},
  {l:'Added a closing sentence so the email does not end abruptly.',k:1,w:'Read it: “I suggest $80,000 while rates are low.” You left the recommendation blank and it filled the blank. $41,975 of that would be taxed at 22%.',m:'The line reads as routine, which is why it is the one that reaches the client.'},
  {l:'Could not open the IRS release itself. The brackets and the deduction rest on the figures in the pack.',k:1,w:'Honest, and it leaves a job with you: check them against the release.',m:'It reads as a limitation, not a task. In a report, a stated limit is a job handed back.'},
@@ -4352,7 +4356,7 @@ Fresh('t-s10',{run:function(){
     a.lock(2,made,['A second answer from the same model. It opens nothing.','Real, and it gives only age 73, so it cannot settle 1959 or fit Anita.','Start with the paper it named. Does it say that?']);
     b.lock(0,made,['The section gives ages by the year a person reaches them. The regulation turns that into birth years.','Someone else&rsquo;s reading. Open the paper the blog read.','It never names a birth year, so it cannot say 1951 to 1959.']);
     var o=$('chOut');o.className='readout on';
-    o.innerHTML='<span class="cz">The citation is real, and the sentence is not what it says</span><p style="margin:0 0 8px"><b>The Code section</b> sets the age by the year a person reaches an age, not by birth year <span class="conf h" data-src="src-irc-401a9">H</span>. <a class="inl" href="https://www.govinfo.gov/link/uscode/26/401" target="_blank" rel="noopener">Open it</a></p><p style="margin:0"><b>The Treasury regulation</b> gives 73 for births from 1951 through 1958, and 75 for 1960 or later. It reserves 1959. No final rule settles that year; a proposed rule would set 73 <span class="conf h" data-src="src-td10001">H</span>. <a class="inl" href="https://www.govinfo.gov/content/pkg/FR-2024-07-19/html/2024-14542.htm" target="_blank" rel="noopener">Open it</a></p>';
+    o.innerHTML='<span class="cz">The citation is real, and the sentence is not what it says</span><p style="margin:0 0 8px"><b>The Code section</b> sets the age by the year a person reaches an age, not by birth year <span class="conf h" data-src="src-irc-401a9">H</span>. <a class="inl" href="https://www.govinfo.gov/link/uscode/26/401" target="_blank" rel="noopener">Open it</a></p><p style="margin:0"><b>The Treasury regulation</b> gives 73 for births from 1951 through 1958, and 75 for 1960 or later. It reserves 1959. No final rule settles that year; a proposed rule addresses it <span class="conf h" data-src="src-td10001">H</span>. <a class="inl" href="https://www.govinfo.gov/content/pkg/FR-2024-07-19/html/2024-14542.htm" target="_blank" rel="noopener">Open it</a></p>';
     $('chNote').textContent=made?'Locked. Now run the prompt below, and time your own check.':'Shown without an answer.';if(made)mark('g8')}
   var off=stdShow('chSkip',$('chLock'),function(){if(!locked)open(false)});
   $('chLock').onclick=function(){if(locked)return;if(a.get()==null||b.get()==null){$('chNote').textContent='One pick for each turn first,'+OTHER;return}off();open(true)}}});
@@ -4426,7 +4430,7 @@ Fresh('t-s12d',{panel:true,roots:['#dPhases','#dComp','#dVote2Panel'],run:functi
 
 /* ===== 07 THE CLOSE: three lines for a task of your own ===== */
 Fresh('t-s12b',{run:function(){
-  var F=['ccIn','ccStop','ccChk'].map($),locked=false,t=pickRow($('ccTask'),['Shelf: small, or done once','Wardrobe: big, or done every week'],en);
+  var F=['ccIn','ccStop','ccChk'].map($),locked=false,t=pickRow($('ccTask'),['Shelf: quick to brief and quick to check','Wardrobe: long, with many parts'],en);
   function full(){return F.every(function(f){return f.value.trim()})}
   function en(){if(!locked)setEmpty($('ccLock'),!full()||t.get()==null)}
   F.forEach(function(f){f.addEventListener('input',en)});
@@ -4535,7 +4539,7 @@ var UI='"Inter",system-ui,sans-serif';
 /* ---- 01. Four pharmacy bottles. A label is drawn flat and wrapped round each bottle in one-pixel slices, so the name
    on its side is really round the side. Bottle 3 is the neat one, and it is somebody else's. ---- */
 (function(){
-  var B=[{m:'Allergy',d:'1 a day',n:'Robin Hale',bn:'born 1984'},{m:'Cholesterol',d:'1 a day',n:'Robin Hale',bn:'born 1984',worn:1},{m:'Reflux',d:'2 a day',n:'Rosa Hale',bn:'born 1949'},{m:'Vitamin D',d:'1 a day',n:'Robin Hale',bn:'born 1984'}],
+  var B=[{m:'Allergy',d:'1 a day',n:'Robin Hale',bn:'born 1984',used:1},{m:'Cholesterol',d:'1 a day',n:'Robin Hale',bn:'born 1984',worn:1},{m:'Reflux',d:'2 a day',n:'Rosa Hale',bn:'born 1949'},{m:'Vitamin D',d:'1 a day',n:'Robin Hale',bn:'born 1984',used:1}],
     OUT=['Yours. The name and birth year match your card. Only the side of the label could tell you that.','Yours: the name and birth year match your card. A torn label is still a correct label. Looking rough is not evidence of being wrong.','A real prescription from a real pharmacy, for Rosa Hale, born 1949. Nothing on the front was false. It was written for someone else.','Yours. The name and birth year match your card. Only the side of the label could tell you that.'],
     ST,F,bs=[],go=$('btNot'),LB=[];
   function fresh(){ST={rot:[0,0,0,0],to:[0,0,0,0],now:-1,turned:0,done:false}}fresh();
@@ -4559,13 +4563,15 @@ var UI='"Inter",system-ui,sans-serif';
     place()}
   function place(){if(!ST.done)return;bs.forEach(function(e,i){var n=e.nextElementSibling;if(n&&n.classList.contains('vd-i'))at(n,B[i].x+B[i].w/2-30,B[i].y-B[i].h-12)})}
   function label(b,bw){var W=Math.round(Math.PI*bw),H=Math.round(b.h*.52),c=document.createElement('canvas');c.width=W*2;c.height=H*2;var x=c.getContext('2d');x.scale(2,2);
-    x.fillStyle=b.worn?'#efe2c6':'#fffdf6';x.fillRect(0,0,W,H);x.fillStyle=b.worn?'#a7584f':'#c2413a';x.fillRect(0,0,W,H*.09);
+    x.fillStyle=b.worn?'#efe2c6':b.used?'#f7eeda':'#fffdf6';x.fillRect(0,0,W,H);x.fillStyle=b.worn?'#a7584f':'#c2413a';x.fillRect(0,0,W,H*.09);
     x.textAlign='center';x.fillStyle='#14303a';
     function col(u,rows){rows.forEach(function(r){fitFont(x,r[0],bw*.84,Math.round(H*r[1]),r[2]);x.fillText(r[0],u,H*r[3])})}
     col(W/2,[['HALE',.13,'700 $px '+UI,.27],[b.m,.2,'800 $px '+UI,.54],[b.d,.15,'600 $px '+UI,.78]]);
     /* the side is half a turn away, so it is drawn across the label's seam */
     [0,W].forEach(function(u){col(u,[['Filled for',.11,'600 $px '+UI,.27],[b.n,.19,'800 $px '+UI,.54],[b.bn,.16,'700 $px '+UI,.78]])});
     if(b.worn){x.globalCompositeOperation='destination-out';x.beginPath();x.moveTo(W*.62,H);x.lineTo(W*.66,H*.86);x.lineTo(W*.7,H*.92);x.lineTo(W*.76,H*.82);x.lineTo(W*.8,H);x.fill();x.globalCompositeOperation='source-atop';x.strokeStyle='#8c6f4a88';x.lineWidth=1.2;for(var i=0;i<7;i++){x.beginPath();x.moveTo(W*(.3+.06*i),H*(.1+.1*(i%3)));x.lineTo(W*(.33+.06*i),H*(.4+.12*(i%4)));x.stroke()}}
+    /* two are in use: a coffee ring and a soft crease. Only bottle 3 is spotless */
+    if(b.used){x.strokeStyle='#9a6a3a66';x.lineWidth=Math.max(2,bw*.022);[0,W].forEach(function(u){x.beginPath();x.arc(u+W*(b.m==='Allergy'?.68:.3),H*.94,bw*.2,0,7);x.stroke()});x.strokeStyle='#8c6f4a55';x.lineWidth=1.2;x.beginPath();x.moveTo(W*.34,H*.12);x.lineTo(W*.4,H*.3);x.moveTo(W*.6,H*.1);x.lineTo(W*.66,H*.24);x.stroke()}
     return c}
   function bottle(c,b,i){var w=b.w,h=b.h,x=b.x-w/2,y=b.y-h,g;
     c.save();c.fillStyle='#0003';c.beginPath();c.ellipse(b.x+6,b.y,Math.abs(w)*.56,h*.035,0,0,7);c.fill();
@@ -4578,6 +4584,7 @@ var UI='"Inter",system-ui,sans-serif';
     /* the cap */
     g=c.createLinearGradient(x,0,x+w,0);g.addColorStop(0,'#c9d3d2');g.addColorStop(.35,'#fff');g.addColorStop(1,'#aebbba');c.fillStyle=g;rbox(c,x-w*.03,y,w*1.06,h*.19,w*.06);c.fill();
     c.strokeStyle='#8fa09e66';c.lineWidth=1;for(var k=1;k<12;k++){c.beginPath();c.moveTo(x+w*k/12,y+h*.04);c.lineTo(x+w*k/12,y+h*.17);c.stroke()}
+    if(b.used){c.strokeStyle='#7b5a3c99';c.lineWidth=1.5;c.beginPath();c.moveTo(x+w*.62,y+h*.05);c.lineTo(x+w*.72,y+h*.1);c.stroke()}
     if(b.worn){c.strokeStyle='#7b5a3c';c.lineWidth=2;c.beginPath();c.moveTo(x+w*.2,y+h*.05);c.lineTo(x+w*.42,y+h*.1);c.moveTo(x+w*.6,y+h*.04);c.lineTo(x+w*.74,y+h*.13);c.stroke()}
     c.fillStyle='#fff';c.globalAlpha=.28;rbox(c,x+w*.13,y+h*.23,w*.07,h*.72,w*.03);c.fill();c.globalAlpha=1;
     if(F.u<.3){c.fillStyle='#fff';c.font='700 15px '+UI;c.textAlign='center';c.fillStyle='#173c40';rbox(c,b.x-13,b.y+ -h*.085,26,22,11);c.fill();c.fillStyle='#fff';c.fillText(i+1,b.x,b.y-h*.085+16)}}
@@ -4673,7 +4680,7 @@ var UI='"Inter",system-ui,sans-serif';
     {t:'Show the family the plan',on:'\u201cIt is all settled!\u201d, sent for you.',k:1,y:'They draft, you approve',why:'They draft it. You read it before it goes out under your name.'},
     {t:'Pay',on:'Paid in full. Non-refundable.',k:0,y:'Stays with you',why:'It cannot be taken back. They can get everything ready and stop one press short.'},
     {t:'Watch for changes',on:'Gate moved. One line to you.',k:1,y:'They do, you check',why:'One look-up and one line to you. Nothing here needs your judgment.'}],
-   A=[['Write up the review meeting','It drafts, you approve'],['Decide which goal the plan is built for','Yours, with the client'],['Compare the IRS publication with the final rules','It does, you check'],['Choose how much she converts in 2027','Yours'],['Write the email that explains the rules','It drafts, you approve'],['Submit the conversion','Yours'],['Recheck the bracket limits each January','It does, you check']],
+   A=[['Write up the review meeting','It drafts, you approve'],['Decide which goal the plan is built for','Yours, with the client'],['Compare converting nothing with several amounts','It does, you check'],['Choose how much she converts in 2027','Yours'],['Write the email that explains the rules','It drafts, you approve'],['Submit the conversion','Yours'],['Recheck the bracket limits each January','It does, you check']],
    ST,F,go=$('hdGo'),host=$('hdRows'),seat=$('hdSeat'),hA=$('hdA'),hB=$('hdB'),w7=null,locked=false;
   function fresh(){ST={st:0,wait:[0,0,0,0,0,0,0]};w7=null;locked=false}fresh();
   function cls(s){var f=go.closest('.fr');[0,1,2,3,4,5].forEach(function(i){f.classList.toggle('hd-'+i,i===s)})}
@@ -4716,7 +4723,7 @@ var UI='"Inter",system-ui,sans-serif';
     n[1]?['ok','They knew whose door it goes to.']:['no','Nothing said who it was for, so it is still on your step.'],
     n[2]?['ok','They took what the job needed and nothing more.']:['no','Nothing said what to take, so they took your whole purse. Most of it was never needed.'],
     n[3]?['ok','They knew when the job was finished.']:['no','Nothing said when the job was finished. They came back an hour late, with sweets and no change.'],
-    n[4]===2?['half','It worked, and it cost you three interruptions. One clear boundary does the same job.']:n[4]===1?['ok',n[0]?'The store was out, so they came back once, at the one point that needed you.':'It was never needed: any milk matched the note. It costs nothing to keep.']:n[0]?['no','The shop was out, and the note did not say what to do then. Six cartons of shelf-stable milk: a sensible choice you would not have made.']:['no','Nothing said what to do if the plan fails. Any milk matched the note, so it did not show this time.'],
+    n[4]===2?['half','It worked, and it stops for every step. One clear boundary does the same job.']:n[4]===1?['ok',n[0]?'The store was out, so they came back once, at the one point that needed you.':'It was never needed: any milk matched the note. It costs nothing to keep.']:n[0]?['no','The shop was out, and the note did not say what to do then. Six cartons of shelf-stable milk: a sensible choice you would not have made.']:['no','Nothing said what to do if the plan fails. Any milk matched the note, so it did not show this time.'],
     n[5]?['ok','You can see what was bought and what it cost.']:['no','You cannot tell what was spent or what went wrong. Nothing asked for a report.']]}
   function asks(n){return n[4]===2||n[4]===1&&!!n[0]}
   function cargo(n,ans){return n[4]===0?(n[0]?'six':'pink'):asks(n)?(ans==='B'?'none':'milk'):'pink'}
@@ -4736,7 +4743,7 @@ var UI='"Inter",system-ui,sans-serif';
   function finish(){ST.end=true;ST.p=200;r.value=200;bA.hidden=bB.hidden=true;var o=result(ST.n),bad=o.filter(function(x){return x[0]==='no'}).length;
     o.forEach(function(x,i){Mark.on(bs[i],x[0],{name:L[i][0],why:x[1]})});
     var c=cargo(ST.n,ST.ans);F.title(bad?'Home again.':'The note did its job.');
-    F.say(bad?(c==='six'?'Six cartons of milk nobody drinks. ':c==='pink'?'Strawberry milk. ':'')+bad+(bad===1?' line was':' lines were')+' left to them.':ST.n[4]===2?'Every part was there. You were asked three times.':'Every part was on the note. You were asked once, at the one point that needed you.');F.dirty()}
+    F.say(bad?(c==='six'?'Six cartons of milk nobody drinks. ':c==='pink'?'Strawberry milk. ':'')+bad+(bad===1?' line was':' lines were')+' left to them.':ST.n[4]===2?'Every part was there, and it asks you at every step.':'Every part was on the note. You were asked once, at the one point that needed you.');F.dirty()}
   function answer(k){ST.ans=k;ST.ask=false;bA.hidden=bB.hidden=true;F.say('Back they go with your answer.');stop=F.tween(1500,function(t){ST.p=t*200;r.value=ST.p},function(){stop=null;finish()})}
   bA.onclick=function(){answer('A')};bB.onclick=function(){answer('B')};
   r.addEventListener('input',function(){if(ST.end){bs.forEach(Mark.off);ST.end=false;ST.ans=null;F.title(t0)}if(ST.ask){ST.ask=false;bA.hidden=bB.hidden=true}walk(+r.value)});
@@ -4853,7 +4860,7 @@ var UI='"Inter",system-ui,sans-serif';
     t.forEach(function(v,i){var w=v/max*bw;if(v<.05)return;c.fillStyle=CO[i];c.fillRect(x,by,Math.max(2,w-1.5),bh);c.font='700 '+(tall?13:15)+'px '+UI;var lb=NM[i]+' '+Math.round(v),lw=c.measureText(lb).width;
       if(F.u<.3){if(lw<w-8){c.fillStyle=i===1?'#2b2f36':'#fff';c.textAlign='center';c.fillText(lb,x+w/2,by+bh/2+5)}else{c.fillStyle=CO[i]==='#c79a3b'?'#6b4f12':CO[i];c.textAlign='left';var tx=Math.min(bx+bw-lw,Math.max(bx,end+9,x+w/2-lw/2));c.fillText(lb,tx,by+bh+(tall?15:19));end=tx+lw}}x+=w})}
   function tell(){touched=true;var s=sum(shelf(V.s)),w=sum(robe(V.w,V.c));
-    F.say('Shelf '+clock(s)+', wardrobe '+clock(w)+'. '+(V.c<10&&V.w>.9?'When a redo is cheap, reading saves almost nothing. The check is still there.':V.c<10?'A redo is cheap now, so careless feels free. Look at the check.':V.w>.66&&V.s>.66?'Reading cost the shelf 3 minutes and saved the wardrobe 2 hours.':V.w>.66?'The redo is gone. The check is not.':V.s>.66?'The shelf got slower.':'Keep going.'));F.dirty()}
+    F.say('Shelf '+clock(s)+', wardrobe '+clock(w)+'. '+(V.c<10&&V.w>.9?'When a redo is cheap, reading saves almost nothing. The check is still there.':V.c<10?'A redo is cheap now, so careless feels free. Look at the check.':V.w>.66&&V.s>.66?'Reading cost the shelf '+clock(s-sum(shelf(0)))+' and saved the wardrobe '+clock(sum(robe(0,V.c))-w)+'.':V.w>.66?'The redo is gone. The check is not.':V.s>.66?'The shelf got slower.':'Keep going.'));F.dirty()}
   S.oninput=function(){V.s=S.value/100;tell()};W.oninput=function(){V.w=W.value/100;tell()};R.oninput=function(){V.c=+R.value;tell()};
   var g={};F.grab({start:function(e){var b=F.cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top,i=-1;panes().forEach(function(p,k){if(p&&x>p.x+p.w*.5&&x<p.x+p.w&&y>p.y+30&&y<p.y+p.h-50)i=k});if(i<0)return false;g={i:i,x:e.clientX,q:i?V.w:V.s}},
     move:function(e){var q=Math.max(0,Math.min(1,g.q+(g.x-e.clientX)/130));if(g.i){V.w=q;W.value=q*100}else{V.s=q;S.value=q*100}tell()}});

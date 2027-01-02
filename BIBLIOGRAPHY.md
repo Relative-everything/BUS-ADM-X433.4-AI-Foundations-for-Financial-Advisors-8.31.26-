@@ -5,7 +5,7 @@ the next run overwrites it.** To change an entry, change `SOURCES.md`. To change
 a reference count, change where the corpus cites the source — the counts here are
 read off the chips, never typed.
 
-**207 works, 796 references across 6 lessons.** 173 are
+**207 works, 797 references across 6 lessons.** 173 are
 cited by at least one claim; 34 are listed by a lesson without carrying a
 chip, and the reason each is exempt — or is not — is in the second table.
 
@@ -2181,8 +2181,8 @@ The weight of authority the IRS gives statutes, regulations and its own publicat
 | Last retrieved | 2026-12-08 |
 | Last verified by the instructor | **EMPTY** — no evidence in the repo that a human read it |
 | Confidence | M |
-| **Total references** | **1** |
-| Cited in | S1 `#s15` |
+| **Total references** | **2** |
+| Cited in | S1 `#s15` · S2 `#s10` |
 
 Assigned reading for Session 2: the kinds of IRS guidance and what authority each carries, the frame for the citation-verification work.
 

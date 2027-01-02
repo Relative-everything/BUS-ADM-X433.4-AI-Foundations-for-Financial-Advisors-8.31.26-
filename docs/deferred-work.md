@@ -46,16 +46,16 @@ Then turn on *Settings, General, Automatically delete head branches*. It covers 
 
 `docs/changes/2026-12-28-repo-cleanup/`. The Open table holds open rows only. The status blocks that used to stand here are in [deferred-work-history.md](deferred-work-history.md), word for word.
 
-68 rows are open, none upstream (39 at the cleanup; on the same day the client change closed five and opened one, the Session 1 marks opened one, the version picker opened two, and the client steps opened two; the Try it out steps opened three, the source links opened one, the Try it out register opened two, and the merge check of 2026-12-29 opened thirteen and closed one; the golden-reference pass of 2026-12-29 closed two and opened five; the new-Google-key fix opened one; the design alignment of 2026-12-29 opened five; the planning answers of 2026-12-29 opened two; the student-privacy pass of 2027-01-01 closed one). What each group waits for:
+70 rows are open, none upstream (39 at the cleanup; on the same day the client change closed five and opened one, the Session 1 marks opened one, the version picker opened two, and the client steps opened two; the Try it out steps opened three, the source links opened one, the Try it out register opened two, and the merge check of 2026-12-29 opened thirteen and closed one; the golden-reference pass of 2026-12-29 closed two and opened five; the new-Google-key fix opened one; the design alignment of 2026-12-29 opened five; the planning answers of 2026-12-29 opened two; the student-privacy pass of 2027-01-01 closed one). What each group waits for:
 
 | Waits for | Rows |
 |---|---|
 | A lesson rebuild, one lesson to a chat | DW-322 (the group), DW-328 to DW-331; DW-333 and DW-363 go with Session 4; DW-346 (the clients of Sessions 3, 5 and 4); DW-340, DW-361, DW-387, DW-389 and DW-390 go with each of Sessions 3 to 5; DW-370 goes with Session 4 and DW-374 with Session 5; DW-373 waits for Session 1's sign-off |
 | The instructor's eye, a device or a room | DW-212, DW-213, DW-216, DW-217, DW-237, DW-275, DW-324, DW-325, DW-337, DW-367, DW-369, DW-380, DW-392, DW-393, DW-394 |
 | A source read in a browser or a signed-in account | DW-203, DW-222, DW-224, DW-365 |
-| The class API key, or a signed-in model | DW-206, DW-334, DW-338, DW-345, DW-360, DW-364, DW-381, DW-384 |
+| The class API key, or a signed-in model | DW-206, DW-334, DW-338, DW-360, DW-364, DW-381, DW-384 |
 | A date | DW-205, DW-319 (before the term), DW-252 (about March 2027) |
-| Claude Code, no decision needed first | DW-214 (its shadows need the instructor), DW-219, DW-220, DW-221, DW-299, DW-313, DW-320, DW-321, DW-339, DW-341, DW-377, DW-382, DW-383 |
+| Claude Code, no decision needed first | DW-214 (its shadows need the instructor), DW-219, DW-220, DW-221, DW-299, DW-313, DW-320, DW-321, DW-339, DW-341, DW-377, DW-382, DW-383, DW-395 |
 | A decision | DW-209 (keep or drop the style override), DW-332 (branches, on hold), DW-368, DW-379, DW-375, DW-376, DW-378, DW-385 (the skill is updated in its own repository), DW-386, DW-388, DW-391 (a source to confirm) |
 
 To go back to the state before this cleanup, use commit `d7ec04a`.
@@ -191,6 +191,7 @@ Code is blocked on nothing.
 | DW-392 | Session 2 build 2027-01-02 | **Session 2's five Try it out prompts have not been sent from a signed-in Claude app.** They were sent to Claude Sonnet in an assistant tool on 1 January 2027, and those answers are the fallbacks. What would close it: the instructor sends each once in the account used in class, checks that the page's check still works on what comes back, and the "Last run" cells in `TRY-IT-OUT.md` take the date. | `session-2/index.html` `details.try`; `TRY-IT-OUT.md` | S2 | instructor | open |
 | DW-393 | Session 2 build 2027-01-02 | **Session 2's evening has never been timed.** The run sheet plans for a class that runs at 1.7 times the printed minutes, a rate taken from three sections of one evening last fall. What would close it: clock times written beside each section the first time it is taught, and the run sheet redrawn from them. | `instructor-notes/session-2.md` | S2 | instructor | open |
 | DW-394 | Session 2 build 2027-01-02 | **The printed minutes of Session 2's ten advanced sections were carried over, not timed.** The template markup moved into B10 and portability text left B9, and both chips still say what they said. Goes with DW-320 and the instructor's first run. | `session-2/index.html`; `scripts/test-picker.mjs` | S3 | instructor, then Claude Code | open |
+| DW-395 | Session 2 build 2027-01-02, fresh review | **Class view leaves a space before a period where it hides a source tag.** Seen on every lesson that has Class view ("taxed when it comes out ."). One style rule or the tag's markup would fix it everywhere. | `session-1/index.html`, `session-2/index.html`, the Meridian style sheets | S3 | Claude Code | open |
 
 ## Open upstream
 

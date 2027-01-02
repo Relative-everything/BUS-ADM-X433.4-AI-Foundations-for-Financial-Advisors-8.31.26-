@@ -2730,7 +2730,7 @@ moving_target:  true
 figure_class:   none
 recheck_before: any teaching of session-2 §05
 scope:          The IRS publication on IRA distributions, including required minimum distributions and Roth IRA distribution rules; named as a citation inside the session-2 citation-triage items.
-used_for.session-2: one of the two places to look first in the citation chase, and one of the four papers sorted, as guidance that is not law (section 05)
+used_for.session-2: one of the two places to look first in the citation chase, and one of the four papers sorted, as neither law nor guidance the primer names (section 05)
 last_retrieved.session-2: 2026-12-28
 figures.session-2: $100,000, 24.6, $4,065, age 73
 ```
@@ -2922,7 +2922,7 @@ kind:           authority
 moving_target:  false
 figure_class:   none
 scope:          The weight of authority the IRS gives statutes, regulations and its own publications.
-used_for.session-2: that an IRS publication is guidance and not the law, in the glossary row on authority
+used_for.session-2: that an IRS publication is not the law, in the glossary row on authority
 last_retrieved.session-2: 2026-12-25
 figures.session-2: none
 ```
@@ -3365,6 +3365,7 @@ figure_class:   none
 recheck_before: the week before the session that assigns it
 scope:          Assigned reading for Session 2: the kinds of IRS guidance and what authority each carries, the frame for the citation-verification work.
 used_for.session-1: the Session 2 reading card (the assigned reading on the reading card)
+used_for.session-2: the sort of four papers into law, guidance the primer names, and everything else (section 05)
 ```
 
 ## src-anthropic-prompting-101

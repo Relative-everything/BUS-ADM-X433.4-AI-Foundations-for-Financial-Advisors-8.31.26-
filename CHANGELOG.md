@@ -12,7 +12,7 @@ Format: `## YYYY-MM-DD` with changes grouped by session.
 
 ## 2027-01-02 · Session 2 is rebuilt on six things you already know
 
-Records in `docs/changes/2027-01-02-session-2-build/`; decisions D-652 to D-663; DW-327 and DW-345 closed, DW-392 to DW-394
+Records in `docs/changes/2027-01-02-session-2-build/`; decisions D-652 to D-667; DW-327 and DW-345 closed, DW-392 to DW-395
 opened. The files before this work are at commit `5ce2b20`.
 
 ### Session 2

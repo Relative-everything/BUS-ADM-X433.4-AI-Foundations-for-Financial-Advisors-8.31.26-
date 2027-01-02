@@ -8,8 +8,8 @@ set rather than a reconciliation between two files that will drift the way the
 appendix index drifted. Every row below is derived from a `moving_target` record
 in `SOURCES.md` and from the chips the corpus actually carries.
 
-**96 of 207 works are moving targets, feeding 383 of
-796 references.**
+**96 of 207 works are moving targets, feeding 384 of
+797 references.**
 
 
 ---
@@ -880,6 +880,18 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 |---|---|---|---|---|
 | OPENAI-PROVENANCE-001 | S4 | 2026-12-08 | **[UNVERIFIED, needs source]** | the image marks and the EU-only text watermark, read on the article 2026-12-08 (semester overhaul, Phase 5 batch 3) |
 
+### `src-irs-guidance-primer` — Understanding IRS guidance: a brief primer
+
+| | |
+|---|---|
+| Figure class | `none` |
+| Index version | **[UNVERIFIED, needs source]** |
+| Last retrieved | 2026-12-08 |
+| Last verified by the instructor | **EMPTY** |
+| Re-check before | the week before the session that assigns it |
+| References | 2 |
+| Feeds | S1 `#s15` · S2 `#s10` |
+
 ### `src-openai-prompt-guidance` — Using GPT-6.2
 
 | | |
@@ -1215,18 +1227,6 @@ cannot be ordered against a day, which is where the `src-aa` incoherence hid.
 | Re-check before | the week before the session that assigns it |
 | References | 1 |
 | Feeds | S0.1 `#s11` |
-
-### `src-irs-guidance-primer` — Understanding IRS guidance: a brief primer
-
-| | |
-|---|---|
-| Figure class | `none` |
-| Index version | **[UNVERIFIED, needs source]** |
-| Last retrieved | 2026-12-08 |
-| Last verified by the instructor | **EMPTY** |
-| Re-check before | the week before the session that assigns it |
-| References | 1 |
-| Feeds | S1 `#s15` |
 
 ### `src-claude-projects-rag` — Retrieval augmented generation (RAG) for projects; What are projects?
 

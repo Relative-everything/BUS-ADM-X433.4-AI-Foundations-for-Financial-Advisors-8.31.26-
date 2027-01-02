@@ -74,13 +74,13 @@ Left to the instructor: a real phone, a Zoom share, each prompt in a signed-in C
 
 ## Starting the next lesson
 
-Planning may start now. Building waits for the instructor's sign-off of Session 1 (`docs/deferred-work.md`, *Start here*).
+Planning may start now. The instructor signed Session 1 off as the model on 2027-01-01; building a lesson still waits for its own accepted plan.
 
 1. Read `LESSON-DESIGN.md` in full, then play Session 1 to the end.
 2. Settle each scene that has none with the instructor: three familiar things, your pick first. A row marked Accepted or Built in `ANALOGIES.md` is settled. Each lesson's opening scene is not.
 3. Give the lesson the kit first; the starter will not run without it. Add the page to `LESSONS` in `build-lesson-kit.mjs`, put the `KIT` fence where Session 1 has it, and bring over Session 1's helper block (`$`, `el`, `mark`, `setEmpty`, `stdShow`, `pickRow`, `OTHER`) and its `Fresh.page` line. An older lesson's own `pickRow` draws no marks: replace it.
 4. Copy `section-starter.html` once per section. Rename the ids, fill the six `data-` lines, add the sources fold, and put the same row in `ANALOGIES.md`.
 5. Draw the scene. Copy a frame's wiring from Session 1 and never its world.
-6. Add the lesson to `WANT` in `test-tryit.mjs` and `test-picker.mjs`. `test-lesson-scenes.mjs` and `test-marks.mjs` hold Session 1's expectations only, and fail when run with another lesson's name: extend both to the new lesson before trusting a pass. A new scene enters `scenes-baseline.json` on the instructor's word only.
+6. Add the lesson to `WANT` in `test-tryit.mjs` and `test-picker.mjs`. `test-lesson-scenes.mjs` and `test-marks.mjs` hold expectations for Sessions 1 and 2 (`scripts/lesson-scenes-session-2.mjs` and `scripts/marks-session-2.mjs`), and fail when run with another lesson's name: extend both to the new lesson before trusting a pass. Add it to `test-class-view.mjs` too. A new scene enters `scenes-baseline.json` on the instructor's word only.
 7. Write the lesson's run sheet in `instructor-notes/` with the page: where the room predicts, when to switch to Class view, when to reset.
 8. Run the sign-off list above.
