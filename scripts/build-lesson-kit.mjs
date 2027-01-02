@@ -23,7 +23,7 @@ import { fileURLToPath } from 'node:url';
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..');
 const CHECK = process.argv.includes('--check');
-const LESSONS = ['session-1/index.html'];
+const LESSONS = ['session-1/index.html', 'session-2/index.html'];
 const read = f => readFileSync(join(REPO, 'docs/design/meridian/assets', f), 'utf8').trim();
 const css = read('lesson-kit.css') + '\n' + read('picker.css'), js = read('lesson-kit.js') + '\n' + read('picker.js');
 const BAD = /localStorage|sessionStorage|indexedDB|document\.cookie|fetch\(|XMLHttpRequest|setInterval|import\(|@import|url\(|https?:/;

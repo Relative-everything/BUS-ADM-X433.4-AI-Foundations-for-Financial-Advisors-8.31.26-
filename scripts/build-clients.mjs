@@ -9,7 +9,8 @@
  *  - CLIENT      the side panel (scripts/client-panel.html): the client’s lines, then the page's own terms and sources.
  *                Session 3's panel also carries DOCS: its ten papers and its meeting.
  *  - CLIENTFILE  the client’s lines, in the lesson.
- * Session 0.1 has no client, so its panel holds only its sources. Session 1 uses the lesson kit's own panel.
+ * Session 0.1 has no client, so its panel holds only its sources. Session 1 uses the lesson kit's own panel. So does
+ * Session 2 (KIT below), whose panel has a third tab: its CLIENT region is the client's lines alone.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -17,6 +18,7 @@ import { fileURLToPath } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url)), REPO = join(HERE, '..');
 export const PAGES = { '0.1': null, 2: 'Anita\u2019s file', 3: 'Dana\u2019s file', 4: 'Luis\u2019s file', 5: 'Ellen and James\u2019s file' };
+const KIT = new Set(['2']);
 
 const curly = (s) => s.replace(/(^|[\s(])"/g, '$1\u201c').replace(/"/g, '\u201d').replace(/'/g, '\u2019');
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -36,6 +38,7 @@ function regions(n) {
   const card = (id) => `<div class="client"${id ? ` id="${id}"` : ''}>\n  <h3>${title}</h3>\n  <ul>\n${c.lines.map((l) => `    <li>${esc(l)}</li>`).join('\n')}\n  </ul>\n</div>`;
   const data = c && c.corpus.length ? `var DOCS=${JSON.stringify({ corpus: c.corpus, transcript: c.transcript })};\n` +
     'function DOC(id){for(var i=0;i<DOCS.corpus.length;i++)if(DOCS.corpus[i].id===id)return DOCS.corpus[i];throw new Error("no paper named "+id)}' : '';
+  if (KIT.has(n)) return { CLIENT: card('clientFacts'), CLIENTFILE: card() };
   const panel = readFileSync(join(HERE, 'client-panel.html'), 'utf8').trim()
     .replace('<!--CLIENT-->\n', () => (c ? card('clientFacts') + '\n' : '')).replace('/*DATA*/\n', () => (data ? data + '\n' : ''));
   return { CLIENT: panel, CLIENTFILE: c && card() };

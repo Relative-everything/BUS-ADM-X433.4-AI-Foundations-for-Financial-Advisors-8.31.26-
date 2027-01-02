@@ -270,7 +270,7 @@ const PANEL = `<!-- APXPANEL:BEGIN generated-by=scripts/build-appendix.mjs -->
 /* A lesson that carries the lesson kit has the version picker (assets/picker.js) in place of the closed row. Its
    panel and its last row are generated here, from the sections, in the same region and with the same card markup,
    so EDITORIAL A1 to A5 read both forms. Session 1 since 2026-12-28; a lesson joins when it takes the kit. */
-const PICKER = new Set(['session-1']);
+const PICKER = new Set(['session-1', 'session-2']);
 
 const PANEL_KIT = `<!-- APXPANEL:BEGIN generated-by=scripts/build-appendix.mjs -->
 <section class="slide apxdiv" id="apx" data-nav="Appendix contents">
@@ -450,7 +450,7 @@ function build(lesson) {
     : `${card(over)} ${over === 1 ? 'minute' : 'minutes'} over the hour`;
   const budget = fill(BUDGET, {
     /* 20 minutes held back since 2026-12-28; the other lessons change with their rebuilds */
-    RESERVE: lesson === 'session-1' ? 20 : 15,
+    RESERVE: PICKER.has(lesson) ? 20 : 15,
     ROWS: rows,
     CORE_MIN: coreMin,
     APX_MIN: apxMin,

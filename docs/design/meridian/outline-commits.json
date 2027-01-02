@@ -16,11 +16,11 @@
  },
  "session-2/index.html": {
   "t-s0": {"in": "button.btn.sel"}, "t-s1": {"in": "#s1Lock"}, "t-s2": {"in": "#lpLock"},
-  "t-s2b": {"in": "button.btn.sel.mini:not(#cupAgain)"}, "t-sCase": {"in": "#ceGo"}, "t-s6": {"in": "button.dxopt"}, "t-s6b": {"in": "#tplLock"},
-  "t-s3": {"in": "#s3Lock"}, "t-s4": {"in": "#s4Lock"}, "t-sZ": {"in": "button.btn.sel"}, "t-s8": {"in": "#bsLock"}, "t-s9": {"in": "#sortKey"}, "t-sDel": {"in": "#dbGo"},
-  "t-s5": {"in": "#rkLock"}, "t-s10p": {"in": "#s10pLock"}, "t-s10c": {"in": "button.btn.sel"}, "t-s7": {"in": "button.btn.sel"},
+  "t-s2b": {"in": "button.btn.sel.mini:not(#cupAgain)"}, "t-sCase": {"in": "#ceGo"}, "t-s6": {"in": "button.dxopt"}, "t-s6b": {"in": "#rdLock"},
+  "t-s3": {"in": "#s3Lock"}, "t-s4": {"in": "#s4Lock"}, "t-sZ": {"in": "button.btn.sel"}, "t-s8": {"in": "#bsLock"}, "t-s9r": {"in": "#svLock"}, "t-sDel": {"in": "#stLock"}, "t-sDelb": {"in": "#dbGo"},
+  "t-s5": {"in": "#rkLock"}, "t-s10p": {"in": "#s10pLock"}, "t-s10": {"in": "#chLock"}, "t-s10b": {"in": "#binLock"}, "t-s7": {"in": "button.btn.sel"},
   "t-s11": {"in": "#tsGo"}, "t-s12d": {"in": "#dLock1"}, "t-s12": {"in": "input[type=text]"},
-  "t-s12c": {"in": "#rmLock", "needs": "textarea"}, "t-s12b": {"in": "#ccLock", "needs": "textarea"}
+  "t-s12c": {"in": "#rmLock", "needs": "textarea"}, "t-s12b": {"in": "#ccLock", "needs": "input[type=text]"}, "t-s12s": {"in": "#svbLock"}
  },
  "session-3/index.html": {
   "t-s1": {"in": "button.btn.sel"}, "t-sCase": {"in": "#c3Lock", "needs": "textarea"}, "t-s2": null, "t-s3": {"in": "#pairLock"},

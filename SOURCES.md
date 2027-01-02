@@ -4256,6 +4256,45 @@ scope:          A proposal, not a rule in force. Assigned for Session 3: section
 used_for.session-2:the Session 3 reading card (one section of the proposal)
 ```
 
+## src-irc-401a9
+
+```source
+title:          26 U.S.C. § 401(a)(9)(C)(v), Applicable age
+author:         United States Congress
+publisher:      United States Code, 2023 edition, govinfo.gov
+link:           https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapD-partI-subpartA-sec401.htm
+published:      2023
+last_retrieved: 2027-01-02
+last_verified:
+retrieval_note: Added 2027-01-02. Read at govinfo.gov the same day. Clause (v) sets 73 for an individual who attains 72 after 2022 and 73 before 2033, and 75 for one who attains 74 after 2032. It names no birth year. The instructor confirmed the wording on 2027-01-02.
+confidence:     H
+kind:           evidence
+moving_target:  false
+figure_class:   none
+scope:          The applicable age for required minimum distributions, set by the year a person attains an age.
+used_for.session-2:the first turn of the chase in section 05: the Code section the model cited names no birth year
+```
+
+## src-irs-premium-credit
+
+```source
+title:          Questions and answers on the Premium Tax Credit
+author:         Internal Revenue Service
+publisher:      irs.gov
+link:           https://www.irs.gov/affordable-care-act/individuals-and-families/questions-and-answers-on-the-premium-tax-credit
+published:      not stated
+last_retrieved: 2027-01-02
+last_verified:
+retrieval_note: Added 2027-01-02. Questions 7 and 8 read through a summarizing tool the same day, which is why this is M. The instructor confirmed the statement it supports on 2027-01-02.
+confidence:     M
+kind:           evidence
+moving_target:  true
+figure_class:   none
+recheck_before: the week before the session that uses it
+scope:          The credit depends on household income, so a year of higher income can reduce or end it.
+used_for.session-2:why the missing health insurance fact matters in the section 02 prompt
+```
+
 ## src-clients
 
 ```source
