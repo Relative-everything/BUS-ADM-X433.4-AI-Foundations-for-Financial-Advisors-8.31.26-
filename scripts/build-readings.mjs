@@ -59,9 +59,13 @@ function card(n) {
        never in it (RUNBOOK D12). */
     const flags = [r.type === 'video' && r.watch_before_class ? 'watch in your own time' : '', r.optional ? 'optional' : ''].filter(Boolean).join('; ');
     const chip = r.source_key && r.confidence ? ` <span class="conf ${String(r.confidence).toLowerCase()}" data-src="${esc(r.source_key)}">${esc(r.confidence)}</span>` : '';
-    L.push(`    <li><b>${kind}</b> · <a href="${esc(r.url)}">${esc(r.title)}</a>${tail ? '. ' + tail : ''}. About ${r.minutes} min${flags ? ' (' + flags + ')' : ''}.${r.extra_urls ? ' Also: ' + r.extra_urls.map((u) => `<a href="${esc(u)}">${esc(u.replace(/^https?:\/\//, ''))}</a>`).join(', ') + '.' : ''}${chip}${r.question ? `<br><em>Read for:</em> ${esc(r.question)}` : ''}</li>`);
+    L.push(`    <li><b>${kind}</b> · <a href="${esc(r.url)}">${esc(r.title)}</a>${tail ? '. ' + tail : ''}. ${r.question ? '' : 'About '}${r.minutes} min${flags ? ' (' + flags + ')' : ''}.${r.extra_urls ? ' Also: ' + r.extra_urls.map((u) => `<a href="${esc(u)}">${esc(u.replace(/^https?:\/\//, ''))}</a>`).join(', ') + '.' : ''}${chip}</li>`);
   }
   L.push(`  </ul>`);
+  /* one question to read each item for (PEDAGOGY 13.1, 2027-01-01), under one row so the list itself stays short */
+  const ask = rows.filter((r) => r.question);
+  if (ask.length) L.push(`  <details class="fold"><summary>One question for each</summary><div class="foldin">`, `  <ul class="readlist">`,
+    ...ask.map((r) => `    <li><b>${esc(r.title.split(/\?? Sections:|, (?:the )?(?:page|passage|section|Exec)|\?$/)[0])}.</b> ${esc(r.question)}</li>`), `  </ul></div></details>`);
   L.push(`</div>`);
   return L.join('\n');
 }
