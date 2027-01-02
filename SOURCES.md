@@ -110,7 +110,7 @@ kind:           assigned_reading
 moving_target:  false
 scope:          The mechanism of next-token prediction, the temperature passage, tokenisation and the GPT-2 token values, embeddings and vector lengths, the parenthesis-counting limit, and the brain-scale comparison. A February 2023 essay describing a 2020-era model; three of its structural claims are stale and session-4 Appendix D5 is about exactly that.
 used_for.session-1: next-token prediction, the temperature passage, tokens and the GPT-2 token values, embeddings and vector lengths, the parenthesis-counting limit, and the brain-scale comparison; also the assigned reading sections on the reading card
-used_for.session-2: the sections "It's Just Adding One Word at a Time," "Where Do the Probabilities Come From?," "What Is a Model?," the temperature passage, and the parenthesis-language discussion; also the assigned reading sections on the reading card
+used_for.session-2:the temperature passage in "It's Just Adding One Word at a Time" (section 00 and Appendix B4) and the parenthesis-language discussion; also the assigned reading sections on the reading card
 used_for.session-3: assigned reading; "The Concept of Embeddings" and "Meaning Space and Semantic Laws of Motion" in Appendix C1 (the definition, the five-billion-word construction, the 768 and 12,288 lengths, alligator and crocodile); "Beyond Basic Training" in Appendix C4 (the tell-it-once observation and its limit); also the assigned reading sections on the reading card
 used_for.session-4: the temperature passage in "It's Just Adding One Word at a Time" and the one-pass, no-loops description of the model (Appendix D5); also the assigned reading section on the reading card
 used_for.session-5: the temperature passage in "It's Just Adding One Word at a Time", behind the sampled-differently failure type (Appendix E1); also named on the reading card as a reading to keep
@@ -577,7 +577,7 @@ confidence:     H
 kind:           assigned_reading
 moving_target:  false
 scope:          The Delegation, Description, Discernment, Diligence framing. Assigned reading; no page claim rests on it.
-used_for.session-1: the Session 2 reading card (the assigned reading on the reading card)
+used_for.session-1:the Session 2 reading card (one lesson, "Effective prompting techniques")
 ```
 
 ## src-dahl-fictions
@@ -1043,6 +1043,7 @@ moving_target:  false
 scope:          A checklist for CFP professionals using generative AI: safeguard confidentiality, including using pseudonyms and anonymisation to remove confidential information before uploading; verify the accuracy of output; confirm the platform stores output in compliance with recordkeeping rules; confirm the vendor commits to notice of data breaches; and keep professional judgment with the professional.
 used_for.session-4: using pseudonyms and removing identifying details before upload (§02, Appendix D1)
 used_for.session-3: the Session 4 reading card (the assigned reading on the reading card)
+used_for.session-0.1: the Session 1 reading card (pages 2 to 7 of the guide)
 ```
 
 ## src-cfp-code
@@ -3587,18 +3588,19 @@ used_for.session-5: the second vendor calendar: the three groups of OpenAI API m
 
 ```source
 title:          The risks of AI meeting notetakers: Evaluating accuracy
-author:         [UNVERIFIED, needs source]
+author:         Henry-Moreland, B.
 publisher:      Kitces.com
 link:           https://www.kitces.com/blog/artificial-intelligence-ai-meeting-notetakers-note-tools-client-communication-accuracy-domentation/
 published:      2025-08-27
 last_retrieved: 2026-12-07
 last_verified:
-retrieval_note: Added 2026-12-07 from the semester overhaul's Phase 2 research and read again by the registry pass the same day (page metadata: published 2025-08-27, modified 2025-10-20). The byline was not recorded. This is where the 18% figure is stated in text.
+retrieval_note: Added 2026-12-07 from the semester overhaul's Phase 2 research and read again by the registry pass the same day (page metadata: published 2025-08-27, modified 2025-10-20). The byline, Ben Henry-Moreland, was read on 2027-01-02. This is where the 18% figure is stated in text.
 confidence:     M
-kind:           evidence
+kind:           assigned_reading
 moving_target:  false
 scope:          "The 2024 Kitces Research on Advisor Productivity found that around 18% of advisory teams use some type of AI meeting notes tool." Also an Oasis Group test of six adviser notetakers, reported second hand: key data points captured with about 85% to 96% accuracy and action items 62% to 87%.
 used_for.session-3: the 18% share of advisory teams using an AI meeting-notes tool in the 2024 Kitces study (section 04 and Appendix C7)
+used_for.session-2: the Session 3 reading card (the Executive Summary)
 ```
 
 ## src-anthropic-prompting
@@ -4193,6 +4195,65 @@ confidence:     H
 kind:           background
 moving_target:  false
 scope:          METR's re-run of its 2025 developer trial. For developers returning from the first study the raw estimate moved from 19% slower with AI to about 18% faster, with a confidence interval from 38% faster to 9% slower, and METR describes the new data as unreliable. Cited by TRY-IT-OUT.md only; no page claim rests on it.
+```
+
+## src-cfp-7step
+
+```source
+title:          Guide to the 7-Step Financial Planning Process: A case study illustration for solo practitioners
+author:         CFP Board
+publisher:      Certified Financial Planner Board of Standards, Inc.
+link:           https://www.cfp.net/-/media/files/cfp-board/standards-and-ethics/compliance-resources/guide-to-financial-planning-process.pdf
+published:      2022-01
+last_retrieved: 2027-01-02
+last_verified:
+retrieval_note: Added 2027-01-02. The PDF (29 pages) was fetched and page 2 read: it names the seven steps, in order, in the wording the Session 2 tags use.
+confidence:     H
+kind:           assigned_reading
+moving_target:  false
+scope:          Page 2 only: the seven steps of the financial planning process, named and numbered. Assigned before Session 2.
+used_for.session-1:the Session 2 reading card (page 2, the seven steps)
+used_for.session-2:the names and the order of the seven steps of the financial planning process (sections 03 and 07)
+```
+
+## src-ibm-rag-video
+
+```source
+title:          What is Retrieval-Augmented Generation (RAG)? (video, about 7 minutes)
+author:         IBM Technology
+publisher:      YouTube
+link:           https://www.youtube.com/watch?v=T-D1OfcDW1M
+published:      2023-08-23
+last_retrieved: 2027-01-02
+last_verified:
+retrieval_note: Added 2027-01-02. Title and channel read from YouTube itself (its oEmbed record) the same day; the date and the length were read in a browser on 2027-01-01. The video was not watched in this build.
+confidence:     M
+kind:           assigned_reading
+moving_target:  true
+figure_class:   none
+recheck_before: the week before the session that assigns it
+scope:          Assigned video for Session 3: why a model that fetches documents can answer with current facts, and what it needs for that.
+used_for.session-2:the Session 3 reading card (the assigned video on the reading card)
+```
+
+## src-sec-recordkeeping-2026
+
+```source
+title:          Off-Channel Communications Safe Harbor for Investment Advisers, Broker-Dealers, and others; Investment Adviser Recordkeeping Rule (proposed rule)
+author:         U.S. Securities and Exchange Commission
+publisher:      Federal Register, 91 FR 82466; File No. S7-2026-42
+link:           https://www.federalregister.gov/d/2026-25395
+published:      2026-12-14
+last_retrieved: 2027-01-02
+last_verified:
+retrieval_note: Added 2027-01-02. Title, type ("Proposed Rule"), publication date, citation and the comment deadline (2027-02-12) read from the Federal Register's own record of the document the same day. Section II.B.1.d was read in the planning work of 2027-01-01, not again here.
+confidence:     H
+kind:           assigned_reading
+moving_target:  true
+figure_class:   regulatory_date
+recheck_before: the week before the session that assigns it: a proposal can be adopted, changed or withdrawn
+scope:          A proposal, not a rule in force. Assigned for Session 3: section II.B.1.d, on automatic transcripts and summaries of oral communications, pages 82494 to 82495.
+used_for.session-2:the Session 3 reading card (one section of the proposal)
 ```
 
 ## src-clients
