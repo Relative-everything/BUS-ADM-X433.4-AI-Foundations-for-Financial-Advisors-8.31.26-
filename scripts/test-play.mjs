@@ -27,8 +27,6 @@ const P = [
   ['session-0.1', 'cn', [['.drw input', 0], ['#cnLock']], /about four of the six|Four of the six open/],
   ['session-0.1', 'mm', [...[0, 2, 4, 6, 8, 10, 12, 14].map(i => ['[data-v]', i]), ['#mmCheck']], /Four copies are left/],
   ['session-1', 'cs', [...[0, 1, 2, 3, 4, 5, 6, 7].map(i => ['[data-c="' + i + '"]']), ['#csCheck']], /4 of 8 match the key|Key shown/],
-  ['session-2', 'tr', [...[0, 3, 6, 9, 12, 15, 18].map(i => ['[data-b]', i]), ['#sortKey']], /runs steps 3 and 7, waits at 1 and 5, and never touches 2, 4 or 6/],
-  ['session-2', 'sv', [['[data-k]', 4]], /falls clean through|Three of the four exist/],
   ['session-3', 'wall', [['#grSl', 'ArrowRight', 3], ['#grLock']], /17 answers unsupported at best.*33 at worst/s],
   ['session-3', 'pipe', [...all('#siRules button', 3), ['#siLock']], /2 of the seven reached the file|no three filters stop all seven\. Four do: 1, 2, 3 and 4/],
   ['session-4', 'rec', [['[data-k]', 1]], /never starts: three slots empty|Not found/],

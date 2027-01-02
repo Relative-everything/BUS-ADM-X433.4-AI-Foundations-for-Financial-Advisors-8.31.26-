@@ -18,7 +18,10 @@ import { fileURLToPath } from 'node:url';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..');
 /* strip: [its section, the scene it follows] */
-const WANT = { 'session-1': { river: ['s1', 'river'], car: ['sCase', 'car'], canoe: ['s2', 'canoe'], exam: ['s9', 'exam'], postcard: ['s13', 'postcard'], desk: ['s14b', 'desk'], curtain: ['s14c', 'curtain'], shelf: ['s15', 'shelf'] } };
+const WANT = { 'session-1': { river: ['s1', 'river'], car: ['sCase', 'car'], canoe: ['s2', 'canoe'], exam: ['s9', 'exam'], postcard: ['s13', 'postcard'], desk: ['s14b', 'desk'], curtain: ['s14c', 'curtain'], shelf: ['s15', 'shelf'] },
+  'session-2': { bottles: ['sCase', 'bottles'], directions: ['s6b', 'directions'], holiday: ['s9', 'holiday'], errand: ['sDel', 'errand'], gate: ['s10', 'gate'] } };
+/* a core scene that is discussed in the room instead, by the accepted plan; its row in TRY-IT-OUT.md says so */
+const TALK = { 'session-2': ['s12d'] };
 /* every invented person in CLIENTS.md, by first name and surname, and what each client told in confidence */
 const NAMES = [...new Set([...readFileSync(join(REPO, 'CLIENTS.md'), 'utf8').matchAll(/^## Session \d: (.+)$/gm)].flatMap(m => m[1].split(/ and | /)))]
   .concat(['Nora', 'Paul', 'Joan', 'Sofia', 'Marco', 'Ben', 'Ortega', 'Fernway', 'Bell Harbor']);
@@ -47,7 +50,7 @@ for (const [lesson, want] of Object.entries(WANT)) for (const phone of [false, t
   ok(found.map(f => f.id).join() === Object.keys(want).join(), at + 'the strips, in order', found.map(f => f.id));
   /* every core section that has a scene has a strip */
   const bare = await p.evaluate(() => [...document.querySelectorAll('section.slide:not(.apx):not(.apxdiv)')].filter(s => s.querySelector('.fr') && !s.querySelector('details.try')).map(s => s.id));
-  ok(!bare.length, at + 'a core section has a scene and no Try it out', bare);
+  ok(bare.join() === (TALK[lesson] || []).join(), at + 'a core section has a scene and no Try it out', bare);
   for (const f of found) {
     const w = want[f.id] || [], T = `#try-${f.id}`, me = at + f.id + ': ';
     ok(f.sec === w[0] && f.core, me + 'its section', f.sec); ok(f.scene === w[1] && f.after, me + 'it follows its scene', [f.scene, f.after]);
@@ -78,8 +81,8 @@ for (const [lesson, want] of Object.entries(WANT)) for (const phone of [false, t
   }
   ok(asked === before, at + 'a strip made the page ask for something', asked - before);
   /* class view keeps every strip and its three steps */
-  await p.locator('.cv-b').click(); await p.waitForTimeout(150); await p.locator('#try-car>summary').click();
-  ok(await p.locator('details.try>summary').evaluateAll(l => l.every(e => e.getClientRects().length)) && await p.locator('#try-car .try-s>li').evaluateAll(l => l.length === 3 && l.every(e => e.getClientRects().length)), at + 'class view hides a strip or a step');
+  await p.locator('.cv-b').click(); await p.waitForTimeout(150); await p.locator('#try-' + Object.keys(want)[0] + '>summary').click();
+  ok(await p.locator('details.try>summary').evaluateAll(l => l.every(e => e.getClientRects().length)) && await p.locator('#try-' + Object.keys(want)[0] + ' .try-s>li').evaluateAll(l => l.length === 3 && l.every(e => e.getClientRects().length)), at + 'class view hides a strip or a step');
   await ctx.close();
 }
 await b.close();

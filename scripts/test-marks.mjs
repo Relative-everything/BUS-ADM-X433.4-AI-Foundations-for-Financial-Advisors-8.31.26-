@@ -10,19 +10,20 @@
  *   reason    opens on the spot by mouse and by keyboard, stays inside the window, one at a time; Escape hands the focus back.
  * The hotel's twenty verdicts are held here as the instructor accepted them on 2026-12-28.
  * Runs at 1366 px; `phone` as the argument runs it at 390 px.
- * `session-N` as an argument names the lesson; only session-1 has answers here, and any other fails loudly.
+ * `session-N` as an argument names the lesson; session-1 and session-2 have answers here, and any other fails loudly.
  */
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const { chromium } = createRequire(import.meta.url)('playwright');
-/* A lesson may be named (`session-2`, with or without `phone`). The answers below are Session 1's, so any other lesson
-   fails here until its own are added: a pass must never mean "not opened". */
-const ARGS = process.argv.slice(2), LESSON = ARGS.find((a) => /^session-/.test(a)) || 'session-1';
-if (LESSON !== 'session-1') { console.log(`FAIL  test-marks holds the right and wrong answers for session-1 only. ${LESSON} has none here: add its activities and scenes to scripts/test-marks.mjs before trusting a pass.`); process.exit(1); }
+/* A lesson may be named (`session-1` or `session-2`, with or without `phone`). A lesson with no answers here fails: a
+   pass must never mean "not opened". Session 2's answers are in marks-session-2.mjs. */
+import { inPage2 } from './marks-session-2.mjs';
+const ARGS = process.argv.slice(2), LESSON = ARGS.find((a) => /^session-/.test(a)) || 'session-1', TWO = LESSON === 'session-2';
+if (!/^session-[12]$/.test(LESSON)) { console.log(`FAIL  test-marks holds the right and wrong answers for session-1 and session-2 only. ${LESSON} has none here: add its activities and scenes before trusting a pass.`); process.exit(1); }
 const URL = 'file://' + join(dirname(fileURLToPath(import.meta.url)), '..', LESSON, 'index.html'), PHONE = ARGS.includes('phone');
 const ODD = ARGS.find((a) => a !== 'phone' && !/^session-/.test(a));
-if (ODD) { console.log(`FAIL  test-marks does not know "${ODD}". Use a lesson (session-1) or phone.`); process.exit(1); }
+if (ODD) { console.log(`FAIL  test-marks does not know "${ODD}". Use a lesson (session-1, session-2) or phone.`); process.exit(1); }
 let n = 0, bad = 0; const SEEN = new Set();
 const say = (ok, m) => { n++; if (!ok) { bad++; console.log('FAIL  ' + m); } };
 
@@ -63,6 +64,8 @@ const inPage = () => {
     desk: { arrive: () => doc(1), bad: [[() => go('#dkAsk'), 'no'], [() => { doc(0); go('#dkAsk'); }, 'no'], [() => go('#dkAsk'), 'no', 1], [() => { doc(3); go('#dkAsk'); }, 'half', 1], [() => { go('#dkAsk'); doc(3); }, '']], good: [[() => { doc(3); go('#dkAsk'); }, 'ok'], [() => { doc(5); go('#dkAsk'); }, 'ok', 1]] },
     shelf: { arrive: () => {}, bad: [0, 1, 2, 3, 4, 6].map((i) => [() => press('.sf-b', i), 'no']), good: [[async () => { for (const i of [5, 2, 0, 4, 3, 1, 6]) { press('.sf-b', i); await w(30); } }, 'ok ok ok ok ok ok ok']] },
   };
+};
+const shared = () => {
   window.marks = (root) => [...root.querySelectorAll('.vd-i')].map((i) => { const a = i.previousElementSibling, c = i.closest('.vd-c') || a, d = document.createElement('div'); d.innerHTML = i.dataset.why; const cs = getComputedStyle(c), s = c.querySelector('.vd-s'), r = i.getBoundingClientRect();
     return { k: i.className.match(/vd-(ok|no|half)/)[1], same: c.classList.contains(i.className.match(/vd-(ok|no|half)/)[0]), why: d.textContent, name: i.getAttribute('aria-label'), sign: s ? getComputedStyle(s, '::before').content : '', edge: Math.max(parseFloat(cs.outlineStyle === 'none' ? 0 : cs.outlineWidth), parseFloat(cs.borderTopWidth)), seen: !!i.getClientRects().length, size: Math.min(r.width, r.height) }; });
   window.stray = (root) => root.querySelectorAll('.vd-i,.vd-on,.vd-w,.vd-c,.vd-m,.vd-ok,.vd-no,.vd-half,.vd-s').length;
@@ -77,7 +80,7 @@ function check(at, m) {
 
 const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] });
 async function open() { const p = await b.newPage({ viewport: PHONE ? { width: 390, height: 844 } : { width: 1366, height: 800 }, reducedMotion: 'reduce' }); p.errs = []; p.setDefaultTimeout(20000); p.on('pageerror', (e) => p.errs.push(e.message));
-  await p.route(/^https?:/, (r) => r.abort()); await p.goto(URL); await p.waitForTimeout(300); await p.evaluate(inPage); await p.evaluate(() => document.querySelector('#tierbar [data-level="2"]').click()); return p; }
+  await p.route(/^https?:/, (r) => r.abort()); await p.goto(URL); await p.waitForTimeout(300); await p.evaluate(shared); await p.evaluate(TWO ? inPage2 : inPage); if (TWO) await p.evaluate(() => document.querySelectorAll('section details:not(.try)').forEach((d) => { d.open = true; })); await p.evaluate(() => document.querySelector('#tierbar [data-level="2"]').click()); return p; }
 /* the note itself: mouse, keyboard, Escape, a click away */
 async function note(p, root, at) {
   const i = p.locator(root + ' .vd-i:visible').first(); if (!await i.count()) { say(false, at + 'no "i" can be seen'); return; }
@@ -91,21 +94,22 @@ async function note(p, root, at) {
   await i.click(); await p.evaluate(() => document.querySelector('h1').click()); say(!(await read()).t, at + 'a click away does not close it');
 }
 const jobs = await (async () => { const p = await open(), j = await p.evaluate(() => [...Object.entries(T).flatMap(([k, t]) => [['task', k, 0], ['task', k, 1]]), ...Object.keys(S).map((k) => ['scene', k, 0])]);
-  const have = await p.evaluate(() => [...document.querySelectorAll('section.slide [data-task]')].map((e) => e.dataset.task).filter((t) => !T[t])); say(have.sort().join() === 't-s14c,t-s15', 'activities with no check here: ' + have.join()); await p.close(); return j; })();
+  const have = await p.evaluate(() => [...document.querySelectorAll('section.slide [data-task]')].map((e) => e.dataset.task).filter((t) => !T[t])); say(have.sort().join() === (TWO ? 't-s12,t-s12b,t-s12c,t-s12d' : 't-s14c,t-s15'), 'activities with no check here: ' + have.join()); await p.close(); return j; })();
 await Promise.all([0, 1, 2, 3].map(async () => { for (let job; (job = jobs.shift());) { const [kind, id, half] = job, p = await open(), at = `${kind} ${id}: `;
   try {
     if (kind === 'task') {
-      const R = `section.slide:has([data-task="${id}"])`, q = (fn, a) => p.evaluate(([id, src, a]) => { const root = document.querySelector(`[data-task="${id}"]`).closest('section.slide'); return (0, eval)('(' + src + ')')(root, T[id], a); }, [id, fn.toString(), a]);
+      /* Session 2 holds several activities in one section, so there each is read on its own */
+      const R = TWO ? `[data-task="${id}"]` : `section.slide:has([data-task="${id}"])`, q = (fn, a) => p.evaluate(([id, src, a]) => { const e = document.querySelector(`[data-task="${id}"]`), root = window.NONE ? e : e.closest('section.slide'); return (0, eval)('(' + src + ')')(root, T[id], a); }, [id, fn.toString(), a]);
       const reset = async (w) => { await p.locator(`.rs[data-reset="${id}"]`).last().click(); await p.waitForTimeout(60); say(await q((r) => stray(r)) === 0, at + w + ', reset leaves a mark'); };
-      const cnt = await q((r, t) => [t.n, t.skip, t.each || 1, t.miss]), runs = half ? ['right', 'key'] : [...Array(cnt[0]).keys()].filter((v) => v !== cnt[1]);
+      const cnt = await q((r, t) => [t.n, t.skip, t.each || 1, t.miss, t.nokey, t.bare, t.every]), runs = half ? (cnt[4] ? ['right'] : ['right', 'key']) : [...Array(cnt[0]).keys()].filter((v) => v !== cnt[1]);
       say(await q((r) => stray(r)) === 0, at + 'marked on arrival');
       for (const v of runs) {
         if (v === 'key') { await q((r, t) => t.pick(0)); /* a key shown over half-made choices marks none of them */ const s = p.locator(`${R} button:visible`).filter({ hasText: /^Show the key/ }); for (let i = await s.count(); i--;) await s.nth(i).click(); if (id === 't-s14') await p.locator('#diagBtns button').first().click(); }
         else { await q((r, t, v) => t.pick(v), v); if (id !== 't-s13') say(await q((r) => stray(r)) === 0, at + `marked before the lock (${v})`); }
         for (let i = 0; i < (v === 'key' ? 1 : cnt[2]); i++) { if (v !== 'key') await q((r, t, a) => t.lock(a[0], a[1]), [v, i]); await p.waitForTimeout(60);
-          const m = await q((r) => marks(r)), k = m.map((x) => x.k); check(at + v + ': ', m);
+          const m = await q((r) => marks(r)), k = m.map((x) => x.k); check(at + v + ': ', m); if (v === 'key' && cnt[5]) { say(!m.length, at + 'the key marks something the learner never answered'); continue; }
           if (v === 'right' || v === 'key') say(k.includes('ok') && !k.includes('no') && !k.includes('half'), at + v + ' shows ' + k.join());
-          else say((k.includes('no') || k.includes('half')) && (k.includes('ok') || (cnt[3] && m.some((x) => /Missed/.test(x.name)))), at + `wrong answer ${v} shows ` + k.join()); }
+          else say((k.includes('no') || k.includes('half')) && (k.includes('ok') || cnt[6] || (cnt[3] && m.some((x) => /Missed/.test(x.name)))), at + `wrong answer ${v} shows ` + k.join()); }
         if (v === runs[0]) await note(p, R, at); await reset(String(v)); }
     } else {
       const R = `.fr[data-scene="${id}"] .fr-stage`, kinds = () => p.evaluate((r) => marks(document.querySelector(r)), R), left = () => p.evaluate((r) => stray(document.querySelector(r)), R), reset = async () => { await p.locator(R + ' > .rs').click(); await p.waitForTimeout(120); say(await left() === 0, at + 'reset leaves a mark'); };
@@ -127,12 +131,18 @@ await Promise.all([0, 1, 2, 3].map(async () => { for (let job; (job = jobs.shift
     say(p.errs.length === 0, at + 'page error: ' + p.errs[0]);
   } catch (e) { say(false, at + String(e).split('\n')[0]); }
   await p.close(); } }));
+if (TWO) { const p = await open(), m = await p.evaluate(async () => { const out = []; for (const id of NONE) { const e = document.querySelector(`[data-task="${id}"]`); [...e.querySelectorAll('button')].filter((b) => /^Show the key/.test(b.textContent)).forEach((b) => b.click()); await new Promise((r) => setTimeout(r, 60)); if (stray(e)) out.push(id); } return out; });
+  say(!m.length, 'an opinion is marked: ' + m);
+  /* the report after the assignment, and the two boxes: each is answered inside an activity of another kind */
+  await p.evaluate(() => { T['t-sDelb'].pick('right'); T['t-sDelb'].lock(); [0, 2, 3].forEach((i) => document.querySelector(`#rpList [data-r="${i}"]`).click()); document.querySelector('#rpLock').click(); document.querySelector('#bxPick [data-k]:not([data-k="a"])').click(); }); await p.waitForTimeout(80);
+  const rp = await p.evaluate(() => marks(document.querySelector('#rpList'))), bx = await p.evaluate(() => marks(document.querySelector('#bxPick'))); check('the report: ', rp); check('the two boxes: ', bx);
+  say(rp.map((x) => x.k).join() === 'no,ok,ok,no' && /Missed/.test(rp[3].name), 'the report shows ' + rp.map((x) => x.k)); say(bx.map((x) => x.k).sort().join() === 'no,ok', 'the two boxes show ' + bx.map((x) => x.k)); await p.close(); }
 /* where the browser cannot draw, the hotel still marks its four */
-{ const p = await b.newPage(); await p.addInitScript(() => { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (k, ...a) { return /webgl/.test(k) ? null : g.call(this, k, ...a); }; });
-  await p.route(/^https?:/, (r) => r.abort()); await p.goto(URL); await p.waitForTimeout(300); await p.evaluate(inPage); await p.locator('#fr-hotel').scrollIntoViewIfNeeded(); await p.waitForTimeout(500);
+if (!TWO) { const p = await b.newPage(); await p.addInitScript(() => { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (k, ...a) { return /webgl/.test(k) ? null : g.call(this, k, ...a); }; });
+  await p.route(/^https?:/, (r) => r.abort()); await p.goto(URL); await p.waitForTimeout(300); await p.evaluate(shared); await p.evaluate(inPage); await p.locator('#fr-hotel').scrollIntoViewIfNeeded(); await p.waitForTimeout(500);
   const m = await p.evaluate(() => { S.hotel.arrive(); const e = document.querySelector('#htDay'); e.value = 100; e.dispatchEvent(new Event('input', { bubbles: true })); return [document.querySelector('#fr-hotel').classList.contains('no3d'), marks(document.querySelector('#fr-hotel')).map((x) => x.k + (x.seen ? '' : ' unseen')).join()]; });
   say(m[0] && m[1] === 'ok,no,no,no', 'the hotel without 3D shows ' + m); await p.close(); }
 await b.close();
-say(SEEN.size === 20, `the hotel pass reached ${SEEN.size} of 20 placements`);
-console.log(`${bad ? 'FAIL' : 'PASS'}  ${n - bad} of ${n} right-and-wrong checks on session-1 at ${PHONE ? 390 : 1366} px`);
+if (!TWO) say(SEEN.size === 20, `the hotel pass reached ${SEEN.size} of 20 placements`);
+console.log(`${bad ? 'FAIL' : 'PASS'}  ${n - bad} of ${n} right-and-wrong checks on ${LESSON} at ${PHONE ? 390 : 1366} px`);
 process.exit(bad ? 1 : 0);

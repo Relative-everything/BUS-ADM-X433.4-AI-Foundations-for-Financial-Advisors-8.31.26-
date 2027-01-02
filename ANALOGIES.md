@@ -56,19 +56,20 @@ Sessions 2 to 5 have a new client in `sCase` and the sections that use one. The 
 | 4 | Luis Ortega: what would you do? | The file carries no name and still points to him: one trade, one town |
 | 5 | Ellen and James Park: do we have enough? | The words read well. The years depend on one number nobody stated |
 
-Since 2026-12-29 the core sections of Sessions 1 and 2 also build the client's answer in steps (PEDAGOGY 5.8). The steps sit under the scenes and change no familiar thing: Session 1 in `sCase`, `s9` and `s15`; Session 2 in `sCase`, `s6b`, `sDel` and `s10`.
+Since 2026-12-29 the core sections of Sessions 1 and 2 also build the client's answer in steps (PEDAGOGY 5.8). The steps sit under the scenes and change no familiar thing: Session 1 in `sCase`, `s9` and `s15`; Session 2 in `sCase`, `s6b`, `s9`, `sDel`, `s10` and the close.
 
 ## Session 2
 
 | Section | Familiar thing | AI idea | The learner | Breaks at | Status |
 |---|---|---|---|---|---|
-| `s0` Opening scene | One of the rows below, moved to the top | That row's idea | That row's action | That row's limit | Settled when the lesson's rebuild is planned (DW-367) |
-| `sCase` Anita's email | A prescription bottle with someone else's name on it | A real rule can be the wrong one for this client | Picks the bottle they would not take, then how to check it | A pharmacist checks the name; nothing checks a citation unless you do | Accepted |
-| `s6b` Building prompts | Directions to a stranger in your town | A prompt is four things the model would otherwise guess, plus what counts as done | Switches four parts on and off and sees where the stranger ends up | A lost stranger phones you; a model guesses and sounds sure | Accepted |
-| `s9` Seven steps | Someone else books your holiday | Three of seven steps wait for a person: what the client wants, the judgment, the act that cannot be undone | Marks seven jobs "alone" or "waits for me" | A travel agent is liable for a wrong booking; software is not | Accepted |
-| `sDel` Delegation brief | A child sent to the corner shop with a note | A brief has six parts; the one people skip is when to stop and ask | Fills six slots and sees what comes home | A child learns your household; a tool starts from the brief every time | Accepted |
-| `s10` Citation failures | Four checks at the boarding gate | Four checks catch four kinds of bad citation | Runs each check and sees which passenger it stops | A scanner is certain; reading a source takes judgment | Accepted |
-| `s12d` Specification cost | The flat-pack manual | Time on the brief can save rework, or be wasted | Builds a shelf and a wardrobe, reading the manual first or not; shown after the first vote, with no right answer | Taking a wardrobe apart costs an hour; a second draft costs seconds | Accepted |
+| `sCase` Anita's email (the opening scene) | A prescription bottle with someone else's name on it | A real rule can be the wrong one for this client | Turns three bottles to read the label, and keeps the one that is theirs | A pharmacist checks the name; nothing checks a citation unless you do | Built |
+| `s6b` Building prompts | Directions to a stranger in your town | A prompt is four things the model would otherwise guess, plus what counts as done | Sets five parts of the note and watches where the stranger ends up | A lost stranger phones you; a model guesses and sounds sure | Built |
+| `s9` Seven steps | Someone else books your vacation; the learner is the traveler | Some steps wait for a person: what the client wants, the judgment, the act that cannot be undone | Tags seven jobs: they do it, they draft it, or it stays with you | A travel agent is liable for a wrong booking; software is not | Built |
+| `sDel` Delegation brief | Someone sent to the corner store with a note | A brief has six parts; the one people skip is when to stop and ask | Fills six slots and sees what comes home | The person you send learns your household; a tool starts from the brief every time | Built |
+| `s10` Citation failures | Four checks at the boarding gate | Four checks catch four kinds of bad citation; the last asks if it fits this client | Runs each check and sees which passenger it stops | A scanner is certain; reading a source takes judgment | Built |
+| `s12d` Specification cost | The flat-pack manual | Time on the brief can save rework, or be wasted | Builds a shelf and a wardrobe, reading the manual first or not; shown after the first vote, with no right answer | Taking a wardrobe apart costs an hour; a second draft costs seconds | Built |
+
+The bottle is the lesson's first screen, so it is also the opening scene. The four look-back questions come straight after it, and its Claude step closes section 01.
 
 ## Session 3
 

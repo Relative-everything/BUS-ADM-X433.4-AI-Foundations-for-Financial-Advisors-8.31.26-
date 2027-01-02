@@ -28,11 +28,15 @@
    ]
   },
   "session-2": {
-   "words": 3350,
+   "words": 2050,
    "scenes": [
-    "scene:bxCv",
-    "picture:tr",
-    "picture:sv"
+    "frame:bottles",
+    "frame:directions",
+    "frame:holiday",
+    "frame:errand",
+    "frame:gate",
+    "frame:flatpack",
+    "scene:bxCv"
    ]
   },
   "session-3": {

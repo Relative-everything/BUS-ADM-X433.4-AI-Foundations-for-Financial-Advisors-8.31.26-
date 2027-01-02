@@ -135,9 +135,10 @@ try { const { ctx, page } = await open('session-2', 1440); const click = sel => 
   await click('#brShow'); r = await row(page, 's0');
   const brOff = await page.evaluate(() => [...document.querySelectorAll('#brQuiz button.btn.sel')].every(b => b.disabled));
   ok(r.n === '0/1' && await cues() === 0 && brOff, 'session-2 C1 the bridge\'s "Show the key without answering" earns no check and no cue, and disables the options', r.n + ', options disabled: ' + brOff);
-  await click('#dbGo'); r = await row(page, 'sDel'); ok(r.n === '0/1' && /Still empty/.test(await say('dbOut')), 'session-2 C2 "Lock my assignment" with every slot empty earns nothing and says what is missing', r.n + ' ' + await say('dbOut'));
+  await click('#stLock'); r = await row(page, 'sDel'); ok(r.n.startsWith('0/') && /Pick one line first/.test(await say('stNote')), 'session-2 C2 "Lock" with no stop line picked earns nothing and says what is missing', r.n + ' ' + await say('stNote'));
   await click('#ccLock'); r = await row(page, 's12'); ok(r.n.startsWith('0/') && /Nothing written/.test(await say('ccOut')), 'session-2 C2 "Lock and compare" on an empty closing check earns nothing and says what is missing', r.n + ' ' + await say('ccOut'));
-  await page.fill('#ccIn', 'The RMD age in a client letter; I read the section on its birth-year line before it goes out.');
+  for (const i of [0, 1, 2]) await page.locator('#ccPanel input[type=text]').nth(i).fill('The RMD age in a client letter, read against its own section.');
+  await click('#ccPanel .pick button, #ccPanel button.sel');
   r = await row(page, 's12'); ok(r.n.startsWith('0/'), 'session-2 typing the closing line, before the lock, earns nothing', r.n);
   await click('#ccLock'); r = await row(page, 's12'); ok(r.n.startsWith('1/'), 'session-2 C3 "Lock and compare" on a written closing line earns its check', r.n);
   await click('#dShow'); r = await row(page, 's12d'); ok(r.n === '0/1' && await page.evaluate(() => !document.getElementById('dPhases').hidden), 'session-2 C1 the vote\'s "Show the key without answering" opens the phases and earns nothing', r.n);

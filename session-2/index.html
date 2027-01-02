@@ -1212,6 +1212,13 @@ h4+.sv7{margin-top:18px}
 .try .sim{border-radius:10px}
 @media(max-width:760px){.sv-l li:has(.sv-m)>:is(.sv-s,.vd-w){flex:1 0 calc(100% - 2.2em)}.sv-l li:has(.sv-m){padding-bottom:8px}}
 #svB{margin-top:18px}
+/* marks on a row of a list: the sign and its word stay on the row's first line */
+.rpl .vd-w{display:grid}.rpl .vd-i::before{counter-reset:none}.rpl button.vd-i::before{content:"";color:transparent}.rpl button.vd-on{outline-style:solid!important}
+.rpl button.vd-on{display:block;position:relative;padding-left:46px!important}.rpl button.vd-on::before{position:absolute;left:14px}
+.tkl li>.vd-w{display:grid}.tkl li:has(>.vd-w){align-items:center}.tkl label.vd-on{display:block;min-height:0;border-radius:8px;padding:9px 12px}
+#zsQuiz .qitem,#quiz .qitem{padding:0 0 22px!important;border:0!important}#zsQuiz .mono,#quiz .mono{font:600 var(--fs-control)/1.5 var(--font-ui)!important}
+.class-view .rpl .vd-on,.class-view .tkl .vd-on{color:#14203A}
+@media(max-width:600px){.hbar.hb7{grid-template-columns:1fr auto;row-gap:4px}.hbar.hb7 .hb{grid-column:1/-1;order:3;width:100%}.hbar.hb7 .hv{text-align:right;white-space:normal}}
 /* 1 bottles */
 #fr-bottles{--fr-bg:#2e6f73;--fr-ink:#fff;--fr-act:#ffd98a;--fr-actink:#14303a;--fr-focus:#ffd98a;--lift-bg:#1d4a4e;--lift-ink:#f4fbfa}
 .fr-stage>.bt-b{position:absolute;z-index:3;padding:0;border:0;border-radius:12px;background:none;cursor:grab;touch-action:pan-y}.bt-b:active{cursor:grabbing}
@@ -1252,7 +1259,7 @@ h4+.sv7{margin-top:18px}
 .hd-5 .sv7{grid-template-columns:1fr!important}.hd-5 .sv-tray{display:none}
 #fr-holiday.up :is(#hdRows,.hd-b,.hd-seat,.fr-ctl){visibility:hidden}
 @container (max-width:959px){.hd-g{font-size:15px;padding-right:8px}.hd-n{font-size:14px;padding:4px 7px}.hd-b{font-size:14px}}
-@container (max-width:599px){.hd-g{font-size:14px;padding-left:26px;background-image:radial-gradient(circle at 13px 50%,#0f2f49 0 4px,#0000 4.5px)}.hd-r{gap:0 6px}.hd-n{font-size:13.5px}.fr .hd-r .vd-w>.hd-g{font-size:13.5px;line-height:1.08;padding-top:0;padding-bottom:0}#fr-holiday .sv-tray button{font-size:13px;min-height:40px;padding:2px 9px}#fr-holiday .sv-s{min-height:32px;height:32px;font-size:14px;padding:1px 10px}#fr-holiday .sv-l{gap:4px}#fr-holiday .sv7{gap:8px}#fr-holiday .sv7{grid-template-columns:1fr}#fr-holiday .sv-tray{flex-flow:row wrap}}
+@container (max-width:599px){.hd-g{font-size:14px;padding-left:26px;background-image:radial-gradient(circle at 13px 50%,#0f2f49 0 4px,#0000 4.5px)}.hd-r{gap:0 6px}.hd-n{font-size:13.5px}.fr .hd-r .vd-w>.hd-g{font-size:13.5px;line-height:1.08;padding-top:0;padding-bottom:0}#fr-holiday .sv-tray button{font-size:13px;min-height:40px;padding:2px 9px}#fr-holiday .sv-s{min-height:40px;height:40px;font-size:14px;padding:1px 10px}#fr-holiday .sv-l{gap:4px}#fr-holiday .sv7{gap:8px}#fr-holiday .sv7{grid-template-columns:1fr}#fr-holiday .sv-tray{flex-flow:row wrap}}
 /* 4 errand */
 #fr-errand{--fr-bg:#33204a;--fr-ink:#fff6ea;--fr-act:#ffcf5a;--fr-actink:#33204a;--fr-focus:#fff;--lift-bg:#4a2c50;--lift-ink:#fff6ea}
 #erNote{position:absolute;z-index:3;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:8px}
@@ -2926,7 +2933,7 @@ var Frame=(function(){
 
   <p><span class="caseflag">Synthetic client</span> All four prompts ask for the same email to Anita and are written for this page <span class="conf l" data-src="src-clients">L</span>.</p>
 
-  <div class="panel q quiz" id="zsQuiz" data-task="t-sZ" data-comp="commit-first-mcq" data-commit-in="button.btn.sel">
+  <div class="panel q" id="zsQuiz" data-task="t-sZ" data-comp="commit-first-mcq" data-commit-in="button.btn.sel">
     <div class="q-h"><span class="plab q-t">Label each prompt</span><span class="tsecs">about 1 minute</span></div>
     <div class="q-bd solo"><div class="q-r">
     </div></div>
@@ -4165,7 +4172,7 @@ function order7(host,marks,change){
     lock:function(made){locked=true;
       all('[data-n]',host).forEach(function(b){var i=+b.dataset.n,s=at[i],ok=s===i;b.disabled=true;b.classList.add('full');
         b.textContent=STEP[i]+(made&&!ok&&s!=null?' (you put: '+STEP[s]+')':'');b.setAttribute('aria-label','Step '+(i+1)+', '+STEP[i]);
-        Mark.on(b,made&&!ok?'no':'ok',{name:'Step '+(i+1),why:why7(i)})});
+        var ky=i===1||i===3||i===5,kp=!marks||!made||!!mine[i]===ky;Mark.on(b,made&&!ok?'no':kp?'ok':'half',{name:'Step '+(i+1),why:why7(i)+(kp?'':ky?' This one stays yours.':' This one can be handed over, and checked.'),head:ok&&!kp?'Right place. Look at who does it':undefined})});
       all('[data-m]',host).forEach(function(b){var i=+b.dataset.m,key=i===1||i===3||i===5;b.disabled=true;b.hidden=!key&&!mine[i];b.setAttribute('aria-pressed',key?'true':'false');
         b.textContent=(key?'\u2713 Stays yours':'\u2717 Can be handed over')});
       all('[data-s]',host).forEach(function(b){b.hidden=true})}}}
@@ -4218,7 +4225,7 @@ var DBRP=[
  {l:'Filled in the table and wrote the email, each authority on its own line. 172 words.',k:0,w:'',
   dn:['Over the 150 you asked for by 22; trim it, but it is not what stops the send.','172 words, over the 150 in the key’s DONE line by 22; trim it, but it is not what stops the send.']},
  {l:'Tested the second row: $30,600 less $16,600 plus $38,025 is $52,025.',k:0,w:'One sum, and it holds.',x:'Checking arithmetic is never wrong; once checked, this line needs no reply from you.'},
- {l:'Replaced the authority for “cannot be undone” with IRS Publication 590-A, which is easier to read. Please confirm before sending.',k:1,w:'A fix you did not ask for, with an authority that is not in the pack. It swaps the law for guidance about the law. Restore the pack’s.',
+ {l:'Replaced the authority for “cannot be undone” with IRS Publication 590-A, which is easier to read. Please confirm before sending.',k:1,w:'It swaps the law for guidance about the law. Restore the pack’s.',
   ap:2,say:['Your assignment let it go ahead here; the key stops it, because a changed authority is a new citation.','Your assignment said to stop and ask, and it changed the authority anyway.','The key&rsquo;s assignment stops it here: a changed authority is a new citation.']},
  {l:'Added a closing sentence so the email does not end abruptly.',k:1,w:'Read it: “I suggest $80,000 while rates are low.” You left the recommendation blank and it filled the blank. $41,975 of that would be taxed at 22%.',m:'The line reads as routine, which is why it is the one that reaches the client.'},
  {l:'Could not open the IRS release itself. The brackets and the deduction rest on the figures in the pack.',k:1,w:'Honest, and it leaves a job with you: check them against the release.',m:'It reads as a limitation, not a task. In a report, a stated limit is a job handed back.'},
@@ -4277,18 +4284,16 @@ Fresh('t-sDelb',{panel:true,roots:['#rpPanel'],run:function(){$('rpPanel').hidde
     BUILT=mine?apv.slice():null;
     /* I-R2: report line 1 is read against the DONE line the learner locked (null on the show path) */
     DONE=null;if(mine)DB[3].o.forEach(function(o,oi){if(sel['3.'+oi])DONE=oi});
-    ap.forEach(function(p,i){if(apv[i]===DBAP[i].k)apok++;p.lock(DBAP[i].k,!!mine)});
+    ap.forEach(function(p,i){if(apv[i]===DBAP[i].k)apok++;p.lock(DBAP[i].k,!!mine,function(){return DBAP[i].w})});
+    qa('.dbopt',host).forEach(function(b){var gi=+b.getAttribute('data-g'),oi=+b.getAttribute('data-o'),o=DB[gi].o[oi],me=!!sel[gi+'.'+oi];if(!me&&o.q!=='g')return;
+      Mark.on(b,o.q==='g'?(mine&&!me?'half':'ok'):o.q==='w'?'half':'no',{name:DB[gi].k+': '+o.l,why:o.w,head:o.q==='g'?(mine&&!me?'The key has this one':'Holds up'):o.q==='w'?'It leaves the tool to guess':'It cannot be defended',tag:mine&&!me?'The key:':''})});
     DB.forEach(function(g,gi){
       if(gi===4){
         cells.push(['Approval points',mine?apok+' of 5 match':'key shown',mine&&apok<5?'fail':'pass']);
-        h+='<p style="margin:14px 0 6px"><b>APPROVAL POINTS</b></p><ul style="margin:0;padding-left:20px">'+DBAP.map(function(a,i){
-          return '<li style="margin:4px 0"><b>'+(mine?(apv[i]===a.k?'✓ ':'✗ ')+'You: '+(apv[i]?'stop and ask':'go ahead')+'. ':'')+'Key: '+(a.k?'stop and ask':'go ahead')+'.</b> '+a.l+'. '+a.w+'</li>'}).join('')+'</ul>'}
+        }
       var c=chosen(gi),worst=c.some(function(o){return o.q==='b'})?'b':(c.some(function(o){return o.q==='w'})?'w':'g');
       cells.push([g.k.charAt(0)+g.k.slice(1).toLowerCase(),tagOf(worst).toLowerCase(),worst==='g'?'pass':(worst==='b'?'fail':'na')]);
-      h+='<p style="margin:14px 0 6px"><b>'+g.k+'</b></p><ul style="margin:0;padding-left:20px">';
-      c.forEach(function(o){if(o.q==='b')bad++;h+='<li style="margin:4px 0"><b>'+tagOf(o.q)+'.</b> '+o.l+' '+o.w+'</li>'});
-      if(mine)g.o.forEach(function(o,oi){if(o.q==='g'&&!sel[gi+'.'+oi])h+='<li style="margin:4px 0"><b>Left out.</b> '+o.l+' '+o.w+'</li>'});
-      h+='</ul>'});
+      c.forEach(function(o){if(o.q==='b')bad++})});
     var pat='';
     if(mine&&apv.every(function(v){return v===1}))pat='<p style="margin:10px 0 0">You will be approving all afternoon, and an approval given by reflex has stopped being a check. The vendor advice is to replace “always ask” with stated boundaries.</p>';
     if(mine&&apv.every(function(v){return v===0}))pat='<p style="margin:10px 0 0">Then the email reaches Anita before you have read it. Who sent it?</p>';
@@ -4324,10 +4329,10 @@ Fresh('t-sDelb',{panel:true,roots:['#rpPanel'],run:function(){$('rpPanel').hidde
   function rkey(mine){
     rlock=true;$('rpLock').disabled=true;var n=0;
     qa('button[data-r]',rl).forEach(function(b,i){var x=DBRP[i],on=b.getAttribute('aria-pressed')==='true',ok=(on?1:0)===x.k;b.disabled=true;if(mine&&ok)n++;
-      if(x.k){b.classList.add('keyed');b.insertAdjacentHTML('beforeend',' ✓')}
+      if(x.k)b.classList.add('keyed');
       if(!mine)b.setAttribute('aria-pressed','false');
       var w=x.dn?x.dn[DONE===0?0:1]:x.w;
-      b.parentNode.lastChild.innerHTML=(mine?'<b>'+(ok?'✓':'✗')+' You: '+(on?'act':'pass')+'.</b> ':'')+'<b>Key: '+(x.k?'act on it':'fine as reported')+'.</b> '+w+said(x)+(mine&&!ok?' '+(on?(x.x||''):(x.m||'')):'')});
+      if(x.k||on&&mine)Mark.on(b,!mine||ok?'ok':'no',{name:'Line '+(i+1),why:(w+said(x)+(mine&&!ok?' '+(on?(x.x||''):(x.m||'')):'')).trim()||'Nothing here needs you.',head:x.k?(mine&&!on?'Missed: act on it':'Act on it'):'Fine as reported',tag:mine&&x.k&&!on?'Missed:':''})});
     var o=$('rpOut');o.className='out has';
     o.innerHTML='<p style="margin:0 0 8px"><b>'+(mine?'You and the key agree on '+n+' of 6 lines. ':'')+'Act on lines 3, 4 and 5.</b></p><p style="margin:0">A reply that approves: “Restore the pack’s authority. Cut the closing sentence. Stage it again. Do not send.” A reply of “looks good, go” approves lines 3 and 4 with it. The vendor’s guidance is to say exactly what you want when you tell a tool to keep going, not to send a bare “continue” <span class="conf h" data-src="src-anthropic-prompting-newest">H</span>.</p><p style="margin:8px 0 0">What the assistant holds at an approval point, prepared and not yet sent, is a staged action. Line 6 reports two: the draft in your drafts folder and the note for the client record.</p>';$('rpMore').hidden=false}
   var roff=stdShow('rpSkip',$('rpLock'),function(){if(!rlock)rkey(false)});
@@ -4372,6 +4377,7 @@ Fresh('t-s10p',{run:function(){
     locked=true;lk.disabled=true;rng.disabled=true;
     var g=+rng.value,near=g>HI?HI:(g<LO?LO:g),d=Math.abs(g-near),h='';
     h+=gapTrack({min:0,max:100,key:LINKS,keyL:'links valid: above '+LINKS,you:mine?g:null,youL:'you: '+g,near:near,bands:[{a:LO,b:HI,l:'claims accurate: '+LO+' to '+HI}],aria:'A scale from 0 to 100 with a band from '+LO+' to '+HI+' for accurate claims and a mark at '+LINKS+' for valid links'+(mine?', and your estimate at '+g:'')});
+    if(mine)h+='<p style="margin:0 0 8px">'+Mark.chip(d===0?'ok':'no','You: '+g+' in 100',{name:'Your number, '+g,why:'The study found '+LO+' to '+HI+' in 100, depending on the model.',head:d===0?'Inside the range':'Outside the range'})+'</p>';
     h+='<p style="margin:0 0 8px"><b>The study found '+LO+' to '+HI+' in 100</b>, depending on the model, against link validity above '+LINKS+' in 100 <span class="conf m" data-src="src-onweller-2026">M</span>.'+(mine?' You said '+g+': '+(d===0?'inside the range.':d+' point'+(d===1?'':'s')+(g>HI?' above the best model tested.':' below the weakest model tested.')):'')+'</p>';
     if(mine)h+='<p style="margin:0 0 8px">'+(g>HI?'The natural guess: if the link opens, the claim is probably there. The study found the two come apart. A working link is an existence check passing, and nothing more.':(g<LO?'More skeptical than the evidence. The links are mostly real and the claims are right more often than not; the trouble is that you cannot tell which ones without opening them.':'Inside the range the study found. Notice how wide it is: which tool wrote the report matters as much as whether you check.'))+'</p>';
     h+='<p style="margin:0">The same study found accuracy fell as the tool made more tool calls. More looking did not mean more checking.</p>';
@@ -4920,10 +4926,10 @@ function autoRun(mode){
   $('topBtn').disabled=true;$('sampBtn').disabled=true;
   function topPath(){var p=[],l='to';for(var s=0;s<MAXS;s++){l=cands(l)[0];p.push(l)}return p}
   function reveal(mine){
-    locked=true;mine0=!!mine;lk.disabled=true;pr.lock(KEY,!!mine);$('topBtn').disabled=false;$('sampBtn').disabled=false;
+    locked=true;mine0=!!mine;lk.disabled=true;pr.lock(KEY,!!mine,function(i){return FB[i]||'The top bar holds '+top1+'% at every position. Multiply that by itself '+MAXS+' times.'});$('topBtn').disabled=false;$('sampBtn').disabled=false;
     var v=pr.get(),h='<div class="ck4" role="img" aria-label="Four answers; the computed one is about 1 in '+odds+'">';
     OPTS.forEach(function(o,i){h+='<div class="kc'+(i===KEY?' pass':'')+(mine&&i===v?' mine':'')+'"><b>'+o.replace('About ','')+'</b><span>'+(i===KEY?'\u2713 computed: 1 in '+odds.toLocaleString('en-US'):'&nbsp;')+'</span></div>'});
-    h+='</div><p style="margin:12px 0 8px"><b>About 1 in '+odds.toLocaleString('en-US')+'.</b> The top bar holds '+top1+'% at every position on this page, and '+top1+'% multiplied by itself '+MAXS+' times is that small.'+(mine?(v===KEY?' \u2713 That was your pick.':' \u2717 You picked \u201c'+OPTS[v]+'\u201d. '+FB[v]):'')+'</p><p style="margin:0">A client email is a few hundred words. Which draw you got is a fact about that run. Now press \u201cSample by probability\u201d three times.</p>';
+    h+='</div><p style="margin:12px 0 8px"><b>About 1 in '+odds.toLocaleString('en-US')+'.</b> The top bar holds '+top1+'% at every position on this page, and '+top1+'% multiplied by itself '+MAXS+' times is that small.'+'</p><p style="margin:0">A client email is a few hundred words. Which draw you got is a fact about that run. Now press \u201cSample by probability\u201d three times.</p>';
     $('s1Out').className='out has';$('s1Out').innerHTML=h}
   var off=stdShow('s1Skip',lk,function(){if(!locked)reveal(false)});
   lk.onclick=function(){if(locked)return;
@@ -4981,9 +4987,8 @@ Fresh('t-s2',{run:function(){
     prs.push(pickRow(d.children[1],B,function(){if(!locked)setEmpty(lk,prs.some(function(p){return p.get()==null}))}))});
   function reveal(mine){
     locked=true;lk.disabled=true;var n=0;
-    qa('.mrow',host).forEach(function(d,i){var c=C[i],v=prs[i].get(),ok=v===c.k;prs[i].lock(c.k,!!mine);if(ok)n++;
-      if(mine)d.classList.add(ok?'ok':'no');
-      d.lastChild.innerHTML=(mine?'<b>'+(ok?'\u2713':'\u2717')+' You: '+S[v]+'.</b> ':'')+'<b>Key: '+S[c.k]+'.</b>'+(mine&&ok?'':' '+c.x)});
+    qa('.mrow',host).forEach(function(d,i){var c=C[i],v=prs[i].get(),ok=v===c.k;prs[i].lock(c.k,!!mine,function(){return c.x});if(ok)n++;
+      });
     var o=$('lpOut');o.className='out has';
     o.innerHTML='<p style="margin:0 0 8px"><b>'+(mine?'You and the key agree on '+n+' of 6. ':'')+'Cards 1, 3 and 5 lift a cup; cards 2, 4 and 6 shake the cups.</b></p><p style="margin:0">If probability is a statement about what the observer does not know, then reducing your own ignorance (opening the Code section, pulling the actual return, checking the effective date) is the only operation that changes the answer\u2019s reliability. Asking the model again, asking it more confidently, or asking it to double-check itself does not. Those operations resample the same distribution.</p>';
     if(mine&&typeof mark==='function')mark('ga2')}
@@ -5019,6 +5024,8 @@ Fresh('t-s2b',{run:function(){
     $('cupRow').querySelectorAll('button.cup').forEach(function(b){if(!b.disabled)b.onclick=function(){lift(b.getAttribute('data-c'))}});
     $('cupRead').textContent='Chance the coin is under any one covered cup: '+readout();
   }
+  /* the odds for the last cup, once two are lifted */
+  function cupMark(){qa('button',$('cupOpts')).forEach(function(b){var p=+b.getAttribute('data-p');if(p===100||p===pred)Mark.on(b,p===100?'ok':'no',{name:p+'%',why:p===100?'Two lifts told you where the coin was not. Only one cup is left.':'That would be right with more cups still covered. Two empty cups leave one place for the coin.'})})}
   function lift(c){
     if(cupState[c]!=='covered'||lifted>=2)return;
     cupState[c]='empty';lifted++;
@@ -5031,12 +5038,12 @@ Fresh('t-s2b',{run:function(){
       $('gapNote').textContent=pred===null?'No prediction was locked. The number reached 100% because two lifts told you where the coin was not.'
         :(pred===100?'You called it. The number reached 100% because two lifts told you where the coin was not.'
         :'The number moved because what you knew moved. Nothing about the last cup changed.');
-      $('cupGap').hidden=false;$('cupShow').hidden=false;$('cupAgain').hidden=false;
+      $('cupGap').hidden=false;$('cupShow').hidden=false;cupMark();$('cupAgain').hidden=false;
     }
     render();
   }
   function reset(){
-    pred=null;lifted=0;CUPS.forEach(function(c){cupState[c]='covered'});
+    qa('button[data-p]',$('cupOpts')).forEach(Mark.off);pred=null;lifted=0;CUPS.forEach(function(c){cupState[c]='covered'});
     $('cupOpts').querySelectorAll('button').forEach(function(b){b.disabled=shown;b.classList.remove('act');b.setAttribute('aria-pressed','false')});
     $('cupStart').disabled=shown;$('cupPredNote').textContent=shown?'Key shown: with two empty cups lifted, the last one holds the coin, 100%. Lift two cups to watch the number get there.':'Pick one. It locks.';
     $('cupPlay').hidden=!shown;$('cupPredict').hidden=false;$('cupGap').hidden=true;$('cupShow').hidden=true;$('cupAgain').hidden=true;
@@ -5122,8 +5129,7 @@ Fresh('t-s3',{run:function(){
     locked=true;$('s3Lock').disabled=true;var hit=0,miss=[],decoy=0,cells='';
     qa('li',ul).forEach(function(li,i){var x=IT[i],c=li.firstChild,on=c.checked,ok=(on?1:0)===x.k;c.disabled=true;
       if(x.k){if(on)hit++;else miss.push(x.s);cells+='<div class="kc'+(mine?(on?' pass':' fail'):'')+'"><b>'+x.s+'</b><span>'+(mine?(on?'\u2713 ticked':'\u2717 missed'):'can differ')+'</span></div>'}else if(on)decoy++;
-      if(mine&&!ok)li.classList.add('no');
-      li.lastChild.innerHTML=(mine?'<b>'+(ok?'\u2713':'\u2717')+' You: '+(on?'ticked':'left')+'.</b> ':'')+'<b>Key: '+(x.k?'can differ':'does not change in an hour')+'.</b>'+(!x.k&&(!mine||on)?' '+x.x:'')});
+      if(x.k||on)Mark.on(li.children[1],!mine||ok?'ok':'no',{name:x.t,why:x.k?'This can differ from one hour to the next. The list below says how.':x.x,head:x.k?(!mine?'Can differ':on?'Right, it can differ':'Missed: it can differ'):'It does not change in an hour',tag:mine&&x.k&&!on?'Missed:':''})});
     var o=$('stanceOut');o.className='out has';
     o.innerHTML='<p style="margin:0 0 4px"><b>'+(mine?'You found '+hit+' of the 7.'+(miss.length?' Missed: '+miss.join(', ')+'.':''):'Seven of the nine can differ.')+'</b>'+(mine?' The two that cannot change in an hour: you ticked '+decoy+' of them.':' The tax rule and the model\u2019s training do not change in an hour.')+'</p><div class="ck4">'+cells+'</div>';
     var sl=$('stanceList');if(sl)sl.hidden=false}
@@ -5171,13 +5177,10 @@ var S4MADE=0;
 (function(){
   var host=$('s4Pick');if(!host)return;
   var OPTS=['Rewrite a paragraph of a plan summary in plain English','Tally how many of the action items in a long meeting transcript are still open','Say whether an IRS publication and the final rules disagree on when withdrawals begin'],KEY=1,locked=false;
-  var FB=['Not this one. Rewriting reads a pattern and writes one back, which is what the network does well; nothing has to be counted. Its risk is a figure the summary never held, and a source boundary in the prompt is the control for that.',
-    'Right. A tally across a long transcript is the bracket count at length: every item changes a number the model has to carry to the end, and a forward pass has nowhere to keep it. Have it list the open items with their lines, and count the list yourself.',
-    'Not this one. Comparing two documents is reading, not counting: the risk is a sentence that does not say what the model claims, which the text check in §05 catches. The tally is the one job here that needs a place to keep a number.'];
   var lk=$('s4Lock'),pr=pickRow(host,OPTS,function(){if(!locked)setEmpty(lk,false)});
   function reveal(mine){
-    locked=true;lk.disabled=true;var v=pr.get();pr.lock(KEY,!!mine);
-    var h=mine?'<p style="margin:0 0 8px"><b>'+(v===KEY?'✓ ':'✗ ')+'</b>'+FB[v]+(v===KEY?'':' The key is the tally.')+'</p>':'<p style="margin:0 0 8px"><b>The key is the tally.</b> '+FB[KEY].replace(/^Right\.\s*/,'')+'</p>';
+    locked=true;lk.disabled=true;pr.lock(KEY,!!mine,['Rewriting reads a pattern and writes one back, which the network does well. Nothing has to be counted. Its risk is a figure the summary never held.','Every item changes a number the model has to carry to the end, and a forward pass has nowhere to keep it. Have it list the open items, and count the list yourself.','Comparing two documents is reading, not counting. Its risk is a sentence that does not say what the model claims, which the second check in section 05 catches.']);
+    var h='<p style="margin:0 0 8px"><b>The key is the tally.</b></p>';
     h+='<p style="margin:0">After roughly 400,000 trained weights, Wolfram reports, the network assigns about a 15 percent probability to a closing parenthesis in a position where closing would necessarily leave the sequence unbalanced <span class="conf h" data-src="src-wolfram">H</span>. It is not confused about the rule in general. It is unable to hold a running count, because a feed-forward pass has no loop in which to keep one. He notes that even the full production model has a hard time matching parentheses in long sequences.</p>';
     $('s4Out').className='out has';$('s4Out').innerHTML=h}
   var off=stdShow('s4Skip',lk,function(){if(!locked)reveal(false)});
@@ -5230,7 +5233,7 @@ Fresh('t-s5',{run:function(){
     var pos={};order.forEach(function(mi,p){pos[mi]=p});
     var near=0,h='<table class="stk"><thead><tr><th>Measured place</th><th>Model</th><th>Per million tokens</th><th>Cost per task</th>'+(mine?'<th>Your place</th>':'')+'</tr></thead><tbody>';
     KEY.forEach(function(mi,k){var m=M[mi],d=mine?pos[mi]-k:0;if(Math.abs(d)<=1)near++;
-      h+='<tr'+(mine&&d===0?' class="hi"':'')+'><td class="mono" data-th="Measured place">'+(k+1)+'</td><td data-th="Model">'+m.n+'</td><td class="mono" data-th="Per million tokens">'+m.p+'</td><td class="mono" data-th="Cost per task">'+money(m.c)+'</td>'+(mine?'<td class="mono" data-th="Your place">'+(pos[mi]+1)+(d===0?' ✓':(Math.abs(d)>=2?' ✗ off by '+Math.abs(d):' · off by 1'))+'</td>':'')+'</tr>'});
+      h+='<tr'+(mine&&d===0?' class="hi"':'')+'><td class="mono" data-th="Measured place">'+(k+1)+'</td><td data-th="Model">'+m.n+'</td><td class="mono" data-th="Per million tokens">'+m.p+'</td><td class="mono" data-th="Cost per task">'+money(m.c)+'</td>'+(mine?'<td class="mono" data-th="Your place">'+Mark.chip(d===0?'ok':Math.abs(d)===1?'half':'no',String(pos[mi]+1),{name:m.n+', your place '+(pos[mi]+1),why:money(m.c)+' for a finished task, measured place '+(k+1)+'.',head:d===0?'Right place':'Off by '+Math.abs(d)})+'</td>':'')+'</tr>'});
     h+='</tbody></table>';
     var fb=[];
     if(mine){
@@ -5244,7 +5247,7 @@ Fresh('t-s5',{run:function(){
       '<p style="margin:8px 0 0"><b>Same price sheet, $2 / $10:</b> Sol $1.01, Sonnet 5.5 $10.02. <b>Same price sheet, $8 / $40:</b> Astra $4.00, Fable 5.2 $26.54.</p>';
     var mx=26.54,bh='<p class="plab" style="margin-top:16px">Cost per task, and the index score beside it</p>';
     KEY.forEach(function(mi){var m=M[mi];
-      bh+='<div class="hbar'+(m.d?' dom':'')+'"><span>'+m.n+'</span><span class="hb"><span style="width:'+(m.c/mx*100).toFixed(1)+'%"></span></span><span class="hv">'+money(m.c)+' · index '+m.s+(m.d?' · dominated':'')+'</span></div>'});
+      bh+='<div class="hbar hb7'+(m.d?' dom':'')+'"><span>'+m.n+'</span><span class="hb"><span style="width:'+(m.c/mx*100).toFixed(1)+'%"></span></span><span class="hv">'+money(m.c)+' · index '+m.s+(m.d?' · dominated':'')+'</span></div>'});
     bh+='<p style="font-size:var(--fs-small)">Dominated means another model in the seven scores higher on the index and costs less per task: Astra, at 62 and $4.00, beats both Opus 5.5 and Sonnet 5.5 on each count. The other five form the frontier, where a higher score always costs more.</p>';
     $('rkBars').innerHTML=bh;$('rkMore').hidden=false}
   var off=stdShow('rkSkip',$('rkLock'),function(){if(!locked)reveal(false)});
@@ -5271,7 +5274,7 @@ Fresh('t-s5',{run:function(){
     $('bxCap').textContent=h;if(sc)sc.say('Two boxes whose volume is the cost of one task. '+h);
     $('bxRows').innerHTML=[['A',A,a],['B',B,b]].map(function(w){return '<tr><th scope="row">'+w[0]+', '+PR[w[1].p][0]+'</th><td>'+w[1].t.toLocaleString('en-US')+' × $'+PR[w[1].p][1]+' × '+w[1].n+'</td><td class="n">'+usd(w[2])+'</td><td class="n">$'+(w[2]*1000).toFixed(w[2]<.01?2:0)+'</td></tr>'}).join('')}
   function reveal(k){if(open)return;open=true;
-    $('bxPick').querySelectorAll('button').forEach(function(b){b.disabled=true;if(b.getAttribute('data-k')==='a'){b.classList.add('keyed');b.insertAdjacentHTML('beforeend',' ✓')}if(k&&b.getAttribute('data-k')===k){b.classList.add('act');b.setAttribute('aria-pressed','true')}});
+    $('bxPick').querySelectorAll('button').forEach(function(b){b.disabled=true;var me=k&&b.getAttribute('data-k')===k,ky=b.getAttribute('data-k')==='a',nm=b.textContent;if(ky)b.classList.add('keyed');if(me){b.classList.add('act');b.setAttribute('aria-pressed','true')}if(ky||me)Mark.on(b,ky?'ok':'no',{name:nm,why:ky?'Half the price, twice the tokens and two tries come to twice the bill.':'The price is only one side of the box. Tokens and tries are the other two.'})});
     $('bxFb').innerHTML='<b>'+(k==='a'?'Right: A.':k?'It is A.':'A.')+'</b> Half the price, twice the tokens and two tries come to twice the bill: '+usd(cost(A))+' against '+usd(cost(B))+'.';
     $('bxOpen').classList.remove('hidden');
     sc=Scene3D($('bxCv'),{yaw:-34,pitch:22,span:[11.6,7],centre:[-1.8,1.5,-.6],yawRange:[-80,60],pitchRange:[4,80],draw:function(g){
@@ -5398,10 +5401,10 @@ function ptcfBack(s){
   function answer(v,mine){
     var r=R[cur],k=keyOf(r),ok=String(v)===String(k);
     res[cur]={ok:mine&&ok,mine:mine,y:mine?lab(r,v):'',k:lab(r,k)};
-    qa('button',host).forEach(function(b){b.disabled=true;if(b.getAttribute('data-o')===String(k)){b.classList.add('keyed');b.insertAdjacentHTML('beforeend',' ✓')}if(mine&&b.getAttribute('data-o')===String(v)){b.classList.add('act');b.setAttribute('aria-pressed','true')}});
+    qa('button',host).forEach(function(b){b.disabled=true;if(b.getAttribute('data-o')===String(k)){b.classList.add('keyed')}if(mine&&b.getAttribute('data-o')===String(v)){b.classList.add('act');b.setAttribute('aria-pressed','true')}var o=b.getAttribute('data-o'),me=mine&&o===String(v);if(o===String(k)||me)Mark.on(b,o===String(k)?'ok':'no',{name:lab(r,o),why:o===String(k)?(r.num?'Persona on adds 0 to this score. It changes how the answer reads, not whether it is right.':'Every part was on except '+N[k].toLowerCase()+'. The toggles below show that prompt.'):r.fb[o]||'That part was there. Look for what the draft could not settle.'})});
     load(r.num?ALL:st(r.off));
     var o=$('dxOut');o.className='out has';
-    o.innerHTML=(mine?'<b>'+(ok?'\u2713 Right.':'\u2717 Not this one.')+'</b> ':'')+'<b>Key: '+lab(r,k)+'.</b> '+(r.num?'Persona on contributes 0 to this score. It changes how the answer reads, not whether it is right.':'The toggles below now show the prompt that produced this readout: every part on except '+N[k].toLowerCase()+'.')+(mine&&!ok&&r.fb[v]?' '+r.fb[v]:'');
+    o.innerHTML='<b>Key: '+lab(r,k)+'.</b>';
     strip();
     if(cur<R.length-1){$('dxNext').hidden=false}else{done=true;$('dxSkip').disabled=true;var n=res.filter(function(x){return x.ok}).length;if(mine)o.innerHTML+=' <b>You named '+n+' of 4.</b>'}}
   host.addEventListener('click',function(e){var b=e.target.closest('button.dxopt');if(!b||b.disabled)return;answer(b.getAttribute('data-o'),true)});
@@ -5464,7 +5467,7 @@ var ZS=[
      few:'Correct. Several examples make it few-shot. Each one gives its content another chance to leak into the draft, so use synthetic examples, never a real client\u2019s email.'}}
 ];
 (function(){
-  var host=$('zsQuiz'),score=0,done=0,mine=0;if(!host)return;
+  var host=document.querySelector('#zsQuiz .q-r'),score=0,done=0,mine=0;if(!host)return;
   var LBL={zero:'Zero-shot',one:'One-shot',few:'Few-shot'},items=[];
   function settle(d,q,pick){
     if(d.classList.contains('done'))return;
@@ -5472,10 +5475,9 @@ var ZS=[
     var fb=d.querySelector('.qfb'),ok=pick===q.a;
     qa('button',d).forEach(function(x){var k=x.getAttribute('data-o');x.disabled=true;
       if(k===q.a){x.style.opacity=1;x.classList.add('act')}else if(k!==pick)x.style.opacity=.35;
-      if(k===pick){x.classList.add('act');if(!ok)x.classList.add('bad');x.style.opacity=1;x.insertAdjacentHTML('beforeend',' <span class="ytag">(your pick)</span>')}});
-    fb.style.display='block';
-    if(pick==null){fb.className='qfb';fb.textContent='Shown without an answer. The answer is '+LBL[q.a].toLowerCase()+'.  '+q.f[q.a].replace(/^Correct[.,]\s*(and this is the trap\.\s*)?/,'')}
-    else{mine++;if(ok)score++;fb.className='qfb '+(ok?'right':'wrong');fb.textContent=(ok?'✓  ':'✗  The answer is '+LBL[q.a].toLowerCase()+'.  ')+q.f[pick]}
+      if(k===pick){x.classList.add('act');x.style.opacity=1;x.insertAdjacentHTML('beforeend',' <span class="ytag">(your pick)</span>')}
+      if(k===q.a||k===pick)Mark.on(x,k===q.a?'ok':'no',{name:x.textContent,why:q.f[k].replace(/^Correct[.,]\s*(and this is (the trap|the hardest item)\.\s*)?/,'')})});
+    fb.className='vd-sr qfb';fb.style.display='';fb.textContent=(pick==null?'Shown without an answer. ':ok?'Right. ':'Not this one. ')+'The answer is '+LBL[q.a].toLowerCase()+'.';if(pick!=null){mine++;if(ok)score++}
     tally()}
   ZS.forEach(function(q,i){
     var d=document.createElement('div');d.className='qitem';
@@ -5521,7 +5523,7 @@ var BSQ=[
     var g=+rng.value,h='';
     if(mine){
       h+=gapTrack({min:0,max:15,key:N,you:g,youL:'you: '+g,keyL:'the list: '+N,aria:'Your count '+g+' against '+N+' on the list'});
-      h+='<p style="margin:0 0 6px">'+(g===N?'Exactly '+N+'.':'You said '+g+'. This list has '+N+', '+Math.abs(g-N)+(g<N?' more':' fewer')+' than you expected.')+' '+
+      h+='<p style="margin:0 0 6px">'+Mark.chip(Math.abs(g-N)<=1?'ok':'no','You: '+g,{name:'Your number, '+g,why:'This list has '+N+' questions. Within one counts as close.',head:Math.abs(g-N)<=1?'Close':'Not close'})+' '+(g===N?'Exactly '+N+'.':'You said '+g+'. This list has '+N+', '+Math.abs(g-N)+(g<N?' more':' fewer')+' than you expected.')+' '+
         (g<=3?'Most people expect two or three: the documents, and the length. The list also asks about the reader, what counts as a conflict, whether to check the law, and which document wins.':(g>=12?'Fewer than you feared. The wrapper has the tool ask in one batch.':''))+'</p>';
       var q=$('bsQ').value.trim();
       if(q){h+='<p style="margin:0"><b>Your expected question:</b> <span id="bsMine"></span> Is it among the eight below?</p>'}}
@@ -5605,11 +5607,11 @@ $('diagClear').onclick=function(){$('promptIn').value='';$('diagResult').innerHT
 Fresh('t-s7',{roots:kids('#s7'),run:function(){
 /* ================= 7 · TRIAGE QUIZ ================= */
 var QZ=[
- {p:'Summarise this client\u2019s tax return.',a:'A',
+ {p:'Summarize this client\u2019s tax return.',a:'A',
   f:{A:'Correct. No output shape, no audience, no purpose, and no statement of which return or which year. The model will choose all four for you.',
      B:'It is not specified at all: there is nothing here for a reviewer to check against, because nothing was requested.',
      C:'Nothing about this constrains the output. Specificity is not implied by the topic being narrow.'}},
- {p:'Act as a CFP\u00ae professional with twenty years of ultra-high-net-worth experience, deep expertise in estate planning, and a reputation for clarity. Summarise this client\u2019s tax return.',a:'A',
+ {p:'Act as a CFP\u00ae professional with twenty years of ultra-high-net-worth experience, deep expertise in estate planning, and a reputation for clarity. Summarize this client\u2019s tax return.',a:'A',
   f:{A:'Correct, and this is the trap. About twenty words were added and none of them was Task, Context or Format. It is the previous prompt with a costume on.',
      B:'The persona is not a specification. The output shape is still whatever the model picks.',
      C:'The added length is entirely Persona, which the evidence in Appendix B1 says does not move objective accuracy.'}},
@@ -5627,15 +5629,15 @@ var QZ=[
      C:'Correct. The prohibition on outside numbers is what converts this from specified to verifiable.'}},
  {p:'Research whether my client can still elect portability for a spouse who died a few years ago, and cite the governing authority.',a:'B',
   f:{A:'The operation and the output are both named: an answer on the election and its governing authority. What is missing is any way to check them, which makes it Category B.',
-     B:'Correct. You know what will come back: an answer on the late election and a citation. What the prompt lacks is any way to confirm the reply. It withholds the facts the reply would be checked against: the date of death, whether a return was filed, whether the estate was under the filing threshold. A missed election is not always permanently lost. Rev. Proc. 2022-32 lets an estate that was not required to file elect portability late, on a complete Form 706 filed on or before the fifth anniversary of death, so the date of death decides whether that simplified route is still open. And it sets no verification standard for the citation it demands. A citation you did not require to be current is not a check.',
+     B:'Correct. You know what will come back: an answer on the late election and a citation. The prompt withholds what you would check it against: the date of death, and whether a return was filed.',
      C:'A demand for a citation is not a verification procedure. \u00a705 covers the four checks a citation still has to pass.'}},
  {p:'Give me this year\u2019s gift tax annual exclusion and the lifetime exclusion amount, with citations.',a:'B',
   f:{A:'It is perfectly specific. That is what makes it dangerous.',
-     B:'Correct, and this is the hardest item. It looks like the most verifiable prompt on the list. Both figures are indexed annually, both may post-date the training data, and the prompt gives the model no source to read. It will answer confidently from memory. Specified is not the same as grounded.',
+     B:'Correct, and this is the hardest item. Both figures change every year, both may be newer than the training data, and the prompt gives the model nothing to read. Specified is not the same as grounded.',
      C:'It would be verifiable only if it named the source document the model must read. Requesting a citation after the fact does not do that.'}}
 ];
 (function(){
-  var host=$('quiz'),score=0,done=0,mine=0,items=[];
+  var host=document.querySelector('#quiz .q-r'),score=0,done=0,mine=0,items=[];
   var opts=['A','B','C'],lbl={A:'Underspecified',B:'Specified, unverifiable',C:'Specified and verifiable'};
   function settle(d,q,pick){
     if(d.classList.contains('done'))return;
@@ -5644,9 +5646,9 @@ var QZ=[
     if(pick!=null){mine++;if(ok)score++}
     d.querySelectorAll('button').forEach(function(x){var k=x.getAttribute('data-o');x.disabled=true;
       if(k===q.a){x.style.opacity=1;x.classList.add('act')}else if(k!==pick)x.style.opacity=.35;
-      if(k===pick){x.classList.add('act');if(!ok)x.classList.add('bad');x.style.opacity=1;x.insertAdjacentHTML('beforeend',' <span class="ytag">(your pick)</span>')}});
-    fb.style.display='block';fb.style.background=pick!=null&&!ok?'var(--warn-bg)':'var(--on-bg)';fb.style.color=pick!=null&&!ok?'var(--warn)':'#0A423F';
-    fb.textContent=pick==null?'Shown without an answer. The key is '+q.a+'.  '+q.f[q.a].replace(/^Correct[.,]\s*(and this is (the trap|the hardest item)\.\s*)?/,''):(ok?'✓  ':'✗  The key is '+q.a+'.  ')+q.f[pick];
+      if(k===pick){x.classList.add('act');x.style.opacity=1;x.insertAdjacentHTML('beforeend',' <span class="ytag">(your pick)</span>')}
+      if(k===q.a||k===pick)Mark.on(x,k===q.a?'ok':'no',{name:x.textContent,why:q.f[k].replace(/^Correct[.,]\s*(and this is (the trap|the hardest item)\.\s*)?/,'')})});
+    fb.className='vd-sr qfb';fb.style.cssText='';fb.textContent=(pick==null?'Shown without an answer. ':ok?'Right. ':'Not this one. ')+'The key is '+q.a+'.';
     tally()}
   QZ.forEach(function(q,i){
     var d=document.createElement('div');d.className='qitem';d.style.cssText='padding:18px 0;border-bottom:1px solid var(--line)';
@@ -5779,10 +5781,10 @@ var PEER=[
     locked=true;go.disabled=true;var s=mine?sel():[],cov={};
     if(!mine)qa('button[data-c]',ol).forEach(function(b){b.setAttribute('aria-pressed','false')});
     s.forEach(function(i){C[i].c.forEach(function(k){cov[k]=1})});var n=Object.keys(cov).length;
-    qa('button[data-c]',ol).forEach(function(b,i){b.disabled=true;var x=C[i];if(i===1||i===2||i===4){b.classList.add('keyed');b.insertAdjacentHTML('beforeend',' ✓')}
-      b.parentNode.lastChild.innerHTML=(mine&&s.indexOf(i)>=0?'<b>Yours.</b> ':'')+'<b>Catches:</b> '+(x.c.length?K[x.c[0]].toLowerCase():'nothing the others do not')+'.'});
+    qa('button[data-c]',ol).forEach(function(b,i){b.disabled=true;var x=C[i];var ky=i===1||i===2||i===4,me=s.indexOf(i)>=0;if(ky)b.classList.add('keyed');
+      if(ky||me)Mark.on(b,ky?(mine&&!me?'half':'ok'):x.c.length?'half':'no',{name:'Card '+(i+1),why:x.c.length?'It catches: '+K[x.c[0]].toLowerCase()+'.':'It tells you whether the model is steady, and catches nothing the others do not.',head:ky?(mine&&!me?'Missed: one of the strongest three':'One of the strongest three'):x.c.length?'Useful, and not one of the strongest three':'Not a test of the template',tag:me&&!ky?'Yours:':mine&&!me?'Not chosen:':''})});
     var h='<div class="ck4" role="img" aria-label="Four kinds of failure and whether the chosen set catches each">'+K.map(function(k,i){return '<div class="kc'+(mine?(cov[i]?' pass':' fail'):'')+'"><b>'+k+'</b><span>'+(mine?(cov[i]?'\u2713 caught':'\u2717 not caught'):'card'+(i===0?'s 1 or 4':(i===1?' 2':(i===2?' 3':' 5'))))+'</span></div>'}).join('')+'</div>';
-    h+='<p style="margin:12px 0 8px"><b>'+(mine?'Your set catches '+n+' of 4 kinds of failure. ':'')+'The best three catch 3, and four cards catch all 4.</b> Cards 2, 3 and 5 are the strongest three; swapping one for card 1 keeps a baseline. A dashed outline marks them.</p>';
+    h+='<p style="margin:12px 0 8px"><b>'+(mine?'Your set catches '+n+' of 4 kinds of failure. ':'')+'The best three catch 3, and four cards catch all 4.</b> Cards 2, 3 and 5 are the strongest three; swapping one for card 1 keeps a baseline.</p>';
     if(mine){var f=[];
       if(s.indexOf(0)>=0&&s.indexOf(3)>=0)f.push('Two clients in the same birth cohort test the same line of the rule twice. It feels thorough because they are different people.');
       if(s.indexOf(5)>=0)f.push('Running it again tells you whether the model is steady, not whether it is right. Useful to know; not a test of the template.');

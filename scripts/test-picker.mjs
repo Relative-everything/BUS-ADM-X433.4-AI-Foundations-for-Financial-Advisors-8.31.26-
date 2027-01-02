@@ -14,7 +14,8 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..'), SHOTS = process.env.SHOTS;
-const WANT = { 'session-1': { core: 71, standard: 104, advanced: 113, tiers: { foundational: 4, standard: 4, advanced: 2 } } };
+const WANT = { 'session-1': { core: 71, standard: 104, advanced: 113, tiers: { foundational: 4, standard: 4, advanced: 2 } },
+  'session-2': { core: 80, standard: 132, advanced: 139, tiers: { foundational: 2, standard: 7, advanced: 1 } } };
 let n = 0, bad = 0;
 const ok = (c, m, got) => { n++; if (!c) { bad++; console.log('FAIL  ' + m + (got === undefined ? '' : '   got: ' + JSON.stringify(got))); } };
 const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] });
@@ -136,8 +137,9 @@ async function play(lesson, want, phone) {
   await p.locator('#' + all[1] + ' .ap-b button').click(); await wait(); ok(await p.evaluate(i => document.activeElement.closest('section.slide').id === i, lone[0].after), at + ' Take out goes to the section it now follows'); await panel(true); await row(all[1]).locator('.sw').click(); await wait();
   await p.locator('.ap-u').click(); await wait(); ok(await dom() === d0 && (await list()).join() === all.join(), at + ' Reset order puts all back'); await follows('reset'); await agree('reset keeps what was added', all, want.advanced);
   /* the only row of a group leaves it empty, and it can come back */
-  await row(lone[0].id).locator('.ap-g').focus(); await p.keyboard.press('ArrowUp'); await wait(); ok(await p.evaluate(() => /Drag a section here/.test(getComputedStyle(document.querySelector('.ap-l h3:last-child'), '::after').content)), at + ' an empty group says it can take one'); await follows('one moved by key');
-  ok(await p.evaluate(() => document.activeElement.classList.contains('ap-g')) && /^A\d+ is now number \d+ of/.test(await p.locator('.ap-say').textContent()), at + ' the key keeps the focus and says the place'); await p.keyboard.press('ArrowDown'); await wait(); ok(await dom() === d0, at + ' and the other key brings it back');
+  const only = secs.find(x => secs.filter(y => y.after === x.after).length === 1);
+  await row(only.id).locator('.ap-g').focus(); await p.keyboard.press('ArrowUp'); await wait(); ok(await p.evaluate(() => [...document.querySelectorAll('.ap-l h3')].some(h => /Drag a section here/.test(getComputedStyle(h, '::after').content))), at + ' an empty group says it can take one'); await follows('one moved by key');
+  ok(await p.evaluate(() => document.activeElement.classList.contains('ap-g')) && /^[AB]\d+ is now number \d+ of/.test(await p.locator('.ap-say').textContent()), at + ' the key keeps the focus and says the place'); await p.keyboard.press('ArrowDown'); await wait(); ok(await dom() === d0, at + ' and the other key brings it back');
   await row(all[0]).locator('.ap-g').focus(); await p.keyboard.press('ArrowUp'); await wait(); ok(await dom() === d0, at + ' the first row cannot go above its heading');
   await drag(all[0], row(all[1]), true, false); await p.keyboard.press('Escape'); await wait(); await p.mouse.up(); await wait(); ok(await dom() === d0 && (await list()).join() === all.join() && (await state()).open, at + ' Escape calls a drag off and leaves the panel open');
   ok(await p.evaluate(() => document.activeElement.classList.contains('ap-g')), at + ' and keeps the focus on the handle');

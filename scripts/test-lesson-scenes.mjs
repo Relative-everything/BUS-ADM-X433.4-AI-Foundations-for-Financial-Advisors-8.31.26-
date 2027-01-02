@@ -15,14 +15,15 @@ import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const { chromium } = createRequire(import.meta.url)('playwright');
-/* A lesson may be named (`session-2`, with or without a mode). The frames and figures below are Session 1's, so any
-   other lesson fails here until its own are added: a pass must never mean "not opened". */
+import { makeT2, DRAG2 } from './lesson-scenes-session-2.mjs';
+/* A lesson may be named (`session-2`, with or without a mode). Session 1's frames and figures are below and Session 2's
+   in lesson-scenes-session-2.mjs; any other lesson fails here until its own are added: a pass must never mean "not opened". */
 const ARGS = process.argv.slice(2), LESSON = ARGS.find((a) => /^session-/.test(a)) || 'session-1';
-if (LESSON !== 'session-1') { console.log(`FAIL  test-lesson-scenes holds the frames and expected figures for session-1 only. ${LESSON} has none here: add its frames to scripts/test-lesson-scenes.mjs before trusting a pass.`); process.exit(1); }
+if (!['session-1', 'session-2'].includes(LESSON)) { console.log(`FAIL  test-lesson-scenes holds the frames and expected figures for session-1 and session-2 only. ${LESSON} has none here: add its frames to scripts/test-lesson-scenes.mjs before trusting a pass.`); process.exit(1); }
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..'), URL_ = 'file://' + join(REPO, LESSON, 'index.html');
 let n = 0, bad = 0; const say = (ok, m) => { n++; if (!ok) { bad++; console.log('FAIL  ' + m); } };
 const GL = ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'];
-const T = {
+const T1 = {
   river: async (h, at) => { await h.set('#tpT', 5); const c = await h.text('#tpCap'); say(/38%/.test(c) && /24%/.test(c), at + 'at 1.0 the lift should read 38% and 24%: ' + c);
     await h.set('#tpT', .25); say(/wrong|false|agree|“No/i.test(await h.live()), at + 'cold and no source: the hundred agree on the false answer: ' + await h.live());
     await h.tap('#rvDoc'); await h.p.waitForTimeout(h.still ? 60 : 1500); await h.set('#tpT', 5); const q = [.38, .24 * Math.exp(7), .17, .13, .08], s = q.reduce((a, b) => a + b); const r = Math.round(q[1] / s * 100) + '%'; for (let k = 0; k < 40 && !(await h.text('#tpCap')).includes(r); k++) { await h.p.waitForTimeout(150); await h.set('#tpT', 5); } say((await h.text('#tpCap')).includes(r), at + 'with the source the true answer should carry ' + Math.round(q[1] / s * 100) + '%'); },
@@ -55,7 +56,8 @@ const T = {
   shelf: async (h, at) => { await h.key('.sf-b', 0); say(/Not that one/.test(await h.live()), at + 'a wrong object is sent back'); for (const i of [5, 2, 0, 4, 3, 1, 6]) await h.key('.sf-b', i); say(/already knew/.test(await h.live()) && await h.p.locator('.sf-b.done').count() === 7, at + 'seven matched'); },
 };
 /* one real drag each, where the scene is meant to be moved by hand: from, to, and what must change */
-const DRAG = { hotel: ['.ht-i >> nth=0', -.02, .5], car: ['#caseFacts [data-f="1"]', -.35, -.1], postcard: null };
+const T = LESSON === 'session-2' ? makeT2(say) : T1;
+const DRAG = LESSON === 'session-2' ? DRAG2 : { hotel: ['.ht-i >> nth=0', -.02, .5], car: ['#caseFacts [data-f="1"]', -.35, -.1], postcard: null };
 async function run(b, mode) {
   const phone = mode === 'phone', still = mode === 'keys' || mode === 'flat', ids = Object.keys(T);
   await Promise.all([ids.slice(0, 3), ids.slice(3, 6), ids.slice(6)].map(async part => {
@@ -63,7 +65,7 @@ async function run(b, mode) {
     p.on('pageerror', e => errs.push(e.message)); await p.route(/^https?:/, r => r.abort()); await p.goto(URL_); await p.waitForTimeout(500);
     for (const id of part) {
       const f = p.locator('.fr[data-scene="' + id + '"]'), at = `${mode} ${id}: `;
-      const h = { p, still, text: s => p.locator(s).evaluate(e => e.textContent.trim()), live: () => f.evaluate(e => e.querySelector('.fr-t').textContent + ' ' + e.querySelector('.fr-say').textContent),
+      const h = { p, still, id, text: s => p.locator(s).evaluate(e => e.textContent.trim()), live: () => f.evaluate(e => e.querySelector('.fr-t').textContent + ' ' + e.querySelector('.fr-say').textContent),
         set: async (s, v) => { await p.locator(s).evaluate((e, v) => { e.value = v; e.dispatchEvent(new Event('input', { bubbles: true })); e.dispatchEvent(new Event('change', { bubbles: true })); }, v); await p.waitForTimeout(60); },
         tap: async (s, i = 0) => { const e = p.locator(s).nth(i); if (phone) await e.tap(); else await e.click(); await p.waitForTimeout(60); },
         key: async (s, i = 0) => { const e = p.locator(s).nth(i); await e.focus(); await p.keyboard.press('Enter'); await p.waitForTimeout(60); } };
@@ -73,7 +75,7 @@ async function run(b, mode) {
       if (mode === 'mouse' && DRAG[id]) { const [s, dx, dy] = DRAG[id], a = await p.locator(s).boundingBox(), fr = await f.locator('.fr-stage').boundingBox(), l = await h.live() + await p.locator(s).getAttribute('aria-label') + await p.locator(s).getAttribute('aria-pressed');
         await p.mouse.move(a.x + a.width / 2, a.y + a.height / 2); await p.mouse.down(); await p.mouse.move(a.x + a.width / 2 + dx * fr.width, a.y + a.height / 2 + dy * fr.height, { steps: 8 }); await p.mouse.up(); await p.waitForTimeout(700);
         say(l !== await h.live() + await p.locator(s).getAttribute('aria-label') + await p.locator(s).getAttribute('aria-pressed'), at + 'dragging it changes nothing');
-        if (id === 'car') await h.key('#caseFacts [data-f]', 1); else for (let k = 0; k < 5 && !/Tonight/.test(await p.locator(s).getAttribute('aria-label')); k++) await h.key('.ht-i', 0); await p.waitForTimeout(600); }
+        if (LESSON !== 'session-1') await f.locator('.rs').first().click(); else if (id === 'car') await h.key('#caseFacts [data-f]', 1); else for (let k = 0; k < 5 && !/Tonight/.test(await p.locator(s).getAttribute('aria-label')); k++) await h.key('.ht-i', 0); await p.waitForTimeout(600); }
       const before = mode === 'flat' ? null : await pix(), w0 = await h.live();
       try { await T[id](h, at); } catch (e) { say(false, at + String(e).split('\n')[0]); }
       if (before && !['postcard', 'shelf'].includes(id)) { /* the card and the shelf's labels are page elements, checked by their words */ await p.waitForTimeout(still ? 80 : 700); say((await pix()).x !== before.x, at + 'the picture did not change'); } say(id === 'postcard' || w0 !== await h.live(), at + 'the live line did not change');
@@ -87,7 +89,7 @@ async function run(b, mode) {
   }));
 }
 const ALL = ['mouse', 'phone', 'keys', 'flat'], only = ARGS.find((a) => !/^session-/.test(a));
-if (only && !ALL.includes(only)) { console.log(`FAIL  test-lesson-scenes does not know "${only}". Use a lesson (session-1) or one of: ${ALL.join(', ')}.`); process.exit(1); }
+if (only && !ALL.includes(only)) { console.log(`FAIL  test-lesson-scenes does not know "${only}". Use a lesson (session-1, session-2) or one of: ${ALL.join(', ')}.`); process.exit(1); }
 const modes = only ? [only] : ALL;
 await Promise.all(modes.map(async m => { const b = await chromium.launch({ args: m === 'flat' ? ['--disable-gpu', '--disable-3d-apis'] : GL }); await run(b, m); await b.close(); }));
 console.log((bad ? 'FAIL  ' : 'PASS  ') + (n - bad) + ' of ' + n + ' frame checks on ' + LESSON); process.exit(bad ? 1 : 0);
