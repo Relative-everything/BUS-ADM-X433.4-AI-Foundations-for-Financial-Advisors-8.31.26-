@@ -1211,6 +1211,7 @@ h4+.sv7{margin-top:18px}
 @media(max-width:600px){.strip4{gap:5px}.strip4 .sc{font-size:13px;padding:6px 2px}}
 .try .sim{border-radius:10px}
 @media(max-width:760px){.sv-l li:has(.sv-m)>:is(.sv-s,.vd-w){flex:1 0 calc(100% - 2.2em)}.sv-l li:has(.sv-m){padding-bottom:8px}}
+#svB{margin-top:18px}
 /* 1 bottles */
 #fr-bottles{--fr-bg:#2e6f73;--fr-ink:#fff;--fr-act:#ffd98a;--fr-actink:#14303a;--fr-focus:#ffd98a;--lift-bg:#1d4a4e;--lift-ink:#f4fbfa}
 .fr-stage>.bt-b{position:absolute;z-index:3;padding:0;border:0;border-radius:12px;background:none;cursor:grab;touch-action:pan-y}.bt-b:active{cursor:grabbing}
@@ -3134,7 +3135,7 @@ The task is: [paste your task here]<button data-copy="cbWrap">Copy</button></div
     <div class="out has" id="dbBrief"></div>
     <div class="row" style="margin-top:14px">
       <button type="button" class="btn" id="dbGo" data-empty data-commit>Lock my assignment</button>
-      <button type="button" class="btn sel mini" id="dbReset">Clear</button>
+      <button type="button" class="btn sel mini" id="dbReset" data-take>Clear</button>
       <button type="button" class="btn ghost mini" id="dbSkip">Show the key without answering</button>
       <span class="mono dim" style="font-size:var(--fs-label)" id="dbCount" aria-live="polite"></span>
     </div>
@@ -4135,9 +4136,11 @@ var STEP=['Understand the client','Identify goals','Analyze','Develop the recomm
 var STEPW=['Understanding the Client&rsquo;s Personal and Financial Circumstances','Identifying and Selecting Goals','Analyzing the Client&rsquo;s Current Course of Action and Potential Alternative Course(s) of Action','Developing the Financial Planning Recommendation(s)','Presenting the Financial Planning Recommendation(s)','Implementing the Financial Planning Recommendation(s)','Monitoring Progress and Updating'];
 var STEPMIX=[3,6,0,4,2,5,1];
 function why7(i){return 'Step '+(i+1)+', in the CFP Board&rsquo;s words: '+STEPW[i]+' <span class="conf h" data-src="src-cfp-7step">H</span>.'}
+/* every block of an appendix section, each reset in place */
+function kids(s){return [].map.call(document.querySelector(s+' .body').children,function(_,i){return s+' .body>:nth-child('+(i+1)+')'})}
 function order7(host,marks,change){
   var at=[null,null,null,null,null,null,null],mine=[0,0,0,0,0,0,0],locked=false,skip=false;
-  host.innerHTML='<div class="sv-tray" role="group" aria-label="Steps to place">'+STEPMIX.map(function(s){return '<button type="button" class="btn sel mini" data-s="'+s+'">'+STEP[s]+'</button>'}).join('')+'</div><ol class="sv-l">'+at.map(function(_,i){return '<li><button type="button" class="sv-s" data-n="'+i+'" aria-label="Step '+(i+1)+', empty"></button>'+(marks?'<button type="button" class="sv-m" data-m="'+i+'" aria-pressed="false">Stays mine</button>':'')+'</li>'}).join('')+'</ol>';
+  host.innerHTML='<div class="sv-tray" role="group" aria-label="Steps to place">'+STEPMIX.map(function(s){return '<button type="button" class="btn sel mini" data-each data-s="'+s+'">'+STEP[s]+'</button>'}).join('')+'</div><ol class="sv-l">'+at.map(function(_,i){return '<li><button type="button" class="sv-s" data-take data-n="'+i+'" aria-label="Step '+(i+1)+', empty"></button>'+(marks?'<button type="button" class="sv-m" data-m="'+i+'" aria-pressed="false">Stays mine</button>':'')+'</li>'}).join('')+'</ol>';
   function paint(){
     all('[data-s]',host).forEach(function(b){b.hidden=at.indexOf(+b.dataset.s)>=0});
     all('[data-n]',host).forEach(function(b){var i=+b.dataset.n,s=at[i];b.textContent=s==null?'':STEP[s];b.classList.toggle('full',s!=null);b.setAttribute('aria-label','Step '+(i+1)+(s==null?', empty':', '+STEP[s]+'. Press to take it back'))});
@@ -4146,7 +4149,7 @@ function order7(host,marks,change){
   host.onclick=function(e){if(locked||skip)return;var b=e.target.closest('button');if(!b)return;
     if(b.dataset.s!=null){var k=at.indexOf(null);if(k>=0)at[k]=+b.dataset.s}
     else if(b.dataset.n!=null)at[+b.dataset.n]=null;
-    else if(b.dataset.m!=null)mine[+b.dataset.m]=mine[+b.dataset.m]?0:1;
+    else if(b.dataset.m!=null){var m=+b.dataset.m;if(!mine[m]&&mine.reduce(function(a,b){return a+b},0)===3){if(change)change(true);return}mine[m]=mine[m]?0:1}
     else return;
     paint();
     if(b.hidden){var n=host.querySelector('.sv-tray button:not([hidden])')||host.querySelector('.sv-s');n.focus({preventScroll:true})}};
@@ -4425,7 +4428,7 @@ Fresh('t-s12b',{run:function(){
   var off=stdShow('ccSkip',$('ccLock'),function(){if(!locked)open(false)});
   $('ccCopy').onclick=function(){copyTo(this,'WHAT THE TOOL WOULD GUESS\n'+F[0].value.trim()+'\n\nWHERE IT MUST STOP\n'+F[1].value.trim()+'\n\nWHICH CHECK CATCHES ITS LIKELIEST MISTAKE\n'+F[2].value.trim())};
   $('ccLock').onclick=function(){if(locked)return;if(!full()||t.get()==null){$('ccOut').className='readout';$('ccOut').innerHTML='<span class="nil">'+(full()?'Shelf or wardrobe? Pick one,':'Nothing written yet in at least one line. Write all three,')+OTHER+'</span>';return}off();open(true)}}});
-Fresh('t-s12s',{run:function(){var locked=false,w=order7($('svB'),true,function(){if(!locked&&w)setEmpty($('svbLock'),!w.full()||w.marked()!==3)});
+Fresh('t-s12s',{run:function(){var locked=false,w=order7($('svB'),true,function(over){if(locked||!w)return;$('svbNote').textContent=over?'Three only. Press a marked one to free it.':'';setEmpty($('svbLock'),!w.full()||w.marked()!==3)});
   function open(made){locked=true;$('svbLock').disabled=true;w.lock(made);$('svbNote').textContent=made?w.right()+' of 7 in place, '+w.kept()+' of 3 kept.':'Shown without an answer.'}
   var off=stdShow('svbSkip',$('svbLock'),function(){if(!locked)open(false)});
   $('svbLock').onclick=function(){if(locked)return;if(!w.full()||w.marked()!==3){$('svbNote').textContent=(w.full()?'Mark exactly three with \u201cStays mine\u201d,':'Place all seven first,')+OTHER;return}off();open(true)}}});
@@ -4879,7 +4882,7 @@ var H10=0;for(var i=1;i<=10;i++)H10+=1/i;
 function probs(){var out=[];for(var n=1;n<=10;n++)out.push((1/n)/H10);return out}
 var PR=probs();
 function cands(last){return (BI[last]||DEF).slice(0,10)}
-Fresh('t-s1',{roots:['#s1 .body'],run:function(){
+Fresh('t-s1',{roots:kids('#s1'),run:function(){
 var stem="The best thing about AI is its ability to",path=[],MAXS=8;
 function lastTok(){return path.length?path[path.length-1]:"to"}
 function drawTokens(){
@@ -5129,7 +5132,7 @@ Fresh('t-s3',{run:function(){
 })();
 }});
 
-Fresh('t-s4',{roots:['#s4 .body'],run:function(){
+Fresh('t-s4',{roots:kids('#s4'),run:function(){
 /* ================= 4 · PARENTHESES ================= */
 var pseq=[],popen=0,pended=false;
 function drawParen(){
@@ -5331,7 +5334,7 @@ Fresh('t-s5',{run:function(){
   ['mxSummary','mxDoc','mxEmail','mxLetter','mxJudge'].forEach(function(id){$(id).oninput=draw});
   draw();
 })();
-Fresh('t-s6',{roots:['#s6 .body'],run:function(){
+Fresh('t-s6',{roots:kids('#s6'),run:function(){
 /* ================= 6 · PTCF ================= */
 var PTCF={
  P:'You are a CFP\u00ae professional writing to a client who has just retired. She is not a tax specialist and does not want to become one.',
@@ -5438,7 +5441,7 @@ function ptcfBack(s){
 })();
 }});
 
-Fresh('t-sZ',{roots:['#sZ .body'],run:function(){
+Fresh('t-sZ',{roots:kids('#sZ'),run:function(){
 /* ================= B6 · ZERO-SHOT, ONE-SHOT, FEW-SHOT (commit-first-mcq, Constructive) =================
    The pattern of the triage quiz in Appendix B9: each item locks on the first click, then its
    feedback opens. Definitions: FACTS zero-shot-definition. */
@@ -5491,7 +5494,7 @@ var ZS=[
 })();
 }});
 
-Fresh('t-s8',{roots:['#s8 .body'],run:function(){
+Fresh('t-s8',{roots:kids('#s8'),run:function(){
 /* ================= 8 · MEMO INTERVIEW CHECKLIST ================= */
 var BSQ=[
  'Where are the two documents? Please paste the text or give me the files. I will not work from memory.',
@@ -5599,7 +5602,7 @@ $('diagBtn').onclick=function(){
 $('diagClear').onclick=function(){$('promptIn').value='';$('diagResult').innerHTML=''};
 }});
 
-Fresh('t-s7',{roots:['#s7 .body'],run:function(){
+Fresh('t-s7',{roots:kids('#s7'),run:function(){
 /* ================= 7 · TRIAGE QUIZ ================= */
 var QZ=[
  {p:'Summarise this client\u2019s tax return.',a:'A',
@@ -5660,7 +5663,7 @@ var QZ=[
 })();
 }});
 
-Fresh('t-s11',{roots:['#s11 .body'],run:function(){
+Fresh('t-s11',{roots:kids('#s11'),run:function(){
 /* ================= 11 · RUBRIC + PEER ================= */
 var RUB={
  email:[ 'The task verb is a single unambiguous operation (explain, not "help with")',
